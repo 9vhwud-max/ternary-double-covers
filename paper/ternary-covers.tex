@@ -1,0 +1,330 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=28mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amsthm,amssymb,booktabs}
+\usepackage{xcolor,fancyhdr}
+\definecolor{ink}{RGB}{26,57,82}
+\definecolor{accent}{RGB}{0,100,102}
+\usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+ pdftitle={Triangle bounds and sharp skeletons for ternary double covers}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{ink}{Exact double covers of ternary cubes}}
+\fancyhead[R]{\small\textcolor{ink}{Discrete mathematics}}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\A}{\mathcal A}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.3em}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 18 December 2026}
+\par\medskip
+\noindent{\LARGE\bfseries\color{ink} Triangle bounds and sharp skeletons\\[3pt]
+for ternary double covers\par}
+\medskip
+\noindent\rule{\textwidth}{.45pt}
+
+\begin{abstract}
+We answer the threshold question in White's Remark~8.3 negatively.
+A nonempty family of $S$ all-pair boxes covering its support twice in the
+ternary $j$-cube, together with $c$ proper boxes partitioning the complement,
+satisfies $S+c\ge 2^j+1$. The proof tests parity only on subcubes with an
+even number of free coordinates. A binary cycle with a twisted boundary
+attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
+gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
+double cover. For arbitrary covers, triangle compatibility gives
+$f(d)\ge36\cdot2^d/(2d+27)$. Keeping separate prices for different
+dimensions of test windows gives $f(4)=21$, $f(6)\ge72$,
+$f(7)\ge133$ and $f(8)\ge248$. These results have Lean~4 proofs.
+A separate finite computation, combined with a formal implication,
+gives $f(5)=41$ and improves the eight-dimensional bound to 260. The unrestricted
+all-dimensional conjecture remains open here.
+\end{abstract}
+
+\section{The two thresholds}
+Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
+nonempty proper subsets of $\A$; an \emph{all-pair} box has two letters
+in each coordinate. We count occurrences in a finite list, allowing
+repetitions. A double cover covers every point exactly twice. Let $f(d)$
+be its minimum possible size. A product partition into $2^d$ proper
+boxes, taken twice, ensures existence.
+
+Leader, Mili\'cevi\'c and Tan~\cite[Question~4]{LMT} asked about the
+$2^d$ threshold for uniform covers. Charton et al.~\cite[Question~4.1]{PB}
+specified double covers, studying the ternary cube computationally.
+They gave $f(d)\le (41/32)2^d$ for $d\ge5$. White~\cite{W} obtained
+$f(d)\ge 2^{d+1}/(d+1)$, an asymptotic upper coefficient of $8/7$,
+and in \S8 also described a width-five example with fixed point $10/9$.
+These asymptotic bounds are distinct from low-dimensional estimates;
+White proved $f(4)\ge19$, $f(5)\ge33$, $f(6)\ge60$, and a later
+formalization reports $f(6)\ge64$~\cite{TT}.
+
+Our small-dimensional results are in Appendix~\ref{app:layers}.
+Appendix~\ref{app:cut} explains the separate computation that takes
+the bound past $2^8$. Appendix~\ref{app:squares} improves the leading
+constant 18 to $3240/179$ analytically. These lower bounds still lose
+a factor of order $d$ compared with $2^d$.
+
+For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
+at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
+all-pair boxes and a list $\cM$ of proper boxes, called masks, satisfying
+\begin{equation}\label{eq:certificate}
+ n_{\cS}(x)+2n_{\cM}(x)=2\qquad(x\in\A^j).
+\end{equation}
+Thus $\cS$ covers its support twice and $\cM$ partitions the holes. Put
+$S=|\cS|$ and $c=|\cM|$. Every all-pair box is specified by the word
+of its omitted letters. In particular the set-of-words formulation
+in~\cite{W,LH} is a special case.
+
+\begin{theorem}[Skeleton threshold]\label{th:wall}
+Every such skeleton satisfies $S+c\ge2^j+1$. For every $j\ge2$ the
+bound is attained with $2j$ distinct all-pair boxes.
+\end{theorem}
+
+This settles the equality question $S+c=2^j$ of~\cite[Remark~8.3]{W}.
+A recent search~\cite{search} reported exclusion through $j=4$ but left
+$j=5$ open. As an example, for $j=5$ and $S=8$, the theorem requires at
+least $25$ masks rather than the target $24$.
+It does \emph{not} settle whether $f(d)\ge2^d$ for every $d$: an
+arbitrary double cover need not have the form~\eqref{eq:certificate}
+with all its single-weight boxes all-pair.
+
+\section{Why one extra box is necessary}
+A \emph{window} $C$ has each coordinate either fixed to a letter or free
+(a star). Its cardinality is odd. Call a window \emph{even} when its
+number of stars is even. The number of even windows is
+\[
+ E_j=\sum_{r\ {\rm even}}\binom jr3^{j-r}=\frac{4^j+2^j}{2}.
+\]
+Restricting the parity of the star count is the key difference from
+the unrestricted window argument of~\cite[\S3]{W}.
+
+\begin{proof}[Proof of the lower bound in Theorem~\ref{th:wall}]
+Write $\epsilon_C(B)=|B\cap C|\bmod 2\in\{0,1\}$. If $C$ has $r$ stars
+and $B$ is all-pair, the intersection has size zero or $2^r$. For even
+$r$ this size is congruent to $\epsilon_C(B)$ modulo four. For a mask
+$M$ the coefficient two in~\eqref{eq:certificate} already gives
+$2|M\cap C|\equiv 2\epsilon_C(M)\pmod4$. Thus
+\[
+  \sum_{B\in\cS}\epsilon_C(B)+2\sum_{M\in\cM}\epsilon_C(M)
+  \equiv 2|C|\equiv2\pmod4 .
+\]
+The left side is nonnegative, hence at least two.
+
+Every proper box has exactly $2^j$ windows with odd intersection.
+At a pair side one must fix one of its two letters; at a singleton
+one may fix that letter or leave a star. All odd hits of an all-pair
+box therefore have no stars. Each mask has at least one singleton:
+otherwise it meets every all-pair box, contradicting~\eqref{eq:certificate}
+and nonemptiness of $\cS$. Toggling a star at that singleton side
+pairs even and odd windows having odd intersection with the mask.
+Consequently summation over the even windows gives
+\[
+ 4^j+2^j=2E_j\le S\,2^j+c\,2^j .
+\]
+For $j=0$ the same count applies with no masks.
+\end{proof}
+
+\paragraph{Equality criterion.}
+For every nonempty even set $I$ of coordinates, keep just the masks
+singleton on all of $I$ and project them onto the other coordinates.
+Equality holds if and only if each such list of projections is a
+partition of the remaining cube. Indeed the point windows give
+equality automatically. A window with stars exactly on $I$ receives
+no odd skeleton hit, and its odd mask hits count exactly the projections
+containing its fixed word. Thus every local inequality is tight precisely
+under the stated condition. In particular an equality example of
+positive even dimension has exactly one mask consisting of a single point.
+
+\section{A twisted binary cycle}
+For $j\ge1$, take each binary word $y_1\ldots y_j$ and put
+$y_{j+1}=1-y_1$. Its turns are the indices $i$ where $y_i\ne y_{i+1}$.
+There are an odd number of turns. Form a box $P(y)$ with sides
+\[
+ P_i(y)=
+ \begin{cases}
+ \{y_i\},&i\text{ is a turn},\\
+ \{y_i,2\},&\text{otherwise}.
+ \end{cases}
+\]
+These $2^j$ boxes partition $\A^j\setminus\{\mathbf{2}\}$, where
+$\mathbf{2}$ denotes the word consisting only of the letter $2$.
+Indeed, a letter $x_i\ne2$ forces $y_i=x_i$, while $x_i=2$ forces
+$y_i=y_{i+1}$. Starting at any forced position and moving backwards
+around the cycle, with a complement across the boundary, gives a unique
+solution. Without a forced position the twist makes a solution impossible.
+
+\begin{proof}[Construction for Theorem~\ref{th:wall}]
+Keep $P(y)$ for every word having at least three turns, and add the
+all-$2$ point as a mask. There are exactly $2j$ one-turn words
+(choose the initial bit and the turn). For each of these, widen the
+turn side from $\{y_i\}$ to $\{0,1\}$. This gives the all-pair boxes
+\begin{equation}\label{eq:q}
+ Q_{i,b}=\{b,2\}^{i-1}\times\{0,1\}\times\{1-b,2\}^{j-i},
+ \qquad 1\le i\le j,\quad b\in\{0,1\}.
+\end{equation}
+
+To verify the multiplicities, delete the $2$'s of $x$, retaining the
+positions of its active letters. For a nonempty active string, the
+number of turns in the unique $y$ is the number of changes between
+successive active letters plus one if its first and last letters agree.
+Indeed each internal gap copies the next active letter backwards,
+and the gap across the boundary also complements it. Thus the one-turn
+region consists exactly of nonempty active strings with at most one change.
+
+A string with a single change from $b$ to $1-b$ lies in precisely
+two boxes~\eqref{eq:q}: the turn is at the last $b$ or the first
+$1-b$. For a constant nonempty string the two choices are the first
+and last active positions with opposite initial bits, giving two
+occurrences even for a single active letter. No other string qualifies.
+This proves~\eqref{eq:certificate} with
+\[
+ (S,c)=(2j,\ 2^j-2j+1).
+\]
+For $j\ge2$, the unique side omitting $2$ identifies $i$ and any
+other side identifies $b$. The boxes are therefore distinct.
+\end{proof}
+
+In dimension one the construction uses two copies of $\{0,1\}$; the
+three distinct pairs with no mask give equality in the set model as well.
+For $j=3$ the masks are the three points $010,101,222$. This gives
+the parameters $(6,3)$ in~\cite[Theorem~7.1]{W}.
+
+\section{An upper bound with leading coefficient one}
+\begin{theorem}\label{th:upper}
+For $r\ge0$ and $j\ge1$,
+\begin{equation}\label{eq:lift}
+ f(r+j)\le 2j\,2^r+(2^j-2j+1)f(r).
+\end{equation}
+If $j\ge2$ and $d\ge 2j\,2^j$, then
+\[
+ f(d)\le\left(1+\frac{1}{2j-2}\right)2^d.
+\]
+In particular $\limsup_{d\to\infty} f(d)/2^d\le1$.
+\end{theorem}
+\begin{proof}
+Use White's product lift~\cite[\S\S7--8]{W}. Multiply every skeleton
+box by every cell of the partition $\{\{0,1\},\{2\}\}^r$, and every
+mask by every member of an optimal double cover in dimension $r$.
+At each point the two contributions sum to~\eqref{eq:certificate}.
+This gives~\eqref{eq:lift}.
+
+Set $A=2^j$, $a=2j-1$, $c=A-a$ and $k=a-1$. Starting from a
+doubled partition of $\A^r$, let $m_t$ be the size after $t$ lifts.
+Induction in~\eqref{eq:lift}, using the actual construction size, gives
+\[
+ a\,m_t=(a+1)2^{r+jt}+k c^t2^r.
+\]
+The elementary estimate $(A+ta)c^t\le A^{t+1}$ follows by induction
+since $(A+(t+1)a)c\le (A+ta)A$. Taking $t=A$ and squaring gives
+$k^2 c^{2A}\le A^{2A}$. For $d\ge2jA$, take $r=d-2jA$ and $t=2A$.
+Then $ak\,m_t\le (k(a+1)+1)2^d=a^2 2^d$, as required.
+\end{proof}
+
+Taking the largest admissible $j$ gives
+$j=\log_2 d-O(\log\log d)$, so the relative excess is at most
+$(1/2+o(1))/\log_2 d$. Each individual fixed-width construction with
+$c<2^j$ has limiting coefficient $S/(2^j-c)>1$ by
+Theorem~\ref{th:wall}; the unbounded family removes that constant gap.
+The theorem does not assert that the ratio tends to one from above.
+
+\paragraph{Small examples.}
+The following sizes use one explicit starting cover and three successive
+lifts. The middle column gives the new width, not the total dimension.
+The last column counts all points tested by the independent verifier.
+\begin{center}
+\begin{tabular}{@{}rrlr@{}}
+\toprule
+$d$ & $j$ & Number of boxes & Points\\
+\midrule
+1  & --- & $3$ (all pairs) & $3$\\
+3  & 2 & $4\cdot 2+1\cdot 3=11$ & $27$\\
+6  & 3 & $6\cdot 8+3\cdot 11=81$ & $729$\\
+10 & 4 & $8\cdot 64+9\cdot 81=1241$ & $59049$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These examples illustrate the recurrence, not claims of new finite records.
+
+\section{Lower bounds for unrestricted double covers}
+The following argument does not assume the skeleton structure.
+Fix a double cover $\mathcal B$ with $m$ occurrences. For a window
+$C$, let $n_0(C)$ count its one-point traces $B\cap C$ and let
+$n_{1,i}(C)$ count two-point traces differing in coordinate $i$.
+Put $n_1=\sum_i n_{1,i}$. All other trace sizes are divisible by four.
+Therefore $n_0+2n_1\equiv 2\pmod4$.
+
+\begin{lemma}\label{le:tri}
+For every window $C$, $3n_0(C)+2n_1(C)\ge6$.
+\end{lemma}
+\begin{proof}
+If $n_0>0$ it is at least two. Otherwise some $n_{1,i}$ is odd.
+Replace the star in that coordinate by a letter $v$ to obtain the
+child window $D_v$. Draw each two-point trace in direction $i$ as an
+edge joining its two letters in a multigraph on $\A$. The degree at
+$v$ is $n_0(D_v)$: larger traces cannot shrink below two, and two-point
+traces in other directions stay even. Every degree is even, so the
+three edge multiplicities have the same parity. Their sum is odd,
+forcing at least one copy of each edge.
+\end{proof}
+
+\begin{theorem}\label{th:lower}
+Every double cover satisfies $(d+12)m\ge12\cdot2^d$.
+\end{theorem}
+\begin{proof}
+Give a star weight $P$ and each fixed letter weight $Q$, with positive
+integers $P,Q$, using product weights. A box $B$ with $k=k(B)$ pair
+sides contributes the following total to the score in Lemma~\ref{le:tri}:
+\[
+ W_k=\big(3(2Q)^k+2kP(2Q)^{k-1}\big)(P+Q)^{d-k}.
+\]
+The second term is zero for $k=0$. An odd trace needs a fixed letter
+on each pair side, whereas a two-point trace needs a star on exactly
+one such side. On each singleton side either the matching letter or
+a star works. Thus
+\begin{equation}\label{eq:weighted}
+ 6(P+3Q)^d\le\sum_{B\in\mathcal B} W_{k(B)} .
+\end{equation}
+Uniform weights already give $6\cdot2^d\le\sum_B(3+k(B))$.
+
+Take $P=d+9$, $Q=d+5$. Then $QW_k=2^d R_k$ with
+$R_k=(3Q+kP)(d+5)^k(d+7)^{d-k}$. For $k<d$,
+\[
+ R_{k+1}-R_k=
+ \big((d-1-2k)(d+9)+24\big)(d+5)^k(d+7)^{d-k-1}.
+\]
+This is positive when $2k<d$ and nonpositive when $2k\ge d+1$
+(the latter with $k<d$ implies $d\ge3$). Some maximizer $u$ therefore
+satisfies $d\le2u\le d+2$. Pair each factor $d+7$ with a factor $d+5$;
+their product is at most $(d+6)^2$. Also
+$2(3Q+uP)\le6Q+(d+2)P\le(d+12)Q$. It follows that
+$2\cdot2^d W_k\le(d+12)(P+3Q)^d$ for every $k$.
+Substitution into~\eqref{eq:weighted} proves the claim.
+\end{proof}
+
+\paragraph{Comparison.}
+The bound of Theorem~\ref{th:lower} divided by White's modular lower bound
+$2^{d+1}/(d+1)$ is $6(d+1)/(d+12)$, which tends to six. This comparison
+is only with the uniform formula, not with sharper bounds for individual
+dimensions. Lemma~\ref{le:tri} discards the labels of the three edges after
+using their parity. The next argument keeps those labels and compares
+different directions through the same window.
+
+\appendix
+\input{triangles.tex}
+\clearpage
+\input{layers.tex}
+\input{cut.tex}
+\input{squares.tex}
+\clearpage
+\input{verification.tex}
+\end{document}

@@ -1,0 +1,98 @@
+\section{Verification and scope}
+The main Lean~4.37.1 project uses the standard library with no external
+packages. A word of length $d$ is an iterated product with
+$d$ coordinates, ending in the unit type. A side specifies either its
+unique letter or its unique omitted letter. The function \texttt{hit}
+multiplies the coordinate indicators; \texttt{tally} sums over a list.
+The list model includes sets by enumeration and allows repeated boxes.
+The following results use this model.
+
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Statement & Lean declaration (within \texttt{Ternary})\\
+\midrule
+Skeleton inequality and disproof & \texttt{Wall.barrier}, \texttt{no\_threshold}\\
+Cycle identity and equality & \texttt{Cycle.certificate}, \texttt{sharp}\\
+Optimality for this skeleton & \texttt{optimal\_masks}\\
+Product lift and iteration & \texttt{lift\_bound}, \texttt{iterate\_size}\\
+Uniform upper tail & \texttt{quantitative}, \texttt{asymptotic\_upper}\\
+Weighted score and lower bound & \texttt{Lower.weighted}, \texttt{explicit\_lower\_bound}\\
+Triangle bound and corollary & \texttt{triangle\_sharp}, \texttt{appendix\_bound}\\
+Layer tests and slicing & \texttt{Chart.layer\_sum}, \texttt{Chart.lift\_cost}\\
+Sharp four-dimensional result & \texttt{four\_exact}\\
+Through dimension seven & \texttt{through\_seven}, \texttt{seven\_lb}\\
+Eight dimensions and limitation & \texttt{eight\_lb}, \texttt{Chart.method\_ceiling}\\
+Published upper example & \texttt{five\_upper}\\
+Given the extra condition & \texttt{cut\_five\_exact}, \texttt{cut\_to\_eight}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The formal cycle proof uses a telescoping boundary identity in place of
+deleting letters. The limsup assertion is expressed by bounds with
+arbitrary positive integer precision. The equality criterion for projected
+masks, distinctness in the set version of the construction, the logarithmic
+rate deduced in prose and Appendix~\ref{app:squares} are not separate
+Lean theorems.
+
+\paragraph{Boundary of formal verification.}
+In Appendix~\ref{app:cut}, \texttt{shape\_to\_cut} reduces
+\texttt{FourCut} to \texttt{OptimalShape}. The latter classification,
+and separately the price inequality, are supported by the finite
+computations described there. Neither is imported as an axiom.
+The conditional Lean results take the price inequality as a hypothesis;
+checking their axiom lists does not verify that hypothesis.
+All other numerical lower bounds in Appendix~\ref{app:layers} are
+unconditional Lean results. Reproduction commands are in the README.
+
+\paragraph{Finite-set adapter.}
+A separate file in \texttt{submission/} proves
+\texttt{wishpool\_disproof} for the finite-set proposition in~\cite{LH}.
+It enumerates the two finite sets as lists and shows that the two filter
+cardinalities are precisely the corresponding tallies. We checked it locally
+with Lean~4.35.0 and the pinned Mathlib revision, using only
+\texttt{Mathlib.Data.Finset.Card} in place of the full Mathlib import in the
+test copy of the target. The proposition itself was unchanged.
+This is not an upstream verification receipt.
+
+\paragraph{Research status.}
+This AI-generated research note is a draft for independent review.
+The results are compared with the specified public versions, without
+a claim of exhaustive priority. No proof of the general $2^d$ lower
+bound or counterexample to it is claimed.
+
+\clearpage
+\begin{thebibliography}{9}
+\small
+\bibitem{LMT}
+I. Leader, L. Mili\'cevi\'c and T. S. Tan.
+\emph{Decomposing the complete $r$-graph}.
+J. Combin. Theory Ser. A \textbf{154} (2018), 21--31. \arx{1701.08335}.
+
+\bibitem{PB}
+F. Charton, J. S. Ellenberg, A. Z. Wagner and G. Williamson.
+\emph{PatternBoost: Constructions in Mathematics with a Little Help from AI}.
+\arx{2411.00566}, \S4.5.
+
+\bibitem{W}
+P. White. \emph{New bounds for double covers of the discrete box
+$\{0,1,2\}^d$}. \arx{2607.09014v1}, 2026.
+\href{https://github.com/pw/box-double-covers}{Companion repository}.
+
+\bibitem{LH}
+Lean4Human.
+\href{https://github.com/lean4human/L4H-20261212-012756-E110-TernarySkeletonConstructionMeetsThePartitionThreshold/blob/ae3e6326249b550067f6872c66e3c01ba953e92c/lean/targets/proposition/Target.lean}{\emph{Can a Ternary Skeleton Construction Meet the Partition Threshold?}}
+Formal problem statement, commit \texttt{ae3e6326249b}, December 2026.
+
+\bibitem{search}
+\texttt{loning}.
+\href{https://github.com/lean4human/L4H-20261212-012756-E110-TernarySkeletonConstructionMeetsThePartitionThreshold/issues/2}{\emph{No skeleton witness for $j\le4$; $j=5$ needs a box-partition bound}}.
+Computational report in Lean4Human issue no.~2, 18 December 2026.
+
+\bibitem{TT}
+Trureturing.
+\href{https://www.trureturing.org/research/white-2026-ternary-six-cube-double-covers/}{\emph{The 64-box lower bound for exact double covers in dimension six}}.
+Online proof record, accessed 18 December 2026.
+\end{thebibliography}

@@ -1,0 +1,30 @@
+name: Proofs and finite checks
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee # v1
+        with:
+          build: true
+          test: false
+          use-mathlib-cache: false
+      - name: Check proof dependencies
+        run: |
+          set -o pipefail
+          lake env lean Check.lean | tee axioms.log
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 34
+      - name: Verify constructions, certificates and both finite exclusions
+        run: |
+          python3 scripts/verify.py
+          python3 scripts/appendix.py
+          python3 scripts/layers.py
+          python3 scripts/supports.py
+          python3 scripts/four_cut.py

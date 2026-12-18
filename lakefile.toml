@@ -1,0 +1,6 @@
+name = "ternary-covers"
+version = "0.1.0"
+defaultTargets = ["Ternary"]
+
+[[lean_lib]]
+name = "Ternary"

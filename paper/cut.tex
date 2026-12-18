@@ -1,0 +1,150 @@
+\section{A finite refinement past the eight-dimensional threshold}
+\label{app:cut}
+
+The formal count vector in Appendix~\ref{app:layers} suggests looking
+inside the slices rather than merely counting their boxes. The extra
+information we use concerns \emph{only optimal covers in dimension four}.
+
+\begin{theorem}[Computer-assisted]\label{th:strong}
+We have
+\[
+ f(5)=41,\qquad f(6)\ge76,\qquad f(7)\ge140,\qquad f(8)\ge260.
+\]
+Consequently $f(d)>2^d$ for $1\le d\le8$.
+\end{theorem}
+
+The finite exclusion below is a separate computation in Python, not
+a Lean theorem. The implication from the four-dimensional condition
+to all four bounds is verified in Lean. None of the results in
+Appendices~\ref{app:triangle} and~\ref{app:layers} depend on this
+computation.
+
+\paragraph{The condition.}
+The price $g=(59,52,38,23,0)$ assigns no cost to all-pair boxes.
+We claim that in dimension four,
+\begin{equation}\label{eq:four}
+ 59x_0+52x_1+38x_2+23x_3\ge606 .
+\end{equation}
+For $m\ge22$ this follows from volume and the last three rows of
+the four-dimensional table in Appendix~\ref{app:layers} by integer
+linear arithmetic. For $m=21$, we will show that the only possible
+profile is $(0,9,0,6,6)$, whose price is exactly 606.
+The case $m<21$ has already been ruled out.
+
+\paragraph{Finite reduction.}
+There are 247 nonnegative integral profiles of volume 162 with price
+less than 606. Generate them by looping over the counts from $x_4$
+down to $x_0$, never exceeding the remaining volume or the price
+budget 605. After applying all four rows, 18 profiles remain.
+Equivalently, among profiles of volume 162 and size 21 satisfying the
+four rows, there are these 18 and the stated equality profile.
+The following table records the exhaustive search in
+\texttt{scripts/four\_cut.py}.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$x_4$ & Profiles & All-pair orbits & Completion tests & Successful\\
+\midrule
+4 & 2 & 35 & 70 & 0\\
+5 & 6 & 38 & 228 & 0\\
+6 & 6 & 25 & 150 & 0\\
+7 & 4 & 3 & 12 & 0\\
+\midrule
+ & 18 & & 460 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Why the enumeration is exhaustive.}
+Encode a box by four symbols, each a letter or its complement, and
+by the subset of the 81 points that it covers. Maintain two sets $U,V$
+of points hit at least once and twice. A new box $B$ is allowed precisely
+when $B\cap V=\varnothing$, and the update is
+\[
+ (U,V)\longmapsto (U\cup B,\ V\cup(U\cap B)).
+\]
+First grow just the all-pair part by adding one allowed occurrence in
+all possible ways. Write these boxes as rows of omitted letters. For
+each ordering of rows, rename the symbols in each column in order of
+first appearance, then sort the columns. Use the least resulting array
+as key. Equal keys give families related by row and coordinate
+permutations and independent letter permutations, which preserve the
+existence of every completion. Any valid larger family can lose one
+row; the smaller family is represented, and an isomorphism to its
+representative carries the lost row to one of the allowed extensions.
+Thus retaining one representative per key loses no case.
+
+Next choose the $x_3$ boxes of type three in nondecreasing order of
+index, retaining the current index if it is still allowed. If $l$ more
+are needed and the pool is $P$, prune only if $2|P|<l$ or if, with
+$D=\bigcup P$, one has $|D|+|D\setminus U|<8l$. Indeed no occurrence
+type can be used more than twice, and the latter sum is the remaining
+capacity on the union, which avoids $V$. Finally choose a point outside
+$V$ with the fewest allowed boxes of remaining types. Branch on
+\emph{every} such box containing the point, decrementing its type count
+and updating the two sets. At least one branch preserves any completion.
+The recursion ends successfully exactly when $V$ is full and all quotas
+are exhausted. In particular, this is a multiset search, not a search
+over distinct boxes. A positive control completes the known equality
+profile from its six all-pair members. No negative test uses a timeout
+or a solver status.
+
+\paragraph{Support-only check.}
+The shorter check in \texttt{scripts/supports.py} does not manipulate
+point sets. Let $X_S$ count boxes whose pair coordinates are exactly
+$S$. Upon slicing along $i$, write $Y_v$ for the support counts on the
+three slices. For every $T$ not containing $i$ we must have
+\[
+ \sum_{v=0}^2Y_v(T)=X_T+2X_{T\cup\{i\}},\qquad
+ Y_v(T)\le X_T+X_{T\cup\{i\}}.
+\]
+These conditions are necessary, not sufficient. To test a given axis,
+look for any triple of admissible smaller rows with the prescribed
+componentwise sum and with componentwise maximum below or equal to
+the cap on the right. Different axes need not use consistent triples.
+
+In dimension two use volume 18 and size at least six. Also, if
+$X_\varnothing=0$, exclude $X_{\{i\}}=1$: fix coordinate $i$ to one
+letter of that unique pair. Its trace has size one and all other trace
+sizes are even, contradicting double coverage. There are 115 rows.
+For three-dimensional profiles $(a,b,c,e)$ of size $11,12,13$, impose
+volume $a+2b+4c+8e=54$. Split each count in
+all ways over supports of its size and test every axis against the
+two-dimensional rows. Respectively 3, 67 and 422 rows survive.
+
+Finally split the 18 four-dimensional profiles over all supports,
+sorting the axes by $(X_{\{i\}},X_{[4]\setminus\{i\}})$ to avoid
+redundant permutations. For each axis the sum of slice sizes is
+$21+\sum_{S\ni i}X_S\ge33$. If it is at most 35, every slice has
+size at most 13, so apply the triple test using the preceding rows.
+For larger sums impose no further test. No support assignment survives.
+This proves~\eqref{eq:four} independently of the point-set search.
+
+\begin{proof}[Proof of Theorem~\ref{th:strong} from~\eqref{eq:four}]
+For $d=5$, the slice coefficients in~\eqref{eq:slice} are now
+$R=(295,326,322,274,184,0)$. Use just $F_5=19$, with all other
+entries and all $M_t$ zero. Thus $T=1140$ and
+$C=(570,380,0,0,0,0)$. Direct substitution gives
+\[
+ C_k+20R_k+230\cdot 2^k\le7360 .
+\]
+Summing over boxes gives
+$7360m\ge1140+20\cdot15\cdot606+230\cdot486=294720>40\cdot7360$.
+The upper bound is the 41-box construction of
+Charton et al.~\cite[Appendix~E]{PB}, independently checked on all
+243 points in \texttt{Ternary/Five.lean}.
+
+For $d=6,7$, use~\eqref{eq:round} with the same weights and caps as in
+Appendix~\ref{app:layers}, but replace $b$ by 41 and 76 respectively.
+The ratios become $14425200/192000>75$ and $193417920/1382400>139$.
+Finally, in dimension eight, use $b=140$, $c=115200$, $a=1800$ and
+\[
+ \begin{aligned}
+ F&=(0,0,0,0,48,60,162,254,1276),\\
+ M&=(0,0,0,60,75,405,635,0,0).
+ \end{aligned}
+\]
+Then $U=1497600$ and $N=388116960>259U$. Rounding up proves the
+last bound. This use of a stronger seven-dimensional premise is why
+the barrier at 248 does not apply.
+\end{proof}

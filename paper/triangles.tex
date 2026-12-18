@@ -1,0 +1,135 @@
+\section{A stronger lower bound from triangle compatibility}
+\label{app:triangle}
+The proof below is formalized in Lean using only integer weights.
+The idea is to charge each window without a one-point trace to its
+children. The directions that give the cheapest triangle charges cannot
+all occur independently at a child.
+
+\begin{theorem}\label{th:18}
+For every $d\ge1$, $(2d+27)f(d)\ge36\cdot2^d$.
+In particular, $(d+14)f(d)\ge18\cdot2^d$.
+\end{theorem}
+
+\begin{proof}
+Keep the notation of Lemma~\ref{le:tri}. Put $h(D)=n_0(D)/2$, an integer.
+Let $\mathcal I$ consist of the incidences $(B,D)$ with $|B\cap D|=1$,
+counting occurrences of $B$. When $h(D)=1$, call a direction $i$
+\emph{productive} if the two incident boxes have distinct pair sides
+in direction $i$. Call it \emph{good} if $D_i$ is fixed and replacing
+it with a star gives a parent $C$ with $h(C)=0$ and $n_{1,i}(C)=3$.
+In the latter case the three edges form a triangle by
+Lemma~\ref{le:tri}, so $i$ is productive. Write $q(D)$ and $r(D)$ for
+the numbers of good and productive directions, respectively, both zero
+if $h(D)\ne1$. At every incidence, $0\le q(D)\le r(D)\le k(B)$.
+
+\smallskip\noindent\textit{Endpoint weights.}
+Give each window product probability $w$ with star probability $p$
+and probability $s$ for each fixed letter, where $p+3s=1$ and $p,s>0$.
+Set $a=2s$. At each incidence $(B,D)$ assign to each pair side $i$ of
+$B$ a weight $\gamma_i$ given by
+\[
+\begin{array}{c|cccc}
+ &h(D)\ge2 & h(D)=1,\ i\text{ good}
+ & h(D)=1,\ i\text{ productive but not good} &\text{otherwise}\\ \hline
+ \gamma_i & 2/9&1/3&1/9&0
+\end{array}
+\]
+Write $G(B,D)=\sum_{i:\,|B_i|=2}\gamma_i$. Thus $G=(r+2q)/9$
+when $h=1$, and $G=2k/9$ when $h\ge2$.
+
+For every $C$ with $h(C)=0$ choose one direction $i$ with odd
+$n_{1,i}(C)$. The sum of $\gamma_i$ over all edge endpoints in the
+three children is at least two. A triangle gives six weights $1/3$.
+Otherwise there are at least five edges, all three multiplicities are
+odd and one is at least three. Its two vertices have degree at least
+four. Thus at most two endpoints are at degree-two vertices; these
+have distinct incident labels, giving weight at least $1/9$ each.
+The other endpoints have weight $2/9$, giving a total of at least
+$2/9+16/9=2$.
+
+An endpoint $(B,D,i)$ determines its parent uniquely, and
+$w(C)=(p/s)w(D)$. Sum the preceding bound over the chosen parents,
+then include all unused nonnegative weights. This bounds the mass of
+$h=0$ by $(p/a)\sum_{\mathcal I}w(D)G(B,D)$. The remaining mass is
+at most $\sum_D w(D)h(D)$. Hence
+\begin{equation}\label{eq:mass}
+ 1\le\sum_{(B,D)\in\mathcal I} w(D)
+             \left(\frac12+\frac{p}{a}G(B,D)\right).
+\end{equation}
+
+\smallskip\noindent\textit{Compatibility.}
+For $k=k(B)$, $q=q(D)$ and $r=r(D)$ we claim
+\begin{equation}\label{eq:compat}
+  \sum_{\mathcal I}w(D)\,q\left(r-\frac{2k+1}{3}\right)\le0.
+\end{equation}
+Mark incidences by a good direction $i$, thus counting each incidence
+$q$ times. Group by the parent and $i$, now using \emph{all} good
+directions, not only the ones chosen for charging. Each group consists
+of all six endpoints of one triangle, with equal $w(D)$.
+
+For $j\ne i$, mark the $t$ edges whose side $B_j$ is a pair.
+If the parent has a star in coordinate $j$, then $t=0$, as a marked
+edge would give a trace of size at least four. Otherwise the pair
+must contain the same fixed letter, leaving only two possible pair
+labels. A vertex productive in $j$ requires two incident marked edges
+with different labels. For $t=0,1,2,3$ the maximum numbers of such
+vertices are at most $0,0,1,2$, respectively: a triangle has no proper
+two-edge-colouring. This is at most $2t/3$ vertices, hence at most
+two thirds of the $2t$ marked endpoints. Summing over $j\ne i$ and
+all groups gives $\sum_{\mathcal I}wq(r-1)\le(2/3)\sum_{\mathcal I}
+wq(k-1)$, which is~\eqref{eq:compat}.
+
+\smallskip\noindent\textit{A pointwise quadratic bound.}
+Write $L=d+1$, $x=(k+1/2)/L$, $y=q/L$, $u=r/L$ and $z=2x-1$.
+For each incidence,
+\begin{equation}\label{eq:quadratic}
+  \frac{G}{L}-y(u-2x/3)
+  \ \le\ \frac{(1+2x)^2}{36}=\frac{(1+z/2)^2}{9}.
+\end{equation}
+If $h\ge2$, use $2k/(9L)\le2x/9$ and $(1-2x)^2\ge0$.
+For $h=1$ the left side is $u(1/9-y)+2y/9+2xy/3$.
+When $y\ge1/9$, use $u\ge y$ and complete the square to obtain
+$(1+2x)y/3-y^2\le(1+2x)^2/36$. When $y<1/9$, use $u\le x$ to get
+at most $x/9+2/81\le(1+2x)^2/36$. The weighted sum of the subtracted
+term is nonpositive by~\eqref{eq:compat}.
+
+\smallskip\noindent\textit{An integer envelope.}
+Take $p=P/(P+3Q)$ and $s=Q/(P+3Q)$. Each box of type $k$ has total
+incidence weight $(2s)^k(p+s)^{d-k}$. Combining~\eqref{eq:mass},
+\eqref{eq:compat} and~\eqref{eq:quadratic}, and clearing denominators,
+yields
+\begin{equation}\label{eq:integer}
+ 72LQ(P+3Q)^d \le
+ \sum_{B\in\mathcal B} H(k)(2Q)^k(P+Q)^{d-k},\qquad
+ H(k)=36LQ+P(d+2+2k)^2 .
+\end{equation}
+Choose $P=d+12$, $Q=d+8$ and put $M=2LQ(2d+27)$. We show
+\begin{equation}\label{eq:envelope}
+ H(k)Q^k(Q+2)^{d-k}\le M(Q+1)^d,\qquad 0\le k\le d .
+\end{equation}
+Indeed, for $d<16$ this follows by direct integer evaluation for the
+136 pairs $(d,k)$ (including $d=0$). For $d\ge16$ the sign of the
+change of the left side from $k$ to $k+1$ is the sign of
+$D=(QH(k+1)-(Q+2)H(k))/2$. Set $n=2k-d$. Expansion gives
+\[
+ D=\begin{cases}
+ 107d-300+mP(2d-18-m),&n=-3-m,\ m\ge0,\\
+ -6d^2+80d+240-nP(2d-12+n),&n\ge0.
+ \end{cases}
+\]
+The first expression is nonnegative since $m\le d-3$; the second is
+nonpositive. A maximizer therefore lies in $-2\le n\le1$.
+
+Write $k=r+i$, $d-k=r+j$ with $r=\min(k,d-k)$, and $A=Q(Q+2)$.
+As $(A+r)A^r\le A(A+1)^r$ by the binomial theorem and
+$A+1=(Q+1)^2$, it suffices that
+\[
+ M(Q+1)^{i+j}(A+r)-H(r+i)Q^i(Q+2)^j A\ge0 .
+\]
+For $(i,j)=(0,2),(0,1),(0,0),(1,0)$ substitute $d=2r+i+j$;
+in each case the polynomial in $r$ has nonnegative coefficients.
+These four polynomial checks and the small cases are included in
+\texttt{Ternary/Envelope.lean}. Finally $P+Q=2(Q+2)$ and
+$P+3Q=4(Q+1)$, so~\eqref{eq:integer} and~\eqref{eq:envelope}
+give $72LQ\,2^d\le mM$, as desired.
+\end{proof}

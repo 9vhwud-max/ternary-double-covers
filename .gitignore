@@ -1,0 +1,11 @@
+/.lake/
+/tmp/
+/output/ternary-covers.zip
+/output/transaction/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.synctex.gz
+.DS_Store

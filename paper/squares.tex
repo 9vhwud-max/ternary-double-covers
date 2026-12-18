@@ -1,0 +1,199 @@
+\section{An improvement from squares of a box}\label{app:squares}
+
+We retain the notation of Theorem~\ref{th:18}. The earlier argument
+looks at two directions through one triangle. We now move the window
+around a fixed box, using the fact that the same triangle is visible
+from both ends of an edge. This argument is not part of the Lean proof. It uses neither the
+finite search nor any of the small-dimensional bounds.
+
+\begin{theorem}\label{th:squares}
+For every $d\ge1$,
+\[
+ (179d+2582)f(d)\ \ge\ 3240\cdot2^d.
+\]
+In particular $\liminf_{d\to\infty} d f(d)/2^d\ge 3240/179>18.1$.
+\end{theorem}
+
+\begin{proof}
+Take $L,x,y,u,z$ as in Appendix~\ref{app:triangle}, but now choose
+\[
+ \theta=\frac{d+5}{d+14},\qquad p=\frac{1+3\theta/L}{4},\qquad
+ s=\frac{1-\theta/L}{4},\qquad a=2s .
+\]
+Put $\beta=(d+5)/18$ and $\alpha=pL/(9a)=L(L+3\theta)/(18(L-\theta))$.
+Here $\alpha\le\beta$ since $\theta\le L/(L+1)$ and $\alpha$
+increases with $\theta$. A box contributes total incidence weight
+$2^{-d}(1-\theta/L)^k(1+\theta/L)^{d-k}\le2^{-d}e^{-\theta z}$.
+Unless otherwise indicated, sums are over incidences $(B,D)\in\mathcal I$
+with weight $w=w(D)$.
+
+\paragraph{A revised charge.}
+For $h(D)\ge2$, exclude a pair direction $i$ of $B$ if replacing
+$D_i$ by a star gives a parent $C$ with $n_{1,i}(C)=4$.
+Write $t=t(B,D)$ for the number excluded, and put $t=0$ if $h=1$.
+Use the following weights in place of those of Theorem~\ref{th:18}:
+\[
+ G(B,D)=
+ \begin{cases}
+  r/8+5q/24,& h=1,\\
+  7(k-t)/32,& h\ge2.
+ \end{cases}
+\]
+Indeed a good direction still gets $1/3$, and no excluded direction
+is used by an odd parent. With five or more edges, at most two of the
+endpoints are at degree-two vertices and these are productive, so the
+total is at least $2/8+8\cdot7/32=2$. Thus~\eqref{eq:mass} remains valid.
+
+\paragraph{Squares.}
+Fix an occurrence $B$ and all the coordinates of $D$ on singleton
+sides of $B$. The incident windows form a Boolean $k$-cube of constant
+weight, obtained by choosing one letter on each pair side of $B$.
+Keep an edge in direction $i$ if $i$ is good. This is well-defined:
+both endpoints lie under the same triangle and have $h=1$ if either
+does. The resulting degree at $D$ is $q$.
+
+Let $F_a$ be the total weight of incidences with an ordered pair of
+distinct pair directions whose square has $a$ kept edges. Each square
+has four base vertices and two orders at each. Counting its kept edges
+and then its corners with two kept edges gives
+\[
+ \sum_{a=0}^4 aF_a=4\sum w(k-1)q,\qquad
+ 4\sum wq(q-1)\le F_2+2F_3+4F_4 .
+\]
+In particular, with $F_*=F_1+F_2+F_4$,
+\begin{equation}\label{eq:square-count}
+ \sum w\big[12q^2-(8k+4)q\big]+F_*\le5F_4 .
+\end{equation}
+
+We first bound $F_4$. In a full square on directions $i,j$, relabel
+both pair sides of $B$ as $\{0,1\}$. For $a,b\in\{0,1\}$, write
+$D_{ab}$ for the corresponding window and $P_{ab}$ for its unique
+other incident box. Productivity forces the $i,j$ sides of $P_{ab}$
+to be $\{a,2\},\{b,2\}$. Thus these four distinct boxes are incident
+at $W=D_{22}$, so $h(W)\ge2$. Moreover $D_{a2}$ lies under a triangle
+in direction $j$, hence has just the two incidences $P_{a0},P_{a1}$.
+Every box incident at $W$ with a pair in direction $i$ is incident
+at one of $D_{02},D_{12}$, so these four occurrences exhaust them.
+Nor can there be a two-point trace in direction $i$ at the parent of
+$W$ with pair $\{0,1\}$: that would give an extra incidence at $D_{02}$.
+Consequently this parent has $n_{1,i}=4$, and $i$ is excluded at $W$.
+
+The map $(B,D_{ab},i,j)\mapsto(P_{ab},W,i,j)$ is weight-preserving
+and injective. To recover $D_{ab}$, switch the letters of $W$ along
+both pair sides of $P_{ab}$; then $B$ is the other incident box.
+The image has at most $t$ choices of $i$ and at most $L$ of $j$.
+Hence
+\begin{equation}\label{eq:square-full}
+ F_4\le L\sum wt .
+\end{equation}
+
+\paragraph{Three-dimensional faces.}
+Call a square bad if it has one, two or four kept edges. In any
+Boolean $3$-cube with an arbitrary set of kept edges, the number of
+vertices of degree one is at most four times the number of bad squares.
+This is immediate with at least two bad squares. If no square is empty,
+each vertex of degree one lies on a bad square, by taking its two
+missing edges. Otherwise orient an empty square as the bottom face,
+assuming at most one bad square. Each nonbad side face has either
+zero or three kept edges, so its two vertical edges have equal status.
+At least three sides are nonbad, hence all four vertical edges have
+equal status. If kept, at least three top edges are also kept; just
+the bottom vertices have degree one, and some face must be bad (if
+all sides were nonbad, the top would be full). If not kept, at most
+one top edge is kept, and if present it forces a bad face. This proves
+the claim in all cases.
+
+In a fixed $k$-cube with $k\ge3$, sum the claim over all $3$-faces.
+A vertex contributes $q\binom{k-q}{2}$ on the left; each bad square
+belongs to $k-2$ such faces and is counted eight times in $F_*$.
+Thus the contribution to $F_*$ is at least the sum of
+$wq(k-q)(k-q-1)/(k-2)$ there. Write $v_+=\max(v,0)$ and
+$\varepsilon=3/(2L)$. Since $x-y-\varepsilon=(k-q-1)/L$, we obtain
+\[
+ \frac{F_*}{L^2}\ge \sum w\,\frac{y}{x}(x-y-\varepsilon)_+^2 ,
+\]
+also valid for $k\le2$ where the summand vanishes. Combining
+\eqref{eq:square-count} and~\eqref{eq:square-full} gives
+\[
+ \sum w H\le0,\qquad
+ H=12y^2-8xy+\frac{y}{x}(x-y-\varepsilon)_+^2-\frac{5t}{L}.
+\]
+
+\paragraph{Quantitative gain.}
+Set $A=(1+2x)/6$, $\rho=(1-9/L)_+$, and define the corrected score
+\[
+ J=\frac{G}{L}-\tfrac12 y(u-2x/3)-\tfrac1{24} H .
+\]
+By~\eqref{eq:compat} and the last inequality, $\sum wG\le L\sum wJ$.
+We prove the pointwise bound
+\begin{equation}\label{eq:square-gain}
+ J\le A^2+\frac{z^2}{36}\min(1,e^z)-\frac{\rho^2 e^z}{1620}.
+\end{equation}
+For $h\ge2$, $J\le7x/32$ since $5/24<7/32$.
+The minimum of $A^2-7x/32$ is $63/36864>e/1620$.
+For $h=1$, $J$ is affine in $u\in[y,x]$. At $u=x$,
+\[
+ A^2-J\ge A^2-\frac{x}{8}-\frac12(5/24+x/6)^2
+     =\frac7{1152}(1+2z)^2 .
+\]
+For $z\ge0$ this suffices; for $z<0$ add $e^zz^2/36$
+and use $(1+2z)^2/(1152/7)+z^2/36\ge1/(1152/7+144)$.
+At $u=y$ the exact deficit is
+\[
+ A^2-J=(A-y)^2+\frac{y}{24x}(x-y-\varepsilon)_+^2 .
+\]
+Suppose first that $z\le0$. If $y<3x/5$, then
+$A-y>(1-4z)/30\ge1/30$. Otherwise the deficit is at least
+$(A-x+\varepsilon)_-^2/41$, where $v_-=\max(-v,0)$, by completing
+the square. For $\rho>0$ this is $(\rho+2z)_+^2/1476$.
+Adding $e^zz^2/36$ gives at least
+\[
+ e^z\left(\frac{(\rho+2z)_+^2}{1476}+\frac{z^2}{36}\right)
+ \ge \frac{\rho^2 e^z}{1476+144}.
+\]
+If $\rho=0$ there is nothing to prove.
+For $z\ge0$ and $y\ge4x/7$ the same completion gives a deficit
+at least $(x-A-\varepsilon)_+^2/43$, which for $\rho>0$ equals
+$(\rho+2z)^2/1548\ge\rho^2 e^z/1548$, since $e^z\le1+2z$ on $[0,1]$.
+For $y<4x/7$ and $0\le z\le2/5$ use
+\[
+ (A-y)^2+z^2/36\ge (2-5z)^2/1764+z^2/36\ge1/666>e^z/1620 .
+\]
+For $z\ge2/5$, $z^2/36$ alone suffices. This proves~\eqref{eq:square-gain}.
+
+\paragraph{Finite-dimensional envelope.}
+For $d\le62$, the result follows from Theorem~\ref{th:18}. Otherwise
+put $\tau=1-4(1-\theta)\in[0,1]$ and $M=\min(1,e^z)$. We also proved
+$J\le A^2$ above. Interpolating with~\eqref{eq:square-gain} gives
+\[
+ 9J\le 1+z+\tfrac14 z^2(1+\tau M)-\tau\rho^2 e^z/180.
+\]
+For $v\in[-1,1]$ one has
+\[
+ e^v\ge1+v+\tfrac14 v^2(1+\min(1,e^v)).
+\]
+For $v\ge0$ this is Taylor's inequality; for $v\le0$ it reduces to
+$e^v(1-v/2)\ge1+v/2$, which follows by differentiating twice.
+Since $1+\tau M\le\theta(1+M)$ by $1+1/M\le1+e<4$, the inequality
+with $v=\theta z$, together with $\alpha\le\beta$ and
+$(\tfrac12+\beta)\theta=\beta$, gives
+\[
+ \tfrac12+9\alpha J\le
+ (\tfrac12+\beta)e^{\theta z}-\alpha\tau\rho^2e^z/180 .
+\]
+Use $e^{(1-\theta)z}\ge\theta$ and $18\alpha\ge L$. The right-hand
+side is at most
+\[
+ \frac{e^{\theta z}}{18}\left(d+14-\frac{L\theta\tau\rho^2}{180}\right)
+ \le \frac{e^{\theta z}}{18}\left(d+14-\frac{d-62}{180}\right),
+\]
+since $L\theta\tau\rho^2\ge L-45L/(d+14)-18\ge d-62$.
+Finally, $pL/a=9\alpha$, and the sum of $w(D)$ over the incidences
+of each fixed $B$ is at most $2^{-d}e^{-\theta z_B}$. Substituting
+in~\eqref{eq:mass} gives
+\[
+ 1\le\sum w\left(\tfrac12+9\alpha J\right)
+ \le m2^{-d}\frac{179d+2582}{3240},
+\]
+as required.
+\end{proof}
