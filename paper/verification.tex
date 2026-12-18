@@ -22,10 +22,17 @@ Weighted score and lower bound & \texttt{Lower.weighted}, \texttt{explicit\_lowe
 Triangle bound and corollary & \texttt{triangle\_sharp}, \texttt{appendix\_bound}\\
 Layer tests and slicing & \texttt{Chart.layer\_sum}, \texttt{Chart.lift\_cost}\\
 Sharp four-dimensional result & \texttt{four\_exact}\\
-Through dimension seven & \texttt{through\_seven}, \texttt{seven\_lb}\\
-Eight dimensions and limitation & \texttt{eight\_lb}, \texttt{Chart.method\_ceiling}\\
-Published upper example & \texttt{five\_upper}\\
-Given the extra condition & \texttt{cut\_five\_exact}, \texttt{cut\_to\_eight}\\
+Four-dimensional exclusion & \texttt{optimal\_shape}, \texttt{four\_cut}\\
+Optimal pair supports & \texttt{optimal\_four\_support}\\
+Exact minimum in dimension five & \texttt{five\_exact}\\
+Six-dimensional price & \texttt{integral\_price6}\\
+Finite thresholds & \texttt{through\_eight\_verified}\\
+Bounds in dimensions 6--10 & \texttt{six\_verified} through \texttt{ten\_verified}\\
+Cube test & \texttt{Chart.Cube.vertices}\\
+Uniform bounds in Appendix~\ref{app:squares} & \texttt{square\_sharp}, \texttt{appendix\_D}\\
+Projection and soundness & \texttt{Chart.Relax.projected}, \texttt{Chart.Relax.Price.sound}\\
+Limits of linear pricing & \texttt{Chart.Relax.tower\_ceiling}, \texttt{Chart.Relax.tower\_gap}\\
+Matching layer certificates & \texttt{Chart.Relax.attain}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -34,18 +41,20 @@ The formal cycle proof uses a telescoping boundary identity in place of
 deleting letters. The limsup assertion is expressed by bounds with
 arbitrary positive integer precision. The equality criterion for projected
 masks, distinctness in the set version of the construction, the logarithmic
-rate deduced in prose and Appendix~\ref{app:squares} are not separate
-Lean theorems.
+rate, and the optional classification of letters and orbits at the end
+of Appendix~\ref{app:cut} are not separate Lean theorems.
 
 \paragraph{Boundary of formal verification.}
-In Appendix~\ref{app:cut}, \texttt{shape\_to\_cut} reduces
-\texttt{FourCut} to \texttt{OptimalShape}. The latter classification,
-and separately the price inequality, are supported by the finite
-computations described there. Neither is imported as an axiom.
-The conditional Lean results take the price inequality as a hypothesis;
-checking their axiom lists does not verify that hypothesis.
-All other numerical lower bounds in Appendix~\ref{app:layers} are
-unconditional Lean results. Reproduction commands are in the README.
+The proof of \texttt{four\_cut} supplies the input to the older
+conditional lemmas. It derives support constraints directly from
+\texttt{Double}, proves the three-dimensional restrictions, reduces by
+symmetry and checks the remaining cases with kernel reduction.
+The new finite bounds have no classification hypothesis.
+The universal result \texttt{square\_sharp} implies the earlier
+Appendix~D bound \texttt{appendix\_D}; the proof uses neither Python
+nor any small-dimensional premise. Appendix~\ref{app:limit} is
+formalized with denominators cleared, not floating-point arithmetic.
+The profile inequalities apply only to the specified proof system.
 
 \paragraph{Finite-set adapter.}
 A separate file in \texttt{submission/} proves
@@ -63,7 +72,6 @@ The results are compared with the specified public versions, without
 a claim of exhaustive priority. No proof of the general $2^d$ lower
 bound or counterexample to it is claimed.
 
-\clearpage
 \begin{thebibliography}{9}
 \small
 \bibitem{LMT}

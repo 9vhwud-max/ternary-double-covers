@@ -1,48 +1,40 @@
-\section{An improvement from squares of a box}\label{app:squares}
-
-We retain the notation of Theorem~\ref{th:18}. The earlier argument
-looks at two directions through one triangle. We now move the window
-around a fixed box, using the fact that the same triangle is visible
-from both ends of an edge. This argument is not part of the Lean proof. It uses neither the
-finite search nor any of the small-dimensional bounds.
+\section{A stronger bound from Boolean cubes}\label{app:squares}
+We use the notation of Appendix~\ref{app:triangle}. The improvement
+comes from following a window as it moves around a fixed box. A
+triangle seen at one endpoint must also be seen at the opposite end.
+No finite-dimensional bound on $f$ is used.
 
 \begin{theorem}\label{th:squares}
 For every $d\ge1$,
 \[
- (179d+2582)f(d)\ \ge\ 3240\cdot2^d.
+ 16(d+14)f(d)\ge291\cdot2^d,\qquad
+ (179d+2582)f(d)\ge3240\cdot2^d.
 \]
-In particular $\liminf_{d\to\infty} d f(d)/2^d\ge 3240/179>18.1$.
+In particular $\liminf_{d\to\infty}d f(d)/2^d\ge291/16=18.1875$.
 \end{theorem}
 
 \begin{proof}
-Take $L,x,y,u,z$ as in Appendix~\ref{app:triangle}, but now choose
-\[
- \theta=\frac{d+5}{d+14},\qquad p=\frac{1+3\theta/L}{4},\qquad
- s=\frac{1-\theta/L}{4},\qquad a=2s .
-\]
-Put $\beta=(d+5)/18$ and $\alpha=pL/(9a)=L(L+3\theta)/(18(L-\theta))$.
-Here $\alpha\le\beta$ since $\theta\le L/(L+1)$ and $\alpha$
-increases with $\theta$. A box contributes total incidence weight
-$2^{-d}(1-\theta/L)^k(1+\theta/L)^{d-k}\le2^{-d}e^{-\theta z}$.
-Unless otherwise indicated, sums are over incidences $(B,D)\in\mathcal I$
-with weight $w=w(D)$.
+The first inequality implies the second by cross multiplication;
+it also improves Theorem~\ref{th:18} for every $d\ge35$.
+Take $L=d+1$, $P=d+12$ and $Q=d+8$. Write $\sum w$ for sums over
+incidences $(B,D)\in\mathcal I$ with unnormalized product weights
+$w=w(D)$, one factor $P$ per star and $Q$ per fixed letter.
 
 \paragraph{A revised charge.}
-For $h(D)\ge2$, exclude a pair direction $i$ of $B$ if replacing
-$D_i$ by a star gives a parent $C$ with $n_{1,i}(C)=4$.
-Write $t=t(B,D)$ for the number excluded, and put $t=0$ if $h=1$.
-Use the following weights in place of those of Theorem~\ref{th:18}:
+At an incidence with $h(D)\ge2$, exclude a pair direction $i$ of $B$
+if replacing $D_i$ by a star gives a parent with $n_{1,i}=4$. Write
+$t$ for the number excluded, and put $t=0$ at $h=1$. Set
 \[
- G(B,D)=
- \begin{cases}
-  r/8+5q/24,& h=1,\\
-  7(k-t)/32,& h\ge2.
- \end{cases}
+ g=\begin{cases}12r+20q,&h=1,\\21k,&h\ge2,\end{cases}
+ \qquad G=(g-21t)/96 .
 \]
-Indeed a good direction still gets $1/3$, and no excluded direction
-is used by an odd parent. With five or more edges, at most two of the
-endpoints are at degree-two vertices and these are productive, so the
-total is at least $2/8+8\cdot7/32=2$. Thus~\eqref{eq:mass} remains valid.
+In units of $1/96$, a triangle gets $6\cdot32=192$. An odd direction
+with five or more edges has at most two endpoints at degree-two
+vertices, both productive if present; no endpoint is excluded there.
+It gets at least $2\cdot12+8\cdot21=192$. Thus~\eqref{eq:mass} becomes
+\begin{equation}\label{eq:newmass}
+ 192Q(P+3Q)^d+21P\sum wt\le96Q\sum w+P\sum wg .
+\end{equation}
 
 \paragraph{Squares.}
 Fix an occurrence $B$ and all the coordinates of $D$ on singleton
@@ -52,20 +44,9 @@ Keep an edge in direction $i$ if $i$ is good. This is well-defined:
 both endpoints lie under the same triangle and have $h=1$ if either
 does. The resulting degree at $D$ is $q$.
 
-Let $F_a$ be the total weight of incidences with an ordered pair of
-distinct pair directions whose square has $a$ kept edges. Each square
-has four base vertices and two orders at each. Counting its kept edges
-and then its corners with two kept edges gives
-\[
- \sum_{a=0}^4 aF_a=4\sum w(k-1)q,\qquad
- 4\sum wq(q-1)\le F_2+2F_3+4F_4 .
-\]
-In particular, with $F_*=F_1+F_2+F_4$,
-\begin{equation}\label{eq:square-count}
- \sum w\big[12q^2-(8k+4)q\big]+F_*\le5F_4 .
-\end{equation}
-
-We first bound $F_4$. In a full square on directions $i,j$, relabel
+Let $F_4$ count, with weight $w$, incidences marked with an ordered
+pair of \emph{distinct} pair directions whose square has all four
+edges kept. In a full square on directions $i,j$, relabel
 both pair sides of $B$ as $\{0,1\}$. For $a,b\in\{0,1\}$, write
 $D_{ab}$ for the corresponding window and $P_{ab}$ for its unique
 other incident box. Productivity forces the $i,j$ sides of $P_{ab}$
@@ -87,113 +68,96 @@ Hence
  F_4\le L\sum wt .
 \end{equation}
 
-\paragraph{Three-dimensional faces.}
-Call a square bad if it has one, two or four kept edges. In any
-Boolean $3$-cube with an arbitrary set of kept edges, the number of
-vertices of degree one is at most four times the number of bad squares.
-This is immediate with at least two bad squares. If no square is empty,
-each vertex of degree one lies on a bad square, by taking its two
-missing edges. Otherwise orient an empty square as the bottom face,
-assuming at most one bad square. Each nonbad side face has either
-zero or three kept edges, so its two vertical edges have equal status.
-At least three sides are nonbad, hence all four vertical edges have
-equal status. If kept, at least three top edges are also kept; just
-the bottom vertices have degree one, and some face must be bad (if
-all sides were nonbad, the top would be full). If not kept, at most
-one top edge is kept, and if present it forces a bad face. This proves
-the claim in all cases.
-
-In a fixed $k$-cube with $k\ge3$, sum the claim over all $3$-faces.
-A vertex contributes $q\binom{k-q}{2}$ on the left; each bad square
-belongs to $k-2$ such faces and is counted eight times in $F_*$.
-Thus the contribution to $F_*$ is at least the sum of
-$wq(k-q)(k-q-1)/(k-2)$ there. Write $v_+=\max(v,0)$ and
-$\varepsilon=3/(2L)$. Since $x-y-\varepsilon=(k-q-1)/L$, we obtain
-\[
- \frac{F_*}{L^2}\ge \sum w\,\frac{y}{x}(x-y-\varepsilon)_+^2 ,
-\]
-also valid for $k\le2$ where the summand vanishes. Combining
-\eqref{eq:square-count} and~\eqref{eq:square-full} gives
-\[
- \sum w H\le0,\qquad
- H=12y^2-8xy+\frac{y}{x}(x-y-\varepsilon)_+^2-\frac{5t}{L}.
-\]
-
-\paragraph{Quantitative gain.}
-Set $A=(1+2x)/6$, $\rho=(1-9/L)_+$, and define the corrected score
-\[
- J=\frac{G}{L}-\tfrac12 y(u-2x/3)-\tfrac1{24} H .
-\]
-By~\eqref{eq:compat} and the last inequality, $\sum wG\le L\sum wJ$.
-We prove the pointwise bound
-\begin{equation}\label{eq:square-gain}
- J\le A^2+\frac{z^2}{36}\min(1,e^z)-\frac{\rho^2 e^z}{1620}.
+\paragraph{A local inequality on three directions.}
+In an abstract Boolean $3$-cube mark any subset of the twelve edges.
+At each vertex $v$ let $x,y,z$ be the indicators of the three incident
+edges, $R_v$ the number of incident square faces with all edges marked,
+and $e_v=\ind_{\{x+y+z=1\}}$. Then
+\begin{equation}\label{eq:littlecube}
+ \sum_v \big[6(xy+xz+yz)+e_v\big]\le
+ \sum_v \big[4(x+y+z)+3R_v\big].
 \end{equation}
-For $h\ge2$, $J\le7x/32$ since $5/24<7/32$.
-The minimum of $A^2-7x/32$ is $63/36864>e/1620$.
-For $h=1$, $J$ is affine in $u\in[y,x]$. At $u=x$,
-\[
- A^2-J\ge A^2-\frac{x}{8}-\frac12(5/24+x/6)^2
-     =\frac7{1152}(1+2z)^2 .
-\]
-For $z\ge0$ this suffices; for $z<0$ add $e^zz^2/36$
-and use $(1+2z)^2/(1152/7)+z^2/36\ge1/(1152/7+144)$.
-At $u=y$ the exact deficit is
-\[
- A^2-J=(A-y)^2+\frac{y}{24x}(x-y-\varepsilon)_+^2 .
-\]
-Suppose first that $z\le0$. If $y<3x/5$, then
-$A-y>(1-4z)/30\ge1/30$. Otherwise the deficit is at least
-$(A-x+\varepsilon)_-^2/41$, where $v_-=\max(-v,0)$, by completing
-the square. For $\rho>0$ this is $(\rho+2z)_+^2/1476$.
-Adding $e^zz^2/36$ gives at least
-\[
- e^z\left(\frac{(\rho+2z)_+^2}{1476}+\frac{z^2}{36}\right)
- \ge \frac{\rho^2 e^z}{1476+144}.
-\]
-If $\rho=0$ there is nothing to prove.
-For $z\ge0$ and $y\ge4x/7$ the same completion gives a deficit
-at least $(x-A-\varepsilon)_+^2/43$, which for $\rho>0$ equals
-$(\rho+2z)^2/1548\ge\rho^2 e^z/1548$, since $e^z\le1+2z$ on $[0,1]$.
-For $y<4x/7$ and $0\le z\le2/5$ use
-\[
- (A-y)^2+z^2/36\ge (2-5z)^2/1764+z^2/36\ge1/666>e^z/1620 .
-\]
-For $z\ge2/5$, $z^2/36$ alone suffices. This proves~\eqref{eq:square-gain}.
+This finite step can be reproduced by looping over the $2^{12}$
+binary words, indexing each edge by its direction and the two bits
+off that direction. For each of the eight vertices evaluate the three
+incident bits and the three products of four edge bits on its faces;
+sum both sides and compare. The Lean kernel checks all cases in
+\texttt{CubeTest.lean}.
 
-\paragraph{Finite-dimensional envelope.}
-For $d\le62$, the result follows from Theorem~\ref{th:18}. Otherwise
-put $\tau=1-4(1-\theta)\in[0,1]$ and $M=\min(1,e^z)$. We also proved
-$J\le A^2$ above. Interpolating with~\eqref{eq:square-gain} gives
+Now choose an ordered triple of the $k$ pair directions \emph{with
+replacement}. Map the abstract cube to the incident windows of $B$ by
+flipping the specified directions from a starting window $D$. Mark
+the preimages of kept edges. The test is valid even when the map
+identifies vertices. Let $R$ count the ordered pairs of directions
+giving full squares at $D$, now including repetitions. A repeated
+direction gives a full square precisely when good, so
+$\sum wR=F_4+\sum wq$.
+
+For a fixed $B$, sum~\eqref{eq:littlecube} over starts with weight
+$w$ and all triples. Each abstract vertex gives the same sum as the
+origin: flipping any selected coordinates is a weight-preserving
+bijection of starts. After cancelling eight, we get
 \[
- 9J\le 1+z+\tfrac14 z^2(1+\tau M)-\tau\rho^2 e^z/180.
+ \sum_{D}w\big[18kq^2+3q(k-q)^2\big]\le
+ \sum_D w\big[12k^2q+9kR\big].
 \]
-For $v\in[-1,1]$ one has
+Indeed each pair of marked edges has $kq^2$ choices, and degree one
+has $3q(k-q)^2$. Nine times the left integrand minus
+$144kq^2+15k^2q$ is $3q(3q-2k)^2\ge0$. Dividing the comparison by
+$3k$ when $k>0$, using the trivial case for $k=0$, and summing over
+$B$ gives, by~\eqref{eq:square-full},
+\begin{equation}\label{eq:cubemoment}
+ \sum w\,48q^2\le\sum w(31kq+27q+27Lt).
+\end{equation}
+
+\paragraph{Combining the two constraints.}
+Put $B_k=96L+192k+119$ and
 \[
- e^v\ge1+v+\tfrac14 v^2(1+\min(1,e^v)).
+ J=3Lg+65q(2k+1-3r)+2(31kq+27q-48q^2).
 \]
-For $v\ge0$ this is Taylor's inequality; for $v\le0$ it reduces to
-$e^v(1-v/2)\ge1+v/2$, which follows by differentiating twice.
-Since $1+\tau M\le\theta(1+M)$ by $1+1/M\le1+e<4$, the inequality
-with $v=\theta z$, together with $\alpha\le\beta$ and
-$(\tfrac12+\beta)\theta=\beta$, gives
+We claim $1164J\le B_k^2$. For $h\ge2$, use $q=0$ and
+$4\cdot96\cdot192\ge1164\cdot63$. For $h=1$ write
 \[
- \tfrac12+9\alpha J\le
- (\tfrac12+\beta)e^{\theta z}-\alpha\tau\rho^2e^z/180 .
+ J=qB_k-291q^2+\delta(r-q),\qquad \delta=36L-195q.
 \]
-Use $e^{(1-\theta)z}\ge\theta$ and $18\alpha\ge L$. The right-hand
-side is at most
+It suffices that $(B_k-582q)^2\ge1164\delta(r-q)$. This is immediate
+for $\delta\le0$. Otherwise $B_k-582q\ge192(r-q)+2\delta$, whose
+right side has square at least $1536\delta(r-q)$.
+
+By~\eqref{eq:compat} and~\eqref{eq:cubemoment} we get
+$3492L\sum wg\le\sum wB_k^2+1164\cdot54L\sum wt$.
+Since $54\le3\cdot21$, the exclusion term is paid for
+by~\eqref{eq:newmass}. Summing the weights on each box gives
+\begin{align}
+ 670464LQ(P+3Q)^d
+ &\le \sum_{B\in\mathcal B}H(k)(2Q)^k(P+Q)^{d-k},\label{eq:bigmass}\\
+ H(k)&=335232LQ+PB_k^2 .\notag
+\end{align}
+
+\paragraph{Envelope.}
+For $M=36864LQ(d+14)$ we claim
+$H(k)Q^k(Q+2)^{d-k}\le M(Q+1)^d$. Again the 136 cases with $d<16$
+are checked by direct evaluation. For $d\ge16$ put $n=2k-d$.
+The sign of the forward difference is the sign of
+$D=QH(k+1)-(Q+2)H(k)$. Expansion gives
 \[
- \frac{e^{\theta z}}{18}\left(d+14-\frac{L\theta\tau\rho^2}{180}\right)
- \le \frac{e^{\theta z}}{18}\left(d+14-\frac{d-62}{180}\right),
+\begin{aligned}
+ n=-4-m,\ m\ge0:\quad D={}&21120d^2+1983454d-8740248\\
+ &+mP(36864d-359808-18432m),\\
+ n\ge0:\quad D={}&-126336d^2+1358302d+4991592\\
+ &+nP(212352-36864d-18432n).
+\end{aligned}
 \]
-since $L\theta\tau\rho^2\ge L-45L/(d+14)-18\ge d-62$.
-Finally, $pL/a=9\alpha$, and the sum of $w(D)$ over the incidences
-of each fixed $B$ is at most $2^{-d}e^{-\theta z_B}$. Substituting
-in~\eqref{eq:mass} gives
+The first expression is nonnegative since $m\le d-4$, and the
+second is nonpositive. Thus some maximizer has $-3\le n\le1$.
+As in Appendix~\ref{app:triangle}, put $k=r+i$, $d-k=r+j$ with
+$r=\min(k,d-k)$ and $A=Q(Q+2)$. For
+$(i,j)=(0,3),(0,2),(0,1),(0,0),(1,0)$ the polynomial
 \[
- 1\le\sum w\left(\tfrac12+9\alpha J\right)
- \le m2^{-d}\frac{179d+2582}{3240},
+ M(Q+1)^{i+j}(A+r)-H(r+i)Q^i(Q+2)^j A
 \]
-as required.
+has nonnegative coefficients in $r$, substituting $d=2r+i+j$.
+These five expansions are verified in \texttt{SquareEnvelope.lean}.
+Use $(A+r)A^r\le A(A+1)^r$ to finish the envelope, then substitute
+in~\eqref{eq:bigmass} and use $670464/36864=291/16$.
 \end{proof}

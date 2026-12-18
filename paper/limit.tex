@@ -1,0 +1,139 @@
+\section{An asymptotically sharp limit on layer and slice prices}\label{app:limit}
+
+Can one improve the leading constant $18$ in Appendix~\ref{app:triangle}
+by varying \emph{all} layer weights and keeping the prices of boxes
+on lower-dimensional slices? We give a negative answer for a precise
+class of linear proofs. This distinguishes the extra geometric input
+in Appendix~\ref{app:squares} from changes of weights.
+
+\paragraph{The system.}
+In dimension $n$, write $(g,b)$ for the inequality $\sum_k g(k)x_k\ge b$.
+Allow every row~\eqref{eq:layer}, even replacing $K$ in~\eqref{eq:K}
+by a larger integer-valued function. Also give the system the following
+results for free:
+\[
+\begin{array}{c|rrrrrrrrrrr}
+ n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
+ b\text{ for } g=1&2&3&6&11&21&41&76&141&262&488&914
+\end{array}
+\]
+Include the two nonconstant prices with lower bounds $606$ and $167$
+in Appendix~\ref{app:cut}. Close under~\eqref{eq:slice} as often as
+desired. In each dimension allow nonnegative rational linear
+combinations, either sign of the volume equality and weakening
+(increase the left coefficients or decrease the right side). We clear
+denominators and store nonnegative prices and bounds. More explicitly,
+from two rows $(f,b),(g,c)$ we can infer $(p,e)$ provided
+\[
+ \begin{aligned}
+ i f(k)+j g(k)+a2^k&\le l p(k)+z2^k\quad(0\le k\le n),\\
+ le+2z3^n&\le ib+jc+2a3^n
+ \end{aligned}
+\]
+for nonnegative integers $i,j,a,z,l$ with $l>0$. Only at the end may
+one round up a size bound. In particular this excludes \emph{new}
+intermediate integer cuts or compatibility conditions not in the system.
+
+\begin{theorem}\label{th:limit}
+Suppose the system gives $Um\ge B$ in dimension $d$, with
+$U>0$ and $(b-1)U<B$, so it certifies $m\ge b$. Then
+\[
+ (d+1)(b-1)<18\cdot2^d .
+\]
+In fact for every $d\ge11$ we have $B\le(2^d-1)U$.
+Conversely, for every positive integer $b$ with
+$(2d+27)(b-1)<36\cdot2^d$, a layer certificate alone suffices.
+Thus $18$ is the sharp leading coefficient on the scale $2^d/d$
+for this system.
+\end{theorem}
+
+\begin{proof}
+We construct a consistent family of nonnegative \emph{rational}
+profiles. These are not asserted to be covers. Define
+\[
+ h_0(t,r)=\frac{18\cdot4^r r!}{\prod_{j=t}^{t+r}(4j+9)},\qquad
+ h_{k+1}(t,r)=2h_k(t,r)+h_k(t,r+1),\qquad H(k,t)=h_k(t,0).
+\]
+The identity $h_k(t+1,r)+h_k(t,r+1)=h_k(t,r)$ follows first by
+common denominators and then by induction. Hence
+\begin{equation}\label{eq:shadow}
+ H(0,t)=\frac{18}{4t+9},\qquad H(k,t+1)+H(k+1,t)=3H(k,t).
+\end{equation}
+For $0\le n\le d$ put $x^{(n)}_k=2^{-k}\binom nk H(k,n-k)$.
+The sum $\sum_k 2^k x^{(n)}_k$ is $3^n H(0,0)=2\cdot3^n$ by
+repeated use of~\eqref{eq:shadow}. More importantly,
+\[
+ (n-k)x^{(n)}_k+2(k+1)x^{(n)}_{k+1}=3n x^{(n-1)}_k
+ \quad(0\le k<n).
+\]
+This is precisely the identity needed for \emph{every} price in
+\eqref{eq:slice}, not just the constant price.
+
+\paragraph{All layer prices at once.}
+Put $N_{tk}=x^{(n)}_k2^k\binom{n-k}t$ and $W_t=\binom nt3^{n-t}$.
+Marking $t$ singleton sides and summing over all other positions
+using~\eqref{eq:shadow}, or marking $t-1$ singleton sides and one pair
+side, gives respectively
+\[
+ \sum_k N_{tk}=W_tH(0,t),\qquad
+ \sum_k kN_{t-1,k}=tW_tH(1,t-1)\quad(t\ge1).
+\]
+We claim $3K(k,t)\ge90F_t+20kF_{t+1}$. Use $r=q$ in~\eqref{eq:K}.
+For $k=3u$ take $q=2u$; for $k=3u+1$ take $q=2u+1$.
+For $k=3u+2$ use $q=2u+1$ twice and $q=2u+2$ once.
+In each case the average $q$ is at least $2k/3$ and the average
+$q(2k+1-3q)$ is nonnegative. As $H(1,t-1)\ge2H(0,t)$ for $t\ge1$,
+\[
+ 3\sum_k x^{(n)}_k C_k
+ \ge\sum_{t=0}^n F_tW_t\big[90H(0,t)+20tH(1,t-1)\big]
+ \ge180\sum_{t=0}^n F_tW_t=3T ,
+\]
+omitting the second term at $t=0$. This proves all layer constraints.
+
+\paragraph{Size and finite inputs.}
+Write $s_n=\sum_k x^{(n)}_k$. Summing over all $t$ yields
+\begin{equation}\label{eq:fractional}
+ 2^n s_n=\sum_{t=0}^n\binom nt3^{n-t}\frac{18}{4t+9}
+ \le\frac{18(4^{n+1}-3^{n+1})}{4(n+1)}.
+\end{equation}
+Here we used $4t+9\ge4(t+1)$ and
+$\binom nt/(t+1)=\binom{n+1}{t+1}/(n+1)$.
+For $n=0,\ldots,11$ the integer parts of $s_n$ are
+\[
+ 2,\ 3,\ 6,\ 12,\ 23,\ 44,\ 83,\ 156,\ 296,\ 560,\ 1061,\ 2018.
+\]
+Direct substitution gives integer parts $707$ and $200$ for the
+two nonconstant costs. These comparisons can be made with the common
+denominator $62491795841475$ for $H(0,t)$ through $t=11$.
+Thus all finite inputs hold. The profiles respect every rule, so
+$(b-1)U<B\le U s_d$. Equation~\eqref{eq:fractional} gives the first
+claim. Also $s_{11}<2047$, and $s_{n+1}\le2s_n$ by Pascal's identity
+in~\eqref{eq:fractional} and the decrease of $H(0,t)$. This proves
+the second claim, including the effect of final rounding.
+
+\paragraph{Matching lower certificates.}
+Take $L=d+1$, $P=d+12$, $Q=d+8$, $w_t=P^t Q^{d-t}$ on $0\le t\le d$,
+and zero outside. Use
+\[
+ F_t=36LQw_t,\quad M_t=360Pw_t,\quad
+ K(k,t)=30\big[36LQ+P(d+2+2k)^2\big]w_t .
+\]
+Indeed $Qw_{t+1}\le Pw_t$. Substituting into~\eqref{eq:K}, it suffices
+to check
+\[
+ 30(L+1+2k-6q)^2\ge216(L-5q)(r-q).
+\]
+For $L>5q$ the quantity squared is at least
+$(L-5q)+2(r-q)$, and its square is at least $8(L-5q)(r-q)$.
+Otherwise the right side is nonpositive. The resulting box bound
+is exactly the envelope~\eqref{eq:envelope} after cancelling a common
+factor, giving $(2d+27)m\ge36\cdot2^d$. In Lean the weights have an
+additional common factor $2^d$ to keep the cap integral.
+\end{proof}
+
+In contrast, the coefficient $291/16$ in Theorem~\ref{th:squares}
+is strictly greater than $18$. Indeed for $d>1247$ its unrounded
+bound already exceeds $18\cdot2^d/(d+1)$. The missing information
+in the rational profiles is not their volume or their average slice
+prices: these are consistent at every rank. Tests on actual incidences,
+or new uses of integrality, are not subject to this obstruction.

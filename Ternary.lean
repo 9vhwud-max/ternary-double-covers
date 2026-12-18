@@ -3,7 +3,10 @@ import Ternary.Bounds
 import Ternary.Explicit
 import Ternary.Incidence
 import Ternary.Barrier
-import Ternary.Five
+import Ternary.Squares
+import Ternary.OptimalSupport
+import Ternary.Attain
+import Ternary.Tower
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -17,5 +20,9 @@ import Ternary.Five
   unconditional results for small dimensions.
 * `Ternary.Chart.method_ceiling`: the sharp 248 limit of the scalar recursion at b = 133.
 * `Ternary.five_upper`: exact check of the published 41-box example.
-* `Ternary.cut_to_eight`: the stronger result conditional on `FourCut`.
+* `Ternary.four_cut`, `Ternary.optimal_four_support`: kernel-checked classification.
+* `Ternary.five_exact`, `Ternary.through_eight_verified`: no external premise.
+* `Ternary.seven_verified` through `Ternary.ten_verified`: 141, 262, 488, 914.
+* `Ternary.square_sharp`, `Ternary.appendix_D`: stronger uniform lower bounds.
+* `Ternary.Chart.Relax.tower_ceiling`, `tower_gap`, `attain`: limits of linear pricing.
 -/

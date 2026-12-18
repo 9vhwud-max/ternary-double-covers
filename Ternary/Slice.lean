@@ -14,12 +14,12 @@ open Lower
 
 variable {d : Nat} {α : Type}
 
-private def shrink : {n : Nat} → Word α (n+1) → Fin (n+1) → Word α n
+def shrink : {n : Nat} → Word α (n+1) → Fin (n+1) → Word α n
   | 0, x, _ => x.2
   | n+1, x, i => Fin.cases (motive := fun _ => Word α (n+1)) x.2
       (fun j => (x.1, shrink x.2 j)) i
 
-private def extendAt : {n : Nat} → Word α n → Fin (n+1) → α → Word α (n+1)
+def extendAt : {n : Nat} → Word α n → Fin (n+1) → α → Word α (n+1)
   | 0, x, _, v => (v,x)
   | n+1, x, i, v => Fin.cases (motive := fun _ => Word α (n+2)) (v,x)
       (fun j => (x.1, extendAt x.2 j v)) i
@@ -55,11 +55,11 @@ private theorem pairs_shrink (x : Box (d+1)) (i : Fin (d+1)) :
       rw [pairs_head x, pairs_head (d := n) (x.1, shrink x.2 j), ih x.2 j]
       exact Nat.add_right_comm _ _ _
 
-private def restrictList (L : List (Box (d+1))) (i : Fin (d+1)) (v : Fin 3) :
+def restrictList (L : List (Box (d+1))) (i : Fin (d+1)) (v : Fin 3) :
     List (Box d) :=
   (L.filter fun x => decide ((axis x i).hit v = 1)).map (fun x => shrink x i)
 
-private theorem restrict_total (L : List (Box (d+1))) (i : Fin (d+1)) (v : Fin 3)
+theorem restrict_total (L : List (Box (d+1))) (i : Fin (d+1)) (v : Fin 3)
     (f : Box d → Nat) :
     total (restrictList L i v) f = total L (fun x => (axis x i).hit v * f (shrink x i)) := by
   induction L with
@@ -70,7 +70,7 @@ private theorem restrict_total (L : List (Box (d+1))) (i : Fin (d+1)) (v : Fin 3
     unfold restrictList at ih ⊢
     rcases h with h|h <;> simp [h, ih]
 
-private theorem restrict_double {L : List (Box (d+1))} (h : Double L)
+theorem restrict_double {L : List (Box (d+1))} (h : Double L)
     (i : Fin (d+1)) (v : Fin 3) : Double (restrictList L i v) := by
   intro p
   change total (restrictList L i v) (fun b => hit b p) = 2
@@ -93,7 +93,7 @@ private theorem sumI_singles (x : Box d) :
   rw [sumI_add, sumI_pairs, sumI_constant, Nat.mul_one] at he
   omega
 
-private theorem side_mass (s : Side) : s.hit 0 + s.hit 1 + s.hit 2 = 1 + isPair s := by
+theorem side_mass (s : Side) : s.hit 0 + s.hit 1 + s.hit 2 = 1 + isPair s := by
   cases s with
   | one a | omitOne a => revert a; decide
 

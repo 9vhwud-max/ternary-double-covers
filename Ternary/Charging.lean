@@ -32,7 +32,7 @@ theorem child_good (L : List (Box d)) (c : Window d) (i : Fin d)
       if (units L c).length = 0 then (if (edges L c i).length = 3 then 1 else 0) else 0 := by
   simp only [good, child_axis, undo_child c i v hi, Option.some_ne_none, ite_false]
 
-private theorem restored (c : Window d) (i : Fin d) (v : Fin 3) (hv : axis c i = some v) :
+theorem restored (c : Window d) (i : Fin d) (v : Fin 3) (hv : axis c i = some v) :
     axis (put c i none) i = none ∧ child (put c i none) i v = c := by
   induction d with
   | zero => exact Fin.elim0 i

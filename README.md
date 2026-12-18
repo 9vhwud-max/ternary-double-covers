@@ -1,25 +1,25 @@
 # 三元立方体的精确双覆盖
 
-**Triangle bounds and sharp skeletons for ternary double covers**
+**Lower bounds and sharp skeletons for ternary double covers**
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**以两套有限计算配合 Lean 证明，得到 $1\le d\le8$ 时 $f(d)>2^d$。** 不使用外部计算的 Lean 证明覆盖前七维。任意维数的猜想仍未解决。
+研究草稿，尚未同行评审。**Lean 已无条件证明 $1\le d\le8$ 时 $f(d)>2^d$。** 八维下界是 **262**，不依赖 Python、外部证书或未证明的四维假设。任意维数的猜想仍未解决。
 
 ## 最新结果和证明边界
 
 $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个点两次时，所需的最少盒数。按出现次数计，允许重复。
 
-| 下界 | $d=1$ | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 无条件证明 | 3 | 6 | 11 | 21 | 39 | 72 | 133 | 248 |
-| 加入四维有限排除 | 3 | 6 | 11 | 21 | 41 | 76 | 140 | 260 |
-| 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 |
+| 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 76 | 141 | 262 | 488 | 914 |
+| 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 |
 
-- [附录 A](paper/triangles.tex)：上版的 $18\cdot2^d/(d+14)$ 已完成 Lean 证明，并加强为 **$36\cdot2^d/(2d+27)$**。见 [Incidence](Ternary/Incidence.lean) 和 [Envelope](Ternary/Envelope.lean)。
-- [附录 B](paper/layers.tex)：分别给自由坐标数不同的窗口定价，保留三角形的三个子窗口之间的兼容性。从 [整数证书](Ternary/Numbers.lean)、[四维整数约束](Ternary/Four.lean) 和 [切片递推](Ternary/Recursion.lean) 得到第一行。四维上界也为 21。若只用七维下界 133、体积和这些分层检验，248 已是方法上限，见 [Barrier](Ternary/Barrier.lean)；其中的计数向量不是覆盖。
-- [附录 C](paper/cut.tex)：设 $x_k$ 为恰有 $k$ 个二元侧的盒数。维数四时，$59x_0+52x_1+38x_2+23x_3\ge606$。两个独立的 Python 标准库程序分别按[点集与补全](scripts/four_cut.py)和[二元侧坐标集](scripts/supports.py)排除 18 个候选分布。**这一步不是 Lean 内核证明**。[Propagation](Ternary/Propagation.lean) 将这个不等式作为显式前提，证明第二行的改进。[Five](Ternary/Five.lean) 还对 [PatternBoost 附录 E](https://arxiv.org/pdf/2411.00566#page=31) 的 41 盒构造逐点做了无条件验证，因而结合计算得到 $f(5)=41$。原构造归原作者。
-- [附录 D](paper/squares.tex)：进一步比较同一盒子的二维、三维面，得到 $(179d+2582)f(d)\ge3240\cdot2^d$，渐近常数从 18 提至 $3240/179>18.1$。这是**论文证明**，不用于前三个附录。
+- [附录 A](paper/triangles.tex) 和 [附录 B](paper/layers.tex)：三角形兼容性给出 $36\cdot2^d/(2d+27)$，进一步用分层定价和切片得到小维数证书。[Four](Ternary/Four.lean) 证明 $f(4)=21$。
+- [附录 C](paper/cut.tex)：设 $x_k$ 为恰有 $k$ 个二元侧的盒数。[Exclusion](Ternary/Exclusion.lean) 证明任意四维最优覆盖的分布为 $(0,9,0,6,6)$，从而四维总有 $59x_0+52x_1+38x_2+23x_3\ge606$。[OptimalSupport](Ternary/OptimalSupport.lean) 进一步证明这 9 个盒子的二元侧集中在同一坐标上，6 个三元支撑恰在其补集上。附录末尾对字母标号的分类和 14 个等价类计数是**额外的纸面推论**，不作为下界前提。
+- [Verified](Ternary/Verified.lean) 汇总五至十维结果。五维上界来自 [PatternBoost 附录 E](https://arxiv.org/pdf/2411.00566#page=31) 的已有构造，[Five](Ternary/Five.lean) 逐点核验，配合下界得 $f(5)=41$。[Integral](Ternary/Integral.lean) 证明六维非恒定价格 $(5,5,4,3,2,1,0)$ 的总价至少为 167，排除七维 140 盒，继而改善八至十维。后两维仍未达到阈值。
+- [附录 D](paper/squares.tex)：[Squares](Ternary/Squares.lean) 中的 **square_sharp** 给出 $16(d+14)f(d)\ge291\cdot2^d$，推出旧稿的 $(179d+2582)f(d)\ge3240\cdot2^d$（**appendix_D**）。局部不等式由 [CubeTest](Ternary/CubeTest.lean) 对三维布尔立方体的 4096 种边配置作内核归约。新界从 $d=35$ 起严格强于附录 A 的公式。
+- [附录 E](paper/limit.tex)：[Tower](Ternary/Tower.lean) 与 [Attain](Ternary/Attain.lean) 给出线性分层、切片定价方法在 $2^d/d$ 尺度上的最优渐近常数 **18**。即使给定上表所有低维下界和两条非恒定价格约束，允许反复切片，但不增加新的中间取整或几何约束，该系统在 $d\ge11$ 时仍推不出 $2^d$。这是**方法限制，不是覆盖反例**。附录 D 的常数 $291/16=18.1875$ 已超过它。
 
 ## 已解决的骨架问题
 
@@ -44,7 +44,8 @@ $$ S+c\ge 2^j+1. $$
 | $d\ge2j\,2^j,\ j\ge2$ 时 $f(d)/2^d\le 1+1/(2j-2)$，因此上极限至多为 1 | [quantitative、asymptotic_upper](Ternary/Bounds.lean) |
 | $f(d)\ge12\cdot 2^d/(d+12)$ | [加权不等式](Ternary/Lower.lean)、[explicit_lower_bound](Ternary/Explicit.lean) |
 | $f(d)\ge36\cdot 2^d/(2d+27)$ | [triangle_sharp、appendix_bound](Ternary/Incidence.lean) |
-| 前七维严格下界及第八维的条件推导 | [through_seven](Ternary/Dimensions.lean)、[through_eight](Ternary/Five.lean) |
+| $f(d)\ge291\cdot 2^d/[16(d+14)]$ | [square_sharp](Ternary/Squares.lean) |
+| 前八维严格下界，以及九、十维下界 | [through_eight_verified、nine_verified、ten_verified](Ternary/Verified.lean) |
 
 上极限至多为 1 并不推出每一维的比值都至少为 1。即便每个固定宽度骨架的极限系数都大于 1，允许宽度随维数增长，仍可把上界系数逼近 1。
 
@@ -55,14 +56,20 @@ $$ S+c\ge 2^j+1. $$
 ```sh
 lake build
 lake env lean Check.lean
+```
+
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 55 个声明的公理依赖，其中 54 个只使用 `propext`、`Classical.choice`、`Quot.sound`，立方体枚举不使用任何公理。另以明确类型检查四维价格、八维结论和附录 D 的两个公式，避免将条件定理误当无条件结论。
+
+以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
+
+```sh
 python scripts/verify.py
 python scripts/appendix.py
 python scripts/layers.py
+python scripts/recheck.py
 python scripts/supports.py
 python scripts/four_cut.py
 ```
-
-Python 3.10+，只用标准库。前两个脚本复核显式构造和附录 A 的整数计算；第三个复算证书、方法上限及条件推导。最后两个脚本分别运行附录 C 的两种有限排除，最后一个耗时较长。无需线性规划求解器。CI 还检查 `Check.lean` 中 34 个定理的依赖，预期仅有 `propext`、`Classical.choice`、`Quot.sound`。公理检查不能代替验证定理的前提。
 
 重新生成论文（仓库已含成品）：
 
@@ -76,6 +83,6 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The unconditional Lean results include $f(d)\ge36\cdot2^d/(2d+27)$, $f(4)=21$, $f(7)\ge133$ and $f(8)\ge248$. With an independently reproducible, non-Lean four-dimensional exclusion we obtain $f(5)=41$, $f(6)\ge76$, $f(7)\ge140$ and $f(8)\ge260$. The general conjecture $f(d)\ge2^d$ remains unresolved here.
+For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The Lean results include $16(d+14)f(d)\ge291\cdot2^d$, $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 488 and 914 for dimensions six through ten. Neither the finite exclusion nor the cube bound requires Python. We also prove a sharp asymptotic ceiling of 18 on the $2^d/d$ scale for a specified linear layer-and-slice proof system. The general conjecture $f(d)\ge2^d$ remains unresolved here.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

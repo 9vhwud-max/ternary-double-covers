@@ -71,7 +71,7 @@ theorem cut_five_exact (cut : FourCut) :
   ⟨five_upper, fun _ => cut_to_five cut⟩
 
 /-- The pointwise 2^d threshold through dimension eight, with the single
-external enumeration premise isolated in dimension four. -/
+classification premise isolated in dimension four (proved in Exclusion). -/
 theorem through_eight (cut : FourCut) {d : Nat} (hd : 1 ≤ d) (hu : d ≤ 8)
     {L : List (Box d)} (h : Double L) : 2^d < L.length := by
   by_cases he : d = 8

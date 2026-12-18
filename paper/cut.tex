@@ -1,23 +1,24 @@
-\section{A finite refinement past the eight-dimensional threshold}
+\section{Optimal four-dimensional supports and stronger finite bounds}
 \label{app:cut}
 
-The formal count vector in Appendix~\ref{app:layers} suggests looking
-inside the slices rather than merely counting their boxes. The extra
-information we use concerns \emph{only optimal covers in dimension four}.
+The formal vector in Appendix~\ref{app:layers} suggests looking inside
+the slices rather than merely counting their boxes. We first classify
+the pair supports of all optimal four-dimensional covers. We then use
+a second nonconstant price in dimension six.
 
-\begin{theorem}[Computer-assisted]\label{th:strong}
-We have
+\begin{theorem}\label{th:strong}
+For unrestricted double covers,
 \[
- f(5)=41,\qquad f(6)\ge76,\qquad f(7)\ge140,\qquad f(8)\ge260.
+\begin{array}{c|rrrrrr}
+ d&5&6&7&8&9&10\\ \hline
+ f(d)\ge&41&76&141&262&488&914 .
+\end{array}
 \]
-Consequently $f(d)>2^d$ for $1\le d\le8$.
+Equality holds for $d=5$. In particular $f(d)>2^d$ for $1\le d\le8$.
 \end{theorem}
 
-The finite exclusion below is a separate computation in Python, not
-a Lean theorem. The implication from the four-dimensional condition
-to all four bounds is verified in Lean. None of the results in
-Appendices~\ref{app:triangle} and~\ref{app:layers} depend on this
-computation.
+All bounds in this theorem, including the finite exclusion below,
+are verified in Lean without external computation as a premise.
 
 \paragraph{The condition.}
 The price $g=(59,52,38,23,0)$ assigns no cost to all-pair boxes.
@@ -31,94 +32,145 @@ linear arithmetic. For $m=21$, we will show that the only possible
 profile is $(0,9,0,6,6)$, whose price is exactly 606.
 The case $m<21$ has already been ruled out.
 
-\paragraph{Finite reduction.}
-There are 247 nonnegative integral profiles of volume 162 with price
-less than 606. Generate them by looping over the counts from $x_4$
-down to $x_0$, never exceeding the remaining volume or the price
-budget 605. After applying all four rows, 18 profiles remain.
-Equivalently, among profiles of volume 162 and size 21 satisfying the
-four rows, there are these 18 and the stated equality profile.
-The following table records the exhaustive search in
-\texttt{scripts/four\_cut.py}.
+\paragraph{Pair supports.}
+For $S\subseteq[d]$ let $X_S$ count occurrences whose set of pair
+coordinates is exactly $S$; thus $x_k=\sum_{|S|=k}X_S$. When slicing
+along $i$, put $A_T=X_T$, $B_T=X_{T\cup\{i\}}$ for $i\notin T$, and
+let $Y_v(T)$ be the corresponding count in slice $v$. Each singleton
+side contributes once and each pair side twice, so
+\begin{equation}\label{eq:support}
+  \sum_{v=0}^2Y_v(T)=A_T+2B_T,\qquad Y_v(T)\le A_T+B_T .
+\end{equation}
+In particular, the sum of the three sizes is
+$m+D_i$, where $D_i=\sum_{S\ni i}X_S$. We abbreviate
+$X_{\{i\}}$ to $X_i$, and similarly for larger supports.
+By volume $X_\varnothing$ is even in every dimension. If it vanishes,
+then $X_i\ne1$: otherwise~\eqref{eq:support} for $T=\varnothing$
+requires three even numbers at most one to sum to two.
+
+\paragraph{Rigidity in dimension three.}
+In dimension two, an optimal six-box cover has either two point boxes
+and four all-pair boxes, or three one-pair and three all-pair boxes,
+by volume. In the latter case the three one-pair boxes have the same
+support, since neither axis has count one. For a three-dimensional
+cover, $m+D_i\ge18$. In case of equality, all three slices are optimal,
+so for every $j\ne i$
+\begin{equation}\label{eq:modthree}
+ X_j+2X_{ij}\equiv0\pmod3.
+\end{equation}
+
+Write $(a,b,c,e)=(x_0,x_1,x_2,x_3)$ in dimension three. We use
+\[
+ a+2b+4c+8e=54,\qquad 9a+10b+6c\ge54,\qquad 3a+2b\ge6.
+\]
+The inequalities follow from~\eqref{eq:layer} with $F_2=2,M_1=5$
+and, separately, $F_3=1$. We establish two restrictions:
+\begin{enumerate}
+\item If $m=11$, the only possibility, up to permuting the axes, is
+$X_1=3,\ X_{23}=4,\ X_{123}=4$, all other entries zero.
+\item If $m=12$, every $X_i$ is at most three.
+\end{enumerate}
+For the first assertion the three scalar tests leave only
+$(0,3,4,4)$ and $(0,5,1,5)$, as one sees by looping over $0\le e\le6$.
+In the latter case $D_i\ge7$ forces $X_i\ge1$, hence $X_i\ge2$,
+on every axis, impossible. In the former case take $X_1=3$ by
+symmetry. Put $u=X_{12}$ and $v=X_{13}$. The bounds on $D_2,D_3$
+give $u,v\le1$. If both equal one, then $D_2=7$ contradicts
+\eqref{eq:modthree} since $3+2u=5$. If $u+v=1$, slice along axis one.
+The point counts in the three slices are even, at most three, and sum
+to six, hence all equal two. By volume each slice then has an even
+number of one-pair boxes, but at most one by~\eqref{eq:support},
+whereas the three slices together need $2(u+v)=2$. Thus $u=v=0$.
+
+For the second assertion suppose $X_1\ge4$. The scalar tests leave
+$(0,7,0,5)$, $(0,5,3,4)$ or $(2,4,1,5)$. The first is impossible:
+$D_2,D_3\ge6$ force $X_2,X_3\ge2$. In the other two cases $X_2=X_3=0$.
+For $(2,4,1,5)$ we obtain $u=v=0$ and $D_2=6$, contradicting
+\eqref{eq:modthree}. For $(0,5,3,4)$ we obtain $u,v\le1$.
+If $v=1$ then $D_2=6$, but neither $5$ nor $7$ is a multiple of
+three. Symmetry therefore forces $u=v=0$. In the slices along axis
+one there are now no one-pair boxes. By volume each point count is
+$2\bmod4$ and by~\eqref{eq:support} at most five, hence two.
+Their sum cannot be ten.
+
+\paragraph{Normalizing the four-dimensional search.}
+For $m=21$, the four scalar rows in Appendix~\ref{app:layers} and
+volume leave just the stated profile if $x_1\ge9$; otherwise
+$\sum_i(m+D_i)=\sum_{k=0}^4(4+k)x_k\le139$ by integer arithmetic.
+Thus some axis, relabelled as the fourth, has sum of slice sizes at
+most 34. Each size is at least 11, so two slices are optimal and the
+last has size 11 or 12. Write $P_j$ for the three-dimensional optimal
+support vector with $X_j=3$, and $P,Q,Z$ for the three slices.
+By permuting the remaining axes we may take $P=P_1$ and
+$Q\in\{P_1,P_2\}$. For $Z$ use the three optimal vectors or every
+size-12 vector satisfying the three scalar tests and $X_j\le3$.
+This gives 590 choices of $Z$ for each fixed $Q$, including vectors not necessarily realizable.
+
+For each choice enumerate the coordinates of $B$ in~\eqref{eq:support}
+by the following bounds, writing $p=P_T,q=Q_T,z=Z_T$:
+\[
+ 0\le B_T\le\min\{\lfloor(p+q+z)/2\rfloor,p+q,p+z,q+z\},
+ \quad \sum_T B_T=|Z|+1,\quad A_T=p+q+z-2B_T .
+\]
+Here $|Z|$ is the sum of the entries of $Z$. The equality on $B$ follows
+by subtracting 21 from the total slice size. Only the supports
+$\{1\},\{2\},\{1,3\},\{2,3\},\{1,2,3\}$ can have positive $B_T$.
+
+Retain the four-dimensional scalar tests and $x_1<9$. For each
+other axis form its own $A,B$ and $n=m+D_i$. Require $n\ge33$
+and the two three-dimensional inequalities summed over slices,
+using $A+2B$ on the left. Say that a remaining axis $j$ fits if
+$(A+B)_{\{j\}}\ge3$ and $(A+B)_{T_j}\ge4$, with $T_j$ the complement
+of $\{j\}$ in the three remaining axes. If $n\le35$ at least one
+slice is optimal, so some axis must fit. If $n\le34$ at least two
+are optimal; hence $B_\varnothing=0$, and every $j$ with
+$B_{\{j\}}+B_{T_j}>0$ must fit. Indeed, a positive $B_T$ forces
+support $T$ to occur in at least one of the two optimal slices, by
+\eqref{eq:support}. These tests eliminate every candidate:
 \begin{center}
-\begin{tabular}{@{}rrrrr@{}}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-$x_4$ & Profiles & All-pair orbits & Completion tests & Successful\\
-\midrule
-4 & 2 & 35 & 70 & 0\\
-5 & 6 & 38 & 228 & 0\\
-6 & 6 & 25 & 150 & 0\\
-7 & 4 & 3 & 12 & 0\\
-\midrule
- & 18 & & 460 & 0\\
+ & $(Z,B)$ & Scalar tests & Axis 1 & Axis 2 & Axis 3\\ \midrule
+$Q=P_1$ & 1200 & 889 & 58 & 24 & 0\\
+$Q=P_2$ & 147 & 109 & 5 & 0 & 0\\
 \bottomrule
 \end{tabular}
 \end{center}
+The intermediate counts illustrate the reduction; the formal proof
+checks exhaustion, not a supplied table of counts. In particular the
+finite test ranges over support counts, not over lists of boxes.
+This proves~\eqref{eq:four}.
 
-\paragraph{Why the enumeration is exhaustive.}
-Encode a box by four symbols, each a letter or its complement, and
-by the subset of the 81 points that it covers. Maintain two sets $U,V$
-of points hit at least once and twice. A new box $B$ is allowed precisely
-when $B\cap V=\varnothing$, and the update is
+\paragraph{Rigidity of the optimal supports.}
+In fact, in every $21$-box cover there is a unique axis $r$ such that
+the only nonzero support counts are
 \[
- (U,V)\longmapsto (U\cup B,\ V\cup(U\cap B)).
+ X_{\{r\}}=9,\qquad X_{[4]\setminus\{r\}}=6,\qquad X_{[4]}=6.
 \]
-First grow just the all-pair part by adding one allowed occurrence in
-all possible ways. Write these boxes as rows of omitted letters. For
-each ordering of rows, rename the symbols in each column in order of
-first appearance, then sort the columns. Use the least resulting array
-as key. Equal keys give families related by row and coordinate
-permutations and independent letter permutations, which preserve the
-existence of every completion. Any valid larger family can lose one
-row; the smaller family is represented, and an isomorphism to its
-representative carries the lost row to one of the allowed extensions.
-Thus retaining one representative per key loses no case.
+To see this, put $s_i=X_{\{i\}}$ and $t_i=X_{[4]\setminus\{i\}}$.
+The profile just proved gives $\sum s_i=9$ and $\sum t_i=6$.
+The three slices along $i$ have total size $33+s_i-t_i$; each has
+size at least $11$. Thus $s_i\ge t_i$, with equality for some $i$.
+For this $i$ all three slices have size $11$, so each has no
+empty-support box and hence $2s_i=0$. In each such slice there are
+three one-pair boxes supported on a common axis, four two-pair boxes
+on its complement, and four all-pair boxes. If $k_j$ of the three
+slices choose axis $j\ne i$, then $s_j=3k_j$ and $2t_j=4k_j$ by
+the projection identities (there are no type-two boxes upstairs).
+But $k_j=1$ would give sizes $11,11,12$ along $j$, with all
+$2s_j=6$ empty-support traces in the last slice, exceeding the cap
+$s_j=3$. Since the $k_j$ sum to three, exactly one equals three,
+as claimed. This classifies the pair supports, not the letter labels.
 
-Next choose the $x_3$ boxes of type three in nondecreasing order of
-index, retaining the current index if it is still allowed. If $l$ more
-are needed and the pool is $P$, prune only if $2|P|<l$ or if, with
-$D=\bigcup P$, one has $|D|+|D\setminus U|<8l$. Indeed no occurrence
-type can be used more than twice, and the latter sum is the remaining
-capacity on the union, which avoids $V$. Finally choose a point outside
-$V$ with the fewest allowed boxes of remaining types. Branch on
-\emph{every} such box containing the point, decrementing its type count
-and updating the two sets. At least one branch preserves any completion.
-The recursion ends successfully exactly when $V$ is full and all quotas
-are exhausted. In particular, this is a multiset search, not a search
-over distinct boxes. A positive control completes the known equality
-profile from its six all-pair members. No negative test uses a timeout
-or a solver status.
-
-\paragraph{Support-only check.}
-The shorter check in \texttt{scripts/supports.py} does not manipulate
-point sets. Let $X_S$ count boxes whose pair coordinates are exactly
-$S$. Upon slicing along $i$, write $Y_v$ for the support counts on the
-three slices. For every $T$ not containing $i$ we must have
-\[
- \sum_{v=0}^2Y_v(T)=X_T+2X_{T\cup\{i\}},\qquad
- Y_v(T)\le X_T+X_{T\cup\{i\}}.
-\]
-These conditions are necessary, not sufficient. To test a given axis,
-look for any triple of admissible smaller rows with the prescribed
-componentwise sum and with componentwise maximum below or equal to
-the cap on the right. Different axes need not use consistent triples.
-
-In dimension two use volume 18 and size at least six. Also, if
-$X_\varnothing=0$, exclude $X_{\{i\}}=1$: fix coordinate $i$ to one
-letter of that unique pair. Its trace has size one and all other trace
-sizes are even, contradicting double coverage. There are 115 rows.
-For three-dimensional profiles $(a,b,c,e)$ of size $11,12,13$, impose
-volume $a+2b+4c+8e=54$. Split each count in
-all ways over supports of its size and test every axis against the
-two-dimensional rows. Respectively 3, 67 and 422 rows survive.
-
-Finally split the 18 four-dimensional profiles over all supports,
-sorting the axes by $(X_{\{i\}},X_{[4]\setminus\{i\}})$ to avoid
-redundant permutations. For each axis the sum of slice sizes is
-$21+\sum_{S\ni i}X_S\ge33$. If it is at most 35, every slice has
-size at most 13, so apply the triple test using the preceding rows.
-For larger sums impose no further test. No support assignment survives.
-This proves~\eqref{eq:four} independently of the point-set search.
+\paragraph{Independent checks.}
+The script \texttt{scripts/four\_cut.py} instead works on the 81 points.
+For the 18 other profiles satisfying volume, size 21 and the scalar
+tests, it generates all-pair multisets up to symmetry and checks all
+460 resulting completion problems. None succeeds. A second script,
+\texttt{scripts/supports.py}, tests possible support rows against
+triples of smaller rows. Both are optional; the Lean proof performs
+its own reduction and does not read their outputs.
 
 \begin{proof}[Proof of Theorem~\ref{th:strong} from~\eqref{eq:four}]
 For $d=5$, the slice coefficients in~\eqref{eq:slice} are now
@@ -137,14 +189,179 @@ Charton et al.~\cite[Appendix~E]{PB}, independently checked on all
 For $d=6,7$, use~\eqref{eq:round} with the same weights and caps as in
 Appendix~\ref{app:layers}, but replace $b$ by 41 and 76 respectively.
 The ratios become $14425200/192000>75$ and $193417920/1382400>139$.
-Finally, in dimension eight, use $b=140$, $c=115200$, $a=1800$ and
+
+We improve the seven-dimensional estimate by pricing the slices
+\emph{before} rounding. For $d=6,7$, apply~\eqref{eq:layer} separately
+at $t=d-3,\ldots,d$ with $(F_t,M_{t-1})=(4,5),(2,5),(2,5),(1,0)$,
+respectively, setting all other entries to zero. After division by
+common factors the four nonnegative slacks are as follows:
+{\small\setlength{\arraycolsep}{3pt}
 \[
- \begin{aligned}
- F&=(0,0,0,0,48,60,162,254,1276),\\
- M&=(0,0,0,60,75,405,635,0,0).
- \end{aligned}
+\begin{array}{c|l|l}
+ & d=6 & d=7\\ \hline
+ A&30x_0+40x_1+45x_2+39x_3+24x_4-1620
+  &105x_0+130x_1+130x_2+96x_3+48x_4-5670\\
+ B&45x_0+50x_1+36x_2+20x_3-810
+  &63x_0+66x_1+42x_2+20x_3-1134\\
+ C&9x_0+8x_1+3x_2-54&7x_0+6x_1+2x_2-42\\
+ D&3x_0+2x_1-6&3x_0+2x_1-6
+\end{array}
+\]}
+
+In dimension six we claim that $p=(5,5,4,3,2,1,0)$ satisfies
+$p\cdot x\ge167$. If not, put $H=166-p\cdot x\ge0$ and
+$V=\sum_k2^kx_k-1458=0$. Here is a short certificate. Each row
+gives the indicated consequence by taking the displayed combination
+of $(V,m-76,A,B,C,D,H,27-x_5)$ and discarding nonpositive terms.
+Use the rows in order, substituting earlier equalities. The last
+component is used only after the second row, and the second component
+is an equality after the first row.
+\[
+\begin{array}{rrrrrrrr|l}
+ -30&0&20&21&128&33&960&0&1920m\le146580\\
+ -3&192&16&0&52&39&264&0&168x_5\le4644\\
+ 15&-432&8&0&4&25&0&48&528x_6\ge1068\\
+ -43&2160&4&19&92&0&784&0&592x_6\le1840\\
+ -20&960&0&8&35&0&320&0&15x_0\ge10\\
+ 9&-240&8&0&12&0&48&0&123x_0\le486\\
+ -15&720&0&6&28&0&240&0&14x_1\ge48\\
+ -5&240&0&2&0&0&80&0&70x_1+28x_2\le320
+\end{array}
 \]
-Then $U=1497600$ and $N=388116960>259U$. Rounding up proves the
-last bound. This use of a stronger seven-dimensional premise is why
-the barrier at 248 does not apply.
+Indeed $m\ge76$, so the first two rows force $m=76$ and $x_5\le27$.
+The next four give $x_6=3$ and $x_0=2$ (volume makes $x_0$ even).
+The last two force $x_1=4$ and $x_2\le1$, contradicting $C\ge0$.
+
+In dimension seven, use~\eqref{eq:slice} twice, with prices $1,p$
+and bounds $76,167$, respectively. The two resulting left sides are
+\[
+ L=\sum_k(7+k)x_k,\qquad
+ R=35x_0+40x_1+40x_2+36x_3+30x_4+22x_5+12x_6.
+\]
+If $m\le140$, subtract $128L+16R+4374$ from $1920m$ and use volume.
+Since $L\ge1596$ and $R\ge3507$, we get
+\[
+ J=4026-463x_0-254x_1-124x_2-56x_3-16x_4\ge0.
+\]
+The identity
+\[
+ 2782x_0+5A+18B+227C+305D+15J=264
+\]
+forces $x_0=D=0$, hence $x_1=3$. Now $C=2x_2-24$ is even, so
+$C=0$ and $x_2=12$. Next $0\le B=20x_3-432\le264/18$ gives
+$x_3=22$ and $B=8$. Finally $0\le A=48x_4-1608\le24$ gives
+$x_4=34$. But $4374-\sum_{k=0}^4 2^kx_k=3600$ is not divisible
+by $32$. This proves $f(7)\ge141$.
+
+\paragraph{Propagation to dimensions eight, nine and ten.}
+The one-box improvement in dimension seven changes the rounding
+in dimension eight. In fact
+\[
+ f(8)\ge262,\qquad f(9)\ge488,\qquad f(10)\ge914.
+\]
+For each dimension write $\sum_k R_kx_k\ge P$ for the slice constraint.
+In dimensions eight and nine use~\eqref{eq:slice} with $g=1$, giving
+$R_k=d+k$ and respectively $P=24\cdot141$ and $P=27\cdot262$.
+In dimension ten, rather than using only the number of boxes in each
+nine-dimensional slice, retain its total cost at prices $9+k$. This cost
+is at least $27\cdot262=7074$. A second use of~\eqref{eq:slice} gives
+\[
+ R_k=(10-k)(9+k)+2k(8+k)=90+17k+k^2,\qquad P=30\cdot7074.
+\]
+Thus each ordered choice of two distinct coordinates is counted.
+
+Use the following layer weights, indexed from zero and extended by zeros:
+{\small
+\[
+\begin{aligned}
+ F^{(8)}&=(0,0,0,0,48,60,162,254,1276),\\
+ M^{(8)}&=(0,0,0,60,75,405,635),\\
+ F^{(9)}&=(0,0,0,0,4500,5520,11580,29988,25838,380246),\\
+ M^{(9)}&=(0,0,0,4500,6900,14475,74970,64595),\\
+ F^{(10)}&=(0,0,0,0,14850,13500,37920,41760,106074,137480,2621748),\\
+ M^{(10)}&=(0,0,0,12375,13500,47400,52200,265185,343700).
+\end{aligned}
+\]}
+Substitution in~\eqref{eq:K}--\eqref{eq:C} gives
+$C_k+cR_k-a2^k=U$ for $1\le k<d$ and strictly smaller values at
+$k=0,d$. Hence~\eqref{eq:layer} and volume imply
+$mU\ge N=T+cP-2a3^d$.
+\begin{center}
+\small
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+$d$ & $P$ & $c$ & $a$ & $U$ & $N$ & $\lceil N/U\rceil$\\ \midrule
+8 & 3384 & 115200 & 1800 & 1497600 & 390881760 & 262\\
+9 & 7074 & 25344000 & 198000 & 380160000 & 185359520640 & 488\\
+10 & 212220 & 6336000 & 841500 & 1622016000 & 1481052466080 & 914\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular $N-261U=8160$ in dimension eight. All three inequalities
+are checked in \texttt{Ternary/Verified.lean}. The last two bounds remain
+below $2^d$ and do not settle either dimension.
 \end{proof}
+
+\subsection*{Further classification of the four-dimensional optimizers}
+\paragraph{Recovering the letters.}
+We give the remaining argument on paper. Up to coordinate and letter
+permutations, every optimum is obtained as follows:
+\begin{itemize}
+\item Above each of the three points $000,111,222$ on the coordinates
+other than $r$, take all three choices of a pair on $r$.
+\item For each permutation $\sigma$ of $012$, take the three-dimensional
+all-pair box with omitted letters $\sigma$. Extend it twice along $r$,
+using a singleton and its complementary pair. The singleton letter
+can be chosen independently for each $\sigma$.
+\end{itemize}
+
+Indeed, fix a letter on $r$. Its slice consists of $u\le9$ point
+traces and $v$ all-pair boxes, so $u+8v=54$ forces $u=v=6$.
+Each coordinate plane in this slice contains $2\bmod 4$ point traces,
+since its total multiplicity is $18$ and every nonempty all-pair
+intersection has size four. Thus each plane contains exactly two
+point traces. Likewise each line contains an even number. In any
+one plane its two point traces must therefore agree in both remaining
+coordinates. They coincide, and the three resulting double points
+form a diagonal, using each letter once in each coordinate.
+
+A point of this diagonal must lie on the diagonal of at least one
+other slice, because its original box uses a pair on $r$. For any
+fixed letter in the first remaining coordinate there is just one
+diagonal point per slice; the three points so obtained cannot include
+a value occurring just once. Hence the three diagonals are identical.
+Relabel to make them $000,111,222$. Above each point the three
+pair choices must occur once each to give multiplicity two at every
+letter on $r$.
+
+An all-pair trace must avoid the diagonal, so its omitted letters
+are a permutation of $012$. The six traces in any slice are distinct:
+two coincident ones would meet any third, violating multiplicity two.
+Thus all six permutations occur. The projections of the six original
+four-dimensional all-pair boxes are also distinct, since any two
+pairs on $r$ intersect. Each projection is consequently missing on
+exactly one slice, where its unique singleton extension is forced.
+Conversely, each off-diagonal point avoids the omitted letters of
+exactly two permutations, so the displayed construction always works.
+
+There are consequently $4(3!)^2 3^6=104976$ optimal multisets with
+coordinates and letters labelled: choose the axis, the diagonal,
+and the six singleton letters. Up to coordinate and independent
+letter permutations there are exactly \emph{fourteen}. Indeed, once
+$r$ and the diagonal are normalized, the remaining action on the
+six arguments of the singleton-letter function $S_3\to\{0,1,2\}$ is
+$\sigma\mapsto u\sigma v^{-1}$, for $u,v\in S_3$ (common relabelling
+and coordinate permutation), with an independent $w\in S_3$ acting
+on the output. For a cycle of length $j$ on the arguments there are
+$|\operatorname{Fix}(w^j)|$ choices of initial colour. The following
+table counts the argument cycle types by the conjugacy classes of
+$u,v$ and sums the resulting products over $w$.
+\[
+\begin{array}{c|rrrrrr}
+ \text{cycle type}&1^6&2^3&3^2&1^2\,2^2&6&1^3\,3\\\hline
+ \#(u,v)&1&6&4&9&12&4\\
+ \sum_w\#\text{ fixed functions}&732&108&30&108&18&84
+\end{array}
+\]
+The orbit count is the scalar product of these rows divided by
+$6^3$, namely $3024/216=14$.

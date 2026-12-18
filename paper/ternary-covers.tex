@@ -5,7 +5,7 @@
 \definecolor{ink}{RGB}{26,57,82}
 \definecolor{accent}{RGB}{0,100,102}
 \usepackage[colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
- pdftitle={Triangle bounds and sharp skeletons for ternary double covers}]{hyperref}
+ pdftitle={Lower bounds and sharp skeletons for ternary double covers}]{hyperref}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textcolor{ink}{Exact double covers of ternary cubes}}
 \fancyhead[R]{\small\textcolor{ink}{Discrete mathematics}}
@@ -28,7 +28,7 @@
 \thispagestyle{plain}
 \noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 18 December 2026}
 \par\medskip
-\noindent{\LARGE\bfseries\color{ink} Triangle bounds and sharp skeletons\\[3pt]
+\noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
 \medskip
 \noindent\rule{\textwidth}{.45pt}
@@ -41,13 +41,15 @@ satisfies $S+c\ge 2^j+1$. The proof tests parity only on subcubes with an
 even number of free coordinates. A binary cycle with a twisted boundary
 attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
-double cover. For arbitrary covers, triangle compatibility gives
-$f(d)\ge36\cdot2^d/(2d+27)$. Keeping separate prices for different
-dimensions of test windows gives $f(4)=21$, $f(6)\ge72$,
-$f(7)\ge133$ and $f(8)\ge248$. These results have Lean~4 proofs.
-A separate finite computation, combined with a formal implication,
-gives $f(5)=41$ and improves the eight-dimensional bound to 260. The unrestricted
-all-dimensional conjecture remains open here.
+double cover. For arbitrary covers we prove
+$16(d+14)f(d)\ge291\cdot2^d$ by comparing adjacent one-point traces
+on a Boolean cube. Its leading coefficient $291/16$ exceeds the
+sharp limit of $18$ for a system of linear layer and slice prices.
+A finite exclusion and an integer refinement give $f(4)=21$,
+$f(5)=41$, $f(6)\ge76$, $f(7)\ge141$, $f(8)\ge262$, $f(9)\ge488$
+and $f(10)\ge914$. The bounds have Lean~4 proofs. In particular
+$f(d)>2^d$ through dimension eight; the general conjecture remains
+open here.
 \end{abstract}
 
 \section{The two thresholds}
@@ -68,11 +70,15 @@ These asymptotic bounds are distinct from low-dimensional estimates;
 White proved $f(4)\ge19$, $f(5)\ge33$, $f(6)\ge60$, and a later
 formalization reports $f(6)\ge64$~\cite{TT}.
 
-Our small-dimensional results are in Appendix~\ref{app:layers}.
-Appendix~\ref{app:cut} explains the separate computation that takes
-the bound past $2^8$. Appendix~\ref{app:squares} improves the leading
-constant 18 to $3240/179$ analytically. These lower bounds still lose
-a factor of order $d$ compared with $2^d$.
+We give progressively stronger lower bounds. After the basic
+triangle inequality, Appendix~\ref{app:triangle} compares directions
+in one window. Appendices~\ref{app:layers} and~\ref{app:cut} use prices
+on layers and count the pair supports of low-dimensional slices.
+Appendix~\ref{app:squares} exploits the geometry of a fixed box across
+several windows. Appendix~\ref{app:limit} proves that the increase in
+the leading coefficient cannot be obtained just by reoptimizing the
+earlier linear prices. Our uniform lower bounds still lose a factor
+of order $d$ compared with $2^d$.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -325,6 +331,7 @@ different directions through the same window.
 \input{layers.tex}
 \input{cut.tex}
 \input{squares.tex}
+\input{limit.tex}
 \clearpage
 \input{verification.tex}
 \end{document}
