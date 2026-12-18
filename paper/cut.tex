@@ -304,7 +304,7 @@ below $2^d$ and do not settle either dimension.
 
 \subsection*{Further classification of the four-dimensional optimizers}
 \paragraph{Recovering the letters.}
-We give the remaining argument on paper. Up to coordinate and letter
+Up to coordinate and letter
 permutations, every optimum is obtained as follows:
 \begin{itemize}
 \item Above each of the three points $000,111,222$ on the coordinates
@@ -344,6 +344,27 @@ exactly one slice, where its unique singleton extension is forced.
 Conversely, each off-diagonal point avoids the omitted letters of
 exactly two permutations, so the displayed construction always works.
 
+The Lean proof in \texttt{Ternary/Letters.lean} obtains the same
+conclusion by counting across all three slices. For each letter on a
+remaining coordinate, there are at least two point traces in each
+slice by the plane congruence. There are thus at least three thin
+boxes for that letter, hence exactly three since there are nine in
+total. Line parity forces each nonempty refinement by a second
+letter to have at least two boxes, so the three must agree on that
+coordinate. The same holds for the last coordinate, recovering the
+diagonal. For the all-pair traces, the incidence transform on one
+coordinate sends $(a,b,c)$ to $(b+c,a+c,a+b)$ and is injective:
+its output sum is twice the input sum. Applying this observation
+on all three coordinates recovers the omitted-word counts from the
+off-diagonal cover. Comparing with the construction therefore gives
+each of the six permutations once per slice.
+
+\begin{theorem}\label{th:fourteen}
+Under coordinate permutations and independent permutations of the
+three letters in each coordinate, there are exactly fourteen equivalence
+classes of optimal four-dimensional double covers.
+\end{theorem}
+\begin{proof}
 There are consequently $4(3!)^2 3^6=104976$ optimal multisets with
 coordinates and letters labelled: choose the axis, the diagonal,
 and the six singleton letters. Up to coordinate and independent
@@ -365,3 +386,31 @@ $u,v$ and sums the resulting products over $w$.
 \]
 The orbit count is the scalar product of these rows divided by
 $6^3$, namely $3024/216=14$.
+\end{proof}
+
+\paragraph{Direct formal classification.}
+Instead of using the orbit-counting formula, the formal proof gives
+a bijection from $\{0,\dots,13\}$ to the quotient of \emph{all}
+21-box covers. Write the colours in the order
+$012,021,102,120,201,210$ of the omitted words. The representatives are
+\[
+\begin{array}{lllllll}
+ 000000&000001&000011&000012&000110&000111&000112\\
+ 000120&000121&001122&001212&001221&011001&011002.
+\end{array}
+\]
+The Lean kernel checks that every other one of the $3^6$ words can
+be decreased lexicographically by a group element, and that no listed
+word can be decreased by any of the $6^3$ elements. Strong induction
+on the base-three value proves exhaustiveness. Two listed words in
+one orbit would each be no larger than the other, proving separation.
+
+The reduction to these words is part of the proof, not an input.
+The unique distinguished axis must map to itself in normalized
+coordinates. The three diagonal points force the three remaining
+letter permutations to agree. The six singleton extensions then
+determine the output colours. Conversely, each action on words above
+comes from an allowed move of the whole family. The equivalence
+\texttt{Label.standard\_iff} formalizes both directions;
+\texttt{fourteen\_classes} packages injectivity and surjectivity
+on the quotient of lists, disregarding order but not multiplicity.

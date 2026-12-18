@@ -60,25 +60,25 @@ theorem layer_credit (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
 def value (h : Nat → Nat → Nat) (s : Majorant d) :=
   bin d (fun k r => h k r * costWeight r (s.K k) 0)
 
-theorem test_layers (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
+theorem test_floor (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
     (adj : ∀ k t, k+t < d → h k (t+1) + h (k+1) t = 3*h k t)
-    (s : Majorant d) :
-    D * allWeight d (fun t => 60*s.F t) 0 ≤ value h s := by
-  have ha : bin d (fun k r => 90*(h k r*costWeight r s.F 0) +
-      20*(k*(h k r*costWeight r (fun t => s.F (t+1)) 0))) ≤ 3*value h s := by
-    unfold value
+    (F : Nat → Nat) (K : Nat → Nat → Nat)
+    (hf : ∀ k t, k ≤ d → t ≤ d → 90*F t + 20*k*F (t+1) ≤ 3*K k t) :
+    D * allWeight d (fun t => 60*F t) 0 ≤ bin d (fun k r => h k r * costWeight r (K k) 0) := by
+  have ha : bin d (fun k r => 90*(h k r*costWeight r F 0) +
+      20*(k*(h k r*costWeight r (fun t => F (t+1)) 0))) ≤ 3*bin d (fun k r => h k r * costWeight r (K k) 0) := by
     rw [← scale]
     apply monotone
     intro k r e
-    have hb : costWeight r (fun t => 90*s.F t+20*k*s.F (t+1)) 0 ≤
-        costWeight r (fun t => 3*s.K k t) 0 := by
+    have hb : costWeight r (fun t => 90*F t+20*k*F (t+1)) 0 ≤
+        costWeight r (fun t => 3*K k t) 0 := by
       apply cw_le; intro j _ hj
-      exact floor_price s k j (by omega) (by omega)
+      exact hf k j (by omega) (by omega)
     rw [cw_plus, cw_scale, cw_scale, cw_scale] at hb
     have := Nat.mul_le_mul_left (h k r) hb
     grind
-  rw [plus, scale, scale, transport1 adj s.F] at ha
-  have e := transport0 adj s.F d 0 (by omega)
+  rw [plus, scale, scale, transport1 adj F] at ha
+  have e := transport0 adj F d 0 (by omega)
   simp only [Nat.zero_add] at e
   rw [e, ← scale, ← scale, ← plus] at ha
   apply Nat.le_of_mul_le_mul_left _ (show 0 < 3 by decide)
@@ -87,8 +87,14 @@ theorem test_layers (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
   apply monotone
   intro t r ht
   rw [Nat.zero_add]
-  have := Nat.mul_le_mul_left (3^r*s.F t) (layer_credit base adj t (by omega))
+  have := Nat.mul_le_mul_left (3^r*F t) (layer_credit base adj t (by omega))
   grind
+
+theorem test_layers (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
+    (adj : ∀ k t, k+t < d → h k (t+1) + h (k+1) t = 3*h k t)
+    (s : Majorant d) :
+    D * allWeight d (fun t => 60*s.F t) 0 ≤ value h s :=
+  test_floor base adj s.F s.K (floor_price s)
 
 def mass (d : Nat) (h : Nat → Nat → Nat) := bin d (fun k r => h k r * 2^r)
 

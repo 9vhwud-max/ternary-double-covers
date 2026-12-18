@@ -24,6 +24,8 @@ Layer tests and slicing & \texttt{Chart.layer\_sum}, \texttt{Chart.lift\_cost}\\
 Sharp four-dimensional result & \texttt{four\_exact}\\
 Four-dimensional exclusion & \texttt{optimal\_shape}, \texttt{four\_cut}\\
 Optimal pair supports & \texttt{optimal\_four\_support}\\
+Letter recovery & \texttt{Label.recover}, \texttt{Label.standard\_iff}\\
+Quotient of all optimizers & \texttt{fourteen\_classes}\\
 Exact minimum in dimension five & \texttt{five\_exact}\\
 Six-dimensional price & \texttt{integral\_price6}\\
 Finite thresholds & \texttt{through\_eight\_verified}\\
@@ -31,8 +33,14 @@ Bounds in dimensions 6--10 & \texttt{six\_verified} through \texttt{ten\_verifie
 Cube test & \texttt{Chart.Cube.vertices}\\
 Uniform bounds in Appendix~\ref{app:squares} & \texttt{square\_sharp}, \texttt{appendix\_D}\\
 Projection and soundness & \texttt{Chart.Relax.projected}, \texttt{Chart.Relax.Price.sound}\\
-Limits of linear pricing & \texttt{Chart.Relax.tower\_ceiling}, \texttt{Chart.Relax.tower\_gap}\\
+Limits of pricing & \texttt{Chart.Relax.tower\_ceiling}, \texttt{Chart.Relax.gap\_from\_nine}\\
+Exact price ceilings & \texttt{Chart.Relax.exact\_nine} through \texttt{exact\_eleven}\\
 Matching layer certificates & \texttt{Chart.Relax.attain}\\
+Nonlinear layer bounds & \texttt{step\_nine} through \texttt{step\_thirteen}\\
+Projected bounds & \texttt{projected\_eleven} through \texttt{projected\_thirteen}\\
+Integer obstruction at 489 & \texttt{Chart.Step.witness\_endpoint}, \texttt{Chart.Step.ceiling}\\
+Flag moment and bound & \texttt{Chart.Cube.flag\_diag}, \texttt{flag\_bound}\\
+Separation after rounding & \texttt{Chart.Relax.flag\_separation}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -41,8 +49,9 @@ The formal cycle proof uses a telescoping boundary identity in place of
 deleting letters. The limsup assertion is expressed by bounds with
 arbitrary positive integer precision. The equality criterion for projected
 masks, distinctness in the set version of the construction, the logarithmic
-rate, and the optional classification of letters and orbits at the end
-of Appendix~\ref{app:cut} are not separate Lean theorems.
+rate and the auxiliary labelled count $104976$ are not separate Lean
+theorems. The count of fourteen classes is formalized by an explicit
+bijection rather than the orbit-counting formula.
 
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
@@ -55,6 +64,9 @@ Appendix~D bound \texttt{appendix\_D}; the proof uses neither Python
 nor any small-dimensional premise. Appendix~\ref{app:limit} is
 formalized with denominators cleared, not floating-point arithmetic.
 The profile inequalities apply only to the specified proof system.
+The new bounds use additional local tests. Neither the integer
+histogram in Appendix~\ref{app:nonlinear} nor the rational profiles
+in Appendix~\ref{app:limit} are asserted to arise from covers.
 
 \paragraph{Finite-set adapter.}
 A separate file in \texttt{submission/} proves

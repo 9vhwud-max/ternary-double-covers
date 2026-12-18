@@ -42,14 +42,15 @@ even number of free coordinates. A binary cycle with a twisted boundary
 attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
 double cover. For arbitrary covers we prove
-$16(d+14)f(d)\ge291\cdot2^d$ by comparing adjacent one-point traces
-on a Boolean cube. Its leading coefficient $291/16$ exceeds the
-sharp limit of $18$ for a system of linear layer and slice prices.
-A finite exclusion and an integer refinement give $f(4)=21$,
-$f(5)=41$, $f(6)\ge76$, $f(7)\ge141$, $f(8)\ge262$, $f(9)\ge488$
-and $f(10)\ge914$. The bounds have Lean~4 proofs. In particular
-$f(d)>2^d$ through dimension eight; the general conjecture remains
-open here.
+$8(d+14)f(d)\ge147\cdot2^d$ using correlated edge marks on Boolean
+cubes. Its leading coefficient $147/8$ exceeds the sharp limit of
+$18$ for a system of layer and slice prices. We classify the
+four-dimensional optimizers into exactly fourteen equivalence classes.
+We obtain $f(4)=21$, $f(5)=41$ and lower bounds
+$76,141,262,489,916,1724,3261,6185$
+for dimensions six through thirteen. These bounds and the classification
+have Lean~4 proofs. In particular $f(d)>2^d$ through dimension eight;
+the general conjecture remains open here.
 \end{abstract}
 
 \section{The two thresholds}
@@ -77,8 +78,11 @@ on layers and count the pair supports of low-dimensional slices.
 Appendix~\ref{app:squares} exploits the geometry of a fixed box across
 several windows. Appendix~\ref{app:limit} proves that the increase in
 the leading coefficient cannot be obtained just by reoptimizing the
-earlier linear prices. Our uniform lower bounds still lose a factor
-of order $d$ compared with $2^d$.
+earlier linear prices. Appendix~\ref{app:nonlinear} gives the
+stronger numerical estimates in dimensions nine through thirteen
+and identifies a nine-dimensional obstruction. Appendix~\ref{app:flags}
+proves our strongest uniform bound. It still loses a factor of
+order $d$ compared with $2^d$.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -332,6 +336,7 @@ different directions through the same window.
 \input{cut.tex}
 \input{squares.tex}
 \input{limit.tex}
-\clearpage
+\input{nonlinear.tex}
+\input{flags.tex}
 \input{verification.tex}
 \end{document}

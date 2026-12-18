@@ -1,0 +1,241 @@
+\section{Dividing the budget among productive directions}
+\label{app:nonlinear}
+
+The layer prices in Appendix~\ref{app:layers} use a single linear
+compatibility correction per layer. Here an incidence has a budget
+depending only on the type of its box. We divide it equally among
+the productive directions, so the price \emph{per direction} depends
+nonlinearly on their number.
+
+\begin{theorem}\label{th:nonlinear}
+The following bounds hold for lists of boxes, allowing repetitions:
+\[
+\begin{array}{c|rrrrrrr}
+d&7&8&9&10&11&12&13\\ \hline
+f(d)\ge&141&262&489&916&1723&3245&6109 .
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Use the incidences and productive directions of
+Appendix~\ref{app:triangle}. The following budgets include a factor
+of $840$ so that all calculations can be made with integers:
+\[
+\begin{array}{c|rrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8\\ \hline
+ S(k)&0&8400&12600&18900&25200&30240&36000&42000&47250 .
+\end{array}
+\]
+Set $S(k)=15120k$ for $k\ge9$. At an incidence of type $k$ with
+$h=1$ and $r>0$, pay $s(k,r)=\lfloor S(k)/r\rfloor$ on each
+productive direction, and nothing elsewhere. For $h=1$, $r=0$ pay
+nothing. For $h\ge2$, pay $5040$ on each pair side.
+The sum at an incidence is at most $S(k)$, and $s(k,r)\ge5040$
+whenever $1\le r\le k$.
+
+We claim that a window without one-point traces can collect $50400$
+from the endpoints along any odd direction $i$ of Lemma~\ref{le:tri}.
+If there are at least five edges, there are at least ten endpoints,
+and a degree-two vertex is productive in $i$. Thus every endpoint
+pays at least $5040$.
+
+\paragraph{A sharper triangle constraint.}
+Suppose there are three edges $A,B,C$ of types $a,b,c$. Write
+$x,y,z$ for the productive counts at their respective common vertices
+$AB,AC,BC$. We have $1\le x\le\min(a,b)$ and similarly for $y,z$.
+In addition,
+\begin{equation}\label{eq:pairwise-triangle}
+ x+y+z\le 1+\min(a+b,a+c,b+c).
+\end{equation}
+Indeed, for a coordinate other than $i$, at most two distinct pair
+labels are available. If $j$ occurs as a pair side on $t$ of the
+edges, it contributes at most $\max(0,t-1)$ productive vertices,
+at most the number of pair sides in $j$ on \emph{any two} edges.
+Coordinate $i$ contributes three rather than two. This proves
+\eqref{eq:pairwise-triangle}.
+
+The price needed from this triangle is
+\begin{equation}\label{eq:nonlinear-vertex}
+ s(a,x)+s(b,x)+s(a,y)+s(c,y)+s(b,z)+s(c,z)\ge50400.
+\end{equation}
+If any edge has type at least nine, its two contributions are each
+at least $15120$, which suffices together with the other four.
+Otherwise relabel so $a$ is smallest. Both $b,c$ are at least
+$u=\max(a,z,x+y+z-1-a)$. Since $S$ is nondecreasing, it suffices
+to check \eqref{eq:nonlinear-vertex} with $b=c=u$.
+For reproducibility, the whole remaining test is:
+\begin{quote}\small
+For $1\le a,z\le8$ and $1\le x,y\le a$, compute $u$ as above.
+If $u\le8$, check
+$s(a,x)+s(u,x)+s(a,y)+s(u,y)+2s(u,z)\ge50400$.
+\end{quote}
+The kernel verifies this table in \texttt{StepPrice.lean}. See
+\texttt{StepTriangle.lean} for the geometry and \texttt{StepCharge.lean}
+for the counting argument.
+
+\paragraph{Certificates.}
+For nonnegative integral layer prices $F_t$, put
+\[
+ C'_k=2^k\sum_{t=0}^{d-k}\binom{d-k}{t}
+   \big(25200F_t+S(k)F_{t+1}\big),
+ \qquad T'=50400\sum_{t=0}^d F_t W_t.
+\]
+Then $\sum_k C'_k x_k\ge T'$. Indeed, give $25200F_t$ per one-point
+incidence on layer $t$, enough for any window with such incidences.
+For a window without any, choose an odd direction and use the
+endpoint payments just proved, multiplied by the parent price.
+Each directed endpoint determines its parent uniquely; a child at
+layer $t$ pays with $F_{t+1}$. Counting the one-point incidences as
+in Appendix~\ref{app:layers} gives the formula.
+
+Use the scalar slice bound $b$ from the preceding dimension, starting
+with $b=76$ in dimension seven. As in~\eqref{eq:round}, verify
+$C'_k+c(d+k)\le U+a2^k$ for $0\le k\le d$ and set
+$N=T'+3dcb-2a3^d$. Then $f(d)\ge\lceil N/U\rceil$.
+The first table lists the nonzero block of $F$, with its first index;
+all other prices are zero.
+\begin{center}
+\small
+\begin{tabular}{@{}crl@{}}
+\toprule
+$d$ & First index & Prices \\ \midrule
+7 & 3 & $45,90,234,439$ \\
+8 & 4 & $5,5,21,25$ \\
+9 & 4 & $462,517,1188,4037,1218$ \\
+10 & 4 & $630,714,1785,1911,11584$ \\
+11 & 4 & $10000,10250,29700,32675,51750,339178$ \\
+12 & 4 & $825,442860,0,1324422,84436,2234529,10774587$ \\
+13 & 5 & $240625,1254950,0,106295,8813910,0,0,25669479$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$d$ & $c$ & $a$ & $U$ & $N$ & $\lceil N/U\rceil$\\ \midrule
+7&87091200&1360800&1045094400&146455344000&141\\
+8&9676800&151200&125798400&32869065600&262\\
+9&2128896000&16632000&31933440000&15587321702400&489\\
+10&6773760000&26460000&115153920000&105389512905600&916\\
+11&241920000000&472500000&4596480000000&7915235104224000&1723\\
+12&10631706624000&20652786000&212749092864000&690316635936312000&3245\\
+13&33530112000000&32744250000&737662464000000&4506219620964230400&6109\\
+\bottomrule
+\end{tabular}
+\end{center}
+The calculations in \texttt{Ternary/StepNine.lean} and \texttt{StepFurther.lean} use only the
+six-dimensional lower bound and the new prices. In particular, the
+seven-dimensional row does not require a separate integer cut on
+six-dimensional histograms.
+\end{proof}
+
+\subsection*{Keeping the prices on slices}
+\begin{theorem}\label{th:projected}
+We have $f(11)\ge1724$, $f(12)\ge3261$ and $f(13)\ge6185$.
+\end{theorem}
+\begin{proof}
+We can do better than the last three rows by retaining a function of
+the type on a slice rather than just its total number of boxes. Start
+in dimension seven at $g_7(k)=c$, $b_7=141c$. For $8\le n\le d$ use
+\[
+\begin{aligned}
+ g_n(k)&=(n-k)g_{n-1}(k)+2k g_{n-1}(k-1)+C'_k(n,F_n),\\
+ b_n&=3n b_{n-1}+T'(n,F_n).
+\end{aligned}
+\]
+A term with zero prefactor is omitted. The last terms are the
+nonlinear layer prices just proved at rank $n$. By slicing, we have
+$\sum_k g_n(k)x^{(n)}_k\ge b_n$ for any cover at that rank.
+
+Here are the three schedules. Each entry $t:v$ means $F_{n,t}=v$;
+all unlisted entries vanish, including those at unlisted ranks.
+\begin{center}\footnotesize
+\begin{tabular}{@{}crl@{}}\toprule
+Target & $n$ & Nonzero prices $t:v$ \\ \midrule
+11&9&$8:217000,\ 9:4525381$\\
+&11&$4:560000,\ 5:353500,\ 6:1187550,\ 7:715075$\\
+\midrule
+12&10&$9:257731352$\\
+&11&$4:64512000,\ 10:5331544413$\\
+&12&$5:292812800,\ 6:945264320,\ 7:720121696,\ 8:1302102128$\\
+\midrule
+13&11&$4:19663560000,\ 10:458909663020$\\
+&12&$5:90118224000$\\
+&13&$6:2411633817600,\ 7:1410111629640,\ 8:4487873587932,$\\
+&&$9:2105416277814,\ 11:57068260344403$\\
+\bottomrule\end{tabular}
+\end{center}
+At rank $d$ verify $g_d(k)\le U+a2^k$ for $0\le k\le d$. The
+last column is the slack $b_d-2a3^d-(m_0-1)U$, where $m_0$ is
+the claimed lower bound.
+\begin{center}\scriptsize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$d$ & $c$ & $a$ & $U$ & Slack\\ \midrule
+11&1008000000&38556000000&65028096000000&45342019296000\\
+12&87091200000&44089920000000&119391584256000000&48994364229552000\\
+13&20820240000000&146860767900000000&664861884825600000000&387722951759764051200\\
+\bottomrule\end{tabular}
+\end{center}
+Thus $U f(d)\ge b_d-2a3^d>(m_0-1)U$. After rank seven we round
+only at the last step. The file \texttt{ProjectedBounds.lean}
+verifies the schedules by integer arithmetic.
+\end{proof}
+
+\subsection*{An integer obstruction in dimension nine}
+The new result is still short of $512$. In fact the following
+integer histogram explains why changing the endpoint payments alone
+will not close the gap:
+\[
+ x=(0,11,0,46,100,82,103,74,73,0).
+\]
+It has size $489$, volume $39366$ and slice sum
+$\sum_k(9+k)x_k=7080\ge27\cdot262$. It is a test vector, not an
+assertion that such a cover exists. For the ten layer prices $F_t$
+taken one at a time, setting $F_t=1$ and all other prices zero,
+the slacks $\sum_k C'_k x_k-T'$ in order from $t=0$ are
+\[
+\begin{array}{rrrrr}
+0&641741760&676333440&62602560&9853440\\
+10839360&2889600&235200&672000&134400 .
+\end{array}
+\]
+Superposition proves feasibility for every nonnegative price vector.
+
+\begin{theorem}\label{th:nine-limit}
+In dimension nine, the bound $489$ is sharp for the scalar slice
+bound $262$, volume, and the layer inequalities above. This remains
+true if the endpoint payments are varied by layer, type and number
+of productive directions, subject to the local tests below, and if
+all the linear layer rows of Appendix~\ref{app:layers} are included.
+\end{theorem}
+\begin{proof}
+At type $k$ on layer $t$, allow an arbitrary nonnegative payment
+$p(r)$ per productive direction from a total budget $S$, hence
+$rp(r)\le S$. Require the triangle test for all triples satisfying
+\eqref{eq:pairwise-triangle} and the individual type bounds.
+For $1\le k\le8$ use three equal types $k$ and the following triples
+$(x,y,z)$ in increasing order of $k$:
+\[
+ (1,1,1),\ (1,2,2),\ (2,2,3),\ (3,3,3),\
+ (3,4,4),\ (4,4,5),\ (5,5,5),\ (5,6,6).
+\]
+Each triple sums to $2k+1$. Consequently
+\[
+ 50400F_{t+1}\le2(p(x)+p(y)+p(z))
+ \le 2S(1/x+1/y+1/z).
+\]
+The resulting lower bound on $S$ is exactly $S(k)F_{t+1}$ from
+the table. Types zero and nine have count zero in the witness.
+Thus any such admissible budget gives a row no stronger on this
+histogram.
+
+For~\eqref{eq:K}, average the three tests $r=q=x,y,z$ with weights
+proportional to $1/x,1/y,1/z$. The multiplier cancels, giving
+$840K(k,t)\ge25200F_t+S(k)F_{t+1}$ at the eight types.
+All stated rows therefore hold on the same integer vector.
+In particular they cannot imply that its size is at least $490$.
+The proof imposes no consistency across actual individual slices or
+across different windows; these would be additional information.
+\end{proof}

@@ -10,16 +10,16 @@ rank eleven and use monotonicity of the normalized mass from there on.
 namespace Ternary.Chart.Relax
 
 def floorSize (n : Nat) : Nat :=
-  [2,3,6,11,21,41,76,141,262,488,914][n]?.getD 0
+  [2,3,6,11,21,41,76,141,262,489,916,1724,3261,6185][n]?.getD 0
 
--- A common denominator for t = 0,...,11.
-private def W := 62491795841475
+-- A common denominator for t = 0,...,13.
+private def W := 217283974140808575
 
 private def table : Nat → Nat → Nat
   | 0, t => 18*W/(4*t+9)
   | k+1, t => 3*table k t - table k (t+1)
 
-private theorem initial : ∀ t : Fin 12, (4*t.val+9)*table 0 t.val = 18*W := by
+private theorem initial : ∀ t : Fin 14, (4*t.val+9)*table 0 t.val = 18*W := by
   decide +kernel
 
 variable {d D : Nat} {h : Nat → Nat → Nat}
@@ -27,7 +27,7 @@ variable {d D : Nat} {h : Nat → Nat → Nat}
     (adj : ∀ k t, k+t < d → h k (t+1) + h (k+1) t = 3*h k t)
 
 include base adj in
-private theorem scaled (k t : Nat) (hd : k+t ≤ d) (hu : k+t ≤ 11) :
+private theorem scaled (k t : Nat) (hd : k+t ≤ d) (hu : k+t ≤ 13) :
     W*h k t = D*table k t := by
   induction k generalizing t with
   | zero =>
@@ -48,7 +48,7 @@ private theorem mass_aw {n : Nat} (hn : n ≤ d) :
   simpa only [mass, weighted, Nat.zero_add] using e
 
 include base adj in
-private theorem mass_eq {n : Nat} (hn : n ≤ d) (hu : n ≤ 11) :
+private theorem mass_eq {n : Nat} (hn : n ≤ d) (hu : n ≤ 13) :
     W*mass n h = D*allWeight n (table 0) 0 := by
   rw [mass_aw adj hn, weighted, weighted, ← scale, ← scale]
   apply agree
@@ -56,12 +56,13 @@ private theorem mass_eq {n : Nat} (hn : n ≤ d) (hu : n ≤ 11) :
   rw [Nat.zero_add, Nat.mul_left_comm W, scaled base adj 0 t (by omega) (by omega)]
   ac_rfl
 
-private theorem small : ∀ n : Fin 11,
+set_option maxHeartbeats 1200000 in
+private theorem small : ∀ n : Fin 14,
     2^n.val*W*floorSize n.val ≤ allWeight n.val (table 0) 0 := by
   decide +kernel
 
 include base adj in
-theorem low_mass {n : Nat} (hn : n ≤ d) (hu : n ≤ 10) :
+theorem low_mass {n : Nat} (hn : n ≤ d) (hu : n ≤ 13) :
     2^n*D*floorSize n ≤ mass n h := by
   apply Nat.le_of_mul_le_mul_left _ (by decide : 0 < W)
   rw [mass_eq base adj hn (by omega)]
@@ -69,7 +70,7 @@ theorem low_mass {n : Nat} (hn : n ≤ d) (hu : n ≤ 10) :
     (Nat.mul_le_mul_left D (small ⟨n, by omega⟩))
 
 include base adj in
-private theorem price {n b : Nat} (hn : n ≤ d) (hu : n ≤ 11) (g : Nat → Nat)
+private theorem price {n b : Nat} (hn : n ≤ d) (hu : n ≤ 13) (g : Nat → Nat)
     (hg : 2^n*W*b ≤ bin n (fun k r => table k r*2^r*g k)) :
     2^n*D*b ≤ bin n (fun k r => h k r*2^r*g k) := by
   apply Nat.le_of_mul_le_mul_left _ (by decide : 0 < W)
@@ -115,7 +116,7 @@ theorem gap (hp : 0 < D) (hd : 11 ≤ d) :
   | refl =>
     intro hn
     apply Nat.le_of_mul_le_mul_left _ (by decide : 0 < W)
-    rw [mass_eq base adj hn (Nat.le_refl _)]
+    rw [mass_eq base adj hn (by decide)]
     apply Nat.le_trans (Nat.le_of_lt (Nat.mul_lt_mul_of_pos_left eleven hp))
     exact Nat.le_of_eq (by ac_rfl)
   | @step n hn ih =>

@@ -3,19 +3,19 @@
 Can one improve the leading constant $18$ in Appendix~\ref{app:triangle}
 by varying \emph{all} layer weights and keeping the prices of boxes
 on lower-dimensional slices? We give a negative answer for a precise
-class of linear proofs. This distinguishes the extra geometric input
-in Appendix~\ref{app:squares} from changes of weights.
+class of linear proofs. We even allow the rows obtained by the
+nonlinear endpoint rule of Appendix~\ref{app:nonlinear}: once the
+local test has been made, each such row is linear in the box counts.
 
 \paragraph{The system.}
 In dimension $n$, write $(g,b)$ for the inequality $\sum_k g(k)x_k\ge b$.
 Allow every row~\eqref{eq:layer}, even replacing $K$ in~\eqref{eq:K}
-by a larger integer-valued function. Also give the system the following
-results for free:
+by a larger integer-valued function. Include every $(C',T')$ from
+Appendix~\ref{app:nonlinear} with its specified budget $S(k)$.
+In dimensions $0$ through $13$, respectively, also give the system
+the following bounds for $g=1$ as inputs:
 \[
-\begin{array}{c|rrrrrrrrrrr}
- n&0&1&2&3&4&5&6&7&8&9&10\\ \hline
- b\text{ for } g=1&2&3&6&11&21&41&76&141&262&488&914
-\end{array}
+ 2,\ 3,\ 6,\ 11,\ 21,\ 41,\ 76,\ 141,\ 262,\ 489,\ 916,\ 1724,\ 3261,\ 6185.
 \]
 Include the two nonconstant prices with lower bounds $606$ and $167$
 in Appendix~\ref{app:cut}. Close under~\eqref{eq:slice} as often as
@@ -40,7 +40,9 @@ $U>0$ and $(b-1)U<B$, so it certifies $m\ge b$. Then
 \[
  (d+1)(b-1)<18\cdot2^d .
 \]
-In fact for every $d\ge11$ we have $B\le(2^d-1)U$.
+In fact for every $d\ge9$ we have $B\le(2^d-1)U$. In dimensions
+nine through eleven the largest possible $b$ is exactly $489$, $916$
+and $1724$, respectively.
 Conversely, for every positive integer $b$ with
 $(2d+27)(b-1)<36\cdot2^d$, a layer certificate alone suffices.
 Thus $18$ is the sharp leading coefficient on the scale $2^d/d$
@@ -88,7 +90,13 @@ $q(2k+1-3q)$ is nonnegative. As $H(1,t-1)\ge2H(0,t)$ for $t\ge1$,
  \ge\sum_{t=0}^n F_tW_t\big[90H(0,t)+20tH(1,t-1)\big]
  \ge180\sum_{t=0}^n F_tW_t=3T ,
 \]
-omitting the second term at $t=0$. This proves all layer constraints.
+omitting the second term at $t=0$. For the additional rows $(C',T')$
+the same argument applies with prices $840F_t$: the table and tail
+rule give $S(k)\ge5600k$, so
+\[
+ 3(25200F_t+S(k)F_{t+1})\ge90(840F_t)+20k(840F_{t+1}).
+\]
+This proves all layer constraints.
 
 \paragraph{Size and finite inputs.}
 Write $s_n=\sum_k x^{(n)}_k$. Summing over all $t$ yields
@@ -98,18 +106,60 @@ Write $s_n=\sum_k x^{(n)}_k$. Summing over all $t$ yields
 \end{equation}
 Here we used $4t+9\ge4(t+1)$ and
 $\binom nt/(t+1)=\binom{n+1}{t+1}/(n+1)$.
-For $n=0,\ldots,11$ the integer parts of $s_n$ are
+For $n=0,\ldots,13$ the integer parts of $s_n$ are
 \[
- 2,\ 3,\ 6,\ 12,\ 23,\ 44,\ 83,\ 156,\ 296,\ 560,\ 1061,\ 2018.
+ 2,\ 3,\ 6,\ 12,\ 23,\ 44,\ 83,\ 156,\ 296,\ 560,\ 1061,\ 2018,\ 3842,\ 7330.
 \]
 Direct substitution gives integer parts $707$ and $200$ for the
 two nonconstant costs. These comparisons can be made with the common
-denominator $62491795841475$ for $H(0,t)$ through $t=11$.
+denominator $217283974140808575$ for $H(0,t)$ through $t=13$.
 Thus all finite inputs hold. The profiles respect every rule, so
 $(b-1)U<B\le U s_d$. Equation~\eqref{eq:fractional} gives the first
 claim. Also $s_{11}<2047$, and $s_{n+1}\le2s_n$ by Pascal's identity
 in~\eqref{eq:fractional} and the decrease of $H(0,t)$. This proves
-the second claim, including the effect of final rounding.
+the second claim for $d\ge11$.
+
+\paragraph{Sharp finite obstructions at nine through eleven.}
+For these three ranks replace the preceding profile by one of three
+different finite families. Their respective top rows are
+\[
+\begin{aligned}
+ x^{(9)}  &=(0,11,0,46,100,82,103,74,73,0),\\
+ x^{(10)} &=(0,21,0,1,258,0,326,69,153,88,0),\\
+ x^{(11)} &=(0,19,2,1,338,65,472,283,233,191,120,0).
+\end{aligned}
+\]
+Start each family separately, at its own rank $d$. Project down by
+\[
+ x^{(n-1)}_k=\frac{(n-k)x^{(n)}_k+2(k+1)x^{(n)}_{k+1}}{3n}.
+\]
+The top rows have volumes $2\cdot3^d$; all projections are
+nonnegative and preserve the required volume. Lower ranks are
+\emph{averages} and need not be integral. For example the first
+projections from ranks nine and ten have sizes $2360/9$ and $14671/30$, respectively.
+
+Here is the full finite test. Put $\widehat S(k)=S(k)$ through
+$k=8$ and $\widehat S(k)=5600k$ above eight. This is at most $S(k)$.
+Also $840K(k,t)\ge25200F_t+\widehat S(k)F_{t+1}$, by the balanced
+triangles in Appendix~\ref{app:nonlinear} up to eight and the diagonal
+estimate above thereafter. For each $0\le n\le d$ check its size input
+and, when applicable, the rank-four and rank-six cuts. For each
+$0\le t\le n$ check
+\[
+ \sum_{k=0}^n 2^k x^{(n)}_k
+ \left[25200\binom{n-k}{t}+\widehat S(k)\binom{n-k}{t-1}\right]
+ \ \ge\ 50400\binom nt3^{n-t},
+\]
+with out-of-range binomial coefficients zero. The $55+66+78$ comparisons
+are verified in \texttt{FiniteProfiles.lean}, using the integer entries
+$D\,2^k x^{(n)}_k/\binom nk$, where $D=2520\cdot3^d$ for
+$d=9,10$ and $D=27720\cdot3^d$ for $d=11$.
+Superposition proves both families of price inequalities for every
+nonnegative $F$. This checks all generators. The projection identity
+and linearity then check the entire closure, so $B\le489U$,
+$B\le916U$ or $B\le1724U$, respectively. These sizes are inputs, proved
+independently in Appendix~\ref{app:nonlinear}. These integer top rows
+do not exhibit individual slices, let alone actual covers.
 
 \paragraph{Matching lower certificates.}
 Take $L=d+1$, $P=d+12$, $Q=d+8$, $w_t=P^t Q^{d-t}$ on $0\le t\le d$,
@@ -131,9 +181,9 @@ factor, giving $(2d+27)m\ge36\cdot2^d$. In Lean the weights have an
 additional common factor $2^d$ to keep the cap integral.
 \end{proof}
 
-In contrast, the coefficient $291/16$ in Theorem~\ref{th:squares}
-is strictly greater than $18$. Indeed for $d>1247$ its unrounded
-bound already exceeds $18\cdot2^d/(d+1)$. The missing information
+In contrast, the coefficients $291/16$ in Theorem~\ref{th:squares}
+and $147/8$ in Theorem~\ref{th:flags} are both greater than $18$.
+For $d>623$ the latter unrounded bound exceeds $18\cdot2^d/(d+1)$. The missing information
 in the rational profiles is not their volume or their average slice
 prices: these are consistent at every rank. Tests on actual incidences,
 or new uses of integrality, are not subject to this obstruction.

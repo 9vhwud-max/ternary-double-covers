@@ -7,6 +7,12 @@ import Ternary.Squares
 import Ternary.OptimalSupport
 import Ternary.Attain
 import Ternary.Tower
+import Ternary.Fourteen
+import Ternary.ProjectedBounds
+import Ternary.NineLimit
+import Ternary.FlagBound
+import Ternary.FiniteCeiling
+import Ternary.Separation
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -22,7 +28,13 @@ import Ternary.Tower
 * `Ternary.five_upper`: exact check of the published 41-box example.
 * `Ternary.four_cut`, `Ternary.optimal_four_support`: kernel-checked classification.
 * `Ternary.five_exact`, `Ternary.through_eight_verified`: no external premise.
-* `Ternary.seven_verified` through `Ternary.ten_verified`: 141, 262, 488, 914.
+* `Ternary.fourteen_classes`: explicit bijection between Fin 14 and the quotient of optima.
+* `Ternary.step_seven` through `Ternary.step_thirteen`: 141, 262, 489, 916, 1723, 3245, 6109.
+* `Ternary.projected_eleven` through `Ternary.projected_thirteen`: 1724, 3261, 6185.
+* `Ternary.Chart.Step.witness_endpoint` and `ceiling`: integer obstruction at 489.
+* `Ternary.flag_bound`: the leading coefficient 147/8 via products of edge flags.
 * `Ternary.square_sharp`, `Ternary.appendix_D`: stronger uniform lower bounds.
-* `Ternary.Chart.Relax.tower_ceiling`, `tower_gap`, `attain`: limits of linear pricing.
+* `Ternary.Chart.Relax.tower_ceiling`, `gap_from_nine`, `attain`: limits of linear pricing.
+* `Ternary.Chart.Relax.exact_nine`, `exact_ten`, `exact_eleven`: ceilings for the full price system.
+* `Ternary.Chart.Relax.flag_separation`: strict gap after rounding from dimension 624.
 -/

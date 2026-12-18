@@ -1,6 +1,7 @@
 import Ternary.Shadow
 import Ternary.TowerBase
 import Ternary.Verified
+import Ternary.ProjectedBounds
 
 /-!
 # A limitation even with arbitrarily many projected inequalities
@@ -14,10 +15,11 @@ namespace Ternary.Chart.Relax
 open Lower
 
 inductive Price : Nat → (Nat → Nat) → Nat → Prop where
-  | small {n} : n ≤ 10 → Price n (fun _ => 1) (floorSize n)
+  | small {n} : n ≤ 13 → Price n (fun _ => 1) (floorSize n)
   | four : Price 4 price4 606
   | six : Price 6 price6 167
   | layer {n} (s : Majorant n) : Price n (layerPrice s) (allWeight n (fun t => 60*s.F t) 0)
+  | nonlinear {n} (F : Nat → Nat) : Price n (Step.budget n F) (allWeight n (fun t => 50400*F t) 0)
   | slice {n g b} : Price n g b → Price (n+1) (up n g) (3*(n+1)*b)
   | combine {n f g p b c e} (i j a z l : Nat) : Price n f b → Price n g c → 0 < l →
       (∀ k, k ≤ n → i*f k+j*g k+a*2^k ≤ l*p k+z*2^k) →
@@ -35,15 +37,32 @@ private theorem price_arith {i j a z l e V u v w r s : Nat}
   apply Nat.le_of_mul_le_mul_left _ hl
   grind
 
-theorem Price.test (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
+private theorem step_floor (k : Nat) : 5600*k ≤ Step.score k := by
+  by_cases h : k ≤ 8
+  · exact (show ∀ j : Fin 9, 5600*j.val ≤ Step.score j.val by decide +kernel) ⟨k,by omega⟩
+  · obtain ⟨u,rfl⟩ := Nat.exists_eq_add_of_le (show 9 ≤ k by omega)
+    rw [Nat.add_comm 9]
+    change 5600*(u+9) ≤ 15120*(u+9)
+    omega
+
+/-- Any coherent profile satisfying the generating rows tests the full closure. -/
+theorem Price.extend (h0 : h 0 0 = 2*D)
     (adj : ∀ k t, k+t < d → h k (t+1) + h (k+1) t = 3*h k t)
+    (small : ∀ n, n ≤ d → n ≤ 13 → 2^n*D*floorSize n ≤ mass n h)
+    (four : 4 ≤ d → 2^4*D*606 ≤ evalPrice h 4 price4)
+    (six : 6 ≤ d → 2^6*D*167 ≤ evalPrice h 6 price6)
+    (layer : ∀ n, n ≤ d → ∀ s : Majorant n,
+      2^n*D*allWeight n (fun t => 60*s.F t) 0 ≤ evalPrice h n (layerPrice s))
+    (nonlin : ∀ n, n ≤ d → ∀ F : Nat → Nat,
+      2^n*D*allWeight n (fun t => 50400*F t) 0 ≤ evalPrice h n (Step.budget n F))
     (p : Price n g b) (hn : n ≤ d) :
     2^n*D*b ≤ evalPrice h n g := by
   induction p with
-  | small hu => rw [const_eval,Nat.one_mul]; exact low_mass base adj hn hu
-  | four => exact four_price base adj hn
-  | six => exact six_price base adj hn
-  | layer s => exact eval_layer base adj hn s
+  | small hu => rw [const_eval,Nat.one_mul]; exact small _ hn hu
+  | four => exact four hn
+  | six => exact six hn
+  | layer s => exact layer _ hn s
+  | nonlinear F => exact nonlin _ hn F
   | @slice n g b _ ih =>
     rw [projected adj hn, Nat.pow_succ]
     exact Nat.le_trans (Nat.le_of_eq (by ac_rfl))
@@ -56,13 +75,30 @@ theorem Price.test (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
       intro k r ee
       apply Nat.mul_le_mul_left
       simpa using hc k (by omega)
-    rw [eval_combine,eval_combine,vol_eval base adj hn,Nat.zero_mul,Nat.add_zero] at he
+    rw [eval_combine,eval_combine,vol_eval h0 adj hn,Nat.zero_mul,Nat.add_zero] at he
     exact he
 
-private theorem small_real (hn : n ≤ 10) (L : List (Box n)) (hL : Double L) :
+theorem Price.test (base : ∀ t, t ≤ d → (4*t+9)*h 0 t = 18*D)
+    (adj : ∀ k t, k+t < d → h k (t+1) + h (k+1) t = 3*h k t)
+    (p : Price n g b) (hn : n ≤ d) :
+    2^n*D*b ≤ evalPrice h n g := by
+  have h0 : h 0 0 = 2*D := by have := base 0 (by omega); omega
+  refine Price.extend h0 adj (fun _ => low_mass base adj) (four_price base adj)
+    (six_price base adj) (fun _ hn => eval_layer base adj hn) ?_ p hn
+  intro n hn F
+  have he := eval_floor base adj hn (fun t => 840*F t)
+    (fun k t => 25200*F t + F (t+1)*Step.score k) (by
+      intro k t _ _
+      have := Nat.mul_le_mul_left (F (t+1)) (step_floor k)
+      grind)
+  simp only [← Nat.mul_assoc, Nat.reduceMul] at he
+  exact he
+
+private theorem small_real (hn : n ≤ 13) (L : List (Box n)) (hL : Double L) :
     floorSize n ≤ L.length := by
-  have hh : n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4 ∨ n=5 ∨ n=6 ∨ n=7 ∨ n=8 ∨ n=9 ∨ n=10 := by omega
-  rcases hh with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
+  have hh : n=0 ∨ n=1 ∨ n=2 ∨ n=3 ∨ n=4 ∨ n=5 ∨ n=6 ∨ n=7 ∨ n=8 ∨ n=9 ∨ n=10 ∨
+      n=11 ∨ n=12 ∨ n=13 := by omega
+  rcases hh with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl
   · have e := Chart.volume hL
     change total L (fun _ => 1) = 2 at e
     rw [total_const,Nat.one_mul] at e
@@ -75,8 +111,11 @@ private theorem small_real (hn : n ≤ 10) (L : List (Box n)) (hL : Double L) :
   · exact six_verified hL
   · exact seven_verified hL
   · exact eight_verified hL
-  · exact nine_verified hL
-  · exact ten_verified hL
+  · exact step_nine hL
+  · exact step_ten hL
+  · exact projected_eleven hL
+  · exact projected_twelve hL
+  · exact projected_thirteen hL
 
 theorem Price.sound (p : Price n g b) (L : List (Box n)) (hL : Double L) :
     b ≤ total L (fun x => g (pairs x)) := by
@@ -84,6 +123,7 @@ theorem Price.sound (p : Price n g b) (L : List (Box n)) (hL : Double L) :
   | small hu => rw [total_const, Nat.one_mul]; exact small_real hu L hL
   | four => exact four_cut L hL
   | six => exact integral_price6 L hL
+  | nonlinear F => exact Step.layer F hL
   | layer s =>
     have hb := Nat.le_trans (layer_charge hL s.F) (s.bound_all hL)
     rw [layer_total (fun t => 60*s.F t), layer_units] at hb

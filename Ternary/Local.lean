@@ -14,7 +14,7 @@ open Ternary.Lower
 
 variable {d : Nat}
 
-private theorem two_entries {α : Type} {U : List α} {a b : α} (h : U.length = 2)
+theorem two_entries {α : Type} {U : List α} {a b : α} (h : U.length = 2)
     (ha : a ∈ U) (hb : b ∈ U) (hne : a ≠ b) :
     U = [a,b] ∨ U = [b,a] := by
   cases U with
@@ -40,7 +40,7 @@ theorem deg_sum (E : List (Box d)) (i : Fin d)
       rcases h3 with rfl|rfl|rfl <;>
         simp [sliceEdges, e, Side.hit] at h ⊢ <;> omega
 
-private theorem omit_exists (E : List (Box d)) (i : Fin d)
+theorem omit_exists (E : List (Box d)) (i : Fin d)
     (hp : ∀ b ∈ E, isPair (axis b i) = 1)
     (he : ∀ v, (sliceEdges E i v).length % 2 = 0) (ho : E.length % 2 = 1) (u : Fin 3) :
     ∃ b ∈ E, axis b i = .omitOne u := by
@@ -59,7 +59,7 @@ private theorem omit_exists (E : List (Box d)) (i : Fin d)
   rw [h₁] at h₂
   omega
 
-private theorem incident_at {E : List (Box d)} {i : Fin d} {b : Box d} {u v : Fin 3}
+theorem incident_at {E : List (Box d)} {i : Fin d} {b : Box d} {u v : Fin 3}
     (hb : b ∈ E) (e : axis b i = .omitOne u) (h : v ≠ u) : b ∈ sliceEdges E i v := by
   exact List.mem_filter.mpr ⟨hb, by simp [e, Side.hit, h]⟩
 
@@ -152,7 +152,7 @@ private theorem triangle_coord (u : Cut) (a b c : Side)
         | none => revert r s t; decide
         | some v => revert r s t v; decide
 
-private def distance (a b : Box d) :=
+def distance (a b : Box d) :=
   sumI fun j => diff (axis a j) (axis b j)
 
 /-- The sum of the three productive counts is bounded by the sum of
@@ -176,7 +176,7 @@ private theorem triangle_sum (i : Fin d) (a b c : Box d)
   simp only [sumI_add, sumI_mul, sumI_delta, sumI_pairs] at h
   exact h
 
-private theorem vertex (E : List (Box d)) (i : Fin d)
+theorem vertex (E : List (Box d)) (i : Fin d)
     (hp : ∀ b ∈ E, isPair (axis b i) = 1)
     (he : ∀ v, (sliceEdges E i v).length % 2 = 0)
     (ht : E.length = 3) (v : Fin 3) {u w : Fin 3}

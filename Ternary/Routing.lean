@@ -13,18 +13,16 @@ namespace Ternary.Chart
 open Lower
 variable {d : Nat} {L : List (Box d)}
 
-private theorem constant_axes (n a : Nat) : sumI (fun _ : Fin n => a) = n*a := by
-  induction n with
-  | zero => simp [sumI]
-  | succ n ih => rw [sumI, ih, Nat.succ_mul, Nat.add_comm]
+private theorem mul_end {n : Nat} (f : Fin n → Nat) (b : Nat) :
+    sumI (fun i => f i*b) = b*sumI f := by simp only [Nat.mul_comm _ b,sumI_mul]
 
 private def routePrice (L : List (Box d)) (i j : Fin d) (b : Box d) (c : Window d) :=
-  good L c i * (if j=i then 1 else 0) + isPair (axis b i) * ex L c i
+  good L c i * (if j=i then 1 else 0) + isPair (axis b i) * ex L c i * isPair (axis b j)
 
 private theorem routePrice_sum (L : List (Box d)) (b : Box d) (c : Window d) :
-    sumI (fun i => sumI (fun j => routePrice L i j b c)) = goodN L c + d*excluded L c b := by
+    sumI (fun i => sumI (fun j => routePrice L i j b c)) = goodN L c + pairs b*excluded L c b := by
   unfold routePrice
-  simp only [sumI_add, constant_axes, sumI_mul, sumI_delta, Nat.mul_one]
+  simp only [sumI_add, sumI_mul, sumI_pairs, sumI_delta, Nat.mul_one, mul_end]
   rfl
 
 private theorem route_pair (P Q : Nat) (h : Double L) (i j : Fin d) :
@@ -41,8 +39,8 @@ private theorem route_pair (P Q : Nat) (h : Double L) (i j : Fin d) :
     rcases ht with ht|ht <;> simp [rectangle, routePrice, good_flip, ht]
   · have hp (b : Box d) :
         walk P Q b (routePrice L i j b) =
-          walk P Q b (fun c => isPair (axis b i) * ex L (flip b (flip b c i) j) i) := by
-      have hv (c : Window d) : routePrice L i j b c = isPair (axis b i)*ex L c i := by
+          walk P Q b (fun c => isPair (axis b i) * ex L (flip b (flip b c i) j) i * isPair (axis b j)) := by
+      have hv (c : Window d) : routePrice L i j b c = isPair (axis b i)*ex L c i*isPair (axis b j) := by
         simp [routePrice, Ne.symm he]
       have ew := walk_flip P Q b i (fun c => routePrice L i j b (flip b c j))
       rw [walk_flip] at ew
@@ -50,17 +48,25 @@ private theorem route_pair (P Q : Nat) (h : Double L) (i j : Fin d) :
     simp only [hp, walk_total]
     exact census_mono P Q (fun c => rectangle_bound h c i j he)
 
-theorem route (P Q : Nat) (h : Double L) :
+/-- The second routed direction must be a pair of the destination box.
+Keeping this factor rather than the ambient dimension improves the moment. -/
+theorem route_tight (P Q : Nat) (h : Double L) :
     total L (fun b => walk P Q b (Cube.allSquares b L)) ≤
-      census P Q (fun c => total (units L c) (fun b => goodN L c + (d+1)*excluded L c b)) := by
+      census P Q (fun c => total (units L c) (fun b => goodN L c + pairs b*excluded L c b)) := by
   have he := sumI_mono (fun i => sumI_mono (fun j => route_pair P Q h i j))
   simp only [sumI_swap, ← walk_axes, routePrice_sum] at he
   apply Nat.le_trans he
   rw [walk_total]
+  exact Nat.le_refl _
+
+theorem route (P Q : Nat) (h : Double L) :
+    total L (fun b => walk P Q b (Cube.allSquares b L)) ≤
+      census P Q (fun c => total (units L c) (fun b => goodN L c + (d+1)*excluded L c b)) := by
+  apply Nat.le_trans (route_tight P Q h)
   apply census_mono
   intro c
   apply total_le
   intro b _
-  exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.le_succ d)) _
+  exact Nat.add_le_add_left (Nat.mul_le_mul_right _ (Nat.le.step (pairs_le b))) _
 
 end Ternary.Chart

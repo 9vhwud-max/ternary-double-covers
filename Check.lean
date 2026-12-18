@@ -61,6 +61,54 @@ import Ternary
 #print axioms Ternary.Chart.Relax.tower_gap
 #print axioms Ternary.Chart.Relax.attain
 
+-- Classification, nonlinear layer tests and translated edge flags.
+#print axioms Ternary.Label.iso_equivalence
+#print axioms Ternary.Label.split_optimal
+#print axioms Ternary.Label.recover
+#print axioms Ternary.Label.standard_iff
+#print axioms Ternary.Label.exhaustive
+#print axioms Ternary.Label.separate
+#print axioms Ternary.Label.model_valid
+#print axioms Ternary.fourteen_classes
+#print axioms Ternary.Chart.Step.triangle
+#print axioms Ternary.Chart.Step.layer
+#print axioms Ternary.step_seven
+#print axioms Ternary.step_eight
+#print axioms Ternary.step_nine
+#print axioms Ternary.step_ten
+#print axioms Ternary.step_eleven
+#print axioms Ternary.step_twelve
+#print axioms Ternary.step_thirteen
+#print axioms Ternary.projected_eleven
+#print axioms Ternary.projected_twelve
+#print axioms Ternary.projected_thirteen
+#print axioms Ternary.Chart.Step.witness_counts
+#print axioms Ternary.Chart.Step.witness_layers
+#print axioms Ternary.Chart.Step.witness_linear
+#print axioms Ternary.Chart.Step.witness_endpoint
+#print axioms Ternary.Chart.Step.ceiling
+#print axioms Ternary.Chart.route_tight
+#print axioms Ternary.Chart.Cube.Flag.vertices
+#print axioms Ternary.Chart.Cube.flag_diag
+#print axioms Ternary.flag_bound
+#print axioms Ternary.Chart.Relax.paid_all
+#print axioms Ternary.Chart.Relax.profile9
+#print axioms Ternary.Chart.Relax.profile10
+#print axioms Ternary.Chart.Relax.profile11
+#print axioms Ternary.Chart.Relax.exact_nine
+#print axioms Ternary.Chart.Relax.exact_ten
+#print axioms Ternary.Chart.Relax.exact_eleven
+#print axioms Ternary.Chart.Relax.gap_from_nine
+#print axioms Ternary.Chart.Relax.flag_separation
+
+example : (∀ i j : Fin 14, Ternary.Label.represent i = Ternary.Label.represent j → i = j) ∧
+    (∀ Q : Ternary.Label.Classes, ∃ i : Fin 14, Ternary.Label.represent i = Q) :=
+  Ternary.fourteen_classes
+example {L : List (Ternary.Box 9)} (h : Ternary.Double L) : 489 ≤ L.length :=
+  Ternary.step_nine h
+example {d : Nat} {L : List (Ternary.Box d)} (h : Ternary.Double L) :
+    147*2^d ≤ 8*(d+14)*L.length := Ternary.flag_bound h
+
 -- Check theorem types as well as the axiom sets.
 example : Ternary.FourCut := Ternary.four_cut
 example {d : Nat} (hd : 1 ≤ d) (hu : d ≤ 8)

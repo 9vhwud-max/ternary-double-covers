@@ -1,0 +1,221 @@
+\section{A stronger uniform bound from marked edges}\label{app:flags}
+The previous appendix changes how much each triangle endpoint pays.
+We now couple payments on different faces of a box. We retain a
+signed difference on an edge together with a specified second direction;
+we call this pair of data a flag. After summation the signed terms
+form squares.
+
+\begin{theorem}\label{th:flags}
+For every $d\ge1$,
+\[
+ \boxed{\quad 8(d+14) f(d)\ \ge\ 147\cdot 2^d .\quad}
+\]
+In particular $\liminf_{d\to\infty} d f(d)/2^d\ge147/8=18.375$.
+\end{theorem}
+\begin{proof}
+Use the notation of Appendix~\ref{app:squares}, including $L=d+1$,
+the unnormalized weights $P=d+12,Q=d+8$, and the exclusion count $t$
+(which is not a layer index here). First, the injection used
+in~\eqref{eq:square-full} gives the sharper bound
+\[
+ F_4\le\sum wkt.
+\]
+Indeed the second direction $j$ is a pair side of the \emph{destination}
+box $P_{ab}$, just like $i$. Its number of choices is bounded by
+$k(P_{ab})$, not merely by $L$.
+
+\paragraph{Two flags on an edge.}
+Again take an abstract Boolean $3$-cube with any subset of its edges
+marked. For a vertex $v$, write $v^i$ for its neighbour in direction
+$i$, $x_i=x_i(v)$ for the incident mark in that direction, and $R_v$
+for the number of incident fully marked faces. For distinct $i,j$ set
+\[
+ A_{ij}=(x_j-x_j(v^i))(1-x_i(v^j)),\qquad
+ B_{ij}=(x_j-x_j(v^i))x_i(v^j).
+\]
+These signed differences distinguish whether the opposite $i$-edge
+is unmarked or marked. Define the slack
+\[
+ S_v=19\sum_i x_i+20R_v-30\sum_{i<j}x_ix_j
+      -\sum_i x_i(4A_{ij}A_{i\ell}+3B_{ij}B_{i\ell}),
+\]
+where in the last sum $j,\ell$ are the two directions other than $i$.
+The local inequality is $\sum_v S_v\ge0$. It is checked for all
+$2^{12}$ edge markings in \texttt{Ternary/FlagTest.lean}: assign each
+edge a bit indexed by its direction and the two coordinates off that
+direction, then sum the displayed expression over the eight vertices.
+The code separates positive and negative terms to use natural numbers.
+
+\paragraph{Repeated directions.}
+As in Appendix~\ref{app:squares}, fix a box occurrence, a starting
+incident window and an ordered triple of pair directions, sampled
+with replacement. Pull back the good-edge marks along the three
+flips. Even if two directions coincide, the three abstract axes are
+distinct. For each pair of coincident axes we can subtract
+$10x-5y$ from $S_v$ before summing, where $x$ is the mark in the
+repeated direction and $y$ is the mark in the remaining direction.
+
+Here is the small check for this correction. When the first two
+directions coincide and the last is different, the projected square
+has four bits: at the starting vertex $x,y$, and on the opposite
+edges $c,a$, respectively. Thus the three incident marks are
+$(x,x,y)$, and the six translated marks $x_j(v^i)$ in lexicographic
+order of $(i,j)$ with $i\ne j$ are $(x,a,x,a,c,c)$. Write
+$D(x,y,a,c)$ for the corresponding $S_v-10x+5y$. For all $16$ choices
+of the bits, direct substitution gives
+\[
+ D(x,y,a,c)+D(x,a,y,c)+D(c,y,a,x)+D(c,a,y,x)\ge0 .
+\]
+The eight abstract vertices count each summand twice. Cyclic
+permutation gives the other placements of the repeated direction.
+If all three coincide, $S_v=27x\ge3(10x-5x)$, so all three corrections
+apply simultaneously. These checks are in
+\texttt{Ternary/FlagDiagWalk.lean}.
+
+\paragraph{Averaging.}
+Sum over triples and starts with weight $w$. Each abstract vertex
+gives the same sum as the origin, by the weight-preserving flips.
+For a fixed start and a fixed first direction $i$, summing the first
+flag product over the two other directions gives
+\[
+ \sum_{j,\ell}x_i A_{ij}A_{i\ell}
+   = x_i\left(\sum_j A_{ij}\right)^2\ge0 ,
+\]
+and likewise for $B$. Here $j,\ell$ range independently over all
+$k$ pair directions, including $i$, interpreting the flags by the
+same formulas on the pulled-back cube. This is why no independence
+assumption on the marks is needed. The other two centre positions
+give the same sums. Since the products enter the slack with a minus sign,
+dropping their aggregate only increases the total slack.
+
+For one placement of an equal pair the total correction is
+$10kq-5kq=5kq$ at a start. The three pair products together have
+sum $3kq^2$, the degrees sum to $3k^2q$, and the fully marked faces
+sum to $3kR$, where $R$ includes repetitions as before. Thus, for
+each fixed box,
+\[
+ \sum_D w(90kq^2+15kq)\le\sum_D w(57k^2q+60kR).
+\]
+Divide by $3k$ when $k>0$; for $k=0$ all terms vanish. Summing over
+the boxes and using $\sum wR=F_4+\sum wq$ and $F_4\le\sum wkt$ gives
+\begin{equation}\label{eq:flagmoment}
+ \sum w\,30q^2\le\sum w(19kq+15q+20kt).
+\end{equation}
+
+\paragraph{Prices and the two local regimes.}
+In units of $1/768$, set
+\[
+ g=\begin{cases}100r+156q,& h=1,\\167k,& h\ge2.\end{cases}
+ \qquad G_0=(g-167t)/768 .
+\]
+A triangle gives $6\cdot256=1536$, and a larger odd direction pays
+at least $2\cdot100+8\cdot167=1536$. Exactly as in~\eqref{eq:newmass},
+\begin{equation}\label{eq:flagmass}
+ 1536Q(P+3Q)^d\le768Q\sum w+P\sum w(g-167t).
+\end{equation}
+Put $B_k=96L+192k+118$ and define
+\[
+ J=\tfrac38 L(g-167t)+58q(2k+1-3r)
+      +4(19kq+15q+20kt-30q^2).
+\]
+By~\eqref{eq:compat} and~\eqref{eq:flagmoment},
+$\tfrac38 L\sum w(g-167t)\le\sum wJ$. We claim
+\begin{equation}\label{eq:peak}
+ 1176J\le \max\{B_k^2,94080k^2\}.
+\end{equation}
+When $h=1$, write $m'=r-q$ and $\delta=75L-348q$. Then
+$J=qB_k-294q^2+\delta m'/2$. It suffices to show
+$(B_k-588q)^2\ge588\delta m'$. For $\delta\le0$ this is immediate.
+Otherwise $q<75L/348$, so $21L-48q\ge0$; using $k\ge q+m'$ gives
+$B_k-588q\ge192m'+\delta$. The square of the right side is at least
+$768\delta m'$.
+
+When $h\ge2$, the left side of~\eqref{eq:peak} is instead
+$73647L(k-t)+94080kt$. This is affine in $0\le t\le k$. At $t=0$
+use $4\cdot96\cdot192=73728\ge73647$; at $t=k$ use the second
+branch of the maximum. Combining the estimate with~\eqref{eq:flagmass}
+and summing on each box gives
+\begin{align}
+ 677376LQ(P+3Q)^d &\le
+ \sum_{B\in\mathcal B}\max\{H(k),G(k)\}(2Q)^k(P+Q)^{d-k},
+ \label{eq:twobranch}
+\end{align}
+where the two functions below include the base term $441L\cdot768Q$.
+
+\paragraph{A two-branch envelope.}
+Write $L=d+1$, $P=d+12$, $Q=d+8$, and put
+\[
+\begin{aligned}
+ H(k)&=338688LQ+P(96L+192k+118)^2,\\
+ G(k)&=338688LQ+94080Pk^2,\qquad M=36864LQ(d+14).
+\end{aligned}
+\]
+We claim
+\[
+ \max\{H(k),G(k)\}\,Q^k(Q+2)^{d-k}\le M(Q+1)^d
+ \qquad(0\le k\le d).
+\]
+For $H$ the $136$ cases with $d<16$ follow by direct evaluation.
+Suppose $d\ge16$ and put $n=2k-d$. The sign of the forward
+difference of the weighted expression is the sign of
+$D=QH(k+1)-(Q+2)H(k)$. Expanding gives
+\[
+\begin{aligned}
+ n=-4-m,\ m\ge0:\quad D={}&14592d^2+1922104d-8840544\\
+ &+mP(36864d-360192-18432m),\\
+ n\ge0:\quad D={}&-132864d^2+1298488d+4909728\\
+ &+nP(212736-36864d-18432n).
+\end{aligned}
+\]
+The first is nonnegative since $m\le d-4$ and the second is
+nonpositive. Thus some maximizer has $-3\le n\le1$.
+Write $k=r+i$, $d-k=r+j$, with $r=\min(k,d-k)$,
+and let $A=Q(Q+2)$. For each of
+$(i,j)=(0,3),(0,2),(0,1),(0,0),(1,0)$, the polynomial
+\[
+ M(Q+1)^{i+j}(A+r)-H(r+i)Q^i(Q+2)^j A
+\]
+has nonnegative coefficients in $r$ upon substituting $d=2r+i+j$.
+The claim for $H$ now follows from
+$(A+r)A^r\le A(A+1)^r$ and $A+1=(Q+1)^2$.
+
+For $2k\le d$, $96L+192k+118\ge384k$ gives $G(k)\le H(k)$.
+On the upper half, $2k(Q-k)\ge 8d$, so
+\[
+ QG(k+1)-(Q+2)G(k)
+ =94080P\big[2k(Q-k)+Q\big]-677376LQ\ge0.
+\]
+It suffices to bound the endpoint $k=d$. Put
+\[
+ B=6Q^3+6dQ^2+3d(d-1)Q+d(d-1)(d-2).
+\]
+The cubic binomial truncation gives $BQ^d\le6Q^3(Q+1)^d$.
+The polynomial $MB-6Q^3G(d)$ has coefficients in ascending
+order of $d$
+\[
+ (4359979008,8940552192,2738405376,302505984,
+   15588864,723456,25344),
+\]
+all positive. This proves the envelope, including the competing
+endpoint. The integer checks are in \texttt{PeakEnvelope.lean}.
+Equivalently, since $P+Q=2(Q+2)$ and $P+3Q=4(Q+1)$,
+\[
+ 2^d\max\{H(k),G(k)\}(2Q)^k(P+Q)^{d-k}\le M(P+3Q)^d .
+\]
+Sum the last inequality over the boxes and use~\eqref{eq:twobranch}.
+After cancellation $677376LQ\,2^d\le mM$; dividing by $4608LQ$
+proves the theorem.
+\end{proof}
+
+The improvement from $291/16$ to $147/8$ is uniform in $d$. It uses
+comparisons of translated marks that do not appear in the proof system
+of Appendix~\ref{app:limit}. In fact the improvement over that system
+survives final rounding. For $d\ge624$,
+\[
+ \frac{147\cdot2^d}{8(d+14)}-\frac{18\cdot2^d}{d+1}
+ =\frac{3(d-623)2^d}{8(d+14)(d+1)}\ge1,
+\]
+since $2^d\ge8(d+14)(d+1)$ by induction from $d=13$. Thus any
+integer $b$ certified by Theorem~\ref{th:limit}'s system satisfies
+$b<f(d)$ by the flag estimate alone. The ratio of $2^d$ to this
+estimate nevertheless still grows linearly in $d$.

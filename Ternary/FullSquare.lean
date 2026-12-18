@@ -326,7 +326,7 @@ theorem full_local (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
 
 private theorem rect_pair (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
     (b p : Box d) (hu : units L c = [b,p] ∨ units L c = [p,b]) :
-    rectangle L b c i j ≤ isPair (axis p i) * ex L (flip p (flip p c i) j) i := by
+    rectangle L b c i j ≤ isPair (axis p i) * ex L (flip p (flip p c i) j) i * isPair (axis p j) := by
   have alt (x : Window d) (k : Fin d) : good L x k = 0 ∨ good L x k = 1 := by
     unfold good
     split
@@ -345,13 +345,13 @@ private theorem rect_pair (h : Double L) (c : Window d) (i j : Fin d) (hne : i �
   · simp [ea]
   rcases alt (flip b c j) i with eb|eb
   · simp [eb]
-  obtain ⟨en, em, ep, -⟩ := full_local h c i j hne b p hu ei ej ea eb
+  obtain ⟨en, em, ep, eq⟩ := full_local h c i j hne b p hu ei ej ea eb
   have et : (units L (flip p (flip p c i) j)).length ≠ 2 := by omega
-  simp [ex, ei, ej, ea, eb, em, ep, et]
+  simp [ex, ei, ej, ea, eb, em, ep, eq, et]
 
 theorem rectangle_bound (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j) :
     total (units L c) (fun b => rectangle L b c i j) ≤
-      total (units L c) (fun p => isPair (axis p i) * ex L (flip p (flip p c i) j) i) := by
+      total (units L c) (fun p => isPair (axis p i) * ex L (flip p (flip p c i) j) i * isPair (axis p j)) := by
   by_cases hi : good L c i = 1
   · have he := (good_shape (good_prod h c i hi)).1
     obtain ⟨b,p,hu⟩ : ∃ b p, units L c = [b,p] := by
