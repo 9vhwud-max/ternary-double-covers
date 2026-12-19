@@ -1,0 +1,122 @@
+\section{Eleven flag squares}\label{app:gram}
+We continue to use the notation of Appendix~\ref{app:flags} but
+allow flags that also detect an \emph{unmarked} distinguished edge.
+This improves the preceding bound for $d\ge11$ before rounding.
+
+\begin{theorem}\label{th:gram}
+For all $d\ge1$,
+\[
+ \boxed{\quad 4(4d+57)f(d)\ \ge\ 297\cdot 2^d .\quad}
+\]
+In particular $\liminf_{d\to\infty} d f(d)/2^d\ge297/16$.
+\end{theorem}
+\begin{proof}
+On an abstract marked cube put
+$s_{ij}=4x_j(v)+2x_j(v^i)+x_i(v^j)$.
+Each row in the following table specifies a bit $b$, a weight $a$
+and a vector $u$ indexed from $0$ to $7$.
+\[
+\begin{array}{cc|rrrrrrrr}
+ b&a&u_0&u_1&u_2&u_3&u_4&u_5&u_6&u_7\\ \hline
+0&4&0&0&-1&2&1&-2&0&0\\
+1&1&0&0&-1&2&1&-2&0&0\\
+1&1&0&0&-1&-1&1&1&0&0\\
+1&5&0&0&-2&1&2&-1&0&0\\
+0&2&0&2&1&-2&1&-2&2&1\\
+0&6&0&2&1&1&1&1&2&-1\\
+0&8&0&2&2&1&2&1&2&-1\\
+1&1&0&2&0&-1&0&-1&2&0\\
+1&1&1&2&0&-1&0&-1&2&0\\
+1&7&1&2&0&0&0&0&-1&2\\
+1&12&1&2&0&1&0&1&-2&0
+\end{array}
+\]
+Write $Y_{ij}=\mathbf1_{\{x_i(v)=b\}}u_{s_{ij}}$ for the value in
+a given row. The local inequality is
+\[
+ \sum_v\left[
+ 152\left(\sum_i x_i(v)+R_v\right)
+ -246\sum_{i<j}x_i(v)x_j(v)
+ -\sum_{\text{rows}}a\sum_i Y_{ij}Y_{i\ell}\right]\ge0,
+\]
+where $j,\ell$ are the two directions other than $i$. As before,
+this is a finite check on $4096$ bit strings: read the twelve edge
+marks, evaluate the bracket at each of the eight vertices, and add.
+\texttt{GramTest.lean} performs this check in the Lean kernel.
+
+Pull back along ordered triples, allowing repetitions and taking no
+extra diagonal correction. For fixed $i$, the sum over $j,\ell$
+of a row product is $(\sum_jY_{ij})^2$; the other two placements of
+the distinguished axis give the same sum. Thus the last term can be
+dropped after averaging. Divide by $6k$ for $k>0$; $k=0$ is trivial.
+This gives $\sum_D w\,123q^2\le\sum_D w\,76(kq+R)$ per box.
+Routing the fully marked faces as in Appendix~\ref{app:flags} gives
+\begin{equation}\label{eq:grammoment}
+ \sum w\,123q^2\le \sum w\,76(kq+q+kt).
+\end{equation}
+
+\paragraph{Pricing.}
+Replace $g$ by $108r+148q$ if $h=1$, and $165k$ otherwise.
+The triangle and the larger odd-direction calculations are now
+$6\cdot256=2\cdot108+8\cdot165=1536$, so~\eqref{eq:flagmass}
+holds with $167t$ replaced by $165t$. Set $B_k=96L+192k+134$ and
+\[
+ J=\tfrac38L(g-165t)+58q(2k+1-3r)+76(kq+q+kt)-123q^2 .
+\]
+By~\eqref{eq:compat} and~\eqref{eq:grammoment},
+$\frac38 L\sum w(g-165t)\le\sum wJ$. We claim
+\[
+ 1188J\le\max\{B_k^2,90288k^2\}.
+\]
+When $h=1$, write $m'=r-q$ and $\delta=81L-348q$.
+Then $J=qB_k-297q^2+\delta m'/2$. It suffices that
+$(B_k-594q)^2\ge594\delta m'$. If $\delta>0$, then
+$15L-54q\ge0$ and hence $B_k-594q\ge192m'+\delta$.
+Squaring gives at least $768m'\delta$. If $\delta\le0$ this is immediate.
+When $h\ge2$, $1188J=\frac{147015}{2}L(k-t)+90288kt$.
+This is affine in $t\in[0,k]$ and the endpoint $t=0$ is covered by
+$4\cdot96\cdot192\ge147015/2$.
+
+\paragraph{Envelope.}
+The preceding bound and the mass inequality give~\eqref{eq:twobranch}
+with $677376$ replaced by $684288$ and
+\[
+ H(k)=342144LQ+PB_k^2,\qquad
+ G(k)=342144LQ+90288Pk^2,\qquad M=9216LQ(4d+57).
+\]
+We record the changes to the envelope verification in
+Appendix~\ref{app:flags}. For $d<16$ check the same $136$ cases.
+For $d\ge16$, with $n=2k-d$, the two expansions of
+$D=QH(k+1)-(Q+2)H(k)$ are
+\[
+\begin{aligned}
+ n=-4-m,\ m\ge0:\quad D={}&1536d^2+1845688d-8181600\\
+ &+mP(36864d-354048-18432m),\\
+ n\ge0:\quad D={}&-145920d^2+1197496d+5273760\\
+ &+nP(206592-36864d-18432n).
+\end{aligned}
+\]
+They have the same signs as before. At the same five central offsets,
+the polynomials $M(Q+1)^{i+j}(A+r)-H(r+i)Q^i(Q+2)^jA$ again have
+nonnegative coefficients in $r$, for $A=Q(Q+2)$ and $d=2r+i+j$.
+The second branch is dominated by $H$ on $2k\le d$, and on the
+remaining half $90288P[2k(Q-k)+Q]\ge684288LQ$. For the same
+cubic truncation $B$, the coefficients of $MB-6Q^3G(d)$ are now
+\[
+ (4501536768,9179578368,3000674304,394481664,
+ 29530368,1669248,48096).
+\]
+This proves the envelope for the new $M$; see \texttt{GramEnvelope.lean}. Summing yields
+$684288LQ\,2^d\le mM$, as claimed.
+\end{proof}
+
+\paragraph{Comparison with the price ceiling.}
+Cross multiplication against the bound of Appendix~\ref{app:flags}
+gives a difference of $24d-252$ in the numerators, positive precisely
+from $d=11$. Against $18\cdot2^d/(d+1)$ the difference of the
+numerators before multiplication by $2^d$ is
+$297(d+1)-72(4d+57)=9(d-423)$.
+For $d\ge14$ one has $2^d\ge4(4d+57)(d+1)$ by induction.
+Thus for $d\ge424$ even the final integer rounding allowed in
+Appendix~\ref{app:limit} cannot close the gap. See
+\texttt{gram\_crossover} and \texttt{Chart.Relax.gram\_separation}.

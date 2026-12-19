@@ -4,9 +4,9 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**四维最优覆盖恰有 14 个等价类**，已用 Lean 证明。九维下界从 488 提高到 **489**，距 512 仍差 23。对所有维数，新的统一下界为
+研究草稿，尚未同行评审。**联合切片约束排除了两份不同的九维 489 盒候选数据**，但无条件下界仍是 **489**，距 512 差 23。新的任意维统一下界为
 
-$8(d+14)f(d)\ge147\cdot2^d.$
+$4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
@@ -18,6 +18,18 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Lean 下界 | 3 | 6 | 11 | 21 | 41 | 76 | 141 | 262 | 489 | 916 | 1724 | 3261 | 6185 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
+
+### 为什么逐个切片检查还不够
+
+把一个盒子取两个字母的坐标集合叫作它的支撑。记 $x_k$ 为支撑恰有 $k$ 个坐标的盒子数，$z_{ik}$ 为其中支撑含坐标 $i$ 的盒子数。
+
+1. **九维的新不等式（[附录 I](paper/joint.tex)）。** [JointSlack](Ternary/JointSlack.lean) 证明 $285x_0+148x_1+230x_2+24x_3\ge2898$。附录 E 的整个定价系统在同一个左端上至多给出 2732。若前三项为 $(0,11,0)$，则 $x_3\ge54$，排除了旧检验向量的 46。
+2. **即使 27 个八维切片都通过也不够。** [JointModel](Ternary/JointModel.lean) 给出另一份 489 盒的整数计数表，逐片满足指定的分层、投影与边际计数检验。[ModelGap](Ternary/ModelGap.lean) 证明其八个非中心坐标必须两两配对，每对至少需要五个支撑避开中心的三阶盒。四对需要 20 个，而表中只有 16 个。[NeighbourPrice](Ternary/NeighbourPrice.lean) 进一步证明在该表的低阶条件下，单个非中心坐标就需要 $z_{i3}\ge13$，而表中只有 11。**这排除了这份联合表，不是排除所有大小为 489 的覆盖。**
+3. **九维的部分阈值结论。** [AxisPrice](Ternary/AxisPrice.lean) 证明任意坐标都有 $m+\sum_{k=6}^9 z_{ik}\ge527$，其中 $m$ 为盒子总数。因此只要有一个坐标在至多 15 个六阶及以上盒子的支撑中出现，即已证明 $m\ge512$。
+4. **任意维的支撑限制（[附录 H](paper/matching.tex)）。** [MatchPairs](Ternary/MatchPairs.lean) 证明 $x_0=0,x_1=3$ 时 $x_2\ge2(d-1)$，等号强制非中心坐标构成完美匹配。[MatchFive](Ternary/MatchFive.lean) 证明五维 $(0,3,8)$ 强制 $x_3\ge14$。
+5. **两个任意维结果。** [GramBound](Ternary/GramBound.lean)（[附录 J](paper/gram.tex)）用十一组边标记的平方项把统一下界的领先常数从 $147/8$ 提高到 $297/16$；未取整时从 $d=11$ 起更强，考虑取整后从 $d=424$ 起严格超过附录 E 的上限。[SupportMixed](Ternary/SupportMixed.lean)（[附录 K](paper/code.tex)）只用四阶及以上盒子的支撑生成二元线性空间；若每个非零向量的重量至少为 4，且每个生成支撑都不真包含另一个非零向量的支撑，则 $m>2^d$。不限制三阶及以下盒子的支撑。
+
+### 先前结果与方法边界
 
 - **四维完整分类（[附录 C](paper/cut.tex)）。** [Four](Ternary/Four.lean) 和 [Exclusion](Ternary/Exclusion.lean) 证明 $f(4)=21$，最优解按二元侧数分类的计数必为 $(0,9,0,6,6)$。[OptimalSupport](Ternary/OptimalSupport.lean) 恢复支撑，[Letters](Ternary/Letters.lean) 与 [Normal](Ternary/Normal.lean) 恢复标号并确定等价关系。[fourteen_classes](Ternary/Fourteen.lean) 给出从 14 个代表到全部最优覆盖等价类的双射，允许坐标置换、每个坐标独立换字母以及盒子重排，保留重数。另一个数值 104976 是论文的带标号计数，不是单独的 Lean 定理。
 - **低维下界（[附录 A](paper/triangles.tex)、[B](paper/layers.tex)、[C](paper/cut.tex)、[F](paper/nonlinear.tex)）。** [Five](Ternary/Five.lean) 核验 [PatternBoost 附录 E](https://arxiv.org/pdf/2411.00566#page=31) 的上界构造；[Verified](Ternary/Verified.lean) 证明 $f(5)=41$ 及前八维的严格下界。[StepNine](Ternary/StepNine.lean) 和 [StepFurther](Ternary/StepFurther.lean) 将每个端点的预算均分给符合条件的方向，得到新的分层不等式。[ProjectedBounds](Ternary/ProjectedBounds.lean) 进一步保留低维切片的非恒定价格。
@@ -49,6 +61,7 @@ $ S+c\ge 2^j+1. $
 | $f(d)\ge36\cdot 2^d/(2d+27)$ | [triangle_sharp、appendix_bound](Ternary/Incidence.lean) |
 | $f(d)\ge291\cdot 2^d/[16(d+14)]$ | [square_sharp](Ternary/Squares.lean) |
 | $f(d)\ge147\cdot 2^d/[8(d+14)]$ | [flag_bound](Ternary/FlagBound.lean) |
+| $f(d)\ge297\cdot2^d/[4(4d+57)]$ | [gram_bound](Ternary/GramBound.lean) |
 | 前八维严格下界，九至十三维新下界 | [through_eight_verified](Ternary/Verified.lean)、[step_nine、step_ten](Ternary/StepNine.lean)、[projected_eleven 至 projected_thirteen](Ternary/ProjectedBounds.lean) |
 
 上极限至多为 1 并不推出每一维的比值都至少为 1。即便每个固定宽度骨架的极限系数都大于 1，允许宽度随维数增长，仍可把上界系数逼近 1。
@@ -62,7 +75,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 93 个声明的公理依赖。89 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1 个仅用 `propext` 和 `Quot.sound`，3 个不依赖任何公理。还用明确类型检查了四维分类双射、八维和九维下界、附录 D 和 G 的统一公式。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 153 个声明的公理依赖。146 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1 个仅用 `propext` 和 `Quot.sound`，2 个仅用 `propext` 和 `Classical.choice`，4 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -88,6 +101,6 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $8(d+14)f(d)\ge147\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. The general conjecture $f(d)\ge2^d$ remains unresolved here.
+For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $4(4d+57)f(d)\ge297\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. The general conjecture $f(d)\ge2^d$ remains unresolved here.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

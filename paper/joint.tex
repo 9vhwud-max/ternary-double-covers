@@ -1,0 +1,263 @@
+\section{Joint compatibility in dimension nine}\label{app:joint}
+
+Write $x_k$ for the number of boxes of rank $k$ (with $k$ pair
+sides), $m=\sum x_k$ and $z_{ik}$ for the number at rank $k$ using
+axis $i$ as a pair. Two levels of compatibility will matter. First
+a triple of section profiles has a shared budget. Second, even when
+its totals fit, a box seen in two sections must have the \emph{same}
+remaining support in both.
+
+\begin{theorem}\label{th:shared}
+Every nine-dimensional double cover satisfies
+\begin{align}
+  285x_0+148x_1+230x_2+24x_3&\ge2898,\label{eq:shared}\\
+  148x_1+84x_2+24x_3&\ge2898
+    &&\text{if }x_0=0,\ x_1\ge11.\label{eq:marked}
+\end{align}
+In particular $(x_0,x_1,x_2)=(0,11,0)$ implies $x_3\ge54$.
+Inequality~\eqref{eq:shared} lies outside the entire closure defined
+in Appendix~\ref{app:limit}, even after positive rescaling.
+\end{theorem}
+
+\begin{proof}
+Write $(a,b,c)$ for the first three counts of a single eight-dimensional
+section. Layers eight and seven in Appendix~\ref{app:nonlinear} and
+volume modulo eight give
+\begin{equation}\label{eq:row8}
+ 3a+2b\ge6,\quad 24a+20b+6c\ge144,\quad
+ a+2b+4c\equiv2\pmod8 .
+\end{equation}
+Let $P=17a+10b+4c$. We use the following three facts:
+\[
+ P\ge90,\qquad a>0\ \Longrightarrow\ P\ge94+a,\qquad
+ a=0,\ P<98\ \Longrightarrow\ b\in\{3,7,9\}.
+\]
+Here is the short case check. For $a=0$ the first four possibilities
+for $b$ are $3,5,7,9$; their lower bounds on $c$ are $15,12,7,0$,
+respectively, using Appendix~\ref{app:matching}. For $a=2$ and
+$b=0,2,4,6$, use $c\ge16,11,6,1$, respectively, including
+\eqref{eq:two-four}. For $a=4$, either $b=1$ and $c\ge5$, or $b\ge3$.
+Larger $a$ are immediate. In particular the weaker lower bound
+$c\ge5$ at $(0,7)$ already suffices.
+
+Cut at $i$ and let $u=X_i=z_{i1}$. Suppose $x_0=0$ and $x_1\ge11$.
+Across the three letters,~\eqref{eq:support} yields
+\[
+  \sum_v a_v=2u,\qquad a_v\le u,\qquad
+  u+\sum_v b_v=x_1+2z_{i2}\ge11 .
+\]
+We claim
+\begin{equation}\label{eq:gain}
+  2u+\sum_v(P_v+4b_v)\ge322 .
+\end{equation}
+If $u>0$, at least two $a_v$ are positive by the cap.
+Thus $\sum_v P_v\ge278+2u$, proving the claim.
+For $u=0$, one $P_v\ge98$ would suffice. Otherwise the sum of
+three members of $\{3,7,9\}$, if at least eleven, is at least
+thirteen. This also suffices. Crucially, minimizing each section
+separately would lose this gain.
+
+For $y_{iv,k}$ the rank-$k$ count after cutting $i$ at $v$,
+\[
+  \sum_{i,v}y_{iv,k}=(9-k)x_k+2(k+1)x_{k+1}.
+\]
+Sum~\eqref{eq:gain} over $i$ to get~\eqref{eq:marked}. When $x_1=11$
+and $x_2=0$ this gives $24x_3\ge1270$. Volume modulo sixteen makes
+$x_3$ even, so $x_3\ge54$.
+
+Without any hypothesis, lifting $P\ge90$ and $3a+2b\ge6$ gives
+\[
+ 153x_0+114x_1+68x_2+24x_3\ge2430,\qquad
+ 27x_0+22x_1+8x_2\ge162 .
+\]
+Outside the branch of~\eqref{eq:marked} it suffices to gain
+$132x_0+34x_1+162x_2\ge468$. If $x_0\ge4$ this is immediate;
+if $x_0=2$, use $22x_1+8x_2\ge108$ and evenness of $x_1$.
+If $x_0=0$ and $x_1<11$, volume gives $x_1$ odd and
+$2x_1+4x_2\equiv6\pmod8$. For $x_1=9,7$ this gives $x_2\ge1,2$
+respectively using the second lifted inequality; $x_1\le5$
+is immediate from that inequality. This proves~\eqref{eq:shared}.
+
+The rank-nine test vector of Appendix~\ref{app:limit} costs only
+$148\cdot11+24\cdot46=2732$ on the left of~\eqref{eq:shared}.
+It satisfies every price in that system. Hence the right side for
+any derivable multiple with scale $\lambda>0$ is at most
+$2732\lambda$, not $2898\lambda$. This is a separation for a
+nonconstant price, not a proof of a higher minimum size.
+\end{proof}
+
+\paragraph{A second price.}
+For comparison,~\eqref{eq:row8} alone gives $Q=19a+14b+4c\ge102$,
+with candidate equality rows $(0,3,15),(0,5,8),(0,7,1),(2,0,16)$.
+The middle two have already been excluded by the support tests.
+On the branch $x_0=0,x_1\ge11$, one has $\sum_v Q_v\ge306+4u$.
+For a reproducible finite check, $Q\ge94+4a$ by~\eqref{eq:row8},
+so $u\ge6$ is automatic. Otherwise a violating triple would have
+each $Q_v\le121$ since the other two cost at least $102$ each.
+Enumerate the nonnegative rows up to this cost, keep~\eqref{eq:row8}
+and test the three shared constraints preceding~\eqref{eq:gain}.
+The files \texttt{EightJoint.lean} and \texttt{JointNine.lean} use
+integer case splits. This gives $146x_1+84x_2+24x_3\ge2754$ on the
+branch, compared with the plain lift
+$171x_0+150x_1+84x_2+24x_3\ge2754$. Using volume and the lifted
+top layer as above gives the unconditional price
+$102x_0+73x_1+60x_2+12x_3\ge1377$; the same test vector costs $1355$.
+
+\subsection{A size bound at each individual coordinate}
+\begin{theorem}\label{th:axis}
+For each $i$ put $H_i=\sum_{k=6}^9 z_{ik}$. Then
+\[
+                       m+H_i\ge527 .
+\]
+Thus the conjectured threshold holds if even one axis has $H_i\le15$.
+In a cover of size at most $511$ every axis must instead have $H_i\ge16$.
+\end{theorem}
+\begin{proof}
+Write $C'_{n,t}(k)$ for the price of Appendix~\ref{app:nonlinear}
+in dimension $n$ with a unit pulse at layer $t$. Lift the constant
+price $g_5=1$ with right side $41$ successively to dimensions six,
+seven and eight, using
+$g_n(k)=(n-k)g_{n-1}(k)+2k g_{n-1}(k-1)$. Write
+$R(t)=4130 C'_{8,2}(t)+15680000 g_8(t)$.
+The right side on a section is
+$4130\cdot1028764800+15680000\cdot371952$.
+For a box with $p\in\{0,1\}$ indicating a pair at $i$, write
+$t$ for its remaining rank and $k=t+p$. The eighteen cases
+$0\le t\le8$ give
+\[
+ 23027 C'_{9,6}(k)+(1+p)R(t)+111720000\cdot2^k
+ \le70748160000(1+p\ind_{\{k\ge6\}}).
+\]
+The second term charges precisely the sections containing the box.
+Summing, with right side $114307200$ for the rank-nine layer and
+volume $39366$, yields $70748160000(m+H_i)\ge37273139366400$.
+Take ceilings. The table and summation are in \texttt{AxisPrice.lean}.
+\end{proof}
+
+\subsection{An integer one-step model still attains 489}
+\label{sec:joint-model}
+
+Excluding one histogram is not yet a size improvement. In fact
+the following relaxation still has minimum 489. Keep the parent
+histogram $x$ and all 27 individual section histograms $y_{iv}$
+integral. Apply every test of Appendix~\ref{app:limit} separately
+to each histogram and its averaged descendants, as well as the
+low-rank row, marked and refined row, and sparse-axis tests above
+at the parent or section dimension where applicable. In particular the
+parent must pass $285x_0+148x_1+230x_2+24x_3\ge2898$ and, if
+$x_0=0$ and $x_1\ge11$, also $148x_1+84x_2+24x_3\ge2898$.
+
+Keep also $z_{ik}$, the number of rank-$k$ boxes having a pair
+on axis $i$. Require actual binary incidence matrices: at rank $k$
+there are $x_k$ rows of weight $k$ and column sums $z_{ik}$.
+We also impose $\sum_k x_k+\sum_{k=6}^9 z_{ik}\ge527$ for every $i$.
+For each $i,k$, put $A=x_k-z_{ik}$ and $B=z_{i,k+1}$. Require
+\[
+  \sum_v y_{iv,k}=A+2B,\qquad y_{iv,k}\le A+B .
+\]
+These equations are exact at the level of counts. To split the
+$B$ omitted letters, give letter $v$ at least $(B-y_{iv,k})_+$
+omissions and allocate any remainder to the last letter. These minima
+sum to at most $B$: for two positive terms use the cap on the third
+letter, and for three use the sum identity. With $m_v$ omissions,
+assign $y_{iv,k}+m_v-B$ singleton letters $v$ among the $A$ rows.
+The choices are independent between columns of a fixed support matrix.
+
+Here is a certificate. Axis $0$ has type $C$, all other axes type $R$;
+entries are listed from rank zero up.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ x &0&3&20&36&113&28&171&38&80&0\\
+ z_C&0&3&0&20&44&28&98&34&72&0\\
+ z_R&0&0&5&11&51&14&116&29&71&0\\ \hline
+ y_{C0}&2&0&18&31&66&27&84&27&8&\\
+ y_{C1}&2&0&22&27&45&72&35&59&0&\\
+ y_{C2}&2&0&20&46&14&97&22&62&0&\\
+ y_{R0}&0&3&15&30&55&57&62&32&8&\\
+ y_{R1}&0&3&15&50&9&101&23&61&0&\\
+ y_{R2}&0&7&7&47&26&88&28&58&1&
+\end{array}
+\]
+Fill column zero in the first $z_{Ck}$ rows at each rank, then
+fill all remaining positions of the rows by cycling continuously
+through columns $1,\ldots,8$. No row repeats a column and the
+remaining total is $8z_{Rk}$. Two of the 27 sections have size 263,
+the others size 262. The parent has size 489, meeting the size input
+of Appendix~\ref{app:limit}. The seven different histograms pass
+all the projected tests there with common denominator $2520\cdot3^9$.
+
+The kernel checks the tables, incidence matrices, letter allocations
+and projected tests in \texttt{Ternary.JointModel}
+(\texttt{Joint.joint\_model}). This does \emph{not} certify a cover:
+the model imposes neither pointwise multiplicities nor individual
+second-level section profiles.
+
+\subsection{Why the integer model is impossible}\label{sec:joint-gap}
+
+The obstruction is not a failure of integrality in the preceding
+table. It is a conflict over which boxes pay for different sections.
+Write $s$ for the centre. In the next statement the ordinary axes
+need not have identical profiles.
+
+\begin{theorem}\label{th:twenty}
+Suppose $x_0=0$, $x_1=X_s=3$ and $z_{s2}=0$.
+For each $i\ne s$, assume $z_{i2}=5$ and that one $i$-section has
+$(a,b,c)=(0,7,7)$. Then $x_3-z_{s3}\ge20$. In the table this
+difference is only $36-20=16$.
+\end{theorem}
+\begin{proof}
+Fix $i\ne s$. The three rank-one totals are odd, at least three
+and sum to $3+2\cdot5=13$, so they are $3,3,7$.
+The outgoing choice of Theorem~\ref{th:matching} gives a
+$j\ne i,s$ with $X_{ij}\ge3$. For $k\ne i,j,s$, at most two
+occurrences can contribute to direction $k$ in any section.
+Neither small section can use that direction: all three of its
+rank-one occurrences have the same direction. By~\eqref{eq:support},
+positive $X_{ik}$ would have to be seen in at least two sections.
+Hence $X_{ij}=5$. Since $z_{j2}=5$ as well, these edges form a
+perfect matching on all eight ordinary axes.
+
+The three contributions on $s$ stay together because none of their
+counts can be one. They occur in the large section since the $j$
+count is capped at five. That section therefore has four rank-one
+boxes on $j$ and three on $s$. Each of its six blank axes pays at
+least one in the charge of \S\ref{sec:seven-axes}. At most one
+can pay more than one. A blank $k$ paying one must use $j$: otherwise
+the divisibility test there would require $3\mid4$.
+Thus at least five distinct $k\ne s,j$ occur on rank-two
+supports $\{j,k\}$ in this section.
+
+All five require rank-three parent boxes on $\{i,j,k\}$, since no
+rank-two support using $j$ avoids $i$. They avoid $s$, and no
+three-element set contains two distinct matched pairs. Four pairs
+therefore require at least twenty occurrences. This proves the claim
+and excludes \emph{every} realization of the displayed marginals,
+not just the cyclic filling of the incidence matrix.
+\end{proof}
+
+\paragraph{A local quantitative version.}
+Keep the same parent conditions but require only one ordinary axis
+$i$ to have a section with $b=7$, and allow all three values of $c$
+to vary. Then $z_{i3}\ge13$, whereas the table has eleven.
+Indeed the preceding argument for a partner $j$ still applies.
+In each section let $n$ count distinct neighbours of $j$ in its
+rank-two support graph, ignoring multiplicities.
+
+In either small section the centre is $j$. Every other axis pays at
+least two, and one adjacent to $j$ pays at least three: either it
+chooses $j$ directly, or it pays two for its other choice plus the
+incidence with $j$. Hence $c\ge14+n$.
+In the large section, every blank not adjacent to $j$ pays at least
+two by the divisibility test. This gives $c+n\ge12$.
+Each neighbour of $j$ in the large section must occur in at least
+one small section, because the parent occurrence uses a pair on $i$.
+Writing $v$ for the large letter and $p,q$ for the others, we have
+\[
+ n_v\le n_p+n_q,\qquad
+ 15+2z_{i3}=x_2-z_{i2}+2z_{i3}=\sum_w c_w\ge40 .
+\]
+Here $x_2=20$ by summing the parent degrees. In particular the
+triple of rank-two counts $(15,15,7)$ is impossible already at
+one coordinate. See \texttt{ModelGap.lean}, \texttt{Forbidden.lean}
+and \texttt{NeighbourPrice.lean}. These exclusions still do not
+rule out all covers of size $489$.

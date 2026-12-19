@@ -13,6 +13,13 @@ import Ternary.NineLimit
 import Ternary.FlagBound
 import Ternary.FiniteCeiling
 import Ternary.Separation
+import Ternary.MatchFive
+import Ternary.JointSlack
+import Ternary.AxisPrice
+import Ternary.Forbidden
+import Ternary.NeighbourPrice
+import Ternary.GramBound
+import Ternary.SupportMixed
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -37,4 +44,12 @@ import Ternary.Separation
 * `Ternary.Chart.Relax.tower_ceiling`, `gap_from_nine`, `attain`: limits of linear pricing.
 * `Ternary.Chart.Relax.exact_nine`, `exact_ten`, `exact_eleven`: ceilings for the full price system.
 * `Ternary.Chart.Relax.flag_separation`: strict gap after rounding from dimension 624.
+* `Ternary.Joint.matching`, `five_gap`, `seven_axes`, `two_four`: constraints across coordinate cuts.
+* `Ternary.Joint.marked_nine`, `at_least_54`, `shared_separation`: a price beyond the old closure.
+* `Ternary.Joint.marked_axis`: length plus high-rank incidence on every axis is at least 527.
+* `Ternary.Joint.joint_model`: a residual obstruction for explicit one-step marginal tests.
+* `Ternary.Joint.forced_twenty`, `not_joint_model`: the one-step solution violates joint support counts.
+* `Ternary.Joint.forbidden_triple`: an obstruction using only one triple of section profiles.
+* `Ternary.gram_bound`, `Chart.Relax.gram_separation`: constant 297/16, strict gap from d = 424.
+* `Ternary.SupportCode.large_strict`: the strict threshold with a condition only on large supports.
 -/

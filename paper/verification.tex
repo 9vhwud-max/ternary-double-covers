@@ -40,7 +40,13 @@ Nonlinear layer bounds & \texttt{step\_nine} through \texttt{step\_thirteen}\\
 Projected bounds & \texttt{projected\_eleven} through \texttt{projected\_thirteen}\\
 Integer obstruction at 489 & \texttt{Chart.Step.witness\_endpoint}, \texttt{Chart.Step.ceiling}\\
 Flag moment and bound & \texttt{Chart.Cube.flag\_diag}, \texttt{flag\_bound}\\
-Separation after rounding & \texttt{Chart.Relax.flag\_separation}\\
+Matching and five-dimensional gap & \texttt{Joint.matching}, \texttt{Joint.five\_gap}\\
+Joint price and prefix bound & \texttt{Joint.shared\_separation}, \texttt{Joint.at\_least\_54}\\
+Marked axis & \texttt{Joint.marked\_axis}, \texttt{Joint.sparse\_threshold}\\
+Integer model and exclusion & \texttt{Joint.joint\_model}, \texttt{Joint.not\_joint\_model}\\
+Common neighbours & \texttt{Joint.forced\_twenty}, \texttt{Joint.neighbour\_price}\\
+Eleven flag squares & \texttt{gram\_bound}, \texttt{Chart.Relax.gram\_separation}\\
+Binary support tests & \texttt{SupportCode.mixed\_bound}, \texttt{SupportCode.large\_strict}\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -64,9 +70,12 @@ Appendix~D bound \texttt{appendix\_D}; the proof uses neither Python
 nor any small-dimensional premise. Appendix~\ref{app:limit} is
 formalized with denominators cleared, not floating-point arithmetic.
 The profile inequalities apply only to the specified proof system.
-The new bounds use additional local tests. Neither the integer
-histogram in Appendix~\ref{app:nonlinear} nor the rational profiles
-in Appendix~\ref{app:limit} are asserted to arise from covers.
+The two dimension-nine obstructions of Appendix~\ref{app:joint}
+exclude particular data, not the size $489$. The uniform bounds
+are formalized with cleared denominators; the asymptotic lower
+coefficients are their direct limiting interpretations. The strict
+threshold in Appendix~\ref{app:code} is conditional on the support
+structure, not a proof for unrestricted covers.
 
 \paragraph{Finite-set adapter.}
 A separate file in \texttt{submission/} proves

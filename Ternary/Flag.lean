@@ -36,10 +36,10 @@ theorem swap_right (f : Fin d → Fin d → Fin d → Nat) :
   funext i
   exact (swap_ps b (f i)).symm
 
-private def allThree (f : Fin d → Fin d → Fin d → Nat) (i j k : Fin d) :=
+def allThree (f : Fin d → Fin d → Fin d → Nat) (i j k : Fin d) :=
   f i j k + f j i k + f k i j
 
-private theorem sum_three (f : Fin d → Fin d → Fin d → Nat) :
+theorem sum_three (f : Fin d → Fin d → Fin d → Nat) :
     tr b (allThree f) = 3 * tr b f := by
   have hs := (swap_right b (fun i j k => f j i k)).trans (swap_left b f)
   have ea (g h : Fin d → Fin d → Fin d → Nat) :
@@ -49,7 +49,7 @@ private theorem sum_three (f : Fin d → Fin d → Fin d → Nat) :
     ea, ea, hs, swap_left]
   omega
 
-private theorem square (x y : Nat) : x*y + y*x ≤ x*x + y*y := by
+theorem square (x y : Nat) : x*y + y*x ≤ x*x + y*y := by
   rcases Nat.le_total x y with h|h
   · obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le h; grind
   · obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le h; grind

@@ -126,3 +126,83 @@ open Ternary
 example : Realized 3 11 := lift_bound three_pairs (j := 2) (by decide)
 example : Realized 6 81 :=
   lift_bound (lift_bound three_pairs (j := 2) (by decide)) (j := 3) (by decide)
+
+-- Joint support constraints, marked axes, eleven flag squares and binary support tests.
+#print axioms Ternary.Joint.together
+#print axioms Ternary.Joint.cap
+#print axioms Ternary.Joint.Xi_no_one
+#print axioms Ternary.Joint.star
+#print axioms Ternary.Joint.both_cost
+#print axioms Ternary.Joint.matching_bound
+#print axioms Ternary.Joint.matching
+#print axioms Ternary.Joint.five_gap
+#print axioms Ternary.Joint.sparse_axes
+#print axioms Ternary.Joint.seven_two
+#print axioms Ternary.Joint.seven_axes
+#print axioms Ternary.Joint.two_four
+#print axioms Ternary.Joint.eight_cut
+#print axioms Ternary.Joint.eight_tight
+#print axioms Ternary.Joint.all_axes
+#print axioms Ternary.Joint.joint_nine
+#print axioms Ternary.Joint.not_previous_witness
+#print axioms Ternary.Joint.outside_tower
+#print axioms Ternary.Joint.separation_nine
+#print axioms Ternary.Joint.marked_row
+#print axioms Ternary.Joint.refined_row
+#print axioms Ternary.Joint.marked_gain
+#print axioms Ternary.Joint.marked_lift
+#print axioms Ternary.Joint.marked_nine
+#print axioms Ternary.Joint.at_least_54
+#print axioms Ternary.Joint.shared_cost
+#print axioms Ternary.Joint.shared_limit
+#print axioms Ternary.Joint.shared_separation
+#print axioms Ternary.Joint.marked_axis
+#print axioms Ternary.Joint.heavy_required
+#print axioms Ternary.Joint.sparse_threshold
+#print axioms Ternary.Joint.joint_model
+#print axioms Ternary.Joint.seven_star
+#print axioms Ternary.Joint.model_pairs
+#print axioms Ternary.Joint.triple_cap
+#print axioms Ternary.Joint.pull_off
+#print axioms Ternary.Joint.forced_twenty
+#print axioms Ternary.Joint.not_joint_model
+#print axioms Ternary.Chart.Cube.Gram.vertices
+#print axioms Ternary.Chart.Cube.gram_walk
+#print axioms Ternary.Joint.seven_spread
+#print axioms Ternary.Joint.small_child
+#print axioms Ternary.Joint.other_child
+#print axioms Ternary.Joint.companion_cap
+#print axioms Ternary.Joint.forbidden_triple
+#print axioms Ternary.Joint.small_count
+#print axioms Ternary.Joint.large_count
+#print axioms Ternary.Joint.neighbour_price
+#print axioms Ternary.gram_crossover
+#print axioms Ternary.gram_bound
+#print axioms Ternary.Chart.Relax.gram_separation
+#print axioms Ternary.SupportCode.weighted_windows
+#print axioms Ternary.SupportCode.code_bound
+#print axioms Ternary.SupportCode.strict
+#print axioms Ternary.SupportCode.obstruction
+#print axioms Ternary.SupportCode.intersecting_strict
+#print axioms Ternary.SupportCode.distance_strict
+#print axioms Ternary.SupportCode.mixed_bound
+#print axioms Ternary.SupportCode.mixed_strict
+#print axioms Ternary.SupportCode.large_strict
+
+open Ternary.Joint
+example {L : List (Box 9)} {s : Fin 9} (h : Double L) (hp : pattern L s) :
+    deg3 L s + 20 ≤ C L 3 := forced_twenty h hp
+example {L : List (Box 9)} (h : Double L)
+    (ha : C L 0 = 0) (hb : C L 1 = 11) (hc : C L 2 = 0) : 54 ≤ C L 3 :=
+  at_least_54 h ha hb hc
+example {L : List (Box 9)} (h : Double L) (i : Fin 9) :
+    527 ≤ L.length + heavy L i := marked_axis h i
+example {L : List (Box 9)} (h : Double L) (hs : ∃ i, heavy L i ≤ 15) :
+    512 ≤ L.length := sparse_threshold h hs
+example {d : Nat} {L : List (Box d)} (h : Double L) :
+    297*2^d ≤ 4*(4*d+57)*L.length := gram_bound h
+open Ternary.SupportCode
+example {d : Nat} {L : List (Box d)} (h : Double L)
+    (hd : ∀ x ∈ (largeCode L).words, x ≠ empty d → 4 ≤ wt x)
+    (hm : ∀ b ∈ L, 4 ≤ Lower.pairs b → Minimal (largeCode L) b) :
+    2^d < L.length := large_strict h hd hm

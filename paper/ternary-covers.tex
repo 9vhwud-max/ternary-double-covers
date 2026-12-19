@@ -42,14 +42,16 @@ even number of free coordinates. A binary cycle with a twisted boundary
 attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
 double cover. For arbitrary covers we prove
-$8(d+14)f(d)\ge147\cdot2^d$ using correlated edge marks on Boolean
-cubes. Its leading coefficient $147/8$ exceeds the sharp limit of
+$4(4d+57)f(d)\ge297\cdot2^d$ using eleven flag squares on Boolean
+cubes. Its leading coefficient $297/16$ exceeds the sharp limit of
 $18$ for a system of layer and slice prices. We classify the
 four-dimensional optimizers into exactly fourteen equivalence classes.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
 $76,141,262,489,916,1724,3261,6185$
 for dimensions six through thirteen. These bounds and the classification
-have Lean~4 proofs. In particular $f(d)>2^d$ through dimension eight;
+have Lean~4 proofs. In dimension nine a nonconstant price separates
+genuine covers from the price system. Even an integer model with all
+27 section profiles can fail joint support compatibility. In particular $f(d)>2^d$ through dimension eight;
 the general conjecture remains open here.
 \end{abstract}
 
@@ -81,8 +83,12 @@ the leading coefficient cannot be obtained just by reoptimizing the
 earlier linear prices. Appendix~\ref{app:nonlinear} gives the
 stronger numerical estimates in dimensions nine through thirteen
 and identifies a nine-dimensional obstruction. Appendix~\ref{app:flags}
-proves our strongest uniform bound. It still loses a factor of
-order $d$ compared with $2^d$.
+introduces flag products. Appendices~\ref{app:matching} and~\ref{app:joint}
+show how simultaneous restrictions defeat two nine-dimensional test
+vectors. Appendix~\ref{app:gram} gives our strongest uniform estimate,
+still a factor of order $d$ short of $2^d$. Appendix~\ref{app:code}
+proves the strict threshold in all dimensions under a condition
+on the binary span of large pair supports.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -331,12 +337,16 @@ different directions through the same window.
 
 \appendix
 \input{triangles.tex}
-\clearpage
 \input{layers.tex}
 \input{cut.tex}
 \input{squares.tex}
 \input{limit.tex}
 \input{nonlinear.tex}
 \input{flags.tex}
+\input{matching.tex}
+\input{joint.tex}
+\input{gram.tex}
+\input{code.tex}
+\clearpage
 \input{verification.tex}
 \end{document}

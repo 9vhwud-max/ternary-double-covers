@@ -14,8 +14,29 @@ def evaluate (f : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat �
     (good L (flip b c j) i) (good L (flip b c j) k)
     (good L (flip b c k) i) (good L (flip b c k) j)
 
+/- Lift any symmetric eight-vertex inequality into the flip orbit.
+No distinctness hypothesis on the three directions is needed. -/
 set_option maxHeartbeats 1200000 in
-theorem local_cube (c : Window d) :
+theorem orbit_check
+    (outlay income : Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat → Nat)
+    (test : ∀ i0 i2 i4 i6 j0 j1 j4 j5 k0 k1 k2 k3 : Fin 2,
+        outlay i0 j0 k0 j1 k1 i2 k2 i4 j4 +
+        outlay i0 j1 k1 j0 k0 i2 k3 i4 j5 +
+        outlay i2 j0 k2 j1 k3 i0 k0 i6 j4 +
+        outlay i2 j1 k3 j0 k2 i0 k1 i6 j5 +
+        outlay i4 j4 k0 j5 k1 i6 k2 i0 j0 +
+        outlay i4 j5 k1 j4 k0 i6 k3 i0 j1 +
+        outlay i6 j4 k2 j5 k3 i4 k0 i2 j0 +
+        outlay i6 j5 k3 j4 k2 i4 k1 i2 j1 ≤
+        income i0 j0 k0 j1 k1 i2 k2 i4 j4 +
+        income i0 j1 k1 j0 k0 i2 k3 i4 j5 +
+        income i2 j0 k2 j1 k3 i0 k0 i6 j4 +
+        income i2 j1 k3 j0 k2 i0 k1 i6 j5 +
+        income i4 j4 k0 j5 k1 i6 k2 i0 j0 +
+        income i4 j5 k1 j4 k0 i6 k3 i0 j1 +
+        income i6 j4 k2 j5 k3 i4 k0 i2 j0 +
+        income i6 j5 k3 j4 k2 i4 k1 i2 j1)
+    (c : Window d) :
     orbit b i j k (evaluate L b i j k outlay) c ≤ orbit b i j k (evaluate L b i j k income) c := by
   have e1i : flip b (flip b c i) i = c := by rw [flip_back]
   have e2i : flip b (flip b c j) i = (flip b (flip b c i) j) := by rw [flip_comm b c j i]
@@ -60,10 +81,14 @@ theorem local_cube (c : Window d) :
     rw [good_flip]
   let g (u : Window d) (a : Fin d) : Fin 2 := ⟨good L u a, good_bit L u a⟩
   simp only [orbit, evaluate, e1i, e2i, e2j, e3i, e3j, e4i, e4j, e4k, e5i, e5j, e5k, e6i, e6j, e6k, e7i, e7j, e7k, g1i, g2j, g3i, g3j, g4k, g5i, g5k, g6j, g6k, g7i, g7j, g7k]
-  exact vertices
+  exact test
     (g c i) (g (flip b c j) i) (g (flip b c k) i) (g (flip b (flip b c j) k) i)
     (g c j) (g (flip b c i) j) (g (flip b c k) j) (g (flip b (flip b c i) k) j)
     (g c k) (g (flip b c i) k) (g (flip b c j) k) (g (flip b (flip b c i) j) k)
+
+theorem local_cube (c : Window d) :
+    orbit b i j k (evaluate L b i j k outlay) c ≤ orbit b i j k (evaluate L b i j k income) c :=
+  orbit_check L b i j k outlay income vertices c
 
 theorem cube_walk (P Q : Nat) :
     walk P Q b (evaluate L b i j k outlay) ≤ walk P Q b (evaluate L b i j k income) := by

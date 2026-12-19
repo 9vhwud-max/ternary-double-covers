@@ -1,0 +1,162 @@
+\section{A perfect matching forced by the first three ranks}
+\label{app:matching}
+
+Use the support counts $X_S$ of~\eqref{eq:support}, writing
+$x_k=\sum_{|S|=k}X_S$. The following restrictions on the profile do
+not assume that the cover has minimum size.
+
+\begin{theorem}\label{th:matching}
+Suppose $x_0=0$ and $x_1=3$. Then $X_s=3$ for one coordinate $s$,
+and $x_2\ge 2(d-1)$. Equality forces a perfect matching on the other
+$d-1$ coordinates: $X_{ij}=4$ on its edges and all other rank-two
+counts vanish. In dimension five one has the further implication
+\[
+ (x_0,x_1,x_2)=(0,3,8)\quad\Longrightarrow\quad x_3\ge14 .
+\]
+\end{theorem}
+
+\begin{proof}
+Since no $X_i$ is one, all three one-pair boxes have the same support
+$s$. Cut at $i\ne s$. Every section has zero point boxes and hence,
+by volume modulo four, an odd number of one-pair boxes. Each nonzero
+individual one-pair count is at least two.
+
+\paragraph{Paying for an outgoing choice.}
+If $X_{is}\ge3$, let $i$ choose $s$. Otherwise the three section
+counts on $s$ sum to $3+2X_{is}<9$, so at least one is even.
+In that section some $j\ne i,s$ has odd one-pair count; let $i$
+choose such a $j$. This count is at least three and comes entirely
+from the $X_{ij}$ boxes. Thus every chosen pair costs at least three.
+
+A pair chosen in both directions costs at least four. Indeed, if
+$X_{ij}=3$, all three boxes meet the chosen letter on each of the
+two axes. Restricting to both letters would then leave exactly three
+point boxes: the smaller supports $\varnothing,i,j$ are absent.
+This contradicts evenness of the point count.
+Each unordered pair therefore pays at least twice the number of
+choices it receives, strictly more if chosen only once. Summing
+proves the bound and forces the stated matching at equality.
+
+\paragraph{Three four-dimensional section estimates.}
+Denote the rank totals in a section by $y_k$.
+\begin{enumerate}
+\item If $(y_0,y_1)=(2,0)$ then $y_2\ge8$, by
+$2y_0+2y_1+y_2\ge12$ (the penultimate layer).
+\item If $y_0=0$ and the only rank-one counts are $3$ on $s$
+and $2$ on $j$, then $y_2\ge4$. Indeed, cut along either of the
+two remaining axes $k$. If $r_k$ counts the rank-two supports
+containing $k$ with multiplicity, the three new rank-one totals
+sum to $5+2r_k$ and each is odd and at least three. Thus $r_k\ge2$.
+If $y_2=2$, both rank-two boxes must use both remaining axes.
+Then the two occurrences on $j$ contribute to just one section
+of the cut along $k$, since a count of one is impossible.
+That section needs at least five one-pair boxes, contradicting
+$5+2r_k=9$. Volume modulo eight makes $y_2$ even.
+\item If $(y_0,y_1)=(0,3)$, with centre $j$, then $y_2\ge7$
+by the first part of the theorem and volume modulo eight.
+At equality the three outgoing choices must form a mutual pair
+of cost four and one single choice of cost three. With remaining
+axes $s,k,l$, let $D$ count rank-two supports containing $j$ but
+not $s$, and $E$ those containing $s$ but not $j$. If $D>0$,
+the single choice runs from $k$ or $l$ to $j$, and the mutual
+pair includes $s$. Hence $D=3$ and $E\ge4$.
+\end{enumerate}
+
+\paragraph{Five dimensions.}
+Suppose $(x_0,x_1,x_2)=(0,3,8)$, so the four non-central axes
+form two matched pairs. Write $W_i$ for the sum of the three
+rank-two totals after cutting at $i$. At the centre $s$, all three
+sections have $(y_0,y_1)=(2,0)$ by~\eqref{eq:support} and parity,
+so $W_s\ge24$.
+
+For a matched pair $i,j$, cut at $i$. The only possible rank-one
+directions are $s$ and $j$; their counts across the three letters
+sum to three and eight respectively. The former are $3,0,0$ in
+some order. The latter are at most four and cannot equal one.
+Since each section has odd rank-one total, the latter counts must
+be $2,3,3$ in corresponding order. The three estimates above give
+$W_i\ge4+7+7=18$. Consequently
+\[
+ 24+6x_3=3x_2+6x_3=\sum_i W_i\ge24+4\cdot18=96 .
+\]
+Thus $x_3\ge12$ and volume modulo sixteen makes it even.
+
+Suppose $x_3=12$. All the preceding section bounds are tight.
+Let $N$ count rank-three boxes not using $s$. Since
+$24=W_s=8+2(x_3-N)$ we have $N=4$.
+Each such box uses exactly one matched pair. For a pair $i,j$
+denote its share of $N$ by $o$. In the cut at $i$ use the counts
+$D_v,E_v$ defined in item 3 on \emph{all} three sections.
+Then
+\[
+ \sum_v D_v=2o,\qquad D_v\le o,\qquad 4+2(o+E_v)\le W_i=18 .
+\]
+Indeed, no rank-two parent support containing $j$ avoids $i$,
+and no rank-two parent support contains $s$. Thus both counts
+come from triples using $i$, in disjoint classes. The other
+matched pair contributes four to $W_i$.
+
+In each of the two sections centred at $j$, either $D_v=0$
+or $D_v=3$ and $E_v\ge4$. If $o>0$, at least one of these two
+sections has $D_v>0$ by the sum and cap. Hence $o\ge3$ and
+$o\le3$ by the last inequality. Both matched pairs therefore
+contribute zero or three, which cannot sum to four.
+\end{proof}
+
+The formal statements are
+\texttt{Ternary.Joint.matching} and \texttt{Ternary.Joint.five\_gap}.
+
+\subsection{Two sharper bounds for sparse first ranks}
+\label{sec:seven-axes}
+
+Call an axis $i$ active if $X_i>0$, blank otherwise.
+For $x_0=0$ and $x_1=7$ we claim
+\begin{equation}\label{eq:seven-axes}
+ x_2\ge d-1\quad(d\ge4),\qquad
+ x_2\ge2(d-3)\quad\text{if some }X_j=2 .
+\end{equation}
+For each blank $i$, charge $X_{ij}$ for each active $j$, and two
+for each other blank $j$ on which some $i$-section has odd rank-one
+count. As in the matching argument, two opposite charges on a blank
+pair imply $X_{ij}\ge4$, so the total charged is at most $x_2$.
+
+Suppose the charge at $i$ is at most one. In every $i$-section the
+rank-one total is odd. Since no blank direction contributes odd
+parity, some active direction has odd count, at least three.
+Over the three sections the active counts sum to seven plus twice
+the charge, hence to exactly nine. Thus the charge is one and in
+each section a single active direction contributes three, all others
+zero. In particular $X_j+2X_{ij}$ is divisible by three for every
+active $j$. This is impossible if $X_j=2$, since $X_{ij}\le1$.
+In that case there are at most three active axes and each blank pays
+at least two. Otherwise each active count is at least three, so there
+are at most two active axes and each blank pays at least one.
+For $d\ge4$ either case gives $x_2\ge d-2$. Since
+$14+4x_2\equiv2\cdot3^d\pmod 8$, $x_2$ and $d$ have opposite parity.
+This proves~\eqref{eq:seven-axes}.
+
+For $x_0=0,x_1=5$ the same charge gives $x_2\ge2(d-2)$.
+Indeed a blank paying at most one would give at most seven active
+contributions instead of the required nine, and there are at most two
+active axes. This is \texttt{Joint.sparse\_axes}.
+
+There is a related estimate for two point boxes:
+\begin{equation}\label{eq:two-four}
+ d=8,\quad (x_0,x_1)=(2,4)\quad\Longrightarrow\quad x_2\ge6 .
+\end{equation}
+Charge each blank $i$ the sum of $2X_{ij}$ over active $j$ and
+$X_{ij}$ over blank $j$. The total is at most $2x_2$. In a cut at
+$i$ the two point boxes must occur in the same section by evenness.
+Each other section has an odd rank-one count in some direction $j$,
+necessarily at least three. A charge below two rules out any active
+neighbour in rank two, and no blank direction has sufficient capacity
+to supply three. The active directions alone would then have to supply
+at least six occurrences across these two sections from just four
+boxes, a contradiction. Thus each blank pays at least two.
+If there are at most three active axes this gives $x_2\ge5$, hence
+$x_2\ge6$ by volume modulo eight. Otherwise each of the four active
+counts equals one. To supply three in a section, an active $j$ needs
+$X_{ij}\ge2$, while a blank $j$ needs $X_{ij}\ge3$.
+Each of four blanks therefore pays at least three, as required.
+
+These estimates are formalized in \texttt{Ternary/SevenAxes.lean}.

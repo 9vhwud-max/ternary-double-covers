@@ -1,0 +1,138 @@
+\section{A strict threshold from binary pair supports}\label{app:code}
+
+Here the single-weight boxes need not be all-pair. Let $\cS,\cM$ be
+lists of arbitrary proper boxes in $\A^d$ satisfying
+$n_{\cS}+2n_{\cM}=2$. Write $P(B)\subseteq[d]$ for the coordinates
+where $B$ has a pair side. Identify sets with their binary indicator
+vectors. Let $K$ be any binary linear code containing $P(B)$ for every
+$B\in\cS$; in particular one can take their span. Write
+$K[T]=\{x\in K:\operatorname{supp}(x)\subseteq T\}$ and let $|x|$
+denote Hamming weight.
+
+\begin{theorem}\label{th:supportcode}
+One has
+\begin{equation}\label{eq:shortening}
+ 2\sum_{x\in K} 2^{d-|x|}
+ \le \sum_{B\in\cS}|K[P(B)]|+2\sum_{B\in\cM}|K[P(B)]|.
+\end{equation}
+In particular, if $\cS$ is nonempty and
+\[
+ K[P(B)]\subseteq\{0,P(B)\}\quad(B\in\cS),\qquad
+ K[P(B)]=\{0\}\quad(B\in\cM),
+\]
+then $|\cS|+|\cM|>2^d$.
+\end{theorem}
+
+\begin{proof}
+For a window $C$ let $I(C)$ be its set of stars. Recall
+$\epsilon_C(B)=|C\cap B|\bmod 2$.
+Whenever an even number of members of $\cS$ have a two-point trace,
+\[
+ 2\le\sum_{B\in\cS}\epsilon_C(B)
+       +2\sum_{B\in\cM}\epsilon_C(B).
+\]
+Indeed the right side is congruent to $2|C|$ modulo four: nonzero
+trace sizes are powers of two. We can therefore sum this inequality
+with any nonnegative integer weights supported on such windows.
+For example one can use all $I$ meeting no $P(B)$, $B\in\cS$,
+in exactly one coordinate.
+
+Choose the weight $|K|$ on windows with $I(C)\in K^\perp$ and zero
+otherwise. These windows have no two-point trace on $\cS$. The weight
+equals $\sum_{x\in K}(-1)^{x\cdot I(C)}$: if the dot product is ever
+one, translation by that codeword cancels the sum. For fixed $x$ the
+sum of this character over all windows is $2^d2^{d-|x|}$, since a
+coordinate contributes $3-1$ on the support of $x$ and $3+1$ off it.
+Over just the windows hitting $B$ oddly, its sum is instead
+$2^d\ind_{\{x\in K[P(B)]\}}$. A pair side gives two fixed choices
+and a singleton gives one fixed choice and one star, which cancel
+if $x$ is nonzero there. Interchanging the sums and dividing by $2^d$
+proves~\eqref{eq:shortening}.
+
+Under the two containment assumptions the right side is at most
+$2(|\cS|+|\cM|)$. A nonzero codeword makes the left side strictly
+larger than $2^{d+1}$. If $K=\{0\}$ the upper estimate on the right
+is itself strict, since $\cS$ is nonempty.
+\end{proof}
+
+With $\cM$ empty this applies to general double covers whose nonempty
+pair supports are minimal nonzero words of their binary span.
+Equivalently, any counterexample to the strict threshold must contain
+a box whose pair support is a disjoint union of two nonempty codewords:
+subtracting a proper nonzero subword gives the other one. The two
+words need not be supports of actual boxes. In particular the strict
+threshold holds whenever every two nonzero words of the span intersect.
+
+A numerical version needs only the maximum weight of a generator.
+Suppose $w_{\max}=\max_{B\in\cS}|P(B)|$ and every nonzero word of
+the span has weight strictly greater than $w_{\max}/2$. Then the
+two disjoint words of the obstruction would have combined weight
+greater than $w_{\max}$, a contradiction. This covers in particular
+minimum distance greater than half the maximum weight of the whole
+code, or greater than $d/2$. The criterion also applies to the zero
+code, where the condition on nonzero words is vacuous.
+
+For an all-pair skeleton take the repetition code; a mask cannot itself
+be all-pair, so the earlier skeleton bound is recovered.
+
+The file \texttt{SupportCode.lean} proves the weighted tests using
+the character counts of \texttt{SupportCodeCount.lean}.
+The file \texttt{SupportSpan.lean} gives the obstruction and weight
+criterion. The span starts with $\{0\}$ and adds
+a generator $x$ only if it is not already present, in which case the
+current code $U$ becomes the disjoint union $U\cup(x+U)$. This operation
+preserves closure under addition and produces a subcode of every
+code containing the generators.
+
+\paragraph{Ignoring small supports when generating the code.}
+In fact let $K$ be \emph{any} binary linear code, no longer required
+to contain the pair supports. For $T\subseteq[d]$ put
+\[
+ D_K(T)=\sum_{x\in K[T]}(3+|T|-2|x|).
+\]
+Then
+\begin{equation}\label{eq:mixed-code}
+  6\sum_{x\in K}2^{d-|x|}
+  \le \sum_{B\in\cS}D_K(P(B))+6\sum_{B\in\cM}|K[P(B)]|.
+\end{equation}
+
+To see this, at a window charge three for a one-point trace of a
+member of $\cS$, two for a two-point trace, and six for an odd
+trace of a mask. The charge is at least six. If no mask has odd
+trace, the unweighted traces sum to two modulo four. Either there
+are at least two one-point traces or there is an odd number of
+two-point traces. A unique two-point trace with no one-point traces
+is impossible: fix its unique free pair coordinate to one of its
+letters. This trace becomes odd, and every previously empty trace
+or trace of size divisible by four remains even, whereas the total
+multiplicity from $\cS$ must be even on the smaller window.
+
+Use the same dual-code weights as above. To sum the character for $x$
+over windows with $|C\cap B|=2$, choose the unique free pair coordinate
+$i\in T=P(B)$. Its factor is $(-1)^{x_i}$; all other pair sides
+contribute two choices, and a singleton side gives cancellation if
+$x$ is nonzero there. After including the charge of two, this sum
+is $2^d(|T|-2|x|)$ for $x\in K[T]$ and zero otherwise. The charge for
+one-point traces contributes another $3\cdot2^d$ for each $x\in K[T]$.
+This proves~\eqref{eq:mixed-code}.
+
+\begin{corollary}\label{cor:large-supports}
+For an ordinary double cover, let $K$ be the span of \emph{only} the
+pair supports of size at least four. Suppose every nonzero word of
+$K$ has weight at least four, and every generating support contains
+no strictly smaller nonzero codeword. Then the cover has more than
+$2^d$ members, with no restriction on the supports of size at most
+three.
+\end{corollary}
+\begin{proof}
+A generating support has $D_K(T)=(3+|T|)+(3-|T|)=6$.
+If $|T|\le3$ then $K[T]=\{0\}$ and $D_K(T)=3+|T|\le6$.
+At least one box has $|T|\le1$, since the sum of box volumes is
+$2\cdot3^d$, not divisible by four. Thus the right side of
+\eqref{eq:mixed-code} is strictly below six times the number of boxes,
+even when $K=\{0\}$. The zero word on the left suffices.
+\end{proof}
+The proof in \texttt{Ternary/SupportMixed.lean} uses the equivalent
+form of~\eqref{eq:mixed-code} with the $2|x|$ terms moved to the
+left. It suffices more generally that each occurring small support
+contain no nonzero codeword.

@@ -1,8 +1,8 @@
-"""Independent finite checks for paper/flags.tex (standard library only).
+"""Independent finite checks for both marked-edge bounds (standard library only).
 
 Run: python scripts/flags.py
 Uses signed flag products on the cube, and checks them vertex by vertex
-against the natural-number split of Ternary/FlagTest.lean. No Lean inputs.
+against the natural-number split in FlagTest.lean and GramTest.lean. No Lean inputs.
 """
 from itertools import combinations, product
 
@@ -72,6 +72,85 @@ def four_corners(edges):
             + corrected(c, y, a, x) + corrected(c, a, y, x))
 
 
+# (distinguished bit, weight, signed row); zero on the other bit.
+ROWS = (
+    (0,  4, ( 0,  0, -1,  2,  1, -2,  0,  0)),
+    (1,  1, ( 0,  0, -1,  2,  1, -2,  0,  0)),
+    (1,  1, ( 0,  0, -1, -1,  1,  1,  0,  0)),
+    (1,  5, ( 0,  0, -2,  1,  2, -1,  0,  0)),
+    (0,  2, ( 0,  2,  1, -2,  1, -2,  2,  1)),
+    (0,  6, ( 0,  2,  1,  1,  1,  1,  2, -1)),
+    (0,  8, ( 0,  2,  2,  1,  2,  1,  2, -1)),
+    (1,  1, ( 0,  2,  0, -1,  0, -1,  2,  0)),
+    (1,  1, ( 1,  2,  0, -1,  0, -1,  2,  0)),
+    (1,  7, ( 1,  2,  0,  0,  0,  0, -1,  2)),
+    (1, 12, ( 1,  2,  0,  1,  0,  1, -2,  0)),
+)
+
+
+def gram_vertex(x, y):
+    """Eleven signed squares, with y[i][j] the j mark after flipping i."""
+    faces = sum(x[i]*x[j]*y[i][j]*y[j][i] for i, j in PAIRS)
+    s = 152*(sum(x) + faces) - 246*sum(x[i]*x[j] for i, j in PAIRS)
+    for i in AXES:
+        j, k = (r for r in AXES if r != i)
+        left = 4*x[j] + 2*y[i][j] + y[j][i]
+        right = 4*x[k] + 2*y[i][k] + y[k][i]
+        s -= sum(a*u[left]*u[right] for b, a, u in ROWS if x[i] == b)
+    return s
+
+
+def gram_split(x, y, z, a, b, c, d, e, f):
+    """Natural-number income and outlay of Ternary/GramTest.lean."""
+    income = 152*(x+y+z) + 152*(x*y*a*c + x*z*b*e + y*z*d*f)
+    outlay = 246*(x*y+x*z+y*z)
+    for bit, weight, row in ROWS:
+        for centre, left, right in ((x, (y, a, c), (z, b, e)),
+                                    (y, (x, c, a), (z, d, f)),
+                                    (z, (x, e, b), (y, f, d))):
+            if centre == bit:
+                u, v = (row[4*i + 2*j + k] for i, j, k in (left, right))
+                income += weight*(max(u, 0)*max(-v, 0) + max(-u, 0)*max(v, 0))
+                outlay += weight*(max(u, 0)*max(v, 0) + max(-u, 0)*max(-v, 0))
+    return income - outlay
+
+
+def verify_gram():
+    # Cross-check both ways of evaluating each of the 512 local patterns.
+    local = {}
+    for x in product((0, 1), repeat=3):
+        for t in product((0, 1), repeat=6):
+            y = ((x[0], t[0], t[1]), (t[2], x[1], t[3]), (t[4], t[5], x[2]))
+            local[x, y] = gram_vertex(x, y)
+            if local[x, y] != gram_split(*x, *t):
+                raise ArithmeticError(("Gram split", x, y))
+    values = []
+    for edges in markings(3):
+        marks = [tuple(edges[i, v & ~(1 << i)] for i in AXES) for v in range(8)]
+        s = sum(local[x, tuple(marks[v ^ (1 << i)] for i in AXES)]
+                for v, x in enumerate(marks))
+        if s < 0:
+            raise ArithmeticError(("negative Gram slack", edges, s))
+        values.append(s)
+    if len(values) != 4096 or len(local) != 512:
+        raise ArithmeticError(("Gram case counts", len(values), len(local)))
+    print(f"Gram: {len(values)} markings; minimum slack {min(values)}; "
+          f"equalities {values.count(0)}")
+
+
+def verify_envelope():
+    # Finite base of the two-branch analytic proof in GramEnvelope.lean.
+    for d in range(16):
+        q = d + 8
+        cap = 9216*(d+1)*q*(4*d+57)
+        for k in range(d+1):
+            peak = max((96*(d+1)+192*k+134)**2, 90288*k**2)
+            price = 342144*(d+1)*q + (d+12)*peak
+            if price*q**k*(q+2)**(d-k) > cap*(q+1)**d:
+                raise ArithmeticError(("Gram envelope", d, k))
+    print("Gram envelope: 136 finite base cases")
+
+
 def verify():
     for directions in ((0, 1, 2), (0, 0, 1), (0, 1, 0), (1, 0, 0), (0, 0, 0)):
         d = len(set(directions))
@@ -93,3 +172,5 @@ def verify():
 
 if __name__ == "__main__":
     verify()
+    verify_gram()
+    verify_envelope()

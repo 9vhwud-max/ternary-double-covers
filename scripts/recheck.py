@@ -256,6 +256,50 @@ def moment(k, t):
     return 3*moment(k-1, t)-moment(k-1, t+1) if k else Fraction(18, 4*t+9)
 
 
+def joint_sections():
+    """Independent checks of the pulse prices and the two tables in Appendix I."""
+    cost = (285, 148, 230, 24)
+    check(sum(a*b for a, b in zip(cost, X9)) == 2732 < 2898, X9)
+    check(min(e for e in range(100)
+              if 148*11+24*e >= 2898 and (22+8*e-2*3**9) % 16 == 0) == 54, 'prefix')
+    r8, c8 = step_row(8, 2)
+    r9, c9 = step_row(9, 6)
+    g, demand = [1]*6, 41
+    for d in range(6, 9):
+        g = [(d-k)*(g+[0])[k]+2*k*g[k-1] for k in range(d+1)]
+        demand *= 3*d
+    for t, p in product(range(9), range(2)):
+        k = t+p
+        charge = 23027*c9[k]+(1+p)*(4130*c8[t]+15680000*g[t])+111720000*2**k
+        check(charge <= 70748160000*(1+p*(k >= 6)), (t, p, charge))
+    bound = 23027*r9+3*(4130*r8+15680000*demand)+111720000*2*3**9
+    check(526*70748160000 < bound <= 527*70748160000, bound)
+    x = (0, 3, 20, 36, 113, 28, 171, 38, 80, 0)
+    z = [(0, 3, 0, 20, 44, 28, 98, 34, 72, 0)]+[(0, 0, 5, 11, 51, 14, 116, 29, 71, 0)]*8
+    y = [((2, 0, 18, 31, 66, 27, 84, 27, 8),
+          (2, 0, 22, 27, 45, 72, 35, 59, 0),
+          (2, 0, 20, 46, 14, 97, 22, 62, 0))]+[
+         ((0, 3, 15, 30, 55, 57, 62, 32, 8),
+          (0, 3, 15, 50, 9, 101, 23, 61, 0),
+          (0, 7, 7, 47, 26, 88, 28, 58, 1))]*8
+    check(sum(x) == 489 and sum(a*b for a, b in zip(cost, x)) >= 2898, x)
+    for k in range(10):
+        check(sum(row[k] for row in z) == k*x[k], k)
+    for i in range(9):
+        check(sum(x)+sum(z[i][6:]) >= 527, i)
+        for row in y[i]:
+            check(sum(row) >= 262 and sum(a*2**k for k, a in enumerate(row)) == 2*3**8, row)
+            for t in range(9):
+                rhs, prices = step_row(8, t)
+                check(sum(a*b for a, b in zip(prices, row)) >= rhs, (row, t))
+        for k in range(9):
+            a, b = x[k]-z[i][k], z[i][k+1]
+            entries = [r[k] for r in y[i]]
+            check(sum(entries) == a+2*b and max(entries) <= a+b, (i, k))
+    check(x[3]-z[0][3] == 16 < 20 and z[1][3] == 11 < 13, 'support conflict')
+    print('d=9: pulse bound 527; shared price 2732 < 2898; 27 sections, 16 < 20 and 11 < 13')
+
+
 def profiles():
     prev, sizes = [], []
     w = 217283974140808575
@@ -285,6 +329,7 @@ if __name__ == "__main__":
     nonlinear()
     projected_bounds()
     integer_profile()
+    joint_sections()
     projected_profiles()
     cube()
     envelope()

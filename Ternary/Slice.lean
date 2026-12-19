@@ -41,7 +41,7 @@ private theorem pairs_head (x : Box (d+1)) :
   rw [pairs]
   cases x.1 <;> rfl
 
-private theorem pairs_shrink (x : Box (d+1)) (i : Fin (d+1)) :
+theorem pairs_shrink (x : Box (d+1)) (i : Fin (d+1)) :
     pairs x = pairs (shrink x i) + isPair (axis x i) := by
   induction d with
   | zero =>

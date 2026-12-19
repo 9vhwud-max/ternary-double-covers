@@ -31,9 +31,9 @@ private theorem of_finite {d m : Nat} (D : Nat) (h : Nat → Nat → Nat)
     fun n hn => layers ⟨n,by omega⟩,top⟩
 
 -- The type counts at rank 9 are (0,11,0,46,100,82,103,74,73,0).
-private def D9 := 2520*3^9
+def D9 := 2520*3^9
 
-private def h9 (k t : Nat) : Nat :=
+def h9 (k t : Nat) : Nat :=
   let rows : List (List Nat) :=
     [[99202320,65761920,42290640,33760800,28648080,24494400,21520080,26943840,40415760,0],
      [231845040,154995120,93111120,72634320,61449840,51963120,37616400,40415760,121247280],
@@ -48,7 +48,7 @@ private def h9 (k t : Nat) : Nat :=
   ((rows[k]?.getD [])[t]?).getD 0
 
 set_option maxHeartbeats 6000000 in
-private theorem paid9 : ∀ n : Fin 10, ∀ i : Fin (n.val+1),
+theorem paid9 : ∀ n : Fin 10, ∀ i : Fin (n.val+1),
     Paid h9 D9 n.val (pulse i.val) := by
   decide +kernel
 

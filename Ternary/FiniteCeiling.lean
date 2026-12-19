@@ -98,4 +98,18 @@ theorem gap_from_nine (hd : 9 ≤ d) (p : Price d (fun _ => U) B) : B ≤ (2^d-1
   · exact Nat.le_trans (profile10.ceiling p) (Nat.mul_le_mul_right U (by decide))
   · exact tower_gap h p
 
+/-- Unlike a constant-price ceiling, this tests any row whatsoever.
+The projected witnesses are checked at every lower rank. -/
+theorem Price.test9 {g : Nat → Nat} {b : Nat} (p : Price 9 g b) :
+    2^9*D9*b ≤ evalPrice h9 9 g := by
+  have adj : ∀ k t : Fin 9, k.val+t.val < 9 →
+      h9 k.val (t.val+1)+h9 (k.val+1) t.val = 3*h9 k.val t.val := by decide +kernel
+  have small : ∀ n : Fin 10, 2^n.val*D9*floorSize n.val ≤ mass n.val h9 := by decide +kernel
+  exact Price.extend (d:=9) (h:=h9) (D:=D9) (by decide +kernel)
+    (fun k t ht => adj ⟨k,by omega⟩ ⟨t,by omega⟩ ht)
+    (fun n hn _ => small ⟨n,by omega⟩)
+    (fun _ => by decide +kernel) (fun _ => by decide +kernel)
+    (fun n hn s => to_layer s (paid_all (paid9 ⟨n,by omega⟩) s.F))
+    (fun n hn F => to_step F (paid_all (paid9 ⟨n,by omega⟩) F)) p (by decide)
+
 end Ternary.Chart.Relax
