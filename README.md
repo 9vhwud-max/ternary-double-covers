@@ -4,7 +4,7 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**任意多个五轴块可以共同处理，但需要块间无箭头、块的活跃状态只由本块决定。** 在这两个条件下，若每块恰有五轴，则 $3025m\ge3038\cdot 2^d$；也允许混入任意大小的宽度至多四的块，此时证明了 $m\ge2^d$。$m$ 表示实际覆盖的盒数。若只假设所有强连通分量至多五轴，目前的一个下界是
+研究草稿，尚未同行评审。**允许跨块箭头。** 若所有强连通分量至多五轴，且每个块是否活跃只由本块的符号决定，那么将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。这里 $m$ 是实际覆盖的盒数。若不作分块假设、只要求所有强连通分量至多五轴，目前的一个下界是
 
 $(143+146432d)m\ge(142+133120d)2^d.$
 
@@ -13,6 +13,14 @@ $(143+146432d)m\ge(142+133120d)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 多轴控制、困难窗口与跨块箭头
+
+- **从一个控制轴推广到两个。** 取没有向外箭头的五个内轴，其余分量的外部宽度至多四。固定外部符号，若每条混合纤维中“外部是否活跃”由至多两个内轴决定（可逐纤维选择），则 $32\cdot2^dm\ge32\cdot4^d+|Y|+6|K|$，因而 $m\ge2^d$。这里 $Y$ 是外部不活跃窗口，$K$ 是完全不活跃的整条纤维之并。证明同时利用 $4\times4$ 网格的行、列及奇偶性。见[附录 AD](paper/control.tex)及 [two_control](Ternary/PairTheorem.lean)。
+- **为什么不能直接限制困难窗口比例。** 构造了一个六维、910 个盒子的精确双覆盖，分量大小为五和一，五轴分量是终端。外部活跃当且仅当五个内轴符号都在 $\{0,1\}$ 内。3968 个外部不活跃窗口全部属于旧定义的困难集。故 $77/109$ 是旧方法给潜在反例的必要门槛，不是一般覆盖的上界。这个例子并不满足 $m<2^d$。见 [Wall.obstruction](Ternary/WallExample.lean)。
+- **三个或更多控制轴。** 仍在上述外部宽度四的条件下，令 $U$ 是无法由任一对内轴控制的混合纤维中的外部不活跃窗口。则 $352(4^d-2^dm)+11|Y|+66|K|\le43|U|$。这是对新集合 $U$ 的必要条件，不能将分数直接与旧门槛比较。见 [residual](Ternary/PairTheorem.lean)。
+- **去掉跨块无箭头假设。** 在分量至多五轴时，按洞的奇轴数及其所属分量计费，得到开头的两个界。保留块活跃状态的局部性，将分量上限放宽到六、每块至多五轴，仍有 $3685m\ge3706\cdot2^d$。不限制分量大小时，若每块至多五轴且附录 AE 定义的异常计数满足 $660E\le13\cdot4^d$，也有 $m\ge2^d$。见[附录 AE](paper/routing.tex)、[RelaxPrice](Ternary/RelaxPrice.lean)、[GateSix](Ternary/GateSix.lean) 和 [LeakPairs](Ternary/LeakPairs.lean)。
+- **也不要求块活跃状态局部化的充分条件。** 当分量至多五轴时，可以从不同切分中选取整纤维和满足屏蔽条件的两轴区域。若每个窗口至多被选 $b>0$ 次，且每个仅有一个奇轴的洞恰被选 $b$ 次，则 $32m\ge33\cdot2^d$。不要求覆盖别的洞，也不要求固定分块。尚未证明这样的选择一定存在。见 [Pack.lone_cover](Ternary/Pack.lean) 和[无分块的必要条件](Ternary/Relax.lean)。
 
 ## 五轴与四轴、多个五轴的联合竞争
 
@@ -155,7 +163,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 735 个声明的公理依赖。717 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，2 个仅用 `propext` 和 `Quot.sound`，3 个仅用 `propext` 和 `Classical.choice`，3 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 851 个声明的公理依赖。831 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，2 个仅用 `propext` 和 `Quot.sound`，3 个仅用 `propext` 和 `Classical.choice`，5 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -185,6 +193,8 @@ For every nonempty all-pair skeleton with a proper partition of its holes we pro
 
 Appendix Y restricts charges to the union of islands that still fall short after reserves. Under the five-axis cap, a shortage of $k\ge1$ boxes requires at least $192k+13$ distinct triples actually charging that union, before crediting the outside surplus. Appendix Z proves $182272m\ge182547\cdot2^d$ when a terminal five-axis component has only components of size at most three outside it. The proof uses a single budget per box across all islands.
 
-Appendix AA proves the width-four exterior balance and the terminal bound $17920m\ge17289\cdot2^d$. The full threshold follows when on each mixed fibre exterior activity depends on one interior coordinate. Appendix AB proves $3025m\ge3038\cdot2^d$ for any number of five-axis blocks with no cross-block arrows and block-local activity indicators. Appendix AC gives a dimension-dependent improvement over $10/11$ for the entire class with component size at most five, and a separate necessary hole count for every axis of a deficient island. Neither block separation nor single-coordinate dependence is automatic in the arguments here. The unrestricted conjecture $f(d)\ge2^d$ remains unresolved here.
+Appendix AA proves the width-four exterior balance and the terminal bound $17920m\ge17289\cdot2^d$. The full threshold follows when on each mixed fibre exterior activity depends on one interior coordinate. Appendix AB proves $3025m\ge3038\cdot2^d$ for any number of five-axis blocks with no cross-block arrows and block-local activity indicators. Appendix AC gives a dimension-dependent improvement over $10/11$ for the entire class with component size at most five, and a separate necessary hole count for every axis of a deficient island.
+
+Appendix AD allows two controlling coordinates chosen separately on each mixed fibre. A six-dimensional exact cover realizes a difficult fraction of one; it uses 910 boxes and does not violate the conjecture. Appendix AE removes the no-cross-arrow condition. For component size at most five and block-local activity indicators, $16m\ge17\cdot2^d$ for five-axis parts and $40m\ge41\cdot2^d$ for parts of size at most seven. A separate sufficient condition uses different cuts to cover holes with just one odd axis, without requiring a common partition. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

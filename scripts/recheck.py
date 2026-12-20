@@ -836,7 +836,160 @@ def witness_ratio():
     print("fibre witness ratio: (142 + 133120d)/(143 + 146432d)")
 
 
+def pair_grids():
+    # Coordinate zero is the star. For each flag pattern the union of
+    # its full rows and columns is the least possible supporting grid.
+    def fee(u, v, row, col):
+        if u:
+            return row
+        return 22 if col or (not v and row) else 0
+
+    flags = [p for p in product(range(2), repeat=4) if sum(p) <= 2]
+    profiles = set()
+    peak = 0
+    for p, q in product(flags, repeat=2):
+        r, c, s, t = sum(p[1:]), sum(q[1:]), p[0], q[0]
+        profiles.add((r, c, s, t))
+        cells = [(u, v) for u, v in product(range(4), repeat=2) if p[u] or q[v]]
+        paid = sum(fee(u, v, p[u], q[v]) + fee(v, u, q[v], p[u])
+                   for u, v in product(range(4), repeat=2))
+        check(len(cells) == 4*(r+c+s+t) - (r+s)*(c+t), ("grid union", p, q))
+        check(paid == 26*(r+c)+44*(s or t) and paid <= 11*len(cells),
+              ("two orientations", p, q, paid))
+        if cells:
+            peak = max(peak, Fraction(paid, len(cells)))
+    check(len(profiles) == 25 and peak == 11, ("pair profiles", profiles, peak))
+    paired = (2*22 - peak) / 32
+    check(paired == Fraction(33, 32), "pair price")
+    # Key + controlled + rest = Y. Subtract the controlled surplus
+    # from the whole-fibre surplus and add it to the residual deficit.
+    full, extra, loss = Fraction(39, 32)-1, paired-1, 1-Fraction(10, 11)
+    check(tuple(5280*x for x in (full, extra, loss, Fraction(1, 60))) ==
+          (1155, 165, 480, 88), "pair ledger")
+    check(tuple(352*x for x in (extra, full-extra, extra+loss)) == (11, 66, 43),
+          "pair residual")
+    print(f"pair grids: {len(flags)**2} flag patterns, {len(profiles)} profiles, price {paired}")
+
+
+def leakage_prices():
+    # At most one crossing per certified plane, at least two heavy
+    # entries on each of its three off-centre rows.
+    heavy = min(sum(p) for p in product(range(2), repeat=9)
+                if all(sum(p[i:i+3]) >= 2 for i in (0, 3, 6)))
+    cap = heavy*2*Fraction(5, 2) + 5**2
+    check((heavy, cap) == (6, 55), "crossing multiplicities")
+    # Normalize to Z=1. Minimal P=5/6, minimal H=6(1-E)/55.
+    positive = Fraction(5, 6)
+    base = 2*(positive + heavy/cap)/(1+positive)
+    penalty = 605*2*heavy/cap
+    check((base, penalty) == (Fraction(622, 605), 132), "leaky crossing")
+    check(2 > base, "extra positive windows cannot worsen the bound")
+    target = (4*base + Fraction(10, 11))/5
+    charge = penalty*target.denominator/605
+    check((target, charge, (target-1)*target.denominator/charge) ==
+          (Fraction(3038, 3025), 660, Fraction(13, 660)), "part-pair budget")
+    print("compatible crossings: joint penalty", penalty, "block budget 13/660")
+
+
+def relaxed_prices():
+    # s axes in the first rank, t of them odd. Minimize the normalized
+    # demand independently in the lone, tied and later-rank classes.
+    asks = [[], [], []]
+    for s in range(1, 6):
+        for t in range(1, s+1):
+            for later in (0, 1):
+                kind = 2 if later else int(t >= 2)
+                asks[kind].append(Fraction(5*(18*t + later*5*(s-t)), s))
+    lone, tied, mixed = map(min, asks)
+    check((lone, tied, mixed) == (18, 36, 38), "first-rank demands")
+    # Add 33 times the mass slack M-2P-2H to the demand slack.
+    rate = (30+tied)/2
+    check((rate, tied-lone, mixed-tied, 2*rate) == (33, 18, 2, 66),
+          "weighted burden")
+    joint = tied/rate
+    check((joint, 2*mixed/(30+mixed)) == (Fraction(12, 11), Fraction(19, 17)),
+          "simultaneous prices by rank")
+    solo = Fraction(10, 11)
+    check(tuple(11*(p-solo) for p in (2, joint)) == (12, 2), "signature census")
+
+    # Normalize idle + pivotal solo to one. The excess is the maximum
+    # of two affine functions; check the endpoints and the kink. The
+    # remaining simultaneous volume is unbounded, so test its slope too.
+    for a, whole, target in ((1, Fraction(133, 128), Fraction(41, 40)),
+                             (3, Fraction(39, 32), Fraction(17, 16))):
+        kink = (whole-solo)/(2-solo)
+        if a == 1:
+            check(11*(whole-1)/kink == Fraction(220, 61), "seven-axis pivot")
+        else:
+            check(11*(whole-1) == Fraction(77, 32), "five-axis pivot")
+        for idle in (0, kink, 1):
+            paid = max(whole, 2*idle + solo*(1-idle))
+            check(paid-target >= a*idle*(target-solo), ("pivotal price", a, idle))
+        check(2*a*(joint-target) >= target-solo, ("simultaneous slope", a))
+    print("first-rank demands: 18, 36, 38; relaxed ratios: 41/40, 17/16")
+
+
+def binary_wall():
+    # Work with actual boxes. 3 is the star cut, not a letter.
+    one = [(a,) for a in range(3)]
+    pairs = [tuple(v for v in range(3) if v != a) for a in range(3)]
+    core = []
+    line = (None, 2, 1, 0, 0)
+    for i in range(5):
+        rotated = line[i:] + line[:i]
+        core.extend(tuple(pair if a is None else one[a] for a in rotated) for pair in pairs)
+    covered = [p for box in core for p in product(*box)]
+    binary = set(product(range(2), repeat=5))
+    check(len(set(covered)) == 15 and not binary.intersection(covered), "seed lines")
+    for point in product(range(3), repeat=5):
+        if point not in binary and point not in covered:
+            core.extend([tuple(one[a] for a in point)] * 2)
+    boxes = [(s,) + box for s in (one[0], pairs[0]) for box in core]
+    boxes.extend((s,) + tuple(one[a] for a in point) for s in pairs for point in binary)
+    counts = {}
+    fields = [set() for _ in range(6)]
+    for box in boxes:
+        for p in product(*box):
+            counts[p] = counts.get(p, 0) + 1
+        for i, side in enumerate(box):
+            if len(side) == 2:
+                masks = [s if len(s) == 2 else s + (3,) for s in box]
+                masks[i] = range(4)
+                fields[i].symmetric_difference_update(product(*masks))
+    check(len(boxes) == 910 and len(counts) == 729 and set(counts.values()) == {2},
+          "six-dimensional double cover")
+    check(fields[0] == {(v,) + t for v in range(4) for t in binary}, "exterior bit")
+    arrows = {(i, j) for i, g in enumerate(fields) for j, h in enumerate(fields)
+              if i != j and any((x in h) != (x[:i] + (v,) + x[i+1:] in h)
+                                for x in g for v in range(4))}
+    check(arrows == set(permutations(range(1, 6), 2)), "projection graph")
+    inactive = set(product(range(4), repeat=6)) - fields[0]
+    check(len(inactive) == 3968, "inactive count")
+    print("binary wall: 910 boxes, terminal five, 3968 inactive windows")
+
+
+def gate_six():
+    for s in range(1, 7):
+        for t in range(1, s + 1):
+            for later in range(int(t == 1), 2):
+                paid = 117 * (t*s + (s-t)*t) + 78*t + 45*later*(s-t)**2
+                check(paid >= 69 * s*s, ("rank gate", s, t, later))
+    delta = Fraction(21, 3685)
+    b = Fraction(1, 11) + delta
+    weight = 11*b/6
+    check(0 < weight < 1 and (1-weight)*5/128-weight/11 >= delta and
+          Fraction(2, 67)-delta == b/4, "six-axis block price")
+    check((33**2, 36*32-33**2, 32*2, 32*66, 32*33, 32*18) ==
+          (1089, 63, 64, 2112, 1056, 576), "packing coefficients")
+    print("two-axis sampling: 69/67; six-axis cap with local blocks: 3706/3685")
+
+
 if __name__ == "__main__":
+    binary_wall()
+    gate_six()
+    pair_grids()
+    leakage_prices()
+    relaxed_prices()
     exterior_tariff()
     mixed_fibres()
     block_prices()

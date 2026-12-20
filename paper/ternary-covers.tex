@@ -69,8 +69,9 @@ the five-axis cap a violation requires at least 205 distinct
 triples charging a union of islands after reserves.
 At exterior width four a terminal five gives
 $17920m\ge17289\cdot2^d$. For any partition into five-axis blocks
-with no arrows between blocks and each block's activity determined
-by its own symbols, we prove $3025m\ge3038\cdot2^d$.
+under the five-axis component cap, if each block's activity
+depends only on its own symbols, we prove $16m\ge17\cdot2^d$
+even with arrows between blocks.
 When component sizes are at most six,
 we prove $17m\ge14\cdot2^d$ and show that a shortfall of $k$
 boxes from $2^d$ requires at least $192k$ distinct triples with
@@ -157,7 +158,12 @@ four and classifies losses at width five. Appendix~\ref{app:parts}
 uses intersecting lines to handle arbitrarily many separated
 blocks with local activity indicators. Appendix~\ref{app:toll}
 improves the coefficient $10/11$ for every fixed dimension under
-the five-axis cap, without either separation hypothesis.
+the five-axis cap, without either separation hypothesis. Appendix~\ref{app:paircontrol}
+prices mixed fibres controlled by two symbols and gives an example
+where even the stronger residual test leaves all inactive windows.
+Appendix~\ref{app:routing} removes the cross-arrow prohibition in
+the block estimates, extends the method to components of size six
+and gives local packing tests that do not require independence.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -438,6 +444,8 @@ different directions through the same window.
 \input{competition.tex}
 \input{parts.tex}
 \input{toll.tex}
+\input{control.tex}
+\input{routing.tex}
 \clearpage
 \input{verification.tex}
 \end{document}

@@ -149,6 +149,17 @@ general component partition. In contrast,
 cover and the component size cap of five. The numerical checks
 in \texttt{scripts/recheck.py} are not proof inputs.
 
+\paragraph{New fibre and block tests.}
+Theorem \texttt{Pair.two\_control} allows a different pair of
+controlling symbols on each fibre. The example in
+\texttt{Wall.obstruction} is a double cover, not just a parity
+table. Theorems \texttt{Relax.five} and \texttt{GateSix.blocks}
+retain \texttt{LocalBits} but not \texttt{Split}.
+The alternatives \texttt{Relax.spread} and
+\texttt{Pack.lone\_cover} have different hypotheses and do not
+require either condition. \texttt{Leak.five\_parts} uses
+a bound on exceptions in place of a component-size hypothesis.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

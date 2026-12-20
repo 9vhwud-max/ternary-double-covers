@@ -1,0 +1,208 @@
+\section{Two controlling symbols on a mixed fibre}\label{app:paircontrol}
+
+Keep the notation of Section~\ref{sec:joint-mask}, with five interior
+axes $S=A^c$. Thus $X$ records activity in the exterior $A$, $Y=1-X$,
+$K$ is the union of the fibres wholly in $Y$, and $R=Y\setminus K$.
+A mixed fibre contains both values of $Y$. Call it \emph{controlled}
+if there are distinct $i,j\in S$ such that any two windows in the
+fibre agreeing at $i,j$ have the same value of $Y$. The pair may
+depend on the exterior word. Write $D$ for the part of $R$ in
+controlled fibres and $U=R\setminus D$.
+
+We show that $D$ itself has a mass surplus under the no-arrow
+hypothesis of Theorem~\ref{th:mixed-share}. The key is to use both
+orientations of a four-by-four table. A star that obstructs one
+orientation need not obstruct the other.
+
+\subsection{A local estimate for a fixed pair}\label{sec:pair-frame}
+
+Fix distinct $i,j\in S$. A \emph{frame} $H$ is a binary indicator
+constant on each fibre, with the following properties on $H=1$:
+changing a symbol on $S\setminus\{i,j\}$ leaves $Y$ unchanged,
+and some choice of the two symbols at $i,j$ gives $Y=0$.
+We say $H$ is \emph{shielded} if $Y$ is constant on every odd
+line in an interior direction meeting $H=1$. This asks only about
+the indicator $Y$, not the individual exterior fields. If no arrow
+goes from $S$ to $A$, every frame is shielded.
+
+\begin{lemma}\label{lem:pair-frame}
+For any shielded frame, writing $V=H\cap Y$, we have
+\[
+                         33|V|\le32N_V .
+\]
+\end{lemma}
+\begin{proof}
+In a fibre of $H$ let $F(u,v)$ be the value of $Y$ when
+$x_i=u$ and $x_j=v$. A row or column is \emph{full} if all its
+entries are one. There are at most two full rows and at most two
+full columns. Indeed, at a zero entry some exterior field is odd.
+On the $i$-line through this entry the four bits of that field
+sum to zero modulo two, so a second row also contains a zero.
+The same argument applies to the $j$-line. No arrow hypothesis
+is needed for this step.
+
+Use units of $1/16$ and start with a target of $22$ units for each
+window in $V$. In the orientation with $i$ indexing rows, use the
+following disjoint choices.
+\begin{enumerate}
+\item Take each full row whose index $u$ is a letter. All four
+remaining interior coordinates are free. When they are ordinary,
+no star has an odd field, since $Y=1$ and $u$ is ordinary.
+By~\eqref{eq:activecarry} and Lemma~\ref{lem:whole-mask} with
+$p_4=21$, the row mass is at least $21/16$ times its size.
+Record a shortfall of one unit per window.
+\item In the star row set aside entries in full columns, and
+also the star-star entry if the star row is full. Record a
+shortfall of $22$ units per window set aside.
+\item Take all other entries with $F=1$ as separate cells. Each
+frees the other three interior coordinates. If $u=*$ then the
+column is not full, so the $i$-line contains a zero of $Y$.
+Shielding forces the $i$-field to be even at the cell. Likewise,
+if $v=*$ then the row is not full, and the $j$-field is even.
+These statements hold for all values of the three free symbols.
+When they are ordinary the carry vanishes, so the same modular
+lemma with $p_3=11$ pays $11/8=22/16$ times the cell size.
+\end{enumerate}
+Let $E_{ij}$ be the total recorded shortfall over windows.
+The disjointness within this orientation gives
+\[
+                         22|V|\le16N_V+E_{ij}.
+\]
+
+To compare the orientations, let $a,b$ count full letter rows
+and full letter columns, and let $s,t$ indicate whether the star
+row and star column are full. Put $p=a+s$, $q=b+t$ and
+$n=\sum_{u,v}F(u,v)$. Counting the union of the full rows and
+columns gives $n\ge4(p+q)-pq$. For each fixed word on the three
+free axes the shortfall in the first orientation is
+$4a+22b+22\ind_{s+t>0}$. Adding the transposed expression gives
+\[
+                26(a+b)+44\ind_{s+t>0}\le11n .
+\]
+Indeed, when $p+q>0$ the left side is at most $26(p+q)+18$.
+For $p+q=1,2,3,4$ the minimum of $18(p+q)-11pq$ subject to
+$0\le p,q\le2$ is respectively $18,25,32,28$. When $p+q=0$
+the shortfall is zero. Thus $E_{ij}+E_{ji}\le11|V|$.
+Adding the two orientation inequalities and subtracting this
+allowance proves the lemma.
+\end{proof}
+
+\subsection{Choosing the pair separately on each fibre}
+
+\begin{theorem}\label{th:pair-control}
+Suppose no arrow goes from $S$ to $A$, and the exterior width
+is at most five. Then $33|D|\le32N_D$ and
+\begin{equation}\label{eq:pair-balance}
+ \Delta+\frac7{32}|K|+\frac1{32}|D|+\frac{B_*}{60}
+       \le\frac1{11}|U|+\frac{T_*}{60},
+ \qquad \Delta=4^d-2^dm .
+\end{equation}
+At exterior width at most four this implies
+\begin{equation}\label{eq:pair-residual}
+              352\Delta+11|Y|+66|K|\le43|U|.
+\end{equation}
+In particular, if every mixed fibre is controlled and the exterior
+width is at most four, then
+\[
+                  32\cdot2^dm\ge32\cdot4^d+|Y|+6|K|.
+\]
+\end{theorem}
+\begin{proof}
+Choose one witnessing ordered pair for each controlled mixed
+fibre, using the fibre itself rather than a representative window
+as the argument of the choice function. For each pair take the
+union of the fibres assigned to it. These unions are shielded
+frames, and their intersections with $Y$ partition $D$. Hence
+Lemma~\ref{lem:pair-frame} gives the mass bound on $D$ with no
+overcounting.
+
+Membership in $U$ is constant on odd interior lines: the fibre
+is fixed, and the no-arrow condition preserves $Y$. At every
+hole of $U$ an interior field is odd by~\eqref{eq:activecarry}.
+Lemma~\ref{lem:outer-local}, applied to the interior axes with
+weight $\ind_U$, gives $10|U|\le11N_U$. Combine this with
+$39|K|\le32N_K$ from Lemma~\ref{lem:whole-mask} and
+$N_X=|X|+(B_*-T_*)/60$ from Theorem~\ref{th:outer-ledger}.
+Adding over $X,K,D,U$ proves~\eqref{eq:pair-balance}.
+At width four $T_*=0$. Drop the nonnegative bonus, substitute
+$|D|=|Y|-|K|-|U|$, and multiply by $352$. This gives
+\eqref{eq:pair-residual}; the last claim takes $U=\varnothing$.
+\end{proof}
+
+The Lean files \texttt{PairCost} and \texttt{PairLimit} prove the
+two modular estimates and the limit of two full rows.
+\texttt{PairGrid} bounds the combined shortfalls,
+\texttt{PairRows} proves the one-orientation inequality and
+\texttt{PairPlane} proves \texttt{Pair.frame\_price}.
+The fibrewise choice and residual stability are in \texttt{PairSelect};
+\texttt{PairTheorem} proves \texttt{mixed\_price}, \texttt{balance},
+\texttt{residual} and \texttt{two\_control}.
+
+\subsection{A terminal five with no small difficult fraction}\label{sec:wall}
+
+The threshold $77/109$ in Theorem~\ref{th:hard-share} is a necessary
+condition for a counterexample, not an upper bound satisfied by all
+covers. Nor is the residual fraction in~\eqref{eq:pair-residual}
+always small.
+
+\begin{theorem}\label{th:wall-example}
+There is an exact double cover in dimension six with components of
+sizes one and five, the five-axis component terminal, for which
+\[
+          |Y|=3968,\qquad
+          |\text{difficult set of Theorem~\ref{th:hard-share}}|
+                 =|U|=|Y|.
+\]
+The exterior activity indicator in each fibre depends on all
+five interior symbols. The cover has $910$ boxes.
+\end{theorem}
+\begin{proof}
+Start on five axes with the five cyclic rotations of the ternary
+line $(\cdot,2,1,0,0)$, where the dot is free. These lines are disjoint:
+for each of the four nontrivial shifts some fixed symbols clash.
+All miss the binary cube $Q=\{0,1\}^5$. On each line use the three
+pair sides in its direction, with singletons elsewhere. The resulting
+15 boxes cover the 15 points of the lines twice. Add two singleton
+boxes at each of the $243-32-15$ remaining points outside $Q$.
+This gives a list of length $407$ with multiplicity zero on $Q$
+and two elsewhere.
+
+Introduce a leading coordinate, the exterior. Prefix each occurrence
+of this list once by $\{0\}$ and once by $\{1,2\}$. For each point
+of $Q$ instead take its singleton box prefixed by each of the three
+pair sides. This is an exact double cover of length $2\cdot407+3\cdot32$.
+
+The inner fields modulo two come entirely from the 15 line boxes:
+the two prefixes have total overlap odd for each exterior cut,
+and all added singleton tails contribute zero to these fields.
+At the all-star tail every inner bit is one. For $i\ne j$,
+changing the $i$-star to a letter different from the fixed
+$i$-symbol of the $j$-line turns off the $j$-bit. Thus all arrows
+between distinct inner axes occur. Changing the exterior symbol
+has no effect on them.
+
+On ordinary tails the exterior bit equals $\ind_Q$: each point
+outside $Q$ sees two contributing pair prefixes and each point
+inside sees three. In a transverse direction the star bit is the
+sum of the three letter bits modulo two. Extending the binary
+indicator by this rule gives one precisely when every inner symbol
+is $0$ or $1$, with no stars. This follows by induction, since
+$1+1+0$ is even. No inner bit is odd at any such tail. As the
+$i$-bit is constant on its own line, an odd interior line cannot
+meet this binary subcube. Hence no arrow goes out of the five axes.
+
+Each of the four exterior words therefore has $4^5-2^5$ inactive
+positions. No inactive four-face is protected: put a star on
+an unfrozen inner axis, and varying the frozen symbol cannot
+produce activity. Nor do any two inner axes determine activity,
+since changing a third zero at the all-zero tail to a star turns
+activity off. Thus all inactive windows are mixed, difficult and
+outside the controlled class.
+\end{proof}
+
+This example rules out an argument using only a universal ceiling
+on those fractions. It says nothing against a ceiling under the
+additional hypothesis $m<2^d$. The Lean construction and checks
+are in \texttt{WallSeed}, \texttt{WallTrace}, \texttt{WallMask}
+and \texttt{WallExample}; see \texttt{Wall.component\_sizes} and
+\texttt{Wall.obstruction}.

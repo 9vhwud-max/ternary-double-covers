@@ -1,0 +1,486 @@
+\section{Competition across blocks without graph separation}\label{app:routing}
+
+We first allow arbitrary arrows under bounds on component size.
+We then return to local planes to obtain a different criterion
+even without a component bound. The final argument can combine
+different cuts without requiring independent block indicators.
+
+\subsection{A second odd axis, with arbitrary cross-arrows}
+\label{sec:relax-gate}
+
+Throughout this subsection and the next, every strongly connected
+component has size at most five. We do not assume that arrows stay
+inside any specified parts. Use the rank numbering separating
+components, nondecreasing along arrows. Call a nonnegative integer
+weight $K$ \emph{stable at holes} if it is constant on every odd
+line containing a hole. Its values on other lines are unrestricted.
+Let $V=\sum K$, $M_K=\sum KN$, and let $Z,P,H$ count holes,
+positive windows and windows with $N\ge4$, all with weight $K$.
+Classify the holes by their odd axes:
+\[
+\begin{array}{c|l}
+ B & \text{exactly one odd axis}\\
+ T & \text{at least two odd axes, all of the same rank}\\
+ D & \text{odd axes of distinct ranks occur}.
+\end{array}
+\]
+The letters denote weighted counts. Every hole has an odd axis
+by~\eqref{eq:activecarry}, so $Z=B+T+D$.
+
+\begin{theorem}\label{th:relax-gate}
+For every weight stable at holes,
+\begin{align}
+ 18B+36T+38D&\le30P, \label{eq:relax-gate}\\
+ 36V+2D+66H&\le33M_K+18B. \label{eq:relax-burden}
+\end{align}
+In particular, if every hole of positive weight has two distinct
+odd axes, then $12V+22H\le11M_K$. If it always has odd axes of
+distinct ranks, then $19V+34H\le17M_K$.
+\end{theorem}
+\begin{proof}
+Restrict $K$ to windows of minimum odd rank $r$, setting it to zero
+elsewhere. Write $Z_r,P_r$ for counts after this restriction. The
+restricted weight is constant on odd lines of rank at least $r$
+containing a hole. In fact changing a symbol on such a line cannot
+change a field of strictly lower rank: that would witness a
+backward arrow. If the line itself has rank $r$, its own bit
+stays one. These observations preserve the minimum-rank test in
+both directions.
+
+Fix an axis $i$ of rank $r$. Count $Z_i,P_i$ on the subregion
+where $G_i=1$. Since the $i$-line through each such hole has
+three positive positions of the same weight, $3Z_i\le P_i$.
+Now restrict to $G_i=0$ with at least one odd axis of rank
+strictly greater than $r$, obtaining counts $Z'_i,P'_i$.
+This restriction is constant on productive lines selected among
+the strictly later axes: the moving bit stays odd and cannot
+change $G_i$. Lemma~\ref{lem:outer-rich} on that later set
+therefore yields $5Z'_i\le6P'_i$. The two subregions are
+disjoint, so
+\[
+                  18Z_i+5Z'_i\le6P_r .
+\]
+The argument does not require the later fields to stay fixed on
+an earlier line.
+
+Sum over the $s$ axes of rank $r$, omitting empty ranks.
+A hole with $t$ odd axes of this rank contributes $18t$ if no
+later bit is odd, and $18t+5(s-t)$ otherwise, before weighting.
+Multiplying by $5/s$, the first expression is at least 18 for
+$t=1$ and at least 36 for $t\ge2$. The second becomes
+$25+65t/s\ge38$. This proves~\eqref{eq:relax-gate} on summing
+over ranks; positive windows without an odd axis can only increase
+the right side. Finally $V=P+Z$ and $2P+2H\le M_K$ give
+\eqref{eq:relax-burden} and the two specializations.
+\end{proof}
+
+For example, a region stable at holes with an odd witness on
+each side of a cut at every hole pays at least $12/11$ of its
+volume. Neither side need be a union of components. With $K=1$
+and $m\le2^d$, the second inequality also gives the necessary
+condition
+\[
+ 18B\ \ge\ 3\cdot4^d+2D+66H+33\cdot2^d(2^d-m).
+\]
+Thus even without a useful cut, a small cover must have many
+holes with just one odd axis.
+
+\begingroup\raggedright\small
+The Lean proofs are \texttt{Relax.direction} in
+\texttt{RelaxGate.lean}, \texttt{Relax.weighted} in
+\texttt{RelaxRows.lean}, and \texttt{burden}, \texttt{joint},
+\texttt{joint\_rank}, \texttt{cut} and \texttt{necessary} in
+\texttt{Relax.lean}.
+\par\endgroup
+
+\subsection{Pricing blocks without the separation condition}
+\label{sec:relax-parts}
+
+Use the parts and counts $I,S_i,s,J$ of
+Section~\ref{sec:parts-selection}. In particular $s=\sum_i S_i$
+and $J$ counts windows with at least two active parts. There
+is at least one part. The parts can cut across components.
+First impose only the following test, called \texttt{Marked} in
+Lean: the single bit indicating at least two active parts is
+stable at holes. This test need not preserve the identities of
+the active parts in the simultaneous class.
+
+\begin{theorem}\label{th:relax-pivot}
+Under this test,
+\[
+             10\cdot4^d+12I+2J\le11\cdot2^d m .
+\]
+In particular $s\le11I+J$ suffices for $m\ge2^d$.
+Alternatively, fix a part $A_k$ and write $M=S_k$, $R=s-M$.
+Call $k$ \emph{whole} if the indicator of activity outside $A_k$
+is constant on each $A_k$-fibre. Each row below suffices for
+$m\ge2^d$:
+\[
+\begin{array}{l|l}
+\text{hypothesis on the chosen part} &\text{volume test}\\\hline
+\text{width at most four} & R\le11I+J\\
+\text{whole, at most seven axes} &61R\le220I+61J\\
+\text{whole, exactly five axes} &32R\le77(I+M)+32J .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+On an odd line through a hole, the part containing the moving
+axis stays active. If only one part is active, the test therefore
+fixes its identity. The indicators of the $M$- and $R$-classes
+are both stable at holes. Applying Lemma~\ref{lem:outer-local}
+on the full axis set gives $N_M\ge10M/11$ and $N_R\ge10R/11$,
+where subscripts denote masses of the indicated classes.
+Idle windows give $N_I\ge2I$. Every hole counted by $J$ has two
+distinct odd axes, so Theorem~\ref{th:relax-gate} gives
+$N_J\ge12J/11$. Their sum proves the first inequality.
+
+Put $U=I+M$ and $E=N_I+N_M-U$. We have
+\begin{equation}\label{eq:relax-combine}
+  2^dm-4^d\ge E+(J-R)/11,\qquad E\ge (12I-U)/11 .
+\end{equation}
+At width four the local exterior estimate on $A_k$ gives
+$N_M\ge M$, hence $E\ge I$. If $k$ is whole, the union counted
+by $U$ consists of complete fibres where the exterior is inactive.
+Lemma~\ref{lem:whole-mask} gives $E\ge5U/128$ for at most seven
+axes and $E\ge7U/32$ for exactly five. In the former case,
+combining the two lower bounds on $E$ eliminates $U$ and gives
+$E\ge20I/61$. Substitution proves all three tests.
+\end{proof}
+
+\begin{theorem}\label{th:relax-ratios}
+Assume \texttt{LocalBits}: each part's activity indicator depends
+only on the symbols in that part. The component-size bound of five
+is retained, but \texttt{Split} is not required. Then $m\ge2^d$
+provided every part $i$ satisfies at least one of
+\[
+       |A_i|\le7,\qquad \text{width of }A_i\le4,\qquad S_i\le10I .
+\]
+Moreover
+\[
+ \begin{array}{ll}
+             40m\ge41\cdot2^d &\text{if all parts have at most seven axes},\\
+             16m\ge17\cdot2^d &\text{if all parts have exactly five axes}.
+ \end{array}
+\]
+\end{theorem}
+\begin{proof}
+Every part is whole, and all activity indicators stay fixed along
+odd lines. The product identity of Section~\ref{sec:parts-selection}
+uses only \texttt{LocalBits}, so $S_i(s-S_i)=IW_i$ with
+$\sum_i W_i\le2J$. For an integer $a\ge1$ apply
+Lemma~\ref{lem:top-solo} with entries $2aS_i,4W_i$ and parameters
+$a^2 I,4J$. This gives a choice of $k$ with
+\[
+                        2aR\le2a^2 I+J .
+\]
+For $a=1$, Theorem~\ref{th:relax-pivot} applies in each alternative:
+in the last case $s=R+S_k\le11I+J$.
+
+For the quantitative estimates use the following parameters:
+\[
+\begin{array}{c|ccc}
+ &a&\alpha&\delta\\\hline
+ |A_i|\le7\ \text{for all }i&1&5/128&1/40\\
+ |A_i|=5\ \text{for all }i&3&7/32&1/16 .
+\end{array}
+\]
+We have $E\ge\alpha U$ and $E\ge(12I-U)/11$. Set
+$b=1/11+\delta$ and $\lambda=11ab/12$. In both rows
+$0\le\lambda\le1$, $(1-\lambda)\alpha-\lambda/11\ge\delta$
+and $1/11-\delta\ge b/(2a)$. Hence
+\[
+ E\ge (1-\lambda)\alpha U+\lambda(12I-U)/11
+   \ge \delta U+abI .
+\]
+By~\eqref{eq:relax-combine},
+$2^dm-4^d\ge\delta(U+R+J)+b(aI+J/(2a)-R)\ge\delta4^d$,
+as required.
+\end{proof}
+
+In Lean, \texttt{RelaxBlocks.lean} derives the stability of
+the single-part classes and the simultaneous estimate.
+\texttt{RelaxPrice.lean} proves \texttt{census\_bound},
+\texttt{spread}, \texttt{pivot}, \texttt{choose}, \texttt{separated},
+\texttt{seven} and \texttt{five}. The cross-arrow restriction has
+been removed, not the bound on component size: a part of five
+axes need not contain the entire component of one of its axes.
+
+\subsection{Sampling two axes in a component of size six}
+\label{sec:gate-six}
+
+Here components may have size six. We keep the notation of
+Section~\ref{sec:relax-gate}, but require $K$ to be constant on
+every odd line, not just those through holes.
+
+\begin{theorem}\label{th:gate-six}
+Suppose every strongly connected component has size at most six.
+If every hole of positive weight has at least two odd axes, then
+\[
+                 69Z\le65P,\qquad 69V+134H\le67M_K .
+\]
+For a partition into at least one part satisfying \texttt{LocalBits},
+if each part has at most seven axes and width at most five, then
+\[
+                      3685m\ge3706\cdot2^d .
+\]
+In particular the size and width conditions on the parts hold if
+each part has at most five axes. No separation of the parts by
+the projection graph is required.
+\end{theorem}
+\begin{proof}
+Restrict $K$ to the sector of minimum odd rank $r$ as in
+Theorem~\ref{th:relax-gate}. The restricted weight is constant
+on all odd lines of rank at least $r$. Let $s$ be the number of
+axes of rank $r$, with $1\le s\le6$. Consider each of the $s^2$
+ordered pairs $(i,j)$ of these axes, allowing repetition.
+
+On the region where $G_i=1$ or $G_j=1$, apply
+Lemma~\ref{lem:exterior} to $\{i,j\}$. For $i\ne j$ this costs
+$117$ per hole against $65$ per positive window, since
+$117/65=9/5$. For $i=j$ it costs $195$ against $65$, since
+$195/65=3$. Where both bits vanish, apply the same lemma to all
+strictly later axes, multiplying the sector weight by the
+indicator that both bits vanish. This test is invariant on
+later odd lines, as no backward arrow is possible. Here the cost
+is $45$ per hole with a later odd axis against $65$ per positive
+window in this region, since $45/65=9/13$. The two charges use
+disjoint sets of positive windows.
+
+For a hole with $t$ odd axes of rank $r$ and indicator $\ell$ of
+the existence of a later odd axis, the total cost before weighting is
+\[
+     117\bigl(ts+(s-t)t\bigr)+78t+45\ell(s-t)^2 .
+\]
+Indeed the first term counts pairs hitting at least one odd axis,
+the second corrects the $t$ diagonal hits, and the last counts
+misses with a later witness. If $t=1$ then $\ell=1$ for every
+hole of positive weight. The displayed cost is at least $69s^2$:
+for $t\ge2$ the first two terms increase with $t$, so it suffices
+to check $t=1,2$ for $t\le s\le6$. At $s=6$ the two lower bounds
+are $2490$ and $2496$, respectively, against $2484$.
+Dividing by $s^2$ and summing over nonempty ranks proves the first
+inequality. The second follows from $V=P+Z$ and $2P+2H\le M_K$.
+
+For the partition, take $K$ to indicate simultaneous activity of
+at least two parts. It is constant on every odd line by
+\texttt{LocalBits}, and the two active parts witness distinct odd
+axes. Thus $N_J\ge69J/67$. For each single-part class apply
+Lemma~\ref{lem:outer-local} \emph{only to its active part}, of
+width at most five, with the indicator of this class as weight.
+This gives $N_{S_i}\ge10S_i/11$ without bounding the width of its
+complement.
+
+Choose $k$ as in~\eqref{eq:parts-choice} and put $U=I+M$,
+$E=N_I+N_M-U$. As in Section~\ref{sec:relax-parts}, complete
+fibres in $U$ and the idle and single-part estimates give
+\[
+ E\ge5U/128,\qquad E\ge(12I-U)/11,\qquad
+ 2^dm-4^d\ge E-R/11+2J/67.
+\]
+Set $\delta=21/3685$, $b=1/11+\delta$ and $\lambda=11b/6$.
+Then $0<\lambda<1$, $(1-\lambda)5/128-\lambda/11\ge\delta$
+and $2/67-\delta=b/4$. Combining the two estimates on $E$
+with weights $1-\lambda,\lambda$ therefore gives
+$E\ge\delta U+2bI$. Hence
+\[
+           2^dm-4^d\ge\delta4^d+b(2I+J/4-R)\ge\delta4^d,
+\]
+as claimed.
+\end{proof}
+
+The Lean proofs are \texttt{GateSix.sample} in
+\texttt{GateSixPair.lean}, \texttt{ratio} and \texttt{joint} in
+\texttt{GateSixRows.lean}, and \texttt{together}, \texttt{seven}
+and \texttt{blocks} in \texttt{GateSix.lean}.
+
+\subsection{Pricing failures of local compatibility}\label{sec:leak-plane}
+
+The separation condition in Theorem~\ref{th:joint-groups} can be
+replaced by a test on individual planes. Keep two disjoint groups
+$A,B$ of width at most five. A selected axis means a minimum-rank
+odd axis within its group, before testing for a hole. At a hole
+$x$, a selected line is marked if it contains a heavy window
+($N\ge4$), as in Lemma~\ref{lem:outer-dirty}.
+
+For selected axes $i\in A$, $j\in B$ at $x$, write $x_i,x_j,x_{ij}$
+for the results of substituting symbols in those coordinates.
+Call the pair \emph{compatible at $x$} if for every choice of the
+two symbols
+\begin{enumerate}
+\item $j$ remains selected within $B$ at $x_i$, and $i$ remains
+selected within $A$ at $x_j$;
+\item the carry satisfies the rectangle identity
+\[
+ \gamma(x)+\gamma(x_{ij})\equiv\gamma(x_i)+\gamma(x_j)\pmod2 .
+\]
+\end{enumerate}
+These conditions involve only sixteen windows. A sufficient test
+is that throughout this plane every $G_k$ with $k\in A$ is unchanged
+by the $j$-moves and every $G_k$ with $k\notin A$ is unchanged by
+the $i$-moves. Indeed selection then persists, and each term of
+the carry is unchanged in at least one direction. In particular
+the no-arrow hypothesis of Theorem~\ref{th:joint-groups} suffices,
+but the rectangle identity itself permits cancellations.
+
+A hole is \emph{exceptional for $(A,B)$} if neither side has a
+marked direction there and no selected pair is compatible. A single
+compatible pair suffices to avoid this charge.
+
+\begin{theorem}\label{th:leak-joint}
+Let $K$ be a nonnegative integer weight supported where both groups
+are active, constant on each line selected within either group.
+Let $Z,P,H$ be the weighted counts of holes, positive windows and
+heavy windows, and $E$ the weighted count of exceptional holes.
+There is no restriction on arrows between groups. Then
+\[
+ 6Z\le55H+6E,\qquad
+ 622\sum K\le605\sum KN+132E .
+\]
+\end{theorem}
+\begin{proof}
+Count only compatible clean crossings, with both axes selected.
+For each counted pair the first condition, together with persistence
+of selection along its own line, ensures both selections throughout
+the plane. Thus $K$ is constant there. The only input from the
+no-arrow condition in the mass calculation of
+Lemma~\ref{lem:clean-cross} was the rectangle identity:
+the two light arms have mass two off the hole, so the other nine
+positions have mass divisible by four. Each of the three parallel
+lines off one arm contains at least two heavy positions.
+There is at most one clean crossing on this plane for this pair.
+
+As in Theorem~\ref{th:joint-groups}, at most $25$ pairs can be
+selected at one heavy window. Thus six times the weighted number
+of counted pairs is at most $25H$. Each marked-direction sum costs
+at most $5H/2$ by Lemma~\ref{lem:outer-dirty}. Every remaining hole
+not counted in either way is exceptional, giving the first inequality.
+For the second use $5Z\le6P$ and $\sum KN\ge2P+2H$:
+\[
+ 605\sum KN+132E-622\sum K
+ \ \ge\ 98(6P-5Z)+22(55H+6E-6Z)\ \ge\ 0 .
+\]
+\end{proof}
+
+\subsection{Choosing two active parts without a component cap}\label{sec:leak-parts}
+
+Use the partition and activity signature of
+Section~\ref{sec:parts-selection}. For each signature with at least
+two active parts, choose an ordered pair of distinct active parts.
+The choice can depend on the whole signature but not on the window
+within that signature. Let $E$ now count the holes of such signatures
+that are exceptional for their chosen pair. Alternatively, let $E^+$
+count those exceptional for \emph{some} pair of distinct active
+parts, counting each hole just once.
+
+\begin{theorem}\label{th:leak-parts}
+Assume \texttt{LocalBits}. Suppose each part has size at most seven
+and intersects each strongly connected component in at most five
+axes. Then for every choice as above,
+\begin{equation}\label{eq:leak-parts}
+ 3038\cdot4^d \le 3025\cdot2^d m+660E .
+\end{equation}
+In particular $660E\le13\cdot4^d$ suffices for $m\ge2^d$,
+as does the choice-independent test $660E^+\le13\cdot4^d$.
+If each part has size at most five, no test on the component
+sizes or intersections is needed.
+\end{theorem}
+\begin{proof}
+The signature is constant along every odd line by \texttt{LocalBits}.
+For each ordered pair take $K$ to be the indicator of signatures
+assigned to it. Theorem~\ref{th:leak-joint} applies to those two
+parts alone. Summing gives $622J\le605N_J+132E$, in the notation
+of Theorem~\ref{th:parts}. No complementary group has to satisfy
+a width bound.
+
+For a signature with exactly one active part, all holes have an
+odd axis in that part. Apply Lemma~\ref{lem:outer-local} separately
+on each single-activity class, with only its active part as the
+exterior. This proves $11N_M\ge10M$ and, by summing over the
+remaining parts, $11N_R\ge10R$. In particular no step uses a
+width bound on the full set of axes. The choice of pivotal part
+in~\eqref{eq:parts-choice}, the idle bound and the whole-fibre
+estimate $128(N_I+N_M)\ge133(I+M)$ use only \texttt{LocalBits},
+the part sizes and the exact cover. Repeating the last calculation
+of Theorem~\ref{th:parts} with the new price for $J$ yields
+\[
+ 3025\cdot2^d m + 660E -3038\cdot4^d
+ \ \ge\ 72(8I+J-4R)\ \ge\ 0 .
+\]
+The factor $660$ is $132\cdot3025/605$. Finally $E\le E^+$.
+\end{proof}
+
+If the complement of each part also has width at most five, one
+can instead pair a distinguished active part with its full complement
+on each multi-active signature, using the selection of
+Theorem~\ref{th:parts}. The same inequality holds with the exceptions
+for these cuts. Under \texttt{Split} the cut exceptions vanish.
+Neither variant asserts that the exceptional count is always small.
+
+In Lean, \texttt{LeakPlane}, \texttt{LeakGrid} and \texttt{LeakJoint}
+prove the local test and the weighted inequality.
+\texttt{LeakBlock} proves the cut version (\texttt{Leak.cuts}).
+The arbitrary-component bound and its budget tests are
+\texttt{Leak.paired}, \texttt{pair\_budget}, \texttt{pair\_uniform}
+and \texttt{five\_parts} in \texttt{LeakPairs}.
+
+\subsection{Packing fibres from different cuts}\label{sec:pack}
+
+We now dispense with a common partition. A tile is a nonnegative
+integer weight $F$ stable at holes, with
+$33\sum F\le32\sum FN$. Here are two ways to obtain tiles for
+a cut with five interior axes:
+\begin{itemize}
+\item Any union of whole fibres in $Y$. Its price is at least
+$39/32$ by Lemma~\ref{lem:whole-mask}. An interior move preserves
+the mask; an odd exterior line is disjoint from it.
+\item $H\cap Y$ for a shielded frame of Section~\ref{sec:pair-frame}.
+Lemma~\ref{lem:pair-frame} supplies the price, and shielding gives
+constancy on odd interior lines. Again every odd exterior line
+is disjoint from the tile.
+\end{itemize}
+The sets of five axes can differ from tile to tile. Neither
+construction requires the individual exterior fields to remain
+fixed on every interior odd line.
+
+\begin{theorem}\label{th:pack}
+Suppose every component has at most five axes. Let $F_t$ be any
+finite family of tiles with $\sum_t F_t(x)\le b$ for all $x$,
+where $b$ is a positive integer. Put $K=b-\sum_t F_t$,
+$V=\sum K$, and use the $K$-weighted counts $B,D,H$ of
+Section~\ref{sec:relax-gate}. Then
+\[
+ 1089b4^d+63V+64D+2112H
+       \le1056b2^dm+576B.
+\]
+In particular if $K=0$ at every hole having a single odd axis,
+then $32m\ge33\cdot2^d$. Independently, $43V\le11b4^d$ suffices
+for $m\ge2^d$.
+\end{theorem}
+\begin{proof}
+The residual $K$ is stable at holes. Put $M_K=\sum KN$.
+Adding tile prices gives
+\[
+ 33b4^d+32M_K\le32b2^dm+33V.
+\]
+Multiply by $33$ and use~\eqref{eq:relax-burden} multiplied by $32$
+to eliminate $M_K$. This gives the displayed inequality. The
+first conclusion takes $B=0$. For the other conclusion use
+$10V\le11M_K$ instead, from Lemma~\ref{lem:outer-local}
+on all axes, obtaining $363b4^d\le352b2^dm+43V$.
+\end{proof}
+
+There is also a version without any component-size hypothesis.
+Suppose the residual holes all have an odd axis in a prescribed
+set of width at most four. Apply Theorem~\ref{th:outer-ledger} to
+this set with weight $K$: the residual inactive windows are
+positive, so $V\le M_K$. Together with the tile prices this gives
+$m\ge2^d$. The tests concern actual placements, not just the
+number of available fibres. The argument does not establish the
+existence of a sufficient packing in every cover.
+
+\begingroup\raggedright\small
+See \texttt{Pack.clean}, \texttt{paired}, \texttt{combine},
+\texttt{ledger}, \texttt{budget}, \texttt{lone\_cover},
+\texttt{sparse} and \texttt{narrow\_remainder} in \texttt{Pack.lean}.
+\par\endgroup

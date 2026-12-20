@@ -38,6 +38,9 @@ import Ternary.FiberRatio
 import Ternary.FourTerminal
 import Ternary.HardFaces
 import Ternary.IslandDelete
+import Ternary.GateSix
+import Ternary.Pack
+import Ternary.WallExample
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -112,5 +115,12 @@ import Ternary.IslandDelete
 * `Ternary.Active.Refine.Cascade.hard_share`: remove all protected faces before charging mixed fibres.
 * `Ternary.Active.Refine.Cascade.one_control`: one varying axis per fibre suffices at width four.
 * `Ternary.Active.Refine.Cascade.deletion`: a separate hole count in every direction of an island.
+* `Ternary.Active.Refine.Cascade.Pair.two_control`: an adaptive pair for each mixed fibre.
+* `Ternary.Active.Refine.Cascade.Wall.obstruction`: the difficult fraction can be one.
+* `Ternary.Active.Refine.Cascade.Relax.necessary`: a single-axis hole burden without a partition.
+* `Ternary.Active.Refine.Cascade.Relax.five`: local activity with arbitrary cross-arrows, SCC cap five.
+* `Ternary.Active.Refine.Cascade.GateSix.blocks`: local activity with component size up to six.
+* `Ternary.Active.Refine.Cascade.Leak.five_parts`: a plane-exception budget without any SCC cap.
+* `Ternary.Active.Refine.Cascade.Pack.lone_cover`: fractionally covering just the single-axis holes.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/
