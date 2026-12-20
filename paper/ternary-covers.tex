@@ -54,7 +54,7 @@ genuine covers from the price system. Even an integer model with all
 27 section profiles can fail joint support compatibility. In all
 dimensions we prove the $2^d$ bound when every strongly connected
 component of a projection graph has at most four axes. For components
-of size at most five we obtain $11m\ge10\cdot2^d$ and prove the full
+of size at most five we obtain $36839m>33502\cdot2^d$ and prove the full
 threshold if each five-axis component has at most two branching
 axes of a specified kind. A violation under the size cap forces
 a single line with both a pure triangle and several intense crossings.
@@ -164,6 +164,11 @@ where even the stronger residual test leaves all inactive windows.
 Appendix~\ref{app:routing} removes the cross-arrow prohibition in
 the block estimates, extends the method to components of size six
 and gives local packing tests that do not require independence.
+Appendix~\ref{app:single} exhibits a single-odd-axis hole
+inaccessible to all stable proper-cut masks, constructs an
+alternative line packing, and rules out islands consisting entirely
+of maximal pure lines. This gives a uniform gain over $10/11$
+without a partition hypothesis.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -446,6 +451,6 @@ different directions through the same window.
 \input{toll.tex}
 \input{control.tex}
 \input{routing.tex}
-\clearpage
+\input{single.tex}
 \input{verification.tex}
 \end{document}

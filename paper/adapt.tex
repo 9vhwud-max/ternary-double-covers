@@ -1,0 +1,119 @@
+\subsection{A disjoint packing after deleting one axis per large component}
+\label{sec:adapt-automatic}
+
+There is a packing that exists without any locality assumption.
+The subtlety is that a packed line need not be stable along
+\emph{other} odd lines. We account for these crossings instead
+of treating the lines as tiles of Section~\ref{sec:pack}.
+
+Let $A$ have width at most four, write $B=A^c$, and use
+$X,Y$ for exterior activity and inactivity with respect to $A$.
+Call the holes in $Y$ \emph{unserved}. A ticket is issued at
+each unserved hole $x$ in every first odd direction of $B$, meaning
+one of least rank among its odd axes in $B$. There is at least
+one by~\eqref{eq:activecarry}. A ticket takes the whole line in
+its direction. Let $q(y)$ count the tickets whose lines contain $y$.
+
+\begin{theorem}\label{th:adapt-tickets}
+If $B$ has width at most $k$, then
+\[
+                 q(y)\le k,\qquad 3\sum_y q(y)\le 2\sum_y q(y)N(y).
+\]
+If the components have size at most five we can take $k=1$:
+delete one arbitrary axis from each five-axis component to form $B$,
+retaining the others in $A$. The ticket lines are then disjoint and
+cover every unserved hole exactly once.
+\end{theorem}
+\begin{proof}
+An issuing direction remains first throughout its line. A direction
+can contribute at most one ticket at $y$ since the line has only
+one hole. All contributing directions at $y$ have the same rank
+and hence lie in one component. This proves the congestion bound.
+Each issuing line has one hole and three positive positions of
+mass at least two. Summing its mass with ticket multiplicity
+proves the price.
+\end{proof}
+
+Write $\beta_A$ for the pointwise bonus from the width-four balance
+of Appendix~AA. Put
+\[
+ h(x)=Y(x)\ind_{N(x)=0},\qquad
+ R(y)=60Y(y)\max\{N(y)-1,0\}+\beta_A(y).
+\]
+This is the reserve \emph{after} paying for the active exterior, not
+the full surplus on each ticket. In particular it is nonnegative and
+\begin{equation}\label{eq:adapt-base}
+         60\cdot4^d+\sum_y R(y)=60\cdot 2^dm+60\sum_x h(x).
+\end{equation}
+Indeed the contribution of $X$ follows from the width-four balance,
+and the contribution of $Y$ is the pointwise identity
+$1+(N-1)_+=N+\ind_{N=0}$.
+
+More generally, issue any nonnegative integer number of tickets
+at any window in any direction, not necessarily by the first-axis
+rule. Use $q$ for their new multiplicity. Fix an integer $b>0$,
+and assign a nonnegative integer price $P(y)$ with
+$q(y)P(y)\le b R(y)$. Let $C(x)$ be the sum, over tickets issued
+at $x$, of the total price along the ticket line. Counting pairs
+of a ticket and a window gives
+\[
+ 60b4^d+\sum_y\bigl(bR(y)-q(y)P(y)\bigr)+\sum_x C(x)
+       =60b2^dm+60b\sum_x h(x).
+\]
+Consequently $C(x)\ge60b$ at each unserved hole suffices, with
+no component cap beyond the width requirement on $A$. This allows
+overlapping lines and partial use of a reserve. For instance, in
+Theorem~\ref{th:adapt-tickets} with $k>0$, take $b=k$ and $P=R$.
+
+Now use the first-axis rule with $A,B$ of widths at most four
+and one respectively. Take $b=1$ and $P=R$. A ticket is
+\emph{blocked} if $C(x)<60$ at its issuing hole. Let $D$ denote the
+number of blocked tickets.
+\begin{theorem}\label{th:adapt-block}
+We have
+\[
+ 60\cdot4^d+\sum_y(1-q(y))R(y)+\sum_x(C(x)-60h(x))_+
+            \le 60\cdot2^dm+60D .
+\]
+In particular $m\le2^d$ requires $D\ge2^d(2^d-m)$.
+Every blocked ticket, say in direction $i$, has all three positive
+positions of mass two. Each of the three lies on a productive
+$A$-line, and among these lines at least two distinct directions
+occur, both targets of arrows out of $i$.
+\end{theorem}
+\begin{proof}
+The inequality follows by charging at most $60$ for each negative
+difference $C(x)-60h(x)$. At a positive position on a blocked
+line, $R<60$. Such a position cannot belong to $Y$. It cannot
+have $N\ge4$ or have no productive $A$-line, by the heavy and idle
+terms of the exterior bonus. Hence $N=2$ there. The bit of each
+productive $A$-direction is zero at the issuing hole, so it gives
+an arrow from $i$. The same transverse bit cannot be one at all
+three positions: its parity over the four symbols is even.
+\end{proof}
+
+\begin{corollary}\label{cor:adapt-all-five}
+If $m<2^d$ and all components have size at most five, then
+there is a five-axis component in which \emph{each} direction $i$
+has a blocked ticket for some choice of the deleted axes.
+At its hole, $i$ is the unique odd axis of minimum rank.
+The three light crossings and the two targets in
+Theorem~\ref{th:adapt-block} hold for each such direction.
+The choices of deletion can differ, and the targets need not
+lie in that component.
+\end{corollary}
+\begin{proof}
+Otherwise choose in each five-axis component a direction that
+never issues a blocked ticket, and delete those directions.
+No ticket is blocked for this cut, contradicting
+Theorem~\ref{th:adapt-block}. At an issuing hole all odd axes
+are in $B$, and at most one of them can belong to a given rank.
+\end{proof}
+
+See \texttt{Adapt.ledger}, \texttt{settle}, \texttt{congestion},
+\texttt{ticket\_price}, \texttt{automatic}, \texttt{obstruction},
+\texttt{blocked}, \texttt{two\_targets}, \texttt{all\_five} and
+\texttt{fork\_row}, in the files \texttt{Adapt}, \texttt{AdaptTickets},
+\texttt{AdaptCut}, \texttt{AdaptBlock} and \texttt{AdaptFork}.
+The automatic packing does not settle the sign of the remaining
+reserve balance.

@@ -708,6 +708,41 @@ def check_mixed():
     check(all(hits(x) == 2 for x in product(range(3), repeat=6)), "exact double cover")
     check(all(hits((3,)+x) == len(cover[x]) for x in cells), "star slice")
     print("completion: 183 boxes, 729 ordinary points, 1024 star windows, main block 408/384")
+    # A chain of two odd lines through holes in the completed list.
+    def odd_axes(word):
+        return {i for i in range(6) if sum(
+            3 not in b[i] and all(k == i or u in b[k] for k, u in enumerate(word))
+            for b in complete) % 2}
+
+    x = (3, 3, 1, 0, 0, 0)
+    v = (3, 0, 1, 0, 0, 0)
+    y = (3, 1, 1, 0, 0, 0)
+    z = (3, 1, 1, 0, 0, 2)
+    check(hits(x) == hits(z) == 0 and odd_axes(x) == {1}, "single odd hole")
+    check(5 in odd_axes(z) and x[:1]+x[2:] == v[:1]+v[2:] == y[:1]+y[2:]
+          and y[:5] == z[:5], "two-line chain")
+    check(set.union(*(odd_axes(p) for p in (x, v, y, z))) == set(range(6)), "blocked")
+    print("proper-cut obstruction: 183 boxes, one lone hole, all six axes reached")
+
+
+def uniform_toll():
+    """Appendix AF: exact finite arithmetic, not an input to the formal proof."""
+    top = set()
+    for a, b, c in product(range(1, 6), repeat=3):
+        if a+b+c <= 11 and 60//a + 60//b + 60//c <= 51:
+            top.add(tuple(sorted((a, b, c))))
+    check(top == {(3, 4, 4)}, "maximum price")
+    per_axis = 2 * 3**3
+    cap = (6 * 4**5)//11
+    check((per_axis, cap) == (54, 558), "pencil and island sizes")
+    for unused in range(10, 21):
+        holes = (5*per_axis + unused//2 if unused < 20 else cap)
+        check(10 * holes <= 279 * unused, "island spare")
+    coeff = (279*10800+1980, 279*99, 279*11880+990)
+    check(coeff == tuple(9*a for a in (335020, 3069, 368390)), "scaled price")
+    check(Fraction(coeff[0], coeff[2])-Fraction(10, 11) == Fraction(12, 36839),
+          "gain independent of dimension")
+    print("island toll: at most 54 maximal lines per axis below 20; ratio 33502/36839")
 
 
 def compensation():
@@ -985,6 +1020,7 @@ def gate_six():
 
 
 if __name__ == "__main__":
+    uniform_toll()
     binary_wall()
     gate_six()
     pair_grids()

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 831
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 914
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -41,8 +41,11 @@ jobs:
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.three_list' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Cascade.Wall.quiet' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Cascade.Wall.ordinary_of_bin' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 851
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 851
+          grep -Fxq "'Ternary.Active.Refine.Cascade.Adapt.all_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.SoloLine.move' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.SoloLine.delta' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 937
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 937
 
   independent-checks:
     runs-on: ubuntu-latest

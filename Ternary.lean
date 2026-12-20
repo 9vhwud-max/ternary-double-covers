@@ -41,6 +41,10 @@ import Ternary.IslandDelete
 import Ternary.GateSix
 import Ternary.Pack
 import Ternary.WallExample
+import Ternary.ObstructWall
+import Ternary.ObstructCuts
+import Ternary.AdaptFork
+import Ternary.UniformToll
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -122,5 +126,10 @@ import Ternary.WallExample
 * `Ternary.Active.Refine.Cascade.GateSix.blocks`: local activity with component size up to six.
 * `Ternary.Active.Refine.Cascade.Leak.five_parts`: a plane-exception budget without any SCC cap.
 * `Ternary.Active.Refine.Cascade.Pack.lone_cover`: fractionally covering just the single-axis holes.
+* `Ternary.Active.Refine.Cascade.Obstruct.all_cuts`: a lone hole no proper stable cut mask can touch.
+* `Ternary.Active.Refine.Cascade.Adapt.automatic`: disjoint lines for the unserved holes after deletion.
+* `Ternary.Active.Refine.Cascade.Adapt.all_five`: a simultaneous five-direction obstruction.
+* `Ternary.Active.Refine.Foot.Offset.SoloLine.impossible`: no island of maximal pure lines.
+* `Ternary.Active.Refine.Foot.Offset.Toll.uniform`: the uniform ratio 33502/36839 under the five-axis cap.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

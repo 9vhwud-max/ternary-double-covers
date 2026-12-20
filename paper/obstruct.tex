@@ -1,0 +1,144 @@
+\subsection{An obstruction to covering the lone holes by five-cuts}
+\label{sec:cut-obstruction}
+
+There is a distinction between the abstract tiles of
+Section~\ref{sec:pack} and the two constructions given there. For
+abstract tiles and components of size at most five, the existence
+of a packing exhausting all single-odd-axis holes is
+\emph{equivalent} to $32m\ge33\cdot2^d$. One direction is
+Theorem~\ref{th:pack}; conversely, use the one tile $F\equiv1$
+with $b=1$. Its price is exactly the proposed inequality after
+multiplication by $2^d$. Thus a proof of existence must either
+establish the stronger bound or give a construction with independent
+control of the price.
+
+Here we test the latter approach. Call a coordinate $r$ essential
+for the parity field at $k$ if changing $x_r$ alone can change
+that bit. This does not require the $r$-field to be odd, and hence
+need not give an arrow. A cut with just one exterior coordinate $k$
+has fibres of dimension $d-1$. Allow any nonnegative summand supported
+on a union of these fibres, provided that on each selected fibre
+exterior activity depends on at most three interior symbols.
+The symbols may be chosen separately on different fibres: one
+can split the summand by the choice of the three symbols. Both
+the clean and paired constructions are included, without even
+requiring shielding or a price inequality for this test.
+
+\begin{theorem}\label{th:cut-obstruction}
+If every parity field has at least four essential transverse
+coordinates, every such summand vanishes.
+In the six-dimensional double cover of Theorem~\ref{th:wall-example}
+this holds for \emph{every} five-cut. There is a hole having
+only one odd axis. Thus the two geometric constructions, even
+with this relaxation and arbitrary integer capacity, cannot in
+general exhaust all such holes.
+\end{theorem}
+\begin{proof}
+For a cut omitting $k$, activity in the exterior is just the
+$k$-bit. This bit is independent of $x_k$, so every essential
+coordinate remains essential on every fibre. Indeed, in the two
+windows witnessing a change one may replace $x_k$ by the same
+prescribed value without affecting either bit. At least one of
+the four essential coordinates is outside any proposed triple.
+
+For the example, each inner bit has the four other inner axes
+as essential coordinates by the arrows in
+Theorem~\ref{th:wall-example}. The exterior bit has all five inner
+axes as essential coordinates by its binary-subcube formula.
+At $(*,0,0,0,0,0)$ the leading pair sides above the binary subcube
+give no odd hits, and the other boxes miss the tail. The leading
+bit is odd and all inner bits are even. No allowed summand can
+contribute at this hole.
+\end{proof}
+
+In Lean, see \texttt{Obstruct.abstract\_iff} for the equivalence.
+The lemmas \texttt{thin\_clean} and
+\texttt{thin\_paired} place both geometric constructions in the
+relaxed class, and \texttt{collapse} and \texttt{no\_packing}
+give the obstruction. See \texttt{ObstructWall.lean} for
+\texttt{wall\_dense}, \texttt{wall\_hole} and \texttt{separation}.
+The example has $910$ boxes and an abstract packing; it does
+not disprove the conjecture or rule out a packing construction
+under the additional assumption $m<2^d$.
+
+\subsection{Exact accessibility with a proper cut}
+\label{sec:all-cuts}
+
+A second example rules out a larger family of constructions even
+if we drop all limits on the number of controlling symbols.
+Call a nonnegative integer mask \emph{subordinate} if it is
+stable at holes and supported where some fixed nonempty exterior
+$A$ is inactive. The choice of $A$ can differ between masks.
+For the moment impose no price condition.
+
+Declare $x\sim y$ if all weights stable at holes agree at $x,y$.
+This is an equivalence relation and each odd line containing a
+hole lies in a single class. Call $x$ \emph{blocked} if for every
+axis $i$ there is a $y\sim x$ with odd $i$-field.
+\begin{theorem}\label{th:proper-cuts}
+For every packing of subordinate masks of capacity $b$, the
+residual at a blocked window is $b$. Conversely there are $d$
+subordinate masks of capacity one whose residual is exactly the
+indicator of the blocked windows. Thus, absent the price condition,
+all single-odd-axis holes can be exhausted if and only if none
+of them are blocked.
+\end{theorem}
+\begin{proof}
+If a subordinate mask is positive at a blocked window, choose
+$i$ in its exterior. The mask remains positive at a witness with
+odd $i$-field, contrary to subordination. Conversely for each
+unblocked class choose one axis whose field is even everywhere
+on it. For each $i$, combine the classes choosing $i$ into one
+indicator. This is stable at holes, with exterior $\{i\}$.
+The indicators cover the unblocked windows exactly once.
+\end{proof}
+
+\begin{corollary}\label{cor:cut-source}
+At a blocked window every axis is reachable by a directed path
+from some odd axis at that window. Thus if no axis can reach
+the entire graph, all single-odd-axis holes can be exhausted
+simultaneously in the unpriced problem, in any dimension.
+\end{corollary}
+\begin{proof}
+Let $A$ be the axes unreachable from the odd axes at $x$.
+There is no arrow from its complement into $A$. Hence $Y_A$,
+the indicator of inactivity in $A$, is stable at holes: on an
+odd line in $A$ it is zero throughout, and on an odd line outside
+$A$ no bit of $A$ changes. Since $Y_A(x)=1$, if $A$ is nonempty
+this mask is subordinate and $x$ is not blocked. For a hole
+with just one odd axis, that axis would therefore have to reach
+every vertex if the hole were blocked. Now apply
+Theorem~\ref{th:proper-cuts}. See \texttt{reach},
+\texttt{sole\_source} and \texttt{no\_source} in Lean.
+\end{proof}
+
+\begin{theorem}\label{th:two-lines}
+The six-dimensional $183$-box exact double cover
+\texttt{Mixed.realCover}, with components of size at most five,
+has a blocked single-odd-axis hole.
+\end{theorem}
+\begin{proof}
+Index coordinates from zero and consider the following windows:
+\[
+\begin{array}{ll}
+ x=(*,*,1,0,0,0), & v=(*,0,1,0,0,0),\\
+ y=(*,1,1,0,0,0), & z=(*,1,1,0,0,2).
+\end{array}
+\]
+At a leading star the counts and tail parity bits are those
+of the $15$-box list $B$. Direct evaluation gives zero counts
+at $x,z$. The only odd tail bit at $x$ is indexed by $1$, and
+the tail bit at $5$ is odd at $z$. The carry identity therefore
+forces the leading bit to be even at $x$ and odd at $z$.
+The odd $1$-line at $x$ gives $x\sim v\sim y$, and the odd
+$5$-line at $z$ gives $y\sim z$. For each of the five tail axes
+its bit is odd at $v$ or at $y$, again by direct evaluation on
+$B$. Together with the leading bit at $z$ this proves the claim.
+\end{proof}
+
+The file \texttt{ObstructCuts.lean} proves the equivalence
+(\texttt{unpriced\_iff}) and verifies the example
+(\texttt{all\_cuts}). In particular the obstruction persists
+for masks with smaller interiors, with no bound on their number
+and no requirement that they come from frames. It concerns
+subordination to a proper cut, not arbitrary stable weights.

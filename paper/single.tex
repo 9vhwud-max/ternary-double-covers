@@ -1,0 +1,118 @@
+\section{Single-odd-axis holes and a uniform gain}\label{app:single}
+
+We ask whether the geometric construction in
+Section~\ref{sec:pack} always covers the required holes. We first
+give obstructions and a characterization without prices. We then
+construct disjoint lines by a different method. Finally, instead
+of demanding a packing, we bound the aggregate shortfall of
+single-odd-axis holes. The resulting improvement over $10/11$
+does not decay as the number of components increases.
+
+\input{obstruct.tex}
+\input{adapt.tex}
+\input{sololine.tex}
+
+\subsection{A uniform charge in each productive island}\label{sec:uniform-toll}
+
+Continue to assume that all components have at most five axes.
+We use the \emph{productive} islands of Appendix~\ref{app:concentration},
+not the equivalence classes of Section~\ref{sec:all-cuts}.
+For an island $K$ with a hole write $Z_K,P_K$ for its numbers of
+holes and positive positions. Put
+\[
+ E_K=10Z_K-\sum_{\ell\ \mathrm{pure\ strained\ in}\ K}a_\ell .
+\]
+Each hole is charged at most once, as a pure strained line is
+its only productive line. Thus the unused amount at each hole
+is nonnegative.
+
+\begin{lemma}\label{lem:pocket}
+On every such island
+\[
+           E_K\ge10,\qquad 10 Z_K\le279E_K.
+\]
+If $E_K<20$, at most $54$ maximal lines of any one direction
+belong to $K$.
+\end{lemma}
+\begin{proof}
+Suppose first that $E_K<10$. Every hole is then on a pure
+strained line, so all productive lines in $K$ are pure strained.
+On each line the three shares $60/p(x_v)$ add up to exactly
+$60-a_\ell$, since the four possible degree triples have share
+totals $55,52,50,57$. At each positive position the shares
+sum to $60$: every position of this island lies on at least
+one productive line. Summing gives
+\[
+  \sum_\ell a_\ell=60(Z_K-P_K),\qquad E_K=60P_K-50Z_K .
+\]
+Thus $E_K$ is a multiple of ten and would have to vanish.
+Every line would be maximal, contradicting
+Theorem~\ref{th:solo-impossible}.
+
+Suppose next that $E_K<20$. There is at most one hole not lying
+on a pure strained line. Take a maximal line in direction $i$
+with hole $x$. For every other axis $j$ of its component, the
+two-letter rule in the preceding proof gives productive
+$j$-lines at two distinct letter positions of this $i$-line.
+Their holes are distinct because they have different $i$-symbols.
+At least one lies on a pure strained line, which must be the
+$j$-line itself. In particular $x_j$ is a letter, since the
+crossing is positive and that line's hole is at its star.
+Also the $i$-bit is zero at the latter hole by purity.
+It stays zero on changing the $i$-symbol back to a star.
+
+Now fix all symbols except $j$ at $x$. The $i$-bit is zero
+at the $j$-star, so by transverse parity it is one on at most
+two of the three letters. Only there can we find holes of
+maximal $i$-lines. The $i$-symbol is a star, the other three
+component symbols are letters, and the island fixes all
+symbols off the component. This gives $2\cdot3^3=54$ lines at
+most. A maximal line requires five axes by rivalry, so this
+argument covers all nonempty cases. At most $270$ holes are
+therefore maximal. Every remaining hole leaves at least two
+units unused, giving $2Z_K\le540+E_K$. Together with $E_K\ge10$
+this proves the claimed estimate in this case.
+
+Finally, for $E_K\ge20$ use $5Z_K\le6P_K$ from the weighted
+version of Lemma~\ref{lem:outer-rich}, with all axes retained
+and weight $\ind_K$. It applies because membership is constant
+on each productive line. Since $P_K+Z_K\le1024$, we get
+$Z_K\le558$ by integrality. Hence $10Z_K\le279E_K$ here too.
+\end{proof}
+
+\begin{theorem}\label{th:uniform-toll}
+For an exact double cover with every component of size at most
+five, with $F=4C_0+3C_1$ as in Appendix~\ref{app:offset},
+\[
+    335020\cdot 2^d+3069 F<368390m,
+    \qquad
+    m>\left(\frac{10}{11}+\frac{12}{36839}\right)2^d.
+\]
+Neither local activity indicators nor restrictions on arrows
+between components are assumed.
+\end{theorem}
+\begin{proof}
+Let $V=4^d$ and $M=2^dm$. Adding Lemma~\ref{lem:pocket}
+over islands gives $10Z\le279E$ with the global notation of
+Appendix~\ref{app:offset}. In Lean this addition is by contradiction:
+a violation would restrict to a minimal nonempty closed set
+violating the same inequality, necessarily connected and containing
+a hole. The last estimate of that appendix and $S\ge1$ give
+\[
+          10800V+99\cdot2^d F+198E < 11880 M.
+\]
+Multiply by $279$ and use $279\cdot198E\ge1980Z\ge1980V-990M$,
+the last inequality following from $2(V-Z)\le M$.
+Divide by $9\cdot2^d$ and simplify. The second conclusion uses
+$33502/36839=10/11+12/36839$.
+\end{proof}
+
+The exact island identity and the ten-unit minimum are
+\texttt{Toll.exact\_island} and \texttt{Toll.local\_min}.
+The two transverse lines, parity bound and counting argument
+are \texttt{transverse}, \texttt{cap\_two}, \texttt{pencil}
+and \texttt{per\_direction}. See \texttt{IslandCredit},
+\texttt{Pocket}, \texttt{PocketCap} and \texttt{UniformToll}.
+The final inequalities are \texttt{aggregate}, \texttt{reserve\_ratio}
+and \texttt{uniform}. This is a uniform gain, not a proof that
+all remaining deficits cancel.

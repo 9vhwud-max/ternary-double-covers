@@ -1,0 +1,103 @@
+\subsection{The missing direction at a fourfold crossing}\label{sec:solo-involution}
+
+We strengthen the rigidity argument of Appendix~\ref{app:toll}.
+There, to exclude a fully strained fibre, we assumed an upper
+bound on the mass even at unused corners of the fibre. Here we
+exclude a slightly more specific configuration, but only require
+closure under \emph{productive} moves, with no mass bound at all
+on other windows. Recall the shortfall $a_\ell$ of
+Appendix~\ref{app:offset}. A pure strained line is called
+\emph{maximal} here when $a_\ell\ge9$.
+
+\begin{theorem}\label{th:solo-impossible}
+Suppose every component has at most five axes. A set $K$ closed
+under productive moves and meeting a productive line must meet
+a productive line that is not maximal. In particular this holds
+for a single productive island.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. Keep just one rank $r$ of productive lines
+in $K$, chosen so at least one such line remains. Say a direction
+is present at a window if the corresponding line is retained. All
+productive directions at a window of a retained line have rank $r$
+and are thus retained. The degree at any such window is unchanged.
+
+On each retained $i$-line the hole is at the star and the degrees
+at the three letters are $3,4,4$ in some order. Indeed, the four
+strain patterns of Theorem~\ref{th:productive} have shortfalls
+$5,8,10,3$ respectively for the ordered patterns
+$(3,3,4),(3,3,5),(3,4,4),(2,4,5)$. Each of the four other axes
+of the component is present at exactly two of the three letters:
+at most two by parity and purity, and all eight slots are needed
+to reach the degree sum eleven. In particular the rank has exactly
+five axes.
+
+Here are two consequences that will also be used away from a
+retained line.
+\begin{enumerate}
+\item At each letter position of a retained line, all five rank
+coordinates are letters. For every transverse axis there is a
+crossing with a retained line of that axis; a star in that
+coordinate would put the crossing at a hole of the transverse
+line, contradicting positivity.
+\item Along the three letter positions in \emph{any} rank direction
+$i$, the number at which a different rank-$r$ axis $k$ is present
+is either zero or two. If $k$ is present anywhere, follow its line
+to a position where $i$ is present. On that parallel $i$-line
+exactly two letter positions have $k$ present. The pattern returns
+unchanged to the original $i$-line because presence of $k$ is
+constant along the $k$-direction.
+\end{enumerate}
+
+Choose a degree-four position $X$. Along a present axis $i$ write
+$A_i,B_i$ for the other two letter positions, of degrees three
+and four respectively. Let $m$ be the missing axis at $X$. It is
+present at both $A_i,B_i$. Exactly one of the three other axes
+present at $X$ is present at $A_i$; call this the partner of $i$.
+Thus $A_i$ has $i,m$ and the partner, while $B_i$ is missing exactly
+the partner.
+
+\emph{Partners are mutual.} Suppose $i$ has partner $j$ but $j$
+has partner $k\ne i$. Let $l$ be the fourth present axis at $X$.
+In the following table, rows are $i$-choices and columns are
+$j$-choices. Entries give the present axes or notation for
+positions to be examined.
+\[
+\begin{array}{c|ccc}
+ & X&A_j&B_j\\\hline
+ X   & i,j,k,l & j,k,m & i,j,l,m\\
+ A_i & i,j,m   & P     & Q\\
+ B_i & i,k,l,m & U     & W
+\end{array}
+\]
+The $A_i$ row is a retained $j$-line, so $k,l$ are present at
+both $P,Q$. Now $k$ is present at $A_j,P$, hence absent at $U$
+by the zero-or-two rule. The $B_j$ column is a retained $i$-line,
+and $l$ is present at $B_j,Q$, so absent at $W$. It follows from
+the $B_i$ row and the same rule that $l$ is present at $U$.
+Neither $i$ nor $j$ is present there, by constancy along their
+own directions. Thus $U$ has degree one or two. But all five
+coordinates are letters, so presence of $l$ requires degree
+at least three. This proves mutuality.
+
+\emph{Two orders of changing letters.} At $X$ the four present
+axes now form pairs $\{i,j\}$ and $\{k,l\}$. At $B_i$ the present
+axes are $i,k,l,m$. The low neighbour along $i$ is still $A_i$,
+so the pairs there are $\{i,m\}$ and $\{k,l\}$. At $B_k$ the
+pairs are similarly $\{k,m\}$ and $\{i,j\}$. Consider the common
+position obtained from $X$ by making both changes $B_i$ and $B_k$.
+Starting from $B_i$ this is the other degree-four position along
+$k$: indeed $i$ is present there by constancy from $B_k$, while
+the low neighbour along $k$ at $B_i$ has just $k,l,j$. Thus this
+common position is missing exactly $l$. Starting from $B_k$
+instead shows that it is missing exactly $j$, a contradiction.
+\end{proof}
+
+In Lean, \texttt{MaxPrice} derives the two-letter rule from
+the shortfall. \texttt{SoloLine} masks the productive directions
+by $K$ and $r$, so that its transverse rule also applies at
+unselected positions. The partner identities, mutuality and
+contradiction are \texttt{Board.formula}, \texttt{Board.sym}
+and \texttt{Board.conflict} in \texttt{SoloLineStep},
+\texttt{SoloLineSym} and \texttt{SoloLineEnd}, respectively.
+The combined theorem is \texttt{SoloLine.impossible}.
