@@ -1,0 +1,55 @@
+\subsection{A graph-free price on the first three ranks}\label{sec:free-floor}
+
+Use the support counts of Appendix~\ref{app:matching}, and put
+$a=x_0$, $b=x_1$, $c=x_2$. These are counts of occurrences, not
+counts of distinct boxes.
+
+\begin{theorem}\label{th:free-floor}
+For any exact double cover in dimension $d\ge9$,
+\[
+  \sum_{B\in L}(3-\#\{\text{pair sides of }B\})_+
+    =3a+2b+c\ge18 .
+\]
+No assumption on the coordinate graph is needed.
+\end{theorem}
+
+\begin{proof}
+In any dimension $a+2b\equiv2\pmod4$ by volume. Thus $a$ is
+even, and if $a=0$ then $b$ is odd. In that case some coordinate
+has odd $X_i$, hence $X_i\ge3$ since a count of one is impossible
+when there are no point boxes. In all cases $3a+2b\ge6$.
+
+Put $D_i=X_i+\sum_{j\ne i}X_{ij}$, the number of rank-one or
+rank-two occurrences with a pair on $i$. Apply the preceding
+six-unit inequality to the three letter sections along $i$.
+The sum of their point counts is $a+2X_i$, and the sum of their
+rank-one counts is $b-X_i+2(D_i-X_i)$. Therefore
+\[
+   18\le3a+2b+4D_i,\qquad \sum_i D_i=b+2c .
+\]
+If $3a+2b<18$, summing gives
+$9(18-3a-2b)\le d(18-3a-2b)\le4b+8c$.
+Consequently $162\le27a+22b+8c$ in either case.
+
+Suppose $3a+2b+c\le17$. With the congruence above, the last
+inequality leaves only
+\[
+   (a,b,c)=(0,5,7),\qquad (0,7,c)\ (1\le c\le3),\qquad
+   (2,4,3).
+\]
+Section~\ref{sec:seven-axes} rules out the first two families:
+for $a=0$, respectively $c\ge2(d-2)$ and $c\ge d-3$ suffice.
+
+More generally, if $a=2$, $b=4$ and $d\ge5$, every $D_i\ge1$
+and some $D_j\ge3$. Indeed, choose $i$ with $X_i=0$. Its three
+sections have only two point boxes between them. A section with
+none has an odd rank-one count in some direction $j\ne i$,
+so that count is at least three. Each contributing occurrence
+comes from a box with support $\{j\}$ or $\{i,j\}$, counted once
+in $D_j$. Hence $d+2\le\sum_iD_i=4+2c$. For $d\ge9$ this also
+rules out the last triple.
+\end{proof}
+
+In \texttt{FreeFloor.lean}, see the two theorems
+\texttt{two\_four\_bound} and \texttt{minimum} in the namespace
+\texttt{Foot.Offset.Free}.

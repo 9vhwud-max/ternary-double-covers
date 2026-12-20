@@ -1,0 +1,305 @@
+\section{Simultaneous completions and an unrestricted cut identity}
+\label{app:unrestricted-cuts}
+
+We use two different lists of pairs. The first has no component
+size restriction. It uses only holes at the star of their line, but
+allows \emph{all} ranks and even heavy windows. The second revisits
+the charges of Section~\ref{sec:carrier} under the five-axis cap
+and uses a second class of transfers. The lists need not be nested;
+their lower bounds must not be added.
+
+\input{freefloor.tex}
+
+\subsection{A payment across an arbitrary cut}\label{sec:free-cut}
+
+Put $V=4^d$, $M=2^dm$, and $Z=\#\{x:N(x)=0\}$. For any function
+$f$ and any set $K$ write $f_K=\sum_{x\in K} f(x)$. At a hole $x$
+let $r(x)$ count the odd directions in which its symbol is the star;
+set $r=0$ elsewhere. The carry identity gives $r\ge1$ at every hole.
+For each direction so counted, draw an edge to the hole from each
+of the three positive letters on that line. Denote by $t(y)$ the
+out-degree, not the productive degree used in the preceding
+appendix. Then $\sum_y t(y)=3\sum_x r(x)$.
+For any $K$, count edges entering it from the outside by $I_K$ and
+leaving it by $O_K$. Internal edges cancel, so
+$t_K+I_K=3r_K+O_K$. These identities do not require closure under
+any family of lines.
+
+On an edge out of $y$ in direction $i$, the following facts hold:
+\begin{enumerate}
+\item Every box marking $y$ has a pair side on $i$, since
+a singleton would also mark the hole.
+\item Not all these sides coincide, by Lemma~\ref{lem:stream-split}.
+\item An actual completing box misses precisely the symbol $y_i$
+and marks every transverse symbol of $y$. Its $i$-side is a pair.
+Indeed the number of carriers on the line is odd by the residue
+of the line mass modulo four. Of them, an even number mark $y$.
+Any remaining carrier works. Boxes completing different directions
+at $y$ are necessarily distinct.
+\end{enumerate}
+The last argument works at every positive mass, not just at two.
+
+Call a positive window \emph{overloaded} if $t>3(N-1)$. Choose
+the first occurrence $b$ marking $y$ in the fixed input order.
+For every other box value $c$ marking it, let $w_y(b,c)$ count
+the outgoing axes where the two sides differ. Record $(b,c)$
+only at overloaded windows with $w_y(b,c)\ge4$. Let $\mathcal P$
+be the resulting list without repetitions. Its orientation is
+unambiguous: if $b$ was first at a common mark, the first
+occurrence of $b$ precedes the first occurrence of $c$ in the
+input. The reversed pair cannot be recorded at a different window.
+
+For $p\in\mathcal P$ let $B_y(p)$ equal $w_y(p)-3$ when the pair
+is recorded at $y$, zero otherwise. Define
+\begin{align*}
+ B(y)&=\sum_p B_y(p),\qquad S(y)=N(y)(3-t(y))_+,\\
+ \rho(y)&=6N(y)+6\ind_{N(y)=0}+2B(y)-6-2t(y)-S(y).
+\end{align*}
+Both $S$ and $\rho$ are nonnegative. To see the latter, at an
+overloaded window each outgoing axis witnesses a difference
+from $b$ for at least one other box. Thus
+\[
+ t(y)\le\sum_{c\ne b} w_y(b,c)\le3(N(y)-1)+B(y).
+\]
+Using distinct marking values in the first sum is sufficient. The
+last bound also holds at every other positive window. When $t\le3$
+use $N\ge2$ to obtain $N(3-t)+2t\le 6(N-1)$; holes have all
+three terms $t,B,S$ zero.
+
+\begin{theorem}\label{th:free-conservation}
+For any exact double cover, let
+$A_K=S_K+\rho_K+6(r_K-Z_K)$, where $Z_K$ counts holes in $K$.
+For every set of windows, including any union of deficient islands,
+\begin{equation}\label{eq:free-cut}
+ 6|K|+A_K+2O_K=6N_K+2B_K+2I_K.
+\end{equation}
+Consequently a deficient $K$ with $2B_K\le A_K$ must receive
+at least $3(|K|-N_K)$ more edges than it sends out.
+On the whole grid, writing $A$ for the full reserve, we have
+\begin{align}
+ 6V+A&=6M+2\sum_p\sum_y B_y(p),\label{eq:free-balance}\\
+ A&\ge 2^d\sum_{b\in L}(3-\#\{\text{pair sides of }b\})_+ .
+ \label{eq:free-saving}
+\end{align}
+If the full reserve covers twice the pair charges, then $m\ge2^d$
+and every deficient union is paid by its complement.
+\end{theorem}
+\begin{proof}
+Sum the definition of $\rho$ on $K$ and substitute the edge identity.
+For the full grid there are no crossing edges.
+Every occurrence marking $y$ has at least $t(y)$ pair sides.
+Thus $S(y)$ dominates the sum of the individual rates in
+\eqref{eq:free-saving} over these occurrences. Each occurrence
+marks exactly $2^d$ windows. The last assertion follows from
+$M\ge V$ by subtracting the contributions of the given union.
+\end{proof}
+
+\subsection{How much can one pair contribute?}\label{sec:free-pairs}
+
+For $p=(b,c)$ let $k$ be the number of differing sides in all
+coordinates. Call the pair \emph{flexible} if, for every coordinate
+$j$ on which they agree, there are two windows recording this pair
+that differ only at $j$. These windows may come from different
+islands. Write $P=|\mathcal P|$ and $P_*$ for the number of
+flexible pairs. The flexibility test is vacuous if there is no
+agreeing coordinate.
+
+\begin{theorem}\label{th:free-required}
+Without any graph hypotheses, put $F_3=3x_0+2x_1+x_2$ in the
+notation of Theorem~\ref{th:free-floor}. Then
+\[
+                   96(2^d-m)+16F_3\le P+P_* .
+\]
+If $s=2^d-m>0$, then $P\ge48s+144\ge192$. If no recorded pair
+is flexible, $P\ge96s+288\ge384$. Each recorded pair has at
+least four simultaneous distinct completing boxes at a single
+window. This witness either has mass two or has at least ten
+outgoing axes. In particular a list of at most 191 pairs covering
+the records proves the conjectured bound.
+\end{theorem}
+\begin{proof}
+The common edge product of $b,c$ contains at most $2^{d-k}$
+windows. Distinct sides have at most one symbol in common, and
+equal sides have two. At each common mark, $B_y(p)\le(k-3)_+$.
+The elementary inequality $16(k-3)_+\le2^k$, tight at four and
+five, follows by induction. Hence $\sum_y B_y(p)\le2^d/16$.
+
+If flexibility fails on $j$, every $j$-line meeting the common
+product meets it twice, but at most one of these positions records
+the pair. This halves the bound to $2^d/32$. Sum and use
+\eqref{eq:free-balance}--\eqref{eq:free-saving}. In a violation
+$d\ge9$ by the small-dimensional results. Apply
+Theorem~\ref{th:free-floor}, and use $P_*\le P$. The four
+completions follow from the outgoing-axis facts above. At any
+positive mass beyond two, overload requires $t>3(N-1)\ge9$.
+\end{proof}
+
+The namespace \texttt{Foot.Offset.Free} contains
+\texttt{exact\_count}, \texttt{complete}, \texttt{hub},
+\texttt{fixed\_order}, \texttt{half}, \texttt{conservation},
+\texttt{cut}, \texttt{forced\_import}, \texttt{count\_bound},
+\texttt{properties}, \texttt{required} and \texttt{sparse}.
+The index in Lean may include extra pairs since a pair gets
+zero charge wherever it is not recorded. Theorem~\ref{th:free-required}
+does not require the four axes to belong to one component.
+
+\subsection{A second transfer for pairs in one component}\label{sec:dual-relay}
+
+For this subsection assume the five-axis cap. Return to the
+productive degree $t$, the number $c$ of productive lines with
+star hole and the charge $Q$ from Theorem~\ref{th:carrier-settlement}.
+No restrictions are put on arrows between components.
+
+Say a window is in class $j$ if its first odd rank has exactly
+$j$ odd directions and a later odd rank exists. Put $b=112$ on
+class one, $b=36$ on class two, and zero elsewhere. Write
+$P_b,H_b$ for sums of $b$ over positives and holes. Then
+\[
+                        \Gamma=11P_b-9H_b\ge0 .
+\]
+Indeed, the proof of the second-rank inequality for class one
+applies separately to class two. On any odd line in the second
+rank, every earlier bit is constant, so the class is unchanged.
+Divide 60 equally among the odd directions of the second rank.
+The line estimate for width five gives nine times the total
+weight at all four positions at most twenty times that on
+positives. Adding and cancelling 60 proves the claim.
+
+At a mass-two window with carriers $u,v$, call an axis available
+if their sides are distinct pairs and a third occurrence in the
+list has a pair side missing the given letter and marks all
+transverse symbols. Only ordinary letters are considered on this
+axis. For an occurrence $e$, take the maximum number of available
+axes in one component at any mass-two window marked by $e$,
+with zero for an empty set. Its fee $f(e)$ is 11 if the maximum
+is at most one, 4 if it is two and zero otherwise. Let
+$F=\sum_e f(e)$ and $J(y)$ be the sum of fees of occurrences
+marking $y$, so $\sum J=2^dF$.
+
+\begin{theorem}\label{th:dual}
+Let $K$ be any union closed under productive lines, $R=K^c$, and
+\[
+  U=2160(N_R-|R|)-9J_R-11P_{b,R}+9H_{b,R}.
+\]
+If $U\ge0$ (in particular if $K$ is the whole grid), then
+\begin{equation}\label{eq:dual}
+ 2160(V-M)+9\cdot2^d F+\Gamma+U\le18\sum_{y\in K} Q(y).
+\end{equation}
+Moreover $F\ge66$ if $d\ge9$.
+\end{theorem}
+\begin{proof}
+For a letter hole give each incident productive line a payment
+from each of its three positive positions. At mass two the payment
+is $40,36,30,17,12$ in order of increasing productive degree
+from one to five. For a star hole use 40 instead. At mass $N\ge4$
+pay $21N-30$ in either case.
+
+On a line with hole degree $r$, the three positive degrees sum
+to at most $10+r$ as before. In the absence of a heavy window
+the letter-hole receipts are at least $64,51,40,30,30$ for
+$r=1,\ldots,5$ respectively, by sorting the three degrees and
+checking the table. With a heavy window the mass is at least ten,
+so the receipt is at least $21\cdot10-90=120$. A star hole gets
+at least 120 from that line. Thus a hole is fully paid except possibly
+at degrees one and two when none of the productive directions has
+its star there. Then the carry requires a later odd rank. At
+degree one the shortfall is at most 56, and at degree two at most
+$120-2\cdot51=18$. The extra allowance $b/2$ pays either one.
+
+Write $D(y)$ for the sum of these payments from a positive window.
+The pointwise check is
+\[
+              18D+9J+11b\le2160(N-1)+18Q .
+\]
+For mass two use $J\le22$, improving to 8 when $c\ge2$ and
+zero when $c\ge3$, since all $c$ directions are available in
+one component. Class $j$ implies $t\le j$.
+For clarity, at $t=1,2$ we have $D\le40,80$, respectively.
+For $t=3,4,5$, $b=0$ and the three formulas for $D$ are
+$90+10c$, $68+23c$, $60+28c$; substitution gives the check.
+At heavy positions use $J\le11N$ and $D=t(21N-30)$,
+again restricting $t$ if $b>0$. Sum on $K$, where every
+productive line stays in the set, and add the identity for $R$.
+
+For the floor, apply the eight-unit thin fee of
+Theorem~\ref{th:offset-thin} to all $3d$ letter sections. Write
+$g(0)=4,g(1)=3$ and $g(k)=0$ otherwise. An occurrence with $k$
+pair sides contributes $(d-k)g(k)+2k g(k-1)$, omitting the second
+term for $k=0$. It cannot have more than $k$ available axes.
+For $d\ge9$, eleven times its contribution is at most $4d f(e)$
+by checking $k=0,1,2$ and then $k\ge3$. Hence $11\cdot24d\le4dF$.
+\end{proof}
+
+\subsection{Parallel completions or a reduced price}\label{sec:dual-parallel}
+
+List the distinct carrier pairs of windows with $Q>0$ in $K$,
+in input order. Write $D$ for their number and $D_*$ for the
+number satisfying \emph{all} the following tests:
+\begin{enumerate}
+\item They admit a four-fan in the sense of
+Theorem~\ref{th:carrier-inventory}.
+\item Their global number $k$ of differing sides is at most five.
+\item For each agreeing axis $j$, two windows charged to this
+same pair in $K$ differ only on $j$.
+\end{enumerate}
+
+\begin{theorem}\label{th:dual-inventory}
+Under the hypotheses of Theorem~\ref{th:dual},
+\[
+               480(2^d-m)+2F\le5(D+D_*).
+\]
+A violation by $s=2^d-m>0$ requires $D+D_*\ge96s+27$
+and $D\ge48s+14\ge62$. If $D_*=0$ it requires at least 123 pairs.
+For a pair in $D_*$ the two windows in the third test have a
+common completing direction $i\ne j$. Either the completions on
+$i$ are different boxes, or the reused box has the same $j$-side
+as the original pair.
+\end{theorem}
+\begin{proof}
+Each charged window supplies at least three available directions
+and four differing sides in a single component. Use the per-pair
+price $a2^{d-k}$ of Theorem~\ref{th:carrier-inventory}. Failure
+of either of the first two tests already gives $32a2^{d-k}
+\le40\cdot2^d$. Failure of the third halves the usual upper bound
+$80\cdot2^d$ on 32 times the charge by the two-position argument
+of Theorem~\ref{th:free-required}. Thus
+$32\sum_K Q\le40\cdot2^d(D+D_*)$. Combine with~\eqref{eq:dual},
+drop the nonnegative reserves and use integrality.
+
+The two sets of at least three available directions lie inside
+the same set of at most five global differences, so they intersect.
+A common completing box has to mark two distinct symbols on $j$.
+The two symbols determine its edge, hence its side.
+\end{proof}
+
+There is also a more precise version of~\eqref{eq:dual}.
+On the common edge product test at each window how many directions
+are simultaneously available in a component with at least four
+splits, now testing only sides and completing boxes, not mass or
+productivity. Take the largest such number, or zero by default.
+The price is zero below three; at three it is 20 for $k=4$ and 24
+otherwise. At four it is 40 for $k=4$ and 52 otherwise, and
+at five it is 80. Cap this price by the old $a$ for the pair.
+Indeed if $k=4$ then $t=4$ at a charge; otherwise substitute
+$t=4,5$ and the available bound on $c$ in $Q$. Summing these
+prices over the common products bounds $\sum_K Q$ from above.
+
+In \texttt{Foot.Offset.Dual} the relay and the window check
+are \texttt{late\_occupied} and \texttt{valid}. The transfer and fee
+bounds are \texttt{cross} and \texttt{section\_floor}. For the
+pair count see \texttt{aggregate} and \texttt{parallel\_witness},
+followed by \texttt{joint\_bound} and \texttt{distinct\_pairs}.
+The 62-pair result changes the reserve defining admissible $K$;
+it is not asserted for the old restricted list in isolation.
+
+\input{reusefan.tex}
+\input{extraflow.tex}
+\input{roundplus.tex}
+
+\paragraph{Remaining gap.}
+The equality~\eqref{eq:free-cut} accounts for both directions of
+every transfer, without any graph hypothesis. It does not show
+that $A$ always meets twice the pair cost in~\eqref{eq:free-balance}.
+Nor do the bounds under the five-axis cap force the missing
+surplus for every cover. In particular the different catalogues
+above may overlap.

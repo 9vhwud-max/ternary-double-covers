@@ -1,0 +1,97 @@
+\subsection{Reserving twice as much at a single positive}\label{sec:round-plus}
+
+Retain the notation and the five-axis component cap of
+Section~\ref{sec:round-gain}. No assumption on arrows between
+components is imposed.
+
+\begin{theorem}\label{th:round-plus}
+The two following inequalities hold simultaneously:
+\begin{align*}
+  3780V+216|R|+33(U+H_R)&\le4155M,\\
+  7610V+437|R|+67U+66H_R+2^dF&<8365M .
+\end{align*}
+In particular $m>(252/277)2^d$. A sufficient condition for the
+strict bound $m>2^d$ is $437|R|+67U+66H_R+2^dF\ge755V$.
+\end{theorem}
+
+\begin{proof}
+Work first on one productive island containing a hole. Put
+$P=v-Z$, $G=n-2P\ge0$. Unlike $n$, the mass $2P$ caps the
+contribution of each positive window at two. We claim
+\begin{equation}\label{eq:rp-reserve}
+  250Z+240S\le300P+7E .
+\end{equation}
+On a productive line give each position of degree $p$ a share
+$w=60/p$. Write $w_0$ for the share at the hole, $e$ for the
+unused price there, and $a$ for the pure bill on this line
+(zero unless pure strained). With $k$ single positives on the
+line,
+\[
+    w_0+48k\le\sum_{\rm positive}w+a+e w_0/25 .
+\]
+Indeed, if $e<10$, the line is pure strained, $k=0$ and the
+positive shares total $60-a$. Otherwise the three positives
+give at least $36+48k$, while $(1-e/25)w_0\le36$.
+Summing over lines uses $\sum w_0=60Z$, $\sum e w_0=60E$
+and $\sum a=10Z-E$. Each positive on this island has at least
+one productive direction. This proves~\eqref{eq:rp-reserve}.
+The change from 24 to 48 is paid for by the term in $E$;
+we use both reserves, not their sum.
+
+For $q=6n+Z+B-6v$, the new inequality and~\eqref{eq:round-local}
+give
+\begin{align*}
+  240S+300G+50B&\le50q+7E,\\
+  408S+300G+84J+50B&\le120q .
+\end{align*}
+We now show
+\begin{align*}
+  Z+330S+75G&\le151q+119B,\\
+  10Z+3317S+H+755G&\le1520q+1193B .
+\end{align*}
+For $q\ge6$, multiply the first left side by ten. Bound both
+resulting left sides using $10Z\le2916+65q-156S-18J$ from
+\eqref{eq:round-size}, $H\le20q+12B-40S$ and
+$300G\le120q-408S$. Since $S\le5q/17$, each is at most
+$2916+1005q+12B$, which suffices.
+
+For smaller $q$ use $E\ge10$, and whenever $E<20$ use
+$38Z\le9720+55E$. Here are the integer cases:
+\begin{itemize}
+\item $q=1$: $S=J=G=0$, $E=10$, $Z\le270$, and $B\ge1$
+by Theorem~\ref{th:contact-spread}. Also $H\le12B$.
+\item $q=2$: $S=J=G=0$. For $E<20$ we have $Z\le283$.
+For $E=20$ we have $H\le12B$, $Z\le304$, and if $B=0$ then
+$Z\le302$ since $Z+B\equiv q\pmod6$.
+\item $q=3$: $S=0$, $G\le1$ and $Z\le312$.
+\item $q=4$: for $S=0$, $G\le1$ and $Z\le318$. Otherwise
+$S=1$, $G=0$, $E\le16$, $Z\le278$ and $H\le20+12B$.
+If $B=0$ the same congruence gives $Z\le274$.
+\item $q=5$: $Z\le325$. Either $S=0$ and $G\le2$, or
+$S=1$ and $G=0$.
+\end{itemize}
+In each case substitute these bounds and $H\le20q+12B$
+unless the sharper bound is given. Eliminating $q,G$ now gives
+\[
+    756v+330S\le831n+270B,\qquad
+    7610v+3317S+H\le8365n+2713B .
+\]
+Neither inequality has a separate hole term.
+
+Sum over the adjusted-deficit union. On $R$, put
+$n_R=\sum_R N$. Since $2S_R\le n_R$ and
+$120n_R=120|R|+40S_R+H_R+U$, the first inequality multiplied
+by five holds there with an extra $216|R|+33(U+H_R)$ on the left.
+The second holds with an extra $437|R|+67U+66H_R$ on the left.
+No $B$ credit is needed on $R$. Use the global $9B\le11S$ and
+$S\ge1$ to obtain the stated inequalities. Finally
+$252\cdot2^d=277m$ is impossible: for $d>0$ it would force $m$
+even, reducing to the preceding dimension, and equality fails
+at $d=0$.
+\end{proof}
+
+In Lean these results are in the namespace \texttt{Foot.Offset.RP}.
+See \texttt{single\_reserve} in \texttt{RoundPlus}, the local
+bound \texttt{island} in \texttt{RoundPlusLocal}, and \texttt{conserved}, \texttt{uniform} and \texttt{enough} in
+\texttt{RoundPlusFinal}. The exterior credit test remains a
+sufficient condition, not a guaranteed amount of compensation.

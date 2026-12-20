@@ -1,0 +1,98 @@
+\subsection{Billing actual pairs beyond two feedback axes}\label{sec:extraflow}
+
+Use the notation of Sections~\ref{sec:flow-price} and~\ref{sec:flow-frame}.
+Take $S$ to consist of five axes of the same rank.
+Keep the two-center allowance per exterior rank, but no longer
+require all peripheral arrows to point forward. Fix distinct priorities.
+Assume $b(y)\le3$ everywhere, and, if $S$ is not terminal, impose
+the following test only where $b(y)=3$: there is no $i\in S$ whose
+$i$-star at $y$ is a hole with $Y=1$.
+
+Here are two sufficient graph conditions for these assumptions.
+\begin{enumerate}
+\item Within each exterior rank, after deleting the centers and at most
+\emph{one further axis}, every remaining arrow points forward. Indeed,
+two selected lines of that rank other than the further axis cannot meet
+by Lemma~\ref{lem:flow}; hence $b\le2$. This allows three feedback
+axes and arbitrary arrows between components.
+\item $S$ is terminal and at most three noncenters remain per exterior
+rank. All productive exterior axes at a window have the same rank,
+so $b\le3$. This includes arbitrarily many fully bidirected exterior
+components of size five, choosing two centers in each. Without
+terminality the same size bound suffices with the stated local test.
+\end{enumerate}
+
+Call $y$ a \emph{backward crossing} when it has exactly two marking
+occurrences, and selected peripheral directions $i,j$ of equal rank
+meet there with $j$ earlier than $i$, subject to the following tests:
+\begin{itemize}
+\item There is an arrow $i\to j$; at the $i$-hole, $c=0$ and $G_j=0$.
+\item The marking pair splits both $i$ and $j$. Two other distinct
+boxes mark every transverse symbol of $y$ and miss precisely $i$ and
+precisely $j$, respectively.
+\end{itemize}
+Let $J$ be any catalogue containing the marking pair (in the order
+of the cover list) of every frame or backward crossing. It suffices
+to include each pair once. For $e=(B,B')$ let $a(e)$ count the axes
+on which the two sides differ, and put
+\[
+  \Lambda(J)=\sum_{e\in J}\min\{2,(a(e)-1)_+\}\,2^{d-a(e)} .
+\]
+
+\begin{theorem}\label{th:extra-flow}
+Under the stated assumptions,
+\begin{align*}
+ 547641 V &\le 546816 M + 582400\Lambda(J),\\
+ 547641\cdot2^d &\le 546816m + 145600|J|.
+\end{align*}
+In particular $m\ge2^d$ whenever
+$145600|J|<825\cdot2^d+546816$. For any union $U$ of deficient
+islands, or any set of windows with $N_U\le |U|$, we have
+\[
+ 546816(|U|-N_U)+825 V
+ \le 546816(N_{U^c}-|U^c|)_+ + 582400\Lambda(J).
+\]
+Thus $582400\Lambda(J)\le825V$ suffices for full compensation.
+\end{theorem}
+
+\begin{proof}
+Bill only $Z=(D-E+2w_hT)_+$, cancelling the reserve at the same
+window first. Holes cost nothing. At $N\ge4$ we have $2H\le R$
+and $64w_h\le R$ as in Theorem~\ref{th:flow-frame}.
+For $b\le2$, $T\le7$ gives $H+14w_h+2w_hT\le R$.
+For $b=3$ we have $u=0$: this follows from the local test, or,
+in the terminal case, because any contributing interior line would
+give an arrow to a selected exterior direction. Hence $H=18w_h$,
+and even $T\le14$ costs in total at most $60w_h\le R$.
+
+It remains to consider $N=2$. Here $Z>0$ needs either a frame or
+$T>0$. In the latter case take two selected axes, with $i$ later
+than $j$. At the issuing $i$-hole there were no productive centers
+and $j$ was even, by the priority rule and equality of ranks.
+The same splitting and extra-carrier arguments as in
+Theorem~\ref{th:flow-frame} apply to \emph{every} selected direction.
+This proves all backward crossing tests.
+At this window we therefore have
+\[
+  Z\le4550\bigl({\bf1}_{\rm frame}+(b-1)_+\bigr).
+\]
+The parenthesis is at most two, since at a frame $b=3$ is excluded
+by terminality or the local test. It is also at most $(a(e)-1)_+$:
+the pair splits all $b$ selected directions, and a frame requires
+an extra split inside $S$ as well as at least two splits in total.
+
+A fixed pair has at most $2^{d-a(e)}$ common marks: identical sides
+give two choices and distinct sides give at most one. Thus
+$\sum Z\le4550\Lambda(J)$, even for pairs shared by many islands.
+Applying Theorem~\ref{th:flow-joint} and dividing by eight gives
+the first inequality. The second follows from
+$4\min\{2,(a-1)_+\}\le2^a$; integrality gives the stated test.
+Partitioning $M=N_U+N_{U^c}$ yields the compensation estimate.
+\end{proof}
+
+In Lean, see \texttt{Cascade.Flow.Extra} in the \texttt{ExtraFlow}
+modules: \texttt{feedback}, \texttt{residual}, \texttt{terminal},
+\texttt{crossing}, \texttt{heavy}, \texttt{rating}, \texttt{billed},
+\texttt{ledger}, \texttt{scarcity}, \texttt{few} and \texttt{compensate}.
+The required sparsity of the catalogue is an additional hypothesis,
+not a consequence proved here of the component size bound alone.

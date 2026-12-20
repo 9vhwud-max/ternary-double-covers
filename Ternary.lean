@@ -56,6 +56,11 @@ import Ternary.StreamDonor
 import Ternary.FlowGainFrame
 import Ternary.CarrierDistinct
 import Ternary.RatioGainUnion
+import Ternary.DualInventory
+import Ternary.FreeCut
+import Ternary.ReuseFanSpread
+import Ternary.ExtraFlowList
+import Ternary.RoundPlusFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -159,5 +164,13 @@ import Ternary.RatioGainUnion
 * `Ternary.Active.Refine.Foot.Offset.Carrier.forty_nine`: a duplicate-free list of charged pairs.
 * `Ternary.Active.Refine.Cascade.Flow.no_frame`: two exterior feedback axes and no frames.
 * `Ternary.Active.Refine.Foot.Offset.RG.uniform`: the ratio 1601/1760 for the five-axis cap.
+* `Ternary.Active.Refine.Foot.Offset.Dual.distinct_pairs`: 62 pairs with two later-rank relays.
+* `Ternary.Active.Refine.Foot.Offset.Dual.parallel_witness`: repeated or switched completions.
+* `Ternary.Active.Refine.Foot.Offset.Free.conservation`: star transfers with no size cap.
+* `Ternary.Active.Refine.Foot.Offset.Free.cut`: separate incoming and outgoing star transfers.
+* `Ternary.Active.Refine.Foot.Offset.Free.required`: 192 distinct pairs in any counterexample.
+* `Ternary.Active.Refine.Foot.Offset.Carrier.FF.routed`: reuse of physical completing boxes.
+* `Ternary.Active.Refine.Cascade.Flow.Extra.ledger`: exterior payments with actual conflicts.
+* `Ternary.Active.Refine.Foot.Offset.RP.uniform`: strict 252/277 ratio under the five-axis cap.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

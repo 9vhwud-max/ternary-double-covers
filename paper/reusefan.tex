@@ -1,0 +1,83 @@
+\subsection{How many lines can share a completing box?}
+\label{sec:reusefan}
+
+Keep the component cap of five and exactly the sets $K,R$ and quantities
+$S,U,\Delta$ of Theorem~\ref{th:carrier-settlement}. Call a productive
+direction at $x$ \emph{primary} if its hole is the star and that hole
+has productive degree one. Write $c'(x)$ for the number of primary
+directions and $Q'(x)$ for the charge $Q(x)$ of that theorem with $c'$
+in place of $c$. Then
+\begin{equation}\label{eq:reuse-settlement}
+ 1080\Delta+104S+9U\ \le\ 9\sum_{x\in K}Q'(x).
+\end{equation}
+Indeed, the premium over the ordinary prices $40,40,40,20,12$ is
+unnecessary on a star line with hole degree $r\ge2$: the same degree
+bound $p+q+v\le10+r$ and heavy-line calculation as for letter holes
+already pay $120/r$. No new later-rank subsidy is needed.
+
+For every $x\in K$ with $Q'(x)>0$, issue one request $(x,i)$ per
+primary direction $i$. A box value $b$ in the cover can fill the
+request if it marks some position on this line but not $x$. Such a
+box exists by the third-occurrence argument in
+Section~\ref{sec:carrier}. Its $i$-side is a pair: no box meeting the
+line marks the star hole. It therefore marks exactly the other two
+letter positions, called the \emph{companions}. A fixed $b$ cannot
+fill two directions at the same $x$, since its edge would need both
+to contain and to exclude the same symbol.
+
+\begin{theorem}\label{th:reusefan}
+Put $P=2^d$. For a fixed $b$, let $n_j(b)$ count \emph{all} requests
+it can fill at windows of degree $j$, over all islands. If $p_b$
+counts its pair sides, then
+\[
+               7n_4(b)+8n_5(b)\le 4P\min(3,p_b).
+\]
+Now let $B$ be any set of actual box values sufficient to fill all
+requests. Assign each request to at least one eligible member of $B$.
+Let $r_b(y)$ be the number of assigned lines for $b$ through a marked
+companion $y$, and put
+\[
+ H_b=\sum_{y\text{ marked by }b} r_b(y),\qquad
+ J_b=\min\{P\min(3,p_b),H_b\}.
+\]
+For $q_b$ take any upper bound on the number of distinct directions
+assigned to $b$ in \emph{each single} strongly connected component.
+Then
+\begin{align*}
+ 1080\Delta+104S+9U &\le 72\sum_{b\in B}J_b,\\
+ 15(2^d-m)&<\sum_{b\in B}\min(3,q_b).
+\end{align*}
+In particular a shortfall $s=2^d-m>0$ needs at least $5s+1$
+distinct completing values. It needs at least $15s+1$ if the
+assignments use at most one direction per value per component, even
+if a value serves many components.
+\end{theorem}
+
+\begin{proof}
+Consider a request with companions $y,z$. Since the star hole has
+degree one, $t(x)+t(y)+t(z)\le11$. Price the two companion
+incidences at $7-t(y)$ and $7-t(z)$. Together they pay at least
+$3+t(x)$. Each line through $y$ can be used at most once by $b$:
+of four positions two are marked, the star is empty, and only the
+remaining letter can be the requester. Thus $b$ pays at most
+$t(y)(7-t(y))\le12$ at each of its $P$ marked windows. Alternatively,
+price each incidence at four. This pays at least $3+t(x)$ as well,
+and $b$ now spends at most $4p_b$ per marked window, or $4H_b$
+in total for the chosen assignments. These counts exchange the sums
+over requester and companion on the same line; they require neither
+disjoint islands of support nor separate copies of $b$ for each island.
+
+At a charged window $t=4$ or $5$, the formulas for $Q'$ give
+$Q'(x)\le2(3+t(x))c'(x)$. Applying the two companion budgets
+separately for each $b$ in~\eqref{eq:reuse-settlement} gives the
+first aggregate inequality. All productive directions through one
+$y$ belong to a single component, so $r_b(y)\le q_b$ and
+$J_b\le P\min(3,q_b)$. Since $S\ge1$ and $U\ge0$, division by
+$72P$ gives the strict inequality.
+\end{proof}
+
+The Lean modules \texttt{ReuseFanLine}, \texttt{ReuseFanBudget},
+\texttt{ReuseFanBox}, \texttt{ReuseFanLedger}, \texttt{ReuseFanJoint}
+and \texttt{ReuseFanSpread} formalize these bounds. The last two
+allow nonunique assignments; the cardinality test uses a list
+with each chosen box value recorded once.

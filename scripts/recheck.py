@@ -773,6 +773,20 @@ def crossing_dividends(main, pos, holes, rays):
     check(Fraction(19212, 21120) == Fraction(10, 11) + Fraction(1, 1760)
           > Fraction(27322, 30041), "rounding gain")
     print("island rounding: 1601/1760 under the five-axis cap")
+    # Appendix AI: finite checks of the two prices, not proof inputs.
+    check(Fraction(3780, 4155) == Fraction(252, 277) > Fraction(1601, 1760),
+          "reserve at single positives")
+    check(all(16*max(0, k-3) <= 2**k for k in range(40)), "common product")
+    light = [0, 40, 36, 30, 17, 12]
+    for r, floor in enumerate([64, 51, 40, 30, 30], 1):
+        receipt = min(light[a]+light[b]+light[c]
+                      for a, b, c in product(range(1, 6), repeat=3)
+                      if a+b+c <= 10+r)
+        check(receipt >= floor and r*receipt + [56, 18, 0, 0, 0][r-1] >= 120,
+              ("second transfer", r, receipt))
+    check(96 + 16*18 == 2*192 == 384, "unrestricted count")
+    check((480 + 2*66 + 4)//5 == 123 and (123+1)//2 == 62, "dual count")
+    print("joint completions: 192 unrestricted; 62 on the second list; 252/277")
 
 
 def uniform_toll():
