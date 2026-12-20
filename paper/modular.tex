@@ -1,0 +1,238 @@
+\section{Projection onto a modular cover}\label{app:five}
+
+There is a way to eliminate any number of inactive coordinates without
+assuming that their projections are empty. The price for this reduction
+is a relaxation from exact multiplicity two to multiplicity two modulo
+four. This distinction matters for the sign of a volume multiplier.
+
+\begin{theorem}\label{th:seven-active}
+Let $1\le r\le\min(8,d)$ and suppose at most $r$ coordinates of an exact double
+cover are active in the sense of Appendix~\ref{app:active}. Then
+$m\ge b_r2^{d-r}$, with
+\[
+\begin{array}{c|rrrrrrrr}
+r&1&2&3&4&5&6&7&8\\ \hline
+b_r&3&6&11&21&39&72&133&247.
+\end{array}
+\]
+In particular, a cover of size at most $2^d$ must have at least eight
+active projections: use $r=7$ for $d\ge7$ and $r=d$ below that.
+The dimension-zero cover has two boxes.
+\end{theorem}
+
+\begin{proof}
+Mark $r$ coordinates including all active ones. The only input we will
+use is
+\begin{equation}\label{eq:maskclean}
+ N(c)\equiv2\pmod4
+ \quad\text{when all marked coordinates of $c$ are letters.}
+\end{equation}
+This follows from~\eqref{eq:activecarry}. Take an unmarked coordinate
+$i$. For each of its four possible cuts $u$, keep a box if its side at
+$i$ meets $u$ in exactly one letter, then delete $i$. In particular a
+star keeps singleton sides and discards pairs. The odd-hit count on
+the smaller grid equals that on the original grid with $u$ inserted,
+by multiplicativity of trace sizes. Thus all four lists inherit
+\eqref{eq:maskclean}. Their lengths sum to $2m$, since each side
+survives exactly two cuts.
+
+After all $d-r$ eliminations every point multiplicity of each final
+list is two modulo four. Call such a list a \emph{modular cover}.
+The total of the lengths is $2^{d-r}m$ over $4^{d-r}$ lists, proving
+the transfer as soon as $b_r$ is a lower bound for modular covers.
+This argument does not assert that the smaller lists are exact covers.
+
+In a modular cover each window contains an odd number of points, so
+the total trace mass on it is two modulo four. Consequently unit
+trace counts are even, a window without unit traces has a direction
+with an odd number of two-point traces, and the three child degrees
+in that direction are even. These are precisely the multiplicity
+inputs to the endpoint charges in Appendices~\ref{app:layers}
+and~\ref{app:nonlinear}. The first three certificates of
+Appendix~\ref{app:layers} still apply: the volume term there uses
+only $\sum_k2^kx_k\ge2\cdot3^r$ with a nonnegative coefficient.
+
+For the remaining rows use $C'_k,T'$ of
+Appendix~\ref{app:nonlinear}, with $d$ there replaced by $r$.
+Each letter slice is again a modular cover, so
+$\sum_k(r+k)x_k\ge3r b_{r-1}$. The following certificates use no
+subtraction of volume. Check for $0\le k\le r$ that
+\[
+ C'_k+c(r+k)\le U,\qquad
+ (b_r-1)U<T'+3rcb_{r-1}.
+\]
+The vector starts with $F_0$ and omitted final entries are zero.
+\begin{center}\small
+\begin{tabular}{@{}clrr@{}}
+\toprule
+$r$ & $F$ & $c$ & $U$\\ \midrule
+4 & $3,0,4,2,3$ & $0$ & $1209600$\\
+5 & $0,0,1,2,5,3$ & $403200$ & $4032000$\\
+6 & $0,0,40,72,176,355$ & $38707200$ & $464486400$\\
+7 & $0,0,126,243,432,1110,1591$ & $290304000$ & $4064256000$\\
+8 & $0,0,900,1770,3265,4975,16275,10178$ & $4838400000$ & $77414400000$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Summing proves $U\sum_kx_k\ge T'+3rcb_{r-1}$ and gives the stated
+integer bounds. The last row does not reach $256$.
+\end{proof}
+
+The formal statements \texttt{Active.mask\_lift} and
+\texttt{Active.active\_lift} apply to \emph{any} modular lower bound.
+The former uses only~\eqref{eq:maskclean}; the latter assumes an exact
+cover and inactivity off the mask. \texttt{ActiveFiveLayer.lean}
+and \texttt{ActiveFiveStep.lean} verify the modular prices.
+\texttt{Active.seven\_active\_strict} in \texttt{ActiveFive.lean}
+has no lower bound on the ambient dimension.
+
+\subsection{The eighth modular dimension and exact children}
+\label{sec:eight-modular}
+
+\begin{theorem}\label{th:mix-eight}
+Every modular cover in dimension eight has at least $248$ boxes.
+For an exact cover in dimension $8+q$ with at most eight active
+projections we have $m\ge A_q$, where
+\[
+ A_0=262,\qquad A_{q+1}=
+ \left\lceil\frac{3A_q+248\cdot2^q}{2}\right\rceil.
+\]
+In particular $A_1=517$ and $A_2=1024$.
+\end{theorem}
+
+\begin{proof}
+Suppose first that a modular cover in dimension eight has size at
+most $247$. Write $y=(a,b,c,e,f,g,h)=(x_0,\ldots,x_6)$. For
+each of the five rows below let $s_j$ be the dot product with $y$
+minus the right-hand side. The rows are the nonlinear prices with
+a single nonzero layer $j$, divided by their common factors, so
+$s_j\ge0$.
+\begin{center}\small
+\begin{tabular}{@{}crrrrrrrr@{}}
+\toprule
+$j$&$a$&$b$&$c$&$e$&$f$&$g$&$h$&right side\\ \midrule
+7&12&10&3&0&0&0&0&72\\
+6&14&14&8&3&0&0&0&252\\
+5&84&98&81&57&24&0&0&4536\\
+4&525&700&750&750&600&288&0&85050\\
+3&980&1470&1925&2450&2800&2576&1600&476280\\
+\bottomrule
+\end{tabular}
+\end{center}
+The unused budget in the dimension-eight certificate above gives
+\[
+ \begin{split}
+ 3857763a+174237c+71246s_7+341775s_6
+ +34825s_5 \\ {} +4571s_4+1062s_3\le2577078 .
+ \end{split}
+\]
+Indeed the per-box cap minus its charge is $2400$ times $3857763$
+at rank zero, $2400$ times $174237$ at rank two, and zero elsewhere.
+Divide the total slack by $2400$ and discard the nonnegative
+layer-two and slice slacks.
+
+For clarity, the following small integer check specifies all ranges.
+First $a=0$, $0\le c\le14$ and $0\le b\le10$ by the budget and
+$s_7=10b+3c-72$. Discard negative slacks and partial costs already
+exceeding the budget. In order, for $e,f,g$ use the smallest
+nonnegative value making the next slack nonnegative, plus respectively
+one of the offsets
+\[
+ \{0,1,2\},\qquad \{0,1,2,3\},\qquad \{0,1\}.
+\]
+Larger offsets alone would exceed the budget. Take only the smallest
+admissible $h$, since increasing it cannot improve the test.
+Every surviving branch has $b=7$ and $c=1$. This triangular check
+is evaluated in the Lean kernel in \texttt{ActiveFiveTree.lean}.
+
+This possibility violates a simple constraint on the supports.
+For each axis $i$ let $u_i,v_i$ count the rank-one and rank-two
+boxes, respectively, using a pair at $i$. Then
+$u_i+2v_i\ge2$. Otherwise $u_i\le1$ and $v_i=0$. In each letter
+slice perpendicular to $i$ the point count is at most $a+u_i\le1$
+and is even, hence zero. Each slice then needs at least three
+rank-one boxes by its top-layer price. Yet the three rank-one
+counts sum to at most $b+2v_i=7$. Summing the constraint gives
+$16\le b+4c=11$, a contradiction.
+
+Finally eliminate an unmarked axis in a cover satisfying
+\eqref{eq:maskclean}. The three letter children are still exact
+if the parent was exact. The star child need only be modular after
+all further eliminations. Thus the three letter children cost at least
+$A_q$ each by induction, and the star child at least $248\cdot2^q$
+by modular transfer. Their lengths sum to twice the parent length.
+The base case is the exact bound $262$ of
+Appendix~\ref{app:nonlinear}. In dimension ten the unrounded bound
+is $2047/2$, so integrality gives exactly the threshold.
+\end{proof}
+
+The modular exclusion is \texttt{Active.Modular.eight\_integer}.
+The recurrence is verified by \texttt{Active.mixed\_mask} and its
+specializations \texttt{Active.eight\_mixed},
+\texttt{Active.nine\_eight} and \texttt{Active.ten\_eight}.
+
+\clearpage
+\subsection{Repairing a nonzero projection}\label{sec:repair}
+
+Let $L$ be an exact double cover in dimension $d+1$. Project the
+boxes onto the coordinates other than $i$, retaining multiplicities.
+Write $S$ for the list from singleton sides at $i$ and $D$ for the
+list from pair sides. A \emph{repair} at $i$ is any list $R$ of
+proper $d$-boxes for which
+\[
+        n_R(p)\equiv n_D(p)\pmod2 \qquad(p\in\A^d).
+\]
+The list $D$ itself is a repair, but the definition requires neither
+the same support nor a sublist.
+
+\begin{theorem}\label{th:repair}
+If $a$ and $b$ are lower bounds in dimension $d$ for exact and
+modular covers respectively, every repair satisfies
+\[
+          2(m+|R|)\ge 3a+b.
+\]
+In dimension nine, $m+|R|\ge517$. In particular one projection
+with a repair of size at most five suffices for $m\ge512$.
+\end{theorem}
+\begin{proof}
+On the line above a point $p$, exactness gives
+$n_S(p)+2n_D(p)=6$. Replacing $D$ by $R$ preserves this identity
+modulo four. Thus adjoining two copies of $R$ to $S$ yields a
+modular cover. The three letter slices are exact; together with
+$S$ their lengths add to $2m$. Hence $2m+2|R|\ge3a+b$.
+For $d=8$ even $a=262$, $b=247$ give the result by rounding.
+\end{proof}
+
+See \texttt{Active.repaired},
+\texttt{Active.repair\_bound} and \texttt{Active.nine\_repair}.
+For $m<512$ every coordinate would require at least six boxes in
+every repair, and for $m=489$ at least 28. Unlike the component
+bounds, this test places no restriction on the graph.
+
+\subsection{What remains in the first open dimension}
+
+To compare the assumptions, let $h$ denote the maximum component
+size, $r$ the number of active axes and $\rho_i$ the minimum
+length of a repair at $i$. In particular $\rho_i=0$ is precisely
+inactivity. For dimension nine the preceding tests give the
+following separate implications.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Hypothesis in dimension nine & Conclusion\\ \midrule
+None & $m\ge489$\\
+$r\le8$ & $m\ge517$\\
+$\rho_i\le5$ for some $i$ & $m\ge512$\\
+$h\le5$, at most two hubs per five-axis component & $m\ge512$\\
+$h\le7$, at most one hub per component of size $5$--$7$ & $m\ge512$\\
+\bottomrule
+\end{tabular}
+\end{center}
+A nine-dimensional counterexample with $h=5$ would thus require
+\emph{all nine} axes to be active. In addition to large repair sizes
+on all axes it would need the intersection pattern of
+Theorem~\ref{th:crossing} and the single-odd-axis pattern of
+Theorem~\ref{th:productive-star}. Appendix~\ref{app:bridge} places
+both patterns on a common line. The estimate
+$11m\ge10\cdot2^d$ improves the component bound but not the
+unconditional estimate in dimension nine.

@@ -1,0 +1,96 @@
+\section{Finite tests in five coordinates}\label{app:finite}
+
+We now turn the footprint restrictions into a finite problem
+on \emph{actual products of pairs}. A second test classifies
+light planes. Finally we treat a case with a common omitted
+symbol on each axis.
+
+\subsection{Projection and bounds on the list}\label{sec:trial}
+
+Use five copies of the four-symbol alphabet. A projected box is
+a product of five two-element subsets, so there are $6^5=7776$
+types. Write $N_B$ for the multiplicity of a list $B$ of these
+products on this grid. A mask $J$ is a subset of the $4^5=1024$
+positions. A triangle in $J$ is a coordinate line contained in
+$J$ with masses $0,2,2,2$ in some order.
+
+\begin{theorem}\label{th:finite-five}
+Suppose every component has size at most five. If $m<2^d$,
+there exist a list $B$ of $M$ \emph{distinct} projected boxes
+and a mask $J$ satisfying all of the following.
+\begin{enumerate}
+\item The masses on $J$ are zero or two. There are $P$ positive
+positions and $P+1$ holes, where $98\le P\le511$. Every position
+of $J$ belongs to a triangle in $J$.
+\item Every box meets $J$ in 6 to 32 positions, and at least one
+meets it in at least 11.
+\item The following bounds hold simultaneously:
+\[
+       9\le M\le135,\quad
+       2P+3\le4M(M-1),\quad
+       256M+78\le68P .
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Take the island with a component of size five from
+Theorem~\ref{th:island-budget}. Choose a core as above, drop
+the fixed coordinates and retain only the occurrences meeting
+the core oddly. The fixed coordinates of any retained occurrence
+all have odd overlap. Thus its projected odd-hit set is exactly
+a product of five pairs. No discarded occurrence changes a mass
+on $J$, the projected core. Theorems~\ref{th:trim},
+\ref{th:light-core} and~\ref{th:extra-size} give the first assertion:
+even the positive positions have assigned lines. Also $2P+1\le1024$.
+Each projected box has size 32, so Theorem~\ref{th:foot}
+gives the second assertion and $256M+78\le68P$, whence $M\le135$.
+
+If a retained type occurred twice, take a triangle through one
+of its hits. The two occurrences contribute four hits there.
+The other boxes must contribute two more, with even count at
+each position. That would put both hits at one position, whereas
+every individual box hitting the line uses two different positions.
+This proves distinctness.
+
+To bound $M$ from below let $D_{bc}$ be the number of different
+sides of two boxes and $n_{bc}$ their intersection size inside
+$J$. A changed side has at most one common symbol, so
+$n_{bc}\le2^{5-D_{bc}}$. In particular
+$n_{bc}D_{bc}\le n_{bc}+8$, by checking $D_{bc}=0,\dots,5$.
+Each positive position has two occurrences, hence
+$\sum_{b\ne c}n_{bc}=2P$ for ordered pairs. We claim
+\[
+  6(P+1)\le\sum_{b\ne c}n_{bc}D_{bc}\le 2P+8M(M-1).
+\]
+Indeed, on each triangle the two boxes through any positive
+position have different sides along its axis. Otherwise their
+combined four hits leave the same impossible residual two as
+above. Each triangle therefore contributes six ordered incidences;
+a fixed position and axis determine the line. There are at least
+$P+1$ triangles because every hole has one and the hole is unique.
+This proves the claim and yields $2P+3\le4M(M-1)$. At $P\ge86$
+we must have $M\ge8$. The partner argument in
+Theorem~\ref{th:partners} below raises this to $M\ge9$.
+\end{proof}
+
+\paragraph{What the finite test decides.}
+In \texttt{FootProject.lean}, \texttt{compress} constructs the
+coordinate embedding and side projection. Theorems \texttt{reduce}
+and \texttt{finite\_five} construct the list and mask. The modules
+\texttt{FootApart}, \texttt{FootPairs} and \texttt{FootJoint}
+supply the ordered-pair budget. In \texttt{FootSearch.lean},
+\texttt{screen} is executable on a list and a Boolean mask;
+\texttt{screen\_iff} verifies the test and \texttt{search\_five}
+proves that some distinct list must pass it in a counterexample.
+The stronger \texttt{rangeScreen} in \texttt{TripodScreen.lean}
+adds the bounds $M\ge9$ and $|J|\ge197$.
+Theorems \texttt{range\_iff} and \texttt{reduced\_range}
+verify the strengthened reduction. Appendix~\ref{app:mixed} gives
+an accepted input, disproving the premise of \texttt{by\_exclusion}.
+This does not require a search of all lists and masks. Outside $J$ the retained list need not even
+have even counts. In particular the reduction does not produce
+a five-dimensional exact cover.
+
+\input{partner.tex}
+\input{plane.tex}
+\input{pair.tex}

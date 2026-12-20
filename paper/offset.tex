@@ -1,0 +1,291 @@
+\section{Which islands still need triples?}\label{app:offset}
+
+We now combine the local deficit of Appendix~\ref{app:mixed}
+with the global counting method of Appendix~\ref{app:tripod}.
+Counting every triple compatible with a side test can waste most
+of the information about where the deficit lies. We shall only need
+triples that actually incur a positive charge in a specified union
+of islands. On the other hand, the later-rank payments used to
+obtain that charge may come from outside this union.
+
+\subsection{A compulsory reserve and a smaller triple inventory}\label{sec:offset-triple}
+
+Suppose from now on that every component has size at most five.
+Write $\Delta=4^d-2^dm$ and $p(x)$ for the productive degree.
+As in Section~\ref{sec:productive-slack}, let $S$ count the positive
+windows of degree at most one; let $I$ count the windows of degree
+zero, all of which are positive. For a pure strained $i$-line $\ell$
+let $x_v$ be its position with letter $v$ in coordinate $i$, and put
+\[
+ a_\ell=\min\left\{10,\left(60-\sum_{v=0}^2
+                    \frac{60}{p(x_v)}\right)_+\right\}.
+\]
+
+\begin{lemma}\label{lem:offset-reserve}
+Every exact double cover has $S\ge1$. Under the component bound,
+\begin{equation}\label{eq:offset-reserve}
+  540\Delta+106S+324I\ \le\ 9\sum_{\ell\ \mathrm{pure\ strained}}a_\ell .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The total ordinary volume is $2\cdot3^d\equiv2\pmod4$,
+so some box has at most one pair side. Fix any ordinary point of it.
+Every productive line there has its hole at the star, since all
+ordinary points have mass two. The box must have a pair side on each
+such axis: a singleton would also mark the star. Thus this point
+contributes to $S$. This part needs no component bound.
+
+In the proof of Theorem~\ref{th:productive}, reserve 24 units at each
+positive window of degree one and all 60 at each idle window. A line
+with a reservation receives at least $36+12+12=60$ units from its
+positive positions after reservations. On other lines the proof is
+unchanged, and on pure strained lines we keep the actual shortfall
+$a_\ell$. If $B'$ counts non-pure strained lines this yields
+\[
+ 60\Delta+24S+36I\le \sum_\ell a_\ell+10 B'.
+\]
+The later-rank count in Theorem~\ref{th:productive-star} gives
+$9B'\le11S$. Multiply by nine and subtract $110S$.
+\end{proof}
+
+Restrict the eligible triples of Section~\ref{sec:catalogue} to
+those whose triangle on axis $i$ consists of the three ordinary
+pairs. For each letter $v$, take the two boxes whose $i$-edges
+contain $v$. Let $u_v$ count the axes in the component of $i$ on
+which these two boxes differ, including $i$ itself. Define
+\[
+  q_0(T)=\min\left\{10,\left(60-\sum_{v=0}^2
+                           \frac{60}{u_v}\right)_+\right\}.
+\]
+Discard triples with $q_0(T)=0$. Let $\mathcal D$ be the remaining
+list, with repeated triples of values included just once in their
+original order. As before, overcounting is allowed.
+
+\begin{theorem}\label{th:offset-triple}
+For any nonnegative integral prices $q(T)\ge q_0(T)$,
+\begin{align}
+ 540\Delta+106S+324I
+     &\le 9\sum_{T\in\mathcal D} q(T)w_5(T),\label{eq:offset-price}\\
+ 1920(2^d-m)&<\sum_{T\in\mathcal D}q(T).\label{eq:offset-strict}
+\end{align}
+Consequently a counterexample requires at least $193$ triples even
+in this restricted list. In particular, a total price of at most
+$1920$, or a list of at most $192$ triples, certifies $m\ge2^d$.
+\end{theorem}
+\begin{proof}
+First consider any productive line at a position of mass two, even
+if other positions are heavy. Its two incident boxes must have
+different sides in that direction. Otherwise remove the two
+occurrences from the line. The residual degrees are even and their
+sum remains two modulo four, since we removed two identical edges.
+There are now two holes, the old one and the position just cleared.
+The two remaining degrees must agree since each edge has two
+different endpoints. This contradicts the residue of the sum.
+
+On a pure strained line the three carriers form the triangle on the
+ordinary letters since the star is the hole. At each $x_v$, every
+productive direction belongs to the component of $i$ and, by the
+preceding observation, splits its two incident boxes. Hence
+$p(x_v)\le u_v$ and $a_\ell\le q_0(T)$. All four other members of
+the component are productive at some $x_v$, by the definition of
+strain. Thus the carriers disagree on all five component axes,
+and have a common endpoint in every transverse coordinate.
+Every line with positive shortfall therefore uses a listed triple.
+
+Group these lines over the whole grid by their three carriers.
+Lemma~\ref{lem:triple-cap} bounds the number for each triple by
+$2^{r_T}=w_5(T)$. Apply~\eqref{eq:offset-reserve} to get
+\eqref{eq:offset-price}. Since $32w_5(T)\le2^d$ and $S\ge1$,
+the second inequality is strict. Finally take $q(T)=10$.
+\end{proof}
+
+The Lean module \texttt{OffsetTripleShape} proves the splitting
+test. We sum the reserve in \texttt{OffsetTriplePay}, group the
+charges in \texttt{OffsetTriple} and obtain the strict threshold
+in \texttt{OffsetTripleStrict}. The criterion does not by itself bound the list
+for every cover.
+
+\subsection{Charging all thin boxes at once}\label{sec:offset-thin}
+
+A \emph{thin} occurrence has zero or one pair sides. Let $C_j$
+denote the number of occurrences with $j$ pair sides and put
+$F=4C_0+3C_1$. No disjointness of the windows marked by thin
+occurrences is assumed.
+
+\begin{theorem}\label{th:offset-thin}
+With the hypotheses and notation of Theorem~\ref{th:offset-triple},
+\begin{align}
+ 1080\Delta + 8S + 9\cdot 2^d F
+      &\le 18\sum_\ell a_\ell,\label{eq:offset-marks}\\
+ 1920(2^d-m)+16F &< \sum_{T\in\mathcal D}q(T),\label{eq:offset-mprice}\\
+ 192(2^d-m)+13 &\le |\mathcal D|.\label{eq:offset-mfew}
+\end{align}
+In particular a counterexample needs at least $205$ triples in
+the restricted list and total price at least $2049$.
+\end{theorem}
+\begin{proof}
+First, $F\ge8$. The all-star window has even mass $C_0$.
+If this is zero, some odd line through it has mass at least six.
+Only boxes with at most one pair can mark this line, and each
+contributes at most two marks. Thus in this case $C_1\ge3$.
+
+Double the units in the proof of Lemma~\ref{lem:offset-reserve}.
+On each productive $i$-line let $W=60/p$ and let $M_i(x)$ count
+all occurrences marking $x$ with a singleton side on $i$. Write
+$N_*$ for the mass at the star of the line. We have exactly
+\[
+                \sum_{\rm line} M_i=2N_*,
+\]
+since each singleton marking the line marks the star and one
+letter, and no pair marks the star. In addition to the demand
+$2W$ at every position, charge
+\[
+ (40+4N)\mathbf 1_{\{N>0,\ p=1\}} + 3M_i
+\]
+there. We claim that the supply $2NW$ pays these demands along
+the line, allowing the previous doubled shortfall and an extra
+12 units if the hole is of degree one and has a later odd rank.
+
+Indeed, before the $3M_i$ charge, each positive position contributes
+at least $24(N-1)$ net units: for $p=1$ use
+$120(N-1)-(40+4N)\ge24(N-1)$ for $N\ge2$.
+If the line mass is $R\ge10$, the net after paying for the hole is
+at least $24(R-3)-120\ge3R\ge6N_*$. Otherwise $R=6$ by parity,
+and all three positives have mass two. The degree-one reservation
+is now exactly 48, as in the doubled reserve estimate. If the
+hole has degree at least two, the three positive positions give
+at least 72 units, the hole costs at most 60, and the extra charge
+is at most 12. If the hole has degree one, the extra charge
+vanishes at a star hole. At a letter hole, the carry formula
+requires another odd axis at a star. This axis must have later
+rank: any other odd axis tied for minimum would also be productive
+at the hole. Thus the extra 12 allowed above suffices.
+
+At a positive window of degree one the reservation pays 40 units
+and four per mark. At an idle window the unused $120(N-1)$ covers
+the same amount. At a window of degree at least two, a box with
+$j\le1$ pair sides contributes to at least $2-j$ of the $M_i$,
+hence supplies at least $3(2-j)$ units. Consequently we have
+charged at least $40S+2^d F$ extra over the whole grid, counting
+each occurrence separately on its $2^d$ marked windows. Using
+$Z',P'$ from Theorem~\ref{th:productive-star}, the non-pure
+shortfalls and the new allowances together cost at most
+$(20+12)Z'$. Hence
+\[
+ 120\Delta+40S+2^d F\le 2\sum_\ell a_\ell +32Z'.
+\]
+Multiplying by nine and using $9Z'\le11P'\le11S$ leaves
+$360-352=8$ units per window in $S$, proving~\eqref{eq:offset-marks}.
+As before group the lines by carriers, use $32w_5(T)\le2^d$ and
+$S\ge1$, and obtain~\eqref{eq:offset-mprice}. Taking $q=10$,
+using $F\ge8$ and rounding up gives~\eqref{eq:offset-mfew}.
+\end{proof}
+
+The Lean modules \texttt{OffsetTripleLine}, \texttt{OffsetTripleMarks}
+and \texttt{OffsetTripleThin} prove the line estimate, the simultaneous
+charge and the resulting thresholds. In particular,
+\texttt{Offset.marked\_cheap} and \texttt{Offset.marked\_few} give
+the price and cardinality tests.
+
+\subsection{Charging just the islands that need it}\label{sec:clearing}
+Write $f_b=4,3,0$ according as occurrence $b$ has zero, one or more
+pair sides. Put $H(x)=\sum_{b\ {\rm marking}\ x} f_b$, so
+$\sum_x H(x)=2^d F$. For a set of windows $D$ write $N_D,H_D$ for the
+sums of $N,H$ over $D$, and similarly $S_D,I_D$ for the counts in
+$D$ contributing to $S,I$. Put
+\[
+   A_D=120|D|+40S_D+H_D.
+\]
+Let $K$ be the union of all islands $D$ with $120N_D<A_D$.
+The adjustment matters: $K$ includes all genuinely deficient islands
+but can also include islands with $N_D=|D|$.
+
+Both $K$ and $R=K^c$ are closed under productive moves. We have
+\[
+     U:=120N_R-A_R\ge0.
+\]
+Indeed, otherwise localize the strict reverse inequality with
+both sides masked by $R$, as in the proof of island isolation.
+The resulting connected component meets $R$ and thus lies in it.
+It contains a hole: at a positive site the demand is at most
+$160+4N(x)\le 120N(x)$. A productive direction at that hole gives
+an island that should have been included in $K$, a contradiction.
+In particular $U$ is the surplus \emph{after} the outside reserves
+have been paid.
+
+\begin{theorem}[Simultaneous compensation]\label{th:clearing}
+Let $\mathcal C$ contain the carrier triples of the pure strained
+lines with hole in $K$ and $a_\ell>0$. Each triple need be included
+only once, even across different islands. Choose integer prices
+$q(T)\ge0$ bounding $a_\ell$ on all these uses of $T$. Then
+\begin{align}
+ 1080\Delta+8S+9\cdot 2^d F+9U
+   &\le 18\sum_{T\in\mathcal C}q(T)w_5(T),\label{eq:clearing}\\
+ 1920(2^d-m)+16F+\left\lfloor16U/2^d\right\rfloor
+   &< \sum_{T\in\mathcal C}q(T).\label{eq:clear-price}
+\end{align}
+In particular, for every integer $r\ge0$ with $10r\,2^d\le16U$,
+\[
+     |\mathcal C|\ \ge\ 192(2^d-m)+13+r.
+\]
+Thus $204$ or fewer distinct triples \emph{used in this union}
+suffice to exclude a violation, regardless of how many additional
+triangles occur elsewhere.
+\end{theorem}
+\begin{proof}
+For any closed set $D$ the line charges of
+Theorem~\ref{th:offset-thin} can be multiplied by its indicator.
+The indicator is constant on every productive line, and a line
+not serving any hole has zero demand from that assignment.
+The price of later-rank transfers must still be estimated on the
+whole grid: we do not assume that their lines remain in $D$.
+Specifically, if $Z'$ counts all later-rank holes, then
+\[
+  A_D \le 120N_D+
+    2\!\!\!\sum_{\substack{\ell\ {\rm pure\ strained}\\
+                         {\rm hole}(\ell)\in D}}\!\!\! a_\ell
+       +32Z'.
+\]
+Here a non-pure strained line costs at most 20 units and the
+additional allowance is at most 12, with at most one such line
+per charged hole. Multiply by nine and use $9Z'\le11S$.
+On $D=K$, group by the physical carriers and apply the global
+bound of Lemma~\ref{lem:triple-cap}, not a fresh bound for every
+island. This gives
+\[
+ 9A_K\le1080N_K+352S+18\sum_{T\in\mathcal C}q(T)w_5(T).
+\]
+Add $9A_R+9U=1080N_R$ and use $N_K+N_R=2^dm$.
+Now $S\ge1$ makes the price inequality strict after using
+$32w_5(T)\le 2^d$. Finally take $q=10$ and use $F\ge8$.
+\end{proof}
+
+For comparison, the same localization applied to
+Lemma~\ref{lem:offset-reserve} gives, for any closed $D$ with the
+corresponding catalogue $\mathcal C_D$,
+\[
+  9(60|D|+24S_D+36I_D)
+    \le 540N_D+110S+9\sum_{T\in\mathcal C_D}q(T)w_5(T).
+\]
+This version does not require the thin-box data.
+
+\subsection{A bound without a catalogue}
+There is also a consequence for every cover under the five-axis
+cap, without a hypothesis on the number of triples. Use $Z,J$
+from Theorem~\ref{th:five-balance} and put
+$E=10Z-\sum_\ell a_\ell\ge0$ since each hole is billed at most
+once. Multiplying~\eqref{eq:offset-marks} by eleven and using
+$11Z+4J\le6\cdot4^d$ gives
+\[
+ 10800\cdot4^d+88S+99\cdot2^dF+198E+720J
+          \le11880\cdot2^dm .
+\]
+In particular,
+\[
+                 1200\cdot2^d+11F<1320m .
+\]
+In Lean, \texttt{OffsetUnion} proves the claim about $R$,
+\texttt{OffsetCut} proves the two estimates localized on closed sets,
+and \texttt{OffsetClearing} proves Theorem~\ref{th:clearing} and
+the last two inequalities. None of the bounds implies that the
+required catalogue must be small in an arbitrary cover.

@@ -4,11 +4,32 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**任意维的条件性结果：若坐标投影的相互影响图中每个强连通分量至多含 4 个坐标，则盒数至少为 $2^d$。** 另有一条对反例的限制：当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
+研究草稿，尚未同行评审。**任意多个五轴块可以共同处理，但需要块间无箭头、块的活跃状态只由本块决定。** 在这两个条件下，若每块恰有五轴，则 $3025m\ge3038\cdot 2^d$；也允许混入任意大小的宽度至多四的块，此时证明了 $m\ge2^d$。$m$ 表示实际覆盖的盒数。若只假设所有强连通分量至多五轴，目前的一个下界是
+
+$(143+146432d)m\ge(142+133120d)2^d.$
+
+若每个五轴分量还至多有两个枢纽，则 $m\ge2^d$，枢纽定义见下文。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
 
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 五轴与四轴、多个五轴的联合竞争
+
+- **四轴外部定价。** 取任意一组外部轴 $A$，宽度是它与单个强连通分量交集的最大大小。若窗口上至少一个外部场为奇数，就称外部活跃。宽度至多四时，外部活跃窗口的总奇交质量不小于窗口数。宽度五时，只有四种正位置度数三元组能发生亏损。见[附录 AA](paper/competition.tex)、[精确收支](Ternary/OuterLedger.lean)及[亏损分类](Ternary/OuterFive.lean)。
+- **五轴终端，外部至多四轴。** 若一个五轴强连通分量没有向外的箭头，且所有其余分量至多四轴，则 $17920m\ge17289\cdot2^d$。固定外部符号，让五个内轴自由变化，得到一条纤维。若每条混合纤维的外部活跃状态只取决于一个内轴（可逐纤维选择），则 $m\ge2^d$。一般情况下，去掉全部不活跃的整条纤维和所有受保护的四维面后，反例必须仍留下超过全部外部不活跃窗口的 $77/109$。见 [Four.sink_four](Ternary/FourTerminal.lean)、[hard_share、one_control](Ternary/HardFaces.lean)。
+- **多个五轴块。** 将坐标分块，假定不存在跨块箭头，且只改变块外符号不会改变该块是否活跃。这里不要求每个场都仅由本块决定。若所有强连通分量至多五轴，每块至多七轴，则仍有 $3025m\ge3038\cdot 2^d$。证明在多块同时活跃的区域得到 $605\sum N\ge622\sum 1$，并用分块计数选择一个块，只使用一次全不活跃区域。见[附录 AB](paper/parts.tex)、[交叉计数](Ternary/CrossJoint.lean)和 [BlockTheorem](Ternary/BlockTheorem.lean)。
+- **无分块假设。** 在最大分量至多五轴时，上述含 $d$ 的系数对每个固定维数严格大于 $10/11$，不保证取整后每一维都改善。若岛 $K$ 的实际亏损是 $\delta=|K|-\sum_{x\in K}N(x)>0$，则该分量每个轴都至少需要 $\delta$ 个洞，在这些洞上它是本分量唯一的奇场。见[附录 AC](paper/toll.tex)、[fiber_ratio](Ternary/FiberRatio.lean)和 [deletion](Ternary/IslandDelete.lean)。
+
+## 跨岛补偿与三盒计数
+
+- **一次补偿全部亏损。** 令 $N(x)$ 表示与窗口 $x$ 的交集大小为奇数的盒数，$N_D=\sum_{x\in D}N(x)$。若有一个没有出边的五轴强连通分量且其余分量都至多三轴，则 $182272m\ge182547\cdot2^d$，且任意 $N_D\le |D|$ 的窗口集合都满足
+  $N_{D^c}-|D^c|\ \ge\ |D|-N_D+\frac{275}{182272}\,4^d.$
+  可直接取所有亏损岛的并集。证明用每个物理盒在所有岛上的完整星层分布，总价最多为 $4272\cdot2^d$，不会给每个岛重新发放预算。见[附录 Z](paper/basin.tex)和 [Lean：terminal](Ternary/Basin.lean)。
+- **不要求终端时的必要条件。** 若有唯一五轴分量且其余分量至多三轴，那么 $m\le 2^d$ 将迫使至少 $(825\cdot4^d+546816\cdot2^d(2^d-m))/1331200$ 对端点互不重复的冲突窗口。这是窗口匹配，不是坐标图上的匹配。见 [many_exits](Ternary/BasinSpill.lean)。外部宽度三也可由[逐线竞争条件](Ternary/Cascade.lean)代替来证明第一条。
+- **最大分量至多五轴。** 记 $C_j$ 为恰有 $j$ 个双元素侧的盒数，$F=4C_0+3C_1\ge8$。对这一整类覆盖，无需额外假设就有 $1200\cdot 2^d+11F<1320m$。若 $m=2^d-k$ 且 $k\ge1$，则在计入预留量后仍亏损的岛的并集内，至少有 $192k+13$ 个不同的、实际产生正缺口的纯三盒组合。因此仅差一个盒也需要 **205** 个。外部净盈余 $U$ 还会使这个门槛提高 $\lfloor16U/(10\cdot 2^d)\rfloor$。见[附录 Y](paper/offset.tex)、[岛并集](Ternary/OffsetUnion.lean)及 [clearing、five_floor](Ternary/OffsetClearing.lean)。
+
+以上不能排除所有五轴分量。例如五轴终端分量之外还有四轴分量时，尚不能保证逐线竞争条件。更一般的多个五轴分量也未全部排除。
 
 ## 最新结果和证明边界
 
@@ -18,6 +39,40 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Lean 下界 | 3 | 6 | 11 | 21 | 41 | 76 | 141 | 262 | 489 | 916 | 1724 | 3261 | 6185 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
+
+### 新进展：三盒支撑与真实的亏损岛
+
+**若最大强连通分量至多有 6 个坐标，少 $k=2^d-m>0$ 个盒就必须有至少 $192k$ 个不同的合格三盒组合。** 因而在这个分量限制下，合格组合少于 192 个的精确双覆盖满足原猜想。见[附录 W](paper/triples.tex)。
+
+- **三盒约束。** 把奇交侧看成四符号集上的边。重数为 $(0,2,2,2)$ 的线恰由三盒支撑。三盒决定唯一的方向和洞符号；若在 $r$ 个横向坐标上三边完全相同，它们至多支撑 $2^r$ 条这样的线。见 [TripodTrace](Ternary/TripodTrace.lean)。
+- **方向计数。** 设 $b_\ell$ 为和选线 $\ell$ 相交的不同选线方向数（含自身），$P,Z$ 分别为正窗口、洞的个数。任意维都有 $10Z\le6P+\sum_\ell b_\ell$。若最大分量至多为 5，反例的一个核心内至少有 6 条选线，其三盒组合在此核心中不能复用。见 [压力不等式](Ternary/TripodPressure.lean)和 [six_rigid](Ternary/Tripod.lean)。
+- **合格组合的定义与计数。** 三盒按原列表顺序取值，相同三元组只算一次。要求某一轴的三边成三角形，其他各轴均有公共端点，并且该轴所在分量内至少 5 个轴的三边不全相同。对任意精确双覆盖，令 $H=\{x:N(x)\ge4\}$，$A_H=\sum_H N(x)$，$B_H=\sum_H(p(x)+2)$，其中 $p(x)$ 是所有有效方向数。若合格组合数为 $T$，则
+  $192(4^d-2^dm)+96(2A_H-B_H)\le2^dT.$
+  当 $B_H\le2A_H$ 时即得 $192k$ 界；最大分量至多 6 时该条件自动成立。见 [全局删点](Ternary/TripodGlobal.lean)与 [weighted_count、scarcity](Ternary/TripodCatalogue.lean)。
+- **混合侧反例针对局部方法，不针对原猜想。** [15 盒实例](Ternary/MixedFiber.lean)在 1024 个窗口中有 240 个正窗口、252 个不同三角洞；删 11 个洞仍通过强化筛选器。全部 492 个位置分为三个三角线不跨越的块，不能按指定方式一起落在一个岛中。见 [分离证明](Ternary/RealMixedSplit.lean)。
+- **真实精确双覆盖也会局部亏损。** [六维 183 盒构造](Ternary/RealMixed.lean)有一个恰含 5 个坐标的分量。其星切片里有 408 个窗口的闭块，总命中数仅 384。块内至少有一个真实的亏损岛同时通过参数 11 的后缀预算检验；剪枝后有 197 至 407 个窗口、9 至 15 个投影盒。这里没有假设整个闭块连通。$183>2^6$，所以这不构成全局反例，也表明不能靠排除一切局部亏损来证明猜想。见 [realIsland、realCore](Ternary/RealMixedIsland.lean)及[附录 X](paper/mixed.tex)。
+
+### 从亏损岛到五维有限检验
+
+**若每个强连通分量至多有五个坐标，那么反例必须产生一个通过 [Lean 强化筛选器](Ternary/TripodScreen.lean) 的具体盒族和窗口掩码。** 这里的盒子是在窗口上按奇交计数的投影，不是五维精确双覆盖。详见[附录 U](paper/core.tex)和[附录 V](paper/finite.tex)。
+
+- **每个洞只选一条有效线。** 在亏损岛中取仍能完成这种选择、且仍然亏损的最小子集。它恰好亏 1。删除正窗口时同时删去受影响的线的洞，得到每个正窗口的选线度至少为命中次数。结合线和的模四条件及盒子的交叠限制，证明若最大分量至多含 **6** 个坐标，核心内每个窗口的命中次数只能是 0 或 2。见 [FootCore](Ternary/FootCore.lean)、[FootTight](Ternary/FootTight.lean)。
+- **任意维的下限。** 若 $P$ 是保留的正窗口数，$m_i$ 是第 $i$ 方向的选线数，则 $2(m_i+m_j)\le P$（$i\ne j$）。按选线最少的方向切开，加入投影碰撞和截面合并约束。Lean 内核验证了 $P\le97$ 的容量表，故亏损核心至少有 **98 个正窗口、99 个洞**。无需限制分量大小。见 [ExtraSize](Ternary/ExtraSize.lean) 和[证明](paper/extra.tex)。
+- **五坐标分量的盒子约束。** 若 $h\le5$ 且 $m<2^d$，可取 **197 至 1023 个窗口**，从 $6^5=7776$ 种投影盒中取 **9 至 135 个互异的盒子**。设数量为 $M$，则 $2P+3\le4M(M-1)$ 且 $256M+78\le68P$。每盒在掩码内命中至少 6 个位置，至少一盒命中 11 个或更多。见 [伙伴分类](Ternary/Partner.lean)（至多 8 盒时 $P\le83$）、[有限化](Ternary/TripodScreen.lean)、[交叠计数](Ternary/FootPairs.lean)、[可执行检验与证明](Ternary/FootSearch.lean)。
+- **交叉平面。** 每个五轴情形下的亏损岛都有两条相交的强竞争线；所在平面要么有命中次数至少为 4 的位置，要么重排后属于[五种轻表](paper/plane.tex)。重位置未必在岛内。见 [PlaneCutWitness](Ternary/PlaneCutWitness.lean)。
+- **全双元素侧特例。** 对五维三元网格，若所有盒子每一侧均含两个字母，且全网格重数只取 0 或 2，则盒数至多为 10，完整坐标线数不超过支撑点数。同一实例有 10 盒、160 条完整线、160 个支撑点，两界同时取等。该实例还存在[线到点的完美匹配](Ternary/FiberPairMatching.lean)，排除了它的任意线子族产生亏损的可能。见 [FiberPair](Ternary/FiberPair.lean)、[等号实例](Ternary/FiberPairExample.lean)和[证明](paper/pair.tex)。
+
+**已穷举的范围：** 容量递推的有限分拆、单盒布尔立方体的边数递推等；未遍历所有投影盒族与掩码。筛选器 `Foot.screen B E` 接受的是必要条件，不能把通过检验的输入当成原猜想的反例，也不能把核心内重数限制用到掩码外。`Foot.reduced_range` 证明新范围的必要性；`Foot.screen_not_empty` 已否定旧 `Foot.by_exclusion` 的前提。15 盒实例所有窗口和各方向直线均经内核核验。
+
+### 两种局部结构能否共存？
+
+**可以，而且能在同一条线上共存。** 附录 S 解决的是这个局部问题，尚未证明五坐标分量下的完整猜想。此前独立的“纯星号三角形”和“强竞争交叉”见证已合并。详见[附录 S](paper/bridge.tex)、[附录 T](paper/concentration.tex)及 [Concentration.lean](Ternary/Concentration.lean)。
+
+1. **同线必要性。** 设最大分量大小 $h\le5$。称仅在星号零窗口上出现一个全局奇方向的强竞争线为早强线。对一条纯受压且强交叉的线，记相交的其他有效线数为 $R$，其中早强线数为 $K$。若 $m<2^d$，至少有 $6\cdot2^d(2^d-m)$ 条这样的中心线满足 $K\ge3,\ R+K\ge11$。其中每条都有至少两个不同横向坐标，在实际交点上见证双向影响。证明：[Bridge](Ternary/Bridge.lean)、[BridgeDeep](Ternary/BridgeDeep.lean)、[BridgeLetters](Ternary/BridgeLetters.lean)。
+2. **局部不相容命题的反例。** [Wheel](Ternary/Wheel.lean) 和 [WheelLines](Ternary/WheelLines.lean) 构造五维的 269 盒精确双覆盖。先用省略字母串 $22222,11111$ 和 $01122$ 的五个循环移位指定七个全双侧盒，再逐点补足。经过原点的五条线均同时满足这些条件和星号对齐，线上四处有效度为 $(1,5,3,3)$。这反驳了单纯的局部不相容命题，**不是**原猜想的反例。
+3. **交叉平面。** [Corner](Ternary/Corner.lean) 证明四条纯线交叉时，未用字母角和双星角的 $N$ 值之差只能是 0 或 4。[CornerLight](Ternary/CornerLight.lean) 证明在一条纯行与两条指定的混合零位强列相交、且所有 $N\le2$ 的条件下，整个 $4\times4$ 平面被唯一确定，还必须有额外的星号奇方向。
+4. **集中在一个有限区域。** [Island](Ternary/Island.lean) 在任意维数中证明，若 $m<2^d$，必有一个由有效线连通的窗口区域 $U$，满足 $\sum_{C\in U}N(C)<|U|$，且所有可变坐标属于同一个强连通分量。若 $h\le5$，[IslandBudget](Ternary/IslandBudget.lean) 进一步给出 $|U|\le1024$，且区域内必须有至少 $6+2S_U$ 条受压且强交叉的线，$S_U$ 为其中有效度至多 1 的正窗口数。这里的线未必都是纯线；区域也未必是独立的五维双覆盖。
+5. **任意分量大小的新界。** 若 $h\le s$，令 $k=\lfloor(2s+1)/3\rfloor,\ b=6k+2-2s$。由 [ContactMoment](Ternary/ContactMoment.lean) 和 [MomentBound](Ternary/MomentBound.lean)，有 $(b+k(k+1))m\ge2b\cdot2^d$。当 $s$ 除以 3 余 0 或 2 时严格优于附录 L 的系数，特别是 $s=6$ 时由 $9/11$ 提升到 $14/17$。
 
 ### 任意维：反例必须同时满足什么？
 
@@ -29,6 +84,20 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 4. **必须有指数多种二元模式（[附录 O](paper/diversity.tex)）。** 在任意 $s$ 个坐标各选一个窗口符号，逐坐标记录盒子与它的交集大小是否为一。若 $m\le 2^d$，则不同记录数 $r$ 满足 $r(d+1)^{257}\ge(31/25)^s$。选取所有坐标并一律使用全字母窗口，就得到双元素侧支撑的补集。[Diversity](Ternary/Diversity.lean) 另用四次幂版本证明 $d\ge1024$ 时 $r>(23/20)^d$，不要求线性空间或最小距离条件。
 
 上述条件尚未被证明互相矛盾。仅有等号 $m=2^d$ 时，并不要求满足全部反例条件。
+
+### 从五坐标分量到相交的竞争线
+
+以下讨论的对象是给定的精确双覆盖，不能把符合附加条件的盒数下界直接当作全部覆盖的下界。[Feedback.lean](Ternary/Feedback.lean) 的 `Ternary.Active.feedback` 在前述条件上增加了以下限制；九维版本为 `Ternary.Active.nine_feedback`。
+
+在每个窗口中，把 $G_i=1$ 的坐标按分量排序，先按祖先数，再以分量中的最小坐标打破平局。只看最靠前的分量，保留经过该窗口且线上存在零窗口的方向，称为有效方向，数目记为 $T$。零窗口指 $N=0$。若 $i$ 是某个零窗口唯一的有效方向，且沿这条线有至少三个原本 $G_j=0$ 的不同方向变为有效，就称 $i$ 是**枢纽**。
+
+- **分量大小至多 5（[附录 P](paper/feedback.tex)）。** 设 $P,Z$ 分别为正窗口和零窗口数，$J$ 为 $T\ge2$ 的零窗口数。[PressureFive](Ternary/PressureFive.lean) 证明 $5Z+4J\le6P$，从而 $11m\ge10\cdot2^d$。若 $m<2^d$，则超过四分之三的零窗口只有一个有效方向。[ActiveStar](Ternary/ActiveStar.lean) 还迫使一条线上仅有一个方向在零窗口处为奇，该处为星号，另外三处 $N=2$，三处 $T$ 排序后只能是 $(3,3,4),(3,3,5),(3,4,4),(2,4,5)$ 之一。[ActiveCore](Ternary/ActiveCore.lean) 的三盒结论另需横线的零窗口均在星号处。
+- **同一分量必须有多个枢纽（[附录 Q](paper/contacts.tex)）。** [FeedbackCore](Ternary/FeedbackCore.lean) 证明两种充分条件：最大分量至多 5，每个五坐标分量至多两个枢纽；或最大分量至多 7，每个大小为 5 至 7 的分量至多一个枢纽。任一条件都推出 $m\ge2^d$。[LineEnergy](Ternary/LineEnergy.lean) 和 [WeightedRivals](Ternary/WeightedRivals.lean) 给出的加权检验不预设分量大小。
+- **不能把这些竞争分散到互不相交的线上。** 有效线若在其零窗口处 $T=1$ 且与至少五条其他有效线相交，称为强竞争线。最大分量至多 5 时，[Crossing](Ternary/Crossing.lean) 证明反例必须有一条强竞争线与 $R=7$ 或 $8$ 条其他有效线相交。其中也属强竞争线的条数 $H$ 满足 $2R+H\ge19$，分别至少为 5 或 3。这里按线计数，同一方向可出现两次。附录 Q 的证明本身没有给出同线见证；附录 S 已经补上这一步。
+- **活跃坐标总数与投影修复（[附录 R](paper/modular.tex)）。** 活跃指 $G_i$ 不恒为零。[ActiveFive](Ternary/ActiveFive.lean) 证明活跃坐标至多 7 时 $m>2^d$，其中至多 5 个且 $d\ge5$ 时有 $32m\ge39\cdot2^d$。[ActiveFiveEight](Ternary/ActiveFiveEight.lean) 证明八维模四覆盖至少有 248 个盒子；[ActiveFiveMixed](Ternary/ActiveFiveMixed.lean) 证明活跃坐标至多 8 时，九维至少 517 个，十维至少 1024 个。这里限制的是全图活跃坐标总数，不是最大分量大小。
+- **九维。** 对任一坐标 $i$，若八维盒子列表 $R$ 的逐点覆盖次数与该方向的双元素侧投影逐点同奇偶，[Repair](Ternary/Repair.lean) 证明 $m+|R|\ge517$。因此任一坐标有 $|R|\le5$ 的修复就足以推出 $m\ge512$。反例的每个坐标都需要至少 6 个盒子修复；若 $m=489$ 则每个坐标至少需要 28 个。
+
+这些同时成立的必要条件还没有导出一般矛盾。上述结果不改变无条件的九维下界。
 
 ### 为什么逐个切片检查还不够
 
@@ -86,7 +155,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 197 个声明的公理依赖。189 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1 个仅用 `propext` 和 `Quot.sound`，2 个仅用 `propext` 和 `Classical.choice`，1 个仅用 `propext`，4 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 735 个声明的公理依赖。717 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，2 个仅用 `propext` 和 `Quot.sound`，3 个仅用 `propext` 和 `Classical.choice`，3 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -112,6 +181,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $4(4d+57)f(d)\ge297\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. The unrestricted conjecture $f(d)\ge2^d$ remains unresolved here.
+For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $4(4d+57)f(d)\ge297\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. For $h\le5$ we improve the bound to $11m\ge10\cdot2^d$ and prove $m\ge2^d$ if each five-axis component has at most two hubs. A violation under that size cap requires intersecting lines with $2R+H\ge19$ as in Appendix Q. In any dimension a violation needs at least eight active axes in total. In dimension nine every projection would require at least six boxes to reproduce its parity. Appendix S forces pure triangles and intense crossings on the same lines, and realizes the combined pattern in a 269-box five-dimensional cover. Appendix T forces six or more strained cluster lines in a single deficient island of at most 1024 windows when $h\le5$; it also gives $17m\ge14\cdot2^d$ when $h\le6$. Appendices U and V reduce a violation for $h\le5$ to a mask with 197 to 1023 positions and 9 to 135 distinct projected boxes, and give a Lean checker for one proposed input. A separate five-axis result for ternary all-pair boxes of multiplicity zero or two bounds the number of boxes by ten and the number of complete lines by the support size. Both bounds are sharp. Appendix W gives a global triple count: when $h\le6$, a shortfall of $k$ boxes forces at least $192k$ distinct eligible triples. Appendix X exhibits a 15-box input accepted by the finite screen and an exact six-dimensional 183-box cover with a genuinely deficient five-axis island satisfying the strict suffix test. This is a limitation of the local method, not a counterexample.
+
+Appendix Y restricts charges to the union of islands that still fall short after reserves. Under the five-axis cap, a shortage of $k\ge1$ boxes requires at least $192k+13$ distinct triples actually charging that union, before crediting the outside surplus. Appendix Z proves $182272m\ge182547\cdot2^d$ when a terminal five-axis component has only components of size at most three outside it. The proof uses a single budget per box across all islands.
+
+Appendix AA proves the width-four exterior balance and the terminal bound $17920m\ge17289\cdot2^d$. The full threshold follows when on each mixed fibre exterior activity depends on one interior coordinate. Appendix AB proves $3025m\ge3038\cdot2^d$ for any number of five-axis blocks with no cross-block arrows and block-local activity indicators. Appendix AC gives a dimension-dependent improvement over $10/11$ for the entire class with component size at most five, and a separate necessary hole count for every axis of a deficient island. Neither block separation nor single-coordinate dependence is automatic in the arguments here. The unrestricted conjecture $f(d)\ge2^d$ remains unresolved here.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

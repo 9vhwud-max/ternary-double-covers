@@ -264,3 +264,597 @@ example {d : Nat} {L R : List (Box d)} (h : Double L) (hd : 1024 ≤ d)
   Projection.pair_threshold h hr hd hs
 example {d : Nat} {L : List (Box d)} (h : Double L)
     (hs : L.length < 2^d) : Obstructions L := obstructions h hs
+
+#print axioms Ternary.Active.Refine.ordered
+#print axioms Ternary.Active.Refine.same_component
+#print axioms Ternary.Active.Refine.voice
+#print axioms Ternary.Active.Refine.pressure
+#print axioms Ternary.Active.Refine.strain_bound
+#print axioms Ternary.Active.Refine.strain_required
+#print axioms Ternary.Active.Refine.strain_le_holes
+#print axioms Ternary.Active.Refine.exists_strained
+#print axioms Ternary.Active.Refine.rivalry
+#print axioms Ternary.Active.Refine.slack_bound
+#print axioms Ternary.Active.Refine.late_occupied
+#print axioms Ternary.Active.Refine.late_bound
+#print axioms Ternary.Active.Refine.star_bound
+#print axioms Ternary.Active.Refine.exists_pure
+#print axioms Ternary.Active.Refine.interior_component
+#print axioms Ternary.Active.Refine.core_triangle
+#print axioms Ternary.Active.Refine.two_full
+#print axioms Ternary.Active.Refine.line_price
+#print axioms Ternary.Active.Refine.local_contact
+#print axioms Ternary.Active.Refine.weighted_threshold
+#print axioms Ternary.Active.Refine.axis_threshold
+#print axioms Ternary.Active.Refine.excess
+#print axioms Ternary.Active.Refine.joint_count
+#print axioms Ternary.Active.Refine.feedback_core
+#print axioms Ternary.Active.Refine.two_hubs
+#print axioms Ternary.Active.Refine.crossing
+#print axioms Ternary.Active.Refine.sparse_threshold
+#print axioms Ternary.Active.Refine.seven_components
+#print axioms Ternary.Active.Refine.clearing
+#print axioms Ternary.Active.Refine.pressure_budget
+#print axioms Ternary.Active.Refine.due_min
+#print axioms Ternary.Active.Refine.five_balance
+#print axioms Ternary.Active.Refine.five_bound
+#print axioms Ternary.Active.Refine.ten_eleven
+#print axioms Ternary.Active.Refine.singleton_density
+#print axioms Ternary.Active.Prices.energy_bound
+#print axioms Ternary.Active.Prices.cap
+#print axioms Ternary.Active.Prices.threshold
+#print axioms Ternary.Active.Prices.local_test
+#print axioms Ternary.Active.Prices.crowded
+#print axioms Ternary.Active.Modular.even_units
+#print axioms Ternary.Active.Modular.odd_dir
+#print axioms Ternary.Active.Modular.layer_charge
+#print axioms Ternary.Active.Modular.layer_compare
+#print axioms Ternary.Active.Modular.volume
+#print axioms Ternary.Active.Modular.sound
+#print axioms Ternary.Active.Modular.layer
+#print axioms Ternary.Active.Modular.restrict
+#print axioms Ternary.Active.Modular.slice_price
+#print axioms Ternary.Active.Modular.step_bound
+#print axioms Ternary.Active.Modular.four
+#print axioms Ternary.Active.Modular.five
+#print axioms Ternary.Active.Modular.six
+#print axioms Ternary.Active.Modular.seven
+#print axioms Ternary.Active.Modular.eight
+#print axioms Ternary.Active.Modular.blank
+#print axioms Ternary.Active.Modular.integer_cut
+#print axioms Ternary.Active.Modular.eight_integer
+#print axioms Ternary.Active.line_swap
+#print axioms Ternary.Active.modular_of_mask
+#print axioms Ternary.Active.oddSlice_count
+#print axioms Ternary.Active.oddSlice_sizes
+#print axioms Ternary.Active.mask_lift
+#print axioms Ternary.Active.threshold_mask
+#print axioms Ternary.Active.active_lift
+#print axioms Ternary.Active.four_marked
+#print axioms Ternary.Active.five_marked
+#print axioms Ternary.Active.six_marked
+#print axioms Ternary.Active.seven_marked
+#print axioms Ternary.Active.seven_active_strict
+#print axioms Ternary.Active.eight_marked_integer
+#print axioms Ternary.Active.mixed_mask
+#print axioms Ternary.Active.eight_mixed
+#print axioms Ternary.Active.nine_eight
+#print axioms Ternary.Active.ten_eight
+#print axioms Ternary.Active.parts
+#print axioms Ternary.Active.repaired
+#print axioms Ternary.Active.repair_bound
+#print axioms Ternary.Active.nine_repair
+#print axioms Ternary.Active.nine_complex
+#print axioms Ternary.Active.inactive_iff
+#print axioms Ternary.Active.active_floor
+#print axioms Ternary.Active.feedback
+#print axioms Ternary.Active.nine_feedback
+
+example {d : Nat} {L : List (Box d)} (h : Double L) (hw : Active.Refine.Five L) :
+    10*2^d ≤ 11*L.length := Active.Refine.ten_eleven h hw
+example {d : Nat} {L : List (Box d)} (h : Double L) (hw : Active.Refine.Five L)
+    (hu : ∀ i, Chart.sumI (Active.component L i) = 5 → Active.Refine.hubsAt L i ≤ 2) :
+    2^d ≤ L.length := Active.Refine.two_hubs h hw hu
+example {d : Nat} {L : List (Box d)} (h : Double L) (hs : L.length < 2^d) :
+    Active.Feedback L := Active.feedback h hs
+example {L : List (Box 8)} (h : Active.Modular L) : 248 ≤ L.length :=
+  Active.Modular.eight_integer h
+example {L : List (Box 9)} (h : Double L) (i : Fin 9) (R : List (Box 8))
+    (hr : Active.Repairs L i R) : 517 ≤ L.length + R.length := Active.nine_repair h hr
+example {L : List (Box 10)} (h : Double L) (hs : Active.activeCount L ≤ 8) :
+    1024 ≤ L.length :=
+  Active.ten_eight h (Active.activeMask L) hs (fun i => (Active.inactive_iff L i).mp)
+
+#print axioms Ternary.Active.Refine.contested
+#print axioms Ternary.Active.Refine.bridge_numeric
+#print axioms Ternary.Active.Refine.bridge_line
+#print axioms Ternary.Active.Refine.bridge_bound
+#print axioms Ternary.Active.Refine.joint_bound
+#print axioms Ternary.Active.Refine.pure_cluster
+#print axioms Ternary.Active.Refine.funded
+#print axioms Ternary.Active.Refine.deep_numeric
+#print axioms Ternary.Active.Refine.early_star
+#print axioms Ternary.Active.Refine.early_letter
+#print axioms Ternary.Active.Refine.deep_bound
+#print axioms Ternary.Active.Refine.exists_deep
+#print axioms Ternary.Active.Refine.two_reciprocal
+#print axioms Ternary.Active.Refine.fixed_outside
+#print axioms Ternary.Active.Refine.point_lower
+#print axioms Ternary.Active.Refine.isolate
+#print axioms Ternary.Active.Refine.along_closed
+#print axioms Ternary.Active.Refine.island_bridge
+#print axioms Ternary.Active.Refine.six_together
+#print axioms Ternary.Active.Refine.few_in_island
+#print axioms Ternary.Active.Refine.focus_five
+#print axioms Ternary.Active.Refine.collect
+#print axioms Ternary.Active.Refine.flow
+#print axioms Ternary.Active.Refine.debit
+#print axioms Ternary.Active.Refine.moment
+#print axioms Ternary.Active.Refine.size_of_block
+#print axioms Ternary.Active.Refine.exact_budget
+#print axioms Ternary.Active.Refine.integral_bound
+#print axioms Ternary.Active.Refine.integral_scc
+#print axioms Ternary.Active.Refine.six_components
+#print axioms Ternary.Active.Refine.five_defect
+#print axioms Ternary.Active.Refine.tuned
+#print axioms Ternary.Active.Refine.improvement
+#print axioms Ternary.Active.Refine.Corner.twins
+#print axioms Ternary.Active.Refine.Corner.mixed
+#print axioms Ternary.Active.Refine.Corner.square
+#print axioms Ternary.Active.Refine.Corner.blank_column
+#print axioms Ternary.Active.Refine.Corner.hidden_axis
+#print axioms Ternary.Active.Refine.Corner.light_table
+#print axioms Ternary.Active.Wheel.exact_two
+#print axioms Ternary.Active.Wheel.size
+#print axioms Ternary.Active.Wheel.bit
+#print axioms Ternary.Active.Wheel.hits
+#print axioms Ternary.Active.Wheel.arrows
+#print axioms Ternary.Active.Wheel.paths
+#print axioms Ternary.Active.Wheel.block
+#print axioms Ternary.Active.Wheel.five
+#print axioms Ternary.Active.Wheel.service
+#print axioms Ternary.Active.Wheel.pure_line
+#print axioms Ternary.Active.Wheel.aligned_line
+#print axioms Ternary.Active.Wheel.intense_line
+#print axioms Ternary.Active.Wheel.cluster_line
+#print axioms Ternary.Active.Wheel.coexist
+#print axioms Ternary.Active.Wheel.early
+#print axioms Ternary.Active.Wheel.wheel_deep
+#print axioms Ternary.Active.Wheel.deep_aligned
+#print axioms Ternary.Active.deep_required
+#print axioms Ternary.Active.concentration
+
+open Active.Refine
+
+example {d : Nat} {L : List (Box d)} (h : Double L) (hs : L.length < 2^d) :
+    Active.Concentration L := Active.concentration h hs
+example {d : Nat} {L : List (Box d)} (h : Double L) (w : Five L) (hs : L.length < 2^d) :
+    ∃ c i, pure L i c ∧ cluster L c i := pure_cluster h w hs
+example {d : Nat} {L : List (Box d)} (h : Double L) (w : Five L) :
+    6*(2^d * (2^d-L.length)) ≤ deepCount L := Active.deep_required h w
+example {d : Nat} {L : List (Box d)} (h : Double L)
+    (w : ∀ i, Chart.sumI (Active.component L i) ≤ 6) :
+    14*2^d ≤ 17*L.length := six_components h w
+example : Double Active.Wheel.cover ∧ (∀ i : Fin 5,
+    deep Active.Wheel.cover i (Active.Wheel.atCut i none) ∧
+    aligned Active.Wheel.cover i (Active.Wheel.atCut i none)) := Active.Wheel.deep_aligned
+
+-- One chosen line per hole; actual box intersections in the same core.
+#print axioms Ternary.Active.Refine.five_participants
+#print axioms Ternary.Active.Refine.island_size
+#print axioms Ternary.Active.Refine.island_range
+#print axioms Ternary.Active.Refine.SmallGrid.five_not_tight
+#print axioms Ternary.Active.Refine.Foot.core_size
+#print axioms Ternary.Active.Refine.Foot.closed_size
+#print axioms Ternary.Active.Refine.Foot.grid_capacity
+#print axioms Ternary.Active.Refine.Foot.Grid.pair_limit
+#print axioms Ternary.Active.Refine.Foot.many_directions
+#print axioms Ternary.Active.Refine.Foot.prune
+#print axioms Ternary.Active.Refine.Foot.deletion
+#print axioms Ternary.Active.Refine.Foot.core_law
+#print axioms Ternary.Active.Refine.Foot.paired
+#print axioms Ternary.Active.Refine.Foot.bulk
+#print axioms Ternary.Active.Refine.Foot.mass_drop
+#print axioms Ternary.Active.Refine.Foot.tight
+#print axioms Ternary.Active.Refine.Foot.degree_bound
+#print axioms Ternary.Active.Refine.Foot.all_triangles
+#print axioms Ternary.Active.Refine.Foot.merge
+#print axioms Ternary.Active.Refine.Foot.chord
+#print axioms Ternary.Active.Refine.Foot.edge_bound
+#print axioms Ternary.Active.Refine.Foot.weight_eq
+#print axioms Ternary.Active.Refine.Foot.fibre
+#print axioms Ternary.Active.Refine.Foot.two_ends
+#print axioms Ternary.Active.Refine.Foot.dense
+#print axioms Ternary.Active.Refine.Foot.six_area
+#print axioms Ternary.Active.Refine.Foot.packing
+#print axioms Ternary.Active.Refine.Foot.compress
+#print axioms Ternary.Active.Refine.Foot.reduce
+#print axioms Ternary.Active.Refine.Foot.six_core
+#print axioms Ternary.Active.Refine.Foot.distinct
+#print axioms Ternary.Active.Refine.Foot.finite_five
+#print axioms Ternary.Active.Refine.Foot.pair_volume
+#print axioms Ternary.Active.Refine.Foot.pair_cap
+#print axioms Ternary.Active.Refine.Foot.sum_cap
+#print axioms Ternary.Active.Refine.Foot.separates
+#print axioms Ternary.Active.Refine.Foot.paid
+#print axioms Ternary.Active.Refine.Foot.pair_budget
+#print axioms Ternary.Active.Refine.Foot.alphabet
+#print axioms Ternary.Active.Refine.Foot.screen_iff
+#print axioms Ternary.Active.Refine.Foot.search_five
+#print axioms Ternary.Active.Refine.Foot.by_exclusion
+#print axioms Ternary.Active.Refine.PlaneCut.block
+#print axioms Ternary.Active.Refine.PlaneCut.aligned_pair
+#print axioms Ternary.Active.Refine.PlaneCut.Skew.mass
+#print axioms Ternary.Active.Refine.PlaneCut.named
+#print axioms Ternary.Active.Refine.PlaneCut.classify
+#print axioms Ternary.Active.Refine.PlaneCut.island_witness
+#print axioms Ternary.FiberPair.class4
+#print axioms Ternary.FiberPair.no444
+#print axioms Ternary.FiberPair.noFourFives
+#print axioms Ternary.FiberPair.noEleven
+#print axioms Ternary.FiberPair.high
+#print axioms Ternary.FiberPair.atMostTen
+#print axioms Ternary.FiberPair.five
+#print axioms Ternary.FiberPair.upToFive
+#print axioms Ternary.FiberPair.supportBound
+#print axioms Ternary.FiberPair.sharp
+#print axioms Ternary.FiberPair.Example.Matching.checkPoint
+#print axioms Ternary.FiberPair.Example.Matching.checkLine
+#print axioms Ternary.FiberPair.Example.Matching.perfect
+example {d : Nat} {L : List (Box d)} (h : Double L) (w : Five L) (s : L.length < 2^d) :
+    ∃ B E, B.Nodup ∧ (∀ b ∈ B, b ∈ Foot.types) ∧ 8 ≤ B.length ∧ B.length ≤ 135 ∧
+      Foot.screen B E = true := Foot.search_five h w s
+example {I : FiberPair.Ax} {L : FiberPair.Fam} (h : FiberPair.Valid I L) (hd : I.Nodup)
+    (he : I.length = 5) : L.length ≤ 10 ∧ FiberPair.supportLines I L ≤ FiberPair.supportSize I L :=
+  ⟨FiberPair.atMostTen h hd he, FiberPair.supportBound h hd (by omega) (by omega)⟩
+
+#print axioms Ternary.Active.Refine.Foot.Extra.project
+#print axioms Ternary.Active.Refine.Foot.Extra.merge_empty
+#print axioms Ternary.Active.Refine.Foot.Extra.grid_capacity
+#print axioms Ternary.Active.Refine.Foot.Extra.core_size
+#print axioms Ternary.Active.Refine.Foot.Extra.closed_size
+#print axioms Ternary.Active.Refine.Foot.Partner.cost
+#print axioms Ternary.Active.Refine.Foot.Partner.row
+#print axioms Ternary.Active.Refine.Foot.score_lower
+#print axioms Ternary.Active.Refine.Foot.eight_cap
+#print axioms Ternary.Active.Refine.Foot.nine
+#print axioms Ternary.Active.Refine.Foot.in_line
+#print axioms Ternary.Active.Refine.Foot.carrier_sum
+#print axioms Ternary.Active.Refine.Foot.TightLine.three
+#print axioms Ternary.Active.Refine.Foot.TightLine.sides
+#print axioms Ternary.Active.Refine.Foot.same_axis
+#print axioms Ternary.Active.Refine.Foot.same_hole
+#print axioms Ternary.Active.Refine.Foot.same_transverse
+#print axioms Ternary.Active.Refine.Foot.triple_cap
+#print axioms Ternary.Active.Refine.Foot.pressure
+#print axioms Ternary.Active.Refine.Foot.many_rich
+#print axioms Ternary.Active.Refine.Foot.contact
+#print axioms Ternary.Active.Refine.Foot.rigid
+#print axioms Ternary.Active.Refine.Foot.six_rigid
+#print axioms Ternary.Active.Refine.Foot.retain
+#print axioms Ternary.Active.Refine.Foot.pressure_gain
+#print axioms Ternary.Active.Refine.Foot.global_gain
+#print axioms Ternary.Active.Refine.Foot.load_ok
+#print axioms Ternary.Active.Refine.Foot.credit_bound
+#print axioms Ternary.Active.Refine.Foot.eligible
+#print axioms Ternary.Active.Refine.Foot.catalogue
+#print axioms Ternary.Active.Refine.Foot.weighted_count
+#print axioms Ternary.Active.Refine.Foot.scarcity_free
+#print axioms Ternary.Active.Refine.Foot.scarcity
+#print axioms Ternary.Active.Refine.Foot.few_triples
+#print axioms Ternary.Active.Refine.Foot.range_iff
+#print axioms Ternary.Active.Refine.Foot.reduced_range
+#print axioms Ternary.Active.Refine.Foot.screen_not_empty
+#print axioms Ternary.Active.Refine.Foot.Mixed.count_eq
+#print axioms Ternary.Active.Refine.Foot.Mixed.zero_or_two
+#print axioms Ternary.Active.Refine.Foot.Mixed.totals
+#print axioms Ternary.Active.Refine.Foot.Mixed.areaE
+#print axioms Ternary.Active.Refine.Foot.Mixed.trianglesU
+#print axioms Ternary.Active.Refine.Foot.Mixed.deficit
+#print axioms Ternary.Active.Refine.Foot.Mixed.trial
+#print axioms Ternary.Active.Refine.Foot.Mixed.accepted
+#print axioms Ternary.Active.Refine.Foot.Mixed.still_accepted
+#print axioms Ternary.Active.Refine.Foot.Mixed.profile
+#print axioms Ternary.Active.Refine.Foot.Mixed.exactMask
+#print axioms Ternary.Active.Refine.Foot.Mixed.directions
+#print axioms Ternary.Active.Refine.Foot.Mixed.ordinary_count
+#print axioms Ternary.Active.Refine.Foot.Mixed.noBudget
+#print axioms Ternary.Active.Refine.Foot.Mixed.exactField
+#print axioms Ternary.Active.Refine.Foot.Mixed.noLift
+#print axioms Ternary.Active.Refine.Foot.Mixed.forcedU
+#print axioms Ternary.Active.Refine.Foot.Mixed.noSubmask
+#print axioms Ternary.Active.Refine.Foot.Mixed.noTrimmed
+#print axioms Ternary.Active.Refine.PartnerLate.ordinary
+#print axioms Ternary.Active.Refine.PartnerLate.margin_island
+#print axioms Ternary.Active.Refine.PartnerLate.locate
+#print axioms Ternary.Active.Refine.PartnerLate.Budget.bound
+#print axioms Ternary.Active.Refine.PartnerLate.strict_island
+example {d : Nat} {L : List (Box d)} (h : Double L) (w : Five L)
+    (C : List (List (Box d))) (full : ∀ T, Foot.Eligible L T → T ∈ C) :
+    192*2^d ≤ C.length + 192*L.length :=
+  Foot.scarcity h (fun i => Nat.le_trans (w i) (by decide)) C full
+
+example : Foot.rangeScreen Foot.Mixed.B Foot.Mixed.E = true := Foot.Mixed.still_accepted
+
+#print axioms Ternary.Active.Refine.Foot.Mixed.completion_double
+#print axioms Ternary.Active.Refine.Foot.Mixed.completion_star
+#print axioms Ternary.Active.Refine.Foot.Mixed.completion_field
+#print axioms Ternary.Active.Refine.Foot.Mixed.realDouble
+#print axioms Ternary.Active.Refine.Foot.Mixed.realStar
+#print axioms Ternary.Active.Refine.Foot.Mixed.realField
+#print axioms Ternary.Active.Refine.Foot.Mixed.realFive
+#print axioms Ternary.Active.Refine.Foot.Mixed.realSize
+#print axioms Ternary.Active.Refine.Foot.Mixed.rankFive
+#print axioms Ternary.Active.Refine.Foot.Mixed.pocketTwo
+#print axioms Ternary.Active.Refine.Foot.Mixed.pocketStar
+#print axioms Ternary.Active.Refine.Foot.Mixed.mainCounts
+#print axioms Ternary.Active.Refine.Foot.Mixed.mainDeficit
+#print axioms Ternary.Active.Refine.Foot.Mixed.pocket_closed
+#print axioms Ternary.Active.Refine.Foot.Mixed.main_closed
+#print axioms Ternary.Active.Refine.Foot.Mixed.noIsland
+#print axioms Ternary.Active.Refine.Foot.Mixed.realLine
+#print axioms Ternary.Active.Refine.Foot.Mixed.realRank
+#print axioms Ternary.Active.Refine.Foot.Mixed.realStrict
+#print axioms Ternary.Active.Refine.Foot.Mixed.region_closed
+#print axioms Ternary.Active.Refine.Foot.Mixed.region_cost
+#print axioms Ternary.Active.Refine.Foot.Mixed.realIsland
+#print axioms Ternary.Active.Refine.Foot.Mixed.realCore
+example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
+    Foot.Mixed.realCover.length = 183 :=
+  ⟨Foot.Mixed.realDouble, Foot.Mixed.realFive, Foot.Mixed.realSize⟩
+
+#print axioms Ternary.Active.Refine.Foot.breadth_upper
+#print axioms Ternary.Active.Refine.Cascade.pay
+#print axioms Ternary.Active.Refine.Cascade.h_outside
+#print axioms Ternary.Active.Refine.Cascade.h_star
+#print axioms Ternary.Active.Refine.Cascade.Y_eq
+#print axioms Ternary.Active.Refine.Cascade.outside_odd
+#print axioms Ternary.Active.Refine.Cascade.complement
+#print axioms Ternary.Active.Refine.Cascade.starred
+#print axioms Ternary.Active.Refine.Cascade.Setup.of_sink
+#print axioms Ternary.Active.Refine.Cascade.pick
+#print axioms Ternary.Active.Refine.Cascade.marked
+#print axioms Ternary.Active.Refine.Cascade.bound_box
+#print axioms Ternary.Active.Refine.Cascade.transfer
+#print axioms Ternary.Active.Refine.Cascade.combine_paid
+#print axioms Ternary.Active.Refine.Cascade.combine
+#print axioms Ternary.Active.Refine.Cascade.layer_second
+#print axioms Ternary.Active.Refine.Cascade.second
+#print axioms Ternary.Active.Refine.Cascade.all_words
+#print axioms Ternary.Active.Refine.Cascade.on_box
+#print axioms Ternary.Active.Refine.Cascade.layers
+#print axioms Ternary.Active.Refine.Cascade.tariff
+#print axioms Ternary.Active.Refine.Cascade.ceiling
+#print axioms Ternary.Active.Refine.Cascade.value
+#print axioms Ternary.Active.Refine.Cascade.box_cap
+#print axioms Ternary.Active.Refine.Cascade.budget
+#print axioms Ternary.Active.Refine.Cascade.pooled
+#print axioms Ternary.Active.Refine.Cascade.stability
+#print axioms Ternary.Active.Refine.Cascade.ratio
+#print axioms Ternary.Active.Refine.Cascade.strict
+#print axioms Ternary.Active.Refine.Cascade.sink_five
+#print axioms Ternary.Active.Refine.Cascade.costly
+#print axioms Ternary.Active.Refine.Cascade.partition
+#print axioms Ternary.Active.Refine.Cascade.compensation
+#print axioms Ternary.Active.Refine.Cascade.exit_arrow
+#print axioms Ternary.Active.Refine.Cascade.repair_bound
+#print axioms Ternary.Active.Refine.Cascade.two_sides
+#print axioms Ternary.Active.Refine.Cascade.many_exits
+#print axioms Ternary.Active.Refine.Foot.Offset.split_pair
+#print axioms Ternary.Active.Refine.Foot.Offset.cross_pair
+#print axioms Ternary.Active.Refine.Foot.Offset.tight_line
+#print axioms Ternary.Active.Refine.Foot.Offset.canonical
+#print axioms Ternary.Active.Refine.Foot.Offset.three_list
+#print axioms Ternary.Active.Refine.Foot.Offset.width_bound
+#print axioms Ternary.Active.Refine.Foot.Offset.rate_bound
+#print axioms Ternary.Active.Refine.Foot.Offset.invoice
+#print axioms Ternary.Active.Refine.Foot.Offset.billed_line
+#print axioms Ternary.Active.Refine.Foot.Offset.idle_charge
+#print axioms Ternary.Active.Refine.Foot.Offset.reserve_bill
+#print axioms Ternary.Active.Refine.Foot.Offset.split_bill
+#print axioms Ternary.Active.Refine.Foot.Offset.compensation
+#print axioms Ternary.Active.Refine.Foot.Offset.tagged_cap
+#print axioms Ternary.Active.Refine.Foot.Offset.cap
+#print axioms Ternary.Active.Refine.Foot.Offset.catalogue
+#print axioms Ternary.Active.Refine.Foot.Offset.priced
+#print axioms Ternary.Active.Refine.Foot.Offset.scarcity
+#print axioms Ternary.Active.Refine.Foot.Offset.compulsory
+#print axioms Ternary.Active.Refine.Foot.Offset.strict_priced
+#print axioms Ternary.Active.Refine.Foot.Offset.strict_scarcity
+#print axioms Ternary.Active.Refine.Foot.Offset.cheap
+#print axioms Ternary.Active.Refine.Foot.Offset.few
+#print axioms Ternary.Active.Refine.Foot.Offset.marks
+#print axioms Ternary.Active.Refine.Foot.Offset.marked_line
+#print axioms Ternary.Active.Refine.Foot.Offset.receipt
+#print axioms Ternary.Active.Refine.Foot.Offset.sum_extra
+#print axioms Ternary.Active.Refine.Foot.Offset.all_marks
+#print axioms Ternary.Active.Refine.Foot.Offset.fee_min
+#print axioms Ternary.Active.Refine.Foot.Offset.marked_price
+#print axioms Ternary.Active.Refine.Foot.Offset.marked_scarcity
+#print axioms Ternary.Active.Refine.Foot.Offset.marked_cheap
+#print axioms Ternary.Active.Refine.Foot.Offset.marked_few
+#print axioms Ternary.Active.Refine.Foot.Offset.thin_total
+#print axioms Ternary.Active.Refine.Foot.Offset.needy_bin
+#print axioms Ternary.Active.Refine.Foot.Offset.needy_mem
+#print axioms Ternary.Active.Refine.Foot.Offset.needy_iff
+#print axioms Ternary.Active.Refine.Foot.Offset.needy_closed
+#print axioms Ternary.Active.Refine.Foot.Offset.needy_rest
+#print axioms Ternary.Active.Refine.Foot.Offset.closed_bill
+#print axioms Ternary.Active.Refine.Foot.Offset.cut_cap
+#print axioms Ternary.Active.Refine.Foot.Offset.cut_ledger
+#print axioms Ternary.Active.Refine.Foot.Offset.local_marks
+#print axioms Ternary.Active.Refine.Foot.Offset.local_clearing
+#print axioms Ternary.Active.Refine.Foot.Offset.clearing
+#print axioms Ternary.Active.Refine.Foot.Offset.clearing_price
+#print axioms Ternary.Active.Refine.Foot.Offset.clearing_scarcity
+#print axioms Ternary.Active.Refine.Foot.Offset.clearing_few
+
+#print axioms Ternary.Active.Refine.Cascade.pay_local
+#print axioms Ternary.Active.Refine.Cascade.local_of_width
+#print axioms Ternary.Active.Refine.Cascade.local_of_peers
+#print axioms Ternary.Active.Refine.Cascade.Setup.of_quiet
+#print axioms Ternary.Active.Refine.Foot.Offset.pure_budget
+#print axioms Ternary.Active.Refine.Foot.Offset.strengthened
+#print axioms Ternary.Active.Refine.Foot.Offset.five_floor
+
+#print axioms Ternary.Active.Refine.Cascade.terminal
+
+#print axioms Ternary.Active.Refine.Cascade.locate
+#print axioms Ternary.Active.Refine.Cascade.preserve
+#print axioms Ternary.Active.Refine.Cascade.together
+#print axioms Ternary.Active.Refine.Cascade.sink_guard
+#print axioms Ternary.Active.Refine.Cascade.pick_guard
+#print axioms Ternary.Active.Refine.Cascade.bound_size
+#print axioms Ternary.Active.Refine.Cascade.Block.width
+#print axioms Ternary.Active.Refine.Cascade.Block.chosen_sum
+#print axioms Ternary.Active.Refine.Cascade.Block.chosen_pair
+#print axioms Ternary.Active.Refine.Cascade.Block.together_price
+#print axioms Ternary.Active.Refine.Cascade.Block.residual_price
+#print axioms Ternary.Active.Refine.Cascade.Block.idle_price
+#print axioms Ternary.Active.Refine.Cascade.Block.small_price
+#print axioms Ternary.Active.Refine.Cascade.Block.main_price
+#print axioms Ternary.Active.Refine.Cascade.Block.sig_le
+#print axioms Ternary.Active.Refine.Cascade.Block.sig_off
+#print axioms Ternary.Active.Refine.Cascade.Block.sig_move
+#print axioms Ternary.Active.Refine.Cascade.Block.away_eq
+#print axioms Ternary.Active.Refine.Cascade.Block.away_move
+#print axioms Ternary.Active.Refine.Cascade.Block.away_off
+#print axioms Ternary.Active.Refine.Cascade.Block.states
+#print axioms Ternary.Active.Refine.Cascade.Block.pair_rate
+#print axioms Ternary.Active.Refine.Cascade.Block.pivotal
+#print axioms Ternary.Active.Refine.Cascade.Block.volumes
+#print axioms Ternary.Active.Refine.Cascade.Block.five_of
+#print axioms Ternary.Active.Refine.Cascade.Block.pivot_bound
+#print axioms Ternary.Active.Refine.Cascade.Block.separated
+#print axioms Ternary.Active.Refine.Cascade.Block.all_fives
+#print axioms Ternary.Active.Refine.Cascade.Block.of_fields
+#print axioms Ternary.Active.Refine.Cascade.Block.independent_blocks
+#print axioms Ternary.Active.Refine.Cascade.Block.seven_price
+#print axioms Ternary.Active.Refine.Cascade.Block.solo_price
+#print axioms Ternary.Active.Refine.Cascade.Block.flexible
+#print axioms Ternary.Active.Refine.Cascade.Block.seven_parts
+#print axioms Ternary.Active.Refine.Cascade.Outer.first_other
+#print axioms Ternary.Active.Refine.Cascade.Outer.active_along
+#print axioms Ternary.Active.Refine.Cascade.Outer.pair_weight
+#print axioms Ternary.Active.Refine.Cascade.Outer.pair_budget
+#print axioms Ternary.Active.Refine.Cascade.Outer.crossing
+#print axioms Ternary.Active.Refine.Cascade.Outer.joint
+#print axioms Ternary.Active.Refine.Cascade.Outer.cross_mod
+#print axioms Ternary.Active.Refine.Cascade.Outer.cross_row
+#print axioms Ternary.Active.Refine.Cascade.Outer.cross_unique
+#print axioms Ternary.Active.Refine.Cascade.Outer.cross_high
+#print axioms Ternary.Active.Refine.Foot.Offset.absent_charge
+#print axioms Ternary.Active.Refine.Foot.Offset.heavy_charge
+#print axioms Ternary.Active.Refine.Foot.Offset.fiber_ratio
+#print axioms Ternary.Active.Refine.Foot.Offset.witness
+#print axioms Ternary.Active.Refine.Foot.Offset.witness_count
+#print axioms Ternary.Active.Refine.Cascade.Four.tariff
+#print axioms Ternary.Active.Refine.Cascade.Four.ceiling
+#print axioms Ternary.Active.Refine.Cascade.Four.value
+#print axioms Ternary.Active.Refine.Cascade.Four.box_cap
+#print axioms Ternary.Active.Refine.Cascade.Four.budget
+#print axioms Ternary.Active.Refine.Cascade.Four.pooled
+#print axioms Ternary.Active.Refine.Cascade.Four.tariff_balance
+#print axioms Ternary.Active.Refine.Cascade.Four.covered
+#print axioms Ternary.Active.Refine.Cascade.Four.sink_four
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.shift
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.impossible
+#print axioms Ternary.Active.Refine.Foot.Offset.empty_fiber
+#print axioms Ternary.Active.Refine.Foot.Offset.through
+#print axioms Ternary.Active.Refine.Foot.Offset.joined
+#print axioms Ternary.Active.Refine.Foot.Offset.no_square
+#print axioms Ternary.Active.Refine.Foot.Offset.fold_side
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.twice
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.grow
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.other
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.low
+#print axioms Ternary.Active.Refine.Foot.Offset.Saturated.two_off
+#print axioms Ternary.Active.Refine.Cascade.Outer.local_four
+#print axioms Ternary.Active.Refine.Cascade.whole_cost
+#print axioms Ternary.Active.Refine.Cascade.inside_bound
+#print axioms Ternary.Active.Refine.Cascade.joint_mask
+#print axioms Ternary.Active.Refine.Cascade.joint_sink
+#print axioms Ternary.Active.Refine.Cascade.joint_five
+#print axioms Ternary.Active.Refine.Cascade.joint_six
+#print axioms Ternary.Active.Refine.Cascade.seven_cost
+#print axioms Ternary.Active.Refine.Cascade.joint_seven
+#print axioms Ternary.Active.Refine.Cascade.key_sub
+#print axioms Ternary.Active.Refine.Cascade.key_fixed
+#print axioms Ternary.Active.Refine.Cascade.mixed_iff
+#print axioms Ternary.Active.Refine.Cascade.joint_mixed
+#print axioms Ternary.Active.Refine.Cascade.mixed_majority
+#print axioms Ternary.Active.Refine.Cascade.mixed_sink
+#print axioms Ternary.Active.Refine.Cascade.taxed_five
+#print axioms Ternary.Active.Refine.Cascade.taxed_six
+#print axioms Ternary.Active.Refine.Cascade.taxed_seven
+#print axioms Ternary.Active.Refine.Cascade.mixed_six
+#print axioms Ternary.Active.Refine.Cascade.mixed_seven
+#print axioms Ternary.Active.Refine.Cascade.local_mask
+#print axioms Ternary.Active.Refine.Cascade.local_five
+#print axioms Ternary.Active.Refine.Cascade.Outer.four_line
+#print axioms Ternary.Active.Refine.Cascade.Outer.tax_free
+#print axioms Ternary.Active.Refine.Cascade.Outer.tied_bonus
+#print axioms Ternary.Active.Refine.Cascade.Outer.heavy_bonus
+#print axioms Ternary.Active.Refine.Cascade.Outer.idle_bonus
+#print axioms Ternary.Active.Refine.Cascade.Outer.four_balance
+#print axioms Ternary.Active.Refine.Cascade.Outer.four
+#print axioms Ternary.Active.Refine.Cascade.Outer.settle
+#print axioms Ternary.Active.Refine.Cascade.Outer.first_bound_of
+#print axioms Ternary.Active.Refine.Cascade.Outer.first_bound
+#print axioms Ternary.Active.Refine.Cascade.Outer.dirty_heavy
+#print axioms Ternary.Active.Refine.Cascade.Outer.dirty_cap
+#print axioms Ternary.Active.Refine.Cascade.Outer.dirty
+#print axioms Ternary.Active.Refine.Cascade.Outer.five_tied
+#print axioms Ternary.Active.Refine.Cascade.Outer.forced
+#print axioms Ternary.Active.Refine.Cascade.Outer.tax_bound
+#print axioms Ternary.Active.Refine.Cascade.Outer.five
+#print axioms Ternary.Active.Refine.Cascade.Outer.moved
+#print axioms Ternary.Active.Refine.Cascade.Outer.here
+#print axioms Ternary.Active.Refine.Cascade.Outer.at_hole
+#print axioms Ternary.Active.Refine.Cascade.Outer.band_of
+#print axioms Ternary.Active.Refine.Cascade.Outer.bounds
+#print axioms Ternary.Active.Refine.Cascade.Outer.some_live
+#print axioms Ternary.Active.Refine.Cascade.Outer.live_hole
+#print axioms Ternary.Active.Refine.Cascade.Outer.only_one
+#print axioms Ternary.Active.Refine.Cascade.Outer.remit
+#print axioms Ternary.Active.Refine.Cascade.Outer.balance
+#print axioms Ternary.Active.Refine.Cascade.Outer.off_holes
+#print axioms Ternary.Active.Refine.Cascade.Outer.adjusted
+#print axioms Ternary.Active.Refine.Cascade.Outer.local_five
+#print axioms Ternary.Active.Refine.Cascade.Outer.ratio_holes
+#print axioms Ternary.Active.Refine.Cascade.Outer.ratio_five
+#print axioms Ternary.Active.Refine.Cascade.Outer.rich_ratio
+#print axioms Ternary.Active.Refine.Cascade.Outer.rich
+#print axioms Ternary.Active.Refine.Cascade.Outer.pressure
+#print axioms Ternary.Active.Refine.Cascade.Outer.row
+#print axioms Ternary.Active.Refine.Cascade.Outer.payment
+#print axioms Ternary.Active.Refine.Cascade.Outer.owner_charge
+#print axioms Ternary.Active.Refine.Cascade.Outer.incurred
+#print axioms Ternary.Active.Refine.Cascade.Outer.independent
+#print axioms Ternary.Active.Refine.Cascade.Outer.top_solo
+
+#print axioms Ternary.Active.Refine.Cascade.face_fixed
+#print axioms Ternary.Active.Refine.Cascade.face_at
+#print axioms Ternary.Active.Refine.Cascade.face_unique
+#print axioms Ternary.Active.Refine.Cascade.face_partition
+#print axioms Ternary.Active.Refine.Cascade.face_cost
+#print axioms Ternary.Active.Refine.Cascade.difficult_stable
+#print axioms Ternary.Active.Refine.Cascade.hard_share
+#print axioms Ternary.Active.Refine.Cascade.easy
+#print axioms Ternary.Active.Refine.Cascade.one_control
+#print axioms Ternary.Active.Refine.Cascade.slab_cost
+#print axioms Ternary.Active.Refine.Cascade.deletion_balance
+#print axioms Ternary.Active.Refine.Cascade.deletion
+#print axioms Ternary.Active.Refine.Cascade.terminal_carry
+#print axioms Ternary.Active.Refine.Cascade.lone_star
+#print axioms Ternary.Active.Refine.Cascade.Outer.holes_four
+#print axioms Ternary.Active.Refine.Cascade.thin_cost
+#print axioms Ternary.Active.Refine.Cascade.mixed_sub
+#print axioms Ternary.Active.Refine.Cascade.simple_fixed
+#print axioms Ternary.Active.Refine.Cascade.simple_split
+#print axioms Ternary.Active.Refine.Cascade.simple_mixed
+#print axioms Ternary.Active.Refine.Cascade.invoice_sum
+#print axioms Ternary.Active.Refine.Cascade.slab_sum
+#print axioms Ternary.Active.Refine.Cascade.thin_sum
+#print axioms Ternary.Active.Refine.Cascade.faces
+#print axioms Ternary.Active.Refine.Cascade.odd_stable

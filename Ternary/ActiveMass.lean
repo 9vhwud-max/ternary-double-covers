@@ -29,7 +29,7 @@ def pointOf (b : Box d) (i : Fin d) : Cut :=
   | .one _ => none
   | .omitOne x => some (if x=0 then 1 else 0)
 
-private theorem factor (c : Window d) (b : Box d) (i : Fin d) :
+theorem factor (c : Window d) (b : Box d) (i : Fin d) :
     ∃ t, ∀ u, vol (put c i u) b = overlap u (axis b i) * t := by
   induction d with
   | zero => exact Fin.elim0 i

@@ -1,0 +1,351 @@
+\section{Pricing a four-axis exterior}\label{app:competition}
+
+The exterior estimate in Appendix~\ref{app:basin} leaves less
+room as the exterior width increases. We now distinguish lines
+which require a payment from those which do not, and keep track
+of where each payment is made. This gives a test using mixed
+fibres and, independently, a lower bound that needs no estimate
+on their number.
+
+\subsection{An exact balance on productive exterior lines}
+\label{sec:outer-ledger}
+
+Use $A,X,Y$ as in Section~\ref{sec:cascade}. The \emph{exterior
+width} is the largest number of members of $A$ in one strongly
+connected component, or zero when $A$ is empty. Select the odd
+axes of minimum rank within $A$ as in Lemma~\ref{lem:exterior},
+but now keep a selected line only if it contains a hole.
+Call these lines productive in $A$, and let $t(x)$ be their number
+through $x$. This differs from taking the globally productive
+lines whose directions belong to $A$: the rank comparison itself
+is restricted to $A$. All windows on a retained line have $X=1$,
+and every hole with $X=1$ has $t\ge1$.
+
+Suppose the exterior width is at most five. Write $a_+=\max(a,0)$
+and $e(x)=\min\{(N(x)-1)_+,2\}$. At the unique hole $x$ of each
+retained line $\ell$ put
+\[
+   D_\ell=\sum_{y\in\ell\setminus\{x\}}\frac{60e(y)}{t(y)}
+                   -\frac{60}{t(x)} .
+\]
+Let $B(x)$ include the sum of $(D_\ell)_+$ over lines having
+their hole at $x$, and $T(x)$ be the corresponding sum of
+$(-D_\ell)_+$. In $B(x)$ include also the reserve
+\[
+ \begin{cases}
+ 60X(x)(N(x)-1)_+, & t(x)=0,\\
+ 60(N(x)-3)_+, & t(x)>0.
+ \end{cases}
+\]
+
+\begin{theorem}\label{th:outer-ledger}
+For any nonnegative integer weight $f$ constant on each productive
+line in $A$,
+\begin{equation}\label{eq:outer-ledger}
+     60\sum fX+\sum fB=60\sum fXN+\sum fT .
+\end{equation}
+If the exterior width is at most four then $T=0$. At each exterior
+hole of degree $t\ge2$, $B\ge15t$ in this case. At an exterior
+hole of degree one, $B\ge5$ unless all three positive positions
+have $N=2$ and productive degree three.
+
+At width five a nonzero tax $T(x)$ requires a unique productive
+direction at the hole, five exterior axes in its component, and
+three positive positions all of mass two. Their sorted degrees
+and corresponding taxes are
+\[
+   (3,3,4):5,\qquad (3,3,5):8,\qquad (3,4,4):10,\qquad (2,4,5):3.
+\]
+\end{theorem}
+\begin{proof}
+Sum $f(x)D_\ell$ over the lines. Each exterior hole contributes
+$-60f(x)$; each positive window with $t>0$ contributes $60fe$.
+The reserve restores all unused surplus, proving the identity.
+
+For a retained line let $t$ be the degree at its hole, $p,q,r$ the
+other degrees and $s$ the number of exterior axes in its component.
+All productive directions at these windows lie in that component.
+At the hole every tied odd exterior axis is productive. Each of the
+$s-t$ remaining axes can contribute at most twice at the other
+windows, by even parity of its four bits. Thus
+\[
+      p+q+r\le 3t+2(s-t)=t+2s.
+\]
+When $s\le4$ and $t\ge2$, the net gain is at least $3\cdot15-30=15$.
+When $s\le4$ and $t=1$, the sum $60/p+60/q+60/r$ is at least 65
+except for $(3,3,3)$, which pays exactly 60. This is a check of
+three integers in $[1,4]$ with sum at most nine. An entry $N\ge4$
+pays at least 15 extra. For $s=5$, a tie at the hole still yields
+at least $3\cdot12-30=6$. With $t=1$, the bound on $p+q+r$ is 11;
+the only shortfalls are the four listed, each eliminated by a
+single entry $N\ge4$ contributing at least 12 extra.
+\end{proof}
+
+In particular, taking $f=1$, it suffices for $m\ge2^d$ to prove
+$60\sum Y+\sum T\le60\sum YN+\sum B$. The balance can also be
+localized without demanding that all windows under consideration
+belong to $X$.
+
+\begin{lemma}\label{lem:outer-local}
+Suppose the exterior width is at most five and $K$ is any
+nonnegative integer weight constant on each productive line in
+$A$. If $K(x)>0$ and $N(x)=0$ imply $X(x)=1$, then
+\[
+                  10\sum K\le11\sum KN .
+\]
+\end{lemma}
+\begin{proof}
+Where $K>0$, one has
+\[
+          50+60XN+T\le55N+60X+B .
+\]
+At a hole this follows from $X=1$ and $T\le10$. For $N>0$,
+$T=0$, and when $X=1$ and $N\ge4$ the reserve contributes at least
+$60(N-3)$. The other positive cases follow from $N\ge2$.
+Multiply by $K$, sum, and use~\eqref{eq:outer-ledger}.
+\end{proof}
+
+In Lean the exact identity is \texttt{Outer.balance} in
+\texttt{OuterLedger.lean}. The local pressure estimate is in
+\texttt{OuterShape.lean}; the width-four bounds and the
+residual criterion are in \texttt{Outer.lean}. The tax
+classification and localization are \texttt{Outer.forced},
+\texttt{Outer.tax\_bound} and \texttt{Outer.local\_five} in
+\texttt{OuterFive.lean} and \texttt{OuterLocal.lean}.
+
+\subsection{Whole fibres and mixed fibres}\label{sec:joint-mask}
+
+Keep the exterior notation and write $S=A^c$, $r=|S|$.
+Identify each indicator with its set and put $N_U=\sum_{x\in U}N(x)$.
+A fibre fixes the exterior word and varies all coordinates of $S$.
+Let $K$ be the union of all fibres contained in $Y$ and put
+$R=Y\setminus K$. Thus $R$ counts only the exterior-inactive
+windows in fibres that also contain an exterior-active window.
+
+\begin{lemma}\label{lem:whole-mask}
+Let $p_r$ be any lower bound for the size of a modular cover
+in dimension $r$. Suppose a nonnegative integer weight $f$ is
+constant on each fibre and $N(x)\equiv2\pmod4$ whenever $f(x)>0$
+and the word on $S$ has no stars. Then
+\[
+                    p_r\sum f\le 2^r\sum fN .
+\]
+In particular $p_r|K|\le 2^r N_K$.
+\end{lemma}
+\begin{proof}
+Fix the exterior symbols one at a time. At each cut discard the
+occurrences whose overlap in that coordinate is not odd and erase
+the coordinate of the others. This preserves $N$ on the remaining
+grid. For each fibre with positive weight the resulting list is
+modular: on ordinary words it has residue two, and summing over
+the $3^j$ completions of any word with $j$ stars preserves this
+residue. Each remaining occurrence marks exactly $2^r$ of the
+$4^r$ words, so the fibre mass is at least $2^r p_r$. Sum with
+the given weights. For $K$ the residue follows from
+\eqref{eq:activecarry}: no exterior field is odd and no interior
+coordinate is starred.
+\end{proof}
+
+\begin{theorem}\label{th:mixed-share}
+Suppose no arrow goes from $S$ to $A$, and the exterior width
+is at most five. Write $B_*=\sum_x B(x)$ and $T_*=\sum_x T(x)$
+for the exterior totals of Theorem~\ref{th:outer-ledger}. Put
+$\Delta=4^d-2^dm$. Then
+\begin{equation}\label{eq:mixed-share}
+ \Delta+\alpha_r |Y|+\frac{B_*}{60}
+       \le (\alpha_r+\beta_r)|R|+\frac{T_*}{60},
+ \qquad
+ \begin{array}{c|ccc}
+ r&5&6&7\\\hline
+ \alpha_r&7/32&1/8&5/128\\
+ \beta_r&1/11&2/11&1/4
+ \end{array}
+\end{equation}
+for each of the displayed sizes. In particular, if the exterior
+width is at most four, a counterexample requires
+$|R|/|Y|$ strictly greater than $77/109$, $11/27$ or $5/37$
+for $r=5,6,7$, respectively.
+\end{theorem}
+\begin{proof}
+On every odd line parallel to an axis of $S$ all exterior bits
+are fixed, by the arrow hypothesis. Hence $Y$ is constant there,
+and so is $R$, since $K$ is a union of fibres. Every hole of $R$
+has an odd field on $S$ by the carry identity. For $r=5$ apply
+Lemma~\ref{lem:outer-local} with the roles of the groups exchanged
+and weight $\ind_R$, obtaining $10|R|\le11N_R$. For $r=6,7$
+apply Lemma~\ref{lem:exterior} to $S$ with the same weight and
+$s=r-1$. If $Z_R,P_R$ count the holes and positive positions in
+$R$, then $9Z_R\le(2r+1)P_R$ and $2P_R\le N_R$.
+Thus $N_R\ge(1-\beta_r)|R|$ in each case.
+
+The modular bounds $p_5=39,p_6=72,p_7=133$ give
+$N_K\ge(1+\alpha_r)|K|$ by Lemma~\ref{lem:whole-mask}.
+Finally $N_X=|X|+(B_*-T_*)/60$ by the exact exterior balance.
+Add over $X,K,R$, using $|K|=|Y|-|R|$, to obtain
+\eqref{eq:mixed-share}. At width four $T_*=0$, so if
+$\Delta>0$ then $|Y|\ge|R|>0$ and the strict fractions follow.
+\end{proof}
+
+\paragraph{When the exterior activity indicator is constant on fibres.}
+In this case $K=Y$ and the full modular estimate applies without
+any arrow hypothesis. At exterior width at most four it gives
+\[
+    2^dm\ge4^d+\frac{5}{128}|Y| \qquad (0\le r\le7)
+\]
+using $(p_0,\ldots,p_7)=(2,3,6,11,21,39,72,133)$.
+For $r=5,6$ replace $5/128$ by $7/32,1/8$ respectively.
+Constancy on all fibres is stronger than constancy only on odd
+lines in the interior directions; the latter does not alone set
+$R$ to zero.
+
+\begingroup\small\raggedright
+The Lean proofs are \texttt{Cascade.local\_mask} in
+\texttt{LocalMask.lean} and \texttt{whole\_cost},
+\texttt{taxed\_five}, \texttt{taxed\_six}, \texttt{taxed\_seven},
+\texttt{mixed\_sink}, \texttt{mixed\_six}, \texttt{mixed\_seven}
+and \texttt{joint\_seven} in \texttt{JointMask.lean}.
+The auxiliary \texttt{Outer.local\_four} applies the exterior
+balance to any weight supported on $X$ and constant on productive
+exterior lines.
+\par\endgroup
+
+\subsection{Removing all protected faces at once}\label{sec:faces}
+
+Suppose $|S|=5$ and no arrow goes from $S$ to $A$. At fixed
+exterior symbols, freeze just one interior symbol, on axis $i$.
+Call the resulting four-dimensional face \emph{protected} if it
+is contained in $Y$ and every $i$-line through it has an
+exterior-active position. Let $D$ be the union of all protected
+faces, and $U=R\setminus D$ the remaining mixed inactive windows.
+
+\begin{theorem}\label{th:hard-share}
+At exterior width at most four,
+\[
+       352\Delta+77|Y|+33|D|\le109|U|.
+\]
+In particular a counterexample requires strictly more than
+$77/109$ of $Y$ to be in $U$, even after removing the protected
+faces. If on each mixed fibre exterior activity is a function
+of just one interior symbol (the axis may vary between fibres),
+then
+\[
+          32\cdot2^dm\ge32\cdot4^d+7|Y|+3|R|.
+\]
+\end{theorem}
+\begin{proof}
+At every point of a protected face the field in direction $i$
+is even: otherwise all exterior fields would be constant on its
+$i$-line. Apply Lemma~\ref{lem:whole-mask} to the four unfrozen
+axes, treating $i$ as exterior. This gives mass at least $21/16$
+times the face size. Faces normal to different axes cannot
+overlap: a face normal to $j\ne i$ would contain the whole
+$i$-line at an intersection. Moreover $D$ is invariant on odd
+lines in $S$: each such line meeting a protected face is parallel
+to it. So $U$ has the same invariance, and $N_U\ge10|U|/11$.
+
+For clarity, here is the more general accounting used in Lean.
+Allow exterior width five and partition $R=D\sqcup T'\sqcup U$,
+where $D$ is a disjoint union of protected faces, $T'$ has mass
+at least its size, and $U$ is invariant on productive lines
+selected within $S$. One way to certify $T'$ is to partition it
+into pieces, each with its own omitted axis $i\in S$. Require the
+piece to be invariant along odd lines in the other four directions
+and each hole in it to have an odd field in one of those four.
+Equation~\eqref{eq:outer-ledger} for those directions has no
+tax; inactive positions in the piece are positive, so the piece
+pays for itself. Adding the prices on $X,K,D,T',U$ gives
+\[
+ 5280\Delta+1155|K|+1650|D|+88B_*
+      \le480|U|+88T_*.
+\]
+Now set $T'=\varnothing$ and use the full union $D$. At width
+four, drop $B_*$ and use $T_*=0$ to obtain the first inequality.
+Under the single-symbol hypothesis every inactive position in a
+mixed fibre belongs to a protected face: fix the controlling
+symbol there and change it to the value of an active position.
+Thus $D=R$ and $U=\varnothing$, proving the second claim.
+\end{proof}
+
+\begingroup\small\raggedright
+The local bounds are \texttt{slab\_cost} and \texttt{thin\_cost};
+\texttt{faces} combines the prices. The disjointness, residual
+invariance and final bounds appear in \texttt{HardFaces.lean} as
+\texttt{face\_unique}, \texttt{difficult\_stable},
+\texttt{hard\_share} and \texttt{one\_control}.
+\par\endgroup
+
+\subsection{A pooled bound without a mixed-fibre hypothesis}
+
+\begin{theorem}\label{th:four-tariff}
+For a terminal five-axis component $S$ with exterior width at most
+four, in every dimension,
+\[
+                    17920m\ \ge\ 17289\cdot 2^d .
+\]
+More generally, let $|S|=5$ and assume the unpatched guard
+condition of Section~\ref{sec:cascade} and exterior width at most
+five. With $w=(136,120,150,174,28,84)$, let
+$B_w=\sum w_h B$ and $T_w=\sum w_h T$. Then
+\begin{equation}\label{eq:four-tariff}
+ 24896160\cdot4^d+3072 B_w
+        \ \le\ 25804800\cdot 2^d m+3072 T_w .
+\end{equation}
+In particular $3072(B_w-T_w)\ge908640\cdot4^d$ suffices for
+$m\ge2^d$.
+\end{theorem}
+
+\begin{proof}
+Use the assignment, $h,k,u$ of Appendix~\ref{app:basin}. Unlike
+the earlier certificate, charge the actual mass $N$ on $X$.
+By~\eqref{eq:outer-ledger} with weight $w_h$, and by
+\eqref{eq:cascade-transfer},
+\[
+  180\sum w_h+3B_w
+  =10\sum_+\left(18w_hXN+18w_hY+6w_{h+1}u\right)+3T_w.
+\]
+The weight is constant on every exterior line. To bound the sum
+on the right put $g=(36,30,153,0,0,0)$ and take all entries beyond
+the displayed lists to be zero. Use the following price per hit:
+\[
+\begin{array}{c|rrrrrr}
+ Q_{k,h}&0&1&2&3&4&5\\\hline
+ 0&2520\\
+ 1&2520&2520\\
+ 2&2520&2430&2700\\
+ 3&2448&2160&2700&3132\\
+ 4&2448&2160&2700&3132&504\\
+ 5&2448&2160&2700&3132&504&1512
+\end{array}
+\]
+The following checks use only the 56 nonnegative triples with
+$h\le k$ and $u+k\le5$:
+\[
+ 18w_h\le Q_{k,h},\qquad
+ 9w_h+3w_{h+1}u+g_h(11-2h)u
+       \le Q_{k,h}+3g_hu^2.
+\]
+On $X$ we have $u=0$ and use the first inequality on each hit.
+At a positive window of $Y$ use the second on two hits, which
+exist by evenness. In both cases the conditions on the triple
+hold by the star and pair restrictions. Summed over positive
+windows, the quadratic terms are paid by the linear terms by
+Lemma~\ref{lem:layer-second}. The sum inside the factor ten is
+therefore at most the sum of all hit prices.
+
+An occurrence with parameter $k$ pays
+$2^{d-k}\sum_{h=0}^k\binom{k}{h}Q_{k,h}\le2520\cdot2^d$
+by the six row sums. Since
+$18\sum_{h=0}^5\binom5h3^{5-h}w_h=2489616$, multiplying the
+identity by $4^5$ yields~\eqref{eq:four-tariff}. At width four
+$T_w=0$, and dropping $B_w$ proves the first assertion.
+\end{proof}
+
+\begingroup\small\raggedright
+The integer checks are \texttt{Four.tariff}, \texttt{Four.ceiling}
+and \texttt{Four.value} in \texttt{FourTariff.lean}.
+The pooled estimate is \texttt{Four.pooled}; the last step is
+\texttt{Four.tariff\_balance} in \texttt{FourTerminal.lean}, with
+consequences \texttt{Four.covered} and \texttt{Four.sink\_four}.
+This coefficient is below one; the four-axis ledger settles
+the exterior alone, not the general terminal case.
+\par\endgroup

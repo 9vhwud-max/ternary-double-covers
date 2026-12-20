@@ -1,0 +1,155 @@
+\subsection{Exact tables at a four-line crossing}\label{sec:plane-cut}
+
+No position in either direction is required to be the star.
+Order the four symbols as $x,y,z,t$ along axis $i$ and $a,b,v,w$
+along axis $j$, using the former as column labels. Write $N(u,r)$
+for the mass at column $u$, row $r$. A \emph{tight frame} consists
+of rows $a,b$ and columns $x,y$, each having entries $0,2,2,2$
+in some order and each of their four intersections having mass two.
+There is no upper bound on the four unspecified entries.
+
+\begin{theorem}\label{th:plane-cut}
+Let $k$ count how many of rows $a,b$ are positive at $z$, and
+$\ell$ how many of columns $x,y$ are positive at $v$. Let $f,m$
+count the box occurrences spanning the inner rectangle
+$\{x,y\}\times\{a,b\}$ and the outer rectangle
+$\{z,t\}\times\{v,w\}$ respectively, in the odd-hit grid. Then
+$f\le1$, and $k=1$ or $\ell=1$ forces $f=1$. Moreover
+\[
+ \begin{pmatrix}N(z,v)&N(t,v)\\N(z,w)&N(t,w)\end{pmatrix}
+ = m\begin{pmatrix}1&1\\1&1\end{pmatrix}
+   + f\begin{pmatrix}\ell\\2-\ell\end{pmatrix}
+       \begin{pmatrix}k&2-k\end{pmatrix}.
+\]
+If $k=\ell=1$ and both axes are productive at $(x,a)$, all eight
+lines are productive, the entire plane lies in one island, and
+its mass is at least $24$. In particular no line of that frame
+can be intense.
+\end{theorem}
+
+\begin{proof}
+The odd-hit support of a box on the plane is empty or a rectangle
+on two rows and two columns. On a specified line the three positive
+positions form a triangle: each pair shares exactly one occurrence.
+This gives $f\le1$. If $k=1$, the occurrence joining $(x,a)$ to
+$(x,b)$ cannot extend to $z$ or $t$, since each of these columns
+contains a hole in one of the two rows. Thus it extends to $y$.
+The argument for $\ell=1$ interchanges the axes.
+
+At $(x,a)$ exactly one occurrence continues to $y$ and exactly
+one continues to $b$. The number continuing to neither equals
+the number continuing to both, namely $f$, since there are two
+occurrences in total. Those continuing to neither meet $(z,v)$
+precisely when both $(z,a)$ and $(x,v)$ are positive. The same
+reasoning applies at each of the four inner crossings. A rectangle
+through $(z,v)$ which meets no inner crossing must be the outer
+rectangle: using both outside columns on a specified row, or both
+outside rows on a specified column, would hit a hole. This proves
+the formula.
+
+With both pairs of holes misaligned, all outer entries are $m+1$,
+a positive even number. Every remaining line therefore has a
+hole, one entry of two and two entries of $m+1$. Its sum is two
+modulo four, so it is odd. The ranks of $i,j$ agree at their
+productive crossing. Following its two lines, each transverse
+odd line ties for minimum rank and has a hole, so it is productive.
+This puts the entire plane in the island. Its twelve positive
+entries give mass at least $24$, and each hole now belongs to
+at least two productive lines.
+\end{proof}
+
+The exact formula is \texttt{PlaneCut.block} in
+\texttt{PlaneCutBlock.lean}, using \texttt{PlaneCut.lean}.
+The island conclusions are \texttt{Skew.both},
+\texttt{Skew.plane\_in}, \texttt{Skew.mass} and
+\texttt{aligned\_pair} in \texttt{PlaneCutIsland.lean}.
+
+\subsection{Five light tables and a forced island crossing}\label{sec:light-cut}
+
+Call the whole plane \emph{light} if all its entries are at most two.
+The following test starts from only two intersecting intense lines,
+not from four triangles. Again, the star may occur anywhere in the
+ordering of either axis.
+
+\begin{theorem}\label{th:light-cut}
+Suppose that row $a$ and column $x$ are intense in a light plane.
+After ordering the other three symbols on each axis, the mass
+matrix divided by two must be one of the following five matrices.
+The row and column orders are $a,b,v,w$ and $x,y,z,t$, respectively.
+\[
+\begin{pmatrix}
+1&1&1&0\\1&0&1&1\\1&1&1&1\\0&1&1&0
+\end{pmatrix},\quad
+\begin{pmatrix}
+1&1&1&0\\1&1&0&1\\1&1&1&1\\0&0&0&0
+\end{pmatrix},\quad
+\begin{pmatrix}
+1&1&1&0\\1&1&1&0\\1&0&1&0\\0&1&1&0
+\end{pmatrix},\quad
+\begin{pmatrix}
+1&1&1&0\\1&1&1&0\\1&1&e&e\\0&0&e&e
+\end{pmatrix}
+\quad(e=0,1).
+\]
+Rows $a,b$ and columns $x,y$ are productive. Their twelve distinct
+positions belong to the same island and have total mass $18$ in
+the first case and $16$ otherwise.
+\end{theorem}
+
+\begin{proof}
+At the hole on column $x$, the row bit is zero since otherwise
+the hole would have two productive axes of the same minimum rank.
+There are an even number of odd rows by parity of the row bit down
+the column. Since $a$ is odd, exactly one other row $b$ is odd.
+The same argument gives exactly one other odd column $y$.
+Each odd line in a light plane is a triangle: it has mass at least
+six, at most eight, and two modulo four. Each new odd line ties
+for minimum rank at its crossing with an original line, and hence
+is productive. The three crossings on the original two intense
+lines are positive by uniqueness of the productive axis at their
+holes. Order the two remaining symbols so these holes are at
+$(t,a)$ and $(x,w)$.
+
+If $(y,b)$ is positive, Theorem~\ref{th:plane-cut} applies.
+Double misalignment is excluded. A single misalignment forces
+$f=1$ and $m=0$ by lightness. With both pairs aligned the four-unit
+increment is impossible, giving $f=0$ and $m=0$ or $2$.
+
+If $(y,b)$ is a hole, the two new lines have a common hole.
+Each outside row and column has even support size. These four
+parities leave two possible lower-right blocks in the halved
+matrix:
+\[
+ \begin{pmatrix}1&1\\1&0\end{pmatrix}
+ \quad\text{or}\quad
+ \begin{pmatrix}0&0\\0&1\end{pmatrix}.
+\]
+In the second case a box through $(t,w)$ must also use $y$
+in that row and $b$ in that column. It would hit $(y,b)$,
+a contradiction. Finally the union of the four productive
+lines lies in the island by closure. Its mass is $24$ minus
+the mass of the four intersections.
+\end{proof}
+
+\begin{corollary}\label{cor:plane-island}
+If every component has size at most five, every deficient island
+contains two intersecting intense lines. Their plane either contains
+an entry of mass at least four or has one of the five tables above.
+In the light case there is a twelve-window subset of the island of
+mass at least sixteen. The heavy entry in the other case need not
+be in the island.
+\end{corollary}
+\begin{proof}
+The island bridge estimate forces a strained cluster line in the
+island. It has at least three intense contacts. Take any one;
+the intersection belongs to the island by closure. All masses are
+even, giving the dichotomy.
+\end{proof}
+
+\texttt{PlaneCutLight.lean} constructs the productive strip and
+proves \texttt{Strip.cover} and \texttt{Strip.mass}.
+\texttt{PlaneCutCases.lean} proves \texttt{PlaneCut.named},
+\texttt{isolated} and \texttt{classify}. The deficient-island
+corollary is \texttt{PlaneCut.island\_witness} in
+\texttt{PlaneCutWitness.lean}. The list is a necessary local test,
+not a claim of global realizability of every table.

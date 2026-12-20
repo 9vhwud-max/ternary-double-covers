@@ -1,0 +1,101 @@
+\subsection{A projection bound for deficient cores}\label{sec:extra-size}
+
+\begin{theorem}\label{th:extra-size}
+Under the hypotheses of Theorem~\ref{th:core-size} there must be
+at least 98 positive positions and at least 99 holes, hence at least
+197 positions. This holds in arbitrary dimension.
+\end{theorem}
+\begin{proof}
+Keep the notation and the family of marked lines from
+Theorem~\ref{th:core-size}. Let $C(t)$ be the elementary three-point
+capacity of Section~\ref{sec:island-size}, obtained by iterating
+\eqref{eq:three-caps} without parity restrictions. Thus $C(0)=C(1)=0$,
+and for $t>1$ we maximize
+$C(a)+C(b)+C(c)+C(e)+U(a,b,c,e)$ over sorted partitions of $t$
+with $a<t$. Only $t\le43$ will be needed.
+
+\emph{Collision bound.}
+Choose a participating direction $i$ with $t$ marked lines and a
+section perpendicular to $i$ with $a$ positive points and $M_a$
+internal marked lines. Project the $t$ lines onto this section,
+obtaining a set $V$ of $t$ points. Among the $n-a$ positive points
+off this section, at least $2t$ project into $V$.
+
+Fix $j\ne i$. If a $j$-line projects to a line containing at least
+three points of $V$, its $(i,j)$-plane contains at least three
+marked $i$-lines. By the parity argument in the proof of
+\eqref{eq:core-pair}, this plane contains at most one marked
+$j$-line. Hence all marked lines of this type in directions other
+than $i$ project to distinct three-point lines of $V$, and there
+are at most $C(t)$ of them. Write $F$ for their number. Every other marked line off the section,
+apart from the $i$-lines themselves, consumes a positive point
+whose projection is not in $V$. Each such point can be used at
+most $k-1$ times, where $k$ is the number of participating
+directions. This proves
+\begin{equation}\label{eq:extra-project}
+ M\le M_a+t+F+(n-a-2t)(k-1),\qquad F\le C(t).
+\end{equation}
+
+\emph{Merging two projections.}
+Suppose the sorted section sizes are $a\ge b\ge c\ge e=0$, and
+$b\le43$. Each of the $t$ lines now has its three points in the
+first three sections, so $V$ lies in the projected positive sets
+of both the second and third sections. In each of these sections,
+take the internal marked lines and add all $F$ projected lines,
+suppressing duplicates. Each resulting family consists of distinct
+lines supported on at least three positive points of its section.
+Moreover, a projected line can duplicate an internal marked line
+in \emph{at most one} of these sections: otherwise its plane
+would have three marked $i$-lines and two transverse marked lines.
+Thus $M_b+M_c+F\le C(b)+C(c)$. Since $M_b+M_c=M-M_a-t$,
+\eqref{eq:extra-project} yields a second bound
+\begin{equation}\label{eq:extra-merge}
+ 2M\le 2(M_a+t)+C(b)+C(c)+(n-a-2t)(k-1).
+\end{equation}
+
+\emph{Revised capacity table.}
+The following values $g_n$ bound $M$ for $0\le n\le97$:
+\[
+\begin{array}{c|rrrrrrrrrr}
+0\text{--}9&0&0&0&1&1&2&2&3&4&4\\
+10\text{--}19&5&6&6&7&8&9&10&10&12&12\\
+20\text{--}29&13&15&15&16&18&18&19&20&21&21\\
+30\text{--}39&22&23&24&25&26&27&28&29&30&31\\
+40\text{--}49&33&33&34&36&37&38&39&40&41&42\\
+50\text{--}59&44&45&45&47&48&49&50&52&53&54\\
+60\text{--}69&56&57&58&60&61&61&64&64&65&68\\
+70\text{--}79&68&69&72&72&73&74&75&76&77&78\\
+80\text{--}89&80&80&81&82&84&85&86&87&88&89\\
+90\text{--}97&90&91&92&93&94&95&96&97
+\end{array}
+\]
+As before, suppose inductively that $M>g_n$, take a least-used
+direction and a largest section, and write $a\ge b\ge c\ge e$
+for the sorted section sizes. Put $s=g_a+g_b+g_c+g_e$ and
+$q=\lfloor(4g_n+3)/n\rfloor$. Then $kt\le M\le s+t$ and
+\[
+ 1\le t\le\min\{\lfloor n/4\rfloor,\lfloor(b+c+e)/2\rfloor,
+                   c+e,\lfloor s/q\rfloor\}.
+\]
+In particular $k-1\le\lfloor s/t\rfloor$. By \eqref{eq:extra-project}
+and induction we now have
+\[
+ M\le\min\{s+t,\ g_a+t+C(t)+(b+c+e-2t)\lfloor s/t\rfloor\}.
+\]
+If $e=0$ and $b\le43$, also take the minimum with half of the
+right-hand side of \eqref{eq:extra-merge}, substituting $g_a$ for
+$M_a$ and $\lfloor s/t\rfloor$ for $k-1$. The resulting bound is
+at most $g_n$. We check this over the indicated range of $t$,
+grouping the last two sections by $z=c+e$ and replacing $g_c+g_e$
+by its maximum for fixed $b,z$, as in Theorem~\ref{th:core-size}.
+All bounds and the range of $t$ are monotone in $s$. If the
+grouped bounds fail, the check visits each admissible $e$ and uses
+either $s+t$ with the exact $s$ or the merge bound. This proves the table. Every $g_n\le n$, proving the claim.
+\end{proof}
+
+The geometric bounds are in
+\texttt{ExtraSizeProject} and \texttt{ExtraSizeMerge}. The arithmetic
+is checked by kernel reduction in \texttt{ExtraSizeTable}.
+The last step is an induction in the module \texttt{ExtraSize}.
+Its applications are \texttt{Extra.core\_size} and
+\texttt{Extra.closed\_size}.

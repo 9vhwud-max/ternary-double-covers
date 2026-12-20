@@ -1,0 +1,315 @@
+\section{Simultaneous competition in several blocks}\label{app:parts}
+
+We use the exterior estimates of Section~\ref{app:competition}
+twice, selecting minimum-rank odd directions separately in two
+groups of axes. The key gain comes from the windows where both
+groups are active. To use it for arbitrarily many blocks we must
+also control the number of windows with just one active block,
+without counting the completely inactive windows more than once.
+
+\subsection{Heavy positions and marked exterior lines}
+\label{sec:outer-rich}
+
+Keep the hypotheses of Lemma~\ref{lem:outer-local}. Let $Z,P,H$
+denote, respectively, the $K$-weighted counts of holes, positive
+windows and \emph{heavy} windows ($N\ge4$).
+
+\begin{lemma}\label{lem:outer-rich}
+One has $5Z\le6P$. If $K$ is supported on $X=1$ and $Z\le11H$,
+then
+\[
+                     122\sum K\le121\sum KN.
+\]
+\end{lemma}
+\begin{proof}
+Pay only one unit from each positive position, regardless of its
+mass. On each productive line the three payments $60/p,60/q,60/r$
+sum to at least five sixths of $60/t$ at the hole: this is immediate
+for $t\ge2$, and for $t=1$ the smallest sum is 50 by the same
+three-integer check as above. Sum with weights $K$. Every hole
+of nonzero weight is counted with total share 60, and each positive
+position contributes at most 60 before weighting. This gives
+$5Z\le6P$ without spending any of the excess mass at heavy windows.
+Now $\sum KN\ge2P+2H$, and
+$121(2P+2H)-122(P+Z)=20(6P-5Z)+22(11H-Z)\ge0$.
+\end{proof}
+
+For an exterior hole $x$ mark a selected direction $i$ if there
+is at least one heavy position on its line. Let $D(x)$ count
+these directions, setting $D=0$ off the exterior holes.
+
+\begin{lemma}\label{lem:outer-dirty}
+If the exterior width is at most five and $K$ is constant on
+every selected exterior line, then $2\sum KD\le5H$.
+\end{lemma}
+\begin{proof}
+Each marked line contains two or more heavy positions. Indeed if
+there were just one, the masses would be $0,2,2,a$ with $a\ge4$.
+The line inequality gives $a\le4$, contradicting the line sum
+$2\bmod4$ on an odd line. Count heavy incidences on all marked
+lines, weighting the line at its unique hole. At each heavy window
+the incident marked directions are selected there as well, hence
+all lie among at most five exterior members of one component.
+\end{proof}
+
+These estimates are \texttt{Outer.ratio\_holes},
+\texttt{Outer.rich\_ratio}, \texttt{Outer.dirty\_heavy} and
+\texttt{Outer.dirty} in \texttt{OuterRich.lean} and \texttt{OuterDirty.lean}.
+
+\subsection{A light crossing between uncoupled groups}\label{sec:clean-cross}
+
+Let $A$ be a set of axes with no arrows in either direction between
+$A$ and its complement. Fix $i\in A$ and $j\notin A$. A
+\emph{clean crossing} is a hole at which both fields $G_i,G_j$
+are odd and all entries on the two crossing lines have mass at
+most two. There is no minimum-rank requirement here.
+
+\begin{lemma}\label{lem:clean-cross}
+A coordinate plane in these directions contains at most one clean
+crossing. If it contains one, each of the nine positions off its
+two lines has mass divisible by four, and at least six of the nine
+have mass at least four.
+\end{lemma}
+\begin{proof}
+Write $x$ for the crossing and $x_i,x_j,x_{ij}$ for the results
+of changing its $i$-symbol, its $j$-symbol or both, with both new
+symbols different from the originals. The absence of arrows ensures
+that $G_i$ stays odd at $x_j$ and $G_j$ stays odd at $x_i$.
+Thus every $G_k$ with $k\in A$ is unchanged by the two displayed
+$j$-moves, and every $G_k$ with $k\notin A$ is unchanged by the
+two $i$-moves. The same holds termwise in the carry, since the
+star status of $k$ is unaffected by these moves. Hence
+\[
+ \gamma(x)+\gamma(x_{ij})\equiv
+ \gamma(x_i)+\gamma(x_j)\pmod2.
+\]
+The three noncentral entries of each crossing line have mass two
+by the odd-line lower bound of six. The carry identity now gives
+$N(x_{ij})\equiv0\pmod4$.
+
+Each of the three parallel $j$-lines not through $x$ has one entry
+of two and three multiples of four. If at most one of the latter
+were positive, the largest entry would exceed the sum of the
+others, impossible for a line. This proves the six-position bound.
+It also excludes any other clean crossing on these three lines;
+on the original $j$-line there is no other hole.
+\end{proof}
+
+In \texttt{CrossPlane.lean} the carry identity is
+\texttt{Outer.cross\_mod}. The row comparison, heavy count and
+uniqueness are \texttt{cross\_row}, \texttt{cross\_high} and
+\texttt{cross\_unique}, respectively.
+
+\subsection{The price of simultaneous activity}\label{sec:joint-groups}
+
+For a group $A$ of axes let $X_A$ indicate that some $G_i$, $i\in A$,
+is odd, and select the odd axes of lowest rank within $A$ as in
+Lemma~\ref{lem:exterior}. Its width is the largest intersection
+size with one strongly connected component. Selection here is
+\emph{before} the removal of lines without a hole.
+
+\begin{theorem}\label{th:joint-groups}
+Let $A$ have no arrows to or from its complement, and let
+$B\subseteq A^c$. Suppose both $A$ and $B$ have width at most
+five. Let $K$ be a nonnegative integer weight supported on
+$X_A=X_B=1$ and constant on every line selected within either
+group. With $Z,P,H$ defined as in Lemma~\ref{lem:outer-rich},
+\[
+      6Z\le55H,\qquad 622\sum K\le605\sum KN .
+\]
+\end{theorem}
+\begin{proof}
+Write $D_A,D_B$ for the counts of marked directions from
+Lemma~\ref{lem:outer-dirty}. Let $C(x)$ count clean crossing pairs
+$(i,j)$ at $x$ with $i$ selected within $A$ and $j$ selected
+within $B$. At a hole of positive weight there is at least one
+selected axis on either side. If neither side has a marked
+direction, every such pair gives a clean crossing. Consequently
+\[
+        Z\le\sum K D_A+\sum K D_B+\sum K C.
+\]
+
+Fix a pair $(i,j)$. On a plane containing a counted crossing,
+both selections persist throughout the plane. Indeed moving
+along $i$ preserves its own selection and does not affect any
+$B$-bit, and moving along $j$ preserves its own selection and
+does not affect any $A$-bit. In particular $K$ is constant on
+this plane, though constancy on arbitrary planes is not assumed.
+By Lemma~\ref{lem:clean-cross} there are at least six heavy
+positions there and only one crossing for this pair. Summing
+over planes and then pairs gives $6\sum K C\le25H$: at a heavy
+window at most five axes are selected on each side, since tied
+ranks lie in the same component. Each marked-direction sum is
+at most $5H/2$, so $6Z\le(15+15+25)H$.
+
+Apply Lemma~\ref{lem:outer-rich} on side $A$ for $5Z\le6P$.
+Now $\sum K=P+Z$ and $\sum KN\ge2P+2H$, whence
+\[
+ 605\sum KN-622\sum K
+ \ \ge\ 98(6P-5Z)+22(55H-6Z)\ \ge\ 0 .
+\]
+\end{proof}
+
+The weighted plane comparison is \texttt{Outer.pair\_weight}
+in \texttt{CrossGrid.lean}. Its sum and the two estimates are
+\texttt{pair\_budget}, \texttt{crossing} and \texttt{joint}
+in \texttt{CrossJoint.lean}.
+
+\subsection{Factoring counts and choosing one block}
+\label{sec:solo-arith}
+
+\begin{lemma}\label{lem:solo-product}
+Let $f,g$ be nonnegative integer functions on the four-letter
+window grid. If $f$ is unchanged by moves outside $A$ and $g$
+is unchanged by moves inside $A$, then
+\[
+                  4^d\sum_x f(x)g(x)
+                   =\left(\sum_x f(x)\right)\left(\sum_x g(x)\right).
+\]
+\end{lemma}
+\begin{proof}
+Induct on $d$, starting with the one window in dimension zero.
+Fixing the first symbol gives four instances of the induction
+hypothesis. Either the $f$-sums or the $g$-sums are the same in
+all four instances. Factor out that common sum, then multiply
+by four to recover the displayed identity.
+\end{proof}
+
+\begin{lemma}\label{lem:top-solo}
+For nonnegative integers $I,H$ and two nonempty equally indexed
+finite lists of nonnegative integers $S_i,W_i$, write $s=\sum_i S_i$.
+If
+\[
+       S_i(s-S_i)\le I W_i\quad\text{for every }i,\qquad
+       \sum_i W_i\le2H,
+\]
+then there is an index $k$ such that $4(s-S_k)\le8I+H$.
+\end{lemma}
+\begin{proof}
+Otherwise $r=8I+H+1$ satisfies $r\le4(s-S_i)$ for all $i$.
+In particular $r\le4s$. Multiplying by $S_i$ and summing gives
+$rs\le4I\sum_i W_i\le8IH$. Thus
+$r^2\le4rs\le32IH\le(8I+H)^2$, a contradiction.
+\end{proof}
+
+These are \texttt{Outer.independent} and \texttt{Outer.top\_solo}
+in \texttt{SoloArith.lean}. Neither argument divides by a count
+that might vanish.
+
+\subsection{Any number of parts}\label{sec:parts-selection}
+
+Assign each axis a colour in a nonempty finite index set, writing
+$A_i$ for the axes of colour $i$. Empty parts are allowed.
+The activity signature of a window is the vector
+$(X_{A_i})_i$. We impose two distinct conditions:
+\begin{itemize}
+\item \texttt{Split}: the endpoints of every arrow have the same
+colour.
+\item \texttt{LocalBits}: changing any symbol outside $A_i$
+preserves $X_{A_i}$, for each $i$, even when the changed axis is
+not odd.
+\end{itemize}
+The first condition concerns changes of individual fields along
+odd lines. The second concerns only one indicator per part, but
+on all lines. Both follow if each $G_j$ depends only on the
+symbols in its own part (\texttt{LocalFields}). We do not assume
+this stronger condition.
+
+Let $I$ count the windows with no active part, $S_i$ those with
+only part $i$ active, $s=\sum_i S_i$, and $J$ those with at least
+two active parts. Thus $I+s+J=4^d$.
+
+\begin{theorem}\label{th:parts}
+Assume \texttt{Split} and \texttt{LocalBits}, and suppose every
+strongly connected component has at most five axes.
+If for each $i$ at least one of
+\[
+ |A_i|\le7,\qquad \text{width of }A_i\le4,\qquad S_i\le9I
+\]
+holds, then $m\ge2^d$. If every part has at most seven axes, then
+\begin{equation}\label{eq:parts-ratio}
+                       3025m\ge3038\cdot2^d .
+\end{equation}
+In particular one may take arbitrarily many parts of size five.
+When each part has either size five or width at most four, the
+component-size hypothesis follows from \texttt{Split}, since
+every directed path stays inside a part.
+\end{theorem}
+\begin{proof}
+\emph{Selecting the part.}
+Let $W_i$ count windows having exactly two active parts, one of
+which is $i$. Then
+\[
+                S_i(s-S_i)=I W_i,\qquad \sum_i W_i\le2J.
+\]
+Indeed, the two tests for activity and inactivity in $A_i$ depend
+only on $A_i$. The tests that zero or exactly one of the
+\emph{other} parts is active depend only on its complement.
+Applying Lemma~\ref{lem:solo-product} to all four combinations,
+the resulting two-by-two array of counts has determinant zero.
+The second assertion counts each window with exactly two active
+parts twice. Lemma~\ref{lem:top-solo} gives an index $k$ with
+\begin{equation}\label{eq:parts-choice}
+           4R\le8I+J,\qquad M=S_k,\quad R=s-M .
+\end{equation}
+
+\emph{Pricing the classes.}
+Write $N_I,N_M,N_R,N_J$ for the sums of $N$ in the four disjoint
+classes just counted. The signature stays fixed along every odd
+line: the changed coordinate remains odd in its own part, and
+the other activity indicators are unchanged by \texttt{LocalBits}.
+All idle windows have zero carry. Applying
+Lemma~\ref{lem:outer-local} with the full set of axes to the two
+single-activity classes separately, we obtain
+\[
+   N_I\ge2I,\qquad N_M\ge10M/11,\qquad N_R\ge10R/11.
+\]
+For each signature with at least two active parts, choose one
+of them, depending only on the signature. For fixed choice $i$,
+apply Theorem~\ref{th:joint-groups} to $A_i$ and its complement
+with weight the indicator of this choice. These weights are
+constant on the required lines, and \texttt{Split} gives the
+arrow condition. Every window counted by $J$ is used exactly
+once. Thus $N_J\ge622J/605$.
+
+\emph{Using the idle windows once.}
+Set $E=N_I+N_M-I-M$. If the selected part has width at most
+four, Theorem~\ref{th:outer-ledger} on that part with weight the
+indicator of the $M$-class gives $N_M\ge M$, hence $E\ge I$.
+If $M\le9I$, we have $E\ge I-M/11\ge2I/11$.
+In either case
+\[
+     2^d m-4^d\ \ge\ E-\frac R{11}+\frac{17J}{605}\ \ge\ 0
+\]
+by~\eqref{eq:parts-choice}.
+
+It remains to handle $|A_k|\le7$. The union of the $I$- and
+$M$-classes is precisely the set where all axes outside $A_k$
+have even field. By \texttt{LocalBits} it consists of whole
+$A_k$-fibres. Lemma~\ref{lem:whole-mask} and the modular bounds
+through dimension seven give $N_I+N_M\ge133(I+M)/128$.
+For size five the direct bound is $39(I+M)/32$. For the uniform
+estimate combine the first bound with the separate prices above:
+\[
+ E\ge\frac34\frac5{128}(I+M)+\frac14\left(I-\frac M{11}\right)
+   =\frac{143}{512}I+\frac{37}{5632}M
+   \ge\frac{589I+13M}{3025}.
+\]
+This convex combination does not charge the idle windows twice.
+Using $4^d=I+M+R+J$ gives
+\[
+ 3025\cdot2^d m-3038\cdot4^d
+     \ \ge\ 72(8I+J-4R)\ \ge\ 0 .
+\]
+This proves the stronger estimate whenever the selected part has
+at most seven axes, in particular when every part does.
+\end{proof}
+
+The Lean files \texttt{BlockStates.lean} and
+\texttt{BlockPrices.lean} prove the signature identities,
+\texttt{pair\_rate}, \texttt{pivotal} and the class estimates.
+In \texttt{BlockTheorem.lean}, \texttt{separated} treats the
+size-five or width-four alternative, \texttt{all\_fives} proves
+the uniform ratio for size five, and \texttt{independent\_blocks}
+uses \texttt{LocalFields}. The general alternatives and the
+seven-axis ratio are \texttt{flexible} and \texttt{seven\_parts}.

@@ -1,0 +1,188 @@
+\section{A quantitative gain for arbitrary five-axis components}\label{app:toll}
+
+We return to the full coordinate graph. There is no limit on the
+number of components, and arrows between them are allowed. For an
+exact double cover by $m$ boxes in dimension $d$, use the ranks and
+productive directions of Section~\ref{sec:productive}. The key point
+is that a pure strained line cannot be surrounded entirely by other
+such lines in a light component fibre. Counting the exceptions gives
+a dimension-dependent improvement on Theorem~\ref{th:five-balance}.
+
+\subsection{Two missing directions force a forbidden square}\label{sec:full-fiber}
+
+The rank $r_i$ of axis $i$ includes the component tie-break, so
+two axes have the same rank exactly when they belong to the same
+strongly connected component. Call a set $K$ of windows \emph{closed
+at rank $r$} if changing any one coordinate of rank $r$ preserves
+membership in $K$. A line has the rank of its direction. Recall that
+a box occurrence marks a window if its intersection with the window
+has odd size; $N$ counts these marks.
+
+\begin{theorem}\label{th:full-fiber}
+Suppose every component has size at most five, $K$ is closed at rank
+$r$ and $N\le2$ on $K$. If every productive line of rank $r$
+in $K$ is pure strained, then there is no productive line of rank
+$r$ in $K$.
+\end{theorem}
+\begin{proof}
+Suppose there is such a line, in direction $i$. We first establish
+a two-letter rule: every other direction $j$ of rank $r$ is
+productive at exactly two of the three letter positions of the
+$i$-line. Indeed, wherever $G_j$ is odd on the line, $j$ ties for
+minimum rank. Its transverse line lies in $K$ and must have a hole:
+otherwise its four entries would all be two, contrary to the line
+sum being two modulo four. Thus $j$ is productive wherever $G_j$
+is odd. This bit vanishes at the star by purity, is odd somewhere
+by the four-competitor condition for strain, and has even sum over
+the four positions. This proves the rule on every productive line
+of rank $r$ in $K$.
+
+We next show how to transfer the marking occurrences between two
+rows. In a plane in $K$, let rows $a,b$ and columns $u,v$ all be
+pure strained lines, with $a,b$ distinct letters and $u,v$ distinct
+letters. Let $z$ be the third column letter. We claim that $(z,a)$
+and $(z,b)$ have the same marking occurrences. The unique occurrence
+joining $(u,a)$ to $(u,b)$ cannot also mark $(v,a)$: it would span
+all four inner crossings by the rectangle property of marks, which
+Theorem~\ref{th:two-corners} excludes since the unused ordinary
+corner has mass at most two. The three carriers on row $a$ form
+a triangle on the letters, so this occurrence marks $(z,a)$ and
+hence also $(z,b)$. The occurrence joining the two rows in column
+$v$ does likewise. They are distinct and account for both marks
+at each of $(z,a)$ and $(z,b)$.
+
+Now choose a letter position $X$ of the original $i$-line with
+productive degree at most three. Such a position exists in each
+of the four strain patterns. Since strain requires a component of
+size five, two other component directions $j,k$ are missing at $X$,
+meaning they are not productive there. Both are productive at each
+of the other two letter positions, by the two-letter rule. Fix one
+of those positions, $Y$.
+
+On the $j$-line through $Y$, exactly two letters carry productive
+$i$-lines. Change the $j$-coordinate of both $X$ and $Y$ to the
+other such letter, obtaining $X_j,Y_j$. In the $(i,j)$-plane, the
+two productive $i$-lines are the rows of the preceding argument;
+the two productive $j$-lines are the columns. Thus $X_j$ has the
+same marks as $X$. Likewise obtain $X_k,Y_k$ with the same marks
+at $X_k$ as at $X$.
+
+Direction $k$ is still missing at $X_j$. Otherwise both occurrences
+at $X_j$ would continue to the same other letter on its productive
+$k$-line: they both mark $X$ and $X_k$, so this follows by the
+rectangle property. A triangle has only one occurrence joining
+two given letters. Interchanging $j,k$ shows that $j$ is missing
+at $X_k$. The two-letter rule on the shifted $i$-lines now makes
+$k$ productive at $Y_j$ and $j$ productive at $Y_k$. The occurrence
+joining $X$ to $Y$ also marks $X_j,X_k$, hence $Y_j,Y_k$. It
+therefore spans all four crossings of the pure strained lines in
+the $(j,k)$-plane through $Y$: the two $j$-lines through $Y,Y_k$
+and the two $k$-lines through $Y,Y_j$. This again contradicts
+Theorem~\ref{th:two-corners}.
+\end{proof}
+
+The Lean proof uses \texttt{FullFold} for the equal marking sets,
+\texttt{FullRise} for the two-letter rule and
+\texttt{Offset.empty\_fiber} in \texttt{FullFiber} for the contradiction.
+
+\subsection{Counting the witnesses}\label{sec:fiber-ratio}
+
+\begin{theorem}\label{th:fiber-ratio}
+If every component has size at most five then
+\[
+ (142+133120d)\,2^d\ \le\ (143+146432d)\,m .
+\]
+The coefficient of $2^d$ in the resulting lower bound on $m$
+exceeds $10/11$ by $132/(11(143+146432d))$ for every fixed $d$.
+\end{theorem}
+\begin{proof}
+Let $Z$ count the holes, $D$ the holes that are not the zero of
+any pure strained line, and $H$ the windows of mass at least four.
+We first claim
+\[
+ Z\le D+1024d(D+H).
+\]
+For a hole of a pure strained $i$-line, vary all coordinates in the
+component of $i$, fixing the rest. The resulting fibre is closed at
+rank $r_i$. If it contains no window counted by $H$ or $D$, all
+its masses are at most two by evenness. Every productive line of
+rank $r_i$ in the fibre is then pure strained: its hole belongs to
+a pure strained line, and at such a hole there is only one productive
+direction. This contradicts Theorem~\ref{th:full-fiber}.
+Thus each of the $Z-D$ holes has a witness counted by $D$ or $H$.
+For fixed $i$ and fixed witness, at most $4^5$ windows can charge
+it since all coordinates outside the component agree. Summing over
+axes proves the claim.
+
+Put $V=4^d$, $M=2^dm$ and $B=11M-10V\ge0$. The unused price
+$E=10Z-\sum_\ell a_\ell$ in the final estimate of
+Appendix~\ref{app:offset} satisfies $E\ge10D$: each pure strained
+line is charged at its unique hole, at most once per hole and at
+most ten units. Keeping only the $E$ term in addition to the volume
+terms gives $1980D\le1080B$, or $11D\le6B$. Also, with $P=V-Z$
+positive windows, we have $2P+2H\le M$ by evenness and $5Z\le6P$
+by Theorem~\ref{th:five-balance}. These imply $22H\le B$. Therefore
+\[
+ 22V\le 11M+22D+1024d\,(22D+22H)
+      \le 11M+(12+13312d)B .
+\]
+Substitute $B=11M-10V$ and divide by $2^d$.
+\end{proof}
+
+The witness count and the final estimate are
+\texttt{Offset.witness\_count} in \texttt{FiberToll} and
+\texttt{Offset.fiber\_ratio} in \texttt{FiberRatio}.
+
+\subsection{Deleting each direction of a deficient island}\label{sec:delete-island}
+
+Let $K$ be a productive island as in Theorem~\ref{th:island}, with
+root $a$ and direction component $C$. Write $N_K=\sum_{x\in K}N(x)$.
+For $j\in C$, let $D_j$ count the holes of $K$ where $j$ is the
+only odd axis \emph{within} $C$. Other components may have odd
+fields at the same hole.
+
+\begin{theorem}\label{th:delete-island}
+Suppose every component has size at most five. For each $j\in C$
+use the bonus $B_j$ of Theorem~\ref{th:outer-ledger} with the
+exterior set $C\setminus\{j\}$. Then
+\[
+  60|K|+\sum_{x\in K}B_j(x)\le 60N_K+60D_j .
+\]
+In particular a true deficit $|K|-N_K>0$ requires at least this
+many holes of each of the distinct types counted by the $D_j$.
+
+If $C$ has no outgoing arrow, the exterior carry
+\[
+  \eta(x)=\sum_{k\notin C:\,x_k=*}G_k(x)\pmod 2
+\]
+is constant on $K$. At every hole counted by $D_j$,
+$x_j=*$ if and only if $\eta(a)=0$.
+\end{theorem}
+\begin{proof}
+Every window in the island has a globally productive axis in $C$:
+use the root direction or the last step of a productive walk.
+Thus the rank of $C$ is globally minimal among odd axes there.
+Every line productive in $C\setminus\{j\}$ that meets $K$ is
+therefore globally productive and lies entirely in $K$. The
+indicator of $K$ is constant on these lines.
+
+Write $X_j$ for the indicator of an odd axis in $C\setminus\{j\}$.
+This exterior has width at most four, so its tax vanishes. Applying
+\eqref{eq:outer-ledger} with the island indicator gives
+\[
+ 60\sum_{x\in K}X_j(x)+\sum_{x\in K}B_j(x)
+      =60\sum_{x\in K}X_j(x)N(x).
+\]
+Where $X_j=0$, positive windows pay for themselves, and the holes
+are precisely those counted by $D_j$. This gives the inequality.
+
+In the terminal case every productive step preserves all exterior
+bits, since an odd line changing such a bit would give an outgoing
+arrow. Exterior symbols also stay fixed. At a hole counted by
+$D_j$, the carry identity reads
+$\eta(a)+\mathbf 1_{\{x_j=*\}}\equiv1\pmod2$, proving the dichotomy.
+\end{proof}
+
+The Lean statements are \texttt{Cascade.deletion\_balance},
+\texttt{deletion}, \texttt{terminal\_carry} and \texttt{lone\_star}
+in \texttt{IslandDelete}.

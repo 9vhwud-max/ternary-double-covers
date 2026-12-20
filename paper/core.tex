@@ -1,0 +1,134 @@
+\section{A minimal deficit and its box footprints}\label{app:core}
+
+We first work in arbitrary dimension. In an island from
+Theorem~\ref{th:island}, choose just one productive line at
+each hole. All the windows of each chosen line must be retained.
+Pruning preserves this last requirement but \emph{not} closure
+under every productive move. This distinction permits a strong
+multiplicity reduction.
+
+\input{size.tex}
+
+\subsection{Deleting vertices together with their incident holes}
+\label{sec:prune}
+
+Call a set $U$ admissible if every hole in $U$ can be assigned
+a productive line contained in $U$. Each such line contains just
+its assigned hole. Write $N(U)=\sum_{x\in U}N(x)$.
+Among admissible subsets of a deficient island with $N(U)<|U|$,
+choose one of minimum size and call it a core. Fix \emph{any}
+assignment in this core. Write $P,Z$ for its numbers of positive
+positions and holes. Let $s(x)$ be the number of assigned lines
+through $x$; in particular $s=1$ at each hole.
+
+\begin{theorem}\label{th:trim}
+One has $|U|=N(U)+1$ and $s(x)\ge N(x)$ for all $x\in U$.
+Let $W$ be a nonempty subset of the positive positions meeting
+each assigned line in zero or at least two positions. Then
+\begin{equation}\label{eq:bulk}
+        2\sum_{x\in W}(N(x)-1)+2\ \le\ \sum_{x\in W}s(x).
+\end{equation}
+\end{theorem}
+\begin{proof}
+There is a hole. Deleting it preserves all other assignments, hence
+the deficit is exactly one. Deleting any nonempty positive set $W$
+and the holes of all assigned lines meeting $W$ again leaves an
+admissible set. If $q$ holes were deleted, minimality gives
+\[
+       |U|-|W|-q\le N(U)-N(W),\qquad
+       q\ge 1+\sum_{x\in W}(N(x)-1).
+\]
+For a singleton $q=s(x)$. Under the stated intersection condition
+$2q\le\sum_W s$, as claimed.
+\end{proof}
+
+\begin{theorem}\label{th:light-core}
+Put $H=\{x\in U:N(x)\ge4\}$. If $H$ is nonempty then
+$\sum_H s\ge 6|H|+2$. In particular, if all assigned degrees
+are at most six, then $N\in\{0,2\}$ on $U$, $Z=P+1$ and every
+assigned line has masses $0,2,2,2$ in some order. This applies
+when the component size bound is six or smaller.
+\end{theorem}
+\begin{proof}
+If an assigned line met $H$ just once, its masses would be
+$0,2,2,a$ with $a\ge4$. A single box contributes either zero
+or two odd hits on this line. It follows that $a\le2+2=4$:
+each hit at the large entry must be matched elsewhere. But
+$0+2+2+4$ is zero modulo four, whereas a productive line has
+sum two modulo four by the odd field condition. Thus $H$
+satisfies~\eqref{eq:bulk}. All assigned directions at a position
+are productive and therefore in the same component. This proves
+the degree assertion. Finally $N(U)=2P$ if $H$ is empty.
+\end{proof}
+
+In Lean, \texttt{FootCore.lean} defines \texttt{Runs} and
+\texttt{Irreducible}. Its \texttt{core\_law} is independent of
+the assignment chosen at minimum size. The general deletion bound
+and the multiplicity reduction are \texttt{bulk}, \texttt{paired},
+\texttt{mass\_drop} and \texttt{tight} in \texttt{FootTight.lean}.
+Nothing here excludes large entries \emph{outside} $U$.
+
+\input{coresize.tex}
+\input{extra.tex}
+
+\subsection{Edges carried by the same physical box}\label{sec:foot}
+
+For an occurrence $b$ let $A_b$ be its odd-hit positions in $U$,
+$n_b=|A_b|$, and $e_b=\sum_{x\in A_b}s(x)$. All $A_b$ lie
+in the positive part of $U$. An assigned line meeting $A_b$ meets
+it twice, at the two ends of an edge of the Boolean cube of this
+box: a singleton side hits the star and its letter oddly, and a
+pair side hits just its two letters oddly. Thus $e_b$ counts
+\emph{directed} edge ends, not lines.
+
+\begin{lemma}\label{lem:edge-cap}
+Let $F(n)=2\sum_{0\le j<n}\operatorname{popcount}(j)$, where the
+popcount is the number of binary ones. For $n_b\le32$ we have
+$e_b\le F(n_b)$. In fact only even parity of the marked ends
+on each coordinate line and containment in the box are needed.
+\end{lemma}
+\begin{proof}
+Split at one coordinate into the two possible odd letters for
+the box. If the sizes are $a,b'$, the marked ends in this direction
+are paired across the split, at most $2\min(a,b')$. The other
+directions are internal to the two halves. Induct on dimension,
+starting with no edges. The only numerical step is
+\[
+  F(a)+F(b')+2\min(a,b')\le F(a+b')\qquad(a+b'\le32),
+\]
+verified in the Lean kernel by enumerating all bounded pairs.
+\end{proof}
+
+\begin{theorem}\label{th:foot}
+In any core, each box meeting it has $n_b\ge6$ and $e_b\ge2n_b+2$.
+At least one box has $n_b\ge11$ and $e_b>3n_b$.
+If $n_b\le32$ for all boxes, the number $m_*$ of occurrences
+meeting the core satisfies
+\[
+          256m_*+57N(U)+78\le182P .
+\]
+\end{theorem}
+\begin{proof}
+Apply~\eqref{eq:bulk} to $A_b$ when nonempty. For $1\le n\le5$,
+$F(n)<2n+2$, proving the first assertion.
+Summing the directed ends over boxes gives
+$\sum_b e_b=\sum_{x\in U}N(x)s(x)$. The positive positions
+have total assigned degree $3Z$. Wherever $N>2$ the degree
+is at least four by Theorem~\ref{th:trim}. Hence
+\[
+ \sum_b e_b\ \ge\ 6Z+4(N(U)-2P)
+      =10N(U)+6-14P\ \ge\ 3N(U)+6.
+\]
+As $\sum_b n_b=N(U)$, some box has $e_b>3n_b$. Since $F(n)\le3n$
+for $0\le n\le10$, this box has $n_b\ge11$.
+For $6\le n\le32$ the same finite table gives
+$13F(n)+256\le73n$. Sum over the nonempty footprints and use
+the preceding lower bound on directed ends.
+\end{proof}
+
+The edge recurrence is \texttt{Foot.edge\_bound} in
+\texttt{Foot.lean}; \texttt{FootPack.lean} proves the aggregate
+inequalities. The conclusions do not count distinct box types in
+the original cover. The theorem for components of size at most six,
+including the cardinality bound and the dense box, is
+\texttt{Foot.six\_core} in \texttt{FootFinite.lean}.

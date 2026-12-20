@@ -1,0 +1,194 @@
+\subsection{A five-direction case with pair sides}\label{sec:fiber-pair}
+
+Consider a list of $M$ boxes in a ternary $d$-grid. Each box has
+two letters on every axis. We require multiplicity either zero or
+two everywhere, not necessarily two on the whole grid. Write $t_i$
+for the number of lines in direction $i$ lying wholly in the support,
+and $T=\sum_i t_i$. A word specifies the omitted letters of a box.
+
+\begin{theorem}\label{th:fiber-pair}
+For $1\le d\le5$ one has $T\le2^{d-1}M$, the number of support points.
+For $d=5$ necessarily $M\le10$.
+\end{theorem}
+
+In the odd-hit grid this applies when every projected side avoids a
+fixed fourth symbol in its direction, and the positive multiplicities
+are all two on the whole fibre, not just on a mask. Indeed, each productive line then has its hole at that
+fourth symbol, and arises from a full ternary line. Such holes are
+distinct, since a position with two fourth symbols cannot lie on a
+productive line. Thus the full support has at least as many points as there
+are productive holes. This comparison of totals does not bound
+the number of holes for an arbitrary subset of the support. The statement does not assume the fourth symbol
+is the star; it does require the same choice throughout each axis.
+
+\begin{proof}
+Fix an axis and let $x\le y\le z$ be its three letter frequencies
+among omitted words. At any projected point, counts from the three
+omission classes must have all pairwise sums in $\{0,2\}$. Thus the
+counts are $000$, $111$, or a permutation of $200$; precisely $111$
+gives a full line. In each class the number of projected points
+covered once is therefore $t=t_i$. Every two projected boxes meet.
+Consequently, with $p=2^{d-1}$,
+\[
+ t+x(x-1)\le px,\qquad x=1\ \Longrightarrow\ t=p.
+\]
+In fact $px-t$ counts the sum of intersection sizes over ordered
+pairs of distinct occurrences in that class. The three slices are
+obtained by deleting one class at a time. Their box counts are
+$y+z,x+z,x+y$; their full-line totals $a,b,c$ satisfy
+\[
+             T=t+a+b+c .
+\]
+For any other direction $j$ the counts of full $j$-lines in these
+slices sum to $t_j$. Likewise each of its letter frequencies $Y$
+sums across the slices to $2Y$.
+
+Here is the small-dimensional arithmetic used in the proof. The
+entries give necessary values of $T$, with dashes indicating
+impossibility. $M=0$ gives $T=0$; $M=1$ is impossible.
+\[
+\begin{array}{c|rrrrrrrr}
+d\backslash M&2&3&4&5&6&7&8&9\\ \hline
+1&0&1&-&-&-&-&-&-\\
+2&0&2&4&-&-&-&-&-\\
+3&0&4&8&12&18&-&-&-\\
+4&0&8&16&24&32,36&44&56&72
+\end{array}
+\]
+For reproducibility the following is the complete recurrence, starting
+in dimension zero with $(M,T)=(0,0),(2,0)$. If $B$ is the largest
+previous box count then $2M\le3B$. For each $M$, range over sorted
+nonnegative triples summing to $M$ and all $a,b,c$ in the preceding
+row at the indicated slice counts. Use the bounds on $t$ above and
+record $(T,t)$ with $T=t+a+b+c$. Retain $T$ only when the records
+include both $dt\le T$ and $dt\ge T$ (possibly the same record).
+This is necessary by averaging. In dimension four at $M=8$ the
+initial test also allows $(T,t)=(56,12)$ on individual axes, but
+$t\le14$ everywhere forces equality $t=14$ on every axis.
+Substituting the retained totals into the same test gives the
+following needed restrictions on four-dimensional columns:
+\[
+\begin{array}{c|c|l}
+M&T& (xyz,t)\\ \hline
+6&36&(006,0)\ \text{or}\ (222,12)\\
+7&44&(115,8)\ \text{or}\ (223,12)\\
+8&56&(233,14)\\
+9&72&(333,18)
+\end{array}
+\]
+In particular $M=6,T=36$ requires a class of size six on some
+axis, by averaging.
+
+Now take $d=5$. For $M\le10$ choose an axis with $5t\le T$.
+A four-dimensional slice of size $m$ has deficit $8m-T_{\rm slice}$
+at least zero, at least $8$ for $2\le m\le8$, at least $12$ for
+$2\le m\le7$, and at least $16$ for $2\le m\le5$. If $x=0$ then
+$t=0$. If $x=1$ the deficits total at least $16=t$: either $x+y\le5$
+or the two smaller slices both have size at most eight. If $x\ge2$
+the deficits total at least $32$: all three sizes are in $[4,8]$,
+and either the smallest is at most five or the smaller two are
+at most seven since the sum is at most twenty.
+Thus in the last case $4T/5\le T-t\le16M-32\le 4(16M)/5$.
+The other cases give $T\le16M$ directly.
+
+Suppose $M=11$. All frequencies are at least two; deleting a class
+of size two leaves nine boxes and thus forces all other columns to
+have frequencies at least three in the original list. At most one
+column can therefore contain a two.
+
+We exclude a $344$ column. Its slices have sizes $8,7,7$. Any other
+column has frequencies at least three: a frequency of two could
+only split as $2+1+1=4$ over these slices. Both seven-box columns
+would then be $115$, all entries odd; an entry of three in the
+eight-box column would give an odd sum instead of twice a frequency.
+Hence all columns have type $335$ or $344$. No six-box slice can
+have total $36$, as that would require a class of size six in the
+original list. Both types therefore give $T-t_i=144$, so every
+$t_i=36$. But another column seen in the three slices of the $344$
+column would give $14$ plus two terms in $\{8,12\}$, never $36$.
+
+There remain at least four $335$ columns. Their five-element classes
+have pairwise intersections of size at most one. Indeed, deleting
+either three-element class of the first column leaves an eight-box
+slice in which the other five-element class has at most three
+surviving elements. At least two of its elements were deleted each
+way. Already three such five-element classes require at least
+$3\cdot5-3=12$ distinct occurrences, a contradiction.
+
+If $M\ge13$, all frequencies are at least four and $M\le13$ by
+$2M\le27$. Thus every column is $445$, with slice sizes $9,9,8$.
+Every other frequency is at most four, since twice it is at most
+$3+3+3$, a contradiction. If $M=12$, choose a column with $5t\ge T$.
+Its type must be $336,345$ or $444$. In the first two cases
+$t\le42$ while $T-t$ is respectively at least $176$ or $172$,
+contradicting $T-t\le4t$. The $444$ type forces every other
+column to be $444$ by the same twice-frequency bound. Hence
+$T-t_i=168$ for all $i$, giving $t_i=42$.
+
+Finally any two occurrences then differ at three or more coordinates.
+Indeed, with each of the other ten words they must display three
+different letters somewhere, or the three boxes would intersect.
+Each differing coordinate accounts for at most four of those words.
+Fix a four-element omission class and project off its column.
+On each remaining axis its frequencies are $112$, by subtracting
+$233$ from $444$. Thus among the six unordered pairs there are in
+total four coordinate agreements, and no pair agrees twice on the
+remaining axes by the distance bound. The sum of pair intersections
+in projection is $6+4=10$, giving $t_i=4\cdot16-2\cdot10=44$,
+contrary to $42$.
+\end{proof}
+
+The Lean module \texttt{Ternary.FiberPair} proves
+\texttt{atMostTen}, \texttt{five} and the support-line formulation
+\texttt{supportBound}. The arithmetic table uses ordinary integer
+inequalities in Lean, not a list of representatives of box families.
+
+\paragraph{Sharpness.}
+Both five-axis inequalities in Theorem~\ref{th:fiber-pair} are
+equalities for a single list of ten boxes. In omitted-letter notation take
+\[
+\begin{array}{ccccc}
+22222&21111&12021&12210&02012\\
+20111&02120&22000&02201&12102
+\end{array}
+\]
+The ten boxes have multiplicities zero or two at all $3^5$ points.
+Their numbers of full lines in coordinate order are
+$(36,16,36,36,36)$, summing to $160$, also the support size
+$10\cdot 2^5/2$. The module \texttt{Ternary.FiberPairExample}
+checks the pointwise multiplicities and the five directional counts
+by kernel reduction and proves \texttt{FiberPair.sharp}.
+
+\paragraph{An incidence matching at equality.}
+The example also admits a bijection from its full lines to its
+positive points, assigning to each line a point lying on it.
+Consequently every subset of the full lines has at least as many
+distinct positive points in its union as it has lines.
+
+Here is a checkable certificate. Number the coordinates $0,\dots,4$
+in the displayed order and index points by $k=\sum_{i=0}^4x_i3^i$.
+Read the following digits from left to right, row by row,
+starting at $k=0$. A digit $i<5$ assigns the point to the line
+through it in direction $i$; $5$ denotes an unoccupied point.
+\[
+\begin{array}{c}
+\mathtt{345435115230403555023220115}\\
+\mathtt{230042555043230555352354555}\\
+\mathtt{404320115524542555042043115}\\
+\mathtt{302340555304024555524532555}\\
+\mathtt{024024555435245555203403555}\\
+\mathtt{253253555042330555430402555}\\
+\mathtt{403230115452352555240044115}\\
+\mathtt{542523555320403555404032555}\\
+\mathtt{230404115023204555335325115}
+\end{array}
+\]
+The digit is below five exactly at positive points. On each
+direction-$i$ line the number of digits equal to $i$ is one if
+the three digits are all below five and zero otherwise. These two
+checks imply the bijection: each positive point chooses a full line
+and each full line is chosen exactly once. The Lean module
+\texttt{Ternary.FiberPairMatching} checks the certificate by kernel
+reduction and proves the incidence, injectivity and surjectivity
+claims in \texttt{Matching.perfect}. This is a statement about
+the displayed example, not all extremal families.

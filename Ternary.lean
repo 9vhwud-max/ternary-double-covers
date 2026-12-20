@@ -21,6 +21,23 @@ import Ternary.NeighbourPrice
 import Ternary.GramBound
 import Ternary.SupportMixed
 import Ternary.Obstructions
+import Ternary.Feedback
+import Ternary.Concentration
+import Ternary.IslandSizeFinal
+import Ternary.FootSearch
+import Ternary.TripodCatalogue
+import Ternary.TripodScreen
+import Ternary.PartnerIsland
+import Ternary.RealMixedIsland
+import Ternary.PlaneCutWitness
+import Ternary.FiberPairMatching
+import Ternary.BasinSpill
+import Ternary.OffsetClearing
+import Ternary.BlockTheorem
+import Ternary.FiberRatio
+import Ternary.FourTerminal
+import Ternary.HardFaces
+import Ternary.IslandDelete
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -60,4 +77,40 @@ import Ternary.Obstructions
 * `Ternary.Root.root_bound`: signed tests at every root word.
 * `Ternary.Projection.many`, `pair_threshold`: exponential binary signature counts.
 * `Ternary.obstructions`: simultaneous requirements for any counterexample.
+* `Ternary.Active.Refine.ten_eleven`, `two_hubs`, `seven_components`: SCC bounds beyond size four.
+* `Ternary.Active.Refine.exists_pure`, `core_triangle`: a pure zero and conditional side rigidity.
+* `Ternary.Active.Prices.energy_bound`, `Refine.weighted_threshold`: joint contacts on priced lines.
+* `Ternary.Active.Refine.crossing`: several intense lines must meet the same productive line.
+* `Ternary.Active.Modular.eight_integer`: modular lower bound 248 in dimension eight.
+* `Ternary.Active.seven_active_strict`, `nine_eight`, `ten_eight`: bounds from active projections.
+* `Ternary.Active.feedback`, `nine_feedback`: simultaneous restrictions including repair complexity.
+* `Ternary.Active.concentration`: simultaneous deep witnesses, bounded islands and contact moments.
+* `Ternary.Active.Refine.Corner.square`, `light_table`: rigidity in two-dimensional sections.
+* `Ternary.Active.Wheel.deep_aligned`: a five-dimensional example realizing the local patterns.
+* `Ternary.Active.Refine.Foot.scarcity`: 192 eligible triples per missing box for components up to six.
+* `Ternary.Active.Refine.Foot.weighted_count`: the version with no component hypothesis.
+* `Ternary.Active.Refine.Foot.six_rigid`: six nonrepeating physical triples in one core.
+* `Ternary.Active.Refine.Foot.reduced_range`: a mask of at least 197 positions and 9 to 135 boxes.
+* `Ternary.Active.Refine.Foot.Mixed.still_accepted`: a counterexample to empty-screen exclusion.
+* `Ternary.Active.Refine.Foot.Mixed.noIsland`: separation of the full mixed pattern.
+* `Ternary.Active.Refine.Foot.Mixed.realCore`: a genuine deficient island with strict suffix budget.
+* `Ternary.Active.Refine.Foot.six_core`: elimination of all high multiplicities in a minimal core.
+* `Ternary.Active.Refine.PlaneCut.island_witness`: high entry or five light tables.
+* `Ternary.FiberPair.supportBound`: complete ternary lines versus support on at most five axes.
+* `Ternary.Active.Refine.Foot.Offset.clearing`: count only triples in adjusted-deficit islands.
+* `Ternary.Active.Refine.Foot.Offset.clearing_few`: 204 such triples cannot suffice.
+* `Ternary.Active.Refine.Cascade.sink_five`: strict bound for a terminal five with exterior width three.
+* `Ternary.Active.Refine.Cascade.compensation`: simultaneous strict coverage of any union of deficits.
+* `Ternary.Active.Refine.Cascade.many_exits`: disjoint spill witnesses if the terminal condition fails.
+* `Ternary.Active.Refine.Cascade.Outer.balance`: exact weighted exterior ledger through width five.
+* `Ternary.Active.Refine.Cascade.mixed_sink`: a strict mixed-fibre requirement at width four.
+* `Ternary.Active.Refine.Cascade.Four.sink_four`: joint terminal bound with a width-four exterior.
+* `Ternary.Active.Refine.Cascade.Outer.joint`: a strict mass premium on simultaneous activation.
+* `Ternary.Active.Refine.Cascade.Block.separated`: many independent fives with width-four groups.
+* `Ternary.Active.Refine.Cascade.Block.seven_parts`: a quantitative variant under the five-axis cap.
+* `Ternary.Active.Refine.Foot.Offset.fiber_ratio`: dimension-dependent gain for all components up to five.
+* `Ternary.Active.Refine.Cascade.hard_share`: remove all protected faces before charging mixed fibres.
+* `Ternary.Active.Refine.Cascade.one_control`: one varying axis per fibre suffices at width four.
+* `Ternary.Active.Refine.Cascade.deletion`: a separate hole count in every direction of an island.
+* `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

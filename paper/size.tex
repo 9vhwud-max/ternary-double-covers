@@ -1,0 +1,52 @@
+\subsection{Local directions and a grid capacity}\label{sec:island-size}
+
+Write $P,Z$ for the numbers of positive positions and holes in a
+deficient island. Since the local mass is at least $2P$, a deficit
+implies $Z>P$.
+
+A direction \emph{participates} if some productive line of that
+direction belongs to the island.
+
+\begin{lemma}\label{lem:participants}
+A deficient island has at least five participating directions.
+\end{lemma}
+\begin{proof}
+Suppose at most four participate. A positive position of productive
+degree $x$ pays $6-x$ along each of its productive lines, a total
+$x(6-x)\le9$. Each hole of degree $t$ charges $10-t$ to each line
+through it, a total $t(10-t)\ge9$ since $1\le t\le4$.
+On such a line the $t$ original productive directions contribute at
+most $3t$ incidences away from the hole. Each of at most $4-t$ other
+participating directions can appear at most twice: its field was
+even at the hole if it becomes productive on this line, and has
+even parity over the four positions. This is the pressure argument
+of Theorem~\ref{th:productive}, now restricted to the island by
+closure. The three positive positions thus pay in total at least
+$18-3t-2(4-t)=10-t$. Summing gives $9Z\le9P$, a contradiction.
+\end{proof}
+
+\noindent
+A useful separate observation concerns any set of $n$ positive
+positions in a four-letter grid. Mark lines containing at least
+three of these positions. Split by any coordinate and sort the four
+section sizes $a\ge b\ge c\ge e$. The lines in the splitting
+direction are disjoint and each uses at least two positions outside
+the largest section and at least one outside the two largest.
+Consequently their number is at most
+\begin{equation}\label{eq:three-caps}
+       U(a,b,c,e)=\min\{\lfloor n/3\rfloor,\lfloor(b+c+e)/2\rfloor,c+e\}.
+\end{equation}
+All other lines are counted in individual sections. This argument
+applies also to a subfamily of the lines.
+
+For reference, the bound obtained by iterating~\eqref{eq:three-caps}
+without any further structure is at most $n$ lines for $n\le43$.
+It allows 45 lines on 44 positions, and this is attained: take the
+45 points $x_3=0$ or $x_4=0$ in the ordinary ternary four-grid and
+delete one point satisfying exactly one of the two conditions.
+In this equality case one can exclude five participating directions
+by splitting a second time. The formal statements
+\texttt{SmallGrid.local\_capacity}, \texttt{SmallGrid.five\_not\_tight}
+and \texttt{Refine.island\_size} in the \texttt{IslandSize} modules
+give, in particular, $P+Z\ge91$. We give the stronger size argument
+below, using the parity fields as well as the geometry of the grid.

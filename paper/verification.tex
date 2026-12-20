@@ -1,4 +1,4 @@
-\section{Verification and scope}
+\section*{Verification and scope}
 The main Lean~4.37.1 project uses the standard library with no external
 packages. A word of length $d$ is an iterated product with
 $d$ coordinates, ending in the unit type. A side specifies either its
@@ -71,6 +71,83 @@ dimension at least nine, a component of size at least five, local
 branching, no independent block decomposition, more holes than non-holes,
 high collision cost for every split, a double singleton match at every
 root, and the signature bounds. These are necessary conditions only.
+
+\paragraph{Combined tests.}
+The Lean theorem \texttt{Active.feedback} extends
+\texttt{obstructions} by the active count, weighted contact tests
+and component restrictions. The following declarations are in
+\texttt{Ternary.Active.Refine}:
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Restriction or criterion & Lean statement\\\midrule
+Five-axis bound and density & \texttt{ten\_eleven}, \texttt{singleton\_density}\\
+Star witness & \texttt{exists\_pure}\\
+Hubs and intersections & \texttt{feedback\_core}, \texttt{crossing}\\
+Bounded component size & \texttt{two\_hubs}, \texttt{seven\_components}\\
+Unbounded component size & \texttt{sparse\_threshold}\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+In dimension nine \texttt{Active.nine\_feedback} also requires
+the repair size bound at every axis.
+
+\paragraph{Concentration and coexistence.}
+Theorem \texttt{Active.concentration} combines the previous conditions
+with the new witnesses. In the five-axis case a single line has both
+properties and two reciprocal crossings. Separately, six or more
+strained cluster lines are needed in one island of at most 1024
+windows. These need not be the deep lines counted in
+Theorem~\ref{th:bridge-deep}. The plane constraints are proved in
+\texttt{Corner.lean} and \texttt{CornerLight.lean}.
+The example \texttt{Active.Wheel.deep\_aligned} satisfies all the
+specified local conditions on five central lines, but has no small-size
+claim. We have not excluded their required concentration in a small
+cover.
+
+\paragraph{Local finite problem.}
+Theorem~\ref{th:finite-five} uses \texttt{Foot.reduced\_range},
+\texttt{Foot.screen\_iff} and \texttt{Foot.pair\_budget} in
+\texttt{Ternary.Active.Refine}. The core need not itself be
+an island. \texttt{PlaneCut.island\_witness} is stated for the
+original island, not the pruned core. For the separate support bound see
+\texttt{FiberPair.supportBound}; for equality see
+\texttt{FiberPair.sharp}.
+The finite numerical subproblems are checked by the Lean kernel.
+The premise of \texttt{Foot.by\_exclusion} is false by
+\texttt{Foot.screen\_not\_empty}. Theorems \texttt{Foot.six\_rigid}
+and \texttt{Foot.weighted\_count} give necessary conditions, not a
+proof that the inventory is always small. For the actual
+six-dimensional cover, \texttt{Foot.Mixed.realCore} verifies a
+deficient island, not a global shortfall. No exhaustive search of
+all mixed lists and masks is claimed.
+
+\paragraph{Compensation across islands.}
+In \texttt{Ternary.Active.Refine.Foot.Offset}, the theorem
+\texttt{clearing} counts only the triples billing a specified
+union of islands. Its consequences include the price test
+\texttt{clearing\_price} and the counting test \texttt{clearing\_few}. The bound \texttt{five\_floor} takes no
+catalogue as input. The theorem \texttt{Cascade.terminal} uses
+only the graph conditions and the hypothesis of an exact double
+cover. The matching in \texttt{Cascade.many\_exits} separates
+windows rather than coordinate axes.
+
+\paragraph{Block estimates.}
+The statements \texttt{Outer.balance} and \texttt{Outer.forced}
+record the exact payments and classify a deficit on one line.
+Theorems \texttt{mixed\_sink} and \texttt{Four.sink\_four}
+give different restrictions at exterior width four.
+Theorem \texttt{one\_control} allows the controlling axis to
+vary between fibres; \texttt{deletion} applies to any island.
+\texttt{Outer.joint} compares two groups at once;
+\texttt{Block.separated} and \texttt{Block.seven\_parts}
+use a partition with the explicit hypotheses \texttt{Split} and
+\texttt{LocalBits}. These are not consequences assumed of a
+general component partition. In contrast,
+\texttt{Foot.Offset.fiber\_ratio} requires only an exact double
+cover and the component size cap of five. The numerical checks
+in \texttt{scripts/recheck.py} are not proof inputs.
 
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older

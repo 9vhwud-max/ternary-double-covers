@@ -128,7 +128,7 @@ theorem of_width (ho : ∀ i j, changes L i j → r i ≤ r j)
   exact Nat.le_trans (by omega : sumI (newPeer L r i c) ≤ k)
     (Nat.le_mul_of_pos_right k hs.1)
 
-private theorem competitor (c : Window d) (i : Fin d) :
+theorem competitor (c : Window d) (i : Fin d) :
     allAt i (many L r i) c ≤ 4*many L r i c + 2*sumI (newPeer L r i c) := by
   classical
   have row (j : Fin d) : allAt i (fun w => tie L r i w j) c ≤
@@ -195,7 +195,7 @@ private theorem harmonic {p q v x y z w t D : Nat}
   simp only [Nat.add_mul,Nat.mul_add,Nat.mul_assoc,Nat.mul_left_comm k 2] at hm ⊢
   omega
 
-private theorem zero_line (N W T : Cut → Nat) (D k : Nat)
+theorem zero_line (N W T : Cut → Nat) (D k : Nat)
     (nt : ∀ u, 1 ≤ T u ∧ W u*T u=D)
     (pos : ∀ u, 2*N u ≤ sum4 N ∧ N u % 2 = 0)
     (hm : sum4 N % 4 = 2)

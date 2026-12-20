@@ -1,0 +1,149 @@
+\section{Concentration and integer contact moments}\label{app:concentration}
+
+\subsection{One connected region suffices}
+
+Join windows by the productive lines of Section~\ref{sec:productive}.
+A connected component of this undirected graph of \emph{windows}
+will be called an island. This is distinct from a strongly connected
+component of the directed graph of \emph{axes}. The two are related
+by the following reduction.
+
+\begin{theorem}\label{th:island}
+In any dimension, if $m<2^d$, there exists an island $U$ with
+\[
+           \sum_{C\in U}N(C)< |U|.
+\]
+It contains a hole, and all its productive directions belong to the
+same strongly connected component $B$ of the projection graph.
+Outside $B$ all windows in $U$ agree. Thus $|U|\le4^{|B|}$.
+\end{theorem}
+\begin{proof}
+The total over all windows is $2^dm<4^d$, so at least one island
+has a deficit. Equivalently, among sets closed under all productive
+moves with a deficit choose one of minimum cardinality. It cannot
+split into two nonempty closed subsets: the two deficits add.
+Some window in it must be a hole, hence it has a productive
+direction $i$. When following a productive line its direction stays
+productive. At a crossing all productive axes have the same rank,
+so by induction along a path they belong to the component of $i$.
+Each step changes only one coordinate in this component, proving
+the remaining assertions.
+\end{proof}
+
+\begin{theorem}\label{th:island-budget}
+Assume $h\le5$. For a set $U$ closed under all productive moves
+write $S_U$ for the number of positive windows in it with $T\le1$,
+and $B'_U$ for the number of strained cluster lines whose holes
+belong to $U$. Then
+\[
+     6|U|+2S_U\le6\sum_{C\in U}N(C)+B'_U.
+\]
+If $m<2^d$, some island has $|B|=5$, at most 1024 windows and
+$B'_U\ge6+2S_U$. In particular the threshold follows if every
+island containing a hole satisfies $B'_U\le5+2S_U$.
+\end{theorem}
+\begin{proof}
+The first transfer in Theorem~\ref{th:bridge} is local: the transfers
+cancel at each window, and the four-term estimates on a productive
+line stay inside $U$ as soon as it meets $U$. Lines outside
+the productive family have zero debit. This proves the inequality
+by restricting that argument to $U$, without using second-rank
+moves. In the island of Theorem~\ref{th:island} the deficit is an
+integer at least one. The presence of a strained line requires all
+four rival directions in addition to its own, so the component
+size is exactly five.
+\end{proof}
+
+The localization is \texttt{Refine.isolate} in \texttt{Island.lean}.
+The local count and threshold are in \texttt{IslandBudget.lean};
+see in particular \texttt{Refine.focus\_five}.
+The island conclusion counts \emph{strained cluster} lines.
+It does not assert that these six lines are pure. The correction
+for later odd ranks in Appendix~\ref{app:bridge} need not remain
+in this island. Also the restriction of $N$ to 1024 positions is
+not assumed to come from a five-dimensional exact cover.
+
+\subsection{A contact identity with no size cutoff}
+
+Write $P,Z$ for the numbers of positive windows and holes, respectively.
+For $z$ a hole let $t=T(z)$, and for each productive direction there
+let $r_i(z)$ be the sum of the three other $T$-values on its line.
+Write $R_z=\sum_i r_i(z)$ over just these $t$ directions.
+\begin{lemma}\label{lem:contact-moment}
+For every integer $k\ge0$,
+\[
+ \sum_{C:N(C)>0}(T(C)-k)(T(C)-k-1)
+   +(6k+3)\sum_{z:N(z)=0}T(z)
+ = k(k+1)P+\sum_{z:N(z)=0}R_z .
+\]
+\end{lemma}
+\begin{proof}
+Each productive line has one hole and three positive positions.
+Summing $T$ over positive windows thus gives three times its sum
+over holes. Summing $T^2$ over positive windows gives $\sum_z R_z$:
+at a position of degree $x$ there are $x$ lines, each carrying
+the value $x$ back to its hole. Expand the product. In particular
+the first sum on the left is nonnegative because the two roots
+are consecutive integers.
+\end{proof}
+
+Suppose that at every hole and for every productive $i$ there,
+$t+|R_i(z)|\le s$, using the rival set of Appendix~\ref{app:contacts}.
+This holds if $h\le s$, but also applies to larger components under
+the indicated local condition. By the parity argument,
+$r_i(z)\le3t+2|R_i(z)|\le 2s+t$.
+Take $b\ge s$ with $b+2s+1=6k+3$. Define three nonnegative costs
+\[
+\begin{aligned}
+ E_+ &=\sum_{C:N(C)>0}(T(C)-k)(T(C)-k-1),\\
+ E_0 &=\sum_{z:N(z)=0}\big[(2s+t)t-R_z\big],\\
+ E_m &=\sum_{z:N(z)=0}(t-1)(b-t).
+\end{aligned}
+\]
+Here $t$ varies with $z$. Put $E=E_++E_0+E_m$.
+
+\begin{theorem}\label{th:integral-scc}
+With these parameters one has
+\[
+     bZ+E=k(k+1)P,\qquad
+     2b\,4^d+2E\le(b+k(k+1))2^d m .
+\]
+In particular, take $k=\lfloor(2s+1)/3\rfloor$ and
+$b=6k+2-2s$. Then
+\[
+          m\ \ge\ \frac{2b}{b+k(k+1)}\,2^d .
+\]
+\end{theorem}
+\begin{proof}
+For a hole the identity
+$(6k+3)t=b+(2s+t)t+(t-1)(b-t)$ gives the first assertion from
+Lemma~\ref{lem:contact-moment}. Use $P+Z=4^d$ and $2P\le2^d m$
+for the inequality. The stated parameters satisfy $b\ge s$.
+Writing $2s+1=3k+a$, $0\le a\le2$, gives
+\[
+ 2b(s+5)-9(b+k(k+1))=a(3-a).
+\]
+So the new coefficient is strictly greater than $9/(s+5)$ when
+$s$ is zero or two modulo three. Otherwise the coefficients agree.
+\end{proof}
+
+\begin{center}
+\begin{tabular}{@{}c|ccccc@{}}
+$s$ & 5 & 6 & 7 & 8 & 9\\\hline
+$9/(s+5)$ & $9/10$ & $9/11$ & $3/4$ & $9/13$ & $9/14$\\
+Theorem~\ref{th:integral-scc} & $10/11$ & $14/17$ & $3/4$ & $16/23$ & $20/31$
+\end{tabular}
+\end{center}
+
+For $s=5$ this recovers the coefficient of
+Theorem~\ref{th:five-balance}, retaining all three costs.
+A violation would require $P<Z$, hence $E=12P-10Z<2Z$.
+In particular, for a singleton hole each missing contact out of
+eight contributes one to $E_0$, while a positive position of
+degree 5 contributes two to $E_+$. This distinguishes the costs
+of different patterns even when the branching axes agree.
+
+The identity and bounds are formalized in \texttt{ContactMoment.lean}
+and \texttt{MomentBound.lean}. See \texttt{Refine.moment},
+\texttt{Refine.exact\_budget}, \texttt{Refine.tuned} and
+\texttt{Refine.improvement}.

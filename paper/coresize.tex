@@ -1,0 +1,88 @@
+\subsection{A 173-window lower bound for a deficient core}\label{sec:core-size}
+
+\begin{theorem}\label{th:core-size}
+Suppose one productive line is chosen at each hole of a deficient
+set and every chosen line stays in the set. Then the set has at
+least 86 positive positions, at least 87 holes and hence at least
+173 positions. Neither minimality nor a bound on component sizes
+is required. The same estimates hold for a deficient island.
+\end{theorem}
+
+\begin{proof}
+Let $P$ be the positive set, $n=|P|$, and let $M$ be the number
+of chosen lines. Each chosen line has three points of $P$ and
+one actual zero of $N$. Different chosen lines have different zeros.
+Its field in the line direction is odd. These properties persist
+when we restrict to a coordinate section and discard the lines in
+the splitting direction. For the initial family, $M$ is the number
+of holes and thus $M>n$ by deficiency.
+
+\emph{Two directions.}
+Write $m_i$ for the number of chosen lines in direction $i$. We claim
+that for $i\ne j$,
+\begin{equation}\label{eq:core-pair}
+                     2(m_i+m_j)\le n .
+\end{equation}
+Fix the remaining coordinates. Suppose that $r$ rows in direction
+$i$ and $s$ columns in direction $j$ are chosen in this plane.
+Every intersection of a chosen row and column is positive, since
+their holes cannot coincide. If $r\ge3$ and $s>0$, there are exactly
+three chosen rows: a chosen column needs a hole outside these rows.
+The fourth row has odd $i$-field too, since the four field values
+have even parity in direction $j$. But all $s$ column holes lie in
+this row, so $s\le1$. Likewise $s\ge3$ implies $r\le1$. In all
+cases $rs\le r+s$, so the chosen rows and columns use at least
+$3(r+s)-rs\ge2(r+s)$ distinct points of $P$. Sum over planes.
+
+\emph{Capacity table.}
+We show by induction on $n$ that any family with the indicated
+properties has $M\le f_n$ for $n\le85$, where
+\[
+\begin{array}{c|rrrrrrrrrr}
+0\text{--}9&0&0&0&1&1&2&2&3&4&4\\
+10\text{--}19&5&6&6&7&9&9&10&11&12&12\\
+20\text{--}29&14&15&15&16&18&18&19&20&21&21\\
+30\text{--}39&23&24&24&25&27&28&29&30&31&32\\
+40\text{--}49&34&34&36&36&37&38&40&40&42&44\\
+50\text{--}59&44&45&48&48&49&50&52&52&54&56\\
+60\text{--}69&56&57&59&60&61&62&64&64&66&68\\
+70\text{--}79&68&69&72&72&73&74&76&77&78&79\\
+80\text{--}85&80&81&82&83&84&85
+\end{array}
+\]
+Every entry satisfies $\lfloor n/3\rfloor\le f_n\le n$.
+Suppose $M>f_n$. At least two directions participate since parallel
+lines are disjoint and use three points each. Write $k$ for the
+number of participating directions. Summing~\eqref{eq:core-pair}
+over their pairs gives $4M\le kn$. Choose a participating direction
+with the fewest lines, say $t>0$, and put
+\[
+                 q=\left\lfloor(4f_n+3)/n\right\rfloor.
+\]
+Here $n\ge3$, $q\ge1$ and $k\ge q+1$ since $kn\ge4M\ge4f_n+4$.
+In particular, $4t\le n$.
+
+Split along this direction. Sort the four section sizes as
+$a\ge b\ge c\ge e$, so $a<n$ and $a+b+c+e=n$. With
+$s=f_a+f_b+f_c+f_e$, induction gives $(q+1)t\le M\le s+t$.
+Combining $qt\le s$ with the disjoint-line bounds
+of~\eqref{eq:three-caps} yields
+\[
+ M\le s+\min\{\lfloor n/4\rfloor,\lfloor(b+c+e)/2\rfloor,
+                        c+e,\lfloor s/q\rfloor\}\le f_n.
+\]
+The last inequality is a finite arithmetic check. For each $b$
+and $z=c+e$, replace $f_c+f_e$ in $s$ by the maximum of
+$f_v+f_{z-v}$ over $0\le z-v\le v\le b$. Check the resulting
+upper bound for $0\le b\le a$, $0\le z\le2b$ and
+$3\le a+b+z\le85$. This proves the inductive step. Since
+$f_n\le n$, the initial deficient set must have $n\ge86$.
+\end{proof}
+
+\texttt{FootSizeGrid.lean} encodes the properties preserved by sections.
+\texttt{Grid.pair\_limit} in \texttt{FootSizePair.lean} proves
+\eqref{eq:core-pair}. \texttt{FootSizeTable.lean} checks both the
+pair maxima as upper bounds and the table recurrence by kernel
+reduction. In \texttt{FootSize.lean}, \texttt{Foot.grid\_capacity}
+proves the induction, \texttt{Foot.core\_size} applies to the chosen
+family and \texttt{Foot.closed\_size} to the original closed set.

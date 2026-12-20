@@ -1,0 +1,165 @@
+\section{From line intersections to feedback within a component}\label{app:contacts}
+
+We now combine the second moment of Appendix~\ref{app:dispatch}
+with the local changes of projected parities. Until the final
+corollaries the components may have arbitrary size.
+
+\subsection{Line weights and a local test}
+Give every line in direction $i$ a nonnegative integer weight
+$w_i(C)$, constant on the line. Require $G_i(C)=1$ on every line
+of positive weight and let
+\[
+ A(C)=\sum_i w_i(C),\qquad
+ K(C)=\sum_i w_i(C)\sum_{V\in\ell_i(C)} A(V),
+\]
+where $\ell_i(C)$ includes all four positions, including $C$.
+Assume $A(C)>0$ at every hole.
+
+\begin{theorem}\label{th:weighted-energy}
+There is a dispatch with a common positive budget $M$ per hole
+and energy $E$ such that
+\[
+   E + M^2 Z \le
+    M^2\sum_{C:N(C)=0}\frac{K(C)}{A(C)^2}.
+\]
+Consequently an average of at most ten on the right, before
+multiplication by $M^2$, proves $m\ge2^d$. This also holds when
+there are no holes, interpreting the test as a sum at most $10Z$.
+\end{theorem}
+\begin{proof}
+Take $M$ a common multiple of the positive $A(C)$, put $x(C)=M/A(C)$
+at holes, and zero otherwise. Use shares $w_i(C)x(C)$.
+Let $S_i$ be summation over the four positions of the $i$-line.
+Counting the sender itself for the moment, the received load at $V$
+is $\sum_i w_i(V)(S_ix)(V)$. Its square is at most
+\[
+    A(V)\sum_i w_i(V)(S_ix^2)(V).
+\]
+Indeed, apply weighted Cauchy--Schwarz, then use the fact that a
+positive-weight line has at most one hole. Sum over $V$ and interchange
+the two positions on each line; constancy of the weight gives
+$\sum_C x(C)^2K(C)$. Only the holes receive any extra load from
+counting the sender, precisely $M$ each, proving the inequality.
+Finish with Theorem~\ref{th:dispatch}.
+\end{proof}
+
+\subsection{Weighted productive rivals}
+
+Use the productive lines of Section~\ref{sec:productive} in arbitrary
+dimension, giving direction $i$ a positive integer price $a_i$.
+Take $w_i(C)=a_i$ on its productive lines and zero elsewhere. At a
+hole $C$, let $I(C)$ be the productive axes. For $i\in I(C)$
+let $R_i(C)$ consist of axes $j$ that are even at $C$ but productive
+somewhere on its $i$-line. Their rank equals that of $i$ because
+$i$ remains selected there, so they can all reach $i$.
+Set $B_i(C)=\sum_{j\in R_i(C)}a_j$.
+\begin{theorem}\label{th:weighted-rivals}
+A sufficient condition for the threshold is
+\[
+  \sum_{i\in I(C)}a_i B_i(C)\le 3A(C)^2
+           \quad\text{at every hole } C .
+\]
+In particular it suffices that $B_i(C)\le3A(C)$ for each such $i$.
+\end{theorem}
+\begin{proof}
+A direction productive anywhere on the line that was already odd
+at $C$ must belong to $I(C)$: it has minimum rank there and the
+hole is on its own line. Each new direction can occur at most twice
+by the parity rule. Therefore $S_i A(C)\le4A(C)+2B_i(C)$.
+Multiply by $a_i$ and sum over $I(C)$. The hypothesis gives
+$K(C)\le10A(C)^2$. Apply Theorem~\ref{th:weighted-energy}.
+\end{proof}
+
+Call an axis a \emph{hub} if it is the sole productive axis at
+some hole and has at least three new productive rivals there.
+Hubs are defined using the unweighted graph; they can be witnessed
+at different windows.
+
+\begin{corollary}\label{cor:two-hubs}
+If all components have size at most five and each size-five component
+has at most two hubs, then $m\ge2^d$. In fact any violation under the
+size cap requires a hole with a single productive axis, four new
+productive rivals, and at least two of the four themselves hubs.
+\end{corollary}
+\begin{proof}
+Give hubs price three and other axes price two. If $|I(C)|\ge2$,
+there are at most three new rivals for a given axis and $B_i\le9<3A$.
+For a sole non-hub there are at most two, so $B_i\le6=3A$. For a sole
+hub the inequality can fail only with four rivals of total price
+at least ten, requiring at least two other hubs in the same component.
+\end{proof}
+
+\begin{corollary}\label{cor:seven-components}
+If all components have size at most seven, and each component of
+size five through seven has at most one hub, then $m\ge2^d$.
+\end{corollary}
+\begin{proof}
+Charge two for a hub in a component of size at least five, one
+otherwise. Small components have at most three rivals, all of
+price one. In larger components, a sole hub has at most six
+rivals all of price one, and a sole non-hub has at most two rivals
+of total price at most three. With two or more productive axes
+there are at most five new rivals of total price at most six.
+These are the only uses of the size cap. Hence the conclusion holds
+even for larger components with the same one-hub condition and the
+same local caps of six and five new rivals.
+\end{proof}
+
+See \texttt{LineEnergy.lean},
+\texttt{WeightedRivals.lean} and \texttt{FeedbackCore.lean}.
+The two hub tests are alternatives, not a single mixed hypothesis.
+In particular the window witnessing Corollary~\ref{cor:two-hubs}
+need not be the pure strained window of Theorem~\ref{th:productive-star}.
+
+\subsection{Hubs must meet on actual lines}\label{sec:crossing}
+
+The hub criterion permits different axes to witness their branching
+at unrelated windows. We now show that some of the branching has to
+occur on lines that actually intersect.
+
+A \emph{contact} of a productive line is an intersection with
+another productive line. We count lines, so the same transverse
+direction can contribute at different positions. Say a productive
+line is \emph{intense} if its hole has $T=1$ and it has at least
+five contacts. For a line $\ell$ let $R$ count its contacts and
+$H$ those with intense lines. Equivalently, $R=\sum_{V\in\ell}T(V)-4$.
+On an intense line with $T=1$ at its hole all contacts are at the
+three positive positions. Each competing direction contributes at
+most twice, so every intense line is in a hub direction.
+
+\begin{theorem}\label{th:crossing}
+Suppose all components have at most five axes and $m<2^d$. Then
+some intense line meets productive lines in all four other directions
+of its component and satisfies
+\[
+        7\le R\le8,\qquad 2R+H\ge19 .
+\]
+It meets at least five other intense lines if $R=7$, and at least
+three if $R=8$.
+\end{theorem}
+\begin{proof}
+Give each intense line weight three, each other productive line
+weight two and the remaining lines weight zero. By
+Theorem~\ref{th:weighted-energy} there is a hole $C$ with
+$K(C)>10A(C)^2$. Thus on some productive line $\ell$ through
+$C$ we have $\sum_{V\in\ell}A(V)>10A(C)$. Write $t=T(C)$.
+The number of new rivals is at most $5-t$, so
+\[
+   \sum_{V\in\ell}T(V)\le 4t+2(5-t)=2t+10 .
+\]
+If $\ell$ is not intense, it costs only two at each of four
+positions. Hence
+$\sum A(V)\le3\sum T(V)-4\le6t+26$ on it, at most
+$20t\le10A(C)$ for $t\ge2$. For $t=1$, non-intensity instead gives
+$\sum T(V)\le8$ and $\sum A(V)\le20$. Both cases contradict the
+strict inequality.
+
+Thus $\ell$ is intense, $t=1$ and $A(C)=3$. Now
+$\sum A(V)=12+2R+H>30$. Since $H\le R\le8$, we obtain $R\ge7$,
+requiring all four other directions. The claimed alternatives follow.
+\end{proof}
+
+This is \texttt{Refine.crossing} in \texttt{Crossing.lean}.
+This argument alone does not establish purity. The two tests use
+different distributions of weight; Appendix~\ref{app:bridge}
+combines them by a transfer at each crossing.

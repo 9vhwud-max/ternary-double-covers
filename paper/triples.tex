@@ -1,0 +1,166 @@
+\section{Which triples can pay for a deficit?}\label{app:tripod}
+
+A two-box intersection counts a positive position. A triangle
+specifies the \emph{same three boxes} at three positions. We use
+this distinction twice: to limit how often a triple can recur, and
+to count how many different triples are needed in the original
+cover. The bounds in this section concern physical boxes, not only
+their projections to a core.
+
+\subsection{Capacity of a fixed triple}\label{sec:triples}
+
+For each axis, identify the odd-hit side of a box with an edge on
+the four symbols. A singleton $\{a\}$ gives $\{*,a\}$, and an
+ordinary pair gives that pair. The six sides give six distinct
+edges. The \emph{carriers} of a line are the subsequence of box
+occurrences meeting the line oddly somewhere. Keep list order:
+a triple is not counted again in another permutation.
+
+\begin{lemma}\label{lem:triple-cap}
+A line of masses $0,2,2,2$ has exactly three carriers. Their edges
+in the line direction form a triangle. Their triple determines the
+axis and the symbol of the hole. If $r$ is the number of transverse
+coordinates on which all three edges agree, the triple can carry
+at most $2^r$ such lines. This holds for an arbitrary box list.
+\end{lemma}
+\begin{proof}
+Each carrier contributes exactly two incidences. The three edges
+have degrees $0,2,2,2$ and therefore are precisely the three
+different edges on the positive symbols. They have no common
+endpoint. In every transverse coordinate all three edges contain
+the fixed symbol of the line. Thus no other axis can be the
+triangle axis. The excluded vertex fixes the hole symbol. Two
+distinct edges have at most one common symbol, leaving a choice
+only at the $r$ coordinates of agreement. Equivalently, the holes
+fit in a single Boolean cube with $r$ free coordinates: replace
+the first carrier's edge on the line axis by one containing the
+hole. This last description gives the bound by the fibre lemma.
+\end{proof}
+
+\subsection{How many directions must meet a chosen line?}
+
+Use the assignment of Section~\ref{sec:prune} on any admissible
+set, not necessarily minimal. For an assigned line $\ell$ let
+$b_\ell$ count the distinct directions of assigned lines meeting
+$\ell$, including its own direction. Write $P,Z$ for the numbers
+of positive positions and holes of this set.
+
+\begin{lemma}\label{lem:pressure}
+In every dimension,
+\begin{equation}\label{eq:tripod-pressure}
+    10Z\le 6P+\sum_\ell b_\ell,\qquad
+    6(Z-P)\le\sum_\ell (b_\ell-4)_+ ,
+\end{equation}
+where $a_+=\max(a,0)$. If all assigned lines are triangles, a
+transverse direction counted by $b_\ell$ cannot be a coordinate
+of agreement of its three carriers.
+\end{lemma}
+\begin{proof}
+In a two-direction plane let $a,c$ count the assigned rows and
+columns. The plane exclusion used in~\eqref{eq:core-pair} gives
+$a\ge3\Rightarrow c\le1$ and the reverse implication with $a,c$
+exchanged. Hence
+\[
+    ac\le a\ind_{c>0}+c\ind_{a>0}.
+\]
+Crossings are positive since holes are assigned only once.
+Summing over planes and unordered pairs of axes gives
+$\sum_{N(x)>0}s(x)(s(x)-1)\le2\sum_\ell(b_\ell-1)$.
+On positive positions $\sum s=3Z$, and for integral $s$,
+$(s-3)(s-4)\ge0$. Consequently the left side is at least
+$18Z-12P$. Rearranging gives both inequalities.
+
+At a crossing of triangles, the two boxes at the crossing are
+carriers of both lines. They have different edges in the transverse
+direction by Lemma~\ref{lem:triple-cap}. In particular the edges
+of the first triple cannot all agree there.
+\end{proof}
+
+\begin{corollary}\label{cor:six-rigid}
+If $h\le5$ and $m<2^d$, one core has at least six assigned lines
+whose triples occur on no other assigned line of that core.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{th:light-core}, $Z=P+1$ and every assigned
+line is a triangle. All directions counted on each line belong
+to the same component, so $b_\ell\le5$. At least six lines
+therefore have $b_\ell=5$. On every transverse axis of their
+component the three edges do not all agree. Outside the component
+the island fixes the symbols. Lemma~\ref{lem:triple-cap} now
+fixes the line completely.
+\end{proof}
+
+\subsection{A global inventory in every dimension}\label{sec:catalogue}
+
+Call a triple \emph{eligible} if it is a three-term subsequence
+of the input list, its edges form a triangle on one axis $i$,
+and they have a common endpoint on each other axis. In addition
+require that on at least five axes of the component of $i$,
+including $i$, the three edges are not all equal. Let
+$\mathcal C$ be the set of these triples of box values; the
+same values in the same order need be counted only once.
+For $T\in\mathcal C$ put $r_T$ equal to its number of agreement
+coordinates. For a component size bound $h$ put
+\[
+     w_h(T)=2^{r_T}\big(\min(h,d-r_T)-4\big)_+ .
+\]
+Across the \emph{whole} window grid put $H=\{x:N(x)\ge4\}$.
+Write $p(x)$ for the number of productive directions at $x$, not
+just those assigned. Put
+\[
+     A_H=\sum_{x\in H}N(x),\qquad
+     B_H=\sum_{x\in H}(p(x)+2).
+\]
+
+\begin{theorem}\label{th:catalogue}
+For every exact double cover,
+\begin{align}
+   6(4^d-2^dm)+3(2A_H-B_H)
+       &\le \sum_{T\in\mathcal C} w_h(T), \label{eq:catalogue}\\
+   192(4^d-2^dm)+96(2A_H-B_H)
+       &\le 2^d|\mathcal C|. \label{eq:catalogue-free}
+\end{align}
+In particular if $B_H\le2A_H$, which always holds for $h\le6$,
+then
+\[
+      |\mathcal C|\ \ge\ 192(2^d-m).
+\]
+In this case fewer than 192 eligible triples suffice to prove
+$m\ge2^d$. The statement does not require a bound on $d$.
+\end{theorem}
+\begin{proof}
+Assign one line to every hole of the whole grid. Delete $H$ and
+the holes of the assigned lines touching $H$. The argument of
+Theorem~\ref{th:light-core} that an assigned line cannot meet $H$
+exactly once uses no minimality. The number of deleted holes is
+therefore at most $\frac12\sum_H s(x)\le\frac12\sum_H p(x)$.
+The retained set has only masses zero and two. If it has $P$
+positive positions and $Z$ holes, its deficit is
+\[
+ Z-P\ \ge\ 4^d-2^dm + A_H-\tfrac12 B_H.
+\]
+Indeed the deleted positions carry mass $A_H$, their number is
+at most $B_H/2$, and the original total mass is $2^dm$.
+
+Now apply~\eqref{eq:tripod-pressure} to the retained assignment.
+Every line with positive contribution has at least five meeting
+directions, all in the component of the line axis. By the crossing
+condition each of these directions is a coordinate of disagreement.
+Thus the triple is eligible and $b_\ell\le\min(h,d-r_T)$.
+Group these lines by their actual triples. The capacity lemma
+bounds the contribution of each group by $w_h(T)$, proving
+\eqref{eq:catalogue}. For every integer $k\ge0$,
+$32(k-4)_+\le2^k$ (equality at 5 and 6; then use induction).
+Apply this with $k=d-r_T$ to obtain~\eqref{eq:catalogue-free}.
+Finally, when $h\le6$, all productive directions at a position
+lie in one component, so $p(x)+2\le8\le2N(x)$ on $H$.
+\end{proof}
+
+This is a conditional criterion, not a bound of 191 on the size
+of the catalogue. The Lean statements allow any list containing
+all eligible triples, even with overcounting. The modules
+\texttt{TripodTrace}, \texttt{TripodPressure} and \texttt{Tripod}
+prove the local results. The global deletion and grouping are
+\texttt{Foot.global\_gain}, \texttt{Foot.catalogue},
+\texttt{Foot.weighted\_count} and \texttt{Foot.scarcity} in
+\texttt{TripodGlobal} and \texttt{TripodCatalogue}.

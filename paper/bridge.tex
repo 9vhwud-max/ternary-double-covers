@@ -1,0 +1,357 @@
+\section{A common line and its neighbors}\label{app:bridge}
+
+Theorem~\ref{th:productive-star} forces a triangle with a single
+odd field. Theorem~\ref{th:crossing} instead forces an intense
+line meeting several other intense lines. We show that both
+conclusions can be imposed on the \emph{same} line. The construction
+in Section~\ref{sec:wheel} will then show why this stronger
+necessary condition alone does not imply a contradiction.
+
+\subsection{Simultaneous pure and clustered lines}\label{sec:bridge}
+
+Assume that all components have size at most five. Call an intense
+line a \emph{cluster line} if it meets all four other directions of
+its component and satisfies both contact inequalities in
+Theorem~\ref{th:crossing}. Let $J_{\rm c}$ count lines that are both pure
+strained and cluster lines. As in~\eqref{eq:productive-slack}, $S$
+counts the positive windows with at most one productive direction.
+
+\begin{theorem}\label{th:bridge}
+We have
+\[
+       54\cdot4^d+7S\le54\cdot2^d m+9J_{\rm c}.
+\]
+Consequently if $m<2^d$, at least $6\cdot2^d(2^d-m)$ distinct lines
+simultaneously meet the pure and cluster conditions.
+\end{theorem}
+
+\begin{proof}
+Use the 60-unit split from Theorem~\ref{th:productive}, including
+the 20-unit reservation at each window counted in $S$. At every
+positive position let each nonintense productive line transfer
+$5/3$ units to each intense line there. These transfers cancel
+globally. We show that a line can have a shortfall after transfers
+only if it is both strained and a cluster line, and that its
+shortfall is then at most ten.
+
+On a productive line write $t$ for the number of productive axes at
+its zero and $p,q,v$ for the corresponding numbers at its positive
+positions. Put $r=p+q+v$, so $r\le10+t$ by the pressure estimate in
+Theorem~\ref{th:crossing}. Its zero costs $60/t$. At a positive
+position of degree $x$, the available credit before transfers is
+\[
+   (N-1)\frac{60}{x}-20\,\mathbf{1}_{x=1}
+     \ \ge\ b(x),\qquad
+   (b(1),\ldots,b(5))=(40,30,20,15,12).
+\]
+For $1\le x\le5$ this list dominates each of $50-10x$, $27-3x$
+and $35-5x$.
+
+A nonintense line pays at most $(5/3)(r-3)$ in transfers.
+For $t=1$ we have $r\le7$ by nonintensity, and the first linear
+bound gives $150-10r\ge60+(5/3)(r-3)$. For $2\le t\le5$, the second
+gives $81-3r\ge60/t+(5/3)(r-3)$ by substituting $r\le10+t$.
+Thus these lines always cover their costs.
+
+An intense line has $t=1$ and $r=3+R$. It receives $(5/3)(R-H)$.
+By the third linear bound, a shortfall requires
+\[
+    105-5(3+R)+\tfrac53(R-H)<60,
+    \qquad\text{hence}\qquad 2R+H\ge19.
+\]
+Since $H\le R\le8$, this forces $R\ge7$, so all four competitors
+occur. If any positive degree is one, there is already credit at
+least $40+12+12>60$. Otherwise no reservation was made on this line
+and the price test of Theorem~\ref{th:productive} applies unchanged:
+the line must be strained and its shortfall is at most ten.
+
+Let $B'$ count the strained cluster lines. Summing gives
+$6\cdot4^d+2S\le6\cdot2^d m+B'$. Among them, each line not pure
+has its own zero with a later odd rank. As in
+Theorem~\ref{th:productive-star}, $9(B'-J_{\rm c})\le11S$. Combining the
+two inequalities proves the result.
+\end{proof}
+
+The proof of \texttt{Refine.joint\_bound} in \texttt{Bridge.lean}
+uses integer arithmetic throughout. The transfers in
+\texttt{BridgePrice.lean} are measured in thirds of a unit.
+
+\subsection{Several neighboring lines with star holes}\label{sec:bridge-deep}
+
+Call an intense line \emph{early} if at its hole there is no odd axis
+of later rank. The hole has exactly one least-ranked odd axis because
+$T=1$ there. Hence on an early line the hole has only one odd field in
+the entire dimension, and the carry formula puts the hole at the star.
+In particular, every positive contact with an early line occurs at a
+letter of that line's axis.
+
+For a pure strained cluster line let $K$ count its transverse contacts
+with early lines, with the same convention as for $H$. The central
+line is early itself. Let $D$ count the pure strained cluster lines
+that also satisfy
+\[
+                    K\ge3,\qquad R+K\ge11.
+\]
+Thus at least four transverse contacts must be early if $R=7$,
+and at least three if $R=8$.
+
+\begin{theorem}\label{th:bridge-deep}
+If all components have size at most five, then
+\[
+           162\cdot4^d+S\le162\cdot2^d m+27D.
+\]
+Consequently a cover with $m<2^d$ must contain at least
+$6\cdot 2^d(2^d-m)$ such lines. We call them \emph{deep} lines.
+\end{theorem}
+
+\begin{proof}
+Run a new transfer with the same 60-unit split. This time reserve
+24 rather than 20 at each window counted by $S$. We give all
+subsequent prices in \emph{sixths} of a unit. At a positive window
+write $x,y,z$ for the numbers of productive, intense, and early lines.
+Each nonintense productive line pays $10(x-1)$; each intense line
+that is not early pays $7(x-1)$. Each early line receives
+\[
+          A(x,y,z)=\max\{10(x-y),15x-17z-6\}.
+\]
+This is funded locally:
+$zA(x,y,z)\le(x-1)(10(x-y)+7(y-z))$ for $0\le z\le y\le x\le5$.
+The case $x=0$ is vacuous. This small table is checked by kernel
+reduction in \texttt{BridgeDeepPrice.lean}.
+
+Use $t,r$ from the proof of Theorem~\ref{th:bridge}. At degree
+$x=1,\ldots,5$ the minimum available positive credits after the
+reservation are $216,180,120,90,72$. Each is at least
+$264-48x$, $162-18x$ and $210-30x$. Nonintense lines pay at most
+$10(r-3)$ on top of their hole cost $360/t$. For $t=1$ use
+$792-48r\ge360+10(r-3)$ since $r\le7$; for $2\le t\le5$ use
+$486-18r\ge360/t+10(r-3)$ since $r\le10+t$.
+
+On an intense line $t=1$, $r=3+R\le11$, so the shortfall before
+transfers is at most $360-(630-30r)\le60$. A non-early intense
+line therefore costs at most $60+7\cdot8=116$ including payments.
+An early line receives at least $10(R-H)$, enough to recover the
+cluster test of Theorem~\ref{th:bridge}. A positive position of
+degree one would already give $216+72+72=360$, so the original
+price test applies to any early line still in deficit. Thus it is
+pure strained and a cluster line. Moreover, summing the second term
+in the maximum shows that it receives at least
+$15r-17(3+K)-18$. A remaining shortfall requires
+\[
+      630-30r+15r-17(3+K)-18 < 360 .
+\]
+For $r=10,11$ this gives respectively $K\ge4,3$. Only the $D$
+specified lines can therefore incur an early shortfall.
+
+Write $Z'$ for the number of holes with one least-ranked odd axis
+and a later odd rank. Every non-early intense line has its own such
+hole. Summing gives
+\[
+     360\cdot4^d+144S\le360\cdot2^d m+60D+116Z'.
+\]
+Use $9Z'\le11S$ from Theorem~\ref{th:productive-star} and simplify.
+\end{proof}
+
+The formal counts on the central line include the line itself at all
+four positions: their sums are $4+R$ and $4+K$. See
+\texttt{Refine.deep\_bound}, \texttt{Refine.exists\_deep},
+\texttt{Refine.early\_star} and \texttt{Refine.early\_letter}
+in \texttt{BridgeDeep.lean}.
+
+\subsection{Two reciprocal crossings}\label{sec:bridge-letters}
+
+\begin{corollary}\label{cor:bridge-letters}
+Each of the $D$ lines in Theorem~\ref{th:bridge-deep}, with direction
+$i$ and hole $C$, admits two distinct directions $j,k$ other than $i$
+for which $C_j$ and $C_k$ are letters. For each of these directions
+the two opposite arrows to and from $i$ can be witnessed at a common
+crossing of the central line with an early intense line.
+\end{corollary}
+\begin{proof}
+There are at least three early transverse contacts. Any fixed
+transverse direction contributes at most twice, since its field
+vanishes at $C$ and has even parity over the four positions.
+Thus there are two distinct transverse directions. Take either one,
+say $j$, and a crossing $V$. It is positive since the only productive
+axis at $C$ is $i$. The transverse line has its hole $W$ at the
+$j$-star, so $C_j=V_j$ is a letter. By purity at $C$ and the
+single odd field at $W$, the pair $(G_i,G_j)$ takes values
+$(1,0),(1,1),(0,1)$ at $C,V,W$ respectively.
+This exhibits both arrows using the same $V$.
+\end{proof}
+
+See \texttt{Refine.reciprocal} and \texttt{Refine.two\_reciprocal}
+in \texttt{BridgeLetters.lean}.
+
+\subsection{A double cover realizing all the local conditions}\label{sec:wheel}
+
+\begin{theorem}\label{th:wheel}
+There exists a five-dimensional exact double cover in which all
+five lines through one point are simultaneously pure strained,
+clustered, deep and aligned. Its projection graph contains both
+arrows on every pair of distinct axes.
+\end{theorem}
+
+\begin{proof}
+Number the coordinates modulo five. Encode each all-pair box by
+the word of its omitted letters. Take the following seven words:
+\[
+ 22222,\quad11111,\quad01122,\quad20112,\quad22011,\quad
+ 12201,\quad11220.
+\]
+Write $A,B$ for the two constant words and $D_i$ for the word with
+its zero at $i$. Orient $i\to j$ when $j-i$ is 1 or 2 modulo five;
+this auxiliary tournament specifies $D_i$, not the projection graph.
+The side of $D_i$ at $j\ne i$ is $\{0,2\}$ on outgoing edges and
+$\{0,1\}$ on incoming edges.
+
+The seven boxes have no triple intersection. Indeed $A$ and $B$
+intersect only at the origin, which belongs to no $D_i$. If
+$i\to j$, the intersection of $D_i,D_j$ forces letters 1 and 2
+at $i,j$ respectively, excluding both $A$ and $B$. Among three
+vertices of a tournament at least one has an incoming and an
+outgoing edge within the triple. At that coordinate the three
+corresponding boxes have no common letter. At every point $p$ add
+$2-n(p)$ copies of its singleton box, where $n(p)$ is the multiplicity
+among the seven boxes. This gives an exact cover of size
+\[
+       7+2\cdot3^5-7\cdot2^5=269.
+\]
+
+Fix an axis $i$ and vary its symbol on the line through the origin,
+writing $C$ for the star position. On this line the only contributing
+boxes are $A,B,D_i$, forming the triangle. At $C$ only $G_i$ is odd:
+the other projections of all-pair boxes acquire an even factor,
+and the point boxes have no pair sides. At the origin every field
+is odd, giving the claimed arrows. The degrees are
+\[
+\begin{array}{c|rrrr}
+ \text{symbol at } i & *&0&1&2\\\hline
+ N&0&2&2&2\\
+ T&1&5&3&3
+\end{array}
+\]
+For example, at letter 1 the other odd axes are the two outgoing
+neighbors $j$: on such a transverse line $A,D_i,D_j$ form a
+triangle, with its hole at the star. For the two incoming axes
+the projected count is even. At letter 2 the roles reverse.
+Thus the central line has $R=8$ and is aligned. All five central
+lines are early intense, so the other four through the origin already
+give $K\ge4$ and $H\ge4$ on each. This proves all assertions.
+\end{proof}
+
+The exact list, its size and the simultaneous witnesses are verified
+in \texttt{Wheel.lean} and \texttt{WheelLines.lean}, in particular
+\texttt{Wheel.coexist} and \texttt{Wheel.deep\_aligned}.
+This example is \emph{not} a counterexample to the global bound:
+$269>32$. It disproves the local incompatibility even with alignment;
+a proof for small covers must use additional information.
+
+\subsection{The two unused corners of a crossing}\label{sec:two-corners}
+
+Fix all coordinates except $i,j$. Write $(u,v)$ for the window
+with $i$-symbol $u$ and $j$-symbol $v$. Let $x,y,z$ be the three
+letters in some order, and $a,b,r$ the same letters in a possibly
+different order. Assume that the two rows $v=a,b$ are pure strained
+$i$-lines. Set $D=N(*,*)$.
+
+\begin{theorem}\label{th:two-corners}
+The windows $(*,*)$ and $(*,r)$ have the same odd-hit box occurrences
+and the same values of every $G_k$. In particular $N(*,r)=D$.
+\begin{enumerate}
+\item If the columns $u=x,y$ are intense and have their holes
+at $(x,*)$ and $(y,r)$ respectively, then
+\[
+ N(z,*)\ge D+2,\qquad N(z,r)\ge D+2 .
+\]
+Thus these mixed holes cannot coexist with $D>0$ and both unused
+corners of mass at most two.
+\item If the columns $u=x,y$ are both pure strained, let $F$ count
+the boxes contributing at all four positions of
+$\{x,y\}\times\{a,b\}$. Then
+\[
+ F\le 1,\qquad N(z,r)=D+4F .
+\]
+In particular mass below four at the unused ordinary corner excludes
+any single box spanning the four crossings.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+On a plane each box contributes on a two-by-two rectangle or nowhere.
+Since $(*,a)$ and $(*,b)$ are holes, the two other positions of their
+column have the same contributing boxes. For $k\ne j$ the entries of
+$G_k$ on this column have even sum and agree at the two holes by
+purity. The other two therefore agree as well. The bit $G_j$ is
+constant on the column.
+
+In either case every box contributing at $(*,*)$ also contributes
+at $(z,*)$ and $(z,r)$: it must use both rows $*,r$ and avoid
+columns $x,y$, each of which has a hole on one of those rows.
+
+In the mixed case the ranks of $i$ and $j$ agree by their productive
+crossings. At each specified column hole $G_i$ must be zero, since
+an intense line has just one productive axis at its hole. Thus both
+rows $*,r$ have mass zero modulo four. Columns $x,y$ have mass two
+modulo four. Each already has two entries of mass two and one hole,
+so its fourth entry is two modulo four. It follows for $v=*,r$ that
+$N(z,v)+D\equiv2\pmod4$. As $D$ is even, $N(z,v)\ge D$ strengthens
+to $N(z,v)\ge D+2$.
+
+In the pure case let $B_v$ count boxes contributing at both
+$(x,v)$ and $(y,v)$. The triangles on rows $a,b$ give $B_a=B_b=1$.
+A box counted at any row by $B_v$ is counted at exactly two rows,
+both ordinary, so $B_a+B_b=B_r+2F$. On row $r$, after removing the
+$D$ boxes occupying columns $*,z$, every contributing box uses two
+ordinary letters. The degrees at $x,y$ are both two, so the degree
+at $z$ after removal is $4-2B_r=4F$.
+\end{proof}
+
+These are \texttt{Corner.twins}, \texttt{Corner.mixed} and
+\texttt{Corner.square} in \texttt{Corner.lean}. The crossing
+hypotheses are local; neither alternative is assumed to follow
+automatically from a single pure line.
+
+\begin{theorem}\label{th:one-pure-corner}
+Keep only the pure strained row $v=a$, and let the two intense
+columns have their holes at $(x,*)$ and $(y,r)$ as in the mixed case.
+If every entry is at most two, then the entire plane is forced:
+\[
+\begin{array}{c|rrrr}
+v\backslash u & x&y&z&*\\ \hline
+a&2&2&2&0\\
+b&2&2&2&0\\
+r&2&0&2&0\\
+*&0&2&2&0
+\end{array}
+\]
+The row $v=b$ is productive, though not necessarily pure.
+At each of $(*,*)$ and $(*,r)$ some starred axis $k\ne i,j$
+has $G_k=1$. Thus if at either window every other starred projection
+is even, the crossing forces an entry of mass at least four.
+\end{theorem}
+\begin{proof}
+Each intense column has three positive entries of mass two.
+As above, $G_i=0$ on the rows $v=*,r$. Suppose first that
+$N(*,*)=2$. Since row $*$ has mass divisible by four, we must
+have $N(z,*)=0$. Both boxes at $(*,*)$ must therefore also
+hit $(y,*)$. Neither can use row $r$, because $(y,r)$ is a hole,
+or row $a$, because $(*,a)$ is a hole. Thus both must hit
+$(y,b)$. This repeats an edge in the triangle of column $y$,
+which is impossible. The same argument interchanging rows $*,r$
+and columns $x,y$ excludes $N(*,r)=2$.
+
+Column $*$ now has three holes, so it vanishes throughout.
+The masses on rows $*,r$ determine the other two entries in
+column $z$ on these rows. Parity along the $j$-axis gives
+$G_i=1$ on row $b$, hence its three entries off the star are two.
+At $(x,b)$ the odd axis $i$ ties the productive axis $j$ in rank
+and has a hole on its own line, proving productivity. Finally $G_j$
+vanishes throughout column $*$ by purity at $(*,a)$. At $(*,*)$
+and $(*,r)$ both displayed axes therefore have zero bit. The carry
+of one at each hole must come from another starred axis.
+\end{proof}
+
+The Lean proof in \texttt{CornerLight.lean} first proves
+\texttt{Corner.blank\_column}, then derives the full table in
+\texttt{Corner.light\_table} and the third axis in
+\texttt{Corner.hidden\_axis}.

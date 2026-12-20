@@ -1,0 +1,318 @@
+\section{Strict compensation for a terminal five-axis component}\label{app:basin}
+
+The triple count above still allows a large inventory. Here we
+give a different argument which works even with an unlimited
+number of triples. The essential point is to price all the marked
+windows of an occurrence together, including windows that do not
+belong to the islands incurring a loss. The symbol $S$ will now
+denote a set of axes, not a number of windows.
+
+\begin{theorem}\label{th:terminal-five}
+If one strongly connected component consists of five axes, no
+arrow leaves it and every other component has at most three axes,
+then in every dimension
+\[
+                  182272m\ \ge\ 182547\cdot2^d .
+\]
+More precisely, for every set $D$ of windows with
+$N_D=\sum_{x\in D}N(x)\le |D|$,
+\[
+ N_{D^c}-|D^c|\ \ge\ |D|-N_D+\frac{275}{182272}4^d .
+\]
+In particular $D$ can be the union of all deficient islands.
+\end{theorem}
+
+\subsection{Charging a prescribed exterior and the residual holes}
+\label{sec:cascade}
+
+Let $A$ be any subset of the axes, and write $S$ for its complement.
+Let $X(x)$ be the indicator that at least one $i\in A$ has $G_i(x)=1$,
+and put $Y=1-X$. Write $\sum_+$ for a sum over $N(x)>0$ and
+$\sum_0$ for a sum over holes. The next estimate is local in the
+entire $S$-word, not merely in the number of its stars.
+
+\begin{lemma}\label{lem:exterior}
+At each window with $X=1$, select all odd axes of lowest rank
+\emph{within $A$}, using a topological numbering that separates
+components. Suppose each component contains at most $s+1$ members
+of $A$, or more generally assume the following local condition:
+on each selected line through a hole, if $t$ axes are selected at
+the hole and $p,q,r$ at the other three positions, then
+$p+q+r\le(3+2s)t$. If $f$ is a nonnegative integer weight constant
+on each odd line parallel to an axis of $A$, then
+\[
+    9\sum_0 fX \ \le\ (3+2s)\sum_+ fX .
+\]
+In particular we may restrict both sums to any fixed word on $S$.
+\end{lemma}
+\begin{proof}
+At each window with $X=1$ split one unit equally among its
+selected axes. Selection of an axis $i$ persists on the
+whole $i$-line: its own bit stays one and any newly odd axis must
+have rank at least that of $i$.
+
+An odd line contains at most one hole. On a selected line with a hole
+let the numbers selected be $t$ at the hole and $p,q,r$ elsewhere.
+A rival in $A$ tied with $i$ but even at the hole can contribute at
+most twice elsewhere by the parity of its four values. With $a$
+such new rivals, $p+q+r\le3t+2a$. Hence $a\le st$ suffices, as
+does the component bound since it implies $a\le s$. In all cases
+\[
+ p+q+r\le(3+2s)t,\qquad
+ \frac1p+\frac1q+\frac1r\ge\frac9{(3+2s)t}.
+\]
+Multiply by the common line weight and sum. Lines without a hole
+only help. In Lean, \texttt{Cascade.pay\_local} uses $d!$ to clear
+shares. The sufficient conditions are \texttt{local\_of\_peers}
+and \texttt{local\_of\_width}, the latter giving \texttt{Cascade.pay}.
+\end{proof}
+
+Now take $|S|=5$ and impose only the local exterior condition
+$p+q+r\le7t$ of Lemma~\ref{lem:exterior} (\texttt{Quiet}).
+This holds, for instance, if each component meets $A$ in at most
+three axes, but the general version allows unbounded exterior
+component sizes. At each hole with $Y=1$ require the following local
+condition: some starred odd axis of minimum rank has its entire
+line in $Y$. Call this the \emph{guard condition}. It suffices that
+$S$ be a terminal component: at each such hole,
+\eqref{eq:activecarry} gives a starred odd axis, all odd axes are in
+$S$ and tied, and no arrow points from $S$ to $A$, so the entire
+line remains in $Y$. This implication is \texttt{Setup.of\_quiet},
+or \texttt{Setup.of\_sink} with the three-axis exterior bound.
+In the general local version, arrows leaving $S$ need not be
+excluded away from the chosen lines.
+
+Write $h(x)$ for
+the number of stars on $S$, and $k(b)$ for the number of singleton
+sides of occurrence $b$ on $S$. At every hole with $Y=1$,
+choose one line as in the guard condition. Each of its three letter
+replacements is positive and has one fewer star on $S$.
+
+Let $u(x)$ count chosen lines through $x$. At a positive $x$ each
+occurrence $b$ giving an odd hit there satisfies
+\begin{equation}\label{eq:cascade-pair}
+             u(x)+k(b)\le 5.
+\end{equation}
+Indeed each chosen direction through $x$ requires a pair side:
+a singleton side would also give an odd hit at the star, a hole.
+For any sequence of nonnegative integer weights $w_j$,
+\begin{equation}\label{eq:cascade-transfer}
+      \sum_+ w_{h+1}u=3\sum_0 w_hY.
+\end{equation}
+This counts each chosen line once for each of its three letters.
+Add six times this identity to twice Lemma~\ref{lem:exterior} with
+$f=w_h$ and $s=2$, including the positive windows themselves, to get
+\begin{equation}\label{eq:cascade}
+      18\sum_x w_{h(x)}
+      \ \le\ \sum_+\bigl(32w_hX+18w_hY+6w_{h+1}u\bigr).
+\end{equation}
+Thus the right side can be charged using the same occurrences on
+all islands. These steps are \texttt{pick}, \texttt{bound\_box},
+\texttt{transfer} and \texttt{combine} in \texttt{CascadeSelect.lean}.
+
+\paragraph{Allowing exceptions.}
+Let $B$ be an arbitrary set of windows. Outside $B$ leave $X,Y$
+unchanged; on $B$ replace them by
+\[
+   X_B(x)={\bf1}_{N(x)=0},\qquad Y_B(x)={\bf1}_{N(x)>0}.
+\]
+Require the guard condition only for $Y_B$: each retained hole has
+a starred odd axis in $S$ of minimum rank whose line lies in $Y_B$.
+Write $u$ for the assignment degree after this change, and set
+\[
+ \Pi_B(w)=
+ 18\!\sum_{\substack{x\in B\\N(x)=0}}\! w_hY(x)
+ +14\!\sum_{\substack{x\in B\\N(x)>0}}\! w_hX(x).
+\]
+Then~\eqref{eq:cascade-pair} is unchanged, \eqref{eq:cascade-transfer}
+uses $Y_B$, and
+\begin{equation}\label{eq:cascade-paid}
+ 18\sum_x w_{h(x)} \ \le\
+ \sum_+\bigl(32w_hX_B+18w_hY_B+6w_{h+1}u\bigr)+\Pi_B(w).
+\end{equation}
+Indeed, apply Lemma~\ref{lem:exterior} to the \emph{original} $X$.
+Dropping a residual hole costs $18w_h$. Reclassifying an exterior
+positive costs only $(32-18)w_h$, regardless of how many assigned
+lines it admits. Thus one may discard a problematic hole or pay
+for its exterior children, sharing each payment across all incident
+lines. In Lean, \texttt{Outer}, \texttt{Keep}, \texttt{penalty} and
+\texttt{combine\_paid} implement this variant; the empty patch
+recovers~\eqref{eq:cascade}.
+
+\subsection{Second moments in a fixed star layer}
+\begin{lemma}\label{lem:layer-second}
+For a block $S$ of $s$ axes, consider an assignment as above:
+one minimum-rank odd line in a starred direction of $S$ at
+each retained hole and no others. Then, for $0\le n\le s$,
+\[
+  3\sum_{\substack{N(x)>0\\h(x)=n}} u(x)^2
+   \ \le\ (2(s-n)+1)\sum_{\substack{N(x)>0\\h(x)=n}} u(x).
+\]
+In particular the coefficient is $11-2n$ for the five-axis block.
+\end{lemma}
+\begin{proof}
+Retain only lines whose assigned holes have $n+1$ stars in $S$.
+Their positive incidences are exactly the original ones in layer
+$n$. A retained line fixes $n$ stars in transverse directions.
+No assigned line in such a direction can meet it: the meeting
+point would be the second line's hole, impossible since the first
+line has only its own hole and no hole is assigned twice. Thus
+$b_\ell\le s-n$, including the line's own direction. Write $Z'$
+for the number of retained lines. The plane count in the proof of
+Lemma~\ref{lem:pressure} gives, on the indicated positive layer,
+\[
+ \sum u(u-1)\le 2\sum_\ell(b_\ell-1)\le 2(s-n-1)Z',
+ \qquad \sum u=3Z'.
+\]
+The result follows. Crucially the restriction is on assignments,
+not on the box list: all plane parity tests still use the original
+double cover. This is \texttt{Cascade.layer\_second} in
+\texttt{IslandPrice.lean}, using \texttt{Foot.breadth\_upper}.
+\end{proof}
+
+\subsection{An integer certificate shared by all islands}
+
+\begin{theorem}[Stability]\label{th:basin-stability}
+For a five-axis set $S$ suppose the local exterior condition
+$p+q+r\le 7t$ and the guard condition with patch $B$ hold. Put
+\[
+       w=(267,173,278,325,276,0),\qquad g=(52,52,122,0,0,0),
+\]
+with indices starting at zero and later entries zero. Then
+\[
+    4381128\cdot 4^d \le 4374528\cdot 2^d m + 1024\Pi_B(w).
+\]
+\end{theorem}
+\begin{proof}
+At a positive window with $h$ stars and assignment degree $u$,
+add the correction
+\[
+              2g_h\big((11-2h)u-3u^2\big)
+\]
+to its charge in~\eqref{eq:cascade-paid}. Its sum over all
+positive windows is nonnegative by Lemma~\ref{lem:layer-second},
+applied separately for $h=0,1,2$.
+
+A box marking this window has $h\le k$ since a marked star
+requires a singleton. Also $u+k\le5$ by~\eqref{eq:cascade-pair}.
+For each feasible $(k,h)$ take
+\[
+ Q_{kh}=\max\left\{16w_h,\
+   \max_{0\le t\le5-k}
+   \left(9w_h+3w_{h+1}t+g_h((11-2h)t-3t^2)\right)\right\}.
+\]
+The inner maximum is over integers. The first entry pays for
+$X_B=1$, when $u=0$; the other pays for $Y_B=1$. In either case
+the corrected charge is at most $2Q_{kh}$ for \emph{each}
+marking occurrence. Since $N\ge2$ at positive windows and all
+$Q_{kh}$ are nonnegative, the sum of the prices of the marking
+occurrences pays the corrected charge.
+
+The table gives the resulting prices and the exact mean on one
+box's marked windows.
+\[
+\begin{array}{c|rrrrrr|r}
+ k\backslash h&0&1&2&3&4&5&2^{-k}\sum_h\binom{k}{h}Q_{kh}\\\hline
+ 0&4272&&&&&&4272\\
+ 1&4272&4269&&&&&4270.5\\
+ 2&4272&4059&4696&&&&4271.5\\
+ 3&4272&3537&4696&5200&&&4271.375\\
+ 4&4272&2768&4448&5200&4416&&4203\\
+ 5&4272&2768&4448&5200&4416&0&4271
+\end{array}
+\]
+Indeed each side of an occurrence marks two symbols. A pair
+marks two letters; a singleton marks its letter and the star.
+Among its $2^d$ marked windows, exactly $2^{d-k}\binom{k}{h}$
+have $h$ stars on $S$. This count does not depend on how those
+windows are split among islands. Thus the sum of all prices is at
+most $4272\cdot2^d m$. On the other side of~\eqref{eq:cascade-paid},
+\[
+ 18\sum_x w_{h(x)}
+ =4^{d-5}\cdot18\sum_{h=0}^5\binom{5}{h}3^{5-h} w_h
+ =4381128\cdot 4^{d-5}.
+\]
+Multiplying through by $1024$ proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:terminal-five}]
+Take $S$ to be the terminal component. Lemma~\ref{lem:exterior}
+applies with $s=2$, and the unpatched guard condition holds.
+The stability inequality with $B=\varnothing$ gives the ratio
+after cancelling $24\cdot2^d$. The identity
+\[
+  (N_{D^c}-|D^c|)-(|D|-N_D)=2^d m-4^d
+\]
+then gives the second assertion. In particular we subtract the
+combined loss only once. The same proof works under the two local
+conditions with no component size assumption on the exterior.
+\end{proof}
+
+The Lean proofs of the two binomial identities are
+\texttt{Cascade.on\_box} and \texttt{all\_words} in
+\texttt{BasinBin}. The table bounds are checked by the kernel
+(\texttt{tariff}, \texttt{ceiling}, \texttt{value}).
+\texttt{BasinPool} proves the corrected charge bound with
+nonnegative integers, keeping the two signs of the correction
+separate. The final statements are \texttt{stability}, \texttt{ratio},
+\texttt{sink\_five} and \texttt{compensation} in \texttt{Basin}.
+The combined statement \texttt{terminal} takes a single vertex of
+the specified component and derives the rank and size hypotheses.
+
+\subsection{Many disjoint witnesses of an outgoing arrow}
+\label{sec:basin-spill}
+
+Suppose $S$ is a component of size five and all other components
+have size at most three. We no longer assume that $S$ is terminal.
+Call a hole with $Y=1$ \emph{blocked} if no starred odd direction
+in $S$ has its whole line in $Y$. Each such hole has at least one
+starred odd direction by~\eqref{eq:activecarry}; these directions
+have minimum rank. Join a blocked hole to every window with $X=1$
+on any such line. Call the right endpoints \emph{spill windows}.
+They are positive by uniqueness of the hole on an odd line.
+Every edge witnesses an actual arrow from $S$ to $A$: an exterior
+bit, zero at the hole, has changed along the odd line.
+
+\begin{theorem}\label{th:basin-spill}
+If $m\le 2^d$, put
+\[
+  \Lambda=825\cdot 4^d+546816\cdot 2^d(2^d-m).
+\]
+Let $D$ be any set of blocked holes and $P$ any set of spill windows.
+Suppose that at every blocked hole outside $D$ one can choose
+\emph{one} starred odd direction in $S$ whose exterior children all
+belong to $P$. Then
+\[
+   \Lambda \le 128(5850|D|+4550|P|).
+\]
+In particular, writing $b,p$ for the total numbers of blocked holes
+and spill windows, there is a matching of $n$ edges such that
+\[
+  \Lambda\le \min\{748800 b,\ 582400 p,\ 1331200 n\}.
+\]
+\end{theorem}
+\begin{proof}
+Use the patch $B=D\cup P$. Every remaining residual hole has a
+guarded choice for $Y_B$: either it had one already, or the chosen
+line has all its exterior children in $P$. The penalty satisfies
+$\Pi_B(w)\le 18\cdot325|D|+14\cdot325|P|$ since $w_j\le325$.
+Apply the stability estimate $\Lambda\le128\Pi_B(w)$.
+The two one-sided bounds use all left endpoints or all right
+endpoints. For the last bound take a maximal matching. Its two
+endpoint sets meet every edge, so one may take them for $D,P$.
+Both have size $n$. The matching separates \emph{windows}, not
+necessarily the underlying coordinate arrows.
+\end{proof}
+
+In \texttt{BasinSpill.lean}, \texttt{exit\_arrow},
+\texttt{repair\_bound}, \texttt{two\_sides} and \texttt{many\_exits}
+prove these assertions. The matching proof successively removes
+both endpoints of a chosen edge, inducting on the number of
+remaining left vertices incident to an edge.
+
+These results leave open, in particular, several interacting
+five-axis components, a terminal five with unrestricted four-axis
+components outside it, and the case of a large set of unprotected
+holes. We have not deduced either the local exterior condition
+or a sufficiently small set of spill witnesses from the bound of
+five on component sizes.

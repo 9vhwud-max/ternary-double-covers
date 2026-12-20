@@ -1,0 +1,79 @@
+\subsection{Edges between different partners}\label{sec:partners}
+
+\begin{theorem}\label{th:partners}
+Under the trial conditions of Section~\ref{sec:trial}, even
+without the restriction $P\ge86$, any list of at most eight
+boxes satisfies $P\le83$. Thus a projected counterexample needs
+at least nine boxes.
+\end{theorem}
+\begin{proof}
+Fix a box $b$ and put $S=b\cap J$, $n=|S|$. We count directed
+edges in the Boolean cube of $b$. Let $E$ be the number with both
+ends in $S$, and $R$ the number of these lying on triangles.
+In particular $R$ is even and $R\le E\le F(n)$ by
+Lemma~\ref{lem:edge-cap}.
+
+Each point of $S$ has exactly one other box $c$ through it.
+This partitions $S$ into at most seven partner classes
+$S_c=S\cap c$. Write $k=|S_c|$, $D=D_{bc}$, and let $C$ count
+directed edges internal to $S_c$, with $k,D,C$ understood to
+depend on $c$. A triangle edge must change partner: along
+its direction the sides of the two boxes at either endpoint
+are different. Thus
+\[
+    R\le\sum_c kD,\qquad R+\sum_c C\le E,\qquad \sum_c k=n.
+\]
+For each class separately,
+\[
+   k\le 2^{5-D},\qquad
+   (5-D)(2k-2^{5-D})\le C,\qquad
+   E\le F(n-k)+C+2kD .
+\]
+Indeed the intersection $b\cap c$, if nonempty, is a cube of
+dimension $5-D$. In each of its free directions, at most
+$2^{5-D}-k$ of the $k$ vertices have their neighbour outside
+$S_c$. Deleting $S_c$ leaves at most $F(n-k)$ directed edges.
+It removes its $C$ internal edges and at most $kD$ edges to
+other classes in each orientation, since an edge leaving the
+class within $S$ must use a differing side.
+
+For $D=0,\ldots,5$ these inequalities give
+\[
+ \begin{aligned}
+   kD &\le C+k+4, & 2kD &\le C+k+12,\\
+   2kD&\le C+16,  & 3kD+k &\le C+32 .
+ \end{aligned}
+\]
+Summing over at most seven classes yields
+\[
+  2R\le E+n+28,\quad 3R\le E+n+84,\quad
+  3R\le E+112,\quad 4R+n\le E+224.
+\]
+If $n=16$ and $E\ge63$, we also have $kD\le C+6$.
+The first two class bounds allow exceptions to this only at
+$(D,k)=(1,7),(1,8),(2,4)$; the deletion bound excludes
+all three using $F(9)=26$, $F(8)=24$ and $F(12)=40$.
+Then $2R\le E+42\le106$, hence $R\le52$.
+
+In the other cases set $H=F(n)$, except that $H=62$ at $n=16$.
+For $n=0,\ldots,32$ the finite inequality
+\[
+   6\left\lfloor\min\left\{
+   \frac H2,\frac{H+n+28}{4},\frac{H+n+84}{6},
+   \frac{H+112}{6},\frac{H+224-n}{8}\right\}\right\rfloor
+   \le 7n+44
+\]
+is checked in the Lean kernel. Since $E\le H$ and $R$ is even,
+the left side bounds $3R$ from above. This gives $3R\le7n+44$
+in all cases.
+
+Over all boxes each triangle contributes six directed ends,
+and there are at least $P+1$ triangles. Since $\sum_b n=2P$,
+we get $18(P+1)\le14P+8\cdot44$, proving $P\le83$.
+\end{proof}
+
+The proofs use three Lean modules: \texttt{PartnerCube} for the class
+bounds, \texttt{PartnerCost} for the arithmetic, and \texttt{PartnerRow}
+for the partition argument. The final theorems
+\texttt{Foot.eight\_cap} and \texttt{Foot.nine} are in
+\texttt{Partner.lean}.

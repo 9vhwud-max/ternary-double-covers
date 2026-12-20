@@ -1,0 +1,253 @@
+\section{Components of size five}\label{app:feedback}
+
+The bound from Corollary~\ref{cor:active-scc} first falls below
+$2^d$ at component size five. We first isolate the possible shortfalls,
+then use the next rank to eliminate those with another odd field.
+Finally we count the positive windows needed even to support the
+remaining lines. Throughout this appendix $N(C)$ and $G_i(C)$ have
+the meanings of Appendix~\ref{app:active}; a zero or hole means
+$N(C)=0$, not an uncovered point.
+
+\subsection{Productive competitors in five-vertex components}\label{sec:productive}
+
+Assume that every strongly connected component has at most five
+vertices. Use the ancestor ranks of Corollary~\ref{cor:active-scc},
+breaking ties between components by their least axis index.
+Thus equal ranks imply membership in the same component, and the
+ranks are still nondecreasing along arrows.
+
+At each window first select all minimum-rank odd axes. Among them
+retain only those whose lines contain a zero of $N$; call these
+axes \emph{productive}. Selection precedes this test: in particular,
+there is no fallback to a larger rank. Write $T(C)$ for the number
+retained, so $0\le T(C)\le5$. Productivity of $i$ persists everywhere
+on its line. At a zero, some axis is productive by the carry formula.
+
+Call an $i$-line \emph{strained} if at its unique zero $C$ the only
+productive axis is $i$, and:
+\begin{itemize}
+\item the other three entries of $N$ are all two, and the sorted
+triple of their $T$-values is one of
+$(3,3,4),(3,3,5),(3,4,4),(2,4,5)$;
+\item four distinct axes $j$ with a path back to $i$ satisfy
+$G_j(C)=0$ and are productive somewhere else on this $i$-line.
+\end{itemize}
+Each such $j$ receives an arrow from $i$. These are therefore
+\emph{all} four other members of its component, and each must
+have a zero on a transverse line at a competing position.
+
+\begin{theorem}\label{th:productive}
+If all components have size at most five and $B$ is the number of
+strained lines, then
+\[
+       6\cdot 4^d \le 6\cdot 2^d m+B .
+\]
+In particular a counterexample with such components would need at
+least $6\cdot2^d(2^d-m)$ distinct strained lines.
+\end{theorem}
+\begin{proof}
+At each window split 60 units equally among its productive axes,
+leaving the 60 there if there is none. This split is integral, and
+retained units at unassigned windows already see $N\ge2$.
+On a productive $i$-line write $W=60/T$ at each position. Its
+contribution to the shortfall is $\sum W-\sum NW$ along the line.
+It contains a unique zero $C$ by the line argument in
+Theorem~\ref{th:active-ties}. If $T(C)\ge2$, then $W(C)\le30$,
+whereas each of the other three positions contributes at least 12
+towards the shortfall. Thus a positive shortfall requires $T(C)=1$.
+
+Let $r\le4$ count the new productive competitors described in the
+second condition, and let $p\le q\le v$ be the other three values of
+$T$. Each new competitor can appear at most twice by parity of its
+four field values. Every other productive axis there besides $i$
+must be new: if already odd at $C$, it would be productive there as
+well. Hence $p+q+v\le3+2r\le11$. A positive shortfall requires
+\[
+        60/p+60/q+60/v<60 .
+\]
+For $1\le p\le q\le v\le5$ these two tests leave exactly the four
+triples above. Their sums are at least ten, forcing $r=4$, and
+their price sums are respectively $55,52,50,57$. Thus the shortfall
+is at most ten. Any entry $N>2$ off the zero would contribute at
+least another 12, so all three entries are two. Only strained lines
+can contribute a positive shortfall.
+
+Summing now gives $60(4^d-2^d m)\le10B$, counting each strained
+line at its zero only.
+\end{proof}
+
+See
+\texttt{Refine.strain\_bound} and \texttt{Refine.strain\_required}.
+The small price test is by kernel reduction on three indices in
+$\{0,\ldots,4\}$. The statements \texttt{Refine.exists\_strained}
+and \texttt{Refine.rivalry} expose the individual witness and the
+productive return condition for each other member of its component.
+
+\subsection{Unused capacity at positive windows}\label{sec:productive-slack}
+
+Let $S$ count the windows with $N>0$ and $T\le1$, including
+windows with no productive axis. Let $Z$ count the zeros of $N$.
+Then Theorem~\ref{th:productive} strengthens to
+\begin{equation}\label{eq:productive-slack}
+    6\cdot4^d+2S \le 6\cdot2^d m+B,\qquad B\le Z.
+\end{equation}
+Indeed at each such positive window we can reserve 20 extra units
+before calculating the shortfall. If $T=0$ this is covered by the
+60 unassigned units and $N\ge2$. On a productive line, each positive
+position normally provides at least 12 units of surplus $(N-1)W$.
+A position with $T=1$ still provides at least 40 even after the extra
+reservation, and only these positions have a reservation on the line.
+Thus a line with any reservation supplies at least $40+12+12>60$,
+covering the full cost of the zero. Other lines keep the earlier
+estimate. Finally, strained lines cannot share their zeros since
+$T=1$ at such a zero. These are \texttt{Refine.slack\_bound}
+and \texttt{Refine.strain\_le\_holes} in \texttt{ActiveRefine.lean}.
+
+\subsection{Routing on the next odd rank}\label{sec:active-suffix}
+
+Let $D$ be the set of windows where exactly one odd axis has
+minimum rank and at least one other rank has an odd axis. Here
+\emph{all} odd axes count, not only those on lines containing holes.
+Write $D^+=\{C\in D:N(C)>0\}$.
+
+\begin{lemma}\label{lem:active-suffix}
+If every strongly connected component has at most five axes, then
+\[
+ 9|D|\le20|D^+|\le10\sum_{C\in D}N(C).
+\]
+\end{lemma}
+\begin{proof}
+At each $C\in D$ split one unit equally among the odd axes of the
+\emph{second} smallest distinct odd rank. If $i$ receives a share,
+then on changing $C_i$ every lower-ranked bit remains fixed and $G_i$
+stays one. Thus the entire line belongs to $D$ and $i$ receives a
+share throughout. Conversely a line with no share at one position
+receives none anywhere.
+
+Consider a receiving line through a hole. Its share at the hole is
+$1/t$ and its shares at the three positive positions are $1/p,1/q,1/v$.
+The rank is confined to one component. Each other axis of this rank
+absent at the hole can occur at most twice on the line, so
+$p+q+v\le3t+8\le11t$. Hence $S=1/p+1/q+1/v\ge9/(11t)$ and
+$9(1/t+S)\le20S$. A line without a hole satisfies the same comparison
+of total and positive shares trivially. Summing over the lines gives
+the first inequality; the second uses the evenness of $N$.
+\end{proof}
+
+See \texttt{Refine.late\_occupied} and
+\texttt{Refine.late\_bound} in \texttt{ActiveSuffix.lean}.
+
+\subsection{Strained lines with a single odd field}\label{sec:productive-star}
+
+Say that a strained line is \emph{pure} if its zero $C$ has
+$C_i=*$ and $G_j(C)=0$ for every $j\ne i$. Let $B_*$ count the
+pure lines.
+\begin{theorem}\label{th:productive-star}
+Under the five-vertex component hypothesis,
+\[
+ 54\cdot4^d+7S\le54\cdot2^d m+9B_* .
+\]
+In particular, $m<2^d$ requires a pure strained line.
+\end{theorem}
+\begin{proof}
+At the zero of any strained line there is exactly one least-ranked
+odd axis: every selected axis there is productive. If there is
+no other odd axis at all, the carry formula forces a star in this
+unique direction. The only remaining possibility is a later odd
+rank. Thus every non-pure strained line has a distinct zero among
+the windows with one least-ranked odd axis and a later odd rank.
+Write $Z'$ and $P'$ for the zero and positive counts in this latter
+set of windows. The second-rank estimate gives
+$9(Z'+P')\le20P'$. Moreover $P'\le S$: discarding unproductive
+axes cannot increase the number of selected axes. Therefore
+\[
+   9B\le9B_*+9Z'\le9B_*+11P'\le9B_*+11S .
+\]
+Combine this with nine times~\eqref{eq:productive-slack}.
+\end{proof}
+See \texttt{Refine.star\_bound} and \texttt{Refine.exists\_pure}
+in \texttt{ActiveStar.lean}.
+
+\subsection{Pair sides forced by a pure triangle}\label{sec:active-core}
+
+Call a pure strained $i$-line \emph{aligned} if each productive
+$j$-line through one of its positions has a hole at the $j$-star.
+This refers to the position of the hole, not merely its existence.
+
+\begin{theorem}\label{th:active-core}
+Suppose that every component has size at most five. On an aligned
+pure strained $i$-line all other coordinates of its component are fixed
+to letters. Three distinct boxes form the triangle on its three positive
+positions. Of their fifteen sides on the component at most one is a
+singleton. In particular two distinct boxes with pair sides throughout
+the component contribute simultaneously at one positive position.
+\end{theorem}
+\begin{proof}
+The hole is at the $i$-star. Each box contributing on this line
+contributes at two of the three letters, and each letter receives
+two contributions. Thus each of the three unordered pairs occurs
+once. All three boxes have pair sides at $i$.
+
+For a different axis $j$ of the component let $r_j$ be the number
+of these positions where $j$ is productive. It is one or two by rivalry
+and parity. The fixed symbol at $j$ cannot be the star, since a
+positive position with $j$ productive would then be its own hole.
+At each of the $r_j$ positions both contributing boxes must have
+pair sides at $j$: a singleton would still contribute at the
+$j$-star. One such position forces two sides; two positions force
+all three. Hence at most $2-r_j$ of the three sides at $j$ are
+singletons.
+
+The three productive degrees sum to at least ten, including
+three contributions from $i$. Hence $\sum_{j\ne i}r_j\ge7$ within
+the component and $\sum_{j\ne i}(2-r_j)\le8-7=1$. This proves
+the assertion since any two edges of the triangle intersect.
+\end{proof}
+
+In \texttt{ActiveCore.lean} the letter condition is
+\texttt{Refine.interior\_component}. The remaining claims are
+\texttt{Refine.core\_triangle} and \texttt{Refine.two\_full}. Alignment is an additional hypothesis:
+purity concerns the original hole only.
+
+\subsection{How often can a hole have several productive axes?}
+
+Write $P$ for the number of positive windows, $Z$ for the number of
+holes, and $J$ for the number of holes with $T\ge2$.
+\begin{theorem}\label{th:five-balance}
+If every strongly connected component has at most five vertices, then
+\[
+ 5Z+4J\le6P,\qquad
+ 10\cdot4^d+8J\le11\cdot2^d m.
+\]
+In particular $11m\ge10\cdot2^d$, improving the earlier
+$10m\ge9\cdot2^d$ in this case. If $m<2^d$ then $4J<Z$.
+\end{theorem}
+\begin{proof}
+On an $i$-line productive at a hole $C$ put $t=T(C)$, and let
+$s$ be the number of new productive competitors there. Each such
+competitor belongs to the component of $i$ and is not one of the
+$t$ axes. Thus $s+t\le5$. The other three positions are positive.
+Their productive degrees $p,q,v$ satisfy
+\[
+ 1\le p,q,v\le5,\qquad p+q+v\le3t+2s.
+\]
+Every positive window gives $60/T$ to each productive line there,
+or nothing if $T=0$. The table gives guaranteed receipts
+$60/p+60/q+60/v$ for the line, by checking the $5^3$ triples.
+\[
+\begin{array}{c|ccccc}
+(t,s)&(1,\le2)&(1,3)&(1,4)&(2,\le3)& t\ge3\\ \hline
+\text{lower bound}&80&60&50&45&36
+\end{array}
+\]
+Multiply the last two entries by the number of productive axes
+at the hole: every hole gets at least 50, and a hole counted by
+$J$ gets at least 90. No productive line is charged twice.
+Thus $50Z+40J\le60P$. Use $Z+P=4^d$ and $2P\le2^d m$ to
+obtain the second inequality. If $m<2^d$, then $P<Z$, so the
+first inequality gives $4J<Z$.
+\end{proof}
+
+See \texttt{PressureFive.lean} for the integer table, payments
+and bounds. This estimate uses occupation only; it does not
+assume alignment, or an upper bound on a positive value of $N$.

@@ -75,7 +75,7 @@ def load (c : Window d) :=
 
 def energy := census 1 1 (fun c => w.load c ^ 2)
 
-private theorem along (h : Double L) (i : Fin d) (c : Window d) (hz : count L c = 0) :
+theorem along (h : Double L) (i : Fin d) (c : Window d) (hz : count L c = 0) :
     allAt i (w.send i) c = w.send i c := by
   by_cases hi : field L i c % 2 = 1
   · have hs := odd_unique h i c hi

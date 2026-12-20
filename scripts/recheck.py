@@ -300,6 +300,133 @@ def joint_sections():
     print('d=9: pulse bound 527; shared price 2732 < 2898; 27 sections, 16 < 20 and 11 < 13')
 
 
+def feedback():
+    """Check the local contact tables of Appendices P and Q."""
+    strains = set()
+    for p, q, v in product(range(1, 6), repeat=3):
+        payment = 60//p + 60//q + 60//v
+        size = p+q+v
+        for cap, minimum in [(7, 80), (9, 60), (11, 50), (12, 45), (15, 36)]:
+            check(size > cap or payment >= minimum, (p, q, v, cap, minimum))
+        if size <= 11 and payment < 60:
+            strains.add(tuple(sorted((p, q, v))))
+    check(strains == {(3, 3, 4), (3, 3, 5), (3, 4, 4), (2, 4, 5)}, strains)
+    for t in range(1, 6):
+        for transverse in range(4*t+2*(5-t)-3):
+            intense = t == 1 and transverse >= 5
+            for hot in range(transverse+1):
+                own = 2+int(intense)
+                if 4*own + 2*transverse + hot > 10*(own+2*(t-1)):
+                    check(intense and 7 <= transverse <= 8 and hot >= 19-2*transverse,
+                          (t, transverse, hot))
+    print("five-axis lines: 125 degree triples, four strains; 7/5 or 8/3 contacts")
+
+
+def modular():
+    """Recompute modular prices and independently enumerate all budget offsets."""
+    rows = [
+        ([3, 0, 4, 2, 3], 0, 1209600, 21),
+        ([0, 0, 1, 2, 5, 3], 403200, 4032000, 39),
+        ([0, 0, 40, 72, 176, 355], 38707200, 464486400, 72),
+        ([0, 0, 126, 243, 432, 1110, 1591], 290304000, 4064256000, 133),
+        ([0, 0, 900, 1770, 3265, 4975, 16275, 10178], 4838400000, 77414400000, 247)]
+    prev = 11
+    for d, (prices, c, cap, goal) in enumerate(rows, start=4):
+        charge = [c*(d+k) for k in range(d+1)]
+        total = 3*d*c*prev
+        for j, f in enumerate(prices):
+            rhs, row = step_row(d, j)
+            total += f*rhs
+            charge = [a+f*b for a, b in zip(charge, row)]
+        check(max(charge) == cap and (total+cap-1)//cap == goal, (d, charge, total))
+        prev = goal
+    check(247*cap-total == 2400*2577078, total)
+    check([cap-x for x in charge] == [2400*3857763, 0, 2400*174237]+[0]*6, charge)
+    survivors = set()
+
+    # Original undivided inequalities. Bound each next variable using the residual
+    # budget and its positive coefficient, not the printed list of offsets.
+    def descend(y, money):
+        j = 9-len(y)
+        if j < 3:
+            survivors.add(y[1:3])
+            return
+        rhs, coeff = step_row(8, j)
+        slack = sum(x*w for x, w in zip(y, coeff))-rhs
+        k = coeff[len(y)]
+        lo = max(0, -(slack//k))
+        hi = (money//prices[j]-slack)//k
+        for x in range(lo, hi+1):
+            descend(y+(x,), money-prices[j]*(slack+x*k))
+    for b, c in product(range(11), range(15)):
+        money = 247*cap-total-(cap-charge[2])*c
+        rhs, coeff = step_row(8, 7)
+        slack = b*coeff[1]+c*coeff[2]-rhs
+        if 0 <= prices[7]*slack <= money:
+            descend((0, b, c), money-prices[7]*slack)
+    check(survivors == {(7, 1)} and all(b+4*c < 16 for b, c in survivors), survivors)
+    a = 262
+    for q, expected in enumerate((517, 1024)):
+        a = (3*a+248*2**q+1)//2
+        check(a == expected, (q, a))
+    print("modular bounds: 21, 39, 72, 133, 247 -> 248; mixed 517, 1024")
+
+
+def common_line():
+    """Independent reconstruction of the five lines in Appendix S."""
+    letters = range(3)
+    directions = range(5)
+    seed = [(1,)*5, (2,)*5]
+    for i in directions:
+        seed.append(tuple(0 if i == j else 1 if (j-i) % 5 <= 2 else 2
+                          for j in directions))
+    def inside(b, p):
+        return all(a != x for a, x in zip(b, p))
+    deficit = {p: 2-sum(inside(b, p) for b in seed) for p in product(letters, repeat=5)}
+    check(min(deficit.values()) == 0 and sum(deficit.values())+len(seed) == 269, "wheel")
+    def put(c, i, u):
+        return c[:i]+(u,)+c[i+1:]
+    def mass(c):
+        stars = [i for i, x in enumerate(c) if x == 3]
+        pts = (tuple(p) for p in product(*(letters if x == 3 else [x] for x in c)))
+        return (0 if stars else sum(inside(b, c) for b in seed)) + sum(deficit[p] for p in pts)
+    grid = list(product(range(4), repeat=5))
+    n = {p: mass(p) for p in grid}
+    check(sum(n.values()) == 269*32 and all(x % 2 == 0 for x in n.values()), "odd-hit mass")
+    # Read field parity independently via the line sum of N/2.
+    g = {p: {i for i in directions if sum(n[put(p, i, u)] for u in range(4)) % 4 == 2}
+         for p in grid}
+    origin = (0,)*5
+    for i in directions:
+        check(g[origin] == set(directions) and g[put(origin, i, 3)] == {i}, i)
+    # The graph is complete, hence there is no rank selection to perform.
+    owner = {p: {i for i in g[p] if min(n[put(p, i, u)] for u in range(4)) == 0}
+             for p in grid}
+    t = {p: len(axes) for p, axes in owner.items()}
+    for i in directions:
+        row = [put(origin, i, u) for u in [3, 0, 1, 2]]
+        check([n[p] for p in row] == [0, 2, 2, 2], row)
+        check([t[p] for p in row] == [1, 5, 3, 3], row)
+        check(all(n[put(p, j, 3)] == 0 for p in row for j in owner[p]), row)
+    positive = [p for p in grid if n[p]]
+    zero = [p for p in grid if not n[p]]
+    contact = sum(t[put(p, i, u)] for p in zero for i in owner[p]
+                  for u in range(4) if u != p[i])
+    check(contact == sum(t[p]**2 for p in positive), "contact second moment")
+    for s in range(1, 101):
+        k, r = divmod(2*s+1, 3)
+        b = 6*k+2-2*s
+        check(b >= s and 2*b*(s+5)-9*(b+k*(k+1)) == r*(3-r), s)
+        check(sum((t[p]-k)*(t[p]-k-1) for p in positive)
+              + (6*k+3)*sum(t[p] for p in zero) == k*(k+1)*len(positive)+contact, k)
+    for x in range(6):
+        for y in range(x+1):
+            for z in range(y+1):
+                award = max(10*(x-y), 15*x-17*z-6)
+                check(z*award <= (x-1)*(10*(x-y)+7*(y-z)), (x, y, z))
+    print("wheel: 269 boxes, 243 points, 1024 windows; all five central lines; moment and tariffs")
+
+
 def tilted_signatures():
     """Check the integer normalizations and headroom in Appendix O."""
     k = 10**7
@@ -338,7 +465,388 @@ def profiles():
     print("fractional profiles, floors:", sizes)
 
 
+def local_cores():
+    """Section capacities via all sorted splits, not Lean's compressed table."""
+    f = [
+         0,  0,  0,  1,  1,  2,  2,  3,  4,  4,
+         5,  6,  6,  7,  9,  9, 10, 11, 12, 12,
+        14, 15, 15, 16, 18, 18, 19, 20, 21, 21,
+        23, 24, 24, 25, 27, 28, 29, 30, 31, 32,
+        34, 34, 36, 36, 37, 38, 40, 40, 42, 44,
+        44, 45, 48, 48, 49, 50, 52, 52, 54, 56,
+        56, 57, 59, 60, 61, 62, 64, 64, 66, 68,
+        68, 69, 72, 72, 73, 74, 76, 77, 78, 79,
+        80, 81, 82, 83, 84, 85,
+    ]
+    checked = 0
+    for n, val in enumerate(f):
+        check(n//3 <= val <= n, n)
+        if n < 3:
+            continue
+        q = (4*val+3)//n
+        for a in range(1, n):
+            for b in range(1, min(a, n-a)+1):
+                for c in range(1, min(b, n-a-b)+1):
+                    e = n-a-b-c
+                    if e > c:
+                        continue
+                    s = f[a]+f[b]+f[c]+f[e]
+                    u = min(n//4, (b+c+e)//2, c+e, s//q)
+                    check(s+u <= val, (n, a, b, c, e, s, u))
+                    checked += 1
+    cap = [2*sum(j.bit_count() for j in range(n)) for n in range(33)]
+    for n, v in enumerate(cap):
+        for a in range(n+1):
+            check(cap[a]+cap[n-a]+2*min(a, n-a) <= v, (n, a))
+        check((n >= 6 or v < 2*n+2) and (n >= 11 or v <= 3*n), n)
+        check(n < 6 or 13*v+256 <= 73*n, n)
+    for d in range(6):
+        check(2**(5-d)*d <= 2**(5-d)+8, d)
+    bounds = [(p, m) for p in range(86, 512) for m in range(1, 171)
+              if 2*p+3 <= 4*m*(m-1) and 256*m+78 <= 68*p]
+    check((min(m for _, m in bounds), max(m for _, m in bounds)) == (8, 135), bounds)
+    print("core: sorted splits", checked, "; box splits 561; pair-only range 8..135, with partner bound 9..135")
+
+
+def omission_profiles():
+    """Independently enumerate the necessary (T,t_i) slice records."""
+    prev = {0: [0], 2: [0]}
+    expected = [{0: [0], 2: [0], 3: [1]},
+                {0: [0], 2: [0], 3: [2], 4: [4]},
+                {0: [0], 2: [0], 3: [4], 4: [8], 5: [12], 6: [18]},
+                {0: [0], 2: [0], 3: [8], 4: [16], 5: [24],
+                 6: [32, 36], 7: [44], 8: [56], 9: [72]}]
+    for d, row in enumerate(expected, 1):
+        p = 2**(d-1)
+        now = {}
+        for m in range(3*max(prev)//2+1):
+            records = {}
+            for x in range(m//3+1):
+                for y in range(x, (m-x)//2+1):
+                    z = m-x-y
+                    triples = product(*(prev.get(m-t, ()) for t in (x, y, z)))
+                    for a, b, c in triples:
+                        for t in range(p if x == 1 else 0, x*(p+1-x)+1):
+                            records.setdefault(a+b+c+t, set()).add(t)
+            for k, vals in sorted(records.items()):
+                if d*min(vals) <= k <= d*max(vals):
+                    now.setdefault(m, []).append(k)
+        check(row == now, (d, row, now))
+        prev = now
+    print("omission profiles: all arithmetic rows in dimensions 1..4 agree")
+
+
+def all_pair_five():
+    # Completely independent point and axis tally for the sharp list.
+    words = [tuple(map(int, s)) for s in
+             "22222 21111 12021 12210 02012 20111 02120 22000 02201 12102".split()]
+    freq = {x: sum(all(a != b for a, b in zip(x, w)) for w in words)
+            for x in product(range(3), repeat=5)}
+    check(set(freq.values()) == {0, 2}, freq)
+    lines = [sum(all(freq[x[:i]+(u,)+x[i:]] == 2 for u in range(3))
+                 for x in product(range(3), repeat=4)) for i in range(5)]
+    check(lines == [36, 16, 36, 36, 36], lines)
+    check(sum(lines) == sum(v == 2 for v in freq.values()) == 160, lines)
+    # Incidence certificate printed in the paper, first coordinate fastest.
+    digits = "345435115230403555023220115230042555043230555352354555404320115524542555042043115302340555304024555524532555024024555435245555203403555253253555042330555430402555403230115452352555240044115542523555320403555404032555230404115023204555335325115"
+    def owner(x):
+        return int(digits[sum(v*3**i for i, v in enumerate(x))])
+    for x, v in freq.items():
+        check((owner(x) < 5) == (v == 2), x)
+    for i in range(5):
+        for x in product(range(3), repeat=4):
+            row = [x[:i]+(u,)+x[i:] for u in range(3)]
+            check(sum(owner(y) == i for y in row) == int(all(freq[y] for y in row)), (i, x))
+    print("incidence matching: 243 point labels and 405 ternary lines verified")
+    print("pair-side equality: 243 points, 10 boxes, lines", lines, "; support 160")
+
+
+def extra_checks():
+    """Rebuild the projection table and the seven-partner arithmetic from scratch."""
+    def splits(n):
+        for e in range(n//4+1):
+            for c in range(e, (n-e)//3+1):
+                for b in range(max(c, 1), (n-e-c)//2+1):
+                    yield n-b-c-e, b, c, e
+
+    # Ordinary three-point capacity (no parity constraint).
+    plain = [0, 0]
+    for n in range(2, 44):
+        plain.append(max(plain[a]+plain[b]+plain[c]+plain[e]
+                         + min(n//3, (b+c+e)//2, c+e)
+                         for a, b, c, e in splits(n)))
+    check(all(v <= n for n, v in enumerate(plain)), plain)
+
+    expected = [
+         0,  0,  0,  1,  1,  2,  2,  3,  4,  4,
+         5,  6,  6,  7,  8,  9, 10, 10, 12, 12,
+        13, 15, 15, 16, 18, 18, 19, 20, 21, 21,
+        22, 23, 24, 25, 26, 27, 28, 29, 30, 31,
+        33, 33, 34, 36, 37, 38, 39, 40, 41, 42,
+        44, 45, 45, 47, 48, 49, 50, 52, 53, 54,
+        56, 57, 58, 60, 61, 61, 64, 64, 65, 68,
+        68, 69, 72, 72, 73, 74, 75, 76, 77, 78,
+        80, 80, 81, 82, 84, 85, 86, 87, 88, 89,
+        90, 91, 92, 93, 94, 95, 96, 97,
+    ]
+    # Maximize over every split and every light-direction count t.
+    # The number of other directions is at most floor(s/t).
+    g = [0]
+    tests = 0
+    for n in range(1, 99):
+        best = n//3
+        for a, b, c, e in splits(n):
+            s = g[a]+g[b]+g[c]+g[e]
+            for t in range(1, min(n//4, (n-a)//2, c+e, s)+1):
+                other = s//t
+                rest = (n-a-2*t)*other
+                m = min(s+t, n*(other+1)//4, g[a]+t+plain[t]+rest)
+                if e == 0 and b <= 43:
+                    m = min(m, g[a]+t+(plain[b]+plain[c]+rest)//2)
+                best = max(best, m)
+                tests += 1
+        g.append(best)
+    check(g[:98] == expected, g)
+    check(next(n for n, v in enumerate(g) if v > n) == 98, g)
+    print(f"projection: {tests} split/count tests; core requires P >= 98, Z >= 99")
+
+    # Directed binary-cube edge capacities, computed by splitting the cube.
+    edges = [0, 0]
+    for side in (1, 2, 4, 8, 16):
+        edges = [max(edges[a]+edges[n-a]+2*min(a, n-a)
+                     for a in range(max(0, n-side), min(side, n)+1))
+                 for n in range(2*side+1)]
+    check(edges == [2*sum(i.bit_count() for i in range(n)) for n in range(33)], edges)
+    for d in range(6):
+        volume = 2**(5-d)
+        for k in range(volume+1):
+            # Test the smallest admissible credit; all prices are monotone in it.
+            debit = k*d
+            credit = max(0, (2*k-volume)*(5-d))
+            check(debit <= credit+k+4 and 2*debit <= credit+k+12
+                  and 2*debit <= credit+16 and 3*debit+k <= credit+32,
+                  ("partner", d, k, credit))
+            strong = max(credit, 63-edges[max(0, 16-k)]-2*debit)
+            check(debit <= strong+6, ("half cube", d, k, strong))
+
+    # Enumerate all scores, including the exceptional near-full 16-point case.
+    for n, top in enumerate(edges):
+        for e in range(top+1):
+            for r in range(0, e+1, 2):
+                if (2*r <= e+n+28 and 3*r <= e+n+84 and 3*r <= e+112
+                        and 4*r+n <= e+224 and (n != 16 or e < 63 or 2*r <= e+42)):
+                    check(3*r <= 7*n+44, ("score", n, e, r))
+    # 18(P+1) <= 18Z <= 3 sum(r) <= 14P + 44m.
+    check(max((44*m-18)//(18-14) for m in range(9)) == 83, "eight boxes")
+    print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
+
+
+def check_mixed():
+    raw = """0000:03 0022:13 0100:12 0122:02 0211:01
+             1010:13 1021:03 1110:02 1121:12 1202:01
+             2001:13 2012:03 2101:02 2112:12 2220:01"""
+    boxes = [tuple(set(range(3)) - {int(a)} for a in b[:4]) +
+             (set(map(int, b[-2:])),) for b in raw.split()]
+    cells = list(product(range(4), repeat=5))
+    cover = {x: {k for k, b in enumerate(boxes)
+                 if all(u in s for u, s in zip(x, b))} for x in cells}
+    pos = {x for x in cells if cover[x]}
+    check(len(pos) == 240 and all(len(cover[x]) == 2 for x in pos), "mixed counts")
+    holes, rays, users, directions = {}, {}, {}, []
+    for i in range(5):
+        subtotal = 0
+        for w in product(range(4), repeat=4):
+            line = [w[:i]+(a,)+w[i:] for a in range(4)]
+            if sum(x in pos for x in line) != 3:
+                continue
+            z, = (x for x in line if x not in pos)
+            check(z not in holes, (i, z))
+            holes[z] = i
+            rays[z] = set(line)
+            subtotal += 1
+            triple = tuple(sorted(set().union(*(cover[x] for x in line))))
+            check(len(triple) == 3, (i, line, triple))
+            lifts = users.setdefault(triple, [])
+            check(all((i, z[i]) == (j, y[j]) for j, y in lifts), triple)
+            lifts.append((i, z))
+            r = sum(boxes[triple[0]][j] == boxes[triple[1]][j] == boxes[triple[2]][j]
+                    for j in range(5))
+            check(len(lifts) <= 2**r, (triple, lifts))
+        directions.append(subtotal)
+    U = pos | set(holes)
+    check(directions == [60,36,60,60,36] and len(U) == 492, directions)
+    check(sum(x[i] != 3 for x, i in holes.items()) == 18, "ordinary holes")
+    for i in range(5):
+        for w in product(range(4), repeat=4):
+            row = {w[:i]+(a,)+w[i:] for a in range(4)}
+            if len(row & holes.keys()) == 1:
+                check((len(row & pos), len(row & U)) in {(2,3), (3,4)}, (i, w))
+    deleted = {tuple(map(int, s)) for s in
+               "00013 00023 00103 00123 00203 00213 01012 01022 01102 01122 01202".split()}
+    check(len(deleted) == 11 and all(holes[z] == 4 for z in deleted), "trim")
+    E = U - deleted
+    check(len(E) == 481 and sum(len(cover[x]) for x in E) == 480, "unit deficit")
+    check(set().union(*(rays[z] for z in holes if z in E)) == E, "line coverage")
+    check(all(sum(k in cover[x] for x in E) == 32 for k in range(15)), "footprints")
+    print("mixed: 15 boxes, 240 positives, 252 triangle holes, 481 retained positions")
+    pockets = [{x for x in U if x[1] == 2 and x[4] == v} for v in (2,3)]
+    main = U - pockets[0] - pockets[1]
+    for block, p, z in [(main,192,216), (pockets[0],24,18), (pockets[1],24,18)]:
+        check((len(block & pos), len(block & holes.keys())) == (p,z), "blocks")
+        check(all(not (block & r) or r <= block for r in rays.values()), "triangle closure")
+    check(11*384+9*18 < 11*408, "main block deficit")
+
+    ordinary = list(product(range(3), repeat=5))
+    empty = [x for x in ordinary if x not in pos]
+    # On ordinary points, intersect the odd-hit side with the physical alphabet.
+    complete = [(prefix,)+b for b in boxes for prefix in ({0,3},{1,2})]
+    complete += [(set(range(3))-{v},) + tuple({u,3} for u in x)
+                 for x in empty for v in range(3)]
+    check(len(complete) == 183 and len(empty) == 51, "completion size")
+    def hits(x):
+        return sum(all(u in s for u,s in zip(x,b)) for b in complete)
+    check(all(hits(x) == 2 for x in product(range(3), repeat=6)), "exact double cover")
+    check(all(hits((3,)+x) == len(cover[x]) for x in cells), "star slice")
+    print("completion: 183 boxes, 729 ordinary points, 1024 star windows, main block 408/384")
+
+
+def compensation():
+    """Appendices Y-Z: independent, exact check of the numerical certificates."""
+    check(9 * 40 - 11 * 32 == 8, "later-rank reserve")
+    check(Fraction(1080 * 32, 18) == 1920 and Fraction(9 * 32, 18) == 16,
+          "inventory conversion")
+    threshold = (1920 + 16 * 8) // 10 + 1
+    check(threshold == 205, "thin-mark obstruction")
+    print("clearing: one missing box requires", threshold, "billing triples")
+    w = (267, 173, 278, 325, 276, 0, 0)
+    g = (52, 52, 122, 0, 0, 0)
+    means = []
+    cases = 0
+    for k in range(6):
+        row = []
+        for h in range(k + 1):
+            charges = [16 * w[h]]
+            for t in range(6 - k):
+                charges.append(9 * w[h] + 3 * w[h + 1] * t
+                               + g[h] * ((11 - 2 * h) * t - 3 * t * t))
+                cases += 1
+            row.append(max(charges))
+        means.append(Fraction(sum(comb(k, h) * a for h, a in enumerate(row)), 2**k))
+        print("basin row:", k, row, "mean", means[-1])
+    check(cases == 56 and max(means) == 4272, "per-occurrence ceiling")
+    left = 18 * sum(comb(5, h) * 3**(5 - h) * w[h] for h in range(6))
+    right = 4**5 * max(means)
+    ratio = left / right
+    check((left, right, ratio) == (4381128, 4374528, Fraction(182547, 182272)),
+          "terminal component certificate")
+    check((left - right) // 8 == 825 and right // 8 == 546816, "spill scale")
+    check(128 * (18 + 14) * max(w) == 1331200, "matching cost")
+    print("basin: exact ratio", ratio, "integer cases", cases)
+
+
+def exterior_tariff():
+    """Width four: reconstruct the entire price table from its two charges."""
+    w = (136, 120, 150, 174, 28, 84, 0)
+    g = (36, 30, 153, 0, 0, 0)
+    rows = ((2520,), (2520, 2520), (2520, 2430, 2700),
+            (2448, 2160, 2700, 3132), (2448, 2160, 2700, 3132, 504),
+            (2448, 2160, 2700, 3132, 504, 1512))
+    cases = 0
+    means = []
+    for k, row in enumerate(rows):
+        for h, price in enumerate(row):
+            charges = [18 * w[h]]
+            for t in range(6 - k):
+                charges.append(9 * w[h] + 3 * w[h + 1] * t
+                               + g[h] * t * (11 - 2 * h - 3 * t))
+                cases += 1
+            check(price == max(charges), ("width-four tariff", k, h, charges))
+        means.append(Fraction(sum(comb(k, h) * a for h, a in enumerate(row)), 2**k))
+    check(cases == 56 and means == [2520] * 5 + [Fraction(4725, 2)],
+          ("width-four means", cases, means))
+    left = 18 * sum(comb(5, h) * 3**(5 - h) * w[h] for h in range(6))
+    right = 4**5 * max(means)
+    ratio = left / right
+    check((left, right, ratio) == (2489616, 2580480, Fraction(17289, 17920)),
+          "width-four certificate")
+    print("width-four tariff: exact ratio", ratio, "integer cases", cases)
+
+
+def mixed_fibres():
+    # Clear the modular surplus, the residual shortfall and the exterior tax.
+    prices = (2, 3, 6, 11, 21, 39, 72, 133)
+    rates = [Fraction(p, 2**r) for r, p in enumerate(prices)]
+    check(min(rates) == Fraction(133, 128), "whole fibres through size seven")
+    rows = ((5, 5280, 1155, 1635, 88, 77, 109),
+            (6, 1320, 165, 405, 22, 11, 27),
+            (7, 1920, 75, 555, 32, 5, 37))
+    for r, scale, y, mixed, tax, a, b in rows:
+        alpha = rates[r] - 1
+        beta = 1 - (Fraction(10, 11) if r == 5 else Fraction(9, r + 5))
+        check((scale * alpha, scale * (alpha + beta), 60 * tax) == (y, mixed, scale),
+              ("mixed-fibre ledger", r))
+        check(alpha / (alpha + beta) == Fraction(a, b), ("mixed fraction", r))
+    full, slab = rates[5] - 1, rates[4] - 1
+    loss = Fraction(1, 11)
+    check(tuple(352 * q for q in (full, slab - full, full + loss)) == (77, 33, 109),
+          "protected four-faces")
+    print("mixed-fibre thresholds: 77/109, 11/27, 5/37")
+    print("protected faces: 352*deficit + 77*inactive + 33*faces <= 109*remaining")
+
+
+def block_prices():
+    # Normalize to one hole. Simultaneous activity forces both kinds of mass.
+    positive = Fraction(5, 6)
+    heavy = 1 / (2 * Fraction(5, 2) + Fraction(25, 6))
+    together = 2 * (positive + heavy) / (1 + positive)
+    check((heavy, together) == (Fraction(6, 55), Fraction(622, 605)),
+          "simultaneous activity")
+    residual = Fraction(10, 11)
+    # The pivot leaves at most 2I + H/4 other solo windows.
+    target = (4 * together + residual) / 5
+    check(target == Fraction(3038, 3025), "block ratio")
+    # Normalize idle + pivot solo to one. The maximum of the two
+    # lower bounds is linear on either side of their intersection.
+    for whole in (Fraction(39, 32), Fraction(133, 128)):
+        crossing = (whole - residual) / (2 - residual)
+        for idle in (0, crossing, 1):
+            paid = max(whole, 2 * idle + residual * (1 - idle))
+            check(paid >= target + 2 * idle * (target - residual),
+                  ("pivot payment", whole, idle))
+    # In the rare-solo case the endpoint S = 9I is tight; width four
+    # pays for S directly and needs only the idle surplus.
+    check(2 + 9 * residual == 10 + 2 * (1 - residual) and 2 >= 1 + 2 * (1 - residual),
+          "flexible pivot")
+    print("joint price", together, "block ratio", target)
+
+
+def witness_ratio():
+    # B = 11 M - 10 X. From the reserve, D <= 6B/11; from the
+    # positive and heavy counts, H <= B/22.
+    unpaid = Fraction(1080, 198 * 10)
+    check(unpaid == Fraction(6, 11) and 11880 == 11 * 1080, "unused-price conversion")
+    heavy = Fraction(1, 2 * (5 + 6))
+    const = 22 * unpaid
+    slope = 22 * 4**5 * (unpaid + heavy)
+    # Substitute in 22 X <= 11 M + (const + slope*d) B.
+    a, b = 22 + 10 * const, 10 * slope
+    c, e = 11 + 11 * const, 11 * slope
+    check((a, b, c, e) == (142, 133120, 143, 146432), "fibre witness ratio")
+    check(11 * a - 10 * c == 132 and 11 * b == 10 * e, "strict gain over 10/11")
+    print("fibre witness ratio: (142 + 133120d)/(143 + 146432d)")
+
+
 if __name__ == "__main__":
+    exterior_tariff()
+    mixed_fibres()
+    block_prices()
+    witness_ratio()
+    compensation()
+    check_mixed()
+    extra_checks()
+    local_cores()
+    omission_profiles()
+    all_pair_five()
     orbits()
     propagate()
     triangles()
@@ -351,3 +859,6 @@ if __name__ == "__main__":
     envelope()
     profiles()
     tilted_signatures()
+    feedback()
+    modular()
+    common_line()

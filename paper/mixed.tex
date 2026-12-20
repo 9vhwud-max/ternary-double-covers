@@ -1,0 +1,413 @@
+\section{A mixed test case and its realization}\label{app:mixed}
+
+The finite conditions have solutions. We first exhibit one and
+then compare it with a necessary budget involving later ranks.
+The distinction between a complete slice, a connected island and
+a pruned core is essential: the same physical cover will separate
+these notions.
+
+\subsection{A mixed-side obstruction accepted by the finite screen}
+\label{sec:mixed-fiber}
+
+It is essential in Theorem~\ref{th:fiber-pair} that \emph{each}
+axis have a common unused fourth letter. Even if four axes still
+have this property and \emph{all} positive multiplicities are two,
+the corresponding five-dimensional triangle test can fail.
+
+Encode the star by $3$, use the ordinary symbols $0,1,2$, and
+number axes from $0$ to $4$. The notation $abcd:uv$ specifies
+one box occurrence: its odd-hit sides on the first four axes
+omit $a,b,c,d$ respectively from the ordinary alphabet, and on
+the last axis its odd-hit side is $\{u,v\}$. Thus $i3$ means a
+singleton side $\{i\}$ of the physical box, and an ordinary pair
+means that same pair in the physical box.
+
+\begin{theorem}\label{th:mixed-fiber}
+Let $B$ consist of the following fifteen occurrences:
+\[
+\begin{array}{ccccc}
+0000:03&0022:13&0100:12&0122:02&0211:01\\
+1010:13&1021:03&1110:02&1121:12&1202:01\\
+2001:13&2012:03&2101:02&2112:12&2220:01 .
+\end{array}
+\]
+Its odd-hit count $N$ is two on $240$ positions and zero elsewhere.
+The union $U$ of the lines of mass six contains these positions
+and $252$ distinct holes, hence has deficit twelve. Deleting the
+following eleven holes gives a mask $E$ passing the finite screen:
+\[
+\begin{array}{cccccc}
+00013&00023&00103&00123&00203&00213\\
+01012&01022&01102&01122&01202&
+\end{array}
+\]
+In particular $\texttt{screen}\ B\ E=\texttt{true}$.
+\end{theorem}
+\begin{proof}
+For a direct check, enumerate the $4^5$ words $x$ and sum the
+fifteen indicators of membership in the specified odd-hit sides.
+There are $784$ zeros and $240$ twos. For each direction add the
+four values on a line. At total six the line has exactly one zero.
+In coordinate order the numbers of these holes are
+$60,36,60,60,36$. Each hole occurs in just one direction and each
+positive point is on between two and four such lines. Thus the
+union has size $492$ and mass $480$. The eleven deleted holes all
+belong to last-direction lines. No positive point loses all its
+lines and no remaining hole loses its line. The resulting mask has
+size $481$ and mass $480$. Every box retains its full footprint
+$32$, since no positive position was deleted. These data satisfy
+the unit deficit, triangle, size, footprint, and price conditions.
+
+The predicates are exactly \texttt{Foot.Trial} and
+\texttt{Foot.screen}. The proof in the mixed example modules
+first checks the support bit table against
+$\texttt{count}\ B$ on the entire grid by kernel reduction.
+Other tables are checked against this equality, not assumed.
+\texttt{Mixed.accepted} follows from \texttt{Mixed.trial} via the
+proved screen equivalence. The strengthened size and list bounds
+are verified by \texttt{Mixed.still\_accepted}. The line counts and incidences are
+verified in \texttt{Ternary.MixedFiberProfile}.
+\end{proof}
+
+This construction disproves sufficiency of the local conditions
+for ruling out a deficit, not the original covering conjecture.
+In particular these boxes are not an exact double cover of the
+ordinary five-dimensional grid.
+
+\subsection{Charging a later rank before localization}\label{sec:partner-late}
+
+Write $D$ for the set of Section~\ref{sec:active-suffix}. For an
+island $U$ put $A=\sum_{C\in U}N(C)$ and let $Z_D,P_D$ count
+its holes and positive positions in $D$, respectively. A hole
+where the unique least-ranked odd axis is fixed to a letter
+necessarily belongs to $D$: otherwise there is no odd field at a
+star, contrary to the carry formula.
+
+\begin{theorem}\label{th:partner-late}
+Suppose $h\le5$ and $m<2^d$. For any integers $q\ge11$, $r\ge0$
+with $r2^d<q$, there is an island with a hole, at most 1024
+windows, and
+\begin{equation}\label{eq:partner-late}
+      qA+9Z_D+r|U| < q|U|+11P_D .
+\end{equation}
+For $r=0$ and $q\ge11264$ this implies $A\le|U|$.
+For $r=11$ and $q>11\cdot2^d$ it implies $A<|U|$, and the
+corresponding component of axes has size exactly five.
+\end{theorem}
+\begin{proof}
+On the whole grid the difference $q(4^d-2^dm)$ is at least
+$q2^d>r4^d$. By Lemma~\ref{lem:active-suffix}, globally nine times
+the number of holes in $D$ is at most eleven times the number of
+positive positions there. Adding the two inequalities gives
+\eqref{eq:partner-late} on the whole grid. Both sides are additive
+over islands, so one island satisfies the strict inequality.
+Without a hole it would have $A\ge2|U|$ and $P_D\le|U|$, which
+is impossible. As in Theorem~\ref{th:island}, its size is at most
+$4^5$. Thus $11P_D\le11264$, giving the first specialization.
+In the second, $11|U|\ge11P_D$ gives strict deficit; the local
+inequality of Theorem~\ref{th:island-budget} then forces a
+strained cluster line, requiring five axes.
+\end{proof}
+
+The choice of island can depend on $q,r$. In particular the test
+$q=11,r=0$ does not require that the selected island also have
+ordinary deficit. The comparison of the later ranks was made
+globally, not separately within each island. In
+\texttt{PartnerLate.lean}, see \texttt{margin\_island},
+\texttt{locate}, \texttt{Budget.bound}, and \texttt{strict\_island}.
+
+\subsection{Why the full mixed example fails a suffix test}
+\label{sec:mixed-suffix}
+
+We keep the specific labels above, including the location of the
+star. Suppose that a five-axis component of an exact double cover
+$L$ carries an island $K$. Use a section of that component, with
+lift $\lambda$ and the projection discarding occurrences of zero
+footprint on $K$. Assume both that $K(\lambda x)=1_U(x)$ and
+that the projected list has the same odd-count function as $B$ on
+the entire five-axis grid. Equality of lists is not needed.
+
+\begin{theorem}\label{th:mixed-suffix}
+Under these hypotheses the island cannot have negative suffix
+budget with parameter $q=11$. This conclusion concerns the
+full mask $U$, not the trimmed mask $E$.
+\end{theorem}
+\begin{proof}
+Each component direction acts on the section through a projected
+coordinate. Two different component directions cannot act through
+the same coordinate, since changing it would then have to change
+two different single coordinates of the lift. There are five
+directions on each side, giving a bijection. The section respects
+symbols and line sums in these directions. They have equal rank.
+At every island point some productive direction of this rank is
+present, by the walk from the root. Hence every odd field in this
+rank is selected.
+
+Write $X(x)$ for the ambient odd-count function at $\lambda x$.
+On $U$ it equals $N(x)$. Elsewhere $X-N$ is the odd-count function
+of the discarded occurrences with nonempty trace on the section.
+In particular at each point of a line twice this excess is bounded
+by its sum along that line.
+
+At a hole of $U$ suppose the field of a component direction is odd.
+The corresponding line then has at most one ambient hole and hence
+exactly one $U$-hole. For this example, on every line with just
+one $U$-hole, the pair
+\[
+  (\#\text{positive positions},\,\#\text{positions in }U)
+   \quad\text{is either }(2,3)\text{ or }(3,4).
+\]
+This small table is checked on the $5\cdot4^4$ lines.
+The excess vanishes on at least three positions and therefore on
+the entire line. The line sum must be two modulo four, forcing
+$(3,4)$. Conversely the full line of each $U$-hole has unchanged
+mass six, so its component field is odd. Each such hole thus has
+just one odd direction at the least rank.
+
+There are $18$ holes whose symbol in this direction is ordinary.
+They are necessarily late: otherwise the only odd field would be
+this ordinary one, contrary to the carry identity at a zero.
+At every positive position at least two of the original triangles
+persist in the lift. Hence these positions have at least two
+productive directions of least rank and no late charge. The section
+preserves the relevant sums. Thus the left side of the strict
+budget test is at least $11\cdot480+9\cdot18=5442$, while the right
+side is $11\cdot492=5412$. This rules out the strict inequality.
+\end{proof}
+
+The Lean theorem is \texttt{Mixed.noLift} in
+\texttt{Ternary.MixedFiberTransport}. We next remove the assumption on the
+entire island mask, still with the stated choice of the star.
+
+\subsection{Closure forced by the trimmed mask}\label{sec:mixed-submask}
+
+In fact the negative budget can also exclude a pattern specified
+only on a submask, without assuming that the projected island is
+$U$. The budget in this statement is still that of the whole
+ambient island.
+
+\begin{theorem}\label{th:mixed-submask}
+Keep the five-axis section and the fixed labels of
+Section~\ref{sec:mixed-suffix}. Let $T\subseteq K$, and
+\emph{project using $T$} instead of $K$. Suppose that the projected
+list has odd-count function $N$ on the whole five-axis grid and
+that $T$ contains the lifts of all $240$ positive positions.
+Then $K(\lambda x)=1_U(x)$ for all $x$, and $K$ fails the strict
+test~\eqref{eq:partner-late} for $(q,r)=(11,0)$. This applies in
+particular to $T(\lambda x)=1_E(x)$.
+\end{theorem}
+\begin{proof}
+As before $X-N$ is the contribution of a list of discarded
+occurrences on the section. It vanishes at every positive
+position of $N$. Each triangle has three such positions, so
+the excess vanishes at its remaining position as well. This
+proves $X=N$ on $U$, even if some holes were omitted from $T$.
+
+Every triangle contains a point whose lift is in $K$. There its
+field is odd by the line sum six, has least rank, and the line
+contains a hole. Thus it is productive. Closure of $K$ gives
+$\lambda(U)\subseteq K$.
+
+Conversely, a productive move from a lifted point of $U$ uses
+one of the five component directions. If the point is a hole,
+the one-hole calculation of Section~\ref{sec:mixed-suffix}
+shows that the line has $N$-mass six. If it is positive, the
+line has at least two $N$-positive positions: each box through
+one point meets the line a second time. The ambient hole of the
+productive line is a third point where $X-N$ vanishes, so
+$X=N$ throughout that line. Its mass is two modulo four and it
+has a hole and at least two positive positions of mass two.
+Again the mass must be six. Thus every productive move stays
+in $\lambda(U)$. By connectedness of the island and injectivity
+of the section, $K(\lambda x)=1_U(x)$. The argument giving the
+budget contradiction now applies with the same excess $X-N$.
+\end{proof}
+
+The formal results are \texttt{Mixed.forcedU} in
+\texttt{PartnerClosure.lean}, and \texttt{Mixed.noSubmask} and
+\texttt{Mixed.noTrimmed} in \texttt{PartnerIsland.lean}.
+The proof uses the residual-list lemma in \texttt{PartnerExtra.lean}
+and the line checks in \texttt{PartnerMixed.lean}. It makes no
+claim about islands which fail to satisfy the strict budget test
+in the first place.
+
+\subsection{A separation test independent of the budget}\label{sec:real-split}
+
+For the specific labelled example one can go further and use the
+connectedness of an island. Let $P$ now denote the set of the
+$240$ positive positions of $B$. In the old coordinates numbered
+$0,\ldots,4$ define
+\[
+ C_v=\{x\in U:x_1=2,\ x_4=v\}\quad(v=2,*),\qquad
+ V=U\setminus(C_2\cup C_*).
+\]
+The following counts are for the three blocks, not an assumption
+that each block is internally connected.
+\[
+\begin{array}{c|rrr}
+ W& |W| & |W\cap P| & |W|-\sum_{x\in W} N(x)\\ \hline
+ C_2 &42&24&-6\\
+ C_* &42&24&-6\\
+ V   &408&192&24
+\end{array}
+\]
+
+\begin{theorem}\label{th:real-split}
+No triangle of $B$ crosses between the three blocks.
+In an exact double cover, take any one island $K$ with a
+five-axis component and any $T\subseteq K$. It is impossible
+for the projection using $T$ to have count function $N$
+on the entire five-axis grid and for $T$ to contain the lifts
+of all of $P$. This includes the mask $E$ and requires no
+suffix budget assumption.
+\end{theorem}
+\begin{proof}
+Only moves along axes 1 and 4 can leave $C_v$. For all
+$a,b,c$ in the four-letter alphabet the lines of either form
+\[
+      (a,\cdot,b,c,v)\quad(v=2,*),\qquad
+      (a,2,b,c,\cdot)
+\]
+have mass different from six. These $3\cdot4^3$ comparisons
+and the counts in the displayed table are checked by kernel
+reduction. Thus a triangle meeting either small block lies
+entirely within that block.
+
+Under the proposed projection assumptions,
+the proof of Theorem~\ref{th:mixed-submask} shows that every
+productive step starting at the lift of a point of $U$ follows
+a triangle of $B$. Hence any walk starting in the lift of $C_2$
+stays there. But $02002$ and $00001$ both lie in $P$, and only
+the first lies in $C_2$. Their lifts would belong to the same
+island, a contradiction.
+\end{proof}
+
+The counts and separation are in \texttt{RealMixedCounts.lean}
+and \texttt{RealMixedSplit.lean}. Theorems \texttt{pocket\_closed}
+and \texttt{main\_closed} give the invariance, and
+\texttt{Mixed.noIsland} proves the exclusion. The theorem says
+nothing against a lift of just the main block $V$, whose deficit is
+larger than that of the union.
+
+\subsection{Realizing the entire star slice}\label{sec:real-mixed}
+
+An obstruction to appearing \emph{within one island} need not
+prevent a pattern from occurring on an actual coordinate slice.
+The following construction works in every dimension.
+
+\begin{theorem}\label{th:real-mixed}
+Let $G$ be a list of proper boxes in $s$ coordinates with physical
+multiplicity either zero or two at every ordinary point. There is
+an exact double cover $L$ in $s+1$ coordinates with
+\[
+    N_L(*,x)=N_G(x),\qquad
+    G^L_{j+1}(u,x)=G^G_j(x)
+\]
+for every old window $x$, every new cut $u$, and every old axis
+$j$. Here superscripts on the odd fields specify the list, and the
+new axis comes first. In particular the fifteen-box list $B$ of
+Theorem~\ref{th:mixed-fiber} occurs on the star slice of a genuine
+six-dimensional double cover with 183 boxes and strongly
+connected components of size at most five.
+\end{theorem}
+\begin{proof}
+Prefix each occurrence of $G$ twice, once by $\{0\}$ and once by
+$\{1,2\}$. For each ordinary point of multiplicity zero, take
+its point box and prefix it by each of the three two-element
+sides. The first two prefixes partition the new alphabet;
+the three repair prefixes cover it exactly twice. This proves
+the double-cover property.
+
+At the new star every pair prefix has even overlap and the
+singleton prefix has overlap one, proving the first identity.
+No point box contributes to a pair projection on an old axis.
+For each original occurrence, the two prefix overlaps add to
+one at an ordinary cut and three at the star, preserving every
+old projected parity. Thus the new axis has no arrow to an old
+axis and cannot enlarge an old strongly connected component.
+
+For $B$, the physical multiplicity is its odd count at the
+corresponding all-ordinary window. Exactly $51$ of the $3^5$
+ordinary points are missed, giving $2\cdot15+3\cdot51=183$ boxes.
+This is far above $2^6$ and is not a counterexample to the
+covering conjecture.
+\end{proof}
+
+The general construction is verified by \texttt{completion\_double},
+\texttt{completion\_star} and \texttt{completion\_field} in
+\texttt{RealMixed.lean}. The instance is certified by
+\texttt{realDouble}, \texttt{realStar}, \texttt{realSize} and
+\texttt{realFive}, using \texttt{rankFive} from
+\texttt{RealMixedRank.lean}.
+
+\subsection{A deficient island in a genuine cover}\label{sec:real-island}
+
+Excluding the full label pattern from one island does not settle
+the local problem. In fact even the combination of a negative
+suffix budget and the original deficit can occur in a single
+island. Here we use the same 183-box cover as in
+Theorem~\ref{th:real-mixed}.
+
+\begin{theorem}\label{th:real-island}
+The five old axes constitute a component of size exactly five.
+The lifted main block $\{*\}\times V$ is closed under all
+productive moves. It contains an island $K$ with
+\[
+  N(K)<|K|,\qquad 11N(K)+9Z_D(K)<11|K|.
+\]
+Thus it passes~\eqref{eq:partner-late} at $(q,r)=(11,0)$ even
+without claiming the positive-position rebate. Pruning this
+island gives a core of 197 to 407 positions whose trial passes
+the strengthened screen with 9 to 15 distinct projected boxes.
+\end{theorem}
+\begin{proof}
+We describe the directed-edge checks to specify the rank order
+unambiguously. Continue to number the old axes from 0 to 4,
+and call the new leading axis $a$. With $a$ set to a star the
+old field on $j$ is odd exactly when the old line has mass six.
+Indeed the line congruence tests for mass two modulo four,
+and a single positive position is impossible since every box
+hits either zero or two positions. At old word $00010$ the arrows
+from $0,1,2$ to $4$ are witnessed by changing the source symbol
+to $2,2,1$, respectively. Reverse arrows from $4$ are witnessed
+by changing its symbol to $1,2,2$, respectively. At $00011$ the
+arrows between $3$ and $4$ use source symbol $0$ in each direction.
+At $01012$ changing the last symbol to $0$ gives an arrow
+$4\to a$: the three ordinary cuts of $a$ have mass two each,
+so its field changes parity as the star mass changes between
+zero and two. There is no return arrow out of $a$. Hence all old
+axes have equal rank, strictly earlier than $a$.
+
+Every position in $V$ is on a triangle. In the lifted block,
+axis $a$ therefore cannot be selected and every productive
+move follows a triangle of $B$. Theorem~\ref{th:real-split}
+gives closure. At a hole there is exactly one old odd field.
+If its symbol is a star, that field already accounts for the
+odd carry, so the new field is even. Such a hole is not in $D$.
+At most the 18 ordinary holes of $U$ can contribute. Consequently
+the total charge on the block is bounded by
+\[
+       11\cdot384+9\cdot18=4386<4488=11\cdot408 .
+\]
+Split the closed block into islands. By additivity one island
+satisfies the strict charge inequality, which implies ordinary
+deficit as well. This argument does not require the block itself
+to be connected.
+
+The pruned core has odd size and is contained in the block, hence
+has size at most 407. The lower bounds follow from
+Theorems~\ref{th:extra-size} and~\ref{th:partners}.
+Only the first fifteen occurrences of the completion can contribute
+on the star slice: every other prefix is a pair. This gives the
+upper bound on the number of retained boxes.
+\end{proof}
+
+The rank checks are in \texttt{RealMixedOrder.lean}.
+Theorems \texttt{Mixed.region\_closed}, \texttt{Mixed.region\_cost},
+\texttt{Mixed.realIsland} and \texttt{Mixed.realCore} in
+\texttt{RealMixedIsland.lean} formalize the argument. The last
+theorem is existential: it does not identify the pruned mask
+with the 481-position example. The two examples serve different
+purposes. The small list defeats the finite screen; the exact
+cover shows why eliminating isolated local deficits, even with
+the extra budget, cannot work without a further global restriction.

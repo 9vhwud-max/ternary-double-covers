@@ -53,8 +53,28 @@ have Lean~4 proofs. In dimension nine a nonconstant price separates
 genuine covers from the price system. Even an integer model with all
 27 section profiles can fail joint support compatibility. In all
 dimensions we prove the $2^d$ bound when every strongly connected
-component of a projection graph has at most four axes. A violation
-would require exponentially many distinct pair supports. We have
+component of a projection graph has at most four axes. For components
+of size at most five we obtain $11m\ge10\cdot2^d$ and prove the full
+threshold if each five-axis component has at most two branching
+axes of a specified kind. A violation under the size cap forces
+a single line with both a pure triangle and several intense crossings.
+We construct a double cover realizing this combination and prove
+that a violation requires a mask of 197 to 1023 windows and
+9 to 135 distinct projected boxes. A 183-box cover in dimension
+six has a genuinely deficient five-axis island, so a local deficit
+alone is not sufficient. We prove simultaneous compensation with
+$182272m\ge182547\cdot2^d$ for a terminal five-axis component
+when the remaining components have size at most three. Under
+the five-axis cap a violation requires at least 205 distinct
+triples charging a union of islands after reserves.
+At exterior width four a terminal five gives
+$17920m\ge17289\cdot2^d$. For any partition into five-axis blocks
+with no arrows between blocks and each block's activity determined
+by its own symbols, we prove $3025m\ge3038\cdot2^d$.
+When component sizes are at most six,
+we prove $17m\ge14\cdot2^d$ and show that a shortfall of $k$
+boxes from $2^d$ requires at least $192k$ distinct triples with
+specified joint side constraints. We have
 $f(d)>2^d$ through dimension eight; the general conjecture remains open.
 \end{abstract}
 
@@ -102,6 +122,42 @@ but controls the mean number of intersections of selected lines.
 Appendix~\ref{app:root} gives a signed test at each word.
 Appendix~\ref{app:diversity} shows that $m\le2^d$ would require
 more than $(23/20)^d$ distinct pair supports for $d\ge1024$.
+
+Appendix~\ref{app:feedback} studies the first unresolved case $h=5$.
+It identifies four possible degree patterns on a deficient line and
+improves the lower bound from $9/10$ to $10/11$ times $2^d$.
+Appendix~\ref{app:contacts} combines the graph with the second moment:
+a counterexample with $h=5$ needs several branching axes even on
+intersecting lines. A separate sparse branching criterion permits
+unbounded components. Appendix~\ref{app:five} counts all active
+projections, rather than just one component. In dimension nine it
+proves $m\ge512$ whenever the parity of even one pair-side projection
+can be represented by at most five boxes.
+
+Appendix~\ref{app:bridge} combines the singular triangle and
+intersection tests. An explicit 269-box cover shows that even their
+simultaneous realization on all five central lines is possible.
+Appendix~\ref{app:concentration} localizes a deficit to one
+component and gives integer contact bounds for all component sizes.
+Appendix~\ref{app:core} prunes a deficient island and controls
+its size by the parity of projected lines. In Appendix~\ref{app:finite}
+we bound both the number of projected boxes and their intersections.
+We also give a sharp bound on full lines in a ternary support.
+Appendix~\ref{app:tripod} counts physical triples across the entire
+cover, giving an inequality without a component size hypothesis.
+Appendix~\ref{app:mixed} constructs an accepted mixed-side example
+and exhibits a local deficit inside an exact double cover.
+Appendix~\ref{app:offset} charges triples only where they are
+needed, retaining the surplus of the remaining islands.
+Appendix~\ref{app:basin} proves a strict bound for a terminal
+five-axis component with small exterior components, and quantifies
+the outgoing interactions required in the nonterminal case.
+Appendix~\ref{app:competition} extends exterior pricing to width
+four and classifies losses at width five. Appendix~\ref{app:parts}
+uses intersecting lines to handle arbitrarily many separated
+blocks with local activity indicators. Appendix~\ref{app:toll}
+improves the coefficient $10/11$ for every fixed dimension under
+the five-axis cap, without either separation hypothesis.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -364,6 +420,24 @@ different directions through the same window.
 \input{dispatch.tex}
 \input{root.tex}
 \input{diversity.tex}
+\input{feedback.tex}
+\input{contacts.tex}
+\input{modular.tex}
+\input{bridge.tex}
+\input{concentration.tex}
+\input{core.tex}
+\input{finite.tex}
+\input{triples.tex}
+\input{mixed.tex}
+\input{offset.tex}
+\input{basin.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{A\Alph{section}}
+\renewcommand{\theHsection}{ext.\arabic{section}}
+\renewcommand{\theHsubsection}{\theHsection.\arabic{subsection}}
+\input{competition.tex}
+\input{parts.tex}
+\input{toll.tex}
 \clearpage
 \input{verification.tex}
 \end{document}
