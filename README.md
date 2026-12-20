@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{27322}{30041}\,2^d=\left(\frac{10}{11}+\frac{12}{30041}\right)2^d.$
+$m>\frac{1601}{1760}\,2^d=\left(\frac{10}{11}+\frac{1}{1760}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,15 @@ $m>\frac{27322}{30041}\,2^d=\left(\frac{10}{11}+\frac{12}{30041}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 实际盒子与跨岛补偿（附录 AH）
+
+- **真实亏损岛的外部盈余。** 六维 183 盒实例中，主岛有 408 个窗口，质量 384，亏损 24。将首位星号分别换成三个字母，得到与原岛及彼此不交的三个区域，均在生产线下封闭，但不要求各自连通。每区质量为 $384+2\cdot120=624$，合计盈余 648，恰是亏损的 27 倍。见[有限计算](Ternary/StreamTable.lean)和[补偿等式](Ternary/StreamDonor.lean)。这一步使用该实例的补全结构，并非任意岛的平移都满足同一公式。
+- **跨岛支付。** 在每条含洞的奇线上，对实际标记该窗口的双元素侧计费。若较早分量没有付清，剩余额度可沿后续分量支付。对生产线封闭的接收集，单个外部窗口最多将自己预算的 $2/3$ 送入其中。同一笔预算不能重复使用。另一个判据用沿轴平移的实际盒子数来核算，允许不同供款区域在重数上限内重叠。见[切割不等式](Ternary/StreamCut.lean)和[重叠供款](Ternary/StreamLift.lean)。
+- **任意维数、无分量大小限制。** 对每个正窗口，取标记它的盒子作顶点。两盒在同一分量中侧不同的轴上，每个双元素侧计 1，合为边价。若对每个分量分别能选连通图，总价不超过 $6(N-1)$，则 $m\ge2^d$。特别地，每对共同标记的盒子边价都不超过 6 即可。另一个充分条件是每个盒子在每个分量中至多有三个双元素侧。见[图判据](Ternary/StreamNetwork.lean)和[逐盒判据](Ternary/StreamSupport.lean)。
+- **五轴上限下的必要条件。** 如果少了 $s=2^d-m>0$ 个盒子，就至少有 $48s+1$ 对不同的实际盒子共同支撑计费窗口。每对在同一分量中至少四个方向的侧不同，且其中至少三个方向两侧都是双元素侧；还要在同一窗口有三个不同的补全盒。若不存在全局侧差至多五且有四个补全方向的计费对，则至少需要 97 对。见[去重计数](Ternary/CarrierDistinct.lean)和[共同支撑](paper/carrier.tex)。
+- **五轴与外部竞争。** 设有一个五轴分量，其他每个分量都可删去至多两轴使剩余箭头无环。若该五轴分量没有出箭头，或不存在[指定的四盒共同支撑构型](paper/flowgain.tex)，则 $182272m\ge182547\cdot2^d$，并有[任意亏损集与补集的补偿不等式](Ternary/FlowGainJoint.lean)。
+- **新的统一下界。** 在每座岛上先用整数约束舍入，再合并各岛，保留补集盈余和薄盒费用，得到[两条不等式](Ternary/RatioGainUnion.lean)，将五轴上限下的统一系数从 $27322/30041$ 提高到 $1601/1760$。见[附录 AH](paper/stream.tex)和[舍入证明](paper/ratiogain.tex)。尚未证明这些盈余必然足以覆盖所有完全双向五轴分量的亏损。
 
 ## 三个反馈轴与五方向联合交叉
 
@@ -180,7 +189,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1095 个声明的公理依赖。1070 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，3 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，7 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1230 个声明的公理依赖。1204 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，3 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，8 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -216,6 +225,6 @@ Appendix AD allows two controlling coordinates chosen separately on each mixed f
 
 Appendix AF distinguishes abstract priced weights from stable masks supported on the inactive side of a proper cut. A single-odd-axis hole in the 183-box example cannot be reached by any such mask. After deleting one axis per five-axis component, we give an automatic disjoint line packing of all holes not served by the retained axes. Independently we exclude islands entirely made up of maximal pure lines, obtaining $36839m>33502\cdot2^d$ whenever all components have at most five axes, without local activity or separation assumptions.
 
-Appendix AG proves the full bound whenever deleting up to three axes in each component leaves a directed acyclic graph, without a size cap. Under the five-axis cap a violation requires all twenty arrows in one component. The new ratio is $30041m>27322\cdot2^d$. The same 183-box example contains one connected island of 408 windows and mass 384, with a short line in every direction even after distributing the transverse surplus. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
+Appendix AG proves the full bound whenever deleting up to three axes in each component leaves a directed acyclic graph, without a size cap. Under the five-axis cap a violation requires all twenty arrows in one component. The earlier ratio was $30041m>27322\cdot2^d$. The same 183-box example contains one connected island of 408 windows and mass 384, with a short line in every direction even after distributing the transverse surplus. Appendix AH improves the ratio to $1760m>1601\cdot2^d$ under the five-axis cap and forces at least 49 distinct pairs with simultaneous completions in a counterexample. The three disjoint letter translates of the example's island have surplus 648 in total. An unrestricted-size sufficient condition uses connected graphs on the co-marking boxes at each positive window. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

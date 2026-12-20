@@ -50,6 +50,12 @@ import Ternary.CrossCenterTotal
 import Ternary.ForkMassDense
 import Ternary.ForkPriceMain
 import Ternary.ContactGainFinal
+import Ternary.StreamCut
+import Ternary.StreamNetwork
+import Ternary.StreamDonor
+import Ternary.FlowGainFrame
+import Ternary.CarrierDistinct
+import Ternary.RatioGainUnion
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -143,5 +149,15 @@ import Ternary.ContactGainFinal
 * `Ternary.Active.Refine.Cascade.ForkCount.joint_count`: distinct issuing holes over all cuts.
 * `Ternary.Active.Refine.Cascade.Crossing.Test.actual`: one deficient island with all five short lines.
 * `Ternary.Active.Refine.Foot.Offset.Toll.Contact.uniform`: the improved ratio 27322/30041.
+* `Ternary.Active.Refine.Stream.cut`, `Stream.two_thirds`: transfers across productive cuts.
+* `Ternary.Active.Refine.Stream.shared_six`: a common-mark test through component size nine.
+* `Ternary.Active.Refine.Stream.trees`: connected co-marking graphs with no size cap.
+* `Ternary.Active.Refine.Stream.three_per_box`: a support test with no size cap.
+* `Ternary.Active.Refine.Stream.transfer`: overlapping donor sets from actual carrier counts.
+* `Ternary.Active.Refine.Foot.Mixed.all_three`: the three translates pay 27 times the deficit.
+* `Ternary.Active.Refine.Foot.Offset.Carrier.inventory`: distinct physical pairs across islands.
+* `Ternary.Active.Refine.Foot.Offset.Carrier.forty_nine`: a duplicate-free list of charged pairs.
+* `Ternary.Active.Refine.Cascade.Flow.no_frame`: two exterior feedback axes and no frames.
+* `Ternary.Active.Refine.Foot.Offset.RG.uniform`: the ratio 1601/1760 for the five-axis cap.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

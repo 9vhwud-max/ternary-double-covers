@@ -1,0 +1,129 @@
+\subsection{Rounding a joint charge before merging islands}\label{sec:round-gain}
+
+For this subsection all components have at most five axes. Let $R$
+be the complement of the adjusted-deficit union in
+Section~\ref{sec:clearing}, and write
+\[
+   U=120\sum_R N-120|R|-40S_R-H_R\ge0
+\]
+for the surplus left there after the reserves are paid.
+Here $H_D$ is the total thin-box fee on a set $D$ from that section,
+not a count of heavy positions. Write $F=4C_0+3C_1$ as before.
+We shall retain both $U$ and the size of $R$, without estimating a
+list of triples.
+
+\begin{theorem}\label{th:round-rates}
+Put $V=4^d$ and $M=2^dm$. The following bounds hold simultaneously:
+\begin{align*}
+  19212V + 11\cdot2^d F + 165U + 484|R| &< 21120 M,\\
+  51624V + 319\cdot2^d F + 462U + 572|R| &< 56760 M.
+\end{align*}
+In particular,
+\[
+  m>\frac{1601}{1760}\,2^d
+      =\left(\frac{10}{11}+\frac{1}{1760}\right)2^d .
+\]
+Also $m>2^d$ if $319\cdot2^d F+462U+572|R|\ge5136V$.
+\end{theorem}
+
+\begin{proof}
+First fix a productive island $K$ containing a hole. Until we merge
+islands, use $Z,E,T,J,S,B$ locally, as in
+Sections~\ref{sec:contact-gain} and~\ref{sec:contact-parity}.
+Thus $B$ counts holes with a unique first odd direction and also a
+later odd direction. Set $H=H_K$, $v=|K|$ and $n=\sum_K N$.
+
+\emph{Nonordinary crossings.}
+Count a productive line once if its star position is positive;
+write $A_*$ for this count. Its hole is not a star on its own axis.
+Hence this hole cannot belong to a pure strained line: such a line
+would be the only productive line through the hole and would have
+its hole at the star. The hole thus contributes ten units to $E$.
+Its productive degree is one, or at most five when it contributes
+to $J$. Consequently
+\[
+              10 A_*\le E+40J.
+\]
+Use the maximal-line weights $g$ of Section~\ref{sec:contact-gain}:
+four units per maximal incidence at degree three, three at degree
+four. Each maximal line costs ten units. If its positive positions
+are not ordinary in the component fibre, at least one transverse
+axis is a star. In that direction it meets productive lines at
+two positive positions, both counted by $A_*$. Charge five units
+per such intersection. At the star position on a line counted by
+$A_*$, at most three maximal lines meet it: if any do, the total
+degree is at most four, and this line is not maximal. Thus all
+nonordinary incidences together cost at most $15 A_*$.
+On the ordinary grid there are at most $3^5$ positions and $g\le12$.
+Using $2(Z-T)\le E$ yields
+\begin{equation}\label{eq:round-size}
+  10T\le2916+15 A_*,\qquad 20 Z\le5832+13E+120J .
+\end{equation}
+
+\emph{An integer for each island.}
+Let $q=6n+Z+B-6v$. We claim
+\begin{equation}\label{eq:round-local}
+   24S+12J+E\le 10q,\qquad 40S+H+2E\le20q+12B .
+\end{equation}
+For the first inequality use the reserve of
+Lemma~\ref{lem:offset-reserve}, before transferring any later-rank
+charges. At each hole of degree at least two each productive
+line pays at most $30$ toward the hole. Its three positive
+positions contribute at least $12$ apiece even after reserving
+$24$ at single positives. Hence we may additionally reserve
+six per line at this hole, at least twelve in all. The pure
+bills total $10Z-E$. Non-pure strained lines cost at most $10B$.
+This gives $60v+24S+12J\le60n+10Z-E+10B$.
+For the second inequality, the doubled line charges with thin
+fees from Theorem~\ref{th:offset-thin} give
+$120v+40S+H\le120n+2(10Z-E)+32B$.
+All line sums used here stay in $K$. We do not yet use the
+global comparison between $B$ and $S$.
+
+We now prove the two local estimates
+\begin{align}
+ 1920v+676S+H &\le1920n+318Z+552B,\label{eq:round-low}\\
+ 5160v+1748S+29H &\le5160n+856Z+1428B.\label{eq:round-high}
+\end{align}
+Eliminating $H$ using~\eqref{eq:round-local}, it suffices to show
+\[
+  2Z-2E+636S\le300q+220B,\qquad
+  4Z-58E+588S\le280q+220B.
+\]
+For $E\ge20$, substitute the first inequality of~\eqref{eq:round-local}
+and use~\eqref{eq:round-size}. Otherwise $10\le E<20$, and
+$38Z\le9720+55E$ as in Theorem~\ref{th:contact-uniform}.
+In this range $2Z-32E$ and $4Z-86E$ are both at most $220$,
+using integrality at $E=10$. This suffices if $B+J>0$ or $S\ge3$:
+the terms on the right after substitution include
+$220B+336J+84S$ or more. The remaining cases have $B=J=0$.
+For $S=0,1,2$ respectively the integer $q$ is at least $2,4,6$.
+Indeed when $S=0$ use $E\ge12$ from Theorem~\ref{th:contact-spread}.
+The bounds $2Z-2E\le528$ and $4Z-58E\le500$ now suffice in all
+three cases. This is where rounding before merging is used.
+
+\emph{Combining the islands.}
+Sum~\eqref{eq:round-low} and~\eqref{eq:round-high} only over
+the adjusted-deficit union. On $R$ both estimates hold with
+extra terms on their left, respectively
+\[
+                     15U+44|R|,\qquad 42U+52|R|.
+\]
+Indeed substitute the definition of $U$ and use
+$\sum_R N+2Z_R\ge2|R|$ and $S_R\le|R|$; even the $B_R$ terms
+on the right are unnecessary. Now $H$ totals $2^d F$.
+Across the whole grid $9B\le11S$ and $S\ge1$, so $552B<676S$
+and $1428B<1748S$. Lastly $11Z\le6V$ by the five-axis
+balance. Multiply by eleven and simplify.
+\end{proof}
+
+The Lean namespace is \texttt{Foot.Offset.RG}. The five
+\texttt{RatioGain} files prove the two local ledgers
+(\texttt{residual}, \texttt{marks}), the restricted star count
+(\texttt{stars}, \texttt{nonordinary}, \texttt{global\_cap}) and
+the integer step (\texttt{rounded}). For the merger with the
+complement see \texttt{localPair}, \texttt{complement} and
+\texttt{conserved} in \texttt{RatioGainUnion}. The unconditional
+ratio under the component cap is \texttt{uniform}; the last
+sufficient condition is \texttt{enough}. The threshold on the
+remaining surplus is not known to be automatic.

@@ -707,6 +707,12 @@ def check_mixed():
         return sum(all(u in s for u,s in zip(x,b)) for b in complete)
     check(all(hits(x) == 2 for x in product(range(3), repeat=6)), "exact double cover")
     check(all(hits((3,)+x) == len(cover[x]) for x in cells), "star slice")
+    fill_marks = sum(all(u in (3, v) for u, v in zip(x, p)) for x in main for p in empty)
+    check(fill_marks == 120, "incidences with singleton completions")
+    masses = [sum(hits((v,)+x) for x in main) for v in range(3)]
+    check(masses == [624] * 3, "letter slices of the deficient island")
+    check(sum(masses) - 3 * len(main) == 27 * (len(main) - 384), "donor surplus")
+    print("donors: 120 extra incidences, masses 624/624/624, surplus 648 for deficit 24")
     print("completion: 183 boxes, 729 ordinary points, 1024 star windows, main block 408/384")
     # A chain of two odd lines through holes in the completed list.
     def odd_axes(word):
@@ -764,6 +770,9 @@ def crossing_dividends(main, pos, holes, rays):
     check(Fraction(163932, 180246) == Fraction(10, 11) + Fraction(12, 30041),
           "improved uniform ratio")
     print("contact gain: 27322/30041 under the five-axis cap")
+    check(Fraction(19212, 21120) == Fraction(10, 11) + Fraction(1, 1760)
+          > Fraction(27322, 30041), "rounding gain")
+    print("island rounding: 1601/1760 under the five-axis cap")
 
 
 def uniform_toll():

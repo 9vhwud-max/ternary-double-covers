@@ -54,8 +54,11 @@ genuine covers from the price system. Even an integer model with all
 27 section profiles can fail joint support compatibility. In all
 dimensions we prove the $2^d$ bound when every strongly connected
 component of a projection graph has at most four axes. For components
-of size at most five we obtain $30041m>27322\cdot2^d$; a violation
-of the full threshold would require all twenty arrows in one component.
+of size at most five we obtain $1760m>1601\cdot2^d$; a violation of $m\ge2^d$
+would require all twenty arrows in one component and at least 49
+distinct pairs of boxes with simultaneous completions. Without any
+size bound the conjecture holds if each box has at most three
+two-letter sides in each component.
 In any dimension the full bound holds if deleting at most three
 axes per component leaves only forward arrows in a suitable order.
 A violation under the size cap forces
@@ -64,9 +67,11 @@ We construct a double cover realizing this combination and prove
 that a violation requires a mask of 197 to 1023 windows and
 9 to 135 distinct projected boxes. A 183-box cover in dimension
 six has a genuinely deficient five-axis island, so a local deficit
-alone is not sufficient. We prove simultaneous compensation with
+alone is not sufficient. Three disjoint translates have total surplus
+27 times this deficit. We prove simultaneous compensation with
 $182272m\ge182547\cdot2^d$ for a terminal five-axis component
-when the remaining components have size at most three. Under
+when deleting at most two axes per remaining component breaks
+all its cycles. Under
 the five-axis cap a violation requires at least 205 distinct
 triples charging a union of islands after reserves.
 At exterior width four a terminal five gives
@@ -455,5 +460,6 @@ different directions through the same window.
 \input{routing.tex}
 \input{single.tex}
 \input{crossings.tex}
+\input{stream.tex}
 \input{verification.tex}
 \end{document}

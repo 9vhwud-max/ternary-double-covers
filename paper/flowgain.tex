@@ -1,0 +1,169 @@
+\subsection{Two feedback axes in each exterior component}\label{sec:flow-price}
+
+Fix a set $S$ of five axes of the same rank; in particular this
+can be a completely bidirected five-axis component. Take $A=S^c$,
+and let $X$ indicate exterior activity as in
+Appendix~\ref{app:basin}, $Y=1-X$. We make no assumption about
+arrows entering or leaving $S$. This argument allows exterior
+components of arbitrary size.
+
+Choose a set $C\subseteq A$ containing at most two axes of each
+rank. These are called centers. Choose a priority order within each
+rank on the remaining exterior axes. A convenient sufficient
+condition for the results below is that every arrow within each
+such ordered set points forward. Thus in each exterior component
+we may first delete two axes to obtain a directed acyclic graph.
+Only within-rank arrows need to be tested.
+
+For this subsection an exterior line is productive when its bit
+is odd, its rank is first \emph{among the odd exterior axes} and
+it contains a hole. Count all productive central lines at $y$ by
+$c(y)$, necessarily at most two. At each exterior-active hole
+with $c=0$, select the earliest productive exterior direction
+in the priority order. Let $b(y)$ count these selected lines
+through $y$. At a positive position charge three units to each
+productive central line and $7-3c(y)$ to each selected line.
+Write $F(y)$ for the sum of these charges, setting $F=0$ at holes.
+
+\begin{lemma}\label{lem:flow}
+Each exterior-active hole receives at least nine units via its
+lines. Write $P(y)$ for the excess over nine at such holes,
+$(7X(y)-F(y))_+$ at positive positions, and zero elsewhere.
+Set $T(y)=(F(y)-7X(y))_+$ at positive positions and zero at holes.
+Then for any nonnegative integer weight $f$ constant on productive
+exterior lines,
+\[
+  9\sum_{N=0} fX + \sum fP
+       = 7\sum_{N>0} fX + \sum fT .
+\]
+If the residual order is forward then $T=0$.
+\end{lemma}
+\begin{proof}
+Each productive central line pays three at each of three positive
+positions. On a selected line, only centers of its own rank can
+be productive. Their bits are zero at the issuing hole, so each can
+occur at most twice by transverse parity. Thus the total available
+is at least $21-3\cdot4=9$. Summing the payments on the positive
+and hole sides gives the identity. In fact
+$T=(7-3c)(b-1)_+$ on the positives. If two selected directions
+meet, the earlier one was even at the later one's hole; otherwise
+it would have been available there. This gives a backward arrow.
+\end{proof}
+
+\subsection{Paying for common marks across islands}\label{sec:flow-frame}
+
+Use the functions $h,k,w,g,Q$ of Theorem~\ref{th:basin-stability}.
+Choose one starred odd axis in $S$ at each hole with $Y=1$.
+Such an axis exists by the carry identity; it has minimum rank
+since all odd axes are then in $S$. Keep \emph{all} three positive
+children, including those with $X=1$. Denote the number of chosen
+lines at a positive position by $u$, and put $u=0$ at holes.
+Use the actual occurrence prices
+\[
+ R(y)=\sum_{B\text{ marking }y}Q_{k(B),h(y)} .
+\]
+For $N(y)>0$ define
+\begin{align*}
+ D(y)&=18w_h+6w_{h+1}u+2g_h(11-2h)u+14w_h X(y),\\
+ E(y)&=R(y)+6g_hu^2+2w_hP(y).
+\end{align*}
+At holes let $D=0$, $E=2w_hP$. Write
+$D_*=\sum(D-E)_+$ and $E_*=\sum(E-D)_+$.
+These totals use every window once, irrespective of the island
+containing the issuing hole.
+
+\begin{theorem}\label{th:flow-joint}
+With $V=4^d$ and $M=2^dm$ we have
+\[
+  4381128 V + 1024 E_* \le
+  4374528 M + 1024 D_* + 2048\sum_y w_{h(y)} T(y).
+\]
+In particular the original bound holds if
+$1024(D_*+2\sum w_h T)\le6600V+1024E_*$.
+If the residual order is forward and $D_*\le E_*$, then
+$182272m\ge182547\cdot2^d$. For every set $U$ of windows
+with $N_U\le |U|$, we then have
+\begin{equation}\label{eq:flow-comp}
+  182272(N_{U^c}-|U^c|)\ge182272(|U|-N_U)+275V .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Use Lemma~\ref{lem:flow} with $f=w_h$, constant on each exterior
+line. Moving the charge for each remaining hole to its three
+positive positions lowers the star count by one. Thus
+\[
+ 18\sum w_h+2\sum w_hP
+ =\sum_{N>0}(18w_h+6w_{h+1}u+14w_hX)+2\sum w_hT .
+\]
+By Lemma~\ref{lem:layer-second} the total of
+$2g_h((11-2h)u-3u^2)$ is nonnegative. The assignment used in
+that lemma permits all positive children: in the patched notation
+this is the patch consisting of all positive windows. Hence
+\[
+ 18\sum w_h+E_*\le\sum R +D_*+2\sum w_hT .
+\]
+The actual sum of prices per occurrence is at most $4272\cdot2^d$
+by the binomial row sums in Theorem~\ref{th:basin-stability}.
+Use $1024\cdot18\sum w_h=4381128V$ and simplify.
+Finally $N_U+N_{U^c}=M$, which proves~\eqref{eq:flow-comp}.
+\end{proof}
+
+Here is a test for where the remaining debit can occur. Call $y$
+a \emph{frame} if $h(y)\le3$ and the following conditions hold:
+\begin{itemize}
+\item There are $i\in S$, $j\in A$ with an arrow $i\to j$.
+The $i$-star is a hole with $Y=1$ and the $j$-line contains a hole.
+\item Exactly two occurrences mark $y$. Their sides differ on
+both $i$ and $j$, and both sides on $i$ are pairs.
+\item There are two other distinct boxes, one whose sides mark
+the symbols of $y$ except precisely on $i$, and one missing
+precisely on $j$. The first of these uses a pair on $i$.
+\end{itemize}
+This test does not depend on the chosen lines or on the prices.
+Let $W$ count the distinct frame positions.
+
+\begin{theorem}\label{th:flow-frame}
+A positive debit $(D(y)-E(y))_+$ is possible only at a frame
+and is at most $4550$. Consequently if the residual order is
+forward and $m\le2^d$ then
+\[
+   825\cdot4^d+546816\cdot2^d(2^d-m)\le582400W .
+\]
+In particular, with the same order condition and no frames,
+the strict bound and~\eqref{eq:flow-comp} hold, including for
+$U$ the union of all deficient islands. When $S$ is terminal
+the absence of frames is automatic; the forward-order condition
+on the exterior is still needed.
+\end{theorem}
+\begin{proof}
+At a positive $y$ write $H=18w_h+6w_{h+1}u+
+2g_h((11-2h)u-3u^2)$. For each marking occurrence,
+$H\le2Q_{k,h}$ and $16w_h\le Q_{k,h}$ by the original tariff,
+since $h\le k$ and every assignment through $y$ requires a pair,
+so $u+k\le5$. Thus $H\le R$, $32w_h\le R$ and the debit is
+at most $14w_h\le4550$. If $N\ge4$ then $2H\le R$ and
+$64w_h\le R$ absorb even $H+14w_h$. If $u=0$ or $h\ge4$
+then $H=18w_h$, again sufficient. Finally $F(y)=0$ would leave
+$P(y)\ge7X(y)$, paying the entire exterior charge.
+
+Therefore $N=2$, $u>0$, $h\le3$ and a productive exterior
+direction $j$ receives a positive payment. Choose a contributing
+interior direction $i$. Since $G_j$ vanishes at the $i$-star
+and is one at $y$, this witnesses the arrow. The splitting
+argument of Theorem~\ref{th:offset-triple} applies on both lines:
+it uses only oddness, a hole and the two marks at $y$.
+Each line must also have a carrier not marking $y$: the number
+of carriers is odd by the line residue, whereas two mark $y$.
+Such a carrier misses exactly its direction and marks every
+transverse symbol. The two additional boxes are therefore distinct.
+On the $i$-line no carrier can have a singleton there, since it
+would mark the star. This proves the frame test. Use
+$D_*\le4550W$ in Theorem~\ref{th:flow-joint} and divide by eight.
+\end{proof}
+
+In Lean the namespace is \texttt{Cascade.Flow}. The \texttt{FlowGain}
+files prove \texttt{exterior}, \texttt{no\_toll} and the patched
+\texttt{tariff}. See \texttt{terminal} for the graph-only case,
+\texttt{joint} and \texttt{compensation} for the actual occurrence
+prices, and \texttt{support}, \texttt{frame\_count} and
+\texttt{no\_frame} for the geometric test.

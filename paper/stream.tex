@@ -1,0 +1,268 @@
+\section{Common marks and transfers across islands}\label{app:stream}
+
+An island is closed under productive lines, not under all odd lines.
+We first allow payments on the latter, keeping track of how much can
+enter a union of islands. Next we construct a different transfer by
+moving entire sets of windows, and evaluate it on the actual deficient
+island in Appendix~\ref{app:crossings}. The last three subsections
+give estimates using, respectively, completing boxes, arrows to the
+exterior and integrality on each island. The symbols for reserves
+and exceptional sets are local to their subsections.
+
+\subsection{Transferring actual marks on later lines}
+Write $V=4^d$, $M=2^dm=\sum_x N(x)$ and $Z=\#\{x:N(x)=0\}$.
+For an axis $i$ let $m_i(y)$ count the occurrences marking $y$
+whose side on $i$ is a pair. For the moment there is no bound on
+component size. The following prices are in units of one sixth of
+the cost of a hole.
+
+\begin{lemma}\label{lem:stream-supply}
+On any odd $i$-line let $s$ be its star position. Pay at each
+position $y$ the amount
+\[
+             p_i(y)=\min\{1+\ind_{N(s)=0},m_i(y)\}.
+\]
+The sum is at least two, and is six if $s$ is a hole.
+\end{lemma}
+\begin{proof}
+If the line mass is $R$, then $\sum m_i=R-2N(s)$: a singleton
+edge has two ends, one of them the star. The difference is
+nonnegative and two modulo four. A pair contributing to it
+marks two distinct letters. Thus truncation at one still leaves
+at least two. If the star is a hole there are no singleton
+edges, and all three letters are positive, each of even mass.
+\end{proof}
+
+At rank $r$ let $a_r(x)$ be the number of odd axes of that rank.
+Set $q_r=3$ if any of them is a star at $x$, and
+$q_r=\min(3,a_r)$ otherwise. Define
+\[
+ u_0=1,\qquad u_{r+1}=u_r(1-q_r/3),\qquad
+ n=1+\sum_i\operatorname{rank}(i).
+\]
+The quota uses \emph{every} odd axis, regardless of whether
+its line contains a hole. On an odd $i$-line of rank $r$, all
+earlier quotas are constant: a change in an earlier bit would
+give a backward arrow, and the earlier symbols do not move.
+Thus $u_r$ is constant on this line. Also $u_n=0$ at every
+hole by the starred odd direction supplied by the carry identity.
+
+Use the $i$-line at $y$ if it is odd, of rank $r$, and contains
+a hole. Let $P_r(y)$ be the sum of $p_i(y)$ over such axes.
+On each used line send $u_r(y)p_i(y)$ from $y$ to its unique hole.
+For a set $K$ let $c_K(y)$ denote the total sent from $y$ to holes
+in $K$, and write $Z_K$ for their number. A budget is a nonnegative
+integer function $B$ with $3P_r\le q_rB$ for every rank.
+
+\begin{theorem}\label{th:stream-cut}
+For any budget and disjoint sets $K,J$,
+\begin{align*}
+ 6Z_K&\le \sum_y c_K(y), &
+ c_K(y)+c_J(y)+u_n(y)B(y)&\le B(y),\\
+ 6Z_K&\le \sum_K B +\sum_{y\notin K}c_K(y).
+\end{align*}
+If $K$ is closed under productive lines, then
+$c_K(y)\le 2B(y)/3$ at every $y\notin K$.
+In particular, $m\ge2^d$ follows if $\sum B\le\sum A$, where
+$A(y)=6(N(y)-1)_+$. It suffices that $P_r\le A$ for all $r$.
+\end{theorem}
+\begin{proof}
+At a hole the lines of rank $r$ deliver at least
+$2q_ru_r=6(u_r-u_{r+1})$ by Lemma~\ref{lem:stream-supply}.
+Sum and interchange the two ends of each payment. In the other
+direction, disjoint destinations cost at most $u_rP_r$ together,
+which is at most $(u_r-u_{r+1})B$. Summing gives the first row
+and separating sources in $K$ gives the second. For a source
+outside a closed $K$, no payment can enter $K$ from the first
+odd rank: such a line would be productive. The remaining fraction
+is at most $2/3$; with no odd rank nothing is sent.
+Finally $\sum A=6(M-V+Z)$, so use the first row on the whole
+grid. To check $B=A$, when $q_r<3$ we have $P_r\le 2q_r$
+and a positive source has $A\ge6$. At holes the cost is zero.
+\end{proof}
+
+For example, if $B\le A$ on a set $K$ of deficit
+$\delta=|K|-\sum_K N>0$, the second row requires at least
+$6\delta$ from outside. No assumption that the exterior can
+pay locally is implicit in the first row. In Lean the quantities
+\texttt{left} and \texttt{sent} at stage $n$ represent $3^nu_n$
+and $3^{n-1}c_K$, respectively. See \texttt{Stream.invoice},
+\texttt{disjoint\_payment}, \texttt{two\_thirds}, \texttt{cut}
+and \texttt{compensate}.
+
+\subsection{A graph on the actual boxes at each window}
+Let $A_y$ be the list of occurrences marking $y$. For $b,c\in A_y$
+write
+\[
+ \lambda_r(b,c)=
+ \sum_{\substack{i:\ \operatorname{rank}(i)=r\\ b_i\ne c_i}}
+   \bigl(\ind_{|b_i|=2}+\ind_{|c_i|=2}\bigr).
+\]
+The prices use the true sides, not a choice of representatives
+from the projections.
+
+\begin{lemma}\label{lem:stream-split}
+If $y$ is positive and its odd $i$-line contains a hole, not all
+members of $A_y$ can have the same side on $i$.
+\end{lemma}
+\begin{proof}
+Otherwise remove the entire list $A_y$. This subtracts the
+same edge $N(y)$ times. The remaining four counts are still even,
+the sum is still two modulo four, and there are now two distinct
+zeros. Each position has at most half the total, since every
+remaining edge has two ends. The two remaining values would be
+equal and even, a contradiction.
+\end{proof}
+
+\begin{theorem}\label{th:stream-trees}
+At each positive $y$ and separately for each rank $r$, choose any
+connected graph $D$ on the box values in $A_y$. Then
+\[
+                 P_r(y)\le \sum_{bc\in D}\lambda_r(b,c).
+\]
+Consequently $m\ge2^d$ if the graphs can be chosen with cost at
+most $6(N(y)-1)$ each. In particular it suffices that every pair
+of co-marking boxes has $\lambda_r\le6$ for every rank.
+Neither conclusion has a component size hypothesis.
+\end{theorem}
+\begin{proof}
+Consider an axis with positive payment. There is a box having
+a pair side on it. By Lemma~\ref{lem:stream-split}, the class of
+vertices with this particular side is a nonempty proper subset.
+Some edge leaves this class and contributes at least one on that
+axis. When the star is a hole, both endpoints must have pair
+sides and this contribution is two. Sum by axis, then by edge.
+Repeated occurrences of the same box need not be distinguished:
+they may also be joined at zero cost. Apply
+Theorem~\ref{th:stream-cut}. For the last test join the first
+occurrence to every other occurrence.
+\end{proof}
+
+There are two useful alternatives to the graph test.
+\begin{theorem}\label{th:stream-pool}
+Suppose the component size is at most $h$, where $3\le h\le9$.
+Let $H$ count windows of mass at least four, and $I$ positive
+windows with $P_r=0$ for every rank. If $E\ge0$ is integer valued
+and $P_r(y)\le6+E(y)$ at mass two for every $r$, then
+\[
+         6V+(18-2h)H+6I\le6M+\sum_y E(y).
+\]
+In particular $m\ge2^d$ if $\sum E\le(18-2h)H+6I$. In this test
+one may replace $P_r$ at mass two by $\lambda_r$ of the two
+actual occurrences.
+
+Independently of $h$, if the number of pair sides of box $b$
+in \emph{each} rank is at most $3+F(b)$, with $F\ge0$ integral, then
+\[
+                     6\cdot2^d\le6m+\sum_b F(b).
+\]
+In particular three per component suffices in arbitrary dimension.
+\end{theorem}
+\begin{proof}
+Use $B=A-(18-2h)\ind_{N\ge4}-6\ind_{\rm idle}+E$, where idle
+means counted by $I$. Even when both deductions apply this is
+nonnegative. At a nonidle positive it is at least six.
+For $q_r<3$ use $P_r\le2q_r$; for $q_r=3$ use the hypothesis
+at light windows and $P_r\le2h$ at heavy ones. Sum the budget.
+The two-occurrence assertion follows from the splitting argument.
+
+For the last assertion take $B(y)=3N(y)+\sum_{b\in A_y} F(b)$.
+Each mark is used on at most the number of pair sides of that
+box in the given rank, so $P_r\le B$. The previous check for
+$q_r<3$ applies again. Every occurrence marks $2^d$ windows.
+Thus $6Z\le3M+2^d\sum_b F(b)$. Use $2(V-Z)\le M$ and divide
+by $2^d$.
+\end{proof}
+
+See \texttt{Stream.split\_marks}, \texttt{network}, \texttt{trees},
+\texttt{every\_pair}, \texttt{pooled}, \texttt{funded},
+\texttt{shared\_six}, \texttt{box\_excess} and \texttt{three\_per\_box}.
+The graph and box tests are sufficient conditions, not properties
+deduced here for all covers.
+
+\subsection{Using donor sets more than once}\label{sec:stream-donor}
+A different way to transport mass does not require the connecting
+line to be odd. Let $a_i(x)$ be arbitrary nonnegative integer
+multiplicities and let $\ell_i(x)$ denote the four positions of
+the $i$-line. Define
+\[
+ a(x)=\sum_i a_i(x),\qquad
+ D(x)=\sum_i\sum_{y\in\ell_i(x)}a_i(y),\qquad W=ka+D
+\]
+for an integer $k\ge0$. Count an occurrence once in $t_i(x)$ if
+it marks the transverse symbols of $\ell_i(x)$, and put
+$T=\sum_{x,i}a_i(x)t_i(x)$. These count actual occurrences:
+each such box contributes two marks to the line.
+
+\begin{theorem}\label{th:stream-transfer}
+Suppose $W$ is constant on productive lines, bounded above by an
+integer $b>0$, and equal to $b$ on every deficient island. Then
+\[
+         (k+4)\sum a\le k\sum aN+2T
+           \quad\Longrightarrow\quad m\ge2^d .
+\]
+Under the five-axis cap, it suffices to saturate the islands using
+five axes with all twenty direct arrows. Donor sets may overlap.
+\end{theorem}
+\begin{proof}
+Exchanging positions on a line gives $\sum D=4\sum a$ and
+$\sum DN=2T$. Thus the test is exactly $\sum W\le\sum WN$.
+For the complementary weight $b-W$ the same inequality holds:
+this weight vanishes on deficient islands, is constant on every
+other island, and isolated positives pay their own cost. Equivalently
+a minimal connected violation with positive complementary weight
+would itself be a deficient island on which that weight is zero.
+Adding gives $bV\le bM$. The last reduction follows from
+Theorem~\ref{th:twenty-pairs}. This is a test on a choice of
+multiplicities, not an existence assertion.
+\end{proof}
+
+\begin{theorem}\label{th:stream-real}
+In the 183-box cover let $K$ be the connected deficient island
+of 408 windows in the leading-star layer. For each letter $v$,
+let $K_v$ replace that star by $v$. These three sets and $K$ are
+pairwise disjoint and closed under productive lines. Each $K_v$
+has size 408 and mass 624. Their combined surplus is 27 times
+the deficit of $K$.
+\end{theorem}
+\begin{proof}
+The odd fields of the five tail axes are unchanged by the
+leading symbol and have earlier rank than the leading axis.
+Every point in $K$ is on a productive tail line. Thus no
+productive leading line can meet any translate. A productive
+tail line on a translate is odd in the star layer, where the
+tail counts are zero or two. Its mass there is six by the
+line residue, so it is productive there as well. Closure of $K$
+gives closure of each translate. We do not claim that each
+translate remains connected.
+
+Let $B$ be the 15-box tail list, and $F$ the singleton boxes
+on the 51 ordinary points missed by $B$. Write $K'$ for the tail
+projection of $K$. By construction each letter layer has counts
+$N_B(x)+2N_F(x)$: exactly two of the three additional pair
+prefixes contain a specified letter. There are at least 18
+all-letter holes in $K'$; these alone acquire two marks each.
+For the exact total the kernel checks
+\[
+              \sum_{x\in K'}N_F(x)=120 .
+\]
+For reproducibility, start with the indicator of a blank ordinary
+point. At each star sum its three continuations, and at each letter
+use just that continuation. This recursion counts precisely the
+singleton boxes marking the given window. Summing only over the
+408 selected windows gives the displayed number. The mass is
+therefore $384+2\cdot120=624$ per translate. Each surplus is
+$216=9(408-384)$, as claimed.
+\end{proof}
+
+See \texttt{Stream.outside\_credit}, \texttt{funded\_union},
+\texttt{balanced}, \texttt{transfer} and \texttt{complete\_only}.
+The example uses \texttt{Foot.Mixed}:
+\texttt{shift\_closed}, \texttt{letter\_mass}, \texttt{eighteen},
+\texttt{blank\_marks}, \texttt{donor\_price} and \texttt{all\_three}.
+The completion formula is specific to this construction; it
+cannot be inferred from the existence of twenty arrows.
+
+\input{carrier.tex}
+\input{flowgain.tex}
+\input{ratiogain.tex}

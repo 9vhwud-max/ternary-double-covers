@@ -1,0 +1,145 @@
+\subsection{Returning credit across islands via common pair sides}
+\label{sec:carrier}
+
+Assume the five-axis component cap throughout this subsection. A
+productive line is first in the global rank order and contains a hole.
+Write $t(y)$ for the number through $y$ and $c(y)$ for the number
+whose hole is at the star of their direction. Let $S$ be the number
+of positives with $t\le1$ and $\Delta=4^d-2^dm$. Subscripts on
+$S,N$ indicate restriction and summation. Form $K$ from all
+productive islands $D$ satisfying
+\[
+                 120N_D<120|D|+80S_D.
+\]
+Write $R=K^c$ and $U=120N_R-120|R|-80S_R$. These sets need not
+coincide with those in Section~\ref{sec:clearing}; the reserve on
+each lightly used positive is now twice as large, and we omit the
+separate thin-box fee.
+
+\begin{theorem}\label{th:carrier-settlement}
+Define the charge $Q(y)$ to be zero unless $N(y)=2$. In that case set
+\[
+ Q(y)=
+ \begin{cases}
+   (20c(y)-40)_+ & t(y)=4,\\
+   (28c(y)-60)_+ & t(y)=5,\\
+   0 & \text{otherwise}.
+ \end{cases}
+\]
+Then $U\ge0$ and
+\begin{equation}\label{eq:carrier}
+      1080\Delta+104S+9U \ \le\ 9\sum_{y\in K}Q(y).
+\end{equation}
+Thus $9\sum_K Q\le104S+9U$ suffices to prove $m\ge2^d$.
+\end{theorem}
+\begin{proof}
+At a positive window of mass two, give $40$ to each incident
+productive line with star hole. To every other incident productive
+line give $40,40,40,20,12$ according as $t=1,2,3,4,5$.
+When $N\ge4$, give $24(N-1)$ to each productive line instead.
+The total spent is bounded by
+$120(N-1)-80\ind_{t\le1}+Q$ at positive windows.
+
+A hole with $r$ productive directions costs $120/r$ on each line.
+Write $p\le q\le v$ for the productive degrees at the three positive
+positions of such a line. Each direction absent at the hole but
+productive at a positive position is a new rival, appearing at most
+twice by transverse parity. Thus $p+q+v\le3r+2(5-r)=10+r$.
+If any positive is heavy, the line mass is at least ten by its
+residue modulo four. Each receipt is at least $24(N-1)-12$,
+so the sum is at least $24(10-3)-36\ge120$.
+Otherwise all masses are two on the three positives. A star hole is
+fully paid. For a letter hole the stated degree constraint and the
+five prices yield lower bounds $64,60,40,30,24$ for $r=1,2,3,4,5$,
+respectively. For example when $r=2$, either $p\le3$, giving at
+least $40+12+12$, or all three degrees are four. Only the case
+$r=1$ can need help, and its shortfall is at most $56$.
+
+At a letter hole with $r=1$ the carry forces a later odd direction.
+The number of such holes on the \emph{whole grid} is at most
+$11S/9$ by the later-rank estimate in
+Theorem~\ref{th:productive-star}. Since $K$ is closed, summing
+the receipts and costs gives
+\[
+     120|K|+80S_K\le 120N_K+\sum_K Q+56\cdot11S/9 .
+\]
+No later-rank payment was required to stay in $K$. Every remaining
+island already pays its reserve by definition. An isolated positive
+window can do so as well, proving $U\ge0$. Add the accounting
+identity for $R$ and multiply by nine.
+\end{proof}
+
+Here is a second form of the estimate, using only ordered pairs
+of actual box values to index the charges. The order is the order
+of the two occurrences in the input, not an extra orientation.
+Say $(b,c)$ admits an $n$-fan if at some window $y$ exactly
+these two occurrences mark $y$, and the following hold in
+\emph{one} component:
+\begin{enumerate}
+\item Their sides differ on at least four axes of that component.
+\item On at least $n$ of these axes $i$ both sides are ordinary
+pairs, and there is a completing box $e_i$ in the list. Its
+$i$-side is a pair whose edge excludes $y_i$, and every other
+edge of $e_i$ contains the corresponding symbol of $y$.
+\end{enumerate}
+One window must work for all $n$ completions. In particular,
+$e_i\ne e_j$ for $i\ne j$ by the test on axis $i$. This condition
+does not require that the corresponding transverse lines be light.
+
+\begin{theorem}\label{th:carrier-inventory}
+Every window charged in~\eqref{eq:carrier} supplies a $3$-fan.
+Let $\mathcal C$ contain the pairs at all these windows, counted
+once across the entire union $K$; a list of all $3$-fans also works.
+Let $k$ be the number of distinct-side coordinates of a pair, now
+over all $d$ coordinates. With $a=0$ for $k<4$, define its price by
+\[
+\begin{array}{c|cc}
+ a & k=4 & k\ge5\\\hline
+ \text{admits a $4$-fan} &40&80\\
+ \text{otherwise} &20&24
+\end{array}
+\]
+Then, writing $\mathcal C_4$ for the sublist admitting a $4$-fan
+with $k\le5$,
+\begin{align*}
+ 1080\Delta+104S+9U &\le 9\sum_{\mathcal C}a\,2^{d-k},\\
+ 96(2^d-m)&<|\mathcal C|+|\mathcal C_4|.
+\end{align*}
+A shortfall of $s=2^d-m>0$ requires at least $48s+1$ distinct
+charged pairs. In particular it needs at least $49$ such pairs, or $97$ if
+$\mathcal C_4$ is empty. In particular $m>2^d$ if, for each
+component and each two boxes differing on at least four of its
+axes, at most two of these differences are between ordinary pairs.
+\end{theorem}
+\begin{proof}
+At a charged window $t\ge4$ and $c(y)\ge3$. By the splitting
+argument of Theorem~\ref{th:offset-triple} the same two physical
+carriers have distinct sides on \emph{every} productive axis.
+These axes all belong to one component. On each of the $c(y)$
+star-hole lines all carriers have ordinary pair sides there.
+The number of carriers on the line is odd: twice this number
+equals the line mass, which is two modulo four. Only two mark
+$y$, so some further occurrence misses $y$ and supplies the
+required completion. This proves the fan test for $n=c(y)$.
+
+For $k=4$ one has $t=4$. Without a $4$-fan, $c(y)\le3$.
+Substitution in the two formulas for $Q$ gives exactly the
+upper prices in the table. The intersection of the two edge
+products has at most $2^{d-k}$ points, since distinct edges
+share at most one symbol. This proves the first bound. Now
+$32a\,2^{d-k}\le80\cdot2^d$, improving to $40\cdot2^d$ outside
+$\mathcal C_4$, including when $k\ge6$. Use $S\ge1$ from
+Lemma~\ref{lem:offset-reserve} for strictness and divide.
+\end{proof}
+
+The Lean namespace is \texttt{Foot.Offset.Carrier}. The files
+\texttt{CarrierLine}, \texttt{CarrierBudget} and
+\texttt{CarrierIslands} culminate in \texttt{settlement}.
+The files with suffixes \texttt{Support}, \texttt{Catalogue} and
+\texttt{Joint} prove \texttt{fan}, \texttt{catalogue},
+\texttt{inventory} and \texttt{limited}. To verify the cardinality
+bounds, \texttt{forty\_nine} in \texttt{CarrierDistinct} selects
+charged pairs without duplicates from the product of the two lists
+of occurrences. The two inventories count pairs,
+not the triples in Appendix~\ref{app:offset}. No universal upper
+bound on this new inventory is assumed or proved.
