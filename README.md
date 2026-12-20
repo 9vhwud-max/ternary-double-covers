@@ -6,15 +6,23 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{33502}{36839}\,2^d=\left(\frac{10}{11}+\frac{12}{36839}\right)2^d.$
+$m>\frac{27322}{30041}\,2^d=\left(\frac{10}{11}+\frac{12}{30041}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-若每个五轴分量还至多有两个枢纽，则 $m\ge2^d$，枢纽定义见下文。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
 
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 三个反馈轴与五方向联合交叉
+
+- **任意维、分量大小不受限的充分条件。** 在每个强连通分量内各删去至多三个轴，如果剩下的箭头都能按某个顺序向前排列，则 $m\ge2^d$。三个中心方向先分配份额，其余方向按顺序选择；两条被选线相交就会迫使出现一条反向箭头。见[证明](paper/crossings.tex)和 [Crossing.feedback_three](Ternary/CrossCenter.lean)。
+- **五轴情形的必要条件。** 一个亏损岛必须同时使用五轴。对任意有序对 $(j,k)$，都要有一个正交点，其 $j$ 线的洞在该分量内只沿 $j$ 奇，$k$ 线的洞也仅允许沿这两轴奇。每对交点的权重 $5-t$ 之和至少为岛亏损的三倍，$t$ 是交点处的生产线数。因此，**只要每个五轴分量都缺少哪怕一个方向的直接箭头**，在分量至多五轴的前提下就已证明原下界。见[全部二十条箭头](Ternary/CrossCenterResult.lean)和[有序对合计](Ternary/CrossCenterTotal.lean)。
+- **返还交点盈余后的障碍。** 在同一个亏损 $\delta>0$ 的五轴岛中，删去任一方向，把保留线清偿洞成本后的盈余均分给三个正位置，仍至少有 $\lceil9\delta/8\rceil$ 条收款不足的线。每条须在同一分量内与至少三个方向产生至少五次横向接触。见[单线证明](Ternary/CrossRisk.lean)及[总账](Ternary/CrossBudget.lean)。
+- **为什么还需要跨岛补偿。** 六维 183 盒实例的主区域是同一座岛，408 个窗口的质量只有 384。五个方向都有真实收款不足的线，五个见证的收款为 $12,28,12,12,28$，应收各为 $108$。这反驳了“每座岛的内部交叉足以消除亏损”，不反驳原猜想。见[连通性与五笔收款](Ternary/ForkPriceMain.lean)和[原受阻线判据的反例](Ternary/ForkExample.lean)。
+- **跨切分与统一下界。** 对全部切分的受阻线去重后，限制同一正位置至多两条受阻线时有 $19m\ge18\cdot2^d$，至多三条时有 $13m\ge12\cdot2^d$。无此限制时，联合计数最坏纯线、利用方向奇偶性和跨岛预算得到 $163932\cdot2^d+1001F<180246m$，其中 $F=4C_0+3C_1$。均假设分量至多五轴。见[附录 AG](paper/crossings.tex)、[交点密度](Ternary/ForkMassDense.lean)和[新统一下界](Ternary/ContactGainFinal.lean)。
 
 ## 单奇轴洞：覆盖障碍、替代构造和统一下界
 
@@ -172,7 +180,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 937 个声明的公理依赖。914 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，3 个仅用 `propext` 和 `Quot.sound`，3 个仅用 `propext` 和 `Classical.choice`，7 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1095 个声明的公理依赖。1070 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，3 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，7 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -206,6 +214,8 @@ Appendix AA proves the width-four exterior balance and the terminal bound $17920
 
 Appendix AD allows two controlling coordinates chosen separately on each mixed fibre. A six-dimensional exact cover realizes a difficult fraction of one; it uses 910 boxes and does not violate the conjecture. Appendix AE removes the no-cross-arrow condition. For component size at most five and block-local activity indicators, $16m\ge17\cdot2^d$ for five-axis parts and $40m\ge41\cdot2^d$ for parts of size at most seven. A separate sufficient condition uses different cuts to cover holes with just one odd axis, without requiring a common partition.
 
-Appendix AF distinguishes abstract priced weights from stable masks supported on the inactive side of a proper cut. A single-odd-axis hole in the 183-box example cannot be reached by any such mask. After deleting one axis per five-axis component, we give an automatic disjoint line packing of all holes not served by the retained axes. Independently we exclude islands entirely made up of maximal pure lines, obtaining $36839m>33502\cdot2^d$ whenever all components have at most five axes, without local activity or separation assumptions. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
+Appendix AF distinguishes abstract priced weights from stable masks supported on the inactive side of a proper cut. A single-odd-axis hole in the 183-box example cannot be reached by any such mask. After deleting one axis per five-axis component, we give an automatic disjoint line packing of all holes not served by the retained axes. Independently we exclude islands entirely made up of maximal pure lines, obtaining $36839m>33502\cdot2^d$ whenever all components have at most five axes, without local activity or separation assumptions.
+
+Appendix AG proves the full bound whenever deleting up to three axes in each component leaves a directed acyclic graph, without a size cap. Under the five-axis cap a violation requires all twenty arrows in one component. The new ratio is $30041m>27322\cdot2^d$. The same 183-box example contains one connected island of 408 windows and mass 384, with a short line in every direction even after distributing the transverse surplus. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

@@ -45,6 +45,11 @@ import Ternary.ObstructWall
 import Ternary.ObstructCuts
 import Ternary.AdaptFork
 import Ternary.UniformToll
+import Ternary.CrossBudget
+import Ternary.CrossCenterTotal
+import Ternary.ForkMassDense
+import Ternary.ForkPriceMain
+import Ternary.ContactGainFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -131,5 +136,12 @@ import Ternary.UniformToll
 * `Ternary.Active.Refine.Cascade.Adapt.all_five`: a simultaneous five-direction obstruction.
 * `Ternary.Active.Refine.Foot.Offset.SoloLine.impossible`: no island of maximal pure lines.
 * `Ternary.Active.Refine.Foot.Offset.Toll.uniform`: the uniform ratio 33502/36839 under the five-axis cap.
+* `Ternary.Active.Refine.Cascade.Crossing.feedback_three`: three feedback axes per SCC, no size cap.
+* `Ternary.Active.Refine.Cascade.Crossing.require_five`: all twenty arrows are forced in one SCC.
+* `Ternary.Active.Refine.Cascade.Crossing.total_pairs`: ordered-pair costs on a single island.
+* `Ternary.Active.Refine.Cascade.Crossing.quantitative`: exact redistribution and five deficit tests.
+* `Ternary.Active.Refine.Cascade.ForkCount.joint_count`: distinct issuing holes over all cuts.
+* `Ternary.Active.Refine.Cascade.Crossing.Test.actual`: one deficient island with all five short lines.
+* `Ternary.Active.Refine.Foot.Offset.Toll.Contact.uniform`: the improved ratio 27322/30041.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

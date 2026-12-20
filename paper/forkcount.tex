@@ -1,0 +1,126 @@
+\subsection{Counting blocked lines across simultaneous deletions}
+\label{sec:forkcount}
+
+Assume every component has size at most five. Let $h$ be the
+number of components of size five, and put $\Delta=4^d-2^d m$.
+Take the union of blocked tickets of
+Section~\ref{sec:adapt-automatic} over \emph{all} cuts $A,A^c$ of
+widths at most four and one. For a direction $i$, let $B_i$
+count distinct issuing holes of these tickets. Multiple choices
+of cut witnessing the same hole and direction contribute only once.
+A ticket direction is the unique minimum-rank odd axis at its hole:
+every odd axis is outside $A$ and the width of $A^c$ is at most one.
+Thus the sets counted by different $B_i$ are disjoint. Write
+$B=\sum_i B_i$. These are also distinct lines, since an odd line
+contains at most one hole.
+
+Use $t(x)$ for the number of minimum-rank odd directions through
+$x$ whose lines contain a hole, taking all axes into account.
+At holes this counts all minimum-rank odd directions. Let $Z_s$
+be the number of holes with $t=s$. For $N(y)>0$ put
+\[
+ c(y)=
+ \begin{cases}
+ N(y)-1 &\text{if no odd line through $y$ contains a hole},\\
+ (N(y)-4)_+ &\text{otherwise},
+ \end{cases}
+ \qquad C=\sum_{N(y)>0}c(y).
+\]
+The first case tests all odd lines, not just the first rank.
+
+\begin{theorem}\label{th:forkcount-min}
+With $S$ ranging over the components of size five,
+\begin{align}
+ \sum_S\min_{i\in S} B_i
+   &\ge \Delta+C+\tfrac14\sum_{s\ge3}(s-1)Z_s,\label{eq:forkcount-min}\\
+ B &\ge 5(\Delta+C)+\tfrac32 Z_2+\sum_{s\ge3}s Z_s.
+ \label{eq:forkcount-joint}
+\end{align}
+If $m<2^d$, there is one such component in which \emph{every}
+direction has at least the right side of~\eqref{eq:forkcount-min}
+divided by $h$ distinct issuing holes.
+\end{theorem}
+\begin{proof}
+For the width-four exterior $A$, retain the bank $R$ from
+\eqref{eq:adapt-base}. Use the standard first-direction tickets,
+so the load $q$ is zero or one. Give each ticket at most $60$ from
+each of its four positions, replacing $R(y)$ by $\min(60,R(y))$.
+An unblocked ticket still receives at least $60$: either one
+position already suffices, or no payment was reduced. Consequently
+\[
+ 60\Delta+\sum_y\bigl(R(y)-q(y)\min(60,R(y))\bigr)
+       \le 60\sum_{i\notin A} B_i .
+\]
+At each positive window the summand is at least $60c(y)$.
+Indeed in the first case of the definition, there is neither a
+ticket nor a productive exterior axis, so the full surplus remains.
+Otherwise the bank is at least $60(N(y)-3)_+$ by the heavy
+bonus and the inactive surplus, and at most $60$ can be used.
+
+At a hole $x$ with $s=t(x)\ge2$, at most one of the $s$ directions
+is deleted. The hole is exterior-active, hence no ticket can pass
+through it. Each surviving direction remains first in $A$ and
+contributes at least $15$ units if at least two survive, by the
+width-four tied bonus. Begin with $15s$ units. If one of the
+directions was deleted, discount $30$ when $s=2$ and $15$ when
+$s\ge3$. Write $T_i$ for the sum of these potential discounts over
+holes where $i$ is one of the $s$ directions. Thus, for every cut,
+\[
+ 60(\Delta+C)+15\sum_{s\ge2}s Z_s
+ \le \sum_{i\notin A}(60 B_i+T_i).
+\]
+In particular the right side can be replaced by
+$\sum_S\min_{i\in S}(60 B_i+T_i)$, deleting a minimizer in each
+$S$ and no other directions. This keeps the directional counts
+coupled to their discounts. Bound each minimum by its five-term
+average, enlarge the sum to all directions, and use
+$\sum_i T_i=60 Z_2+15\sum_{s\ge3}sZ_s$ to obtain
+\eqref{eq:forkcount-joint}. Alternatively give up the entire
+potential discount at each tied hole, regardless of the deletion,
+and minimize $B_i$ directly. This gives~\eqref{eq:forkcount-min}
+and its stated consequence by averaging over components.
+\end{proof}
+
+\subsection{The cost of sharing positive neighbors}
+\label{sec:forkcount-meet}
+
+For a positive window $y$, let $n(y)$ be the number of the $B$
+lines through it. Let $P_*$ be the number of positive windows
+with $n>0$, and set
+\[
+ G=\sum_{y:\,n(y)>0}\bigl(12+n(y)t(y)-7n(y)\bigr).
+\]
+Here and below $n$ is zero on holes.
+\begin{theorem}\label{th:forkcount-cross}
+All $P_*$ windows have $N=2$ and lie on at least two odd lines
+containing holes. Moreover,
+\[
+ 12P_*\ge 10B+G,\qquad
+ 72P_*\ge300(\Delta+C)+90 Z_2+60\sum_{s\ge3}sZ_s+6G .
+\]
+Each summand of $G$ is nonnegative and vanishes exactly when
+$n=t=3$ or $n=t=4$. In particular the second inequality gives a
+sufficient condition for $m\ge2^d$ by testing whether the other
+terms on its right already reach $72P_*$.
+\end{theorem}
+\begin{proof}
+The light mass and the second odd line follow from
+Theorem~\ref{th:adapt-block}, using any witnessing cut for an
+incident blocked line. Each such line is globally first throughout
+and has a unique hole, so $n\le t$. Thus its positive windows
+contribute to $G$ by
+$(n-3)(n-4)+n(t-n)$, proving the sign and equality statements.
+
+Each blocked line has three positive positions. Their degrees $t$
+sum to at most $11$: at the hole only the issuing direction is
+first, and each of the at most four other axes of the same
+component can be odd at most twice, by transverse parity. Hence
+$\sum_y n(y)=3B$ and $\sum_y n(y)t(y)\le11B$. Substituting in
+$G$ proves the first inequality. Combine it with
+\eqref{eq:forkcount-joint} to obtain the second.
+\end{proof}
+
+The six \texttt{ForkCount} files give the Lean proof. The main
+declarations are \texttt{minimum\_rows} and \texttt{joint\_count}
+for the deletion estimates, and \texttt{gap\_zero} and
+\texttt{combined} for the crossing estimates.

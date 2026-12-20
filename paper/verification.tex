@@ -168,6 +168,15 @@ geometric masks with a nonempty exterior. The lines of
 \texttt{Toll.uniform} uses \texttt{SoloLine.impossible} and
 \texttt{Toll.aggregate}; it does not assume the packing test.
 
+\paragraph{Joint crossing tests.}
+In Appendix~\ref{app:crossings}, \texttt{Crossing.feedback\_three}
+uses no component-size cap. Under the five-axis cap, see \texttt{Crossing.require\_five}
+for the necessary arrows, and \texttt{Toll.Contact.uniform} for the improved ratio.
+\texttt{Adapt.Example.every\_cut} and \texttt{Crossing.Test.actual}
+use the same cover, but check two distinct prices. The latter
+verifies connectivity, not just closure. The five deletion tests
+do not prove that the remaining deficits sum to a nonpositive value.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

@@ -1,0 +1,206 @@
+\section{Joint crossings and three feedback axes}\label{app:crossings}
+
+Five blocked directions need not be incompatible. We separate three
+questions: which \emph{pairs} must actually meet, how much can be
+returned to their intersections, and whether a deficit can persist
+on one island. We first prove a sufficient condition on the projection
+graph that has no component-size bound.
+
+\subsection{Three central directions}\label{sec:center}
+
+Consider an island $K$ of productive lines, and write
+$V_K=|K|$, $M_K=\sum_K N$, $\delta=V_K-M_K$.
+Let $U$ consist of the directions used by at least one productive
+line in $K$. Throughout this section, productive means first in
+the global rank order and containing a hole. Write $t(y)$ for
+the number through $y$. Every direction in $U$ belongs to the
+same strongly connected component. A hole has at least one such
+line; all its minimum-rank odd directions are productive.
+
+Fix a set $C$ of at most three central directions. Let $c(y)$ be
+the number of central productive lines through $y$ and put
+$J_C=\sum_{x\in K:\,N(x)=0}(c(x)-1)_+$. At every hole with
+$c(x)=0$ select one or more of its productive lines. These selected
+lines are peripheral; let $b(y)$ count them at $y$.
+
+\begin{lemma}\label{lem:center}
+The following inequality holds for the selections below:
+\[
+  3\delta+3J_C\ \le\
+     \sum_{y\in K:\,N(y)>0}(3-c(y))(b(y)-1)_+ .
+\]
+\end{lemma}
+\begin{proof}
+Each positive window offers three units. Give one to each incident
+central productive line. Each such line has three positive positions
+and one hole, so holes with $c>0$ get three units each, plus $3J_C$
+in total. A selected peripheral line takes the remaining $3-c(y)$
+at each positive position. At its hole every central direction that
+can meet it is even: an odd direction of the same rank would already
+be productive there. Each such direction therefore occurs at most
+twice on the line, by transverse parity. Thus the three positions
+carry at most six central incidences, leaving at least $9-6=3$ units.
+The right side counts exactly the repeated use of the remainder.
+Finally $N\ge2$ at positive windows, so the number of holes minus
+the number of positives is at least $\delta$.
+\end{proof}
+
+\begin{theorem}\label{th:feedback-three}
+Suppose that within \emph{each} strongly connected component we can
+delete at most three axes and order the remaining axes so that
+every remaining arrow points forward. Then $m\ge2^d$. Neither
+the size of the components nor their number is bounded.
+\end{theorem}
+\begin{proof}
+Take the deleted axes of the component of $K$ as $C$. At each
+hole with $c=0$ select just the earliest productive direction in
+the residual order. Two selected lines cannot meet. Otherwise
+let $j$ precede $k$ for their two directions. At the meeting
+point $G_j=1$. It must already equal one at the hole of the
+$k$-line, since otherwise there is an arrow $k\to j$. But $j$
+has the same rank as $k$, so $j$ was available there, contradicting
+the choice of $k$. Thus $V_K+J_C\le M_K$ by Lemma~\ref{lem:center}.
+A violation would yield a deficient island, a contradiction.
+\end{proof}
+
+The order need only work on $U$ and the central set can vary
+with the island. Another sufficient condition is that on each
+island three directions meet every pair of productive lines
+crossing at a positive position, in the sense that one of the
+two directions belongs to the three. Indeed all peripheral
+lines are then disjoint on the positives. See
+\texttt{Crossing.vertex\_cover}, \texttt{ordered\_island} and
+\texttt{feedback\_three} in \texttt{CrossCenter}.
+
+\subsection{All twenty ordered pairs in one island}\label{sec:center-pairs}
+
+Call a hole \emph{lone for $j$} if $j$ is its unique odd axis
+in the island's component. This does not restrict later ranks.
+For $j,k\in U$, $j\ne k$, take $C_{jk}=U\setminus\{j,k\}$.
+Let $Y_{jk}$ consist of the positive crossings of productive
+$j$- and $k$-lines such that the $j$-line has a lone hole and
+the $k$-line's hole has no productive direction outside $\{j,k\}$.
+Write $\ell(y)$ for the number of productive lines through $y$
+with lone holes.
+
+\begin{theorem}\label{th:twenty-pairs}
+If $|U|=5$, then for each ordered pair,
+\begin{align}
+ 3\delta+3J_{C_{jk}} &\le \sum_{y\in Y_{jk}} (5-t(y)),\label{eq:center-pair}\\
+ 60\delta+3\sum_{j\ne k}J_{C_{jk}}
+ &\le\sum_{y\in K:\,N(y)>0}\ell(y)(t(y)-1)(5-t(y)).\label{eq:center-sum}
+\end{align}
+Each summand on the right of~\eqref{eq:center-sum} is at most
+$12$. If $\delta>0$, all twenty arrows on $U$ are present.
+In particular, under the five-axis component cap, $m\ge2^d$
+unless some five-axis component has every possible arrow
+between distinct axes.
+\end{theorem}
+\begin{proof}
+At a hole missed by $C_{jk}$ select $k$ whenever available,
+and $j$ otherwise. A repeated use in Lemma~\ref{lem:center}
+is precisely a crossing in $Y_{jk}$, with $b=2$ and $c=t-2$.
+For the sum, a positive $y$ has at most $\ell(y)$ choices of its
+first direction and at most $t(y)-1$ choices of the second.
+Use $\ell\le t\le5$ to check the cap. When $\delta>0$ some
+crossing for each pair has $t\le4$. There $G_k=1$ but $G_k=0$
+at the $j$-hole, giving the direct arrow $j\to k$.
+If $|U|<5$, retaining one direction outside at most three centers
+already gives the ordered-island proof above. Thus under the
+size cap a deficient island uses an entire five-axis component.
+\end{proof}
+
+See \texttt{center\_account}, \texttt{pair\_witness},
+\texttt{pair\_account}, \texttt{forced\_pair},
+\texttt{require\_five} and \texttt{total\_pairs} in the
+\texttt{CrossCenter} files. These are tests on actual lines;
+they do not require the twenty witnesses to coincide.
+
+\subsection{Returning the surplus of transverse lines}\label{sec:cross-dividend}
+
+We now test the same island at every deletion, without requiring
+that unused credit stay at the hole which earned it. Suppose
+$|U|=5$, omit $j\in U$, and put $A=U\setminus\{j\}$.
+Write $q(y)$ for the number of retained productive lines through
+$y$. This is the restricted first-rank degree of Appendix~AA:
+on $K$ all directions in $A$ have the minimum rank of the island.
+At a hole $q=0$ precisely for lone $j$-holes.
+
+At a positive $y$ each retained productive line collects
+$f(y)=4(6-q(y))$; put $f=0$ on holes. For such a line $e$ with
+hole $x_e$ define the dividend
+\[
+ d_e=\sum_{y\in e}f(y)-36/q(x_e).
+\]
+The quotient is integral. Indeed $1\le q(x_e)\le4$ and transverse
+parity bounds the sum of the three positive degrees by
+$3q(x_e)+2(4-q(x_e))=8+q(x_e)$. Thus
+$\sum_{y\in e} f(y)$
+is at least $4(10-q(x_e))\ge36/q(x_e)$.
+Return $d_e$ to each of its three positive positions, using
+three times the original units for the ledger. At each positive
+$y$ put
+\[
+\begin{aligned}
+ R(y)&=\sum_{e\ni y}d_e,\\
+ P(y)&=108(N(y)-1)-3q(y)f(y)+R(y)\\
+     &=108(N(y)-2)+12(3-q(y))^2+R(y).
+\end{aligned}
+\]
+Both functions vanish at holes. The sum in $R$ is over retained
+productive lines only. Each dividend is used exactly three times,
+so if $D_j$ denotes the set of lone $j$-holes,
+\begin{equation}\label{eq:dividend}
+  108 V_K+\sum_{y\in K}P(y)=108 M_K+108|D_j|.
+\end{equation}
+This identity follows by cancelling fees against the returned
+dividends; each hole with $q>0$ costs $3\cdot36$ in total.
+
+For $x\in D_j$ write $e_x$ for its $j$-line, $p_x=\sum_{e_x}P$,
+$R_x=\sum_{e_x}R$, $T_x=\sum_{e_x}q$. Let $r_x$ count distinct
+other productive directions meeting $e_x$. Call the line
+\emph{short} if $p_x<108$ and denote by $D'_j$ these issuing holes.
+Let $E_j$ count all unused credit, namely $\sum P$ off the
+union of the lines $e_x$ plus $\sum_{x\in D_j}(p_x-108)_+$.
+
+\begin{theorem}\label{th:dividend}
+For every $j\in U$,
+\begin{align*}
+108\delta+E_j &=\sum_{x\in D'_j}(108-p_x),\\
+108\delta+E_j+\sum_{x\in D'_j}\bigl(R_x+24\ind_{r_x\le3}\bigr)
+  &\le 96|D'_j|.
+\end{align*}
+If $\delta>0$, in each of the five directions there are strictly
+more than $\delta$ short lines in $K$. Every short line has three
+positive positions of mass two, each meeting a retained productive
+line, with at least five transverse incidences in at least three
+distinct directions in the same component.
+\end{theorem}
+\begin{proof}
+For fixed $j$ the lines $e_x$ are disjoint, giving the first
+identity from~\eqref{eq:dividend}. On a short line $N=2$ and
+$q\ge1$ at each positive position by the formula for $P$.
+Every other productive direction was even at $x$, hence
+$T_x\le2r_x\le8$. The integer inequalities
+$(3-q)^2+q\ge3$ and $(3-q)^2+3q\ge7$ give
+\[
+  108+R_x\le p_x+12T_x,\qquad
+  252+R_x\le p_x+36T_x .
+\]
+The second forces $T_x\ge5$ and hence $r_x\ge3$.
+The first bounds $108-p_x+R_x$ by $96$; if $r_x\le3$
+the second bounds it by $72$. Sum over the short lines.
+\end{proof}
+
+See \texttt{CrossDividend}, \texttt{CrossIsland},
+\texttt{CrossRisk} and \texttt{CrossBudget}, in particular
+\texttt{balance}, \texttt{island\_account}, \texttt{obstruction},
+\texttt{exact\_account}, \texttt{quantitative} and
+\texttt{simultaneous}. The five ledgers are alternative tests;
+their credits must not be spent five times.
+
+\input{forkexample.tex}
+\input{forkprice.tex}
+\input{forkcount.tex}
+\input{forkmass.tex}
+\input{contactgain.tex}

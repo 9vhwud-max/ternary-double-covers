@@ -1,0 +1,181 @@
+\subsection{A joint count of maximal lines}\label{sec:contact-gain}
+
+Retain the five-axis component cap, with unrestricted arrows.
+Fix a productive island $K$ containing a hole. For this island
+write $Z,P,E$ for $Z_K,P_K,E_K$ from Section~\ref{sec:uniform-toll}.
+Recall that a maximal line is pure strained with $a_\ell\ge9$;
+in fact $a_\ell=10$ and its positive degrees are $3,4,4$.
+Let $T$ count maximal lines, and $A$ the incidences between
+positive positions and productive lines that are not maximal.
+We prove
+\begin{align}
+ 2(Z-T)&\le E,\qquad 2A\le3E, \label{eq:gain-basic}\\
+ 2Z&\le583+13E,\label{eq:gain-broad}\\
+ 19T&\le4860+12A\qquad(E<20).\label{eq:gain-tight}
+\end{align}
+In particular, with $E<20$, we count the five families
+\emph{together}, not by adding their separate bounds of $54$.
+
+For~\eqref{eq:gain-basic}, at each nonmaximal hole having a
+pure strained line there are at least two unused units and
+one productive direction. A hole without such a line leaves ten
+unused units and has at most five productive directions. Each of
+these lines contributes three incidences to $A$.
+
+For a positive position in $K$, let $p$ be the productive degree
+and let $v_i$ indicate a maximal line in direction $i$ there.
+Put $v=\sum_i v_i$ and $f=p-v$. Use zero values outside these
+positions. Where $v>0$, define $g=4v$ if $p=3$, and $g=3v$
+if $p=4$; these are the only possible degrees there. Elsewhere
+set $g=0$. Thus $g\le12$, $\sum g=10T$, $\sum v=3T$ and
+$\sum f=A$. If $T=0$ the remaining claims are immediate, so
+assume the component has five axes. Call its $3^5$ letter
+positions in the fixed fibre ordinary, with indicator $O$.
+
+If a maximal $i$-line has a transverse star in direction $k$ of
+the component, two of its positive positions have a productive
+$k$-line by the two-letter rule. Neither of those lines can be
+maximal, since its star position is positive. Hence the sum of
+$f$ on the $i$-line is at least two. Writing $S_i$ for summation
+over all four positions of a line, we obtain
+\[
+       g\le12O+2\sum_{i}S_i f
+\]
+where the sum uses only the five component directions.
+Indeed this pays four per maximal incidence outside the ordinary
+grid. Summing gives $10T\le2916+40A$. Together with
+\eqref{eq:gain-basic} this implies~\eqref{eq:gain-broad}.
+
+Now let $E<20$. By the proof of Lemma~\ref{lem:pocket}, every
+positive position on a maximal line is ordinary. Moreover, on a
+line in direction $j$, for each $i\ne j$ there are at most two
+positions with $v_i=1$: returning the $i$-coordinate to its
+star, these maximal holes obey the transverse parity bound.
+For $j$ in the component put
+\[
+             q_j=4v(1-v_j)\ind_{\{v\le2\}}.
+\]
+We claim the row inequality
+\[
+              S_j g\le8S_j O+4S_j v_j+S_j q_j.
+\]
+Only ordinary rows need consideration. If a maximal $j$-line
+is present, the first two terms pay $24+12$, enough for three
+positions. Otherwise $S_j v\le8$, so at most two positions have
+$v\ge3$. Their cost is at most $24$ and $q_j$ covers the rest.
+Pointwise $\sum_j q_j\le24 f$: for $v=1,2$ the sum is $16,24$
+respectively and $f\ge1$. Summing the row estimates gives
+$50T\le 40\cdot243+12T+24A$, proving~\eqref{eq:gain-tight}.
+
+\subsection{Parity and a single exceptional hole}\label{sec:contact-parity}
+
+Let $J$ count holes with at least two productive directions,
+$S$ positive positions with at most one productive direction,
+and $B$ holes with just one odd axis of least rank and also
+an odd axis of later rank. As above these counts are on $K$.
+
+\begin{theorem}\label{th:contact-spread}
+If every hole has a pure strained line then $E\ge20$.
+More generally, if $S+J+B=0$ then $E\ge12$.
+\end{theorem}
+\begin{proof}
+First assume every hole has a pure strained line. The identity
+$E=60P-50Z$ from Lemma~\ref{lem:pocket} holds, since every
+productive line is pure strained. Thus $E<20$ forces $E=10$.
+We will show $Z$ is even, contradicting this identity.
+
+Fix a direction $j$ of the component. Among the other four
+directions choose $k$ with at most two unused units on its
+holes. Every productive $k$-line then has $a_\ell\ge8$;
+the patterns $(3,3,5)$ and $(3,4,4)$ both have degree sum
+eleven. Thus each such line meets exactly two productive
+$j$-lines by parity and the count of rival slots.
+Group the $j$-holes by fixing all symbols except that of $k$.
+A nonempty group contains a $j$-line meeting some productive
+$k$-line, since every pure strained line meets all four rival
+directions. On that $k$-line precisely two $j$-lines are present.
+Returning the $j$-coordinate to the star gives exactly the
+two holes of the group: productivity persists along the line,
+and $K$ is closed under these moves. Consequently the number
+of $j$-holes is even. Summing over $j$ proves the claim.
+
+For the second assertion suppose $S+J+B=0$ but $E<12$.
+There is now a hole $x$ without a pure strained line. It uses ten
+units of $E$, so all other holes lie on maximal lines. Write
+$i$ for the sole productive direction at $x$, and $\ell$ for
+this exceptional line. Each positive position on $\ell$ has
+another productive line since $S=0$; that line is maximal.
+Thus all three positive positions have mass two and degrees
+in $\{3,4\}$, and the component has five axes.
+
+For each direction $j$ of the component let $n_j$ count its
+productive lines in $K$. If $j,k$ are distinct and both differ
+from $i$, counting their crossings in the two orders gives
+$2n_j=2n_k$. For $j\ne i$, let $b_j$ count the contacts of
+$\ell$ with productive $j$-lines. Counting crossings again gives
+\[
+                      2(n_i-1)+b_j=2n_j .
+\]
+All four $b_j$ therefore agree. Including its hole, the degree
+sum on $\ell$ is $4+\sum_{j\ne i} b_j$. This lies between
+ten and thirteen and is divisible by four, hence equals twelve.
+The positive degrees are $3,4,4$ and each $b_j=2$. All four
+directions are new rivals: an odd direction of this rank at $x$
+would already be productive there. This makes $\ell$ strained.
+As $B=0$, it is pure by the carry argument of
+Theorem~\ref{th:productive-star}, a contradiction.
+\end{proof}
+
+\subsection{A sharper ratio without block hypotheses}\label{sec:contact-ratio}
+
+\begin{theorem}\label{th:contact-uniform}
+Under the component-size bound of five, and with $F=4C_0+3C_1$,
+\[
+      163932\cdot2^d+1001F<180246m,\qquad
+      m>\left(\frac{10}{11}+\frac{12}{30041}\right)2^d .
+\]
+\end{theorem}
+\begin{proof}
+In each island,
+\begin{equation}\label{eq:contact-island}
+             4Z\le91E+170(S+J+B).
+\end{equation}
+For $E\ge20$ use~\eqref{eq:gain-broad}. For $10\le E<20$,
+\eqref{eq:gain-basic} and~\eqref{eq:gain-tight} give
+$38Z\le9720+55E$. At $E=12$ integrality gives $Z\le273$;
+for $E\ge13$ in this range $4Z\le91E$ follows directly.
+For $E=10,11$ use respectively $Z\le270,271$ and
+Theorem~\ref{th:contact-spread}. Smaller $E$ is impossible
+by Lemma~\ref{lem:pocket}.
+
+Now use global counts. The inequality~\eqref{eq:contact-island}
+sums over the islands; any positions left out only add
+nonnegative terms to its right side. The second-rank bound
+$9B\le11S$ from Theorem~\ref{th:productive-star} gives
+\[
+                  36Z\le819E+1530J+3400S.
+\]
+Put $V=4^d$ and $M=2^dm$. Combining~\eqref{eq:offset-reserve}
+with $5Z+4J\le6(V-Z)$ and dropping the idle reserve gives
+\[
+        10800V+2332S+720J+198E\le11880M.
+\]
+Take one third of this inequality and two thirds of the
+strengthened estimate at the end of Appendix~\ref{app:offset}.
+This yields
+\[
+       10800V+836S+720J+198E+66\cdot2^d F\le11880M .
+\]
+Multiply by $91$ and use the global inequality for $36Z$
+multiplied by $22$. There is a strict surplus since $S\ge1$.
+Substitute $2Z\ge2V-M$ and divide by $6\cdot2^d$.
+\end{proof}
+
+The Lean files \texttt{ContactGain} through \texttt{ContactGainLow}
+verify the incidence estimates. The parity and crossing counts
+are in the files with suffixes \texttt{Parity}, \texttt{Equal}
+and \texttt{Spread}. See \texttt{clean\_twenty}, \texttt{same},
+\texttt{strain} and \texttt{twelve} in the \texttt{Toll.Contact}
+namespace. The suffixes \texttt{Rebate} and \texttt{Final}
+give the island and global bounds, including \texttt{island\_gain},
+\texttt{refined} and \texttt{uniform}.

@@ -1,0 +1,66 @@
+\subsection{Five short lines in the same deficient island}
+\label{sec:fork-price}
+
+A failure of the ticket test in Theorem~\ref{th:fork-example}
+need not remain a failure after redistributing the line surplus.
+We therefore compute the new prices separately, and verify that
+the witnesses lie in a \emph{single} deficient island.
+
+\begin{theorem}\label{th:fork-price}
+In the $183$-box cover of Theorem~\ref{th:real-mixed}, the entire
+lifted main block $K=\{*\}\times V$ of Theorem~\ref{th:real-island}
+is one island. Its size is $408$, its mass is $384$, and its
+deficit is $24$. It uses exactly the five tail axes.
+For each tail direction $i$, retain the other four used directions.
+There is a hole having $i$ as its only odd axis whose line price,
+including the returned dividends, is strictly below $108$:
+\[
+\begin{array}{c|ccccc}
+\text{direction after the leading axis}&1&2&3&4&5\\\hline
+\text{tail of the hole}&*0001&0*010&00*01&000*1&0001*\\
+\text{line price}&12&28&12&12&28
+\end{array}
+\]
+Every displayed tail has a leading star prepended.
+\end{theorem}
+\begin{proof}
+The earlier result gives closure, size and mass; here we also
+certify connectivity. Root the block at the first displayed hole.
+For each tail in $V$ a finite table records a nonnegative integer
+at most six. Except at the root, it also specifies a direction
+and a replacement symbol. The Lean kernel checks over the $4^5$
+tails that, whenever such a step is required, its endpoint remains
+in $V$, its integer is strictly smaller, and the line has mass
+six in the table for $B$. Each step can be reversed by a productive
+move: the tail bit is odd, the tail rank comes first, and a line
+of mass six has a hole. Induction on the integer thus puts the
+entire block in the root island.
+
+The five lines in the table also exhibit a short connection
+directly. Lines $1,3,4$ meet at tail $00001$; lines $4,5$ meet at
+$00011$; and lines $5,2$ meet at $00010$. Each is productive,
+and the degree and carry test used in
+Theorem~\ref{th:fork-example} gives a single odd axis at each
+issuing hole. No other axis is used, since the leading axis
+has strictly later rank.
+
+For the price calculation, a retained direction contributes
+to the degree exactly when its line in the $B$-table has mass
+six. The retained directions have equal rank, and all line sums
+used in the fee and the dividend stay in the leading-star layer.
+The leading direction contributes no dividend because it is
+not retained. Thus the degree, fee, line surplus and final
+price can all be computed using only the five-dimensional table.
+Evaluating the four prices on each displayed line and summing
+gives the last row.
+\end{proof}
+
+In Lean, \texttt{ForkPriceRows} proves the transfer of the price,
+\texttt{ForkPriceTable} checks the five sums and
+\texttt{ForkPrice} relates them to the axes used by the island.
+The parent certificate and the combined statement are in
+\texttt{ForkPriceMain}, especially \texttt{region\_island} and
+\texttt{actual}. The example prevents one from always selecting
+a deletion for which every lone hole in a deficient island pays
+in full. It does not contradict a global compensation inequality:
+the cover has $183$ boxes, not fewer than $2^6$.

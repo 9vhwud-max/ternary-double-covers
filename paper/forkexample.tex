@@ -1,0 +1,79 @@
+\subsection{All five directions can issue blocked tickets}
+\label{sec:fork-example}
+
+Corollary~\ref{cor:adapt-all-five} cannot by itself contradict the
+geometry of a double cover. In fact the completion of
+Theorem~\ref{th:real-mixed} realizes the obstruction at all five
+axes and for every admissible cut. Here \emph{blocked} refers to the
+payment test of Theorem~\ref{th:adapt-block}, not to the equivalence
+classes of Theorem~\ref{th:proper-cuts}.
+
+\begin{theorem}\label{th:fork-example}
+In the $183$-box cover, take any $A$ of width at most four with
+complement of width at most one. Write the five tail axes as
+$1,\ldots,5$, after the leading axis $0$. Exactly one tail axis $i$
+is omitted from $A$. The following are lower bounds on the numbers
+of tickets in direction $i$ at holes where $i$ is the only odd axis:
+\[
+\begin{array}{l|rrrrr}
+i & 1&2&3&4&5\\\hline
+\text{payment zero} &60&36&60&60&18\\
+\text{payment zero, all four other tail axes contacted}
+ &24&36&24&24&18
+\end{array}
+\]
+The second row requires all four contacts for the \emph{same}
+issuing hole. Each column is realized as a choice of omitted axis,
+and the bounds do not depend on whether $0$ belongs to $A$.
+\end{theorem}
+\begin{proof}
+The tail axes form a single strongly connected component, of rank
+strictly below the leading axis. Hence the width conditions force
+exactly one omission in the tail, and omitting only that axis
+always gives an admissible cut.
+
+Write $N_B$ for the count of the $15$-box list of
+Section~\ref{sec:mixed-fiber}. Write $D_j(w)$ for the indicator
+that the $j$-line through a tail window $w$ has total count six.
+This is exactly the odd tail bit at $(*,w)$: the line sum is
+twice that bit modulo four, the four counts belong to $\{0,2\}$,
+and a sum of two is impossible by the line inequality bounding
+twice any count by the sum.
+
+Take $w_i=*$, $N_B(w)=0$ and $D_i(w)=1$. The verified degree
+table for $B$ gives exactly one odd tail bit at this hole. The
+carry identity forces the leading bit to be even, since the
+$i$-bit already contributes one at a star. Thus $(*,w)$ issues
+only the $i$-ticket. Each letter replacement in direction $i$
+has count two. At each such replacement $w'$ the degree table
+gives at least two tail directions with line sum six. At least
+one of these, say $j$, is retained. It is of least active rank
+in $A$, and its line has a zero, so it is productive. The change
+of the $j$-bit from zero at the issuing hole also gives an arrow
+from $i$ to $j$.
+
+At each positive crossing the reserve is zero by its positive
+degree and count two. There is no exterior gain there, since only
+a hole can own a line. At the issuing hole the bank is also zero:
+there is no exterior activity. The ticket therefore collects zero.
+
+The two rows count the specified tail windows, first without any
+further test and then with
+\[
+ \forall j\ne i\text{ in the tail},\qquad
+ \exists a\in\{0,1,2\},\quad D_j(w[i\leftarrow a])=1 .
+\]
+These are two finite sums over the $4^5$ tail windows per column,
+checked inside Lean using the count and line tables of $B$.
+No assertion of exactness for the entire six-dimensional grid
+is needed.
+\end{proof}
+
+The Lean files \texttt{ForkExampleRows} and
+\texttt{ForkExampleWitness} prove the zero-payment test and the
+transfer to the actual cover. See \texttt{number} and
+\texttt{number\_rich} in \texttt{ForkExampleTable}, and
+\texttt{every\_cut} and \texttt{realization} in
+\texttt{ForkExample}. The cover has $183>2^6$ boxes. The example
+does not show that these unpaid tickets can coexist with a global
+shortage of reserves.

@@ -54,9 +54,11 @@ genuine covers from the price system. Even an integer model with all
 27 section profiles can fail joint support compatibility. In all
 dimensions we prove the $2^d$ bound when every strongly connected
 component of a projection graph has at most four axes. For components
-of size at most five we obtain $36839m>33502\cdot2^d$ and prove the full
-threshold if each five-axis component has at most two branching
-axes of a specified kind. A violation under the size cap forces
+of size at most five we obtain $30041m>27322\cdot2^d$; a violation
+of the full threshold would require all twenty arrows in one component.
+In any dimension the full bound holds if deleting at most three
+axes per component leaves only forward arrows in a suitable order.
+A violation under the size cap forces
 a single line with both a pure triangle and several intense crossings.
 We construct a double cover realizing this combination and prove
 that a violation requires a mask of 197 to 1023 windows and
@@ -452,5 +454,6 @@ different directions through the same window.
 \input{control.tex}
 \input{routing.tex}
 \input{single.tex}
+\input{crossings.tex}
 \input{verification.tex}
 \end{document}

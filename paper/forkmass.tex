@@ -1,0 +1,75 @@
+\subsection{Unblocked holes and simultaneous crossings}
+\label{sec:forkmass}
+
+Continue with the union over all cuts, and let $P$ count all positive
+windows. Let $U$ count the holes with $t=1$ outside the union of
+blocked tickets, and set
+\[
+ R=U+\sum_{s\ge2}sZ_s,\qquad
+ L_3=\#\{y:n(y)\ge3\}.
+\]
+Thus $R$ counts the remaining productive lines, not merely the
+remaining holes. Put $H=\#\{y:N(y)\ge4\}$ and
+$S=\#\{y:N(y)>0,\ t(y)\le1\}$. The degree $t$ is the productive
+degree used in Theorem~\ref{th:productive-star}.
+
+\begin{theorem}\label{th:forkmass}
+Under the component bound of five,
+\begin{align}
+ 15R &\le 2G+25(P-P_*),\label{eq:forkmass-spill}\\
+ 3L_3 &\ge 3B-2P_*,\qquad L_3\ge5(B-P_*),\label{eq:forkmass-dense}\\
+ 54\Delta+7S &\le 9B.\label{eq:forkmass-star}
+\end{align}
+Consequently
+\begin{align*}
+ 13500\cdot 4^d+1750S+1620R+9G+2700H &\le14850\cdot2^dm,\\
+ 54\cdot 4^d+7S+6H &\le57\cdot2^dm+9L_3,\\
+ 540\cdot 4^d+70S+90H &\le585\cdot2^dm+18L_3 .
+\end{align*}
+In particular, if no positive window lies on three distinct blocked
+lines then $19m\ge18\cdot2^d$. If no positive window lies on four
+then $13m\ge12\cdot2^d$. The lines at a common position may be
+witnessed by different cuts.
+\end{theorem}
+\begin{proof}
+Every productive line has one hole and three positive positions.
+Counting with all axes gives $\sum_{N(y)>0}t(y)=3(B+R)$.
+Subtracting $\sum_y n(y)=3B$ gives $3R$. At an incident
+positive position the integers $1\le n\le t\le5$ satisfy
+\[
+ 5(t-n)\le2(12+nt-7n).
+\]
+For $n=1,2$ use $t\le5$; for $n\ge3$ the right side includes
+$2n(t-n)$. A nonincident positive position costs at most $25$
+in these units. This proves~\eqref{eq:forkmass-spill}.
+
+For~\eqref{eq:forkmass-dense}, each incident position contributes
+at most two incidences plus at most three more if $n\ge3$.
+Also the summand in $G$ is at least two when $n=1,2$.
+Thus $2(P_*-L_3)\le G\le12P_*-10B$, as required.
+
+To prove~\eqref{eq:forkmass-star}, every pure strained line
+of Theorem~\ref{th:productive-star} must occur in our union.
+Indeed there are four rival directions, so its direction $i$
+lies in a component of size five. Delete $i$ there and any one
+axis in each other five-axis component. Its hole is now unserved,
+since $i$ was the only odd axis there. Each positive position has
+mass two and productive degree at least two by the four strained
+profiles. A productive direction different from $i$ at that position
+belongs to the same component, is retained and remains first among
+retained axes. Thus the bank is zero there, and also at the unserved
+hole. The resulting ticket is blocked. Applying the productive-star
+bound gives~\eqref{eq:forkmass-star}.
+
+Finally $2P+2H\le2^dm$. From $10B+G\le12P_*$ and
+\eqref{eq:forkmass-star} obtain $540\Delta+70S+9G\le108P_*$.
+Multiply by $25$ and add $108$ times~\eqref{eq:forkmass-spill}
+to obtain the first consequence. The next two follow by substituting
+the respective bounds in~\eqref{eq:forkmass-dense} into
+\eqref{eq:forkmass-star}. If $n\le3$ everywhere then $3B\le3P_*$
+instead, proving the last claim.
+\end{proof}
+
+The four \texttt{ForkMass} modules prove these bounds in
+\texttt{Cascade.ForkCount}. See in particular \texttt{joint\_mass}
+and the two special cases \texttt{low\_overlap} and \texttt{no\_four}.

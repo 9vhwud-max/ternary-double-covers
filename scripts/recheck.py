@@ -723,6 +723,47 @@ def check_mixed():
           and y[:5] == z[:5], "two-line chain")
     check(set.union(*(odd_axes(p) for p in (x, v, y, z))) == set(range(6)), "blocked")
     print("proper-cut obstruction: 183 boxes, one lone hole, all six axes reached")
+    # Appendix AG: recover the island and the five prices from the boxes,
+    # without reading the Lean connectivity certificates or price tables.
+    crossing_dividends(main, pos, holes, rays)
+
+
+def crossing_dividends(main, pos, holes, rays):
+    seeds = [tuple(map(int, w)) for w in "30001 03010 00301 00031 00013".split()]
+    links = {y: {z for z, ray in rays.items() if y in ray} for y in main}
+    seen = {seeds[0]}
+    for _ in range(6):
+        seen |= {x for y in seen for z in links[y] for x in rays[z]}
+    check(seen == main, "productive connectivity")
+    prices = []
+    deficit = len(main) - 2*len(main & pos)
+    check(deficit == 24, "main island deficit")
+    for i, seed in enumerate(seeds):
+        kept = {y: {z for z in links[y] if holes[z] != i} for y in main}
+        fee = {y: 4*(6-len(kept[y])) if y in pos else 0 for y in main}
+        tip = {z: sum(fee[y] for y in rays[z])-36//len(kept[z])
+               for z in main-pos if kept[z]}
+        check(min(tip.values()) >= 0, "solvent retained lines")
+        value = {y: 12*(3-len(kept[y]))**2 + sum(tip[z] for z in kept[y])
+                 for y in main & pos}
+        issues = {z for z in main-pos if not kept[z]}
+        check(108*deficit + sum(value.values()) == 108*len(issues), "rebates")
+        receipts = {z: sum(value[y] for y in rays[z] & pos) for z in issues}
+        check(96*sum(p < 108 for p in receipts.values()) >= 108*deficit,
+              "short lines")
+        prices.append(receipts[seed])
+        for k in set(range(5)) - {i}:
+            joint = sum(5-len(links[y]) for y in main & pos
+                        if {i, k} <= {holes[z] for z in links[y]})
+            check(joint >= 3*deficit, ("ordered crossing", i, k))
+    check(prices == [12, 28, 12, 12, 28], prices)
+    print("joint crossings: 408 connected, deficit 24, twenty pair tests, prices", prices)
+    for e in range(10, 21):
+        cap = (9720+55*e)//38 if e < 20 else (583+13*e)//2
+        check(4*cap <= 91*e + 170*(e < 12), ("joint cap", e))
+    check(Fraction(163932, 180246) == Fraction(10, 11) + Fraction(12, 30041),
+          "improved uniform ratio")
+    print("contact gain: 27322/30041 under the five-axis cap")
 
 
 def uniform_toll():
