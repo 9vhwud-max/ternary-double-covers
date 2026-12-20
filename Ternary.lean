@@ -20,6 +20,7 @@ import Ternary.Forbidden
 import Ternary.NeighbourPrice
 import Ternary.GramBound
 import Ternary.SupportMixed
+import Ternary.Obstructions
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -52,4 +53,11 @@ import Ternary.SupportMixed
 * `Ternary.Joint.forbidden_triple`: an obstruction using only one triple of section profiles.
 * `Ternary.gram_bound`, `Chart.Relax.gram_separation`: constant 297/16, strict gap from d = 424.
 * `Ternary.SupportCode.large_strict`: the strict threshold with a condition only on large supports.
+* `Ternary.Active.four_axes`: strict bound with at most four active projections.
+* `Ternary.Active.stratified_bound`, `small_components`: a local branching bound and SCC criterion.
+* `Ternary.Active.independent_blocks`: arbitrary numbers of small independent parity tables.
+* `Ternary.Active.Dispatch.bound`: a bound from the mean collision cost of chosen lines.
+* `Ternary.Root.root_bound`: signed tests at every root word.
+* `Ternary.Projection.many`, `pair_threshold`: exponential binary signature counts.
+* `Ternary.obstructions`: simultaneous requirements for any counterexample.
 -/

@@ -1,0 +1,105 @@
+\section{Exponential diversity of binary signatures}\label{app:diversity}
+
+We ask how many different binary patterns are needed, even when
+the binary test is chosen separately on every coordinate. Write
+$\Omega=\A\cup\{*\}$. A side $S$ singles out the edge
+$e(S)\subset\Omega$ on which its intersection size is one:
+$e(\{a\})=\{a,*\}$, while $e(\A\setminus\{a\})=\A\setminus\{a\}$.
+Choose $s$ coordinates and a distinguished symbol $z_i\in\Omega$ at
+each. The signature of $B$ records the $s$ bits
+$\ind_{\{z_i\in e(B_i)\}}$. Let $r$ be the number of distinct
+signatures. Probing with stars records the complements of the
+pair supports, restricted to the queried coordinates.
+
+\begin{theorem}\label{th:diversity}
+For every such query and every exact double cover of size $m$,
+\begin{equation}\label{eq:divrate}
+ r(d+1)^{n+1}\left(\frac{m}{2^d}\right)^n
+       \ \ge\ \left(\frac ab\right)^s
+ \qquad
+ (n,a,b)\in\{(4,6,5),(16,123,100),(256,31,25)\}.
+\end{equation}
+In particular, $m\le2^d$ implies $r\ge (31/25)^s/(d+1)^{257}$.
+For $d\ge1024$ and $s=d$ it implies $r>(23/20)^d$.
+\end{theorem}
+
+\begin{proof}
+Start with the edge product $\prod_i e(B_i)$ of every box $B$.
+Include also the $d$ products obtained by complementing just one
+edge in $\Omega$. These products cover $\Omega^d$: the sum of trace
+sizes at any window is two modulo four, so at least one box has
+trace size one or two. In the latter case the unique overlap of
+size two occurs at a star and a pair side; complementing its edge
+puts the star in the product. Complementation toggles the corresponding
+bit if queried. In particular two equal signatures remain equal
+when the same change is made to both.
+
+We use two weight functions per product. The fine weight knows the
+actual edges. The coarse weight knows only the signature, so it
+is enough to keep one representative per signature for this weight.
+Both are products of local weights of total mass $12k$ each. Take
+$x+y=12k$ and use the following rules on a queried coordinate:
+\[
+\begin{array}{c|cc}
+  &z_i\text{ in the edge}&z_i\text{ outside the edge}\\ \hline
+ \text{fine}&x\text{ at }z_i,\ y\text{ at its partner}
+             &6k\text{ at each endpoint}\\
+ \text{coarse}&6k\text{ at }z_i,\ 2k\text{ elsewhere}
+             &4k\text{ away from }z_i
+\end{array}
+\]
+Unspecified entries are zero. On ignored coordinates the fine
+weight is $6k$ per endpoint and the coarse weight is $3k$ everywhere.
+Let $F$ sum the fine products over all boxes and all $d+1$ choices,
+and $G$ sum the coarse ones over representatives and the same choices.
+Thus $\sum F=(d+1)(12k)^dm$ and $\sum G=(d+1)(12k)^dr$.
+
+Choose nonnegative integers $u,v$ satisfying
+\[
+ u^{n+1}\le x^n(6k),\qquad
+ v^{n+1}\le y^n(2k),\qquad
+ v^{n+1}\le(6k)^n(4k).
+\]
+Let $W$ be the product of weights $u$ on the distinguished symbol
+and $v$ elsewhere on each queried coordinate, and one on ignored
+coordinates. Use one covering product at each window $C$ and
+the corresponding representative with the same flip. Multiplying
+the local inequalities gives
+\[
+ ((6k)^n\,3k)^{d-s} W(C)^{n+1}\le F(C)^n G(C).
+\]
+H\"older's inequality and $\sum W=4^{d-s}(u+3v)^s$ give
+\[
+ ((6k)^n\,3k)^{d-s}\bigl(4^{d-s}(u+3v)^s\bigr)^{n+1}
+ \le (d+1)^{n+1}(12k)^{d(n+1)}m^n r .
+\]
+Since $(6k)^n\,3k\,4^{n+1}=2^n(12k)^{n+1}$, it suffices to
+check $a\,2^n(12k)^{n+1}\le b(u+3v)^{n+1}$.
+The following choices with $k=10^7$ satisfy all four inequalities
+by integer arithmetic.
+\[
+\begin{array}{r|rr|rrrr}
+ n&a&b&x&y&u&v\\ \hline
+ 4&6&5&48647573&71352427&50731673&55326474\\
+ 16&123&100&57343573&62656427&57496525&58585877\\
+ 256&31&25&59837323&60162677&59837955&59905413
+\end{array}
+\]
+
+For the explicit dimension threshold take $n=4$. We have
+$(d+1)^5 23^d<24^d$ at $d=1024$ by direct comparison and thereafter
+by induction, since $1000(d+2)\le1001(d+1)$ and
+$23\cdot1001^5\le24\cdot1000^5$. Thus
+$(6/5)^d/(d+1)^5>(23/20)^d$, as required.
+\end{proof}
+
+Unlike Appendix~\ref{app:code}, this argument assumes nothing
+about distances, minimal words or the dimension of a binary span.
+It cannot by itself exclude a family with many different signatures.
+In Lean, \texttt{Projection.Represents} allows any list meeting all
+signature classes; the inequalities apply to its length. Taking one
+representative of each realized class gives the stated $r$.
+\texttt{PowerMean.lean} and \texttt{ProbeProduct.lean} implement the
+integer form of H\"older's inequality. The parameterized test is in
+\texttt{Tilt.lean}, and the constants and full-star specialization are
+in \texttt{Diversity.lean}.

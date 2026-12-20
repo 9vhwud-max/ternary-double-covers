@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 18 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 20 December 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -51,8 +51,11 @@ $76,141,262,489,916,1724,3261,6185$
 for dimensions six through thirteen. These bounds and the classification
 have Lean~4 proofs. In dimension nine a nonconstant price separates
 genuine covers from the price system. Even an integer model with all
-27 section profiles can fail joint support compatibility. In particular $f(d)>2^d$ through dimension eight;
-the general conjecture remains open here.
+27 section profiles can fail joint support compatibility. In all
+dimensions we prove the $2^d$ bound when every strongly connected
+component of a projection graph has at most four axes. A violation
+would require exponentially many distinct pair supports. We have
+$f(d)>2^d$ through dimension eight; the general conjecture remains open.
 \end{abstract}
 
 \section{The two thresholds}
@@ -89,6 +92,16 @@ vectors. Appendix~\ref{app:gram} gives our strongest uniform estimate,
 still a factor of order $d$ short of $2^d$. Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
 on the binary span of large pair supports.
+
+We then study the conjectured threshold directly. In
+Appendix~\ref{app:active} the parity of each coordinate projection
+defines a graph on the axes. If its largest strongly connected component
+has size $h\ge1$, then $(h+5)m\ge9\cdot 2^d$ for the cover size $m$.
+Appendix~\ref{app:dispatch} allows interactions of unbounded size
+but controls the mean number of intersections of selected lines.
+Appendix~\ref{app:root} gives a signed test at each word.
+Appendix~\ref{app:diversity} shows that $m\le2^d$ would require
+more than $(23/20)^d$ distinct pair supports for $d\ge1024$.
 
 For a list $\mathcal F$, let $n_{\mathcal F}(x)$ denote its multiplicity
 at $x$. White's \emph{skeleton} consists of a nonempty list $\cS$ of
@@ -347,6 +360,10 @@ different directions through the same window.
 \input{joint.tex}
 \input{gram.tex}
 \input{code.tex}
+\input{active.tex}
+\input{dispatch.tex}
+\input{root.tex}
+\input{diversity.tex}
 \clearpage
 \input{verification.tex}
 \end{document}

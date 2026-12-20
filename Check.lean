@@ -206,3 +206,61 @@ example {d : Nat} {L : List (Box d)} (h : Double L)
     (hd : ∀ x ∈ (largeCode L).words, x ≠ empty d → 4 ≤ wt x)
     (hm : ∀ b ∈ L, 4 ≤ Lower.pairs b → Minimal (largeCode L) b) :
     2^d < L.length := large_strict h hd hm
+
+#print axioms Ternary.Active.carry_formula
+#print axioms Ternary.Active.carry_bound
+#print axioms Ternary.Active.field_line
+#print axioms Ternary.Active.line_carry
+#print axioms Ternary.Active.grid_bound
+#print axioms Ternary.Active.cube_min
+#print axioms Ternary.Active.cube_strict
+#print axioms Ternary.Active.two_axes
+#print axioms Ternary.Active.three_axes_strict
+#print axioms Ternary.Active.four_axes
+#print axioms Ternary.Active.routed
+#print axioms Ternary.Active.ranked_bound
+#print axioms Ternary.Active.cycle_required
+#print axioms Ternary.Active.stratified_bound
+#print axioms Ternary.Active.three_new
+#print axioms Ternary.Active.branching_required
+#print axioms Ternary.Active.scc_bound
+#print axioms Ternary.Active.small_components
+#print axioms Ternary.Active.blocks_bound
+#print axioms Ternary.Active.independent_blocks
+#print axioms Ternary.Active.dispatch_exists
+#print axioms Ternary.Active.odd_unique
+#print axioms Ternary.Active.Dispatch.traffic
+#print axioms Ternary.Active.Dispatch.second_moment
+#print axioms Ternary.Active.Dispatch.bound
+#print axioms Ternary.Active.Dispatch.threshold
+#print axioms Ternary.Active.Dispatch.collision_required
+#print axioms Ternary.Root.signed_cut
+#print axioms Ternary.Root.root_bound
+#print axioms Ternary.Root.root_strict
+#print axioms Ternary.Projection.holder
+#print axioms Ternary.Projection.lift_holder
+#print axioms Ternary.Projection.local_product
+#print axioms Ternary.Projection.product_bound
+#print axioms Ternary.Projection.Tilt.bound
+#print axioms Ternary.Projection.diversity_four
+#print axioms Ternary.Projection.diversity_sixteen
+#print axioms Ternary.Projection.diversity
+#print axioms Ternary.Projection.many
+#print axioms Ternary.Projection.strict_four
+#print axioms Ternary.Projection.threshold
+#print axioms Ternary.Projection.stars_eq
+#print axioms Ternary.Projection.pair_threshold
+#print axioms Ternary.obstructions
+
+example {d : Nat} {L : List (Box d)} (h : Double L)
+    (hc : ∀ i, Chart.sumI (Active.component L i) ≤ 4) : 2^d ≤ L.length :=
+  Active.small_components h hc
+example {d : Nat} {L : List (Box d)} (h : Double L) (w : Active.Dispatch L 1)
+    (he : w.energy ≤ 9*Active.holes L) : 2^d ≤ L.length :=
+  w.threshold h (by decide) (by simpa using he)
+example {d : Nat} {L R : List (Box d)} (h : Double L) (hd : 1024 ≤ d)
+    (hr : ∀ b ∈ L, ∃ r ∈ R, support b = support r)
+    (hs : 20^d * R.length ≤ 23^d) : 2^d < L.length :=
+  Projection.pair_threshold h hr hd hs
+example {d : Nat} {L : List (Box d)} (h : Double L)
+    (hs : L.length < 2^d) : Obstructions L := obstructions h hs

@@ -300,6 +300,22 @@ def joint_sections():
     print('d=9: pulse bound 527; shared price 2732 < 2898; 27 sections, 16 < 20 and 11 < 13')
 
 
+def tilted_signatures():
+    """Check the integer normalizations and headroom in Appendix O."""
+    k = 10**7
+    for n, a, b, x, y, u, v in [
+            (4, 6, 5, 48647573, 71352427, 50731673, 55326474),
+            (16, 123, 100, 57343573, 62656427, 57496525, 58585877),
+            (256, 31, 25, 59837323, 60162677, 59837955, 59905413)]:
+        check(x+y == 12*k, (n, "mass"))
+        check(u**(n+1) <= x**n * (6*k), (n, "distinguished"))
+        check(v**(n+1) <= min(y**n * (2*k), (6*k)**n * (4*k)), (n, "other"))
+        check(a*2**n*(12*k)**(n+1) <= b*(u+3*v)**(n+1), (n, "rate"))
+    check(1025**5*23**1024 < 24**1024, "explicit base case")
+    check(23*1001**5 <= 24*1000**5, "induction")
+    print("signature rates: 6/5, 123/100, 31/25; full-query threshold (23/20)^d for d >= 1024")
+
+
 def profiles():
     prev, sizes = [], []
     w = 217283974140808575
@@ -334,3 +350,4 @@ if __name__ == "__main__":
     cube()
     envelope()
     profiles()
+    tilted_signatures()

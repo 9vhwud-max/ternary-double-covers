@@ -59,6 +59,19 @@ rate and the auxiliary labelled count $104976$ are not separate Lean
 theorems. The count of fourteen classes is formalized by an explicit
 bijection rather than the orbit-counting formula.
 
+\paragraph{Structural tests in arbitrary dimension.}
+The four-axis and graph criteria are \texttt{Active.four\_axes},
+\texttt{Active.stratified\_bound} and \texttt{Active.scc\_bound}.
+The independent-table criterion is \texttt{Active.independent\_blocks}.
+The collision, signed and diversity bounds are
+\texttt{Active.Dispatch.bound}, \texttt{Root.root\_bound} and
+\texttt{Projection.Tilt.bound}. For $m<2^d$,
+\texttt{Ternary.obstructions} collects the simultaneous restrictions:
+dimension at least nine, a component of size at least five, local
+branching, no independent block decomposition, more holes than non-holes,
+high collision cost for every split, a double singleton match at every
+root, and the signature bounds. These are necessary conditions only.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

@@ -4,7 +4,7 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**联合切片约束排除了两份不同的九维 489 盒候选数据**，但无条件下界仍是 **489**，距 512 差 23。新的任意维统一下界为
+研究草稿，尚未同行评审。**任意维的条件性结果：若坐标投影的相互影响图中每个强连通分量至多含 4 个坐标，则盒数至少为 $2^d$。** 另有一条对反例的限制：当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
 
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
@@ -18,6 +18,17 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Lean 下界 | 3 | 6 | 11 | 21 | 41 | 76 | 141 | 262 | 489 | 916 | 1724 | 3261 | 6185 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
+
+### 任意维：反例必须同时满足什么？
+
+[Obstructions.lean](Ternary/Obstructions.lean) 把下列条件合并为一个定理 `Ternary.obstructions`。这里把固定一个字母或取全部三个字母得到的乘积称为窗口，$m$ 是盒数，$N(C)$ 是与窗口 $C$ 恰好相交于一点的盒数。$N(C)=0$ 不表示该窗口未被覆盖。
+
+1. **坐标间必须有足够强的相互影响（[附录 L](paper/active.tex)）。** 对每个坐标 $i$，取在该处使用双元素侧的所有盒子，删去该坐标。令 $G_i(C)$ 是这些投影在余下窗口内的覆盖次数之和模二。若沿某条 $G_i=1$ 的 $i$ 方向窗口线改变第 $i$ 个选择能改变 $G_j$，则连边 $i\to j$。设最大强连通分量大小为 $h$，则 [ActivePairRank](Ternary/ActivePairRank.lean) 证明 $(h+5)m\ge9\cdot2^d$。反例不仅要求 $h\ge5$，还须在同一条线上出现高于三倍当前并列数的新增反馈坐标。若全局只有至多四个 $G_i$ 不恒为零且 $d\ge3$，则 [ActiveStrict](Ternary/ActiveStrict.lean) 给出更强的 $32m\ge33\cdot2^d$。
+2. **所有分配方案都必须高度重叠（[附录 M](paper/dispatch.tex)）。** 记 $Z$ 为 $N=0$ 的窗口数。每个这样的窗口将 $M$ 个单位分给经过它且 $G_i=1$ 的各方向线，每条线把分到的数量分别送给其余三个窗口。若接收量的平方和不超过 $9M^2 Z$，则 [Dispatch](Ternary/Dispatch.lean) 证明 $m\ge2^d$。这只限制总体重叠，不限制单个窗口收到多少。
+3. **每个参照词都必须多次命中某个盒子的单元素侧（[附录 N](paper/root.tex)）。** 若有一个词与每个盒子的单元素侧至多吻合一处，则 [Root](Ternary/Root.lean) 给出 $m>2^d$。
+4. **必须有指数多种二元模式（[附录 O](paper/diversity.tex)）。** 在任意 $s$ 个坐标各选一个窗口符号，逐坐标记录盒子与它的交集大小是否为一。若 $m\le 2^d$，则不同记录数 $r$ 满足 $r(d+1)^{257}\ge(31/25)^s$。选取所有坐标并一律使用全字母窗口，就得到双元素侧支撑的补集。[Diversity](Ternary/Diversity.lean) 另用四次幂版本证明 $d\ge1024$ 时 $r>(23/20)^d$，不要求线性空间或最小距离条件。
+
+上述条件尚未被证明互相矛盾。仅有等号 $m=2^d$ 时，并不要求满足全部反例条件。
 
 ### 为什么逐个切片检查还不够
 
@@ -75,7 +86,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 153 个声明的公理依赖。146 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1 个仅用 `propext` 和 `Quot.sound`，2 个仅用 `propext` 和 `Classical.choice`，4 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 197 个声明的公理依赖。189 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1 个仅用 `propext` 和 `Quot.sound`，2 个仅用 `propext` 和 `Classical.choice`，1 个仅用 `propext`，4 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -101,6 +112,6 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $4(4d+57)f(d)\ge297\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. The general conjecture $f(d)\ge2^d$ remains unresolved here.
+For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $4(4d+57)f(d)\ge297\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. The unrestricted conjecture $f(d)\ge2^d$ remains unresolved here.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

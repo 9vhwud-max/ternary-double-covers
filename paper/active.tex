@@ -1,0 +1,228 @@
+\section{Active coordinate projections}\label{app:active}
+
+A window $c\in(\A\cup\{*\})^d$ fixes a letter on some coordinates
+and leaves the others free. For a double cover $\mathcal B$ of size $m$
+let $N(c)$ count the boxes meeting $c$ in an odd number of points.
+For each $i$, project the boxes with a pair side at $i$ by deleting
+that coordinate, retaining multiplicities. Call $i$ \emph{inactive}
+if every point of $\A^{d-1}$ is covered evenly by this projection,
+and \emph{active} otherwise. Thus inactivity does not require a
+coordinate to have only singleton sides.
+
+\begin{theorem}\label{th:active}
+For $d\ge3$ the following implications hold:
+\[
+ \begin{array}{c|c}
+ \text{number of active coordinates}&\text{lower bound}\\ \hline
+ \text{at most three}&8m\ge 11\cdot 2^d\\
+ \text{at most four}&32m\ge 33\cdot 2^d .
+ \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Write $F_i(c)$ for the sum of projected multiplicities in the window
+obtained from $c$ by deleting $i$. Testing this sum for evenness on
+all windows is equivalent to testing all points. Put
+$C(c)=(\sum_{i:c_i=*} F_i(c))\bmod 2$. Then
+\begin{equation}\label{eq:activecarry}
+ (N(c)\bmod4)+2C(c)=2.
+\end{equation}
+Indeed, the sum of trace sizes is twice the odd volume of $c$.
+A trace of size one contributes to $N$, one of size two contributes
+to exactly one summand of the carry, and an empty trace or one of
+size divisible by four contributes to neither modulo the indicated
+moduli. Thus $N$ is even everywhere and is $2\bmod4$ whenever every
+active coordinate is fixed to a letter.
+
+On the four-letter grid, each box contributes to $N$ on a product
+of two-element sets: a singleton side contributes at its letter and
+the star, a pair side at its two letters. Consequently the sum of $N$
+over every $s$-dimensional grid fibre is divisible by $2^s$, and the
+global sum is $2^d m$. On any line each entry is at most half the
+line sum. A nonzero line therefore has mass at least four; a nonzero
+plane has mass at least eight by summing the same line inequality
+across the plane.
+
+Consider a plane with all nine interior entries (neither index a star)
+equal to $2\bmod4$. Their sum is at least $18$ and is $2\bmod4$,
+whereas the plane sum is divisible by four. Thus one of the two
+boundary lines has positive mass, hence mass at least four. It follows
+that the plane sum is at least $24$, with interior sum exactly $18$
+if equality holds.
+
+Now vary three distinct coordinates, fixing all other active
+coordinates to letters. Let $A$ be the total mass on this grid,
+$B$ its interior mass, and $X,Y,Z$ the masses of the three planes
+obtained by setting one coordinate to a star. We have
+\[
+ B\equiv2\pmod4,\qquad B\le A\le B+X+Y+Z,\qquad 8\mid A .
+\]
+At least one boundary plane is nonzero. For each $U\in\{X,Y,Z\}$,
+either $U=0$ or $U\ge8$. Moreover $A\ge72+U$ by the three parallel
+interior planes, with equality forcing $B=54$. Hence $A\ge80$.
+If $A=80$ then a positive $U$ forces equality, while all three
+boundary planes have mass at most eight. This gives
+$80\le54+24$, a contradiction. Thus $A\ge88$.
+
+If the three coordinates include all active ones, averaging gives
+$2^d m\ge88\cdot4^{d-3}$. With a fourth active coordinate, restrict
+that coordinate to each of the three letters and drop the nonnegative
+mass at the star. This gives $2^d m\ge264\cdot4^{d-4}$, as required.
+\end{proof}
+
+The Lean proof uses \texttt{Active.carry\_formula},
+\texttt{Active.cube\_min}, \texttt{Active.cube\_strict},
+\texttt{Active.three\_axes\_strict} and \texttt{Active.four\_axes}.
+Inactivity is tested on all windows.
+
+\subsection{Independent blocks of arbitrary total size}\label{app:blocks}
+
+The carry in~\eqref{eq:activecarry} need not be supported
+on just a few coordinates. In this subsection denote it by $C$ again.
+We can allow arbitrarily many independent
+groups of up to three coordinates each.
+
+\begin{theorem}\label{th:blocks}
+Suppose $C$ is a sum modulo two of bit tables on disjoint blocks of
+one, two or three coordinates. Each table vanishes on words with no
+stars. At each word with exactly two stars, its value is the parity
+of the six values obtained by replacing one star by a letter. No
+condition is needed at a three-star word. Then $m\ge2^d$.
+\end{theorem}
+
+For instance, it suffices to partition the coordinates into such blocks
+with each $F_i\bmod2$ depending only on its own block. Take the block
+table to be the parity of the sum of $F_i$ over its starred coordinates.
+For two stars $i,j$, the $F_i$ term is the sum over the three replacements
+of $j$, and conversely. Hence these tables meet the hypotheses.
+
+\begin{proof}
+A one-axis table has at most one nonzero entry out of four. In
+two axes let $s$ count the nonzero entries with one star. The total
+is $s+(s\bmod2)\le6$ out of sixteen. In three axes let $s,t$ be
+the nonzero counts with one and two stars respectively. Each of the
+nine two-star words together with its six children contributes an
+even number at most six. Each one-star entry is counted twice. Thus
+$2s+t\le54$ and $t$ is even, so $t\le8$ and $s+t\le31$. Even
+including the last entry there are at most $32$ ones out of $64$.
+
+On a uniform random window, each table $T$ therefore satisfies
+$\operatorname{E}[(-1)^T]\ge0$. Independence gives
+$\operatorname{E}[(-1)^C]=\prod_T\operatorname{E}[(-1)^T]\ge0$. At least half
+the windows have carry zero, and each of them contributes at least
+two to the odd-hit mass by~\eqref{eq:activecarry}. Consequently
+$2^d m\ge4^d$.
+\end{proof}
+
+In \texttt{ActiveBlocks.lean}, \texttt{Active.Blocks} encodes a
+recursive decomposition: when a table is removed, the remaining parity
+is unchanged by varying any coordinate in that table. This slightly
+weaker independence condition suffices for the same calculation.
+Both the sign estimate and the threshold are proved using integer
+counts, in \texttt{blocks\_bound} and \texttt{independent\_blocks}.
+
+\subsection{An obstruction from directed cycles}\label{sec:active-rank}
+
+Use $C$ for a window, $\gamma(C)$ for the carry, and
+$G_i(C)=F_i(C)\bmod 2$. This bit does not depend on $C_i$.
+Draw an arrow $i\to j$ if, along some four-letter line parallel to $i$
+on which $G_i=1$, the bit $G_j$ is nonconstant. We do not count a
+dependence witnessed only on lines with $G_i=0$.
+
+\begin{theorem}\label{th:active-rank}
+If this graph is acyclic then $2m\ge3\cdot2^d$, regardless of the
+number of active projections. In particular any cover with $m\le2^d$
+requires a directed cycle.
+\end{theorem}
+\begin{proof}
+Put $N(C)=n_0(C)$ and $\gamma(C)=\sum_{j:C_j=*}G_j(C)\bmod 2$.
+We have $N(C)+2\gamma(C)\equiv2\pmod4$.
+On a line parallel to $i$, the sum of the four carries $\gamma$
+is congruent to $G_i$ modulo two: for $j\ne i$, the contributions
+from $G_j$ cancel because its star value is the parity of the
+three letter values. Hence when $G_i=1$, the line sum of $N$ is
+$2\bmod4$. It cannot be two: each entry is even and every odd hit
+of a box on the line has a second odd hit of that box at a different
+position on the line. Thus the line sum is at least six.
+
+Rank each vertex by the number of vertices that can reach it,
+including itself. Along every arrow this rank strictly increases,
+since the destination cannot reach the source. At each window
+choose a least-ranked $i$ with $G_i=1$, breaking ties by the axis
+index. On changing position $i$, this bit stays one and no bit
+of equal or lower rank can change. Therefore the same axis is
+chosen on the entire line. The chosen lines are disjoint, and
+each unchosen window has zero carry, hence $N\ge2$.
+Summing gives $2^d m=\sum_C N(C)\ge(6/4)4^d$, as claimed.
+\end{proof}
+
+The formal argument in \texttt{ActiveRank.lean} works more
+generally for any disjoint selection of odd lines leaving only
+zero-carry windows outside them (\texttt{Active.routed}).
+
+\subsection{Tied ranks and local branching}\label{sec:active-ties}
+
+Acyclicity can be relaxed substantially. Give the axes any natural
+ranks $r_i$ nondecreasing along the arrows. At $C$ select \emph{all}
+least-ranked axes with $G_i(C)=1$; put $t(C)$ equal to their number.
+For a selected axis $i$, let $s_i(C)$ count axes $j$ of the same rank
+with $G_j(C)=0$ but $G_j=1$ somewhere on the $i$-line through $C$.
+
+\begin{theorem}\label{th:active-ties}
+Let $k$ be a nonnegative integer. If
+$s_i(C)\le k\,t(C)$ whenever $N(C)=0$ and $i$ is selected at $C$,
+then
+\[
+       (6+k)m\ \ge\ 9\cdot 2^d.
+\]
+In particular the conjectured bound holds with $k=3$, without
+a bound on the number of vertices per rank.
+\end{theorem}
+\begin{proof}
+Split a unit weight equally among the selected axes at each window.
+If there are none, keep it there; such windows have $N\ge 2$.
+Once $i$ is selected, it stays selected on its whole line: lower
+ranks cannot become odd. The line has at most one zero of $N$.
+Indeed two zeros would force the remaining two entries to coincide
+by the line capacity inequalities. Since both are even, this
+contradicts the line sum being $2\bmod 4$.
+
+If the line contains a zero $C$, let $t=t(C)$ and let $p,q,v$ be the
+positive numbers of selected axes at the other three positions.
+An axis $j$ counted by $s_i(C)$ becomes odd at exactly two of these
+positions, by even parity over the four values of $G_j$.
+Thus $p+q+v\le 3t+2s_i(C)\le(3+2k)t$. The total weight assigned
+to $i$ away from $C$ satisfies
+\[
+ S=\frac1p+\frac1q+\frac1v
+ \ \ge\ \frac9{p+q+v}\ \ge\ \frac9{(3+2k)t}.
+\]
+Hence $(6+k)2S\ge 9(S+1/t)$. This gives a weighted mean of $N$
+at least $9/(6+k)$ on the line, since all positive entries are
+at least two. Lines with no zero satisfy this trivially.
+Summing the weighted inequalities and using $\sum_C N(C)=2^d m$
+proves the claim. In Lean the weights are multiplied by $d!$ and
+the reciprocal inequality is proved by pairing cross terms.
+\end{proof}
+
+\begin{corollary}\label{cor:active-scc}
+If each strongly connected component has at most $k+1$ vertices,
+then $(6+k)m\ge 9\cdot 2^d$. In particular components of size at most
+four suffice for $m\ge 2^d$.
+\end{corollary}
+\begin{proof}
+Take $r_i$ to be the number of vertices reaching $i$, including $i$.
+Along an arrow $i\to j$ the ancestor set only grows, and equality
+of ranks implies a path back from $j$ to $i$. Thus every new tie
+counted by $s_i(C)$ belongs to the same component as $i$, and
+$s_i(C)\le k\le k\,t(C)$.
+\end{proof}
+
+More precisely, a counterexample would have a zero window $C$
+and a selected $i$ at which \emph{more than} $3t(C)$ distinct other
+axes, each able to reach $i$, change from even at $C$ to odd
+somewhere on this one $i$-line. See
+\texttt{ActivePairRank.lean}, especially
+\texttt{stratified\_bound}, \texttt{branching\_required}
+and \texttt{small\_components}.

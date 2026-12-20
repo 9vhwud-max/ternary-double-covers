@@ -1,0 +1,47 @@
+\section{A second moment for intersections of lines}\label{app:dispatch}
+
+We now drop the ordering of the coordinates. Call a window a
+\emph{hole} if $N=0$, and let $Z$ be the number of holes and $P=4^d-Z$.
+Here a hole means no odd trace, not an uncovered point.
+Every hole has an odd line through it: by~\eqref{eq:activecarry}
+at least one starred axis has odd projected pair count. An odd line
+contains at most one hole, as in Section~\ref{sec:active-ties}.
+
+At each hole distribute $M>0$ integer units arbitrarily among its
+incident odd lines. A line receiving $x$ units sends $x$ to each of
+its three other positions. Write $\ell(C)$ for the total received at
+$C$, and set $E=\sum_C\ell(C)^2$. The parameter $M$ allows rational
+splits after clearing denominators.
+
+\begin{theorem}\label{th:dispatch}
+For every such choice and integers $a\ge0$, $b>0$,
+\[
+   bE\le aM^2Z \quad\Longrightarrow\quad
+   (a+9b)m\ge 18b\,2^d .
+\]
+Consequently, if $m<2^d$, then $E>9M^2 Z$ for \emph{every} choice.
+\end{theorem}
+\begin{proof}
+All receipts are at non-holes. By Cauchy--Schwarz,
+\[
+    (3MZ)^2=\left(\sum_{C:N(C)>0}\ell(C)\right)^2\le P E.
+\]
+If $Z>0$, substitution gives $9b Z\le aP$, which also holds for
+$Z=0$. Hence $9b\,4^d\le(a+9b)P$. Use $2P\le\sum_C N(C)=2^d m$.
+\end{proof}
+
+In the special case $M=1$, each hole chooses one line. Distinct chosen
+lines cannot coincide and can meet only at a non-hole. Let $I$ count
+unordered pairs of intersecting chosen lines. Then
+$E=3Z+2I$: at a point receiving $u$ units the square is $u+2\binom u2$.
+Thus $I\le3Z$ suffices for the threshold. Equivalently, for $Z>0$,
+an average degree of at most six in this intersection graph suffices.
+In contrast to the local criterion of Section~\ref{sec:active-ties},
+even a large number of intersections at a single window is allowed
+if other windows compensate. The case of no intersections gives
+$2m\ge3\cdot2^d$.
+
+The file \texttt{Dispatch.lean} proves existence of a unit choice,
+the count of receipts, the second moment and the bound in terms of $E$.
+The interpretation via unordered pairs is the elementary expansion
+above, not a separate formal graph construction.

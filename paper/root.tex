@@ -1,0 +1,47 @@
+\section{A signed test at a root word}\label{app:root}
+
+Choose a word $r\in\A^d$. For each box $B$, write
+$c_r(B)=|\{i:B_i=\{r_i\}\}|$. This counts only singleton sides,
+and only those agreeing with the chosen word.
+
+\begin{theorem}\label{th:root}
+For any exact double cover $\mathcal B$ and every word $r$,
+\[
+  2^d+1\ \le\ \sum_{B\in\mathcal B}2^{\max(0,c_r(B)-1)} .
+\]
+In particular, if one word agrees with at most one singleton side of
+each box, then $|\mathcal B|>2^d$.
+\end{theorem}
+
+\begin{proof}
+For $S\subseteq[d]$ take the tensor product of two kinds of linear
+tests. Off $S$ evaluate at $r_i$; on $S$ sum the values at the other
+two letters and subtract the value at $r_i$. Both tests take the
+constant one to one. Thus the double-cover identity gives a sum of
+products equal to two for every $S$. For a side indicator the local
+factors, in the order (off $S$, on $S$), are
+\[
+\begin{array}{c|cc}
+ \text{side relative to }r_i & i\notin S&i\in S\\ \hline
+ \text{singleton, matching} &1&-1\\
+ \text{singleton, different}&0&1\\
+ \text{pair, containing} &1&0\\
+ \text{pair, omitting}&0&2
+\end{array}
+\]
+Each $S$ needs at least one positive product. For $S=\varnothing$
+the products are point indicators, so exactly two are positive.
+On the other hand a fixed box can contribute a nonzero product
+for exactly $2^{c_r(B)}$ sets $S$, since every nonmatching side
+forces the membership bit of its coordinate. If $c_r(B)>0$ then
+toggling one matching bit reverses the sign and exactly half the
+products are positive. If $c_r(B)=0$ the sole nonzero product is
+positive. Counting positive products proves the inequality.
+\end{proof}
+
+The hypothesis permits arbitrary ranks and does not constrain the
+binary span of the pair supports. For example, it suffices for each
+coordinate to have some letter never used there as a singleton.
+The proof in \texttt{Root.lean} uses integer-valued contractions
+(\texttt{Root.signed\_cut}), then counts signs in
+\texttt{Root.root\_bound} and \texttt{Root.root\_strict}.
