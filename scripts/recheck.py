@@ -831,6 +831,37 @@ def crossing_dividends(main, pos, holes, rays):
           "separation and heavy-window reserve")
     print("new tests: 918/1009; weak closure 122045; 199 pairs; separation d=31")
 
+    # Appendix AL: use sorted degrees, not the Lean truth table.
+    check(Fraction(454, 499) > Fraction(918, 1009), "second-rank bound")
+    check(120*10691 > 4851*256, "four-dimensional weak closure")
+    check(30*(256**16-132**16)*10000 > 9677*31*256**16 and
+          1000*(8*2**64+6*9**16) < 7*1143*2**64, "large closure")
+    red = {}
+    for i, j, k in product(range(1, 6), repeat=3):
+        if not i <= j <= k or i+j+k > 12:
+            continue
+        tri = (i, j, k)
+        z = sum((28, 18, 12, 6, 4)[t-1] for t in tri)
+        check(z >= 18, "degree-two hole")
+        if i+j+k > 11:
+            continue
+        h = sum((456, 360, 240, 180, 144)[t-1] for t in tri)
+        b = sum((142, 111, 74, 55, 44)[t-1] for t in tri)
+        shares = sum(60//t for t in tri)
+        check(shares >= 50 and h >= 600 and z >= 24, "base rates")
+        check(b < 258 or (h >= 840 and z >= 36), "ordinary rate")
+        check(11*h+24*(60+shares) >= 11*840, "weak rate")
+        if z < 36:
+            red[100*i+10*j+k] = 36-z-3*tri.count(4)-2*tri.count(5)
+    check(red == {235: 0, 244: 0, 245: 3, 334: 3, 335: 6, 344: 6}, "red table")
+    check((11*512**2+143*512)//24+1 == 123201 and
+          36*512//24+1 == 769, "direct windows and hubs")
+    check((38640+127)//128 == 302 and
+          8*32*199-(24*512+38640) == 16, "residual charge slack")
+    check([t for t in range(10) if (t-3)*2**(9-t) >= 30] == [4, 5],
+          "residual pair distance")
+    print("new tests: 454/499; direct windows 123201; hubs 769; residual slots 398")
+
 
 def uniform_toll():
     """Appendix AF: exact finite arithmetic, not an input to the formal proof."""

@@ -68,6 +68,10 @@ import Ternary.CrossNine
 import Ternary.CylinderTest
 import Ternary.ExtraReserve
 import Ternary.Fuse
+import Ternary.WeakExSeries
+import Ternary.PeakFinal
+import Ternary.FrontWitness
+import Ternary.TautMask
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -192,5 +196,11 @@ import Ternary.Fuse
 * `Ternary.Active.Refine.Foot.Offset.Free.Spare.clearing`: additional high-rank savings.
 * `Ternary.Active.Refine.Foot.Offset.Free.Cylinder.contrast`: the original residual test fails
   by an unbounded factor, even at cap five; the heavy-window test passes on this family.
+* `Ternary.Active.Refine.Foot.Offset.WeakEx.dense`: over 96.77 percent weak at cap four.
+* `Ternary.Active.Refine.Foot.Offset.Peak.uniform`: strict 454/499 ratio at cap five.
+* `Ternary.Active.Refine.Foot.Offset.Front.joint`: two local prices, one cross-island account.
+* `Ternary.Active.Refine.Foot.Offset.Front.witness`: a densely affected five-axis island.
+* `Ternary.Active.Refine.Foot.Offset.Free.Repay.sharp`: a unique initial profile at 199 pairs.
+* `Ternary.Active.Refine.Foot.Offset.Free.Taut.mask`: shared pair supports at that endpoint.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

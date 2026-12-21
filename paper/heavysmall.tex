@@ -1,0 +1,113 @@
+\subsection{Simultaneous refunds and the 199-pair case}
+\label{sec:repay}
+
+We use the unrestricted notation of Theorem~\ref{th:refund} and
+Theorem~\ref{th:cushion}. The ticket sum $I_0$ counts all incoming
+tickets, even those issued by boxes of rank below four. Let
+$\delta(x)$ indicate the case $N=t=2$ with both marks of rank two.
+Set
+\begin{align*}
+ h_*(x)&=\begin{cases}
+ 12(N-2)_+ & t\le2,\\
+ \big(24(N-2)_+-8(t-3)\big)_+ & t\ge3,
+ \end{cases}\\
+ r_*(x)&=\big(I_0(x)-8e(x)-4\delta(x)\big)_+,\qquad
+ \mathcal U=\sum_x\big(h_*(x)+r_*(x)\big),\\
+ \mathcal C_*&=4\cdot2^d F_3+
+ \max\{2\cdot2^d x_2+\mathcal U,4G+\mathcal J\}.
+\end{align*}
+This counts incoming tickets not needed at their destination, in
+addition to a heavy-window term. All multiplicities are retained.
+
+\begin{theorem}\label{th:repay}
+For every exact double cover, $8B+\mathcal C_*\le4A+D$.
+Thus $D\le\mathcal C_*$ suffices for $A\ge2B$.
+If $m\le2^d$, the residual list must satisfy
+\[
+ 96\cdot2^d(2^d-m)+4\mathcal C_*\le2^d(P'+P'_*).
+\]
+Moreover $\sum_x r_*(x)\ge6J_3$. A degree-two mass-two window
+marked by two rank-three boxes contributes at least four to $r_*$.
+\end{theorem}
+\begin{proof}
+Keep the fee $4(3-k)_++2\ind_{k=2}$ on each mark in
+Theorem~\ref{th:refund}. In the pointwise fee inequality replace
+the extra six on $J_3$ by $h_*+r_*$. At holes there is no charge.
+At $t\ge3$ the fees and outgoing tickets vanish;
+$D(x)+I_0\ge8e(x)$ and $D(x)+I_0\ge I_0$. The first positive
+part $h_*$ is exactly the slack in $24+8t$ relative to $24N$,
+and the second only uses incoming payments above $8e(x)$.
+At $t=0,1,2$ a fee plus outgoing tickets costs at most $12,8,6$
+respectively per mark. This leaves $12(N-2)$ whenever $N\ge4$.
+At $N=2$ only $t=2$ requires care: a mixed pair with one
+rank-two box pays $6+2$ by the thin rule, and two higher ranks
+pay at most eight together. Two rank-two boxes need four
+incoming units, supplied by Lemma~\ref{lem:slots}. All remaining
+incoming units are available.
+
+At a window counted by $J_3$ use the same lemma for six units.
+If $N=t=2$ and both ranks are three, the other two degrees
+on each outgoing line sum to at most five. One is at most two,
+so the ordinary ticket argument of the lemma supplies two
+per direction. Sum and cancel tickets, use the other branch of
+Theorem~\ref{th:cushion}, then use the residual capacity bound.
+\end{proof}
+
+\begin{theorem}\label{th:repay-nine}
+In dimension nine a violation with at most 199 residual pairs
+requires $m=511$, $P'=P'_*=199$, $\mathcal J\le16$,
+$\mathcal U\le1792$, and
+\[
+ (x_0,x_1,x_2,x_3)\in\{(2,6,0,63),(6,0,0,72)\}.
+\]
+\end{theorem}
+\begin{proof}
+Write $a,b,c,r$ for these four rank counts. Apply the
+eight-dimensional cut $19x_0+14x_1+4x_2\ge102$ to all 27
+sections. Each rank-$k$ occurrence keeps its rank in $9-k$
+sections and drops a rank in $2k$ sections, giving
+\[
+     2754\le171a+150b+84c+24r .
+\]
+The first three starred layers in Theorem~\ref{th:rise} give
+$138a+128b+76c+24r\le G+2112$.
+
+By Theorem~\ref{th:repay} the available $\mathcal C_*$
+is at most $128(398-96)=38656$. Since $F_3\ge18$, this forces
+$F_3=18$, $c\le1$ and
+$\max\{1024c+\mathcal U,4G+\mathcal J\}\le1792$.
+Now $3a+2b+c=18$ and $a+2b+4c\equiv6\pmod8$ leave only
+$(a,b,c)=(2,6,0)$ or $(6,0,0)$. The lifted cut forces $r\ge63$
+or $r\ge72$, respectively. Either way $G\ge444$, and increasing
+$r$ by even one would violate $G\le448$. This gives the stated
+bound on $\mathcal J$. Finally $\mathcal C_*\ge38640$ forces
+all 398 slots and leaves no room for a second missing box.
+\end{proof}
+
+In Lean see \texttt{Foot.Offset.Free.Repay}. The main theorems
+are \texttt{reserve}, \texttt{triple}, \texttt{retained},
+\texttt{clearing}, \texttt{required} and \texttt{rigidity}.
+The last result is a necessary condition and does not assert
+realizability of either rank profile.
+
+\begin{theorem}\label{th:repay-sharp}
+Under the hypotheses of Theorem~\ref{th:repay-nine} the initial
+profile must be $(6,0,0,72)$.
+\end{theorem}
+\begin{proof}
+If $x_1+x_2\le6$, each section has at most six rank-one boxes:
+only ranks one and two can give such a box. Write $u,v,w$ for
+its first three multiplicities, $v\le6$, and $Q=19u+14v+4w$.
+We claim $10Q\ge1014+3u+2v$. For $Q\ge103$ this follows from
+$3u+2v\le3Q/19$ and integrality. If $Q=102$, the equality
+cases of the eight-dimensional cut with $v\le6$ are
+$(0,3,15),(0,5,8),(2,0,16)$. The middle case is impossible
+since five rank-one boxes with no rank-zero box require at least
+$2(8-2)=12$ rank-two boxes by the sparse-axis bound. In both
+remaining cases $3u+2v=6$. Summing the claim gives
+\[
+  27378\le1683x_0+1478x_1+832x_2+240x_3.
+\]
+At $(2,6,0,63)$ the right side is only 27354.
+See \texttt{Repay.cap\_lift} and \texttt{Repay.sharp}.
+\end{proof}

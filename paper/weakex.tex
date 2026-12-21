@@ -1,0 +1,98 @@
+\subsection{A large weak region need not indicate a deficit}
+\label{sec:weakex}
+
+The cutoff $4851/10691$ in Theorem~\ref{th:fuse} cannot be
+an upper bound for all covers. The obstruction already occurs
+with four axes per component. Throughout this section $\Omega$
+is the \emph{entire} weak closure from Section~\ref{sec:outerpay},
+not just the union of islands with a negative balance.
+
+\begin{theorem}\label{th:weakex}
+There is a four-dimensional exact double cover of size 26 with
+$|\Omega|=120$, so $|\Omega|/4^4=15/32>4851/10691$.
+More generally, for every $n\ge0$ there is an exact double cover
+$L_n$ in dimension $d=4n$ with components of size at most four and
+\[
+  7|L_n|=8\cdot 2^{4n}+6\cdot9^n,\qquad
+  31|\Omega(L_n)|\ge30(4^{4n}-132^n).
+\]
+In particular, in dimension 64 the weak fraction can exceed
+$96.77\%$ while $1<|L_n|/2^{64}<1.143$.
+\end{theorem}
+
+\begin{proof}
+Use the four-axis twisted cycle of~\eqref{eq:q}, with its eight
+wide boxes $Q$ and nine masks $R$. For a four-axis window $x$
+write $u(x),g(x)$ for the mark counts of $Q,R$, respectively.
+Let $f_i(x)$ be the parity of the $i$-field of $Q$ and
+$p(x)=\sum_i f_i(x)$. The following small finite facts are
+verified directly from these boxes:
+\begin{enumerate}
+\item There are 120 windows with $p>0$ and 132 with $g=1$.
+When $p=0$ the number $g$ is odd. When $g=1$ both $u,p$ vanish.
+\item For $f_i(x)=1$, all four positions on its line have $g=0$
+and $u\le2$, with $u=0$ at the star. Each ordered pair of
+distinct axes $i,j$ has a witness with $f_i(x)=1$ at which
+starring $i$ changes $f_j$.
+\item For each $x$ with $p(x)>0$ choose an $i$ with $f_i(x)=1$
+and a position $z$ on that line. These can be chosen so that
+there is a $j$ with $f_j(z)=1$, with $p=1$ at the star of
+the $j$-line, and with
+\[
+           \sum_{y\text{ on this }j\text{-line},\,u(y)>0}
+                            b(p(y)) < 258 ,
+\]
+where $b$ is the five-entry table of Section~\ref{sec:outerpay}.
+The two directions need not differ.
+\end{enumerate}
+The finite verification uses a six-bit entry per window for the
+three choices in item 3. It checks the indicated inequality, rather
+than accepting a precomputed weak-region size.
+
+Take $Q$ together with two copies of $R$. The cycle certificate
+gives exact double coverage. The field parities are $f_i$ and
+the arrows in item 2 make the ranks equal. Thus every odd
+direction is productive and its degree count is $p$. Item 3
+reaches a weak line from every window with $p>0$, since on that
+line the hole asks for 258 and no extra mass is available.
+No window with $p=0$ is on a productive line. This proves
+the first assertion.
+
+For the iteration start from two occurrences of the unique
+zero-dimensional box. At each step use the lift of
+Theorem~\ref{th:upper} with $j=4$: multiply $Q$ by a partition
+of the old coordinates and $R$ by the old cover $L$.
+At a lifted window $(x,y)$ the mass and the two groups of field
+parities are
+\[
+       u(x)+g(x)N_L(y),\qquad f_i(x),\qquad
+       (g(x)\bmod 2)(\mathrm{field}_{L,j}(y)\bmod 2).
+\]
+Indeed the partition has one mark at each window, and the old
+double cover and $Q$ have even mark counts. The latter fact for
+$Q$ also follows since its ordinary multiplicities are even.
+There is no arrow from old axes to new ones, and arrows between
+old axes are unchanged, using $g=1$ for the converse. Thus the
+component cap persists. At any window the odd directions belong
+to only one group. Inductively, any two distinct simultaneously
+odd directions have arrows in both directions, so rank selection
+never discards one of them.
+
+The 120 windows in item 1 with $p>0$ retain all the weak-line
+witnesses at every $y$. At the 132 windows with $g=1$ the old
+masses, productive directions and degrees are unchanged across
+the entire old grid. All old weak lines and productive walks
+therefore lift. These two sets are disjoint, giving
+\[
+ |\Omega(L_{n+1})|\ge120\cdot4^{4n}+132|\Omega(L_n)|,\qquad
+ |L_{n+1}|=8\cdot2^{4n}+9|L_n|.
+\]
+Induction gives both stated formulas.
+\end{proof}
+
+The lower estimate for the fraction tends to $30/31$, but these
+covers all have more than $2^d$ boxes. This does not preclude
+a weak-region bound for small covers, or a bound after discarding
+regions already paid for by other arguments. In Lean see
+\texttt{Foot.Offset.WeakEx}, in particular \texttt{counter},
+\texttt{growth}, \texttt{many} and \texttt{dense}.

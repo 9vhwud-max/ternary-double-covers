@@ -1,0 +1,57 @@
+\subsection{Near saturation forces equal pair supports}
+
+There is no component hypothesis here. For a residual pair $p$
+write $v_p$ for its original joint charge summed over windows,
+before the ticket deduction. Put $\ell_p$ equal to the number
+of coordinates in which its two sides differ.
+
+\begin{theorem}\label{th:taut}
+Every nine-dimensional cover satisfies $\mathcal C_*\ge38640$.
+If $m\le512$ then
+\[
+                P'+P'_*\ge96(512-m)+302.
+\]
+If $m<512$ and $P'\le199$, one must have
+\[
+    50928\le D\le50944,\qquad
+    \sum_{p}(32-v_p)\le2 .
+\]
+In particular at least 197 of the 199 pairs have full charge 32.
+Every pair has distance four or five and the two boxes have
+identical sets of pair axes, of size at least five. For each pair
+there is one window where all its differing coordinates simultaneously
+admit common completions. The completing box may depend on the
+coordinate.
+\end{theorem}
+\begin{proof}
+If $\mathcal C_*<38640$, the lower bound
+$2048F_3+\max\{1024x_2,4G\}$ and $F_3\ge18$ force $F_3=18$,
+$x_2\le1$. The congruence and the two lifted inequalities in
+the proof of Theorem~\ref{th:repay-nine} now force $G\ge444$
+without using the number of residual pairs. But
+$2048\cdot18+4\cdot444=38640$. The slot count follows from
+Theorem~\ref{th:repay} by rounding $38640/128$ up to 302.
+
+The exact balance and Theorem~\ref{th:repay} give
+$24V+\mathcal C_*\le24M+D$. At a violation with at most 199 pairs,
+\[
+  24\cdot512+38640\le D\le8\sum_p v_p\le8\cdot32\cdot199.
+\]
+The bounds differ by just 16. Since $v_p\le32$, at most two
+terms are below 32 and every term is at least 30. For
+$\ell=\ell_p$ the overlap bound gives
+$v_p\le(\ell-3)_+2^{9-\ell}$, leaving just $\ell=4,5$.
+
+If every occurrence of the pair had joint width below $\ell$,
+the bound would instead be $(\ell-4)_+2^{9-\ell}\le16$.
+Hence at some marked window the width is exactly $\ell$.
+Each differing coordinate contributes there, so the common
+support lemma supplies two pair sides and a completing box on
+that coordinate. The other coordinates already agree. Thus the
+two ranks are equal and their sum is at least nine by the
+residual-pair test. This proves the claim.
+\end{proof}
+
+These are necessary conditions, not a construction or an exclusion
+of the 199-pair case. In particular the unrestricted lower bound
+in dimension nine remains 489.

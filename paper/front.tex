@@ -1,0 +1,189 @@
+\section{Weak lines, direct incidence and joint compensation}\label{app:front}
+
+Set $P=2^d$, $V=4^d$, $M=Pm$. The weak closure can be large
+even if there are no five-axis components. We therefore separate
+the cost of a line from that of the other windows in its component.
+We also keep the refunds from actual box edges when there is no
+component bound.
+
+\input{weakex.tex}
+\input{peak.tex}
+
+\subsection{Charging only windows on weak lines}\label{sec:front}
+
+Assume the five-axis cap. In this and the next two subsections
+$t$ is the \emph{productive} degree, not the unrestricted outgoing
+degree. Let $\Gamma$ be the union of the weak lines themselves, so
+$\Gamma\subseteq\Omega$. For a union $K$ of productive components
+write $v_K=|K|$, $n_K=\sum_K N$. Let $S_K$ count positives with
+$t\le1$ and $I_K$ count isolated windows ($t=0$). Put
+\[
+ X_K=\sum_{x\in K}(N(x)-2)_+,\qquad
+ Q_K=\sum_{x\in K}\sum_{\text{weak lines through }x}\frac{60}{t(x)}
+       \le60|\Gamma\cap K|.
+\]
+An empty inner sum is zero. Omitted subscripts refer to the whole
+grid. In particular $S\ge1$ by the compulsory positive window.
+
+\begin{theorem}\label{th:front}
+For every such $K$,
+\begin{equation}\label{eq:direct-line}
+ 9240v_K+2904S_K+5016I_K+5280X_K\le8580 n_K+24Q_K .
+\end{equation}
+If $m\le P$ and $s=P-m$, then
+\[
+           11V+143Ps+88X<24|\Gamma|.
+\]
+In particular $|\Gamma|\le11V/24$ suffices for $m>P$, regardless
+of how large the components meeting the weak lines are.
+\end{theorem}
+\begin{proof}
+Each productive line has one hole. Write $r$ for its degree and
+$p\le q\le v$ for the positive degrees on the line. Each is
+between one and five. The transverse pressure bound gives
+$p+q+v\le3r+2(5-r)=10+r$: a rival not present at the hole
+can compete at most twice. The line residue gives
+$g=\sum_{\rm positives}(N-2)$ either zero or at least four.
+
+Ask for $840/r$ on the line and let each positive offer
+$h(t)+60(N-2)$ with $h=(456,360,240,180,144)$ indexed from one.
+For $r\ge2$, even the minimum $432$ is enough.
+For $r=1$ the base sum is at least 600, so only $g=0$ needs
+checking. If $\sum b(t)\ge258$ with $b$ from
+Section~\ref{sec:outerpay}, then $\sum h(t)\ge840$.
+Otherwise the line is weak and
+\[
+ 11\cdot840\le11\big(h(p)+h(q)+h(v)\big)
+          +24\big(60+60/p+60/q+60/v\big).
+\]
+These three finite comparisons follow by taking
+$1\le p\le q\le v\le5$, $p+q+v\le11$; they are checked by kernel
+reduction in \texttt{Front.table}. The last term uses exactly the
+four incidences of this line, not the rest of its component.
+
+At a positive, its offers plus
+$840+264\ind_{t\le1}+456\ind_{t=0}+480(N-2)$ cost at most $780N$:
+check the constant terms at $N=2$ and use $60t+480\le780$.
+At a hole the asks total 840. Sum within $K$ and multiply by
+eleven to get~\eqref{eq:direct-line}. On the whole grid
+$n=M=V-Ps$. Use $Q\le60|\Gamma|$ and $S\ge1$.
+\end{proof}
+
+\subsection{Which crossings can still cost anything?}
+
+Call a weak line \emph{red} if its three positives have
+$\sum z(t)<36$, where $z=(28,18,12,6,4)$. It is \emph{gold}
+if also pure strained: at its star hole its own axis is the only
+odd one and the strained pattern holds. Write $u(x),a(x)$ for
+the numbers of incident red and gold lines. Define
+\[
+ O(x)=\begin{cases}
+   3(u+a-4)_+&N=2,\ t=4,\\
+   2(u+3a-8)_+&N=2,\ t=5,\\
+   0&\text{otherwise},
+ \end{cases}
+ \qquad O_K=\sum_{x\in K} O(x).
+\]
+In this subsection $O$ denotes this excess, not a ticket count.
+Call $x$ a hub if $O(x)>0$.
+
+\begin{theorem}\label{th:front-red}
+For every productively closed $K$,
+\begin{equation}\label{eq:front-red}
+ 36v_K+8S_K+28I_K+21X_K
+       \le36n_K+O_K+6B_K^{\rm late}.
+\end{equation}
+At a hub at least three red lines meet, of which at least one
+is gold with axis in a component of size five. Also $O(x)\le24$.
+For $m\le P$,
+\[
+          36Ps+28I+21X<24\,\#\{\text{hubs}\}.
+\]
+A nine-dimensional violation under the cap requires at least
+123201 windows on weak lines and at least 769 hubs.
+\end{theorem}
+\begin{proof}
+Ask for 36 per line if $r=1$, 18 if $r=2$ and 12 otherwise.
+Offer $z(t)+3(N-2)$ per positive, adding the step
+$(0,0,0,3,2)$ on red lines and a further $(0,0,0,3,6)$ on gold
+lines. Allow six extra units at a later-rank hole of degree one.
+
+For $r\ge3$ the minimum offer is four per positive. At $r=2$
+the degree sum is at most twelve and the base sum at least 18.
+At $r=1$ it is at least 24, enough if $g\ge4$ after adding $3g$.
+For $g=0$ a base sum below 36 forces $\sum b(t)<258$.
+The full list of numerical possibilities is
+\[
+\begin{array}{c|rrrrrr}
+ (p,q,v)&235&244&245&334&335&344\\ \hline
+ \sum z&34&30&28&30&28&24\\
+ \text{red step}&2&6&5&3&2&6\\
+ \text{still due}&0&0&3&3&6&6
+\end{array}
+\]
+In the last four columns the degree sum forces four rivals
+and the pattern is strained. If the hole is not later-rank,
+the pure-line lemma makes the line gold, whose extra offers
+cover the remainder. Otherwise the six units suffice.
+
+At a positive the offers plus
+$36+8\ind_{t\le1}+28\ind_{t=0}+21(N-2)$ cost at most
+$36N+O(x)$. Indeed at mass two the only potential overruns are
+the two displayed cases defining $O$. At higher mass there are
+no red lines and $3t+21\le36$. Summing proves~\eqref{eq:front-red}.
+Since $a\le u\le t\le5$, a positive excess forces $a\ge1,u\ge3$
+and is at most 24. Four rivals force a full five-axis component.
+Multiply~\eqref{eq:front-red} on the whole grid by five and use
+Theorem~\ref{th:peak-price} to obtain
+\[
+      180V+4S+140I+105X\le180M+5O.
+\]
+Use $S\ge1$. For the last assertion substitute $P=512$, $s\ge1$
+here and in Theorem~\ref{th:front}.
+\end{proof}
+
+\subsection{Combining the two tests on different islands}
+
+\begin{theorem}\label{th:front-joint}
+For any productively closed $K$ and $R=K^c$,
+\begin{align*}
+ 25740V+572S+15048I+15015X+1980v_K
+       &\le25740M+715O_R+72Q_K .
+\end{align*}
+Thus $715O_R+72Q_K\le1980v_K+15015X+15048I$ implies
+$m>P$ and $A>2B$ for the exact catalogue of
+Appendix~\ref{app:rebates}.
+
+Conversely, if $m\le P$, a \emph{single} productive island $K$
+of at most 1024 windows contains a hub on a pure strained red line
+in a five-axis component and satisfies both
+\[
+       3S_K+105X_K<5O_K,\qquad
+       11v_K+88X_K<24|\Gamma\cap K|.
+\]
+\end{theorem}
+\begin{proof}
+Add three times~\eqref{eq:direct-line} on $K$ to 715
+times~\eqref{eq:front-red} on $R$. Use
+$4290B_R^{\rm late}\le5148S$ globally and retain the smaller
+coefficient on each side of the partition for $S,I,X$.
+No condition is imposed on where second-rank transfers end.
+Use $S\ge1$ and $A-2B=6(M-V)$.
+
+For the converse, $180M+30B^{\rm late}<180V+37S$ by
+Theorem~\ref{th:peak-price} and $S\ge1$. Choose a connected
+component with this strict inequality locally. Substitution of
+$180n_K+30B_K^{\rm late}<180v_K+37S_K$ into
+\eqref{eq:front-red} and~\eqref{eq:direct-line} gives the two
+strict tests, using $Q_K\le60|\Gamma\cap K|$.
+The first forces a hub. Starting at the corresponding pure
+star hole, productive walks change only the five coordinates
+of its component, whence $v_K\le4^5$.
+\end{proof}
+
+The joint inequality is unconditional under the cap. The sufficient
+comparison on its right is not proved automatic. The examples of
+Theorem~\ref{th:weakex} have no hubs despite their large closure.
+
+\input{heavysmall.tex}
+\input{taut.tex}

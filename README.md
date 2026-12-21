@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{918}{1009}\,2^d=\left(\frac{10}{11}+\frac{8}{11099}\right)2^d.$
+$m>\frac{454}{499}\,2^d=\left(\frac{10}{11}+\frac{4}{5489}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,13 @@ $m>\frac{918}{1009}\,2^d=\left(\frac{10}{11}+\frac{8}{11099}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 弱线直接覆盖、交叉窗口与剩余费用（附录 AL）
+
+- **弱区占比不是普遍上界。** 令 $\Omega$ 为含弱线的生产连通片之并。[四维 26 盒精确双覆盖](Ternary/WeakExFace.lean)满足 $|\Omega|/4^4=120/256=15/32>4851/10691$。[递推族](Ternary/WeakExSeries.lean)的强连通分量至多四轴，64 维时占比超过 96.77%，盒数小于 $1.143\cdot2^{64}$。这些例子都多于 $2^d$ 盒，不否定小盒数下的猜想。
+- **五轴上限下改用直接关联。** 记 $P=2^d,V=4^d$，$\Gamma\subseteq\Omega$ 只含实际落在弱线上的窗口，$X=\sum_x(N(x)-2)_+$。若 $m\le P$，[逐线计费](Ternary/FrontJoint.lean)强制 $24|\Gamma|>11V+143P(P-m)+88X$。所以只要直接占比至多 $11/24$ 即有 $m>P$。[第二奇秩计费](Ternary/PeakFinal.lean)还把充分的补集预留阈值降至 $3E_R\ge65V$。
+- **同一座岛必须同时失守。** [联合定理与见证](Ternary/FrontWitness.lean)把直接占比和多条红线相交产生的超额费用限制在同一座至多 1024 窗口的岛上。九维五轴受限反例至少需要 123201 个直接窗口及 769 个超额交叉窗口。尚未排除这样的岛。
+- **不限制分量大小。** [重窗盈余与未用票据](paper/heavysmall.tex)使九维 $m\le512$ 时的剩余槽数满足 $P'+P'_*\ge96(512-m)+302$。若违反猜想且剩余盒对至多 199 对，则 [秩分布](Ternary/HeavySmallSharp.lean)必须以 $(6,0,0,72)$ 开头，$m=511$，恰有 199 对，至少 197 对满额，每一对的双元素侧支撑相同且秩至少为五。[共同补全](Ternary/TautMask.lean)要求每对的全部差异轴在同一窗口得到支撑，不要求各轴用同一补全盒。
 
 ## 补集盈余、剩余盒对与一个反例族（附录 AK）
 
@@ -216,7 +223,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1559 个声明的公理依赖。1526 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，6 个仅用 `propext` 和 `Classical.choice`，13 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1677 个声明的公理依赖。1639 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，8 个仅用 `propext` 和 `Classical.choice`，15 个仅用 `propext`，11 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -259,5 +266,7 @@ Appendix AI proves an exact balance across arbitrary window sets. Without a size
 Appendix AJ cancels charges along actual box edges. In any counterexample at least 193 distinct pairs survive the payments; each has at least nine pair sides in total. At residual degree four, a supporting triple has at least fourteen pair sides. A mixed criterion lets each remaining window use either pair records or completing boxes, with joint accounting across islands. Under the five-axis cap the strict bound improves to $255m>232\cdot2^d$. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
 Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the sufficient exterior threshold to $(9600/443)4^d$ and proves a separate criterion from the productive components containing weak lines. Without a graph restriction a nine-dimensional counterexample must have at least 199 residual pairs. The test $D\le4\cdot2^d F_3+W$ fails by unbounded factors even under the five-axis cap, despite simultaneous completions in five directions. A heavy-window reserve pays for this family. These examples do not violate the conjecture.
+
+[Appendix AL](paper/front.tex) proves $499m>454\cdot2^d$ under the five-axis cap. The weak closure can occupy more than 96.77% of the grid even with four axes per component. Instead, a small cover under the five-axis cap needs one island failing both a direct-incidence test and a red-line crossing test. Without a component cap a nine-dimensional violation with only 199 residual pairs requires $m=511$, at least 197 full charges, and identical pair supports within each pair. Neither the five-axis case nor the unrestricted conjecture is settled.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

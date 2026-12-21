@@ -1,0 +1,81 @@
+\subsection{Integer prices at the second odd rank}
+\label{sec:peak-price}
+
+Assume the five-axis cap. As in Section~\ref{sec:grow} write
+$B_D^{\rm late}$ for later-rank holes in a set $D$ and $S_D$ for
+its positive windows of productive degree at most one.
+Drop the subscript for counts on the full grid.
+
+\begin{theorem}\label{th:peak-price}
+We have $5B^{\rm late}\le6S$. For any productively closed exterior
+$D$ both estimates
+\[
+ aV+eN_D+fB_D^{\rm late}\le eM+a|D|+cS_D
+\]
+hold with
+\[
+ (a,c,e,f)=(1362,576,1497,480),\quad (1441,528,1584,440).
+\]
+Consequently $499m>454\cdot2^d$. Also
+$3E_R+20|R|+200B_R^{\rm late}\ge65V$ suffices for $m\ge2^d$,
+and $3E_R\ge65V$ alone implies $m>2^d$.
+\end{theorem}
+
+\begin{proof}
+Use the second odd rank on the same windows as in
+Section~\ref{sec:active-suffix}. Split a charge of 60 equally
+over the odd axes of that rank. On one charged line the same
+rank is selected throughout. At most one position is a hole.
+If its multiplicity of odd axes at this rank is at least two,
+it receives at most 30 and the positives receive at least
+$3\cdot12=36$ in total. If the multiplicity is one, the three
+positive multiplicities $u,v,w$ sum to at most eleven: each
+of at most four other axes contributes at most twice by transverse
+parity. For integers from one to five with this sum bound,
+\[
+             60/u+60/v+60/w\ge50
+\]
+by balancing at $(3,4,4)$. Thus five times the charge at holes is
+at most six times that at positives. Sum the charges; each positive
+in this routing contributes to $S$.
+
+To match the new price, use the notation and island constraints of
+Section~\ref{sec:grow}, writing $b$ for the local count of later-rank
+holes. The two integer bounds needed are
+\[
+  2Z+576S+135G\le272q+208b,\qquad
+  Z+288S+78G\le157q+83b .
+\]
+Indeed, for $q\ge6$, use $10Z\le2916+65q-156S$ and
+$408S+300G\le120q$ to obtain
+\[
+ 10Z+2880S+780G
+ \le2916+377q+1670S
+ \le1355q
+\]
+since $17S\le5q$. For $q\le5$ apply the cases of
+Sections~\ref{sec:high-ratio} and~\ref{sec:grow}.
+In particular $q=b=1$ gives $Z\le240$ and $G=S=0$.
+For $q=2,b=0$ one has $Z\le266$, and for $q=4,S=1,b=0$
+one has $Z\le256$. The first inequality is tight at both
+$(q,b,S,G,Z)=(1,1,0,0,240)$ and $(4,0,1,0,256)$ in these
+numerical constraints, without asserting that either island exists.
+
+Eliminate $q,G$ to get $av+cS\le en+fb$ on an island. As before,
+this holds on any productively closed union. Use it on $D^c$ and
+cancel the global terms by $5B^{\rm late}\le6S$ and $5c=6f$.
+Taking $D$ empty in the first estimate gives $499m\ge454\cdot2^d$;
+equality is impossible since 499 is odd and does not divide 454.
+For the second estimate take $D=R$ and substitute
+$120N_R=120|R|+40S_R+U+H_R$ to get
+\[
+       7205V+11(3E_R+20|R|+200B_R^{\rm late})\le7920M .
+\]
+Finally $65V$ is not divisible by three, so $3E_R\ge65V$ is strict.
+\end{proof}
+
+In the Lean namespace \texttt{Foot.Offset.Peak} see
+\texttt{late\_price} for the second-rank estimate,
+\texttt{island} and \texttt{closed} for the two rates,
+and \texttt{exterior}, \texttt{conserved}, \texttt{uniform},
+\texttt{enough} and \texttt{sufficient} for the global results.
