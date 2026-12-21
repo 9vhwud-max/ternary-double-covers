@@ -72,6 +72,8 @@ import Ternary.WeakExSeries
 import Ternary.PeakFinal
 import Ternary.FrontWitness
 import Ternary.TautMask
+import Ternary.JunctionGlobal
+import Ternary.HubTightEnd
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -202,5 +204,11 @@ import Ternary.TautMask
 * `Ternary.Active.Refine.Foot.Offset.Front.witness`: a densely affected five-axis island.
 * `Ternary.Active.Refine.Foot.Offset.Free.Repay.sharp`: a unique initial profile at 199 pairs.
 * `Ternary.Active.Refine.Foot.Offset.Free.Taut.mask`: shared pair supports at that endpoint.
+* `Ternary.Active.Refine.Foot.Offset.HubEx.counter`: both old island tests fail in a real cover.
+* `Ternary.Active.Refine.Foot.Offset.HubTight.ratio`: strict 434/477 ratio at cap five.
+* `Ternary.Active.Refine.Foot.Offset.Front.Junction.joint`: route 245 lines between their hubs.
+* `Ternary.Active.Refine.Foot.Offset.Front.Junction.ex_paid`: the counterexample clears.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.extra_list`: distinct new boxes from cycles.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.nine_cases`: a forced extreme or many bills.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

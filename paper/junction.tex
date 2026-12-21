@@ -1,0 +1,194 @@
+\section{Simultaneous failures and a revised five-axis test}
+\label{app:junction}
+
+Throughout this appendix assume the five-axis component cap and
+use the notation of Appendix~\ref{app:front}. In particular
+$t$ is productive degree, $P=2^d$, $V=4^d$ and $M=Pm$.
+The direct weak fraction and the red intersection excess can
+both be large on a single productive island. We first show this
+by an exact example. We then change the routing of one line type
+and use the actual boxes at the most expensive crossings.
+
+\input{hubex.tex}
+
+\subsection{Routing the last three units of a line}
+\label{sec:junction}
+
+Write triples without commas. Call a gold line of type $245$
+a \emph{bridge} and call the other gold lines \emph{rigid}.
+An endpoint below always means a positive position of the line.
+A bridge is \emph{linked} if its degree-four endpoint is a hub
+in the original sense $O(x)>0$. Let $r(x)$ count incident rigid
+lines and $\lambda(x)$ count incident linked bridges.
+Keep the base table $z=(28,18,12,6,4)$ and write $Y_K$ for the
+number of holes in $K$ on at least one productive line with
+$\sum z(t)\ge48$. Count such a hole once, even at a crossing.
+
+On a bridge the old three offers were $18,12,12$, totalling
+42 for an ask of 36. Keep 18 on the two-axis endpoint.
+Replace the last two offers as follows:
+\[
+\begin{array}{c|cc}
+ &t=4&t=5\\\hline
+ \text{not linked}&12&6\\
+ \text{linked}&9&9
+\end{array}
+\]
+Thus a hub of degree four can send three units of its cost
+to the degree-five endpoint. No test of the new tariff is used
+in making this choice. Let $c(x)$ be the sum of the reductions
+at $x$, zero at holes. Define the residual charge and the
+unused refund by
+\[
+    D'(x)=(O(x)-c(x))_+,\qquad R'(x)=(c(x)-O(x))_+ .
+\]
+These are local productive-line quantities, not the unrestricted
+box-edge fee $D$ of Appendix~\ref{app:rebates}.
+Use subscripts to denote sums over window sets.
+
+\begin{theorem}\label{th:junction}
+For every productively closed set $K$,
+\begin{align}
+ 36v_K+8S_K+28I_K+21X_K+12Y_K+R'_K
+    &\le36n_K+6B_K^{\rm late}+D'_K. \label{eq:junction}
+\end{align}
+A window with $D'(x)>0$ must be a hub. With $u$ the incident
+red count it satisfies one of
+\[
+\begin{array}{c|c|l}
+ t & D'(x)&\text{necessary condition}\\\hline
+ 4&3(u+r-4)&r\ge1\\
+ 5&2u+6r+3\lambda-16&r\ge2\ \text{or}\ \lambda\ge1 .
+\end{array}
+\]
+In particular if a billed five has fewer than two rigid lines,
+it shares a bridge with a distinct four-hub on the same island.
+The four-hub need not still be billed.
+\end{theorem}
+\begin{proof}
+To identify a bridge without choosing an order, test for a gold
+line with base total 28 and red step total 5. Exhausting the
+ordered triples $1\le p\le q\le v\le5$ shows this is exactly $245$.
+On these lines the new payments sum to 36, and all other lines
+retain the earlier payment guarantee. A base sum of at least 48
+allows a further ask of twelve even without counting steps,
+gold supplements or heavy marks. Neither a bridge nor any other
+red line can use this extra ask. When summing, keep it just once
+per qualifying hole. At every positive use
+$O+R'=D'+c$. This gives~\eqref{eq:junction} by the pointwise
+estimate of Theorem~\ref{th:front-red}.
+
+If $D'>0$ then $O>0$. At a four-hub all incident bridges are
+linked, so $c=3(a-r)$, where $a$ counts gold lines. At a five
+we have $c=6(a-r)-3\lambda$. Substitution gives the table;
+use $u\le t$ to obtain the last column. A linked bridge stays
+in the island by closure.
+\end{proof}
+
+For Theorem~\ref{th:hubex} we have $D'_K\le360$ whereas
+$12Y_K\ge480$. Thus the revised test clears this example by
+at least 120 units even before spending the unused refunds.
+This comparison uses neither the previously computed mass
+surplus nor an assumption that the two original tests are
+incompatible.
+
+\subsection{Charging across the boundary of a union}
+\label{sec:junction-joint}
+
+\begin{theorem}\label{th:junction-joint}
+For any productively closed $K$ with complement $J$,
+\begin{align*}
+ &25740V+572S+15048I+15015X+1980v_K+8580Y_J+715R'_J\\
+ &\hspace{32mm}\le25740M+715D'_J+72Q_K.
+\end{align*}
+Consequently
+\[
+ 715D'_J+72Q_K\le1980v_K+15015X+15048I+8580Y_J+715R'_J
+\]
+implies $m>P$ and $A>2B$ for the exact catalogue. Also
+$D'\le28I+21X+12Y+R'$ alone suffices for these conclusions.
+
+If $m\le P$ there is a single productive island $K$ of at most
+1024 windows, in a component of size five, with a billed hub
+and both strict inequalities
+\begin{align*}
+ 3S_K+105X_K+60Y_K+5R'_K &< 5D'_K,\\
+ 1980v_K+3421S_K+15840X_K+4290B_K^{\rm late}&<72Q_K .
+\end{align*}
+\end{theorem}
+\begin{proof}
+Apply three times~\eqref{eq:direct-line} on $K$ and 715
+times~\eqref{eq:junction} on $J$. As in
+Theorem~\ref{th:front-joint}, use $5B^{\rm late}\le6S$ only
+after combining the islands. Use $S\ge1$ and $A-2B=6(M-V)$.
+For the second sufficient test apply five times
+\eqref{eq:junction} to the whole grid. Conversely select an
+island with $180n_K+30B_K^{\rm late}<180v_K+37S_K$ as before.
+Use this strict inequality in both local bounds. The first
+forces a positive residual bill, and the corresponding hub
+anchors the island on a pure strained red line. Its component
+has five axes, so the size bound follows by fixing the other
+coordinates. The second bound implies the previous density
+test by $Q_K\le60|\Gamma\cap K|$.
+\end{proof}
+
+\input{hubbox.tex}
+\input{hubcycles.tex}
+
+\subsection{Counting new boxes at the most expensive crossings}
+\label{sec:junction-cycles}
+
+\begin{theorem}\label{th:junction-extra}
+Under the hypotheses of Theorem~\ref{th:hub-tournament}, including
+light same-box corners, the extra boxes of Theorem~\ref{th:hub-cycle}
+have at least $(5+e)/2$ distinct rejection sets at $x$. This
+number is at least three. If $D'(x)>18$ then $D'(x)=24$, all
+five lines are of type $335$, and at least five additional
+distinct boxes are necessary, beyond the seven initial boxes.
+\end{theorem}
+\begin{proof}
+At degree five a rigid line is exactly one whose two other
+degrees are three. This follows either from the four patterns
+or by the bridge test in Theorem~\ref{th:junction}. Thus $r=e$.
+A box rejecting the original symbols on precisely three axes
+can account for at most three ordered cycles: the axes are fixed
+and only the three rotations are possible. Theorem~\ref{th:hub-cycle}
+covers every ordered cycle. Even a catalogue keeping just one
+representative per rejection set must therefore have length at
+least $C/3=(5+e)/2$. Repeated occurrences cannot reduce the bound.
+
+In fact a charge above 18 forces five gold lines without any
+assumptions on neighbouring positions. Indeed the old charge
+at degree four is at most 12. At degree five it is at most 18
+unless $a=5$. Since $r+\lambda\le a$, the new charge then
+requires $r\ge4$. Under the tournament hypotheses $r=e$ is odd,
+so $r=5$ and $\lambda=0$. The charge is 24 and $C=15$.
+In the example of Theorem~\ref{th:hubex} the central charge,
+originally 24, is now at most 18, since $e=1$ there.
+\end{proof}
+
+\begin{corollary}\label{cor:junction-nine}
+Let $U$ be the number of windows with $D'(x)>0$ and $W$ the
+number with $D'(x)>18$. When $m\le P$,
+\[
+  36P(P-m)+28I+21X+12Y+R' <18U+6W .
+\]
+In dimension nine, $m<512$ forces $3U+W\ge3073+2Y$.
+Thus either $U\ge1025$ or some five-gold crossing has charge
+above 18. At such a crossing the two neighbourhood conditions
+of Theorem~\ref{th:hub-tournament} force five new boxes.
+\end{corollary}
+\begin{proof}
+The local bill is at most 24. In the global form of
+\eqref{eq:junction} use $5B^{\rm late}\le6S$ and $S\ge1$.
+Divide the strict nine-dimensional bound by six and use
+integrality.
+\end{proof}
+
+\input{hubtight.tex}
+
+The example rules out an incompatibility argument based on the
+two old tests alone. The new tests do not show that every island
+can be paid for, or that external transfers always make up the
+difference. Neither the five-axis case nor the unrestricted
+conjecture is settled.

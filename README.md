@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{454}{499}\,2^d=\left(\frac{10}{11}+\frac{4}{5489}\right)2^d.$
+$m>\frac{434}{477}\,2^d=\left(\frac{10}{11}+\frac{4}{5247}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,14 @@ $m>\frac{454}{499}\,2^d=\left(\frac{10}{11}+\frac{4}{5489}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同岛双重失效、实际盒子的交叉与新下界（附录 AM）
+
+- **两条旧判据确实能同时失效。** [五维真实覆盖](Ternary/HubExTotals.lean)有 56 盒。逐一核验 1024 个窗口得到一座 310 窗口的生产岛，250 个窗口直接落在弱线上，中心五条线全为金线（纯受压红线）。两项旧测试均失效，但总质量为 320，即实际还有 10 单位盈余。这不是原猜想的反例。
+- **修正跨岛计费。** [按端点重新分配](Ternary/JunctionPrice.lean)正度数为 $(2,4,5)$ 的金线费用，且对基本报价至少 48 的洞每洞只返还一次 12 单位。在该岛上，原超额为 360，新返还至少 480，故[新判据能覆盖旧反例](Ternary/JunctionWitness.lean)。[全局联合不等式](Ternary/JunctionGlobal.lean)允许二次转移跨岛，但尚未证明右侧剩余费用总能抵消。
+- **实际盒子约束。** 五条金线相交时，如果十个相邻正窗口的生产线都是星号洞，且沿同一中心盒子翻转两轴所得的角均为轻窗，则五轴间形成[锦标赛](Ternary/HubBoxScore.lean)。除了七个基本盒子，还要有至少三个额外盒子；若新费用超过 18，五条线必须全为 $(3,3,5)$，至少要有[五个额外盒子](Ternary/JunctionCycle.lean)。轻窗条件包括可能在岛外的角，不能省略。
+- **统一下界。** [新定价](Ternary/HubTightFive.lean)排除了恰有一个低度正窗口的临界情形，证明强连通分量至多五轴时 $477m>434\cdot2^d$。若[新局部不等式恰好取等](Ternary/HubTightEnd.lean)，同一座岛上至少有 114 个交叉枢纽，且至多 5 个窗口不直接位于弱线上。这不是所有亏损岛都须满足的条件。
+- **九维五轴受限情形。** 反例至少需要 1025 个仍有费用的交叉窗口，或存在一个费用超过 18 的五金线交叉。后一种情况若同时满足上述邻域条件，至少需要 12 个不同的实际盒子。九维无条件下界仍为 489。
 
 ## 弱线直接覆盖、交叉窗口与剩余费用（附录 AL）
 
@@ -223,7 +231,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1677 个声明的公理依赖。1639 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，8 个仅用 `propext` 和 `Classical.choice`，15 个仅用 `propext`，11 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1820 个声明的公理依赖。1773 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，5 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，17 个仅用 `propext`，11 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -268,5 +276,7 @@ Appendix AJ cancels charges along actual box edges. In any counterexample at lea
 Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the sufficient exterior threshold to $(9600/443)4^d$ and proves a separate criterion from the productive components containing weak lines. Without a graph restriction a nine-dimensional counterexample must have at least 199 residual pairs. The test $D\le4\cdot2^d F_3+W$ fails by unbounded factors even under the five-axis cap, despite simultaneous completions in five directions. A heavy-window reserve pays for this family. These examples do not violate the conjecture.
 
 [Appendix AL](paper/front.tex) proves $499m>454\cdot2^d$ under the five-axis cap. The weak closure can occupy more than 96.77% of the grid even with four axes per component. Instead, a small cover under the five-axis cap needs one island failing both a direct-incidence test and a red-line crossing test. Without a component cap a nine-dimensional violation with only 199 residual pairs requires $m=511$, at least 197 full charges, and identical pair supports within each pair. Neither the five-axis case nor the unrestricted conjecture is settled.
+
+[Appendix AM](paper/junction.tex) shows both tests can fail together on a genuine island with 310 windows and mass 320. The new endpoint allocation and line refund clear this example. Under explicit two-step hypotheses the five gold axes form a tournament; its cycles force additional distinct boxes. The five-axis bound improves to $477m>434\cdot2^d$. Equality in the local rate forces at least 114 hubs and at most five positions outside the direct weak set on that same island.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

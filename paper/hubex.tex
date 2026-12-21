@@ -1,0 +1,60 @@
+\subsection{Both local tests can fail on one genuine island}
+\label{sec:hubex}
+
+The two strict inequalities in Theorem~\ref{th:front-joint} are
+compatible, even if one requires that all five lines through the
+hub be gold. This is a statement about actual boxes, not just
+degree tables.
+
+\begin{theorem}\label{th:hubex}
+There is a five-dimensional exact double cover with 56 boxes
+and a productive island $K$ with
+\[
+  v_K=310,\qquad n_K=320,\qquad S_K=X_K=0,\qquad
+  |\Gamma\cap K|=250,\qquad O_K=360.
+\]
+At $x=(0,0,2,2,2)$ all five lines are gold and $O(x)=24$.
+At least 40 holes in $K$ are on a productive line whose three
+positive base payments $\sum z(t)$ total at least 48.
+\end{theorem}
+\begin{proof}
+Take the ten wide boxes of~\eqref{eq:q} at width five and two
+copies of each of the 23 masks. The cycle certificate gives
+exact double coverage. Only the wide boxes affect field parity.
+All five parities are odd at $x$, and starring any one coordinate
+turns all four other parities even. Thus all five ranks agree.
+
+Here are details of the finite verification, with digits
+$0,1,2,3$ representing the three letters and a star. Enumerate
+the $4^5$ windows and flag each direction whose projected field
+is odd. Check that its starred position is a hole, so the flags
+are precisely the productive directions. Start at $(*,0,2,2,2)$
+and close under all flagged lines. The Lean certificate checks
+a binary mask containing the root, closure under each flagged
+line and, from every other marked vertex, a flagged move within
+the mask that strictly decreases an integer height. Thus the
+mask is exactly one connected component.
+
+On this mask sum the mass from the actual boxes: the 160 positives
+have mass two and degree at least two; the other 150 windows are
+holes. For each direction examine its $4^4$ starred positions.
+On each flagged line the hole has degree one and the total mass
+is six. Compare the two base sums with 258 and 36 to identify
+the weak and red lines, respectively. Every red line has total
+degree twelve including the hole, hence positive degree sum
+eleven. The red table forces a strained pattern. There is no
+later rank, so all these lines are gold. Summing the weak union
+indicator and the excess using these flags gives 250 and 360.
+The last assertion is certified by marking 40 holes and checking
+the indicated direction at each.
+
+Consequently the two comparisons read $0<1800$ and
+$3410<6000$. Yet $n_K-v_K=10$: neither these simultaneous
+failures nor the presence of a fully gold hub forces a deficit.
+The cover has more than $2^5$ boxes.
+\end{proof}
+
+The Lean namespace \texttt{Foot.Offset.HubEx} contains
+\texttt{connected}, \texttt{purity}, \texttt{incidence},
+\texttt{excess}, \texttt{high\_count} and \texttt{counter}.
+The finite comparisons are checked by kernel reduction.

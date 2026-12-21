@@ -237,6 +237,22 @@ and the simultaneous island test. Without a component bound see
 \texttt{Free.Taut} (in particular \texttt{minimum9},
 \texttt{slots}, \texttt{slack} and \texttt{mask}).
 
+\paragraph{Simultaneous failure and revised charges.}
+Appendix~\ref{app:junction} uses the following theorems, relative to
+\texttt{Foot.Offset}. The fully checked island and the tournament
+at its centre are \texttt{HubEx.counter} and \texttt{HubEx.sharp}.
+For the new uniform bound and equality restrictions see
+\texttt{HubTight.ratio} and \texttt{HubTight.saturated}.
+In \texttt{Front.Junction} the main statements are
+\texttt{branches}, \texttt{partner}, \texttt{joint},
+\texttt{clears}, \texttt{witness} and
+\texttt{ex\_paid}. In \texttt{Front.HubBox} use
+\texttt{extreme}, \texttt{inventory}, \texttt{extra\_list} and
+\texttt{nine\_cases} for the connection between the
+revised charge, the number of cycles and actual extra boxes.
+The construction checks all 1024 windows of one example;
+it is not an enumeration of every possible island.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

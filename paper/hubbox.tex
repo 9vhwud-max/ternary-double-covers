@@ -1,0 +1,121 @@
+\subsection{Actual completions around a gold crossing}
+\label{sec:hubbox}
+
+The same two marks at a hub must work on every incident line.
+Call a direction a \emph{step} at a window if it is productive
+there and its hole is at the star. For a hub $x$ let $b,c$ be
+its two marking boxes, necessarily distinct since they split a
+productive direction. Write $b_i x$ for the other mark of $b$
+along a step $i$, and similarly for $c$. Thus $x,b_i x,c_i x$
+are the three ordinary positions on that line. In this subsection
+a subscript acting on a window denotes a move, not a side.
+
+\begin{theorem}\label{th:hubbox}
+Let $i,j$ be distinct gold directions at $x$. If $j$ is a step
+at $b_i x$ and $i$ is a step at $b_j x$, then
+\[
+                    N(c_j c_i x)\ge4 .
+\]
+The assertion also holds for weak lines through $x$ with star
+holes, without the gold assumption.
+\end{theorem}
+\begin{proof}
+Choose a common completing occurrence $e_i$ marking both $b_i x$
+and $c_i x$, distinct from $b,c$, as in Lemma~\ref{lem:slots}.
+It does not mark $x$. The completers $e_i,e_j$ are distinct:
+otherwise the same box marking both $b_i x$ and $b_j x$ would
+also mark $x$, by the product rule.
+
+At $b_i x$ the only marks are $b,e_i$ because the $i$-line
+is weak. They have distinct pair sides on $j$ since $j$ is
+a step there. Exactly two pair sides contain the ordinary
+$j$-letter at $x$, namely those of $b,c$. Thus $e_i$ has the
+$j$-side of $c$. Similarly $e_j$ has the $i$-side of $c$.
+Consequently $c,e_i,e_j$ all mark $c_j c_i x$; parity supplies
+the fourth mark. This corner need not belong to the island.
+\end{proof}
+
+\begin{theorem}\label{th:hub-tournament}
+Under the five-axis cap suppose five gold lines meet at a hub $x$.
+Assume every productive direction at any of their ten other
+positive positions is a step. This condition holds, in particular,
+if the island has neither multiple nor later-rank holes.
+Then $b,c$ and the five distinct completers all have pair sides
+on all five axes.
+
+Suppose moreover that each same-box corner $b_j b_i x,c_j c_i x$
+on these axes ($i\ne j$) has mass at most two. Draw $i\to j$
+if $j$ is productive at $b_i x$, for $i\ne j$.
+This is a tournament; an odd number of the five gold lines have
+positive degrees $(3,3,5)$ rather than $(2,4,5)$.
+For every arc $i\to j$ the mixed corner $y=c_j b_i x$ belongs
+to the island, has both $i,j$ as steps and is marked by
+$e_i,e_j$. If $N(y)=2$, any other gold axis $k$ productive at
+$y$ satisfies exactly one of $i\to k,j\to k$.
+\end{theorem}
+\begin{proof}
+The assertion about multiple and later-rank holes follows by
+applying the star-hole test at the end of each productive line
+in the island. The five gold axes exhaust the component.
+The strained pattern with central degree five leaves total
+degree six at $b_i x,c_i x$. After subtracting their common
+direction $i$, the remaining four incidences belong to four
+distinct axes: repetition of $j$ would require $e_i$ to have
+both the $b$-side and the $c$-side on $j$, by the side argument
+above. Thus each $j\ne i$ occurs exactly once. The $j$-side
+of $e_i$ is the $c$-side for an arc $i\to j$ and the $b$-side
+otherwise. This proves the seven-box assertion, including the
+$i$-side since the $i$-hole is at the star.
+
+Theorem~\ref{th:hubbox} forbids opposite arcs, and interchanging
+$b,c$ forbids a missing edge. Summing the five degrees at $b_i x$
+therefore gives $5+10=15$. The entries are two, three or four,
+so an odd number equal three. For $i\to j$, $j$ is a step at
+$b_i x$ and $i$ is a step at $c_j x$. The two moves commute,
+so both directions remain steps at the mixed corner, reached
+within the island. The side identities put both $e_i,e_j$ there.
+At mass two they must split any other productive coordinate,
+giving the last assertion.
+\end{proof}
+
+\begin{theorem}\label{th:hub-cycle}
+Under the hypotheses of Theorem~\ref{th:hub-tournament} including
+light same-box corners, let $i\to j\to k\to i$ be a directed
+triangle. Then an additional box $t$ marks $b_k b_j b_i x$.
+The set of coordinates on which its side fails to mark the
+original symbol at $x$ is exactly $\{i,j,k\}$. In particular it
+is distinct from the two central boxes and all five completers.
+There is also such a box at $c_k c_j c_i x$. If the same box
+serves both corners it has pair sides on the three axes and
+marks all eight corners obtained by independently choosing
+the $b$- or $c$-move in each of these directions.
+\end{theorem}
+\begin{proof}
+The box $b$ occurs only once since $N(x)=2$ and $c\ne b$
+also marks $x$. It marks the triple corner, so parity gives
+another box $t\ne b$. All coordinates outside the triangle
+still match the original symbols. If $t$ also marked the old
+symbol on $k$, it would mark $b_j b_i x$. But the latter has
+exactly the marks $b,e_j$: since $i\to j$, the $i$-side
+of $e_j$ agrees with $b$, and the corner is light. Moreover
+$e_j$ cannot mark $b_k b_j b_i x$, since $j\to k$ makes
+its $k$-side agree with $c$, which misses the switched
+$b$-letter. This proves failure on $k$, and cyclic permutation
+gives the other two failures. Each original completer fails at
+most one coordinate at $x$.
+
+Interchanging $b,c$ reverses the tournament, so the same argument
+applies with the cycle $i\to k\to j\to i$. Matching both
+corners requires matching two distinct ordinary letters along
+each of the three axes. The last assertion follows by the
+product rule.
+\end{proof}
+
+In Lean see \texttt{Foot.Offset.Front.HubBox}:
+\texttt{reciprocal}, \texttt{crossing}, \texttt{regular},
+\texttt{alternate}, \texttt{seven}, \texttt{tournament},
+\texttt{score}, \texttt{odd}, \texttt{dilemma}, \texttt{mixed},
+\texttt{double\_flip}, \texttt{cycle\_box}, \texttt{fresh} and
+\texttt{two\_sided}.
+The mixed corners are internal. The lightness assumption concerns
+the same-box corners, including any that lie outside the island.

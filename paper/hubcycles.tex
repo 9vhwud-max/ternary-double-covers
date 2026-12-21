@@ -1,0 +1,42 @@
+\subsection{A lower bound on cyclic triples}
+\label{sec:hub-cycles}
+
+\begin{theorem}\label{th:hub-cycles}
+Under the tournament hypotheses of Theorem~\ref{th:hub-tournament},
+let $e$ be the number of $(3,3,5)$ lines at the hub and $C$ the
+number of ordered triples $i\to j\to k\to i$ of distinct gold axes.
+Then
+\[
+                       2C=15+3e,\qquad C\ge9.
+\]
+In particular the five axes contain at least three cyclic triples
+when cyclic rotations are identified.
+\end{theorem}
+\begin{proof}
+Write $d_i=t(b_i x)-1$ for the outdegree of gold axis $i$. Its
+indegree is $4-d_i$, and $d_i$ ranges from one to three. The
+number of directed paths of length two is $\sum_i d_i(4-d_i)$.
+Such a path either closes a cycle or is the unique directed path
+of length two on a transitive triple. Counting transitive triples
+by their unique sources therefore gives
+\[
+           2C=2\sum_i d_i(4-d_i)-\sum_i d_i(d_i-1).
+\]
+For $d_i=1,2,3$ the summand on the right equals
+$9-3d_i+3\ind_{d_i=2}$. Exactly $e$ axes have $d_i=2$.
+Use $\sum_i d_i=10$ and the oddness of $e$.
+The Lean proof is \texttt{Front.HubBox.cycle\_score}; it sums
+over the actual coordinate indices and gives zero to every
+non-gold axis.
+\end{proof}
+\paragraph{Sharpness.}
+The bound is attained at the window $x=(0,0,2,2,2)$ of
+Theorem~\ref{th:hubex}. Its two marks have sides
+\[
+      b=(02,01,12,12,12),\qquad c=(01,02,02,02,02),
+\]
+where a string denotes the set of its letters. Every productive
+direction in this example is a step, and the same-box corners
+are ordinary points, hence have mass two. The degrees at $b_i x$
+in coordinate order are $4,2,2,3,4$. Thus $e=1$ and $C=9$.
+See \texttt{Foot.Offset.HubEx.sharp}.

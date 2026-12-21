@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1639
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1773
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -59,8 +59,17 @@ jobs:
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.WeakEx.size' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.WeakEx.tl_put' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.WeakEx.split_win' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 1677
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 1677
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Centre.swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.shift' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.mainFlags' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.totals' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.redStar' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.highTotal' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.nearTotal' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.rawTotal' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 1820
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 1820
 
   independent-checks:
     runs-on: ubuntu-latest

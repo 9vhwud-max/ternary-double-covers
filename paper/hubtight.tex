@@ -1,0 +1,120 @@
+\subsection{The isolated exceptional line and a sharper uniform bound}
+\label{sec:hubtight}
+
+Assume the five-axis cap. Work on a productive island containing
+a hole, using the notation of Section~\ref{sec:grow}. In particular
+$P$ counts positive positions, $Z$ holes, $v=P+Z$, $n$ is total
+mass, $G=n-2P$, $b$ counts later-rank holes, and $q=6n+Z+b-6v$.
+Write $E$ for the sum of unused prices $e$ at holes, $J$ for
+multiple holes and $S$ for single positives.
+
+\begin{lemma}\label{lem:hubtight}
+If $J=b=0$, $E<20$ and $S=1$, then $50Z+40<60P$.
+In particular $q=4$ is impossible under these assumptions.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{th:contact-spread} some hole has no pure strained
+line. It uses ten units, hence is unique. Write $j$ for its axis.
+All holes are stars on their productive axis by
+Section~\ref{sec:high-ratio}.
+
+At positive degrees one to five offer $(30,60,40,30,22)$ on
+each productive line with two changes: increase the last entry
+to 30 on axis $j$, and use the constant 30 on the exceptional
+line. At a positive the total is at most 120 minus 90 per single.
+At a positive on the exceptional line the bound is strict for
+degrees two, three and five. Each pure strained line receives
+at least $100+e$; indeed the four triples $334,335,344,245$ give
+at least $110,102,100,112$ against unused prices $5,2,0,7$.
+The exceptional line receives 90. Thus
+\[
+           100Z+90S+E\le120P+20 .
+\]
+A failure of the lemma forces equality and $E=10$. Every other
+line is maximal, with degrees $344$. The exceptional line has
+only degrees one and four on its positive positions. At most
+one is a single and the sum is at most eleven, so the pattern
+must be $144$. At a degree-four position a transverse maximal
+line is present, forcing five axes. Now the exceptional-line
+crossing count of Theorem~\ref{th:contact-spread} applies:
+the contacts of this line against the four rivals are equal.
+But they total $1+4+4-3=6$, impossible.
+\end{proof}
+
+\begin{theorem}\label{th:hubtight}
+On such an island,
+\[
+         1302v+576S\le1431n+480b.
+\]
+Consequently $477m>434\cdot 2^d$.
+\end{theorem}
+\begin{proof}
+We verify $2Z+576S+129G\le260q+220b$.
+Use $24S+12J+E\le10q$, $240S+300G+50b\le50q+7E$
+and $20Z\le5832+13E+120J$. For $q\ge7$, these give
+\[
+ 10Z+2880S+645G
+   \le2916+323q+1847S
+   \le2916+(323+1847\cdot5/17)q <1300q .
+\]
+For $q\le6$ use $E\ge10$ and the integer cases of
+Sections~\ref{sec:high-ratio} and~\ref{sec:grow}. Here
+$408S+300G+84J+50b\le120q$ implies $S\le1$.
+If $S=1$, then $q\ge4$ and $G\le1$; at $q=4$ one has
+$G=J=0$ and $E\le16$, so $b>0$ by Lemma~\ref{lem:hubtight}.
+For $q=5,6$ substitution of the preceding bounds suffices,
+as it does for $S=0$ and $3\le q\le6$.
+At $q=1$ use $b\ge1$ and $Z\le240$ if $b=1$.
+At $q=2$ we have $G=J=S=0$ and $E\le20$.
+Only $b=0$ requires an improvement. Write $T'$ for the strong
+line count of Section~\ref{sec:grow}. The four unused prices
+in the lemma show that a non-strong hole costs at least
+\emph{five}, not four. Hence $Z-T'\le4$, and
+\eqref{eq:grow-area} yields $19Z+10\le4860+192$.
+Since $Z\equiv2\pmod6$, this gives $Z\le260$.
+
+Eliminate $q,G$ to get the island inequality. It holds also
+at an isolated positive. Sum and use $5b\le6S$ globally by
+Theorem~\ref{th:peak-price}. Equality is impossible since
+477 is odd and does not divide 434.
+\end{proof}
+
+\paragraph{Direct incidences at the new rate.}
+Let $H$ count hubs as in Theorem~\ref{th:front-red}, and let
+$D_0$ be the number of positions directly on weak lines in
+the island. We have
+\[
+      4Z\le8H+5E,\qquad J=0\ \Longrightarrow\
+      4v\le4D_0+E+2S .
+\]
+Indeed all pure strained lines are gold by the four triples.
+Use the maximal line count $T$ and nonmaximal incidence count
+$A$ from Section~\ref{sec:contact-gain}. The $2T$ incidences of
+maximal lines at degree four cost at most $4H+A$: away from hubs,
+at most two maximal lines can pass through a degree-four
+position. Apply $2(Z-T)\le E$, $2A\le3E$.
+If $J=0$, at most $E/10$ holes can be outside the direct set.
+Each positive outside it uses at least two incidences unless
+single. These incidences can only be on lines of the at most
+$E/10$ non-pure holes, with three positions each. This proves
+the second estimate.
+
+In particular, \emph{equality in the island inequality} of
+Theorem~\ref{th:hubtight} forces
+\[
+     J=S=0,\qquad E\le20,\qquad H\ge114,\qquad D_0\ge v-5 .
+\]
+Indeed, equality in the numerical step gives
+$977q+1100b\le2916+1847S$, so $q\le6$ and $S\le1$.
+If $q\ge3$ this forces $S=1$, then $q=4$, $b=0$,
+contrary to the lemma. Thus $q\le2$ and $S=J=G=0$.
+Now $Z=130q+110b$. For $q=1$ one needs $b\ge1$,
+so $Z\ge240$, $E=10$; otherwise $Z\ge260$, $E\le20$.
+The two estimates above give the claim. This conclusion concerns
+saturation of the new rate, not every deficient island.
+
+In the Lean namespace \texttt{Foot.Offset.HubTight} see
+\texttt{estimate}, \texttt{gap}, \texttt{alternatives},
+\texttt{no\_four}, \texttt{sharper} and \texttt{ratio}.
+The simultaneous bounds use \texttt{gold}, \texttt{crossing},
+\texttt{direct} and \texttt{saturated}.

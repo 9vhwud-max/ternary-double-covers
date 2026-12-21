@@ -863,6 +863,75 @@ def crossing_dividends(main, pos, holes, rays):
     print("new tests: 454/499; direct windows 123201; hubs 769; residual slots 398")
 
 
+def junction():
+    """Appendix AM: reconstruct the island from boxes, without Lean masks."""
+    from collections import Counter
+    from verify import cycle
+
+    wide, masks = cycle(5)
+    mass = Counter()
+    for box in wide + 2*masks:
+        mass.update(product(*(s + "*" if len(s) == 1 else s for s in box)))
+    check(all(mass[x] == 2 for x in product("012", repeat=5)), "physical cover")
+
+    def line(x, i):
+        return tuple(x[:i] + (v,) + x[i+1:] for v in "*012")
+
+    def active(x):
+        return [line(x, i) for i in range(5)
+                if sum(mass[y] for y in line(x, i)) % 4 == 2]
+
+    center = tuple("00222")
+    check(len(active(center)) == 5 and
+          all(len(active(row[0])) == 1 for row in active(center)), "rank ties")
+    todo, component, rows = [tuple("*0222")], set(), set()
+    while todo:
+        x = todo.pop()
+        if x in component:
+            continue
+        component.add(x)
+        for row in active(x):
+            check([mass[y] for y in row] == [0, 2, 2, 2], "productive line")
+            rows.add(row)
+            todo.extend(row)
+    degree = {x: len(active(x)) for x in component}
+    check((len(component), sum(mass[x] for x in component)) == (310, 320),
+          "productive component")
+    check(all(degree[x] >= 2 if mass[x] else degree[x] == 1 for x in component),
+          "single windows")
+    near, red, high = set(), Counter(), set()
+    for row in rows:
+        d = sorted(degree[x] for x in row[1:])
+        base = sum((142, 111, 74, 55, 44)[t-1] for t in d)
+        z = sum((28, 18, 12, 6, 4)[t-1] for t in d)
+        if base < 258:
+            near.update(row)
+            if z < 36:
+                check(d in ([2, 4, 5], [3, 3, 5], [3, 4, 4]), "pure line")
+                red.update(row)
+        if z >= 48:
+            high.add(row[0])
+    over = sum(3*max(0, 2*red[x]-4) if degree[x] == 4
+               else 2*max(0, 4*red[x]-8) if degree[x] == 5 else 0
+               for x in component)
+    check((len(rows), len(near), over, len(high), red[center]) == (150, 250, 360, 40, 5),
+          "island incidence and base refund")
+    check(12*len(high) >= over+120 and Fraction(434, 477) > Fraction(454, 499),
+          "high-base clearance and five-axis ratio")
+    # Exhaust all orientations on five labelled vertices.
+    edges = [(i, j) for i in range(5) for j in range(i+1, 5)]
+    outcomes = set()
+    for bits in product(range(2), repeat=len(edges)):
+        arcs = {(j, i) if r else (i, j) for (i, j), r in zip(edges, bits)}
+        out = [sum((i, j) in arcs for j in range(5)) for i in range(5)]
+        if min(out) >= 1 and max(out) <= 3:
+            cycles = sum((i, j) in arcs and (j, k) in arcs and (k, i) in arcs
+                         for i, j, k in permutations(range(5), 3))
+            outcomes.add((out.count(2), cycles))
+    check(outcomes == {(1, 9), (3, 12), (5, 15)}, "five-gold triangles")
+    print("new tests: 434/477; island 310/320; weak 250; refund 480 vs 360; cycles 9/12/15")
+
+
 def uniform_toll():
     """Appendix AF: exact finite arithmetic, not an input to the formal proof."""
     top = set()
@@ -1158,6 +1227,7 @@ def gate_six():
 
 
 if __name__ == "__main__":
+    junction()
     uniform_toll()
     binary_wall()
     gate_six()
