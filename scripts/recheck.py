@@ -1226,6 +1226,56 @@ def gate_six():
     print("two-axis sampling: 69/67; six-axis cap with local blocks: 3706/3685")
 
 
+def vault():
+    """Reconstruct a 281-box double cover and check the prefix parity certificate."""
+    from collections import Counter
+
+    def sides(code):
+        return [({int(a)} if a.isdigit() else set(range(3)) - {'pmn'.index(a)})
+                for a in code]
+
+    def rotate(w):
+        return [w[i:] + w[:i] for i in range(5)]
+
+    words = ['nnnnn', 'mmmmm'] + rotate('pmmnn') + rotate('pp0p0')
+    words += '0p11p 0p22p p012p p0222 p11p0 10211 20211'.split()
+    words += 'pm1p1 p22pn 1pnp1 11pmp 2pnp2 22pmp'.split()
+    raw = [sides(w) for w in words]
+
+    def marks(rows):
+        return Counter(w for row in rows for w in product(
+            *(s | {3} if len(s) == 1 else s for s in row)))
+
+    r = marks(raw)
+    tails = list(product(range(4), repeat=5))
+    check(Counter(r[w] for w in tails) == {0: 624, 2: 400}, 'star-fibre support')
+    gaps = [[{v} for v in w] for w in product(range(3), repeat=5) if not r[w]]
+    cover = [[s] + a for a in raw for s in ({0}, {1, 2})]
+    cover += [[s] + a for a in gaps for s in ({0, 1}, {0, 2}, {1, 2})]
+    check((len(raw), len(gaps), len(cover)) == (25, 77, 281), 'vault lift')
+    counts = marks(cover)
+    check(all(counts[w] == 2 for w in product(range(3), repeat=6)), 'exact coverage')
+    check(all(counts[(3,) + w] == r[w] for w in tails), 'visible list')
+
+    def volume(a, w):
+        value = 1
+        for s, v in zip(a, w):
+            value *= len(s) if v == 3 else int(v in s)
+        return value
+
+    echo = [w for w in tails if r[w] == 2 and sum(volume(a, w) for a in raw) % 4 == 0]
+    check(Counter(w[0] for w in echo) == {3: 45, 0: 14, 1: 37, 2: 39}, 'echo')
+    check(all(counts[(0,) + w] >= 4 for w in echo), 'sibling heavies')
+    outside = sum(max(n - 4, 0) for w, n in counts.items() if w[0] != 3)
+    check(outside >= 4896 and 21*outside >= 24*4096 + 4512, 'full funding')
+    check(54*len(echo) - 4*54*24 == 2106, 'robust funding')
+    for q, x in ((54, 62), (36, 42)):
+        check(7*(x-1) < 8*q <= 7*x, (q, x))
+    check(Fraction(518, 569) - Fraction(152, 167) == Fraction(18, 569*167), 'rate')
+    print("vault: 281 boxes, no heavy site on 1024-window fibre; 135 echoes;"
+          " external excess", outside, "thresholds 62/42; cap five: 518/569")
+
+
 def fold():
     """Check the forty parity conditions and reconstruct all 353 physical boxes."""
     cycles = [{i, (i+1) % 5, (i+3) % 5} for i in range(5)]
@@ -1388,6 +1438,7 @@ def ring():
 
 
 if __name__ == "__main__":
+    vault()
     fold()
     span()
     ring()

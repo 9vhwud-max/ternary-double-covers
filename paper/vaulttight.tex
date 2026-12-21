@@ -1,0 +1,111 @@
+\subsection{Mixed contact penalties and a single saturated pair}
+\label{sec:vaulttight}
+
+Retain the notation of Section~\ref{sec:foldtight}. We use a
+smaller residual than $q$, namely $r=6P-5Z-3S$.
+
+\begin{lemma}\label{lem:vaulttight}
+On each productive island, $r\ge4J$. If $Z\ge4$ and
+$r\le3$, then $10\mid Z$.
+\end{lemma}
+\begin{proof}
+Let $p$ count productive directions at a window, and write $g$
+for this count at a hole. A line through that hole has total
+degree at most $4g+2(5-g)$: each of the $g$ directions through
+the hole contributes at most four, each other competitor at
+most two by parity. Summing over lines and removing the hole
+contributions gives
+\[
+  \sum_{\text{positive}}p^2\le\sum_{\text{holes}}(10+g)g,\qquad
+  \sum_{\text{positive}}p=3\sum_{\text{holes}}g .
+\]
+These counts are local since the island is closed along its
+productive lines. Use $p^2\ge7p-12$, with an extra six at
+$p=1$. Then
+\[
+ 12P\ge6S+\sum_{\text{holes}}g(11-g)\ge6S+10Z+8J
+\]
+since $2\le g\le5$ gives $g(11-g)\ge18$.
+
+For the second assertion $J=0$, so the contact deficits of
+Lemma~\ref{lem:ringtight-rigid} total at most $2r\le6$.
+There must be five directions: with fewer the deficit from
+the missing directions alone is at least $2Z>6$. Write $n_j$
+for the line counts and $D_{jk}=2n_j-C_{jk}$ for distinct
+directions. By symmetry $D_{jk}\ge 2(n_j-n_k)$. If $n_j>n_k$,
+then $D_{jk}\ge2$ and $D_{jl}+D_{lk}\ge2$ for each of the
+three remaining directions $l$. These seven entries would
+already cost eight. Thus every $n_j=Z/5$. Since there are
+twenty off-diagonal entries, some pair has $D_{jk}=0$, hence
+also $D_{kj}=0$. Just this one pair suffices for the parallel
+pairing in Lemma~\ref{lem:foldten}, proving $2\mid n_j$.
+\end{proof}
+
+\begin{lemma}\label{lem:vaultsmall}
+Under the hypotheses of Lemma~\ref{lem:foldsmall}, $Z<170$.
+\end{lemma}
+\begin{proof}
+Use $a=Z/5$ for the common line count in that proof.
+If $34\le a\le48$, the number $l$ of empty rows satisfies
+$l\le3(27-a/2)\le30$. The same function $C$ satisfies
+$C(u)+C(v)+2\min(u,v)\le C(u+v)$ up to $u+v=30$
+(kernel-checked). Thus $16l+8a\le432+2C(l)$ still holds.
+For each linear piece of $C$, this contradicts
+$162+a\le2l+P$ and $6P\le25a+2$ in the stated interval.
+\end{proof}
+
+\begin{theorem}\label{th:vaulttight}
+For a productive island,
+\[
+                 1554v+720S\le1707n+600b.
+\]
+Consequently every double cover with components of size at most
+five satisfies $569m>518\cdot2^d$.
+\end{theorem}
+\begin{proof}
+Since $q=r+3S+b+6G$, the island target is
+$4Z\le310r+210S+600b+1707G$. We have
+\[
+ E+12J\le10r+6S+10b+60G,\qquad
+ 20Z\le5832+13E+120J.
+\]
+Substitution suffices unless
+\[
+ 1420r+972S+2870b+7755G+36J<5832 .
+\]
+Hence $G=0$, $r\le4$, and $b\le2$. Assume $Z\ge4$ since
+$E\ge10$ settles smaller cases. At $r=4$ necessarily $S=b=0$.
+If $J=0$, use Lemma~\ref{lem:ringtight} and $7(Z-U)\le E$.
+Otherwise $J=1$, $E\le28$, and $Z\le315$; since $6P=5Z+4$,
+$Z\le310$.
+
+Now $r\le3$, so $J=0$, $10\mid Z$, and $r+S$ is even.
+When $E<30$, the second tariff of
+Lemma~\ref{lem:ringtight-tariffs} gives $30S\le20r+10M$
+with $10M\le E$. This excludes $(r,S,b)=(0,2,0),(0,4,0),
+(0,2,1),(1,3,0)$. The case $(1,1,0)$ has $E\le16$
+and contradicts Lemma~\ref{lem:hubtight}.
+The remaining triples and upper bounds are
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrr}
+(r,S,b)&(2,0,0)&(2,2,0)&(3,1,0)&(0,0,1)&(1,1,1)&(2,0,1)&(0,0,2)\\ \hline
+ Z &140&260&285&150&280&290&300
+\end{array}
+\]
+\endgroup
+For $b=0$ use $10P+13U\le1620+15Z+5S$ and $7(Z-U)\le E$;
+otherwise use the general bound on $20Z$, except at $(0,0,1)$
+where $38Z+440\le9720+55E$. Round by $10\mid Z$ and
+$6\mid5Z+r+3S$. At $(2,0,0)$ and $(0,0,1)$ this first gives
+$Z\le240$; apply Lemma~\ref{lem:vaultsmall} and round again.
+All entries meet the target. Summing as before uses
+$5\sum b\le6\sum S$, and equality is impossible since 569
+is odd and does not divide 518.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.VaultT} see \texttt{mixed},
+\texttt{tenth6}, \texttt{shadows}, \texttt{capacity},
+\texttt{limit}, \texttt{small170}, \texttt{rates},
+\texttt{island} and \texttt{ratio}.

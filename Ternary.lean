@@ -81,6 +81,9 @@ import Ternary.SpanSplitStars
 import Ternary.SpanTightFinal
 import Ternary.FoldEnd
 import Ternary.FoldTightFinal
+import Ternary.VaultEnd
+import Ternary.VaultMultiFinal
+import Ternary.VaultTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -231,5 +234,10 @@ import Ternary.FoldTightFinal
 * `Ternary.Active.Refine.Foot.Offset.Front.HubBox.sixCodes`: odd binary patterns on all five cycles.
 * `Ternary.FoldEx.stress`: exact six-dimensional example, failure of ordinary pricing and payment from the fibre.
 * `Ternary.Active.Refine.Foot.Offset.Front.Purse.pooled`: disjoint pooling after four-distance payments.
+* `Ternary.Active.Refine.Foot.Offset.VaultT.ratio`: 569m > 518·2^d under the cap of five.
+* `Ternary.VaultEx.stress`: a 281-box cover with zero reserve across a whole high-cost fibre.
+* `Ternary.VaultEx.robust`: clearing all high costs for every monochromatic completion of this trace.
+* `Ternary.Vault.chosen24`: rank-selected pools across arbitrary five-axis components.
+* `Ternary.Vault.six216`: six-dimensional packing of expensive centres.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

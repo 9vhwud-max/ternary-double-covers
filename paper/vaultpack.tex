@@ -1,0 +1,103 @@
+\subsection{Packing expensive centres on a five-axis fibre}
+\label{sec:vaultpack}
+
+The reserve test in Theorem~\ref{th:foldpool} can be made much
+smaller when the pool is required to pay only the expensive
+centres.  We first work under the five-axis component cap, without
+any bound on the total number of components.
+
+\begin{theorem}\label{th:vaultpack}
+Fix five axes $G$, and fix the letters on all other axes (stars
+allowed). In this fibre let $Q$ be any set of expensive centres
+with gold set $G$. Then
+\[
+             |Q|\le54 .
+\]
+If every member of $Q$ is a regular crossing, then $|Q|\le36$.
+The conclusions apply in particular to expensive centres gold
+in a given direction $i$ when the exterior of its component is fixed.
+\end{theorem}
+\begin{proof}
+Each centre in $Q$ has five gold axes, all in a common component
+since they are productive at one window. The component cap makes
+this set the whole component. The star is the hole on each of
+these lines. Consequently $Q$ lies in the ordinary grid of size
+$243$ and has at most one centre on each coordinate line:
+the other two ordinary positions are arms of degrees summing
+to six, both strictly less than five.
+
+Here is a first estimate illustrating the role of the arms.
+Send $6-t$ to each adjacent arm of degree $t$ along a gold
+line. Each centre sends $30$. Each arm receives at most
+$t(6-t)\le9$, since each contributing direction is productive.
+No arm is in $Q$, so $30|Q|\le9(243-|Q|)$, giving $|Q|\le56$.
+In the regular case, sending one unit per arm instead and using
+the two-carrier argument of Theorem~\ref{th:fold-load} gives
+$10|Q|\le2(243-|Q|)$, hence $|Q|\le40$.
+
+For the sharper estimate fix $i\in G$. For $j\in G\setminus\{i\}$
+let $m_{ij}(x)$ count members of $Q$ in the ordinary $3$ by $3$
+plane through $x$ on axes $i,j$. For each $x\in Q$,
+\[
+             \sum_{j\in G\setminus\{i\}} m_{ij}(x)
+                   \le \begin{cases}
+                         6 &\text{in the regular case},\\
+                         8 &\text{in general}.
+                       \end{cases}
+\]
+Indeed $x$ itself contributes four. Every other centre counted
+here differs from $x$ on both $i,j$, hence is a $j$-neighbour
+of one of the two $i$-arms of $x$. At an arm of degree $t$
+there are at most $t-1$ such incidences, since $i$ is already
+used by $x$. The two arms thus contribute at most four more.
+In the regular case each has room for at most one more by the
+two-carrier bound.
+
+For each fixed $j$, the grid partitions into $27$ planes.
+If their occupancies are $m_H$, the integer inequality
+$(m_H-1)(m_H-2)\ge0$ gives
+\[
+    \sum_{x\in Q}m_{ij}(x)=\sum_H m_H^2
+                 \ge 3|Q|-54 .
+\]
+Summing over the four choices of $j$ gives
+$12|Q|-216\le8|Q|$, or $12|Q|-216\le6|Q|$ in the regular
+case. This proves both bounds. In Lean the plane sum is taken
+over the entire window space, with the indicator of the ordinary
+grid: each plane is counted nine times and the starred terms
+of the source indicator vanish.
+\end{proof}
+
+\begin{corollary}\label{cor:vaultpack}
+Use the accounts of Theorem~\ref{th:foldpool}, in particular
+$|J|\le5$. Let $P_i$ be disjoint subsets of fibres along $J$
+covering the expensive centres. Set $Q_i=\{x\in P_i:D'(x)>18\}$.
+The following tests may be chosen independently for each $i$:
+\[
+\begin{array}{c|c|c|c}
+ \text{condition on }Q_i & |Q_i|\text{ at most}
+        & X(P_i)\text{ required} & 420 X(P_i)-C(Q_i)\text{ at least}\\\hline
+ \text{none} &54&62&120\\
+ \text{all regular} &36&42&360
+\end{array}
+\]
+If each pool passes one test, then for $n$ pools,
+\[
+ 720(4^d-2^dm)+16S+560I+420X(P_0')+240Y+20R'+120n
+             \le360(U-W).
+\]
+\end{corollary}
+\begin{proof}
+Any nonempty $Q_i$ has common gold set $J$, so the theorem
+applies. Use $C(Q_i)\le480|Q_i|$ and subtract; the remaining
+positive charges cost at most $360$ each. The tests are sufficient,
+not automatic lower bounds on the starred reserve. They also
+work when one counts only the starred part of each $P_i$ towards
+its reserve, by nonnegativity.
+\end{proof}
+
+Lean: \texttt{Front.Purse.vault\_pack}, \texttt{vault\_regular},
+\texttt{vault\_block} and \texttt{vault\_line} in
+\texttt{VaultPack}; \texttt{vault\_plane}, \texttt{vault\_reg36},
+\texttt{vault\_high54}, \texttt{vault\_pay} and
+\texttt{vault\_remove} in \texttt{VaultPackPlane}.

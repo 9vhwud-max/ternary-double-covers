@@ -1,0 +1,133 @@
+\subsection{Overlapping fibres: actual congestion and ownership}
+\label{sec:vaultmulti}
+
+Retain the component-size-five hypothesis but impose \emph{no}
+bound on $|J|$. We use twentieths throughout. Let
+$H_y={\bf1}_{N(y)\ge4}$, $X_y=(N(y)-4)_+$, and set
+\[
+   A_0=720(4^d-2^dm)+16S+560I+240Y+20R'.
+\]
+For target prices as in Theorem~\ref{th:fold-pay}, write $s_y$
+for the actual expenditure and $t_x$ for the receipts before
+truncation. Require $s_y\le1080H_y$. For example, choose any
+integer $0\le u_y\le1080H_y$ and set
+\[
+  \lambda_y=q(y)+30g_3(y)+12g_4(y)+36g_5(y),\qquad
+  (a,b,v,c)(y)=
+       \left\lfloor\frac{u_y}{\lambda_y}(1,30,12,36)\right\rfloor
+\]
+componentwise, with zero prices when $\lambda_y=0$. Multiplying
+each rounded price by its load and summing gives $s_y\le u_y$.
+This allows ordinary payments to continue elsewhere when a
+set of targets is reserved in full.
+
+Put
+\[
+ B_y=420X_y+1080H_y-s_y,\qquad C_x=(20D'(x)-t_x)_+,
+ \qquad R_x^+=(t_x-20D'(x))_+ .
+\]
+Write $B(P)=\sum_{y\in P}B_y$, and similarly for other totals.
+Use disjoint source sets $Q_i$, but allow arbitrary overlaps
+among the target sets $P_i$. Write $P',Q'$ for the complements
+of the respective unions and $n_y$ for the number of $P_i$
+containing $y$.
+
+\begin{theorem}\label{th:vaultmulti}
+With $T=\sum_y(n_y-1)_+ B_y$ one has
+\[
+ A_0+\sum_x R_x^++B(P')+\sum_i B(P_i)
+ \ \le\ C(Q')+\sum_i C(Q_i)+T.
+\]
+In particular, let the $Q_i$ partition the expensive sources
+$D'>18$. Write $h_i=|Q_i|$, $p_i=|\{x\in Q_i:D'(x)>21\}|$
+and $d_i=\sum_{x\in Q_i}\min\{20D'(x),t_x\}$. If $G\ge0$ and
+\[
+   420\sum_i h_i+60\sum_i p_i+T+G
+      \ \le\ \sum_i (B(P_i)+d_i),
+\]
+then
+\[
+  A_0+\sum_x R_x^++B(P')+G\ \le\ 360(U-W).
+\]
+\end{theorem}
+\begin{proof}
+Reverse all four families of incidences, obtaining
+$\sum_x t_x=\sum_y s_y$. Use~\eqref{eq:ring-reserve} and
+$20D'(x)+R_x^+=C_x+t_x$. This gives
+$A_0+\sum_xR_x^++\sum_y B_y\le\sum_x C_x$.
+Splitting the target sum counts exactly $T$ more than once.
+For the second assertion use $C(Q_i)+d_i\le420h_i+60p_i$
+and the bound $360$ on each of the $U-W$ other positive bills.
+\end{proof}
+
+Thus disjoint reserves with $7X(P_i)\ge 7h_i+p_i$ suffice even
+before using any ordinary payments or unspent heavy credits.
+The cruder threshold is $\lceil8h_i/7\rceil$, not a fixed 278.
+The summed test also allows excess in one fibre to pay for
+another. We give two ways to handle intersections geometrically.
+
+\paragraph{Ordered star assignment.}
+Index the distinct pairs of gold component $K_i$ and exterior
+word realized by expensive centres $z_i$. The full fibre $F_i$
+fixes that exterior, and $Q_i$ contains precisely its expensive
+centres with gold set $K_i$. Each such gold set is a whole
+component: five productive axes are mutually reachable, and the
+component has size at most five. Consequently the $Q_i$ partition
+the expensive sources and are ordinary on $K_i$.
+
+Let $P_i$ consist of the windows in $F_i$ with at least one
+star on $K_i$. In any fixed order, assign each target to its
+first incident fibre, giving sets $P_i^*$. Let $\ell_i$ count the
+earlier $j$ for which $P_i\cap P_j$ contains a heavy window.
+Then
+\[
+                 H(P_i^*)\ \ge\ H(P_i)-\ell_i .
+\]
+Indeed, distinct intersecting fibres must use disjoint components.
+Their two exterior words together determine every coordinate,
+so the intersection contains at most one window. Moreover,
+$z_i$ must have a star on $K_j$ and $z_j$ one on $K_i$.
+Thus only pairs with both exterior stars can contribute to the
+loss; no independence of different components is required.
+
+Set $u_y=0$ on the union of the $P_i$ and $u_y=1080H_y$
+elsewhere. Applying Theorem~\ref{th:vaultmulti} to the assigned
+sets pays the expensive sources, with $G=\sum_i G_i$, whenever
+\[
+  420h_i+60p_i+G_i+1080\ell_i
+  \ \le\ 420X(P_i^*)+1080H(P_i)+d_i
+\]
+for all $i$ and nonnegative $G_i$. In particular
+$H(P_i)\ge\lceil4h_i/9\rceil+\ell_i$ suffices without
+any residue or discounts. By the five-axis plane bound
+$h_i\le54$, the uniform sufficient threshold is $24+\ell_i$
+heavy starred windows, counting even those of mass exactly four.
+
+\paragraph{Ownership by minimum rank.}
+Alternatively take $P_i$ to consist of all $y\in F_i$ with
+some odd field on $K_i$ attaining the minimum rank among
+\emph{all} odd fields at $y$. These sets are disjoint:
+two minimizing axes have the same rank and hence belong to
+the same component, and an exterior word is unique there.
+They contain every window reached from $z_i$ by a walk along
+productive lines. Such a walk preserves the exterior, and the
+last line remains productive at the endpoint with the original
+rank. The ownership test does not require such a walk.
+With zero prices it therefore suffices that
+\[
+      7X(P_i)+18H(P_i)\ \ge\ 7h_i+p_i .
+\]
+In particular $24$ heavy owned sites suffice with no intersection
+loss. Both geometric tests imply $A_0\le360(U-W)$; neither
+asserts the required local supply unconditionally or pays the
+remaining smaller charges.
+
+\begingroup\raggedright
+Lean: \texttt{Ternary.Vault}, imported via
+\texttt{Ternary.VaultMultiFinal}. See
+\texttt{menu\_le}, \texttt{vault}, \texttt{weighted},
+\texttt{by\_count}, \texttt{multi}, \texttt{settle\_weighted},
+\texttt{multi\_strict}, \texttt{singleton}, \texttt{loss\_bound},
+\texttt{loss\_exterior}, \texttt{stars\_clear}, \texttt{heavy24},
+\texttt{chosen\_sep}, \texttt{walking}, \texttt{chosen\_clear}
+and \texttt{chosen24}.\par\endgroup

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2144
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2261
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -103,8 +103,22 @@ jobs:
           grep -Fxq "'Ternary.FoldEx.atStar' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FoldEx.nService' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FoldEx.arcs' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 2226
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2226
+          grep -Fxq "'Ternary.VaultEx.rawCount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.mono' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.stay' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.startFlat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.central' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.tileCenter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.tileRays' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.tilt' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.atMass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.atStar' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.nService' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.arcs' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.VaultEx.light' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 2357
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2357
 
   independent-checks:
     runs-on: ubuntu-latest

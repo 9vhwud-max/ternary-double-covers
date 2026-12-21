@@ -1,0 +1,166 @@
+\section{A zero-reserve fibre and compensation from a sibling}
+\label{app:vault}
+
+The 278 in Theorem~\ref{th:foldpool} is a sufficient budget for
+243 possible sources. It is not a lower bound imposed by a high
+bill. We give an example in which even the \emph{number of heavy
+windows} in the whole fibre is zero. The cost nevertheless has
+a certificate outside that fibre which persists under changes of
+the invisible boxes. We also bound the number of sources, pool
+their costs across components, and improve the uniform lower bound.
+
+\input{vaultpack.tex}
+\input{vaultmulti.tex}
+
+\subsection{An entire light fibre with a bill of 24}
+\label{sec:vaultzero}
+
+Use ordinary units of charge again, so a heavy window contributes
+54 and each unit of $X$ contributes 21 in~\eqref{eq:ring-reserve}.
+Write $P=\{(*,w)\}$ and $P_v=\{(v,w)\}$ for fibres with five
+variable tail coordinates. Set $H(D)=\sum_{y\in D}{\bf1}_{N(y)\ge4}$.
+
+\begin{theorem}\label{th:vaultzero}
+There exists an exact six-dimensional double cover of size 281
+with largest component of size five. At $(*,00000)$ there is
+a regular crossing with bill 24, five nonwide shared completions,
+no panels, triple weights 16 and exactly six secondary boxes.
+Nevertheless
+\[
+    N(y)\le 2\quad(y\in P),\qquad X(P)=H(P)=0.
+\]
+All four ordinary tariffs together leave the full charge for
+any choice of constant rates. Thus no strictly positive reserve
+floor follows from the presence of an expensive centre alone.
+\end{theorem}
+\begin{proof}
+Use the symbols $p,m,n$ for the two-letter sides omitting
+$0,1,2$ respectively; digits denote singleton sides.
+A singleton marks its letter and the star, whereas a two-letter
+side marks just its two letters. Construct a tail list $R$ as follows:
+\begin{enumerate}
+\item Take $nnnnn,mmmmm$ and the five rotations of $pmmnn$,
+then the five rotations of $pp0p0$.
+\item Add the seven words
+\[
+  0p11p,\quad 0p22p,\quad p012p,\quad p0222,\quad
+  p11p0,\quad 10211,\quad 20211.
+\]
+\item Add the six words
+\[
+  pm1p1,\quad p22pn,\quad 1pnp1,\quad
+  11pmp,\quad 2pnp2,\quad 22pmp .
+\]
+\end{enumerate}
+On the 243 ordinary points let $g(a)$ be the indicator of zero
+multiplicity. Direct evaluation gives
+$\operatorname{tally}_R(a)+2g(a)=2$ and $\sum_a g(a)=77$.
+On all $4^5$ windows the marked multiplicity $N_R$ is at most
+two. These finite tests in Lean reduce the actual lists, not a
+table of unknown local degrees.
+
+As in Theorem~\ref{th:foldstress}, lift each member of $R$ with
+prefixes $0$ and $p$, and every missing point with all three
+two-letter prefixes. This gives the exact cover since the two
+prefixes partition the alphabet and the three two-letter sides
+cover each letter twice. Its size is $2\cdot25+3\cdot77=281$.
+The list seen from the first star is precisely $R$.
+
+The five tail fields modulo two are independent of the prefix:
+the two copies give an odd total factor and the gap points
+give zero. At the centre these five fields are all odd; replacing
+tail coordinate $i$ by a star leaves only field $i$ odd among them.
+This gives all twenty internal arrows and no incoming arrow from
+the prefix. In the order $*,0,1,2$ the five lines have masses
+$(0,2,2,2)$ and productive degrees $(1,5,3,3)$, with even prefix
+field throughout. The two extra productive axes at arm $i$ of
+the first carrier are $i+1,i+2$ modulo five. The lines are pure
+red, with no bridge refund, giving bill 24.
+
+Filtering for a binary trace leaves the seven carriers and the
+six words of the last row: the intervening words have a singleton
+zero. The key test on the surviving boxes fails on every cycle;
+each last-row word has only two free binary digits. Evaluating
+the 27 sites for each triple gives weight 16. The shared
+completions are thus nonwide on all five cycles. All the
+ordinary targets lie in $P$ and none is heavy.
+\end{proof}
+
+\subsection{Compensation independent of the invisible boxes}
+
+For a list $A$ in dimension $n+1$ let $R$ now denote the tail
+list of boxes with singleton prefix, retaining multiplicities.
+For a tail window $w$ put
+\[
+  V_R(w)=\sum_{b\in R}\operatorname{vol}(w,b),\qquad
+  e_R(w)={\bf1}_{N_R(w)=2,\ V_R(w)\equiv0\pmod4}.
+\]
+Here volume is the ordinary intersection size, before reduction
+modulo two. Neither test involves a box invisible at the prefix star.
+
+\begin{lemma}\label{lem:vaultecho}
+For an exact double cover in any dimension, if all singleton
+prefixes are $\{0\}$, then $e_R(w)=1$ implies $N_A(0,w)\ge4$.
+\end{lemma}
+\begin{proof}
+Let $F$ be the prefix field. Exact coverage gives
+$V_R(w)+2F\equiv2\pmod4$ since the number of ordinary points of
+the window is odd. Thus $F$ is odd. For $j=0,1,2$, let $M_j$ count
+the boxes with prefix omitting $j$ whose tails mark $w$.
+Then $M_0+M_1+M_2\equiv F\pmod2$. The marked multiplicities
+on prefixes 1 and 2 are $M_0+M_2$ and $M_0+M_1$ respectively.
+Both are even, so all three $M_j$ are odd. At prefix 0 the
+multiplicity is $2+M_1+M_2\ge4$.
+\end{proof}
+
+\begin{theorem}\label{th:vaultrobust}
+Keep the visible list $R$ of Theorem~\ref{th:vaultzero} with
+prefix $\{0\}$. For \emph{any} choice of two-letter-prefixed
+boxes giving an exact double cover, $H(P_0)\ge135$. Under
+the component cap of five, this one sibling pays all expensive
+centres in the entire cover, with at least 2106 units left:
+\[
+     \sum_{x:D'(x)>18} D'(x)+2106 \ \le\ 54H(P_0).
+\]
+\end{theorem}
+\begin{proof}
+For first tail symbol $*,0,1,2$, the four sums of $e_R$ over
+the remaining $4^4$ windows are respectively $45,14,37,39$
+by kernel evaluation. Apply Lemma~\ref{lem:vaultecho} to the
+135 different tails. If any expensive centre occurs then in
+dimension six the union of all expensive centres' gold sets has size five:
+each set has size five and $|J|\le5$. There is a single remaining
+axis. Splitting at its four cuts, Theorem~\ref{th:vaultpack}
+gives at most $4\cdot54=216$ expensive centres, whether or not
+the remaining axis is the prefix. Now
+$54\cdot135-24\cdot216=2106$.
+We use these 135 credits only once, without simultaneous
+ordinary-route payments from the same windows.
+\end{proof}
+
+Consequently the remaining positive bills of size at most 18
+need only be bounded in total by
+$2106+21X+54H(P_0^{\,c})$ to clear the whole account.
+For the specific lift above, a stronger statement follows
+from mass alone. In any dimension, for a window set $D$,
+\[
+  2^dm\le\sum_{y\in D}N(y)+4|D^c|+X(D^c).
+\]
+Here the sum on $P$ is $32\cdot25=800$. Thus
+\[
+ X(P^c)\ge64\cdot281-800-4\cdot3072=4896,\qquad
+ 21X(P^c)\ge\sum_x D'(x)+4512,
+\]
+using only $D'(x)\le24$ on all 4096 windows. This last estimate
+concerns the specified lift, not arbitrary completions.
+The parity lemma requires coincident singleton prefixes; with
+different prefixes the two visible hits may separate, so its
+argument does not give the same lower bound.
+
+\input{vaulttight.tex}
+
+The unconditional improvement in Theorem~\ref{th:vaulttight}
+uses no sibling-payment hypothesis. Neither it nor the conditional
+accounts prove that every five-axis component can be paid in full.
+The conjectured bound under the five-axis cap and the unrestricted
+conjecture remain open here.

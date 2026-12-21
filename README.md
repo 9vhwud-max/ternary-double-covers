@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{152}{167}\,2^d=\left(\frac{10}{11}+\frac{2}{1837}\right)2^d.$
+$m>\frac{518}{569}\,2^d=\left(\frac{10}{11}+\frac{8}{6259}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,13 @@ $m>\frac{152}{167}\,2^d=\left(\frac{10}{11}+\frac{2}{1837}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 五轴切片的零预留反例与相邻切片补偿（附录 AQ）
+
+- **278 是充分条件，不是必有盈余。** [六维构造](Ternary/VaultEnd.lean)有 281 个盒子，五轴分量含全部 20 条内部箭头。一个费用为 24 的规则交叉拥有恰好六个额外盒子，但整条切片的 1024 个窗口都不重，$X=H=0$。这否定的是正的局部保底值，**不是** $f(d)\ge 2^d$。
+- **按实际数量收费。** 设 $h$ 是费用超过 18 的中心数，$p$ 是其中费用超过 21 的中心数。预留量 $X=\sum (N-4)_+$ 不重复使用时，$7X\ge7h+p$ 足以清偿这些中心。[平面计数](Ternary/VaultPackPlane.lean)证明同一五轴组、同一外部取值下 $h\le54$，全为规则交叉时 $h\le36$，所以只付高费中心的统一充分门槛为 **62 / 42**。[跨分量结算](Ternary/VaultMultiFinal.lean)还可用归属唯一、未另计费的重窗，每个计入 18，24 个就够。未证明这些资源在任意覆盖中必然存在。
+- **对任意补全有效的补偿。** 保留这个例子的 25 个首坐标为单元素侧的盒子，其余盒子任意改换，只要仍是精确双覆盖，[奇偶引理](Ternary/VaultEcho.lean)就强制相邻切片至少 135 个重窗。若分量仍至多五轴，全六维至多 216 个高费中心，付清后还剩至少 2106 费用单位。[具体构造](Ternary/VaultOutside.lean)仅用切片外的 $X$ 就能支付**所有**费用并余至少 4512。两项结算互为替代，不叠加。
+- **不依赖补偿判据的改进。** [五轴统一下界](Ternary/VaultTightFinal.lean)由 $152/167$ 提高到 $518/569$。这一证明只需精确双覆盖和强连通分量大小上限，不要求高费中心规则，也不假定分量独立。详见[论文附录 AQ](paper/vault.tex)。
 
 ## 六盒联合奇偶约束与普通重窗方法的反例（附录 AP）
 
@@ -252,7 +259,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2226 个声明的公理依赖。2144 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，8 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，47 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2357 个声明的公理依赖。2261 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，9 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，60 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -305,5 +312,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AO](paper/span.tex) improves the uniform factor under the five-axis cap to $536/589$ by excluding a productive island profile via four projections. At a regular crossing, compatible exterior codes replace single wide boxes. If all five cycles lack such codes, the light, low-mass case forces at least six distinct secondary boxes. A joint two-, three- and five-direction payment bounds reuse across islands. For $|J|\le5$ one split paired on the entire triangle suffices to pay that crossing in full, not necessarily every crossing.
 
 [Appendix AP](paper/fold.tex) improves the uniform factor under the five-axis component cap to $152/167$. A regular crossing without panels on any cycle forces six distinct binary patterns of odd multiplicity. An exact six-dimensional cover with 353 boxes attains six, yet all ordinary payments at distances two through five vanish at its centre. The reserve including starred targets clears every ordinary source in that fibre. The example refutes a local payment claim only; the general threshold remains unresolved.
+
+[Appendix AQ](paper/vault.tex) proves $569m>518\cdot 2^d$ under the five-axis component cap. The same cap allows a 281-box example with bill 24 but no heavy window anywhere in its 1024-window fibre. Keeping its singleton-prefixed boxes forces 135 heavy sites in a sibling fibre in every exact completion. They pay all high bills under the cap. The general packing bound is 54 high centres per fixed five-axis component and exterior word, or 36 for regular crossings. The corresponding sufficient excess thresholds are 62 and 42, not necessary floors.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.
