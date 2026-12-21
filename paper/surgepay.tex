@@ -1,0 +1,102 @@
+\subsection{Transverse stars and an odd-parity budget}
+\label{sec:surgepay}
+
+Keep the five-axis component cap. Write $V=4^d$, $B=\sum_xD'(x)$,
+and let $H,W$ count heavy windows and expensive centres as before.
+Call a gold line \emph{clear} if all other axes of its component
+are ordinary. Its component has size five: the strained star has
+four distinct rivals in addition to its own direction.
+Let $O$ count the windows with $N=2$ and productive degree three or
+four on at least one clear gold line. Let $t$ be the number of
+selected triggers and $u$ the size of their union of replacements.
+
+\begin{theorem}\label{th:surgepay}
+In any dimension,
+\[
+             5B+15H+15W\le15V+3O .
+\]
+Consequently $5V+O\le95(u-t)+35X_*+5W$ implies $m>2^d$.
+\end{theorem}
+\begin{proof}
+Use the assignments of Theorem~\ref{th:prismvolume} for $5B$,
+multiplied by six. At a positive endpoint of productive degree
+$p$, put $r(3)=12$, $r(4)=9$, and $r(p)=0$ otherwise.
+Let $\epsilon=1$ if a productive direction through the endpoint
+is starred there, and $0$ otherwise. Offer each incident gold
+line
+\[
+  \begin{cases}
+     6(r(p)+3\epsilon), &\text{clear},\\
+     5(r(p)+3\epsilon), &\text{not clear}.
+  \end{cases}
+\]
+On a clear line these offers cover the assignment by the table
+in Theorem~\ref{th:prismvolume} with $(a,b,c)=(0,12,9)$, scaled
+by six. On a nonclear line fix a transverse star direction $j$
+in the component. Each of the four rivals serves at most two
+positions, both positive, by the contact bound at a pure hole.
+Thus on a triple other than $334$ each rival must serve twice:
+the three positive degrees sum to eleven, with three incidences
+on the line itself. In particular $\epsilon=1$ at two or more
+endpoints. The comparison on a nonclear line is
+\[
+ \begin{array}{c|rrrr}
+             &334&335&344&245\\\hline
+ \text{assignment at most}&90&144&180&54\\
+ \text{offers at least}&165&150&180&75
+ \end{array}
+\]
+For $334$ the base offers alone suffice.
+
+A productive starred direction at a positive point cannot be
+gold. Thus a point with $\epsilon=1$ has at most $p-1$ gold
+incidences, and none is clear: all productive directions belong
+to the same component. The offers there total at most
+$5(p-1)(r(p)+3)\le180$. Otherwise they total at most 180
+off the set counted by $O$ and at most 216 on it. There is no
+offer at a heavy window, a hole or an expensive centre: the last
+has five gold directions and degree five. This gives
+$30B+180((Z_1)_{\rm all}+H+W)\le180V+36O$, with $Z_1$ as in
+Theorem~\ref{th:prismvolume}. Use $B\le6(Z_1)_{\rm all}$.
+The strict test follows from $H\ge u-t$ and~\eqref{eq:ring-reserve}.
+\end{proof}
+
+\begin{theorem}\label{th:surgeodd}
+Suppose there is at most one component of size five, a condition
+automatic for $d\le9$. Then
+\[
+                 32B\le93V,\qquad 353\cdot2^d<384m .
+\]
+In particular $B\le11904$ for $d=6$. Either of the tests
+\[
+ \begin{aligned}
+ 31V&\le576(u-t)+224X_*,\\
+ 5363V&\le97280(u-t)+35840X_*+5120W
+ \end{aligned}
+\]
+suffices for $m>2^d$.
+\end{theorem}
+\begin{proof}
+Without a five-axis component there is no bill. Otherwise call
+a window odd when the number of stars in that component is odd.
+On each gold line the hole and its three positive endpoints
+have opposite parities. If the hole is odd, charge the whole
+line assignment for $30B$ to the hole, at most 180. This uses
+the hole only once since its degree is one. If the hole is even,
+use the positive offers in the preceding proof: all endpoints
+are odd, so the line is not clear. The total at each odd window
+is therefore at most 180. Of the $4^5$ internal words exactly
+$(4^5-2^5)/2=496$ are odd, giving $B\le6(496/1024)V$.
+Equation~\eqref{eq:ring-reserve}, including the strictly positive
+single term, gives the ratio. The first trigger test follows
+by comparing $B$ to $54H+21X_*$. For the second, use
+$1024O\le243V$ since the whole component must be ordinary at
+each point counted by $O$, and apply Theorem~\ref{th:surgepay}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Surge.price}, \texttt{strict},
+\texttt{parity\_pay} in \texttt{SurgePay};
+\texttt{uniqueFive}, \texttt{ordinary\_cap}, \texttt{ceiling},
+\texttt{budget}, \texttt{odd\_cap}, \texttt{odd\_ratio},
+\texttt{odd\_strict}, \texttt{odd\_low} and \texttt{six}
+in \texttt{SurgePayGrid}.\par}

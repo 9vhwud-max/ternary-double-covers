@@ -87,6 +87,10 @@ import Ternary.VaultTightFinal
 import Ternary.PrismJoint
 import Ternary.PrismPaint
 import Ternary.PrismTightFinal
+import Ternary.SurgeAny
+import Ternary.SurgeExact
+import Ternary.SurgeJoint
+import Ternary.SurgeTightPeak
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -247,5 +251,9 @@ import Ternary.PrismTightFinal
 * `Ternary.Prism.unionPay`: overlapping families of source lines, with no double counting.
 * `Ternary.PrismLow.nine`: low-charge and bridge obstruction for nine axes under the cap.
 * `Ternary.Active.Refine.Foot.Offset.PrismT.ratio`: 257m > 234·2^d for components of size at most five.
+* `Ternary.Active.Refine.Foot.Offset.SurgeT.Pair.ratio`: 235m > 214·2^d under the five-axis cap.
+* `Ternary.Surge.odd_ratio`: 384m > 353·2^d with at most one five-axis component.
+* `Ternary.Surge.obstruction`, `optimum`, `fullRefund`: a genuine deficit, exact trigger maximum and line refund.
+* `Ternary.Surge.sparsePay`, `jointLow`, `universal`: sparse sinks, combined low fees and a cap-free test.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

@@ -1,0 +1,139 @@
+\subsection{Why two smooth premiums cannot use the same four-end}
+\label{sec:surgelow}
+
+Continue with the five-axis cap and the notation of
+Section~\ref{sec:prismlow}. A \emph{premium centre} here is
+smooth and has $12<D'\le18$. Thus it has five gold directions,
+and the two carrier tournaments are defined. The number of rigid
+directions is exactly three. Indeed it is odd, and $r=5$ gives
+$D'=24$, whereas $r=1$ gives $D'=3\lambda\le12$. Each carrier
+has three arms of degree three, one of degree four and one of
+degree two: the other two arm degrees are in $\{2,4\}$ and all
+five sum to 15.
+
+\begin{theorem}\label{th:surgearm}
+A degree-four window $p$ is the four-end of a bridge from at
+most one premium centre. If there is such a centre, at most
+two bridges in total pass through $p$, even if the other
+five-end need not be smooth.
+\end{theorem}
+\begin{proof}
+Use $b_i x$ for the switch on axis $i$ by carrier $b$, as in
+Section~\ref{sec:hubbox}. Fix $p=b_i x$ for a premium centre
+$x$ with carriers $b,c$. The second mark at $p$ is the
+$i$-completer $d_i$ of $x$. All productive directions at $p$
+belong to the five-axis component of $x$. On a second bridge
+in direction $j$ the five-end $z$ has all these five directions
+productive: the two positions share the productive $j$-line,
+and both components are therefore the same. The two possible
+ordinary moves from $p$ along $j$ use $b,d_i$. The $j$-side
+of $d_i$ agrees with that of $c$, since $i\to j$ in the
+tournament at $x$ for $b$.
+
+If $z=b_j p$, then $i$ is productive at $b_i z=b_j x$,
+giving the opposite arrow. Thus $z=c_j p$ is a mixed corner.
+On every gold axis $l$ other than $i,j$, precisely one of
+$b_i x,b_j x$ has $l$ productive, by the mixed-corner identity
+of Theorem~\ref{th:hub-tournament}: $N(z)=2$ and $l$ serves
+there. Axis $i$ contributes once and axis $j$ twice. Hence
+$t(b_i x)+t(b_j x)=6$ and $t(b_j x)=2$. There is only one
+such $j$. This proves the bound on all bridges.
+
+Suppose now that $z$ is also a premium centre with carriers
+$e,f$, ordered so that $p=e_j z$. The two centres use different
+carriers at $p$, so $e=d_i$, and $b$ is the $j$-completer of
+$z$. Interchanging the centres gives $t(e_i z)=2$.
+Choose another direction $k$ productive at $p$, distinct from
+$i,j$; there are two choices. The arm degrees at $b_k x,e_k z$
+must both be three. Here $e_k z$ denotes a switch by $e$,
+not a completing box.
+
+We show instead that their sum is odd. Let $g,g'$ be the
+$k$-completers at $x,z$. At $q=b_k p$, the same-carrier corner
+of $x$, both $b$ and $g$ mark: $i\to k$ implies that $g$ has
+the $b$-side on $i$. But $q$ is also a mixed corner of $z$:
+$j\to k$ in the tournament for $e$, and the $k$-side of $b$
+agrees with that of $f$. Therefore $g'$ marks $q$ too.
+Neither completer is $b$ (at $z$ it is the distinct
+$j$-completer). Since $q$ is light, $g=g'$ as actual boxes.
+
+For $l\ne k$ in the component, productivity of $l$ at $b_k x$
+is equivalent to $g$ differing from $b$ on $l$, and similarly
+at $e_k z$ with $e$ in place of $b$. The $b,e$ sides differ on
+each direction productive at $p$. On the other component
+directions they agree, by the side rule for the $i$-completer
+at $x$. On a productive direction $l\ne k$, the two votes
+are opposite: if $l\ne i$, the $e$-side equals the $c$-side
+and $g$ uses one of the two; if $l=i$, use the reversed
+argument at $z$. Thus exactly three directions contribute
+one each, $k$ contributes twice, and each other direction
+contributes an even number. This contradicts $3+3=6$.
+\end{proof}
+
+\paragraph{A smaller set of possible deficits.}
+Among the $Z^0$ uncharged four-hubs let $Z_{\rm thin}$ count
+those with one or two bridges in total. Let $Z_{\rm stiff}$
+count those among them with $u+r=4$. For the premium sum
+$E$ defined in Section~\ref{sec:prismlow} we now have
+\[
+ E\le 6J^-+3Z_{\rm thin}
+       \le 6J^-+3Z_{\rm stiff}+R'.
+\]
+Indeed at a premium centre each linked bridge whose four-end
+is charged already contributes at least three, leaving at most
+three per contact with $Z^0$. Theorem~\ref{th:surgearm} counts
+each such four-end only once and places it in $Z_{\rm thin}$.
+At an uncharged four-hub, $u+r\le4$ and its spare refund
+is $3(4-u-r)$. This pays the non-stiff contacts; the last
+bound therefore consumes the indicated spare account.
+
+\paragraph{Eliminating low charges.}
+Say the links at a five are paid if all its linked four-ends
+have positive bill. For such a five $c_x\ge3\lambda(x)$, while
+its own bridge expenditure is zero. Consequently $r\le1$
+erases its bill completely, and $r\le2$ leaves at most six,
+even before using the ordinary routes. More generally let
+$F_x$ vanish except at $0<D'(x)\le18$, where it is given by
+\[
+ F_x=\begin{cases}
+  12-D'(x)&t=4,\ k=0,\\
+  \min\{12,(28-2u-6r)_+\}&t=5,\ \text{links paid},\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+Here $k$ counts bridges, not the direction used in the proof.
+Writing $F=\sum_xF_x$, the sharpened bare account is
+\[
+ A+54H+\sum_x T_x+F\le12U+9W+3B_{21}+E .
+\]
+In fact $(D'+b-\sigma-c)_++F_x\le12[D'>0]+e_x$ at each
+lower bill, by the five-end formula and by $b=0$ on bridge-free
+fours. This retains $T_x$ even at a fully paid five. The same
+argument gives the following version with ordinary prices:
+\[
+ A_0+\sum_y B_y+\sum_x (M_x-L_x)_++20F
+ \le\sum_{D'(x)>18} C_x+240(U-W)+20E .
+\]
+In particular $m>2^d$ whenever
+\[
+\begin{split}
+ 12U+9W+3B_{21}+6J^-+3Z_{\rm stiff}
+ \le 28I+21X_*+54H+12Y+\sum_xT_x+F .
+\end{split}
+\]
+In dimension nine a cover with $m<512$ necessarily satisfies
+\[
+ 6145+4Y+18H+7X_*
+ \le4U+3W+B_{21}+2J^-+Z_{\rm stiff}.
+\]
+These bounds do not assume any minimum number of triggers.
+They do not exclude all stiff contacts or the non-smooth
+premium range.
+
+{\small\raggedright Lean: namespace \texttt{Ternary.SurgeLow}, imported through
+\texttt{Ternary.SurgeLowRebate}. See
+\texttt{Arm.common}, \texttt{Arm.parity}, \texttt{exclusive},
+\texttt{Arm.foreign}, \texttt{Arm.ports\_le}, \texttt{unique},
+\texttt{premium\_thin}, \texttt{premium\_stiff}, \texttt{light\_five},
+\texttt{half\_five}, \texttt{priced}, \texttt{bare}, \texttt{clear}
+and \texttt{nine}.\par}

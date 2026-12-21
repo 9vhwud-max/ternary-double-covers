@@ -6,7 +6,9 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{234}{257}\,2^d=\left(\frac{10}{11}+\frac{4}{2827}\right)2^d.$
+$m>\frac{214}{235}\,2^d=\left(\frac{10}{11}+\frac{4}{2585}\right)2^d.$
+
+若其中至多一个分量恰有五轴，还可提高至 $384m>353\cdot2^d$。
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -16,12 +18,20 @@ $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 触发线密度与低费补偿（[附录 AS](paper/surge.tex)）
+
+- **确有亏损岛，但触发线不够。** 六维 183 盒例子有真实的五轴亏损岛。固定它的 15 个可见尾盒，允许任意着色和不可见补全。在五轴上限下，[全部触发线](Ternary/SurgeOpt.lean)只有 18 条，任意选择都满足 $u=3t$，故 $\max(u-t)=36$，低于所需的 235。该例不满足 $m<2^d$，不是原猜想的反例。
+- **不靠触发线也能付清。** 每条线上保留实际付款减去需求的差额 $\Pi_\ell$，它不占用点上退款。上述整族有 [532 条可单独核算的线](Ternary/SurgeExact.lean)，每条至少多付 36，另有 12 的高价补贴。覆盖全部高低费用后至少还剩 **13632**。
+- **可见盒少时的判据。** 令 $d=n+1$，$k$ 为首轴用单元素侧的盒数。[不限制分量大小](Ternary/SurgeAny.lean)时，$dk\le2^d$ 已足以推出 $m\ge2^d$。若各分量至多五轴且首轴没有指向其他轴的箭头，[更强的判据](Ternary/SurgeSink.lean)为 $11(n+3)k\le48\cdot2^n$，结论是 $m>2^d$；六维包括任意 $k\le17$ 的此类补全。
+- **合并补偿。** [桥臂奇偶性](Ternary/SurgeLowParity.lean)排除两个平滑溢价中心共用同一四度端点；[联合判据](Ternary/SurgeJoint.lean)同时计算 $u-t$、全线差额和低费退款。它不要求触发线族非空，但尚不能保证对所有覆盖成立。
+- **统一下界。** [排除 230 洞的紧临界行型](Ternary/SurgeTightSkip.lean)得到[一般五轴界](Ternary/SurgeTightPeak.lean) $214/235$；[奇偶窗口计数](Ternary/SurgePayGrid.lean)给出至多一个五轴分量时的 $353/384$。两条均不假设各分量独立。
+
 ## 不同色补全、相邻重窗与全部费用（附录 AR）
 
 - **去掉同色假设。** 固定附录 AQ 的 25 个可见尾盒的多重集。单元素前缀可以任意着色，不可见盒子可以任意补全，只要求得到精确双覆盖。若强连通分量至多五轴，则原来 135 个触发位置中的每一个，都在三个相邻切片中产生至少两个重窗。因此**任意两个**切片合计至少 135 个，三个合计至少 **270** 个。不是说某个指定的切片单独必有 135 个。[完整定理](Ternary/PrismJoint.lean) · [任意着色的实现](Ternary/PrismPaint.lean)
 - **付清这类补全的全部费用。** [全局计数](Ternary/PrismSix.lean)给出 $11\sum D'+36H+36W\le36\cdot4^d$，其中 $H$ 为重窗数，$W$ 为高费中心数。在上述六维补全中，总费用最多 12521；切片外重窗提供至少 14580，余量至少 **2059**。不需要再使用重窗超过四的盈余。即使不限制分量大小，[30 个不同尾窗口的证书](Ternary/PrismFree.lean)也能保证这类补全至少有 5 个外部重窗。
 - **任意维数的充分条件。** 星号位置上 $N=2$、该方向场为奇数且没有箭头指向其他星号轴时，称该线被触发。取 $t$ 条这样的线，三个普通替换位置的并集大小为 $u$。在五轴上限下，若 $2\cdot4^d+35t\le35u$，则 $m>2^d$；单一方向只需 $35t\ge4^d$。[重叠处理](Ternary/PrismUnion.lean) · [低费桥线补偿](Ternary/PrismLowFinal.lean)
-- **新的五轴统一界。** 无需假设触发线密度、颜色或分量独立性，[Lean 已证明](Ternary/PrismTightFinal.lean) $257m>234\cdot2^d$。尚未证明任意覆盖都通过上述补偿判据。详见[论文附录 AR](paper/prism.tex)。
+- **附录 AR 的五轴界。** 无需假设触发线密度、颜色或分量独立性，[Lean 已证明](Ternary/PrismTightFinal.lean) $257m>234\cdot2^d$。尚未证明任意覆盖都通过上述补偿判据。详见[论文附录 AR](paper/prism.tex)。
 
 ## 五轴切片的零预留反例与相邻切片补偿（附录 AQ）
 
@@ -266,7 +276,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2468 个声明的公理依赖。2367 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，10 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，64 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2582 个声明的公理依赖。2479 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，10 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，66 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -323,5 +333,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AQ](paper/vault.tex) proves $569m>518\cdot 2^d$ under the five-axis component cap. The same cap allows a 281-box example with bill 24 but no heavy window anywhere in its 1024-window fibre. Keeping its singleton-prefixed boxes forces 135 heavy sites in a sibling fibre in every exact completion. They pay all high bills under the cap. The general packing bound is 54 high centres per fixed five-axis component and exterior word, or 36 for regular crossings. The corresponding sufficient excess thresholds are 62 and 42, not necessary floors.
 
 [Appendix AR](paper/prism.tex) removes the common-colour restriction. For arbitrary exact completions of the 25 visible tails, under the five-axis cap any two sibling fibres together have at least 135 heavy windows, and all three have at least 270. These pay every bill with at least 2059 units left. Without the cap at least five heavy sites are forced. A separate argument improves the uniform bound under the cap to $257m>234\cdot2^d$. The general conjecture remains open here.
+
+[Appendix AS](paper/surge.tex) gives a genuine deficient island for which even the best full-grid trigger gain is 36, not the required 235. Unused line payments and high-tariff credits nevertheless settle every completion of the visible list under the five-axis cap. The new uniform bound is $235m>214\cdot2^d$, or $384m>353\cdot2^d$ with at most one five-axis component. Without any cap, $dk\le2^d$ suffices if $k$ boxes have a singleton in the first direction.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

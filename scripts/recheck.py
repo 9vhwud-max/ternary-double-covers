@@ -641,6 +641,39 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def surge(boxes, cells, cover):
+    # Appendix AS: independent enumeration with the prefix placed last.
+    gaps = [x for x in cells if 3 not in x and not cover[x]]
+    missing = {x: sum(all(u == 3 or u == v for u, v in zip(x, g))
+                      for g in gaps) for x in cells}
+
+    def line(x, i, u):
+        return x[:i] + (u,) + x[i+1:]
+
+    odd = {x: tuple(sum(3 not in b[i] and
+                        all(k == i or u in b[k] for k, u in enumerate(x))
+                        for b in boxes) % 2 for i in range(5)) +
+           (missing[x] % 2,) for x in cells}
+    arrows = {(i, j) for x in cells for i in range(5) for j in range(6)
+              if odd[x][i] and any(odd[x][j] != odd[line(x, i, u)][j] for u in range(4))}
+    check(all((i, j) in arrows for i in range(5) for j in range(5) if i != j)
+          and (4, 5) in arrows, "internal and escape arrows")
+    sites = {(x+(v,), i) for x in cells for v in range(4) for i in range(6)
+             if len(cover[x]) + 2*(v != 3)*missing[x] == 2 and odd[x][i]
+             and (x+(v,))[i] == 3 and not any(z == 3 and (i, j) in arrows
+                                             for j, z in enumerate(x+(v,)))}
+    union = {line(x, i, u) for x, i in sites for u in range(3)}
+    flat = sum(not cover[x] and not any(odd[x][:5]) for x in cells)
+    check((len(sites), len(union), flat) == (18, 54, 532)
+          and all(i == 5 for _, i in sites), "trigger census")
+    check(35*(len(union)-len(sites)) < 2*4**6 and
+          48*flat - 93*4**6//32 == 13632, "mixed refund")
+    check(11*8*17 <= 48*32 < 11*8*18, "terminal threshold")
+    check(Fraction(234, 257) < Fraction(866, 951) < Fraction(214, 235)
+          < Fraction(353, 384), "cap bounds")
+    print("surge: t=18 u=54 flat=532 net refund >=13632; cap 214/235, unique 353/384")
+
+
 def check_mixed():
     raw = """0000:03 0022:13 0100:12 0122:02 0211:01
              1010:13 1021:03 1110:02 1121:12 1202:01
@@ -652,6 +685,7 @@ def check_mixed():
                  if all(u in s for u, s in zip(x, b))} for x in cells}
     pos = {x for x in cells if cover[x]}
     check(len(pos) == 240 and all(len(cover[x]) == 2 for x in pos), "mixed counts")
+    surge(boxes, cells, cover)
     holes, rays, users, directions = {}, {}, {}, []
     for i in range(5):
         subtotal = 0

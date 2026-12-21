@@ -1,0 +1,244 @@
+\subsection{Parity arrays on the transverse rows and a sharper contact margin}
+\label{sec:surgetight}
+
+Keep the notation of Section~\ref{sec:prismtight}; in particular
+$r=6P-5Z-3S\ge4J$. We first rule out one of the large
+near-saturated islands, including islands with late holes.
+
+\begin{lemma}\label{lem:surge-code}
+A subset of the ternary four-cube meeting every axis line in
+zero or two points cannot have cardinality $52$. Consequently,
+if $J=0$, $r\le2$ and $E<40$, then $Z\ne260$.
+\end{lemma}
+\begin{proof}
+Encode a binary array having even line sums by its restriction
+to the first two letters in each coordinate. This determines
+the array: in any one coordinate the last slice is the
+pointwise exclusive-or of the first two. A dimension-zero
+code is a bit, and a code in the next dimension is an ordered
+pair $(u,v)$ of lower-dimensional codes. The reconstruction
+is linear over the two-element field, so the weight satisfies
+\[
+     W(b)=b,\qquad
+     W(u,v)=W(u)+W(v)+W(u\mathbin{\oplus}v).
+\]
+For the $2^8$ three-dimensional codes the following two tests
+are verified by reduction in the Lean kernel:
+\[
+\begin{split}
+ &W(u)\le18,\qquad W(u)\equiv0\pmod2,\\
+ &W(u)=W(v)=18\quad\Longrightarrow\quad
+          W(u\mathbin{\oplus}v)\ne16 .
+\end{split}
+\]
+Thus a weight of $52$ in dimension four would require three
+slice weights $18,18,16$ in some order, impossible since
+any two slices determine the third. The formal encoding also
+allows fixed coordinates interspersed among the four axes.
+
+Suppose now that $Z=260$. Pin a saturated direction $j$ at
+its star as in Lemma~\ref{lem:prism-row}; this gives $52$
+productive rows. The parallel pairing applies to every
+transverse coordinate, even before restricting to ordinary
+letters. If a row has a star in coordinate $l\ne j$, pairing
+along a third coordinate gives another row with the same
+$l$-star. Each row has two positive contacts with $l$, and
+the rows are disjoint. This costs at least four star-fee
+incidences, contradicting $E<40$ and $J=0$. Hence these
+rows are ordinary transversely. Their indicator is the
+forbidden four-dimensional array.
+\end{proof}
+
+\begin{lemma}\label{lem:surge-margin}
+For any productive island the following hold:
+\begin{enumerate}
+\item If $r=4J$, then $J\ne1$, without requiring $S=0$.
+\item If $Z\ge3$ and $r\le1$, then $S=0$.
+\item If $J=0$ and $12P\le10Z+8$, then $Z\ne262$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion retain the six-unit correction on
+single positives throughout the pointwise equality argument
+of Lemma~\ref{lem:prism-eq}. Equality still forces the full
+contact sum $10+2g$ on each productive line through a hole of
+degree $g$. The argument in its two-direction plane then
+rules out a unique multiple hole.
+
+For the second assertion, $J=0$. Let $H$ count degree-five
+positives, $n_j$ the number of productive $j$-lines, and
+$M_j=\sum_k C_{jk}$ the sum of degrees along these lines,
+including the holes. At degree five the bound
+$p^2\ge7p-12$ has slack two. Retaining it as well as the
+degree-one correction gives
+\[
+   22Z+6S+2H\le12P+\sum_j M_j,\qquad
+   \sum_j(12n_j-M_j)+2H\le2r .
+\]
+The contact comparison of Lemma~\ref{lem:ringtight-rigid}
+gives five equal line counts: the total deficit is at most
+two, and a missing direction alone costs $2Z$. Thus the
+off-diagonal deficits are symmetric and the diagonal ones
+vanish. Each row deficit is counted a second time in its
+column, so $12n_j-M_j+H\le1$ for each $j$. A line containing
+a single positive has degree one both there and at its hole.
+Its other two positions contribute at most four each plus
+one for each degree-five positive. Thus this line contributes
+at least $2-H$ to its row deficit, a contradiction.
+
+For the third assertion suppose $Z=262$ and put
+$D_j=12n_j-M_j$. We have $\sum_j D_j\le8$.
+The transpose contact bound $M_j\le 2Z+2n_j$ implies
+$D_j\ge10n_j-524$. Since $D_j\ge0$ and $n_j$ is integral,
+$6n_j\le312+D_j$ (split at $n_j=52$). Summing over at most
+five directions gives $1572\le1568$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:surge-shadow}
+Under the hypotheses of Lemma~\ref{lem:foldsmall}, $Z<120$.
+\end{lemma}
+\begin{proof}
+Otherwise $a=Z/5$ lies between $24$ and $48$. The number
+$l$ of empty rows satisfies $l\le3(27-a/2)\le45$. Replace
+the piecewise-linear shadow bound by the integer table
+\[
+ F(t)=2\sum_{0\le i<t}\operatorname{popcount}(i),
+ \qquad 0\le t\le45 ,
+\]
+where the summand counts ones in the binary expansion.
+The kernel checks $F(u)+F(v)+2\min(u,v)\le F(u+v)$
+through $u+v=45$. Thus the same projection argument gives
+$16l+8a\le432+2F(l)$. The finite test over the indicated
+ranges now gives $12l+19a<970$. But $162+a\le2l+P$
+and $6P\le25a+2$ give the reverse inequality.
+\end{proof}
+
+\begin{theorem}\label{th:surgetight}
+For every productive island,
+\[
+                   2598v+1152S\le2853n+960b.
+\]
+Consequently every double cover whose components have size
+at most five satisfies $951m>866\cdot2^d$.
+\end{theorem}
+\begin{proof}
+The island assertion is equivalent to
+\[
+           8Z\le518r+402S+960b+2853G.
+\]
+The general estimates $20Z\le5832+13E+120J$ and
+$E+12J\le10r+6S+10b+60G$ suffice unless
+\[
+ 2330r+1854S+4540b+12705G+72J<11664.
+\]
+Now $G=0$, $r\le5$ and $b\le2$. The case $Z<4$ is
+immediate since $E\ge10$. A multiple hole would require
+$J=1$ and $r=4$, excluded by Lemma~\ref{lem:surge-margin}.
+
+If $r\ge4$, then $b=0$ and the possible pairs $(r,S)$ are
+$(4,0),(4,1),(5,0)$. Use Lemma~\ref{lem:ringtight} with
+$7(Z-U)\le E$. At $(4,0)$ we obtain $Z\le265$;
+$6P=5Z+4$ and Lemma~\ref{lem:surge-margin} improve this to
+$Z\le256$. The area bound suffices directly for the other
+two cases.
+
+For $r\le3$, Lemma~\ref{lem:vaulttight} gives $10\mid Z$,
+so $r+S$ is even. If $r\le1$, the single-positive exclusion
+forces $S=r=0$. The remaining bounds are
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrr}
+(r,S,b)&(0,0,1)&(0,0,2)&(2,0,0)&(2,0,1)&(2,2,0)&(3,1,0)\\ \hline
+ Z\text{ at most}&119&240&119&230&230&240 .
+\end{array}
+\]
+\endgroup
+For columns one and three use the preliminary $Z\le240$
+from the proof of Theorem~\ref{th:prismtight}, then
+Lemma~\ref{lem:surge-shadow}. Column two is unchanged.
+In columns four and five, respectively,
+Lemma~\ref{lem:prism-row} gives $Z\le277$ and the area
+bound gives $Z\le269$. In both cases $E\le32$, so
+Lemma~\ref{lem:surge-code} excludes $260$. Round by
+$10\mid Z$ and $6\mid5Z+r+3S$; in the last column apply
+the same rounding to the area bound $Z\le269$.
+These estimates prove the island inequality. Sum with
+$5\sum b\le6\sum S$ and divide by three. Equality is
+impossible since 951 is odd and does not divide 866.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.SurgeT}, see \texttt{no52},
+\texttt{forbidden}, \texttt{noRows}, \texttt{skip},
+\texttt{Full.noSolo}, \texttt{margin}, \texttt{noSingle},
+\texttt{edge}, \texttt{small120}, \texttt{rates},
+\texttt{island} and \texttt{ratio}.
+
+\subsection{Two single positives cannot support the 230-hole case}
+\label{sec:surgepair}
+
+\begin{lemma}\label{lem:surgepair}
+If $J=0$, $S=2$ and $r\le2$, then $Z\ne230$.
+\end{lemma}
+\begin{proof}
+Suppose $Z=230$. Write $D_j=12n_j-M_j$ as above.
+Now $\sum_j D_j+2H\le4$. Contact balance gives $n_j=46$
+on each of the five directions, so the deficits are symmetric
+and $D_j+H\le2$.
+
+Let $x$ be a single positive on a productive $j$-line $A$.
+The two positions other than $x$ and the hole give
+$\sum_A p\le10+H_A$, where $H_A$ counts the degree-five
+positives on $A$. Thus
+\[
+  2\ge D_j+H\ge12-\sum_A p+H_A\ge2.
+\]
+Every degree-five positive lies on $A$, and all other
+$j$-lines have full contact counts. The second single
+positive $y$ cannot lie on $A$: the degree sum would be
+at most eight. It cannot lie on a different $j$-line
+either: such a line has sum twelve and no degree-five
+positives. Thus $y$ lies on a $k$-line $B$, $k\ne j$.
+The analogous conclusions hold for $B$.
+
+We claim that $A$ also meets two productive $k$-lines.
+Otherwise remove $A$ and count the remaining $45$ productive
+$j$-lines by their $j,k$-planes. Each such line meets two
+productive $k$-lines, one of which is not $B$. This latter
+line meets exactly two productive $j$-lines, necessarily all
+those of the plane. Neither can be $A$, since all parallel
+lines there meet the same productive $k$-lines. Thus the
+remaining count is even, a contradiction.
+
+It follows that the $j,k$ entry has zero deficit. By symmetry
+the two rows and their transposes contribute a total of
+$2D_j+2D_k$ without overlap. But $D_j=D_k=2-H$, so
+$2D_j+2D_k+2H\le4$ requires $H\ge2$. Every degree-five
+positive lies on both $A$ and $B$, which intersect in at most
+one position.
+\end{proof}
+
+\begin{theorem}\label{th:surgepair}
+On each productive island $642v+288S\le705n+240b$.
+Consequently under the component bound of five,
+$235m>214\cdot2^d$.
+\end{theorem}
+\begin{proof}
+The new target is $2Z\le128r+96S+240b+705G$. Repeat
+Theorem~\ref{th:surgetight}, now retaining only cases with
+\[
+ 1150r+882S+2270b+6270G+36J<5832 .
+\]
+The additional multiple-hole case has $(r,S,b,J)=(5,0,0,1)$;
+then $E\le38$ gives $Z\le322$, hence $Z\le317$ by
+$6P=5Z+5$. For $J=0$ the new case $(r,S,b)=(2,4,0)$
+is immediate from the area bound, and $r\le1$ again rules
+out any single positive. All previous bounds suffice except
+at $(2,2,0)$, where Lemma~\ref{lem:surgepair} and the same
+rounding give $Z\le200$. Sum as before; 235 is odd and
+does not divide 214.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.SurgeT.Pair} see
+\texttt{margin}, \texttt{data}, \texttt{plain}, \texttt{paired},
+\texttt{skip230}, \texttt{rates}, \texttt{island} and \texttt{ratio}.

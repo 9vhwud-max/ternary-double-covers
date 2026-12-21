@@ -1,0 +1,216 @@
+\section{When even the best trigger selection is too small}
+\label{app:surge}
+
+A deficient island need not supply the density in
+Section~\ref{sec:prismunion}, even if the selection is allowed
+to use the entire cover. We compute an exact optimum in such
+a family. What replaces the missing triggers is the difference
+between payments and demands \emph{on a line}, distinct from
+the pointwise slack of Section~\ref{sec:prismlow}. In fact,
+a sparse star slice suffices regardless of the shapes of
+the boxes on it.
+
+\subsection{An exact maximum on the mixed example}
+\label{sec:surgeopt}
+
+Write $N$ for the odd-hit count, $F_i$ for the field modulo two,
+and $t,u$ for the size of a selection and of its union of
+ordinary replacements. A sink axis has no arrow to another
+axis. Index the tail axes from zero to four, separately from
+the prefix.
+
+\begin{theorem}\label{th:surgeopt}
+Prescribe the multiset of fifteen visible tails in
+Theorem~\ref{th:mixed-fiber}, allowing arbitrary singleton
+prefix colours and arbitrary invisible boxes. For any exact
+double cover so obtained under the five-axis component cap,
+every trigger is parallel to the prefix and
+\[
+      t\le18,\qquad u=3t,\qquad \max_{\mathcal T}(u-t)=36 .
+\]
+The 183-box realization in Theorem~\ref{th:real-island} has
+a deficient island on a five-axis component. Nevertheless,
+even the full trigger family fails $2\cdot4^6+35t\le35u$.
+\end{theorem}
+
+\begin{proof}
+At prefix star the fields on tail axes agree modulo two
+with those of the visible list $R$, and the prefix is odd
+exactly when $V_R(y)\equiv0\pmod4$. These identities use only
+multiset equality, as in Theorem~\ref{th:prismfixed}.
+For each ordered pair of different tail axes $i,j$ there
+is a tail $y$ with $F_i=1$ where changing coordinate $i$
+changes $F_j$. The twenty witnesses, checked individually
+in \texttt{SurgeMixed}, certify the complete directed graph.
+The last tail field is odd at $01012$, and the change to
+$01010$ changes the prefix field from odd to even.
+Thus the prefix is a sink, since any return arrow would put
+six axes in one component.
+
+A trigger needs a second star: its carry is zero at $N=2$,
+but its own star contributes one. On each of the first
+four tail axes a trigger would require that second star to
+be the prefix. This is impossible since all visible boxes
+have two-letter sides there, so the trace at that pair of
+stars is zero. The last tail axis has arrows to every other
+axis. Hence the only triggers are at the prefix star, and
+the exact count is
+\[
+     \sum_{y\in\{*,0,1,2\}^5}
+       [N_R(y)=2]\,[V_R(y)\equiv0\pmod4]=18 .
+\]
+The kernel evaluates this sum directly. The three replacements
+are disjoint across these parallel lines, so the full selection
+attains the maximum. The required difference would be at least
+$\lceil8192/35\rceil=235$.
+\end{proof}
+
+This disproves an implication from a real local deficit,
+\emph{not} one with the additional hypothesis $m<2^d$.
+In fact the following argument pays all the bills in every
+completion in the theorem.
+
+\subsection{Recovering unused line payments}
+\label{sec:surgefund}
+
+Use $g_x,q_x,\sigma(x)$ from Section~\ref{sec:prismlow}.
+For every geometric line $\ell$ let $G_\ell,Q_\ell$ be the
+sums of the payments and asks in its own direction, with the
+revised bridge discount and the twelve-unit addition already
+included. Put
+\[
+   \Pi=\sum_\ell(G_\ell-Q_\ell),\qquad B=\sum_xD'(x).
+\]
+A nonserving line contributes zero, and on a serving line
+the inequality $G_\ell\ge Q_\ell$ holds under the five-axis
+cap. The Lean variable \texttt{profit} equals $4\Pi$: each
+line is read from its four positions. In particular
+$4\Pi+4\sum_x q_x=4\sum_x g_x$; retaining the difference
+instead of discarding it gives
+\begin{equation}\label{eq:surgefund}
+ A+54H+\sum_x\sigma(x)+\Pi\le B ,
+ \qquad A=36(V-2^dm)+\tfrac45S+28I+21X_*+12Y+R'.
+\end{equation}
+Indeed sum the definition of $\sigma$ and use the same
+late-hole bound as in~\eqref{eq:ring-reserve}. Here $V=4^d$,
+$H$ counts heavy sites, and $Y$ counts holes receiving the
+high-tariff supplement. Since $S\ge1$, Theorems
+\ref{th:prismvolume} and~\ref{th:prismunion} now give the
+sufficient condition for $m>2^d$
+\begin{equation}\label{eq:surgejoint}
+ 36V\le630(u-t)+11\Pi+308I+231X_*+132Y+11R'+36W .
+\end{equation}
+This is valid for the empty selection as well.
+
+\begin{lemma}\label{lem:surgesolo}
+Suppose $N=0$ at the star of a sink line and all transverse
+fields are even there. The line contributes at least 36 to
+$\Pi$ and its hole contributes one to $Y$.
+\end{lemma}
+\begin{proof}
+The carry forces the line's own field to be odd. Thus it
+stays odd and all transverse fields stay even, by the sink
+condition. The unique hole is served; all three ordinary
+positions are positive and have productive degree one. Each
+offers at least 28, so the base sum is 84 and there is no
+red or bridge discount. The demand is $36+12=48$.
+The remaining $84-48=36$ is in addition to the high-tariff
+credit, not a second use of it.
+\end{proof}
+
+\subsection{A sparsity test and a bound without a component cap}
+\label{sec:surgesparse}
+
+Write $d=n+1$ and choose the first axis. Let $k$ be the
+number of boxes with a singleton on this axis, with multiplicity.
+Let $N_*(y)=N(*,y)$; its total is $M=2^n k$. Let $L_0$
+count tails with $N_*=0$ and all transverse fields even.
+Write $T_0$ for the number with $N_*=2$ and odd prefix field;
+these need not be triggers.
+
+\begin{theorem}\label{th:surgesparse}
+Without any component or sink assumption,
+\begin{align}
+ 6\cdot4^n &\le 6L_0+(n+3)M,\label{eq:surgesparse}\\
+ 6\cdot4^n+2T_0 &\le 2^n\bigl(2m+(n+1)k\bigr).
+ \label{eq:surgeany}
+\end{align}
+In particular $(n+1)k\le2^{n+1}$ implies $m\ge2^{n+1}$.
+Under the five-axis cap and the prefix sink condition,
+either of the following conditions gives $m>2^{n+1}$:
+\[
+ 24\cdot4^n\le105(u-t)+88L_0,\qquad
+             11(n+3)k\le48\cdot2^n .
+\]
+\end{theorem}
+\begin{proof}
+Charge six to each tail. A positive tail can be paid by
+$3N_*$ by evenness. Apart from the $L_0$ tails, each zero
+has an odd transverse field. In a fixed such direction each
+line has at most one zero and sum at least six. Thus all
+zeros with that field odd cost at most $M$ over the slice,
+and summing over directions proves~\eqref{eq:surgesparse}.
+No disjointness of the sets of zeros in different directions
+is presumed.
+
+Every prefix line has total at least $2N_*$, since no
+multiplicity exceeds the sum of the other three. For $L_0$
+the prefix field is odd by the carry, so the total is at
+least six. For $T_0$ the same minimum improves four to six.
+Consequently $2^{n+1}m\ge2M+6L_0+2T_0$, giving
+\eqref{eq:surgeany}. Now impose the two additional hypotheses.
+By Lemma~\ref{lem:surgesolo}, $\Pi\ge36L_0$ and $Y\ge L_0$.
+Substitute in~\eqref{eq:surgejoint}. With the empty selection
+it suffices that $11L_0\ge3\cdot4^n$, which follows from the
+second test by~\eqref{eq:surgesparse}.
+\end{proof}
+
+\paragraph{The six-dimensional threshold.}
+For $n=5$ the second test accepts $k\le17$, with no prescribed
+tail shapes. At $k=15$ it already guarantees $L_0\ge384$.
+For the multiset of Theorem~\ref{th:surgeopt} one has the
+exact value $L_0=532$. Indeed each transverse line on this
+slice has entries zero or two. Odd field is equivalent to line
+sum six, by the lower bound six and the line congruence modulo
+four. The union of these lines is the 492-position untrimmed
+mask of Appendix~\ref{app:mixed}, containing all positive tails.
+Its complement is precisely the set counted by $L_0$.
+By Theorem~\ref{th:surgeodd} below, $B\le11904$ in dimension
+six. Thus every completion in Theorem~\ref{th:surgeopt} satisfies
+\[
+            \Pi+12Y-B\ge48\cdot532-11904=13632 .
+\]
+In particular no heavy replacement is needed to settle this
+account. The point is a compensation statement, not a new
+six-dimensional minimum.
+
+\input{surgepay.tex}
+\input{surgelow.tex}
+
+\paragraph{Combining the tests without duplicating credits.}
+The bridge transfers in Section~\ref{sec:surgelow} use
+pointwise slack and not the line difference. Starting with
+\eqref{eq:surgefund}, using $H\ge u-t$ once and keeping $\Pi$
+therefore gives $m>2^d$ if
+\[
+\begin{split}
+ 12U+9W+3B_{21}+6J^-+3Z_{\rm stiff}
+ \le{}&28I+21X_*+54(u-t)+12Y\\
+      &+\sum_xT_x+F+\Pi .
+\end{split}
+\]
+Alternatively, with at most one five-axis component,
+$32B\le93V$ gives the sufficient condition
+\[
+ 93V\le1728(u-t)+32\Pi+896I+672X_*+384Y+32R'.
+\]
+These are alternative comparisons, not two disjoint funds.
+
+\input{surgetight.tex}
+
+\paragraph{What remains.}
+Neither the density test nor the combined budget has been
+proved necessary for a deficient island. The sparse-slice
+argument settles a family in which the density test fails,
+but it does not settle all components of size five. The
+general conjecture remains open.
