@@ -91,6 +91,8 @@ import Ternary.SurgeAny
 import Ternary.SurgeExact
 import Ternary.SurgeJoint
 import Ternary.SurgeTightPeak
+import Ternary.AuroraSwitch
+import Ternary.AuroraBoundary
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -255,5 +257,10 @@ import Ternary.SurgeTightPeak
 * `Ternary.Surge.odd_ratio`: 384m > 353·2^d with at most one five-axis component.
 * `Ternary.Surge.obstruction`, `optimum`, `fullRefund`: a genuine deficit, exact trigger maximum and line refund.
 * `Ternary.Surge.sparsePay`, `jointLow`, `universal`: sparse sinks, combined low fees and a cap-free test.
+* `Ternary.Active.Refine.Foot.Offset.AuroraT.ratio`: 459m > 418·2^d under the five-axis cap.
+* `Ternary.Aurora.transfer`, `grid`, `ratio`: joint pricing and the bound with at most two gold components.
+* `Ternary.Aurora.triggerTwo`, `triggerThree`, `boundary`: reduced trigger thresholds and their exact scope.
+* `Ternary.AuroraDense.visible_bound`, `Ternary.Aurora.fuse`: three-colour floors, combined with the union.
+* `Ternary.AuroraDense.transversal`, `Ternary.Aurora.cutPair`: simultaneous restrictions and rounded prices.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

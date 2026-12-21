@@ -641,6 +641,47 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def aurora():
+    """Check the two joint prices directly on the finite parity classes."""
+    from math import prod
+
+    def table(a, b):
+        return ((5, 6, 0, 0), (25, 30, 30, 36))[b % 2][min(a, 3)]
+
+    def alternate(a, b):
+        return 5 + a % 2
+
+    for scale, price in [(30, table), (10, alternate)]:
+        for a, b in product(range(6), range(4)):
+            star = price(a, b + 1)
+            check(star + price(a, b) >= scale, ("nonclear line", scale, a, b))
+            check(6 * star + 5 * price(a + 1, b) >= 6 * scale,
+                  ("clear line", scale, a, b))
+
+    # Classes: ordinary, odd stars, even positive stars. Use all five-letter words.
+    weights = [0, 0, 0]
+    for word in product(range(4), repeat=5):
+        stars = word.count(3)
+        weights[0 if not stars else 2 - stars % 2] += 1
+    check(weights == [243, 496, 285], "component populations")
+
+    def total(r, price):
+        return sum(prod(weights[i] for i in w) * price(w.count(0), sum(w))
+                   for w in product(range(3), repeat=r))
+
+    first = [total(r, table) for r in range(4)]
+    check(first == [5, 15283, 16766945, 17490018319], "joint table sums")
+    for r in range(9):
+        alt = total(r, alternate)
+        check(2 * alt + 538 ** r == 11 * 1024 ** r, ("parity sum", r))
+        threshold = Fraction(alt, 95 * 1024 ** r)
+        check((threshold < Fraction(2, 35)) == (r <= 3), ("trigger crossover", r))
+    check(Fraction(1) - Fraction(first[2], 180 * 1024 ** 2)
+          == Fraction(34395347, 37748736) > Fraction(418, 459) > Fraction(214, 235),
+          "two-component and uniform ratios")
+    print("aurora: joint prices, two-component ratio, parity crossover at r=3 verified")
+
+
 def surge(boxes, cells, cover):
     # Appendix AS: independent enumeration with the prefix placed last.
     gaps = [x for x in cells if 3 not in x and not cover[x]]
@@ -1524,6 +1565,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    aurora()
     check_mixed()
     extra_checks()
     local_cores()

@@ -184,6 +184,19 @@ private theorem extra (L : List (Box d)) (x : Window d) :
   rw [Nat.add_zero]
   exact Nat.le_trans (Front.subset L x) (limited L x)
 
+private theorem lone (g : Gold L i x) (z : count L x = 0) : crowd L x = 1 := by
+  obtain ⟨v,p⟩ := g.2
+  have n : axis x i = none := by
+    cases r : axis x i with
+    | none => rfl
+    | some k =>
+      have l := pos_of_pure p k
+      rw [put_twice,←r,put_back] at l;omega
+  have l := p.2.1
+  rw [axis_put_self] at l
+  have f := p.1.2.2.1
+  rw [l,←n,put_back] at f;exact f
+
 private theorem seat (h : Double L) (w : Five L) (x : Window d) :
     sumI (fun i => take L i x) + 180*Vault.goldSeat L 1 x +
       180*dark L x + 180*Junction.large L x ≤ 180 + 36*bright L x := by
@@ -211,18 +224,7 @@ private theorem seat (h : Double L) (w : Five L) (x : Window d) :
   have cap := (crowd_size w (step_gold g).1).2
   have b : bonus L x ≤ 1 := by unfold bonus;split <;> decide
   by_cases z : count L x = 0
-  · have a : crowd L x = 1 := by
-      obtain ⟨v,p⟩ := g.2
-      have n : axis x i = none := by
-        cases r : axis x i with
-        | none => rfl
-        | some k =>
-          have l := pos_of_pure p k
-          rw [put_twice,←r,put_back] at l;omega
-      have l := p.2.1
-      rw [axis_put_self] at l
-      have f := p.1.2.2.1
-      rw [l,←n,put_back] at f;exact f
+  · have a := lone g z
     have no : ¬ 18 < Junction.bill L x := by
       intro v;have := five w (Junction.large_full v).1;omega
     have q : bonus L x = 0 := by simp [bonus,z]
@@ -391,6 +393,98 @@ theorem parity_pay (h : Double L) (w : Five L) (M : Fin d → Nat)
   rw [census_sumI,census_mul] at b
   have m := census_mono 1 1 (point_cap L)
   rw [census_mul,census_sumI] at m
+  omega
+
+/-- The common part of the two line-payment rules. The first seat
+is an alternative to the three ordinary offers, not an additional charge. -/
+private noncomputable def units (L : List (Box d)) (i : Fin d) (x : Window d) :=
+  (if count L x = 0 then 36 else rate (crowd L x) + 3*bonus L x) *
+    (if Gold L i x then 1 else 0)
+
+private theorem unit_cap (w : Five L) (x : Window d) :
+    sumI (fun i => units L i x) ≤ 36 := by
+  unfold units;rw [sumI_mul]
+  change _ * Front.rich L x ≤ _
+  have u := extra L x
+  by_cases e : ∃ i, Gold L i x
+  case neg =>
+    have no (i) : ¬ Gold L i x := fun a => e ⟨i,a⟩
+    simp [Front.rich,no,sumI_zero]
+  obtain ⟨i,g⟩ := e
+  have cap := (crowd_size w (step_gold g).1).2
+  split
+  · rename_i z
+    have := lone g z;omega
+  have b : bonus L x ≤ 1 := by unfold bonus;split <;> decide
+  rcases (show bonus L x = 0 ∨ bonus L x = 1 by omega) with q|q <;>
+    unfold rate <;> rw [q] <;> split <;> try split
+  all_goals omega
+
+/-- Integer dual for a price function on the full grid. No relationship
+between distinct components is imposed on the fields of the cover. -/
+theorem twoSided (w : Five L) (K : Nat) (p : Window d → Nat)
+    (rule : ∀ i x, Gold L i x → ∃ u, (∀ v : Fin 3, p (put x i (some v)) = u) ∧
+      6*K ≤ 6*p (put x i none) + (if Clear L i x then 5*u else 6*u)) :
+    K*census 1 1 (Junction.bill L) ≤ 6*census 1 1 p := by
+  have line (i : Fin d) (x : Window d) :
+      6*K*allAt i (tip L i) x ≤ allAt i (fun y => 5*p y * units L i y) x := by
+    by_cases g : Gold L i x
+    case neg =>
+      have z (u) : tip L i (put x i u) = 0 := ite_eq_right (mt (gold_fixed L i x u).mp g)
+      simp [allAt,sum4,sum3,z]
+    obtain ⟨u,fix,price⟩ := rule i x g
+    obtain ⟨a,b⟩ := line_cap w i x
+    have s := (step_gold g).2
+    obtain ⟨j,z⟩ := g.2
+    have H : crowd L (put x i none) = 1 := by
+      have e := z.2.1
+      rw [axis_put_self] at e;subst j;exact z.1.2.2.1
+    have no : take L i (put x i none) = 0 := by simp [take,rate,H,s,bonus]
+    have r (v : Fin 3) : count L (put x i (some v)) = 2 := by
+      have := pos_of_pure z v; rwa [put_twice] at this
+    have k (v : Fin 3) : take L i (put x i (some v)) =
+        (if Clear L i x then 6 else 5) * units L i (put x i (some v)) := by
+      simp [take,units,r,fixedClear,gold_fixed,g]
+    have z0 : units L i (put x i none) = 36 := by simp [units,s,gold_fixed,g]
+    let T := allAt i (tip L i) x
+    let P := sum3 fun v => units L i (put x i (some v))
+    have a1 : 6*T ≤ (if Clear L i x then 6 else 5) * P := by
+      simp only [T,P,allAt,sum4,sum3,no,k,Nat.zero_add,Nat.mul_add] at a ⊢
+      exact a
+    have b1 : 6*T ≤ 180 := by
+      simp only [T,allAt,sum4,sum3,Nat.mul_add] at b ⊢;exact b
+    have q : (if Clear L i x then 5*u else 6*u)*T ≤ 5*u*P := by
+      by_cases e : Clear L i x
+      · rw [ite_eq_left e] at a1 ⊢
+        exact Nat.mul_le_mul_left _ (by omega)
+      rw [ite_eq_right e] at a1 ⊢
+      rw [Nat.mul_comm 6 u,Nat.mul_comm 5 u,Nat.mul_assoc,Nat.mul_assoc]
+      exact Nat.mul_le_mul_left _ a1
+    have m := Nat.mul_le_mul_left (p (put x i none)) b1
+    rw [←Nat.mul_assoc,Nat.mul_comm _ 6,Nat.mul_comm _ 180] at m
+    apply Nat.le_trans (Nat.mul_le_mul_right T price)
+    rw [Nat.add_mul]
+    apply Nat.le_trans (Nat.add_le_add m q)
+    simp only [P,allAt,sum4,sum3,fix,z0,Nat.mul_add,Nat.mul_comm (5*p _) 36,
+      ←Nat.mul_assoc,show 36*5=180 by rfl]
+    exact Nat.le_refl _
+  have each (i) : 6*K*census 1 1 (tip L i) ≤
+      census 1 1 (fun y => 5*p y * units L i y) := by
+    have a := census_mono 1 1 (line i)
+    rw [census_mul,average,average,Nat.mul_left_comm] at a;omega
+  have top (x) : sumI (fun i => 5*p x * units L i x) ≤ 180*p x := by
+    rw [sumI_mul]
+    have q := Nat.mul_le_mul_left (5*p x) (unit_cap w x)
+    rwa [Nat.mul_comm _ 36,←Nat.mul_assoc,show 36*5=180 by rfl] at q
+  have a := sumI_mono each
+  have b := census_mono 1 1 top
+  rw [census_mul,census_sumI] at b
+  rw [sumI_mul] at a
+  have c := census_mono 1 1 (point_cap L)
+  rw [census_mul,census_sumI] at c
+  have t := Nat.le_trans (Nat.mul_le_mul_left (6*K) c) (Nat.le_trans a b)
+  rw [Nat.mul_left_comm] at t
+  simp only [Nat.mul_assoc] at t
   omega
 
 end Ternary.Surge

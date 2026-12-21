@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{214}{235}\,2^d=\left(\frac{10}{11}+\frac{4}{2585}\right)2^d.$
+$m>\frac{418}{459}\,2^d=\left(\frac{10}{11}+\frac{8}{5049}\right)2^d.$
 
 若其中至多一个分量恰有五轴，还可提高至 $384m>353\cdot2^d$。
 
@@ -17,6 +17,13 @@ $m>\frac{214}{235}\,2^d=\left(\frac{10}{11}+\frac{4}{2585}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 多个五轴分量的联合奇偶定价（[附录 AT](paper/aurora.tex)）
+
+- **不要求各块独立。** 在五轴上限下，只数曾出现过金线的不同分量，记个数为 $r$。逐窗记录其中无星号的分量数和这些分量合计的星号数，给所有方向统一定价，未使用的窗口退回相应费用。若 $r\le2$，则 $37748736m>34395347\cdot2^d$；这包括上限成立且 $d\le14$ 的情形。见[联合定价](Ternary/AuroraTable.lean)、[双分量界](Ternary/AuroraRatio.lean)和[任意分量数的统一界](Ternary/AuroraTightFinal.lean)。
+- **触发线门槛。** 令 $t$ 为所选触发线数，$u$ 为它们普通替换的并集大小。若 $(u-t)/4^d\ge(11-(538/1024)^r)/190$，则 $m>2^d$。新门槛恰在 $r\le3$ 时低于 $2/35$。这是充分条件，不是对触发线数量的无条件估计。见[奇偶切换](Ternary/AuroraSwitch.lean)。
+- **触发不足时。** 由可见单元素侧的颜色奇偶性，逐窗确定必重集合，与普通替换取并集，只收一次费用。另可在任意多条轴上同时限制普通字母。若删去这些轴后每个原分量至多余四轴，则即使原分量超过五轴，也有 $\sum_b2^{p_S(b)}\ge3^{|S|}(2^{d-|S|}+1)$，其中 $p_S(b)$ 是盒 $b$ 在所选轴中的双元素侧数。在五轴上限下，任一轴的单元素侧数 $k_i$ 满足 $459k_i\ge582\cdot2^{d-1}$ 即可推出 $m>2^d$，无需触发线。见[多轴限制](Ternary/AuroraDenseFinal.lean)、[改进门槛](Ternary/AuroraCut.lean)、[联合补偿](Ternary/AuroraJoint.lean)。
+- **仍缺的一步。** 尚未证明在多个分量同时参与、触发线不足且单元素侧密度处于中间范围时，可用盈余总能补足费用。
 
 ## 触发线密度与低费补偿（[附录 AS](paper/surge.tex)）
 
@@ -276,7 +283,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2582 个声明的公理依赖。2479 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，10 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，66 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2702 个声明的公理依赖。2592 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，12 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，69 个仅用 `propext`，1 个仅用 `Quot.sound`，14 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -334,6 +341,8 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 
 [Appendix AR](paper/prism.tex) removes the common-colour restriction. For arbitrary exact completions of the 25 visible tails, under the five-axis cap any two sibling fibres together have at least 135 heavy windows, and all three have at least 270. These pay every bill with at least 2059 units left. Without the cap at least five heavy sites are forced. A separate argument improves the uniform bound under the cap to $257m>234\cdot2^d$. The general conjecture remains open here.
 
-[Appendix AS](paper/surge.tex) gives a genuine deficient island for which even the best full-grid trigger gain is 36, not the required 235. Unused line payments and high-tariff credits nevertheless settle every completion of the visible list under the five-axis cap. The new uniform bound is $235m>214\cdot2^d$, or $384m>353\cdot2^d$ with at most one five-axis component. Without any cap, $dk\le2^d$ suffices if $k$ boxes have a singleton in the first direction.
+[Appendix AS](paper/surge.tex) gives a genuine deficient island for which even the best full-grid trigger gain is 36, not the required 235. Unused line payments and high-tariff credits nevertheless settle every completion of the visible list under the five-axis cap. The Appendix AS bound is $235m>214\cdot2^d$, or $384m>353\cdot2^d$ with at most one five-axis component. Without any cap, $dk\le2^d$ suffices if $k$ boxes have a singleton in the first direction.
+
+[Appendix AT](paper/aurora.tex) gives $459m>418\cdot2^d$ under the five-axis cap. Joint pricing gives $37748736m>34395347\cdot2^d$ for at most two contributing components, and a lower trigger threshold for up to three. Arbitrary coordinate cuts and visible colour parities provide separate tests when triggers are scarce. No independence of component activity is assumed. These tests do not yet prove the conjecture under the cap.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

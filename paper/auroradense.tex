@@ -1,0 +1,153 @@
+\subsection{Dense singleton sides and simultaneous ordinary restrictions}
+\label{sec:auroradense}
+
+Fix any set $S$ of $s$ axes, put $r=d-s$, and write $p_S(b)$
+for the number of two-letter sides of a box $b$ on $S$.
+The following tests require no sink assumption. For each
+strongly connected component $C$ of the original field graph
+call $C\setminus S$ its remainder. We do not assume that a
+remainder stays strongly connected.
+
+\begin{theorem}\label{th:auroradense}
+For any exact double cover,
+\[
+       3^s B(r)\ \le\ \sum_b 2^{p_S(b)}
+\]
+with any of the following choices, priced separately in
+each of the $3^s$ restrictions:
+\[
+\begin{array}{l|l}
+ \text{condition on remainders}& B(r)\\ \hline
+ \text{sizes at most four}&2^r+1\\
+ \text{sizes at most five}&\lfloor214\cdot2^r/235\rfloor+1\\
+ \text{sizes at most five, at most one of size five}
+    &\lfloor353\cdot2^r/384\rfloor+1\\
+ \text{sizes at most }q,\quad 1\le q\le5
+    &\lceil9\cdot2^r/(5+q)\rceil
+\end{array}
+\]
+In particular the first row applies when the original components
+have size at most five and $S$ meets every size-five component.
+It also applies to larger original components if at most four
+vertices of each are left.
+\end{theorem}
+\begin{proof}
+Fixing a letter on one axis leaves a double cover on the
+remaining axes. Its field on a surviving axis is exactly the
+old field at the extended window: every summand acquires the
+factor indicating whether the fixed letter lies on the
+deleted side. Extension commutes with changing any surviving
+axis. Thus an arrow in the restriction witnesses the same
+arrow in the original graph. Lifting paths shows that each
+restricted component lies in a single remainder. In the
+unique-five case a restricted component of size five must
+coincide with the entire remainder of size five.
+
+For the first row, a cover with at most $2^r$ boxes under
+the five-axis cap would require a hub in a component of size
+five, by the productive-island witness. For the other rows use
+Theorems~\ref{th:surgepair} and~\ref{th:surgeodd}, and the
+component bound $9\cdot2^r\le(5+q)m$ in dimension $r$.
+Each box occurs in precisely $2^{p_S(b)}$ ordinary restrictions.
+The proof in Lean iterates the single-axis identity, keeping
+the integer lower bound before summation.
+\end{proof}
+
+\paragraph{One or two dense axes.}
+Assume the five-axis cap, write $k_i$ for the number of
+singleton sides on axis $i$ and take $d=n+1$. Then
+$2m\ge k_i+3B(n)$ using any applicable row. In particular
+each of the following implies $m>2^d$:
+\[
+\begin{array}{rl}
+ 235k_i\ge298\cdot2^n &\text{without further conditions},\\
+ 384k_i\ge477\cdot2^n &\text{if there is at most one size-five component},\\
+ k_i+2\ge2^n &\text{if }i\text{ meets every size-five component}.
+\end{array}
+\]
+For the last test the three restricted covers each contribute
+at least $2^n+1$. These are upper restrictions on singleton
+density in a counterexample, complementary to the lower
+restriction in~\eqref{eq:surgeany}.
+
+For two distinct axes $i,j$ meeting all size-five components,
+now put $d=n+2$ and let $k_{ij}$ count boxes singleton on
+both. The first row yields
+\[
+ 9(2^n+1)+2(k_i+k_j)\le4m+k_{ij}.
+\]
+Indeed a box contributes the product of two factors, each
+two minus the singleton indicator. Hence
+$2(k_i+k_j)+8\ge7\cdot2^n+k_{ij}$ suffices for $m>2^d$.
+The joint term is necessary in this counting identity: the
+two single-axis restrictions do not act on independent lists.
+
+\subsection{Three parity constraints determined by the visible colours}
+\label{sec:auroracolour}
+
+Return to $d=n+1$ and fix any axis $i$. Let $R$ be the
+visible multiset of tails with singleton side on $i$, and
+$R_a$ its sublist of colour $a$ (singleton $\{a\}$). Let
+$P_a$ be the unknown multiset of tails from boxes whose
+two-letter side omits $a$. Write $k=|R|$, $k_a=|R_a|$.
+For each tail window $y$, compute from the visible lists
+\[
+ x_a=N_{R_a}(y),\quad X=N_R(y),\quad
+ e=[V_R(y)\equiv0\pmod4],\qquad q_a=(x_a+e)\bmod2 ,
+\]
+where $V_R$ is the sum of the tail overlap volumes, not the
+odd-hit count. Define $c_a=\lceil2^{-n}\sum_y q_a(y)\rceil$.
+
+\begin{theorem}\label{th:auroracolour}
+With no component or arrow assumption, every completion to an
+exact double cover satisfies
+\[
+       N_{P_a}(y)\equiv q_a(y)\pmod2,\qquad
+       m\ge k+\sum_a c_a.
+\]
+Moreover, if the ordinary restriction at $a$ has a certified
+lower bound $B$ on its length then
+$m\ge B+k-k_a+c_a$. In particular under the five-axis cap,
+if $i$ meets every size-five component, $k+c_a\ge2^n+k_a$
+for even one colour implies $m>2^d$.
+\end{theorem}
+\begin{proof}
+Put $z_a=N_{P_a}(y)$ and $Z=\sum_a z_a$. The total overlap
+volume at the star is $V_R(y)+2\sum_a V_{P_a}(y)$, congruent
+to two modulo four. Since $V_{P_a}\equiv z_a\pmod2$,
+$Z\bmod2=e$. At the ordinary letter $a$ the odd-hit count
+is $x_a+Z-z_a$, which is even. This gives the prescribed
+parity. Each hidden box marks exactly $2^n$ tail windows;
+summing gives $|P_a|\ge c_a$ separately for each colour.
+The ordinary restriction omits $k-k_a$ visible boxes and
+$|P_a|$ hidden boxes, proving the second bound.
+\end{proof}
+
+There is also a colour-independent version. At each tail put
+$D=e(1+2[X=0])$. Call a tail a mismatch if $X>0$ and either
+$e=1$ with all three $x_a$ even, or $e=0$ with some $x_a$
+odd. Write $M$ for the number of mismatches. Then
+\[
+          2^n k+\sum_y D(y)+2M\le2^n m .
+\]
+Indeed $X$ is even, so there are zero or two odd colour
+counts. The sum of the three prescribed bits is exactly
+$D$ plus two at a mismatch. Dropping $2M$ gives a test
+depending only on $R$: $2^n k+\sum_y D(y)\ge2^n 2^{n+1}$
+implies $m\ge2^{n+1}$. On the prefix, $\sum D\ge3L_0+T_0$
+in the notation of Section~\ref{sec:surgesparse}: every flat
+zero has odd prefix field, and the same holds on the tails
+counted by $T_0$. The price also includes odd-field zeros
+with nonzero transverse parity and odd-field tails of mass
+at least four.
+
+{\small\raggedright Lean: namespace \texttt{Ternary.AuroraDense}, imported via
+\texttt{Ternary.AuroraDenseFinal}. See
+\texttt{field\_slice}, \texttt{arrow}, \texttt{path},
+\texttt{fit\_step}, \texttt{cost\_lift}, \texttt{cut\_four},
+\texttt{cut\_five}, \texttt{cut\_unique}, \texttt{cut\_small},
+\texttt{transversal}, \texttt{dense\_test}, \texttt{unique\_test},
+\texttt{block\_test}, \texttt{pair\_test}, \texttt{invisible},
+\texttt{visible\_bound}, \texttt{exclusion}, \texttt{visible\_block\_test},
+\texttt{exact\_score}, \texttt{mass\_bound}, \texttt{no\_colours}
+and \texttt{prefix\_comparison}.\par}

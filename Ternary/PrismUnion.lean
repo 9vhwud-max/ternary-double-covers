@@ -47,10 +47,12 @@ private theorem missBound (h : Double L) (ok : ∀ i x, g i x ≤ source L i x)
   rw [Nat.eq_zero_of_le_zero p]
   simp
 
-/-- Count each light target in the union at least once as a miss. -/
-theorem union (h : Double L) (ok : ∀ i x, g i x ≤ source L i x) :
-    census 1 1 (seen g) ≤ census 1 1 (dark L) + chosen g := by
-  have occ (x : Window d) : seen g x ≤ dark L x + sumI (fun i => misses g L i x) := by
+/-- Take the union with any certified heavy set, without counting a target twice. -/
+theorem unionWith (h : Double L) (ok : ∀ i x, g i x ≤ source L i x)
+    (E : Window d → Nat) (valid : ∀ x, E x ≤ dark L x) :
+    census 1 1 (fun x => max (E x) (seen g x)) ≤ census 1 1 (dark L) + chosen g := by
+  have occ (x : Window d) : max (E x) (seen g x) ≤ dark L x + sumI (fun i => misses g L i x) := by
+    have := valid x
     have a : dark L x = 0 ∨ dark L x = 1 := by unfold dark;split <;> simp
     unfold seen
     rcases a with u|u
@@ -63,6 +65,11 @@ theorem union (h : Double L) (ok : ∀ i x, g i x ≤ source L i x) :
   have a := census_mono 1 1 occ
   rw [census_add,census_sumI] at a
   exact Nat.le_trans a (Nat.add_le_add_left (sumI_mono cost) _)
+
+/-- Count each light target in the union at least once as a miss. -/
+theorem union (h : Double L) (ok : ∀ i x, g i x ≤ source L i x) :
+    census 1 1 (seen g) ≤ census 1 1 (dark L) + chosen g := by
+  simpa using unionWith h ok (fun _ => 0) (fun _ => Nat.zero_le _)
 
 theorem unionPay (h : Double L) (w : Five L) (ok : ∀ i x, g i x ≤ source L i x)
     (budget : 12*4^d + 210*chosen g ≤ 210*census 1 1 (seen g) +

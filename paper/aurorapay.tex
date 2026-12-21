@@ -1,0 +1,93 @@
+\subsection{Pricing only saturated incidences on clear lines}
+\label{sec:aurorapay}
+
+Assume the five-axis component cap, with no restriction on the
+number of components. Use the notation $B,V,H,W,O,t,u$ of
+Section~\ref{sec:surgepay}. Call a point \emph{full} if every
+productive direction there is gold. A \emph{full four of type
+$344$} has degree four with all four incident lines gold of
+type $344$. Mark only the following gold lines:
+\begin{itemize}
+\item a $344$ line whose three-end is full and at least one
+four-end is a full four of type $344$;
+\item a $335$ line whose two three-ends are full and whose
+five-end is expensive, i.e.\ has $D'>18$.
+\end{itemize}
+Here an end is named by its productive degree. Write $q(x)$ for
+the number of marked lines through $x$. Define the local charge
+\[
+ \delta(x)=
+ \begin{cases}
+   4q(x)&\text{at a full three},\\
+   3q(x)&\text{at a full four of type $344$},\\
+   0&\text{otherwise},
+ \end{cases}
+ \qquad \Delta_{\rm inc}=\sum_x\delta(x).
+\]
+
+\begin{theorem}\label{th:aurorapay}
+Every marked line is clear and $\Delta_{\rm inc}\le12O$, by a
+pointwise comparison. Moreover
+\[
+  20B+60H+60W\le60V+\Delta_{\rm inc}.
+\]
+Thus the following trigger test suffices for $m>2^d$:
+\[
+    60V+\Delta_{\rm inc}
+        \le1140(u-t)+420X_*+60W.
+\]
+If $\Delta_{\rm inc}\le3V$ then $80m>73\cdot2^d$. In the absence
+of marked lines the bound improves to $12m>11\cdot2^d$.
+\end{theorem}
+\begin{proof}
+A nonclear $344$ or $335$ line has a transverse starred direction
+productive at two of its three positive positions, by the contact
+argument of Theorem~\ref{th:surgepay}. Neither position can be full
+because a gold line has a hole at its star. Each marked line requires
+two full endpoints. Thus a nonzero $\delta(x)$ can occur only at a
+point counted by $O$, and is at most twelve.
+
+Double the assignments of Theorem~\ref{th:prismvolume} to dominate
+$10B$. At each positive endpoint offer the following amounts per
+incident gold line. Call a line loose if some three-end is not full.
+\[
+ \begin{array}{c|l|r}
+  \text{degree}&\text{condition}&\text{offer}\\\hline
+  2&\text{any}&18\\
+  3&\text{not full}&30\\
+  3&\text{full, marked line}&24\\
+  3&\text{full, other line}&20\\
+  4&344,\ \text{loose}&15\\
+  4&344,\ \text{marked}&18\\
+  4&344,\ \text{neither loose nor marked}&20\\
+  5&\text{not expensive}&8
+ \end{array}
+\]
+Unlisted offers are zero. On a $344$ line the three possibilities
+give $30+15+15$, $24+18+18$ or $20+20+20$, all equal to the
+assignment of sixty. On a $335$ line the requirement is 48.
+A nonexpensive five gives the missing eight above $20+20$.
+Otherwise a loose line gets at least $30+20$, and a marked one
+gets $24+24$. The two three-ends suffice for $334$, and the
+two-end alone suffices for $245$.
+
+A nonfull three has at most two gold incidences, and any four
+not fully of type $344$ has at most three paying incidences.
+At a full four of type $344$, every nonloose incidence is marked.
+Thus at any light positive the total is at most $60+\delta(x)$,
+and at holes, heavy windows and expensive centres it is zero.
+Theorem~\ref{th:prismvolume} gives $B\le6(Z_1)_{\rm all}$;
+charge a further $10B$ to these holes to obtain the claimed
+inequality. Combining with~\eqref{eq:ring-reserve} and the positive
+single term gives
+\[
+ 660V+1140H+60W+420X_* <720\cdot2^d m+\Delta_{\rm inc}.
+\]
+Use $H\ge u-t$ for the trigger test or drop the three nonnegative
+terms after $660V$ for the ratio bounds.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.AuroraPay.Joint}, \texttt{debit},
+\texttt{joint\_price}, \texttt{joint\_strict} in \texttt{AuroraPay};
+\texttt{dominance}, \texttt{noJoint}, \texttt{surplus},
+\texttt{ratio} and \texttt{clean\_ratio} in \texttt{AuroraPayClear}.\par}

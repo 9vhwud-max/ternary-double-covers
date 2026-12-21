@@ -1,0 +1,243 @@
+\section{Joint parity pricing across five-axis components}
+\label{app:aurora}
+
+A single global parity of all stars does not distinguish a
+clear line in one component from a line with transverse stars
+in another. Instead we keep two integers at each window: the
+number of completely ordinary components and the total number
+of stars over \emph{all} components under consideration. The second price below uses just the
+parity of the first integer. It improves the pure trigger
+threshold even with three contributing components. The
+improvement does not amount to a proof that enough triggers
+must exist.
+
+\subsection{The simultaneous price rule}
+\label{sec:aurorarule}
+
+Unless stated otherwise assume the five-axis component cap.
+Keep $B=\sum_xD'(x)$, $V=4^d$, $H$, $X_*$ and $t,u$ from
+Appendix~\ref{app:surge}. The \emph{atlas} consists of the
+distinct components containing a gold direction at some
+window. Each has size five: a gold line has a strained hole
+and four distinct rivals in that component. Write $r$ for
+their number; $5r\le d$. Components are counted once, not
+once per direction. We can also use a disjoint list of
+five-axis sets containing each of these components as a
+member.
+
+For a window $x$, let $a(x)$ count the sets with no star,
+and $b(x)$ count the stars on their union. Let
+$p(x)=f(a(x),b(x))$, where $f$ is nonnegative integer valued.
+A site is unused here if it lies on no gold line. Put
+\[
+        Z_f=\sum_{\text{unused }x}p(x),\qquad
+        P_f=\sum_xp(x).
+\]
+This definition of unused has nothing to do with the
+pointwise slack or the unused payments on serving lines.
+
+\begin{theorem}\label{th:auroradual}
+For $K>0$, suppose that for every $a,b\ge0$
+\begin{align*}
+ K&\le f(a,b+1)+f(a,b),\\
+ 6K&\le 6f(a,b+1)+5f(a+1,b).
+\end{align*}
+Then
+\[
+                    K B+6Z_f\le 6P_f .
+\]
+In particular, the price does not require either independence
+of activation or the absence of arrows between components.
+\end{theorem}
+
+\begin{proof}
+Use the local assignments for $5B$ from
+Theorem~\ref{th:prismvolume}. Write $T$ for the assignment
+on one gold line, so $T\le30$. In the notation of
+Theorem~\ref{th:surgepay}, assign 36 units at its hole and
+$r(p)+3\epsilon$ at each positive endpoint of productive
+degree $p$. Here $r(p)$ denotes the endpoint rate from that
+proof, not the component count. The total $R$ of the three
+ordinary offers satisfies $T\le R$ on a clear line and
+$6T\le5R$ on a nonclear one, by the line comparisons there.
+A hole has degree one. At a positive site the sum over
+\emph{all} incident gold directions is at most 36, since
+a productive star uses up a direction that cannot be gold.
+
+Write $h$ for the price at the star and $l$ for the common
+price of the ordinary positions. On a nonclear line only $b$
+changes, giving $K\le h+l$. On a clear line moving from star
+to ordinary also increases $a$ by one, giving $6K\le6h+5l$.
+In either case
+\[
+                 6KT\le180h+5lR .
+\]
+Thus each site spends at most 180 times its own price,
+and unused sites spend nothing. Summing yields
+$30KB\le180(P_f-Z_f)$. In Lean the line averaging counts
+each geometric line four times on both sides.
+\end{proof}
+
+\paragraph{Evaluating the table.}
+Define a contraction and its iterates by
+\[
+ (\mathcal C f)(a,b)=
+ \sum_{j=0}^5 {5\choose j}3^{5-j} f(a+[j=0],b+j),
+ \qquad C_r(f)=(\mathcal C^r f)(0,0).
+\]
+Then $1024^rP_f=C_r(f)V$. Indeed one can integrate out a
+marked axis by replacing a test $g(k)$ with
+$g(k+1)+3g(k)$. The counts on disjoint remaining sets are
+unchanged by all four replacements. Iterating over five axes
+gives the displayed contraction. This argument factors only
+the distribution of \emph{letters} on the full grid, never
+that of the fields, bills or gold lines.
+
+\subsection{Two tables for two different objectives}
+\label{sec:auroratables}
+
+For the first table use $K=30$ and write $f_0$ for
+\[
+\begin{array}{c|rrrr}
+ & a=0&a=1&a=2&a\ge3\\\hline
+ b\ \mathrm{even}&5&6&0&0\\
+ b\ \mathrm{odd} &25&30&30&36 .
+\end{array}
+\]
+Substitution verifies both price inequalities. At
+$r=0,1,2,3$ the respective $C_r(f_0)$ are
+$5,15283,16766945,17490018319$.
+For at most two atlas components we obtain
+\begin{equation}\label{eq:auroratwo}
+       5242880B+1048576 Z_{f_0}\le 16766945 V.
+\end{equation}
+Indeed $5B+Z_{f_0}\le P_{f_0}$ and the largest mean price
+among the first three cases is the two-component one.
+By~\eqref{eq:ring-reserve} and $S\ge1$ this implies
+\begin{equation}\label{eq:auroraratio}
+               37748736m>34395347\cdot2^d .
+\end{equation}
+In particular this applies under the cap through $d=14$.
+For one component Theorem~\ref{th:surgeodd} remains stronger.
+
+For the second table put $K=10$ and $f_1(a,b)=5+(a\bmod2)$.
+The offers on the two ends of a clear line now have opposite
+whole-component parities. The two price inequalities are
+immediate. Since a heavy window lies on no gold line, it
+returns at least five price units. Consequently
+\[
+           5B+15H\le3P_{f_1},\qquad
+           2P_{f_1}=\bigl(11-(538/1024)^r\bigr)V .
+\]
+For the identity, there are 243 ordinary and 781 nonordinary
+five-letter words. Applying $\mathcal C$ to
+$c+e(a\bmod2)$ sends $(c,e)$ to
+$(1024c+243e,538e)$. This proves
+$2C_r(f_1)+538^r=11\cdot1024^r$ by induction.
+
+\begin{theorem}\label{th:auroratrigger}
+The sufficient trigger test
+\[
+             P_{f_1}\le95(u-t)+35X_*
+\]
+implies $m>2^d$. With $X_*$ omitted, the required fraction
+$(u-t)/V$ is strictly smaller than $2/35$ exactly when
+$r\le3$ for this table. In particular one may use
+\[
+\begin{array}{c|c}
+ \text{atlas size}&\text{sufficient lower bound on }(u-t)/V\\\hline
+ r\le2&2811223/49807360\\
+ r\le3&76680521/1342177280 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Use $H\ge u-t$ only once. The test yields
+$5B\le3P_{f_1}-15H\le270H+105X_*$, so the reserve suffices.
+The threshold comparison is equivalent to $7\cdot538^r>1024^r$.
+This holds up to three and fails from four onwards, by direct
+evaluation at the boundary and monotonicity. This limitation
+is specific to $f_1$, not to arbitrary joint prices.
+\end{proof}
+
+\input{aurorapay.tex}
+\input{auroratight.tex}
+\input{auroradense.tex}
+
+\paragraph{Two-component prices after a simultaneous cut.}
+In Theorem~\ref{th:auroradense} the row for remainders of
+size at most five may now use
+$\lfloor418\cdot2^r/459\rfloor+1$ by
+Theorem~\ref{th:auroratight}; in particular the first
+single-axis test improves to $459k_i\ge582\cdot2^n$.
+If at most two remainders have size five one may instead
+use $\lfloor34395347\cdot2^r/37748736\rfloor+1$.
+For the latter statement, during the successive restrictions
+count surviving axes in size-five remainders. A new such axis
+must have been in a remainder of size at least five, hence
+exactly five, before the step. Thus this count cannot increase.
+At the end it is at most fourteen (in fact at most ten);
+the atlas contains at most two components, and
+\eqref{eq:auroraratio} applies to every leaf. Both cut bounds
+allow original components larger than five.
+
+\subsection{Joint completion floors when triggers are scarce}
+\label{sec:aurorafloor}
+
+Return to the five-axis cap and the full grid $V=4^d$.
+Choose one axis separately at each window $x$, or the same
+axis throughout. With the visible counts $x_a,X,q_a$ of
+Section~\ref{sec:auroracolour} on its tail, define
+\[
+ L(x)=
+ \begin{cases}
+ X &\text{at the star},\\
+ x_a+\sum_{c\ne a}q_c&\text{at ordinary letter }a .
+ \end{cases}
+\]
+Then $L(x)\le N(x)$: the omitted-colour bins other than
+$a$ all meet the ordinary letter $a$, and each contributes
+at least its prescribed parity. No assumption is made that
+the unknown bins can actually attain these floors together.
+
+Let $E=\{x:L(x)\ge4\}$, $R=\sum_x(L(x)-4)_+$ and
+$J=|E\cup D|$, where $D$ is the union of ordinary trigger
+replacements in Theorem~\ref{th:prismunion}. We have
+\[
+    J\le H+t,\qquad R\le X_*,\qquad
+    Z_E:=\sum_{x\in E}f_0(a(x),b(x))\le Z_{f_0}.
+\]
+Indeed no site of $E$ is light. Each remaining light site of
+the union must use up one of the at most $t$ misses. In
+particular the size of $E$ must not be added directly to $u$.
+
+Write
+\[
+ \mathcal R=4\Pi+112I+48Y+4R'+4\sum_x\sigma(x)
+\]
+for the credits from~\eqref{eq:surgefund} other than singles,
+heavy sites and their excess, in units of one quarter.
+Combining that equation with the first table gives the
+following unconditional ledger under the cap:
+\begin{align*}
+ 720V+16S+5\mathcal R+4Z_E+420R+1080J
+ \le 720\cdot2^dm+4P_{f_0}+1080t .
+\end{align*}
+For the second table, substituting $5B\le3P_{f_1}-15H$
+instead yields the sufficient condition
+\[
+        12P_{f_1}+1140t\le1140J+420R+5\mathcal R
+        \quad\Longrightarrow\quad m>2^d .
+\]
+These comparisons permit $t=0$. In particular, for at most
+two atlas components a test using only the chosen visible
+floors and the component masks is
+\[
+       16766945V\le1048576\bigl(Z_E+105R+270|E|\bigr).
+\]
+It follows from~\eqref{eq:auroratwo}, the heavy and excess
+bounds, and $S>0$. None of these inequalities proves that
+the credits always meet the required threshold. In particular
+a cover with several active components, few certified heavy
+sites and intermediate singleton densities is not excluded
+in general.

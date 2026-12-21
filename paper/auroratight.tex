@@ -1,0 +1,117 @@
+\subsection{Mixed-hole contacts and the obstruction at 256}
+\label{sec:auroratight}
+
+We keep the margin $r=6P-5Z-3S$ and count contacts at holes
+separately. Let $c\le5$ be the component size, $n_j$ the
+number of productive $j$-lines in the island, $N=\sum_j n_j$,
+and $C_{jk}$ the number of positions served by both $j,k$.
+Write $Q_{jk}$ for the number of these positions that are holes.
+The sums below include diagonal entries.
+
+\begin{lemma}\label{lem:aurora-mixed}
+Put $D_{jk}=2n_j+2Q_{jk}-C_{jk}$ for directions in the
+component. Then $D_{jk}\ge0$ and
+\[
+  \sum_{j,k}D_{jk}+4(N-Z-J)+2(5-c)N\le 2(r-4J).
+\]
+In particular, if $Z\ge2$ and $r\le4J+1$, then
+$N=Z+J$ is divisible by five. Moreover, $J=1$ implies
+$r\ge6$ with no restriction on $Z$.
+\end{lemma}
+\begin{proof}
+A productive $j$-line has at most two $k$-contacts unless
+$k$ also serves its hole, in which case we allow four. This
+gives the stated nonnegativity. Write $g$ for the degree
+at a hole and $p$ for the degree at a positive position.
+Then $\sum g=N\ge Z+J$, $\sum p=3N$, $\sum g^2=\sum Q_{jk}$
+and $\sum p^2+\sum g^2=\sum C_{jk}$. Sum the inequalities
+\[
+  g^2+6+4{\bf1}_{g\ge2}\le7g,\qquad
+  p^2+12\ge7p+6{\bf1}_{p=1}
+\]
+to obtain
+\[
+  2\sum Q_{jk}+6Z+4J+14N+6S\le12P+\sum C_{jk}.
+\]
+Substituting the deficits yields the claim. Under the
+small-margin hypotheses, $c=5$, $N=Z+J$, and the deficits
+sum to at most two. Since $Q$ and $C$ are symmetric,
+$D_{jk}-D_{kj}=2(n_j-n_k)$. Thus $|10n_j-2N|\le2$
+for every $j$, forcing the five counts to agree.
+
+Now suppose there is a unique multiple hole $x$. Choose
+distinct directions $j,k$ serving it. Let $u,v$ count the
+productive $k$-lines and $j$-lines respectively in their
+plane through $x$. If $u\ge2$, take a productive $k$-line
+there not through $x$. Its hole cannot be served by $j$,
+so it meets at most two productive $j$-lines. Every such
+line in the plane meets it, whence $v\le2$. Symmetrically
+$v\ge2$ implies $u\le2$. Thus $u+v\le5$ since each count
+is at most four. The two lines through $x$ alone contribute
+at least $8-u-v\ge3$ to $D_{jk}+D_{kj}$. The first inequality
+gives $2(r-4)\ge3$, as required.
+\end{proof}
+
+\begin{lemma}\label{lem:aurora-odd}
+If $J=0$ and $r\le4$, then $Z\ne256$.
+\end{lemma}
+\begin{proof}
+Suppose $Z=256$. The preceding bound gives $c=5$,
+$N=256$ and $\sum D_{jk}\le8$. For $D_j=\sum_k D_{jk}$,
+we have $D_j-\sum_k D_{kj}=10n_j-512$.
+Some $n_j\ge52$, forcing $D_j=8$ and $n_j=52$.
+The other four counts are at least $51$ and sum to
+$204$, so all are $51$ and their row deficits are zero.
+For two of these directions $k,l$, each productive line
+of either direction meets exactly two productive lines
+of the other, because holes are simple. Thus in every
+nonempty such plane containing a productive $k$-line
+there are exactly two productive $k$-lines. This
+contradicts the odd count $51$.
+\end{proof}
+
+\begin{theorem}\label{th:auroratight}
+On every productive island,
+\[
+                 1254v+504S\le1377n+420b .
+\]
+Consequently, if every component has size at most five,
+then $459m>418\cdot2^d$.
+\end{theorem}
+\begin{proof}
+The island assertion is equivalent to
+\[
+             4Z\le250r+246S+420b+1377G.
+\]
+As in Theorem~\ref{th:surgepair}, the area and spare
+estimates suffice unless
+\[
+        1120r+1152S+1970b+6105G+36J<5832.
+\]
+Then $G=0$, $r\le5$, $b\le2$ and $J=0$ by
+Lemma~\ref{lem:aurora-mixed}. The case $Z<4$ follows
+from $E\ge10$. For $r\ge4$, repeat the area argument
+of Theorem~\ref{th:surgetight}. At $(r,S,b)=(4,0,0)$
+it gave $Z\le256$; Lemma~\ref{lem:aurora-odd} and
+$6P=5Z+4$ improve this to $Z\le250$.
+
+For $r\le3$ we again have $10\mid Z$ and $r+S$ even.
+At $r\le1$, Lemma~\ref{lem:surge-margin} gives $S=0$
+and hence $r=0$. Then $E\le20$ even for $b=2$.
+Lemma~\ref{lem:prism-eq} gives star holes throughout
+and $Z\le255$. Since $6P=5Z$, we have $30\mid Z$,
+hence $Z\le240$. The proof of Lemma~\ref{lem:surge-shadow}
+now applies directly: the saturated direction has only star
+holes, so the same transverse shadow excludes $120\le Z\le240$.
+Thus $Z\le90$. In the remaining cases
+$(r,S,b)=(2,0,0),(2,0,1),(2,2,0),(3,1,0)$ the respective
+bounds $119,230,200,240$ from Theorem~\ref{th:surgepair}
+suffice. Summing with $5\sum b\le6\sum S$ and dividing by
+three gives the global estimate. Equality is excluded since
+$459$ is odd and does not divide $418$.
+\end{proof}
+
+{\small\raggedright Lean: in \texttt{Foot.Offset.AuroraT} see
+\texttt{cap}, \texttt{mixed}, \texttt{fifth}, \texttt{six},
+\texttt{skip256}, \texttt{full120}, \texttt{rates},
+\texttt{island} and \texttt{ratio}.\par}

@@ -338,6 +338,23 @@ cap alone, \texttt{SurgeT.Pair.ratio} in
 \texttt{Ternary.Active.Refine.Foot.Offset}.
 No Python result is a hypothesis of these declarations.\par}
 
+\paragraph{Joint parity prices (Appendix~\ref{app:aurora}).}
+{\raggedright
+In \texttt{Ternary}, see \texttt{Surge.twoSided} and
+\texttt{Prism.unionWith}. In \texttt{Aurora} the price transfer
+and integration are \texttt{transfer}, \texttt{grid} and \texttt{tariff};
+the two-component bound is \texttt{ratio}. The second table
+is checked in \texttt{closed}, \texttt{boundary}, \texttt{triggerTwo}
+and \texttt{triggerThree}. The joint credits are in
+\texttt{forced}, \texttt{ledger}, \texttt{fuse}, \texttt{settle} and
+\texttt{twoDense}. For restricted covers see
+\texttt{AuroraDense.transversal}, \texttt{AuroraDense.pair\_test},
+\texttt{Aurora.cutPair} and \texttt{AuroraDense.visible\_bound}.
+The saturation comparison is \texttt{AuroraPay.joint\_price}.
+The uniform bound uses \texttt{Active.Refine.Foot.Offset.AuroraT.ratio}.
+The finite price sums are also recomputed by \texttt{scripts/recheck.py};
+this extra calculation is not used by Lean.\par}
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from
