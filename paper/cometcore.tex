@@ -1,0 +1,80 @@
+\subsection{A rooted reduction for the strict threshold}
+\label{sec:cometcore}
+
+Write $T=2^d$. Allow a list $C$ with multiplicities at most two.
+Its double region $D_C$ consists of the points of multiplicity
+two; its single region $S_C$ consists of those of multiplicity one.
+For any set $D$ put
+\[
+    w(D)=\#\{x: |x\cap D|\text{ is odd}\},\qquad b(C)=w(D_C).
+\]
+Call $C$ rooted if $S_C$ is empty or one proper box. The root
+is not counted in $C$. Consider the stronger support estimate
+\begin{equation}\label{eq:cometsafe}
+            b(C)\le (|C|-1)T \qquad(C\ne\varnothing).
+\end{equation}
+For a full double cover $b(C)=T^2$, so this would give the
+\emph{strict} threshold. We do not assume the estimate.
+
+\begin{theorem}\label{th:cometcore}
+If a full double cover of size $m\le T$ exists, there is a rooted
+list $C$ in the same dimension, $3\le n=|C|\le m$, with the
+following properties.
+\begin{enumerate}
+\item Its single region is exactly one proper box $v$.
+It violates \eqref{eq:cometsafe}, has $e(C)\ge n$, and
+the intersection graph after appending $v$ satisfies
+$e(C+v)\ge2n-6$.
+\item No proper sublist of size at least two has single region
+empty or a proper box.
+\item For any proper sublist $A$ and any partition of $S_A$
+into $u<|A|$ proper boxes, both inequalities
+\[
+             b(A)>(|A|-u)T,\qquad e(A)+u>|A|
+\]
+hold. In particular this test also applies to partitions into
+more than one box.
+\end{enumerate}
+Here all sublists refer to occurrences, in arbitrary order.
+The reduced list may contain new boxes.
+\end{theorem}
+
+\begin{proof}
+For any list $A$ of multiplicity at most two, the pair intersections
+partition $D_A$, so $b(A)\le T e(A)$. If $S_A$ is empty,
+the argument of Lemma~\ref{lem:cometind} still identifies the
+odd-degree vertices, and the marked edge count has the parity
+of $|x\cap D_A|$. Thus
+\[
+             3b(A)\le (|A|+e(A))T.
+\]
+Indeed only windows meeting $D_A$ oddly need to be charged.
+
+Choose a smallest nonempty rooted violator $C$ of
+\eqref{eq:cometsafe}, which exists by the hypothesis.
+Then $e(C)>n-1$, implying $n\ge3$.
+Write $C=A+B$ with $B$ nonempty, and let $U$ partition $S_A$
+as in part 3. Replace $A$ by $U$. At each point this subtracts
+exactly twice the indicator of $D_A$ from the multiplicity.
+Thus $B+U$ has the same single region as $C$, and
+\[
+      D_C=D_A\ \dot\cup\ D_{B+U},\qquad
+      b(C)\le b(A)+b(B+U).
+\]
+Minimality gives $b(B+U)\le(n-|A|+u-1)T$. This proves part 3.
+If $u\le1$ and $|A|\ge2$, then $A$ itself is rooted and
+minimality gives $b(A)\le(|A|-1)T$, a contradiction.
+This proves part 2. An empty single region of $C$ is now impossible:
+remove one occurrence, leaving its box as the single region.
+Finally $C+v$ has empty single region and $b(C+v)\ge b(C)-T$
+by subadditivity of odd trace weight under symmetric difference.
+Consequently $(n+1+e(C+v))T\ge3b(C+v)>3(n-2)T$,
+giving the stated integer bound.
+\end{proof}
+
+This separates the cost of the double region from the cost of
+repairing the single region. Charging the root at both children
+of a split would lose this saving. The unresolved step is to
+exclude rooted lists satisfying all the displayed constraints.
+The theorem is a necessary condition, not an equivalence: such
+a list need not extend to a counterexample.

@@ -1,0 +1,105 @@
+\section{Unrestricted bounds and a reduction to one exceptional box}
+\label{app:comet}
+
+None of the results in this appendix requires a bound on the
+number or width of the strongly connected components. The first
+two estimates concern the minimum over all covers. The converse
+estimate for cycle schedules applies only to that construction.
+We then give necessary conditions for a counterexample by using
+the intersections in the original cube, rather than co-markings.
+
+\subsection{Rebalancing the two quadratic terms}\label{sec:cometprice}
+
+\begin{theorem}\label{th:cometbound}
+For all dimensions,
+\[
+             (31d+441) f(d) \ \ge\ 576\cdot 2^d .
+\]
+Before rounding, the improvement over Theorem~\ref{th:gram}
+is strict: $576(16d+228)-297(31d+441)=9d+351$.
+\end{theorem}
+\begin{proof}
+Use $L=d+1$, $Q=d+8$, $P=d+12$ and the same $g$ as in
+Appendix~\ref{app:gram}. We keep the eleven squares and their
+routing unchanged. Change the relative multipliers to
+\[
+ J=\frac{279}{768}L(g-165t)+55q(2k+1-3r)
+       +76(kq+q+kt)-123q^2 .
+\]
+As before, \eqref{eq:compat} and \eqref{eq:grammoment} give
+$\sum wJ\ge(279/768)L\sum w(g-165t)$.
+The smaller multiplier on the compatibility term reduces the
+coefficient of $k$ in the first square, at the cost of making
+the second branch relatively larger. Put $B_k=93L+186k+131$.
+We claim that
+\[
+         1152J\le\max\{B_k^2,87552k^2\}.
+\]
+If $h=1$, then $t=0$, $q\le r\le k$ and
+\[
+   J=qB_k-288q^2+\delta(r-q),\qquad
+   \delta=\frac{3}{64}(837L-3520q).
+\]
+For $\delta\le0$ complete the square. Otherwise
+$93L-390q\ge2\delta$: the difference is linear in $q$ and
+nonnegative at both $0$ and $837L/3520$. Hence
+\[
+ (B_k-576q)^2\ge (186(r-q)+2\delta)^2
+     \ge 1488(r-q)\delta\ge1152(r-q)\delta .
+\]
+If $h\ge2$, then $1152J=(138105/2)L(k-t)+87552kt$.
+At $t=0$ use $4\cdot93\cdot186\ge138105/2$, and at $t=k$
+use the second branch. Interpolate linearly.
+
+Combining with \eqref{eq:flagmass} at price $165$ and summing
+by boxes gives \eqref{eq:twobranch} with $677376$ replaced
+by $642816$ and
+\[
+ \begin{aligned}
+ H(k)&=321408LQ+PB_k^2,&
+ G(k)&=321408LQ+87552Pk^2,\\
+ M&=1116LQ(31d+441).
+ \end{aligned}
+\]
+For clarity, the required bound for each $0\le k\le d$ is
+\[
+ \max\{H(k),G(k)\}Q^k(Q+2)^{d-k}\le M(Q+1)^d.
+\]
+Here are the arithmetic checks for the envelope argument of
+Appendix~\ref{app:flags}. For $d<16$ evaluate the first branch
+directly. For $d\ge16$ set $n=2k-d$ and
+$D=QH(k+1)-(Q+2)H(k)$. Expansion gives
+\[
+\begin{aligned}
+ n=-4-a,\ a\ge0:\quad D={}&372d^2+1725424d-7632384\\
+    &+aP(34596d-331824-17298a),\\
+ n\ge0:\quad D={}&-138012d^2+1115344d+4973952\\
+    &+nP(193440-34596d-17298n).
+\end{aligned}
+\]
+The first expression is nonnegative ($a\le d-4$), the second
+nonpositive. It remains to take $k=s+i$, $d-k=s+j$ for
+$(i,j)=(0,3),(0,2),(0,1),(0,0),(1,0)$. In each case, with
+$A=Q(Q+2)$, the polynomial
+\[
+      M(Q+1)^{i+j}(A+s)-H(s+i)Q^i(Q+2)^j A
+\]
+has nonnegative coefficients in $s$; use
+$A(A+1)^s\ge(A+s)A^s$.
+For $2k\le d$, $G(k)\le H(k)$. On $d/2\le k\le d$ the
+weighted second branch is increasing, since
+$87552P[2k(Q-k)+Q]\ge642816LQ$.
+At $k=d$ and $d\ge2$, substitute $d=s+2$ and expand
+\[
+ M\bigl(6Q^3+6dQ^2+3d(d-1)Q+d(d-1)(d-2)\bigr)-6Q^3G(d)
+\]
+in $s$; all coefficients are nonnegative. The bracket is the
+cubic binomial truncation for $6Q^3(1+1/Q)^d$.
+The two remaining endpoints $d=0,1$ are immediate.
+The envelope now gives $642816LQ\,2^d\le mM$, proving the claim.
+\end{proof}
+
+\input{cometbuild.tex}
+\input{cometind.tex}
+\input{cometcore.tex}
+\input{cometplane.tex}

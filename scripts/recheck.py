@@ -641,6 +641,43 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def comet():
+    # Direct integer envelope checks and independent small rooted examples.
+    for d in range(161):
+        l, q, p = d + 1, d + 8, d + 12
+        cap = 1116 * l * q * (31 * d + 441)
+        for k in range(d + 1):
+            a = (93 * l + 186 * k + 131) ** 2
+            b = 87552 * k * k
+            peak = 321408 * l * q + p * max(a, b)
+            check(peak * q**k * (q+2)**(d-k) <= cap * (q+1)**d,
+                  ("comet envelope", d, k))
+    from itertools import combinations_with_replacement
+
+    def rectangle(i, j):
+        return sum(1 << (3*a+b) for a, b in product(range(3), repeat=2)
+                   if (i >> a) & (j >> b) & 1)
+
+    boxes = [rectangle(i, j) for i, j in product(range(1, 7), repeat=2)]
+    windows = [rectangle(i, j) for i, j in product((1, 2, 4, 7), repeat=2)]
+    rooted = {0, *boxes}
+    weight = [sum((mask & x).bit_count() % 2 for x in windows) for mask in range(512)]
+    cases = 0
+    for n in range(1, 5):
+        for family in combinations_with_replacement(boxes, n):
+            once = twice = 0
+            for box in family:
+                if twice & box:
+                    break
+                twice |= once & box
+                once ^= box
+            else:
+                if once in rooted:
+                    check(weight[twice] <= 4*(n-1), ("rooted", family))
+                    cases += 1
+    print("Appendix AV: envelope d=0..160; rooted d=2, 1..4 boxes:", cases)
+
+
 def beacon():
     """Independent shortest paths on parity masks, not the Lean witness table."""
     from collections import Counter, deque
@@ -1608,6 +1645,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    comet()
     beacon()
     aurora()
     check_mixed()

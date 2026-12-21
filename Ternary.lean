@@ -96,6 +96,11 @@ import Ternary.AuroraBoundary
 import Ternary.BeaconMix
 import Ternary.BeaconCutWitness
 import Ternary.BeaconTightFinal
+import Ternary.CometBound
+import Ternary.CometCore
+import Ternary.CometBuild
+import Ternary.CometIndRebate
+import Ternary.CometPlaneWitness
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -270,5 +275,10 @@ import Ternary.BeaconTightFinal
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.CometCore.obstruction`: rooted partial-cover reduction, including wide separators.
+* `Ternary.comet_bound`: in all dimensions, (31d+441)m ≥ 576·2^d.
+* `Ternary.CometBuild.upper`, `barrier`: adaptive cycle schedules and their limit.
+* `Ternary.CometInd.rebateBound`: parity cut bound on actual intersections.
+* `Ternary.CometPlane.complete`: exact recursive test for parity representations.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

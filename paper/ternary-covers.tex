@@ -42,8 +42,8 @@ even number of free coordinates. A binary cycle with a twisted boundary
 attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
 double cover. For arbitrary covers we prove
-$4(4d+57)f(d)\ge297\cdot2^d$ using eleven flag squares on Boolean
-cubes. Its leading coefficient $297/16$ exceeds the sharp limit of
+$(31d+441)f(d)\ge576\cdot2^d$ using eleven flag squares on Boolean
+cubes. Its leading coefficient $576/31$ exceeds the sharp limit of
 $18$ for a system of layer and slice prices. We classify the
 four-dimensional optimizers into exactly fourteen equivalence classes.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
@@ -153,8 +153,12 @@ stronger numerical estimates in dimensions nine through thirteen
 and identifies a nine-dimensional obstruction. Appendix~\ref{app:flags}
 introduces flag products. Appendices~\ref{app:matching} and~\ref{app:joint}
 show how simultaneous restrictions defeat two nine-dimensional test
-vectors. Appendix~\ref{app:gram} gives our strongest uniform estimate,
-still a factor of order $d$ short of $2^d$. Appendix~\ref{app:code}
+vectors. Appendix~\ref{app:gram} introduces the eleven squares.
+Appendix~\ref{app:comet} sharpens the resulting bound, still a
+factor of order $d$ short of $2^d$. It gives explicit upper bounds
+by varying the cycle widths and reduces a putative counterexample
+to a partial cover with exactly one singly covered box.
+Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
 on the binary span of large pair supports.
 
@@ -511,5 +515,6 @@ different directions through the same window.
 \input{surge.tex}
 \input{aurora.tex}
 \input{beacon.tex}
+\input{comet.tex}
 \input{verification.tex}
 \end{document}

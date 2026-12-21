@@ -1,0 +1,83 @@
+\subsection{Adaptive cycle schedules and their limitation}
+\label{sec:cometbuild}
+
+We return to the construction in~\eqref{eq:lift}. The widths need
+not be fixed. Start with a doubled partition in any dimension $r$
+and record the excess $e=m-2^r=2^r$. A step of positive width $j$
+updates the dimension and excess to
+\[
+  (r+j,\ 2^r+c_j e),\qquad c_j=2^j+1-2j .
+\]
+We call any finite sequence of these operations a cycle schedule.
+Every schedule gives an actual double cover; the lower bound below
+is \emph{only} about these schedules.
+
+\begin{theorem}\label{th:cometbuild}
+If $k\ge2$ and $d\ge2^k$, a cycle schedule gives
+\[
+                (2k-3)f(d)\le(2k-2)2^d.
+\]
+Conversely if $k\ge1$ and $d\le2^k$, the size $m$ of every
+cycle schedule satisfies
+\[
+                  (2k+1)m>(2k+2)2^d.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $x=e/2^r$. A width $j$ sends $x$ to
+$(1+c_j x)/2^j$. One can pad the initial doubled partition
+by any number of dimensions without affecting this ratio.
+To reach dimension $2^k$ for $k=2,\ldots,6$, use respectively
+the following widths, applied from left to right, starting at zero:
+\[
+\begin{array}{c|l}
+ k&\text{widths}\\ \hline
+ 2&2,2\\
+ 3&2,3,3\\
+ 4&2,3,3,4,4\\
+ 5&2,3,4,4,4,5,5,5\\
+ 6&2,2,3,4,4,4,5,5,5,6,6,6,6,6 .
+\end{array}
+\]
+Substitution gives $x\le1/(2k-3)$ in each case.
+
+From dimension $2^k$ for $k\ge6$ take
+$t=\lfloor2^k/(k+1)\rfloor$ steps of width $k+1$ and pad the
+unused dimensions. Put $A=2^{k+1}$, $a=2k+1$, $c=A-a$ and
+$h=2k-3$. These steps send $x$ to
+$1/a+(c/A)^t(x-1/a)$. Starting at $x\le1/h$, it suffices
+for the new target $1/(h+2)$ that
+\[
+                   2(h+2)c^t\le h A^t .
+\]
+This holds directly for $k=6,7,8$. For $k\ge9$,
+$24(k+1)\le2^k$ and $19(k+1)\le10a$, so $10ta\ge9A$.
+Write $Q(z)=2A^2+2Az+z^2$. Since
+$AQ(ta)-cQ((t+1)a)=Aa^2+(t+1)^2a^3$, induction gives
+$Q(ta)c^t\le2A^2 A^t$. Thus $(c/A)^t\le200/461$,
+sufficient since $400(h+2)\le461h$. This proves the upper bound.
+
+For the converse, fix $k$ and put $B=(k+1)2^k$.
+At every stage one has
+\[
+             B\,2^r\le B(2k-1)e+r\,2^r .
+\]
+It holds at the start. For a width $j$ the step follows by
+multiplying the old inequality by $c_j\le2^j$ and using
+$2jB\le2kB+j2^j$. The latter is immediate for $j\le k$;
+for $j=k+t>k$ use $2t\le2^t$ and $k+1\le j$.
+When $d\le2^k$ this yields
+$k2^d\le(k+1)(2k-1)e<k(2k+1)e$, as claimed.
+\end{proof}
+
+Taking the floor of $\log_2 d$ for the upper bound and its ceiling
+for the converse, the least relative excess achievable by cycle
+schedules is $1/(2\log_2 d)+O(1/(\log d)^2)$. The adaptive construction
+removes the $\log\log d$ factor in the earlier error term.
+The converse places no restriction on other constructions.
+
+{\small\raggedright Lean: \texttt{Ternary.CometBuild.Schedule.sound},
+\texttt{Schedule.pad}, \texttt{small}, \texttt{repeatStep},
+\texttt{contraction}, \texttt{dyadic}, \texttt{upper},
+\texttt{minorant} and \texttt{barrier}.\par}

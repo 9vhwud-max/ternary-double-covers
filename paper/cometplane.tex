@@ -1,0 +1,97 @@
+\subsection{A shared rectangle obstruction and complete parity peeling}
+\label{sec:cometplane}
+
+Use the odd-hit notation and the adaptive visible lists of
+Section~\ref{sec:beaconcut}. A mask $q$ on the $4^n$ windows is
+represented by a list $L$ if $q(y)\equiv N_L(y)\pmod2$ everywhere.
+A box $b$ marks a product of pairs, with indicator $e_b$.
+Write $q\oplus e_b$ for toggling those bits. The following test
+does not impose a component bound.
+
+\begin{theorem}\label{th:cometplane}
+Define $\mathcal P_0(q)$ to hold always. For $k\ge0$, let
+$\mathcal P_{k+1}(q)$ mean that there is a marked bit $q(y)=1$
+such that for every box $b$ marking $y$, $\mathcal P_k(q\oplus e_b)$
+holds. Then $\mathcal P_k(q)$ is equivalent to \emph{every}
+representing list having length at least $k$. In the forward
+direction at a nonzero mask it is sufficient to test any one
+specified marked bit; the choice cannot affect the result.
+\end{theorem}
+\begin{proof}
+Induct on $k$. A representation must contain an occurrence marking
+$y$. Removing it toggles the entire product $e_b$ and decreases
+the length by one. Conversely, if every list has length at least
+$k+1$, then $q$ cannot be zero, by the empty list. For any $b$,
+appending it to any representation of $q\oplus e_b$ gives a
+representation of $q$. Thus every such residual list has length
+at least $k$. Apply the induction hypothesis.
+\end{proof}
+
+The recurrence is exact for parity alone, but may cost $3^n$
+branches per level: each marked symbol has three possible mates.
+There is no need to run it to the bottom. Suppose the four
+parallel slices at one coordinate have certified lower bounds
+$p_u$. Their sum is at most twice the number of boxes, since
+each occurrence appears in exactly two slices. This rule can be
+iterated along any chosen axes. For example on $n+1$ axes put
+\[
+ D(q)=\sum_u\left\lceil
+       \#\{z:q(u,z)=1\}/2^n\right\rceil .
+\]
+One common forced box gives the test
+\[
+ q(y)=1,\qquad
+ 2k\le1+D(q\oplus e_b)\quad\text{for every }b\text{ marking }y
+ \quad\Longrightarrow\quad |L|\ge k+1.
+\]
+The same box is removed in both incident slices.
+At every leaf in Theorem~\ref{th:beaconcut} one may retain the
+old parity and volume price or use any such certificate with
+$q=F_L\bmod2$. The disjoint list decomposition and inversion
+are unchanged. Thus a total of at least $2^d$ still suffices.
+
+\paragraph{An incompatible set of individually optimal planes.}
+Index letters in the order $*,0,1,2$. In a three-axis mask encode
+each four-by-four plane by placing entry $(j,k)$ at bit $4j+k$
+with indices starting at zero. Take the four hexadecimal planes
+\[
+  \mathtt{039a},\quad \mathtt{093a},\quad
+  \mathtt{06f9},\quad \mathtt{0c59}.
+\]
+Each has optimum two: the weights are $6,6,8,6$, and Lean checks
+explicit two-rectangle representations. Even incorporating the
+three two-symbol cuts gives the old price four.
+However $y=(1,0,0)$ is marked and all 27 choices of the three
+mates satisfy $D(q\oplus e_b)\ge7$. Thus four boxes cannot
+realize the four plane optima together. Five suffice: with
+$\bar a$ denoting the complement of $a$, take
+\[
+ P=(\bar2\,00,\;11\bar2,\;2\bar2\,1,\;\bar1\,12,\;10\bar0).
+\]
+
+\paragraph{A sharp completion with prescribed singleton sides.}
+Let $U$ consist of the eight products of $0$ and $\bar0$ on
+three axes, and put
+\[
+ C=(001,\;\bar1\bar1\,2,\;0\bar0\bar2,\;1\bar0\,2,\;
+       \bar0\,2\bar2,\;2\bar2\,0).
+\]
+On a new prefix prescribe singleton tails $R_0=\varnothing$,
+$R_1=R_2=C$. Taking omission bins $P_0=P$ and $P_1=P_2=U$
+gives a double cover of length 33. Inversion fixes all three
+profiles in every completion. The old leaf prices are $4,8,8$;
+indeed the all-star volume of $P$ is ten, with coin price two.
+Joint peeling raises the first price to five. Consequently the
+optimum with these prescribed data is $12+5+8+8=33$ rather
+than the old lower bound 32. This is not a new unrestricted
+optimum in dimension four. At the root of a double cover
+the parity mask itself is zero; the peeling theorem alone does
+not establish the original conjecture.
+
+{\small\raggedright Lean: namespace \texttt{Ternary.CometPlane};
+see \texttt{peel}, \texttt{combine}, \texttt{strengthened},
+\texttt{complete}, \texttt{allPivots}, \texttt{cutPrice},
+\texttt{original}, \texttt{Example.residual},
+\texttt{Example.obstruction}, \texttt{Example.planesOnly},
+\texttt{Example.old}, \texttt{Example.sharp} and
+\texttt{Example.minimum}.\par}

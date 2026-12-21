@@ -372,6 +372,19 @@ The separate enumeration in \texttt{scripts/recheck.py}
 finds shortest rectangle decompositions by breadth-first search
 without reading the Lean witnesses.\par}
 
+\paragraph{Appendix~\ref{app:comet}.}
+The uniform inequality and strict comparison are
+\texttt{comet\_bound} and \texttt{comet\_stronger}.
+The price calculation and integer envelope are in
+\texttt{CometPeak} and \texttt{CometEnvelope}. For schedules see
+\texttt{upper} and \texttt{barrier} in \texttt{CometBuild}.
+The rooted reduction is \texttt{CometCore.obstruction};
+see \texttt{splice}, \texttt{exchange}, \texttt{internal},
+\texttt{density} and \texttt{descent} in that namespace.
+The intersection graph and peeling sections list their own
+declarations. The fixed-size arithmetic in \texttt{scripts/recheck.py}
+is supplementary, not an input to Lean.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

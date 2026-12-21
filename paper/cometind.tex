@@ -1,0 +1,91 @@
+\subsection{An odd intersection graph on each window}
+\label{sec:cometind}
+
+Here the graph is on box \emph{occurrences}, with an edge for each
+pair of distinct occurrences meeting in the original cube. Write
+$m$ for the number of vertices and $e$ for the number of edges.
+No bound on component sizes is needed.
+
+For a window $x$, mark a vertex if its box meets $x$ oddly, and
+mark an edge if the \emph{intersection} of its two boxes meets $x$
+oddly. The latter is not the test that both ends are marked.
+Write $N(x),J_x$ for the respective numbers of marks.
+
+\begin{lemma}\label{lem:cometind}
+The marked edges form a graph with an odd number of edges.
+Its vertices of odd degree are exactly the marked vertices.
+Each vertex and each edge is marked on exactly $2^d$ windows.
+\end{lemma}
+\begin{proof}
+Each point determines a unique unordered pair of occurrences, so
+edge intersections partition the cube. In particular their traces
+partition $x$, which has odd size. Those incident to a given vertex
+partition its box, giving the degree assertion. Finally, a nonempty
+intersection is itself a proper box. In each coordinate exactly
+two window letters give an odd trace of its side, as for any vertex.
+\end{proof}
+
+\begin{theorem}\label{th:cometind}
+For every double cover,
+\[
+       3\cdot 2^d\le m+e,\qquad
+       3\cdot 4^d\le 2^d e+2\sum_{bc\in E}J(b,c),
+\]
+where $J(b,c)$ counts windows marking both vertices.
+Consequently $e\le2m$ suffices for $m\ge2^d$. If the boxes are
+distinct and the ends of each edge differ in at least $k$ sides,
+then $3\cdot 2^k 2^d\le(2^k+2)e$.
+\end{theorem}
+\begin{proof}
+If $J_x=1$, both endpoints of that edge are marked. Otherwise
+$J_x\ge3$. Hence $J_x+N(x)\ge3$ and $J_x$ plus twice the
+number of edges with both ends marked is also at least three.
+Sum over $x$ and apply the lemma. A differing side leaves at most
+one common odd letter, so $2^k J(b,c)\le2^d$ for each edge in
+the last assertion.
+\end{proof}
+
+\paragraph{Cuts across the actual boxes.}
+Assign a bit to every box value, giving the same bit to repeated
+occurrences. Let $S$ be the occurrences of colour one, $U$ the
+number of monochromatic edges, $R(x)$ the number of such edges
+marked on $x$, and $T_i(x)$ the number of marked vertices of
+colour $i$. Put
+\[
+  D_{\rm cut}=\sum_x\bigl(\min(T_0(x),R(x))+
+                             \min(T_1(x),R(x))\bigr).
+\]
+
+\begin{theorem}\label{th:cometindcut}
+Every such cut satisfies
+\[
+   |S|+U\ge2^d,\qquad
+   2\cdot4^d+2D_{\rm cut}\le 2^d(m+2U).
+\]
+In particular $2^d(2U-m)\le2D_{\rm cut}$ suffices for
+$m\ge2^d$. This includes every cut with $2U\le m$.
+\end{theorem}
+\begin{proof}
+Summing degrees over either colour shows that $T_i(x)$ has the
+parity of the marked crossing edges. Hence $T_i(x)+R(x)$ is odd.
+This parity identity even permits a different cut at every window:
+the sum of $(T_1(x)\bmod2)+R(x)$ over the windows is at least $4^d$.
+For a fixed cut sum $T_1(x)+R(x)\ge1$ and use the lemma to get
+the first inequality. Since $|T_i(x)-R(x)|\ge1$, one also has
+\[
+          T_i(x)+R(x)\ge1+2\min(T_i(x),R(x)).
+\]
+Sum over both colours and all windows to obtain the second bound.
+\end{proof}
+
+For instance, give all three two-element boxes in dimension one
+colour one. Then $m=U=3$, so $2U\le m$ fails for this assignment,
+but $D_{\rm cut}=3$ and the improved test holds with equality.
+These conditions do not prove that a sufficient cut always exists.
+
+{\small\raggedright Lean: in \texttt{Ternary.CometInd},
+\texttt{meet}, \texttt{amount}, \texttt{rowParity}, \texttt{oddGraph},
+\texttt{graph}, \texttt{sparse}, \texttt{reduced}, \texttt{separated},
+\texttt{cutParity}, \texttt{adaptive}, \texttt{vertexCut},
+\texttt{twoSides}, \texttt{sparseRepair}, \texttt{rebateBound},
+\texttt{sufficient} and \texttt{witnessRebate}.\par}
