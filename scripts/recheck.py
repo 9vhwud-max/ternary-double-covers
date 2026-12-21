@@ -811,6 +811,26 @@ def crossing_dividends(main, pos, holes, rays):
           > Fraction(252, 277), "frozen stars")
     print("residuals: 193 pairs; triple rank 14; mixed cut 25+6; ratio 232/255")
 
+    # Appendix AK: independent arithmetic, not part of the Lean argument.
+    check(Fraction(918, 1009) > Fraction(232, 255)
+          and Fraction(9600, 443) < 23, "row improvement")
+    p = 512
+    w = (539*(18*p*p + 240*p))//21382 + 1
+    n = (15392*p*p + 303784*p)//47072 + 1
+    slots = (30784*p + 607568)//47072 + 1
+    check((w, n, slots) == (122045, 89023, 348), "weak closure")
+    check((50768 + 255)//256 == 199 and 398*128 - 50768 == 176,
+          "extra reserve at 199 pairs")
+    check(4*8 + 7*max(costs) == 1586, "new mixed test")
+    row = [sum(comb(26, i) for i in range(t+1)) for t in range(4)]
+    check(row == [1, 27, 352, 2952], "passive extensions")
+    advance = lambda r: [r[0]] + [a+b for a, b in zip(r, r[1:])]
+    check(all(b <= 2*a for a, b in zip(row, advance(advance(row)))),
+          "two-step Pascal majorant")
+    check(36*2**31*269*row[-1] < 16*4**26 and 16*269 > 48*32,
+          "separation and heavy-window reserve")
+    print("new tests: 918/1009; weak closure 122045; 199 pairs; separation d=31")
+
 
 def uniform_toll():
     """Appendix AF: exact finite arithmetic, not an input to the formal proof."""

@@ -1,0 +1,100 @@
+\subsection{An additional reserve from the three most starred layers}
+\label{sec:rise}
+
+Keep $A,B,F_3,G,D,P',P'_*$ as in Appendix~\ref{app:rebates}.
+Put $h=\binom d2$, $u=\binom{d-1}2$ and
+\[
+  b_d=\begin{cases}
+    404 & d=9,\\
+    12u+48 & d>9 .
+  \end{cases}
+\]
+The estimate below requires no restriction on the projection graph.
+
+\begin{theorem}\label{th:rise}
+For $d\ge9$ the following bounds hold:
+\begin{align*}
+ A\ \ge\ 2^d F_3+G
+   &\ge 18\cdot2^d+\max\{b_d,12u+48+10x_0\},\\
+ 24V+72\cdot2^d+4b_d &\le 24M+D.
+\end{align*}
+Thus $D\le72\cdot2^d+4b_d$ suffices for $A\ge2B$.
+If $s=2^d-m>0$, the residual catalogue satisfies
+\[
+ P'+P'_*\ge96s+288+r_d,\qquad
+ P'\ge48s+144+\lceil r_d/2\rceil ,
+\]
+where the last row gives the consequent bound at $s=1$:
+\[
+\begin{array}{c|rrrrrr}
+ d&9&10&11&12&13&\ge14\\ \hline
+ r_d&13&8&5&3&2&1\\
+ P'\text{ at least}&199&196&195&194&193&193
+\end{array}
+\]
+In dimension nine a violation needs at least 397 pairs if none
+is flexible. The mixed test of Theorem~\ref{th:hybrid} at $H=8$
+now requires
+\[
+             384s+1203\le4(p+p_*)+\sum_b c_b .
+\]
+In particular, a mixed assignment with at most four pairs and
+seven completing boxes suffices for $m\ge512$.
+\end{theorem}
+
+\begin{proof}
+In the sum for $G$ keep only windows with at most two ordinary
+letters, and replace the positive part there by its argument.
+For each rank $k\le3$, a one-point incidence at $t$ stars pays
+$3F_t+kF_{t+1}$, where $F_t$ indicates $t\ge d-2$. Indeed,
+the second term counts its $k$ possible parents obtained by
+turning a pair letter into a star. Every two-point trace in the
+kept layers is counted at its two endpoints. Thus
+\[
+            G+6(1+3d+9h)\ge\sum_{k=0}^3 U_k x_k .
+\]
+For comparison, apply the certificate of
+Appendix~\ref{app:nonlinear} with only layer $d-2$ priced at one.
+Dividing by 1050 gives $\sum_{k=0}^3 V_k x_k\ge432h$.
+Expanding the binomial counts gives
+\[
+\begin{array}{c|rr}
+ k&U_k& V_k\\ \hline
+ 0 &3(1+d+h)&24h\\
+ 1 &8d+2u&48(d-1)+16u\\
+ 2 &8d+4&48d\\
+ 3 &24&144
+\end{array}
+\]
+Let $\beta=2u-24$. Row by row,
+$V_k+60\ind_{k=0}\le6U_k+\beta(3-k)$: at zero the available
+difference is $12d-48\ge60$. It follows that
+\[
+       6G+\beta F_3+108d+36\ge108h+60x_0 .
+\]
+Since $\beta\le6\cdot2^d$ and $F_3\ge18$, add
+$(6\cdot2^d-\beta)(F_3-18)\ge0$ on the left and use $h=u+d-1$.
+This gives the claimed reserve with the term $12u+48+10x_0$.
+
+At $d=9$, $12u+48=384$. If $F_3\ge19$, the extra unit alone
+pays 512. Otherwise $F_3=18$. The volume congruence forces $x_0$
+even. If $x_0=0$, then $2x_1+4x_2\equiv6\pmod8$ and
+$2x_1+x_2=18$, leaving $x_1=3$ or $7$. These cases require
+$x_2\ge16$ or $6$, respectively, by the matching and sparse-axis
+bounds, both impossible. Therefore $10x_0\ge20$.
+
+Apply the $4G$ branch of Theorem~\ref{th:refund}. In a violation,
+$D\ge2^d(24s+72)+4b_d$. Combine this with
+$4D\le2^d(P'+P'_*)$ and round up, using
+$2^d(r_d-1)<16b_d$. For the mixed test, substitute the new
+bound on $D$ into~\eqref{eq:mixed-capacity}: at $d=9,H=8$ the
+extra amount is $404/8$, rounded up to 51. Since $c_b\le222$,
+$8\cdot4+222\cdot7=1586<1587$ proves the last claim.
+\end{proof}
+
+In the Lean namespace \texttt{Foot.Offset.Free.Rise}, the layer
+comparison is in \texttt{layers}, \texttt{comparison} and
+\texttt{boost}. The reserve and its applications are in
+\texttt{saved}, \texttt{nine}, \texttt{mass}, \texttt{pay},
+\texttt{amount} and \texttt{nine\_pairs}. See \texttt{mix},
+\texttt{settle} and \texttt{seven} for the mixed test.

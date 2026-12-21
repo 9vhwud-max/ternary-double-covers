@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{232}{255}\,2^d=\left(\frac{10}{11}+\frac{2}{2805}\right)2^d.$
+$m>\frac{918}{1009}\,2^d=\left(\frac{10}{11}+\frac{8}{11099}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,15 @@ $m>\frac{232}{255}\,2^d=\left(\frac{10}{11}+\frac{2}{2805}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 补集盈余、剩余盒对与一个反例族（附录 AK）
+
+[附录 AK](paper/returns.tex)区分两个问题：是否能保证 $A\ge2B$，以及能否单靠附录 AJ 的预留量 $C=4\cdot 2^d F_3+W$ 支付全部剩余费用 $D$。前者等价于原猜想，后者作为对任意覆盖的要求已被否定。
+
+- **原支付判据并非必要。** 对每个整数 $k\ge0$，在 $d=31+2k$ 维都有[五轴受限的精确双覆盖](Ternary/CylinderTest.lean)，满足 $2^k C<D$，且至少有 $2^{d-5}$ 对不同的[剩余盒对](Ternary/CylinderPairs.lean)。每对在同一窗口的五个方向都有共同补全，每条线上三盒合计至少 15 个双元素侧。盒数是 $269\cdot2^{d-5}>2^d$，所以这**不是原猜想的反例**，也没有排除只针对小覆盖的证明。
+- **新的支付来源。** [重窗盈余](Ternary/Cushion.lean) $\mathcal H$ 足以支付整个反例族的 $D$。另有[可以与低秩盈余同时计入的余额](Ternary/ExtraReserve.lean) $\mathcal J$。任意维数都满足 $8B+\max\{C,\mathcal H,4(2^dF_3+G)+\mathcal J\}\le4A+D$。若最大项至少为 $D$ 即可推出原下界，但未证明总是如此。
+- **不限制分量大小。** [分层估计](Ternary/RiseGlobal.lean)把九至十二维反例所需的剩余盒对数依次提高到 199、196、195、194，十三维及以上仍为 193。九维若只有 199 对，就必须有 $\mathcal J\le176$。若能用七个补全盒和四对盒子完成[混合分配](Ternary/RiseMix.lean)，也可推出 $m\ge512$。
+- **五轴上限下。** [普通行计数](Ternary/GrowFinal.lean)将足够的预留量从 $23\cdot4^d$ 降至 $(9600/443)\cdot4^d$，并给出包含晚秩洞的更强判据。无需直接找出所有亏损岛：[逐线检验](paper/outerpay.tex)后，若含弱线的生产连通片合计占比至多 $4851/10691$，则 [联合估计](Ternary/Fuse.lean)给出 $m>2^d$。九维五轴受限反例至少需要 122045 个弱区窗口、89023 次标记和 348 个复用槽。
 
 ## 沿实际盒边抵消联合费用（附录 AJ）
 
@@ -207,7 +216,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1449 个声明的公理依赖。1418 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，12 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1559 个声明的公理依赖。1526 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，6 个仅用 `propext` 和 `Classical.choice`，13 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -249,4 +258,6 @@ Appendix AI proves an exact balance across arbitrary window sets. Without a size
 
 Appendix AJ cancels charges along actual box edges. In any counterexample at least 193 distinct pairs survive the payments; each has at least nine pair sides in total. At residual degree four, a supporting triple has at least fourteen pair sides. A mixed criterion lets each remaining window use either pair records or completing boxes, with joint accounting across islands. Under the five-axis cap the strict bound improves to $255m>232\cdot2^d$. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
-**Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.
+Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the sufficient exterior threshold to $(9600/443)4^d$ and proves a separate criterion from the productive components containing weak lines. Without a graph restriction a nine-dimensional counterexample must have at least 199 residual pairs. The test $D\le4\cdot2^d F_3+W$ fails by unbounded factors even under the five-axis cap, despite simultaneous completions in five directions. A heavy-window reserve pays for this family. These examples do not violate the conjecture.
+
+**Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

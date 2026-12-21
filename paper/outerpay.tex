@@ -1,0 +1,99 @@
+\subsection{Certifying the exterior by screening individual lines}
+\label{sec:outerpay}
+
+Assume the five-axis cap. Write $P=2^d$, $V=4^d$,
+$M=Pm$. Let $R$ be the exterior in Theorem~\ref{th:high-bound}
+and put $E_R=15|R|+2U+2H_R$. Here $t$ denotes productive degree.
+The following test does not start by computing $R$ or the deficits
+of its complementary islands.
+
+On a productive line, each of its three positives offers the amount
+\[
+ b(t)+32(N-2),\qquad
+ (b(1),b(2),b(3),b(4),b(5))=(142,111,74,55,44).
+\]
+The hole asks for 258 when its degree is one, and 129 otherwise.
+Call a line weak if the three offers do not meet the ask.
+Let $\Omega$ be the union of the productive connected components containing
+a weak line. Write $K=\Omega^c$, $I$ for the number of windows of
+degree zero, and $G_K=\sum_{x\in K}(N(x)-2)_+$.
+
+\begin{theorem}\label{th:outerpay}
+Every weak line has mass six, a degree-one hole and a sum of positive
+degrees at least nine. Its axis belongs to a component of size
+at least four. Moreover $K\subseteq R$ and
+\begin{align*}
+ E_R &\ge 240N_K-225|K|-80S_K \ge 33|K|+142I+80G_K,\\
+ 258 E_R &\ge 6600N_K+31950I+18000G_K ,
+\end{align*}
+where $N_K$ is total mass and $S_K$ counts positives of degree
+at most one. In particular $33|\Omega|\le10V+142I+80G_K$ suffices for
+$m>2^d$.
+\end{theorem}
+
+\begin{proof}
+Three offers always sum to at least 132. A line of mass greater
+than six has mass at least ten by the residue identity, hence
+receives at least $132+32\cdot4=260$. For positive degrees
+summing to at most eight, the minimum base sum is 259, attained
+by $(2,3,3)$. With at most three axes in the component and a
+degree-one hole, the transverse pressure bound gives a sum
+at most seven.
+
+On any closed set $J\subseteq K$ sum the accepted offers.
+At each hole the asks total at least 258. At a positive of
+degree $t>0$, the sum of its offers plus
+$258+80\ind_{t\le1}+80(N-2)$ is at most $240N$, by the five
+entries in the table. At degree zero no offer is made and
+another 142 can be retained; every hole is on a productive line.
+Thus, writing $I_J,G_J$ for the corresponding restricted counts,
+\[
+ 258|J|+80S_J+142I_J+80G_J\le240N_J .
+\]
+This implies $120|J|+40S_J+H_J\le120N_J$: use $H_J\le4N_J$
+and $S_J\le|J|$. No adjusted-deficit island can therefore meet
+$K$, since it would be entirely in $K$. Every isolated window
+belongs to $K$.
+
+For a closed subset of $R$ the adjusted balance is nonnegative,
+by summation over its islands and isolated positives. Apply this
+to $R\setminus K$. In the identity
+$E_R=240N_R-225|R|-80S_R$ its contribution can be dropped.
+This proves the first bound. Using $2S_K\le N_K$ also gives
+$E_R\ge200N_K-225|K|$. Multiply this by 33 and the first lower
+bound in terms of $|K|$ by 225, then add. The sufficient
+condition follows from Theorem~\ref{th:high-bound}.
+\end{proof}
+
+\begin{theorem}\label{th:outerpay-box}
+For $m\le P$, write $s=P-m$. Then
+\begin{align*}
+ 33|\Omega|&>10V+255Ps+142I+80G_K,\\
+ 1100N_\Omega&>111V+9865Ps+5325I+3000G_K.
+\end{align*}
+Charge one slot per occurrence marking any window of $\Omega$.
+Give it a second slot only if, for each axis $j$, it marks two
+windows of $\Omega$ differing only on $j$. If $J$ is the resulting
+slot count, then
+\[
+                         550J>111P+9865s .
+\]
+In dimension nine a violation under the cap thus requires
+$|\Omega|\ge83394$, $N_\Omega\ge31045$, and $J\ge122$.
+\end{theorem}
+\begin{proof}
+Substitute $E_R<255M-232V$ in Theorem~\ref{th:outerpay}, using
+$N_K=M-N_\Omega$. A two-slot occurrence marks at most $P$ windows.
+For a one-slot occurrence choose a failing axis. Each line on
+that axis meeting its marked cube meets it twice, but at most
+one of those marks is in $\Omega$. Thus $2N_\Omega\le PJ$. These counts
+allow the two marks in a parallel pair to belong to different
+islands.
+\end{proof}
+
+In Lean see \texttt{Foot.Offset.OuterPay}. The main steps are
+\texttt{shape}, \texttt{region}, \texttt{exterior},
+\texttt{retained} and \texttt{threshold}. The last theorem uses
+\texttt{scarce}, \texttt{capacity}, \texttt{required} and
+\texttt{nine}. The test \texttt{clearing} still requires an
+upper bound on the weak region or its slot count.

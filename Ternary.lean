@@ -65,6 +65,9 @@ import Ternary.BoostFloor
 import Ternary.OrbitNine
 import Ternary.HighFinal
 import Ternary.CrossNine
+import Ternary.CylinderTest
+import Ternary.ExtraReserve
+import Ternary.Fuse
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -183,5 +186,11 @@ import Ternary.CrossNine
 * `Ternary.Active.Refine.Foot.Offset.Free.Cross.shape`: high neighbours at four-way residuals.
 * `Ternary.Active.Refine.Foot.Offset.Free.Cross.enough`: combined pair and completer criterion.
 * `Ternary.Active.Refine.Foot.Offset.High.uniform`: strict 232/255 ratio under the five-axis cap.
+* `Ternary.Active.Refine.Foot.Offset.Grow.uniform`: strict 918/1009 ratio at cap five.
+* `Ternary.Active.Refine.Foot.Offset.Fuse.nine`: 122045 windows in the weak closure.
+* `Ternary.Active.Refine.Foot.Offset.Free.Rise.nine_pairs`: 199 residual pairs in dimension nine.
+* `Ternary.Active.Refine.Foot.Offset.Free.Spare.clearing`: additional high-rank savings.
+* `Ternary.Active.Refine.Foot.Offset.Free.Cylinder.contrast`: the original residual test fails
+  by an unbounded factor, even at cap five; the heavy-window test passes on this family.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

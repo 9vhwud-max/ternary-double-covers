@@ -1,0 +1,139 @@
+\subsection{Occupancy of ordinary rows and a lower exterior threshold}
+\label{sec:grow}
+
+Assume that each strongly connected component has at most five axes.
+Keep the notation of Section~\ref{sec:high-ratio}, except that
+$B_D^{\rm late}$ denotes the number of later-rank holes in a set $D$.
+Reserve $B$ without a superscript for the \emph{total} unrestricted
+pair charge in~\eqref{eq:free-balance}. For the complement $R$ of
+the adjusted-deficit union put
+\[
+   X=U+H_R,\qquad E_R=15|R|+2X,\qquad
+   Y=443E_R+2955|R|+160S_R+28800B_R^{\rm late}.
+\]
+In particular $E_R$ is the entire exterior term of
+Theorem~\ref{th:high-bound}, not the unused price of an island.
+
+\begin{theorem}\label{th:grow}
+The following inequalities hold simultaneously:
+\begin{align*}
+ 2754V+172|R|+24X+960B_R^{\rm late}&<3027M,\\
+ 96720V+Y&<106320M,\\
+ 53160(2B-A)+3Y&<28800V .
+\end{align*}
+Thus $1009m>918\cdot2^d$. The condition $Y\ge9600V$
+suffices for $A>2B$ and $m>2^d$. In particular it suffices to
+have $E_R\ge(9600/443)V$, instead of $23V$.
+\end{theorem}
+
+\begin{proof}
+On one productive island containing a hole use $Z,P,J,S,E,G,q$
+as in the proof of Theorem~\ref{th:high-bound}, writing $b$ for
+the local count of later-rank holes. In particular $v=Z+P$,
+$G=n-2P$ and $q=6n+Z+b-6v$.
+
+\emph{Scoring a row by the number of occupied positions.}
+Call a line strong if it is pure strained and its hole leaves
+fewer than four units unused. Let $T'$ count such lines. They
+need not be maximal. Every positive position on a strong line
+has productive degree at least three: its three positive shares
+sum to less than $54$, each is at least $12$, and a degree at
+most two would require a share at least $30$.
+Every strong line meets each of its four rivals, by strain.
+Each hole not counted by $T'$ leaves at least four units unused;
+if $E<20$ some hole leaves ten by Theorem~\ref{th:contact-spread}.
+Thus
+\begin{equation}\label{eq:grow-e}
+                 4(Z-T')+6\ind_{E<20}\le E .
+\end{equation}
+
+Suppose now that $J=b=0$. For each positive window let $p$ be
+its productive degree and $u$ the number of strong lines through
+it. Each strong incidence is in the ordinary part of the component
+fibre. Indeed all productive lines have star holes, and the crossing
+with each rival forces the corresponding transverse coordinate to be
+ordinary, as in the frozen-star argument. For each component
+direction $j$ give the position score one if $u\ge3$ or if its
+$j$-line is strong; otherwise score zero. Give no score to holes
+or positions outside the island.
+
+A row in direction $j$ with any score has three ordinary positions.
+If it is strong it scores at most three. Otherwise the sum of $u$
+over its ordinary positions is at most eight. To see this, fix
+$k\ne j$ in the component. If any strong $k$-line meets this
+row, move on that line to a crossing with a productive $j$-line.
+At the latter's star hole the $k$-field is even. This field is
+constant along $k$, so transverse parity permits at most two
+letters on the original row with a strong $k$-line.
+Summing over the four rivals proves the bound of eight, hence
+at most two positions score on a row that is not strong.
+There are at most $5\cdot3^4$ ordinary rows, counting directions.
+The total score is therefore at most $810+T'$.
+
+At a positive window, its total score plus $3(p-u)$ plus twice
+its single indicator is at least five. For $u\ge3$ all five
+directions score. For $u=1,2$ use $p\ge3$; for $u=0$ use $p\ge1$
+since this is a connected island with a hole. Now $\sum p=3Z$
+and $\sum u=3T'$. We obtain
+\begin{equation}\label{eq:grow-area}
+          5P+8T'\le810+9Z+2S,\qquad
+          19Z+5q\le4860+48(Z-T')+12S+30G .
+\end{equation}
+The second form follows by eliminating $P$.
+
+\emph{Two local rates.}
+We claim
+\begin{align*}
+ 4Z+1176S+273G&\le550q+410b,\\
+ Z+294S+80G&\le161q+79b .
+\end{align*}
+For $q\ge6$, use the same starting bounds on $Z$ and $G$ as in
+Section~\ref{sec:high-ratio}. They yield
+\[
+ 10Z+2940S+800G\le2916+385q+1696S\le2916+885q
+\]
+since $S\le5q/17$. This suffices for both rates.
+For $1\le q\le5$, use the integer cases in that section with
+two improvements:
+\begin{itemize}
+\item For $q=2$, $b=0$ one has $J=S=G=0$ and $E\le20$.
+By~\eqref{eq:grow-e}, $Z-T'\le5$. Equation~\eqref{eq:grow-area}
+gives $19Z\le5090$, hence $Z\le266$ using $Z\equiv2\pmod6$.
+\item For $q=4$, $S=1$, $b=0$ one has $J=G=0$ and $E\le16$.
+This time $Z-T'\le2$, so $19Z\le4948$. Using $Z\equiv4\pmod6$
+gives $Z\le256$.
+\end{itemize}
+Substitution gives both rates. In particular when $q=b=1$ each
+allows $Z=240$, and the first allows $Z=256$ in the second
+improved case. Eliminating $q,G$ yields
+\[
+  2754v+1176S\le3027n+960b,\qquad
+  806v+294S\le886n+240b .
+\]
+The inequalities persist on any union closed under productive
+lines, since they also hold at isolated positives.
+
+\emph{Exterior terms.}
+For either set of coefficients $(a,c,e,f)$ in
+$av+cS\le en+fb$, and for \emph{any} productively closed
+exterior $D$, applying this bound on $D^c$ gives
+\[
+ aV + en_D + fB_D^{\rm late} < eM+a|D|+cS_D .
+\]
+Indeed the global late-hole count is at most $11S/9$, and $S\ge1$.
+Take $D=R$ and substitute $120n_R=120|R|+40S_R+X$.
+For the first rate, $2S_R\le n_R$ gives the stated bound.
+For the second, multiply by $120$ and keep the $S_R$ term,
+obtaining $96720V+Y<106320M$. Finally substitute
+$6(V-M)=2B-A$ in this last inequality and multiply by three.
+\end{proof}
+
+The Lean namespace is \texttt{Foot.Offset.Grow}.
+See \texttt{GrowBase} for the incidence counts,
+\texttt{GrowRows} for the row score, \texttt{GrowArea} for
+\texttt{area} and \texttt{waste}, and \texttt{GrowLocal} for
+\texttt{island}. In \texttt{GrowFinal}, see \texttt{closed},
+\texttt{exterior}, \texttt{conserved}, \texttt{uniform},
+\texttt{enough}, \texttt{charge} and \texttt{settles}.
+The threshold is sufficient; no lower bound of $9600V$ on $Y$
+is assumed in the ratio or established here.

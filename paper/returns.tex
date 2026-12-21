@@ -1,0 +1,150 @@
+\section{Exterior credit and a limit of the residual test}
+\label{app:returns}
+
+The sufficient condition in Theorem~\ref{th:refund} is not necessary.
+In fact, its two sides can differ by an arbitrarily large factor in
+the wrong direction. This remains true for genuine covers with the
+five-axis cap and with many simultaneous three-box completions.
+First we lower the exterior threshold under the cap. We then return
+to unrestricted degrees and retain two further sources of credit.
+Throughout, $V=4^d$ and $M=2^dm$.
+
+\input{grow.tex}
+\input{outerpay.tex}
+\input{fuse.tex}
+\input{rise.tex}
+
+\subsection{Heavy windows and unspent high-rank tickets}
+\label{sec:cushion}
+
+Use the unrestricted degree $t$, the mass $N$ and the low-rank
+multiplicity $p$ of Appendix~\ref{app:rebates}. Put
+$C=4\cdot 2^dF_3+W$. Define
+\begin{align*}
+ h(x)&=\big(16(N-2)_+-8(t-5)_+\big)_+,\\
+ j(x)&=\big(16(N-\max\{2,p\})_+-8(t-5)_+\big)_+
+          +4(2-p)_+(2-t)_+\quad(N>0),
+\end{align*}
+and $j(x)=0$ at holes. Write $\mathcal H=\sum_x h(x)$ and
+$\mathcal J=\sum_x j(x)$. Neither requires choosing a set of islands.
+
+\begin{theorem}\label{th:cushion}
+Every exact double cover satisfies
+\[
+ 8B+\max\{C,\mathcal H,4(2^dF_3+G)+\mathcal J\}\le4A+D .
+\]
+In particular, if the maximum covers $D$, then $A\ge2B$ and
+$m\ge2^d$. In a violation with $s=2^d-m>0$ one must have
+\[
+ 2^d(P'+P'_*)\ge2^d(96s+288)+16b_d+4\mathcal J .
+\]
+In dimension nine this implies $50768+\mathcal J\le128(P'+P'_*)$.
+Thus a violation with just 199 residual pairs allows
+$\mathcal J\le176$.
+\end{theorem}
+
+\begin{proof}
+For the second entry of the maximum use
+\[
+  24+8t+O_4+h(x)
+       \le 24N+24\ind_{N=0}+D(x)+I_4 .
+\]
+At holes $t=O_4=0$. At positives with $t\le2$ use $O_4\le4N$.
+For $t\ge3$ we have $O_4=0$. Use $D(x)+I_4\ge8e(x)$ when
+$h(x)=0$; otherwise $N\ge4$ and $8t+h(x)\le16N+8\le24(N-1)$.
+Sum, cancel equal payments and use $\sum t\ge3Z$, where $Z$
+counts holes. This gives $24V+\mathcal H\le24M+D$.
+
+For the last entry, add $j(x)$ on the left of the pointwise
+$4G$ inequality in Theorem~\ref{th:refund}. Holes require no
+change. At $p=0$ and $t\ge3$ the preceding argument works since
+$j=h$ and the incoming low-rank transfers cover the trace bonus.
+For $p=0$, $t\le2$ the slack after tickets is at least
+$20N-24-8t$, enough for $16(N-2)+8(2-t)$. For $p=1$ we have
+$t\le3$. At $t\le2$ the slack is at least $20N-32-4t$, enough
+for $16(N-2)+4(2-t)$; at $t=3$ it is at least $24(N-2)$.
+For $p\ge2$ the slack is at least $20(N-p)$ since
+$O_4\le4(N-p)$. This proves the additive claim.
+Sum and use the balance identity. The first entry is
+Theorem~\ref{th:refund}. Finally use Theorem~\ref{th:rise}
+and $4D\le2^d(P'+P'_*)$ from the residual capacity estimate.
+\end{proof}
+
+\subsection{A family with arbitrarily large unpaid residuals}
+\label{sec:cylinder}
+
+\begin{theorem}\label{th:cylinder}
+For every integer $k\ge0$ there is an exact double cover in
+$d=31+2k$ dimensions, with each strongly connected component of
+size at most five, such that
+\[
+      m=269\cdot 2^{d-5}>2^d,\qquad 2^k C<D<\mathcal H .
+\]
+At least $2^{d-5}$ distinct residual pairs, even after identifying
+reversals, occur at mass-two windows of degree five with $D(x)=16$.
+On \emph{each} of the five outgoing axes there is a third actual box
+marking the two other ordinary positions. Each two of the three boxes
+have at least ten pair sides in total and all three at least fifteen.
+\end{theorem}
+
+\begin{proof}
+Start with the 269-box cover in Theorem~\ref{th:wheel}. Call a
+window hard if it has mass two, degree five and on every outgoing
+axis all three ordinary positions have degree at least three.
+Its tickets all vanish on the incoming edges, so $D(x)=16$.
+The origin is hard: on the five central lines the three ordinary
+degrees are $(5,3,3)$ in letter order. This follows by checking
+the fields of the seven pair boxes at the fifteen positions
+(the singleton fillers do not contribute to the fields) and the
+star holes on their odd directions. The finite check is in
+\texttt{CylinderCore}.
+
+Extend once by taking the product with the partition
+$\{0\},\{1,2\}$ on a new axis. This doubles the number of boxes
+and preserves exact multiplicity. Each old window has four lifts
+with unchanged mass: exactly one new side has odd intersection
+with each new symbol. The old field parities are unchanged and
+the new field is even by exact double coverage. Thus degrees are
+unchanged, hard windows lift fourfold, and the new axis has no
+outgoing arrow. Every path between old axes projects to an old
+path, so the component bound persists. After $r$ steps we obtain
+a cover $L_r$ with $d=5+r$ and $D\ge16\cdot4^r$.
+
+Consider only records seen at hard windows. Both marking boxes
+are used there. On each outgoing axis apply Lemma~\ref{lem:slots}
+with degrees at least $5,3,3$. Each two-box sum is at least ten;
+adding the three inequalities gives the triple bound.
+Let $a$ count these distinct records and $a_*$ their flexible
+members. Apply the pair capacity estimate to the restricted list:
+the local residuals at hard windows are covered by eight times
+their local pair charges, and elsewhere we ask for zero. Thus
+\[
+    4\cdot16\cdot4^r\le2^{5+r}(a+a_*)\le 2^{6+r}a .
+\]
+This proves $a\ge2^r$ without treating disjoint windows as
+automatically giving different records.
+
+Now let $U$ count occurrences of rank at most three. In any
+dimension $F_3\le3U$ and $G\le6\cdot2^dU$: each low occurrence
+has $2^d$ marks and sends at most three units per mark in the
+low-trace transfer. A window counted by $J_3$ has a low mark,
+so $J_3\le2^dU$ as well. Hence $C\le36\cdot2^dU$.
+For $L_r$ the rank cutoff gives
+$U\le269\sum_{i=0}^3\binom ri$: each two-letter extension raises
+rank by one. For $r=26+2k$, the four partial sums through
+indices $0,1,2,3$ are bounded entrywise by
+$2^k(1,27,352,2952)$. At $k=0$ this is equality; two applications
+of Pascal's rule send the vector below twice itself. Consequently
+\[
+ 2^k C\le2^k\cdot36\cdot2^{5+r}\cdot269\cdot2952\cdot2^k
+          <16\cdot4^r .
+\]
+Finally all degrees in this family are at most five, so
+$D\le16V$ and $\mathcal H\ge16M-32V$. Here $M/V=269/32$,
+giving $\mathcal H>D$.
+\end{proof}
+
+The family rules out a universal bound on $D$ by any fixed
+multiple of $C$. It does not rule out a bound restricted to
+small covers. In particular, it does not refute the original
+conjecture or establish unconditional compensation.

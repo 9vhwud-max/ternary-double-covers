@@ -1,0 +1,60 @@
+\subsection{Applying the row estimates only on the weak closure}
+\label{sec:fuse}
+
+Continue to assume the five-axis cap. Use $\Omega,K,I,G_K,J$ as
+in Section~\ref{sec:outerpay}. Write $w=|\Omega|$, $n=N_\Omega$,
+$F=142I+80G_K$, and let $P=2^d$.
+
+\begin{theorem}\label{th:fuse}
+If $m\le P$ and $s=P-m$, then
+\begin{align*}
+ 21382w &>539(18V+240Ps+F),\\
+ 47072n &>15392V+303784Ps+1171F+22744G_K,\\
+ 47072J &>30784P+607568s .
+\end{align*}
+In particular, $w\le (4851/10691)V$ suffices for $m>P$.
+In dimension nine a violation of $m\ge512$ requires
+$w\ge122045$, $n\ge89023$, and $J\ge348$.
+\end{theorem}
+
+\begin{proof}
+Instead of passing through $E_R$, use the two exterior estimates
+in the proof of Theorem~\ref{th:grow} with exterior $K$. Subtract
+its size and mass from the respective totals and drop its
+nonnegative late-hole terms. With $S=S_K$ this gives
+\[
+   2754w<3027n+1176S,\qquad
+    806w<886n+294S.
+\]
+The line test on $K$ gives
+$258(V-w)+80S+F\le240(V-Ps-n)$. Eliminating $S$ yields, for
+$T=18V+240Ps+F$,
+\[
+ 1176T+40080n<83088w,\qquad 294T<11372w+320n .
+\]
+Multiply the first by 4 and the second by 501 and add to get
+the bound on $w$.
+
+To bound $n$ one must upper-bound $S$ also when $K$ carries
+many marks. Count incidences of productive lines on $K$.
+Each hole has at least one incidence, and each line has three
+positive positions. At a positive the degree is at most five,
+or at most one if counted in $S$. If $p$ is the number of
+positives in $K$, then
+\[
+  3(|K|-p)\le5p-4S,\qquad
+  3|K|+4S+4G_K\le4N_K
+\]
+by $N_K=2p+G_K$. Substituting in the second exterior estimate
+gives
+\[
+   2342w+1176Ps+1176G_K<2368n+294V .
+\]
+Eliminate $w$ using $294T<11372w+320n$. The slot bound now
+follows from $2n\le PJ$. For dimension nine set $P=512$ and
+use $s\ge1$.
+\end{proof}
+
+In Lean see \texttt{Foot.Offset.Fuse}: \texttt{rates},
+\texttt{singles}, \texttt{combined}, \texttt{required},
+\texttt{clearing}, and \texttt{nine}.
