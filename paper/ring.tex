@@ -1,0 +1,177 @@
+\section{Joint completion of the five cycles and payment across islands}
+\label{app:ring}
+
+Assume the five-axis component bound. We distinguish three
+questions: how much mass lies above a single cycle, where
+several cycles force \emph{heavy} windows, and how many times
+the resulting surplus can be spent. They have different answers.
+In particular the heavy windows used below need not belong to
+the island of the crossing.
+
+\input{ringcorners.tex}
+
+\subsection{Five simultaneous cycles}
+\label{sec:ring}
+
+Consider $D'(x)>18$ under both neighbourhood hypotheses of
+Theorem~\ref{th:hub-tournament}: the productive lines through
+the switched neighbours have a star hole and the same-box
+two-change corners are light. Call this a \emph{regular crossing}
+in this section. Theorem~\ref{th:junction-extra} gives
+$D'(x)=24$ and five lines of type $335$. Label the five directions
+cyclically so that $i$ beats $i+1,i+2$ modulo five. To see this,
+choose $0$, order its two out-neighbours $1\to2$ and its two
+in-neighbours $3\to4$. Vertex 2 already has two losses and 3
+two wins; the last edges follow from outdegree two. The cycles
+are
+\[
+                    T_i=(i,i+1,i+3).
+\]
+All five are directed, and the count of ordered cycles is 15.
+
+On each of these axes denote the old letter by 0 and the letters
+switched by $b,c$ by 1 and 2 respectively. These are three
+different ordinary letters. The symbols are local labels; all
+unlisted coordinates remain those of $x$. The seven initial
+carriers have projected sides
+\[
+ b=(01)^5,\quad c=(02)^5,\qquad
+ e_i=(12,02,02,01,01)\quad\text{starting at axis }i.
+\]
+Here and below two juxtaposed symbols in a side denote a set,
+not a word. Call a cycle \emph{wide} if some actual box with
+exact rejection set $T_i$ marks all eight binary corners of
+that cycle and has pair sides on all five axes. Let $w$ count
+wide cycles. Outside the five axes we require no pair condition.
+Such a box has sides $12$ on $T_i$; on the two remaining axes
+$i+2,i+4$ its sides have the form $0u_i,0v_i$ with
+$u_i,v_i\in\{1,2\}$. Choose just one such box per wide cycle.
+Distinct cycles give distinct boxes, none among the original
+seven, by their rejection sets.
+
+\begin{theorem}\label{th:ring15}
+Let $B$ count heavy windows among the 15 rotations of
+$11220,11221,11222$. Then $w\le2+B$. In particular, with no
+heavy window on these five rows at least three cycles must
+lack a wide completion.
+\end{theorem}
+\begin{proof}
+We describe row zero, $1122a$, and rotate the argument. At
+$a=0$ both $e_1,e_2$ mark the window. At $a=1$ there is a mark
+from $e_1$ and at $a=2$ one from $e_2$. Write $h_0=1$ if a
+wide completion at $T_0$ has $u_0=2$ or one at $T_2$ has
+$v_2=1$, and zero otherwise. Use existence, even if the
+completion was not the chosen one. Such a box gives a third
+mark at $11220$ and also marks at least one of the other two
+positions. Three distinct actual marks imply $N\ge4$ by parity.
+
+Write $g_i=1$ when $T_i$ admits a wide completion of type
+$(u_i,v_i)=(1,2)$, and zero otherwise. Either of the completions
+counted by $g_3,g_4$ marks \emph{both} $11221$ and $11222$.
+Thus with $B_i$ the heavy count on row $i$ and $w_i$ its
+wide-cycle indicator we have
+\[
+ h_i\le B_i,\quad 2h_i+g_{i+3}+g_{i+4}\le B_i+1,\qquad
+ w_i\le h_i+h_{i+3}+g_i .
+\]
+For the last inequality, if neither adverse side occurs, a wide
+completion must be of type $(1,2)$. For the middle one, a
+single adverse box and a single completion of type $(1,2)$
+from the two indicated cycles have at least one common
+extension; two of the latter completions force both extensions
+heavy without using the adverse box.
+
+Write $h=\sum h_i$, $g=\sum g_i$. If $w\ge B+3$ then $B\le2$,
+$2h+2g\le B+5$ and $B+3\le2h+g$. Since $h\le B$, we must
+have $h=B$, $h+g=3$ and $w=2h+g$. Thus $h>0$, $g>0$ and the
+last inequality is an equality at every index. For $g_j=1$
+that equality excludes $h_j,h_{j+3}$, while $B_i=h_i$ and the
+middle inequality exclude $h_{j+1},h_{j+2}$. Only $h_{j+4}$
+can be nonzero. This forces $h=1$ and precludes two different
+$j$, a contradiction. All 15 positions are distinct, as can
+also be checked directly on the words.
+\end{proof}
+
+\begin{theorem}\label{th:ring22}
+Let $F(x)$ count heavy windows obtained by switching
+\emph{all five} gold coordinates to other ordinary letters.
+Then $w\le3+F(x)$. In particular five wide cycles force at
+least two distinct such windows, and even four force one.
+\end{theorem}
+\begin{proof}
+Here is the entire finite test. Encode each wide cycle by
+$11,12,21,22$ according to the chosen $(u_i,v_i)$, and use a
+blank for any missing cycle. At a binary word $p$ a nonblank
+code at $i$ supplies a mark if
+\[
+                 (u_i,v_i)=(p_{i+2},p_{i+4}).
+\]
+This uses both outer sides and the simultaneous eight-corner
+support; independent endpoint completions need not work.
+Use the following sufficient tests, rotating all indices
+and words together except for the two constant words.
+\[
+\begin{array}{c|ccccc|l}
+p &0&1&2&3&4&\text{trigger}\\\hline
+11221&21&21&11&12&12&\text{at least two matches}\\
+11222&22&21&21&12&12&\text{at least two matches}\\
+11112&-&11&-&11&11&\text{all three shown}\\
+22221&-&22&-&22&22&\text{all three shown}\\
+11111&11&11&11&11&11&\text{at least two matches}\\
+22222&22&22&22&22&22&\text{at least two matches}
+\end{array}
+\]
+A dash is ignored, not a match with a blank. The first two
+rows already have one mark from $e_1,e_2$ respectively; the
+constant words have one from $b,c$. Thus every triggered word
+is heavy. The $4\cdot5+2=22$ words are distinct. For each
+of $5^5$ input vectors sum the four nonconstant tests on all
+five rotations, add the two constant tests once, and add the
+number of blanks. The result is at least two. This last
+inequality is checked by kernel reduction in \texttt{table5}.
+The map back to actual windows is injective on the tested
+positions, and each trigger is proved from membership of
+distinct boxes of the input list. Hence the test total without
+blanks is at most $F(x)$, as required.
+\end{proof}
+
+The two tests overlap at ten words: their heavy counts must
+not be added. If one cycle is not wide, take the two witnesses
+of Theorem~\ref{th:ring-corners}. Distinct witnesses give the
+split bound $M\ge24$. If the witnesses agree, an outer side is
+a singleton: the three cycle sides are already pairs. On
+replacing that outer letter by a star the same box still
+marks all eight corners, each of mass at least two. This is
+an alternative to wide support, not a claim of eight heavy
+windows.
+
+\input{ringbudget.tex}
+
+\subsection{An obstruction after the far payments}
+Let $O$ count expensive windows at which some choice of the two
+central marks exhibits a failure of a neighbourhood hypothesis
+or a cyclic labelling has a nonwide cycle with the split or
+starred alternative just described. Count the window once,
+not once per choice. A regular crossing with all five cycles
+wide contributes to $C$ of Corollary~\ref{cor:ring-far-nine}
+by Theorem~\ref{th:ring22}. Its charge drops from 24 to at
+most 15 under the far payment when $|J|\le5$. With several
+blocks the bounds of Theorem~\ref{th:ring-multiple} apply.
+In dimension nine we obtain the necessary condition
+\[
+            m<512\quad\Longrightarrow\quad
+            6145+4Y+C\le6U+2O .
+\]
+Indeed any expensive window not counted in $C$ is counted
+in $O$, so $W+B\le2C+2O$ in Corollary~\ref{cor:ring-far-nine}.
+In particular $U\le1024$ requires an obstruction. This does
+not assert that a regular crossing without five wide cycles
+has no heavy witnesses.
+
+\input{ringtight.tex}
+
+The uniform bound uses only the component cap, not wide
+completions or a bound on the number of blocks. We have not
+shown that the remaining charges can always be paid. Both
+the full five-axis case and the unrestricted conjecture remain
+open in this work.

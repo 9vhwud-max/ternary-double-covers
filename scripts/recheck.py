@@ -1226,7 +1226,51 @@ def gate_six():
     print("two-axis sampling: 69/67; six-axis cap with local blocks: 3706/3685")
 
 
+def ring():
+    # Only a cross-check. Expand actual projected product sets rather than
+    # implementing Lean's trigger table. Use 3 for the external star.
+    axes = range(5)
+
+    def rotate(p, r):
+        return p[-r:] + p[:-r]
+
+    def points(box):
+        return set(map(''.join, product(*box)))
+
+    base = [points(('0'+j,)*5) for j in '12']
+    for i in axes:
+        base.append(points(tuple('12' if i == j else
+                                 '02' if (j-i) % 5 in (1, 2) else '01' for j in axes)))
+    bars = {rotate('1122'+s, i) for i in axes for s in '012'}
+    far = {rotate(p, i) for p in ('11221', '11222', '11112', '22221',
+                                    '11111', '22222') for i in axes}
+    check((len(bars), len(far)) == (15, 22), 'distinct labelled sites')
+    sites = sorted(bars | far)
+    start = [sum(p in t for t in base) for p in sites]
+    wings = []
+    for i in axes:
+        row = {}
+        for u, v in product('123', repeat=2):
+            support = points(rotate(('12', '12', '0'+u, '12', '0'+v), i))
+            row[u+v] = [j for j, p in enumerate(sites) if p in support]
+        wings.append(row)
+    seen = 0
+    for choices in product(*wings):
+        wide = sum('3' not in m for m in choices)
+        counts = start.copy()
+        for i, code in enumerate(choices):
+            for j in wings[i][code]:
+                counts[j] += 1
+        heavy = {p for p, n in zip(sites, counts) if n >= 3}
+        check(wide <= 2 + len(heavy & bars), ('bar', choices))
+        check(wide <= 3 + len(heavy & far), ('far', choices))
+        seen += 1
+    check(seen == 9**5 and 192*477 > 434*211, 'ring and uniform factors')
+    print("five cycles: 59049 projections, 15 bar sites, 22 far sites; cap five: 192/211")
+
+
 if __name__ == "__main__":
+    ring()
     junction()
     uniform_toll()
     binary_wall()

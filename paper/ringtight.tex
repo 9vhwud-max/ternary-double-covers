@@ -1,0 +1,205 @@
+\subsection{Half scores on the remaining productive rows}
+\label{sec:ringtight}
+
+Under the five-axis cap, retain the notation of
+Section~\ref{sec:hubtight}. The row argument there still leaves
+the possibility $q=2$, $b=0$, $Z=260$. We exclude it by changing
+both which lines we count and how we score the others.
+
+\begin{lemma}\label{lem:ringtight}
+Mark the pure strained lines whose unused price is less than seven,
+and let $U$ be their number in a productive island with a hole.
+Then $7(Z-U)\le E$, and if $J=b=0$,
+\[
+              10P+13U\le1620+15Z+5S .
+\]
+\end{lemma}
+\begin{proof}
+Each unmarked hole costs at least seven. The marked triples are
+$334,335,344$, so every positive on a marked line has productive
+degree at least three. As in Section~\ref{sec:grow}, all marked
+incidences at positives lie in the ordinary part of the component
+fibre. This uses only that each marked line meets all four rivals,
+not that its unused price is below four.
+
+At a positive let $p$ be its productive degree and $u$ the number
+of marked lines through it. Score nothing if $u=0$; otherwise give
+two to each marked direction, \emph{one} to each other productive
+direction, and two to each inactive component direction if $u\ge3$,
+zero otherwise. Only positives in the island score.
+A marked row scores six. An unmarked productive row scores at most
+three. On an inactive row, the transverse parity argument of
+Section~\ref{sec:grow} bounds the sum of $u$ by eight: for each of
+four rivals at most two ordinary letters carry a marked line.
+Hence at most two positions score and this row scores at most four.
+With at most $5\cdot3^4$ ordinary rows, the total score is at most
+$1620+2U$.
+
+The score of a positive plus $5(p-u)$ and five times its single
+indicator is at least ten. For $u=0$ use $p\ge1$; for $u=1,2$
+the score is $p+u$ with $p\ge3$; for $u\ge3$ it is $10-(p-u)$.
+Since $\sum p=3Z$ and $\sum u=3U$, summation proves the claim.
+\end{proof}
+
+\begin{theorem}\label{th:ringtight}
+Every such island satisfies
+\[
+           1272v+576S\le1398n+480b .
+\]
+Consequently, for every double cover under the five-axis cap,
+\[
+                      233m>212\cdot 2^d .
+\]
+\end{theorem}
+\begin{proof}
+Equivalently the island claim is
+$2Z+576S+126G\le254q+226b$.
+Use the numerical bounds of Theorem~\ref{th:hubtight}.
+For $q\ge8$ use $10Z+2880S+645G\le2916+323q+1847S$
+and $S\le5q/17$; for $q=7$ use $S\le2$ instead.
+For $3\le q\le6$, one has $Z\le330$ from
+$20Z\le5832+13E+120J$ and $12J+E\le10q$.
+At $q=3$ the sharper $Z\le311$ and $S=0$, $G\le1$ suffice.
+For $4\le q\le6$ use $S\le1$, $408S+300G\le120q$,
+and $b\ge1$ if $S=1$, $q=4$ by Lemma~\ref{lem:hubtight}.
+At $q=1$ use $b\ge1$ and $Z\le240$ when $b=1$.
+
+At $q=2$ we have $S=J=G=0$, $E\le20$; only $b=0$
+needs the row estimate. Now $6P=5Z+2$ and $Z-U\le2$, so
+\[
+             38Z+20\le9720+78(Z-U)\le9876 .
+\]
+Thus $Z<260$, and $Z\equiv2\pmod6$ gives $Z\le254$.
+The island estimate also holds at isolated positives.
+Sum as in Theorem~\ref{th:hubtight}, using the global inequality
+$5b\le6S$. Equality is impossible since 233 is odd and does not
+divide 212. The improvement in the ratio is $2/(233\cdot477)$.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.RingTight} see \texttt{least},
+\texttt{rows}, \texttt{area}, \texttt{waste}, \texttt{island}
+and \texttt{ratio}.
+
+\subsection{Directional rigidity and a simultaneous two-axis price}
+\label{sec:ringtight-strong}
+
+Two further constraints sharpen Theorem~\ref{th:ringtight}.
+The first compares an entire row of the contact matrix with its
+transpose. The second pays for two exceptional directions jointly.
+
+\begin{lemma}\label{lem:ringtight-rigid}
+Suppose $J=0$, $Z\ge3$ and $12P\le10Z+4$.
+The component has five directions, each with the same number of
+productive lines in the island. In particular $5\mid Z$.
+\end{lemma}
+\begin{proof}
+Let $r$ be the component size. For a direction $j$ let $n_j$ count
+its productive lines, so $\sum_j n_j=Z$. Let $C_{jk}$ count
+island positions productive in both $j$ and $k$, including the
+hole when $j=k$. Thus $C$ is symmetric. Counting contacts from
+the hole of each productive $j$-line gives
+\[
+   C_{jj}=4n_j,\qquad C_{jk}\le 2n_j \quad (k\ne j).
+\]
+Indeed the other direction does not serve that hole, so the
+transverse parity bound applies. Write $p$ for productive degree.
+Since $J=0$, holes have degree one and the positive degrees sum
+to $3Z$. Using $p^2\ge7p-12$ at positives gives
+\[
+  12Z-4\le22Z-12P\le Z+\sum_{\rm positive}p^2
+    =\sum_{j,k}C_{jk}\le (2r+2)Z .
+\]
+Thus $r=5$. Put $D_j=12n_j-\sum_k C_{jk}\ge0$;
+then $\sum_jD_j\le4$.
+Fix $k$. We have $2n_j\le D_j+2n_k$ for every $j$,
+since for $j\ne k$ the deficit $2n_j-C_{jk}$ is part of
+$D_j$ and $C_{jk}=C_{kj}\le2n_k$. Also
+$12n_k-D_k=\sum_j C_{kj}\le 2Z+2n_k$.
+Together these yield
+\[
+                 2Z-4\le10n_k\le2Z+4 .
+\]
+An interval of length eight contains at most one multiple of ten.
+\end{proof}
+
+\begin{lemma}\label{lem:ringtight-tariffs}
+Write $F$ for the number of holes with unused price at least ten,
+so $10F\le E$. Then
+\[
+       100Z+90S+60J\le120P+40F .
+\]
+If $J=0$ and $F\le2$, the term $40F$ can be replaced by $10F$.
+\end{lemma}
+\begin{proof}
+Offer $(30,60,40,30,20)$ on a productive incidence of degree
+one through five. In the second case only, raise the last entry
+to 30 on every direction serving an exceptional hole counted
+by $F$. There are at most two such directions since $J=0$.
+In either pricing system the total offer at a positive is at most
+120 minus 90 times its single indicator, including at degree five.
+For each nonexceptional hole the line is pure strained; the four
+triples $334,335,344,245$ receive at least $110,100,100,110$
+respectively. For each exceptional hole every productive line
+receives at least 60, or 90 under the second system. A hole with
+several productive directions is necessarily exceptional and
+receives at least 120 under the first system. These receipts give
+the two inequalities after summation.
+\end{proof}
+
+\begin{theorem}\label{th:ringtight-strong}
+Every productive island with a hole under the five-axis cap satisfies
+\[
+          192v+96S\le211n+80b .
+\]
+Consequently, without assumptions on independence or on arrows
+between components,
+\[
+                     211m>192\cdot2^d .
+\]
+\end{theorem}
+\begin{proof}
+After multiplying by six and eliminating $v,n$, the island
+inequality is
+\[
+             2Z+576S+114G\le230q+250b .
+\]
+Use $q=6P+6G+b-5Z$. Recall that $G$ is even by the carry
+formula. At $q=2$, $b=0$ we have $G=J=S=0$ and
+$12P=10Z+4$. The row bound gives $Z<260$, and
+Lemma~\ref{lem:ringtight-rigid} gives $5\mid Z$ if $Z\ge3$.
+Now $Z\equiv2\pmod6$ implies $Z\le230$. At $q=1$ use
+$b\ge1$ and $Z\le240$ when $b=1$ as before. The other cases
+for $q\le2$ follow from $20Z\le5832+13E+120J$.
+
+For $q\ge11$ use $10Z+2880S+645G\le2916+323q+1847S$
+and $S\le5q/17$. For $3\le q\le10$ use
+\[
+  408S+300G+84J+50b\le120q,\qquad
+  20Z\le5832+130q-312S,
+\]
+so $S\le2$. Here are the remaining integer cases.
+\begin{itemize}
+\item For $S=0$ these bounds suffice directly, using $G=0$
+at $q=3,4$, $G\le2$ at $5\le q\le7$, and $G\le4$ thereafter.
+\item For $S=1$ we have $q\ge4$ and $G=0$ up to $q=7$,
+then $G\le2$. At $q=4$ we have $J=0$, $E\le16$, $b\ge1$
+by Lemma~\ref{lem:hubtight} and $38Z+440\le9720+55E$.
+At $q=5$ a multiple hole would force $E\le14$, $F\le1$.
+The first tariff would then give $150\le20q+40F\le140$.
+Thus $J=0$; when $b=0$ use Lemma~\ref{lem:ringtight}
+with $Z-U\le3$ and $6P=5Z+5$ to get $Z\le280$.
+In all remaining cases the two displayed bounds suffice.
+\item For $S=2$ we have $q\ge7$ and $G=0$. At $q=7$
+the bounds $E+12J\le22$ and $480\le350+7E$ give
+$J=0$, $F\le2$. The second tariff yields
+$180\le20q+10F\le160$, impossible.
+At $8\le q\le10$ the two displayed bounds suffice.
+\end{itemize}
+Sum including isolated positives, use $5b\le6S$ globally, and
+exclude equality by odd divisibility as before.
+\end{proof}
+
+The Lean proofs in \texttt{Foot.Offset.RingTight} are
+\texttt{cap}, \texttt{mass}, \texttt{equal\_axes}, \texttt{equal\_counts},
+\texttt{tariffs}, \texttt{strong\_island} and
+\texttt{strong\_ratio}.

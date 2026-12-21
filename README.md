@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{434}{477}\,2^d=\left(\frac{10}{11}+\frac{4}{5247}\right)2^d.$
+$m>\frac{192}{211}\,2^d=\left(\frac{10}{11}+\frac{2}{2321}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,13 @@ $m>\frac{434}{477}\,2^d=\left(\frac{10}{11}+\frac{4}{5247}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 五个循环的联合补全与跨岛补偿（附录 AN）
+
+- **无条件改进五轴上限下的统一下界。** [新证明](Ternary/RingTightFinal.lean)对同一座岛上的不同方向联合计数，得到 $211m>192\cdot2^d$。这一步不假设邻域是锦标赛，也不假设五轴块之间独立。
+- **五个循环不能随意补全。** 在附录 AM 的两个邻域条件下，若 $D'(x)>18$，则 $D'(x)=24$，五个循环可按[循环次序](Ternary/RingOrder.lean)排列。若一个实际盒子恰好拒绝该循环的三个中心字母、支撑全部八个二元角，并在这五轴上都取双元素侧，就称该循环有宽共同盒。设这样的循环数为 $w$。[五行判据](Ternary/RingLaw.lean)在指定的 15 个窗口中强制至少 $w-2$ 个重窗；[另一张表](Ternary/RingTable.lean)用 Lean 内核检查 $5^5$ 个编码，证明指定的 22 个五轴全变窗口中[至少有 $w-3$ 个重窗](Ternary/RingCensus.lean)。两个集合重叠，不能把下界相加。
+- **分盒补全和单元素侧。** [三轴 27 窗口](Ternary/RingCornersMass.lean)的质量至少为 16。若两个端点由不同的额外盒补全，下界提高到 24；除非两盒在这三轴上各恰有一个单元素侧且位于同一轴，否则至少为 32。若同盒补全却不够宽，至少一条外侧轴改为星号后仍有整组八角的共同支撑。质量不等于可花费的盈余。
+- **跨岛使用同一重窗有上限。** 五个循环都有宽共同盒时，[至少两个不同的远端重窗](Ternary/RingPaid.lean)改变了全部五个金线方向。九维中，同一远端重窗最多被 12 个峰值中心使用，故这类中心的费用从 24 降至至多 15。任意维的[多块定价](Ternary/RingBudgetBlocks.lean)按实际使用次数分配，且可联合支付二轴和五轴见证，不能重复支出。若九维五轴受限反例中收费窗口不超过 1024 个，[至少有一个高费中心](Ternary/RingEnd.lean)违反邻域条件或出现上述非宽分支。尚未证明剩余费用一定可以全部抵消。
 
 ## 同岛双重失效、实际盒子的交叉与新下界（附录 AM）
 
@@ -231,7 +238,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1820 个声明的公理依赖。1773 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，5 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，17 个仅用 `propext`，11 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1951 个声明的公理依赖。1898 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，6 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，20 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -278,5 +285,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AL](paper/front.tex) proves $499m>454\cdot2^d$ under the five-axis cap. The weak closure can occupy more than 96.77% of the grid even with four axes per component. Instead, a small cover under the five-axis cap needs one island failing both a direct-incidence test and a red-line crossing test. Without a component cap a nine-dimensional violation with only 199 residual pairs requires $m=511$, at least 197 full charges, and identical pair supports within each pair. Neither the five-axis case nor the unrestricted conjecture is settled.
 
 [Appendix AM](paper/junction.tex) shows both tests can fail together on a genuine island with 310 windows and mass 320. The new endpoint allocation and line refund clear this example. Under explicit two-step hypotheses the five gold axes form a tournament; its cycles force additional distinct boxes. The five-axis bound improves to $477m>434\cdot2^d$. Equality in the local rate forces at least 114 hubs and at most five positions outside the direct weak set on that same island.
+
+[Appendix AN](paper/ring.tex) proves $211m>192\cdot2^d$ under the five-axis component cap. At a regular crossing of charge 24, five wide shared completions force two distinct heavy windows with all five ordinary letters changed. In dimension nine a heavy target has at most twelve such sources, even across islands. This pays at least nine units of the charge. The proof treats partial completions, split boxes, and shared heavy targets separately; it does not settle the full conjecture.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

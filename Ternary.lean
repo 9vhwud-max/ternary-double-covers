@@ -74,6 +74,8 @@ import Ternary.FrontWitness
 import Ternary.TautMask
 import Ternary.JunctionGlobal
 import Ternary.HubTightEnd
+import Ternary.RingEnd
+import Ternary.RingTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -210,5 +212,12 @@ import Ternary.HubTightEnd
 * `Ternary.Active.Refine.Foot.Offset.Front.Junction.ex_paid`: the counterexample clears.
 * `Ternary.Active.Refine.Foot.Offset.Front.HubBox.extra_list`: distinct new boxes from cycles.
 * `Ternary.Active.Refine.Foot.Offset.Front.HubBox.nine_cases`: a forced extreme or many bills.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.fork`: shared and split actual carriers.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.fifteen`: joint five-cycle interference.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.paid22`: two different far heavy windows.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.partial22`: payment with a missing wing.
+* `Ternary.Active.Refine.Foot.Offset.Front.Purse.all_blocks`: cross-island congestion bound.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.ninth`: surviving nine-dimensional obstacles.
+* `Ternary.Active.Refine.Foot.Offset.RingTight.strong_ratio`: strict 192/211 under cap five.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

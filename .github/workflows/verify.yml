@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1773
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1898
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -68,8 +68,14 @@ jobs:
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.highTotal' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.nearTotal' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.HubEx.rawTotal' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 1820
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 1820
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.table' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.pentAssoc' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.rot_rot' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.table5' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.digitNZ' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.rotZero' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 1951
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 1951
 
   independent-checks:
     runs-on: ubuntu-latest

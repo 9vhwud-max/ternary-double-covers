@@ -1,0 +1,205 @@
+\subsection{Paying across islands from heavy corners}
+\label{sec:ringbudget}
+
+Continue to assume the five-axis component bound. Keep $P=2^d$,
+$V=4^d$ and the accounts of Theorem~\ref{th:junction}. Call $x$
+\emph{expensive} if $D'(x)>18$, and call it a \emph{peak charge}
+if $D'(x)>21$. Neither term here requires a tournament hypothesis.
+Write $G(x)$ for the gold directions, $J$ for the union of $G(x)$
+over expensive $x$, and $H$ for the number of heavy windows
+($N\ge4$). Put
+\[
+ X_*=\sum_x (N(x)-4)_+,\qquad
+ A=36(V-Pm)+\tfrac45 S+28I+21X_*+12Y+R'.
+\]
+The budget we use is
+\begin{equation}\label{eq:ring-reserve}
+              A+54H\le\sum_x D'(x).
+\end{equation}
+Indeed no red line passes through a heavy window. For $N\ge4$
+the local positive-window estimate can keep
+$54+21(N-4)$ after paying the other accounts: at degree
+$t=0,\ldots,5$ check
+\[
+ 36+8[t\le1]+28[t=0]+54+21(N-4)
+    +t z(t)+3t(N-2)\le36N,
+\]
+where $tz(t)=0$ for $t=0$. It suffices to check $N=4$, since
+$21+3t\le36$. Elsewhere keep the previous estimate. The same
+line summation and late-hole bound give~\eqref{eq:ring-reserve}.
+Thus each heavy window can fund 54 units \emph{in total}, not 54
+for each island that sees it.
+
+Every expensive $x$ has five gold directions. They exhaust one
+component: they are mutually linked and the cap is five. Two
+such direction sets are therefore equal or disjoint. In particular
+$|J|\le5$ for $d\le9$. Assign weight $w(x)=4$ to a peak charge,
+3 to any other expensive window and 0 elsewhere. Call $p$ an arm
+if $N(p)=2$ and $t(p)<5$. Its incoming weight $T(p)$ is the sum
+of $w(x)$ over gold lines from expensive $x$ containing $p$.
+Set $T(p)=0$ off the arms.
+
+\begin{lemma}\label{lem:ring-arm}
+$T(p)\le12$.
+\end{lemma}
+\begin{proof}
+On a gold line through an expensive window the star is a hole
+and the two other ordinary positions are arms, of degrees $3,3$
+or $2,4$. Thus at most one expensive window contributes per
+direction. At an arm of degree at most three this suffices.
+At degree four all contributing lines are bridges, so their
+expensive windows have charge at most 21 and weight at most 3.
+Indeed $r+\lambda\le5$ in Theorem~\ref{th:junction}, and a bridge
+leaves $r\le4$.
+\end{proof}
+
+\paragraph{Changing all five directions.}
+Say that $y$ is \emph{far from} $x$ if it agrees outside $G(x)$
+and on every direction in $G(x)$ both letters are ordinary
+and different. For a peak charge let $F(x)$ count heavy windows
+far from it; otherwise put $F(x)=0$.
+
+\begin{theorem}\label{th:ring-far}
+If $|J|\le5$, any fixed $y$ is far from at most 12 peak charges.
+Consequently
+\[
+ \sum_x F(x)\le12H,\qquad
+ A\le\sum_x \bigl(D'(x)-\tfrac92 F(x)\bigr)_+ .
+\]
+In particular two distinct heavy far windows bring a peak charge
+down to at most 15, and six erase it.
+\end{theorem}
+\begin{proof}
+Fix the five directions and $y$. The possible sources form a
+binary cube of size 32, or the empty set if a required letter of
+$y$ is a star. Each peak charge in this cube has five neighbours
+in the cube, all arms. On each of the five gold lines choose
+the unique ordinary letter different from both the current letter
+and the letter of $y$. Each such neighbour receives weight four.
+The peak charges are not arms. Thus for $b$ peak charges in the
+cube, Lemma~\ref{lem:ring-arm} gives $20b\le12(32-b)$.
+Sum over heavy $y$ and use $(9/2)12=54$ in
+\eqref{eq:ring-reserve}. Truncation only increases the right-hand
+side. No path linking a source to its heavy witness was required.
+\end{proof}
+
+\begin{corollary}\label{cor:ring-far-nine}
+In dimension nine let $U,W,B$ count charges above $0,18,21$
+respectively, and $C$ count peak charges having two distinct
+heavy far witnesses. Then
+\[
+             m<512\quad\Longrightarrow\quad
+             6145+4Y+3C\le6U+W+B .
+\]
+\end{corollary}
+\begin{proof}
+The discounted sum is at most $18U+3W+3B-9C$. Use $S\ge1$,
+divide by three and round up.
+\end{proof}
+
+\begin{theorem}\label{th:ring-multiple}
+In arbitrary dimension let $b(y)$ be the number of peak charges
+from which $y$ is far, and $J_y$ the union of their gold directions.
+Then
+\[
+ b(y)\le12\lfloor |J_y|/5\rfloor,\qquad
+ A\le\frac1{20}\sum_x(20D'(x)-E(x))_+ ,
+\]
+where a peak charge earns
+\[
+ E(x)=\sum_{\substack{y\ {\rm heavy}\\ y\ {\rm far\ from}\ x}}
+          \left\lfloor\frac{1080}{\max(1,b(y))}\right\rfloor
+\]
+and other windows earn zero. For two heavy far witnesses the
+following are sufficient bounds on the two individual user counts:
+\[
+\begin{array}{c|ccc}
+ \text{both counts at most}&18&12&4\\\hline
+ \text{remaining charge at most}&18&15&0
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Group the users of $y$ by their five directions. Apply the cube
+argument separately to each group. Removing a nonempty group
+removes five directions disjoint from every remaining group.
+For the payment, sum first over users: a heavy window supplies
+at most 1080 twentieths even when several components use it.
+Apply~\eqref{eq:ring-reserve}. The three entries follow from
+two receipts of at least $60,90,270$ twentieths, respectively.
+\end{proof}
+
+\paragraph{An alternative payment for two changes.}
+For an expensive $x$, count ordered routes first along a gold
+line to an arm $p$, then along any direction of $J$ from one
+ordinary letter to another, ending at a heavy $y$. Write $r_2(x)$
+for this count. An unchanged second letter cannot reach a heavy
+window. Each distinct heavy ordinary two-coordinate change in
+$G(x)$ supplies two routes, one in each order: the intermediate
+points on the two gold lines are arms. This includes mixed
+choices of the two ordinary alternatives.
+
+\begin{theorem}\label{th:ring-near}
+If $|J|\le5$ then
+\[
+ \sum_x w(x)r_2(x)\le120H,\qquad
+ A\le\frac1{20}\sum_x(20D'(x)-9w(x)r_2(x))_+ .
+\]
+Two distinct heavy changes as above leave at most $336/20$,
+and eight leave zero. In dimension nine let $W_{a,b}$ count
+expensive windows with $a\le r_2<b$, and $W_{16,+}$ those
+with $r_2\ge16$. Then $m<512$ requires
+\[
+ 15361+10Y+W_{4,16}+15W_{16,+}
+      \le15U+5W_{0,2}+2W_{2,4}.
+\]
+\end{theorem}
+\begin{proof}
+Reverse the routes at a heavy $y$. Each second direction allows
+at most two arms. By Lemma~\ref{lem:ring-arm} their total weight
+is at most 24. Thus the incoming weight $q(y)$ is at most
+$24|J|$. Pay nine twentieths per unit of weight and use
+\eqref{eq:ring-reserve}. In the four successive route ranges
+$[0,2),[2,4),[4,16),[16,\infty)$ the respective caps for an
+expensive window, in twentieths, are $480,408,336,0$.
+Other billed windows cost at most 360. Use $S\ge1$ and divide
+by 24 to obtain the last display.
+\end{proof}
+
+With no restriction on $|J|$, replace nine by
+$\lfloor1080/\max(1,q(y))\rfloor$ on each route to $y$.
+The same summation proves the bound with these individual
+receipts. In particular one heavy two-change witness with
+$q(y)\le72$ suffices to bring an expensive window down to 18.
+The two-change and five-change estimates are separate uses
+of the same reserve; their rebates cannot simply be added.
+
+\begin{theorem}\label{th:ring-combined}
+One can instead use both distances simultaneously. At each heavy
+$y$ choose nonnegative integer rates $\alpha(y),\beta(y)$ with
+\[
+       q(y)\alpha(y)+b(y)\beta(y)\le1080,
+\]
+and take both rates zero elsewhere. Write $L(x)$ for the sum of
+$\alpha(y)w(x)$ over the ordered two-change routes from $x$
+plus, at a peak charge, the sum of $\beta(y)$ over heavy far
+windows. Then $20A\le\sum_x (20D'(x)-L(x))_+$.
+If $|J|\le5$ one may use $(\alpha,\beta)=(3,60)$ at every
+heavy window. A peak charge with $n$ distinct heavy ordinary
+two-change witnesses then costs at most 18 whenever
+$2n+5F(x)\ge10$. For instance, one far witness and three
+two-change witnesses suffice.
+\end{theorem}
+\begin{proof}
+Summing the two receipts first at the target gives exactly
+the left side of the target budget. Use~\eqref{eq:ring-reserve}.
+For the fixed rates $3\cdot120+60\cdot12=1080$. The two-change
+receipts at a peak charge total at least $24n$ twentieths and
+the far receipts add $60F(x)$ twentieths.
+\end{proof}
+
+For the Lean proofs see the \texttt{RingBudget} modules in
+namespace \texttt{Front.Purse}. The main far bounds are
+\texttt{far\_bound}, \texttt{far\_bills} and \texttt{all\_blocks}.
+Use \texttt{adaptive} for the near bound, and \texttt{combined}
+and \texttt{mixed\_hits} for simultaneous payments.

@@ -1,0 +1,82 @@
+\subsection{Joint support and mass on one directed triangle}
+\label{sec:ring-corners}
+
+Use the hypotheses of Theorem~\ref{th:hub-cycle} and fix
+$i\to j\to k\to i$. Write $B,C$ for the two switched letters
+on each of these axes, in the order $i,j,k$, leaving every other
+coordinate unchanged. The $27$ windows in $\{B,C,*\}^3$ are
+precisely those differing from $x$ on this triple and nowhere
+else: the old letter, $B,C,*$ are distinct on each axis.
+In particular, different unordered triples give disjoint sets
+of windows. Write $M$ for the sum of $N$ over the $27$ windows.
+
+\begin{theorem}\label{th:ring-corners}
+Every binary corner has a mark from $b,c,e_i,e_j,e_k$.
+Take extra boxes $t,s$ marking $BBB,CCC$, respectively, with
+the exact rejection set $\{i,j,k\}$ as in Theorem~\ref{th:hub-cycle}.
+Then $M\ge16$, with the following refinements.
+\begin{enumerate}
+\item If $t=s$, each binary corner already has two distinct marks.
+Any third distinct mark makes it heavy. On each of the three
+mixed edges $B\{B,C\}C$ and its cyclic rotations, productivity
+in the varying direction forces \emph{both} endpoints to be heavy.
+\item If $t\ne s$, either the two boxes meet at a heavy binary
+corner or there is a triangle axis on which both have singleton
+sides. On any such axis the two lines through $BBB,CCC$ are
+everywhere positive, including at the star, and are not productive.
+\item If $t\ne s$, then $M\ge24$. In fact $M\ge32$ unless
+$t$ and $s$ each have exactly one singleton among the three
+axes and it is on the same axis for both.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The uniform corners have marks $b,c$. On the edge $B\{B,C\}C$,
+the completer $e_j$ marks both endpoints: its $i$-side agrees
+with $b$, its $k$-side with $c$, and its $j$-side admits both
+moves. Cyclic rotation covers the six mixed corners. Parity
+gives at least two marks at every binary corner. Neither extra
+can equal one of these original marks, by its rejection set.
+
+If $t=s$, the extra marks the entire binary cube. On the mixed
+edge its side in direction $j$ agrees with that of $e_j$ since
+both admit the two switched letters. At mass two the two marks
+must have different sides on every productive direction.
+Productivity is constant along a line, proving the first assertion.
+
+For distinct extras, if there is no common singleton axis, choose
+on each axis the switched letter of the singleton when present,
+and otherwise either switched letter. Both extras mark the
+resulting corner, giving at least three distinct marks, hence
+at least four. A singleton instead marks the star as well as
+its own switched letter. Thus on a common singleton axis both
+lines in the statement have the star occupied. Their other
+three positions are positive by the binary corners and the
+corresponding original box $b$ or $c$ at the old letter.
+
+For the mass estimate let $A$ be the binary cube indicator.
+In the order $B,C,*$, the indicator vectors of $t,s$ on axis
+$l$ are respectively
+\[
+           (1,p_l,1-p_l),\qquad(q_l,1,1-q_l),
+\]
+where $p_l,q_l$ are the pair indicators. Let $T,S$ be the products
+of the respective vectors over the three axes. For distinct
+extras we have pointwise, with $h=A+T+S$,
+\[
+                     N\ge h+(h\bmod 2).
+\]
+Indeed each unit of $h$ is a separate mark and $N$ is even.
+Summing the right side over the $27$ sites and testing the
+$2^6$ masks gives at least $24$ in all cases and at least $32$
+unless $p=q$ and $\sum_l p_l=2$. This is a lower bound on mass,
+not on surplus: sites of mass two need not contribute any surplus,
+and membership in the original island is not presumed.
+\end{proof}
+
+Lean: in \texttt{Front.HubBox} see \texttt{ringSeed}, \texttt{eight},
+\texttt{ringHit}, \texttt{ringLock}, \texttt{ringPin},
+\texttt{ringStars} and \texttt{FullAt.no}. In its subnamespace
+\texttt{Rim}, \texttt{support} and \texttt{inj} check the window
+indices, \texttt{table} checks the $64$ masks by kernel reduction,
+and \texttt{base}, \texttt{bound}, \texttt{cost} and
+\texttt{fork} establish the bounds for actual covers.
