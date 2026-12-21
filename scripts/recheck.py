@@ -788,6 +788,29 @@ def crossing_dividends(main, pos, holes, rays):
     check((480 + 2*66 + 4)//5 == 123 and (123+1)//2 == 62, "dual count")
     print("joint completions: 192 unrestricted; 62 on the second list; 252/277")
 
+    # Appendix AJ. Test the local payments using the two companion degrees.
+    for t, k, h in ((2, 2, 2), (3, 3, 3), (3, 3, 4), (4, 4, 4)):
+        for p, q in product(range(1, k+1), range(1, h+1)):
+            if t+p+q > k+h+1:
+                continue
+            def ticket(deg, rank, other):
+                if deg == 1:
+                    return 2
+                if deg == 2 and rank >= 3:
+                    return 1 if other <= 2 else 2
+                return 0
+            check(ticket(p, k, q) + ticket(q, h, p) >= 2,
+                  ("companion return", t, k, h, p, q))
+    check(2*193 >= 96+289 > 2*192, "residual pair rounding")
+    check(min(a+b+c for a, b, c in product(range(10), repeat=3)
+              if min(a+b, b+c, c+a) >= 9) == 14, "triple rank")
+    costs = [max(j*(46+3*q-6*j) for j in range(q+1)) for q in range(1, 10)]
+    check(costs == [43, 80, 111, 136, 155, 170, 186, 204, 222], "reuse prices")
+    check(8*25 + 6*max(costs) <= 24*64, "mixed nine-axis cut")
+    check(Fraction(232, 255) == Fraction(10, 11) + Fraction(2, 2805)
+          > Fraction(252, 277), "frozen stars")
+    print("residuals: 193 pairs; triple rank 14; mixed cut 25+6; ratio 232/255")
+
 
 def uniform_toll():
     """Appendix AF: exact finite arithmetic, not an input to the formal proof."""

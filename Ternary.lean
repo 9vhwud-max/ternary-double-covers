@@ -61,6 +61,10 @@ import Ternary.FreeCut
 import Ternary.ReuseFanSpread
 import Ternary.ExtraFlowList
 import Ternary.RoundPlusFinal
+import Ternary.BoostFloor
+import Ternary.OrbitNine
+import Ternary.HighFinal
+import Ternary.CrossNine
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -172,5 +176,12 @@ import Ternary.RoundPlusFinal
 * `Ternary.Active.Refine.Foot.Offset.Carrier.FF.routed`: reuse of physical completing boxes.
 * `Ternary.Active.Refine.Cascade.Flow.Extra.ledger`: exterior payments with actual conflicts.
 * `Ternary.Active.Refine.Foot.Offset.RP.uniform`: strict 252/277 ratio under the five-axis cap.
+* `Ternary.Active.Refine.Foot.Offset.Free.Boost.stronger`: surplus from low-rank traces.
+* `Ternary.Active.Refine.Foot.Offset.Free.Orbit.scarcity`: reuse on pure lines in dimension nine.
+* `Ternary.Active.Refine.Foot.Offset.Free.Cross.clearing`: a bound on twice the joint pair cost.
+* `Ternary.Active.Refine.Foot.Offset.Free.Cross.required`: 193 pairs even after local rebates.
+* `Ternary.Active.Refine.Foot.Offset.Free.Cross.shape`: high neighbours at four-way residuals.
+* `Ternary.Active.Refine.Foot.Offset.Free.Cross.enough`: combined pair and completer criterion.
+* `Ternary.Active.Refine.Foot.Offset.High.uniform`: strict 232/255 ratio under the five-axis cap.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

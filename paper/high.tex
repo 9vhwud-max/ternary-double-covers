@@ -1,0 +1,131 @@
+\subsection{Frozen stars and equal directional counts}\label{sec:high-ratio}
+
+Keep the five-axis component cap and the island notation of
+Sections~\ref{sec:round-gain} and~\ref{sec:round-plus}.
+In this subsection $B$ counts later-rank holes as in the former
+section, not the cost of a pair catalogue. No restriction on
+arrows between components is used.
+
+\begin{theorem}\label{th:high-bound}
+On every set closed under productive lines we have
+\[
+                    696v+294S\le765n+240B .
+\]
+For $R$ the complement of the adjusted-deficit union,
+\[
+  232V+15|R|+2U+2H_R <255M .
+\]
+Thus $255m>232\cdot2^d$. In particular $m>2^d$ if
+$15|R|+2U+2H_R\ge23V$.
+\end{theorem}
+
+\begin{proof}
+We first prove three estimates inside a productive island with a hole.
+
+\emph{Frozen stars.}
+Suppose $J=B=0$. Through any hole there is exactly one productive
+line. Every odd direction of first rank there is productive, and
+there is no later odd rank. Hence the line direction is the only
+odd one, and the carry forces its symbol to be the star.
+Call an axis frozen at a window if it has a star there and does
+not serve a productive line there. The set of frozen axes is constant
+on the island: on moving along a productive line its own axis is
+never frozen, while any transverse star must stay frozen, since
+otherwise we would have a hole with two productive lines.
+Thus the positive positions all lie in one ternary fibre, with
+frozen stars and all exterior symbols fixed. In particular $P\le243$.
+
+We claim, more specifically,
+\[
+                   J=B=0\quad\Longrightarrow\quad T\le270 .
+\]
+Every maximal line has a crossing in each of the four rival
+directions. Consequently every positive position of a maximal
+line is ordinary in the component: a transverse star there
+would be frozen. Suppose
+a maximal $k$-line crosses a productive $j$-line, $k\ne j$.
+At the latter's star the $k$-field is even, since $j$ is the
+only odd direction there. This field is constant in $k$.
+By transverse parity, at most two of the three letters of $j$
+can then support maximal $k$-lines in this plane.
+It follows that on any ordinary row in direction $j$, the
+number of maximal incidences transverse to $j$ is at most eight:
+for each $k\ne j$, if any maximal $k$-line occurs, use its
+crossing with a productive $j$-line, possibly at a different
+$k$-letter, to apply the preceding argument. Counting all
+directions and rows now gives $4\cdot3T\le5\cdot3^4\cdot8$.
+If $T=0$ the claim does not require five axes.
+
+\emph{A missing pure bill.}
+Suppose $J=0$ and $E<20$. By Theorem~\ref{th:contact-spread}
+some hole has no pure strained line, so its unused amount is
+ten, not merely two. Every other nonmaximal hole leaves at least
+two units unused. Since each hole contributes exactly one line,
+$2(Z-T)+8\le E$ and there are $3(Z-T)$ nonmaximal positive
+incidences. Substituting in~\eqref{eq:gain-tight} yields
+\[
+                   38Z+440\le9720+55E .
+\]
+
+\emph{An exceptional direction.}
+If additionally $E=10$ and $S=0$, all lines but one are maximal.
+In this case
+\[
+                               5\mid Z .
+\]
+Indeed, use the exceptional-line argument in the proof of
+Theorem~\ref{th:contact-spread}, stopping before the use of $B=0$.
+Each positive on the exceptional line belongs to a maximal line,
+so the component has five directions. The exceptional line has
+two contacts in each other direction. This is also true of every
+maximal line. Counting the crossings of any two directions in
+the two orders shows that their line counts coincide. Since
+each hole contributes once, this proves divisibility.
+
+\emph{Integer step.}
+Put $q=6n+Z+B-6v$ and $G=n-2P$. We prove
+\[
+                  Z+294S+69G\le139q+101B .
+\]
+Recall $E\ge10$, $24S+12J+E\le10q$ and
+$408S+300G+84J+50B\le120q$.
+For $q\ge6$ the bound on $20Z$ in~\eqref{eq:round-size}
+gives $10Z\le2916+65q-156S-18J$. Together with
+$S\le5q/17$ the left side multiplied by ten is at most
+$2916+885q$, as required. For $1\le q\le5$ use
+$Z+B\equiv q\pmod6$ and the following bounds.
+\begin{itemize}
+\item $q=1$: $J=S=G=0$, $E=10$, $B\ge1$ and $Z\le258$.
+For $B=1$, divisibility by five and six gives $Z\le240$.
+\item $q=2$: $J=S=G=0$, $Z\le304$. For $B=0$ use
+$2Z\le2T+E\le560$, hence $Z\le278$ by the congruence.
+\item $q=3$: $S=0$, $G\le1$, $Z\le318$.
+\item $q=4$: if $S=0$ then $G\le1$ and $Z\le331$.
+Otherwise $S=1$, $G=J=0$ and $E\le16$, whence $Z\le267$.
+For $B=0$ the congruence gives $Z\le262$.
+\item $q=5$: $Z\le345$ and either $S=0$, $G\le2$ or
+$S=1$, $G=0$.
+\end{itemize}
+Substitution proves the integer step. Eliminating $q,G$ gives
+the claimed island inequality. At isolated positives it holds
+pointwise since $N\ge2$ and the single indicator is at most one;
+summing proves the first assertion.
+
+Apply this result to the adjusted-deficit union. On its complement
+$R$ the relation $120n_R=120|R|+40S_R+U+H_R$ and
+$2S_R\le n_R$ give
+\[
+       696|R|+294S_R+45|R|+6(U+H_R)\le765n_R .
+\]
+Finally $9B\le11S$ globally and $S\ge1$, so that
+$240B<294S$. Add the two bounds and divide by three.
+\end{proof}
+
+The Lean namespace is \texttt{Foot.Offset.High}.
+See \texttt{HighRigid} for \texttt{rigid} and \texttt{occupied\_cap},
+\texttt{HighPeak} for \texttt{peak}, \texttt{HighCharge} for
+\texttt{short}, and \texttt{HighEqual} for \texttt{exception\_balance}.
+The island calculation is in \texttt{HighLocal}; \texttt{HighFinal}
+proves \texttt{closed}, \texttt{conserved}, \texttt{uniform} and
+\texttt{enough}. The size of the compensating surplus is still
+a sufficient condition, not a consequence of the five-axis cap.

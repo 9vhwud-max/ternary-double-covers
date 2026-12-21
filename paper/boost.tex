@@ -1,0 +1,81 @@
+\subsection{Additional reserve from low-rank traces}\label{sec:boost}
+
+Return to the unrestricted list of Theorem~\ref{th:free-required}.
+Call an occurrence \emph{low} if it has at most three pair sides
+in the original dimension. At each window $x$ let $p(x)$ and $q(x)$
+count low occurrences meeting $x$ in exactly one or two points,
+respectively. Repetitions count with multiplicity. Define
+\[
+             G=\sum_x \big(3p(x)+2q(x)-6\big)_+ .
+\]
+Only the low occurrences are needed to compute $G$. In particular
+we do not need to test whether a given window is a hole.
+
+\begin{theorem}\label{th:boost}
+For every double cover, with $A$ as in~\eqref{eq:free-balance},
+\begin{align*}
+  A &\ge 2^d F_3 + G,\\
+  2^d (P+P_*) &\ge 2^d\big(96(2^d-m)+16F_3\big)+16G .
+\end{align*}
+In dimensions $d\ge9$, $A\ge18\cdot2^d+4$. Hence a violation by
+$s=2^d-m>0$ requires
+\[
+           P+P_*\ge96s+289,\qquad P\ge48s+145\ge193 .
+\]
+If no pair in the list is flexible then $P\ge385$.
+In particular a list covering the records with at most 192 pairs
+suffices for the conjectured bound.
+\end{theorem}
+
+\begin{proof}
+For each positive window $y$ and each ordinary letter position $i$,
+send one unit to the window obtained by replacing that letter by
+a star, for every low occurrence marking $y$ with a pair on $i$.
+Write $J(y)$ for the sum of the rates $(3-k)_+$ of all occurrences
+marking $y$, where $k$ is the number of pair sides. The amount
+sent, plus $J(y)$, is exactly $3p(y)$. The amount received at
+each $x$ is $2q(x)$: a two-point trace has one wide coordinate and
+gives one unit at each endpoint. Conversely every unit sent this
+way comes from such a trace.
+
+In addition, send $(2-p(y))_+$ along each of the $t(y)$ edges of
+Section~\ref{sec:free-cut} to a star hole. On such an edge all
+occurrences marking $y$ have a pair on the corresponding axis.
+The combined transfer on that edge is therefore at least two.
+Let $T(y),R(y)$ be the total amounts sent and received after these
+additions. We claim the following inequality at \emph{every} window:
+\[
+  6+(3p+2q-6)_+ +J+T \le 6N+2B+R .
+\]
+At a hole there are no outgoing payments. It receives at least
+six units along one odd line and also $R\ge2q$; take the maximum,
+not the sum. At a positive window with $p=0$ we have $J+T=2t$,
+so this follows from $t\le3(N-1)+B$ and $R\ge2q$. If $p>0$ then
+$t\le3$ by the presence of a low mark. For $p=1$, $J+T=3+t\le6$,
+the positive part is at most $2q$, and $N\ge2$. For $p\ge2$,
+$J+T=3p$ and $6p\le6N$. This proves the claim.
+
+Sum on the whole grid. Transfers cancel, and $\sum_y J(y)=2^dF_3$.
+Apply~\eqref{eq:free-balance} and then the per-pair capacities in
+Theorem~\ref{th:free-required} to obtain both inequalities.
+
+For the strict improvement suppose $d\ge9$.
+Write $a=x_0,b=x_1,c=x_2$. If $F_3>18$ the first inequality
+suffices. Otherwise $F_3=18$ by Theorem~\ref{th:free-floor}.
+The all-star window alone gives $G\ge3a+2b-6$.
+If $3a+2b<10$ then $3a+2b\ge6$ and
+$a+2b\equiv2\pmod4$ leave only $(a,b)=(0,3),(2,0)$.
+In the first case the matching bound of Appendix~\ref{app:matching}
+gives $c\ge2(d-1)>12$. In the second case sum the six-unit bound
+on all letter sections to get $18d\le6d+8c$, again giving $c>12$.
+Both contradict $F_3=18$. Thus $G\ge4$ in the tight case.
+In a violation $d\ge9$, so the integer $P+P_*$ is strictly larger
+than $96s+288$; use $P_*\le P$.
+\end{proof}
+
+In Lean, see \texttt{Foot.Offset.Free.Boost}. The pointwise
+inequality and trace count are \texttt{boost\_price} and
+\texttt{receipts}. The global inequalities are \texttt{stronger}
+and \texttt{paired}. Theorems \texttt{credit\_floor},
+\texttt{necessary}, \texttt{required} and \texttt{sparse}
+formalize the strict improvements.

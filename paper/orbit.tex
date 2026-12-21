@@ -1,0 +1,127 @@
+\subsection{Joint reuse on the marked cube of a completing box}
+\label{sec:orbit-reuse}
+
+Use the unrestricted outgoing axes of Section~\ref{sec:free-cut}.
+Write $T(x)$ for their set, $t(x)=|T(x)|$ and $N(x)$ for mass.
+At an overloaded positive window, $t(x)>3(N(x)-1)$, issue one
+request for each $i\in T(x)$. A box $b$ may fill this request
+if it is an actual occurrence meeting the line but not marking
+$x$. It then marks the two other ordinary positions $y,z$.
+Such a box always exists by the odd carrier count. Choose any
+assignment covering all requests; several boxes may serve the same
+request, but each box value counts at most once per request.
+List the chosen box values once each in $\mathcal B$. For $b$ let
+$q_b$ count the different axes on which it was assigned a request
+anywhere in the grid. This is at most its number of pair sides.
+
+\begin{theorem}\label{th:orbit-cost}
+No component hypothesis is needed. For any integer $H\ge6$ put
+\[
+ C_b=H^2-6H+3(d+q_b+1),\qquad
+ c_b=\max_{0\le j\le q_b}j(C_b-6j),
+\]
+where the maximum is over integers. With $F_3$ as in
+Theorem~\ref{th:free-required},
+\[
+ H^2\bigl(6(2^d-m)+F_3\bigr)\le\sum_{b\in\mathcal B}c_b .
+\]
+Thus $\sum c_b<24H^2$ implies both $m\ge2^d$ and
+$A\ge2\sum_{p,y}B_y(p)$ in~\eqref{eq:free-balance}.
+\end{theorem}
+\begin{proof}
+First consider a line with a hole at the star. A transverse
+direction $j$ cannot be outgoing at all three letters. Otherwise
+the parallel line obtained by starring $j$ has holes at all three
+letters and hence at its star as well: every box marking a position
+would mark a second one. The field on $j$ is odd at the original
+star by transverse parity. Its line would have two holes, which is
+impossible. Thus the three degrees sum to at most $2d+1$.
+
+There is a sharper constraint when assignments to the same box
+are considered jointly. On the $2^d$ windows marked by $b$ draw
+an edge $yz$ for each assignment $(x,i)$ to $b$, and let $D_b(y)$
+be the degree there. An edge cannot repeat: the nonmarked
+ordinary position is unique. All its directions at $y$ belong to
+$T(y)$. Hence $D_b(y)\le q_b$. Moreover
+\begin{equation}\label{eq:orbit-shadow}
+    t(x)+D_b(y)+D_b(z)\le d+q_b+1 .
+\end{equation}
+An unassigned axis contributes at most one, a transverse assigned
+axis at most two by the preceding argument, and $i$ at most three.
+
+Give every assignment out of $x$ price $w(x)=H^2-6H+3t(x)$.
+By~\eqref{eq:orbit-shadow}, $w(x)+3(D_b(y)+D_b(z))\le C_b$.
+Sum over edges for $b$, writing $W_b$ for the total price.
+Each endpoint contributes its own degree once per incident edge.
+Consequently
+\[
+ 2W_b+6\sum_y D_b(y)^2\le C_b\sum_y D_b(y),
+ \qquad 2W_b\le 2^d c_b .
+\]
+In particular this calculation does not restart at island boundaries.
+
+Put $e(x)=(t(x)-3(N(x)-1))_+$ on positives and zero on holes.
+In the proof of~\eqref{eq:free-balance} the pointwise upper bound
+on $t$ is still valid with $e$ in place of the pair charge:
+this follows directly from its definition. Keeping the saving
+in~\eqref{eq:free-saving} gives
+\[
+ 6(4^d-2^dm)+2^d F_3\le 2\sum_x e(x).
+\]
+At an overloaded window $e(x)\le t(x)-3$, and
+$t(x)w(x)-H^2(t(x)-3)=3(t(x)-H)^2$.
+Thus $H^2\sum e\le\sum_b W_b$, proving the inequality.
+A violation would have $d\ge9$ and $F_3\ge18$, giving the
+claimed test by~\eqref{eq:free-balance}.
+\end{proof}
+
+\begin{theorem}\label{th:orbit-nine}
+In dimension nine with $H=8$ it is enough to assign the requests
+whose line has masses $(0,2,2,2)$, star first. A counterexample
+requires at least seven different completing values even on this
+restricted list. If each value is used on at most four, two, or
+one axis respectively, the corresponding lower bounds are twelve,
+twenty and thirty-six.
+\end{theorem}
+\begin{proof}
+All overloaded windows have mass two since $t\le9$. On a requested
+line of mass other than six the two remaining ordinary positions
+are both heavy (mass at least four). Indeed the total is two
+modulo four and each position has at most half the total.
+A second mass-two position would force the remaining mass to
+be at most four and equal to two modulo four.
+
+On such a line let the requester have degree $t$ and the others
+degrees $p,q$. The two heavy positions can pay $(9-p)/9$ and
+$(9-q)/9$ towards $e$. Together they give at least $(t-1)/9$
+because $t+p+q\le19$. These payments leave the saving intact:
+at a heavy position of degree $p$ the available slack in units of
+$e$ is
+\[
+ 3(N-1)-p-\tfrac12 N(3-p)_+\ \ge\ p(9-p)/9,
+\]
+as is seen at $N=4$ for $p=0,\ldots,9$ and then by monotonicity.
+There is at most one requester on each such line.
+For an assigned request on a mass-six line use $w(x)/64$.
+Both alternatives together pay the full shortfall since
+\[
+ t\min\{(t-1)/9,(16+3t)/64\}\ge t-3
+ \qquad (4\le t\le9).
+\]
+The quadratic bound applies unchanged to the remaining assignments.
+For $q_b=1,\ldots,9$ the successive maxima $c_b$ are
+\[
+ 43,\ 80,\ 111,\ 136,\ 155,\ 170,\ 186,\ 204,\ 222 .
+\]
+Their sum over the chosen values must be at least $24\cdot64=1536$,
+giving the four assertions.
+\end{proof}
+
+The Lean namespace \texttt{Foot.Offset.Free.Orbit} contains
+\texttt{triangle}, \texttt{trade}, \texttt{quadratic},
+\texttt{global\_cost}, \texttt{necessary} and \texttt{clearing}
+for the unrestricted result. The nine-dimensional reduction is
+proved by \texttt{self\_paid}, \texttt{pure\_cost} and
+\texttt{scarcity}. The number of completing values is a different
+statistic from the number of charged pairs; the two bounds are not
+additive.

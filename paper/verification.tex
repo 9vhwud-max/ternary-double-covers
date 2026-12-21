@@ -197,6 +197,17 @@ The separate test for reusing a completing box is
 \texttt{Foot.Offset.RP.uniform} for the improved ratio.
 These are not proofs that every deficit is compensated.
 
+\paragraph{Residual charges.}
+Appendix~\ref{app:rebates} is formalized in the \texttt{Boost},
+\texttt{Orbit}, \texttt{Cross} and \texttt{High} modules. In the
+namespace \texttt{Foot.Offset.Free}, see \texttt{Boost.stronger}
+for the trace estimate and \texttt{Orbit.scarcity} for reuse.
+For the residual estimates see \texttt{Cross.clearing},
+\texttt{Cross.required} and \texttt{Cross.enough}.
+In the namespace \texttt{Foot.Offset.High} see
+\texttt{conserved} for the five-axis estimate retaining exterior
+credit, and \texttt{uniform} for its strict numerical consequence.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

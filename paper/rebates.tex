@@ -1,0 +1,264 @@
+\section{Paying joint charges along actual box edges}
+\label{app:rebates}
+
+We work with the list of occurrences and the star-hole transfers of
+Appendix~\ref{app:unrestricted-cuts}. Here $B=\sum_{x,p}B_x(p)$
+is the total charge on the exact catalogue. Write $k_b$ for the
+number of pair sides of $b$. The reserve question has a useful
+check on its sign:
+\[
+                A-2B=6\cdot 2^d(m-2^d).
+\]
+Thus the unconditional inequality would be the full conjecture,
+not a separate consequence of keeping accounts. We give two
+additional sources of reserve, then show how to use them together
+with the constraint that the same box can complete many requests.
+
+\input{boost.tex}
+\input{orbit.tex}
+
+\subsection{Paying the opposite endpoint}\label{sec:rebate}
+
+Return to the unrestricted outgoing axes $T(x)$ and degree $t(x)$.
+For $b$ marking $x$ and $i\in T(x)$ write $x^{b,i}$ for the other
+mark of $b$ on that line. This changes one ordinary letter to the
+other letter of the pair $b_i$. The map is an involution, and
+$i$ is still outgoing there. Call a window \emph{thin} for this
+subsection if $N=2$ and one of its two marks has $k_b=2$.
+
+Use quarter units, so that the unrefunded local cost is
+$8e(x)$, with $e$ as in Section~\ref{sec:orbit-reuse}.
+For each incidence $(x,b)$ send the following amount to $x^{b,i}$
+on \emph{each} outgoing axis:
+\[
+  a_b(x)=
+  \begin{cases}
+  2 & t(x)=1,\ k_b\ge2,\\
+  1 & t(x)=2,\ k_b\ge3,\ x\text{ thin},\\
+  2 & t(x)=2,\ k_b\ge3,\ x\text{ not thin},\\
+  0 & \text{otherwise}.
+  \end{cases}
+\]
+Denote total incoming and outgoing amounts by $I_k(x),O_k(x)$
+if only occurrences with $k_b\ge k$ participate. The involution
+gives $\sum_x I_k(x)=\sum_x O_k(x)$ for every $k$, even if
+payments cross island boundaries. Define the residual amounts
+\[
+       D(x)=(8e(x)-I_4(x))_+,\qquad D=\sum_x D(x).
+\]
+Thus one payment cannot discharge two requests. At a window
+with $e>0$, every marking occurrence has $k_b\ge t\ge4$, so
+$I_4=I_0$ there.
+
+\begin{lemma}\label{lem:slots}
+Suppose $N(x)=2$ with marking occurrences $b,c$. For $i\in T(x)$
+put $y=x^{b,i}$ and $z=x^{c,i}$. They are the other two ordinary
+positions. A common completing box $u$ marks $y,z$ and not $x$.
+For any two of $b,c,u$, say $v,w$, one has
+\[
+                 t(x)+t(y)+t(z)\le k_v+k_w+1 .
+\]
+If $t(x)=k_b=k_c=2$, or if $t(x)\ge3$ and
+$k_b+k_c\le t(x)+4$, then $I_0(x)\ge 2t(x)$.
+\end{lemma}
+\begin{proof}
+The two sides on $i$ differ by Lemma~\ref{lem:stream-split}.
+The third occurrence exists by the odd carrier count. Each
+outgoing direction at a position is a pair side of both indicated
+marks there. For a transverse direction there are at most two
+votes among $x,y,z$ by Section~\ref{sec:orbit-reuse}. One vote
+uses at least one of $v,w$; two votes use both. Only $i$ can
+contribute three. This proves the first inequality, including
+when a companion position has extra marks.
+
+In the first case $t(y)+t(z)\le3$, so at least one degree is one,
+paying two on the corresponding edge. In the second case
+$t(y)+t(z)\le5$. A degree one suffices as before; two degrees
+equal to two pay at least one each. In the remaining case the
+degrees are two and three. The degree-two position cannot be
+thin: the common completer has at least three pair sides from
+the other position, and the original mark also has at least
+three. If there are additional marks the position is not thin
+by definition. This gives two in every direction.
+\end{proof}
+
+\subsection{Two simultaneous bounds on the residual cost}
+Let $x_2$ be the number of occurrences with two pair sides.
+Let $J_3$ count windows with $N=2$, $t=3$ and $k_b+k_c\le7$
+for the two marking occurrences. Set
+\[
+              W=\max\{4G,\ 2\cdot2^d x_2+6J_3\}.
+\]
+Here $G$ is the low-trace sum of Theorem~\ref{th:boost}.
+
+\begin{theorem}\label{th:refund}
+For every exact double cover, without a graph hypothesis,
+\begin{align}
+          8B+4\cdot2^d F_3+W &\le 4A+D, \label{eq:refund}\\
+          24V+4\cdot2^d F_3+W &\le 24M+D . \label{eq:refund-mass}
+\end{align}
+In particular $D\le4\cdot2^d F_3+W$ implies $A\ge2B$.
+Any counterexample with $s=2^d-m>0$ must satisfy
+\begin{equation}\label{eq:strict-debt}
+                        D>2^d(24s+72).
+\end{equation}
+\end{theorem}
+\begin{proof}
+The first two inequalities are equivalent by~\eqref{eq:free-balance}.
+For the $4G$ bound, keep the notation $p,q,J,T,R$ of the proof
+of Theorem~\ref{th:boost}, in particular $T$ here is an amount.
+We claim
+\[
+  4\big(6+(3p+2q-6)_+ +J+T\big)+O_4
+       \le 4(6N+R)+D(x)+I_4 .
+\]
+At a hole nothing is sent. For $t\ge3$ the outgoing ticket
+payment is zero, and the previous proof works with $e(x)$ in
+place of the pair bill since $D(x)+I_4\ge8e(x)$.
+At $t\le2$ on a positive window we have $O_4\le4(N-p)$.
+After using $R\ge2q$ the slack before tickets, in the old units,
+is at least $6N-6-2t$ for $p=0$, $6N-9-t$ for $p=1$, and
+$6(N-p)$ for $p\ge2$. In each case this is at least $N-p$.
+Sum and cancel the transfers.
+
+For the other bound charge each mark the fee
+$h_b=4(3-k_b)_+ +2\ind_{k_b=2}$. Pointwise we have
+\[
+ 24+8t+\sum_{b\text{ marking }x}h_b+O_0+6\ind_{x\text{ counted by }J_3}
+  \le 24N+24\ind_{N=0}+D(x)+I_0 .
+\]
+This is immediate at a hole. For $t\ge3$ the fees and outgoing
+tickets vanish. At $t=3$ the extra six, when required, are supplied
+by Lemma~\ref{lem:slots}; for $t>3$ use $D(x)+I_0\ge8e(x)$.
+At $t\le2$ each fee plus its outgoing tickets costs at most
+$4(3-t)$ except when $t=k_b=2$, in which case it costs six.
+This suffices if $N\ge4$. When $N=2$ and just one mark costs
+six at degree two, the other costs two by the thin rule. If both
+cost six the lemma gives four incoming units. This proves the
+inequality. Sum it using $\sum t\ge3Z$ and $2^d$ marks per
+occurrence. We may take the maximum of the two gains, not
+their sum. Finally use $d\ge9$, $F_3\ge18$, and $G\ge4$ if
+$F_3=18$ in a violation.
+\end{proof}
+
+\subsection{Which pairs survive the payment?}\label{sec:survive}
+
+Use the records of Section~\ref{sec:free-cut}, keeping only those
+at windows with $D(x)>0$. Count each distinct pair once and
+denote the resulting number by $P'$. Let $P'_*$ be the number
+of retained pairs that were flexible in the \emph{original} test
+of Section~\ref{sec:free-pairs}. Retesting flexibility only on
+the smaller list of windows is not needed here.
+
+\begin{theorem}\label{th:survive}
+A violation by $s>0$ requires
+\[
+           P'+P'_*\ge96s+289,\qquad P'\ge48s+145\ge193.
+\]
+If $P'_*=0$ at least 385 pairs are necessary. Every retained
+pair $b,c$ satisfies $k_b+k_c\ge9$. At its residual witness one
+of the following holds:
+\begin{enumerate}
+\item Both boxes have at least five pair sides. There are at least
+five simultaneously completed splits of this pair, or the window
+has at least ten outgoing directions.
+\item The degree is four and the mass two. On some outgoing
+line both companions have degree at least three. For an actual
+common completing box $u$ there,
+\[
+ k_b+k_u\ge9,\quad k_c+k_u\ge9,\quad k_b+k_c+k_u\ge14 .
+\]
+\end{enumerate}
+In particular even arbitrarily many records with $k_b=k_c=4$
+do not count against the 192-pair sufficient condition.
+\end{theorem}
+
+\begin{proof}
+At a residual window the old pointwise pair charges sum to at
+least $e(x)$. Thus $D$ is at most eight times the sum of the old
+volumes of the retained pairs. The capacities in
+Theorem~\ref{th:free-required} give $4D\le 2^d(P'+P'_*)$.
+Apply~\eqref{eq:strict-debt} and integrality.
+
+At a residual window of degree four we have $N=2$ and $e=1$.
+If every line had a companion of degree at most two, the last
+part of the proof of Lemma~\ref{lem:slots} would give at least
+two incoming units per direction. Both marks have at least four
+pair sides, so these are payments in $I_4$. This contradicts
+$D(x)>0$. Apply the lemma on a line where both companion
+degrees are at least three. Their sum with four is at least ten.
+Each of the three pair sums is therefore at least nine. Add
+and round up. For $t\ge5$ both ranks are at least $t$.
+At mass two the two marks split all outgoing directions; at
+greater mass overload forces $t\ge10$.
+\end{proof}
+
+\subsection{A mixed test using pairs and completing boxes}
+\label{sec:hybrid}
+
+At each window with $D(x)>0$, independently choose either of
+two ways to account for it:
+\begin{itemize}
+\item put all pairs recorded there on a list $\mathcal C$, or
+\item assign every request there to an actual completing box
+on a list $\mathcal B$ as in Section~\ref{sec:orbit-reuse}.
+\end{itemize}
+Deduplicate each list globally. For $p=|\mathcal C|$, let $p_*$
+count its flexible pairs, still using the original test. Use the
+actual assigned spans $q_b$ and costs $c_b$ of
+Theorem~\ref{th:orbit-cost}. Neither list alone has to cover all
+residual windows.
+
+\begin{theorem}\label{th:hybrid}
+For every such choice and every integer $H\ge6$,
+\begin{equation}\label{eq:mixed-capacity}
+        4H^2D\le 2^d\Big(H^2(p+p_*)+16\sum_{b\in\mathcal B} c_b\Big).
+\end{equation}
+In particular
+\[
+       H^2(p+p_*)+16\sum_{b\in\mathcal B} c_b\le384H^2
+       \quad\Longrightarrow\quad A\ge2B,\quad m\ge2^d .
+\]
+In dimension nine, if $s=512-m>0$, every such choice with $H=8$
+satisfies
+\[
+                384s+1153\le 4(p+p_*)+\sum_b c_b .
+\]
+For example, a choice using at most 25 pairs and at most six
+completing boxes proves $m\ge512$.
+\end{theorem}
+\begin{proof}
+The pair side contributes at most $2^d H^2(p+p_*)$ to the
+left side of~\eqref{eq:mixed-capacity}, exactly as in the proof
+of Theorem~\ref{th:survive}. On the assigned windows,
+$H^2D(x)\le8H^2e(x)\le8t(x)w(x)$. The shadow calculation
+of Section~\ref{sec:orbit-reuse} only uses assignments actually
+made, so this part contributes at most $32\sum W_b\le
+16\cdot2^d\sum c_b$. Combine with~\eqref{eq:strict-debt}.
+At $H=8$ divide the strict inequality by sixteen and use
+integrality. For the example, $8\cdot25+6\cdot222=1532<1537$.
+In this mixed test all directions of an assigned window are
+used: the separate reduction to pure lines in
+Theorem~\ref{th:orbit-nine} cannot simply be imposed as well.
+\end{proof}
+
+For the Lean proofs in \texttt{Foot.Offset.Free.Cross}, see
+\texttt{crossed} and \texttt{receipt} for the three positions,
+\texttt{zero\_sum} for cancellation and \texttt{clearing}
+for~\eqref{eq:refund}. See \texttt{required} and \texttt{shape}
+for the residual pairs, \texttt{combined} and \texttt{enough}
+for the mixed criterion, and \texttt{nine} and \texttt{six\_boxes}
+for the example.
+
+\input{high.tex}
+
+\paragraph{Remaining gap.}
+To translate Theorem~\ref{th:high-bound} back to the original
+pair cost, put $E_R=15|R|+2U+2H_R$. Under the five-axis cap,
+\[
+                       255(2B)+6E_R<255A+138V
+\]
+by the exact balance (\texttt{Cross.five\_gap}). We have not
+shown that $E_R\ge23V$ or that a sufficiently cheap mixed
+assignment exists for every cover. In particular neither the
+five-axis case nor the unrestricted inequality follows yet.

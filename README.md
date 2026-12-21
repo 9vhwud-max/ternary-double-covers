@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{252}{277}\,2^d=\left(\frac{10}{11}+\frac{2}{3047}\right)2^d.$
+$m>\frac{232}{255}\,2^d=\left(\frac{10}{11}+\frac{2}{2805}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,15 @@ $m>\frac{252}{277}\,2^d=\left(\frac{10}{11}+\frac{2}{3047}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 沿实际盒边抵消联合费用（附录 AJ）
+
+在附录 AI 的记号下，$A-2B=6\cdot2^d(m-2^d)$，所以无条件证明 $A\ge2B$ 就等于解决原猜想。本轮[附录 AJ](paper/rebates.tex)把需要控制的费用缩小到一份新的剩余清单。
+
+- **消去两盒各有四个双元素侧的费用。** 在一条指向星号洞的线上，每个标记盒子都把这笔转移送到同一条盒边的另一端。由[对合抵消](Ternary/CrossReturn.lean)和[第三盒共同支撑](Ternary/CrossRebate.lean)，两盒各有四个双元素侧时，四个方向的返还已经足额。这类盒对再多也不会进入剩余清单。
+- **反例需要至少 193 对剩余盒对。** 设 $s=2^d-m>0$。不限制分量大小，费用抵消后仍须有[至少 $48s+145$ 对](Ternary/CrossIndex.lean)不同的实际盒子，每对合计至少九个双元素侧。在恰有四个出方向的剩余窗口，至少一条线上有[三个合计至少十四个双元素侧的实际盒子](Ternary/CrossWitness.lean)，另外两个字母窗口各有至少三个出方向。这里的门槛取代旧清单的 192，不是增加 193。
+- **两种跨岛计费可以混用。** [预留量不等式](Ternary/CrossSaving.lean)同时保留低秩交叠和实际盒子的转移。对每个剩余窗口，可以选择登记盒对，也可以分配补全请求。[混合补偿定理](Ternary/CrossHybrid.lean)按全局去重的两份清单收取费用。以九维为例，若能用至多 25 对盒子和至多 6 个补全盒分担全部剩余窗口，[即可推出 $m\ge512$](Ternary/CrossNine.lean)。另一个只统计纯三角线的[九维判据](Ternary/OrbitNine.lean)要求反例至少用到七个不同补全盒。
+- **五轴条件的统一下界继续提高。** [冻结星号与分方向等量计数](paper/high.tex)给出 $255m>232\cdot 2^d$。更精确地，若补集的预留量 $E_R=15|R|+2U+2H_R$ 满足 $E_R\ge23\cdot4^d$，则 [Lean 证明](Ternary/HighFinal.lean)给出 $m>2^d$。尚未证明每个覆盖都有足够的补集预留量，或都存在费用足够低的混合分配。
 
 ## 同一窗口的联合补全与跨岛收支（附录 AI）
 
@@ -198,7 +207,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1345 个声明的公理依赖。1316 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，10 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 1449 个声明的公理依赖。1418 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，4 个仅用 `propext` 和 `Quot.sound`，5 个仅用 `propext` 和 `Classical.choice`，12 个仅用 `propext`，10 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -236,6 +245,8 @@ Appendix AF distinguishes abstract priced weights from stable masks supported on
 
 Appendix AG proves the full bound whenever deleting up to three axes in each component leaves a directed acyclic graph, without a size cap. Under the five-axis cap a violation requires all twenty arrows in one component. The earlier ratio was $30041m>27322\cdot2^d$. The same 183-box example contains one connected island of 408 windows and mass 384, with a short line in every direction even after distributing the transverse surplus. Appendix AH improves the ratio to $1760m>1601\cdot2^d$ under the five-axis cap and forces at least 49 distinct pairs with simultaneous completions in a counterexample. The three disjoint letter translates of the example's island have surplus 648 in total. An unrestricted-size sufficient condition uses connected graphs on the co-marking boxes at each positive window.
 
-Appendix AI proves an exact balance across arbitrary window sets. Without a size cap, a counterexample needs at least 192 distinct pairs, each with simultaneous completions on at least four axes at one window. Under the five-axis cap, a different catalogue requires at least 62 mass-two pairs. The counts may overlap. We also bound the reuse of a completing box across islands and improve the five-axis ratio to $277m>252\cdot2^d$. The balance does not yet imply unconditional compensation. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
+Appendix AI proves an exact balance across arbitrary window sets. Without a size cap, a counterexample needs at least 192 distinct pairs, each with simultaneous completions on at least four axes at one window. Under the five-axis cap, a different catalogue requires at least 62 mass-two pairs. The counts may overlap. We also bound the reuse of a completing box across islands and improve the five-axis ratio to $277m>252\cdot2^d$. The balance does not yet imply unconditional compensation.
+
+Appendix AJ cancels charges along actual box edges. In any counterexample at least 193 distinct pairs survive the payments; each has at least nine pair sides in total. At residual degree four, a supporting triple has at least fourteen pair sides. A mixed criterion lets each remaining window use either pair records or completing boxes, with joint accounting across islands. Under the five-axis cap the strict bound improves to $255m>232\cdot2^d$. The unrestricted conjecture $f(d)\ge2^d$ remains open in this work.
 
 **Publication status.** AI-generated research draft for independent review. No external upload or prior-rights certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.
