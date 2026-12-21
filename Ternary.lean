@@ -84,6 +84,9 @@ import Ternary.FoldTightFinal
 import Ternary.VaultEnd
 import Ternary.VaultMultiFinal
 import Ternary.VaultTightFinal
+import Ternary.PrismJoint
+import Ternary.PrismPaint
+import Ternary.PrismTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -239,5 +242,10 @@ import Ternary.VaultTightFinal
 * `Ternary.VaultEx.robust`: clearing all high costs for every monochromatic completion of this trace.
 * `Ternary.Vault.chosen24`: rank-selected pools across arbitrary five-axis components.
 * `Ternary.Vault.six216`: six-dimensional packing of expensive centres.
+* `Ternary.Prism.mixed`: arbitrary colours and completions of the 25 visible tails; five forced
+  heavy windows without the cap, 270 under the cap with all bills paid.
+* `Ternary.Prism.unionPay`: overlapping families of source lines, with no double counting.
+* `Ternary.PrismLow.nine`: low-charge and bridge obstruction for nine axes under the cap.
+* `Ternary.Active.Refine.Foot.Offset.PrismT.ratio`: 257m > 234·2^d for components of size at most five.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

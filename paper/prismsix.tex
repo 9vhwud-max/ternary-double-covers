@@ -1,0 +1,73 @@
+\subsection{A volume bound for all residual charges}
+\label{sec:prismsix}
+
+Continue to assume only the five-axis component cap. There is no
+bound on the number of such components or on $|J|$. Use $t,u,r$
+and $\lambda$ as in Theorem~\ref{th:junction}. At a fixed window,
+let $Z_1$ indicate a hole of productive degree one on a gold line.
+For $j=3,4$ let $Z_j$ indicate a window on a gold line with
+$N=2$ and $t=j$. In each case count the window once, regardless
+of how many gold lines contain it.
+
+\begin{theorem}\label{th:prismvolume}
+Let $K$ be a nonnegative integer weight constant along each
+productive line, and write $F_K=\sum_x K(x)F(x)$. For any
+nonnegative integers $a,b,c$ with
+\[
+ a+2b\ge24,\qquad a+b+2c\ge30,\qquad a+c\ge9
+\]
+one has
+\[
+ 5D'_K\le a(Z_1)_K+3b(Z_3)_K+4c(Z_4)_K .
+\]
+In particular,
+\[
+ D'_K\le6(Z_1)_K,\qquad
+ 5D'_K\le36\big((Z_3)_K+(Z_4)_K\big).
+\]
+Writing $H$ for the number of heavy windows and $W$ for
+the number of expensive centres, this gives the global bound
+\[
+         11\sum_x D'(x)+36H+36W\le36\cdot4^d.
+\]
+\end{theorem}
+\begin{proof}
+To dominate $5D'(x)$, assign 15 to each rigid incidence at
+degree four, 24 to each rigid incidence at degree five, and
+9 to each bridge incidence at degree five. Assign zero elsewhere.
+Indeed, at a billed four the formula in Theorem~\ref{th:junction}
+gives $5D'(x)\le15r$. At a billed five, $u\le5$ and
+$r+\lambda\le5$, so
+\[
+  5D'(x)=10u+30r+15\lambda-80
+            \le24r+9\lambda .
+\]
+There are at least $\lambda$ bridge incidences.
+
+Give each productive direction through a window the allowance
+$aZ_1+bZ_3+cZ_4$. On a gold line the star is a degree-one
+hole and the remaining positions have $N=2$. The line totals
+are bounded as follows:
+\[
+\begin{array}{c|r|l}
+  \text{positive degrees}&\text{assigned at most}&\text{allowance}\\\hline
+ 334&15&a+2b+c\\
+ 335&24&a+2b\\
+ 344&30&a+b+2c\\
+ 245&9&a+c
+\end{array}
+\]
+The three hypotheses suffice, including for the first row.
+Nongold lines have no assignments. Summing with weight $K$
+is valid since gold lines are productive; at each window
+the allowance occurs exactly $t$ times. This proves the first
+claim. The choices $(30,0,0)$ and $(0,12,9)$ give the next two
+inequalities. Take $K=1$, multiply the first of those two by
+six, and add the second. The three indicated sets are disjoint
+and avoid both heavy windows and expensive centres: the latter
+have $N=2$ and $t=5$. This proves the global bound.
+\end{proof}
+
+Lean: \texttt{Ternary.Vault.goldSeat}, \texttt{prism\_local},
+\texttt{prism\_seats}, \texttt{prism\_dark} and \texttt{prism}
+in \texttt{PrismSix}.

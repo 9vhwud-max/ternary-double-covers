@@ -1,0 +1,152 @@
+\subsection{A second transfer on bridges and the charges below nineteen}
+\label{sec:prismlow}
+
+Assume the five-axis component cap, with no restriction on their
+number. Use $A,H$ from Section~\ref{sec:ringbudget} and $t,u,r,\lambda$
+from Theorem~\ref{th:junction}. Write $a$ for the gold degree,
+$k=a-r$ for the number of incident bridges, $U,W$ for the counts
+of positive and expensive bills, and $B_{21}$ for the number of
+bills above 21. The simple ceiling for the bills not exceeding
+18 is $18(U-W)$. We reduce it to $12(U-W)$ plus a premium
+controlled by the geometry of the four-ends of bridges.
+
+\paragraph{Unused pointwise credit.}
+Before summing the local estimates for~\eqref{eq:ring-reserve},
+keep their nonnegative differences $\sigma(x)$. More precisely,
+let $g_x$ be the total payments out of $x$ in the revised
+junction schedule, including the heavy and late terms, and
+$q_x$ the total asks there, including the twelve-unit additions
+on lines of base total at least 48. With subscripts denoting local
+summands, define
+\begin{align*}
+ \sigma(x)={}&36N(x)+D'(x)+6B^{\rm late}_x+q_x\\
+ &-\bigl(36+8S_x+28I_x+21(X_*)_x+54H_x+12Y_x+R'_x+g_x\bigr).
+\end{align*}
+The same summation gives $A+54H+\sum_x\sigma(x)\le\sum_xD'(x)$.
+For $N=2$ the available $\sigma$ is at least
+$(12-3u-3a)_+$ at degree four and $(16-2u-6a)_+$ at degree
+five, by substitution. At $N\ge4$ the heavy-window calculation
+gives at least four further units if $t\ne3$, and at least
+$6(N-4)$ if $t=3$. These credits are in addition to $R'$.
+
+\paragraph{Bridge transfer.}
+At a window $y$ with $N=2$, $t=4$, give each incident bridge
+the following integer payment, taken to be zero for $k=0$:
+\[
+  \pi_y=\left\lfloor
+     \frac{12[D'(y)>0]+\sigma(y)-D'(y)}{k(y)}
+     \right\rfloor .
+\]
+Set $\pi=0$ elsewhere. Write $b_y=k(y)\pi_y$ for expenditure
+and $c_x$ for the payments received at the positive five-end
+of each bridge, summed over incident bridges.
+A bridge has exactly one positive five-end, so $\sum b=\sum c$.
+At a charged four the numerator is at least $3k$, since
+$D'+3k=3(u+a-4)\le12$. At an uncharged four the transfer
+uses only $\sigma$. In particular, if the bridge is the four's
+only red line then $u=a=k=1$ and $\pi\ge6$.
+One such neighbour completely covers any bill at most six on
+the five-end.
+
+Define a premium $e_x=0$ unless $12<D'(x)\le18$, in which case put
+\[
+ e_x=\begin{cases}
+   (6-c_x)_+ & r(x)\ge4,\\
+   (\min\{6,3\lambda(x)\}-c_x)_+ & r(x)<4 .
+ \end{cases}
+ \qquad E=\sum_x e_x .
+\]
+A bill above twelve is necessarily a five. When $r\le3$,
+Theorem~\ref{th:junction} gives $D'\le12+3\lambda$.
+It follows pointwise for $D'\le18$ that
+\[
+ D'+b\le \sigma+c+12[D'>0]+e .
+\]
+Thus if $r<4$ and every linked four-end is still charged,
+the premium vanishes. The same holds for any $r$ if one
+four-end has just one red line.
+
+\paragraph{Contention at uncharged fours.}
+Call a window \emph{smooth} here if it has two centre carriers,
+five gold axes, regularity at both sets of arms and light
+same-carrier corners, as in the tournament argument. There is
+no lower bound on its bill. Let $Z^0$ count original degree-four
+hubs with $D'=0$, and $J^-$ count non-smooth windows with
+$12<D'\le18$.
+
+\begin{theorem}\label{th:prismlow}
+Put $T_x=(\sigma(x)+c_x-D'(x)-b_x)_+$. Then
+\[
+ E\le6\min\{U-W,Z^0+J^-\},\qquad
+ A+54H+\sum_x T_x\le12U+9W+3B_{21}+E .
+\]
+In particular,
+\[
+ 12U+9W+3B_{21}+6(Z^0+J^-)
+ \le 28I+21X_*+54H+12Y+R'+\sum_x T_x
+ \quad\Longrightarrow\quad m>2^d .
+\]
+\end{theorem}
+\begin{proof}
+The first ceiling $6(U-W)$ is immediate. At a smooth five
+with $12<D'\le18$, the tournament forces an odd number of
+rigid lines. Five rigid lines would give $D'=24$, so $r\le3$.
+Each linked four-end that is charged already pays at least
+three. Hence the premium at this five is at most three times
+the number of its bridge contacts with the $Z^0$ windows.
+
+Each such four is contacted by at most two smooth fives.
+Indeed each direction has just one positive five-end.
+All contact directions are productive at the four, so they
+belong to one component, exhausted by the gold axes of each
+contacting five. Each five shares a carrier with the four.
+If two use the same carrier in different directions $i,j$,
+commuting its two switches produces the opposite tournament
+arrows at the first five, just as in Theorem~\ref{th:fold-load}.
+There are only two marks at the four. This proof does not
+use the peak charge hypothesis. Counting contacts in reverse
+now gives the second ceiling $6(Z^0+J^-)$.
+
+For $D'>18$ we have $b=0$ and $D'\le21+3[D'>21]$.
+Combine with the pointwise bound below nineteen, retaining
+the negative part $T_x$ when subtracting $\sigma+c$.
+Sum, cancel the transfers and use the strengthened reserve.
+The strict conclusion follows from $S\ge1$.
+\end{proof}
+
+In dimension nine, $m<512$ would therefore require
+\[
+ 6145+4Y+18H+7X_*
+ \le 4U+3W+B_{21}+2(Z^0+J^-).
+\]
+
+\paragraph{Combining with ordinary payments.}
+In twentieths, use $A_0,B_y,C_x,t_x$ from
+Section~\ref{sec:vaultmulti}. For arbitrary safe prices put
+\[
+ L_x=20(D'(x)+b_x),\qquad
+ M_x=t_x+20(c_x+\sigma(x)).
+\]
+Reversing both payment families gives
+\begin{align*}
+ A_0+\sum_y B_y+\sum_x(M_x-L_x)_+
+ &\le\sum_x(L_x-M_x)_+\\
+ &\le\sum_{D'(x)>18} C_x+240(U-W)+20E .
+\end{align*}
+Indeed the first inequality uses $\sum_x t_x=\sum_y s_y$
+and $\sum b=\sum c$; the second discards ordinary discounts
+only on the lower bills. Thus if the expensive fees consume
+all but $G$ of the bank, the left side after their removal
+retains $A_0+G+\sum_x(M_x-L_x)_+$. The latter positive parts
+already include overpayments: the earlier overpayment credit
+must not be added again. The inequalities do not imply that
+the remaining lower bills are always covered.
+
+Lean: namespace \texttt{Ternary.PrismLow}, via
+\texttt{Ternary.PrismLowFinal}. See
+\texttt{slack\_bound}, \texttt{heavy\_credit}, \texttt{price\_three},
+\texttt{price\_six}, \texttt{exchange}, \texttt{low\_removed},
+\texttt{waived}, \texttt{transfer}, \texttt{two\_arms},
+\texttt{link\_count}, \texttt{premium}, \texttt{bare},
+\texttt{bare\_strict}, \texttt{nine}, \texttt{combined},
+\texttt{global}, \texttt{after\_high} and \texttt{cleared}.

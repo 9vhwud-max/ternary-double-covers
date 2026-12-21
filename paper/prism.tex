@@ -1,0 +1,241 @@
+\section{Removing the common colour and paying all charges}
+\label{app:prism}
+
+A colour is the letter on the singleton prefix of a visible
+box. Changing the colours does not change the list of tails
+seen at the prefix star. It can change which sibling windows
+receive marks. We first give a way to force two heavy siblings
+without naming their colours, then use it to pay \emph{all}
+the charges, including those at most 18. The hypotheses on
+the tails in the example and the hypotheses in the general
+criterion are different.
+
+\subsection{A change of carry on an odd line}
+\label{sec:prismline}
+Write $F_i$ for the parity of the field on axis $i$, $C$
+for the carry, and $x[i:u]$ for replacement of letter $i$
+by $u$. In any exact double cover we have
+\[
+ N(x)\bmod4+2C(x)=2,\qquad
+ \sum_{u\in\{*,0,1,2\}} C(x[i:u])\equiv F_i(x)\pmod2 .
+\]
+Call $(i,x)$ a \emph{trigger} when $x_i=*$, $N(x)=2$,
+$F_i(x)=1$, and there is no arrow $i\to j$ to any other
+starred axis of $x$. This is a condition on the other stars,
+not on all the other axes.
+
+\begin{lemma}\label{lem:prismline}
+At a trigger, at least two of the three ordinary replacements
+are heavy. This needs no bound on component sizes.
+\end{lemma}
+\begin{proof}
+For every other starred axis $j$, the parity $F_j$ is
+unchanged by moving on the $i$-line: a change on this odd
+line would be an arrow. The ordinary replacements therefore
+have the same carry, since $i$ itself contributes nothing at
+these positions. The star has carry zero, so all three other
+carries are one. Their multiplicities are multiples of four.
+The line sum is at least six. If only one ordinary multiplicity
+were positive, it would be at least four, contradicting the
+line inequality that it cannot exceed the sum of the other
+three multiplicities, here two. Thus at least two are heavy.
+\end{proof}
+
+For a prefix axis with no outgoing arrow to a different axis,
+let $R$ be the visible tail multiset and put
+\[
+  T(R)=\#\{w:N_R(w)=2,\ V_R(w)\equiv0\pmod4\}.
+\]
+As in Lemma~\ref{lem:vaultecho}, the volume congruence forces
+the prefix field to be odd, independently of any colour.
+Thus every tail counted by $T(R)$ gives a trigger.
+If $H_j$ counts heavy sites in the fibre of ordinary prefix $j$,
+\[
+ H_0+H_1+H_2\ge2T(R),\qquad H_i+H_j\ge T(R)\quad(i\ne j).
+\]
+A specified pair of fibres suffices for the second inequality:
+two subsets of size two among three letters must meet.
+
+\input{prismsix.tex}
+
+\subsection{Every colouring and every completion of the visible list}
+\label{sec:prismfixed}
+
+\begin{theorem}\label{th:prismfixed}
+Take the 25 tail boxes of Theorem~\ref{th:vaultzero} as a
+multiset, in any order. Give their singleton prefixes arbitrary
+colours and add any boxes with two-letter prefixes giving
+an exact double cover. Under the five-axis component cap,
+every two ordinary sibling fibres together contain at least
+135 heavy sites. Their three-way total $H_{\rm out}$ is at
+least 270, and
+\[
+   \sum_x D'(x)\le 12521,\qquad
+   \sum_x D'(x)+2059\le54H_{\rm out}.
+\]
+No excess above four, ordinary-route payment, or rebate from
+the original fibre is needed.
+\end{theorem}
+\begin{proof}
+At the prefix star, the tail fields modulo two are precisely
+those of $R$: an invisible prefix contributes a factor two.
+The five tail fields are odd at $00000$ and replacing its
+$i$th letter by a star leaves only field $i$ odd. Thus all
+twenty internal arrows persist. There is also an arrow from
+the first tail axis to the prefix. Indeed at tail $00211$
+the first tail field is odd. Changing the first digit to
+obtain $10211$ changes the visible volume from zero to two,
+so it changes the prefix field from odd to even. Any return
+arrow from the prefix to any tail axis would now put all six
+axes in one component.
+
+The prefix thus has no outgoing arrow to the tail. The
+135 tests in Theorem~\ref{th:vaultrobust} used only $R$;
+hence $T(R)=135$. Apply Lemma~\ref{lem:prismline} and the
+two fibre inequalities. The prefix-star fibre itself is light,
+so $H=H_{\rm out}$. Theorem~\ref{th:prismvolume} gives
+\[
+ \sum_x D'(x)\le
+ \left\lfloor\frac{36(4096-270)}{11}\right\rfloor=12521.
+\]
+Subtract this from $54\cdot270=14580$.
+\end{proof}
+
+The quantification over colours is nonvacuous. For any function
+$c$ from the tails to the letters, lift $b$ with prefixes
+$\{c(b)\}$ and its two-letter complement and retain the three
+copies of every gap point. The resulting 281 boxes give a
+double cover, and both the marked counts and the fields are
+unchanged. Indeed the prefix sides partition the ordinary
+letters; at the star they have overlaps one and two. For the
+prefix field only the two-letter side contributes. This also
+preserves the component cap. The theorem does not require
+the invisible boxes to be chosen in this way.
+
+\subsection{What survives without the component cap}
+\label{sec:prismfree}
+
+Even when all six axes communicate, at least five heavy sites
+are forced in the union of the three ordinary siblings, with
+no colour restriction. Here is a finite certificate.
+
+At a tested tail $w$ suppose just the two visible boxes
+marking $w$ have common colour $t$. Then the sibling of
+colour $t$ is heavy. The proof of Lemma~\ref{lem:vaultecho}
+uses only these two colours: if no odd invisible hit involved
+$t$, all such hits would omit $t$, and their odd total would
+give odd marked multiplicity at either other letter. Hence
+at least one such hit involves $t$, and evenness raises its
+multiplicity from at least three to at least four.
+
+Use the following two lists of vertices, numbered 0 through 4,
+with the side notation of Theorem~\ref{th:vaultzero}:
+\[
+\begin{array}{c|ccccc}
+  A&pm1p1&p0pp0&p22pn&10211&20211\\
+  B&p0p0p&p012p&p0222&11pmp&22pmp
+\end{array}
+\]
+For each edge the table lists distinct tested tails marked by
+its endpoints. An asterisk denotes a star.
+\[
+\begin{array}{c|cc}
+ ij & A & B\\\hline
+01 & $1011*$ & $101*2,\ 1*1*1$\\
+02 & $22*21$ & $102*2,\ 1*2*2$\\
+03 & $10*1*$ & $1*101,\ 1*102$\\
+04 & $20*1*$ & $2*101,\ 2*102$\\
+12 & $1*210,\ 2*210$ & $10*22,\ 10**2$\\
+13 & $1021*,\ 1*21*$ & $1*122$\\
+14 & $2021*,\ 2*21*$ & $2*121$\\
+23 & $1*211,\ 1**11$ & $1*222$\\
+24 & $2*211,\ 2**11$ & $2*222$\\
+34 & $*0211,\ *021*$ & ---\\
+\end{array}
+\]
+The kernel checks that all 30 tails are distinct, that the two
+boxes for each edge are different and mark its tail, and that
+both tests in $T(R)$ hold. Give an edge weight equal to the
+number of its listed tails. Among the $3^5$ vertex colourings
+the total weight of monochromatic edges is always at least
+three in $A$ and at least two in $B$. The five contributions
+therefore come from different tails, irrespective of how the
+invisible boxes were chosen. This smaller bound is not claimed
+to be sharp or to pay all charges without the component cap.
+
+\subsection{A union criterion in arbitrary dimension}
+\label{sec:prismunion}
+
+The next tests do not prescribe any visible list or assume
+that the other axes are independent. Under the five-axis cap,
+let $\mathcal T$ be any family of triggers. For each $(i,x)$
+take the three ordinary replacements of its star. Let $D$ be
+their union, $u=|D|$ and $t=|\mathcal T|$.
+
+\begin{theorem}\label{th:prismunion}
+With $V=4^d$ and $X_*=\sum_y(N(y)-4)_+$ one has
+\[
+ H\ge u-t,\qquad
+ 12V+210t\le210u+77X_*+12W
+ \quad\Longrightarrow\quad m>2^d .
+\]
+In particular, for any one direction, $35t\ge V$ suffices.
+For a prefix with no outgoing arrows to the tail it suffices
+that $35T(R)\ge V$.
+\end{theorem}
+\begin{proof}
+Every light site of $D$ is a light replacement on at least
+one selected line. Each line has at most one such replacement
+by Lemma~\ref{lem:prismline}. There are at most $t$ light sites
+in the union, regardless of the intersections of the lines.
+By Theorem~\ref{th:prismvolume}, the stated budget implies
+\[
+  11\sum_x D'(x) \le 36V-36H-36W
+                      \le 11(54H+21X_*).
+\]
+Use~\eqref{eq:ring-reserve} and $S\ge1$ to obtain the strict
+conclusion. In one direction the three-element sets are
+disjoint, so $u=3t$. The prefix assertion follows by the
+volume test for $R$.
+\end{proof}
+
+In particular, the following inequality is necessary if
+$m\le2^d$ under the component cap, on \emph{each}
+axis $i$ with $t_i$ triggers:
+\[
+                 420t_i+77X_*+12W < 12V.
+\]
+The same argument without any trigger hypothesis gives
+\[
+\begin{split}
+ 1800V+3150H+1155X_*+180W
+    +44S+1540I+660Y+55R'\\
+    {}\le 1980\cdot 2^d m .
+\end{split}
+\]
+All these arguments count a target's credit once. In particular
+the bound $2t$ for parallel lines must not be summed over
+different axes without accounting for intersections.
+
+\input{prismlow.tex}
+
+There is an alternative test on the \emph{same} union of
+ordinary replacements. Substituting $H\ge u-t$ into
+Theorem~\ref{th:prismlow} gives $m>2^d$ whenever
+\[
+\begin{split}
+ 12U+9W+3B_{21}+6(Z^0+J^-)+54t\\
+ {}\le 28I+21X_*+54u+12Y+R'+\sum_x T_x .
+\end{split}
+\]
+This is not a second use of the credit consumed in
+Theorem~\ref{th:prismunion}.
+
+\input{prismtight.tex}
+
+Theorem~\ref{th:prismfixed} settles the entire charge account
+for the stated visible multiset under the component cap.
+Theorem~\ref{th:prismtight} requires neither that multiset nor
+any trigger threshold. We have not proved that either union
+test always succeeds. The component-size-five case in general
+and the unrestricted conjecture remain open here.

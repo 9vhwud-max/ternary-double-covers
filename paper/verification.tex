@@ -310,6 +310,19 @@ covers satisfying the component cap. The dimension-free
 bound is \texttt{Ternary.Active.Refine.Foot.Offset.VaultT.ratio}.
 No optimisation solver or Python enumeration is trusted.
 
+For Appendix~\ref{app:prism}, in \texttt{Ternary.Prism},
+see \texttt{twoHeavy}, \texttt{terminal}, \texttt{anyPair},
+\texttt{fixedPair}, \texttt{clear} and \texttt{mixed}. The
+hypothesis \texttt{Visible} compares multisets using list
+permutation. The family \texttt{paint} realizes all choices
+of colours. The cap-free argument uses \texttt{cert},
+\texttt{palette} and \texttt{fiveEchoes}, with
+\texttt{Ternary.Vault.same\_echo} on one marked pair.
+For arbitrary lists in any dimension, see
+\texttt{scorePays}, \texttt{unionPay}, \texttt{strict},
+\texttt{necessary}, \texttt{volume} and \texttt{withPremium}.
+All finite tables are checked by kernel reduction.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

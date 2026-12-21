@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{518}{569}\,2^d=\left(\frac{10}{11}+\frac{8}{6259}\right)2^d.$
+$m>\frac{234}{257}\,2^d=\left(\frac{10}{11}+\frac{4}{2827}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,13 @@ $m>\frac{518}{569}\,2^d=\left(\frac{10}{11}+\frac{8}{6259}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 不同色补全、相邻重窗与全部费用（附录 AR）
+
+- **去掉同色假设。** 固定附录 AQ 的 25 个可见尾盒的多重集。单元素前缀可以任意着色，不可见盒子可以任意补全，只要求得到精确双覆盖。若强连通分量至多五轴，则原来 135 个触发位置中的每一个，都在三个相邻切片中产生至少两个重窗。因此**任意两个**切片合计至少 135 个，三个合计至少 **270** 个。不是说某个指定的切片单独必有 135 个。[完整定理](Ternary/PrismJoint.lean) · [任意着色的实现](Ternary/PrismPaint.lean)
+- **付清这类补全的全部费用。** [全局计数](Ternary/PrismSix.lean)给出 $11\sum D'+36H+36W\le36\cdot4^d$，其中 $H$ 为重窗数，$W$ 为高费中心数。在上述六维补全中，总费用最多 12521；切片外重窗提供至少 14580，余量至少 **2059**。不需要再使用重窗超过四的盈余。即使不限制分量大小，[30 个不同尾窗口的证书](Ternary/PrismFree.lean)也能保证这类补全至少有 5 个外部重窗。
+- **任意维数的充分条件。** 星号位置上 $N=2$、该方向场为奇数且没有箭头指向其他星号轴时，称该线被触发。取 $t$ 条这样的线，三个普通替换位置的并集大小为 $u$。在五轴上限下，若 $2\cdot4^d+35t\le35u$，则 $m>2^d$；单一方向只需 $35t\ge4^d$。[重叠处理](Ternary/PrismUnion.lean) · [低费桥线补偿](Ternary/PrismLowFinal.lean)
+- **新的五轴统一界。** 无需假设触发线密度、颜色或分量独立性，[Lean 已证明](Ternary/PrismTightFinal.lean) $257m>234\cdot2^d$。尚未证明任意覆盖都通过上述补偿判据。详见[论文附录 AR](paper/prism.tex)。
 
 ## 五轴切片的零预留反例与相邻切片补偿（附录 AQ）
 
@@ -259,7 +266,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2357 个声明的公理依赖。2261 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，9 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，60 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2468 个声明的公理依赖。2367 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，10 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，64 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -314,5 +321,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AP](paper/fold.tex) improves the uniform factor under the five-axis component cap to $152/167$. A regular crossing without panels on any cycle forces six distinct binary patterns of odd multiplicity. An exact six-dimensional cover with 353 boxes attains six, yet all ordinary payments at distances two through five vanish at its centre. The reserve including starred targets clears every ordinary source in that fibre. The example refutes a local payment claim only; the general threshold remains unresolved.
 
 [Appendix AQ](paper/vault.tex) proves $569m>518\cdot 2^d$ under the five-axis component cap. The same cap allows a 281-box example with bill 24 but no heavy window anywhere in its 1024-window fibre. Keeping its singleton-prefixed boxes forces 135 heavy sites in a sibling fibre in every exact completion. They pay all high bills under the cap. The general packing bound is 54 high centres per fixed five-axis component and exterior word, or 36 for regular crossings. The corresponding sufficient excess thresholds are 62 and 42, not necessary floors.
+
+[Appendix AR](paper/prism.tex) removes the common-colour restriction. For arbitrary exact completions of the 25 visible tails, under the five-axis cap any two sibling fibres together have at least 135 heavy windows, and all three have at least 270. These pay every bill with at least 2059 units left. Without the cap at least five heavy sites are forced. A separate argument improves the uniform bound under the cap to $257m>234\cdot2^d$. The general conjecture remains open here.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

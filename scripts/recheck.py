@@ -1272,6 +1272,42 @@ def vault():
     for q, x in ((54, 62), (36, 42)):
         check(7*(x-1) < 8*q <= 7*x, (q, x))
     check(Fraction(518, 569) - Fraction(152, 167) == Fraction(18, 569*167), 'rate')
+    # Appendix AR: the trigger test ignores the colours of visible boxes.
+    colours = [i % 3 for i in range(len(raw))]
+    repaint = [[s] + a for a, j in zip(raw, colours)
+               for s in ({j}, set(range(3)) - {j})] + cover[2*len(raw):]
+    check(marks(repaint) == counts, 'mixed-colour realization')
+    check(all(sum(counts[(v,) + w] >= 4 for v in range(3)) >= 2 for w in echo),
+          'two heavy siblings')
+    for vals in product(range(2), repeat=3):
+        if sum(vals) % 2 == 1 and len(set(vals)) == 1:
+            check(vals == (1, 1, 1), 'stable carry')
+    for a in range(3):
+        for b in range(a + 1, 3):
+            check(all(max(counts[(a,) + w], counts[(b,) + w]) >= 4 for w in echo),
+                  ('fixed pair', a, b))
+    outside_cap = 36*(4**6 - 2*len(echo)) // 11
+    check((outside_cap, 108*len(echo)-outside_cap) == (12521, 2059), 'global bill')
+    check(Fraction(234, 257) - Fraction(518, 569) == Fraction(20, 257*569), 'ratio')
+    families = ('pm1p1 p0pp0 p22pn 10211 20211', 'p0p0p p012p p0222 11pmp 22pmp')
+    used = set()
+    for group, minimum in zip(families, (3, 2)):
+        clan = [sides(w) for w in group.split()]
+        check(all(b in raw for b in clan), group)
+        edges = []
+        for i in range(5):
+            for j in range(i + 1, 5):
+                overlap = sorted(w for w in echo if marks([clan[i]])[w]
+                                 and marks([clan[j]])[w])
+                for w in overlap[:2]:
+                    check(w not in used, 'disjoint witnesses')
+                    used.add(w)
+                    edges.append((i, j))
+        check(min(sum(c[i] == c[j] for i, j in edges)
+                  for c in product(range(3), repeat=5)) == minimum, group)
+    check(len(used) == 30, '30 distinct tests')
+    print("prism: 30 edges, 5 guaranteed without cap, 135 per pair and 270 across"
+          " siblings with cap; all charges cleared +2059; rate 234/257")
     print("vault: 281 boxes, no heavy site on 1024-window fibre; 135 echoes;"
           " external excess", outside, "thresholds 62/42; cap five: 518/569")
 

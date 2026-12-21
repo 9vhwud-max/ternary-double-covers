@@ -1,0 +1,141 @@
+\subsection{Equality in the contact budget and the cost of exceptional rows}
+\label{sec:prismtight}
+
+Continue with $r=6P-5Z-3S$ as in Section~\ref{sec:vaulttight}.
+Two kinds of equality matter. At a multiple hole, equality
+forces a whole plane of intersecting productive lines. At a
+positive star position, equality forces two more positive
+star positions.
+
+\begin{lemma}\label{lem:prism-eq}
+Suppose $12P=10Z+8J$ on a productive island. Then $J\ne1$.
+If $J=0$ and $E\le29$, then every productive line has a star
+hole and $Z\le255$.
+\end{lemma}
+\begin{proof}
+Equality holds pointwise in the contact calculation of
+Lemma~\ref{lem:vaulttight}: $S=0$, and each positive has
+degree at least three. For any productive line through a hole
+of degree $g$ the sum of all four degrees is exactly $10+2g$.
+Indeed the sum over lines of the nonnegative deficits from
+this bound is zero. The individual contact bounds must
+therefore all be equalities. In particular every other
+productive direction at the hole serves all four positions,
+and every other direction in the component not serving the
+hole serves precisely two.
+
+If two directions serve a hole, each serves the whole line
+of the other. In the plane they span every parallel line in
+both directions is productive and in the island. Moving first
+along one axis to a different position and then to the hole
+on the second line gives another multiple hole. Hence $J\ne1$.
+
+Now let $J=0$. A letter hole in direction $j$ would leave
+a positive $x$ with $j$-coordinate a star. At least two
+directions other than $j$ serve $x$. Along each of those
+lines the two contacts with $j$ give a second positive
+$j$-star position, distinct for the two lines. Thus at least
+three incidences contribute to the star fee. By the star-fee
+estimate $10\sum\mathrm{starFee}\le E+40J$ this requires
+$E\ge30$.
+
+Assume $Z\ge3$. Choose a saturated direction $j$ as in
+Lemma~\ref{lem:foldten}, with $a=Z/5$ productive lines.
+All positives are ordinary in the component axes: starting
+with a productive direction through the positive, its
+contacts in each other direction must be positive since
+holes are simple, and the star position of every productive
+line is a hole. Consider the $81$ ordinary transverse rows
+in direction $j$. An inactive row has at most two positives.
+Indeed each other direction $k$ contributes at most two
+incidences on the row: if it occurs, its productive line
+crosses a productive $j$-line in that plane, which meets
+exactly two such $k$-lines. Thus at most eight incidences
+are available, while three positives would require nine.
+The productive rows each have three positives. It follows that
+\[
+                 P\le 162+a,\qquad 6P=5Z,
+\]
+so $19Z\le4860$ and $Z\le255$.
+\end{proof}
+
+\begin{lemma}\label{lem:prism-row}
+If $J=0$ and $r\le2$, then $4Z\le1080+E$ even with late
+holes. Moreover, under the hypotheses of
+Lemma~\ref{lem:foldsmall}, one has $Z<150$.
+\end{lemma}
+\begin{proof}
+For $Z\ge3$ pin the saturated direction $j$ at its star,
+representing each productive $j$-line once, irrespective of
+its hole. At most $54$ of these rows have all four transverse
+coordinates ordinary: grouping along any one transverse
+direction gives $27$ groups of size at most two by the
+parallel pairing. Each other row has a transverse star
+coordinate $k$. Its two contacts with $k$ are both positive
+and hence each contributes to the star fee. Different rows
+are disjoint. Consequently
+$2Z/5\le108+\sum\mathrm{starFee}\le108+E/10$.
+
+For the second claim suppose $150\le Z\le240$, so
+$30\le a=Z/5\le48$. Extend the empty-row shadow in
+Lemma~\ref{lem:vaultsmall} to $l\le3(27-a/2)\le36$ by
+taking $C'(l)=\max\{C(l),7l-64\}$. The merging inequality
+$C'(u)+C'(v)+2\min(u,v)\le C'(u+v)$ for $u+v\le36$
+is checked in the kernel. As before,
+\[
+ 16l+8a\le432+2C'(l),\qquad
+ 162+a\le2l+P,\qquad 6P\le25a+2 .
+\]
+Substitution contradicts each linear piece for $30\le a\le48$.
+\end{proof}
+
+\begin{theorem}\label{th:prismtight}
+For every productive island,
+\[
+                 702v+288S\le771n+240b.
+\]
+Consequently every double cover whose components have size
+at most five satisfies $257m>234\cdot2^d$.
+\end{theorem}
+\begin{proof}
+Equivalently $2Z\le140r+132S+240b+771G$.
+The two general estimates in Theorem~\ref{th:vaulttight}
+suffice unless
+\[
+ 1270r+1242S+2270b+6930G+36J<5832.
+\]
+Again $G=0$, $r\le4$, $b\le2$, and $Z<4$ is immediate.
+For $r=4$ we have $S=b=0$. The possibility $J=1$ is
+excluded by Lemma~\ref{lem:prism-eq}; for $J=0$ use
+Lemma~\ref{lem:ringtight} to obtain $Z\le280$.
+
+For $r\le3$ we again have $J=0$, $10\mid Z$ and $r+S$
+even. The tariff and gap exclusions in
+Theorem~\ref{th:vaulttight} leave the same seven cases.
+The improved bounds are
+\begingroup
+\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrr}
+(r,S,b)&(2,0,0)&(2,2,0)&(3,1,0)&(0,0,1)&(1,1,1)&(2,0,1)&(0,0,2)\\ \hline
+ Z &140&260&276&120&250&260&240
+\end{array}
+\]
+\endgroup
+For the first three, use the same argument as before,
+noting that $E\le36$ in the third case. For $(0,0,1)$
+the earlier preliminary bound $Z\le240$ now gives $Z<150$
+by Lemma~\ref{lem:prism-row}. For $(1,1,1)$ and $(2,0,1)$
+that lemma gives $Z\le277$. In the final case $6P=5Z$ and
+$E\le20$, so Lemma~\ref{lem:prism-eq} gives $Z\le255$.
+Round throughout by $10\mid Z$ and $6\mid5Z+r+3S$.
+The table proves the island bound. Summing with
+$5\sum b\le6\sum S$ and dividing by three gives the
+claim, with strictness since 257 is odd and does not divide 234.
+\end{proof}
+
+\begingroup\raggedright
+Lean: in \texttt{Foot.Offset.PrismT}, see
+\texttt{Tight.exact}, \texttt{Tight.hit}, \texttt{Tight.noSolo},
+\texttt{Tight.early}, \texttt{Tight.short}, \texttt{limited},
+\texttt{small150}, \texttt{rates}, \texttt{island} and \texttt{ratio}.\par\endgroup
