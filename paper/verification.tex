@@ -355,6 +355,23 @@ The uniform bound uses \texttt{Active.Refine.Foot.Offset.AuroraT.ratio}.
 The finite price sums are also recomputed by \texttt{scripts/recheck.py};
 this extra calculation is not used by Lean.\par}
 
+\paragraph{Endpoint and graph budgets (Appendix~\ref{app:beacon}).}
+{\raggedright
+Use \texttt{Ternary.AuroraPay.onlyEnds}, then in
+\texttt{Ternary.Beacon} see \texttt{premium}, \texttt{positiveLedger},
+\texttt{nineteen} and \texttt{combine}. The box product is checked by
+\texttt{blockHit}, \texttt{exactMask}, \texttt{exactExempt},
+\texttt{charged}, \texttt{shareTest} and \texttt{twoTriggers}.
+The graph estimates are \texttt{crossing}, \texttt{completeGraph},
+\texttt{localRent}, \texttt{unrestricted}, \texttt{pairDiscount} and
+\texttt{ninetySix}. For the combined bounds use
+\texttt{atFive}, \texttt{jointCompensation}, \texttt{intermediate}
+and \texttt{twoFifths}. The other namespaces and the uniform ratio
+are listed in the respective subsections.
+The separate enumeration in \texttt{scripts/recheck.py}
+finds shortest rectangle decompositions by breadth-first search
+without reading the Lean witnesses.\par}
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

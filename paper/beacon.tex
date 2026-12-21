@@ -1,0 +1,230 @@
+\section{Light endpoints, joint parity masks and actual pair costs}
+\label{app:beacon}
+
+The table in Appendix~\ref{app:aurora} had a crossover at
+three components. We bypass it by paying from the ordinary
+ends alone and measuring their capacity on the actual boxes.
+This gives a trigger test independent of the number of components.
+We also give two ways of using information that does not require
+many triggers: coupled parity tests on cuts, and charges on the
+graph of co-marking occurrences.
+
+\subsection{Removing the hole seats}\label{sec:beaconlight}
+Keep the five-axis cap and the notation of
+Sections~\ref{sec:aurorapay} and~\ref{sec:aurorafloor}.
+Write $M=2^dm=\sum_x N(x)$, $V=4^d$, and
+$W=\#\{x:D'(x)>18\}$. The excess beyond four is $X_*$,
+the heavy count is $H$, and $S\ge1$ counts lightly used positives.
+In particular, $W$ is a number of centres, not a packet capacity.
+
+\begin{theorem}\label{th:beaconlight}
+The following inequalities hold simultaneously, with no independence
+or locality requirements:
+\begin{align}
+ 10B+120H+30X_*+60W&\le30M+\Delta_{\rm inc},\label{eq:beaconend}\\
+ 10B+144H+36X_*+72W&\le36M,\label{eq:beaconlight}\\
+ 720V+16S+1368H+492X_*+144W+5\mathcal R&\le792M.\label{eq:beaconledger}
+\end{align}
+Consequently $19(u-t)\ge V$ suffices for $m>2^d$. In fact one
+may use
+\[
+   72V+1368t\le1368J+492R+144W+5\mathcal R,
+\]
+with $J$ and $R$ computed from visible floors and the trigger union
+as in Section~\ref{sec:aurorafloor}.
+\end{theorem}
+
+\begin{proof}
+The ordinary offers in Theorem~\ref{th:aurorapay} already
+cover $10B$ before the second copy charged to the holes.
+They vanish at every hole, so do not buy the second copy.
+There are exactly $(M-4H-X_*)/2$ light positives. Each supplies
+at most $60+\delta(x)$, and an expensive centre supplies zero.
+This proves~\eqref{eq:beaconend}. At a light positive the
+surcharge $\delta$ is at most twelve, zero at expensive centres,
+and all other positions have zero surcharge. Thus
+$\Delta_{\rm inc}+24H+6X_*+12W\le6M$, giving
+\eqref{eq:beaconlight}. Substitute into~\eqref{eq:surgefund}
+to obtain~\eqref{eq:beaconledger}. Use $H+t\ge J\ge u$ and
+$X_*\ge R$. The strict inequality comes from $S\ge1$.
+\end{proof}
+
+\subsection{A product on the marks of each occurrence}
+\label{sec:beaconmask}
+Let the atlas consist of $r$ disjoint five-axis components
+containing all the gold directions, as in Section~\ref{sec:aurorarule}.
+For an occurrence $b$ let $p_C(b)$ count its pair sides on $C$.
+Call a mark of $b$ exempt if there is no atlas component with
+$p_C(b)\ge3$ and all five symbols ordinary there. Put
+\[
+ e(b)=\prod_{C}\left(1-[p_C(b)\ge3]\,2^{p_C(b)-5}\right),
+ \qquad Q=2^d\sum_b e(b).
+\]
+In particular the factors for $p_C=0,1,2,3,4,5$ are
+$1,1,1,3/4,1/2,0$ respectively. This is a product over masks
+of \emph{one box}, not over activation events of the cover.
+
+\begin{theorem}\label{th:beaconshare}
+The number of exempt marks, including multiplicities, is $Q$, and
+\[
+ 720V+16S+1320H+480X_*+120W+5\mathcal R+12Q\le792M .
+\]
+For any rational $0\le\rho\le1$ with $\rho m\le\sum_b e(b)$,
+\begin{align*}
+ 60V+110H+40X_*+10W &< (66-\rho)M,\\
+ 60\cdot2^d &< (66-\rho)m .
+\end{align*}
+Hence $(6-\rho)V\le110(u-t)+40X_*+10W$ implies $m>2^d$.
+If every box has at least one singleton in every atlas component,
+one can take $\rho=2^{-r}$. In particular for two such components
+\[
+ 240\cdot2^d<263m,\qquad
+ 23V\le440(u-t)\ \Longrightarrow\ m>2^d .
+\]
+\end{theorem}
+
+\begin{proof}
+In the two odd letters of each side, a singleton allows one
+ordinary choice and a pair allows two. Thus exactly $2^{p_C}$
+of the 32 marking words on $C$ are ordinary. The sets of
+axes are disjoint. Multiplying complement counts gives $Q$;
+in Lean the one-block identity allows an arbitrary weight fixed
+on its axes, so iteration needs no probabilistic assumption.
+
+If $\delta(x)>0$, then $x$ lies on a clear gold line and
+has at least three gold incidences. They belong to a single
+component, fully ordinary at $x$. Every box marking $x$ must
+be paired on all those axes: a singleton would also mark the
+star hole. Thus neither of its two marks is exempt. Charging
+six to each nonexempt mark gives
+$\Delta_{\rm inc}+6Q\le6M$. Substitute in
+\eqref{eq:beaconend} and then~\eqref{eq:surgefund}.
+The two discounts for $\Delta_{\rm inc}$ are alternatives;
+they are not summed. Use $Q\ge\rho M$ and $S\ge1$ for the
+strict estimates.
+\end{proof}
+
+\input{beaconcut.tex}
+\input{beaconsparse.tex}
+
+\subsection{The complete graph of co-marks, with no size cap}
+\label{sec:beaconpairs}
+
+Return to the stream notation in Appendix~\ref{app:stream}.
+For each window $x$ use the list $A_x$ of its $N=N(x)$
+marking occurrences, including repeats. For two occurrences let
+$\lambda_r(b,c)$ be the sum, over rank-$r$ axes on which their
+sides differ, of the two pair indicators. All pair sums in this
+section count unordered pairs of distinct indices once, in list
+order. Let $I_0$ count positive windows with all pressures zero.
+
+\begin{lemma}\label{lem:beaconcomplete}
+For every rank $r$ and positive $x$,
+\[
+     (N-1)P_r(x)\le\sum_{b<c\ \mathrm{in}\ A_x}\lambda_r(b,c).
+\]
+\end{lemma}
+\begin{proof}
+For each axis with positive payment choose a pair side occurring
+at $x$. Split the list into occurrences having that side and the
+rest. Both classes are nonempty by Lemma~\ref{lem:stream-split}.
+Every crossing contributes at least one, or two if the star is a
+hole, when all the marking sides there must be pairs. This pays
+the axis payment on at least $N-1$ distinct edges since a
+nontrivial cut of a complete graph has at least that many edges.
+Sum over axes; the cuts do not have to agree.
+\end{proof}
+
+Give nonnegative integer fees $F_b,G_{bc}$ satisfying
+\[
+   \lambda_r(b,c)\le6+F_b+F_c+G_{bc}
+\]
+for every co-marking pair and every rank. Define
+\[
+ E(x)=\sum_{b\in A_x} F_b+
+      \left\lfloor\frac{\sum_{b<c\ \mathrm{in}\ A_x}G_{bc}}
+                           {N-1}\right\rfloor
+\]
+for positive windows, and zero otherwise. Write $E=\sum_x E(x)$,
+$E_2=\sum_{N(x)=2} E(x)$, and
+\[
+ D=2^d\sum_b F_b+\sum_{b<c} J(b,c)G_{bc},
+ \qquad J(b,c)=\sum_x [b,c\in A_x].
+\]
+Here membership in the last sum refers to the two fixed
+occurrences. The factor $J$ is the product over axes of the
+numbers of common odd letters.
+
+\begin{theorem}\label{th:beaconfree}
+Without any component size assumption,
+\[
+    6V+6H+3X_*+6I_0\le6M+E\le6M+D.
+\]
+If each nonzero edge fee occurs on a pair with some
+$\lambda_r>6$, then $16\sum_bF_b+\sum_{b<c}G_{bc}<96$
+suffices for $m\ge2^d$.
+\end{theorem}
+\begin{proof}
+Each vertex occurs in $N-1$ edges. Divide the lemma by $N-1$
+and round down to obtain $P_r\le3N+E(x)$. This is a budget
+in Theorem~\ref{th:stream-cut}: when $q_r<3$ use
+$P_r\le2q_r$ and $N\ge2$. At idle positives set the budget
+to zero, saving at least six. The allowance $6(N-1)$ on
+positives exceeds $3N$ by $6[N\ge4]+3(N-4)_+$.
+Summation proves the first bound. Drop the divisor on edge
+fees and sum over boxes and pairs for the second.
+
+If $k$ sides differ, then $2^k J(b,c)\le2^d$: a differing
+side leaves at most one common odd letter, an equal one two.
+Since $\lambda_r\le2k$, a charged edge under the stated rule
+has $k\ge4$. Thus $16D\le2^d(16\sum F+\sum G)$, whereas
+$m<2^d$ would require $D\ge6\cdot2^d$.
+\end{proof}
+
+\subsection{Combining the two sources of compensation}
+\label{sec:beaconcomp}
+\begin{theorem}\label{th:beaconcomp}
+Under the five-axis cap,
+\[
+       6V+8H+6X_*+6I_0\le6M+E_2.
+\]
+With the normalized packet receipts $C$ of
+Theorem~\ref{th:beaconsparse}, the condition
+\[
+          57E_2+456t\le4C+342I_0
+\]
+implies $m\ge2^d$. In particular $(u-t)/V\ge1/20$ and
+$5D\le2V$ suffice together.
+\end{theorem}
+\begin{proof}
+Retain the graph budget at light windows only. At a heavy
+nonidle site every rank has pressure at most ten; ten also
+suffices for the small quotas. The allowance exceeds ten by
+$8+6(N-4)$. Idle sites save at least six in addition to these
+deductions. This proves the inequality. Since
+$4C\le456(H+t)+164X_*$, the packet test pays $57E_2$
+using at most $57(8H+6X_*+6I_0)$.
+The last assertion uses $E_2\le D$ and $H\ge u-t$ directly.
+\end{proof}
+
+For instance, take $G=0$ and choose $F_b$ so that each rank
+has at most $3+F_b$ pair sides on $b$. These prices work for
+every pair. If $5\sum_b F_b\le2m$, the $1/20$ trigger test
+suffices under the cap: otherwise $M<V$ would imply $5D<2V$.
+Unlike a restriction to three pair sides per rank, this permits
+a positive proportion of exceptional boxes. A box with several
+exceptional ranks pays only the maximum excess, not their sum.
+Theorem~\ref{th:beaconfree} with these same fees also strengthens
+the last inequality in Theorem~\ref{th:stream-pool} by keeping
+the heavy and idle terms in arbitrary dimension.
+
+\input{beacontight.tex}
+
+\paragraph{Remaining case.}
+The budgets above are unconditional inequalities. The tests
+for full compensation are sufficient conditions, not a proof
+that some test always succeeds. With several contributing
+components, an intermediate distribution of singleton sides
+can still leave too few certified heavy windows and too many
+expensive co-marks for these estimates. Neither the entire
+five-axis case nor the conjecture in general follows.

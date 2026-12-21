@@ -281,4 +281,42 @@ theorem joint_strict (h : Double L) (w : Five L) {g : Fin d → Window d → Nat
   apply Nat.lt_of_mul_lt_mul_left (a:=2^d)
   rw [←Nat.mul_pow,show 2*2=4 by rfl];omega
 
+/-- Discard the hole seats entirely. Each light end can now be
+priced on the physical boxes giving its two odd hits. -/
+theorem onlyEnds (h : Double L) (w : Five L) :
+    10*census 1 1 (Junction.bill L) + 120*census 1 1 (dark L) +
+      30*census 1 1 (residue L) + 60*census 1 1 (Junction.large L) ≤
+      30*(2^d*L.length) + census 1 1 (debit L) := by
+  have endcap (x : Window d) :
+      sumI (fun i => give L i x) + 120*dark L x + 30*residue L x +
+        60*Junction.large L x ≤ 30*count L x + debit L x := by
+    have c := cap h w x
+    have e := carry_formula h x
+    change count L x % 4 + 2*carry L x = 2 at e
+    by_cases z : ∃ i, Gold L i x
+    · obtain ⟨i,g⟩ := z
+      by_cases n : count L x = 0
+      · have a := lone g n
+        simp [Vault.goldSeat,n,a,show ∃ k, Gold L k x from ⟨i,g⟩,residue,surplusMark,dark] at c ⊢
+        omega
+      have a := positive h g.1.1 n
+      simp [a,dark,residue,surplusMark] at c ⊢
+      omega
+    have ng (k) : ¬Gold L k x := fun a => z ⟨k,a⟩
+    have no : ¬18 < Junction.bill L x := by
+      intro u
+      have := (Junction.large_full u).1
+      simp [Front.rich,ng,sumI_zero] at this
+    simp [give,ng,sumI_zero,Junction.large,no,dark,residue,surplusMark]
+    split <;> omega
+  have q := census_mono 1 1 endcap
+  simp only [census_add,census_mul,census_sumI,census_count] at q
+  have s (i) : 2 * census 1 1 (tip L i) ≤ census 1 1 (give L i) := by
+    have a := census_mono 1 1 (row_cap L i)
+    rw [average,average,census_mul] at a;omega
+  have b := sumI_mono s
+  rw [sumI_mul] at b
+  have m := census_mono 1 1 (point_cap L)
+  rw [census_mul,census_sumI] at m;omega
+
 end Ternary.AuroraPay

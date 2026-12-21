@@ -1,0 +1,140 @@
+\subsection{Linked cut parities and exact inversion of invisible lists}
+\label{sec:beaconcut}
+
+Here is a different way of using visible singleton sides. It does not
+require trigger lines. In particular it works on cuts across several
+components, without an independence hypothesis. For any list $L$ write
+$F_L(y)=\sum_{b\in L}\operatorname{vol}(y,b)$ on the whole window grid.
+At the root of a double cover this function is known: it is twice the
+number of points in the window.
+
+\paragraph{Inversion instead of parity alone.}
+At an internal node with list $L$, choose one axis and use the
+notation $R,R_a,P_a$ of Section~\ref{sec:auroracolour}. The node
+records only the visible singleton lists. Given $F_L$, compute
+\[
+  F_{P_a}(y)=
+  \frac{F_L(*,y)+2F_{R_a}(y)-F_R(y)-2F_L(a,y)}{2}.
+\]
+Indeed $F_L(*,y)=F_R(y)+2\sum_c F_{P_c}(y)$, while
+$F_L(a,y)=F_{R_a}(y)+\sum_{c\ne a}F_{P_c}(y)$. This calculation
+applies also at nonroot nodes: there is no need for the list at such
+a node to be a cover. Proceed independently down the three branches
+indexed by the omitted letter $a$. Thus for a fixed cut of $s$ axes
+all $3^s$ final volume functions are determined by boxes having a
+singleton on at least one of these axes. Each visible box is counted
+at its first singleton. Alternatively the axis at each step can
+depend on the previous omissions.
+
+\paragraph{Seven cuts of the four window symbols.}
+At a leaf with $n$ axes left, put $q(y)=F_L(y)\bmod 2$. Define a
+recursive price $T(q)$ using the remaining axes in order. In
+dimension zero take the single bit. Otherwise put
+\[
+  S_u=T(q(u,\cdot)),\qquad
+  P'_a=T(q(*,\cdot)\mathbin{\oplus}q(a,\cdot)),
+\]
+where $u$ ranges over the four symbols and $a$ over the ordinary
+three. The sum inside the second price is pointwise modulo two.
+Let $[k]_r=k+((k+r)\bmod2)$ be upward rounding to parity $r$.
+Set
+\[
+ T(q)=\min_{\rho\in\{0,1\}^4}
+ \left\lceil \tfrac12\max\left\{
+      \sum_u [S_u]_{\rho_u},\
+      \sum_a [P'_a]_{\rho_*+\rho_a}
+ \right\}\right\rceil .
+\]
+The two sums must use the \emph{same} four bits, even though each
+describes a different family of cuts.
+
+\begin{lemma}\label{lem:beaconcut}
+For any representation of $q$ as the parity of the odd-hit
+counts of a list $L$,
+\[
+               \sum_y q(y)\ \le\ 2^n T(q)\ \le\ 2^n |L|.
+\]
+\end{lemma}
+\begin{proof}
+A side marks precisely two symbols with odd overlap. Regard the
+two symbols as endpoints of an edge. Let $s_u$ be the number of
+edges incident to $u$, and $p_a$ the number crossing the cut
+$\{*,a\}$ versus the other two symbols. Then
+\[
+   \sum_u s_u=2|L|=\sum_a p_a,\qquad
+   p_a\equiv s_*+s_a\pmod2.
+\]
+Indeed each edge crosses two of the three bipartitions, and its
+two ends cancel in the parity of a cut when both are on the chosen
+side. Retaining the tails of the incident or crossing edges gives
+representations of the corresponding child bits. Thus by induction
+$s_u\ge S_u$ and $p_a\ge P'_a$. Take $\rho_u=s_u\bmod2$ in the
+minimum. Conversely $2T(q)\ge\sum_u S_u$, so the left inequality
+follows by induction as well.
+\end{proof}
+
+\paragraph{Combining parity with volume.}
+Let $C_0(v)=v$ and $C_{n+1}(v)=v\bmod2+C_n(\lfloor v/2\rfloor)$.
+Adding one power of two $2^j$, $0\le j\le n$, increases $C_n$ by at
+most one: for $j>0$ apply induction after halving, and for $j=0$
+the parity bit either increases by one or disappears with a carry
+to the next level. Since the all-star volume is a sum of such
+powers, $C_n(F_L(*^n))\le |L|$.
+
+\begin{theorem}\label{th:beaconcut}
+For any realized tree of visible lists, let $B$ be the sum of the
+visible list lengths at all internal nodes plus, at each leaf,
+\[
+               \max\{T(q),C_n(F_L(*^n))\}.
+\]
+Every double cover realizing the tree has $m\ge B$. In particular
+$B\ge2^d$ suffices without any component cap.
+\end{theorem}
+\begin{proof}
+Apply the two bounds separately at each leaf, then add up the
+disjoint lists. The parent length is exactly the visible length
+plus the three child lengths. Inversion determines every leaf price
+from the tree alone.
+\end{proof}
+
+For one axis with $d=n+1$ the new parity price $T(q_a)$ of each
+omission bin dominates $c_a$ in Theorem~\ref{th:auroracolour},
+by Lemma~\ref{lem:beaconcut}. Under the five-axis cap this gives
+the additional test, for each $a$,
+\[
+ m+k_a\ge\lfloor418\cdot2^n/459\rfloor+1+k+T(q_a).
+\]
+Indeed the ordinary restriction at $a$ misses the other singleton
+colours and the entire omission bin $P_a$.
+
+\paragraph{A sharp example.}
+Write $i$ for the singleton $i$ and $\bar i$ for its complement.
+In dimension three the visible first-axis list has colour $0$
+only, with two copies of the tail list
+\[
+                 R'=(00,11,2\bar0).
+\]
+One completion has omission lists
+\[
+ P_0=(\bar1\bar1,\bar2\bar2,\bar0\bar0,21),\qquad
+ P_1=P_2=(01,\bar2 2,\bar0 0).
+\]
+The old visible parity bound gives $12$. In each bin the odd-hit
+parity array (order $*,0,1,2$) has rows
+$1010,0011,0101,1100$. These form an eight-cycle. Each single-symbol
+slice needs one edge; of the three two-symbol slices, two need one
+edge and the third needs two. A price of two would require all four
+degrees odd, hence all three cut counts even, costing at least six
+crossings instead of four. The new parity prices are $(3,3,3)$;
+the volume prices are $(4,2,2)$. They separately give $15$ and
+$14$, but combining them \emph{within} each bin gives
+$6+4+3+3=16$. The displayed completion is exact, so $16$ is
+optimal for these visible data, not a claim of unrestricted
+optimality in dimension three.
+
+{\small\raggedright Lean: in \texttt{Ternary.BeaconCut} see
+\texttt{descend\_eq}, \texttt{branch\_count}, \texttt{linked},
+\texttt{coupled\_le}, \texttt{tariff\_le}, \texttt{tariff\_mass},
+\texttt{coins\_le}, \texttt{budget\_bound}, \texttt{joint\_bound},
+\texttt{comparison}, \texttt{dense}, \texttt{dense\_test} and
+\texttt{Witness.minimum}, imported via \texttt{Ternary.BeaconCutWitness}.\par}

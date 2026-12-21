@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{418}{459}\,2^d=\left(\frac{10}{11}+\frac{8}{5049}\right)2^d.$
+$m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若其中至多一个分量恰有五轴，还可提高至 $384m>353\cdot2^d$。
 
@@ -17,6 +17,14 @@ $m>\frac{418}{459}\,2^d=\left(\frac{10}{11}+\frac{8}{5049}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 轻窗口定价、隐藏矩形与实际盒对（[附录 AU](paper/beacon.tex)）
+
+- **统一界。** 在五轴上限下，排除 250 洞等临界情形后得到 [Lean 定理](Ternary/BeaconTightFinal.lean) $101m>92\cdot2^d$。这里不限制分量个数、跨块箭头和活跃状态。
+- **触发线不足时。** 只向轻窗口的普通端点收费，净收益 $(u-t)/4^d$ 达到 $1/19$ 即可推出 $m>2^d$，不再有三个分量的限制。每个实际盒子的奇标记单独计价：若两个参与分量中每盒在每个分量至少有一个单元素侧，门槛进一步降至 $23/440$。见[轻端点](Ternary/BeaconUniform.lean)和[逐盒乘积](Ternary/BeaconRate.lean)。
+- **5% 时的两个选择。** 在同一上限下，若净收益达到 $1/20$，下列二者任一足够：(1) 某组三轴上每个 64 窗口区块的加权八循环数平均至少 $24/205$，则 $m>2^d$；(2) 令 $F_b$ 为盒 $b$ 在各分量中双元素侧数超过三的最大正部，若 $5\sum_bF_b\le2m$，则 $m\ge2^d$。见[隐藏矩形](Ternary/BeaconSparseCycles.lean)、[实际盒子超额](Ternary/BeaconMix.lean)与[统一补偿条件](Ternary/BeaconPooled.lean)。没有触发线时，八循环平均数达到 $96/41$ 也足够。
+- **任意维、无分量上限。** 每个正窗口的共同标记盒子形成完全图，每个非平凡切割至少有 $N-1$ 条跨边。这给出[顶点与边费用的全局不等式](Ternary/BeaconInventory.lean)和[整数判据](Ternary/BeaconPrice.lean)。另有[自适应切片的七种联合奇偶约束](Ternary/BeaconCutWitness.lean)：一个指定可见盒族的三维补全下界由 12 提高到 16，且可达到。512 种合法平面掩码均有 [Lean 核验的最短矩形分解](Ternary/BeaconSparseTable.lean)。
+- **逻辑边界。** 全局计数不等式无条件成立于各自标明的范围，但尚未证明其右端费用总能被盈余抵消。原猜想及完整五轴情形均未解决。
 
 ## 多个五轴分量的联合奇偶定价（[附录 AT](paper/aurora.tex)）
 
@@ -283,7 +291,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2702 个声明的公理依赖。2592 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，12 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，69 个仅用 `propext`，1 个仅用 `Quot.sound`，14 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2835 个声明的公理依赖。2714 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，13 个仅用 `propext` 和 `Quot.sound`，16 个仅用 `propext` 和 `Classical.choice`，77 个仅用 `propext`，1 个仅用 `Quot.sound`，14 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -344,5 +352,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AS](paper/surge.tex) gives a genuine deficient island for which even the best full-grid trigger gain is 36, not the required 235. Unused line payments and high-tariff credits nevertheless settle every completion of the visible list under the five-axis cap. The Appendix AS bound is $235m>214\cdot2^d$, or $384m>353\cdot2^d$ with at most one five-axis component. Without any cap, $dk\le2^d$ suffices if $k$ boxes have a singleton in the first direction.
 
 [Appendix AT](paper/aurora.tex) gives $459m>418\cdot2^d$ under the five-axis cap. Joint pricing gives $37748736m>34395347\cdot2^d$ for at most two contributing components, and a lower trigger threshold for up to three. Arbitrary coordinate cuts and visible colour parities provide separate tests when triggers are scarce. No independence of component activity is assumed. These tests do not yet prove the conjecture under the cap.
+
+[Appendix AU](paper/beacon.tex) improves the five-axis ratio to $92/101$. Net trigger density $1/19$ suffices with any number of components under this cap. At $1/20$, weighted eight-cycles or a bound on the total box excess can make up the difference. Without any size cap we obtain a global fee inequality from the complete graph on co-marking occurrences. All 512 even plane masks are checked separately by Lean and by a Python shortest-path calculation.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

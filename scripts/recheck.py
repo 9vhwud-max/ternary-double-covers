@@ -641,6 +641,49 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def beacon():
+    """Independent shortest paths on parity masks, not the Lean witness table."""
+    from collections import Counter, deque
+    from itertools import combinations
+    from math import prod
+
+    pairs = list(combinations(range(4), 2))
+    rect = [sum(1 << (4*i + j) for i in a for j in b) for a in pairs for b in pairs]
+    distance = {0: 0}
+    queue = deque([0])
+    while queue:
+        mask = queue.popleft()
+        for tile in rect:
+            nxt = mask ^ tile
+            if nxt not in distance:
+                distance[nxt] = distance[mask] + 1
+                queue.append(nxt)
+    rows = [n for n in range(16) if n.bit_count() % 2 == 0]
+    masks = {a | (b << 4) | (c << 8) | ((a ^ b ^ c) << 12)
+             for a, b, c in product(rows, repeat=3)}
+    check(len(masks) == 512 and distance.keys() == masks, "even rows and columns")
+    for mask, k in distance.items():
+        cap = 4 if any(mask & tile == tile for tile in rect) else 3
+        check(k == (mask.bit_count() + cap - 1) // cap, ("rectangle minimum", mask, k))
+    check(distance[0x3AC5] == 3, "eight-cycle from the visible-cut witness")
+    for r in (1, 2, 3):
+        for counts in product(range(6), repeat=r):
+            # Count unmarked words in the Cartesian product of odd-hit sets.
+            miss = []
+            for p in counts:
+                width = 5 - p
+                miss.append(sum(1 for w in range(32) if p < 3 or w % (1 << width)))
+            check(prod(miss) == prod(32 - (1 << p if p >= 3 else 0) for p in counts),
+                  ("exempt marks", counts))
+    check(Fraction(418, 459) < Fraction(92, 101) < Fraction(34395347, 37748736)
+          < Fraction(240, 263), "component ratios")
+    check(Fraction(23, 440) < Fraction(1, 19) < Fraction(2, 35)
+          and Fraction(1824, 20) + 41 * Fraction(24, 205) == 96,
+          "net trigger and cycle prices")
+    print("beacon: 512 shortest rectangle costs", sorted(Counter(distance.values()).items()),
+          "and joint mask products verified")
+
+
 def aurora():
     """Check the two joint prices directly on the finite parity classes."""
     from math import prod
@@ -1565,6 +1608,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    beacon()
     aurora()
     check_mixed()
     extra_checks()

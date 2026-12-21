@@ -93,6 +93,9 @@ import Ternary.SurgeJoint
 import Ternary.SurgeTightPeak
 import Ternary.AuroraSwitch
 import Ternary.AuroraBoundary
+import Ternary.BeaconMix
+import Ternary.BeaconCutWitness
+import Ternary.BeaconTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -262,5 +265,10 @@ import Ternary.AuroraBoundary
 * `Ternary.Aurora.triggerTwo`, `triggerThree`, `boundary`: reduced trigger thresholds and their exact scope.
 * `Ternary.AuroraDense.visible_bound`, `Ternary.Aurora.fuse`: three-colour floors, combined with the union.
 * `Ternary.AuroraDense.transversal`, `Ternary.Aurora.cutPair`: simultaneous restrictions and rounded prices.
+* `Ternary.Beacon.nineteen`, `shareTest`, `twoFifths`: joint pricing, including scarce triggers.
+* `Ternary.BeaconSparse.near`, `Ternary.Beacon.jointCompensation`: parity packets and real pair costs.
+* `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
+* `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
+* `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

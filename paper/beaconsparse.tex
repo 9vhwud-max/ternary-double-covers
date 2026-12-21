@@ -1,0 +1,136 @@
+\subsection{Hidden rectangle parity when triggers are scarce}
+\label{sec:beaconsparse}
+
+Fix $d=n+1$, a visible axis $i$ and \emph{any} two distinct
+tail axes. The three axes need not belong to one component.
+Use the visible counts $x_a,X$, prescribed bits $q_a$, and
+actual hidden counts $z_a=N_{P_a}$ of
+Section~\ref{sec:auroracolour}. Thus $z_a\bmod2=q_a$.
+Partition the tail grid into $4\times4$ planes $F$ along the
+two chosen axes. The full packet above $F$ has 64 windows.
+
+\begin{lemma}\label{lem:beaconsparse}
+Let $s_a=\sum_F q_a$, summing over the sixteen sites of one plane.
+Set
+\[
+ D_a(F)=
+ \begin{cases}
+  4\lceil s_a/3\rceil-s_a & \text{if the support of $q_a$ on $F$
+                                    contains no $2\times2$ rectangle},\\
+  4\lceil s_a/4\rceil-s_a & \text{otherwise}.
+ \end{cases}
+\]
+Then $\sum_F(z_a-q_a)\ge D_a(F)$. In particular, with
+$D(F)=\sum_a D_a(F)$ and $k_i$ singleton sides,
+\[
+  2^n m\ \ge\ 2^n k_i + \sum_y\sum_a q_a(y) + \sum_{F} D(F),
+\]
+where the last sum runs over the disjoint planes.
+No component bound is required.
+\end{lemma}
+\begin{proof}
+A hidden box marks either nothing on $F$ or exactly one
+rectangle, since each side marks two of the four symbols.
+Every marked bit of $q_a$ must be hit. A rectangle hits at
+most three such bits in the first case, four in the second.
+Summing the resulting lower bounds uses the fact that each
+hidden box marks $2^n$ tail windows.
+\end{proof}
+
+\paragraph{Sharpness for one parity mask.}
+This minimum is exact if only one plane and one bin are
+prescribed, with no other constraints on the rectangles.
+Indeed all row and column weights are even. Choose the
+first three rows from the eight even four-bit words and
+take their bitwise XOR for the last row. For each of the
+$8^3=512$ masks, the finite certificate
+\texttt{BeaconSparse.Finite.certificate} checks a decomposition
+by XOR into exactly $(s_a+D_a(F))/4$ rectangles. It encodes
+a rectangle by one of six pairs of rows and one of six pairs
+of columns. Absence of a full rectangle is tested by checking
+that every pair of rows has at most one common marked column.
+These finite upper witnesses are not used in the lower bound;
+nothing asserts that witnesses on different planes can be
+realized by a common list of boxes.
+
+\paragraph{Converting the extra hits into compensation.}
+Fix a trigger selection with ordinary union indicator $b$.
+At a full window of mass $v$ and target bit $b$ use
+\[
+ p(v,b)=114\max([v\ge4],b)+41(v-4)_+,\qquad
+ A(v,b)=
+ \begin{cases}41(2-v)_+& b=0,\\41(4-v)_+& b=1.\end{cases}
+\]
+By the trigger union bound applied to the \emph{actual}
+heavy set, the sum of $p(N,b)$ is at most
+$114(H+t)+41X_*$. We now give a lower bound computable from
+the visible lists and the selection.
+
+Use the visible floors $v_*=X$ and
+$v_a=x_a+\sum_{c\ne a}q_c$ at each tail.
+On $F$ let $A_2$ sum the two smallest ordinary allowances
+$A(v_a,b_a)$ at each tail and let $A_3$ sum all three.
+Define the packet receipt
+\[
+ C(F)=\sum_{\text{packet}}p(v,b)
+        +\max\{0,\ 41D(F)-A_2,\ 82D(F)-A_3\}.
+\]
+It satisfies $C(F)\le\sum_{\text{packet}}p(N,b)$.
+Indeed for even $N\ge v$,
+\[
+ p(N,b)-p(v,b)\ge\max\{0,41(N-v)-A(v,b)\}.
+\]
+This follows by splitting at $N=0,2,4$ and using linearity
+above four. The ordinary difference $N_a-v_a$ equals
+$\sum_{c\ne a}(z_c-q_c)$. Thus any two letters see every
+extra hit at least once; all three see it exactly twice.
+Take the better bound separately on every plane. In particular
+a trigger and a spill at the same window cannot both use the
+full heavy credit.
+
+\begin{theorem}\label{th:beaconsparse}
+Under the five-axis cap, the following tests imply $m>2^d$.
+\begin{enumerate}
+\item Assign nonnegative integer weights to packets, even
+from different triples of axes, subject to total weight at
+most $W>0$ at any window. Sum their weighted receipts, and at
+each window spend the remaining weight on $p(v,b)$ with any
+one of the visible floors from
+Section~\ref{sec:aurorafloor}. Write $C$ for the result divided
+by $W$. It suffices that
+\[
+  72V+1368t\le 12C +144\,\#\{x:D'(x)>18\}+5\mathcal R ,
+\]
+where $V=4^d$ and $\mathcal R$ is as in
+Section~\ref{sec:aurorafloor}.
+\item For one fixed triple of axes, count rectangle-free
+eight-entry masks on each $F$, separately for all three bins.
+Such a mask is an eight-cycle: each nonzero degree is even,
+and a degree of four would force a rectangle. Weight each by
+two if $A_3=0$, one if $A_3>0$ but $A_2=0$, and zero otherwise.
+Let $\bar c$ be the average weighted count per packet. It suffices that
+\[
+  96\le 1824(u-t)/V+41\bar c .
+\]
+In particular $(u-t)/V\ge1/20$ and $\bar c\ge24/205$
+suffice together. With no triggers, $\bar c\ge96/41$ suffices.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+The capacity condition gives $C\le114(H+t)+41X_*$
+by summing the packet inequalities and using monotonicity
+on the remaining capacity. Apply the positive-window ledger
+and $S>0$. In the second test use all packets once.
+Each counted mask has $D_a=4$, hence earns at least 164
+per unit of weight beyond the baseline $114u$.
+There are $V/64$ packets. Dropping the other credits yields
+the stated inequalities. Lean sums over all sixteen anchors
+of each tail plane on both sides; its \texttt{paidCycles}
+sum is $V\bar c/4$.
+\end{proof}
+
+{\small\raggedright Lean: in \texttt{Ternary.BeaconSparse} see
+\texttt{lift}, \texttt{spill}, \texttt{mass}, \texttt{local\_credit},
+\texttt{on\_face}, \texttt{global\_credit}, \texttt{settle},
+\texttt{pack}, \texttt{packed\_test}, \texttt{cycle\_test} and
+\texttt{near}.\par}

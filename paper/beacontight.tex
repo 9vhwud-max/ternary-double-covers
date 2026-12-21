@@ -1,0 +1,170 @@
+\subsection{Six forced corners and a uniform compensation bound}
+\label{sec:beacontight}
+
+Here the number of five-axis components is unrestricted.
+Keep the island notation of Section~\ref{sec:auroratight}, with
+$r=6P-5Z-3S$ (not the number of contributing components).
+Write $H$ for the number of degree-five positives on this island.
+
+\begin{lemma}\label{lem:beacon-gap}
+Suppose $J=0$ and $r\le4$. Then
+$Z\notin\{226,232,238,244,322\}$. If $Z=10t>0$,
+the component has size five, all $n_j=2t$, and there is a
+direction $j$ saturated against all other directions in both
+orders. In fact, with $A_{kl}=1$ for each ordered pair of distinct
+directions with $C_{kl}<2n_k$ and zero otherwise, we have
+$H+\sum_{k,l}A_{kl}\le4$ in this latter case.
+\end{lemma}
+\begin{proof}
+Write $D_{jk}$ as in Lemma~\ref{lem:aurora-mixed} and
+$R_j=\sum_kD_{jk}$. Keeping the extra two units at degree
+five in the second moment gives
+\[
+ 2H+\sum_j R_j+2(5-c)Z\le 2r\le8.
+\]
+In all the cases at issue $c=5$. By symmetry,
+$R_j\ge10n_j-2Z$ and $\sum_kR_k\ge2Z-10n_j$.
+Thus the $n_j$ are floors or ceilings of $Z/5$.
+For $s=Z\bmod5$ the larger counts alone require
+$2s(5-s)$ units, excluding $s=2,3$.
+For $s=1,4$ all these bounds on the row deficits must be tight:
+the larger counts use exactly $2(5-s)$ each and the smaller
+ones use zero. In particular pairs with equal counts saturate
+in both orders. For $Z=226,244$ the four repeated counts are
+odd, contradicting the parallel pairing of
+Lemma~\ref{lem:foldten} for two of them.
+
+Now let $Z=10t$. In any $k,l$-plane let $u,v$ count its
+productive lines of the two directions. The number of contacts
+is $uv$; if both counts are positive they are each at most two
+by simplicity of the holes. With $w=[u=v=2]$ this gives
+\[
+          4w\le uv,\qquad 3uv\le4w+2u+2v .
+\]
+A contact count of $4t-1$ would require
+$4t-3\le4\sum w\le4t-1$, impossible. Thus every positive
+deficit costs at least two. This proves the claimed bound on
+$A$ and yields a zero row, which by symmetry is also a zero
+column. If $r\le3$ we may even avoid any specified direction
+when choosing this row.
+\end{proof}
+
+\begin{lemma}\label{lem:beacon-corners}
+If $J=b=0$ and $6P\le5Z+4$, then $Z\ne250$.
+\end{lemma}
+\begin{proof}
+Otherwise take a saturated direction $j$ as above. All holes
+are stars on their productive axes. In the ternary transverse
+grid of $81$ rows, mark the $50$ productive $j$-rows.
+Every transverse line has zero or two marks. Call a row
+vacant if it has no island positive. There are at least two
+vacancies since by Lemma~\ref{lem:foldsmall} and its row argument
+$162+50\le2l+P$ and $P\le209$, where $l$ counts vacancies.
+
+Through a vacancy each transverse line has no marks:
+otherwise the two crossings on a parallel marked row give
+positives on the vacancy. On the other hand every transverse
+coordinate plane has a mark. Indeed there are only two empty
+parallel lines per direction ($27-50/2$), whereas an empty
+plane would need three. Thus in every such plane through a
+vacancy the four positions differing in both coordinates
+are marked, by the zero-or-two rule.
+
+Two distinct vacancies $x,y$ differ in all four coordinates.
+If they differ in just one, change that coordinate of $x$ to
+agree with $y$ and change one more: the result must be both
+marked and on an empty line through $y$. If they differ
+in two or three, change two of the differing coordinates to
+agree with $y$ for the same contradiction.
+
+There are six distinct rows obtained by taking two coordinates
+$k,l$ from $y$ and the other two $m,n$ from $x$. Each is marked.
+We claim that if $A_{kl}=A_{mn}=0$, this row contains a
+degree-five positive. Indeed at each of its two contacts
+with $k$, follow the productive $k$-line. It must meet two
+$l$-lines. Neither contact can be at the $k$-star by simplicity;
+nor can it be at $x_k$, since moving on the $l$-line back
+to $x_l$ would put an ordinary positive in the vacant row $x$.
+Thus it has a contact at $y_k$ itself. In particular each
+$k$-contact in our row is also an $l$-contact. From $y$ the
+same argument applies to $m,n$. Two sets of two ordinary
+positions in a triple intersect, proving the claim.
+
+For the complementary row use the reverse ordered pairs
+$(n,m),(l,k)$. Summing over the three unordered splits, we
+charge each directed pair once and each hot position at most
+once. This gives $6\le H+\sum A_{kl}\le4$, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:beacon-short}
+Suppose $J=0$. If $b=0$, $r\le4$ and $6P\le5Z+8$, then
+$Z\ne240$. If $S=0$, $r\le2$ and $E<40$, then $Z\ne230$,
+without any condition on $b$.
+\end{lemma}
+\begin{proof}
+Take a saturated direction by Lemma~\ref{lem:beacon-gap}.
+For $Z=240$ we already have star holes throughout. For
+$Z=230$, suppose a hole in direction $k$ is not at the star.
+The $k$-star on that line is then positive and is served by
+another direction $l$ since $S=0$. Choose the saturated
+direction $j$ avoiding $k$. If $j=l$, this gives a productive
+$j$-line with transverse $k$-star; otherwise the $l$-line
+meets such a $j$-line. Parallel pairing as in
+Lemma~\ref{lem:surge-code} now forces at least four star-fee
+incidences, contrary to $E<40$.
+
+With star holes, use the proof of Lemma~\ref{lem:surge-shadow}.
+For $24\le a\le48$ the same integer test actually gives
+$12l+19a<964$. For $a=Z/5$ the lower bound $162+a\le2l+P$
+and $6P\le25a+8$ contradict this.
+\end{proof}
+
+\begin{theorem}\label{th:beacon-uniform}
+On every productive island,
+\[
+           1104v+480S\le1212n+400b .
+\]
+Consequently, under the five-axis cap, $101m>92\cdot2^d$.
+\end{theorem}
+\begin{proof}
+The required inequality is
+$4Z\le220r+180S+400b+1212G$.
+The two general estimates from Theorem~\ref{th:surgetight}
+suffice unless
+\[
+      970r+822S+1870b+5280G+36J<5832 .
+\]
+If $G>0$, then $r=S=b=J=0$, and the area inequality of
+Lemma~\ref{lem:ringtight} suffices. Assume $G=0$.
+For $Z<4$ use $E\ge10$; for $r\ge6$ we have $r=6$,
+$J=S=b=0$ and $Z\le330$. Otherwise $J=0$ by
+Lemma~\ref{lem:aurora-mixed}.
+
+At $r=4,S=b=0$ the old upper bound $250$ and $Z\equiv4\bmod6$
+now give $Z\le220$ by Lemmas~\ref{lem:beacon-gap}
+and~\ref{lem:beacon-corners}. At $r=4,b=1$ we have $S=0$ and
+$Z\le324$; exclude $322$ and round to $316$.
+For $r=4,5$ with $b=0$ and $(r,S)\ne(4,0)$ the area bound
+and $7(Z-U)\le E$ suffice, rounding $Z$ by $6P=5Z+r+3S$.
+
+For $r\le3$ use $10\mid Z$ as before. If $r\le1$ then
+$r=S=0$ and $b\ge1$. For $b\le2$ use $Z\le90$ from
+Theorem~\ref{th:auroratight}, and for $b=3$ the general
+estimate and rounding give $Z\le300$.
+For $(r,S,b)=(2,0,0),(2,2,0),(2,0,1),(3,1,0)$ the
+bounds are respectively $110,200,200,210$: round the old
+bounds $119,200,230,240$ after Lemma~\ref{lem:beacon-short}.
+For all other cases at $r=2$ use $4Z\le1080+E$,
+and at $r=3$ use the area bound when $b=0$ or $Z\le300$
+by rounding when $b=1$. This proves the local claim.
+Sum with $5\sum b\le6\sum S$ and divide by twelve.
+Equality is impossible since $101$ is odd and does not
+divide $92$.
+\end{proof}
+
+{\small\raggedright Lean: namespace
+\texttt{Ternary.Active.Refine.Foot.Offset.BeaconT}.
+See \texttt{planegap}, \texttt{budget}, \texttt{residues},
+\texttt{Core.fullPlane}, \texttt{Core.corner}, \texttt{Core.co},
+\texttt{sixCorners}, \texttt{skip250}, \texttt{skip230},
+\texttt{skip240}, \texttt{island} and \texttt{ratio}.\par}

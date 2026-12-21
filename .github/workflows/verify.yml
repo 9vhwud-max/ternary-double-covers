@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2592
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2714
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -131,8 +131,19 @@ jobs:
           grep -Fxq "'Ternary.Aurora.outside' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Aurora.improved' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Aurora.costs' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 2702
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2702
+          grep -Fxq "'Ternary.BeaconCut.top_vol' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconCut.Witness.old' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconCut.Witness.shape' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconCut.Witness.prices' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconCut.Witness.separated' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Beacon.lit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Beacon.zeroEdges' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconSparse.face_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BeaconSparse.face_mul' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BeaconSparse.Finite.certificate' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.BeaconSparse.Finite.realize' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 2835
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2835
 
   independent-checks:
     runs-on: ubuntu-latest
