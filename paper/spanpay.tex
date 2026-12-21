@@ -1,0 +1,133 @@
+\subsection{A joint tariff for two, three and five changes}
+\label{sec:spanpay}
+
+Return to the accounts $A,J,w,q,b,F,r_2$ of
+Section~\ref{sec:ringbudget}, in particular the five-axis
+component bound. The key distinction is whether an ordinary
+three-change witness can be reused on the \emph{same} triple.
+A fully paired split as in Theorem~\ref{th:span-split}
+will prevent any such reuse.
+
+For a target $y$, count a source $x$ if $D'(x)>21$, its two
+carriers satisfy the regularity and light-corner hypotheses of
+Theorem~\ref{th:hub-tournament}, and the coordinates on which
+$x,y$ differ form a cyclic triple in this tournament. Require
+both letters to be ordinary on each changed coordinate. Count a
+source only once, regardless of how the cyclic order was specified.
+Partition the sources at $y$ by their three changed directions;
+call each nonempty class a cell. Give a source two tokens if it
+is alone in its cell and one otherwise. Let $g_3(y)$ be the
+total number of incoming tokens and $T_3(x)$ the sum of tokens
+from $x$ over \emph{heavy} targets. In particular $T_3$ dominates
+the unweighted count \texttt{Purse.triples}.
+
+\begin{theorem}\label{th:span-cell}
+Each cell has at most two sources. Consequently
+\[
+                   g_3(y)\le20\lfloor |J|/5\rfloor .
+\]
+If a source has all eight heavy ordinary corners on one cyclic
+triple, it is the sole source in its cell at each of those
+targets. In particular $T_3(x)\ge16$.
+\end{theorem}
+\begin{proof}
+Fix $y$ and the triple. Candidate sources take either of two
+ordinary letters on each coordinate, hence lie in a binary cube.
+They cannot be adjacent: changing one letter on a gold line
+gives an arm, not a peak charge.
+
+Suppose there were three sources. In each binary coordinate,
+at most two of the three pairs differ. Thus the three pairwise
+distances sum to at most six and each is at least two.
+All equal two, and each of the three coordinates has one
+minority letter. Each source has exactly one minority letter,
+so the majority word $p$ is adjacent to all three on distinct
+axes. All three axes must be productive at $p$, by constancy
+along the three gold lines.
+
+At one of the sources name the cyclic triple $i\to j\to k\to i$
+with $i$ the direction towards $p$. At its first carrier's
+$i$-neighbour, $k$ is not productive, since $k\to i$ precludes
+$i\to k$. At its second carrier's $i$-neighbour, $j$ is not
+productive, since $i\to j$ and the two carriers' productive
+choices are complementary. These are the only two possible
+ordinary alternatives, a contradiction.
+
+Each cell now uses exactly two tokens. In a fixed five-axis
+component there are ten triples. Equivalently each triple is
+indexed twice by the ordered pair of remaining directions,
+with twenty ordered pairs available. Different components use
+disjoint directions, giving the stated bound.
+
+For the last assertion, if a second source $z$ used the same
+triple at $y$, it would differ from $x$ on at least two of
+those axes. If it differs on all three, $z$ itself is among the
+eight heavy corners, impossible since $N(z)=2$. Otherwise
+change its one matching letter to the letter of $y$. This gives
+one of the eight corners but is on a gold line of $z$, where
+the mass is at most two. Both possibilities are excluded.
+\end{proof}
+
+\begin{theorem}\label{th:span-join}
+Choose nonnegative integer rates $a,b_3,c$ with
+\[
+ 24|J|a+\lfloor |J|/5\rfloor(20b_3+12c)\le1080 .
+\]
+Then
+\begin{align*}
+ 20A &\le \sum_x D_{235}(x),\\
+ D_{235}(x)&=
+ \bigl(20D'(x)-a w(x)r_2(x)-b_3 T_3(x)-cF(x)\bigr)_+ .
+\end{align*}
+More generally, rates can be chosen separately at every heavy
+target $y$, subject only to
+\[
+               q(y)a(y)+g_3(y)b_3(y)+b(y)c(y)\le1080.
+\]
+Use the target's rates for its individual receipts before
+truncating the source bill.
+\end{theorem}
+\begin{proof}
+Reverse the two-change routes and the three- and five-change
+incidences. The total received from $y$ is the left side of
+its budget. This counts possible reuse across all islands and
+all three distances. Now apply~\eqref{eq:ring-reserve}.
+For constant rates use $q(y)\le24|J|$, Theorem~\ref{th:span-cell}
+and Theorem~\ref{th:ring-multiple}.
+\end{proof}
+
+For $|J|\le5$, take $(a,b_3,c)=(1,30,30)$. A peak charge
+with $n$ distinct heavy ordinary two-change witnesses has bill
+in twentieths at most
+\[
+             (480-8n-30(T_3(x)+F(x)))_+ .
+\]
+Thus four tokens or far receipts in total suffice to reduce
+the charge to 18, and sixteen erase it. In particular
+\emph{one split with both extras paired on all three triangle
+axes erases the entire charge}, irrespective of the other four
+triangles. For the wheel one may replace $T_3(x)$ in this upper
+bound by the sum of the five guaranteed corner counts in
+Theorem~\ref{th:span-split}, putting zero where no split is used.
+Alternatively the pure rate $(0,54,0)$ erases the charge with
+nine tokens. These two rate choices are not additive.
+
+\begin{corollary}\label{cor:span-nine}
+Use $U,W,B$ as in Corollary~\ref{cor:ring-far-nine}. In dimension
+nine $m<512$ requires
+\[
+ 12289+8Y+\sum_{D'(x)>21}\min\{16,T_3(x)+F(x)\}
+                 \le12U+2W+2B .
+\]
+\end{corollary}
+\begin{proof}
+At rates $(1,30,30)$ the sum of bills is bounded by
+$360U+60W+60B$ less thirty times the displayed sum.
+Use $20A$, retain $S\ge1$, divide by thirty and round up.
+\end{proof}
+
+Lean: the \texttt{SpanPay} modules in \texttt{Front.Purse},
+notably \texttt{no\_three}, \texttt{cell\_cap},
+\texttt{block\_cells}, \texttt{by\_blocks}, \texttt{full8},
+\texttt{joint235}, \texttt{all235}, \texttt{table235},
+\texttt{wheel\_rate}, \texttt{one\_split} and \texttt{nine235}.

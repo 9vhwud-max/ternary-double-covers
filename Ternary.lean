@@ -76,6 +76,9 @@ import Ternary.JunctionGlobal
 import Ternary.HubTightEnd
 import Ternary.RingEnd
 import Ternary.RingTightFinal
+import Ternary.SpanEnd
+import Ternary.SpanSplitStars
+import Ternary.SpanTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -219,5 +222,8 @@ import Ternary.RingTightFinal
 * `Ternary.Active.Refine.Foot.Offset.Front.Purse.all_blocks`: cross-island congestion bound.
 * `Ternary.Active.Refine.Foot.Offset.Front.HubBox.ninth`: surviving nine-dimensional obstacles.
 * `Ternary.Active.Refine.Foot.Offset.RingTight.strong_ratio`: strict 192/211 under cap five.
+* `Ternary.Active.Refine.Foot.Offset.SpanT.ratio`: 589m > 536·2^d for component size at most five.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.sixMixed`: simultaneous non-wide and split constraints.
+* `Ternary.Active.Refine.Foot.Offset.Front.Purse.joint235`: shared heavy-window budgets across islands.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

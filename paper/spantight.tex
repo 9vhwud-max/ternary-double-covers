@@ -1,0 +1,168 @@
+\subsection{Empty rows and four simultaneous projections}
+\label{sec:spantight}
+
+The small-budget case $q=2$, $b=0$ in
+Theorem~\ref{th:ringtight-strong} allowed $Z=230$.
+We rule out this value by projecting the \emph{same} set of
+empty rows along all four transverse directions. Throughout
+this section we assume the five-axis cap, and retain the island
+notation of Section~\ref{sec:hubtight}.
+
+\begin{lemma}\label{lem:span-shadow}
+Let $X$ be a subset of a four-dimensional ternary grid.
+If each projection deleting one coordinate has size at most four,
+then $|X|<8$.
+\end{lemma}
+\begin{proof}
+Here is a small integer version of the projection argument,
+also valid when the ambient grid has additional fixed coordinates.
+For $0\le n\le12$ put
+\[
+     B(n)=\max(0,2n-2,3n-4,4n-8,5n-16).
+\]
+For a set of $n$ points on any product of alphabets of size at most
+four, write $\pi_k$ for deletion of coordinate $k$. We claim
+\[
+        2\sum_k (n-|\pi_k X|)\le B(n).
+\]
+Induct on the number of coordinates. Split the first coordinate
+into slices of sizes $n_t$. For all other coordinates the
+projection sizes add across slices. For the first, the projection
+has size at least $\max_t n_t$. For nonnegative integers $r,s$
+with $r+s\le12$ the displayed formula gives
+$B(r)+B(s)+2\min(r,s)\le B(r+s)$ by checking the linear pieces.
+Combining the slices successively yields
+$\sum_t B(n_t)+2(n-\max_t n_t)\le B(n)$:
+the sum of the smaller summands at the merging steps is at
+least $n-\max_t n_t$. This proves the induction.
+In the ternary grid one projection bound gives $n\le12$.
+The four together give $8(n-4)\le B(n)$, impossible for
+$8\le n\le12$.
+\end{proof}
+
+\begin{theorem}\label{th:span-exclude}
+No productive island has $J=b=0$, $Z=230$, $P=192$.
+Consequently $q=2$, $b=0$ implies $Z\le200$.
+\end{theorem}
+\begin{proof}
+Use $n_j,C_{jk},D_j$ from Lemma~\ref{lem:ringtight-rigid}.
+Under the proposed parameters that lemma gives five directions
+with $n_j=46$ each, and $\sum_jD_j\le4$. Choose $j$ with
+$D_j=0$. For every other component direction $k$,
+$C_{jk}=C_{kj}=92$. Since each individual line has at most
+two such contacts, every productive $j$-line meets exactly
+two productive $k$-lines and conversely.
+
+Each productive line has a star hole and three ordinary
+positives on its axis because $J=b=0$. Index the ordinary
+$j$-rows by the four other ordinary letters, with the exterior
+coordinates fixed as on the island. All 46 productive $j$-lines
+occur in this grid of 81 rows: for each $k$ the line meets
+a productive $k$-line at a positive, so its fixed $k$-letter
+is ordinary. Let $X$ consist of those rows containing no island
+positive.
+
+Every row outside $X$ contains at least two island positives.
+Indeed a positive on a nonproductive $j$-row lies on some
+productive $k$-line. Move along this line to a productive
+$j$-line. The latter meets two productive $k$-lines, both
+of which give positives upon returning to the original
+ordinary $k$-letter. All moves stay in the island.
+Counting the extra third position on productive rows gives
+\[
+                   2(81-|X|)+46\le192 ,
+\]
+so $|X|\ge8$.
+
+Fix $k\ne j$ in the component. In a $j,k$ plane containing a
+productive $j$-line, the two crossing $k$-lines supply positives
+on \emph{every} ordinary $j$-row. Moreover that plane contains
+at most two productive $j$-lines, since all of them cross
+either of these $k$-lines. Thus the 46 lines use at least 23
+of the 27 planes. No such plane contributes to $\pi_k X$,
+giving $|\pi_k X|\le4$. Lemma~\ref{lem:span-shadow} contradicts
+$|X|\ge8$.
+
+Finally, for $q=2$, $b=0$ we have $G=J=S=0$,
+$6P=5Z+2$ and $Z\le230$ from the preceding section.
+If $Z\ge3$ then $5\mid Z$, hence $Z\equiv20\pmod{30}$.
+Removing $Z=230$ leaves $Z\le200$.
+\end{proof}
+
+\paragraph{Two additional price bounds.}
+We will use
+\begin{equation}\label{eq:span-mixed}
+      250Z+240S+180J\le300P+7E .
+\end{equation}
+For a productive incidence let $w=60/p$ at productive
+degree $p$. Charge $25w$ at a hole, another $15w$ at a
+multiple hole, and $20w$ at a single positive.
+Against these charges count $25w$ at each positive,
+$ew$ at a hole of unused price $e$, and 25 times the pure
+bill. At a hole with $e<10$ the pure line has no single
+positive, and its three positive shares plus the pure bill
+equal 60. If $e=10$, the net hole charge is at most 900
+whether or not the hole is multiple. Each of the three
+positives then supplies at least 300 after subtracting the single
+charge. Sum over lines, using total pure bill $10Z-E$, and
+divide by five to obtain~\eqref{eq:span-mixed}.
+
+If $J=0$ and $12P\le10Z+6S+4$, we also have
+\begin{equation}\label{eq:span-round}
+       Z\le5\left\lfloor(2Z+4)/10\right\rfloor .
+\end{equation}
+In the moment calculation of Lemma~\ref{lem:ringtight-rigid},
+$p^2\ge7p-12$ has slack six at degree one. Thus the sum of
+$D_j=12n_j-\sum_k C_{jk}$ is still at most four.
+The upper estimate $10n_j\le2Z+4$ persists and summing the
+integer bounds proves~\eqref{eq:span-round}.
+
+\begin{theorem}\label{th:spantight}
+On every productive island with a hole,
+\[
+              1072v+576S\le1178n+480b .
+\]
+In particular, every double cover under the five-axis cap satisfies
+\[
+                    589m>536\cdot2^d .
+\]
+\end{theorem}
+\begin{proof}
+The equivalent numerical target is
+$2Z+576S+106G\le214q+266b$.
+Use $24S+12J+E\le10q$ together with~\eqref{eq:span-mixed}
+and $20Z\le5832+13E+120J$ to obtain
+\[
+ 408S+264J+300G+50b\le120q,\qquad
+ 20Z\le5832+130q-312S .
+\]
+For $q\ge15$ the previous estimate
+$10Z+2880S+645G\le2916+323q+1847S$ and $S\le5q/17$
+suffices. At $q=1$ use $b\ge1$ and $Z\le240$ if $b=1$;
+at $q=2$ apply Theorem~\ref{th:span-exclude} when $b=0$.
+For $3\le q\le14$, substitute the displayed bounds with
+$G$ even and $S\le4$. Only the following $(q,S)$ require
+further estimates:
+\begin{itemize}
+\item $(4,1)$: $J=G=0$, $E\le16$ and $b\ge1$ by
+Lemma~\ref{lem:hubtight}. Use $38Z+440\le9720+55E$.
+\item $(5,1)$: $J=G=0$ and $E\le26$. For $b=0$ use
+$6P=5Z+5$ and Lemma~\ref{lem:ringtight} with $Z-U\le3$.
+They imply $Z\le261$ and $Z\equiv5\pmod6$, hence $Z\le257$.
+Equation~\eqref{eq:span-round} excludes both 251 and 257,
+leaving $Z\le245$.
+\item $(7,2)$ is impossible by the second tariff of
+Lemma~\ref{lem:ringtight-tariffs}, as before.
+\item $(8,2)$ and $(11,3)$: in both cases $G=J=0$, $E\le38$.
+For $b=0$ use $Z-U\le5$ in Lemma~\ref{lem:ringtight}
+and $6P=5Z+q$ to get $Z\le272$.
+\end{itemize}
+The estimate also holds at isolated positives. Sum with
+the global transfer $5b\le6S$ and exclude equality since 589
+is odd and does not divide 536.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.SpanT} see \texttt{shadows},
+\texttt{shadow\_limit}, \texttt{profile}, \texttt{Profile.many},
+\texttt{Profile.small}, \texttt{exclude}, \texttt{mixed\_reserve},
+\texttt{rounded}, \texttt{island} and \texttt{ratio}.

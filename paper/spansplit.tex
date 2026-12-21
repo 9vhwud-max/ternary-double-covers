@@ -1,0 +1,78 @@
+\subsection{Simultaneous charges and further boxes for split triangles}
+\label{sec:span-split}
+
+Retain the notation of Theorem~\ref{th:ring-corners}, with
+\emph{distinct} extras $t,s$ and their pair indicators $p_l,q_l$.
+Put $a=\sum_l p_l$, $b'=\sum_l q_l$, $c'=\sum_l p_lq_l$, summing
+only over the three axes of the triangle.
+
+\begin{theorem}\label{th:span-split}
+There are at least
+\[
+                     H=\prod_l(p_l+q_l)
+\]
+distinct heavy binary corners, all at ordinary distance three from
+the hub. If there is no common singleton axis, then $H=2^{c'}$.
+In particular two extras paired on all three axes force eight
+heavy corners. For a hub with the five cyclic triples of a wheel,
+the $H$ payments from any chosen split pairs, at most one pair per
+triple, count simultaneously towards the distance-three census
+\texttt{Purse.triples}.
+
+Among the other $19$ sites in the $27$-site set, let $A$ count
+the windows marked by at least one extra and $S$ those marked
+by exactly one of them. They are positive, and
+\[
+ \begin{split}
+ A &= 16-2^a-2^{b'}-2^{c'}+H,\\
+ S &= 16-2^a-2^{b'}-2\cdot2^{c'}+2H .
+ \end{split}
+\]
+In particular $H+A\ge8$ unless the extras have their only singleton
+on the same axis, in which case $H=0$ and $A=4$.
+
+Suppose $BBB$ and $CCC$ both have mass two. Each of the $S$ sites
+requires a further box outside the seven original carriers and
+the two extras. It has a singleton side on a starred triangle
+axis and can reject the old letters only within this triple.
+If $S\ge8$ there must be at least two distinct such further boxes.
+When $H=0$, the only alternatives to $S\ge8$ are the common
+singleton exception just described and $S=6$ with
+$\{a,b'\}=\{1,2\}$.
+\end{theorem}
+\begin{proof}
+In the order $B,C,*$, the two extras have side indicators
+$(1,p_l,1-p_l)$ and $(q_l,1,1-q_l)$. The intersection on the
+first two letters has size $p_l+q_l$. Its Cartesian product is
+exactly the list of $H$ common binary corners. Each has a third
+distinct mark by Theorem~\ref{th:ring-corners}, hence is heavy.
+The switched letters are ordinary and different from the old
+ones. Distinct rotations of $\{0,1,3\}$ modulo five give different
+change sets, so their lists concatenate without duplicates.
+The distance-three counting lemma applies to the resulting list,
+with the hub bill above $21$ by the wheel hypotheses.
+
+Each extra occupies eight sites in all, of which respectively
+$2^a,2^{b'}$ are binary. Their total intersection has size
+$2^{c'}$, since the two sides meet at a single symbol except
+when both are pairs. Removing the binary part and using
+inclusion-exclusion gives both identities. The numerical
+alternatives follow by testing the $64$ pairs of masks.
+
+Each extra occurs only once in the cover: at its uniform endpoint
+it already shares the mass two with an original carrier. Thus at
+a site marked by just one extra, parity supplies a distinct box.
+The star forces a singleton there, excluding all seven original
+carriers, and outside the three changes all the old letters still
+match. Finally any box misses at least one of the three available
+symbols on each axis. Delete one such symbol per axis. The
+remaining $2^3$ sites include at least one binary corner, so the
+box marks at most seven starred sites. This proves the last
+multiplicity claim without treating a reused box as new.
+\end{proof}
+
+Lean: in \texttt{Front.HubBox.Rim}, see \texttt{hits},
+\texttt{paid}, \texttt{extract}, \texttt{sumPaid}, \texttt{totals},
+\texttt{noPin}, \texttt{levels}, \texttt{wetList}, \texttt{loneList},
+\texttt{limit} and \texttt{twoNew}. The starred counts alone
+are not heavy-window payments.

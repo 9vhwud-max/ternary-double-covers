@@ -1,0 +1,178 @@
+\section{Compatible completions, joint payments and a stronger bound}
+\label{app:span}
+
+Keep the five-axis component cap. First we refine the analysis of
+regular crossings in Section~\ref{sec:ring}. The useful distinction
+is not simply whether two corners share a box. We ask which
+corners can be continued to the \emph{same} two exterior letters.
+We then count the cost of failing this condition on all five
+cycles. The final subsection improves the uniform lower bound
+independently of the regularity assumptions.
+
+\input{spansplit.tex}
+
+\subsection{A common exterior code without a common box}
+\label{sec:spanpanel}
+
+Fix a regular crossing $x$ and use the labels $0,1,2$ and
+$T_i=\{i,i+1,i+3\}$ of Section~\ref{sec:ring}. Throughout this
+subsection only use boxes that mark the coordinates outside
+the five axes at their values in $x$. On these five axes let
+$R(t)$ be the set where $t$ rejects 0 and $B(t)$ the set where
+$t$ admits both 1 and 2. The latter is precisely the set of
+pair sides in $R(t)$. A singleton with ordinary letter $a$
+marks $a$ and $*$, denoted here by $a*$.
+
+Say that $t$ is \emph{keyed} to a cycle $T$ if
+\[
+ B(t)\subseteq T\subseteq R(t),\qquad
+              R(t)=T\ \text{or}\ B(t)=T .
+\]
+This key is unique. If $R(t)=T$ any other key is a three-subset
+of $T$; if $B(t)=T$ it is a three-superset. No initial carrier
+has a key, since it rejects at most one old letter.
+
+A \emph{panel} for $T_i$ consists of a single choice of
+$(u,v)\in\{1,2\}^2$ on $i+2,i+4$ and, for each binary corner
+on $T_i$, a box keyed to $T_i$ marking the resulting five-letter
+word. The eight boxes need not be equal or distinct. Write $s$
+for the number of cycles with a panel.
+\begin{theorem}\label{th:spanpanel}
+We have $w\le s\le 3+F(x)$ in the notation of
+Theorem~\ref{th:ring22}. In particular, five panels force two
+distinct heavy windows at distance five.
+\end{theorem}
+\begin{proof}
+A wide box supplies all eight marks of a panel. More generally
+$B(t)=T_i$ suffices if each exterior admits a binary letter;
+in particular $1*$ and $2*$ are allowed there.
+Choose a code for each panel, blank otherwise. In each triggered
+row of the table in Theorem~\ref{th:ring22}, request a mark at
+the specific corner of each matching panel. Uniqueness of the
+key gives distinct boxes, different also from the initial carrier
+when one is used. Thus the very same 22-word test gives
+$F(x)+(5-s)\ge2$. This argument does not extend the 15-site
+test, which can require a zero on an exterior axis.
+\end{proof}
+
+In the exceptional split of Theorem~\ref{th:ring-corners},
+call the two extras \emph{twins}. They have complementary
+singleton letters on one common axis, and sides $12$ on the
+two other triangle axes. Their exact rejection set is the
+triple. If on each of the two exterior axes they admit a
+common binary letter, then they supply a panel: use the twin
+selected by the singleton coordinate. No assumption about
+agreement away from the five axes beyond marking $x$ there
+is needed.
+
+\subsection{When the five continuations all fail}
+
+For a fixed binary corner $p$ of $T$, say a box \emph{transmits}
+at $p$ if it marks $p$ and admits exactly one binary letter on
+each exterior axis. Here marking $p$ constrains only the three
+triangle axes; we still require agreement off the five axes.
+Call a box \emph{secondary} if it admits at least one binary
+letter on each of the five axes and has at least one singleton
+side among them. This excludes all seven initial carriers.
+A cycle is \emph{light} if all eight corners with exterior
+letters $00$ have mass at most two.
+
+\begin{lemma}\label{lem:spanface}
+At each binary corner the number of transmitting boxes, with
+multiplicity, is even. Suppose the cycle is light and has
+either a shared nonwide completion or twins. Then every one
+of its eight corners has a secondary transmitter.
+\end{lemma}
+\begin{proof}
+Sum $N$ on the four extensions of the corner with exterior
+letters in $\{1,2\}^2$. The sum is even. A box contributes
+oddly exactly when it transmits. The initial mark at this
+corner from Theorem~\ref{th:ring-corners} transmits: it comes
+from $b,c$ or one of the three corresponding $e_j$, with pair
+sides through 0 on both exterior axes. This box occurs only
+once, since at the centre or an arm it shares mass two with
+a different box. Hence another distinct box transmits.
+
+At exterior $00$ there is also an extra mark with a singleton
+on the five axes: use the shared nonwide box, or the selected
+twin. If the other transmitter had only pairs on the five axes,
+its exterior sides would be $01$ or $02$. It would mark the
+corner at $00$, distinct from both the initial box and the
+singleton-bearing extra. This would make the corner heavy.
+Thus the other transmitter is secondary. It may be a twin
+itself, a possibility we retain in the count.
+\end{proof}
+
+\begin{theorem}\label{th:spansix}
+Suppose all five cycles are light, none has a panel, and each
+has a shared nonwide completion or twins, in any combination.
+There are at least six distinct secondary boxes. The same
+conclusion holds if instead of specifying the completions
+one assumes $M<32$ on each cycle, with $M$ as in
+Theorem~\ref{th:ring-corners}. If all five have shared nonwide
+completions, at least eighteen distinct boxes mark the unchanged
+coordinates outside the five axes; this last assertion needs no
+bound on $M$.
+\end{theorem}
+\begin{proof}
+Keep one copy of every secondary box, recording on each axis
+whether its binary part is free (both letters) or fixed to
+1 or 2. For a free set $B$ this pattern transmits at precisely
+$2^{|B|}$ corners of each $T$ containing $B$, and at none of the
+other cycles. Equality $B=T$ would give a panel. Thus $B$ must
+be a proper subset to contribute. For $|B|=0,1,2$ the total
+capacities are respectively $5,6$ and either $4$ or $8$.
+Larger masks contribute zero. The eight-unit masks are exactly
+\[
+                    P_i=\{i,i+3\},\qquad i\in\mathbb Z/5 .
+\]
+Lemma~\ref{lem:spanface} requires all 40 incidences. With at
+most five boxes we would have exactly five, all with eight-unit
+masks. Write $n_i$ for their multiplicities by mask. On $T_i$
+only $P_i$ and $P_{i+3}$ can serve. The former fixes $i+1$,
+the latter fixes $i$. If both multiplicities were at most one,
+choose those two digits to avoid both, leaving a corner
+uncovered. Therefore $n_i\ge2$ or $n_{i+3}\ge2$ for every $i$.
+At least three indices are doubled since each meets just two
+of the five requirements, a contradiction.
+
+For the mass version, absence of a panel rules out a wide
+completion. A split with $M<32$ must consist of twins by
+Theorem~\ref{th:ring-corners}. Finally each shared nonwide
+box has a $0*$ exterior side, so it cannot be secondary.
+The five distinct keys separate the five shared boxes from
+one another and from the initial seven. This gives $7+5+6=18$
+without counting any physical box twice.
+\end{proof}
+
+Lean: in \texttt{Front.HubBox} see \texttt{Key.diff},
+\texttt{WideAt.span}, \texttt{recovered}, \texttt{glued},
+\texttt{twinSpan}, \texttt{flex22}, \texttt{two22},
+\texttt{evenFace}, \texttt{facePair}, \texttt{shaded},
+\texttt{sixNew}, \texttt{sixMixed} and \texttt{eighteen}.
+The finite mask and incidence proofs are
+\texttt{Ternary.Span.table} and \texttt{Ternary.Span.six}.
+
+\input{spanpay.tex}
+
+Combining the panel and split guarantees at rates $(1,30,30)$
+gives the following bound in twentieths at a regular crossing:
+\[
+       D_{235}(x)\le
+       \left(480-8n-30\left(\sum_i H_i+(s-3)_+\right)\right)_+ .
+\]
+Here $n$ counts distinct two-change heavy witnesses as above,
+and $H_i=0$ when no split is claimed. This is
+\texttt{Front.HubBox.panelPay}. It is a bound on a source
+bill, not an additional receipt from a target already used.
+
+\input{spantight.tex}
+
+\paragraph{Remaining gap.}
+The secondary boxes forced by Theorem~\ref{th:spansix} need
+not give distinct \emph{heavy} targets by the parity argument:
+two marks can have zero surplus. We do not obtain a payment of
+all residual bills, nor a reduction of arbitrary crossings to
+regular ones. The bound in Theorem~\ref{th:spantight} does not
+use such a reduction. Neither the full five-axis threshold nor
+the general conjecture follows.

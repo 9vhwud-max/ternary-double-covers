@@ -1226,6 +1226,52 @@ def gate_six():
     print("two-axis sampling: 69/67; six-axis cap with local blocks: 3706/3685")
 
 
+def span():
+    """Independent product counts; a zero in a pattern is a free binary digit."""
+    cycles = [{i, (i + 1) % 5, (i + 3) % 5} for i in range(5)]
+    shared = [{i, (i + 3) % 5} for i in range(5)]
+    caps = {}
+    for pattern in product(range(3), repeat=5):
+        free = frozenset(i for i, u in enumerate(pattern) if not u)
+        n = 0
+        for tri in cycles:
+            if free < tri:
+                n += sum(all(not pattern[i] or pattern[i] == v
+                             for i, v in zip(sorted(tri), digits))
+                         for digits in product((1, 2), repeat=3))
+        check(n <= 8 and (n == 8) == (free in shared), ('mask', pattern))
+        check(caps.setdefault(free, n) == n, pattern)
+    check(len(caps) == 32, 'five axes')
+    for doubled in product((0, 1), repeat=5):
+        if all(doubled[i] or doubled[(i + 3) % 5] for i in range(5)):
+            check(sum(doubled) >= 3, ('doubled', doubled))
+
+    for p, q in product(product((0, 1), repeat=3), repeat=2):
+        left = set(product(*[(1, 2) if bit else (1, 0) for bit in p]))
+        right = set(product(*[(1, 2) if bit else (2, 0) for bit in q]))
+        corners = set(product((1, 2), repeat=3))
+        h = len(left & right & corners)
+        a = len((left | right) - corners)
+        s = len((left ^ right) - corners)
+        c = sum(x * y for x, y in zip(p, q))
+        check(h == (p[0]+q[0])*(p[1]+q[1])*(p[2]+q[2]), 'common corners')
+        check(a == 16 - 2**sum(p) - 2**sum(q) - 2**c + h, 'star union')
+        check(s == a - 2**c + h, 'star difference')
+        check(h + a >= 8 or (p == q and sum(p) == 2), 'twin exception')
+
+    def bound(n):
+        return max(0, 2*n - 2, 3*n - 4, 4*n - 8, 5*n - 16)
+
+    for n in range(13):
+        for i in range(n + 1):
+            check(bound(i) + bound(n-i) + 2*min(i, n-i) <= bound(n), (n, i))
+        if n >= 8:
+            check(bound(n) < 8*(n-4), 'four projections')
+    check(24*5 + (20+12)*30 == 1080 and 16*30 == 24*20, 'shared target')
+    check(536*211 - 192*589 == 8, 'strict improvement')
+    print("new tests: 243 patterns, 32 masks, 64 split pairs, 2+3+5 budget, cap five: 536/589")
+
+
 def ring():
     # Only a cross-check. Expand actual projected product sets rather than
     # implementing Lean's trigger table. Use 3 for the external star.
@@ -1270,6 +1316,7 @@ def ring():
 
 
 if __name__ == "__main__":
+    span()
     ring()
     junction()
     uniform_toll()

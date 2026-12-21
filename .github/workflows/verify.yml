@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1898
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1999
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -74,8 +74,14 @@ jobs:
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.table5' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.digitNZ' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.rotZero' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 1951
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 1951
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.census8' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.pile' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.totals' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.noPin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.levels' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.hits8' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 2058
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2058
 
   independent-checks:
     runs-on: ubuntu-latest
