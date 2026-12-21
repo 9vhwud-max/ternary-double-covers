@@ -79,6 +79,8 @@ import Ternary.RingTightFinal
 import Ternary.SpanEnd
 import Ternary.SpanSplitStars
 import Ternary.SpanTightFinal
+import Ternary.FoldEnd
+import Ternary.FoldTightFinal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -225,5 +227,9 @@ import Ternary.SpanTightFinal
 * `Ternary.Active.Refine.Foot.Offset.SpanT.ratio`: 589m > 536·2^d for component size at most five.
 * `Ternary.Active.Refine.Foot.Offset.Front.HubBox.sixMixed`: simultaneous non-wide and split constraints.
 * `Ternary.Active.Refine.Foot.Offset.Front.Purse.joint235`: shared heavy-window budgets across islands.
+* `Ternary.Active.Refine.Foot.Offset.FoldT.ratio`: 167m > 152·2^d under the cap of five.
+* `Ternary.Active.Refine.Foot.Offset.Front.HubBox.sixCodes`: odd binary patterns on all five cycles.
+* `Ternary.FoldEx.stress`: exact six-dimensional example, failure of ordinary pricing and payment from the fibre.
+* `Ternary.Active.Refine.Foot.Offset.Front.Purse.pooled`: disjoint pooling after four-distance payments.
 * `Ternary.Active.Refine.tuned`: integer component estimates without a fixed size cutoff.
 -/

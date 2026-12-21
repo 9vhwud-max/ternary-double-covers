@@ -1,0 +1,135 @@
+\subsection{Paired parallel lines and a stronger uniform bound}
+\label{sec:foldtight}
+
+This subsection uses only the component bound of five, not the
+crossing hypotheses. Use the productive island notation of
+Section~\ref{sec:spantight}; in particular $J$ here counts multiple
+holes, $b$ counts late holes, $S$ counts single positives,
+$E$ is the unused price and $G=n-2P$.
+
+\begin{lemma}\label{lem:foldten}
+If $J=0$, $Z\ge3$ and $12P\le10Z+6S+4$, then $10\mid Z$.
+In fact some direction $j$ has $Z/5$ productive lines and, for
+each other component direction $k$, the productive $j$-lines
+come in parallel pairs in the $j,k$-planes.
+\end{lemma}
+\begin{proof}
+In Lemma~\ref{lem:ringtight-rigid} keep the extra slack six
+at degree one in $p^2\ge7p-12$, as in~\eqref{eq:span-round}.
+The bound $\sum D_j\le4$ is unchanged, so there are five
+directions with equal counts. Choose $j$ with $D_j=0$.
+For every other $k$, symmetry gives $C_{jk}=2n_j=2n_k$.
+Every productive $j$-line meets two productive $k$-lines,
+and conversely. In any plane containing a productive $j$-line,
+take one of the crossing $k$-lines. Every productive $j$-line
+of this island in the plane crosses it, so there are exactly
+two. This pairing does not require star holes. In Lean we
+count the parallel classes by first pinning the $j$ coordinate
+and then the $k$ coordinate; no multiplicities of line
+representatives remain.
+\end{proof}
+
+\begin{lemma}\label{lem:foldsmall}
+Suppose $J=0$, $6P\le5Z+2$ and $Z\le240$. If either $b=0$ or
+$E\le11$ and $S=0$, then $Z<200$.
+\end{lemma}
+\begin{proof}
+First every productive line has a star hole. For $b=0$ this is
+the earlier star argument. In the other case, a letter hole on
+axis $j$ would cost ten and leave the star positive on that line.
+As $S=0$, another productive direction $k$ serves this positive.
+Its hole is distinct and costs at most one, so the $k$-line is
+a pure $344$ line meeting the $j$ direction twice. Both crossings
+are at the fixed $j$-star and are positive. This requires at
+least two productive lines with positive star position, whereas
+each costs ten at its hole and the holes are simple.
+
+Now assume $Z\ge200$ and let $j$ be as in
+Lemma~\ref{lem:foldten}, with $r=Z/5\in[40,48]$.
+Repeat the empty-row construction of Theorem~\ref{th:span-exclude}.
+For the set of empty ordinary $j$-rows write $l$ for its size.
+Every nonempty row contains at least two island positives by
+the two crossing lines, and productive rows contain three.
+The $r/2$ planes supporting the paired lines in each transverse
+direction contain no empty rows. Thus
+\[
+    162+r\le 2l+P,\qquad |\pi_k X|\le27-r/2,\qquad
+    l\le3(27-r/2)\le21 .
+\]
+In Lemma~\ref{lem:span-shadow} extend the range to 24 by adding
+$6l-32$ to the maximum defining $B(l)$; denote the resulting
+bound by $C(l)$. The same merging inequality holds for all
+$r'+s'\le24$, verified in the kernel. Hence
+\[
+             16l+8r\le432+2C(l).
+\]
+Substitution of $6P\le25r+2$ and $162+r\le2l+P$ contradicts
+each of the linear pieces for $40\le r\le48$.
+\end{proof}
+
+\begin{theorem}\label{th:foldtight}
+On every productive island with a hole,
+\[
+              456v+216S\le501n+180b .
+\]
+Consequently, if the largest component has at most five axes,
+\[
+                         167m>152\cdot2^d .
+\]
+\end{theorem}
+\begin{proof}
+Use $q+5Z=6P+6G+b$ to write the target as
+\[
+              Z+216S+46G\le91q+89b .
+\]
+In addition to the estimates in Theorem~\ref{th:spantight},
+if $E<20$ we have
+\[
+                    38Z+152J\le9720+55E.
+\]
+Indeed, writing $T$ for the number of top lines and $F_0$ for
+the unmarked positive incidences in the contact count, the
+low-price estimates give $19T\le4860+12F_0$ and $2F_0\le3E$.
+At a multiple hole the unused price is ten, so the ordinary
+two-unit charge leaves eight more units there. This gives
+$2Z+8J\le2T+E$, proving the estimate.
+
+For $q\ge12$ use $20Z\le5832+130q-312S$ and
+$408S+264J+300G+50b\le120q$. The small cases below use
+$24S+12J+E\le10q$, $E\ge10$, even $G$ and the two tariffs
+of Lemma~\ref{lem:ringtight-tariffs}.
+\begin{itemize}
+\item For $q\le2$, $S=J=G=0$. Assume $Z\ge3$.
+Lemma~\ref{lem:foldten} forces $q-b$ even. The second tariff
+and the fact that $q=1$ requires $b\ge1$ leave only
+$(q,b)=(1,1),(2,0),(2,2)$. In the last case $Z\le304$
+suffices. In the first two cases, respectively, use
+$38Z+440\le9720+55E$ or Lemma~\ref{lem:ringtight} with
+$Z-U\le2$. Rounding by $10\mid Z$ and $6\mid 5Z+q-b$
+gives $Z\le240$. Lemma~\ref{lem:foldsmall} improves the
+bounds to 180 and 170, respectively.
+\item For $q=3$, $S=G=0$. If $b=0$, use
+Lemma~\ref{lem:ringtight} when $J=0$. Otherwise $E\le18$
+gives $Z\le277$, and $Z\equiv3\pmod6$ gives $Z\le273$.
+For $b>0$ the general bound suffices.
+\item At $q=4,5$ the only delicate cases have $S=1$,
+$J=G=0$. For $q=4$, $b\ge1$ by Lemma~\ref{lem:hubtight};
+use $E\le16$ and $38Z+440\le9720+55E$ when $b\ge2$.
+At $(q,b)=(4,1),(5,0)$ respectively the equations are
+$6P=5Z+3$ and $6P=5Z+5$. Thus $Z$ is odd in either case,
+and Lemma~\ref{lem:foldten} rules out $Z\ge3$.
+\item For $6\le q\le11$ substitute the two general upper
+bounds, with $S\le3$. At $(q,S)=(7,2)$ the second tariff
+gives a contradiction as before. At $(8,2)$ with $b=0$ use
+$J=G=0$ and Lemma~\ref{lem:ringtight} with $Z-U\le4$.
+\end{itemize}
+The isolated-positive estimate is immediate. Sum with
+$5b\le6S$ as before. Equality is impossible since 167
+is odd and does not divide 152.
+\end{proof}
+
+Lean: in \texttt{Foot.Offset.FoldT} see \texttt{early},
+\texttt{saturate}, \texttt{Saturated.even}, \texttt{tenth},
+\texttt{shadows}, \texttt{capacity}, \texttt{Regular.limit},
+\texttt{small}, \texttt{few}, \texttt{rates}, \texttt{island}
+and \texttt{ratio}.

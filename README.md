@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
-$m>\frac{536}{589}\,2^d=\left(\frac{10}{11}+\frac{6}{6479}\right)2^d.$
+$m>\frac{152}{167}\,2^d=\left(\frac{10}{11}+\frac{2}{1837}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
@@ -15,6 +15,13 @@ $m>\frac{536}{589}\,2^d=\left(\frac{10}{11}+\frac{6}{6479}\right)2^d.$
 $4(4d+57)f(d)\ge297\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 六盒联合奇偶约束与普通重窗方法的反例（附录 AP）
+
+- **五轴统一界提高到 $152/167$。** [新证明](Ternary/FoldTightFinal.lean)利用平行线必须成对出现的约束，证明低预算、无多重洞时的整除性质，再结合星号位置与空行投影排除临界配置。无需假设局部锦标赛。
+- **四十个奇偶条件同时成立。** 对附录 AN 的正则交叉，只要五个循环都没有附录 AO 的相容面板，每个角都有唯一的全双侧传递盒。其余传递盒数为奇数。[至少六种不同的二元支撑模式各出现奇数次](Ternary/FoldReduce.lean)，无需八角轻或总质量上限。恰有六盒时，[容量谱只有五种](Ternary/FoldBitsShape.lean)，且每一种都有通过 32 个远端普通窗口轻质量检验的投影。
+- **普通重窗不足以支付每个正则中心。** [六维 353 盒实例](Ternary/FoldEnd.lean)是最大分量恰有五轴的真实精确双覆盖。一个费用为 24 的正则中心恰有六个次级盒；五个循环都有非宽共同盒，均无相容面板，且各自 27 窗总质量为 16。在该中心，[二至五轴普通重窗的任意常数定价都收不到费用](Ternary/FoldDry.lean)。这反驳的是局部补偿命题，而不是原猜想。
+- **加入星号窗口后，实例中的费用可以清偿。** [跨岛定价](Ternary/FoldPayRate.lean)同时处理二、三、四、五轴；若 $|J|\le5$，可采用费率 $(1,30,12,36)$。同一目标的四轴、五轴正则来源数满足 $2g_4+7g_5\le64\lfloor |J|/5\rfloor$。[分组补偿](Ternary/FoldPool.lean)另用预留量 $X(P)=\sum_{y\in P}(N(y)-4)_+$。达到 278 就足以支付至多 243 个位置的全部费用。实例中同一五轴切片的[预留量为 292](Ternary/FoldMass.lean)，付清切片中五轴均为普通字母的位置后至少还剩 300 个费用单位。尚未证明所有高费切片都达到这个门槛。
 
 ## 非宽补全与分盒补全的联合约束（附录 AO）
 
@@ -245,7 +252,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2058 个声明的公理依赖。1999 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，8 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，24 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2226 个声明的公理依赖。2144 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，8 个仅用 `propext` 和 `Quot.sound`，14 个仅用 `propext` 和 `Classical.choice`，47 个仅用 `propext`，1 个仅用 `Quot.sound`，12 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -296,5 +303,7 @@ Appendix AK improves the five-axis bound to $1009m>918\cdot2^d$. It lowers the s
 [Appendix AN](paper/ring.tex) proves $211m>192\cdot2^d$ under the five-axis component cap. At a regular crossing of charge 24, five wide shared completions force two distinct heavy windows with all five ordinary letters changed. In dimension nine a heavy target has at most twelve such sources, even across islands. This pays at least nine units of the charge. The proof treats partial completions, split boxes, and shared heavy targets separately; it does not settle the full conjecture.
 
 [Appendix AO](paper/span.tex) improves the uniform factor under the five-axis cap to $536/589$ by excluding a productive island profile via four projections. At a regular crossing, compatible exterior codes replace single wide boxes. If all five cycles lack such codes, the light, low-mass case forces at least six distinct secondary boxes. A joint two-, three- and five-direction payment bounds reuse across islands. For $|J|\le5$ one split paired on the entire triangle suffices to pay that crossing in full, not necessarily every crossing.
+
+[Appendix AP](paper/fold.tex) improves the uniform factor under the five-axis component cap to $152/167$. A regular crossing without panels on any cycle forces six distinct binary patterns of odd multiplicity. An exact six-dimensional cover with 353 boxes attains six, yet all ordinary payments at distances two through five vanish at its centre. The reserve including starred targets clears every ordinary source in that fibre. The example refutes a local payment claim only; the general threshold remains unresolved.
 
 **Publication status.** AI-generated research draft for independent review. No peer review or priority certification. Check the bibliography, proof scope, attribution and applicable submission terms before publishing.

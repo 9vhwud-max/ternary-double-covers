@@ -1226,6 +1226,78 @@ def gate_six():
     print("two-axis sampling: 69/67; six-axis cap with local blocks: 3706/3685")
 
 
+def fold():
+    """Check the forty parity conditions and reconstruct all 353 physical boxes."""
+    cycles = [{i, (i+1) % 5, (i+3) % 5} for i in range(5)]
+    seed = [[{0, 1}]*5, [{0, 2}]*5]
+    seed += [[[{1, 2}, {0, 2}, {0, 2}, {0, 1}, {0, 1}][(i-j) % 5]
+              for i in range(5)] for j in range(5)]
+    profiles = {
+        '448888': '00211 00221 01011 01022 20110 20220',
+        '888888': '01102 02011 02022 02102 10110 10220',
+        '466888': '01111 01122 01220 02201 20110 20220',
+        '668888': '01022 01111 01221 02201 20110 20220',
+        '666688': '01111 01122 02211 02222 10220 20110',
+    }
+
+    def hits(row, word):
+        return all(x in s for s, x in zip(row, word))
+
+    def secondary(patterns):
+        return [[{1, 2} if j == '0' else {int(j)} for j in p]
+                for p in patterns.split()]
+
+    for expected, words in profiles.items():
+        capacities = []
+        rows = secondary(words)
+        totals = [0]*40
+        for row in rows:
+            free = {i for i, s in enumerate(row) if len(s) == 2}
+            caps = 0
+            for j, tri in enumerate(cycles):
+                if free < tri:
+                    for k, point in enumerate(product((1, 2), repeat=3)):
+                        if hits([row[i] for i in sorted(tri)], point):
+                            totals[8*j+k] += 1
+                            caps += 1
+            capacities.append(caps)
+        check(all(n % 2 == 1 for n in totals), ('odd faces', expected))
+        check(sorted(capacities) == list(map(int, expected)), words)
+        for word in product((1, 2), repeat=5):
+            check(sum(hits(r, word) for r in seed+rows) in (0, 2), (expected, word))
+
+    raw = seed + [[{1, 2} if i in tri else {0} for i in range(5)] for tri in cycles]
+    raw += secondary(profiles['448888'])
+    pad, gaps = [], []
+    for word in product(range(3), repeat=5):
+        n = sum(hits(r, word) for r in raw)
+        check(n <= 2, word)
+        if n < 2:
+            (pad if n else gaps).append([{x} for x in word])
+    raw += pad
+    cover = [[s]+row for row in raw for s in ({0}, {1, 2})]
+    cover += [[s]+row for row in gaps for s in ({1, 2}, {0, 2}, {0, 1})]
+    check((len(raw), len(gaps), len(cover)) == (58, 79, 353), 'lift')
+    for word in product(range(3), repeat=6):
+        check(sum(hits(r, word) for r in cover) == 2, ('lift', word))
+
+    # 3 denotes a star here. Only singleton prefixes survive the exterior star.
+    marked = [[s | {3} if len(s) == 1 else s for s in row] for row in raw]
+    excess = [0]*4
+    for word in product(range(4), repeat=5):
+        n = sum(hits(r, word) for r in marked)
+        check(n % 2 == 0 and (3 in word or n <= 2), ('mass', word))
+        excess[word[0]] += max(0, n-4)
+    check(excess == [4, 42, 42, 204], 'reserve')
+    check(420*sum(excess)-480*243 == 6000 and 420*277 < 480*243 <= 420*278, 'pool')
+    for g, f in product(range(21), range(9)):
+        if 2*g+7*f <= 64:
+            check(120+20*30+12*g+36*f <= 1080, ('joint price', g, f))
+    check(152*589 - 536*167 == 16, 'strict gain')
+    print("new tests: five odd spectra, 353 boxes, 729 points, 1024 windows,"
+          " residue 292, credit 6000/20, cap five: 152/167")
+
+
 def span():
     """Independent product counts; a zero in a pattern is a free binary digit."""
     cycles = [{i, (i + 1) % 5, (i + 3) % 5} for i in range(5)]
@@ -1316,6 +1388,7 @@ def ring():
 
 
 if __name__ == "__main__":
+    fold()
     span()
     ring()
     junction()

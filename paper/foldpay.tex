@@ -1,0 +1,220 @@
+\subsection{Sharing arms between four- and five-change payments}
+\label{sec:foldpay}
+
+Use the five-axis cap and the accounts of Sections~\ref{sec:ringbudget}
+and~\ref{sec:spanpay}. Write $k=\lfloor |J|/5\rfloor$. At a
+regular crossing $x$, the five gold directions $G(x)$ constitute
+one entire strongly connected component. Indeed any two productive
+directions at a common point are mutually reachable, and the
+component has size at most five. Distinct such sets are disjoint.
+
+For $r=4,5$ let $g_r(y)$ count regular crossings $x$ which differ
+from $y$ exactly on $r$ of their gold axes, with ordinary letters
+at both ends of each change. Write $F_r(x)$ for the number of
+\emph{heavy} targets of this type; it is zero for an irregular
+source. Thus $F_5(x)=F(x)$ at a regular crossing, not necessarily
+at every peak charge.
+
+\begin{theorem}\label{th:fold-load}
+For every target $y$,
+\[
+ g_4(y)\le20k,\qquad g_5(y)\le8k,\qquad
+             2g_4(y)+7g_5(y)\le64k .
+\]
+\end{theorem}
+\begin{proof}
+We first bound the number of regular crossings adjacent to one
+arm $p$ along their own gold lines. There is at most one per
+direction: the other ordinary positions on such a line have
+degree three, whereas a regular crossing has degree five. If
+several directions are used, each is productive at $p$, so all
+belong to the same five-axis component. Each is therefore gold
+at every one of these crossings.
+
+A crossing adjacent to $p$ shares with it one of its two carriers,
+say $b$. This carrier is the one whose switch takes the crossing
+to $p$. If two crossings $x,z$ in different directions $i,j$
+use the same carrier $b$, then
+\[
+       p=\operatorname{flip}_i^b(x)=\operatorname{flip}_j^b(z),
+       \qquad \operatorname{flip}_j^b(x)=\operatorname{flip}_i^b(z).
+\]
+The second identity follows by commutation and involutivity.
+At $x$ the first identity makes $j$ productive at its $i$-switch
+and the second makes $i$ productive at its $j$-switch. These
+are opposite tournament arrows for carrier $b$, impossible.
+There are only two marks at $p$, so at most two regular crossings
+can use it. This argument does not require a cyclic triple.
+
+Fix the component and the changed axes. The possible sources
+form a binary cube, with two choices other than the letter of
+$y$ at each changed axis. In any three-dimensional face there
+are at most two sources. In fact no two are adjacent, and the
+sum of the three distances among any three sources would be at
+most six. All distances would be two. The majority word then
+differs from each source on one distinct coordinate, contradicting
+the arm bound. Partition into three-dimensional faces to obtain
+at most four sources for a fixed four-set and eight for the
+full five-set. There are five four-sets per component.
+
+To couple the two counts, use the \emph{same} binary five-cube
+of potential sources with all letters changed from $y$.
+If $y$ has a star on the component then neither type of source
+exists, since even an unchanged gold letter is ordinary.
+Each four-change source sends two incidences into this cube by
+switching its remaining axis in the two possible ways.
+Each five-change source sends five incidences by replacing one
+of its letters by the other binary choice. The receiving words
+are arms, with at most two incoming incidences each; they are
+not themselves sources. Thus, writing $g'_4,g'_5$ for the
+single-component counts,
+\[
+       2g'_4+5g'_5\le2(32-g'_5).
+\]
+Sum over at most $k$ components. In particular no assumption
+about which islands the sources inhabit has been made.
+\end{proof}
+
+\begin{theorem}\label{th:fold-pay}
+For nonnegative integer rates $a,b,v,c$ put
+\[
+ C(x)=\bigl(20D'(x)-a w(x)r_2(x)-b T_3(x)
+                     -v F_4(x)-c F_5(x)\bigr)_+ .
+\]
+Then $20A\le\sum_x C(x)$ if, for all integers
+$0\le g\le20k$, $0\le f\le8k$ with $2g+7f\le64k$,
+\[
+            24|J|a+20kb+gv+fc\le1080.
+\]
+One can also set rates at each heavy target $y$, charging each
+receipt at its target's rate, under the single constraint
+\[
+       q(y)a(y)+g_3(y)b(y)+g_4(y)v(y)+g_5(y)c(y)\le1080 .
+\]
+\end{theorem}
+\begin{proof}
+Reverse the incidences and two-change routes as in
+Theorem~\ref{th:span-join}. The displayed budget is the total
+spent at one target, in twentieths, before truncating any
+source bill. Use~\eqref{eq:ring-reserve} and then the preceding
+theorem for the uniform version.
+\end{proof}
+
+In particular, for $|J|\le5$ take $(a,b,v,c)=(1,30,12,36)$.
+Indeed $12g+36f\le360$: for $f\le3$ use $g\le20$, and
+for $f\ge4$ use $2g+7f\le64$. At every regular crossing this
+subtracts an additional $12F_4(x)+6F(x)$ from the bill of
+Section~\ref{sec:spanpay}, down to zero. This comparison is
+specific to regular crossings: we have restricted the sources
+of the five-change payments. A full paired split still pays the
+entire charge. If there are $n$ distinct heavy ordinary
+two-change witnesses, the bill is at most
+\[
+ \bigl(480-8n-30T_3(x)-12F_4(x)-36F(x)\bigr)_+ .
+\]
+The alternative pure rate $(0,0,0,135)$ clears a regular source
+with four far witnesses, but cannot be added to the joint rate.
+
+\begin{corollary}\label{cor:fold-nine}
+In dimension nine, with the notation $U,W,B$ of
+Corollary~\ref{cor:ring-far-nine}, $m<512$ implies
+\begin{align*}
+ &368640+16S+560I+420X_*+240Y+20R'
+       +\sum_{D'(x)>21} P(x)\\
+ &\hspace{35mm}\le 360U+60W+60B,\\
+ &P(x)=\min\{480,4r_2(x)+30T_3(x)+12F_4(x)+36F_5(x)\}.
+\end{align*}
+\end{corollary}
+\begin{proof}
+Use $|J|\le5$ and the joint rate above. Before receipts,
+the bills in twentieths are at most $360$, $420$ and $480$
+in the three successive positive charge classes. On a peak
+charge at least $P(x)$ may be subtracted from the bound $480$,
+since $w(x)=4$. Retain the other accounts in $20A$ and use
+$720(4^9-2^9m)\ge368640$.
+\end{proof}
+
+Lean: in \texttt{Front.Purse}, see \texttt{no\_share},
+\texttt{three\_arms}, \texttt{regular\_cube}, \texttt{cap\_arm},
+\texttt{cap\_four}, \texttt{cap\_five}, \texttt{union\_all},
+\texttt{four\_list}, \texttt{joint2345} and \texttt{all\_union}.
+For the numerical consequences see \texttt{fold\_rates}, \texttt{fold\_use}, \texttt{fold\_le},
+\texttt{fold\_split}, \texttt{fold\_far}, \texttt{fold\_strict}
+and \texttt{fold\_nine}.
+
+\subsection{Pooling excess mass on disjoint fibres}
+\label{sec:foldpool}
+
+The heavy-window budget just spent is not the entire reserve.
+The term $X_*=\sum_y(N(y)-4)_+$ in $A$ has not been used for
+the payments from heavy targets. It can therefore be pooled
+separately, including on starred windows where there is no
+ordinary far incidence.
+
+Keep the five-axis cap, assume $|J|\le5$, and let $C(x)$ be
+the bill at rates $(1,30,12,36)$ above. For a set $P$ of windows
+write $X(P)=\sum_{y\in P}(N(y)-4)_+$, and write
+$C(Q)=\sum_{x\in Q}C(x)$ for a set $Q$ of sources.
+\begin{theorem}\label{th:foldpool}
+Let $(P_i)$ and $(Q_i)$ be two finite indexed families of sets
+of windows with the same index set. Require disjointness
+\emph{within each family}, but not between them. Let $P_0',Q_0'$
+be the respective complements of the unions, and put
+\[
+     E_i=(420X(P_i)-C(Q_i))_+,\qquad
+     D_i=(C(Q_i)-420X(P_i))_+.
+\]
+Then
+\begin{align*}
+ &720(4^d-2^dm)+16S+560I+420X(P_0')+240Y+20R'
+                   +\sum_i E_i\\
+ &\hspace{35mm}\le C(Q_0')+\sum_i D_i .
+\end{align*}
+In particular, if the right side is covered by the terms on
+the left other than $720(4^d-2^dm)$ and $16S$, then $m>2^d$.
+\end{theorem}
+\begin{proof}
+Partition both sums in $20A\le\sum_x C(x)$, using
+$420X(P_i)+D_i=C(Q_i)+E_i$. The strict conclusion uses $S\ge1$.
+\end{proof}
+
+For example, let $P_i$ be a fibre obtained by fixing all but five
+coordinates, and let $Q_i$ consist of any subset of the windows
+in that fibre ordinary on those five coordinates. There are at
+most $3^5=243$ such windows. Even without any receipts we have
+$C(Q_i)\le480\cdot243=116640$. Thus
+\[
+\begin{array}{c|cc}
+ \text{lower bound on } X(P_i) & D_i & \text{lower bound on } E_i\\\hline
+ 278 & 0 & 120\\
+ 292 & 0 & 6000
+\end{array}
+\]
+These are bounds in twentieths. The same numerical test holds
+for arbitrary sets with the indicated residue and size. It pays
+for all bills in $Q_i$, not automatically for bills elsewhere
+in the fibre. In particular, intersecting fibres from different
+components cannot simply be counted with their full reserves.
+
+There is a natural choice of sources to remove. Take $n$
+disjoint fibres $P_i$ along $J$ (or subsets of such fibres)
+covering every expensive source, and $Q_i=\{x\in P_i:D'(x)>18\}$.
+If any expensive source exists then $|J|=5$ and all its gold
+axes comprise $J$. At a gold axis the star is the hole, so an
+expensive source is ordinary on all of $J$. Hence $|Q_i|\le243$
+automatically, also when there are no expensive sources.
+If every $X(P_i)\ge278$, the remaining positive charges are at
+most 18 each, and Theorem~\ref{th:foldpool} gives
+\[
+ 720(4^d-2^dm)+16S+560I+420X(P_0')+240Y+20R'+120n
+             \le360(U-W).
+\]
+Here $U$ and $W$ count positive and expensive charges respectively.
+The residue hypothesis on all these fibres remains conditional.
+
+Lean: \texttt{Front.Purse.fund\_cap}, \texttt{ordinary\_cap},
+\texttt{pool278}, \texttt{pool292}, \texttt{pool\_ordinary},
+\texttt{pool\_one}, \texttt{pooled}, \texttt{pool\_strict},
+\texttt{pool\_void}, \texttt{pool\_clear}, \texttt{pool\_high} and
+\texttt{remove\_high} in
+\texttt{FoldPool}.

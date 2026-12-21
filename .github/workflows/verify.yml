@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 1999
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2144
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -80,8 +80,31 @@ jobs:
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.noPin' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.Rim.levels' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Span.hits8' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 2058
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2058
+          grep -Fxq "'Ternary.FoldEx.tileBound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.layerSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.appendCount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.sound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.demo0' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.demo1' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.demo2' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.demo3' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Span.Words.demo4' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.fromX' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.stay' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.startFlat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.plainSpin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Active.Refine.Foot.Offset.Front.HubBox.foldSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.central' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.tileCenter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.tileRays' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.tilt' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.atMass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.atStar' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.nService' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FoldEx.arcs' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 2226
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2226
 
   independent-checks:
     runs-on: ubuntu-latest

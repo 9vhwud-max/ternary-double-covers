@@ -1,0 +1,93 @@
+\subsection{The five possible capacity profiles of six words}
+\label{sec:foldbits}
+
+Here we use just the forty oddness requirements, not any
+geometric assumption on how a fixed digit is realized. Use the
+five cycles $T_i=\{i,i+1,i+3\}$, with subscripts modulo five.
+A pattern in $\{0,1,2\}^5$ has a free coordinate wherever its
+digit is $0$; this is a wildcard, not the old letter. A pattern
+with free set $B$ contributes on $T_i$ only when $B\subsetneq T_i$.
+It then hits the binary corners matching its fixed digits there.
+Write $c_i$ for this number of hits and $c=\sum_i c_i$ for the
+capacity of the pattern.
+
+\begin{theorem}\label{th:foldbits}
+Consider a list of six patterns in which each of the forty
+cycle-corner incidences is hit an odd number of times.
+Each pattern has one or two free coordinates. Let $l_i,q_i,p_i$
+count free sets $\{i\},\{i,i+1\},\{i,i+3\}$, respectively.
+Then
+\begin{align*}
+ l_i &\equiv 0\pmod 2,\\
+ l_i=l_{i+1}=0 &\ \Longrightarrow\ q_i\equiv 0\pmod 2,\\
+ l_i=l_{i+3}=0 &\ \Longrightarrow\ p_i\equiv 0\pmod 2,\\
+ l_i+l_{i+1}+l_{i+3}+2(q_i+p_i+p_{i+3}) &\ge 4.
+\end{align*}
+The sorted list of capacities is one of
+\[
+ 448888,\quad 888888,\quad 466888,\quad 668888,\quad 666688,
+\]
+where each digit records one pattern.
+\end{theorem}
+\begin{proof}
+Oddness implies coverage. An idle pattern could be deleted, in
+contradiction with the six-pattern bound of
+Appendix~\ref{app:span}. For a pattern put $e=[B=\varnothing]$
+and $a_i=[c_i\ge2]$. Checking the free sets gives
+\[
+ c+3e\le8,\qquad c+2\sum_i a_i+7e\le12,\qquad
+ c_i\le e+4a_i,\qquad c_i\equiv e\pmod2 .
+\]
+Indeed the triples $(c,\sum_i a_i,e)$ for a nonidle pattern
+are $(5,0,1),(6,3,0),(4,1,0),(8,2,0)$.
+Write $E$ for the sum of $e$ over the list. There are at least
+40 hits, so $E\le2$. On each cycle, eight odd counts sum to an
+even number, hence $E$ is even. Also the eight required hits
+and $E\le2$ imply $\sum_{\rm list}a_i\ge2$ on every cycle.
+Summing the second inequality now gives
+$40+20+7E\le72$, forcing $E=0$.
+
+On $T_i$ sum the four counts obtained by fixing digit $i$ to
+1. A pattern contributes oddly precisely when $B=\{i\}$,
+so $l_i$ is even. Next fix both digits $i,i+1$ to 1 and sum
+over the remaining digit. The only odd contributions are from
+free sets contained in $\{i,i+1\}$ that agree with those fixed
+digits. In the absence of both singleton types, this leaves
+exactly the $q_i$ patterns. The same reasoning with $i,i+3$
+gives the assertion for $p_i$. The last inequality is the
+eight-hit bound on $T_i$, divided by two.
+
+Write $a,b,c'$ for the counts of capacities $4,6,8$. Then
+$a+b+c'=6$ and $2a+b\le4$ from the total capacity. Also
+$b=\sum_i l_i$ is even, and when $b=0$ all $q_i$ are even,
+so $a$ is even too. This gives precisely the displayed list.
+\end{proof}
+
+\paragraph{Sharpness for the binary tests.}
+Each profile occurs even if all 32 fully changed binary targets
+are required to be light and even. The following rows give
+examples, using the wildcard convention above:
+\[
+\begin{array}{c|cccccc}
+ \text{capacities}&\multicolumn{6}{c}{\text{patterns}}\\ \hline
+ 448888&00211&00221&01011&01022&20110&20220\\
+ 888888&01102&02011&02022&02102&10110&10220\\
+ 466888&01111&01122&01220&02201&20110&20220\\
+ 668888&01022&01111&01221&02201&20110&20220\\
+ 666688&01111&01122&02211&02222&10220&20110
+\end{array}
+\]
+For each row the forty incidence tests use those six patterns
+alone. For the 32 binary targets add the original seven patterns
+$11111,22222$ and the five rotations of $02211$. Count all
+patterns matching each target, with no cycle restriction. Each
+result is 0 or 2. Both computations, including the capacity
+counts, are verified by kernel reduction. These are examples
+in a projection, not covers: the test forgets the distinction
+between a fixed letter paired with the old letter and one paired
+with a star.
+
+The Lean proofs in \texttt{Ternary.Span} are \texttt{Odd.noFixed},
+\texttt{Odd.noIdle}, \texttt{Odd.single}, \texttt{Odd.poly}
+and \texttt{Odd.classify}. The examples are checked in
+\texttt{Words.demo0} through \texttt{Words.demo4}.

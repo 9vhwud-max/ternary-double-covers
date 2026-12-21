@@ -1,0 +1,218 @@
+\section{Odd support on five cycles and the limits of ordinary payments}
+\label{app:fold}
+
+We continue under the five-axis component bound. We first
+remove two hypotheses from Theorem~\ref{th:spansix}. We then
+ask whether the resulting six secondary boxes force a heavy
+ordinary target. The answer is negative even for an actual
+regular crossing. A reserve that includes stars pays the entire
+ordinary part of the example's fibre. Finally, a separate
+argument improves the uniform bound, without assuming any
+regularity of crossings.
+
+\subsection{The same six patterns for all forty oddness tests}
+\label{sec:foldodd}
+
+Use a regular crossing with the local labels and definitions
+of Section~\ref{sec:spanpanel}. Recall that a transmitter
+matches the three binary letters of a corner and admits exactly
+one binary letter on each of the two exterior axes. We say it
+is paired if its five sides on the wheel are all pairs.
+Every box considered here marks all the frozen coordinates.
+
+\begin{lemma}\label{lem:foldmajor}
+If a cycle has no panel, at each of its eight binary corners
+there is exactly one paired transmitter, counted with multiplicity.
+\end{lemma}
+\begin{proof}
+Existence follows from the initial mark of
+Theorem~\ref{th:ring-corners}; on both exterior axes its sides
+are pairs through 0. The mark occurs only once because it shares
+mass two with a different box at the centre or at an arm.
+
+To prove uniqueness take \emph{any} paired transmitter $t$.
+It accepts 0 on both exterior axes. It accepts 0 also on at
+least one triangle axis: otherwise its three inner sides
+would be $12$, giving a panel. Choose two positions of equal
+digit on the corner. Swap $b,c$ and reverse the tournament if
+the digit is 2, then name the triangle $i\to j\to k\to i$ so
+the two positions carrying 1 are $i,j$.
+
+Suppose $t$ rejects 0 on $k$. Its side there is $12$, so it
+marks the uniform corner $111$ with exterior $00$ and differs
+from $b$. The rejection argument of Theorem~\ref{th:hub-cycle}
+applied on the three rotations forces rejection of 0 on all
+three axes, a contradiction. Thus $t$ marks the two-change
+window with letters 1 on $i,j$ and all other coordinates
+unchanged. The only marks there are $b,e_j$: the arrow
+$i\to j$ supplies the second mark, and quietness bounds the
+mass by two. Since $j\to k$, the side of $e_j$ on $k$ agrees
+with $c$, not $b$. Hence the digit on $k$ selects at most
+one of the two marks. This argument uses neither lightness of
+the triple corners nor a bound on the 27-window sum.
+\end{proof}
+
+\begin{theorem}\label{th:foldodd}
+Suppose none of the five cycles has a panel. In the multiset of
+\emph{all} secondary boxes, the number transmitting at each of
+the forty cycle--corner incidences is odd. At least six distinct
+binary patterns occur with odd multiplicity. In particular the
+six-box conclusion needs neither the lightness nor the mass
+hypothesis of Theorem~\ref{th:spansix}.
+\end{theorem}
+\begin{proof}
+For each incidence the four extensions on the exterior axes
+have even total mass. A box contributes oddly just when it
+transmits. Remove the unique paired transmitter from
+Lemma~\ref{lem:foldmajor}. Every remaining transmitter has
+a singleton and a nonempty binary part on each axis, hence is
+secondary. We are testing the same list on all five cycles,
+not making five independent choices of partners.
+
+Encode a secondary box by its binary part on each axis,
+with wildcard 0 for the pair $12$. It transmits at a corner
+of $T$ exactly when its set of wildcards is contained in $T$
+and the fixed digits there agree. Equality with $T$ would
+give a panel, so containment is proper. Removing two boxes
+of the same pattern preserves all forty parities. Retain one
+representative of each odd pattern and apply the forty-incidence
+argument of Theorem~\ref{th:spansix} to these representatives:
+oddness implies coverage, and five patterns cannot suffice.
+\end{proof}
+
+Lean: in \texttt{Front.HubBox}, \texttt{majorOne},
+\texttt{plainUnique}, \texttt{oddFace}, \texttt{decodeHit},
+\texttt{jointOdd} and \texttt{sixCodes} distinguish actual
+multiplicities from distinct projected patterns. When the
+list has length six, \texttt{exactSix} gives the following
+classification directly for the boxes of the cover.
+
+\input{foldbits.tex}
+
+\input{foldpay.tex}
+
+\subsection{An exact double cover with no ordinary receipts}
+\label{sec:foldstress}
+
+Combining the preceding payments with Theorem~\ref{th:spanpanel}
+gives, at rates $(1,30,12,36)$ and a regular crossing,
+\[
+ C(x)\le\left(480-8n-30\sum_i H_i-12n_4-36(s-3)_+\right)_+ .
+\]
+Here $n,n_4$ count distinct ordinary heavy witnesses at two
+and four changes respectively, $H_i$ is the guaranteed split
+contribution (zero if unused), and $s$ counts panels.
+See \texttt{Front.HubBox.allFour}. The following example shows
+why even the untruncated census of all ordinary witnesses is
+insufficient at an individual source.
+
+\begin{theorem}\label{th:foldstress}
+There is an exact double cover with 353 boxes in dimension six,
+with largest component of size five, having a regular crossing
+of charge 24 with all the following properties:
+\begin{enumerate}
+\item All five cycles have nonwide shared completions, no panels,
+and $M=16$ on each cycle. There are exactly six secondary boxes.
+\item No target obtained by changing any subset of the five
+axes to other ordinary letters is heavy. At \emph{any} constant
+rates the two-, three-, four- and five-change tariff leaves
+the full bill of 480 twentieths.
+\item In the same exterior fibre $P$, let $Q$ be its 243
+positions ordinary on the five axes. Then $X(P)=292$,
+$D=0$ and $E\ge6000$ for the pooled account at the joint rate.
+Thus after paying \emph{all} the bills in $Q$ at least 300
+ordinary units of credit remain.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+We give the construction to distinguish an obstruction in an
+actual cover from an infeasible system of projections.
+Use one additional coordinate first, followed by the five
+wheel axes numbered from 0. The centre is $(*,00000)$.
+First construct a list $A$ of eighteen boxes on the five axes.
+\begin{itemize}
+\item Take the seven carriers $b,c,e_i$ of Section~\ref{sec:ring}.
+\item For each $T_i$ use side $12$ on $T_i$ and singleton
+$\{0\}$ on its complement. Thus it marks the old letter and
+the star on the two exterior axes.
+\item Take the six words of the $448888$ row above. Replace
+a wildcard by $12$ and each fixed digit by the singleton
+containing that digit. In particular these boxes reject the
+old letter on \emph{every} wheel axis.
+\end{itemize}
+At an ordinary point $p$ let $a(p)$ be its multiplicity in
+$A$. The finite test on $3^5$ points gives $0\le a(p)\le2$.
+Add one point box wherever $a(p)=1$ to obtain a list $R$;
+let $Z$ be the list of point boxes where $a(p)=0$. The lists
+have sizes 58 and 79. Lift each member of $R$ twice, prefixing
+the sides $\{0\}$ and $\{1,2\}$. Lift each member of $Z$ three
+times, prefixing each two-element side once. In the first
+case the prefix sides partition the three letters and the
+tail multiplicity is two; in the second the prefix sides
+cover each letter twice. This proves exact double coverage,
+with $2\cdot58+3\cdot79=353$ boxes.
+
+At the additional star only the singleton-prefixed copies
+contribute marks, so on $P$ the mass is the mass of $R$.
+At ordinary tail points this is zero or two. A point box
+added to $A$ cannot be a secondary box: on the fully binary
+cube the $448888$ row with the seven seeds already has even
+multiplicity and none of the five nonwide boxes marks there.
+Thus precisely the six displayed boxes are secondary.
+Among boxes visible on the fully binary cube the seven seeds
+have too few rejections for a key; each of the six others
+rejects all five old letters but has only two free digits.
+None can supply a key. Each triple weight is 16 by evaluating
+the 27 positions. The shared nonwide boxes above account for
+all five completions.
+
+For clarity we detail the checks that the crossing hypotheses
+hold in the lifted cover. On a wheel axis the field modulo two
+is that of $A$ on the tail: the two prefix factors add to 1
+or 3 and point boxes have zero field. Thus the additional
+coordinate has no arrow to a wheel axis. At the centre all five
+wheel fields are odd. Putting a star on one leaves only that
+field odd, so all twenty internal arrows occur. Along these
+five lines the additional field is even. The masses at
+$*,0,1,2$ are $0,2,2,2$ and the productive degrees are
+$1,5,3,3$. The star position has four competitors and only
+one odd field. These finite tests also verify that a productive
+line through an arm has a star hole, and that at the first
+carrier's arm $i$ the two other productive directions are
+$i+1,i+2$. Quietness follows from the mass bound on ordinary
+tails. The central lines are pure and red, and their $335$
+profile receives no $245$ discount. The central bill is 24.
+
+In particular all ordinary receipts vanish. The conclusion
+changes when stars are allowed. For example the all-star
+window has mass 40. To compute the full reserve one can use
+\[
+  N(*,w)=N_A(w)+\operatorname{mass}(w,a\bmod 2)
+\]
+since every added point box contributes its ordinary
+incidence. Grouping the $4^5$ windows by the first wheel
+symbol $*,0,1,2$ gives respective sums of $(N-4)_+$ equal
+to $204,4,42,42$. This gives 292. Theorem~\ref{th:foldpool}
+pays the entire ordinary tail set with credit at least
+$420\cdot292-480\cdot243=6000$ in twentieths. This payment
+uses no reserve twice.
+\end{proof}
+
+Lean: see \texttt{Ternary.FoldEx}, in particular
+\texttt{double}, \texttt{bound}, \texttt{bill24}, \texttt{peak},
+\texttt{cycle}, \texttt{mass16}, \texttt{thinAll},
+\texttt{sixOnly}, \texttt{noPanel}, \texttt{flatLight},
+\texttt{dryAny}, \texttt{mass292}, \texttt{paid}, \texttt{removed}
+and \texttt{stress}. All tests above are checked in Lean,
+not imported from the separate numerical script.
+
+\input{foldtight.tex}
+
+\paragraph{Scope.}
+The six-dimensional example refutes a local implication, not
+the lower-bound conjecture. In particular it does not refute
+payment by other islands or by starred targets. We have not
+proved the residue threshold for every fibre with an expensive
+source, or a substitute that clears the remaining lower charges.
+The component-size-five case and the unrestricted conjecture
+remain open in this analysis.
