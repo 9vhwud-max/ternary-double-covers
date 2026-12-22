@@ -123,6 +123,8 @@ import Ternary.HaloLiftAxis
 import Ternary.HaloLift
 import Ternary.IrisBarrier
 import Ternary.IrisWitness
+import Ternary.JadeDense
+import Ternary.JadeDiagBank
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -297,6 +299,9 @@ import Ternary.IrisWitness
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Jade.first`, `residual`, `oneAway`: tight descent and mask-only concentration.
+* `Ternary.JadeDist.matching`, `Ternary.JadeDiag.compatibility`: full and contracted mergers.
+* `Ternary.JadeSlice.oneUnit`, `Ternary.JadeDiag.oneUnit`: charging savings across slices.
 * `Ternary.Iris.comparison`, `examples`, `equivalence`: concentration on all prefixes.
 * `Ternary.IrisDigits.envelope`, `oneUnit`: two-bit parity transfer for additive loss.
 * `Ternary.IrisTrim.robust`, `survivingPair`: concentration after deleting outliers.

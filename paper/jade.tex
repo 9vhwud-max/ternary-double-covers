@@ -1,0 +1,206 @@
+\section{Mergers and concentration on the masks alone}
+\label{app:jade}
+
+Put $D=d+3$, $T=2^d$, $s=|A|$, $m=|M|$ and $n=s+m$.
+Let $p_b$ count the pair sides of the tail of $b$. We use the
+same $U=\sum_x q(x)^2$ as in Appendix~\ref{app:iris}. Our
+main new test for a shortfall of even one occurrence is
+\begin{equation}\label{eq:jadedense}
+ \boxed{\quad k(U-n^2)\ \ge\ 2^{\lfloor d/4\rfloor} T \quad}
+ \qquad (ks\ge8T,\ d\ge13k^2).
+\end{equation}
+Here $k$ is a positive integer and we assume $\mathsf{Mix}(D-1)$.
+For a fixed positive lower bound on $s/(8T)$ this gains an
+exponential factor over a constant multiple of $T$. It does
+\emph{not} give exponential growth relative to $n^2$. A second
+result identifies a specific source of concentration:
+if the ordinary boxes have insufficient point volume, the
+masks alone must exhibit a large second moment, even after
+further deletions. We prove both assertions below, after
+describing the reductions that are available on a first violation.
+
+\subsection{The choice of witness and a strict small floor}
+\label{sec:jadestrict}
+
+Recall that a mixed cover satisfies
+$\operatorname{tally}(A)+2\operatorname{tally}(M)=2$ pointwise.
+First we distinguish the two kinds of boxes in the equality case.
+
+\begin{lemma}\label{lem:jadestrict}
+A mixed cover in dimension three costs at least eight, and
+at least nine if $s>0$.
+\end{lemma}
+\begin{proof}
+In any dimension $a$, when $s+m\le2^a$ and $s>0$, the ordinary
+intersection edge bound of \texttt{EmberLift.edgeDemand} gives
+$2s\le e(A)\le s(s-1)/2$, so $s\ge5$.
+The strict shortfall bound $s\ge7$ of
+\texttt{EmberLift.sizeSeven} rules out any shortfall in
+dimension two.
+
+Suppose $s+m\le8$ in dimension three with $s>0$. Then $m\le3$.
+Each fixed-letter slice perpendicular to an axis $i$ costs at
+least four and hence contains an ordinary box. By the preceding
+paragraph it must in fact cost at least five.
+The sum of the three prices is twice the original price minus
+the number of singleton sides on $i$. Thus at most one occurrence
+has a singleton there.
+
+Here is the obstruction to such a thin axis in dimension $a+1$.
+If at most one ordinary occurrence has a singleton on $i$, the
+even ordinary singleton count on each projected window
+(\texttt{HaloAxis.localPrice}) is zero. Each occurrence is
+marked on $2^a$ windows, so there are no such ordinary singletons
+at all. The blocked term of that line inequality therefore vanishes.
+Summing the remaining inequality $6\le 2K+6R_M$ gives
+$3\cdot 2^a\le s+3m_i$, where $K$ counts projected ordinary marks,
+$R_M$ counts projected singleton mask marks and $m_i$ counts masks
+singleton on $i$. At $a=2$ this is impossible since $s\le8$
+and $m_i\le1$. The case $s=0$ follows from the strict shortfall
+bound.
+\end{proof}
+
+By the mixed equivalence, if the original conjecture fails,
+choose the least dimension failing the mixed bound, then minimize
+price, then minimize the number of masks. These choices are
+successive minima of natural numbers over nonempty classes.
+The resulting witness is tight in the sense below, and satisfies
+$\mathsf{Mix}(r)$ for all smaller $r$. Its dimension is $d+3$
+with $d>0$, by the lemma and the strict shortfall bound.
+This procedure need not preserve the original gap. In particular
+one must not assume that the unit-gap witness constructed in
+Appendix~\ref{app:iris} is also dimension-minimal.
+
+{\small\raggedright Lean: \texttt{Ternary.Jade}: \texttt{small},
+\texttt{thin}, \texttt{floorTwo}, \texttt{strictThree},
+\texttt{floorThree}, \texttt{tighten}, \texttt{first}.\par}
+
+\input{jadedist.tex}
+\input{jadeslice.tex}
+\input{jadediag.tex}
+
+\subsection{Trading ordinary point volume for mask concentration}
+\label{sec:jadepeel}
+
+Return to $D=d+3$ and assume $n+g=8T$. Set
+\[
+ P=\sum_x(q(x)-8)^2=U-n^2+g^2,\qquad V_A=\sum_{b\in A}2^{p_b}.
+\]
+Here $s$ denotes the ordinary list length, not the star count;
+write $\sigma(x)$ for the latter.
+
+\begin{lemma}\label{lem:jadepoint}
+For every mixed cover with this price, $9P\ge9gT+2V_A$.
+\end{lemma}
+\begin{proof}
+On a tail point $y$, retain exactly the occurrences containing
+$y$ in the tail. Their prefixes form a genuine three-dimensional
+mixed cover of price $q(y)$, since a point has trace zero or one.
+If $a(y)$ ordinary occurrences survive, Lemma~\ref{lem:jadestrict}
+gives $9(q(y)-8)\ge a(y)$: when $a(y)>0$, use $q(y)\ge9$
+and $a(y)\le q(y)$. Summing gives
+$V_A\le9\sum_x(q(x)-8)_+$, now over all windows.
+Use $(q-8)^2\ge 8-q+2(q-8)_+$ for integers and
+$\sum_x(8-q(x))=gT$.
+\end{proof}
+
+Partition the masks as $M=W+E+N$ up to reordering, with
+$2p_b\le d$ for $b\in N$. The exceptional masks $E$ are arbitrary.
+Write $w=|W|$, $U_W=\sum_x q_W(x)^2$ counting just these masks,
+and use the total tail-slice saving $R$ from
+Theorem~\ref{th:jadeslice}. In particular $R=0$ is allowed.
+
+\begin{theorem}\label{th:jadetransfer}
+Suppose $\mathsf{Mix}(D-1)$, $d>0$. Take integers $u,z\ge0$
+satisfying
+\begin{equation}\label{eq:jadebudget}
+ d(z+|E|)+2us\le3dg+2R+ds.
+\end{equation}
+Then at least one of the following holds:
+\begin{enumerate}
+\item $9P\ge9gT+2\cdot2^u s$;
+\item $w\ge z$, $3U_W\ge3w^2+dz^2$, and, whenever
+$k\ge1$ and $w\le(4k+1)z$,
+\begin{equation}\label{eq:jadeexp}
+ (256k+1)^j w^2\le2(256k)^j U_W,\qquad
+ j=\lfloor d/(4k+1)\rfloor .
+\end{equation}
+\end{enumerate}
+If the cover is tight, $U_W\le 2^D w+F(W)$, with $F$ as in
+Section~\ref{sec:jadedist}.
+\end{theorem}
+\begin{proof}
+Unless the first alternative holds, $V_A<2^u s$.
+The integer tangent $2^u(1+p)\le2^u u+2^p$ gives
+$\sum_{b\in A}p_b<us$. By summing~\eqref{eq:jadeslot}
+on the tail axes,
+$\sum_{b\in A+M}(2p_b-d)\ge 3dg+2R$.
+Remove the ordinary list, at most $d|E|$ from the exceptional
+list, and a nonpositive contribution from $N$. By
+\eqref{eq:jadebudget} the remaining signed width is at least $dz$.
+Each summand is at most $d$, giving $w\ge z$.
+
+Under the uniform measure on the $T^2$ windows the random variable
+$X=d-4\sigma$ has mean zero and second moment $3d$.
+Each retained occurrence contributes $T(2p_b-d)$ to
+$\sum_x X(x)q_W(x)$. Consequently
+\[
+ dzT \le \sum_x X(x)(q_W(x)-w/T),\qquad
+ d^2z^2T^2\le3dT^2(U_W-w^2).
+\]
+This gives the stated dispersion bound. For the exponential
+bound the same signed width gives
+$4\sum_x\sigma(x)q_W(x)\le dT(w-z)$.
+Writing $d=(4k+1)j+r$ gives
+$d(w-z)\le4(kj+r)w$ by $w\le(4k+1)z$.
+This is exactly the tilted-moment input of
+Theorem~\ref{th:iristrim} with center $kj+r$. Its tangent,
+Cauchy--Schwarz and scale inequalities give~\eqref{eq:jadeexp}.
+Finally $U_W\le\mathcal E(W)$, and in the full words no mask
+has a live neighbour at distance one. This deletes the matching
+term from the upper bound.
+\end{proof}
+
+\paragraph{Outliers beyond the gap.}
+Let $g\ge1$ and $8T\le k(s+4g)$. Take $u=\lfloor d/4\rfloor$,
+$z=g+\lceil s/4\rceil$. Then~\eqref{eq:jadebudget} holds
+even for $|E|\le g+\lfloor s/4\rfloor$, and $w\le8T\le4kz$.
+Thus if the point-volume alternative fails, the exponential
+bound applies after deleting \emph{all} ordinary boxes, all
+narrow masks and that many exceptional masks.
+For $g=1$ the first alternative reads
+$9(U+1)\ge9n^2+9T+2\cdot2^{\lfloor d/4\rfloor}s$.
+In a tight witness violating it, the second alternative
+requires~\eqref{eq:jadeexp} even with the upper bound
+$2^D w+F(W)$ on the right. The rate is uniform only for fixed
+$k$, not for arbitrarily sparse ordinary lists.
+
+\begin{theorem}\label{th:jadedense}
+If $\mathsf{Mix}(D-1)$ holds, any positive gap satisfies
+\eqref{eq:jadedense} for every positive integer $k$ with
+$ks\ge8T$ and $d\ge13k^2$.
+\end{theorem}
+\begin{proof}
+Use only $W=M$, choosing $z=\lceil s/2\rceil$,
+$u=\lfloor d/4\rfloor$. These satisfy~\eqref{eq:jadebudget}.
+The earlier variance bound $U-n^2\ge3dg^2$ gives
+$P\le4(U-n^2)/3$. In the first alternative
+$6(U-n^2)\ge 2^u s$, which suffices.
+Otherwise $3U\ge3U_M\ge dz^2$. Since $kz\ge4T$,
+$3U\ge208T^2$, while $n^2\le64T^2$ and $2^u\le T$.
+This also suffices.
+\end{proof}
+
+The savings on contracted faces and the full-word matching are
+necessary restrictions, not a proof that every concentrated list
+contains a profitable merger. In particular the argument does
+not eliminate a sparse ordinary list or supply the needed upper
+bound on $F(W)$ for distant pairs of masks.
+
+{\small\raggedright Lean: \texttt{Ternary.Jade}: \texttt{pointPrice},
+\texttt{massPoint}, \texttt{pointEnergy}, \texttt{pointGap},
+\texttt{under}, \texttt{shift}, \texttt{concentration},
+\texttt{Peel.bounds}, \texttt{Peel.farBound}, \texttt{transfer},
+\texttt{residual}, \texttt{oneAway}, \texttt{excludeUnit},
+\texttt{dispersion}, \texttt{alternative}, \texttt{dense},
+\texttt{denseFloor}.\par}

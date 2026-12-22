@@ -641,6 +641,31 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def jade():
+    # Independent exact-cost check: generate every legal one-box vector,
+    # then add pairs without using the compression formula.
+    singles = {tuple(v if mask & (1 << i) else 0 for i in range(3))
+               for mask in range(1, 7) for v in (1, 2)}
+    cost = {tuple(a + b for a, b in zip(x, y)): 2 for x in singles for y in singles}
+    cost.update({x: 1 for x in singles})
+    cost[(0, 0, 0)] = 0
+    rows = list(product(range(3), repeat=3))
+    for x in rows:
+        expect = sum(v != 0 for v in x) - int(max(x.count(1), x.count(2)) >= 2)
+        check(cost[x] == expect, "BC optimal triple")
+        check(3*cost[x]**2 <= 4*sum(x), "BC row square")
+    for mat in product(rows, repeat=3):
+        bill = sum(cost[x] for x in mat)
+        check(bill <= 6 and bill**2 <= 4*sum(map(sum, mat)), "BC exact tail")
+    for d in range(1, 81):
+        for s in range(1, 121):
+            for g in (1, 2, 7):
+                z, rem = g + (s+3)//4, g + s//4
+                check(d*(z+rem) + 2*(d//4)*s <= 3*d*g + d*s, "BC mask reserve")
+                check(d*((s+1)//2) + 2*(d//4)*s <= 3*d*g + d*s, "BC dense budget")
+    print("Appendix BC: 27 triple costs, 19683 tail matrices, 28800 pairs of width budgets")
+
+
 def iris():
     # One pair-axis cover, two refinement axes and two gate axes.
     # 7=full point set, 4={2}, 3={0,1}; a window digit 3 is a star.
@@ -1868,6 +1893,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    jade()
     iris()
     halo()
     gale()

@@ -453,6 +453,18 @@ dimension the construction bounds the full second moment;
 as soon as the dimension is written as $d+3$. Only the finite
 formulas, not the limiting language, are used by Lean.
 
+\paragraph{Mergers and the ordinary-volume alternative.}
+Appendix~\ref{app:jade} uses the \texttt{Jade} modules.
+\texttt{Jade.first} selects a single tight witness.
+\texttt{JadeDist} concerns full words; \texttt{JadeSlice} allows
+different replacements on distinct restricted lists.
+\texttt{JadeDiag} encodes triples by finite point multiplicities
+and proves that the compressed triple realizes its specified counts.
+\texttt{Jade.residual}, \texttt{Jade.oneAway} and
+\texttt{Jade.denseFloor} are finite inequalities in a fixed
+ordering of the axes. No computational search for a profitable
+replacement is assumed to be exhaustive.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

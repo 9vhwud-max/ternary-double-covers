@@ -1,0 +1,126 @@
+\subsection{Exact compression on three selected cells}
+\label{sec:jadediag}
+
+Let $(A,M)$ be mixed in dimension $D=d+2$, with price
+$n=|A|+|M|$. Order two chosen axes first. Group the entire
+list by the \emph{exact remaining tail box}, not just its width
+or support. For each distinct tail $t$ and each cell
+$v\in\{0,1,2\}^2$, let $m_t(v)$ be the total multiplicity
+above $v$ in that group, counting masks twice. It is at most
+two, as seen at any point of $t$. Let $N(v)$ count tails with
+$m_t(v)>0$.
+
+Choose any three cells $u_0,u_1,u_2$, even with repetitions.
+Let $H(u)$ count tails where some positive value occurs at
+least twice among the three $m_t(u_i)$. Count such a tail once,
+even for a constant positive triple.
+
+\begin{theorem}\label{th:jadediag}
+The three cells induce a mixed cover in dimension $D-1$
+of price
+\[
+ C(u)=\sum_{i=0}^2 N(u_i)-H(u).
+\]
+This price is minimal among representations preserving the
+three multiplicities separately for each tail. In particular,
+$\mathsf{Mix}(D-1)$ implies
+\begin{equation}\label{eq:jadediag}
+ 2^{D-1}+H(u)\le\sum_{i=0}^2 N(u_i).
+\end{equation}
+For the $27$ choices $u_i=(i,f(i))$ this yields
+$27\cdot 2^{D-1}+\sum_f H(u^f)\le9\sum_v N(v)$.
+\end{theorem}
+
+\begin{proof}
+On a fixed tail, take the index sets on which the multiplicity
+is one and two. Use an ordinary box on the first set and a mask
+on the second, omitting empty sets and splitting any full set
+into a singleton and its complementary pair. The cost is at most
+two. It is zero just for the all-zero vector, and one just for a
+nonempty proper set of equal positive entries with zeros elsewhere.
+These are exactly the cases realizable at cost zero or one.
+Equivalently the cost is the number of positive entries minus
+the indicator of a repeated positive value, since there are only
+two possible positive values. At $(i,x)$ this gives precisely
+the old count at $(u_i,x)$, hence two. Sum over tails. For the
+last assertion each cell occurs in nine graphs.
+\end{proof}
+
+\paragraph{Joint savings on graphs.}
+For a function $f$ write $D_f$ for the number of original
+occurrences with no incidence on its graph, counting masks once.
+Each surviving occurrence induces a proper side on $i$ because
+its first side is proper. Let
+$T_f=n-D_f-C(u^f)$ denote the additional savings by grouping
+the surviving occurrences by tail. This is nonnegative by the
+local minimality just proved. If a further certified replacement
+of the compressed cover saves $r_f$ units, then under
+$\mathsf{Mix}(D-1)$ and $n+g=2^D$,
+\[
+                     D_f+T_f+r_f+g\le2^{D-1}.
+\]
+In particular, when $g=1$ the deletions and simultaneous
+trimmings must total strictly less than $2^{D-1}$ on every graph.
+For the six permutations let $S$ count singleton sides on the
+two selected axes over all occurrences. Then
+\[
+               2S+\sum_{\pi\in S_3}T_\pi+6g\le6\cdot2^{D-1}.
+\]
+Indeed each occurrence with $0,1,2$ singleton sides misses
+respectively $0,2,4$ of the six graphs.
+
+{\small\raggedright Lean: \texttt{Ternary.JadeDiag}:
+\texttt{costRule}, \texttt{minimal}, \texttt{reassemble},
+\texttt{support}, \texttt{exactTotal}, \texttt{small},
+\texttt{compressed}, \texttt{anyThree}, \texttt{compatibility},
+\texttt{pool}, \texttt{allMaps}, \texttt{packet},
+\texttt{trimExact}, \texttt{combined}, \texttt{graphBound},
+\texttt{oneShort}, \texttt{permutationCount},
+\texttt{simultaneous}.\par}
+
+\paragraph{A bound before contraction.}
+If the price is minimal in dimension $D$, the number of occurrences
+with a particular tail $t$ is at most
+\[
+ \sum_{i=0}^2 c\big(m_t(i,0),m_t(i,1),m_t(i,2)\big)\le6,
+\]
+where $c$ is the optimal triple cost just proved. Indeed, every
+entry is at most two. Replace this whole group in the original
+dimension by the three optimal row representations, each preceded
+by the corresponding singleton on the first axis. All point
+multiplicities are preserved. Minimality proves the first inequality.
+
+There is also a quadratic bound for repeated tails. Write $k_t$
+for the number of occurrences in a group, masks counted once, and
+$p_t$ for the number of pair sides of the tail. Then
+\[
+                   \sum_t k_t^2\,2^{p_t}\le72\cdot3^d .
+\]
+In fact $3c(a,b,c')^2\le4(a+b+c')$ for every triple with entries
+in $\{0,1,2\}$: cost two requires total multiplicity at least three.
+By Cauchy--Schwarz across the three rows this gives
+$k_t^2\le4\sum_v m_t(v)$. Multiply by the tail volume and sum,
+using the exact total multiplicity $2\cdot3^{d+2}$.
+
+\paragraph{Reusing a compressed cover.}
+Suppose the three-cell construction gives price $C$. A fixed-letter
+slice on \emph{any} axis is itself a mixed cover in the same
+dimension $D-1$. If the slice has price $n_{iv}$ and a local
+certificate saving $r_{iv}$, a new certificate saves
+\[
+                   r'_{iv}=\max\{r_{iv},(n_{iv}-C)_+\}.
+\]
+Use the local replacement or the entire compressed cover, whichever
+is cheaper: both give total multiplicity two at every point. These
+choices are independent across the slice inequalities. In particular,
+writing $S_i$ for the number of singleton sides on axis $i$, the
+condition $2^{D-1}\le S_i+\sum_v r'_{iv}+1$ suffices for full
+price under $\mathsf{Mix}(D-1)$. This follows by summing the
+three slice inequalities, using $\sum_v n_{iv}=2n-S_i$ and
+integrality. The same substitution, starting with duplicate
+savings, is formalized in the one-unit common-mark estimate.
+
+{\small\raggedright Lean: \texttt{Ternary.JadeDiag}:
+\texttt{rowCap}, \texttt{capped}, \texttt{rowSquare},
+\texttt{packetSquare}, \texttt{collisionCap}, \texttt{transfer}, \texttt{good},
+\texttt{settle}, \texttt{applyAll}, \texttt{oneUnit}.\par}

@@ -186,6 +186,12 @@ For even one missing occurrence it gives an additive overlap
 test using two binary digits. It also constructs ordinary covers
 approaching the threshold from above with exponential normalized
 overlap on every prefix.
+Appendix~\ref{app:jade} proves that if the ordinary list has
+at least $2^D/k$ occurrences and $d=D-3\ge13k^2$, even a
+unit shortfall at a first violation requires
+$k(U-n^2)\ge 2^{d+\lfloor d/4\rfloor}$.
+It gives exact three-cell contractions and isolates a
+mask-only concentration condition after further deletions.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -555,5 +561,6 @@ different directions through the same window.
 \renewcommand{\theHsection}{extB.\arabic{section}}
 \input{halo.tex}
 \input{iris.tex}
+\input{jade.tex}
 \input{verification.tex}
 \end{document}

@@ -1,0 +1,120 @@
+\subsection{Paying for simultaneous mergers in the slices}
+\label{sec:jadeslice}
+
+Let $(A,M)$ be mixed with price $n$ on $D$ coordinates.
+A replacement in a face changes its two lists $(B,N)$ to
+$(B',N')$ while preserving their pointwise multiplicity
+$\operatorname{tally}(B)+2\operatorname{tally}(N)$.
+Its saving is $|B|+|N|-|B'|-|N'|$, taken nonnegative.
+The following operations each save one.
+\begin{itemize}
+\item Replace two identical ordinary occurrences by a single mask.
+\item If two occurrences of the same kind agree off one axis,
+where they are distinct singletons, replace them by the box of
+the same kind with their union on that axis.
+\end{itemize}
+Indeed the first operation preserves the multiplicity two, and
+in the second the new indicator is the sum of the old ones.
+Savings add under successive replacements, including mergers
+of newly produced boxes. They also add on disjoint sublists
+after any reordering. This is disjointness of occurrences;
+the corresponding geometric supports need not be disjoint.
+
+In particular one can always claim the number of repeated
+ordinary occurrences in the face: count one for each occurrence
+whose projection occurs again later in that same restricted list.
+The multiplicity equation prevents any box from occurring three
+times, since every box has a point. Thus all the repeated pairs
+can be collapsed simultaneously. A formal induction removes
+the head and packs the remainder, retaining any ordinary box
+with a point of ordinary multiplicity one. If the head occurs
+again, each of its points has ordinary multiplicity one in the
+remainder, so the matching occurrence has been retained.
+
+After any sequence of fixed-letter restrictions to $k$ remaining
+coordinates, the two lists are mixed. Under $\mathsf{Mix}(k)$
+their price must be at least $2^k$ \emph{plus} any jointly
+realizable saving on that face: apply the bound to the replaced
+lists. Now assume $\mathsf{Mix}(D-1)$ and choose, independently
+for each axis $i$ and letter $v$, a saving $r_{iv}$ on the slice
+$i=v$. Write $R_i=\sum_v r_{iv}$. Independent slices may charge
+the same original occurrence. If $a_i,m_i$ count the ordinary
+occurrences and masks singleton on $i$, the three slice prices
+give
+\begin{equation}\label{eq:jadeslot}
+              3\cdot 2^{D-1}+R_i+a_i+m_i\le2n .
+\end{equation}
+Thus $a_i+m_i+R_i\ge2^{D-1}-1$ on even one axis suffices for
+$n\ge2^D$, by integrality.
+
+\begin{theorem}\label{th:jadeslice}
+Take $D=d+3$, $d>0$, $T=2^d$ and any three prefix axes.
+Let $R$ be the sum of $R_i$ over the $d$ tail axes. Suppose
+$n+g=8T$ with $g\ge1$. Write $P=U-n^2+g^2$.
+For any positive integer $y$,
+\begin{align}
+  (2dg+R)T &\le dP, \label{eq:jadelinear}\\
+  (3dg+2R)yT &\le (dy+64y+y^2+2d)P .\label{eq:jadeenvelope}
+\end{align}
+In particular, for arbitrary positive deficits,
+\begin{align*}
+ U+1 &\ge n^2+(2+R/d)T,\\
+ U+1 &\ge n^2+\frac{87d+58R}{30d}T\qquad(d\ge10240).
+\end{align*}
+The second test reaches $U+1\ge n^2+3T$ as soon as $58R\ge3d$.
+In all tests $R$ may in particular be the automatic count of
+repeated ordinary projections in the $3d$ slices.
+\end{theorem}
+\begin{proof}
+With $h=8-q$, the improved slice estimate gives
+\[
+ \sum_x h=gT,\qquad
+ \sum_x s(x)h(x)\ge dgT+RT/2 .
+\]
+Indeed in the marked windows of a fixed occurrence every tail
+singleton contributes $T/2$ stars and every pair contributes zero.
+Use~\eqref{eq:jadeslot} to bound the number of singletons,
+and $\sum_x s(x)=dT^2/4$. Substituting this improved moment in
+$2\sum_x s(x)h(x)\le dP$ from Theorem~\ref{th:irisgap} gives
+\eqref{eq:jadelinear}. The second-digit estimate of
+Theorem~\ref{th:irisdigits} bounds $4y\sum_x s(x)h(x)$ from
+above by $dygT+(dy+64y+y^2+2d)P$. The same substitution now
+gives~\eqref{eq:jadeenvelope}.
+
+Summing~\eqref{eq:jadeslot} over the tail gives
+$R+2dg\le4dT$, in particular $g\le2T$. For $g\le T$,
+$2gT-g^2\ge2T-1$. For $g\ge T$ use
+$U-n^2\ge3dg^2\ge3T^2$ and $R\le2dT$, since $T\ge2$.
+This proves the first one-unit estimate. At $d\ge10240$ take
+$y=150$ in~\eqref{eq:jadeenvelope} to get
+$30dP\ge(87dg+58R)T$. Now
+$(g-1)(87T-30(g+1))\ge0$ for $1\le g\le2T$.
+This proves the second estimate without assuming $g=1$.
+\end{proof}
+
+\paragraph{All axes and actual projected edges.}
+Here use $R_{\rm all}=\sum_{i=1}^D R_i$ rather than just the
+tail sum. Let $p_b$ count all pair sides of an ordinary
+occurrence $b$. With the cost $C$ of any family of cuts from
+Theorem~\ref{th:haloliftaxis}, every $n+g=2^D$ with $g\ge0$
+satisfies
+\begin{equation}\label{eq:jadecuts}
+ 12Dg+6R_{\rm all}+3D|A|\le5\sum_{b\in A}p_b+2C .
+\end{equation}
+Indeed, letting $T'=2^{D-1}$, apply~\eqref{eq:jadeslot} in
+the proof of~\eqref{eq:haloaxis} to obtain
+$12DT'g+5T'\sum_i a_i+6T'R_{\rm all}\le2DT'|A|+6\mathcal B$.
+Use $3\mathcal B\le T'C$ and $\sum_i a_i=D|A|-\sum_b p_b$.
+In particular if $5\sum_b p_b\le3D|A|$, then
+$6Dg+3R_{\rm all}\le C$. The right-hand side of
+\eqref{eq:jadecuts} being strictly below the left-hand side at
+$g=1$ suffices for full price even without this width condition.
+
+{\small\raggedright Lean: \texttt{Ternary.JadeSlice}:
+\texttt{Replace.comp}, \texttt{Replace.join}, \texttt{reorder},
+\texttt{collapse}, \texttt{mergeAny}, \texttt{faceFee}, \texttt{pack},
+\texttt{duplicateFee}, \texttt{axisFee}, \texttt{settled},
+\texttt{automatic}, \texttt{moment}, \texttt{cap}, \texttt{linearOne},
+\texttt{envelope}, \texttt{improved}, \texttt{oneUnit}, \texttt{full},
+\texttt{repeatCost}, \texttt{triple}, \texttt{blockedFee},
+\texttt{allAxes}, \texttt{cutTest}, \texttt{pressure}.\par}

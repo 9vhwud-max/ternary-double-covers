@@ -80,7 +80,7 @@ private theorem average (A M : List (Box (d+3)))
   apply Nat.le_of_mul_le_mul_left _ pos
   grind
 
-private theorem geometric (A M : List (Box (d+3)))
+theorem geometric (A M : List (Box (d+3)))
     {a b c : Nat} (le : b ≤ a) (pos : 0 < a) (u : c ≤ d)
     (cost : census 1 1 (fun x => stars x * qty A M x) ≤ c*(2^d*(A.length+M.length))) :
     (A.length+M.length)^2*(4^d*(HaloTilt.weight a b d c)^2) ≤

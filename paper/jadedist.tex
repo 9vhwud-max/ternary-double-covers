@@ -1,0 +1,78 @@
+\subsection{A matching among the closest live pairs}
+\label{sec:jadedist}
+
+Use the \emph{full} $D$ coordinates, before deleting any prefix.
+Call a mixed cover $(A,M)$ tight here if it minimizes $|A|+|M|$
+and, among these minimizers, minimizes $|M|$.
+For two full boxes let $\rho(b,c)$ be their Hamming distance as
+side words. Write $J(b,c)$ for their number of common odd windows
+in all $D$ coordinates, and call a pair live if $J(b,c)>0$.
+As before, $2^{\rho(b,c)}J(b,c)\le 2^D$.
+
+\begin{theorem}\label{th:jadedist}
+In a tight cover there are no repetitions. The live pairs at distance
+one form a matching of \emph{intersecting ordinary} boxes.
+Every ordinary box has at least three other live ordinary neighbours,
+at least two of them at distance two or more. In fact for $b\in A$,
+\[
+                 2\sum_{\substack{c\in A\\ \rho(b,c)\ge2}}
+                    J(b,c)\ \ge\ 2^D.
+\]
+\end{theorem}
+
+\begin{proof}
+Two identical ordinary occurrences could be replaced by one mask;
+a mask cannot even meet another occurrence. A disjoint live pair at
+distance one must differ by two distinct singleton letters: the only
+other way to be disjoint on that coordinate is to be complementary,
+which precludes a common mark. Their union is a box. If of the same
+type, merge them. If one is a mask, use the union as one ordinary
+box and keep the former mask as a second ordinary box. This preserves
+price but reduces $|M|$.
+
+Suppose that $b$ has two such distance-one neighbours $c,a$, both
+meeting it. They are all ordinary. If they change different
+coordinates of $b$, we obtain a triple point by choosing a common
+letter on each changed coordinate and following $b$ elsewhere.
+If they change the same coordinate, their two nonempty intersections
+with that side of $b$ must be disjoint. Thus $b$ has a pair there,
+covered once more at both letters. Replace all three boxes by $b$
+as a mask, adding at most one box on the remaining letter with the
+common other sides: none, an ordinary box, or a mask according to
+its multiplicity. This strictly decreases price.
+
+At every full window the ordinary mark count is even by summing
+the point equations modulo two. Thus each of the $2^D$ marks
+of $b\in A$ has another ordinary mark there. The sole possible
+distance-one neighbour accounts for at most half of this demand.
+Each more distant neighbour accounts for at most one quarter.
+This proves both degree bounds and the displayed inequality.
+\end{proof}
+
+For a retained sublist $L$ put
+\[
+ F(L)=\sum_{\substack{b,c\in L\\\rho(b,c)\ge2}}J(b,c)
+\]
+with ordered pairs. The full energy $\mathcal E(L)$ from
+Section~\ref{sec:iriscompare} is the sum of $J$ over all ordered
+pairs. The diagonal costs $2^D$ per occurrence and the matching
+costs at most $2^D/2$ per ordinary occurrence. Therefore
+\begin{align*}
+ 2\mathcal E(L)&\le3\cdot2^D|L|+2F(L),\\
+ 2\mathcal E(A+M)&\le2^D(3|A|+2|M|)+2F(A+M).
+\end{align*}
+In particular, with $D=d+3$ and the deletion $W+R+N$, loss
+condition and notation of Theorem~\ref{th:iristrim}, tightness gives
+\[
+       (256k+1)^j w^2\le
+       (256k)^j\left(3\cdot2^D w+2F(W)\right).
+\]
+Indeed $U_W\le\mathcal E(W)$ by Theorem~\ref{th:iriscompare}.
+The matching need not survive coordinate deletion, which is why
+$F(W)$ uses full words rather than projected tails.
+
+{\small\raggedright Lean: \texttt{Ternary.JadeDist}:
+\texttt{merge}, \texttt{compress}, \texttt{unique}, \texttt{ordinary},
+\texttt{matching}, \texttt{diagonal}, \texttt{first}, \texttt{enough},
+\texttt{pressure}, \texttt{degree}, \texttt{fullMass}, \texttt{retained},
+\texttt{maskRow}, \texttt{sharper}, \texttt{remote}, \texttt{trimmed}.\par}

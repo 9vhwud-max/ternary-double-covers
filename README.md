@@ -18,6 +18,20 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 合并、降维与只剩掩码的集中（[附录 BC](paper/jade.tex)）
+
+取 $D=d+3$，$T=2^d$，普通盒数 $s=|A|$，掩码数 $m=|M|$，$n=s+m$。设低一维混合下界成立，$U$ 是三轴前缀对应的有序盒对共同标记数（含对角项）。若 $n<8T$，则对每个满足 $ks\ge8T$、$d\ge13k^2$ 的正整数 $k$，
+
+$$k(U-n^2)\ge 2^{\lfloor d/4\rfloor}T.$$
+
+因此在普通盒数占目标价格固定正比例时，即使只差一个盒子，所需的**加性**超额也比附录 BB 的常数倍 $T$ 多一个指数因子。这不是 $U/n^2$ 的指数下界。
+
+- 先使维数、总价、掩码数依次最小。全维共同标记且只差一轴的盒对构成匹配，端点都是相交的普通盒。两轴上任取三格可做一次降维，同时对每种相同尾盒作最省的三格编码。不同切片可分别合并，节省额直接提高定价门槛。
+- 三维混合覆盖只要含普通盒就至少花费 9。逐尾点应用这一严格不等式，得到 $9(U-n^2+g^2)\ge9gT+2\sum_{b\in A}2^{p_b}$，其中 $g=8T-n$，$p_b$ 为尾部双元素侧数。
+- 若 $g\ge1$、$8T\le k(s+4g)$，且 $9(U-n^2+g^2)<9gT+2\cdot2^{\lfloor d/4\rfloor}s$，则去掉全部普通盒、所有 $2p_b\le d$ 的窄掩码和至多 $g+\lfloor s/4\rfloor$ 个额外掩码后，剩余 $w\ge g+\lceil s/4\rceil$ 个掩码仍要求 $2U_W\ge (1+1/(256k))^{\lfloor d/(4k+1)\rfloor}w^2$。固定 $k$ 时这是指数集中。尚不能证明远距离盒对必然能合并，也未排除普通盒稀疏的全部情形。
+
+Lean：[选择最低维见证](Ternary/JadeTight.lean) · [匹配](Ternary/JadeDist.lean) · [切片](Ternary/JadeSlice.lean) · [三格降维](Ternary/JadeDiagBank.lean) · [掩码集中](Ternary/Jade.lean) · [稠密情形的全价判据](Ternary/JadeDense.lean)。
+
 ## 共同标记数的上界与单盒亏损（[附录 BB](paper/iris.tex)）
 
 设 $D=d+3$，$T=2^d$，混合覆盖价格为 $n$。在三轴前缀 $P$ 上，$U_P=\sum_x q(x)^2$ 是有序盒对共同标记的尾窗数，含对角项。下文省略前缀下标。
@@ -361,7 +375,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3758 个声明的公理依赖。3554 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，29 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，133 个仅用 `propext`，1 个仅用 `Quot.sound`，18 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3875 个声明的公理依赖。3663 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，31 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，138 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -386,6 +400,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BC](paper/jade.tex) proves a matching constraint, exact three-cell contractions, a mask-only concentration alternative and a stronger additive test for a positive density of ordinary boxes.
 
 [Appendix BB](paper/iris.tex) bounds joint marks by actual point capacities and transports two binary digits to detect a one-occurrence shortfall. In a first mixed violation a fixed fractional loss forces exponential concentration even after removing narrow tails and outliers. Without minimality, ordinary covers approaching the target from above can have exponential concentration on every prefix.
 
