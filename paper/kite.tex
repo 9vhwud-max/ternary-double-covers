@@ -1,0 +1,248 @@
+\section{Seven ordinary boxes and sparse mask collisions}
+\label{app:kite}
+
+Write $D$ for the full dimension, $N=2^D$, $s=|A|$, $m=|M|$
+and $n=s+m$. We distinguish actual intersection from a common
+odd mark. The former is on points of the original cube; the latter
+can occur even for disjoint boxes. We prove two restrictions
+without assuming minimality:
+\begin{enumerate}
+\item If $s\le7$, every mixed cover costs at least $N$.
+The seven-box case is new relative to the earlier shortfall bound
+$s\ge7$. A putative exception must have a smaller exceptional
+fixed-letter slice with no more ordinary occurrences.
+\item If $n\le N$, $j=\lfloor D/17\rfloor\ge3$ and $s\le2^{2j}$,
+then for every three-coordinate deletion $P$,
+\[
+ n^2\le U_P\le (1+2048\cdot 2^{-j})n^2 .
+\]
+Thus the large normalized second moments considered in
+Appendices~\ref{app:iris} and~\ref{app:jade} cannot occur
+in this sparse regime. The additive error still matters when
+the deficit is just one.
+\end{enumerate}
+
+\input{kitecore.tex}
+\input{kiteface.tex}
+
+\subsection{Descent with seven ordinary occurrences}
+\label{sec:kiteeight}
+
+For this argument the assumption $\mathsf{Mix}(D-1)$ in the
+preceding two sections can be weakened. We use no slice
+savings and need only the inequalities
+\begin{equation}\label{eq:kitelocal}
+ a_i+m_i+3T'\le 2n\qquad(1\le i\le D),\qquad T'=N/2.
+\end{equation}
+In particular they hold if every fixed-letter slice costs at least
+$T'$, by adding the three prices on each axis. In
+Theorem~\ref{th:kitecore} take $w=2g$; the proof of
+Lemma~\ref{lem:kitefaceseven} needs only $m_i\le T'-2$.
+The Lean predicate \texttt{KiteCore.Local} states exactly
+\eqref{eq:kitelocal}.
+
+\begin{lemma}\label{lem:kitepolynomial}
+For a mixed cover of cost $N-g$ satisfying~\eqref{eq:kitelocal},
+\[
+                 12g+6a_i\le 2s+a_i^2.
+\]
+If $s=7$ and $g>0$, each coordinate has either exclusively
+ordinary pair sides or one common ordinary singleton side.
+\end{lemma}
+\begin{proof}
+Let $Z_i$ be the blocked window count of
+\texttt{HaloAxis.blocked}. The line inequality of
+Appendix~\ref{app:halo}, summed with~\eqref{eq:kitelocal}, gives
+$T'(12g+5a_i)\le 2T's+6Z_i$.
+On the even list of projected ordinary singletons the three-edge
+inequality gives $3Z_i\le T'\binom{a_i}{2}$: the actual
+noncontainment edges used by \texttt{HaloLiftAxis.axisAll}
+are a subset of these pairs. This gives the polynomial bound.
+At $s=7$ it excludes $1\le a_i\le5$.
+
+Write $e$ for the number of intersecting ordinary pairs.
+The general edge bound gives $e\ge 2s+3g\ge17$,
+so at most four of the $21$ pairs are disjoint.
+If $a_i\ge6$, splitting the singleton sides into two or more
+letters gives at least $a_i-1\ge5$ disjoint pairs. In detail
+a letter used $b$ times forces $b(a_i-b)$ missing edges.
+Thus the singletons all agree. The possible one remaining
+occurrence cannot reach any other letter, since it would
+cover some point there exactly once among the ordinary boxes.
+This proves the dichotomy.
+\end{proof}
+
+More generally, for a changing coordinate one has
+$a_i+2e+s\le s^2$. Indeed a vertex meeting every other
+ordinary vertex cannot have a singleton on that coordinate.
+If it did, every side there would contain its letter. Take
+a common point with any vertex whose side has a second letter.
+Switching to that letter would require a partner that also
+contains the original point, violating multiplicity two.
+Thus each singleton vertex on a changing axis has a missing
+neighbour, and there are $s^2-s-2e$ directed missing incidences.
+
+\begin{theorem}\label{th:kiteeight}
+In any dimension, $s\le7$ implies $n\ge2^D$ for mixed covers.
+\end{theorem}
+\begin{proof}
+Suppose otherwise, with $D$ least among failures with $s\le7$.
+Dimension zero is impossible, and the earlier bound
+\texttt{EmberLift.sizeSeven} gives $s=7$.
+A fixed-letter slice is mixed and cannot increase the ordinary
+list length. Hence~\eqref{eq:kitelocal} holds. We claim $e\ge20$.
+If a nonchanging axis exists, this follows from the seven-box
+case of Section~\ref{sec:kitecore}. Otherwise every axis must
+be all-pair by Lemma~\ref{lem:kitepolynomial}. Then any two
+boxes have a common point, so $e=21$.
+
+But Lemma~\ref{lem:kitefaceseven} gives $e\le19$ on the
+existence of even one all-pair axis. Thus every axis has a
+common singleton. All seven boxes coincide, contradicting the
+point count. Equivalently, without choosing $D$ least, any
+putative shortfall with $s\le7$ would have to violate
+\eqref{eq:kitelocal} somewhere, giving the asserted descent.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{KiteCore.faces},
+\texttt{localSlot}; \texttt{Kite.missing}, \texttt{hub},
+\texttt{deficitAxis}, \texttt{polynomial}, \texttt{coarse},
+\texttt{crossPrice}, \texttt{uniformAxis}, \texttt{denseSeven},
+\texttt{noSeven}, \texttt{descent}, \texttt{sparseFloor},
+\texttt{eight}, \texttt{firstEight}.\par}
+
+\input{kitefar.tex}
+
+\subsection{An incidence budget for all distances simultaneously}
+\label{sec:kitepacking}
+
+We now drop tightness. In this section marks refer to full
+windows $x$. Write $q_M(x)$ for the number of marked masks,
+and $\epsilon(x)$ for the parity of the size of the ordinary
+double region inside $x$. Define
+\[
+ h_b=\#\{x:\text{$b$ marked at $x$ and } q_M(x)\ge2\},\quad
+ H=\sum_{b\in M} h_b=\sum_{x:q_M(x)\ge2} q_M(x).
+\]
+This charges the union of all collisions of each mask, not
+the sum over its partners. The symbols $H$ and $H_r$ in the
+previous section measure different quantities.
+
+\begin{lemma}\label{lem:kiteincidence}
+For $n+g=N$ and $B=e-2s-3g$ we have
+\[
+ 2H\le NB,\qquad 4H\le N(s^2-5s-6g).
+\]
+For $r\ge0$ remove the masks $b$ with $2^r h_b\ge N$.
+Their number $b_r$ satisfies $2b_r\le 2^r B$.
+Every remaining mask has distance greater than $r$ from
+each \emph{other} mask sharing any mark with it, even a
+removed one.
+\end{lemma}
+\begin{proof}
+The sum $\epsilon(x)+q_M(x)$ is odd, since the window has
+odd cardinality. Thus
+\[
+  2q_M(x){\bf1}_{q_M(x)\ge2}+3\le 3(\epsilon(x)+q_M(x)).
+\]
+For example two marks require $\epsilon=1$, while three marks
+can have $\epsilon=0$. Summation gives
+$2H+3N^2\le3\beta(A)+3Nm$. Substitute the ordinary edge
+inequality $3\beta(A)\le N(s+e)$ and then $2e\le s(s-1)$.
+The number removed follows by summing their threshold.
+On a live pair the common mark count is exactly
+$J(b,c)=N/2^{\rho(b,c)}$: equal sides have two joint choices
+and different noncomplementary sides have one. Since
+$J(b,c)\le h_b$ for distinct masks, the separation follows.
+\end{proof}
+
+\begin{theorem}\label{th:kiteheight}
+For $0\le a\le D$ and $2(D-a)<3(r+1)$ put
+$L=3^a\cdot3(r+1)$. Every full window satisfies
+\[
+                       q_M(x)\le L+b_r .
+\]
+\end{theorem}
+\begin{proof}
+There are no duplicate masks by the point equation.
+At a fixed marked window encode a singleton by its letter
+and a pair by its missing letter. Complementary sides cannot
+both be marked on that coordinate, so the encoding preserves
+distances on the entire list marked there. We have a ternary
+code, not a six-letter code.
+
+After removing the $b_r$ exceptional masks, split the list by
+its first $a$ digits and shorten each group by these digits.
+Within a group the distances are still at least $r+1$.
+For a group of size $l$ the sum of ordered distances is at least
+$(r+1)l(l-1)$. Each column contributes
+$l^2-l_0^2-l_1^2-l_2^2\le 2l^2/3$ by the three letter counts.
+Thus $[3(r+1)-2(D-a)]l\le3(r+1)$, including for $l=0$.
+The bracket is a positive integer. Sum over the at most $3^a$
+groups and return the removed masks.
+\end{proof}
+
+\paragraph{Energy including the ordinary list.}
+For any mask sublist $W$, the diagonal contributes $N|W|$.
+Every additional ordered collision is at a shared window, with
+at most $L+b_r-1$ other choices per incidence. Consequently
+\[
+ \mathcal E(W)\le N|W|+(L+b_r-1)H.
+\]
+For the full mixed list put $q_A(x)$ for the ordinary mark count.
+At unshared windows $2q_A q_M\le2q_A$, while the sum of this
+cross term on shared windows is at most $2sH$.
+Also $\sum q_A^2\le Ns^2$. Therefore
+\begin{align}
+ \mathcal E(A+M)
+ &\le Nm+(s+2)Ns+(L+b_r-1+2s)H, \label{eq:kiteenergy}\\
+ 4\mathcal E(A+M)
+ &\le 4[Nm+(s+2)Ns]+[2(L+2s)+2^r B]NB . \label{eq:kitepriced}
+\end{align}
+The second inequality remains valid with any upper bound on $B$.
+Every $U_P$ is bounded by the left-hand energy before the
+factor four, by Theorem~\ref{th:iriscompare}.
+
+\begin{theorem}\label{th:kitesparse}
+Let $n\le2^D$, $j=\lfloor D/17\rfloor\ge3$, $s\le2^{2j}$.
+Then
+\[
+  2^j\mathcal E(A+M)\le(2^j+2048)n^2.
+\]
+For any retained list $W$ of masks as in
+Theorem~\ref{th:jadetransfer}, if $n\le c|W|$ then
+\[
+                2^j U_W\le(2^j+2048)c^2|W|^2.
+\]
+\end{theorem}
+\begin{proof}
+Use $a=5(j+1)$, $r=8(j+1)$; these obey the two conditions in
+Theorem~\ref{th:kiteheight}. Write $V=2^{4j}$ and $R=2^r$.
+Then $g,B\le s^2\le V$, by the edge bound, and $2V\le N$.
+Since $3^5\le2^8$ and $3(8(j+1)+1)\le2^{4j}$ (induction
+from $j=3$), $L\le RV$. Now $2s\le RV/2$, so
+$2(L+2s)+RB\le4RV$. Applying~\eqref{eq:kitepriced},
+\[
+ \mathcal E(A+M)\le n^2+3NV+RV^2 N\le n^2+2RV^2 N.
+\]
+Indeed $Nn-n^2=ng\le NV$ and $s^2+s\le2V$.
+Finally $2^jRV^2=2^{17j+8}\le256N$, and $N\le2n$.
+This proves the first estimate. The second uses
+$U_W\le U_P\le\mathcal E(A+M)$ and $n\le c|W|$.
+\end{proof}
+
+In particular, for $D\ge204$, $2U_W>3c^2|W|^2$ and
+$n\le c|W|$ force either $n>N$ or $s>2^{2\lfloor D/17\rfloor}$.
+The conclusion applies to unit gaps. It does not imply the
+conjecture: a sparse mixed witness may have small normalized
+excess, while a highly concentrated residual list may be too small
+a fraction of $n$. Nor can one impose sparsity on the ordinary
+unit-gap construction of Appendix~\ref{app:iris}.
+
+{\small\raggedright Lean: \texttt{Ternary.Kite}:
+\texttt{joint}, \texttt{budget}, \texttt{sparse}, \texttt{exactJoint},
+\texttt{discarded}, \texttt{spacing}, \texttt{columns}, \texttt{plotkin},
+\texttt{shortened}, \texttt{height}, \texttt{ceiling}, \texttt{subEnergy},
+\texttt{jointEnergy}, \texttt{priced}, \texttt{prefixCap}, \texttt{peeled},
+\texttt{sparseEnergy}, \texttt{uniform}, \texttt{low}, \texttt{stable},
+\texttt{concentratedFloor}, \texttt{oneAway}.\par}

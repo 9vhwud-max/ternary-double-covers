@@ -641,6 +641,37 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def kite():
+    # Test the seven-box argument on all six-side histograms directly.
+    from itertools import combinations_with_replacement
+    sides = (1, 2, 4, 6, 5, 3)
+    possibilities = 0
+    for row in combinations_with_replacement(sides, 7):
+        f = sum(a in sides[:3] for a in row)
+        gaps = sum(not (a & b) for j, a in enumerate(row) for b in row[:j])
+        covers = [sum(bool(a & (1 << j)) for a in row) for j in range(3)]
+        if 12 + 6*f > 14 + f*f or gaps > 4 or 1 in covers:
+            continue
+        check(not f or f == 7 and len(set(row)) == 1, "BD homogeneous side")
+        if not f and min(row.count(a) for a in sides[3:]) >= 2:
+            check(sorted(row.count(a) for a in sides[3:]) == [2, 2, 3], "BD hues")
+        possibilities += 1
+    for digit in (1, 2, 4, 7):
+        marked = [b for b in sides if bin(b & digit).count("1") % 2]
+        check(len(marked) == len({min(b, 7-b) for b in marked}) == 3, "BD live code")
+    for q in range(257):
+        bit = 1 - q % 2
+        check(2*q*(q >= 2) + 3 <= 3*(q + bit), "BD shared mark")
+    for d in range(51, 2049):
+        j = d//17
+        a, r = 5*(j+1), 8*(j+1)
+        check(a <= d and 2*(d-a) < 3*(r+1), "BD shortening")
+        check(3**a*3*(r+1) <= 2**(r+4*j), "BD height")
+        check(2**(j+r+8*j) <= 256*2**d, "BD scaling")
+    print("Appendix BD: 792 axis histograms (%d pass preliminary tests),"
+          " 257 occupancy checks, 1998 shortening scales" % possibilities)
+
+
 def jade():
     # Independent exact-cost check: generate every legal one-box vector,
     # then add pairs without using the compression formula.
@@ -1893,6 +1924,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    kite()
     jade()
     iris()
     halo()

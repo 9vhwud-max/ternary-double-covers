@@ -1,0 +1,122 @@
+\subsection{Nonchanging axes of the ordinary intersection graph}
+\label{sec:kitecore}
+
+Let $D\ge1$, $T'=2^{D-1}$, and let $(A,M)$ be mixed with
+$s=|A|$ ordinary occurrences. Say that coordinate $i$
+\emph{changes} if two ordinary occurrences with a common
+point have different sides there. Two disjoint occurrences
+with different sides do not by themselves cause a change.
+
+\begin{lemma}\label{lem:kitecorerank}
+If $s>0$, there are at most $s-2$ changing coordinates.
+\end{lemma}
+\begin{proof}
+The ordinary multiplicity is everywhere zero or two. More
+generally work with any nonempty list satisfying this condition.
+If its incidence columns are linked in the sense of
+Section~\ref{sec:dawndim}, their sum vanishes modulo two.
+The binary rank bound there gives $w+2\le s$, where $w$
+counts \emph{all} varying coordinates: the rank is at least
+$w+1$ by linkage and at most $s-1$ by the full relation.
+Every changing coordinate varies.
+
+Otherwise some nontrivial two-colouring preserves all relations
+upon restriction to the first colour. Apply this to the full
+relation. Both colour classes have even multiplicity, hence zero
+or two, and their supports are disjoint. In particular every
+changing edge lies in just one class. Applying induction to both
+classes and taking the union of their changing coordinates gives
+the result. This argument needs no irreducibility assumption.
+\end{proof}
+
+For a nonchanging $i$, split $A$ into six lists by the side
+on $i$ and project away $i$. Write $B_v$ for the three
+singleton lists (side $\{v\}$), $n_v=|B_v|$,
+$a_i=\sum_v n_v$, and $m_i$ for the number of masks
+singleton on $i$. Let $e_v$ count unordered intersecting pairs in
+$B_v$. These are actual ordinary intersections: the two deleted
+letters agree. Use $\beta(C)$ for the number of windows meeting
+the double region of a list $C$ oddly.
+
+\begin{theorem}\label{th:kitecore}
+All six projected ordinary lists have multiplicities zero or two.
+For any $w\ge0$ with $a_i+m_i+w\le T'$,
+\begin{align}
+ T'(a_i+w)&\le\sum_v\beta(B_v),\label{eq:kitecorebill}\\
+ 2a_i+3w&\le\sum_v e_v,\qquad
+ 5a_i+6w\le\sum_v n_v^2 .\label{eq:kitecorepairs}
+\end{align}
+Suppose further that $\mathsf{Mix}(D-1)$ holds and
+$s+|M|+g=2^D$ with $g\ge1$. One can take $w=2g+R_i$,
+where $R_i$ is the total of the three slice savings in
+Section~\ref{sec:jadeslice}. On every nonchanging coordinate
+either $a_i\ge12$ or some $n_v\ge7$. In particular, writing
+$p_b$ for the full number of pair sides,
+\[
+             7(D+2)\le 7s+\sum_{b\in A}(D-p_b).
+\]
+If $s<D+2$, at least one nonchanging coordinate exists.
+\end{theorem}
+\begin{proof}
+For any of the six sides, take a point in the projection of an
+occurrence and extend it by a letter in that side. Both ordinary
+occurrences covering the extended point have that very same
+side, since $i$ does not change. Hence their projected class
+has multiplicity two there.
+
+For a window $x$ on the remaining axes let $x_*$ leave $i$ free.
+The ordinary trace sum there is the sum of the traces of the
+three singleton lists plus twice the sum of the traces of the
+three pair lists. Every one of the six sums is even. Thus the
+second binary digit of the ordinary sum, which is the odd-trace
+indicator of the ordinary double region, is at most the sum of
+that indicator over the three singleton lists. By the mixed
+equation this digit plus the number of marked singleton masks
+is at least one: the total mass is two modulo four and pair
+masks contribute multiples of four. Summation gives
+$(T')^2\le\sum_v\beta(B_v)+T'm_i$, proving
+\eqref{eq:kitecorebill}. Use $3\beta(B_v)\le T'(n_v+e_v)$
+from Section~\ref{sec:flarecut} and $2e_v\le n_v(n_v-1)$
+to obtain~\eqref{eq:kitecorepairs}.
+
+Equation~\eqref{eq:jadeslot} gives the claimed choice of $w$.
+If every $n_v\le6$, then $5a_i+12\le6a_i$. In either case
+$a_i\ge7$. Sum over the coordinates and apply
+Lemma~\ref{lem:kitecorerank}; $s>0$ follows from
+Theorem~\ref{th:emberseven}.
+\end{proof}
+
+\paragraph{A separate restriction at price optimality.}
+At any coordinate, changing or not, a mixed cover of minimum
+price in its dimension has either zero or at least three
+ordinary singleton sides. Indeed the projection of all ordinary
+singletons there has even multiplicity everywhere by
+\eqref{eq:haloaxislocal} at point windows. One occurrence is
+therefore impossible. If there were exactly two, their projected
+indicators would agree at every point. When the deleted letters
+agree we can replace both by one mask. When they differ, use
+one ordinary box with the two-letter union on that axis.
+Either replacement lowers price by one. No minimization of
+the number of masks is needed.
+
+\paragraph{Seven ordinary occurrences.}
+If $s=7$ in the last part of Theorem~\ref{th:kitecore},
+then on each nonchanging axis all seven sides are the same
+singleton. The corresponding projected list has at least
+$20$ edges and $\beta\ge9T'$. For the original list this gives
+\[
+                        e(A)\ge20,\qquad \beta(A)\ge9\cdot2^D.
+\]
+Indeed reinserting a common singleton preserves intersections
+and doubles the odd-window count. Equivalently, for each $x$,
+an odd trace of the double region on $x_*$ forces an odd trace
+on at least one of its three children; this gives the same
+lower bound without identifying the projected edges individually.
+
+{\small\raggedright Lean: \texttt{Ternary.KiteCore}:
+\texttt{bound}, \texttt{classTwice}, \texttt{classVol},
+\texttt{star}, \texttt{visible}, \texttt{demand},
+\texttt{edgeBound}, \texttt{withSavings}, \texttt{concentration},
+\texttt{normal}, \texttt{largeLetter}, \texttt{seven},
+\texttt{burden}, \texttt{concentrated}, \texttt{starPrice},
+\texttt{twenty}, \texttt{notTwo}.\par}

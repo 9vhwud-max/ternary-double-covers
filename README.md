@@ -18,6 +18,22 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 七盒降维与远距离掩码的共同标记（[附录 BD](paper/kite.tex)）
+
+令 $D$ 为总维数，$s=|A|$ 为普通盒数，$m=|M|$ 为掩码数，$n=s+m$。每个点满足普通盒覆盖次数加上掩码覆盖次数的两倍恰为 2。
+
+**无条件七盒定理：对任意维数，只要 $s\le7$，就有 $n\ge2^D$，掩码数量和形状均不受限。** 关键是把低一维的假设换成当前覆盖的切片价格。若七盒反例存在，就有一个固定字母切片仍是反例，且普通盒数没有增加。反复降维即得矛盾。这里的 7 指普通盒数量，非维数。
+
+**同时控制所有前缀：** 若 $n\le2^D$，令 $j=\lfloor D/17\rfloor\ge3$，则
+
+$$s\le 2^{2j}\quad\Longrightarrow\quad n^2\le U_P\le(1+2048\cdot 2^{-j})n^2.$$
+
+这一估计不要求覆盖最优。证明先以普通盒的实际相交边数控制所有掩码的共同标记次数，再把同一窗口上留下的掩码编码成三元码。对最优覆盖的远距离盒对，按冲突集合分组还可把每组系数降到 $11/12$，共同双元素侧支撑时降到 $3/4$。
+
+若 $D\ge204$、只差一个盒子、保留掩码列表 $W$ 满足 $n\le c|W|$，且 $2U_W>3c^2|W|^2$，则 $s>2^{2j}$。尚不能排除普通盒较多或归一化超额较小的全部单盒亏损情形。
+
+Lean：[任意维七盒定理](Ternary/KiteEight.lean) · [切片条件](Ternary/KiteLocal.lean) · [变化轴数](Ternary/KiteCoreRank.lean) · [远距离冲突](Ternary/KiteFar.lean) · [稀疏上界](Ternary/KiteSparse.lean) · [删除后的判据](Ternary/Kite.lean)。
+
 ## 合并、降维与只剩掩码的集中（[附录 BC](paper/jade.tex)）
 
 取 $D=d+3$，$T=2^d$，普通盒数 $s=|A|$，掩码数 $m=|M|$，$n=s+m$。设低一维混合下界成立，$U$ 是三轴前缀对应的有序盒对共同标记数（含对角项）。若 $n<8T$，则对每个满足 $ks\ge8T$、$d\ge13k^2$ 的正整数 $k$，
@@ -375,7 +391,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3875 个声明的公理依赖。3663 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，31 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，138 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4007 个声明的公理依赖。3786 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，34 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，144 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -400,6 +416,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BD](paper/kite.tex) proves the mixed floor in all dimensions with at most seven ordinary occurrences and gives a uniform upper bound on normalized overlap for sparse ordinary lists.
 
 [Appendix BC](paper/jade.tex) proves a matching constraint, exact three-cell contractions, a mask-only concentration alternative and a stronger additive test for a positive density of ordinary boxes.
 

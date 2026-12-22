@@ -465,6 +465,17 @@ and proves that the compressed triple realizes its specified counts.
 ordering of the axes. No computational search for a profitable
 replacement is assumed to be exhaustive.
 
+\paragraph{Sparse mixed covers and collision counts.}
+Appendix~\ref{app:kite} uses \texttt{KiteCore.Local} for the
+three-price inequality in the induction, not an assumed mixed
+lower bound in smaller dimensions. \texttt{Kite.sparseFloor}
+quantifies over all list lengths for the masks.
+\texttt{KiteFar.transfer} uses tightness for a different estimate.
+The simultaneous code bound \texttt{Kite.uniform} uses neither
+tightness nor a minimum dimension and is quantified over all
+three successive coordinate deletions. The retained-mask test
+is stated for the prescribed ordering of the axes.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

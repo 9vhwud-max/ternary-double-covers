@@ -1,0 +1,102 @@
+\subsection{Distant mask pairs and a strict conflict capacity}
+\label{sec:kitefar}
+
+We bound the term $F(W)$ in Theorem~\ref{th:jadetransfer}
+using the \emph{full} $D$-coordinate words of the retained masks.
+Write $w=|W|$. All the packing arguments below need only that
+the boxes in $W$ are distinct, pairwise disjoint, and have no live
+pairs at distance one. These hold for any sublist of masks in a
+tight mixed cover by Theorem~\ref{th:jadedist} and the point equations.
+
+Use $\rho(b,c)$ and $J(b,c)$ from Section~\ref{sec:jadedist}.
+A pair is live if $J(b,c)>0$. Write $I_b$ for the singleton
+coordinates of $b$, $S(b,c)$ for those coordinates with
+\emph{distinct singleton letters} on the two boxes, and
+$e(b,c)=|I_b\setminus I_c|$. Any disjoint live pair has
+$S(b,c)\ne\varnothing$: if a disjoint side pair is not two
+singletons, it is a complementary pair and kills all common marks.
+
+For a positive cutoff $r$, let $N_b(r)$ count the distinct
+sets $S(b,c)$ among live $c\in W$ with $2\le\rho(b,c)<r$.
+Put $H_r=\sum_{b\in W}N_b(r)$ and let $F_r$ be the sum of
+$J(b,c)$ over those ordered pairs. Write $R_D(r)=2^{D-r}$
+for $r\le D$, and zero otherwise.
+
+\begin{theorem}\label{th:kitefar}
+For every cutoff,
+\[
+ 12F_r\le11\cdot2^D H_r,\qquad
+ 12 F(W)\le11\cdot2^D H_r+12 R_D(r) w^2.
+\]
+If all masks in $W$ have the same set of pair coordinates, then
+$4F_r\le3\cdot2^D H_r$. Taking $r=D+1$ leaves no remainder.
+\end{theorem}
+
+\begin{proof}
+Fix a centre $b$. Write $g(S)$ for any nonnegative integer price
+on subsets of $I_b$ and $B=2^D\sum_{S\subseteq I_b}g(S)$.
+The proof of Theorem~\ref{th:irisdist} applies in dimension $D$
+with point capacity \emph{one}, by disjointness. It gives
+\begin{equation}\label{eq:kitecap}
+        \sum_{c\in W} 2^{e(b,c)}J(b,c)g(S(b,c))\le B .
+\end{equation}
+We claim a strict improvement for the part with $I_c=I_b$:
+\begin{equation}\label{eq:kitesame}
+      4\sum_{\substack{c\in W\setminus\{b\}\\ I_c=I_b}}
+          J(b,c)g(S(b,c))\le3B .
+\end{equation}
+
+For each $c$ in this last sum, replace all pair sides by
+the corresponding sides of $b$ to obtain $\widehat c$.
+Two such original boxes must differ on some singleton coordinate,
+since two ternary pairs always meet. Consequently the new list
+is still disjoint. It retains the same conflict sets, and
+$J(b,\widehat c)\ge2J(b,c)$ whenever $\widehat c\ne c$, since
+a changed pair side replaces one common mark by two.
+
+It remains to price the unchanged boxes, called aligned here.
+For each aligned $c\ne b$ flip the first conflicting singleton
+to the unique third letter. This operation is an involution
+on aligned boxes different from $b$, preserving both the conflict
+set and $J(b,c)$. Its image of any aligned box in the list is a
+live distance-one neighbour, hence absent from the list.
+All aligned boxes together with their images are disjoint,
+because they have identical pair sides and distinct singleton
+words. Thus~\eqref{eq:kitecap} applied to this doubled list
+bounds the original aligned contribution by $B/2$. Applying it
+to the canonical list $(\widehat c)$ bounds the doubled sum over
+all boxes in~\eqref{eq:kitesame} by $B+B/2$, as claimed.
+
+Now use as $g$ at each centre the indicator of the $N_b(r)$
+observed conflict sets. For pairs with $I_b\ne I_c$, the two
+oriented factors $2^{e(b,c)}$ and $2^{e(c,b)}$ sum to at least
+three. If $Q_r$ denotes the portion of $F_r$ with $I_b=I_c$,
+the sum of~\eqref{eq:kitecap} gives
+$3F_r\le2\cdot2^D H_r+Q_r$. By~\eqref{eq:kitesame},
+$4Q_r\le3\cdot2^D H_r$. This proves both estimates on $F_r$.
+Each pair outside the cutoff at distance at least $r$ costs at
+most $R_D(r)$, giving the stated estimate on $F(W)$.
+\end{proof}
+
+\paragraph{Transfer after deleting masks.}
+In the setting of Theorem~\ref{th:jadetransfer}, assume tightness
+and $w\le(4k+1)z$ for a positive integer $k$. Set
+$j=\lfloor d/(4k+1)\rfloor$. Unless its ordinary
+volume alternative holds, $w\ge z$ and, for every cutoff,
+\[
+ 6(256k+1)^j w^2\le
+ (256k)^j\left(12\cdot2^D w+11\cdot2^D H_r+12R_D(r)w^2\right).
+\]
+Indeed substitute the new bound on $F(W)$ into
+$U_W\le 2^D w+F(W)$ and then use~\eqref{eq:jadeexp}.
+This is a restriction on the diversity of actual conflict sets;
+we have not bounded their number by a subexponential function.
+
+{\small\raggedright Lean: \texttt{Ternary.KiteFar}:
+\texttt{spinLaw}, \texttt{flipEdge}, \texttt{normalize},
+\texttt{safe}, \texttt{canonCap}, \texttt{spinCap},
+\texttt{double}, \texttt{commonSupport}, \texttt{sameRow},
+\texttt{reverseMultiplier}, \texttt{global}, \texttt{shells},
+\texttt{farUpper}, \texttt{allSets}, \texttt{nonempty},
+\texttt{uniform}, \texttt{retained}, \texttt{upper},
+\texttt{transfer}.\par}

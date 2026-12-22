@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3663
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3786
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -233,8 +233,17 @@ jobs:
           grep -Fxq "'Ternary.JadeDist.reverse' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.JadeSlice.unchanged' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.JadeSlice.twins' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 3875
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3875
+          grep -Fxq "'Ternary.Kite.different' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.KiteCore.bucketSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.KiteFar.supp' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.KiteFar.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Kite.reflex' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Kite.flip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Kite.split' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Kite.commonPair' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Kite.same' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 4007
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4007
 
   independent-checks:
     runs-on: ubuntu-latest

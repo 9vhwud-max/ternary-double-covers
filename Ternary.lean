@@ -125,6 +125,7 @@ import Ternary.IrisBarrier
 import Ternary.IrisWitness
 import Ternary.JadeDense
 import Ternary.JadeDiagBank
+import Ternary.Kite
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -299,6 +300,9 @@ import Ternary.JadeDiagBank
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Kite.descent`, `sparseFloor`: unconditional mixed floor with at most seven ordinary boxes.
+* `Ternary.Kite.uniform`, `stable`, `oneAway`: joint mark bounds in the sparse regime.
+* `Ternary.KiteFar.transfer`, `KiteCore.bound`, `KiteFace.demand`: distant conflicts and axis counts.
 * `Ternary.Jade.first`, `residual`, `oneAway`: tight descent and mask-only concentration.
 * `Ternary.JadeDist.matching`, `Ternary.JadeDiag.compatibility`: full and contracted mergers.
 * `Ternary.JadeSlice.oneUnit`, `Ternary.JadeDiag.oneUnit`: charging savings across slices.

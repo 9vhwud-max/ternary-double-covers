@@ -1,0 +1,87 @@
+\subsection{Free-axis cuts and the three omitted colours}
+\label{sec:kiteface}
+
+In dimension $D=d+1$ put $T'=2^d$. Suppose $\mathsf{Mix}(d)$
+holds and $(A,M)$ is mixed with $|A|+|M|=2T'-g$, $g\ge0$.
+Fix any axis $i$, and write $a_i,m_i$ for the numbers of ordinary
+and mask occurrences singleton on $i$. Let $r_i$ be the sum of
+certified price savings in the three fixed-letter restrictions
+(zero is allowed). Applying the floor to the three reduced
+restrictions gives $a_i+m_i+2g+r_i\le T'$.
+
+For each of the $(T')^2$ tail windows $x$, let $W_x$ be its
+extension with $i$ free. Mark boxes meeting $W_x$ oddly, and
+write $u(x),v(x)$ for the ordinary and mask mark counts.
+Put $D_i(x)=u(x)+2v(x)$, $B_i=\#\{x:D_i(x)=0\}$ and
+$H_i=\sum_x(D_i(x)-2)_+$. Form a graph on ordinary occurrences
+by keeping only actual nonempty intersections for which neither
+box contains the other and the intersection side on $i$ is a
+singleton. Write $E_i$ for its edge count and $U_i$ for its
+number of monochromatic edges under any chosen two-colouring.
+
+\begin{theorem}\label{th:kiteface}
+For every axis and every such colouring,
+\[
+ T'(4g+2r_i+a_i)+H_i
+ \ \le\ 2B_i
+ \ \le\ 2T'\min\{U_i,E_i/3\}.
+\]
+In particular every cut leaves at least $2g$ edges uncut
+on each axis, even if a different cut is chosen on every axis.
+\end{theorem}
+\begin{proof}
+Only boxes singleton on $i$ can be marked. Each such occurrence
+is marked $T'$ times, with two choices per tail axis.
+Since $u(x)$ is even by the mixed identity, summing the
+pointwise truncation at two gives
+\[
+ T'(a_i+2m_i)+2B_i=2(T')^2+H_i.
+\]
+The price bound gives the first inequality.
+
+At any window counted by $B_i$, mark each ordinary pair whose
+intersection meets $W_x$ oddly. The pair intersections and
+masks partition the ambient points, while $|W_x|$ is odd and
+no mask is marked. Thus the number of marked edges is odd.
+The intersections incident to any vertex partition that box,
+so the marked degrees are even. There are at least three marked
+edges, and every cut crosses an even number of them, leaving
+at least one uncut. A containment edge cannot be marked, since
+its intersection equals an unmarked endpoint. Every remaining
+marked edge has singleton intersection side on $i$, and each
+edge of the stated graph is marked on exactly $T'$ windows
+before restriction to the $B_i$ windows. Summing proves both
+upper bounds.
+\end{proof}
+
+\begin{lemma}\label{lem:kitefaceseven}
+Suppose $g>0$ and every ordinary side on $i$ is a pair.
+For each letter $j$ the group $A_j$ omitting $j$ has at least
+two occurrences. If it has exactly two, they are disjoint.
+Consequently if $|A|=7$, the full ordinary intersection graph
+has at most $19$ edges, even before removing containments or
+filtering by axis.
+\end{lemma}
+\begin{proof}
+Let $K_j(x)$ count projected occurrences from $A_j$ meeting $x$
+oddly. In the restriction at $j$, the total ordinary trace on $x$
+is even. Thus $\sum_{k\ne j}K_k(x)$ is even. On $W_x$ the
+ordinary trace is twice the sum of the projected traces.
+Dividing the mixed identity there by two and reducing modulo two
+gives
+\[
+ K_j(x)+v(x)\equiv \sum_k K_k(x)+v(x)\equiv1\pmod2.
+\]
+Summing the pointwise lower bound one gives
+$T'(|A_j|+m_i)\ge(T')^2$. Since $m_i\le T'-2$, each group
+has size at least two. At size two equality holds everywhere,
+so $K_j(x)\le1$ even on point windows. A common point would
+contradict this on its projection. For seven occurrences the
+sizes are $2,2,3$ up to order, giving two distinct missing edges
+out of $21$.
+\end{proof}
+
+The Lean proofs are in \texttt{Ternary.KiteFace} and its imports:
+\texttt{account}, \texttt{required}, \texttt{mono}, \texttt{triple},
+\texttt{demand}, \texttt{density}, \texttt{hueOdd}, \texttt{width},
+\texttt{pairAbsent} and \texttt{seven}.
