@@ -1,0 +1,98 @@
+\subsection{Effective dimension and the first failing size}
+\label{sec:dawndim}
+
+Call a rooted list $C$ \emph{prime} if no proper nonempty sublist
+has empty single region and no proper sublist of size at least two
+has a single region that is one proper box. Use the occurrence
+list $L=C+v$ when $S_C$ is one proper box $v$. Let $w$ count
+coordinates where the sides on $L$ are not all equal. Among these
+let $b_3$ count those whose side indicators span the binary
+three-dimensional space. In other words, such a coordinate has
+two distinct indicators $s,t$ and its indicators are not confined
+to $\{s,t,s+t\}$ over $\mathbb F_2$.
+
+\begin{theorem}\label{th:dawndim}
+If $C$ is prime with $S_C=v$, then
+\[
+                       w+b_3+1\le |C|.
+\]
+If $C$ is an obstruction of Theorem~\ref{th:cometcore}, then
+$w\ge3$ and $|C|\ge5$. In particular, every nonempty rooted
+list of at most four boxes satisfies \eqref{eq:cometsafe} in
+\emph{arbitrary} dimension. The five-box example of
+Theorem~\ref{th:dawnfind} therefore has minimum failing size.
+\end{theorem}
+
+\begin{proof}
+We give the binary rank argument explicitly. Regard each box as
+the tensor product of its side indicators. The columns on $L$
+sum to zero over $\mathbb F_2$, and no proper nonempty sublist
+sums to zero. Indeed, choose the part not containing the root.
+It cannot be all of $C$, whose sum is $v$, and a smaller part
+is forbidden by primeness.
+
+Say a column system is linked if for every nontrivial two-colouring
+some relation ceases to be a relation when restricted to the
+first colour. The preceding full relation gives this property.
+Deleting a leading coordinate preserves it: evaluate the offending
+restricted sum on a nonzero entry, and absorb the first-coordinate
+evaluations into the relation coefficients. We can therefore
+reconstruct the columns from right to left using linked systems
+at every stage.
+
+Let the old columns be $F_z$, with basis indexed by $I$, and the
+new ones $G_z=s_z\otimes F_z$. Independence on $I$ persists by
+taking coordinate slices. If the new side varies, the rank grows
+by at least one. Indeed, if the rank did not increase, the expansion of any $G_z$ over $I$ can use only columns of side
+$s_z$: projecting onto an old basis coefficient gives a scalar
+multiple of $s_z$. Then every relation restricts to each side class,
+contrary to linkage.
+
+Suppose the increase is exactly one, and extend $I$ by $a$ to
+a new basis. Write $q_{zi}$ and $p_{zj}$ for the old and new
+expansion coefficients, respectively. Comparing the old coefficient
+at $i\in I$ gives
+\[
+        p_{za}q_{ai}s_a+p_{zi}s_i=q_{zi}s_z.
+\]
+There is $b\in I$ with $q_{ab}=1$ and $s_b\ne s_a$; otherwise
+$G_a$ would already be spanned. Let $P$ be the plane spanned by
+$s_a,s_b$. If $p_{za}=1$, the equation at $b$ forces
+$s_z\in P$, since the left side is nonzero. If also $p_{zi}=1$,
+the equation at $i$ then gives $s_i\in P$. When $p_{za}=0$ every
+used basis side equals $s_z$. Thus expansion never crosses the
+cut between sides in $P$ and sides outside $P$. Linkage forces
+all sides into $P$. This proves an increase of at least two on
+each coordinate counted by $b_3$. The empty tensor has rank one
+and the final system has rank at most $|L|-1=|C|$.
+
+Finally, delete all constant coordinates, obtaining a rooted list
+$C'$ in dimension $w$. Each deleted coordinate has a common
+nonempty proper side, so multiplicities on that side are unchanged
+and they vanish off it. Exactly two of the four window letters
+meet this side oddly. Consequently
+\[
+                    2^w b(C)=2^d b(C').
+\]
+This scaling uses the same actual occurrences throughout: for
+a varying coordinate one may apply the argument recursively to
+the three singleton slices and to the sum of those slices for
+the full window letter. Thus a violation survives deletion.
+Section~\ref{sec:dawnfind} rules out dimension at most two, so
+a prime obstruction has $w\ge3$, hence at least four occurrences.
+That section also excludes the four-occurrence case. Descent from
+any violating nonempty rooted list never increases its size.
+\end{proof}
+
+More generally, to verify \eqref{eq:cometsafe} for all nonempty
+rooted lists of length at most $m$, it suffices to exclude
+obstructions of length at most $m$ in dimensions strictly below
+$m$. First descend, then compress, then descend once more if
+necessary; the compressed list need not be assumed prime.
+
+{\small\raggedright Lean: in \texttt{Ternary.DawnDim}, see
+\texttt{rootedLinked}, \texttt{gain}, \texttt{coefficients},
+\texttt{gainTwo}, \texttt{bonusBound}, \texttt{rootedRank},
+\texttt{compress}, \texttt{billMap}, \texttt{transfer},
+\texttt{finiteReduction}, \texttt{widthFloor},
+\texttt{atLeastFive} and \texttt{unboundedFour}.\par}

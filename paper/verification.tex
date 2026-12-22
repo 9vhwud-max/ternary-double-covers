@@ -385,6 +385,20 @@ The intersection graph and peeling sections list their own
 declarations. The fixed-size arithmetic in \texttt{scripts/recheck.py}
 is supplementary, not an input to Lean.
 
+\paragraph{Appendix~\ref{app:dawn}.}
+For the minimum example see \texttt{counterexample} in
+\texttt{DawnFind} and \texttt{unboundedFour} in \texttt{DawnDim}.
+For the cycle transfer and amplification see the namespace
+\texttt{Ternary.Dawn}: \texttt{transfer}, \texttt{counts},
+\texttt{billOpen}, \texttt{violation}, \texttt{disjoint},
+\texttt{insertBill}, \texttt{amplify} and \texttt{noAdditive}.
+The matching lower and upper completion results are
+\texttt{completion} and \texttt{sharp} in \texttt{DawnSeal}.
+The mixed reduction is in \texttt{DawnMix}: \texttt{convert},
+\texttt{equivalence}, \texttt{balance}, \texttt{projected},
+\texttt{nine} and \texttt{forbidden}. The other sections list
+their own declarations.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

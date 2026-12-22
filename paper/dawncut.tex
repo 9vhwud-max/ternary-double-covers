@@ -1,0 +1,113 @@
+\subsection{Removing marked endpoints before pricing triangles}
+\label{sec:dawncut}
+
+This argument applies to full covers directly; it does not require a
+support estimate for partial covers. Use the occurrence graph of
+Section~\ref{sec:cometind} with $m$ boxes, $e$ edges, $T=2^d$ and
+$V=4^d$. As there, mark vertices and edges by odd trace on the
+current window. An edge is marked by its \emph{intersection}, not by
+its ends.
+
+Give each edge $bc$ a symmetric nonnegative integer price $p_{bc}$
+depending on its box values. Fix $k\ge1$ and require
+\[
+              p_{ab}+p_{bc}+p_{ca}\ge k
+\]
+on every triangle of three distinct box values. Write $B=\sum_{bc}p_{bc}$
+over edges. Taking a common denominator allows fractional prices.
+For each window classify its marked edges by the number of marked ends:
+\begin{itemize}
+\item two: count $i$;
+\item one: orient toward the unmarked end, with $a_b$ arrivals at $b$;
+\item zero: retain this edge in a graph $H$, with $z$ edges.
+\end{itemize}
+Write $I=\sum_x i$, $W=\sum_x\sum_b\lfloor a_b/2\rfloor$, and
+$R=\sum_x\sum_{bc\in H}p_{bc}$. In particular $R\le TB$;
+a priced edge only costs something where it survives in $H$.
+
+\begin{theorem}\label{th:dawncut}
+Every full exact double cover satisfies
+\begin{align}
+        3V+2W&\le Te+2I,\label{eq:dawnthree}\\
+        5kV+4kW&\le k\bigl(T(e+m)+2I\bigr)+2R.\label{eq:dawnfive}
+\end{align}
+Thus either of
+\[
+       k(Te+2I)+2R\le4k(Tm+W),\qquad ke+2B\le3km
+\]
+suffices for $m\ge T$. In particular, if deleting $r$ edges
+priced by box values destroys all triangles, $e+2r\le3m$
+suffices. For triangle-free graphs this permits average degree
+up to six, not just four.
+\end{theorem}
+
+\begin{proof}
+Each marked vertex has degree exactly one in the marked graph:
+an odd trace of a box is a singleton, and the incident edge cells
+partition that box. All other degrees are even. Thus the two-ended
+edges are isolated, and the number of one-ended edges is even.
+Since the marked graph has odd edge count, $i+z$ is odd.
+
+The vertices of odd degree in $H$ are precisely those with odd
+$a_b$. Let their number be $s$, and put $w=\sum_b\lfloor a_b/2\rfloor$,
+$r_x=\sum_{bc\in H}p_{bc}$. With $N,J$ the numbers of marked
+vertices and edges, respectively,
+\[
+               N=2i+s+2w,\qquad J=i+z+s+2w.
+\]
+We claim that
+\[
+        3\le3i+z+s,\qquad 5k\le k(5i+z+2s)+2r_x .
+\]
+Only $i=0$ needs checking; then $z$ is odd. At $z=1$ one has
+$s=2$. At $z=3$, either $s\ge2$ or the three edges form a
+triangle, which pays at least $k$. Indeed every nonisolated vertex
+then has degree two. Its box value cannot occur twice in the
+triangle, since equal values with an unmarked vertex cannot have
+a marked intersection. Larger $z$ already pays for both bounds.
+Substitute the two identities and sum using $\sum_x N=Tm$ and
+$\sum_x J=Te$. This proves the displayed inequalities.
+For the second sufficient condition use $2I\le Tm$ and $R\le TB$.
+In the deletion test take $k=1$ and price just the deleted edges.
+\end{proof}
+
+\paragraph{A cut on the same residual graph.}
+For any fixed binary colouring of box values, let $R_0$ count
+monochromatic edges of $H$ over all windows. Then
+\[
+                  2V+2W\le Tm+2R_0 .
+\]
+Indeed on each window the number of odd-degree vertices of $H$
+of either colour has the parity of its crossing edge count.
+Adding $i$ and the monochromatic count therefore gives an odd
+number. Sum the two resulting lower bounds of one and use
+$N=2i+s+2w$. Hence $2R_0\le Tm+2W$ suffices for $m\ge T$.
+Neither the cut nor the triangle price is asserted to meet its
+sufficient condition for every cover.
+
+\paragraph{Rooted partial covers.}
+For the rooted list $C$ of Section~\ref{sec:cometcore} write
+$n=|C|$, and let $v$ denote the list of zero or one root boxes,
+$u=|v|$. Use $e$ and $B$ for the graph after appending $v$. Then
+\[
+        3b(C)\le T(e+n),\qquad
+        5k b(C)\le T\bigl(k(e+2n+u)+2B\bigr).
+\]
+In particular every obstruction of Theorem~\ref{th:cometcore}
+must have $e\ge 2n-2$, in place of $2n-6$.
+To see the bounds, let $q$ mark an odd trace of the double region
+of $C$, let $N'$ count marked vertices of $C$ and let $h$ be the
+root mark. Then $q\equiv J+h\pmod2$, and $N'+h$ is even.
+For $q=1$, one has $J\ge1$ since an empty marked graph has no
+odd-degree vertex. At $J=1$ there are two marked ends and $h=0$;
+at $J=2$ one has $h=1$ and $N'\ge1$. Thus $3q\le J+N'$,
+and $5q\le J+2N'+h$ except possibly for $J=3$, $N'=h=0$.
+The same triangle payment covers that exception. Sum and use
+$b(C)>(n-1)T$ for the obstruction statement.
+
+{\small\raggedright Lean: namespace \texttt{Ternary.DawnCut};
+\texttt{tripodGeneral}, \texttt{three}, \texttt{five}, \texttt{required},
+\texttt{markDegree}, \texttt{parityAt}, \texttt{localEdges},
+\texttt{localMarks}, \texttt{fullThree}, \texttt{fullFive},
+\texttt{direct}, \texttt{removal}, \texttt{sparseSix},
+\texttt{cut}, \texttt{cutCriterion}.\par}

@@ -1,0 +1,69 @@
+\subsection{An equivalent mixed problem and nine smaller instances}
+\label{sec:dawnmix}
+
+Use the mixed equation of Appendix~\ref{app:code}:
+$n_S+2n_M=2$, with both lists arbitrary proper boxes.
+Let $\mathsf{Mix}(d)$ assert $|S|+|M|\ge2^d$ for every such
+solution on $d$ axes.
+
+\begin{theorem}\label{th:dawnequiv}
+The original conjecture in all dimensions is equivalent to
+$\mathsf{Mix}(d)$ in all dimensions. From a mixed violation on
+$d$ axes with $m=|M|$, a full counterexample can be built in
+dimension $d+2^{m+2}$.
+\end{theorem}
+\begin{proof}
+Take $M$ empty in one direction. For the converse, set $k=m+2$
+and $r=2^k$. Theorem~\ref{th:cometbuild} gives a double cover $L$
+with $(2m+1)|L|\le(2m+2)2^r$. In particular
+$m|L|<(m+1)2^r$. Attach a $2^r$-box partition to every member
+of $S$ and $L$ to every member of $M$. This covers every point
+twice and uses fewer than $(|S|+m+1)2^r$ boxes, as desired.
+This is not a same-dimension equivalence.
+\end{proof}
+
+The following reduction allows the six active prefixes to vary with
+every tail point. In a mixed cover $(A+S,M)$ in dimension $d+3$
+suppose all members of $A$ have pairs on the first three axes,
+and at each tail point exactly six members of $A$ have tails
+containing it. No identical-tail assumption is needed. For a list
+$L$ let $c(L)$ be the sum of the sizes of the three-dimensional
+prefix boxes, counting each occurrence once.
+
+\begin{theorem}\label{th:dawnnine}
+If $\mathsf{Mix}(d)$ holds, then
+\[
+                |A|+c(S)+c(M)\ge 9\cdot2^d .
+\]
+Consequently at the first mixed violation every such block satisfies
+$c(S)+c(M)-|S|-|M|>2^d$. In particular a first violation cannot
+have only point prefixes outside $A$.
+\end{theorem}
+\begin{proof}
+Fix a tail point. Let $r_i,s_j$ count the active members of $A$
+omitting $i$ on the first axis or $j$ on the second respectively;
+let $p_{ij}$ count those doing both. Summing the original equation
+on the three points with first two letters $i,j$, the contribution
+from $A$ is
+\[
+                 2(6-r_i-s_j+p_{ij})\le6.
+\]
+Summing over $j$ gives $24-4r_i\le18$. Hence $r_i\ge2$;
+as the three counts sum to six, each equals two.
+Likewise $s_j=2$. Thus the contribution is exactly $4+2p_{ij}$.
+
+Make a mixed instance in dimension $d$ for each of the nine pairs
+$i,j$. Put each tail of $A$ into the double-price list of its
+omitted pair. For each member of $S$ or $M$, put its tail into
+the corresponding list as many times as its prefix meets that
+three-point line. Subtracting the constant four above leaves
+precisely the mixed equation at every tail point. The total list
+length over the nine instances is $|A|+c(S)+c(M)$. Apply the
+lower-dimensional hypothesis and sum. The strict claim follows
+by comparison with $2^{d+3}$.
+\end{proof}
+
+This argument tests actual completions, rather than attempting to
+bound the odd trace weight of a partial region in isolation.
+It does not show that every first mixed violation has such a
+sixfold subfamily with small exterior cost.

@@ -1,0 +1,139 @@
+\subsection{A prime obstruction in the first possible dimension}
+\label{sec:dawnfind}
+
+The support estimate \eqref{eq:cometsafe} is false, even with all
+the minimality conditions in Theorem~\ref{th:cometcore}.
+Here and below $ijk$ in an omission list denotes the box omitting
+$i,j,k$ in its three coordinates, respectively.
+
+\begin{theorem}\label{th:dawnfind}
+Put
+\[
+ v=200,\qquad C=(112,120,002,021,211).
+\]
+Then $S_C=v$ and $C$ satisfies every condition of
+Theorem~\ref{th:cometcore}. In particular
+\[
+ b(C)=34>32=(|C|-1)2^3,\qquad
+ b(C+v)=42>40=(|C+v|-1)2^3.
+\]
+Neither is a counterexample to the full-cube conjecture.
+\end{theorem}
+\begin{proof}
+The list $C+v$ is the width-three twisted cycle up to permutation.
+It has multiplicities zero and two, with multiplicity zero at $222$.
+Removing $v$ leaves exactly that box singly covered. Evaluating the
+$4^3$ odd-trace tests gives the displayed counts. For primeness and
+the wider partition test, enumerate the $2^5$ occurrence subsets.
+Every nonempty proper sublist $A$ has $|S_A|>0$; if $|A|\ge2$,
+\[
+                 |S_A|>8,\qquad b(A)>8(|A|-2).
+\]
+These are direct integer tests: at each of the $27$ points take
+the remainder and quotient by two of its multiplicity in $A$, then
+sum the quotients modulo two on each window to compute $b(A)$.
+As one box has at most eight points, a partition of $S_A$
+into $u<|A|$ boxes necessarily has $u\ge2$. This gives the strict
+bill test and hence the strict edge test by $b(A)\le 8e(A)$.
+The two density bounds follow from the proof of
+Theorem~\ref{th:cometcore}.
+\end{proof}
+
+\begin{theorem}\label{th:dawnfindsmall}
+Every nonempty rooted list in dimension at most two satisfies
+\eqref{eq:cometsafe}.
+\end{theorem}
+\begin{proof}
+Otherwise the same minimality argument as in
+Theorem~\ref{th:cometcore} gives a violating list $A$ with
+$n\ge3$ occurrences and one nonempty single region $v$.
+Since $b(A)\le4^d$, we have $n\le 2^d$, so only $d=2$ and
+$n\in\{3,4\}$ remain. Write $D=D_A$. For a binary three-by-three
+array with $s$ ones, the odd-window count is $s$ plus the number
+of odd rows, odd columns and the parity bit of $s$. Checking the
+$2^9$ arrays gives:
+\begin{itemize}
+\item for $s\le8$ the count is at most 12;
+\item for $s\le4$ the count is at most 8 unless the array is a
+permutation matrix.
+\end{itemize}
+Here $2|D|+|v|\le4n$, which settles $n=4$.
+For $n=3$ and $|D|\ge5$, all three boxes would have to have
+size four, since the possible sizes are $1,2,4$. They then meet
+every row and column evenly, so $v$ does too. This forces
+$|v|=4$, a contradiction. If $D$ were a permutation matrix,
+every row and column would meet at least two of the three boxes.
+Thus all six side sizes sum to at least twelve and every box has
+size four. But $2|D|+|v|\le10$ in this case.
+\end{proof}
+
+\paragraph{Four non-root occurrences in arbitrary dimension.}
+A stronger structural exclusion is available at size four:
+a rooted list of that size with one nonempty single region cannot
+be prime. Append the missing root. The resulting five boxes have
+even multiplicity everywhere. For each axis choose any singleton
+or two-element subset of its three letters. Call a box visible
+if its side on that axis meets the chosen subset oddly. The XOR
+of the visible boxes with that coordinate deleted is zero, by
+summing the pointwise parity equations over the chosen letters.
+
+For each nonconstant ordered pattern of five sides, at least
+one choice has one of the following outcomes:
+\begin{enumerate}
+\item one visible occurrence;
+\item two visible occurrences whose sides are not complements;
+\item three visible occurrences, two of whose sides are equal.
+\end{enumerate}
+The check runs over $6^5$ patterns, accepting constant patterns
+separately. For each other pattern filter the five entries by
+each of the six possible choices, accepting if any of the three
+tests holds. In case 1 the visible XOR cannot vanish. In case 2
+the two deleted-coordinate boxes coincide, so their original XOR
+is empty or one proper box. In case 3 the two equal-side
+occurrences have XOR equal to the product of this side with the
+third deleted-coordinate box. In either latter case the other
+three occurrences have exactly the same XOR, by even multiplicity.
+The group not containing the appended root contradicts primeness.
+If every axis has constant pattern, all five boxes are identical,
+also impossible.
+
+\paragraph{Rigidity at five non-root occurrences.}
+For $n=5$ there is a precise restriction on the six sides seen at
+any one axis, counting the root. Write $\bar i$ for the pair
+omitting $i$. Under the hypotheses of a rooted, prime violator
+with nonempty single region, the six sides are either all equal
+or consist of two copies of each member of a triple
+\[
+    (0,1,\bar2),\qquad (0,2,\bar1),\qquad
+    (1,2,\bar0),\qquad (\bar0,\bar1,\bar2).
+\]
+In particular every varying axis uses three side types equally,
+not a mixture of all six.
+
+To prove this, sort the five non-root sides, carrying the boxes
+with them, and keep the root distinguished. This leaves
+$6\binom{10}{5}=1512$ patterns. The following finite check is
+again a Lean kernel computation. For each pattern, first test
+the six visibility choices above. If none works and the pattern
+is not on the allowed list, the following test always succeeds:
+there is a non-root occurrence $a$ whose side is disjoint from
+the root side and such that at most three pairs among the other
+four sides intersect. For clarity, this last test deletes one
+copy of the selected side and counts all unordered intersecting
+pairs in the remaining four-entry list.
+
+The visible outcomes still contradict primeness: when a pair has
+empty or one-box XOR its complement now has size four. For the
+last test, $a$ is entirely in $D_C$, since it misses the single
+region. Thus $D_C$ is the disjoint union of $a$ and the double
+region after deleting $a$. The latter has at most three actual
+intersection edges. Hence $b(C)\le T+3T=4T$, contradicting
+failure of~\eqref{eq:cometsafe}.
+
+{\small\raggedright Lean: in \texttt{Ternary.DawnFind}, see
+\texttt{origin}, \texttt{bills}, \texttt{hole}, \texttt{table},
+\texttt{counterexample}, \texttt{good}, \texttt{below},
+\texttt{first}, \texttt{axisTable}, \texttt{visible},
+\texttt{reducible}, \texttt{noFour}, \texttt{sixTable},
+\texttt{isolated}, \texttt{cheap} and \texttt{patterns}. All finite tests here
+are internal to Lean.\par}

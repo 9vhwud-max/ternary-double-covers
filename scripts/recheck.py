@@ -641,6 +641,50 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def dawn():
+    # Omitted-letter convention. Compute the support bill from point sets
+    # independently of both the Lean list eliminator and the 13-state proof.
+    cells = list(product(range(3), repeat=3))
+    boxes = ['112', '120', '002', '021', '211', '200']
+    supports = [{p for p in cells if all(x != int(y) for x, y in zip(p, b))}
+                for b in boxes]
+    windows = [{p for p in cells if all(y == 3 or x == y for x, y in zip(p, w))}
+               for w in product(range(4), repeat=3)]
+
+    def profile(terms):
+        counts = {p: sum(p in b for b in terms) for p in cells}
+        check(max(counts.values()) <= 2, "partial multiplicity")
+        single = {p for p in cells if counts[p] == 1}
+        double = {p for p in cells if counts[p] == 2}
+        return single, double, sum(len(w & double) % 2 for w in windows)
+
+    single, double, bill = profile(supports[:5])
+    check(single == supports[-1] and bill == 34, "prime witness")
+    check(profile(supports)[2] == 42, "closed witness")
+    for m in range(1, 31):
+        terms = [b for i, b in enumerate(supports[:5]) if m >> i & 1]
+        a, _, w = profile(terms)
+        check(a and (len(terms) == 1 or
+                     (len(a) > 8 and w > 8*(len(terms)-2))), ("separator", m))
+    probes = {(0, 1, 0), (1, 0, 1), (2, 2, 2), (0, 2, 1)}
+    check(len(probes & single) == 1 and probes-single == set(cells)-single-double,
+          "probe multiplicities")
+    for sides in product(range(1, 7), repeat=3):
+        rect = {p for p in cells if all(b >> a & 1 for a, b in zip(p, sides))}
+        check(bool(rect & double) or len(probes & rect) <= 1, ("prefix", sides))
+    states = {(0, 0, 1, 1): 1}
+    for j in range(1, 41):
+        nxt = {}
+        for (a, b, u, v), mult in states.items():
+            for p, q, t in [(1, 0, 1), (0, 1, 1), (1, 1, 0), (2, 2, 2)]:
+                key = ((p*a+t*v) % 4, (q*b+t*u) % 4, (p*u) % 4, (q*v) % 4)
+                nxt[key] = nxt.get(key, 0) + mult
+        states = nxt
+        z = sum(n for (a, b, u, v), n in states.items() if (a+b) % 4 == 2)
+        check(z == 2*j*(2**j-1), ("cycle", j))
+    print("Appendix AW: bills 34,42; 30 proper subsets; 216 prefix tests; widths 1..40")
+
+
 def comet():
     # Direct integer envelope checks and independent small rooted examples.
     for d in range(161):
@@ -1645,6 +1689,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    dawn()
     comet()
     beacon()
     aurora()

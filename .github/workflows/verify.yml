@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2806
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2970
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -156,8 +156,36 @@ jobs:
           grep -Fxq "'Ternary.CometPlane.Example.eqU1' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.CometPlane.Example.eqU2' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.CometPlane.Example.eqS' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 2941
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 2941
+          grep -Fxq "'Ternary.DawnCut.sym' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dawn.frontSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.sumJoin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.reachable' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.transfer' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.liftMod' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.project' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.projectLinked' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.rootedMap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.billMap' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DawnDim.transfer' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.table' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.origin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.bills' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.excess' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.project' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.extract' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.install' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.DawnFind.attained' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dawn.massPair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.insertLen' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnMix.ordinary_of_floor' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Dawn.solidPole' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dawn.origin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnSeal.coreMass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DawnSeal.separate' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DawnSeal.prod' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 3133
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3133
 
   independent-checks:
     runs-on: ubuntu-latest

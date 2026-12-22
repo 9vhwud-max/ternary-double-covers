@@ -18,12 +18,22 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 支撑估计的最小反例与精确补全（[附录 AW](paper/dawn.tex)）
+
+**被否定的是附录 AV 的辅助估计，不是原猜想。** 设 $C$ 中各点的覆盖次数至多二，单覆盖区域为空或一个盒子，$b(C)$ 是与双覆盖区域相交于奇数个点的窗口数。
+
+- **不可分反例。** 以三个数字表示三轴各自遗漏的字母。取 $C=(112,120,002,021,211)$，根盒 $v=200$。它满足 [AV 的全部必要条件](Ternary/DawnFind.lean)，却有 $b(C)=34>32$。加回根盒后仍有 $42>40$，且漏掉了点 $(2,2,2)$。
+- **最小性。** [二维及以下](Ternary/DawnFindSmall.lean)与[任意维至多四盒](Ternary/DawnDimSmall.lean)的所有非空有根族都满足原估计。对不可分族，若加上根盒后有 $w$ 个非恒定坐标，其中 $b_3$ 个坐标的侧向量在二元域上秩为 3，则 [盒数至少为 $1+w+b_3$](Ternary/DawnDimRank.lean)。五盒反例的每个非恒定坐标都必须是[三种侧各出现两次](Ternary/DawnFindFive.lean)。
+- **不只是小维异常。** [宽度 $j\ge3$ 的扭转循环](Ternary/DawnOpen.lean)去掉指定根盒前后都违反该估计。对一般有根族，[反复替换盒子](Ternary/DawnAmplify.lean)给出 $d=5s,\ n=8s+1,\ 16b=139s\,2^d$。因此 $b\le(n+K)2^d$ 对任何固定常数 $K$ 都不能普遍成立。这里不主张反复替换后的族仍不可分。
+- **回到原猜想。** 把上述五盒各自与任意剩余 $r$ 维的划分相乘，五种划分可不同。允许新增盒子任意跨区时，[精确补全费用](Ternary/DawnSeal.lean)仍是 $2^r+3f(r)$；这种铺满其余坐标的结构不能出现在最低维反例中。
+- **混合覆盖归约。** 对所有维数的原猜想[等价于](Ternary/DawnMix.lean)：只要 $n_S+2n_M=2$，便有 $|S|+|M|\ge2^d$。在三轴前缀均为双元素侧、每个尾点恰有六个活跃前缀时，可[投影为九个低维混合覆盖](Ternary/DawnNine.lean)，不需要六个前缀固定。另有[实际交叠图的三角形定价](Ternary/DawnCut.lean)：若图无三角形且平均度至多 6，则原猜想成立。
+
 ## 任意维下界、构造与单盒归约（[附录 AV](paper/comet.tex)）
 
 - **无条件下界。** [重新定价](Ternary/CometPeak.lean)和[离散包络](Ternary/CometEnvelope.lean)给出 [comet_bound](Ternary/CometBound.lean)。与附录 J 交叉相乘的差是 $9d+351$，取整前对所有维数都更强。它没有改变九维的最优已证下界。
 - **无条件上界与构造的限制。** $k\ge2$、$d\ge2^k$ 时，[改变循环宽度](Ternary/CometBuildUpper.lean)给出 $f(d)\le(1+1/(2k-3))2^d$。反向地，$k\ge1$、$d\le2^k$ 时，从双份划分出发的[任意循环宽度序列](Ternary/CometBuild.lean)都要多于 $(1+1/(2k+1))2^d$ 个盒子。这一下限只适用于该构造族。
 - **直接检查实际交叠。** 把原立方体里交叠的盒子出现次数两两连边，设边数为 $e$。无条件有 [$m+e\ge3\cdot2^d$](Ternary/CometIndJoint.lean)。平均度至多 4 就能推出原猜想。另有按[二染色逐窗扣减](Ternary/CometIndRebate.lean)的判据。
-- **单盒归约。** 若存在 $m\le2^d$ 的双覆盖，则在同维能找到一个[不可再分的局部盒族](Ternary/CometCore.lean)，各点覆盖次数至多二，恰覆盖一次的区域正好是一个盒子。其每个大小至少二的真子族都不具有这一性质，单覆盖区域也不为空。对任意真子族 $A$，若单覆盖区域能分成 $u<|A|$ 个盒子，则必须有 $e(A)+u>|A|$，而双覆盖区域与之相交于奇数个点的窗口必须多于 $(|A|-u)2^d$ 个。归约可能引入新盒子，尚未排除所有这种局部结构。
+- **单盒归约。** 若存在 $m\le2^d$ 的双覆盖，则在同维能找到一个[不可再分的局部盒族](Ternary/CometCore.lean)，各点覆盖次数至多二，恰覆盖一次的区域正好是一个盒子。其每个大小至少二的真子族都不具有这一性质，单覆盖区域也不为空。对任意真子族 $A$，若单覆盖区域能分成 $u<|A|$ 个盒子，则必须有 $e(A)+u>|A|$，而双覆盖区域与之相交于奇数个点的窗口必须多于 $(|A|-u)2^d$ 个。归约可能引入新盒子，附录 AW 证明这些条件可以同时成立。
 - **联合奇偶补全。** [任意维的递归判据](Ternary/CometPlaneExact.lean)对纯奇偶表示充要。一个三轴掩码的四个平面分别计价共得 4，联合实现至少要 5 盒。[固定单元素侧的四维补全](Ternary/CometPlaneWitness.lean)最少要 33 盒，旧下界为 32。这不是对 $f(4)=21$ 的修订。
 
 ## 轻窗口定价、隐藏矩形与实际盒对（[附录 AU](paper/beacon.tex)）
@@ -300,7 +310,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 2941 个声明的公理依赖。2806 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，15 个仅用 `propext` 和 `Quot.sound`，16 个仅用 `propext` 和 `Classical.choice`，89 个仅用 `propext`，1 个仅用 `Quot.sound`，14 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3133 个声明的公理依赖。2970 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，22 个仅用 `propext` 和 `Quot.sound`，19 个仅用 `propext` 和 `Classical.choice`，106 个仅用 `propext`，1 个仅用 `Quot.sound`，15 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -325,6 +335,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AW](paper/dawn.tex) disproves the auxiliary support estimate with a minimum five-box example, not the original conjecture. It determines the exact cost of completing this example over arbitrary tail partitions. It also gives a mixed-cover equivalence, a nine-instance reduction and a triangle-price test.
 
 For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $(31d+441)f(d)\ge576\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. For $h\le5$ we improve the bound to $11m\ge10\cdot2^d$ and prove $m\ge2^d$ if each five-axis component has at most two hubs. A violation under that size cap requires intersecting lines with $2R+H\ge19$ as in Appendix Q. In any dimension a violation needs at least eight active axes in total. In dimension nine every projection would require at least six boxes to reproduce its parity. Appendix S forces pure triangles and intense crossings on the same lines, and realizes the combined pattern in a 269-box five-dimensional cover. Appendix T forces six or more strained cluster lines in a single deficient island of at most 1024 windows when $h\le5$; it also gives $17m\ge14\cdot2^d$ when $h\le6$. Appendices U and V reduce a violation for $h\le5$ to a mask with 197 to 1023 positions and 9 to 135 distinct projected boxes, and give a Lean checker for one proposed input. A separate five-axis result for ternary all-pair boxes of multiplicity zero or two bounds the number of boxes by ten and the number of complete lines by the support size. Both bounds are sharp. Appendix W gives a global triple count: when $h\le6$, a shortfall of $k$ boxes forces at least $192k$ distinct eligible triples. Appendix X exhibits a 15-box input accepted by the finite screen and an exact six-dimensional 183-box cover with a genuinely deficient five-axis island satisfying the strict suffix test. This is a limitation of the local method, not a counterexample.
 

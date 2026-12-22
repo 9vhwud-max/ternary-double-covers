@@ -101,6 +101,13 @@ import Ternary.CometCore
 import Ternary.CometBuild
 import Ternary.CometIndRebate
 import Ternary.CometPlaneWitness
+import Ternary.DawnFindFive
+import Ternary.DawnDimRank
+import Ternary.DawnDimSmall
+import Ternary.DawnCut
+import Ternary.DawnAmplify
+import Ternary.DawnNine
+import Ternary.DawnSeal
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -275,6 +282,12 @@ import Ternary.CometPlaneWitness
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.DawnFind.counterexample`: the AV support estimate fails on a prime rooted list.
+* `Ternary.DawnDim.unboundedFour`, `rank`: minimum size and effective dimension.
+* `Ternary.Dawn.noAdditive`: an arbitrary additive allowance fails on general rooted lists.
+* `Ternary.DawnSeal.completion`, `sharp`: exact price of completing the lifted example.
+* `Ternary.DawnMix.equivalence`, `nine`: conversion and a nine-bin descent.
+* `Ternary.DawnCut.fullFive`: intersection charges after pairing arrivals.
 * `Ternary.CometCore.obstruction`: rooted partial-cover reduction, including wide separators.
 * `Ternary.comet_bound`: in all dimensions, (31d+441)m ≥ 576·2^d.
 * `Ternary.CometBuild.upper`, `barrier`: adaptive cycle schedules and their limit.

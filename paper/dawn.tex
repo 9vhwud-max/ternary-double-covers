@@ -1,0 +1,150 @@
+\section{The support estimate fails: minimum examples and completion}
+\label{app:dawn}
+
+The implication in Theorem~\ref{th:cometcore} is valid, but its
+necessary conditions can all hold simultaneously. We give a smallest
+such example. We also compute its exact cost when the remaining
+coordinates have to be covered, and derive two tests for full covers
+that avoid the failed estimate. Throughout this appendix $b(C)$ counts
+windows meeting the double region of $C$ oddly. A partial cover is
+not required to cover the whole cube.
+
+\input{dawnfind.tex}
+\input{dawndim.tex}
+
+\subsection{A transfer calculation in every width}
+\label{sec:dawncycle}
+
+Let $F_j$ be the $2j$ boxes of the twisted cycle of width $j$,
+and $v_j$ the box with omission word $20\ldots0$.
+Write $G_j=F_j\setminus\{v_j\}$, removing one occurrence.
+
+\begin{theorem}\label{th:dawncycle}
+For $j\ge1$, $S_{G_j}=v_j$ and
+\[
+ b(F_j)=2j(2^j-1),\qquad b(G_j)=(2j-1)2^j-2j .
+\]
+Both lists violate \eqref{eq:cometsafe} for every $j\ge3$.
+Moreover no window meets both $D_{G_j}$ and $v_j$ oddly.
+We do not need primeness in this assertion.
+\end{theorem}
+\begin{proof}
+Read window letters from right to left. Use four registers
+$(a,b,u,v)$ modulo four, initialized at $(0,0,1,1)$.
+The first two are sums of trace sizes over paths with one widened
+flip, starting respectively in states zero and one. The last two
+are the corresponding sizes for paths with no flip.
+Let $(p,q,t)$ be the overlaps of the next letter with the two
+stay sides and the flip side. For letters $0,1,2,*$ these triples
+are $(1,0,1),(0,1,1),(1,1,0),(2,2,2)$, respectively. Prepending a
+letter acts by
+\[
+ (a,b,u,v)\longmapsto(pa+tv,qb+tu,pu,qv)\pmod4.
+\]
+The following set is closed under the four updates:
+\[
+ \begin{gathered}
+ 0011,\ 1101,\ 1110,\ 2000,\ 0200,\ 2002,\ 0220,\\
+ 2020,\ 0202,\ 2202,\ 2220,\ 2222,\ 0000 .
+ \end{gathered}
+\]
+Here digits denote register values, not omissions.
+Let $P,E,H$ indicate respectively $u=v=1$, at least one of $u,v$
+equal to one, and $u=v=2$. Put $Z=\lfloor(a+b)/2\rfloor\bmod 2$;
+the cycle has multiplicity zero or two, so $Z$ is its odd-trace bit.
+For each quantity, use a subscript to denote its sum over all
+windows of that width. Summing the updates on the thirteen states
+gives
+\[
+ \begin{aligned}
+ P_{j+1}&=P_j, &E_{j+1}&=2E_j+P_j,\\
+ H_{j+1}&=H_j+P_j, &Z_{j+1}&=2Z_j+2E_j+2H_j .
+ \end{aligned}
+\]
+Starting from $(1,1,0,0)$ this gives $(P_j,E_j,H_j,Z_j)=
+(1,2^{j+1}-1,j,2j(2^j-1))$.
+For the final update, the root trace has parity $tv\bmod2$,
+which is at most the updated $Z$ on every state. Removing the
+root removes its $2^j$ marks with no new marks gained, because
+$D_{F_j}$ is the disjoint union of $D_{G_j}$ and $v_j$.
+The excess over \eqref{eq:cometsafe} is $2^j-2j$ in both cases.
+\end{proof}
+
+\subsection{No fixed additive repair on general rooted lists}
+\label{sec:dawninsert}
+
+\begin{theorem}\label{th:dawninsert}
+For each integer $s\ge0$ there is a list $A_s$ in dimension $5s$
+whose single region is one box, with
+\[
+ |A_s|=8s+1,\qquad 16b(A_s)=139s\,2^{5s}.
+\]
+In particular $|A_2|=17$ and $b(A_2)=17792>17\cdot1024$.
+No constant $K$ makes $b(A)\le(|A|+K)2^d$ true on all rooted
+lists. This last statement does not assert failure with arbitrary
+$K$ on prime lists.
+\end{theorem}
+\begin{proof}
+Let $F$ be a nonempty rooted list on $r$ axes, and choose one
+occurrence $B$. Let $G$ be a rooted list on $j$ new axes with
+single region $v$. Assume no window meets both $v$ and $D_G$
+oddly. Replace the occurrence by a copy of $G$ on $B$, keeping
+the rest of $F$ only over $v$:
+\[
+      F'=(G\times B)+(v\times (F\setminus\{B\})).
+\]
+The multiplicity at $(x,y)$ is
+$2\ind_{D_G}(x)\ind_B(y)+\ind_v(x)n_F(y)$.
+In particular $S_{F'}=v\times S_F$. The two parts of the double
+region are $D_G\times B$ and $v\times D_F$. The hypothesis gives
+disjointness of their odd traces, not just of their points. Thus
+\[
+          b(F')=2^r b(G)+2^j b(F).
+\]
+Start with one occurrence in dimension zero and insert $G_5$
+at each step. Each insertion adds eight boxes and increases
+$b/2^d$ by $278/32=139/16$. For instance $s=2(K+1)$ exceeds the
+proposed allowance for every nonnegative integer $K$.
+\end{proof}
+
+\subsection{Exact cost of continuing the five-box example}
+\label{sec:dawnseal}
+
+Let $C$ be the five boxes in Theorem~\ref{th:dawnfind}. For each
+occurrence $a\in C$ choose a proper partition $X_a$ of the tail
+cube on $r$ axes; the five partitions can be entirely different.
+Prescribe the boxes $a\times X_a$. Further boxes may have arbitrary
+proper sides in all $r+3$ coordinates.
+
+\begin{theorem}\label{th:dawnseal}
+The minimum number of additional boxes needed for a full double
+cover is exactly
+\[
+                       2^r+3f(r).
+\]
+Hence the full size is at least $6\cdot2^r+3f(r)$. In particular
+no counterexample of least dimension can contain these prescribed
+families: it would have size at least $9\cdot2^r>2^{r+3}$.
+\end{theorem}
+\begin{proof}
+Each prefix has its prescribed multiplicity independently of the
+tail. In this paragraph digits denote \emph{points}. At the three
+points $010,101,222$ the remaining multiplicity is two, and at
+$021$ it is one. A proper prefix box avoiding the already doubly
+covered region contains at most one of these four points. This is
+a test of just $6^3$ prefix boxes: discard a box if the sum of its
+indicator and the multiplicity of $C$ exceeds two at any point;
+on every remaining box sum the indicator over the four displayed
+points. An added box must pass the test since its tail is nonempty.
+Thus the four restrictions use disjoint occurrences. Three are
+double covers of the tail cube; the fourth is a partition, costing
+at least $2^r$ by the odd-window bound. The same partition bound
+applies separately to every $X_a$.
+
+Conversely attach any optimal tail double cover to each of the
+three holes using singleton prefixes, and a $2^r$-box partition
+to $v$. The multiplicities then add to two everywhere.
+\end{proof}
+
+\input{dawnmix.tex}
+\input{dawncut.tex}
