@@ -18,6 +18,14 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意前缀的短缺量和共同标记（[附录 BA](paper/halo.tex)）
+
+设总维数 $D=d+3$，$T=2^d$，混合覆盖的价格为 $n=|A|+|M|$，目标为 $8T$。任选三个轴作前缀。$q(x)$ 为尾迹为奇数的盒数，普通盒和掩码都计入。
+
+- **任意前缀，不需要低维假设。** 对前缀的 27 条线，各取沿线方向为单元素侧、横向经过该线的普通盒，只保留尾部。$E$ 为这 27 个列表中实际相交的无序尾盒对数之和，$\alpha$ 为普通盒的前缀单元素侧总数。[逐线计价](Ternary/HaloSum.lean)给出 $9\sum_x(7-q(x))_+\le TE$ 及 $81T+2\alpha\le12n+E$。若 $15T+E\le2\alpha$，就达到全价。另一个[逐窗切割判据](Ternary/HaloLift.lean)直接使用原盒的实际交集，允许不同窗口采用不同的二分。
+- **固定比例亏损的代价。** 下文假定低一维混合下界成立（最低维反例必满足）。令 $U=\sum_x q(x)^2$，即有序盒对共同标记的窗口总数，包含对角项。[任意正整数 $k$ 的定理](Ternary/HaloScale.lean)：若 $n/(8T)\le1-1/(12k+4)$，则每个前缀都有 $2U/n^2\ge(1+1/(256k))^{\lfloor d/(4k+1)\rfloor}$。特别地，[专用常数](Ternary/HaloExponential.lean)给出：若有一个前缀满足 $4U/n^2<(2001/2000)^{\lfloor d/333\rfloor}$，则严格超过 **99.9%**。该条件尚未普遍证明；固定比例结论也不能排除只差一个盒子的情形。
+- **与上轮比较。** 在原来的三个共同双元素轴假设下，[新截断估计](Ternary/HaloClip.lean)的渐近下界由 $159/160$ 提高到 $891/896\approx99.442\%$。去掉共同轴假设后，若 $d\ge65536$ 且逐窗切割的加权净费用满足附录 BA 的预算，则达到 **99.5%**。这些不是任意维数的无条件百分比下界。
+
 ## 同一覆盖的窗口兼容性（[附录 AZ](paper/gale.tex)）
 
 设总维数为 $d+3$，$T=2^d$，混合覆盖中普通盒和掩码各按一次计价，总数为 $n$。先假定所有普通盒在选定的三个前缀轴上均为双元素侧，掩码任意。
@@ -342,7 +350,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3524 个声明的公理依赖。3333 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，27 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，126 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3663 个声明的公理依赖。3465 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，28 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，128 个仅用 `propext`，1 个仅用 `Quot.sound`，18 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -367,6 +375,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BA](paper/halo.tex) bounds the shortfall on arbitrary prefixes by projected pairs and by window-dependent cuts. Under the preceding mixed bound a fixed fractional deficit forces exponentially many joint marks relative to the square of the price on every prefix. The finite estimates include a conditional 99.9% test. The common-axis asymptotic guarantee improves to 891/896.
 
 [Appendix AZ](paper/gale.tex) rules out the entire tight line as the support of a deficient mixed cover with three common ordinary pair axes. Under the preceding mixed bound the guarantee in that class rises to 555/568, with a finite estimate tending to 159/160. A separate shortfall bound applies to any prefix. The general conjecture remains open.
 

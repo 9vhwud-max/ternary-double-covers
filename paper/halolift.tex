@@ -1,0 +1,103 @@
+\subsection{Choosing an intersection cut separately at each tail window}
+\label{sec:halolift}
+
+Here the prefix is arbitrary. Let $L,M$ be the ordinary list and
+the mask list of a mixed cover in dimension $d+3$, with
+$T=2^d$, $n=|L|+|M|$ and $r=n/T$. At a tail window $x$ let
+$K,m$ count occurrences with odd tail trace in $L,M$,
+respectively, and put $q=K+m$. Form a graph on the ordinary
+occurrences: an edge is present if the two boxes actually intersect
+and the tail of their intersection meets $x$ oddly. This is
+\emph{not} a test on the two endpoint marks alone.
+
+Choose any bipartition of this graph, independently at each $x$.
+Let $u(x)$ count edges within the two classes, and $v(x)$ be
+the larger of the two counts of marked ordinary vertices in
+the classes. Write $C(x)=u(x)-v(x)$, allowing either sign.
+
+\begin{theorem}\label{th:halolift}
+For any such choices,
+\begin{equation}\label{eq:halolift}
+  8-q(x)\le C(x),\qquad
+  D_7=\sum_x(7-q(x))_+\le\sum_x(C(x)-1)_+.
+\end{equation}
+In particular, $\sum_x u(x)\le\sum_x v(x)$ gives $n\ge8T$
+without any lower-dimensional hypothesis.
+\end{theorem}
+
+\begin{proof}
+At a given $x$ write the ordinary list as $A+B$ according to
+the chosen cut. For each of the $64$ prefix extensions $z$ of
+$x$, write $a,b,c$ for the sums over $z$ of the multiplicity
+functions of $A,B,M$. At every point the two ordinary counts
+have equal parity, and $a+b+2c\equiv2\pmod4$.
+Let $j$ count the within-class pairs whose intersection meets
+$z$ oddly. Then $a-b\equiv2j\pmod4$: at a point where the
+ordinary counts are $p,t$ use
+$p-t\equiv 2\bigl(\binom p2+\binom t2\bigr)\pmod4$,
+valid for $p\equiv t\pmod2$, and sum. Hence
+\[
+ ((a+c)\bmod 2)+(j\bmod 2)
+ =((b+c)\bmod 2)+(j\bmod 2)=1.
+\]
+Each marked box contributes to just eight extensions in the
+parity count, since every prefix side has two odd window
+choices. The same is true of every active intersection: it is
+itself a box, with tail equal to the intersection of the
+two tails. Thus $\sum_z j=8u$. Taking the class with fewer
+marks gives $64\le8(m+K-v)+8u$. This proves the local bound;
+sum using $\sum_x q(x)=Tn$.
+\end{proof}
+
+\paragraph{A cut requiring no search.}
+Colour the ordinary occurrences by their tail marks. For
+$i=0,1$ let $e_{ii}$ count active edges with both ends of colour
+$i$. Then $8\le m+e_{00}+e_{11}$. In particular, it suffices
+for full price that $e_{00}+e_{11}\le K$ whenever $K\le7$.
+There is also a bound depending chiefly on the unmarked class:
+\[
+ D_7\le\sum_x(e_{00}(x)-1)_+
+       +\sum_x\min\{b(K(x)),(e_{11}(x)-K(x))_+\},
+\]
+where $b(4)=b(5)=2$, $b(6)=1$, and $b(k)=0$ otherwise.
+Indeed $e_{11}\le\binom K2$, so its excess over $K$ vanishes for
+$K\le3$ and is at most two for $K=4$; for $K\ge5$ use also
+$(7-q)_+\le(7-K)_+$. These tests do not charge edges between
+marked and unmarked vertices.
+
+\paragraph{Weighted compensation.}
+Put $s=s(x)$ for the number of free tail coordinates,
+$W=(20s-4d)_+$ and $R=(4d-20s)_+$.
+Use uniform expectations over the $T^2$ tail windows. Let $B_*$
+count ordinary and mask occurrences with more than $3d/5$ tail
+pairs, as in Section~\ref{sec:galetie}.
+
+\begin{theorem}\label{th:haloliftbudget}
+Suppose $\mathsf{Mix}(d+2)$ holds. For any choice of cuts and
+positive integer $y$,
+\[
+  (128-16r)d\le \mathbb E[WC]+\mathbb E[Rq]
+  \le \mathbb E[WC]+\frac{(100d+y^2)r}{2y}+\frac{4dB_*}{T}.
+\]
+If $d\ge65536$ and $5\mathbb E[WC]\le d$, then
+$200n\ge199\cdot8T$.
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:halolift}, $(4d-20s)(q-8)\le Rq+WC$.
+The left side has expectation at least $(128-16r)d$ by
+$\mathbb E s=d/4$ and $2\mathbb E[sq]\le d(2r-12)$, the
+unrestricted tail-slice estimate of Section~\ref{sec:galetie}.
+For the second inequality use the clipped box estimate there.
+For the numerical result assume $r\le8$, take $y=2560$ and use
+$B_*/T\le1/48$. The upper bound divided by $d$ is then at most
+$1/5+5/16+1/12<16/25$. The condition on $\mathbb E[WC]$
+is a signed budget; windows with $v>u$ can offset others, and
+no cost is charged for $5s\le d$. We do not show that every
+first violation admits cuts meeting this budget.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloLift}:
+\texttt{mark}, \texttt{edge}, \texttt{duality}, \texttt{tailCut},
+\texttt{shortfall}, \texttt{full}, \texttt{parityCost},
+\texttt{brightCap}, \texttt{refined}, \texttt{preclude},
+\texttt{transport}, \texttt{envelope}, \texttt{halfPercent}.\par}

@@ -1,0 +1,88 @@
+\subsection{Removing unmarked ordinary occurrences by an even-line test}
+\label{sec:halopure}
+
+Continue to allow arbitrary prefix sides in the ordinary list $A$.
+Fix a tail window $x$ and write its intersection sizes as
+$w_b=\epsilon_b+2t_b$, with $\epsilon_b\in\{0,1\}$.
+Let $q$ count marks on $A$ and $M$ together, and $a_M$
+the number of prefix singleton sides on marked masks.
+Consider the array
+\[
+                 F(p)=\sum_{b\in A:\,p\in b_{\rm pre}} t_b
+\]
+on the $27$ prefix points. Its line parity in a given direction
+counts, modulo two, the ordinary occurrences with a singleton
+side in that direction meeting the line and with $w_b\equiv2
+\pmod4$. Pair sides in that direction contribute twice.
+
+\begin{theorem}\label{th:halopure}
+If every marked ordinary occurrence has three prefix pairs and
+every axis-parallel line of $F$ has even sum, then
+\[
+                    45\le 3\min(q,9)+2a_M .
+\]
+The hypotheses apply at this window alone. In particular, the
+ordinary occurrences with unmarked tails need not have pair
+prefixes, and their nonzero second digits need not vanish
+individually.
+\end{theorem}
+\begin{proof}
+An array modulo two with all line sums zero is determined by its
+restriction to $\{0,1\}^3$: extend one coordinate at a time,
+using that the third value in a line is the sum of the other two.
+For $i,j,k\in\{0,1\}$ take the product of the pairs
+$\{i,2\},\{j,2\},\{k,2\}$ with weight $F(i,j,k)$.
+Each product has even line sums and meets $\{0,1\}^3$ in its
+specified point alone. Thus these eight weighted products
+represent $F$ modulo two.
+
+Replace each ordinary trace weight by its low bit, padding any
+singleton prefix side of a zero-weight occurrence by an arbitrary
+pair. Add the eight products to the masks. This changes the
+pointwise mixed totals by multiples of four, since the removed
+ordinary array was $2F$. The added products are only a certificate
+at this window, not new boxes of the cover. In the notation of
+Section~\ref{sec:flarepick} they cost nothing in $b$ or $a$.
+There are now only pair prefixes on the ordinary side, so the
+local bounds there give $45\le3(K+b)+2a_M$ and $a_M\ge9$.
+Use $K+b\le q$ for $q\le9$, and the latter bound for $q\ge9$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloPure}:
+\texttt{determined}, \texttt{completion}, \texttt{balancedOfLines},
+\texttt{pureCap}, \texttt{purePrice}.\par}
+
+\paragraph{Complementing all singleton sides.}
+There is a strictly more general test at the same price.
+In every ordinary prefix replace each singleton by its two-letter
+complement, leaving pairs unchanged and retaining the full
+weights $w_b$. Write $P'$ for the resulting ordinary array
+and $P$ for its original value. Define
+\[
+                         G=(P+3P')/2 .
+\]
+Then $G$ is an integer array. If all its line sums are even,
+the conclusion of Theorem~\ref{th:halopure} holds
+\emph{without any condition on the marked ordinary sides}.
+
+Indeed $P$ is even by the mixed equation. Modulo two, changing
+sides along one direction applies the linear map
+$f(i)\mapsto f(i)+\sum_j f(j)$ on each line: a singleton indicator
+is complemented and a pair indicator is unchanged. Thus $P'$ too
+is even. Since $P'+2G\equiv P\pmod4$, use the same eight-product
+construction with $G$ and apply the pair-prefix estimates.
+If the marked ordinary sides were already pairs, let $F'$ denote
+the array of half-weights $t_b$ on the modified prefixes.
+The low bits are then unchanged, so $G\equiv F+F'\pmod2$;
+$F'$ automatically has even lines. This proves the extension.
+
+For strictness, in dimension three let $J=\{1,2\}$. Take two
+copies of each of $\{1\}\times J\times J$ and
+$\{2\}\times J\times J$. Use the seven other products in the
+partition by $\{0\},J$ as masks, omitting $J^3$.
+All four ordinary occurrences are marked, with four singleton
+sides in total, but $G$ has even line sums.
+
+{\small\raggedright Lean: \texttt{Ternary.HaloPure}:
+\texttt{absorb}, \texttt{changedEven}, \texttt{swapCap},
+\texttt{ofPure}, \texttt{strict}.\par}

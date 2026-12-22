@@ -1,0 +1,55 @@
+\subsection{Paying for blocked windows by projected intersections}
+\label{sec:haloliftaxis}
+
+Keep the notation of Section~\ref{sec:haloaxis}. For each axis
+$i$, take the ordinary occurrences singleton on $i$ and delete
+that coordinate, obtaining a list $L_i$. Join two occurrences
+when their \emph{projected} boxes intersect and neither contains
+the other. Thus even distinct occurrences with identical
+projections are not joined. No agreement of their deleted letters
+is required. Write $e_i$ for the number of edges. Fix an arbitrary
+bipartition of $L_i$, independent of the window, and let $u_i$
+count its within-class edges.
+
+\begin{theorem}\label{th:haloliftaxis}
+Put $C=\sum_i\min\{3u_i,e_i\}$. For every mixed cover,
+\[
+  \mathcal B\le T'\sum_i u_i,\qquad
+  3\mathcal B\le T'C\le T'\sum_i e_i .
+\]
+If $\mathsf{Mix}(D-1)$ holds and $n+g=2^D$ with $g\ge0$, then
+\[
+  12Dg+5\sum_{b\in A}(D-p_b)\le2D|A|+2C.
+\]
+In particular, under $5\sum_{b\in A}p_b\le3D|A|$ one needs
+$6Dg\le C$. A cut with $C<6D$ therefore excludes a violation
+under that width condition.
+\end{theorem}
+\begin{proof}
+The point multiplicities of $L_i$ are even by
+\eqref{eq:haloaxislocal} applied at point windows. At a blocked
+window no vertex is marked, but the sum of all traces is two
+modulo four. For a cut into lists $X,Y$, let $a,b$ be their
+trace sums and $j$ the number of within-class pairs whose
+projected intersection has odd trace. As in
+Section~\ref{sec:halolift}, $a-b\equiv2j\pmod4$, since the
+two point multiplicities have equal parity. Now $a,b$ are even
+and $a+b\equiv2\pmod4$, so $j$ is odd. Containment pairs cannot
+contribute: their intersection is an unmarked endpoint.
+
+Thus every cut leaves at least one marked edge inside its
+classes. In particular there are at least three marked edges,
+since any graph with at most two edges is bipartite.
+Equivalently this last bound follows directly from the
+even-list marked-edge inequality. Each projected edge can be
+marked on exactly $T'$ windows. Consequently
+$3\sum_x B_i(x)\le T'\min\{3u_i,e_i\}$.
+Sum over $i$ and substitute in~\eqref{eq:haloaxis}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloLiftAxis}:
+\texttt{coldCut}, \texttt{projected}, \texttt{balanced},
+\texttt{cleanTotal}, \texttt{cleanCount}, \texttt{axisCut},
+\texttt{axisAll}, \texttt{debtCut}, \texttt{debtAll},
+\texttt{projectedCut}, \texttt{projectedAll}, \texttt{best},
+\texttt{global}, \texttt{pressure}, \texttt{sparse}.\par}

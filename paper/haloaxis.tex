@@ -1,0 +1,84 @@
+\subsection{Blocked windows on single-axis projections}
+\label{sec:haloaxis}
+
+Let $(A,M)$ be any mixed cover in dimension $D\ge1$.
+Write $T'=2^{D-1}$ and $n=|A|+|M|$. Here we leave out one
+axis $i$ at a time. In a window $x$ of the other $D-1$ axes
+the trace of a box is its projected intersection size. As before,
+mark an occurrence if this trace is odd. Write $K$ for the number
+of ordinary marks and $R,U$ for the marks singleton on $i$ among
+ordinary occurrences and masks, respectively. Let $S$ be the sum
+of the traces of \emph{all} ordinary occurrences singleton on $i$.
+Set
+\[
+ B_i(x)=\ind_{\{R=0,\ S\equiv2\bmod4\}},\qquad
+ \mathcal B=\sum_{i,x}B_i(x).
+\]
+Unlike just counting the second digits, this excludes every
+window containing even one marked ordinary singleton on $i$.
+
+\begin{theorem}\label{th:haloaxis}
+Suppose $\mathsf{Mix}(D-1)$ and $n+g=2^D$ with $g\ge0$.
+Writing $p_b$ here for the number of pair sides of an ordinary box,
+\begin{equation}\label{eq:haloaxis}
+ 12DT'g+5T'\sum_{b\in A}(D-p_b)\le2DT'|A|+6\mathcal B .
+\end{equation}
+For $j=\lfloor D/5\rfloor$ this implies the following
+density estimate under the same hypotheses
+\[
+ \frac{g}{2^D}\le\frac{\mathcal B}{D4^D}
+                  +\frac13\left(\frac{243}{256}\right)^j.
+\]
+The last term is unnecessary if
+$256^j |A|\ge2\cdot243^j\,2^D$ or, more generally,
+$5\sum_{b\in A}p_b\le3D|A|$. In either case
+$\mathcal B<D2^D$ suffices to exclude a violation.
+\end{theorem}
+
+\begin{proof}
+At each of the three letters on axis $i$, the ordinary trace
+plus twice the mask trace is two modulo four, since $x$ has
+odd size. We claim
+\begin{equation}\label{eq:haloaxislocal}
+ R\equiv0\pmod2,\qquad 6\le2K+R+6U+6B_i(x).
+\end{equation}
+An ordinary pair contributes twice its trace to the sum on the
+three letters, proving the parity claim. If $R>0$, then
+$K\ge R\ge2$, as required. If $R=0$ and $U=B_i(x)=0$, then
+$S\equiv0\bmod4$. Summing the three equations modulo four
+gives $2K\equiv2\bmod4$: all mask terms vanish in that sum.
+The possibility $K=1$ is excluded by evenness of the ordinary
+trace at each letter of the marked side. Thus $K\ge3$, proving
+the claim.
+
+Write $a_i,m_i$ for the numbers of ordinary occurrences and
+masks singleton on $i$. Each occurrence is marked on exactly
+$T'$ windows. Summation of~\eqref{eq:haloaxislocal} yields
+\[
+ 6(T')^2\le2T'|A|+T'a_i+6T'm_i+6\sum_x B_i(x).
+\]
+The three slices have total price $2n-a_i-m_i\ge3T'$.
+Eliminating $m_i$ and summing on $i$ proves~\eqref{eq:haloaxis}.
+When $5\sum p_b\le3D|A|$, this gives $\mathcal B\ge2DT'g$.
+
+For the volume criterion write $D=5j+r$, $0\le r<5$,
+$k=\lfloor3D/5\rfloor$. The integer tangent from
+Section~\ref{sec:halovol}, summed on $A$ alone, gives
+\[
+ 2^k\left(|A|+\sum_{b\in A}p_b\right)
+       \le 2^kk|A|+2\cdot3^D .
+\]
+The five inequalities
+$5\cdot3^r\le(3r+5-5\lfloor3r/5\rfloor)\,2^{r+\lfloor3r/5\rfloor}$
+show that $256^j|A|\ge2\cdot243^j\,2^D$ implies
+$10\cdot3^D\le(3D+5-5k)\,2^k|A|$. Substitution proves the
+desired width bound. Otherwise discard the nonnegative sum
+in~\eqref{eq:haloaxis} and use $|A|<2(243/256)^j2^D$.
+This gives the stated density estimate.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloAxis}:
+\texttt{sliceMixed}, \texttt{localPrice}, \texttt{charge},
+\texttt{counts}, \texttt{slot}, \texttt{allFlags},
+\texttt{global}, \texttt{width}, \texttt{pressure},
+\texttt{sparse}, \texttt{density}.\par}

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3333
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3465
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -212,8 +212,15 @@ jobs:
           grep -Fxq "'Ternary.FlareLimit.high' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Flare.sizes' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FlareAtom.addition' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 3524
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3524
+          grep -Fxq "'Ternary.Halo.groupRaw' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Halo.atPoint' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Halo.measure' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.HaloLiftAxis.projected' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Halo.incMod' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HaloPure.strict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HaloClip.decreases' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 3663
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3663
 
   independent-checks:
     runs-on: ubuntu-latest

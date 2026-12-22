@@ -1,0 +1,164 @@
+\subsection{Clipping at \texorpdfstring{$17/29$}{17/29} with an arbitrary price threshold}
+\label{sec:haloclip}
+
+Let $(A,M)$ be mixed in dimension $d+3$, let $T=2^d$,
+$r=(|A|+|M|)/T$ and assume $\mathsf{Mix}(d+2)$.
+Use any three prefix axes. For a tail window $x$ let $q=q(x)$
+count marks on both lists, and let $s=s(x)$ count free axes.
+Put $Y=d-4s$ and $B=R(A)+R(M)$ as in Section~\ref{sec:halovol}.
+For any integer $k\ge0$, set
+\[
+ H_k=\sum_x(q(x)-k)_+,\qquad
+ F_k(d,y)=(11136+1740k)d+25984+(3200+580k)y^2 .
+\]
+
+\begin{theorem}\label{th:haloclip}
+For every positive integer $y$,
+\begin{equation}\label{eq:halothreshold}
+ 55680yd\le6960ydr+400ydH_k/T^2+F_k(d,y)+1920ydB/T.
+\end{equation}
+In particular the following tests require no common pair axes.
+\begin{itemize}
+\item If $d\ge65536$ and $\sum_x(7-q(x))_+\le T^2$, then
+$r\ge63/8$.
+\item If $d\ge5000000$ and $5H_9\le4T^2$, then
+$r/8\ge497/500=99.4\%$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+For $r\ge8$ the inequality is immediate; assume $r\le8$.
+With uniform averages on the $T^2$ tail windows we have
+$\mathbb E q=r$, $\mathbb E Y=0$, $\mathbb E Y^2=3d$ and
+$\mathbb E(qY)\ge(24-3r)d$ by~\eqref{eq:galetiecov}.
+We first claim that for $Z=(29Y-5d)_+=(24d-116s)_+$,
+\begin{equation}\label{eq:halotrunc}
+ 4u\,\mathbb E(qZ)\le(1392d+3248+u^2)r+96udB/T
+\end{equation}
+for any positive integer $u$. An occurrence outside the exceptional
+class has at least $m=\lceil12d/29\rceil$ singleton tail sides.
+On its $T$ marked windows, $s$ is the sum of one independent fair
+bit per singleton. Since $Z$ decreases in $s$, discard all but
+$m$ bits and let their sum be $S$. Then
+\[
+  4u Z\le 4u(58m-116S)_+ \le (58m-116S+u)^2 .
+\]
+The last expression averages to $3364m+u^2\le1392d+3248+u^2$.
+This uses both the one-sided square and the reduction to the
+smallest admissible number of bits. On the exceptional occurrences
+use $Z\le24d$. Summing proves~\eqref{eq:halotrunc}.
+
+The local bound is
+\[
+  29(q-k)Y\le5d(q-k)_+ + qZ+29k(-Y)_+ .
+\]
+For $Y\ge0$ use $29Y\le5d+Z$, and otherwise use $q\ge0$.
+Multiply by $4y$, apply $4y(-Y)_+\le(Y-y)^2$, take averages,
+and multiply by $20$. Now use~\eqref{eq:halotrunc} at $u=20y$,
+bounding $r$ by eight there. This yields~\eqref{eq:halothreshold}.
+For the first numerical test substitute
+$H_7/T^2=r-7+T^{-2}\sum_x(7-q(x))_+$ and take $y=460$.
+For the second take $k=9$, $y=4000$. In both cases use
+$B/T\le1/50000$.
+\end{proof}
+
+\paragraph{Capping the local price, with surpluses retained.}
+Let $a=a(x)$ be the sum of the numbers of prefix singletons
+over \emph{all} marked occurrences, ordinary and mask. Define
+\[
+ C(x)=3\min(q,9)+2a,\qquad \pi(x)=(45-C(x))_+,\qquad
+ N=\left(45T^2-\sum_x C(x)\right)_+ .
+\]
+In particular $N\le\sum_x\pi(x)$, with a potentially strict saving
+when some prices exceed $45$.
+
+\begin{theorem}\label{th:haloprice}
+Without any common-axis hypothesis,
+\begin{align}
+ 117T^2+3H_9 &\le 15rT^2+N,\label{eq:halohigh}\\
+ 213840yd &\le26880ydr+400ydN/T^2+3F_9(d,y)
+                 +5760ydB/T .\label{eq:halonet}
+\end{align}
+If $d\ge5000000$ and $4N\le T^2$, then $r/8>159/160$.
+In particular $4\sum_x\pi(x)\le T^2$ suffices for this conclusion.
+\end{theorem}
+\begin{proof}
+The three sets of fixed-prefix slices give $\mathbb E a\le6r-36$.
+Sum $C(x)+3(q-9)_+=3q+2a$ and then use
+$\sum_x C(x)\ge45T^2-N$. This gives~\eqref{eq:halohigh}.
+Substitution into~\eqref{eq:halothreshold} proves~\eqref{eq:halonet};
+use $y=4000$ and $B/T\le1/50000$ for the strict inequality.
+\end{proof}
+
+\paragraph{A stronger result when the three axes are common.}
+If every ordinary occurrence has three prefix pairs, then
+$q\ge7$ and $3(q-9)_+\le\delta$ with $\delta=3q+2a-45\ge0$
+by Section~\ref{sec:galetie}. Thus $N=0$. We can also improve
+the finite error by using both ends of the band:
+\[
+ 29(q-8)Y\le29|Y|+\tfrac53 d\delta+qZ.
+\]
+Indeed for $Y<0$ use $q\ge7$, and for $Y\ge0$ use
+$29Y\le5d+Z$ on $(q-9)_+$. Multiplying by $6y$, applying
+$2y|Y|\le Y^2+y^2$, and using
+$\mathbb E\delta\le15r-117$ gives
+\[
+ 5346yd\le672ydr+87(3d+y^2)+6y\,\mathbb E(qZ).
+\]
+Use~\eqref{eq:halotrunc} at $u=20y$ and $r\le8$ as before:
+\begin{equation}\label{eq:halocommon}
+ 71280yd\le8960ydr+14616d+25984+4360y^2+1920ydB/T .
+\end{equation}
+This is automatic when $r>8$. By~\eqref{eq:halovol},
+$B/T\le52(3^{29}/2^{46})^{\lfloor d/29\rfloor}$. Hence the
+asymptotic lower bound on $r/8$ with these hypotheses is
+$891/896$ (about $99.442\%$), by taking $y$ of order $\sqrt d$.
+More explicitly, using $B/T\le1/50000$, $y=610$ gives
+$r/8>159/160$ for $d\ge111111$, and $y=974$ gives
+$r/8\ge497/500$ for $d\ge283000$.
+
+{\small\raggedright Lean: \texttt{Ternary.HaloClip}:
+\texttt{clippedBox}, \texttt{truncate}, \texttt{threshold},
+\texttt{general}, \texttt{anyPrefix}, \texttt{highFour},
+\texttt{net\_le\_gap}, \texttt{excessBound}, \texttt{priced},
+\texttt{beyondNet}, \texttt{beyondPrice}, \texttt{capped},
+\texttt{clipped}, \texttt{envelope}, \texttt{beyond},
+\texttt{ninetyNineFour}.\par}
+
+\subsection{A squared-deficit test from actual pairs}
+\label{sec:haloclipvar}
+
+Keep $\mathsf{Mix}(d+2)$ but allow an arbitrary prefix again.
+For each occurrence $b$ write $W_b$ for its set of marked tail
+windows. Count \emph{ordered} pairs, including the diagonal, and put
+\[
+ U=\sum_{b,c\in A+M}|W_b\cap W_c|=\sum_x q(x)^2 .
+\]
+The equality counts a window together with two marks on it.
+This is a joint mark count, not an intersection count in the
+original ternary space.
+
+\begin{theorem}\label{th:haloclipvar}
+If $n+g=8T$ with $g\ge0$, then
+\[
+                         n^2+3d g^2\le U .
+\]
+In particular, $U<n^2+3d$ suffices for $n\ge8T$. If $d>0$ and
+$z$ is a positive integer, then $z^2(U-n^2)\le 3dT^2$ implies
+$n/(8T)\ge1-1/(8z)$. Thus any sequence with
+$U-n^2=o(dT^2)$ has asymptotic lower bound one for the price ratio.
+\end{theorem}
+\begin{proof}
+By~\eqref{eq:galetiecov}, $\mathbb E(qY)\ge3dg/T$.
+Use the square
+\[
+  0\le\mathbb E(Tq-n-gY)^2=U-n^2-2Tg\,\mathbb E(qY)+3dg^2
+    \le U-n^2-3dg^2 .
+\]
+For a strict violation $g$ is a positive integer. The relative test
+follows from $zg\le T$ when $n\le8T$ and is automatic otherwise.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloClip}:
+\texttt{doubleCount}, \texttt{variance}, \texttt{sparse},
+\texttt{relative}.\par}

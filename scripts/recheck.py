@@ -641,6 +641,34 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def halo():
+    # Per-occurrence charges on the 27 prefix lines.
+    for sides in product((1, 2), repeat=3):
+        k = sum(sides[i-1]*sides[i-2] for i in range(3))
+        r = sum(sides[i-1]*sides[i-2] for i in range(3) if sides[i] == 1)
+        check(2*k+r == (9, 14, 20, 24)[sides.count(2)], "BA line price")
+        check(2*k+r+4*sides.count(1) <= 24 and 6*r <= 24, "BA discount")
+    # Check both the finite block gain and the worst remainder.
+    for k in range(1, 101):
+        a, b = 64*k+1, 64*k
+        x, y, h = 4*a*a, 4*b*b, 3*a*a+b*b
+        check(256*k*x**(3*k+1)*y**k >= (256*k+1)*h**(4*k+1),
+              "BA block rate")
+        check(2*y**(4*k) >= h**(4*k), "BA tail rate")
+    x, y, h = 4*499**2, 4*498**2, 3*499**2+498**2
+    check(2000*x**250*y**83 >= 2001*h**333 and 499**664 <= 4*498**664,
+          "BA per-mille rate")
+    for d in range(8):
+        for a, b in ((1, 1), (3, 1), (499, 498)):
+            weights = [a**(d-s)*b**s for s in range(d+1)]
+            total = sum(comb(d, s)*3**(d-s)*v*v for s, v in enumerate(weights))
+            check(total == (3*a*a+b*b)**d, "BA square sum")
+            for c, w in enumerate(weights):
+                for s, v in enumerate(weights):
+                    check((a+c*(a-b))*w <= a*v+s*(a-b)*w, "BA tangent")
+    print("Appendix BA: prefix line charges, product weights and exponential rates verified")
+
+
 def gale():
     # Keep all four windows of AY's cold witness together.
     letters = {0, 1, 2}
@@ -1804,6 +1832,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    halo()
     gale()
     flare()
     ember()

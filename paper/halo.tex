@@ -1,0 +1,247 @@
+\section{Shortfall and concentration at arbitrary prefixes}
+\label{app:halo}
+
+Let $(A,M)$ be a mixed cover: the ordinary list $A$ contributes
+one per incidence and the masks $M$ contribute two, for total
+multiplicity two at each point. The price is $n=|A|+|M|$.
+Write $D=d+3$ and $T=2^d$. Choose \emph{any} three coordinates
+as prefix, by ordering them first. A tail window $x$ fixes each of
+the other coordinates to one letter or leaves it free. There are
+$T^2$ such windows. Write $s(x)$ for the number of free coordinates
+and $q(x)$ for the number of occurrences, from both lists,
+with odd tail trace (the marks). In particular $\sum_x q(x)=Tn$.
+
+We give two bounds for the shortfall
+$D_7=\sum_x(7-q(x))_+$ which need neither common pair axes
+nor any inductive hypothesis. The first uses projected pairs
+on $27$ lines; the second allows a different cut of the actual
+intersection graph at every window. We then show that under
+$\mathsf{Mix}(D-1)$, a fixed fractional deficit requires
+exponential growth of the normalized second moment on
+\emph{every} prefix. The smaller-dimensional hypothesis is
+automatic at a first mixed violation. It is not a hypothesis
+on the shapes of the boxes.
+
+\input{halovol.tex}
+\input{haloaxis.tex}
+\input{haloliftaxis.tex}
+\input{haloclip.tex}
+\input{halopure.tex}
+
+\subsection{From 27 lines to width-free costs}
+\label{sec:halolines}
+
+For each of the $27$ prefix lines $\ell$, say along $u$ at
+$v=j,w=k$, take the ordinary occurrences singleton on $u$
+whose other two prefix sides contain $j,k$. Project these
+occurrences to their tails, retaining multiplicities, to form
+a list $L_\ell$. Let $e(L)$ count unordered pairs of distinct
+occurrences with intersecting boxes in $L$. Set
+\[
+ V=\sum_\ell |L_\ell|,\qquad E=\sum_\ell e(L_\ell).
+\]
+The intersection is tested in the tail, not on the deleted
+prefix. Let $\alpha(A)$ count singleton prefix sides on all
+ordinary occurrences. Write $a_A,a_M$ for the corresponding
+counts on marks at $x$, so $a=a_A+a_M$ in the definition of
+$\pi$ in Section~\ref{sec:haloclip}.
+
+\begin{theorem}\label{th:halowidthfree}
+For every prefix of a mixed cover,
+\begin{equation}\label{eq:halowidthfree}
+ 9D_7\le TE,\qquad \sum_x\pi(x)\le2T(V+E),\qquad
+ 81T+2\alpha(A)\le12n+E .
+\end{equation}
+In particular $15T+E\le2\alpha(A)$ gives $n\ge8T$.
+\end{theorem}
+
+\begin{proof}
+Fix $x$. On $\ell$ let $K$ count the ordinary marks meeting
+the two transverse requirements, with no restriction on $u$.
+Let $R$ count those singleton on $u$, and $U_\ell$ count
+mask marks meeting the same two requirements and singleton
+on $u$. Let $S$ sum the traces of all members of $L_\ell$.
+As in~\eqref{eq:haloaxislocal}, $S$ and $R$ are even. Write
+\[
+ z_\ell=(S/2)\bmod2,\quad c_\ell=z_\ell\ind_{\{R=0\}},
+ \qquad Z=\sum_\ell z_\ell,\quad C_0=\sum_\ell c_\ell .
+\]
+The three point equations summed along the line give
+$K+U_\ell+z_\ell\equiv1\pmod2$: the ordinary contribution
+modulo four is $2K-S$ and the mask contribution is $2U_\ell$.
+Thus $6\le2K+R+6U_\ell+6c_\ell$. Indeed $R>0$ implies
+$K\ge R\ge2$, and if $R=U_\ell=c_\ell=0$ then $K$ is odd
+but cannot be one by point parity.
+
+An ordinary mark with $0,1,2,3$ prefix pairs contributes
+$9,14,20,24$, respectively, to $\sum_\ell(2K+R)$, at most
+$24$ minus four per singleton. A mask mark contributes at most
+$24$ to $\sum_\ell6U_\ell$. Consequently
+\begin{equation}\label{eq:halodark}
+ 162+4a_A\le24q+6C_0,\qquad 3(7-q)_+\le C_0 .
+\end{equation}
+For the second inequality, if $q\le6$ use $27-4q\ge3(7-q)$.
+
+To control $\pi$ we use both orders of the two axes within each
+plane. At $v=j$ let $L_w(j)$ count ordinary marks singleton
+on $w$ containing $j$ on $v$, and let $P_v(j)$ count mask marks
+containing $j$ there and singleton on both $u,w$. We have
+$L_w(j)\ne1$, since an isolated such mark gives $R=1$ on a
+line along $w$ through its $u$ side. Summing the line parity
+along $u$ over $k$ shows that $L_w(j)+P_v(j)+\sum_k z_{u,j,k}$
+is odd, since a pair on $w$ contributes twice.
+Thus $3\le L_w(j)+3P_v(j)+3\sum_k z_{u,j,k}$.
+
+Write $A_w$ for the number of ordinary marks singleton on $w$,
+$P_v=\sum_j P_v(j)$ and $Z_u$ for the sum of $z_\ell$ along
+direction $u$. Sum over $j$ and also interchange $u,w$ to obtain
+\[
+ 9\le 2A_w+3P_v+3Z_u,\qquad
+ 9\le 2A_u+3P_v+3Z_w .
+\]
+Each $A_w$ is zero or at least two by the same isolation argument.
+Over the three choices of $v$, $\sum_v P_v\le a_M$: a mask
+mark with $0,1,2,3$ pairs contributes $3,2,0,0$, respectively.
+Cyclic summation gives $27\le 2a_A+3a_M+3Z$.
+If $Z=0$ and $a_A\le3$, then every $P_v\ge3$, since otherwise
+both $A_u$ and $A_w$ would be at least two. The same conclusion
+holds when $Z\le1$ and $a_A=0$, by choosing the order with
+zero directional charge.
+
+We claim $\pi\le6Z$. For $Z=0$, \eqref{eq:halodark} gives $q\ge7$.
+If $a_A=0$, Theorem~\ref{th:halopure} applies: on each line all
+singleton traces are even and the sum of their halves is even.
+Otherwise $a_A\ge2$, ruling out $q=7$. At $q=8$, either
+$a_A\le3$ and $a_M\ge9$, or $a_A\ge4$ and
+$3a\ge27+a_A$; both give $a\ge11$. For $q\ge9$ use $a\ge9$.
+If $Z=1$, then $q\ge7$ and $a\ge9$, using $3a\ge24+a_A$
+for $a_A>0$ and the two orders for $a_A=0$. Finally if $Z\ge2$,
+then $a\ge9-Z$ and $3(7-q)_+\le Z$, so $\pi\le6+3Z\le6Z$.
+
+For the passage to actual pairs, the list $L_\ell$ has even
+multiplicity at every tail point by the parity of $R$ at point
+windows. Retain an edge at $x$ if its intersection has odd trace,
+and denote the number retained by $e_\ell(x)$. The odd-degree
+vertices are precisely the marks, since a point of even multiplicity
+contributes odd degree at each member there. Also
+$e_\ell(x)\equiv S/2\pmod2$ by $\binom{2t}{2}\equiv t\pmod2$.
+When there is only one edge both endpoints are marked. Hence
+$3z_\ell\le R+e_\ell(x)$ and $3c_\ell\le e_\ell(x)$.
+Every member and every nonempty intersection is marked exactly
+$T$ times. Therefore
+\[
+               3\sum_x C_0\le TE,\qquad 3\sum_x Z\le T(V+E).
+\]
+Sum the local bounds, using $\sum_x a_A=T\alpha(A)$.
+\end{proof}
+
+With $\mathsf{Mix}(d+2)$, Theorems~\ref{th:haloclip}
+and~\ref{th:haloprice} now give two tests. For $d\ge65536$,
+$E\le9T$ implies $n/T\ge63/8$. For $d\ge5000000$,
+$24\sum_x Z\le T^2$ implies $n/(8T)>159/160$; in particular
+$8(V+E)\le T$ suffices.
+
+{\small\raggedright Lean: \texttt{Ternary.Halo}:
+\texttt{line}, \texttt{neverOne}, \texttt{slab}, \texttt{discount},
+\texttt{price}, \texttt{localCost}, \texttt{arbitrary}, \texttt{beyond},
+\texttt{darkPrice}, \texttt{coldSpot}, \texttt{shortage},
+\texttt{balanced}, \texttt{measure}, \texttt{graph}, \texttt{invoice},
+\texttt{widthFree}, \texttt{fewEdges}, \texttt{jointLimit},
+\texttt{settle}.\par}
+
+\input{halolift.tex}
+
+\subsection{An exponential obstruction to a fixed fractional deficit}
+\label{sec:halotilt}
+
+Keep the ordered overlap count $U=\sum_x q(x)^2$ of
+Theorem~\ref{th:haloclipvar}. In particular $U$ is not the
+projected edge count $E$. The variance test uses only a
+linear function of the number of free coordinates. We now
+use a product weight to amplify a shift of its mean.
+
+\begin{theorem}\label{th:halotilt}
+Assume $\mathsf{Mix}(d+2)$. For every prefix and every positive
+integer $k$, put $j=\lfloor d/(4k+1)\rfloor$. Then
+\begin{equation}\label{eq:halotilt}
+ \frac{n}{8T}\le\frac{12k+3}{12k+4}
+ \quad\Longrightarrow\quad
+ 2(256k)^j U\ge (256k+1)^j n^2 .
+\end{equation}
+For the one-per-mille threshold we have the stronger estimate
+\begin{equation}\label{eq:halopermille}
+ 1000n\le999\cdot8T\quad\Longrightarrow\quad
+ 4\cdot2000^{\lfloor d/333\rfloor}U
+       \ge2001^{\lfloor d/333\rfloor}n^2 .
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Take integers $a\ge b>0$ and $0\le c\le d$.
+Write $W(s)=a^{d-s}b^s$. The first differences satisfy
+$a(W(t)-W(t+1))=(a-b)W(t)$ for $t<d$, and are nonincreasing.
+Summing from $s$ to $c$ or from $c$ to $s$ gives
+\[
+       (a+c(a-b))W(c)\le aW(s)+s(a-b)W(c).
+\]
+For $(d-c)n\le6dT$, the tail-slice bound gives
+$\sum_x s(x)q(x)\le dT(n-6T)\le cTn$. Multiply the preceding
+inequality by $q(x)$ and sum to get
+$\sum_x q(x)W(s(x))\ge TnW(c)$. The square sum of $W$ is
+$(3a^2+b^2)^d$, by the three fixed choices and one free choice
+per coordinate. Cauchy--Schwarz gives
+\begin{equation}\label{eq:halogeom}
+           U(3a^2+b^2)^d\ge n^2\,4^d W(c)^2 .
+\end{equation}
+
+Write $d=(4k+1)j+r$, $0\le r\le4k$, and take $c=kj+r$.
+Since $d-c=(3k+1)j$, the price hypothesis in~\eqref{eq:halotilt}
+gives $(d-c)n\le6dT$. Choose $a=64k+1$, $b=64k$ and put
+\[
+ H=3a^2+b^2,\quad h=128k+1,\quad
+ X=4a^2=H+h,\qquad Y=4b^2=H-3h.
+\]
+Then $4^dW(c)^2=(X^{3k+1}Y^k)^jY^r$. We show
+\[
+ 256k X^{3k+1}Y^k\ge(256k+1)H^{4k+1},
+ \qquad 2Y^r\ge H^r.
+\]
+Indeed $128kh\le H\le132kh$ and
+$H^4-X^3Y=6h^2H^2+8h^3H+3h^4\le17h^2H^2$.
+By Bernoulli's inequality and $X/H\le2$,
+\[
+ \frac XH\left(\frac{X^3Y}{H^4}\right)^k
+ \ge \frac XH\left(1-\frac{17kh^2}{H^2}\right)
+ \ge 1+\frac hH\left(1-\frac{34}{128}\right)
+ \ge 1+\frac1{256k}.
+\]
+Also $(Y/H)^r\ge1-3rh/H\ge1/2$. Substitution
+in~\eqref{eq:halogeom} gives~\eqref{eq:halotilt}.
+
+For~\eqref{eq:halopermille} take $k=83$ and use $a=499$,
+$b=498$ instead. With $H=3a^2+b^2$, $X=4a^2$, $Y=4b^2$,
+the two integer checks are
+$2000 X^{250}Y^{83}\ge2001H^{333}$ and
+$499^{664}\le4\cdot498^{664}$. The latter implies
+$H^r\le4Y^r$ for every $r\le332$. Apply~\eqref{eq:halogeom}
+again.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloTilt}:
+\texttt{tangent}, \texttt{squares}, \texttt{cauchy},
+\texttt{heavy}, \texttt{geometric}, \texttt{bernoulli},
+\texttt{blockRate}, \texttt{tailRate}, \texttt{scale},
+\texttt{concentration}, \texttt{exclude}, \texttt{exponential},
+\texttt{perMille}.\par}
+
+\paragraph{Scope.}
+For example, under the smaller-dimensional hypothesis, finding
+even one prefix below the overlap threshold in~\eqref{eq:halopermille}
+gives strictly more than $99.9\%$ of the target. More generally
+if a sequence satisfying that hypothesis admits one prefix per
+dimension with $U/n^2=\exp(o(d))$, its price ratios have limit
+inferior at least one: first fix $k$ in~\eqref{eq:halotilt}, then
+let $k$ increase. This is not a finite full-price theorem. We do
+not bound $U$ from above for an arbitrary cover, nor show that
+one prefix must meet a full compensation test. In particular a
+deficit of just one occurrence is not a fixed fractional deficit.

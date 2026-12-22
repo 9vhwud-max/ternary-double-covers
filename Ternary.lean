@@ -116,6 +116,11 @@ import Ternary.FlareCut
 import Ternary.FlareFlux
 import Ternary.FlareLimit
 import Ternary.Gale
+import Ternary.HaloSum
+import Ternary.HaloScale
+import Ternary.HaloExponential
+import Ternary.HaloLiftAxis
+import Ternary.HaloLift
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -290,6 +295,8 @@ import Ternary.Gale
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Halo.widthFree`, `settle`: count projected edges at any three-axis prefix.
+* `Ternary.HaloTilt.concentration`, `perMille`: exponential overlap forced by a fixed deficit.
 * `Ternary.Gale.tightPrice`, `exactObstruction`: simultaneous tight windows force full price.
 * `Ternary.Gale.uniform`, `envelope`, `ninetyNine`: joint bounds beyond the two-statistic limit.
 * `Ternary.Gale.general`, `exterior`: unrestricted shortfalls and exterior prefix prices.

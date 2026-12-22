@@ -1,0 +1,83 @@
+\subsection{Width estimates with no prefix hypothesis}
+\label{sec:halovol}
+
+Take any mixed cover $(A,M)$ on $D=d+3$ axes and write
+$n=|A|+|M|$. We give a bound for the extreme tail of the width
+distribution, then an estimate on the entire distribution. Neither
+requires common pair axes or a shortfall test.
+
+\paragraph{The exceptional width class.}
+Write $R(L)$ for the number of occurrences in $L$ having more than
+$17d/29$ pair sides among the $d$ tail coordinates. Put
+$j=\lfloor d/29\rfloor$. Without any hypothesis on smaller dimensions,
+\begin{align}
+ 2^{\lfloor 17d/29\rfloor+1}(R(A)+2R(M)) &\le 54\cdot 3^d,\label{eq:halovolraw}\\
+ (2^{46})^j(R(A)+2R(M)) &\le 52(3^{29})^j\,2^d.\label{eq:halovol}
+\end{align}
+Each exceptional box has volume at least $2^{\lfloor 17d/29\rfloor+1}$,
+and counting incidences with mask weight two gives exactly $2\cdot 3^D$.
+For $d=29j+r$ use the $29$ integer inequalities
+$54\cdot 3^r\le52\cdot2^{r+\lfloor17r/29\rfloor+1}$
+for $0\le r<29$. This gives the second estimate. In particular,
+for $d\ge20000$,
+\[
+                 50000(R(A)+R(M))\le 2^d,
+\]
+since $j\ge672$, $3^{29}<2^{46}$ and
+$50000\cdot54(3^{29})^{672}\le(2^{46})^{672}$.
+
+\paragraph{A tangent bound for all widths.}
+Here use the full $D$ coordinates, without distinguishing a prefix.
+For each occurrence $b$ let $p_b$ be its number of pair sides
+\emph{plus one if it is a mask}. Thus boxes counted with their
+actual multiplicities have volumes $2^{p_b}$. For an integer
+$k\ge0$ put
+\[
+ W_k=|M|+\sum_{b\in A+M}\bigl((k-1-p_b)_++(p_b-k-1)_+\bigr),
+ \qquad (a)_+=\max(a,0).
+\]
+In particular a narrow ordinary box earns one unit per missing
+pair below $k-1$.
+
+\begin{theorem}\label{th:halovolwidth}
+If $\mathsf{Mix}(D-1)$ holds, then for every $k\ge0$,
+\begin{equation}\label{eq:halovoltangent}
+ 2^k\bigl(3D\,2^{D-1}+n+W_k\bigr)
+ \le 2^k(D+k)n+2\cdot 3^D .
+\end{equation}
+With $k=\lceil117D/200\rceil$ this implies
+\begin{equation}\label{eq:halovoluniversal}
+          300D\,2^D+200W_k+n \le 317D n +400\cdot 2^D .
+\end{equation}
+Consequently $n\ge 0.946\cdot 2^D$ for $D\ge3400$. In any
+dimension $D\ge3$, $200 W_k\ge(17D+399)2^D$ suffices for
+$n\ge 2^D$.
+\end{theorem}
+\begin{proof}
+Every fixed-letter restriction has price at least $2^{D-1}$.
+Summing over all choices counts each occurrence once for every
+singleton side and twice for every pair side, hence
+\[
+               3D\,2^{D-1}\le Dn+\sum_b p_b-|M|.
+\]
+The elementary integer inequality
+\[
+ 2^k\bigl(1+p+(k-1-p)_++(p-k-1)_+\bigr)
+       \le 2^k k+2^p
+\]
+is immediate for $p<k$; for $p=k+u$ it is
+$1+u+(u-1)_+\le 2^u$. Sum over the occurrences, apply the
+restriction bound and use $\sum_b2^{p_b}=2\cdot3^D$.
+This proves~\eqref{eq:halovoltangent}. For the indicated $k$,
+$3^{200}<2^{317}$ gives $3^D\le2^{D+k}$, while
+$200k\le117D+199$. Substitution gives
+\eqref{eq:halovoluniversal}. The last two assertions follow by
+rearranging that inequality.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.HaloClip} in
+\texttt{HaloVol.lean}: \texttt{volumeRaw}, \texttt{weightedBound},
+\texttt{volumeBound}, \texttt{rareBound};
+\texttt{Ternary.HaloWidth} in \texttt{HaloVolWidth.lean}:
+\texttt{faceBudget}, \texttt{tangent}, \texttt{width},
+\texttt{universal}, \texttt{sufficient}, \texttt{large}.\par}
