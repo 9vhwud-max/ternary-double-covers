@@ -1,0 +1,93 @@
+\subsection{Replacing a slice by its omitted colour}
+\label{sec:galelift}
+
+Use the setting and notation of Section~\ref{sec:flarepick}.
+Let $Q=4T$. Count an intersecting pair of distinct ordinary
+occurrences once for each prefix coordinate on which they omit
+the same letter; write $e_{=}$ for the sum. In particular, a
+pair with three different omissions contributes nothing even if
+the boxes intersect. This is a different weight from that in
+Section~\ref{sec:flarebalance}. Put
+\[
+   D_6=\sum_{x:\,0<K(x)<6}(6-K(x)).
+\]
+
+\begin{theorem}\label{th:galelift}
+With no lower-dimensional hypothesis,
+\begin{equation}\label{eq:galelift}
+   T(234T+6f+15|A|)\le T(30n+8e_{=})+9D_6.
+\end{equation}
+If $D_6=0$, the condition $6T+8e_{=}\le 6f+15|A|$
+therefore suffices for $n\ge8T$. At $5n\le39T$ and $D_6=0$
+one must have $8e_{=}\ge15|A|+6f$.
+\end{theorem}
+
+\begin{proof}
+Fix a prefix axis. Delete that coordinate, grouping ordinary
+occurrences by their omitted letter into lists $P_0,P_1,P_2$.
+Let $N_k$ be the projected masks through letter $k$.
+Write $p_i$ and $m_k$ for the multiplicity functions of $P_i$
+and $N_k$. For distinct $i,j,k$ we have
+$p_i+p_j+2m_k=2$. Thus all three $p_i$ have the same parity,
+and each is at most two. Put $h_i=\lfloor p_i/2\rfloor$.
+The exact pointwise relation
+\[
+       m_k+h_i+h_j+(p_k\bmod 2)=1
+\]
+uses the class $P_k$ \emph{absent} from slice $k$. This permits
+charging the masks on one slice against the ordinary occurrences
+on the other two.
+
+Let $w(g)$ count windows of the remaining $d+2$ coordinates
+on which the sum of $g$ is odd. A box is odd on $Q$ windows
+and the constant one on $Q^2$ windows. Define
+\[
+  C_k=Q(|N_k|+|P_k|)-w(m_k+p_k),\qquad B_i=w(h_i).
+\]
+The pointwise identity and subadditivity give
+\[
+   Q^2+C_k\le Q(|N_k|+|P_k|)+B_i+B_j.
+\]
+Sum over the three choices of $k$ on each of the three axes.
+Write $C,B$ for the respective totals of $C_k,B_i$. Since each
+$B_i$ occurs twice and $\sum |N_k|=6|M|-\alpha(M)$,
+\[
+  Q(36T+\alpha(M)+3|A|)+C\le 6Qn+2B.
+\]
+Eliminating $\alpha(M)$ with
+$45T\le3(n-f)+2\alpha(M)$ from Section~\ref{sec:flarepick}
+gives the finer bound
+\begin{equation}\label{eq:galeliftcredit}
+  Q(117T+3f+6|A|)+2C\le15Qn+4B .
+\end{equation}
+The double region of $P_i$ is partitioned by its nonempty
+pairwise intersections. Each intersection is a box. Since the
+deleted sides agree within $P_i$, projected intersection is
+equivalent to actual intersection. Hence $B\le Qe_{=}$.
+
+For the lower bound on $C$, fix a tail window $x$. In the
+$4\times4$ table of extensions to the other two prefix axes,
+every entry with a free prefix coordinate has even $p_i$-trace.
+Each remaining row has even parity, so there are at most six
+odd entries. There are none if $K(x)=0$. Consequently
+$w(p_i)\le\sum_x K(x)+D_6=T|A|+D_6$.
+Since $w(m_k+p_k)\le Q|N_k|+w(p_k)$, summing over the nine
+choices yields $C+9D_6\ge3T|A|$. Substitution in
+\eqref{eq:galeliftcredit} proves~\eqref{eq:galelift}.
+\end{proof}
+
+For the two specific window types of Section~\ref{sec:flarelimit},
+$K=0,6$ respectively. Their proposed $3:2$ frequencies correspond
+to the moments $D_6=0$ and $5|A|=12T$, since
+$\sum_x K(x)=T|A|$. Under just $D_6=0$ and $5|A|\ge12T$,
+the bound $16e_{=}\le25|A|$ already gives $n\ge8T$;
+conversely $5n\le39T$ forces $2e_{=}\ge9T$.
+These are tests on actual intersections, not a claim that the
+two retained statistics alone determine $K$ or $e_{=}$.
+
+{\small\raggedright Lean: \texttt{Ternary.GaleLift}:
+\texttt{offSlice}, \texttt{axis}, \texttt{nine}, \texttt{bound},
+\texttt{sufficient}, \texttt{flexWeight}, \texttt{flexCredit},
+\texttt{jointEdgesCover}, \texttt{flexBound}, \texttt{busyBound},
+\texttt{busySufficient}, \texttt{busyPressure},
+\texttt{sufficientAtMix}, \texttt{pressureAtMix}.\par}

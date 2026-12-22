@@ -1,0 +1,227 @@
+\section{Compatibility of windows in a single mixed cover}
+\label{app:gale}
+
+The relaxation in Section~\ref{sec:flarelimit} can mix a cheap
+window from one cover with an expensive window from another.
+We show that in the very setting of that relaxation, even allowing
+three-pair masks in the underlying cover, the entire supporting
+line forces full price if it holds everywhere. We then quantify the
+cost of departing from the line. Throughout this appendix
+$T=2^d$ and the ambient dimension is $d+3$. Except in the
+explicitly unrestricted results, all ordinary occurrences $A$
+have three prefix pairs, and the masks $M$ are arbitrary.
+Write $n=|A|+|M|$.
+
+\input{galesib.tex}
+
+\subsection{Transporting the missing price}
+\label{sec:galelocal}
+
+Use the notation of Section~\ref{sec:flarepick}. Thus $b_r$ counts
+marked masks with $r$ prefix pairs, $b=b_0+b_1+b_2$,
+$a=3b_0+2b_1+b_2$, and $i=K+b$. For the actual price use
+\[
+ q=i+b_3,\qquad \delta=3q+2a-45,\qquad
+ H=2b_2\ind_{\{K\ge2\}} .
+\]
+The old supporting inequality calculated without $b_3$ now has
+a reserve:
+\begin{equation}\label{eq:galeres}
+  45+H\le3i+2a,\qquad H+3b_3\le\delta.
+\end{equation}
+Indeed if $K\ge2$ then $i\ge9$. The only extra case to check
+beyond the integer bands of Section~\ref{sec:flarepick} is $K=3$,
+where $4b\ge L\ge23$ forces $b\ge6$.
+Also $a=P+b_2\ge9+b_2$. For $K<2$ use the old inequality.
+
+\begin{lemma}\label{lem:galelocal}
+At each tail window $x$ we have
+\[
+ 27\le 3q(x)+\delta(x)+
+       \sum_{r:\,x_r=*}\sum_{v=0}^2 H(x_{r,v}).
+\]
+\end{lemma}
+\begin{proof}
+If $q\ge9$ there is nothing to pay. If $q=8$, then $K<2$
+and $a\ge12$, so $\delta\ge3$. Otherwise $q=i=7$, $K=0$.
+Some prefix point must have $P_p(x)\equiv2\pmod4$.
+Otherwise the mixed equation, summed over the odd-sized window,
+gives odd mask multiplicity at each prefix point, counting
+only marked masks and reducing modulo two. Each of the $64$
+prefix windows has odd size, and so must meet some marked
+mask oddly. Each marked mask can meet only eight prefix windows
+oddly, whereas there are only seven marks.
+
+By Theorem~\ref{th:galesib}, there is a free coordinate such
+that $K\ge2$ on all three children, and the three values of
+$H$ there sum to at least $2b_2(x)$. Finally
+$3q+2b_2+\delta\ge27$ by the arithmetic proved below in
+\eqref{eq:galetieband}. This proves the claim.
+\end{proof}
+
+\begin{theorem}\label{th:galeline}
+If $3i+2a=45$ at every window, then $n\ge8T$.
+In particular no cover violating the target can use only the
+two pairs $(7,12)$ and $(9,9)$, in \emph{any} proportions.
+This does not require a lower-dimensional hypothesis.
+\end{theorem}
+\begin{proof}
+The reserve bound forces $H=0$ everywhere. At $q=7$ we would
+have $i=7$ and $\delta=0$, contradicting Lemma~\ref{lem:galelocal}.
+Hence $q\ge8$ everywhere. Each occurrence is marked $T$ times,
+so $Tn\ge8T^2$.
+\end{proof}
+
+The low example in Section~\ref{sec:flarelimit} illustrates the
+loss of information: its free window has $(q,a,H)=(7,12,0)$,
+but fixing its last coordinate gives $(9,12,6)$ at \emph{each}
+child, not $(9,9,0)$.
+
+\begin{theorem}\label{th:galegain}
+Suppose $\mathsf{Mix}(d+2)$ holds. Let $s(x)$ count free
+coordinates and put $J=\sum_x(d-s(x))H(x)$. With $f$ and $E$
+as in Theorem~\ref{th:flarepick},
+\begin{align}
+ 144T^2+2TE &\le 18Tn+J,\label{eq:galejoint}\\
+ (117d+144)T+2(d+1)E+3df &\le(15d+18)n.\label{eq:galegain}
+\end{align}
+In particular $J\le2TE$ suffices for the full price, for instance
+when no window with at least two ordinary marks has a marked
+two-pair mask.
+\end{theorem}
+\begin{proof}
+A child can be charged once from each of its fixed coordinates,
+since turning that letter back into a star uniquely recovers the
+parent. Summing the lemma therefore gives
+$27T^2\le3Tn+\sum_x\delta(x)+J$ with the stated $J$.
+Now
+\[
+ \sum_x\delta(x)=15Tn-117T^2-2TE,\qquad
+ J\le d\biggl(\sum_x\delta(x)-3Tf\biggr).
+\]
+The identity follows from $E=6n-\alpha-36T\ge0$, the second
+inequality from \eqref{eq:galeres}. Substitution proves both bounds.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Gale}:
+\texttt{signal}, \texttt{localPrice}, \texttt{rescue},
+\texttt{settlement}, \texttt{noMixture}, \texttt{transportCost},
+\texttt{reserve}, \texttt{identity}, \texttt{joint},
+\texttt{compensated}, \texttt{tightPrice},
+\texttt{exactObstruction}, \texttt{gain}.\par}
+
+\input{galetie.tex}
+
+\subsection{A uniform improvement and the large-dimension bound}
+
+\begin{theorem}\label{th:galelimit}
+Assume the three common pair axes and $\mathsf{Mix}(d+2)$.
+For all $d\ge0$,
+\[
+                   71n\ge555T .
+\]
+For all positive integers $y,d$, writing $k=\lfloor d/5\rfloor$,
+\begin{equation}\label{eq:galeenvelope}
+ \frac{n}{8T}\ge\frac{159}{160}
+ -\frac{2445d+39y^2}{960yd}
+ -\frac{23}{20}\left(\frac{243}{256}\right)^k .
+\end{equation}
+In particular $100n\ge99\cdot 8T$ for $d\ge40000$.
+\end{theorem}
+\begin{proof}
+For $d\le13$ the right-hand ratio $(117d+144)/(15d+18)$
+in the lower bound for $n/T$ from \eqref{eq:galegain}
+is at least $555/71$. For $d\ge14$ use $y=6$ in
+Theorem~\ref{th:galetie}; at $d=14$ this gives $1751/224$
+and the estimate increases thereafter. This proves the uniform
+claim, giving $555/568$ of the target, strictly above $39/40$.
+
+We may assume $r=n/T\le8$. Combine \eqref{eq:galetiecov}
+and \eqref{eq:galetieclip} with $\mathbb E\delta\le15r-117$.
+Bounding $3(100d+y^2)r$ by $24(100d+y^2)$ gives
+\[
+  954yd\le120ydr+2445d+39y^2+24ydB/T .
+\]
+Apply \eqref{eq:galesib-vol} to obtain \eqref{eq:galeenvelope}.
+When $d\ge1000$, $B/T\le1/48$ since
+$48\cdot46\cdot243^{200}\le256^{200}$.
+Use this and $y=1600$ for $d\ge40000$.
+\end{proof}
+
+The finite bound with $y$ of order $\sqrt d$ tends to
+$159/160=99.375\%$. This is a limit of the lower estimate,
+not an assertion about existence of covers attaining it.
+
+{\small\raggedright Lean: \texttt{Ternary.Gale}:
+\texttt{uniform}, \texttt{notRelaxed}, \texttt{clipped},
+\texttt{envelope}, \texttt{rareBound}, \texttt{ninetyNine}.\par}
+
+\subsection{A shortfall test for arbitrary prefixes}
+\label{sec:galearbitrary}
+
+We now remove the common-pair hypothesis. Write $L$ for
+\emph{all} ordinary occurrences. Put $n=|L|+|M|$ and count all
+marks $q(x)$ of $L,M$ together. Retain $B,r,Y,R$ from
+Section~\ref{sec:galetie} with these lists. Define the measured
+shortfall
+\[
+          D=\sum_x(7-q(x))_+ .
+\]
+
+\begin{theorem}\label{th:galegeneral}
+Suppose $\mathsf{Mix}(d+2)$ holds. At any choice of prefix, for
+every positive integer $y$,
+\[
+ 254yd\le32ydr+2ydD/T^2+905d+43y^2+8ydB/T .
+\]
+If $d\ge65536$ and $D\le T^2$, then $50n\ge391T$, or at least
+$97.75\%$ of the target.
+\end{theorem}
+\begin{proof}
+The tail-slice proof of \eqref{eq:galetiecov} used no prefix
+condition. Replace the pointwise band by
+\[
+ (q-7)Y\le \tfrac d5(q-7)_+ + qR/5 + 7(-Y)_+ .
+\]
+For positive $Y$ this follows from $5Y\le d+R$ and for
+negative $Y$ from $q\ge0$. Take expectations after multiplication
+by $10y$, using $\mathbb E(q-7)_+=r-7+D/T^2$,
+$2y(-Y)_+\le Y^2+y^2$, and the bound on $2y\,\mathbb E(qR)$
+from the clipping argument. We may again take $r\le8$, so
+the combined error apart from the volume term is at most
+$35(3d+y^2)+8(100d+y^2)$. Rearrangement gives the claim.
+Take $y=1200$ and $B/T\le1/48$ for the numerical conclusion.
+\end{proof}
+
+A sufficient test can be computed from the exterior alone.
+Split $L=A+S$ with $A$ having three prefix pairs. For each box
+let $v_b$ be its prefix volume and $k_b$ its number of tail
+pairs. Then, without a lower-dimensional hypothesis,
+\[
+ 2D\le T\sum_{b\in S}\left[(v_b-2)_+
+               + k_b\ind_{\{v_b<8\}}\right].
+\]
+Indeed, the first local price in Appendix~\ref{app:flare} gives
+$42\le4K+6b+3C+6U$, where $K$ counts marked $A$,
+$C$ is the sum of prefix volumes on marked $S$, and $U$
+counts occurrences of $S$ with $v_b<8$ and tail intersection
+two modulo four. Use $C\le 2\sum_{b\in S}\epsilon_b+
+\sum_{b\in S}(v_b-2)_+\epsilon_b$ and $b\le q-K-\sum_{b\in S}
+\epsilon_b$. Thus $2(7-q)_+\le\sum_{b\in S}(v_b-2)_+\epsilon_b+2U$.
+Sum and apply the half-count identity from Appendix~\ref{app:flare}.
+In particular an exterior sum at most $2T$ suffices for the
+numerical conclusion of Theorem~\ref{th:galegeneral}.
+
+{\small\raggedright Lean: \texttt{Ternary.Gale}:
+\texttt{general}, \texttt{extra}, \texttt{shortBound},
+\texttt{unrestricted}, \texttt{exterior}.\par}
+
+\input{galelift.tex}
+
+\paragraph{What remains.}
+The joint bounds exclude the extremal distribution of
+Appendix~\ref{app:flare} in a first mixed violation with three
+common pair axes. They do not force a prefix with $J\le2TE$
+or a sufficient substitution or exterior budget in every first
+violation. In particular we have not proved the conjecture in
+arbitrary dimension.

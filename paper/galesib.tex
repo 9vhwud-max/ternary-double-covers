@@ -1,0 +1,76 @@
+\subsection{Three simultaneous descendants of an unmarked window}
+\label{sec:galesib}
+
+Let $(A,M)$ be any mixed cover on $d+3$ axes. Here $A$ denotes
+\emph{all} ordinary occurrences; no prefix shape is prescribed.
+Write $w_b(x)$ for the size of the intersection of the tail of
+$b$ with $x$, and $\epsilon_b(x)=w_b(x)\bmod 2$. As before,
+$K(x)=\sum_{b\in A}\epsilon_b(x)$. For a prefix point $p$ let
+$P_p(x)=\sum_{b\in A:\,p\in b_{\rm pre}}w_b(x)$ and let $N_p(x)$
+be the same sum with $w_b$ replaced by $\epsilon_b$.
+At a free coordinate $r$ of $x$, denote by $x_{r,v}$ the child
+fixing that coordinate to $v\in\{0,1,2\}$.
+
+\begin{theorem}\label{th:galesib}
+Suppose $K(x)=0$ and $P_p(x)\equiv 2\pmod 4$ for some $p$.
+There is a single free coordinate $r$ for which
+\[
+             K(x_{r,v})\ge N_p(x_{r,v})\ge 2
+             \qquad(v=0,1,2).
+\]
+Moreover for any list $L$ and nonnegative integer prices
+$\lambda_b$, at \emph{every} free coordinate $r$ one has
+\[
+ \sum_{b\in L}\lambda_b\epsilon_b(x)
+ \ \le\ \sum_{v=0}^2\sum_{b\in L}\lambda_b\epsilon_b(x_{r,v}).
+\]
+In particular the masks of a prescribed prefix shape can be
+counted on the very same three children, without choosing
+another coordinate.
+\end{theorem}
+
+\begin{proof}
+The three child intersections partition the parent intersection,
+giving the price inequality occurrence by occurrence. For an
+ordinary occurrence, the hypothesis makes its parent intersection
+even. The three child bits thus have sum zero or two. Summed over
+all free coordinates this sum is congruent to $w_b(x)$ modulo four:
+a two-point intersection splits into two odd parts along its
+unique varying coordinate, while an intersection of size zero
+or divisible by four has only even child intersections. Indeed a
+nonempty intersection is a product of sets of size one or two.
+
+Restrict the sum to ordinary occurrences whose prefix contains
+$p$. For at least one free coordinate the three values
+$n_v=N_p(x_{r,v})$ sum to two modulo four, since their sum over
+the free coordinates has this residue. Each $n_v$ is even:
+the mixed equation at $p$ makes the ordinary multiplicity at
+each tail point even. Also $2n_v\le n_0+n_1+n_2$ since each
+contributing occurrence marks two children. If one $n_v$ vanished,
+the other two would be equal, making the sum divisible by four.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.GaleSib}:
+\texttt{transfer}, \texttt{siblingDegrees}, \texttt{siblings}.\par}
+
+\paragraph{A volume bound for exceptional tails.}
+The following estimate also works without restrictions on prefix
+shapes. Let $R(L)$ count occurrences in $L$ with more than $3d/5$
+tail pairs, and put $q=\lfloor d/5\rfloor$. Then
+\begin{align}
+ 2^{\lfloor 3d/5\rfloor+1}\bigl(R(A)+2R(M)\bigr)
+   &\le 54\cdot 3^d, \label{eq:galesib-raw}\\
+ 256^q\bigl(R(A)+R(M)\bigr)
+   &\le 46\cdot 243^q\,2^d. \label{eq:galesib-vol}
+\end{align}
+Indeed, each such box has volume at least
+$2^{\lfloor 3d/5\rfloor+1}$, and the mixed equation counts
+$2\cdot 3^{d+3}$ incidences in total, counting masks twice.
+Write $d=5q+r$. For $r=0,1,2,3,4$ the five ratios
+$54\cdot 3^r/2^{r+\lfloor 3r/5\rfloor+1}$ are respectively
+$27,81/2,243/8,729/16,2187/64$, all below $46$. This gives
+the second inequality.
+
+{\small\raggedright Lean: \texttt{Ternary.GaleTie} in
+\texttt{GaleVolume.lean}: \texttt{volumeRaw},
+\texttt{volumeBound}.\par}

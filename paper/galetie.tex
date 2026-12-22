@@ -1,0 +1,106 @@
+\subsection{Covariance with the number of free axes}
+\label{sec:galetie}
+
+Assume the hypotheses of Section~\ref{sec:flarepick}, including
+$\mathsf{Mix}(d+2)$. We use the same notation, but include
+\emph{all} marked masks in the count
+\[
+  q=K+b+b_3,\qquad \delta=3q+2a-45.
+\]
+The averages below are uniform over the $4^d$ tail windows of one
+cover, not over independent examples.
+
+\begin{theorem}\label{th:galetie}
+For every positive integer $y$ and $d\ge1$,
+\[
+  126ydT\le16ydn+(3d+y^2)T .
+\]
+In particular, $y=5$ gives $n/T\ge(627d-25)/(80d)>39/5$ for
+$d\ge9$. Taking $y$ nearest to $\sqrt{3d}$ gives an asymptotic
+lower bound of $63/8$ for $n/T$, or $98.4375\%$ of the target.
+\end{theorem}
+
+\begin{proof}
+From Section~\ref{sec:flarepick}, $q\ge7$, $\delta\ge0$, and
+$a\ge9$, so $q\le9+\delta/3$. In fact the counts obey
+\begin{equation}\label{eq:galetieband}
+  27\le3q+2b_2+\delta,\qquad 2b_2\le6+\delta.
+\end{equation}
+Indeed $P=a-b_2$ is odd since each of its three directional
+summands is odd. The second inequality follows from $3q+2P\ge39$.
+For the first, we need $3q+2a-P\ge36$. If $q\ge9$, use
+$2a-P\ge P\ge9$. For $q=8$ we have $K\le3$, hence $L\ge23$ and
+$2a-P\ge L/2$. For $q=7$, $K=0$ and $L\ge27$, so the odd integer
+$2a-P$ is at least $15$.
+
+Let $s$ be the number of free tail axes, $Y=d-4s$, and $r=n/T$.
+We have
+\[
+ \mathbb E q=r,\qquad \mathbb E\delta\le15r-117,\qquad
+ \mathbb E Y=0,\qquad \mathbb E Y^2=3d.
+\]
+The first two formulas count odd tail traces and use the three
+prefix slice bounds $\alpha+36T\le6n$. The last two follow by
+counting stars in a uniform window.
+
+The essential constraint is on the \emph{same} windows:
+\begin{equation}\label{eq:galetiecov}
+                   \mathbb E(qY)\ge (24-3r)d .
+\end{equation}
+In fact, on a given tail axis, if $u$ occurrences have a singleton
+side, the three fixed slices have summed price $2n-u\ge12T$.
+A singleton contributes a star on exactly half of its odd windows;
+a pair never does. Thus $2\mathbb E(sq)\le d(2r-12)$, proving
+the constraint.
+
+Finally $-1\le q-8\le1+\delta/3$ and $Y\le d$. Therefore
+\[
+  2y(q-8)Y \le 2y|Y|+2yd\delta/3
+              \le Y^2+y^2+2yd\delta/3 .
+\]
+Taking expectations gives
+$2yd(24-3r)\le3d+y^2+2yd(5r-39)$, as required.
+\end{proof}
+
+\paragraph{Clipping the contribution of high windows.}
+Put $R=(5Y-d)_+=(4d-20s)_+$ and let $B$ count the ordinary and
+mask occurrences with more than $3d/5$ tail pairs. A stronger
+estimate is
+\begin{align}
+ 30y\,\mathbb E(qY)
+ &\le 45d+15y^2+2yd\,\mathbb E\delta
+       +3(100d+y^2)r+24ydB/T .\label{eq:galetieclip}
+\end{align}
+To see this, write
+\[
+ (q-8)Y \le |Y|+\delta d/15+qR/5 .
+\]
+For $Y\ge0$ use $(q-9)_+\le\delta/3$ up to $Y=d/5$ and
+$(q-9)_+\le q$ for the remainder. For $Y<0$ use $q\ge7$.
+It remains to control $\mathbb E(qR)$ by counting each actual
+occurrence separately.
+
+Consider an occurrence with $m$ singleton tail sides. On its $T$
+odd windows the number $s$ is a sum of $m$ independent fair bits,
+since each of those sides offers a star or its fixed letter,
+while a pair offers two fixed letters. If $10m\ge4d$, then
+\[
+  2y R\le y^2+(10m-20s)^2.
+\]
+The mean of the square on these windows is $100m\le100d$.
+Equivalently, starting at $t$ stars with $k$ such bits remaining,
+the mean square is $(10m-20t-10k)^2+100k$, by the two-branch
+recursion. The Lean proof applies this recursion directly to
+the majorant. On each of the remaining $B$ occurrences use
+$2yR\le8yd$. Summing gives
+$2y\,\mathbb E(qR)\le(100d+y^2)r+8ydB/T$.
+Together with $2y|Y|\le Y^2+y^2$ this proves
+\eqref{eq:galetieclip}.
+
+{\small\raggedright Lean: \texttt{Ternary.GaleTie}:
+\texttt{splitCost}, \texttt{band}, \texttt{axisBudget},
+\texttt{tailMoment}, \texttt{faceBound}, \texttt{moments},
+\texttt{fluctuations}, \texttt{quantity}, \texttt{room},
+\texttt{centered}, \texttt{varianceBound}, \texttt{beyond},
+\texttt{clippedBox}, \texttt{truncate}, \texttt{capped},
+\texttt{centeredSharp}.\par}

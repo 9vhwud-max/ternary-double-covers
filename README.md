@@ -18,6 +18,16 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一覆盖的窗口兼容性（[附录 AZ](paper/gale.tex)）
+
+设总维数为 $d+3$，$T=2^d$，混合覆盖中普通盒和掩码各按一次计价，总数为 $n$。先假定所有普通盒在选定的三个前缀轴上均为双元素侧，掩码任意。
+
+- **排除极限混合。** 若每窗的 AY 统计量 $(i,a)$ 都满足 $3i+2a=45$，则 $n\ge8T$，不需要低维假设。因此只用 $(7,12)$ 与 $(9,9)$ 的任何比例都不能给出反例。关键是[同一轴上的三个子窗](Ternary/GaleSib.lean)必须同时承接普通盒与掩码的标记。[逐窗证明](Ternary/GaleLocal.lean)及[跨窗结算](Ternary/GaleGlobal.lean)给出含复用次数的全价充分条件 $J\le2TE$。
+- **突破 97.5%。** 假设低一维混合下界成立（最低维反例必满足）。[统一界](Ternary/GaleUniform.lean)为 $71n\ge555T$，达到目标的 $555/568\approx97.7113\%$。[体积截断界](Ternary/GaleLimit.lean)在 $d\ge40000$ 时达到 99%，显式下界趋于 99.375%。这是下界的极限，不是实际最优值。
+- **任意前缀。** 不再要求普通盒形状一致，令 $D=\sum_x(7-q(x))_+$，其中 $q$ 计全部奇尾迹。保留低一维假设时有[一般协方差界](Ternary/GaleGeneral.lean)。当 $d\ge65536$ 且 $D\le4^d$ 时达到 97.75%；[外部盒费用](Ternary/Gale.lean)给出可直接核对的充分条件。另有按[同色实际相交对](Ternary/GaleLift.lean)计价的独立全价判据。
+
+还不能保证每个最低维混合反例都存在满足全价补偿门槛的前缀。以上比例并非原始 $f(d)$ 的无条件下界。
+
 ## 一般外部盒族的联合补全费用（[附录 AY](paper/flare.tex)）
 
 在 $d+3$ 维的混合覆盖 $(A+S,M)$ 中，普通盒子族 $A$ 的前三轴都是双元素侧。外部普通盒 $S$ 和掩码 $M$ 任意。记 $T=2^d$，$n=|A|+|S|+|M|$，$v_b$ 是前三轴体积，$k_b$ 是尾部双元素侧数，$c(S)=\sum_{b\in S}v_b$。
@@ -332,7 +342,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3460 个声明的公理依赖。3269 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，27 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，126 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3524 个声明的公理依赖。3333 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，27 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，126 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -357,6 +367,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AZ](paper/gale.tex) rules out the entire tight line as the support of a deficient mixed cover with three common ordinary pair axes. Under the preceding mixed bound the guarantee in that class rises to 555/568, with a finite estimate tending to 159/160. A separate shortfall bound applies to any prefix. The general conjecture remains open.
 
 [Appendix AY](paper/flare.tex) allows a separate pair of prefix directions at each window. An overlap estimate cancels all mask volumes, and a pooled trace bound gives 97.5% of the target for a class of first mixed violations with arbitrary masks. Two individually attainable windows certify the limit of a two-statistic relaxation, not a counterexample.
 

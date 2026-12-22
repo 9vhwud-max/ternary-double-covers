@@ -115,6 +115,7 @@ import Ternary.EmberJoint
 import Ternary.FlareCut
 import Ternary.FlareFlux
 import Ternary.FlareLimit
+import Ternary.Gale
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -289,6 +290,10 @@ import Ternary.FlareLimit
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Gale.tightPrice`, `exactObstruction`: simultaneous tight windows force full price.
+* `Ternary.Gale.uniform`, `envelope`, `ninetyNine`: joint bounds beyond the two-statistic limit.
+* `Ternary.Gale.general`, `exterior`: unrestricted shortfalls and exterior prefix prices.
+* `Ternary.GaleLift.flexBound`: omitted-colour substitution with actual overlap counts.
 * `Ternary.Flare.adaptive`, `shoppingAxes`: joint prices using two prefix directions.
 * `Ternary.FlareFlux.best`, `grouped`: actual overlaps within and across prefix cells.
 * `Ternary.FlareCut.parityPrice`, `colourDemand`: unrestricted parity completions.

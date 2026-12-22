@@ -641,6 +641,41 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def gale():
+    # Keep all four windows of AY's cold witness together.
+    letters = {0, 1, 2}
+    s, t = {0}, {1, 2}
+    ordinary = [letters - {i} for i in letters]
+    masks = [(b, side) for b in product((s, t), repeat=3)
+             if b != (t, t, t) for side in (s, t)]
+    profile = []
+    for w in (letters, {0}, {1}, {2}):
+        k = sum(len(w & side) % 2 for side in ordinary)
+        taxes = [b.count(s) for b, side in masks if len(w & side) % 2]
+        q, a = k + len(taxes), sum(taxes)
+        heat = 2 * taxes.count(1) if k >= 2 else 0
+        profile.append((q, a, heat))
+        check(45 + heat <= 3*q + 2*a, "AZ reserve")
+    check(profile == [(7, 12, 0)] + [(9, 12, 6)]*3, "AZ sibling witness")
+    for d in range(10):
+        for m in range(d+1):
+            # Independently enumerate stars on odd windows of one box.
+            counts = [sum(bits) for bits in product((0, 1), repeat=m)]
+            check(sum((10*m - 20*v)**2 for v in counts) == 100*m*2**m,
+                  "AZ second moment")
+            for y in (1, 5, 17):
+                left = 2*y*sum(max(0, 4*d - 20*v) for v in counts)
+                check(left <= (100*d + y*y + 8*y*d*(5*m < 2*d))*2**m,
+                      "AZ volume cutoff")
+    for d in range(1, 401):
+        if d <= 13:
+            check(71*(117*d+144) >= 555*(15*d+18), "AZ transport")
+        else:
+            check(71*(753*d-36) >= 555*96*d, "AZ covariance")
+    check(48*46*243**200 <= 256**200, "AZ rare mass")
+    print("Appendix AZ: sibling profile", profile, "moments and crossover verified")
+
+
 def flare():
     # Independent checks of the two attainable windows, the mask
     # prices, and every binary 3-by-3-by-3 array even on every line.
@@ -1769,6 +1804,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    gale()
     flare()
     ember()
     dawn()
