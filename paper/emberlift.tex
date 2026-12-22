@@ -1,0 +1,137 @@
+\subsection{Punctures, strict clique cost and a finite horizon}
+\label{sec:emberlift}
+
+Here $S,M$ satisfy $n_S+2n_M=2$ on $d$ axes. Set $s=|S|$,
+$m=|M|$, $T=2^d$, and count the edges $e$ in the occurrence
+intersection graph of $S$ alone. Recall that $b(A)$ is the number
+of windows meeting the double region of $A$ oddly.
+
+\begin{theorem}\label{th:emberseven}
+Suppose $s+m+\delta\le T$ with $\delta\ge1$. Then
+\[
+  b(S)\ge(s+\delta)T,\qquad
+  b(S\setminus\{B\})\ge(s-1+\delta)T\quad(B\in S).
+\]
+The second bound holds simultaneously for every deletion of a single
+occurrence. Moreover
+\[
+        e\ge2s+3\delta,\qquad s^2>5s+6\delta,\qquad s\ge7.
+\]
+\end{theorem}
+\begin{proof}
+The masks partition the complement of the double region. After
+deleting $B$, the new single region is $B$, and the complement
+of the new double region is partitioned by $M$ and $B$ together.
+A proper box has odd trace on $T$ windows. Subadditivity over the
+partition gives both bounds, since each of the $T^2$ windows has
+odd size. The estimate $3b(S)\le T(s+e)$ from
+Section~\ref{sec:cometcore} gives the edge bound. In particular
+$s(s-1)\ge4s+6\delta$, so $s\ge6$.
+
+Equality in this last inequality would require a clique and
+equality in the window estimate. We show that these are incompatible.
+Fix the first occurrence $B$. Choose two points $x,y$ as follows.
+On any coordinate admitting a singleton among the sides of $S$,
+use its letter at both points. Pairwise intersection forces it to
+belong to every side. On all remaining coordinates use the two
+different letters of $B$. At most four occurrences can meet the
+two points in total, so among the other $s-1$ there is some $C$
+missing both. It must differ from $B$ at two or more all-pair
+coordinates: a two-element side cannot miss both chosen letters
+at a single coordinate.
+
+Take the window free on all all-pair coordinates where $B$ and $C$
+differ. Fix any common letter of their two sides elsewhere.
+The intersection $B\cap C$ meets the window in exactly one point,
+but every vertex trace is divisible by four, including empty traces.
+Thus the double region meets the window evenly while at least one
+edge is marked. The inequality of three times the double-region
+parity against the sum of marked vertices and edges is strict
+here. This proves $s^2>5s+6\delta$ and rules out $s=6$.
+\end{proof}
+
+\paragraph{Repeating the same mixed instance.}
+A seed double cover of size $B$ in dimension $r$ gives double
+covers of sizes $y_i$ in dimensions $r+di$ by
+\[
+ y_0=B,\qquad y_{i+1}=s2^{r+di}+m y_i.
+\]
+Indeed use a partition on the ordinary occurrences and the previous
+cover on each mask. If $a+m=T$, induction gives
+\[
+ a y_t+s2^r m^t=s2^{r+dt}+aB m^t .
+\]
+This also yields a version of Theorem~\ref{th:dawnequiv}
+at any rational uniform lower bound.
+
+\begin{theorem}\label{th:emberhorizon}
+For integers $p\ge0$, $q>0$, the statement
+$qf(d)\ge p2^d$ in every dimension is equivalent to
+\[
+                   qs+pm\ge pT
+\]
+for every mixed cover in every dimension. A mixed violation
+$s+m+\delta\le T$ with $\delta\ge1$ produces an ordinary violation
+in dimension $d(1+\lfloor m/\delta\rfloor)$ and also in dimension
+$2^d$. Hence testing the ordinary bound at the single dimension
+$2^d$ suffices for $\mathsf{Mix}(d)$.
+\end{theorem}
+\begin{proof}
+Assume $qs+pm+h\le pT$ with $h\ge1$. Normalize the excess
+$E_i=q y_i/2^{r+di}-p$. Then
+$E_{i+1}\le(mE_i-h)/T$. If no ordinary violation occurs through
+step $t$, all these excesses are nonnegative, and necessarily
+$m<T$. Thus $m E_i\ge m E_{i+1}+h$ and
+\[
+                         m(qB-p2^r)\ge th2^r.
+\]
+This is impossible for all $t$. The converse uses $M=\varnothing$.
+A violation at an earlier step propagates to any later dimension
+by tensoring with a partition. For $p=q=1$ the doubled point seed
+$B=2,r=0$ proves the first explicit bound. More generally the
+adaptive seed of Theorem~\ref{th:cometbuild} with $k\ge2$ gives
+a violation by dimension $2^k+dt$ whenever
+$m<t\delta(2k-3)$.
+
+For $d=n+11$, take $k=n+9$, $R=2^k$ and
+$t=\lfloor3R/(n+11)\rfloor$. Then $R+dt\le4R=T$ and
+$t(2n+15)\ge4R$: use
+$(n+11)(2n+15)\le R$ by induction and
+$3R\le(t+1)(n+11)$. This settles $d\ge11$.
+
+For smaller $d$, use $s\ge7$ and $m\le T-8$ from
+Theorem~\ref{th:emberseven}; in particular $d\ge3$.
+As long as $y_i\ge 2^{r+di}$, the next size is at most
+$7\cdot2^{r+di}+(T-8)y_i$, by $s+m\le T-1$.
+Thus survival through $t$ requires
+\[
+ 2^{r+dt}+7\cdot 2^r (T-8)^t\le 8B(T-8)^t.
+\]
+For each row below start at a doubled point and apply the listed
+cycle widths from left to right to make the seed $(r,B)$.
+Direct integer powering gives the strict reverse inequality in
+every row, with $r+dt\le T$. The check is made in the Lean kernel.
+\[
+\begin{array}{c|l|r|r}
+ d&\text{seed widths}&r&t\\ \hline
+ 3&\text{none}&0&2\\
+ 4&\text{none}&0&4\\
+ 5&2&2&6\\
+ 6&2,2,3&7&9\\
+ 7&2,3,3&8&17\\
+ 8&2,3,3,4&12&30\\
+ 9&2,2,3,4,4,4&19&54\\
+ 10&2,3,3,4,4,4,5&25&99
+\end{array}
+\]
+\end{proof}
+
+This converts one type of counterexample to the other, but does
+not establish the ordinary bound at the required horizon.
+
+{\small\raggedright Lean: in \texttt{Ternary.EmberLift}, see
+\texttt{visible}, \texttt{puncture}, \texttt{edgeDemand},
+\texttt{strictWindow}, \texttt{strictCost}, \texttt{deficit},
+\texttt{sizeSeven}, \texttt{iterate}, \texttt{drift}, \texttt{uniform},
+\texttt{linear}, \texttt{hybrid}, \texttt{comparison}, \texttt{check},
+\texttt{horizon} and \texttt{convert}.\par}

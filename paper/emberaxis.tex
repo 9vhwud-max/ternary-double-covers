@@ -1,0 +1,121 @@
+\subsection{One-axis activity, shared repairs and parity costs}
+\label{sec:emberaxis}
+
+Peel one coordinate of a mixed solution $(S,M)$ on $d+1$ axes.
+For a list of ordinary and mask occurrences, its \emph{price} is
+its length counting each occurrence once; its \emph{mass} at a
+point counts masks twice. Let $R_i,P_i$ be the tail lists with
+singleton letter $i$ and with omitted letter $i$ respectively,
+retaining both types of occurrence. Write $R,P$ for the unions over
+the three letters, and $q(t)$ for the mass of $P$ at a tail point $t$.
+Set $T=2^d$, and assume $\mathsf{Mix}(d)$.
+The restriction at $i$ has price $T+e_i$ with $e_i\ge0$.
+Put $e=e_0+e_1+e_2$. We write $|L|$ for the price of $L$.
+
+\begin{theorem}\label{th:emberaxis}
+Suppose $|S|+|M|+g=2T$, with $g\ge0$. Then $0\le q\le3$ and
+\begin{align}
+ |P_i|+e_i&=|R_i|+g+e \qquad(i=0,1,2),\label{eq:embercolour}\\
+ 2g+e&\le |E|+2(d-1)_+\sum_t(2-q(t))_+,\label{eq:embertrim}\\
+ 3\rho+|M|+g&\le 2T. \label{eq:emberpeel}
+\end{align}
+Here $E$ is \emph{any} proper-box partition of $\{q=3\}$,
+including the point partition. For a tail window $z$ let
+$Q(z)=\sum_{t\in z}q(t)\bmod2$. Then $\rho$ is the minimum length
+of a parity representation of $Q$ as in
+Section~\ref{sec:cometplane}. There is no constancy condition on $q$.
+\end{theorem}
+
+\begin{proof}
+The three restrictions contain each singleton once and each
+pair twice. Counting prices and then evaluating pointwise gives
+\[
+ |R|+3T+e=2(|S|+|M|),\qquad n_R(t)+2q(t)=6,
+\]
+where $n$ denotes mass here. In particular $|R|=T-2g-e$ and
+$|P|=T+g+e$. The $i$-restriction has price
+$|P|-|P_i|+|R_i|$, giving~\eqref{eq:embercolour}.
+
+The list $R$ has a shortage of two units on $\{q=3\}$ and an
+overload of $2(2-q)_+$ elsewhere. Fill the shortage by masks $E$.
+To erase a pair of units at a point $x$, clip one mask through $x$
+if available, otherwise two ordinary occurrences. A box with $k$
+pair sides minus $x$ partitions into $k$ proper boxes: classify
+points by the first position where they differ from $x$.
+Each clipped occurrence therefore increases the price by at most
+$(d-1)_+$. Masses at other points do not change, so the erasures
+may be performed successively, including repeated erasures at a
+point. The resulting exact tail solution costs at least $T$.
+Substitution of $|R|$ proves~\eqref{eq:embertrim}.
+
+Finally $n_{R_i}+q-n_{P_i}=2$, so
+$n_{R_i}+n_{P_i}\equiv q\pmod2$. Sum on any tail window. The masks
+drop out; hence the ordinary members of $R_i+P_i$ alone realize
+$Q$. These three disjoint occurrence lists have total length $|S|$.
+This proves~\eqref{eq:emberpeel}, and the exact search of
+Section~\ref{sec:cometplane} can be used for $\rho$.
+\end{proof}
+
+\paragraph{Shared correction.}
+More generally, suppose a tail list $D$ has
+$n_D=n_R-2(2-q)_+$ and $|D|+a\le|R|+b$.
+Then $D$ with the masks $E$ gives the additional test
+\[
+                         2g+e+a\le |E|+b .
+\]
+For instance, if the overload can be removed as whole occurrences
+of total price $a$, take $b=0$. Thus a first mixed violation would
+require at least $2+e+a$ pieces in \emph{every} such partition $E$.
+In particular, when $\{q=3\}$ is empty or one box and $g>0$,
+some tail point necessarily has $q\le1$. These are necessary
+conditions; the existence of a cheap shared correction in general
+has not been shown.
+
+\paragraph{A complementary test requiring middle activity.}
+The preceding signed repair can be expensive where $q=0$.
+A different projection makes \emph{both} extremes $0,3$ free.
+Put $N_j=|\{t:q(t)=j\}|$, $D=(d-1)_+$.
+
+\begin{theorem}\label{th:embermiddle}
+Under the hypotheses of Theorem~\ref{th:emberaxis},
+\[
+                  T+g\le (2+2D)N_1+(2+4D)N_2.
+\]
+In particular for $d\ge1$ the right side is
+$2dN_1+(4d-2)N_2$, regardless of how the two extreme
+regions vary.
+\end{theorem}
+\begin{proof}
+Form three lists $B_i$ by taking $R_i$ unchanged and treating
+\emph{every} occurrence of $P_i$ as one mask, including the ones
+that were already masks. Their total price is $2T-g$.
+Write $p_i=n_{P_i}(t)$ and let $u_i$ be its mask count at $t$.
+The masses of the new lists satisfy
+\[
+ n_{B_i}(t)=2-q(t)+3p_i-2u_i,\qquad
+ \sum_i p_i=q(t),\quad 2u_i\le p_i,\quad q(t)\le p_i+2 .
+\]
+At $q=0$ each $p_i=0$; at $q=3$ each $p_i=1$. In either
+case all three masses are two.
+
+An arbitrary mass $n$ can be corrected to two at one point,
+leaving every other point unchanged, for additional price at most
+one if $n<2$ and $(n-2)D$ otherwise. Indeed, for a shortage add a
+point box of the proper weight. At $n\ge4$ repeatedly clip pairs
+as above; if $n=3$ at least one ordinary occurrence is available
+for a single clipping. This works independently at all points.
+
+For $q=1,2$, every $i$ with $p_i>0$ has mass between two and
+$2+2p_i$, since $p_i\le q$. The remaining indices, at most two,
+each need at most one extra box. Hence all three repairs cost
+at most $2+2qD$ at this point. Apply $\mathsf{Mix}(d)$ to the
+three corrected lists and sum to get the assertion.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.EmberAxis}, especially
+\texttt{identity}, \texttt{clip}, \texttt{eraseTwo}, \texttt{trim},
+\texttt{repair}, \texttt{corrected}, \texttt{trade}, \texttt{exchange},
+\texttt{gapColour}, \texttt{hueRep}, \texttt{triplePrice},
+\texttt{joint}, \texttt{pointEdit}, \texttt{paid},
+\texttt{formula}, \texttt{pointCharge}, \texttt{complementary}
+and \texttt{needed}.\par}

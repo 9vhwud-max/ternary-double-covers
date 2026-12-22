@@ -641,6 +641,45 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def ember():
+    # Necessary two-coordinate conditions only. These matrices need
+    # not extend to triples; the actual sharp witness is tested below.
+    from itertools import combinations_with_replacement
+    tried = accepted = 0
+    for h in range(7):
+        for ids in combinations_with_replacement(range(9), h):
+            tried += 1
+            p = [ids.count(i) for i in range(9)]
+            r = [sum(p[i:i+3]) for i in (0, 3, 6)]
+            c = [sum(p[j::3]) for j in range(3)]
+            b = [h-r[i//3]-c[i%3]+p[i] for i in range(9)]
+            if max(b) > 3:
+                continue
+            accepted += 1
+            k = [3-b[i]+p[i] for i in range(9)]
+            z = k.count(0)
+            a = sum(max(0, 2-x) for x in b)
+            check(sum(k) == 9+3*(6-h), "half mass")
+            check(z <= 4*(6-h) and z+a <= 6*(6-h), ("repair", ids))
+            check(sum(max(x-1, 0) for x in k) == 3*(6-h)+z, "cuts")
+    check(tried == 5005, "omission arrays")
+    cells = list(map("".join, product("012", repeat=3)))
+    for x in "012":
+        wide, points = (("000 011 021 102 202", "000 001 002 012 022 101 201")
+                        if x == "0" else ("112 120 002 021 211 200", "010 101 222"))
+        wide, points = wide.split(), points.split()
+        for p in cells:
+            hits = sum(all(i != j for i, j in zip(p, w)) for w in wide)
+            check(hits + 2*points.count(p) == 2, ("sharp witness", x, p))
+        z = a = 0
+        for i, j in product("012", repeat=2):
+            half = sum(w[:2] == i+j for w in wide) + sum(p[:2] == i+j for p in points)
+            z += half == 0
+            a += max(0, sum(p[:2] == i+j for p in points)-1)
+        check((z, a) == ((4, 2) if x == "0" else (0, 0)), "local sharpness")
+    print(f"Appendix AX: {tried} arrays, {accepted} pass line caps; 81 witness points")
+
+
 def dawn():
     # Omitted-letter convention. Compute the support bill from point sets
     # independently of both the Lean list eliminator and the 13-state proof.
@@ -1689,6 +1728,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    ember()
     dawn()
     comet()
     beacon()

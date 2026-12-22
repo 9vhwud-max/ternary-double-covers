@@ -1,0 +1,124 @@
+\subsection{Nine units without a fixed activity count}
+\label{sec:emberpattern}
+
+Here we remove the sixfold hypothesis of
+Theorem~\ref{th:dawnnine} by doing the accounting at a
+\emph{tail window}, not a tail point. We also dispense with
+$\mathsf{Mix}(d)$ as a premise. There is a price for the
+ordinary exterior boxes, but not for tail pairs of masks.
+
+Let $(A+S,M)$ satisfy the mixed equation on $j+d$ axes.
+Every occurrence in $A$ has pairs on all $j$ prefix axes.
+The exterior lists $S,M$ are arbitrary. For each box $b$,
+let $v_b$ be its prefix volume and $k_b$ the number of pair
+sides in its tail. Define
+\[
+ T=2^d,\qquad
+ Q=\sum_{b\in S}v_b(2+k_b)+2\sum_{b\in M}v_b.
+\]
+
+\begin{theorem}\label{th:embervariable}
+For $j=3$ one has $2|A|+Q\ge18T$ and $Q\ge6T$.
+In particular the mixed threshold $|A|+|S|+|M|\ge8T$
+holds whenever $Q\le2(|S|+|M|+T)$.
+If all exterior prefixes are points, this condition reduces to
+$\sum_{b\in S} k_b\le2T$. If in addition $S$ is empty then
+$|A|+|M|\ge9T$, regardless of which tails occur together.
+\end{theorem}
+
+\begin{proof}
+Fix a tail window $x$. Give each occurrence the weight
+$w_b=|b_{\rm tail}\cap x|$. Mark the occurrences of $A$ with
+odd weight and let $K$ be their number. At each of the 27 prefix
+points $p$ sum weights of the boxes whose prefixes contain $p$.
+Write $P_p$ for the sum over $A$, and $R_p$ for the sum over
+$S$ plus twice that over $M$. Then $P_p+R_p=2|x|\equiv2\pmod4$.
+Let $B_p=\ind_{\{R_p\not\equiv0\pmod4\}}$ and $m=\sum_p B_p$.
+We claim
+\[
+                    K+m\ge9,\qquad m\ge3.
+\]
+Indeed in each prefix plane the sum of the $P_p$ is divisible
+by four (each active prefix contributes four points). Thus
+each of the three parallel planes needs a nonzero $B_p$.
+
+If any $P_p$ is odd, then at least eight are odd. The parity
+array is even on each line; starting from a one, the number of
+ones at least doubles on freeing each successive coordinate.
+All these positions contribute to $m$, and $K\ge1$.
+
+Suppose then that all $P_p$ are even. Now $P_p+2B_p\equiv2\pmod4$,
+so every prefix plane has an odd sum of the $B_p$.
+Let $K_i$ count marks omitting first letter $i$, and $L_j$
+marks omitting second letter $j$. Let $F_{ij}$ count marks
+omitting first letter $i$ and \emph{containing} second letter $j$.
+Write $m_j$ for the sum of $B_p$ on the plane of second letter $j$.
+Then
+\begin{equation}\label{eq:emberoffer}
+              m_j+2F_{ij}\ge3,\qquad
+              m+4K_i\ge9,\quad m+4L_j\ge9.
+\end{equation}
+To see the first inequality, fix $j,k$ and sum the congruence
+along the first axis. Half the sum of $P_p$ on this line is the
+total weight of the occurrences meeting the line. Subtracting
+the even number $P_{ijk}$ leaves the total weight of those
+omitting $i$ and meeting the line. Thus the number of such
+marks plus the sum of $B_p$ on the line is odd. Sum over $k$:
+each mark counted by $F_{ij}$ contributes twice. Summing again
+over $j$ and swapping axes gives the two remaining inequalities.
+
+If $m<9$, some $m_j=1$, and $m$ is odd. For $m=3$ each
+$K_i\ge2$, giving $K\ge6$. Otherwise $m\ge5$, $L_j\ge1$,
+and each $F_{ij}\ge1$ for the selected plane. Thus
+$K=L_j+\sum_i F_{ij}\ge4$. This proves the claim.
+
+Let $F=\sum_x m(x)$, computed \emph{after} summing the residual
+weights at each prefix point. Summing over all $T^2$ tail
+windows gives
+\[
+                T|A|+F\ge9T^2,\qquad F\ge3T^2 .
+\]
+In particular $F\le T(|S|+|M|+T)$ suffices even without the
+stated condition on $Q$. The test for nonzero residue modulo four
+is subadditive. Each tail box of an ordinary exterior occurrence
+has $T$ odd traces and $k_bT/2$ traces of size two (choose the
+unique free pair coordinate); every other nonzero trace has size
+divisible by four. For a mask only odd traces matter. Multiplying
+by prefix volumes gives $2F\le TQ$ and proves the theorem.
+\end{proof}
+
+\begin{theorem}\label{th:emberwide}
+For $j=3+n$, $n\ge0$, one has
+\[
+      2\cdot2^n|A|+Q\ge18\cdot3^n T,\qquad Q\ge6\cdot3^n T.
+\]
+If $S$ is empty and all masks have point prefixes, then
+\[
+   2^n(|A|+|M|)\ \ge\ (2^n+2)3^{n+1}T,
+   \qquad |A|+|M|\ge9\cdot2^n T .
+\]
+For $n\ge1$ the mixed threshold holds whenever
+\[
+       (16\cdot4^n-12\cdot3^n)Q
+           \le 12\cdot3^n2^n(|S|+|M|).
+\]
+\end{theorem}
+\begin{proof}
+Slice the first $n$ coordinates and sum
+Theorem~\ref{th:embervariable}. Each occurrence of $A$ is
+counted $2^n$ times, and each exterior price is counted with its
+full prefix volume. For point masks alone $Q=2|M|$; add
+$2^n-1$ times the second inequality to the first and divide by
+two. Induction gives $(2^n+2)3^n\ge3\cdot4^n$.
+For arbitrary exterior lists use multipliers $6\cdot3^n$ and
+$16\cdot4^n-18\cdot3^n$, both nonnegative for $n\ge1$.
+The displayed condition bounds the combined left side by
+$12\cdot3^n2^n(|A|+|S|+|M|)$, giving the threshold.
+\end{proof}
+
+{\small\raggedright Lean: namespace \texttt{Ternary.EmberPattern}.
+See \texttt{offered}, \texttt{evenNine}, \texttt{minimum},
+\texttt{test}, \texttt{globalFee}, \texttt{allowance},
+\texttt{variablePrice}, \texttt{joint}, \texttt{few},
+\texttt{pointMasks}, \texttt{allBands}, \texttt{amplify},
+\texttt{uniform}, \texttt{dual}, \texttt{average}, \texttt{pure}.\par}

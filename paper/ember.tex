@@ -1,0 +1,200 @@
+\section{Mixed covers with nonconstant activity}
+\label{app:ember}
+
+We keep the mixed equation $n_S+2n_M=2$ from
+Appendix~\ref{app:dawn}. Both an ordinary occurrence and a mask
+cost one box. There are two distinct ways to remove the assumption
+of six active prefixes in Theorem~\ref{th:dawnnine}. At tail points
+we can repair the nine projections and apply the smaller-dimensional
+conjecture. At tail windows we can instead charge the actual
+completion modulo four, with no inductive hypothesis.
+The results below constrain a first mixed counterexample; they do
+not establish that one of the sufficient price tests always holds.
+
+\input{emberlift.tex}
+\input{emberaxis.tex}
+
+\subsection{Repairing all nine projections}
+\label{sec:embernine}
+
+Suppose $(A+S,M)$ is mixed on $d+3$ axes and every occurrence
+of $A$ has three pair sides in the prefix. Write $T=2^d$ and
+$D=(d-1)_+$. Let $c(L)$ denote the sum of prefix volumes in $L$.
+Fix a tail point $x$. Write $h=h(x)$ for the number of active
+occurrences of $A$, counting repeated boxes separately, and
+$r_i,s_j,p_{ij}$ for the omission counts of
+Theorem~\ref{th:dawnnine} at $x$. For the three-point prefix
+line with first two coordinates $i,j$, write $\sigma_{ij},\mu_{ij}$
+for the numbers of incidences of $S,M$ respectively at $x$,
+without doubling the masks. Then
+\[
+ B_{ij}=h-r_i-s_j+p_{ij},\qquad
+ 2B_{ij}+\sigma_{ij}+2\mu_{ij}=6 .
+\]
+Thus $B_{ij}\le3$ and $\sigma_{ij}$ is even.
+Each row has sum $\sum_jB_{ij}=2(h-r_i)\le9$,
+so $w_i=h-r_i\le4$. The same holds for columns. Since
+$\sum_i w_i=2h$, we have $h\le6$.
+
+Use the same nine pairs of lists as in Theorem~\ref{th:dawnnine}:
+each occurrence of $A$ contributes its tail as one mask in its
+omission cell; each occurrence of $S$ or $M$ contributes its tail
+with the original weight once per incidence on the line. These
+lists have total price $|A|+c(S)+c(M)$. Their masses are
+$2k_{ij}$ at $x$, where
+\[
+ k_{ij}=\sigma_{ij}/2+\mu_{ij}+p_{ij}
+       =3-h+r_i+s_j,\qquad \sum_{ij}k_{ij}=9+3(6-h).
+\]
+Define the following quantities at $x$ and their totals:
+\[
+ \ell=6-h,\qquad z=\sum_{ij}(1-k_{ij})_+,\qquad
+ a=\sum_{ij}(\sigma_{ij}/2-1)_+,\qquad
+ (L,Z,U)=\sum_x(\ell,z,a).
+\]
+
+\begin{theorem}\label{th:emberrepair}
+If $\mathsf{Mix}(d)$ holds, then
+\begin{align*}
+ 9T &\le |A|+c(S)+c(M)+Z+D(3L+Z+U)\\
+    &\le |A|+c(S)+c(M)+(4+9D)L .
+\end{align*}
+In particular, for a first mixed violation of price $8T-\delta$,
+$\delta>0$, every such choice of $A$ satisfies
+\[
+ T+\delta\le c(S)+c(M)-|S|-|M|+Z+D(3L+Z+U).
+\]
+For exterior point prefixes this forces $(4+9D)L\ge T+\delta$.
+\end{theorem}
+\begin{proof}
+In an empty cell add a point mask. In a cell of mass $2k>2$
+erase masks at $x$ first, then erase pairs of ordinary incidences
+until two units remain. The number of individual occurrences
+clipped is $(k-1)_++(\sigma/2-1)_+$: the second summand is the
+additional cost of the ordinary pairs. Clipping costs at most $D$
+per occurrence and leaves every other point unchanged, by the
+construction in Section~\ref{sec:emberaxis}. Thus over all cells
+we need $z$ new masks and $3\ell+z+a$ clippings at $x$. The
+nine repaired instances give the first inequality by summation.
+
+For the second inequality we prove the joint bounds
+\begin{equation}\label{eq:emberlocal}
+                       z\le4\ell,\qquad z+a\le6\ell .
+\end{equation}
+Write $z_{ij},a_{ij}$ for the individual summands. Since
+$\sigma_{ij}/2\le\min(k_{ij},3-B_{ij})$,
+\[
+ z_{ij}+a_{ij}\le2,\qquad 3a_{ij}+2B_{ij}\le6.
+\]
+This suffices for $h\le3$. If $h=6$ all margins are two,
+so every $k_{ij}=1$ and both costs vanish.
+
+Suppose $h=4$ or $5$. In a row of width $w=w_i$, we have
+$k_{ij}=3-w+s_j$. There are at most two zeros in the row:
+three would give $h=\sum_j s_j=3(w-3)\le3$.
+For $w\le2$ there are none, and $B_{ij}\le w\le2$ gives
+$a_{ij}+B_{ij}\le2$, so the row cost in $a$ is at most $6-2w$.
+For $w=3,4$ the sum of $3a_{ij}+2B_{ij}\le6$ gives row costs
+in $a$ at most two and zero respectively.
+For $h=4$ the joint row cost is therefore at most
+$6-w+\ind_{\{w=3\}}$. The widths sum to eight, with at most
+two threes. Thus $z+a\le12$ and $z\le6$.
+For $h=5$ the widths sum to ten, so each is at least two and
+at most two are four. Each $s_j\ge1$, so only rows of width
+four can contain zeros. Every row now costs at most two jointly.
+This proves~\eqref{eq:emberlocal}. Summing and substituting the
+assumed price proves the remaining assertions.
+\end{proof}
+
+\paragraph{Sharp local constants.}
+The two bounds in~\eqref{eq:emberlocal} can be attained together
+even with nonconstant activity. Take $d=1$, $M=\varnothing$.
+On tail side $\{0\}$ take the five omission words
+$000,011,021,102,202$ in $A$ and two copies of each point
+$000,001,002,012,022,101,201$ in $S$.
+On tail side $\{1,2\}$ take the six omission words
+$112,120,002,021,211,200$ and two copies of each point
+$010,101,222$. Direct checking on all 81 points gives a mixed
+solution. At tail letter zero $(h,\ell,z,a)=(5,1,4,2)$;
+at each other letter it is $(6,0,0,0)$. This proves sharpness of
+the two local estimates, not optimality of the total repair
+procedure. This example is not a counterexample to the conjecture.
+
+{\small\raggedright Lean: \texttt{Ternary.Ember}:
+\texttt{repairEven}, \texttt{cell}, \texttt{margins},
+\texttt{totalCuts}, \texttt{localFees}, \texttt{variableNine},
+\texttt{uniformNine}, \texttt{variableThreshold},
+\texttt{firstDeficit}, \texttt{pointDeficit};
+\texttt{Ternary.EmberWitness}: \texttt{valid}, \texttt{shape},
+\texttt{sharp}, \texttt{regular}, \texttt{total}.\par}
+
+\input{emberpattern.tex}
+
+\subsection{Choosing the completion price separately at each prefix}
+\label{sec:emberledger}
+
+We can combine the preceding window estimate with actual
+intersections rather than charge every ordinary tail by its
+number of pair sides. For a nonnegative integral tail function $u$
+define a valid price $q$ (in sixths of a box) by
+\[
+ 6\#\{x:\ \textstyle\sum_{t\in x}u(t)\not\equiv0\pmod4\}
+           \le Tq ,
+\]
+where $x$ ranges over tail windows. The following rules produce
+valid prices:
+\begin{itemize}
+\item $n_B$ for a list $B$ costs $3\sum_{b\in B}(2+k_b)$;
+      $2n_B$ costs $6|B|$. These follow from the trace counts
+      in Theorem~\ref{th:embervariable}.
+\item If $n_B$ takes only the values zero and two, $n_B$ also
+      costs $2(|B|+e(B))$, where $e(B)$ counts intersecting pairs
+      of occurrences. Indeed the window count equals $b(B)$,
+      so the density bound $3b(B)\le T(|B|+e(B))$ applies.
+\item Prices add both for sums and for nonnegative differences:
+      if both traces vanish modulo four so does their sum or
+      difference. In particular, for $n_B\le2$, take any
+      partition $H$ of the region $n_B=1$. One may charge
+      $n_B=n_{B+H}-n_H$ using the graph price on $B+H$ and
+      the ordinary price on $H$.
+\end{itemize}
+
+\begin{theorem}\label{th:emberledger}
+Let $j=3$ and let $S_p,M_p$ be the tail lists through prefix
+point $p$. For any simultaneous choice of valid prices $q_p$
+for $n_{S_p}+2n_{M_p}$,
+\[
+                54T\le6|A|+\sum_p q_p .
+\]
+Thus a mixed violation of price $8T-\delta$ requires
+$\sum_p q_p\ge6(|S|+|M|+T+\delta)$ for \emph{every} choice.
+If each $n_{S_p}$ takes only the values zero and two, then
+\[
+ 27T\le 3|A|+c(S)+\sum_p e(S_p)+3c(M).
+\]
+In particular with point prefixes outside $A$, the condition
+$\sum_p e(S_p)\le 2|S|+3T$ suffices for the conjectured
+threshold in this even case, with no bound on the number of
+tail pairs and no lower-dimensional assumption.
+\end{theorem}
+\begin{proof}
+Summing the price inequalities over $p$ gives $6F\le T\sum_p q_p$
+for the joint residual count of Section~\ref{sec:emberpattern}.
+Use $9T^2\le T|A|+F$ and cancel $T$. For the graph estimate
+choose the second rule for $S_p$ and the mask price for $M_p$.
+Summing the lengths of the restricted lists gives their respective
+prefix volumes. Substitution gives the last claim.
+\end{proof}
+
+The repair and window inequalities hold for the same exterior
+lists. The outstanding case is a mixed solution below threshold
+for which no choice of prefix and sublist makes either bound
+sufficient. In particular, the argument does not bound the
+intersection cost or the cost of correcting the single region
+for a general exterior list.
+
+{\small\raggedright Lean: \texttt{Ternary.EmberLedger}:
+\texttt{combine}, \texttt{boxes}, \texttt{masks}, \texttt{graph},
+\texttt{signed}, \texttt{lengths}, \texttt{accounting},
+\texttt{jointPrice}, \texttt{deficit}, \texttt{edgePrice},
+\texttt{sparse}.\par}

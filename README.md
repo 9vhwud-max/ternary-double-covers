@@ -18,6 +18,17 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 活跃数可变的九实例归约与全局费用（[附录 AX](paper/ember.tex)）
+
+混合覆盖满足 $n_{A+S}+2n_M=2$，普通盒和掩码各计一个盒子。在 $d+3$ 维选取普通盒子子族 $A$，要求前三轴均为双元素侧。剩余普通盒 $S$ 和掩码 $M$ 不限。记 $T=2^d$，$c$ 为前三轴体积之和。
+
+- **九实例归约。** 在尾点 $x$ 有 $h(x)\le6$ 个活跃的 $A$ 盒。设 $L=\sum_x(6-h(x))$。若 $d$ 维混合下界成立，则 [九个投影修复后](Ternary/EmberNine.lean) 有 $9T\le |A|+c(S)+c(M)+(4+9\max(d-1,0))L$。另有按空格和普通盒超额分别计费的精确版本。两项局部上界在[同一个四维覆盖](Ternary/EmberWitness.lean)上同时取等。
+- **无归纳假设的窗口法。** 设外部普通盒 $b$ 的前三轴体积为 $v_b$，尾部双元素侧数为 $k_b$。令 $Q=\sum_{b\in S}v_b(2+k_b)+2c(M)$，则 [用模四余数计费](Ternary/EmberPatternMain.lean) 得 $2|A|+Q\ge18T$，$Q\ge6T$。特别地，若 $S$ 为空且掩码前三轴均为单点，则 $|A|+|M|\ge9T$，超过目标 $8T$。结论还可[扩展到更宽的前缀](Ternary/EmberPattern.lean)。
+- **交叠补偿。** 在每个前缀点可分别使用[盒子计数、交叠图或单覆盖区域的补全费用](Ternary/EmberLedger.lean)。当 $S,M$ 都是点前缀，且每点的 $S$ 重数为零或二时，若 27 个前缀点上 $S$ 的尾盒交叠边数之和不超过 $2|S|+3T$，则[达到原目标](Ternary/EmberJoint.lean)，不需要限制尾部双元素侧的数量。
+- **最低维反例。** 在 $d+1$ 维的最低维混合反例中，若比目标少 $g$ 个盒子，按一个坐标上的双元素侧活跃重数 $q$ 统计尾点数 $N_q$，掩码计两次，则 $d\ge1$ 时必须满足 [$2^d+g\le2dN_1+(4d-2)N_2$](Ternary/EmberAxisComplement.lean)。任何混合反例都至少有[七个普通盒](Ternary/EmberLiftSeven.lean)，且 $d$ 维混合反例可转为 [$2^d$ 维普通反例](Ternary/EmberLift.lean)。
+
+尚未证明任意混合覆盖都能选出费用足够低的前缀与子族。上述反例均为假设存在时的必要条件，没有构造出原猜想的反例。
+
 ## 支撑估计的最小反例与精确补全（[附录 AW](paper/dawn.tex)）
 
 **被否定的是附录 AV 的辅助估计，不是原猜想。** 设 $C$ 中各点的覆盖次数至多二，单覆盖区域为空或一个盒子，$b(C)$ 是与双覆盖区域相交于奇数个点的窗口数。
@@ -310,7 +321,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3133 个声明的公理依赖。2970 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，22 个仅用 `propext` 和 `Quot.sound`，19 个仅用 `propext` 和 `Classical.choice`，106 个仅用 `propext`，1 个仅用 `Quot.sound`，15 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3273 个声明的公理依赖。3098 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，22 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，115 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -335,6 +346,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AX](paper/ember.tex) extends the nine projections to variable activity. A second, unconditional window argument gives at least $9\cdot2^d$ boxes in dimension $d+3$ for pair-prefix ordinary boxes and point-prefix masks. Signed completion costs allow different intersection tests at different prefix points. A mixed violation in dimension $d$ implies an ordinary one in dimension $2^d$. The unrestricted conjecture is not proved.
 
 [Appendix AW](paper/dawn.tex) disproves the auxiliary support estimate with a minimum five-box example, not the original conjecture. It determines the exact cost of completing this example over arbitrary tail partitions. It also gives a mixed-cover equivalence, a nine-instance reduction and a triangle-price test.
 

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 2970
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3098
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -184,8 +184,20 @@ jobs:
           grep -Fxq "'Ternary.DawnSeal.coreMass' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.DawnSeal.separate' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.DawnSeal.prod' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 3133
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3133
+          grep -Fxq "'Ternary.EmberAxis.floorPrice' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.EmberAxis.sliceExact' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.EmberAxis.volume_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberLedger.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberLift.check' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.EmberPattern.monotone' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberPattern.faceMass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberWitness.valid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberWitness.shape' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberWitness.sharp' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberWitness.regular' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.EmberWitness.total' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 3273
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3273
 
   independent-checks:
     runs-on: ubuntu-latest

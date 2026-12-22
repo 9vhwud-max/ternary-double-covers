@@ -108,6 +108,10 @@ import Ternary.DawnCut
 import Ternary.DawnAmplify
 import Ternary.DawnNine
 import Ternary.DawnSeal
+import Ternary.EmberLift
+import Ternary.EmberAxisComplement
+import Ternary.EmberWitness
+import Ternary.EmberJoint
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -282,6 +286,12 @@ import Ternary.DawnSeal
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.EmberLift.horizon`, `uniform`: finite and quantitative mixed reductions.
+* `Ternary.EmberAxis.needed`: intermediate activity forced on every axis.
+* `Ternary.Ember.variableNine`, `localFees`: repair of nine simultaneous projections.
+* `Ternary.EmberWitness.sharp`: local costs are simultaneously attained.
+* `Ternary.EmberPattern.variablePrice`, `pointMasks`: unconditional window bounds.
+* `Ternary.EmberLedger.deficit`, `sparse`: signed completion prices and actual edges.
 * `Ternary.DawnFind.counterexample`: the AV support estimate fails on a prime rooted list.
 * `Ternary.DawnDim.unboundedFour`, `rank`: minimum size and effective dimension.
 * `Ternary.Dawn.noAdditive`: an arbitrary additive allowance fails on general rooted lists.
