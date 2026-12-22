@@ -18,6 +18,18 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 十盒下界与十一盒的有限判据（[附录 BE](paper/lime.tex)）
+
+设混合覆盖包含 $s$ 个普通盒和 $m$ 个掩码，逐点满足普通重数加两倍掩码重数等于 2。记 $N=2^D$，$n=s+m$。
+
+**任意维数、任意掩码数，若 $s\le10$，则 $n\ge N$。** 八盒有两条证明。一条从相交图的三角形出发，迫使某一轴全部使用双元素侧，再得到 $54N/2\le3\beta\le53N/2$ 的矛盾。另一条只用逐点偶重数：无三色轴时用正负号消去偶数交量，有三色轴时同时递归三个固定字母切片和单元素侧投影。九盒、十盒的 $\beta/N$ 上界分别是 $39/4,43/4$，均比少一盒所需的门槛低 $1/4$。
+
+**十一盒的全维问题等价于一个有限问题**：九维是否存在恰好 11 个普通盒、500 个掩码的混合覆盖？维数较高的例外必能沿固定字母切片降维，较低的例外可补充分区掩码升维。等价性已经形式化，有限问题本身仍未裁决。它不是原始九维纯普通盒问题。
+
+若 $n\le N$ 且 $s\le2^{\lfloor2D/17\rfloor}$，所有三坐标前缀同时满足 $U_P-n^2\le32n^2/2^{\lfloor5D/17\rfloor}$。与附录 BD 的稀疏区间相比，误差指数至少提高五倍。还可放宽到 $s\le2^{\lfloor2D/9\rfloor}$，相应指数为 $\lfloor D/45\rfloor$。这些估计尚不能一般性地排除单位缺口。
+
+Lean：[十盒与十一盒判据](Ternary/Lime.lean) · [八盒相交图证明](Ternary/LimeNine.lean) · [偶重递归](Ternary/LimeRate.lean) · [整数证书](Ternary/LimeTable.lean) · [球面计数](Ternary/LimeEnergy.lean)。
+
 ## 七盒降维与远距离掩码的共同标记（[附录 BD](paper/kite.tex)）
 
 令 $D$ 为总维数，$s=|A|$ 为普通盒数，$m=|M|$ 为掩码数，$n=s+m$。每个点满足普通盒覆盖次数加上掩码覆盖次数的两倍恰为 2。
@@ -391,7 +403,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4007 个声明的公理依赖。3786 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，34 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，144 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4088 个声明的公理依赖。3863 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，35 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，147 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -416,6 +428,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BE](paper/lime.tex) proves the mixed floor through ten ordinary occurrences, reduces the eleven-occurrence question to a single finite instance, and improves the sparse energy bound.
 
 [Appendix BD](paper/kite.tex) proves the mixed floor in all dimensions with at most seven ordinary occurrences and gives a uniform upper bound on normalized overlap for sparse ordinary lists.
 

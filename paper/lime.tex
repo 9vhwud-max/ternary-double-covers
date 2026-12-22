@@ -1,0 +1,207 @@
+\section{A recursive parity bound through ten ordinary boxes}
+\label{app:lime}
+
+Write $D$ for the dimension, $N=2^D$, $s=|A|$, $m=|M|$ and
+$n=s+m$. Our main result here is
+\[
+  \operatorname{tally}(A)+2\operatorname{tally}(M)=2,\quad
+  s\le10\quad\Longrightarrow\quad n\ge N .
+\]
+No dimension minimality or optimality is required. The next
+case, $s=11$, reduces exactly to a single finite problem:
+can eleven ordinary boxes and five hundred masks form a mixed
+cover in dimension nine? We leave that test open.
+We give both a direct argument for eight boxes and a more
+general recursion that does not require an intersection graph.
+Section~\ref{sec:limeenergy} addresses a different issue,
+the size of the additive error in the sparse energy bound.
+
+\subsection{Forcing three omitted letters at eight boxes}
+\label{sec:limetriangle}
+
+For any list $L$ of even point multiplicity put
+\[
+ b_L(x)=\left(\frac12\sum_{B\in L}|B\cap x|\right)\bmod 2,\qquad
+ \beta(L)=\sum_x b_L(x).
+\]
+For multiplicities zero or two this agrees with the odd-window
+count of the double region. A box is marked at $x$ if its
+intersection with $x$ has odd size. For a mixed cover with
+$n+g\le N$ we have
+\begin{equation}\label{eq:limedemand}
+                     (s+g)N\le\beta(A).
+\end{equation}
+Indeed every window has odd size, so its bit plus the mask
+mark count is odd. Each mask has exactly $N$ marks.
+
+Suppose $s=8$, $g>0$ and the local inequalities
+\eqref{eq:kitelocal} hold. By Lemma~\ref{lem:kitepolynomial}
+each ordinary singleton count is either zero or at least six.
+The ordinary intersection graph has at least $2s+3g\ge19$
+edges. It has a triangle: a triangle-free graph on $l$ vertices
+has at most $l^2/4$ edges. To see this, remove the endpoints
+of an edge; each remaining vertex loses at most one edge,
+so at most $l-1$ edges disappear, and use induction.
+Vertices here are occurrences, including repeated boxes.
+
+Three pairwise intersecting ordinary occurrences have no common
+point, since point multiplicity is at most two. Thus on some
+coordinate their three sides must be pairwise intersecting with
+empty total intersection. A singleton would give a common
+letter. The three sides must therefore be precisely the three
+different pairs. There are at most five ordinary singletons on
+this axis, so in fact every ordinary side there is a pair.
+
+\input{limehue.tex}
+
+Combining Theorem~\ref{th:limehue} with
+\eqref{eq:limedemand} gives
+$54\cdot 2^{D-1}\le3\beta(A)\le53\cdot 2^{D-1}$.
+If a counterexample with at most eight ordinary boxes existed,
+choose one in least dimension. Theorem~\ref{th:kiteeight}
+forces eight, ruling out dimension zero. Each fixed-letter
+restriction is again mixed with at most eight ordinary boxes,
+so the local inequalities hold, a contradiction.
+This is the occurrence-based proof in
+\texttt{Lime.mantel}, \texttt{colorAxis}, \texttt{allPairs},
+\texttt{noEight}, \texttt{descent} and \texttt{sparseFloor}.
+
+\subsection{Checkerboard signs and the singleton recursion}
+\label{sec:limerate}
+
+We now allow \emph{arbitrary even multiplicities}. This is
+essential: projecting just the ordinary singleton occurrences
+need not preserve a multiplicity cap of two.
+
+\begin{lemma}\label{lem:limechecker}
+If on every coordinate at least one of the three possible
+pair sides is absent from $L$, then $2\beta(L)\le N|L|$.
+\end{lemma}
+\begin{proof}
+For each coordinate pick a letter $v$ whose complement is
+absent. Give $v$ sign $-1$ and the other two letters sign $+1$.
+Use the product sign on points. Since all multiplicities are
+even, the total signed multiplicity on a window is congruent to
+the unsigned total modulo four. An unmarked box has zero signed
+sum there: either the intersection is empty or it has a free
+pair side, which necessarily contains $v$ and one other letter.
+Thus a window with bit one has a mark, and hence at least two
+by evenness. Summing proves the lemma. Lean represents $-1$
+by $3$ modulo four.
+\end{proof}
+
+Otherwise take a coordinate on which all three pairs occur.
+Let $p_j$ count the occurrences omitting $j$, $q_j$ the
+singletons at $j$, $f=\sum_j q_j$, $l=|L|$.
+Write $L_j$ for the restriction at $j$, $x_j=|L_j|$,
+and $S$ for the projections of the $f$ singleton occurrences,
+retaining all occurrences. Each $L_j$ is even; so is $S$,
+by summing the three point equations modulo two. We have
+\[
+ p_j+x_j+f=l+q_j,\quad
+ 2\le x_j<l,\qquad \sum_j x_j+f=2l,\qquad f+3\le l.
+\]
+Write $T'=N/2$ and $F$ for the sum of the bits over windows
+free on this axis. Then
+\begin{equation}\label{eq:limefree}
+ \beta(L)=F+\sum_j\beta(L_j),\qquad
+ F\le \beta(S)+T'\min_j(p_j+q_j).
+\end{equation}
+Indeed, at a tail window let $P_j,Q_j$ be the projected trace
+sums of the two classes counted by $p_j,q_j$, respectively.
+The free bit is $b_S+\sum_k P_k$ modulo two, and
+$\sum_k P_k-P_j+Q_j$ is even by the $j$-restriction.
+Hence the free bit costs at most $b_S$ plus the marks in
+these two classes. Sum before minimizing. In particular this
+uses no restriction on the number of ordinary prefixes active
+at different windows.
+
+\begin{theorem}\label{th:limerate}
+For every even list with $0\le l\le12$, $4\beta(L)\le N R(l)$,
+where the following entries are upper bounds, not claims of
+attainability:
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+ l&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+ R(l)&0&2&4&8&12&16&22&26&32&39&43&50&57
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Induct on dimension, using Lemma~\ref{lem:limechecker}
+whenever applicable (including dimension zero), since
+$2l\le R(l)$. Otherwise sort the three child sizes as
+$x\le y\le z$. For $b=\min_j(p_j+q_j)$ we have $3b\le l$
+and $b+z\le l+f$, the latter by using the index of the
+largest child. By~\eqref{eq:limefree} the induction closes if
+\[
+ R(f)+4\min(\lfloor l/3\rfloor,l+f-z)+R(x)+R(y)+R(z)
+       \le2R(l).
+\]
+This small integer certificate is checked by kernel reduction:
+for $0\le l\le12$, $0\le z<l$, $0\le y\le z$, $0\le x\le y$,
+skip $x<2$ or $x+y+z\notin[l+3,2l]$ and substitute
+$f=2l-x-y-z$ in the displayed test. These are all the cases.
+The factor two on the right converts from tail to full
+dimension. Neither Python nor a list of geometric isomorphism
+types is used in the proof.
+\end{proof}
+
+For $s=9,10$ the table gives $\beta(A)/N\le 39/4,43/4$,
+respectively. Both bounds fall short of $s+1$ by $1/4$.
+Together with the eight-box descent this proves the asserted
+mixed floor through ten. In particular a counterexample to the
+all-dimensional ordinary conjecture would give a first mixed
+witness with at least eleven ordinary occurrences.
+
+{\small\raggedright Lean: \texttt{LimeChecker.bound},
+\texttt{LimeFree.evenSingles}, \texttt{LimeFree.pure},
+\texttt{LimeProfile.general}, \texttt{LimeTable.step},
+\texttt{Lime.evenRate}, \texttt{Lime.limit}, \texttt{Lime.tenFloor},
+\texttt{Lime.firstEleven}.\par}
+
+\input{limecore.tex}
+
+\subsection{An exact finite test for eleven ordinary occurrences}
+\label{sec:limeeleven}
+
+\begin{theorem}\label{th:limeeleven}
+The mixed floor in all dimensions for $s\le11$ is equivalent
+to nonexistence of a mixed cover with $(D,s,m)=(9,11,500)$.
+\end{theorem}
+\begin{proof}
+Any exception costs exactly $N-1$: we must have $s=11$,
+and~\eqref{eq:limedemand} with $R(11)=50$ rules out $g\ge2$.
+Assume first the local inequalities~\eqref{eq:kitelocal}.
+A nonchanging axis would imply $\beta(A)\ge13N$ by
+Theorem~\ref{th:limecore}, since the floor for at most nine
+ordinary boxes is now established. This contradicts
+$\beta(A)\le 25N/2$. Thus every axis changes, so
+$D\le s-2=9$ by Lemma~\ref{lem:kitecorerank}.
+
+Consequently in dimension greater than nine an exception must
+have some fixed-letter restriction below its own floor, or
+summing the three restriction prices would give the local
+inequalities on every axis. The restriction must still have
+eleven ordinary occurrences. Repeat until dimension nine.
+In the opposite direction, to raise a smaller exception by one
+dimension, prepend the singleton $\{0\}$ to every box and add
+$N$ masks formed by prepending $\{1,2\}$ to a partition of
+the old cube into $N$ boxes. This preserves the deficit and $s$.
+At dimension nine the required mask count is $512-1-11=500$.
+The converse follows immediately from the price.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Lime.unitEleven},
+\texttt{Lime.changesEleven}, \texttt{Lime.finiteDescent},
+\texttt{Lime.raise}, \texttt{Lime.exactTest}.\par}
+
+\input{limeenergy.tex}
+
+The dense-list hypothesis $ks\ge 2^D$ in~\eqref{eq:jadedense}
+and the sparse upper bounds here must not be conflated. In
+particular for $s\le2^{2\lfloor D/17\rfloor}$ the new error is
+at most $32 n^2/2^{\lfloor5D/17\rfloor}$ rather than
+$2048 n^2/2^{\lfloor D/17\rfloor}$, but this still permits an
+excess on the scale of $2^D$. We have not excluded a one-unit
+deficit for general lists or proved the unrestricted conjecture.

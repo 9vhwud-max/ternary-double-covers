@@ -641,6 +641,44 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def lime():
+    """Independent check: enumerate the actual six class counts."""
+    from itertools import combinations_with_replacement, product
+    from math import comb
+    rate = [0, 2, 4, 8, 12, 16, 22, 26, 32, 39, 43, 50, 57]
+    profiles = 0
+    for n, r in enumerate(rate):
+        assert r >= 2*n
+        if n < 3:
+            continue
+        for extra in combinations_with_replacement(range(6), n-3):
+            p = [1 + extra.count(j) for j in range(3)]
+            q = [extra.count(j+3) for j in range(3)]
+            f = sum(q)
+            children = [n-f-p[j]+q[j] for j in range(3)]
+            assert sum(children)+f == 2*n
+            assert 2 <= min(children) <= max(children) < n
+            price = rate[f] + 4*min(a+b for a, b in zip(p, q))
+            assert price + sum(rate[c] for c in children) <= 2*r
+            profiles += 1
+    assert all(rate[s] < 4*(s+1) for s in range(11))
+    assert 4*12 <= rate[11] < 4*13
+    # Enumerate spherical neighbours of binary subcubes in four cuts.
+    for d in range(5):
+        for r in range(d+1):
+            shell = [y for y in product(range(4), repeat=d) if sum(v != 0 for v in y) == r]
+            assert len(shell) == comb(d, r)*3**r
+            for choices in product(range(1, 4), repeat=d):
+                assert sum(all(v in (0, w) for v, w in zip(y, choices)) for y in shell) == comb(d, r)
+    for d in range(1, 1001):
+        for ell, t, r in ((2*d//9, d//45, d//3), (d//5, d//15, d//3),
+                          (2*d//17, 5*d//17, 5*d//17)):
+            assert 2*ell+1 <= d and (1 << ell) <= 3**r
+            assert (1 << (t+2*ell))*3**r <= 1 << d
+            assert 1 << (t+4*ell) <= 64*comb(d, r)
+    print(f"Appendix BE: {profiles} tricolour profiles, even rates, spheres and three exponent ranges OK")
+
+
 def kite():
     # Test the seven-box argument on all six-side histograms directly.
     from itertools import combinations_with_replacement
@@ -1924,6 +1962,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    lime()
     kite()
     jade()
     iris()

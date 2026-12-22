@@ -126,6 +126,7 @@ import Ternary.IrisWitness
 import Ternary.JadeDense
 import Ternary.JadeDiagBank
 import Ternary.Kite
+import Ternary.Lime
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -300,6 +301,9 @@ import Ternary.Kite
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Lime.tenFloor`, `exactTest`: unconditional mixed floor through ten, finite test at eleven.
+* `Ternary.Lime.evenRate`, `LimeChecker.bound`: recursive second-bit bounds for even lists.
+* `Ternary.LimeEnergy.projected`, `fast`, `wide`: radial incidence bounds for all projections.
 * `Ternary.Kite.descent`, `sparseFloor`: unconditional mixed floor with at most seven ordinary boxes.
 * `Ternary.Kite.uniform`, `stable`, `oneAway`: joint mark bounds in the sparse regime.
 * `Ternary.KiteFar.transfer`, `KiteCore.bound`, `KiteFace.demand`: distant conflicts and axis counts.

@@ -1,0 +1,114 @@
+\subsection{A radial incidence bound for sparse mixed covers}
+\label{sec:limeenergy}
+
+Write $D$ for the full dimension, $N=2^D$, $s=|A|$, $m=|M|$,
+$n=s+m$, and let $H=\sum_{x:q_M(x)\ge2}q_M(x)$ as in
+Lemma~\ref{lem:kiteincidence}. Instead of deleting exceptional
+masks to obtain separation, keep \emph{all} masks at a given
+window and follow their marks to a whole Hamming sphere. This
+both enlarges the range of Theorem~\ref{th:kitesparse} and
+improves its error on the original range.
+
+\begin{lemma}\label{lem:limeradial}
+For every radius $0\le r\le D$ put $C=\binom{D}{r}$, $R=3^r$.
+For every full window $x$ we have
+\[
+ C q_M(x)\le CR+H .
+\]
+Consequently
+\begin{equation}\label{eq:limecosts}
+ C\mathcal E(A+M)\le C[Nm+(s+2)Ns]+(CR+H+2Cs)H .
+\end{equation}
+\end{lemma}
+\begin{proof}
+There are $CR$ windows differing from $x$ in exactly $r$ axes:
+choose the axes and on each choose one of three other cuts.
+For each mask marked at $x$, precisely $C$ of these windows
+still mark it. Indeed, there are exactly two marking cuts per
+axis, so on each changed axis the new marking cut is forced.
+Summing $q_M$ over this sphere therefore gives at least $Cq_M(x)$.
+An unshared window contributes at most one, and the shared
+windows together contribute at most $H$, proving the first bound.
+This count uses the same masks at every window in the sphere.
+
+On writing $a=q_A(x)$, $b=q_M(x)$, we have
+$(a+b)^2\le b+(s+2)a$ when $b\le1$.
+When $b\ge2$, use $a^2\le sa$, $2ab\le2sb$, and
+$Cb^2\le(CR+H)b$. Summing, and using
+$\sum_x q_A(x)=Ns$, $\sum_x q_M(x)=Nm$, proves
+\eqref{eq:limecosts}.
+\end{proof}
+
+\begin{theorem}\label{th:limeenergy}
+Suppose $D\ge1$ and a mixed cover has $n\le N$ and $s\le2^\ell$.
+For nonnegative integers $r,\ell,t$ satisfying
+\begin{gather*}
+ 3r\le D,\qquad 2\ell+1\le D,\qquad 2\ell\le3r,\\
+ 5(t+2\ell)+8r\le5D,\qquad 15(t+4\ell)\le41r+45,
+\end{gather*}
+we have
+\[
+ 2^t\mathcal E(A+M)\le(2^t+32)n^2 .
+\]
+In particular one may take any row below, rounding each entry
+down separately:
+\[
+\begin{array}{c|c|c}
+ \ell & t & r\\ \hline
+ 2D/9 & D/45 & D/3\\
+ D/5 & D/15 & D/3\\
+ 2D/17 & 5D/17 & 5D/17
+\end{array}
+\]
+The bound holds simultaneously with $\mathcal E(A+M)$
+replaced by $U_P$ for every three-axis deletion. For every
+retained mask list $W$ of Theorem~\ref{th:jadetransfer}
+with $n\le c|W|$ we also have
+$2^t U_W\le(2^t+32)c^2|W|^2$.
+\end{theorem}
+\begin{proof}
+First take any integers $G,V\ge0$ with
+\[
+ s^2\le V,\quad 2V\le N,\quad s\le R,\quad
+ GVR\le N,\quad GV^2\le64C.
+\]
+By Lemma~\ref{lem:kiteincidence} and the edge bound,
+$4H\le NV$ and $g=N-n\le V$, so $N\le2n$. The first term
+of \eqref{eq:limecosts} after multiplication by $G/C$ is
+\[
+ G[Nn+N(s^2+s)]\le Gn^2+3GNV\le Gn^2+3N^2 .
+\]
+The remaining terms satisfy
+\[
+ G(R+2s)H\le3GVRN/4\le N^2,\qquad
+ GH^2/C\le GV^2 N^2/(16C)\le4N^2 .
+\]
+Thus $G\mathcal E(A+M)\le Gn^2+8N^2\le(G+32)n^2$.
+
+To use $V=2^{2\ell}$, $G=2^t$, the only less immediate
+condition is $GV^2\le64C$. For $3r\le D$ we have
+\[
+ 20^r\le 8\cdot3^r\binom{3r}{r}\le8\cdot3^r C .
+\]
+The first inequality is checked by exact integer arithmetic
+through $r=40$; from there the induction step reduces to
+$20(2r+1)(2r+2)\le9(3r+1)(3r+2)$.
+Now $2^{41}3^{15}\le20^{15}$ and
+$15(t+4\ell)\le41r+45$ imply
+$2^{t+4\ell}3^r\le8\cdot20^r$, as required.
+The conditions $s\le R$ and $GVR\le N$ follow from
+$2^3\le3^2$ and $3^5\le2^8$, respectively.
+The displayed rows satisfy the integer inequalities after
+rounding. Apply Theorems~\ref{th:iriscompare}
+and~\ref{th:jadetransfer} for the two transfers.
+\end{proof}
+
+For $s\le2^{2\lfloor D/17\rfloor}$ the last row gives an
+error exponent at least $5\lfloor D/17\rfloor$. This controls
+concentration, not the sign of a unit price gap.
+
+{\small\raggedright Lean: \texttt{Ternary.LimeEnergy}:
+\texttt{area}, \texttt{cube}, \texttt{radial}, \texttt{height},
+\texttt{identity}, \texttt{binom}, \texttt{costs}, \texttt{energy},
+\texttt{trade}, \texttt{wide}, \texttt{fifth}, \texttt{fast},
+\texttt{projected}, \texttt{stable}.\par}

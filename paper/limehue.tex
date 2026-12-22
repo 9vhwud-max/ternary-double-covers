@@ -1,0 +1,73 @@
+\subsection{An all-pair axis at eight ordinary occurrences}
+\label{sec:limehue}
+
+Write $\beta(L)$ for the number of windows meeting the
+double region of a partial double cover $L$ oddly. Mark an
+occurrence on a window when their intersection has odd size.
+The following distinction between disjoint boxes and disjoint
+\emph{mark sets} gives an extra missing edge.
+
+\begin{lemma}\label{lem:limehuemiss}
+Suppose the multiplicities of $L$ are zero or two, and
+two occurrences $a,b$ are never marked together. Then the
+intersection graph of $L$ is missing at least two edges.
+\end{lemma}
+\begin{proof}
+Point windows show that $a,b$ are disjoint, so some coordinate
+has disjoint sides. At least one of the two sides is a singleton;
+say it belongs to $a$. Take a window free there and fixed to a
+point of $a$ elsewhere. This marks $a$, hence not $b$.
+Any box meeting both must use a pair on that coordinate, so
+cannot be marked. But the total number of marks is even, since
+the multiplicities are even. A further marked occurrence must
+therefore miss at least one of $a,b$.
+\end{proof}
+
+\begin{theorem}\label{th:limehue}
+Let $(A,M)$ be mixed in dimension $D=d+1$, with $|A|=8$,
+$|A|+|M|<2^D$ and the local face bounds
+$a_k+m_k+3\cdot 2^d\le 2(|A|+|M|)$ on the ordinary and mask
+singleton counts. If all ordinary boxes use a pair on some
+axis $i$, then
+\[
+ 3\beta(A)\le 53\cdot 2^d,\qquad \beta(A)<9\cdot 2^D.
+\]
+\end{theorem}
+\begin{proof}
+Set $T'=2^d$. Let $h_j$ count the occurrences omitting
+letter $j$ on $i$. Write $L_j$ for the projected restriction
+at letter $j$, $n_j=8-h_j$ and $e_j$ for its edge count.
+The free windows on $i$ contribute a number $F$ satisfying
+\[
+ \beta(A)=F+\sum_j\beta(L_j),\qquad F\le T'h_j
+ \quad\text{for every }j.
+\]
+Indeed, the bit on a free window is the parity of all projected
+ordinary marks, since each projected trace contributes twice.
+The marks from $L_j$ have even total, leaving only the group
+omitting $j$. Each member of that group is marked $T'$ times.
+
+The proof of Lemma~\ref{lem:kitefaceseven} uses only the local
+bound on $i$, which gives $m_i\le T'-2$. Thus $h_j\ge2$,
+and at equality the two projected boxes are never marked
+together. In every restriction $L_k$ with $k\ne j$ both
+occurrences survive, so Lemma~\ref{lem:limehuemiss} saves at
+least two edges there. Using
+$3\beta(L_k)\le T'(n_k+e_k)$, the two possible profiles,
+up to permutation, give
+\[
+\begin{array}{c|c|c|c}
+ (h_0,h_1,h_2)&(n_0,n_1,n_2)&
+ \text{upper bounds on }(e_0,e_1,e_2)&
+ \text{upper bound on }3\beta(A)/T'\\ \hline
+ (2,2,4)&(6,6,4)&(13,13,4)&6+16+30=52\\
+ (2,3,3)&(6,5,5)&(15,8,8)&6+16+31=53
+\end{array}
+\]
+Here $F\le2T'$ in both rows. This proves the claim.
+\end{proof}
+
+The Lean development in \texttt{Ternary.LimeHue} and its imports
+contains \texttt{splitWeight}, \texttt{side}, \texttt{freeHue},
+\texttt{conflict}, \texttt{twoMiss}, \texttt{save},
+\texttt{rate} and \texttt{bound}.

@@ -1,0 +1,63 @@
+\subsection{Deleting isolated ordinary lists and pricing a nonchanging axis}
+\label{sec:limecore}
+
+\begin{lemma}\label{lem:limeexchange}
+In a mixed cover suppose $A$ is a rearrangement of
+$B\sqcup I\sqcup R$, where $I\sqcup R$ has multiplicity zero
+or two at every point and $I$ has multiplicity at most one.
+There is a mixed cover with ordinary list $B$ and exactly
+$|M|+|I|+e(R)$ masks, where $e(R)$ counts actual intersecting
+pairs of occurrences in $R$.
+\end{lemma}
+\begin{proof}
+Keep the original masks, add each member of $I$ as a mask, and
+add the nonempty pairwise intersections in $R$ as masks. Each
+such intersection is a box. At a point covered by $I$ the
+multiplicity of $R$ is one, so none of its pairs contributes.
+Elsewhere the multiplicity of $R$ is zero or two, giving zero or
+one new mask, respectively. This preserves the mixed equation.
+
+In particular, a nonempty ordinary sublist of multiplicities zero
+or two has size $c\ge2$. Choosing any one of its occurrences for
+$I$ replaces the entire sublist by at most
+$1+\binom{c-1}{2}$ masks. For $c=2,3,4$ these bounds are
+$1,2,4$ respectively.
+\end{proof}
+
+\begin{theorem}\label{th:limecore}
+Assume \eqref{eq:kitelocal}, $s+|M|+g=N$ with $g\ge1$, and a
+nonchanging coordinate $i$. If $s\le9$, all ordinary occurrences
+have the same singleton side on $i$, and
+\[
+                         \beta(A)\ge (s+2g)N .
+\]
+The same conclusions hold for $s\le10$ at minimum mixed price,
+or for $s\le11$ if every mixed cover in dimension $D$ with at
+most $s-2$ ordinary occurrences costs at least $N$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{th:kitecore} and $s<12$, at least seven
+occurrences have some common singleton side on $i$. Take all
+occurrences with that side as $B$. Their complement has
+multiplicity zero or two, since no ordinary edge crosses the
+split. If nonempty it has size $2\le c\le s-7$. Apply
+Lemma~\ref{lem:limeexchange}. For $s\le9$ the new cover still
+costs less than $N$ but has at most seven ordinary occurrences,
+contrary to Section~\ref{sec:kiteeight}. For $s\le10$ the
+replacement strictly lowers price. For $s\le11$ it never raises
+price and removes at least two ordinary occurrences.
+
+Thus $a_i=s$ and $a_i+m_i+2g\le N/2$. On the windows leaving
+$i$ free the ordinary double region must have odd trace at least
+$(N/2)^2-(N/2)m_i$ times, by the singleton-mask count in
+Section~\ref{sec:kitecore}. Every such window has an odd child
+among its three fixed-letter children. Doubling the preceding
+bound proves the assertion. In particular $s=8$ forces
+$\beta(A)\ge10N$ and $s=9$ forces $\beta(A)\ge11N$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.LimeCore}:
+\texttt{notAlone}, \texttt{full}, \texttt{twiceStar}, \texttt{ten},
+\texttt{intersections}, \texttt{exchange}, \texttt{dropSmall},
+\texttt{uniformSmall}, \texttt{uniform}, \texttt{chargeGap},
+\texttt{chargeSmall}, \texttt{eleven}.\par}
