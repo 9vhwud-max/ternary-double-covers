@@ -442,6 +442,17 @@ consequences stated in the text, not separate formal limit theorems.
 The application to any choice of axes uses the convention of
 numbering those axes first.
 
+\paragraph{Overlap bounds and the one-unit reduction.}
+Appendix~\ref{app:iris} is formalized in the \texttt{Iris}
+modules, including the two point-capacity inequalities,
+both digit transports, the trimmed estimate and the constructions.
+The comparison and the test in \texttt{Iris.equivalence} quantify
+over successive coordinate deletions. For an input of unspecified
+dimension the construction bounds the full second moment;
+\texttt{Iris.transfer} converts this to the simultaneous bounds
+as soon as the dimension is written as $d+3$. Only the finite
+formulas, not the limiting language, are used by Lean.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

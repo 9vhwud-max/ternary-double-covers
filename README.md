@@ -18,6 +18,17 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 共同标记数的上界与单盒亏损（[附录 BB](paper/iris.tex)）
+
+设 $D=d+3$，$T=2^d$，混合覆盖价格为 $n$。在三轴前缀 $P$ 上，$U_P=\sum_x q(x)^2$ 是有序盒对共同标记的尾窗数，含对角项。下文省略前缀下标。
+
+- **比较全部前缀。** 对任意盒族，[任意两个前缀](Ternary/IrisEnergy.lean)均满足 $U_P\le8U_{P'}$。在 $D=13j$ 维有价格比从上方趋于一的[真实普通双覆盖](Ternary/IrisBarrier.lean)，每个前缀都满足 $8U_P\ge2^j n^2$。这不是原猜想的反例。若不要求最低维，则排除所有具有此类指数集中且只差一个盒子的反例，与原猜想等价。
+- **两类上界。** [实际点覆盖容量](Ternary/IrisPointZero.lean)折算为按双元素侧支撑差异加权的预算，并扣除不能共同标记的有向费用。[冲突集合计数](Ternary/IrisDistBall.lean)给出 $U\le54T\sum_b N_b$，其中 $N_b$ 为与尾盒 $b$ 有共同标记的尾盒所产生的不同单元素异色冲突位置集合数。两者都允许投影重合，不用低维假设。
+- **只差一个盒子。** 假设上一维混合下界成立，$n=8T-g$，$g\ge1$。每个前缀都必须有 $U+1\ge n^2+cT$。[第一位奇偶传递](Ternary/IrisGap.lean)给出 $d>0$ 时 $c=2$、$d\ge300$ 时 $c=2.5$；[第二位传递](Ternary/IrisLimit.lean)将 $d\ge10240$ 时的系数提高到 $2.9$，一般有限估计的系数趋于 $3$。附录 BA 对 $g=1$ 的超额要求为 $3d$。
+- **删除异常盒仍须集中。** 保留上一维假设。删去全部尾部双元素侧数不超过 $d/2$ 的盒子，再任意删除至多 $g$ 个剩余盒子。若 $d>0$，则剩余数 $w\ge2g$。若 $(8k+4)g\ge8T$，$k$ 为正整数，则[剩余共同标记数](Ternary/IrisTrim.lean)仍满足 $2U_W/w^2\ge(1+1/(256k))^{\lfloor d/(4k+1)\rfloor}$。[联合判据](Ternary/IrisWitness.lean)只用剩余盒对的冲突集合即可检验该条件。
+
+尚未证明每个最低维混合反例必有前缀满足全额补偿条件。
+
 ## 任意前缀的短缺量和共同标记（[附录 BA](paper/halo.tex)）
 
 设总维数 $D=d+3$，$T=2^d$，混合覆盖的价格为 $n=|A|+|M|$，目标为 $8T$。任选三个轴作前缀。$q(x)$ 为尾迹为奇数的盒数，普通盒和掩码都计入。
@@ -350,7 +361,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3663 个声明的公理依赖。3465 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，28 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，128 个仅用 `propext`，1 个仅用 `Quot.sound`，18 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3758 个声明的公理依赖。3554 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，29 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，133 个仅用 `propext`，1 个仅用 `Quot.sound`，18 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -375,6 +386,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BB](paper/iris.tex) bounds joint marks by actual point capacities and transports two binary digits to detect a one-occurrence shortfall. In a first mixed violation a fixed fractional loss forces exponential concentration even after removing narrow tails and outliers. Without minimality, ordinary covers approaching the target from above can have exponential concentration on every prefix.
 
 [Appendix BA](paper/halo.tex) bounds the shortfall on arbitrary prefixes by projected pairs and by window-dependent cuts. Under the preceding mixed bound a fixed fractional deficit forces exponentially many joint marks relative to the square of the price on every prefix. The finite estimates include a conditional 99.9% test. The common-axis asymptotic guarantee improves to 891/896.
 

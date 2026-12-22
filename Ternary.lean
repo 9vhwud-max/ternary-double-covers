@@ -121,6 +121,8 @@ import Ternary.HaloScale
 import Ternary.HaloExponential
 import Ternary.HaloLiftAxis
 import Ternary.HaloLift
+import Ternary.IrisBarrier
+import Ternary.IrisWitness
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -295,6 +297,10 @@ import Ternary.HaloLift
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Iris.comparison`, `examples`, `equivalence`: concentration on all prefixes.
+* `Ternary.IrisDigits.envelope`, `oneUnit`: two-bit parity transfer for additive loss.
+* `Ternary.IrisTrim.robust`, `survivingPair`: concentration after deleting outliers.
+* `Ternary.IrisPoint.refined`, `Ternary.IrisDist.upper`: two point-capacity bounds.
 * `Ternary.Halo.widthFree`, `settle`: count projected edges at any three-axis prefix.
 * `Ternary.HaloTilt.concentration`, `perMille`: exponential overlap forced by a fixed deficit.
 * `Ternary.Gale.tightPrice`, `exactObstruction`: simultaneous tight windows force full price.

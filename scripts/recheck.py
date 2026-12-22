@@ -641,6 +641,42 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def iris():
+    # One pair-axis cover, two refinement axes and two gate axes.
+    # 7=full point set, 4={2}, 3={0,1}; a window digit 3 is a star.
+    from itertools import combinations
+    boxes = [(base, *part, *gate) for base in (3, 5, 6)
+             for gate in product((4, 3), repeat=2)
+             for part in product((1, 2, 4) if gate == (4, 4) else (4, 3), repeat=2)]
+    check(len(boxes) == 3*(16+9-4), "BB spike price")
+    for x in product(range(3), repeat=5):
+        check(sum(all(side & (1 << v) for side, v in zip(box, x))
+                  for box in boxes) == 2, "BB double cover")
+
+    def energy(indices):
+        tally = {}
+        for box in boxes:
+            choices = [tuple(i for i, side in enumerate((1, 2, 4, 7))
+                             if bin(box[j] & side).count("1") % 2) for j in indices]
+            for x in product(*choices):
+                tally[x] = tally.get(x, 0) + 1
+        return sum(v*v for v in tally.values())
+
+    full = energy(range(5))
+    projected = [energy(pair) for pair in combinations(range(5), 2)]
+    check(24**2*9 <= full and max(projected) <= full <= 8*min(projected),
+          "BB simultaneous comparison")
+    for a, b, c, e in product(range(8), repeat=4):
+        if (a+b+c+e) % 2 == 0:
+            p = (a+b+c+e)//2
+            check(a//2 % 2 <= sum(x//2 % 2 + x % 2 for x in (b, c, e)) + p % 2,
+                  "BB second digit")
+    check(29*(10240*150+64*150+150**2+2*10240) <= 30*10240*150,
+          "BB additive coefficient")
+    print("Appendix BB: spike energy", full, "all ten projections", projected,
+          "and second-digit transport verified")
+
+
 def halo():
     # Per-occurrence charges on the 27 prefix lines.
     for sides in product((1, 2), repeat=3):
@@ -1832,6 +1868,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    iris()
     halo()
     gale()
     flare()

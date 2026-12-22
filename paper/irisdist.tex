@@ -1,0 +1,80 @@
+\subsection{A separate capacity for each set of singleton conflicts}
+\label{sec:irisdist}
+
+Let $L$ be the list of tails of $A+M$, with repetitions. For
+$b,c\in L$ put $J(b,c)=|W_b\cap W_c|$, so $U=\sum_{b,c}J(b,c)$.
+Call a pair live if $J>0$. The one-coordinate factors of $J$ are
+two for equal sides, zero for complementary sides and one otherwise.
+Thus on a live pair $J=2^{d-\rho}$, where $\rho=\rho(b,c)$ is
+the Hamming distance between the side words. The two tails can be
+disjoint despite being live. Record all coordinates where both
+sides are singletons of \emph{different} letters as $S(b,c)$.
+Write $e(b,c)$ for the number of coordinates where $b$ has a
+singleton and $c$ has a pair. Let $I_b$ be the singleton coordinates
+of $b$.
+
+\begin{theorem}\label{th:irisdist}
+For every fixed $b$ and arbitrary nonnegative integer prices $g_b$
+on subsets of $I_b$,
+\[
+ \sum_{c\in L}2^{e(b,c)} J(b,c)g_b(S(b,c))
+   \le 54T\sum_{S\subseteq I_b}g_b(S).
+\]
+In particular each individual conflict set has capacity $54T$,
+even including repeated projections and the diagonal.
+\end{theorem}
+\begin{proof}
+The point multiplicities of $L$ are at most $54$, by summing over
+the $27$ prefix points and forgetting the extra mask weight.
+For a fixed $S\subseteq I_b$, distribute a product weight on the
+tail points as follows. On a pair side of $b$ give weight one to
+each of its two letters. On a singleton outside $S$ give weight two
+to its sole letter. On a singleton in $S$ give weight one to each
+of the other two letters. Unspecified weights are zero.
+The total is $T$. Every live $c$ with conflict set $S$ receives
+exactly $2^{e(b,c)}J(b,c)$: a change from a singleton to a pair
+containing its letter gives weight two for one common mark.
+Every other coordinate gives precisely the common-mark factor.
+Sum over $c$, then multiply by $g_b(S)$ and sum over $S$.
+\end{proof}
+
+\paragraph{A distance cutoff with arbitrary exceptions.}
+Put $R_d(r)=2^{d-r}$ for $r\le d$ and $R_d(r)=0$ otherwise.
+Let $\mathcal N_r$ consist of ordered live pairs with $\rho<r$.
+For any positive integer $K$ we obtain $KU\le B$ where
+\begin{align*}
+ B={}&54T\sum_b\sum_{S\subseteq I_b} g_b(S)+Kn^2 R_d(r)\\
+ &+\sum_{(b,c)\in\mathcal N_r}
+    \bigl(K-2^{e(b,c)}g_b(S(b,c))\bigr)_+\,2^{d-\rho(b,c)} .
+\end{align*}
+Indeed each far pair costs at most $K R_d(r)$; on the near pairs
+use Theorem~\ref{th:irisdist} and pay only the remaining difference.
+Under $\mathsf{Mix}(d+2)$, $B<K(n^2+3d)$ suffices for full price
+by Theorem~\ref{th:haloclipvar}. No distinctness or minimum-distance
+assumption is needed.
+
+\paragraph{Diversity of the near pairs.}
+Let $N_b(r)$ count the distinct sets $S(b,c)$ for $(b,c)\in
+\mathcal N_r$. Buy each of these sets once and take $K=1$. Then
+\[
+ U\le54T\sum_b N_b(r)+n^2R_d(r).
+\]
+For $r=d+1$ the second term disappears. If all near pairs have
+fewer than $t$ singleton conflicts, one can instead buy all sets
+of size less than $t$, giving the same inequality with $N_b(r)$
+replaced by $\sum_{0\le j<t}\binom{|I_b|}{j}$. In particular
+under the hypotheses of~\eqref{eq:halotilt}, if
+\[
+ 2(256k)^{\lfloor d/(4k+1)\rfloor}
+ \left(54T\sum_b\sum_{0\le j<t}\binom{|I_b|}{j}+n^2R_d(r)\right)
+ <(256k+1)^{\lfloor d/(4k+1)\rfloor}n^2 ,
+\]
+some live pair has at least $t$ singleton conflicts
+\emph{and} more than $d-r$ equal sides. For $t>0$ these are
+necessarily distinct and physically disjoint tails.
+
+{\small\raggedright Lean: \texttt{Ternary.IrisDist}:
+\texttt{distribution}, \texttt{tailCapacity}, \texttt{capacity},
+\texttt{separated}, \texttt{upper}, \texttt{coverage},
+\texttt{necessary}, \texttt{cardBall}, \texttt{diversityBound},
+\texttt{blocked}, \texttt{witness}.\par}

@@ -1,0 +1,286 @@
+\section{Joint marks: additive gaps and concentration on every prefix}
+\label{app:iris}
+
+As in Appendix~\ref{app:halo}, put $D=d+3$, $T=2^d$,
+$n=|A|+|M|$. The marks above a tail window are counted by
+$q(x)$ and $U=\sum_x q(x)^2$. We prove two upper bounds on
+$U$ from the actual point capacities. We also show why a
+subexponential upper bound for some choice of prefix cannot
+follow just from the double-cover equation and a price upper
+bound approaching the target. There are genuine ordinary
+double covers approaching the target from above for which
+\emph{every} three-axis prefix has exponential $U/n^2$.
+
+We give two ways to exploit additional information at a first
+mixed violation. For a single missing occurrence we improve the
+necessary excess $U-n^2$ from $3d$ to a quantity of order $2^d$.
+For a fixed fractional loss we show that exponential growth
+persists even after discarding all narrow tails and an arbitrary
+set of outliers as large as the gap. The two assertions use
+$\mathsf{Mix}(D-1)$, whereas the upper bounds and the comparison
+of different prefixes do not.
+
+\subsection{Comparing arbitrary coordinate deletions}
+\label{sec:iriscompare}
+
+For a list $L$ in any dimension, let $Q_L$ count its marks on
+full-dimensional windows, one per occurrence, and write
+$\mathcal E(L)=\sum_x Q_L(x)^2$. For a sequence of three deletions
+$P$, write $L_P$ for the list of projections, with repetitions.
+Thus $U_P=\mathcal E((A+M)_P)$ and $U=U_P$ for the prefix under
+discussion. We use successive indices in the remaining words;
+in particular all ordered choices of the three coordinates are allowed.
+
+\begin{theorem}\label{th:iriscompare}
+For every list $L$ and every three deletions $P$,
+\[
+ |L|^2\le\mathcal E(L_P)\le\mathcal E(L)\le8\mathcal E(L_P).
+\]
+In particular $U_P\le8U_{P'}$ for any two prefixes.
+\end{theorem}
+\begin{proof}
+In dimension $a$, the first moment is $2^a |L|$ on $4^a$
+windows, so the first bound follows by Cauchy--Schwarz on
+the projected list. For one deletion fix a window of the remaining
+coordinates and let $p$ count the projected marks there. The
+four extensions have counts $z_0,z_1,z_2,z_*$ between zero and
+$p$, summing to $2p$ since each side has two marked choices.
+Consequently $p^2\le\sum z_i^2\le2p^2$ by Cauchy--Schwarz
+and $z_i^2\le pz_i$. Sum and repeat three times.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Iris}:
+\texttt{firstThree}, \texttt{floorEnergy}, \texttt{lineCensus},
+\texttt{lineCounts}, \texttt{deleteOne}, \texttt{sandwich},
+\texttt{comparison}, \texttt{prefixMass}.\par}
+
+\input{irispoint.tex}
+\input{irisdist.tex}
+\input{irisgap.tex}
+
+\subsection{Transporting the second binary digit}
+\label{sec:irisdigits}
+
+We can remove the exceptional-layer count from the improved
+additive test. Instead of bounding the number of all high layers,
+we estimate there the number of windows with a prescribed
+second binary digit. The price for a failure of this digit to
+pass to a child is an odd mark count \emph{after one deletion}.
+
+\begin{theorem}\label{th:irisdigits}
+Assume $\mathsf{Mix}(d+2)$, $d>0$, $n+g=8T$ with $g\ge0$.
+For any positive integer $y$,
+\begin{equation}\label{eq:irisdigits}
+ 3dygT\le(dy+64y+y^2+2d)(U-n^2+g^2).
+\end{equation}
+In particular if $d\ge10240$ and $n<8T$ then
+\begin{equation}\label{eq:irisone}
+ 10(U+g^2)\ge10n^2+29gT,\qquad
+ 10(U+1)\ge10n^2+29T .
+\end{equation}
+The coefficient of $gT$ in the lower bound for $U-n^2+g^2$
+tends to three for $y$ of order $\sqrt d$.
+\end{theorem}
+
+\begin{proof}
+Use $h,o,P$ from Theorem~\ref{th:irisgap}. Write $F(s)=(2s-d)_+$,
+$G(s)=(4s-3d)_+$ and $v(x)=\lfloor q(x)/2\rfloor\bmod2$.
+The low-bit transport~\eqref{eq:irisflow} holds for an arbitrary
+list of tail boxes, not just a cover. We showed above that
+$\sum F(s)^2o\le2dP$; the same argument gives the sharper
+$\sum F(s)^2o\le2d\sum o$. Since $dG(s)\le F(s)^2$ and
+$G(s+1)\le G(s)+4$, this yields
+\begin{equation}\label{eq:irislow}
+                   \sum G(s+1)o\le6\sum o.
+\end{equation}
+For dimension zero the latter follows directly.
+
+Fix a coordinate. The sum of the four counts is $2p$ as in
+Theorem~\ref{th:iriscompare}. Hence
+\[
+ v_*\le\sum_{i=0}^2(v_i+o_i)+(p\bmod2):
+\]
+if the right side vanishes the three fixed counts and $2p$ are
+multiples of four. An odd $p$ also implies that some extension
+has $q\ne8$, so the sum of these projected low bits is at most
+$P$ for each deletion. At $s'$ stars after deletion the original
+star weight is $G(s'+1)$, no larger than the same weight with
+dimension $d-1$. Thus~\eqref{eq:irislow} charges at most $6P$
+to these bits per direction. The original fixed low bits cost
+at most $6dP$ in total, again by~\eqref{eq:irislow}. Summing gives
+\[
+ \sum sG(s)v\le\sum(d-s)G(s+1)v+12dP.
+\]
+Since $dG(s)+2(d-s)G(s+1)\le2sG(s)+8d$ and $v\le h^2$,
+we have $\sum G(s)v\le32P$.
+
+Pointwise, using $2yF\le y^2+F^2$,
+\[
+ 4ys h\le dyh+(dy+y^2)h^2+F(s)^2 o+2yG(s)v .
+\]
+Only $h=1,2$ need the last two terms, respectively; the other
+cases follow from $0\le s\le d$. Sum, use $\sum s h\ge dgT$
+and $\sum h=gT$, and apply the two digit estimates.
+This proves~\eqref{eq:irisdigits}. Take $y=150$ and use the
+same split at $g=T$ as in Theorem~\ref{th:irisgap}.
+\end{proof}
+
+In both capacity tests above one may therefore replace the
+full-price threshold $n^2+3d$ by $n^2+29T/10-1$ for
+$d\ge10240$. The comparison must still be strict, but a
+single successful prefix suffices.
+
+{\small\raggedright Lean: \texttt{Ternary.IrisDigits}:
+\texttt{lowSquare}, \texttt{lowClip}, \texttt{dropLow},
+\texttt{lineTransfer}, \texttt{highFlow}, \texttt{highTail},
+\texttt{envelope}, \texttt{improved}, \texttt{oneUnit}, \texttt{full};
+\texttt{Ternary.IrisTrim.byConflicts} and \texttt{bySupport}.\par}
+
+\subsection{Exponential concentration survives deletion of outliers}
+\label{sec:iristrim}
+
+Choose a prefix and partition the occurrences of $A+M$ arbitrarily
+as $W+R+N$, with $|R|\le g$ and $2p_b\le d$ for all $b\in N$.
+Here $p_b$ is the number of tail pairs. In particular we may
+remove \emph{all} tails of width at most $d/2$ and then up to
+$g$ other occurrences. Let $w=|W|$, let $q_W$ count only the
+marks of $W$ and let $U_W=\sum q_W^2$. No covering property
+of $W$ is assumed.
+
+\begin{theorem}\label{th:iristrim}
+Suppose $\mathsf{Mix}(d+2)$, $d>0$ and $n+g=8T$ with $g>0$.
+Then $w\ge2g$. For all positive integers $k$ with
+$(8k+4)g\ge8T$, put $j=\lfloor d/(4k+1)\rfloor$. For every
+such deletion and every cutoff $r$,
+\begin{equation}\label{eq:iristrim}
+ \frac12\left(1+\frac1{256k}\right)^j w^2
+ \le U_W\le 54T\sum_{b\in W} N_b^W(r)+R_d(r) w^2 ,
+\end{equation}
+where the conflict sets are now counted entirely within $W$.
+\end{theorem}
+\begin{proof}
+The sum of sizes of all fixed-letter slices on tail axes is
+$\sum_b(d+p_b)\ge12dT$. Subtracting $3dn/2$ and doubling gives
+$\sum_b(2p_b-d)\ge3dg$. The contribution of $N$ is nonpositive
+and that of $R$ at most $d|R|$. Therefore
+\[
+ \sum_{b\in W}(2p_b-d)\ge d(3g-|R|),\qquad w\ge3g-|R|.
+\]
+Each mark of a fixed box ranges over a product of two choices
+per axis; a star occurs on half the choices on a singleton and
+never on a pair. Thus
+\[
+ 4\sum s q_W\le dT(w-3g+|R|).
+\]
+The loss condition and $|R|\le g$ imply
+$w\le8T-g-|R|\le(4k+1)(3g-|R|)$. Write
+$d=(4k+1)j+r'$ and $c=kj+r'$. Then
+$\sum s q_W\le cTw$. The proof of~\eqref{eq:halogeom}
+uses only this moment bound and $\sum q_W=Tw$, so the
+same block estimate proves the first inequality.
+Point capacity $54$ passes to any sublist, giving the second
+by Section~\ref{sec:irisdist}.
+\end{proof}
+
+In particular with $r=d+1$, the mean number of distinct
+singleton-conflict sets per remaining occurrence is at least
+$(g/(54T))(1+1/(256k))^j$. For fixed fractional loss this
+must grow exponentially even after trimming. More generally
+if the right side of~\eqref{eq:iristrim} with $N_b^W(r)$ replaced
+by $\sum_{0\le i<t}\binom{d-p_b}{i}$ is below the left side,
+there is still a live pair in $W$ at distance less than $r$
+with at least $t$ singleton conflicts. For $t\ge1$ such a pair
+cannot physically intersect.
+
+{\small\raggedright Lean: \texttt{Ternary.IrisTrim}:
+\texttt{charge}, \texttt{density}, \texttt{moment},
+\texttt{robust}, \texttt{inheritCap}, \texttt{subsetUpper},
+\texttt{many}, \texttt{survivingPair}.\par}
+
+\subsection{An obstruction to a universal upper bound}
+\label{sec:irisbarrier}
+
+Here there are no masks. For an ordinary double cover $B$
+in dimension $b$ of length $a$, introduce $m$ new coordinates,
+partitioning each into three singletons. Add a further $m$
+coordinates, each partitioned into $\{2\}$ and $\{0,1\}$.
+Use the three-singleton partition of the first $m$ new coordinates
+only on the branch where all the last $m$ coordinates take the
+singleton option; elsewhere use the usual two-piece partition.
+Use $B$ throughout. The resulting ordinary double cover $K$ has
+\begin{equation}\label{eq:irisspike}
+ |K|=a(4^m+3^m-2^m),\qquad
+ \mathcal E(K)\ge24^m a^2.
+\end{equation}
+Indeed adding one axis partitioned into singletons multiplies
+the four mark counts relative to the old one by $3,1,1,1$,
+hence multiplies the energy by $12$. Joining two branches
+$P,Q$ on complementary sides gives energy
+$2\mathcal E(P)+2\mathcal E(Q)$, since their marked choices
+are disjoint. Retain just the specified branch and use
+$\mathcal E(B)\ge a^2$.
+
+\begin{theorem}\label{th:irisexample}
+For $k\ge2$ and $j\ge2^k$, there is an ordinary double cover
+$K$ in dimension $D=13j$ with, for every prefix $P$,
+\[
+ 1\le\frac{|K|}{2^D}\le
+ \frac{2k-2}{2k-3}\left(1+(3/4)^{6j}\right),
+ \qquad 8U_P\ge2^j |K|^2 .
+\]
+\end{theorem}
+\begin{proof}
+Use the cycle schedule of Appendix~\ref{app:comet} in dimension
+$b=j$, so $2^j\le a\le(2k-2)2^j/(2k-3)$. Take $m=6j$.
+By~\eqref{eq:irisspike}, $\mathcal E(K)/|K|^2\ge(3/2)^m/4
+\ge2^j$. Apply Theorem~\ref{th:iriscompare}.
+\end{proof}
+
+The example is above the target. The next reduction explains
+why even the exact one-unit price is not enough to separate
+large second moments unless one exploits a further assumption
+such as minimal dimension.
+
+\begin{theorem}\label{th:irisequiv}
+Fix any nonnegative integer $j_0$. The conjecture in all dimensions
+is equivalent to the nonexistence of an ordinary double cover $K$
+in any dimension $D\ge3$ satisfying, for some integer $j\ge j_0$,
+\[
+ D\le13j,\qquad |K|+1=2^D,\qquad
+ 8U_P\ge2^j|K|^2\quad\text{for every three-axis prefix }P .
+\]
+\end{theorem}
+\begin{proof}
+The forward implication is immediate. Conversely suppose there
+is an ordinary violation $a<2^b$. Take any $j\ge\max(b,j_0,1)$,
+$m=6j$, and $D=b+2m$. The construction~\eqref{eq:irisspike}
+still costs strictly less than $2^D$, since
+$2^b3^m\le4^m$. Its energy is at least $24^m$ since $a\ge1$.
+Moreover $2^j4^b16^{6j}\le24^{6j}$ by $8\cdot16^6\le24^6$.
+Thus the energy is at least $2^j(2^D)^2$.
+
+Split a pair side into its two singletons, replacing the box
+by both parts. This adds one occurrence, preserves the double
+cover and cannot decrease any mark count, since an odd trace
+splits into one odd and one even trace. As long as the length
+is below $2\cdot3^D$ a pair side exists by volume. Stop at
+$2^D-1$. Apply Theorem~\ref{th:iriscompare} to the resulting
+list to conclude. The equivalence with the mixed conjecture
+uses \texttt{DawnMix.equivalence}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Iris}:
+\texttt{sprayEnergy}, \texttt{gateEnergy}, \texttt{patchSpec},
+\texttt{spike}, \texttt{growth}, \texttt{splitBox}, \texttt{pad},
+\texttt{minusOne}, \texttt{propagate}, \texttt{examples},
+\texttt{transfer}, \texttt{equivalence}.\par}
+
+\paragraph{Remaining distinction.}
+The construction in the converse increases dimension and does
+not preserve the smaller-dimensional hypothesis. It is not a
+counterexample. The untrimmed statistic $U$ can be dominated
+by a small exceptional branch. At a first violation the trimmed
+test rules out that explanation for a fixed fractional gap.
+We have not proved that every first violation must admit a
+prefix satisfying a full-price test, or excluded every one-unit
+gap in minimal dimension.

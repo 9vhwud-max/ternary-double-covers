@@ -1,0 +1,86 @@
+\subsection{An additive overlap test, down to one occurrence}
+\label{sec:irisgap}
+
+Assume $\mathsf{Mix}(d+2)$ and retain the notation of
+Section~\ref{sec:haloclipvar}. Fix any prefix. A gap of just
+one occurrence gives only $U\ge n^2+3d$ by the variance test.
+Here the integrality of the marks and parity along every tail
+line replace the linear term in $d$ by one exponential in $d$.
+
+\begin{theorem}\label{th:irisgap}
+For a mixed cover with $n+g=8T$, $g\ge1$ and $d>0$, put
+$c=2$ if $d<300$ and $c=5/2$ otherwise. Then
+\[
+          U+g^2\ge n^2+c gT,\qquad U+1\ge n^2+cT .
+\]
+In particular $U+1<n^2+cT$ on any single prefix suffices
+for full price, with no common pair axes.
+\end{theorem}
+
+\begin{proof}
+Set $h(x)=8-q(x)$, allowing either sign, and put
+$o(x)=q(x)\bmod 2$. Write $s=s(x)$ and sum over all tail
+windows. The mass identity and the slice estimate of
+Section~\ref{sec:galetie} give
+\[
+ \sum h=gT,\qquad
+ \sum s h\ge dgT,\qquad
+ P:=\sum h^2=U-n^2+g^2 .
+\]
+Indeed $\sum s=dT^2/4$ and $\sum s q\le dT(n-6T)$.
+
+Fixing a free coordinate to each of its three letters splits
+each trace into three parts. Consequently if $o=1$ then at
+least one of the three children has $o=1$. For every nonnegative
+function $F$ of the layer, this gives the transport inequality
+\begin{equation}\label{eq:irisflow}
+ \sum sF(s)o\le\sum(d-s)F(s+1)o .
+\end{equation}
+There are $s$ directions to send a charge and $d-s$ ways to
+receive one. For integral $h$ we have $2h\le h^2+o$ and
+$o\le h^2$. Thus, using $F=1$,
+\[
+ 2\sum s h\le\sum s h^2+\sum s o
+ \le \sum s h^2+\sum(d-s)o\le dP .
+\]
+This proves the first estimate with $c=2$.
+
+For the improvement, take $F(s)=(2s-d)_+$ and set
+$J(s)=\ind_{\{6s>5d\}}$, $L=\sum_x J(s(x))$. We claim
+\begin{equation}\label{eq:irisclip}
+ 4d(18s h-5d h)\le20d^2h^2+81F(s)^2o+24d^2J(s).
+\end{equation}
+For $h\le0$ use $-h\le h^2$, and for $h\ge3$ use
+$18s-5d\le13d$. For $h=2$ the excess over $20d^2h^2$
+can only occur at $6s>5d$ and is at most $24d^2$.
+For $h=1$ use
+$4d(18s-10d)\le4d(9F(s)-d)\le81F(s)^2$
+by the square $(9F(s)-2d)^2$.
+
+Since $F(s+1)\le F(s)+2$, we have
+\[
+ F(s)^2+(d-s)F(s+1)\le sF(s)+2d.
+\]
+Multiply by $o$, sum and apply~\eqref{eq:irisflow} to get
+$\sum F(s)^2o\le2dP$. Summing~\eqref{eq:irisclip} now gives
+\begin{equation}\label{eq:irisenvelope}
+      52d^2gT\le(20d^2+162d)P+24d^2 L .
+\end{equation}
+The exceptional layers satisfy
+$2^{\lfloor10d/3\rfloor}L\le\sum_x16^{s(x)}=19^d$.
+For $d\ge300$, $80^3(19^3)^d\le(2^{13})^d$ by the
+integer comparison at $300$ and $19^3<2^{13}$. Therefore
+$40L\le T\le gT$. Substitution in~\eqref{eq:irisenvelope}
+gives $P\ge5gT/2$.
+
+Finally, for $1\le g\le T$ we have
+$c gT-g^2-(cT-1)=(g-1)(cT-g-1)\ge0$.
+For $g\ge T$ use $U-n^2\ge3dg^2$ from
+Theorem~\ref{th:haloclipvar}. This proves the second estimate.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.IrisGap}:
+\texttt{oddChild}, \texttt{flow}, \texttt{identity},
+\texttt{linearCost}, \texttt{gap}, \texttt{all}, \texttt{sparse},
+\texttt{rareBound}, \texttt{localCost}, \texttt{envelope},
+\texttt{largeGap}, \texttt{large}, \texttt{full}.\par}
