@@ -1,0 +1,38 @@
+\subsection{Unweighted distance on all-pair lists}
+\label{sec:novadistance}
+
+For comparison with the distance-weighted charge, the local
+price inequalities also restrict the unweighted sum over pairs
+of ordinary occurrences. These estimates can be obtained before
+using the skeleton barrier.
+
+\begin{lemma}\label{lem:novadistance}
+Suppose a mixed cover in dimension $D\ge1$ satisfies
+\eqref{eq:kitelocal}, costs less than $2^D$, and has only
+pair sides on its $s$ ordinary occurrences. Then
+\[
+ D(6s-27)\le \sum_{b<c}\delta(b,c)
+            \le D\left\lfloor s^2/3\right\rfloor ,
+\]
+where $\delta$ is Hamming distance on side words. For $s=13$
+the interval is $[51D,56D]$, and for $s=14$ it is $[57D,65D]$.
+\end{lemma}
+\begin{proof}
+On each coordinate let $x,y,z$ be the three counts by omitted
+letter. Lemma~\ref{lem:kitefaceseven} gives at least two
+occurrences in each class, with disjointness required at size
+two. Any two all-pair boxes intersect, since their sides have
+a common letter in every coordinate. Thus $x,y,z\ge3$.
+The contribution of this coordinate is $xy+xz+yz$. Its
+excess over $6s-27$ is
+\[
+       (x-3)(y-3)+(x-3)(z-3)+(y-3)(z-3)\ge0.
+\]
+Also $3(xy+xz+yz)\le(x+y+z)^2=s^2$. Sum the integer bounds
+over all coordinates.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.NovaDistance}:
+\texttt{meet}, \texttt{width}, \texttt{cross},
+\texttt{totalDistance}, \texttt{axisBound}, \texttt{lower},
+\texttt{upper}, \texttt{interval}.\par}

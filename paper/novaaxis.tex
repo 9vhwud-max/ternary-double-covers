@@ -1,0 +1,78 @@
+\subsection{Singleton projections and collisions on a free axis}
+\label{sec:novaaxis}
+
+Let $(A,M)$ be a mixed cover in dimension $d+1$, with $s=|A|$,
+$m=|M|$, $T=2^d$ and $N=2^{d+1}=2T$. Fix a coordinate $i$.
+Write $S$ and $M_i^{\rm sing}$ for the lists obtained by selecting
+the occurrences of $A$ and $M$, respectively, with a singleton
+side on $i$, then deleting this side. Retain all occurrences,
+even if their projections coincide. Put $f=|S|$,
+$u=|M_i^{\rm sing}|$, and let $p_j$ count the ordinary
+occurrences with the pair side omitting $j$ on $i$.
+
+For a tail window $x$ write $x^*$ for the full window with $i$
+free and set
+\[
+ q(x)=q_{M_i^{\rm sing}}(x)=q_M(x^*),\qquad
+ H_i^*=\sum_{x:\,q(x)\ge2}q(x).
+\]
+The equality holds because a pair on $i$ doubles the trace,
+whereas a singleton leaves it unchanged. Thus $H_i^*$ is
+\texttt{Kite.risk} of the projected singleton masks: a window
+with $r\ge2$ marks contributes $r$, not the number of pairs
+of marks.
+
+\begin{lemma}\label{lem:novaaxis}
+For every mixed cover and every coordinate $i$,
+\begin{align*}
+ 2H_i^*+3T^2 &\le 3\bigl(F_i^\Omega(A)+Tu\bigr),\\
+ T^2 &\le \Omega(S)+T(u+p_j) \qquad(j=0,1,2),\\
+ 2H_i^*+3T^2+Tf &\le 3\Omega(S)+T(3u+s).
+\end{align*}
+In particular the last inequality remains true without the
+collision term. No local price assumption is required.
+\end{lemma}
+\begin{proof}
+The mixed equation makes $b_A(x^*)+q(x)$ odd. If $q(x)=2$,
+the bit is one; if $q(x)\ge3$, then $2q(x)+3\le3q(x)$.
+Including the cases $q(x)=0,1$ gives
+\[
+  2q(x)\mathbf 1_{q(x)\ge2}+3
+     \le 3\bigl(\sigma_A(x^*)+q(x)\bigr).
+\]
+Sum over the $T^2$ tail windows. Each projected mask has
+$T$ marks, proving the first bound. The ordinary list is even,
+so Lemma~\ref{lem:novacover} gives
+$F_i^\Omega(A)\le\Omega(S)+Tp_j$ for each $j$.
+Dropping $H_i^*$ gives the second bound. Retaining it and
+choosing a smallest class gives the third, since
+$3\min_j p_j\le\sum_jp_j=s-f$.
+\end{proof}
+
+\begin{corollary}\label{cor:novaentropy}
+For any even list $L$ of length $l\le2^k$ in dimension $D$,
+the dyadic potential of Section~\ref{sec:mintentropy} satisfies
+\[
+           2\Omega(L)\le 2^D\bigl(l+h_k(l)\bigr)
+                        \le 2^D(k+1)l .
+\]
+In particular this applies to the even singleton projection
+$S$ in Lemma~\ref{lem:novaaxis}, with $D=d$ and $l=f$.
+\end{corollary}
+\begin{proof}
+Use the induction of Theorem~\ref{th:mintentropy}, now on
+any coordinate. For $l>0$ let $y$ range over the four child
+sizes, and put $b=\min_j p_j$. Since each combined colour
+class has size at least $b$, the dispersion calculation
+\eqref{eq:mintdisp} still yields
+$\sum_y h_k(y)+2b\le2h_k(l)$. This is precisely the allowance
+needed by~\eqref{eq:novacharge}, even if some pair class is
+absent. The children are even, have lengths at most $l$ and
+their lengths sum to $2l$. The empty list and dimension zero
+are covered by Corollary~\ref{cor:novachecker}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{NovaAxis.starPrice},
+\texttt{letter}, \texttt{refined}, \texttt{bound};
+\texttt{NovaEntropy.charge}, \texttt{potential},
+\texttt{bound}.\par}

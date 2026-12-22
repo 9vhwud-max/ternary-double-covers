@@ -1,0 +1,63 @@
+\subsection{Excluding singleton sides on changing coordinates}
+\label{sec:novachange}
+
+\begin{lemma}\label{lem:novachange}
+Let $(A,M)$ be mixed, of price below $2^D$, with $s=|A|\le14$.
+No coordinate has exactly two ordinary singleton occurrences.
+If \eqref{eq:kitelocal} holds, every ordinary side on every
+coordinate is a pair.
+\end{lemma}
+\begin{proof}
+Suppose first there are exactly two singletons on a coordinate.
+The projected singleton list is even, so the two tails have
+identical indicators. For equal letters replace both occurrences
+by one mask. For different letters use a single ordinary box
+with their two-letter union and either tail. The resulting price
+is one less and the ordinary count has not increased. By
+Theorem~\ref{th:minttests} the original and resulting prices
+would both have to equal $2^D-1$. This argument needs no
+optimality or local assumption.
+
+Assume now \eqref{eq:kitelocal}. We have $13\le s\le14$ and
+every coordinate changes, by Section~\ref{sec:minttests}.
+Fix one such coordinate. Its singleton count $f$ is strictly
+less than $s$: two intersecting singletons on that coordinate
+would have the same letter and hence could not witness a change.
+Also every fixed-letter child is strictly shorter than $s$.
+Indeed, if all occurrences contained a common letter $v$, take
+two occurrences witnessing a change and fix the other
+coordinates at their common point. Both occurrences cover the
+point with letter $v$, and every occurrence covering any point
+of this line also covers that point. No third occurrence can
+do so. Thus on a letter in the symmetric difference of the two
+sides the ordinary multiplicity would be one, which is impossible.
+
+If $f\ge3$, the strict covered-bit estimate on this coordinate
+gives $\beta(A)<(s+1)2^D$, contradicting
+\eqref{eq:limedemand}. The projected singleton list cannot have
+length one by evenness, and length two was excluded above.
+Consequently $f=0$.
+\end{proof}
+
+\begin{corollary}\label{cor:novachange}
+Under \eqref{eq:kitelocal}, no mixed cover with at most
+fourteen ordinary occurrences can have price below $2^D$.
+\end{corollary}
+\begin{proof}
+Otherwise the ordinary list is nonempty and all-pair. The
+skeleton barrier gives price at least $2^D+1$. Explicitly, count
+the $(4^D+2^D)/2$ windows with evenly many free coordinates.
+On these windows an ordinary trace is either one or divisible
+by four. Thus the number of ordinary marks plus twice the
+number of mask marks is at least two. Each ordinary occurrence
+is marked $2^D$ times, all on point windows. Every mask has
+a singleton side since any two all-pair boxes intersect.
+Switching that side between its own letter and a star pairs
+its even and odd marked windows, leaving half of its $2^D$
+marks in the count. Summation yields the claimed barrier.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{NovaChain.change},
+\texttt{NovaChain.fewer}, \texttt{NovaChangeTwo.notTwo},
+\texttt{NovaChangeTwo.pairsOf}, \texttt{NovaChangeTwo.allPair},
+\texttt{Wall.barrier}, \texttt{NovaChangeTwo.impossibleOf}.\par}

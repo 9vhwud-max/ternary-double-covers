@@ -1,0 +1,70 @@
+\subsection{Charging the union of the second bit and the marks}
+\label{sec:novacover}
+
+For any ordinary list $A$ let $q_A(x)$ count its occurrences
+with odd trace on $x$, and let $b_A(x)$ be the second binary
+digit of its total trace. Define
+\[
+ \sigma_A(x)=
+ \begin{cases}
+ b_A(x)&q_A(x)=0,\\
+ 1&q_A(x)>0,
+ \end{cases}
+ \qquad
+ \Omega(A)=\sum_x\sigma_A(x).
+\]
+Thus $\beta(A)\le\Omega(A)$. The larger statistic allows us to
+remove the singleton surcharge in the free-window estimate.
+
+\begin{lemma}\label{lem:novacover}
+Suppose $A$ has even point multiplicities in dimension $d+1$.
+On coordinate $i$, write $S$ for the projected singleton list,
+$B_j$ for the fixed-letter restriction at $j$, and $p_j$ for the
+number of occurrences with pair side omitting $j$. Let
+$F_i^\Omega(A)$ count the contribution to $\Omega(A)$ of windows
+free on $i$. Then
+\begin{equation}\label{eq:novacharge}
+ \Omega(A)=F_i^\Omega(A)+\sum_j\Omega(B_j),\qquad
+ F_i^\Omega(A)\le\Omega(S)+2^d\min_j p_j .
+\end{equation}
+If all sides on $i$ are pairs, $F_i^\Omega(A)=F_i(A)$, the
+ordinary second-bit contribution on those windows.
+\end{lemma}
+\begin{proof}
+At a fixed letter the marks and second bit are exactly those
+of the restriction. At a free coordinate, the mark count equals
+$q_S(x)$ on the projected window $x$: each pair side doubles
+the projected trace. In particular the mark count is zero if
+all sides are pairs.
+
+Fix $j$. If $q_S(x)>0$, the free-window contribution is
+already paid by $\sigma_S(x)=1$. Otherwise every singleton
+trace is even. Let $U$ be the sum of all projected pair traces
+and $U_j$ the sum for pairs omitting $j$. The restriction
+$B_j$ has even total trace, so $U-U_j$ is even. The free-window
+total trace is the trace of $S$ plus $2U$. Its second bit
+is consequently bounded by $b_S(x)$ plus the number of marks
+in the omitted-$j$ pair class. Summing over $x$ costs $2^d p_j$
+beyond $\Omega(S)$, as claimed.
+\end{proof}
+
+\begin{corollary}\label{cor:novachecker}
+If an even list $A$ in dimension $D$ has no tricolour coordinate,
+then $2\Omega(A)\le 2^D|A|$.
+\end{corollary}
+\begin{proof}
+Use induction on $D$. At $D=0$ the sole window contributes at
+most one and a nonempty even list has at least two occurrences.
+In positive dimension apply \eqref{eq:novacharge} on the first
+coordinate. Some $p_j$ is zero. The four projected lists are
+even and inherit absence of tricolour coordinates. Their lengths
+sum to $2|A|$: a singleton occurrence appears once in $S$ and
+once in a restriction, and a pair occurrence appears in two
+restrictions. The inductive estimates therefore give the result.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.NovaCover}:
+\texttt{dominates}, \texttt{fixedCount}, \texttt{fixedMark},
+\texttt{split}, \texttt{freeCount}, \texttt{singleCount},
+\texttt{point}, \texttt{charge}, \texttt{lengths},
+\texttt{checker}, \texttt{pure}.\par}

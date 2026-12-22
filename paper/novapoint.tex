@@ -1,0 +1,86 @@
+\subsection{Distance charges and the two-free-coordinate layer}
+\label{sec:novapoint}
+
+Let $A$ be an even list of $s$ occurrences in dimension $D$,
+with every side a pair, and put $N=2^D$. Write $\delta(b,c)$
+for the Hamming distance of side words, and $J(b,c)$ for the
+number of windows marking both occurrences. Here a mark
+requires every coordinate to be fixed, so $J(b,c)$ is exactly
+the size of the actual intersection, namely $2^{D-\delta(b,c)}$.
+All sums over $b<c$ below are over unordered pairs of distinct
+\emph{occurrences}.
+
+\begin{theorem}\label{th:novapoint}
+Under these assumptions,
+\[
+ 6\beta(A)\le 3Ns+2\sum_{b<c}\delta(b,c)J(b,c).
+\]
+If the point multiplicities are zero or two, then also
+$2\sum_{b<c}J(b,c)=Ns$.
+\end{theorem}
+\begin{proof}
+The second statement counts each covered point once per
+unordered pair and twice in the incidence sum. For the first,
+induct on dimension. In dimension zero the bit is at most
+half the even multiplicity. For $D>0$, use the first axis.
+Write $A_v$ for the restriction at $v$ with that axis deleted;
+it is still even with only pair sides. Write $F$ for the sum
+of bits on windows free there. For each tail window, let $k_v$
+count marked projections of occurrences omitting $v$.
+The free bit is the parity of $k_0+k_1+k_2$, and each fixed
+restriction has even mark count. Thus if the free bit is one,
+all three $k_v$ are odd, giving
+\[
+                         k_0k_1+k_0k_2+k_1k_2\ge3.
+\]
+Summing this charge counts common projected marks only for
+pairs with different first sides. Those two sides have a
+unique common letter, so the common projected mark count
+is precisely $J(b,c)$. In particular,
+\[
+  3F\le\sum_{b<c:\,b_1\ne c_1}J(b,c).
+\]
+For $P(A)=\sum_{b<c}\delta(b,c)J(b,c)$ the exact recursion is
+\[
+               P(A)=\sum_{b<c:\,b_1\ne c_1}J(b,c)+\sum_v P(A_v).
+\]
+Indeed equal first sides survive together twice with projected
+overlap $J/2$ and unchanged distance; distinct first sides
+survive together once with overlap $J$ and distance reduced
+by one. Now add the three induction inequalities, using
+$\sum_v |A_v|=2s$ and $\beta(A)=F+\sum_v\beta(A_v)$.
+\end{proof}
+
+For example the elementary bound $8r\le16+2^r$ on integer
+distances gives
+\[
+ 48\beta(A)\le 23Ns+32\sum_{b<c}J(b,c)+Ns^2 .
+\]
+Keeping the individual distances in Theorem~\ref{th:novapoint}
+permits more precise charges.
+
+\begin{lemma}\label{lem:novapointlayers}
+Suppose $(A,M)$ is mixed and all ordinary sides are pairs.
+Write $r_m$ for the number of singleton sides of a mask $m$.
+For each $2\le j\le D$,
+\[
+ \binom Dj\,3^{D-j}\le
+      \sum_{m\in M}\binom{r_m}j\,2^{D-r_m}.
+\]
+\end{lemma}
+\begin{proof}
+On any window with at least two free coordinates, every
+ordinary trace is divisible by four. Since the total mixed
+trace is twice an odd number, the number of marked masks is
+odd. Count windows with exactly $j$ free coordinates.
+A mask with $r$ singleton sides can be marked only if all
+free coordinates are chosen among them. Each remaining
+singleton side requires one specific fixed letter, while each
+pair side allows two choices, giving the displayed inequality.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.NovaPoint.free},
+\texttt{split}, \texttt{bound}, \texttt{joint}, \texttt{estimate},
+\texttt{layers}. The layer inequality is
+formalized for arbitrary nonnegative integer weights vanishing
+on layers zero and one.\par}

@@ -1,0 +1,120 @@
+\section{Excluding both finite instances by covered windows}
+\label{app:nova}
+
+Both tests in Theorem~\ref{th:minttests} have negative answers.
+In every dimension $D$, with $N=2^D$, a mixed cover $(A,M)$
+of ordinary size $s$ and mask size $m$ satisfies
+\[
+          \boxed{\quad s\le14\quad\Longrightarrow\quad s+m\ge N.\quad}
+\]
+We do not search over completions. We change what the recursion
+counts. If any ordinary box has odd trace, we count that window
+even if the second bit vanishes. Although this increases the
+quantity to be bounded, it prevents a second charge for the same
+window in the projected singleton list. Together with the
+parent--child inequalities of Appendix~\ref{app:mint}, this
+suffices to force an all-pair ordinary list in a first violation.
+The last part of the argument for arbitrary list sizes gives a
+separate necessary condition for a nine-dimensional counterexample.
+
+\input{novacover.tex}
+\input{novachain.tex}
+
+\subsection{A strict bound on any changing axis with three singletons}
+\label{sec:novarate}
+
+\begin{theorem}\label{th:novarate}
+For every even list $L$ of $l\le14$ occurrences in dimension $D$,
+\[
+                         16\Omega(L)\le 2^D B_l
+\]
+with the table of Theorem~\ref{th:mintchain}. Suppose also
+$13\le l\le14$ and on some axis the projected singleton list
+has length $3\le f<l$, and each of the three fixed-letter
+restrictions has length strictly below $l$. Then
+$\Omega(L)<(l+1)2^D$.
+\end{theorem}
+\begin{proof}
+For a coordinate in dimension $D=d+1$, put $T=2^d$.
+Let $p_j,q_j$ count the pairs omitting $j$ and the
+singletons equal to $j$, respectively, and let $x_j$ be the
+length of the restriction at $j$. Write $b=\min_j p_j$.
+Directly from the memberships of each occurrence,
+\[
+ \sum_j x_j+f=2l,\qquad x_j+p_j+f=l+q_j,\qquad
+ 3b+f\le l,\qquad 2b\le x_j .
+\]
+The last inequality counts the two surviving pair classes.
+Reorder the lengths as $x\le y\le z$. Whenever $2\le f<l$
+and $z<l$, set
+\[
+ Q=B_f+B_x+B_y+B_z+16b .
+\]
+The integer checks needed are
+\[
+ Q\le 2B_l,\qquad
+ Q<32(l+1)\quad\text{if }l\ge13,\ f\ge3 .
+\]
+They involve no lists of boxes. The kernel checks
+$0\le x\le y\le z<l\le14$, keeping $l<x+y+z\le2l-2$,
+setting $f=2l-x-y-z$ and taking the largest allowed $b$,
+namely $\min(\lfloor(l-f)/3\rfloor,\lfloor x/2\rfloor)$.
+The two strict maxima of this numerical relaxation are $433$
+and $478$, attained at $(6,6,11)$ and $(6,6,13)$ respectively,
+versus thresholds $448$ and $480$. These are kernel checks
+(\texttt{Nova.maxima}), independently repeated in
+\texttt{scripts/recheck.py}; no realizability of the rows is assumed.
+
+Induct on dimension for the first claim. Clean lists, including
+dimension zero, are covered by Theorem~\ref{th:novachain}.
+Otherwise choose a tricolour coordinate with a singleton.
+The projected singleton list is even, so it cannot have length
+one. All three omitted pair classes are present, hence $f<l$
+and $z<l$. All four children are even. By
+\eqref{eq:novacharge} and the induction hypothesis,
+\[
+                 16\Omega(L)\le TQ\le 2TB_l .
+\]
+This proves the first claim. Apply the same calculation on
+the specified axis of the second claim, now without needing
+it to be tricolour. The strict check gives the conclusion.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Nova.table}, \texttt{profile},
+\texttt{rate}, \texttt{strict}. The last statement in Lean
+passes to $\beta$ using $\beta\le\Omega$.\par}
+
+\input{novachange.tex}
+
+\begin{theorem}\label{th:novafloor}
+Every mixed cover with at most fourteen ordinary occurrences
+has price at least $2^D$. In particular neither
+$(D,s,m)=(11,13,2034)$ nor $(12,14,4081)$ occurs.
+\end{theorem}
+\begin{proof}
+Induct on $D$. Dimension zero is immediate. For any axis and
+any fixed letter the two restricted lists again form a mixed
+cover, with no more ordinary occurrences than the parent.
+Each restriction thus costs at least $2^{D-1}$. Adding the
+three prices yields \eqref{eq:kitelocal}, because a singleton
+survives once and a pair twice. Corollary~\ref{cor:novachange}
+now excludes any price below $2^D$. Both specified prices are
+$2^D-1$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Nova.throughFourteen},
+\texttt{no2034}, \texttt{no4081}, \texttt{fifteen}.\par}
+
+\input{novaaxis.tex}
+\input{novaslope.tex}
+
+The next two sections give independent intersection and layer
+bounds. They are not needed to invoke the skeleton barrier.
+\input{novapoint.tex}
+\input{novadistance.tex}
+
+The mixed floor now holds through fourteen ordinary occurrences.
+The estimates without a cutoff do not exclude all larger lists.
+In particular the per-axis condition is not a proof of the
+nine-dimensional floor, and the unrestricted conjecture remains
+open in this work.

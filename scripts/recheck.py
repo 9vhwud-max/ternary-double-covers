@@ -641,6 +641,37 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+_BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
+
+
+def nova():
+    """Check the covered-bit recurrence, slope base and nine-dimensional cutoff."""
+    maxima = {13: 0, 14: 0}
+    for n in range(15):
+        # Use all ordered triples rather than Lean's sorted representatives.
+        for x, y, z in product(range(n), repeat=3):
+            f = 2*n - x - y - z
+            if not 2 <= f < n:
+                continue
+            k = min((n-f)//3, min(x, y, z)//2)
+            q = sum(_BASIC[t] for t in (f, x, y, z)) + 16*k
+            check(q <= 2*_BASIC[n], ('covered bit', n, x, y, z, q))
+            if n >= 13 and f >= 3:
+                check(q < 32*(n+1), ('strict price', n, x, y, z, q))
+                maxima[n] = max(maxima[n], q)
+    check(maxima == {13: 433, 14: 478}, maxima)
+
+    def save(r, x):
+        return min(4*x, max(0, 8*(r-x)))
+
+    for x in range(11):
+        check(3*_BASIC[x] + 2*save(10, x) <= 2*25*x, ('slope base', x))
+    for f, s in product(range(60), range(512)):
+        lhs = 2**5*8*(3*256 + f - s) + save(10*3**5, 2**5*f)
+        check(lhs > (4*5+25)*2**5*f, ('9D cutoff', f, s))
+    print(f"Appendix BG: max Q = {maxima[13]}, {maxima[14]}; slope base and 9D cutoff OK")
+
+
 def mint():
     """Check the two profile recursions directly, independently of Lean."""
     from itertools import product, permutations
@@ -654,7 +685,7 @@ def mint():
     assert sum(sum(all(i == j or i == 3 for i, j in zip(w, t))
                    for t in twice) % 2 for w in product(range(4), repeat=3)) == 42
     r = [0, 4, 8, 16, 24, 32, 42, 52, 62, 75, 85, 95, 109, 119, 127]
-    basic = [0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254]
+    basic = _BASIC
     joint = [0, 16, 32, 48, 72, 96, 120, 148, 172, 202, 232, 257, 289, 320, 350]
     count = 0
     for n in range(3, 15):
@@ -2013,6 +2044,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    nova()
     mint()
     lime()
     kite()

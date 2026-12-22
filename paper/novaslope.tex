@@ -1,0 +1,99 @@
+\subsection{A geometric bound without a size cutoff}
+\label{sec:novaslope}
+
+The four child sizes have a useful common upper bound. Each
+fixed letter misses at least $b=\min_j p_j$ boxes, and the
+singleton projection misses at least $3b$. This allows a
+growth factor of $3/2$ rather than the dyadic calculation above.
+
+\begin{theorem}\label{th:novaslope}
+Put $R_k=10(3/2)^k$ for $k\ge0$, and define
+\[
+            E(r,x)=\min\{4x,8(r-x)\}\qquad(0\le x\le r).
+\]
+For every even list $L$ of length $l\le R_k$ in dimension $D$,
+\begin{equation}\label{eq:novaslope}
+   24\Omega(L)+2^D E(R_k,l)\le 2^D(4k+25)l .
+\end{equation}
+The integer statement multiplies by $2^k$, so the saving
+becomes $E(10\cdot3^k,2^k l)$.
+\end{theorem}
+\begin{proof}
+At $k=0$ check $3B_l+2E(10,l)\le50l$ for the eleven
+values $0\le l\le10$ and apply Theorem~\ref{th:novarate}.
+
+For a step from $k$ to $k+1$ put $t=R_k$. Induct also on
+dimension at the new scale. In dimension zero use
+$2\Omega(L)\le l$. If $l\le t$, the previous scale suffices
+since the new saving is at most $4l$. Suppose therefore that
+$t<l\le3t/2$. Choose any coordinate. Let $y$ run over the
+four child sizes with multiplicity. As observed above,
+\[
+        \sum_y y=2l,\qquad y\le l-b,\qquad 3b\le l .
+\]
+At the new coefficient $4(k+1)+25$, each child earns at least
+the following saving, using the old scale for $y\le t$ and the
+dimension induction for $y>t$:
+\[
+ C(t,y)=\begin{cases}
+   4y+E(t,y)&y\le t,\\
+   12t-8y&y>t.
+ \end{cases}
+\]
+We claim that
+\begin{equation}\label{eq:novaspread}
+             \sum_y C(t,y)\ \ge\ 24b+24t-16l .
+\end{equation}
+If $b\le l-t$, at most two children exceed $t$ and
+$\sum_y(y-t)_+\le2(l-b-t)$. Use
+$C(t,y)\ge4y-12(y-t)_+$ and sum.
+Otherwise put $p=b-(l-t)>0$. Now every $y\le t-p$.
+It suffices to prove $\sum_y E(t,y)\ge24p$.
+Each $y\ge2p$ supplies at least $8p$, and each smaller $y$
+supplies $4y$. With at least three large children we are done.
+With two, the smaller two have total size at least $2b$.
+With one, the others have total size at least $l+b\ge4p$.
+With none, $8l\ge24p$. This proves~\eqref{eq:novaspread}.
+
+The charge for the free coordinate beyond the four children is
+at most $2^{D-1}b$ by \eqref{eq:novacharge}.
+After multiplying by $24$, the first term on the right of
+\eqref{eq:novaspread} pays for this charge in units of $2^{D-1}$.
+The rest equals $2E(3t/2,l)$, exactly the saving needed at
+the parent. This closes both inductions.
+\end{proof}
+
+Taking the least admissible $k$ gives a leading coefficient
+$1/(6\log_2(3/2))$ in front of $l\log_2 l$ for
+$\Omega(L)/2^D$, instead of $1/2$ in the dyadic estimate.
+The linear term is explicit in \eqref{eq:novaslope}.
+
+\begin{corollary}\label{cor:novanine}
+For a mixed cover with $s+m+g\le N$ and $s\le R_k$,
+\[
+                24(s+g)+E(R_k,s)\le(4k+25)s .
+\]
+Independently, on each coordinate in the notation of
+Lemma~\ref{lem:novaaxis}, for every $k$ with $f\le R_k$,
+\[
+       8(3T+f)+E(R_k,f)\le (4k+25)f+8(3u+s).
+\]
+In particular, in any nine-dimensional exact double cover of
+size at most $511$, every coordinate has at least $60$ singleton
+occurrences.
+\end{corollary}
+\begin{proof}
+For the first assertion use $(s+g)N\le\beta(A)\le\Omega(A)$.
+For the second apply \eqref{eq:novaslope} to $S$ in the third
+inequality of Lemma~\ref{lem:novaaxis}, discard $2H_i^*$ and
+cancel $T>0$. For the last assertion take $T=256$, $u=0$ and
+$k=5$. If $f\le59$, then $f\le R_5=1215/16$ and the inequality
+requires $2056\le37f-E(R_5,f)$. The right side is increasing
+and at $59$ equals $2047.5$, a contradiction.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{NovaSlope.start},
+\texttt{minimum}, \texttt{spread}, \texttt{transfer},
+\texttt{combine}, \texttt{scale}, \texttt{geometric},
+\texttt{deficit}, \texttt{axisBound}, \texttt{doubleAxis},
+\texttt{nine}.\par}

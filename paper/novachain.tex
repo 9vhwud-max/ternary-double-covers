@@ -1,0 +1,33 @@
+\subsection{The joint bound for covered windows}
+\label{sec:novachain}
+
+\begin{theorem}\label{th:novachain}
+Let $L$ be a clean even list in dimension $D$, of length
+$l\le14$. Every inequality of Theorem~\ref{th:mintchain}
+continues to hold with $\Omega(L)$ in place of $\beta(L)$,
+with the same assumptions~\eqref{eq:mintallow} on $W$.
+In particular
+\[
+                    16\Omega(L)\le 2^D B_l .
+\]
+\end{theorem}
+\begin{proof}
+In the terminal case with no tricolour axis the checkerboard
+bound is $2\Omega(L)\le 2^D l$ by Corollary~\ref{cor:novachecker}. Otherwise choose a tricolour
+axis $i$. Since $L$ is clean it has only pair sides there.
+A window free on $i$ thus marks no occurrence. Its covered
+indicator is exactly its original bit by Lemma~\ref{lem:novacover}, so the recursive
+identity is
+\[
+       \Omega(L)=F_i(L)+\sum_v\Omega(L_v),
+\]
+with precisely the free term of Theorem~\ref{th:mintchain}.
+The restrictions $L_v$ are again clean and even, and inherit
+the allowance $F_i(L)$ by Theorem~\ref{th:mintjoint}.
+Consequently the simultaneous induction uses the identical
+numerical inequalities for $B_l,C_l$ and for $2\Omega(L)+W$
+at $l=8$. At the root take $W=0$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.NovaChain}:
+\texttt{chain}, \texttt{upper}.\par}
