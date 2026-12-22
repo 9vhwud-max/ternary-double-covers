@@ -1,0 +1,125 @@
+\subsection{Charging adjacent prefix points instead of wide tails}
+\label{sec:flareflux}
+
+Keep the notation of Appendix~\ref{app:ember}: $(A+S,M)$ is mixed
+on $3+d$ axes, $A$ has three pair sides in the prefix, and $T=2^d$.
+Select the first two prefix directions, called $X,Y$. Write $S_p$
+for the list of ordinary exterior tails at prefix point $p$, and
+$c(S)=\sum_p |S_p|$. The following counts are on \emph{occurrences}:
+\begin{itemize}
+\item $e_0=\sum_p e(S_p)$ counts unordered intersecting pairs within
+each $S_p$.
+\item For $Z=X,Y$, $e_Z$ sums over unordered pairs of distinct
+prefix points $p,q$ on a common $Z$-line, counting every intersecting
+pair in $S_p\times S_q$. The same original box can occur at both
+positions and must then be counted.
+\end{itemize}
+Set $n=e_X+e_Y$. For a prefix box $b$ let $v_b$ be its volume,
+$f_b$ the number of singleton sides among $X,Y$, and $k_b$ the number
+of tail pair sides. Put
+\[
+ G(S)=2e_0+n+\min(n,c(S)),\quad
+ W(M)=\sum_{b\in M}2v_b f_b,\quad
+ J(S)=\sum_{b\in S}v_b(4+f_b k_b).
+\]
+
+\begin{theorem}\label{th:flareflux}
+With no parity condition on the individual $S_p$ and no
+lower-dimensional hypothesis,
+\begin{align*}
+ 36T&\le4|A|+\min\{2G(S),J(S)\}+W(M),\\
+ 9T&\le |A|+e_0+n+c(M).
+\end{align*}
+In particular with point prefixes on $M$, the condition
+$e_0+n\le |S|+T$ suffices for $|A|+|S|+|M|\ge8T$, regardless of
+the widths of the exterior tails or whether the prefixes of $S$
+are points.
+If $S$ also has point prefixes, the alternative condition
+$2e_0+n\le |S|+2T$ suffices.
+\end{theorem}
+
+\begin{proof}
+At every tail point $t$ the sum of $n_{S_p}(t)$ on each prefix line
+is even: members of $A$ contribute zero or two and masks carry
+weight two. Also $n_{S_p}\le2$.
+
+Fix a tail window $x$. Write $R_p$ for the trace of $S_p$ on $x$.
+Let $D_Z$ count the $Z$-lines with $\sum_p R_p$ on that line
+nonzero modulo four. Let $O$ count prefix points with $R_p$ odd.
+Mark a pair in any of the three edge counts if its intersection
+meets $x$ oddly; write $E_0,E_X,E_Y$ for the resulting counts.
+For each $Z=X,Y$,
+\begin{equation}\label{eq:flareflux}
+                D_Z\le E_0+E_Z,\qquad O\le 2E_Z .
+\end{equation}
+Indeed on one line write $a,b,c$ for the multiplicities at $t$.
+Since $a+b+c$ is even,
+\[
+ (a+b+c)/2\equiv
+ \binom a2+\binom b2+\binom c2+ab+ac+bc\pmod2.
+\]
+Summing over $t\in x$ proves the first inequality, because each
+pair contributes the parity of its actual intersection trace.
+For the second, $a\equiv ab+ac\pmod2$ and similarly for $b,c$.
+Thus each odd prefix point requires an incident marked cross pair;
+each pair can pay for at most two such points. This calculation
+replaces an arbitrary single region at a prefix point by
+intersections with other exterior lists, not by a partition
+of that region into new boxes.
+
+Let $V$ count the individual occurrences of all $S_p$ with odd
+trace on $x$. Then $O\le V$ and $O\le E_X+E_Y$. Consequently the
+two-direction norm of $R$ satisfies
+\[
+ \max\{D_X+D_Y,2O\}
+ \le 2E_0+E_X+E_Y+\min\{E_X+E_Y,V\}.
+\]
+Each nonempty intersection is a proper box and is therefore
+marked on exactly $T$ windows. The same count holds for each
+occurrence contributing to $V$. Summing the last display and
+bounding the sum of minima by the minimum of sums gives $TG(S)$.
+
+The local two-direction bound requires at least 18 units from
+twice the number of marked members of $A$ plus the norm of the
+whole residual. By subadditivity the mask contribution summed
+over windows is at most $TW(M)/2$. The ordinary exterior
+contribution is at most $TG(S)$, or $TJ(S)/2$ by the individual
+box rule. Dividing by $T/2$ gives the first inequality. Using
+$G(S)\le2e_0+2n$ and $W(M)\le4c(M)$ gives the second.
+For point prefixes $W(M)=4|M|$ and, if $S$ also has point
+prefixes, $G(S)\le 2e_0+n+|S|$. These yield the two stated tests.
+\end{proof}
+
+\paragraph{Combining different exterior groups.}
+An ordinary list $B$ can be assigned a price $r$ in quarters if
+twice the sum of its two-direction norms is at most $Tr$.
+Such prices add under concatenation. In particular the graph
+calculation applies separately to any groups with even line
+totals at each tail point in both directions. Edges between
+different groups need not be paid. The individual price $J(B)$
+requires no such condition.
+
+For a group $C$ one can also use any valid point prices $q_p$
+for $n_{C_p}$ in the sixth-unit convention of
+Section~\ref{sec:emberledger}. Indeed each directional sum and
+the odd count are separately bounded by the number of nonzero
+point residues modulo four. The norm is therefore at most twice
+that number. Thus any integer $r$ with $3r\ge2\sum_p q_p$ is
+an admissible quarter price. For example, if $S=B+C$ and $B$
+satisfies the two line conditions, the threshold holds when
+\[
+        \min\{2G(B),J(B)\}+r+W(M)
+        \le 4(|B|+|C|+|M|+T).
+\]
+Conversely a violation by $\delta>0$ forces every valid aggregate
+quarter price for $S$, plus $W(M)$, to be at least
+$4(|S|+|M|+T+\delta)$.
+
+{\small\raggedright Lean: \texttt{Ternary.FlareFlux}:
+\texttt{acrossParity}, \texttt{withinParity}, \texttt{priceLine},
+\texttt{evenGrid}, \texttt{twoAxes}, \texttt{laws},
+\texttt{general}, \texttt{sparse}, \texttt{linePrice},
+\texttt{graphNorm}, \texttt{tenderTotal}, \texttt{metered},
+\texttt{fullPrice}, \texttt{best}, \texttt{pointMasks},
+\texttt{points}, \texttt{lower}, \texttt{necessary},
+\texttt{merge}, \texttt{fromCells} and \texttt{grouped}.\par}

@@ -112,6 +112,9 @@ import Ternary.EmberLift
 import Ternary.EmberAxisComplement
 import Ternary.EmberWitness
 import Ternary.EmberJoint
+import Ternary.FlareCut
+import Ternary.FlareFlux
+import Ternary.FlareLimit
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -286,6 +289,13 @@ import Ternary.EmberJoint
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Flare.adaptive`, `shoppingAxes`: joint prices using two prefix directions.
+* `Ternary.FlareFlux.best`, `grouped`: actual overlaps within and across prefix cells.
+* `Ternary.FlareCut.parityPrice`, `colourDemand`: unrestricted parity completions.
+* `Ternary.FlarePick.obstruction`: three common pair axes, arbitrary masks.
+* `Ternary.FlareAtom.global`, `simultaneous`: pooled carries on general exterior lists.
+* `Ternary.FlareAtom.balance`, `sparsePoints`: cancel all mask volumes with edge counts.
+* `Ternary.FlareLimit.sharp`: exact limit of the two-observable relaxation.
 * `Ternary.EmberLift.horizon`, `uniform`: finite and quantitative mixed reductions.
 * `Ternary.EmberAxis.needed`: intermediate activity forced on every axis.
 * `Ternary.Ember.variableNine`, `localFees`: repair of nine simultaneous projections.

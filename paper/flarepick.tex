@@ -1,0 +1,102 @@
+\subsection{Three common pair axes and arbitrary masks}
+\label{sec:flarepick}
+
+Assume that $(A,M)$ is mixed on $d+3$ axes, with the three prefix
+sides of \emph{every ordinary occurrence} in $A$ pairs.
+In contrast with the point-mask case of
+Theorem~\ref{th:embervariable}, there are no restrictions on $M$.
+Put $T=2^d$, $n=|A|+|M|$, and let $f$ count the masks with three
+prefix pairs. For each tail window $x$ let $K(x)$ count occurrences
+of $A$ having odd tail trace. Write $Z$ for the number of these
+windows with $K=0$ and $U$ for the number with $K=2$ or $K\ge4$.
+
+\begin{theorem}\label{th:flarepick}
+One has
+\[
+  2|A|+3(|M|-f)\ge21T,\qquad
+  T(n-f)+Z\ge8T^2+U .
+\]
+In particular $n\ge8T$ if either $|A|+3f\ge3T$ or $Z\le U+Tf$.
+If $\mathsf{Mix}(d+2)$ holds, then $5n\ge39T+f$.
+More precisely, write $E$ for the total excess of the nine
+single-coordinate restrictions along the three prefix axes over
+$4T$ apiece. A first mixed violation of price $8T-g$ must satisfy
+\[
+  15g+3f+2E\le3T,\qquad
+  |A|+3f+3g\le3T,\qquad
+  Z\ge U+T(g+f).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix a tail window and mark the ordinary occurrences with odd
+tail trace. Let $b_r$ count the masks with odd tail trace and
+$r$ prefix pairs, $b=b_0+b_1+b_2$, and $a=3b_0+2b_1+b_2$.
+We use the three cyclic orders of the prefix coordinates. For
+order $(u,v,w)$ let $L_u$ count incidences of marked masks
+(those with odd tail trace) with lines along $u$, counting only
+masks singleton on $u$. Let $c_j$ be the portion for which the
+fixed letter on $v$ is $j$. Define $P_v$ by counting incidences
+with planes of fixed $v$, using only masks singleton on both $u,w$.
+Then, summing over the three orders,
+\[
+ L=\sum_u L_u=3b_0+4b_1+4b_2,\qquad
+ P=\sum_v P_v=3b_0+2b_1 .
+\]
+In particular $L\le4b$, $P\le3b$, $P\le a$, and $2P+L\le4a$.
+
+The ordinary trace weight at each prefix point is even.
+On each plane of fixed $v$ it sums to a multiple of four.
+The mixed equation modulo four therefore requires an odd number
+of marked masks meeting the plane oddly. Thus $P_v\ge3$ and
+each $c_j$ is odd (the pair sides on $w$ count twice in $c_j$).
+Write $H_u(i)$ for the number of ordinary marks omitting $i$
+on $u$, and $F_{ij}$ for those among them containing $j$ on $v$.
+As in~\eqref{eq:emberoffer}, summing along a line and dividing by
+two shows that the number of ordinary marks omitting $i$ and
+meeting that line, plus the marked masks singleton on $u$
+meeting it, is odd. Hence
+\[
+       c_j+2F_{ij}\ge3,\qquad L_u+4H_u(i)\ge9 .
+\]
+Since $\sum_i H_u(i)=K$, we have $L_u\ge9$ for $K\le2$,
+and $L_u\ge5$ for $K\le5$.
+
+For $K\le4$ at least one $L_u\ge7$. Indeed, if all are at most
+six, every $H_u(i)\ge1$. In each order there are two letters
+$j$ with $c_j=1$. For either, every $F_{ij}\ge1$, so
+$K-H_v(j)=\sum_i F_{ij}\ge3$ and $H_v(j)=1$.
+Designate the remaining letter on $v$ as special. Exactly $K-2$
+marks omit it. No mark can omit nonspecial letters on both $u,v$:
+if their omitted letters are $i,j$, then this is the only mark
+omitting $i$ on $u$ and cannot contribute to $F_{ij}$.
+By cycling, each mark omits at least two special letters,
+so $2K\le3(K-2)$, impossible.
+
+Consequently $b\ge3$ always, and $b\ge4,5,7$ for
+$K\le5,4,2$ respectively. For $K=3$ we also have $L\ge23$:
+if $L_u<9$ then some $c_j=1$, whence $H_v(j)=0$
+and $L_v\ge9$. At most one of the three directions can cost
+less than nine. Thus $a\ge9$ always, $a\ge11$ for $K=3$ and
+$a\ge12$ for $K\le2$, using $P\ge9$ and $2P+L\le4a$.
+Substitution in the five ranges $K\le2$, $K=3,4,5$, $K\ge6$ gives
+\begin{align*}
+  2K+3b&\ge21,\\
+  K+b+\ind_{\{K=0\}}&\ge8+\ind_{\{K=2\ \text{or}\ K\ge4\}},\\
+  3(K+b)+2a&\ge45 .
+\end{align*}
+Every occurrence has odd tail trace on $T$ windows.
+Summing the first two inequalities proves the unconditional bounds;
+the third gives $3(n-f)+2\alpha\ge45T$, where $\alpha$
+is the total number of singleton prefix sides on all masks.
+Finally the nine restrictions count each occurrence six times
+minus its singleton prefix sides. Hence $E=6n-\alpha-36T$.
+Under $\mathsf{Mix}(d+2)$ this is nonnegative, and substitution
+gives $15n\ge117T+3f+2E$. The deficit tests follow directly.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.FlarePick},
+in particular \texttt{lines}, \texttt{prices}, \texttt{chooseHot},
+\texttt{incompatible}, \texttt{bands}, \texttt{price},
+\texttt{enough}, \texttt{combinedGlobal}, \texttt{alphaBudget},
+\texttt{firstBound}, \texttt{gap}, \texttt{obstruction}.\par}

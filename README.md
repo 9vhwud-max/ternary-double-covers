@@ -18,6 +18,17 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 一般外部盒族的联合补全费用（[附录 AY](paper/flare.tex)）
+
+在 $d+3$ 维的混合覆盖 $(A+S,M)$ 中，普通盒子族 $A$ 的前三轴都是双元素侧。外部普通盒 $S$ 和掩码 $M$ 任意。记 $T=2^d$，$n=|A|+|S|+|M|$，$v_b$ 是前三轴体积，$k_b$ 是尾部双元素侧数，$c(S)=\sum_{b\in S}v_b$。
+
+- **逐窗选择。** [两个方向联合定价](Ternary/FlareTurn.lean)，每个尾窗可独立选取三种方向组合中费用最低的一种。在两个选定方向都是双元素侧的掩码不收费。对外部盒可按组使用[同点与相邻点的实际交叠](Ternary/FlareFlux.lean)，不再要求各前缀点的普通盒重数为偶数。另可用[任意同奇偶补全](Ternary/FlareCutLedger.lean)，无需真实划分单覆盖区域。
+- **完全消去掩码体积。** 在 27 个前缀点分别统计所有普通尾盒的相交对数，合计为 $e$。令 $F=\sum_{b\in S}(24-3v_b)k_b$。无归纳假设的[联合补偿定理](Ternary/FlareBalance.lean)给出 $384T\le32|A|+48|M|+2e+23c(S)+F$。特别地，若 $S$ 为空，$e\le8|A|$ 即可得到 $n\ge8T$，掩码完全任意。
+- **最低维反例。** 若 $S$ 均为点前缀，且其尾部双元素侧数平均不超过一，设 $f$ 为三个前缀侧均为双元素侧的掩码数。只要 $d+2$ 维混合下界成立，就有 [$5n\ge39T+f$](Ternary/Flare.lean)，达到目标的 **97.5%**。若 $|A|+3f\ge3T$ 或 $e\le8|A|+2|S|$，则直接达到目标，无需低维假设。一般前缀的结果见[逐窗合并](Ternary/FlarePool.lean)和[全局求和](Ternary/FlareRates.lean)。
+- **方法限制。** 当 $S$ 为空时，仅保留逐窗的两个统计量和切片总预算，所得松弛的最优值恰为 $39/5$。两个[实际可达的窗口](Ternary/FlareLimit.lean)分别给出 $(7,12)$ 和 $(9,9)$。以 $3:2$ 混合是松弛的证据，不是同一覆盖中的反例。
+
+尚未证明对每个假设的最低维反例，都能找到满足某一补偿门槛的三轴前缀和普通子族。
+
 ## 活跃数可变的九实例归约与全局费用（[附录 AX](paper/ember.tex)）
 
 混合覆盖满足 $n_{A+S}+2n_M=2$，普通盒和掩码各计一个盒子。在 $d+3$ 维选取普通盒子子族 $A$，要求前三轴均为双元素侧。剩余普通盒 $S$ 和掩码 $M$ 不限。记 $T=2^d$，$c$ 为前三轴体积之和。
@@ -321,7 +332,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3273 个声明的公理依赖。3098 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，22 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，115 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 3460 个声明的公理依赖。3269 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，27 个仅用 `propext` 和 `Quot.sound`，20 个仅用 `propext` 和 `Classical.choice`，126 个仅用 `propext`，1 个仅用 `Quot.sound`，17 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -346,6 +357,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AY](paper/flare.tex) allows a separate pair of prefix directions at each window. An overlap estimate cancels all mask volumes, and a pooled trace bound gives 97.5% of the target for a class of first mixed violations with arbitrary masks. Two individually attainable windows certify the limit of a two-statistic relaxation, not a counterexample.
 
 [Appendix AX](paper/ember.tex) extends the nine projections to variable activity. A second, unconditional window argument gives at least $9\cdot2^d$ boxes in dimension $d+3$ for pair-prefix ordinary boxes and point-prefix masks. Signed completion costs allow different intersection tests at different prefix points. A mixed violation in dimension $d$ implies an ordinary one in dimension $2^d$. The unrestricted conjecture is not proved.
 

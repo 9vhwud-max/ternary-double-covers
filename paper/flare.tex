@@ -1,0 +1,270 @@
+\section{Joint completion costs for arbitrary exterior lists}
+\label{app:flare}
+
+Consider a mixed cover $(A+S,M)$ in dimension $d+3$.
+All occurrences of $A$ have pair sides in the prefix. Neither
+the ordinary exterior list $S$ nor the masks $M$ are restricted.
+Write $T=2^d$ and $n=|A|+|S|+|M|$. For a box $b$ let $v_b$
+be its prefix volume, $k_b$ its number of tail pairs, and $a_b$
+its number of prefix singletons. Set $c(B)=\sum_{b\in B}v_b$
+and $\alpha(B)=\sum_{b\in B}a_b$.
+
+We first replace the point prices of Appendix~\ref{app:ember}
+by a choice of two directions at each tail window. We then give
+a second method: retain the second binary digit of each trace
+on its original prefix and pool the low bits before making new
+masks. This leads to a test in which \emph{all} mask volumes
+cancel. None of the price tests below is known to succeed on
+some choice of prefix for every possible first violation.
+
+\subsection{Directional prices and a choice at each window}
+\label{sec:flareline}
+
+Fix a tail window $x$. As in Section~\ref{sec:emberpattern}, write
+$P_p$ for the total trace of $A$ at prefix point $p$ and $R_p$
+for the trace of $S$ plus twice that of $M$. Mark each occurrence
+of $A$ having odd tail trace, and let $K$ be the number of marks.
+Thus $P_p+R_p\equiv2\bmod4$. For any array $R$ let $O(R)$ count
+its odd entries. Let $D_X(R)$ count the lines parallel to $X$
+whose sum in $R$ is nonzero modulo four. For distinct directions
+$X,Y$ define
+\[
+ C_{XY}(R)=
+ \begin{cases}
+ D_X(R)+D_Y(R),&O(R)=0,\\
+ 2O(R),&O(R)>0,
+ \end{cases}
+ \qquad
+ \|R\|_{XY}=\max\{D_X(R)+D_Y(R),2O(R)\}.
+\]
+The latter is a subadditive charge, not a norm on the full
+integer lattice. Put $f_b=\#\{\text{singleton sides of }b
+\text{ on }X,Y\}$ and
+\[
+ J_{XY}(S)=\sum_{b\in S}v_b(4+f_b k_b),\qquad
+ W_{XY}(M)=2\sum_{b\in M}v_b f_b .
+\]
+
+\begin{theorem}\label{th:flareline}
+At every tail window $18\le 2K+C_{XY}(R)$. In particular
+\begin{align*}
+ 18T^2 &\le 2T|A|+\sum_x\min_{XY}C_{XY}(R(x)),\\
+ 36T &\le 4|A|+\min_{XY}\{J_{XY}(S)+W_{XY}(M)\}.
+\end{align*}
+The minima range over the three pairs of directions. A violation
+of price $8T-g$ requires the sum of the local minima to be at
+least $2T(|S|+|M|+T+g)$.
+\end{theorem}
+\begin{proof}
+If $R$ has an odd entry then so does $P$. Its parity array has
+even line sums, so $O(R)\ge8$ and $K\ge1$.
+Now suppose $R$ even everywhere. Let $d_j$ count the charged
+$X$-lines in the plane of fixed $Y$-letter $j$. The plane sum of
+$P$ is divisible by four, so $d_j\ge1$. For each letter $i$,
+let $H_X(i)$ count marks omitting $i$ on $X$, and $F_{ij}$ those
+among them containing $j$ on $Y$. On an $X$-line, half the
+$P$-sum is the weight of the occurrences meeting the line.
+Subtract the even value of $P$ at its $i$-th point. Modulo two
+this leaves the number of marks meeting the line but omitting
+$i$. Adding the charge of the line gives one modulo two.
+Sum over the line positions and then over $j$:
+\[
+   d_j+2F_{ij}\ge3,\qquad D_X(R)+4H_X(i)\ge9 .
+\]
+Consequently both directional charges are at least three, at
+least five for $K\le5$, and at least nine for $K\le2$.
+For $K=3$, if $D_X(R)<9$, some $d_j<3$ and all three
+$F_{ij}\ge1$. Since their sum is $K-H_Y(j)$ we have $H_Y(j)=0$
+and hence $D_Y(R)\ge9$. These cases prove the local assertion,
+including $K=4,5$ and $K\ge6$. Sum using $\sum_x K=T|A|$.
+
+For the second bound use $C_{XY}(R)\le\|R\|_{XY}$.
+An individual prefix of trace weight $u$ has charge
+$2v_b$ for odd $u$, $v_b f_b$ for $u\equiv2\bmod4$, and zero
+otherwise. Indeed a line along a pair side doubles its weight
+while a singleton leaves it unchanged. There are $T$ odd
+tail traces and $k_b T/2$ traces of size two. A mask doubles
+the trace before the test. Thus twice the sum of the individual
+charges equals $T(J_{XY}+W_{XY})$. Subadditivity and cancellation
+of $T$ give the result. In particular a mask with pairs on both
+chosen axes contributes nothing, regardless of its third side.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Flare}:
+\texttt{offer}, \texttt{oneDirection}, \texttt{twoDirections},
+\texttt{localPrice}, \texttt{sub}, \texttt{normBlock},
+\texttt{totalCost}, \texttt{adaptive}, \texttt{shopping},
+\texttt{invoice}, \texttt{shoppingAxes}.\par}
+
+\input{flareflux.tex}
+\input{flarecut.tex}
+\input{flarepick.tex}
+
+\subsection{Pooling the low bits of the ordinary exterior}
+\label{sec:flareatom}
+
+Return to the general mixed cover $(A+S,M)$. Write $f$ for the
+number of three-pair masks and define
+\[
+ B=\sum_{\substack{b\in S\\a_b>0}}k_b,\qquad
+ D=\sum_{b\in S}a_b k_b,\qquad
+ F=\sum_{b\in S}(24-3v_b)k_b .
+\]
+A three-pair occurrence may be included in $S$; its contributions
+to these three sums vanish.
+
+\begin{theorem}\label{th:flarepool}
+With no inductive hypothesis,
+\begin{align}
+ 42T &\le 4|A|+6(|M|-f)+3c(S)+3B, \label{eq:flare42}\\
+ 90T &\le 6|A|+6(|M|-f)+4\alpha(M)+9c(S)+3B+2D, \label{eq:flare90}\\
+ 222T+6c(M)&\le16|A|+48|M|+21c(S)+F .\label{eq:flare222}
+\end{align}
+\end{theorem}
+\begin{proof}
+Fix a tail window. Start a list $Q$ with the original mask
+prefixes weighted by their tail traces. For each exterior ordinary
+occurrence of trace $u$, add its prefix with weight $\lfloor u/2\rfloor$.
+At each prefix point $p$, let $l_p$ count the odd traces of $S$
+through $p$. Add the point mask $p$ with weight $\lfloor l_p/2\rfloor$.
+The resulting mask array $R'$ satisfies
+\[
+ P_p+(P_p\bmod2)+2R'_p\equiv2\pmod4,\qquad
+ P_p\bmod2=l_p\bmod2 .
+\]
+Write $H_p=P_p\bmod2$, $h=\sum_p H_p$, $V=\sum_p l_p$.
+Only occurrences of odd weight in $Q$ are marked. The last group
+adds at most $(V-h)/2$ marks; it is here that we share costs among
+different ordinary occurrences.
+
+Let $b,a$ be the number of marked masks other than three-pair
+masks and their total number of singleton sides, respectively.
+Let $P_*$ be the sum of the three plane incidence counts of the
+marked masks as in Section~\ref{sec:flarepick}. Their total charge
+at rate $24-3v$ is
+\[
+                 R_* = 12b+3P_* .
+\]
+Indeed the four individual rates in order of increasing number
+of pairs are $21,18,12,0$. We claim
+\begin{align*}
+ 42 &\le 4K+6b+3h,\\
+ 90 &\le 6K+6b+4a+9h,\\
+ 222&\le 16K+2R_*+21h .
+\end{align*}
+For $h=0$ use the three-direction bounds in the proof of
+Theorem~\ref{th:flarepick}, including $P_*\ge9$.
+Otherwise $8\le h\le8K$, by even line sums of $H$ and the fact
+that each mark covers eight points. For $h\ge12$ we have $K\ge2$,
+which suffices for all three displays.
+
+Suppose $8\le h\le11$. Each plane contains at most $h/2$ ones
+since the lines normal to it are even. Within the plane, rows
+and columns are even. A nonzero plane thus has at least four
+ones, and their number is even. Every plane therefore contains
+zero or four ones. The plane sums of $P+H$ still vanish modulo
+four. The corrected equation forces an odd mask count on every
+plane, counting masks singleton on both free axes. Hence
+$P_*\ge9$, $b\ge3$, $a\ge9$. This proves the three claims.
+
+Remove the point masks added in the last step. The payments
+$3h,9h,21h$ can now be replaced by $3V,9V,21V$ respectively:
+the maximum cost per removed point mark is $6,18,42$.
+Finally $\sum_x V=Tc(S)$, a genuine mask is marked $T$ times,
+and the quotient of an ordinary trace is odd $k_bT/2$ times.
+Summing and dividing by $T$ gives all three inequalities.
+\end{proof}
+
+\paragraph{Conditions on a first violation.}
+Suppose $\mathsf{Mix}(d+2)$ holds, and let
+$E=6n-\alpha(S)-\alpha(M)-36T\ge0$ be the excess over the nine
+restrictions. At price $n=8T-g$,
+\begin{align*}
+ 2|A|+6f+6g+6|S|&\le 6T+3(c(S)+B),\\
+ 30g+6f+4E+6|S|+4\alpha(S)&\le6T+9c(S)+3B+2D .
+\end{align*}
+These follow by substitution into~\eqref{eq:flare42}
+and~\eqref{eq:flare90}. For point prefixes on $S$, write
+$k=\sum_{b\in S}k_b$. Then $B=k$, $D=3k$.
+If $k\le |S|$, the lower bound $5n\ge39T+f$ still holds:
+the exterior need only have at most one tail pair \emph{on average}.
+Either $6T+3k\le2|A|+6f+3|S|$ or
+$6T+9k\le9|S|+6f+4E$ suffices for $n\ge8T$.
+The first test needs no inductive hypothesis.
+
+\subsection{Eliminating all mask volumes}
+\label{sec:flarebalance}
+Write $e=\sum_p e((A+S)_p)$, the number of actual intersecting
+pairs in the restricted ordinary lists, summed over prefix
+points. An edge counts once at each common prefix point, not
+once per common tail point.
+
+\begin{theorem}\label{th:flarebalance}
+For arbitrary $S,M$,
+\[
+         384T\le32|A|+48|M|+2e+23c(S)+F .
+\]
+Consequently a violation by $g>0$ would require
+\[
+       2e+23c(S)+F\ge16|A|+48|S|+48g .
+\]
+If $S$ is empty, $e\le8|A|$ suffices to exclude a violation for
+\emph{any} masks. More generally, with point prefixes on $S$ and
+$\sum_{b\in S}k_b\le|S|$, it suffices that $e\le8|A|+2|S|$.
+\end{theorem}
+\begin{proof}
+At one prefix point let $L,N$ be the restricted ordinary and
+mask lists. The region covered twice by $L$ is complementary
+to the partition by $N$. Thus $T^2\le b(L)+T|N|$, with $b(L)$
+the odd-window count of this double region. Use
+$3b(L)\le T(|L|+e(L))$ to obtain $3T\le |L|+e(L)+3|N|$.
+Summing over the 27 points gives
+$81T\le8|A|+c(S)+e+3c(M)$.
+Twice this inequality added to~\eqref{eq:flare222} cancels
+the entire $6c(M)$. For the last assertion use $F\le21|S|$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.FlareAtom}:
+\texttt{smallPlane}, \texttt{planeCost}, \texttt{correctedField},
+\texttt{amortize}, \texttt{recovery}, \texttt{window},
+\texttt{halfCount}, \texttt{global}, \texttt{simultaneous},
+\texttt{shared}, \texttt{ninetySeven}, \texttt{fallback},
+\texttt{splitPrice}, \texttt{credit}, \texttt{settlement},
+\texttt{oneCell}, \texttt{cells}, \texttt{balance},
+\texttt{marginal}, \texttt{remove}, \texttt{common},
+\texttt{sparsePoints}.\par}
+
+\subsection{Sharpness of the two-statistic relaxation}
+\label{sec:flarelimit}
+
+In the case $S=\varnothing$ retain from an individual tail window
+only the pair $(i,j)=(K+b,a)$ of Section~\ref{sec:flarepick}.
+Allow any rational mixture of attainable pairs and impose the
+aggregate slice constraint $36+\bar j\le6\bar i$ on the averages.
+For covers with no three-pair masks this is the ordinary slice
+constraint after normalization. This relaxation has exact minimum
+$\bar i=39/5$, or $97.5\%$ of eight. Indeed,
+$45\le3\bar i+2\bar j$ proves the lower bound. Two actual
+windows certify sharpness:
+\begin{itemize}
+\item In dimension four, use three copies of the prefix omitting
+$000$, attaching the three different pair sides in the last
+coordinate. Partition the complement of this prefix by the
+seven other products of $\{0\},\{1,2\}$, with each multiplied by
+the same two-piece tail partition as masks. At the free tail
+window $(i,j)=(7,12)$.
+\item In dimension three take the six omissions
+$112,120,002,021,211,200$ and the point masks $010,101,222$.
+The unique zero-dimensional tail window gives $(9,9)$.
+\end{itemize}
+Taking the two pairs with frequencies three and two gives
+$(\bar i,\bar j)=(39/5,54/5)$, satisfying the aggregate condition
+with equality. In particular all nonnegative integer linear
+prices valid on individual pairs survive this test. Lean verifies
+the two covers and the sharp bound for the relaxation given by
+these prices. The mixture is not asserted to occur within a single
+cover. A complete proof must exploit additional constraints; these
+two statistics and the aggregate restriction alone cannot suffice.
+
+{\small\raggedright Lean: \texttt{Ternary.FlareLimit}:
+\texttt{low}, \texttt{high}, \texttt{support}, \texttt{sharp}.\par}

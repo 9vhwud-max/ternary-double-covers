@@ -1,0 +1,138 @@
+\subsection{Parity completions and three signed singleton cuts}
+\label{sec:flarecut}
+
+A completion for accounting purposes need not partition the single
+region of an exterior list. It can even have arbitrarily high
+multiplicities. The key is to separate the parity of the mass from
+the second binary digit.
+
+Write $T=2^d$ on a tail of dimension $d$. For a list $L$ let
+$E(L)$ count unordered intersecting pairs of occurrences, and let
+$J_L(x)$ count the pairs whose intersection has odd trace on the
+window $x$. Put $N_L(x)=\sum_{t\in x}n_L(t)$, and
+$w(u)=\#\{x:\sum_{t\in x}u(t)\text{ is odd}\}$. In particular
+$w(n_L)\le T|L|$; write $c_*(L)=T|L|-w(n_L)$ for the saving
+from cancellation. An intersecting pair, just like a single box,
+is marked on $T$ windows.
+
+\begin{lemma}\label{lem:flarecuteven}
+For arbitrary multiplicities,
+\[
+ N_L(x)+2J_L(x)\equiv
+ \sum_{t\in x}\big(n_L(t)\bmod2\big)\pmod4.
+\]
+Consequently if $n_A\equiv n_B\bmod2$ pointwise, then
+\[
+ N_A(x)-N_B(x)\equiv 2(J_A(x)+J_B(x))\pmod4 .
+\]
+For any list $L$ of even multiplicity at every point,
+\[
+ 3\#\{x:N_L(x)\equiv2\bmod4\}\le T(|L|+E(L)).
+\]
+\end{lemma}
+\begin{proof}
+The first congruence sums $n+2\binom n2=n^2\equiv(n\bmod2)\pmod4$,
+where $n\bmod2$ is the least residue modulo two. Subtracting
+gives the second congruence.
+For even multiplicity, on a window in the last count $J_L(x)$
+is odd. If only one edge is marked, both its endpoints have odd
+trace: at each vertex the sum of incident intersection sizes,
+including the self-intersection, is even by pointwise evenness.
+Thus the number of marked vertices plus $J_L(x)$ is at least
+three. Summing proves the result without a bound of two on the
+multiplicities.
+\end{proof}
+
+\paragraph{Exterior prices.}
+Use the setting of Theorem~\ref{th:emberledger}. At a prefix point
+$p$, write $L=S_p$ and take \emph{any} tail list $H$ with
+$n_H\equiv n_L\bmod2$ pointwise. In sixths of a box put
+\begin{align*}
+ C(L,H)={}&3\sum_{b\in H}(2+k_b)\\
+ &+\min\{2(|L+H|+E(L+H)),\,6(E(L)+E(H))\},
+\end{align*}
+where $k_b$ counts the pair sides of $b$. The first option
+uses the even list $L+H$ and subtracts $H$; the second uses
+the signed difference $L-H$ and adds $H$. In the latter case
+only internal edges of the two lists are charged, regardless of
+the number of crossing edges. Indeed, by Lemma~\ref{lem:flarecuteven},
+if $N_L(x)\not\equiv0\bmod4$, either $N_H(x)\not\equiv0\bmod4$
+or there is at least one marked internal edge. The same signed
+rule replaces a nonnegative function $v$ of known price by
+$u=v+n_A-n_B\ge0$, for parity-matched $A,B$, at additional
+price $6(E(A)+E(B))$.
+
+It follows from Theorem~\ref{th:emberledger} that every choice of
+the 27 parity completions satisfies
+\[
+ 54T\le6(|A|+c(M))+\sum_p C(S_p,H_p).
+\]
+Thus $6c(M)+\sum_p C(S_p,H_p)\le6(|S|+|M|+T)$ suffices for the
+threshold. This rule allows arbitrary overlap in $H_p$ and can
+be mixed with the earlier rules, including charging $S_p$
+directly. No existence of a choice below the threshold is assumed.
+
+\paragraph{One-axis cuts.}
+Revert to the notation of Section~\ref{sec:emberaxis} for $d+1$
+axes, using superscripts $s,m$ for ordinary occurrences and masks.
+In particular $R^s$ contains the tails of all singleton-side
+ordinary boxes, including all three colours. Graphs on these lists
+are taken \emph{after} dropping the first coordinate.
+Set $r=|R^s|$, $Z=n_{R^m}+q$.
+The pointwise identity
+\[
+                 n_{R^s}+2Z=6
+\]
+allows multiplicities four and six in $R^s$. Since every window
+has odd size,
+\[
+  3T^2\le T(r+E(R^s))+3w(Z).
+\]
+Indeed, windows with $N_{R^s}\equiv2\bmod4$ are precisely those
+not counted by $w(Z)$. For any parity representation $H$ of the
+window profile of $q$, $w(Z)\le T(|R^m|+|H|)$. Taking the cheapest
+of the three hue representations gives $3|H|\le|S|$, with $S$
+now the entire ordinary list. If $\mathsf{Mix}(d)$ holds and
+the mixed price is $2T-g$, $g\ge0$, we have
+$r+|R^m|=T-2g-e$. Hence
+\[
+            6g+3e+2r\le E(R^s)+|S|.
+\]
+If $q$ is even everywhere the term $|S|$ can be dropped, by
+taking $H$ empty.
+
+\begin{theorem}\label{th:flarecut}
+Whenever $n_U+n_V=n_{R^s}$, one has
+\[
+ T^2\le T(E(U)+E(V))+w(Z+n_V).
+\]
+Under the preceding lower-dimensional assumption and price
+identity, let $U_i$ consist of the singleton-side ordinary tails
+of colours other than $i$. Set
+$D_i=E(U_i)+E(R_i^s)$ and $B_i=R^m+P_i^s$.
+Simultaneously for the three colours,
+\[
+ T\big(g+e_i+|U_i|+|P_i^m|\big)+c_*(B_i)
+     \le T\big(D_i+|R_i^m|\big).
+\]
+In particular $D_i+|R_i^m|\le e_i+|U_i|+|P_i^m|$ for even
+one colour excludes a strict violation.
+\end{theorem}
+\begin{proof}
+The two sides $U,V$ have the same pointwise parity.
+By the signed congruence and $n_{R^s}+2Z=6$, any window with
+no marked edge internal to either side has odd trace of
+$Z+n_V$. This gives the first bound. Take $U=U_i$, $V=R_i^s$.
+The slice equation $n_{R_i^s}+2n_{R_i^m}+q
+=2+n_{P_i^s}+2n_{P_i^m}$ shows that $Z+n_V$ has precisely
+the parity of $n_{B_i}$. Substituting its weight and using
+$|P_i|+e_i=|R_i|+g+e$ and $|R|=T-2g-e$ gives the claim.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.FlareCut}, in particular
+\texttt{recode}, \texttt{signedRule}, \texttt{densityEven},
+\texttt{graphEven}, \texttt{mono}, \texttt{parityPrice},
+\texttt{joint}, \texttt{sufficient}, \texttt{projected},
+\texttt{demand}, \texttt{quiet}, \texttt{cut},
+\texttt{colourBound}, \texttt{colourDemand} and
+\texttt{crossing}.\par}

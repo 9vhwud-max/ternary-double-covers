@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3098
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 3269
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -196,8 +196,24 @@ jobs:
           grep -Fxq "'Ternary.EmberWitness.sharp' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.EmberWitness.regular' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.EmberWitness.total' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 3273
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3273
+          grep -Fxq "'Ternary.FlareAtom.join' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FlareAtom.transport' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FlareAtom.broad' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FlareAtom.pointRefund' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareCut.congruent' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareCut.vanishes' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FlareCut.minimum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareFlux.gridMono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareFlux.gridScale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareFlux.sliced' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareFlux.sliceEquation' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareFlux.tailEq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FlareLimit.low' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareLimit.high' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flare.sizes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FlareAtom.addition' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 3460
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 3460
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -641,6 +641,47 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def flare():
+    # Independent checks of the two attainable windows, the mask
+    # prices, and every binary 3-by-3-by-3 array even on every line.
+    def witness(tails, a, m, expected):
+        for p in product(range(3), repeat=3):
+            for t in tails:
+                hits = lambda box: all(i in s for i, s in zip(p, box[:3])) and t in box[3]
+                check(sum(map(hits, a)) + 2*sum(map(hits, m)) == 2,
+                      ("AY mixed equation", p, t))
+        odd = [b for b in m if len(b[3]) % 2 and any(len(s) == 1 for s in b[:3])]
+        n = sum(len(b[3]) % 2 for b in a) + len(odd)
+        alpha = sum(len(s) == 1 for b in odd for s in b[:3])
+        check((n, alpha) == expected, "AY statistics")
+        return n, alpha
+
+    pair = lambda i: set(range(3)) - {i}
+    p, q = {0}, pair(0)
+    cold = [(q, q, q, pair(i)) for i in range(3)]
+    masks = [b+(t,) for b in product((p, q), repeat=3) if b != (q, q, q) for t in (p, q)]
+    low = witness(range(3), cold, masks, (7, 12))
+    wide = [tuple(pair(int(i)) for i in w)+(p,) for w in "112 120 002 021 211 200".split()]
+    gaps = [tuple({int(i)} for i in w)+(p,) for w in "010 101 222".split()]
+    high = witness([0], wide, gaps, (9, 9))
+    check(tuple(3*i+2*j for i, j in zip(low, high)) == (39, 54), "AY mixture")
+    for sizes in product((1, 2), repeat=3):
+        a, b, c = sizes
+        planes = sum(sizes[i] for i in range(3)
+                     if all(sizes[j] == 1 for j in range(3) if j != i))
+        check(24-3*a*b*c == 12*(sizes != (2, 2, 2)) + 3*planes, "AY mask price")
+    inner = list(product(range(2), repeat=3))
+    cells = list(product(range(3), repeat=3))
+    for v in range(256):
+        on = [p for p in cells if sum((v >> i) & 1 for i, q in enumerate(inner)
+              if all(x == 2 or x == y for x, y in zip(p, q))) % 2]
+        check(not on or len(on) >= 8, "AY minimum")
+        if len(on) <= 11:
+            check(all(sum(p[j] == i for p in on) % 4 == 0
+                      for j in range(3) for i in range(3)), "AY small planes")
+    print("Appendix AY: 108 witness points; 8 mask types; 256 even arrays; mixture 39/5")
+
+
 def ember():
     # Necessary two-coordinate conditions only. These matrices need
     # not extend to triples; the actual sharp witness is tested below.
@@ -1728,6 +1769,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    flare()
     ember()
     dawn()
     comet()
