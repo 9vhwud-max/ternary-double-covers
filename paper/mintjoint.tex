@@ -1,0 +1,56 @@
+\subsection{Joint pricing of two successive free coordinates}
+\label{sec:mintjoint}
+
+Write $F_i(A)$ for the sum of $b_A$ over windows free on
+coordinate $i$. Bounding this sum independently of its
+counterpart in a fixed-letter restriction can overcount the
+same marked occurrences. The next inequality gives a shared
+budget, without requiring identical choices of the second
+coordinate in the three restrictions.
+
+\begin{theorem}\label{th:mintjoint}
+Let $A$ be an even list in dimension $D\ge2$, and suppose
+every side on $i$ is a pair. Fix a letter $v$ on $i$, giving
+a list $B$ in dimension $D-1$. If every side of $B$ on
+coordinate $j$ is a pair, then
+\[
+                    2F_i(A)+2F_j(B)\le 2^{D-1}|B| .
+\]
+The second hypothesis is only on $B$, not on boxes missing
+the chosen letter.
+\end{theorem}
+\begin{proof}
+Write $q_B(y)$ for the number of marks of $B$ at $y$.
+For a window $y$ on the remaining $D-1$ coordinates, write
+$f(y)$ for the bit of $A$ with $i$ free. We claim
+\[
+                         2 f(y)\le q_B(y).
+\]
+Indeed, $f(y)$ is the parity of the total projected trace
+over all three omitted-letter classes. Omitting any one
+class from that sum leaves an even number, by evenness of
+the corresponding fixed-letter restriction. If $f(y)=1$,
+each class therefore has a mark, and two classes remain in
+$B$. The claim holds for every choice of $v$.
+
+Now fix a window on the remaining $D-2$ coordinates, and
+index the four choices on $j$ by $*,0,1,2$. Use subscripts
+for these values of $f$ and $q_B$. As $B$ has only pair
+sides on $j$, we have $q_*=0$, hence $f_*=0$. Trace sums of
+$A$ with $i$ free are even and the free sum on $j$ is the
+sum of the three fixed sums. Dividing by two and taking
+parity shows that $f_0+f_1+f_2$ is even, hence at most two.
+
+Let $w$ be the bit of $B$ with $j$ free. If $w=1$, applying
+the claim to $B$ at each fixed letter on $j$ yields
+$q_0+q_1+q_2\ge6$. Thus in both cases $w=0,1$ we have
+\[
+              2(f_*+f_0+f_1+f_2)+2w\le q_*+q_0+q_1+q_2.
+\]
+Sum over the $D-2$ remaining coordinates. Each occurrence of
+$B$ has exactly $2^{D-1}$ marks, proving the bound.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.MintJoint}:
+\texttt{paid}, \texttt{noStar}, \texttt{across},
+\texttt{localTrade}, \texttt{trade}.\par}

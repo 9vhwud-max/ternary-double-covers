@@ -1,0 +1,225 @@
+\section{Joint restrictions resolve the eleven- and twelve-box cases}
+\label{app:mint}
+
+The finite test of Theorem~\ref{th:limeeleven} has a negative
+answer: \emph{eleven ordinary boxes and five hundred masks cannot
+form a mixed cover in dimension nine}. In fact, writing
+$D$ for the dimension, $N=2^D$, $s=|A|$ and $m=|M|$, we prove
+\[
+ \boxed{\qquad \operatorname{tally}(A)+2\operatorname{tally}(M)=2,\quad
+                  s\le12\quad\Longrightarrow\quad s+m\ge N.\qquad}
+\]
+We do not enumerate the masks. Instead we account for two kinds
+of dependence between restrictions of a single list: pairs of
+boxes surviving in more than one restriction, and the cost of
+leaving successive coordinates free. The first suffices for
+eleven; the second closes the twelve-box case.
+
+We continue to use $b_L$ and $\beta(L)$ from
+Section~\ref{sec:limetriangle}. An \emph{even list} has even
+multiplicity at each point, without any upper bound on it.
+The ordinary list in a mixed cover is even. If $s+m<N$, it
+satisfies $\beta(A)\ge(s+1)N$ by~\eqref{eq:limedemand}.
+
+\input{mintfour.tex}
+\input{mintsix.tex}
+
+\subsection{The eleven-box test}
+\label{sec:minteleven}
+
+\begin{theorem}\label{th:minteleven}
+Every even list $L$ of length $l\le12$ in dimension $D$ satisfies
+$8\beta(L)\le N r(l)$, with the following integer bounds:
+\[
+\begin{array}{c|rrrrrrrrrrrrr}
+l&0&1&2&3&4&5&6&7&8&9&10&11&12\\ \hline
+r(l)&0&4&8&16&24&32&42&52&62&75&85&95&109
+\end{array}
+\]
+Consequently every mixed cover with $s\le11$ costs at least $N$.
+\end{theorem}
+\begin{proof}
+Repeat the dimension induction in Theorem~\ref{th:limerate}
+with eighths in place of quarters. In the checkerboard case
+$4l\le r(l)$ suffices. Otherwise let $x\le y\le z$ be the
+fixed-letter child sizes at a coordinate with all three pair
+sides present. Then $f=2l-x-y-z$ is the size of the projected
+singleton list. This list is even and so $f\ne1$, as a single
+box contains a point. With $b=\min_j(p_j+q_j)$ in the notation
+of~\eqref{eq:limefree}, we have
+$b\le\min(\lfloor l/3\rfloor,l+f-z)$.
+
+The only exceptional test is $(l,x,y,z)=(6,4,4,4)$. Here $f=0$
+and the omitted-letter counts are $(2,2,2)$, so
+Lemma~\ref{lem:mintsix} gives exactly the required bound.
+For every other tuple the certificate checks
+\[
+ r(f)+8\min(\lfloor l/3\rfloor,l+f-z)+r(x)+r(y)+r(z)
+                  \le2r(l)
+\]
+over $2\le x\le y\le z<l\le12$, $0\le f\le l-3$, $f\ne1$.
+Together with~\eqref{eq:limefree} this proves the induction.
+When $s=11$ a shortfall would require $8\beta(A)\ge96N$,
+whereas $r(11)=95$. The smaller cases also follow directly
+from the table.
+\end{proof}
+
+At $D=9$ this gives the incompatible bounds
+$\beta(A)\ge6144$ and $\beta(A)\le6080$. The saving comes
+from the six-occurrence subproblem, not from an assumption of
+independent masks or restrictions.
+
+{\small\raggedright Lean: \texttt{MintTable.step},
+\texttt{Mint.evenRate}, \texttt{Mint.cap},
+\texttt{Mint.elevenFloor}, \texttt{Mint.noFiveHundred}.\par}
+
+\input{mintclean.tex}
+\input{mintjoint.tex}
+
+\subsection{Simultaneous charges on a clean list}
+\label{sec:mintchain}
+
+The eighth-unit table alone gives $109/8>13$ at twelve.
+To use Theorem~\ref{th:mintjoint}, attach a nonnegative integer
+$W$ to an even list $L$ in dimension $D$. At the root take
+$W=0$. On passing to a child at coordinate $i$, replace $W$
+by the parent's $F_i(L)$. The two conditions on this parameter
+are
+\begin{equation}\label{eq:mintallow}
+ 2W\le Nl,\qquad 2W+2F_j(L)\le Nl
+ \quad\text{for every all-pair coordinate }j,\qquad l=|L|.
+\end{equation}
+At the root the second condition follows from the inequality
+$2f(y)\le q_B(y)$ in the proof of Theorem~\ref{th:mintjoint}
+by summing for one child. The same inequality gives the first
+condition for that child. Theorem~\ref{th:mintjoint} gives the
+second, including when the child chooses a different coordinate
+from the other two children. In dimension zero only the first
+condition is needed.
+
+\begin{theorem}\label{th:mintchain}
+Let $L$ be clean and even, $l\le14$, and assume
+\eqref{eq:mintallow}. The following bounds hold simultaneously:
+\[
+ 16\beta(L)\le NB_l,\qquad 16(\beta(L)+W)\le NC_l,\qquad
+ 16(2\beta(L)+W)\le292N\quad(l=8).
+\]
+The last inequality is required only at size eight. The two
+tables are
+\[
+\begin{array}{c|rrrrrrrr}
+l&0&1&2&3&4&5&6&7\\ \hline
+B_l&0&8&16&32&48&64&84&100\\
+C_l&0&16&32&48&72&96&120&148\\ \hline
+l&8&9&10&11&12&13&14&\\ \hline
+B_l&122&144&161&185&207&230&254&\\
+C_l&172&202&232&257&289&320&350&
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Induct on $D$. If there is no tricolour axis, then
+$2\beta(L)\le Nl$ by Lemma~\ref{lem:limechecker}, and
+$2W\le Nl$ by assumption. These prove all three inequalities.
+
+Otherwise choose a tricolour axis $i$, which is all-pair by
+cleanliness. Write $T=N/2$, $F=F_i(L)$ and let $x,y,z$ be the
+three child lengths in letter order. Each lies in $[2,l-1]$
+and $x+y+z=2l$. Write $X,Y,Z$ for their respective bit
+counts. By~\eqref{eq:limefree},
+\[
+ \beta(L)=F+X+Y+Z,\qquad F\le T\min(l-x,l-y,l-z).
+\]
+The three children are clean and even; all use the same
+inherited parameter $F$. Put $P=B_x+B_y+B_z$. The induction
+hypothesis gives $16(X+Y+Z)\le TP$. Set
+\begin{align*}
+ Q=\min\{&P+16\min(l-x,l-y,l-z),\ C_x+B_y+B_z,\\
+         &B_x+C_y+B_z,\ B_x+B_y+C_z\}.
+\end{align*}
+Each entry proves $16\beta(L)\le TQ$ upon taking the minimum.
+For $x=y=z=8$ also take the minimum with $414$: add the
+third inequalities for the first two children, divide by two,
+and use $B_8=122$ for the third. This gives $292+122=414$,
+rather than $C_8+2B_8=416$.
+
+The entire numerical verification at this stage is
+\[
+ Q\le2B_l,\qquad P+16l\le2C_l,\qquad
+ P+Q\le456\quad(l=8).
+\]
+For each $l=0,\ldots,14$ the Lean kernel checks the two
+indices $0\le x,y<l$, setting $z=2l-x-y$ and keeping exactly
+the triples in the indicated range. The first inequality proves
+the basic charge. For the joint charge use $W+F\le Tl$ to
+get $16(\beta(L)+W)\le T(P+16l)$. Adding this last estimate
+to $16\beta(L)\le TQ$ at $l=8$ gives
+$T(456+128)=292N$. This proves all induction claims.
+\end{proof}
+
+\begin{corollary}\label{cor:minttwelve}
+Every mixed cover in every dimension with at most twelve
+ordinary occurrences costs at least $N$.
+\end{corollary}
+\begin{proof}
+By Theorem~\ref{th:minteleven}, a violation would require
+$s=12$. Theorem~\ref{th:mintclean} then gives cleanliness.
+Apply Theorem~\ref{th:mintchain} at $W=0$:
+$208N\le16\beta(A)\le207N$, a contradiction.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{MintDual.numeric},
+\texttt{MintDual.combine}, \texttt{MintChain.carry},
+\texttt{MintChain.chain}, \texttt{MintChain.upper},
+\texttt{Mint.twelveFloor}, \texttt{Mint.firstThirteen}.\par}
+
+\input{mintlarger.tex}
+\input{mintquiet.tex}
+
+\subsection{Two remaining finite tests}
+\label{sec:minttests}
+
+\begin{theorem}\label{th:minttests}
+With at most fourteen ordinary boxes, every mixed cover below
+price $N$ costs exactly $N-1$. The floor for $s\le13$ in all
+dimensions is equivalent to ruling out $(D,s,m)=(11,13,2034)$.
+The floor for $s\le14$ is equivalent to ruling out both this
+triple and $(12,14,4081)$.
+\end{theorem}
+\begin{proof}
+First prove $8\beta(L)\le N R(l)$ for every even list of size
+$l\le14$, with $R$ from Section~\ref{sec:mintlarger}.
+Through twelve use Theorem~\ref{th:minteleven}. At thirteen and
+fourteen use Theorem~\ref{th:mintchain} for clean lists, since
+$B_l\le2R(l)$ there. Otherwise the induction on dimension
+closes by Lemma~\ref{lem:mintlarger}, as one singleton is
+impossible. This verifies the hypothesis of
+Lemma~\ref{lem:mintquiet}: the rates are at most $8l$ for
+$l\le8$, and at most $8l+15$ thereafter.
+Equation~\eqref{eq:limedemand} now excludes deficits of two
+or more.
+
+For a failure with $s\le a$, $a\in\{13,14\}$, if the local
+inequalities hold, every coordinate changes by
+Lemma~\ref{lem:mintquiet}, so $D\le s-2$ by
+Lemma~\ref{lem:kitecorerank}. Thus above dimension $a-2$ a
+failure must have a cheaper-than-floor fixed-letter child,
+which still has at most $a$ ordinary occurrences. Descend
+until reaching dimension $a-2$. From below that dimension
+use the extension in Theorem~\ref{th:limeeleven} to reach it
+without changing $s$ or the deficit. For $a=13$, twelve or
+fewer occurrences are already excluded. For $a=14$ first
+exclude thirteen by the previous test. The two mask counts
+are therefore $2^{11}-14$ and $2^{12}-15$, respectively.
+The converse implications follow from the prices.
+\end{proof}
+
+These are equivalences, not outcomes of the last two tests.
+The original unrestricted conjecture remains open in this work.
+
+{\small\raggedright Lean: \texttt{Mint.throughFourteen},
+\texttt{Mint.atMostOne}, \texttt{Mint.unitGap},
+\texttt{Mint.allChanging}, \texttt{Mint.finite},
+\texttt{Mint.testThirteen}, \texttt{Mint.testFourteen}.\par}
+
+\input{mintentropy.tex}

@@ -1,0 +1,150 @@
+\subsection{A dyadic bound for arbitrary even lists}
+\label{sec:mintentropy}
+
+The singleton recursion~\eqref{eq:limefree} also gives a
+dimension-independent estimate of order $l\log l$ for
+$\beta(L)/2^D$, without any cutoff on the list size $l=|L|$.
+The key is to account for the sizes of all four lists, including
+the projected singleton list.
+
+For integers $k,x\ge0$ define
+\[
+ h_k(x)=2(x-1)_++\sum_{a=1}^k(x-2^a)_+,\qquad
+ (t)_+=\max(t,0).
+\]
+For $0\le x\le l\le 2^k$ one has
+\begin{equation}\label{eq:mintslope}
+ h_k(l)\le kl,\qquad
+ l h_k(x)+x(l-x)\le x h_k(l).
+\end{equation}
+Indeed $h_k(x)=(a+2)x-2^{a+1}$ on each interval
+$[2^a,2^{a+1}]$, $0\le a<k$, and $h_k(2^k)=k2^k$.
+For positive $x,l$ in the same interval,
+\[
+ \frac{h_k(l)}l-\frac{h_k(x)}x
+       =\frac{2^{a+1}(l-x)}{xl}\ge\frac{l-x}l .
+\]
+Across intervals split at powers of two and add; all the
+intermediate right endpoints are at most $l$. The zero case
+is immediate. Lean proves the cross-multiplied inequalities
+by induction on $k$.
+
+\begin{theorem}\label{th:mintentropy}
+For every list $L$ of even point multiplicity in dimension $D$,
+and every $k\ge0$ such that $l=|L|\le2^k$,
+\[
+                2\beta(L)\le 2^D(l+h_k(l))
+                    \le 2^D(k+1)l .
+\]
+In particular, $k$ may be the least nonnegative integer with
+$2^k\ge l$.
+\end{theorem}
+\begin{proof}
+Induct on dimension at fixed $k$. If every axis misses some
+pair class, apply Lemma~\ref{lem:limechecker}; this includes
+dimension zero. Otherwise choose an axis with all three pair
+classes and use $p_i,q_i,x_i,f$ as in
+Section~\ref{sec:limerate}. Let $r_i=p_i+q_i$,
+$b=\min_i r_i$, and let $y$ range over the four sizes
+$x_0,x_1,x_2,f$, with repetitions. Then $\sum y=2l$,
+$\sum_i r_i=l$, and
+\begin{equation}\label{eq:mintdisp}
+ \sum_y y(l-y)=\sum_i r_i(l-r_i)+4\sum_i p_iq_i
+               \ \ge\ 2bl .
+\end{equation}
+To see the identity, each occurrence belongs to two of the
+four lists. Those omitting $i$ visit the two fixed letters
+other than $i$; a singleton at $i$ visits the complementary
+two lists. Occurrences of different colours have one list in
+common. Thus an ordered pair of different colours contributes
+one to the left, and two occurrences of the same colour but
+opposite types contribute two per ordering. For the inequality
+use $r_i\ge b$ and $\sum_i(l-r_i)=2l$.
+
+Summing~\eqref{eq:mintslope} with $x=y$, then applying
+\eqref{eq:mintdisp} and cancelling $l>0$, gives
+\[
+                 \sum_y h_k(y)+2b\le 2h_k(l).
+\]
+The four even lists have sizes at most $l$, so the induction
+hypothesis and~\eqref{eq:limefree} give
+\[
+ 2\beta(L)\le 2^{D-1}\left(\sum_y(y+h_k(y))+2b\right)
+            \le 2^D(l+h_k(l)).
+\]
+\end{proof}
+
+For a mixed cover put $s=|A|$, $m=|M|$, $n=s+m$, $N=2^D$.
+If $n+g\le N$ and $s\le2^k$, the shared mask incidence $H$
+of Lemma~\ref{lem:kiteincidence} satisfies
+\begin{equation}\label{eq:mintrisk}
+          4H+N(3s+6g)\le3Nks,\qquad s+2g\le ks .
+\end{equation}
+Indeed $2H+3N^2\le3(\beta(A)+Nm)$, and $A$ is even. In
+contrast to the quadratic estimate from the edge count, the
+right side now grows only as $Ns\log s$ for $s\ge2$.
+
+\subsection{A wider range for the common-mark estimate}
+\label{sec:mintenergy}
+
+\begin{theorem}\label{th:mintenergy}
+Suppose $n\le N$ and $s\le2^k$. In any of the following rows,
+rounding the last four columns down separately, one has
+\[
+ 2^t\mathcal E(A+M)\le (2^t+32)n^2 .
+\]
+\[
+\begin{array}{c|cccc}
+  \text{dimension}& k&t&u&r\\ \hline
+  D\ge180 & 2D/5 & D/45 & 4D/9 & D/3\\
+  D\ge120 & D/3 & D/15 & 2D/5 & D/3\\
+  D\ge227 & D/5 & 5D/17 & 4D/17 & 5D/17
+\end{array}
+\]
+The same bound holds for $U_P$ simultaneously for all three-axis
+deletions. For a retained mask list $W$ as in
+Theorem~\ref{th:jadetransfer}, if $n\le c|W|$ then
+$2^t U_W\le(2^t+32)c^2|W|^2$.
+\end{theorem}
+\begin{proof}
+Take $G=2^t$, $V=2^u$, $C=\binom Dr$, $R=3^r$.
+We need only
+\[
+ 3ks\le V,\quad s\le R,\quad 2V\le N,\quad
+ GVR\le N,\quad GV^2\le64C,\quad C>0 .
+\]
+Put $g=N-n$. By~\eqref{eq:mintrisk},
+$s,g\le V$ and $4H\le NV$. The proof of
+Theorem~\ref{th:limeenergy} applies with one change:
+$s^2\le V$ is no longer needed, because $s^2\le VR$ ensures
+\[
+ G[Nm+(s+2)Ns]\le Gn^2+3GNVR\le Gn^2+3N^2.
+\]
+The other terms in~\eqref{eq:limecosts} are bounded as before:
+$G(R+2s)H\le N^2$ and $GH^2/C\le4N^2$.
+Again $N\le2n$, giving the claimed coefficient $32$.
+
+For each row the rounded parameters satisfy
+\begin{gather*}
+ 3r\le D,\qquad 2k\le3r,\qquad u+1\le D,\\
+ 5(t+u)+8r\le5D,\qquad 15(t+2u)\le41r+45,\\
+ k+8\le u,\qquad 3k\le27(u-k+1).
+\end{gather*}
+The first two lines give the radius estimates by the integer
+power comparisons in Theorem~\ref{th:limeenergy}. For the last
+line use $27(j+1)\le2^j$ for $j\ge8$ (induct from eight),
+with $j=u-k$, obtaining $3ks\le V$. The projection and retained
+list statements follow as in Theorem~\ref{th:limeenergy}.
+\end{proof}
+
+The first row extends the sufficient exponent for sparsity
+from $2/9$ to $2/5$ for large $D$. The estimate still allows
+positive excess over $n^2$, so it does not exclude all covers
+of cost $N-1$.
+
+{\small\raggedright Lean: \texttt{Ternary.MintEntropy}:
+\texttt{cost}, \texttt{ceiling}, \texttt{slope}, \texttt{row},
+\texttt{potential}, \texttt{bound}, \texttt{risk}, \texttt{gap},
+\texttt{energy}, \texttt{transfer}, \texttt{wide},
+\texttt{third}, \texttt{fast}, \texttt{projected},
+\texttt{retained}.\par}

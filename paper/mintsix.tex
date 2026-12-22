@@ -1,0 +1,45 @@
+\subsection{The balanced six-occurrence profile}
+\label{sec:mintsix}
+
+\begin{lemma}\label{lem:mintsix}
+Let $A$ be a list of even point multiplicity in dimension $d+1$.
+Suppose on some coordinate every side is a pair and each omitted
+letter occurs exactly twice. Then
+\[
+                         4\beta(A)\le 21\cdot2^{d+1}.
+\]
+\end{lemma}
+\begin{proof}
+Put $T=2^d$ and let $F$ be the contribution to $\beta(A)$ of
+windows leaving this coordinate free. For each letter $v$, let
+$a,b$ denote the two projected occurrences omitting $v$, and
+let $J(a,b)$ count tail windows marking both of them.
+We have the exact identity
+\[
+                         F+2J(a,b)=2T .
+\]
+Indeed the free-window mass is twice the sum of all six projected
+volumes. The four occurrences not omitting $v$ form the fixed
+child at $v$, so their sum is even on every tail window. The
+second bit of the free-window mass is therefore one precisely
+when exactly one of $a,b$ is marked. Each is marked on $T$
+windows. This argument identifies the same parity profile for
+all three choices of $v$.
+
+The three fixed children each contribute at most $3T$ by the
+four-occurrence rate. If $2F\le3T$, adding gives the claim.
+Otherwise every projected pair of a single hue has $4J(a,b)<T$.
+Each child consists of two such pairs. By the low-joint-count
+four-occurrence bound, each then contributes at most $8T/3$.
+Since $F\le2T$, this gives $\beta(A)\le10T$, even stronger.
+\end{proof}
+
+\paragraph{Sharpness.}
+Take the six boxes in dimension three whose three omitted letters
+are the permutations of $0,1,2$. Direct kernel reduction
+verifies even multiplicity, the profile $(2,2,2)$ on the
+first coordinate, and $\beta(A)=42$, giving equality in
+Lemma~\ref{lem:mintsix}.
+
+{\small\raggedright Lean: \texttt{Ternary.MintSix}:
+\texttt{fixed}, \texttt{two}, \texttt{common}, \texttt{bound}, \texttt{sharp}.\par}

@@ -486,6 +486,16 @@ of the nine-dimensional test. The spherical estimates
 \texttt{LimeEnergy.fast} and \texttt{LimeEnergy.wide} do not
 assume dimension minimality.
 
+In Appendix~\ref{app:mint}, \texttt{Mint.noFiveHundred} settles
+the preceding test by proof, without enumerating mask lists.
+\texttt{Mint.twelveFloor} combines the four- and six-occurrence
+estimates with \texttt{MintJoint.trade} and the simultaneous
+charges in \texttt{MintChain.chain}. The numerical recursions
+are checked by kernel reduction. \texttt{Mint.testThirteen} and
+\texttt{Mint.testFourteen} are equivalences only.
+\texttt{MintEntropy.potential} applies to every even list;
+\texttt{MintEntropy.wide} assumes the explicit size range.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

@@ -1,0 +1,49 @@
+\subsection{Four projected occurrences with few common marks}
+\label{sec:mintfour}
+
+For boxes in dimension $d$, let $N=2^d$, and write $J(a,b)$ for
+the number of windows marking both $a$ and $b$. The following
+estimate needs only even multiplicity, not a double-cover cap.
+
+\begin{lemma}\label{lem:mintfour}
+Suppose $L$ consists of four occurrences $a,b,c,e$ and has even
+multiplicity at every point. If $4J(a,b)<N$, then
+\[
+  3\beta(L)\le 8N.
+\]
+In fact if $0<4J(a,b)<N$, one of $c,e$ repeats one of $a,b$,
+and $\beta(L)\le 2N$.
+\end{lemma}
+\begin{proof}
+If $J(a,b)=0$, then $a,b$ are disjoint by point windows. Thus
+the multiplicity cannot reach four, so it is zero or two.
+Lemma~\ref{lem:limehuemiss} gives at most four edges. The
+edge estimate gives $3\beta(L)\le (4+4)N$.
+
+Now suppose $J(a,b)>0$. Write $\delta$ for Hamming distance
+between side words. The product formula gives
+$2^{\delta(a,b)}J(a,b)=N$: each matching coordinate contributes
+two choices and each differing coordinate one, since zero
+overlap is excluded. Thus $\delta(a,b)\ge3$. For any $u$
+distinct from both $a$ and $b$, the two distances from $u$ are
+positive and at least one is at least two. It follows that
+\[
+ J(a,u)+J(b,u)\le N/2+N/4.
+\]
+The $2N-2J(a,b)$ windows marking exactly one of $a,b$ must
+each mark at least one of $c,e$ by evenness. Consequently
+\[
+ \tfrac32 N < 2N-2J(a,b)
+ \le J(a,c)+J(b,c)+J(a,e)+J(b,e),
+\]
+which contradicts the preceding bound unless an occurrence
+repeats. Removing the two copies leaves an even list of length
+two with weight at most $N$ by the size bound for even lists.
+The two copies together contribute at most $N$ more, since the
+half-trace bits combine by addition modulo two.
+\end{proof}
+
+Lean: \texttt{Ternary.MintFour} and its import
+\texttt{Ternary.MintFourGap}, in particular \texttt{third},
+\texttt{cross}, \texttt{repeatBox}, \texttt{separated} and
+\texttt{bound}.

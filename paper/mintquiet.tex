@@ -1,0 +1,25 @@
+\subsection{Forcing changes on every axis}
+\label{sec:mintquiet}
+
+\begin{lemma}\label{lem:mintquiet}
+Let $(A,M)$ in dimension $d+1$ satisfy \eqref{eq:kitelocal},
+$s=|A|\le14$, and $s+|M|<2^{d+1}$. Suppose that every list $B$
+in dimension $d$ of multiplicity zero or two and length $k\le14$
+satisfies
+\[
+          8\beta(B)\le 2^d\bigl(8k+15\,\mathbf{1}_{k\ge9}\bigr).
+\]
+Then every coordinate changes.
+\end{lemma}
+\begin{proof}
+If $i$ does not change, its three projected singleton classes
+$B_v$ have multiplicities zero or two. The sum of their sizes
+is $a_i\le14$, so at most one can have size at least nine.
+Adding the assumed bounds gives
+$8\sum_v\beta(B_v)\le 2^d(8a_i+15)$.
+But \eqref{eq:kitelocal} gives $a_i+m_i+2\le2^d$ and thus
+\eqref{eq:kitecorebill} gives
+$8\sum_v\beta(B_v)\ge2^d(8a_i+16)$, a contradiction.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.MintQuiet.changes}.\par}

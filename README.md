@@ -18,13 +18,26 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除十一盒、十二盒反例（[附录 BF](paper/mint.tex)）
+
+**九维中不存在 11 个普通盒与 500 个掩码组成的混合覆盖。** 设普通盒重数加两倍掩码重数逐点等于 2，$s$ 为普通盒数、$m$ 为掩码数、$N=2^D$。现已证明任意维数下
+
+$$s\le12\quad\Longrightarrow\quad s+m\ge N.$$
+
+- **十一盒。** 结合四盒共同标记数与六盒的三个切片，把 $\beta/N$ 的上界从 $25/2$ 降到 $95/8$。代入九维，任何上述覆盖都必须满足 $6144\le\beta\le6080$，矛盾。六盒界 $21/4$ 有取等例。
+- **十二盒。** 反例的每个三色轴都只能使用双元素侧。父窗口与子切片联合定价，把上界压至 $207/16<13$。关键是给八盒子问题同时保留三条费用不等式，而非把每个切片的最坏情形相加。
+- **十三、十四盒。** 反例都只能恰少一个盒子。排除普通盒数至多十四的所有反例，等价于排除两个混合实例 $(D,s,m)=(11,13,2034),(12,14,4081)$。这两个判定仍未解决。
+- **任意盒数。** 对每个逐点偶重数的列表 $L$，若 $|L|\le2^k$，则 $2\beta(L)\le N(k+1)|L|$。在 $D\ge180$ 且 $s+m\le N$ 时，把共同标记数上界 $U_P\le (1+32/2^{\lfloor D/45\rfloor})(s+m)^2$ 的适用范围扩大到 $s\le2^{\lfloor2D/5\rfloor}$。
+
+Lean：[九维判定](Ternary/MintEleven.lean) · [十二盒下界](Ternary/MintTwelve.lean) · [联合递归](Ternary/MintChain.lean) · [十三、十四盒归约](Ternary/Mint.lean) · [不限规模的估计](Ternary/MintEntropy.lean)。
+
 ## 十盒下界与十一盒的有限判据（[附录 BE](paper/lime.tex)）
 
 设混合覆盖包含 $s$ 个普通盒和 $m$ 个掩码，逐点满足普通重数加两倍掩码重数等于 2。记 $N=2^D$，$n=s+m$。
 
 **任意维数、任意掩码数，若 $s\le10$，则 $n\ge N$。** 八盒有两条证明。一条从相交图的三角形出发，迫使某一轴全部使用双元素侧，再得到 $54N/2\le3\beta\le53N/2$ 的矛盾。另一条只用逐点偶重数：无三色轴时用正负号消去偶数交量，有三色轴时同时递归三个固定字母切片和单元素侧投影。九盒、十盒的 $\beta/N$ 上界分别是 $39/4,43/4$，均比少一盒所需的门槛低 $1/4$。
 
-**十一盒的全维问题等价于一个有限问题**：九维是否存在恰好 11 个普通盒、500 个掩码的混合覆盖？维数较高的例外必能沿固定字母切片降维，较低的例外可补充分区掩码升维。等价性已经形式化，有限问题本身仍未裁决。它不是原始九维纯普通盒问题。
+**十一盒的全维问题等价于一个有限问题**：九维是否存在恰好 11 个普通盒、500 个掩码的混合覆盖？维数较高的例外必能沿固定字母切片降维，较低的例外可补充分区掩码升维。等价性已经形式化，附录 BF 进一步排除了这一实例。它不是原始九维纯普通盒问题。
 
 若 $n\le N$ 且 $s\le2^{\lfloor2D/17\rfloor}$，所有三坐标前缀同时满足 $U_P-n^2\le32n^2/2^{\lfloor5D/17\rfloor}$。与附录 BD 的稀疏区间相比，误差指数至少提高五倍。还可放宽到 $s\le2^{\lfloor2D/9\rfloor}$，相应指数为 $\lfloor D/45\rfloor$。这些估计尚不能一般性地排除单位缺口。
 
@@ -403,7 +416,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4088 个声明的公理依赖。3863 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，35 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，147 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4156 个声明的公理依赖。3928 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，38 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，147 个仅用 `propext`，1 个仅用 `Quot.sound`，19 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -428,6 +441,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BF](paper/mint.tex) rules out the (9, 11, 500) mixed instance, proves the mixed floor through twelve ordinary occurrences, and gives a size-dependent bound for arbitrary even lists.
 
 [Appendix BE](paper/lime.tex) proves the mixed floor through ten ordinary occurrences, reduces the eleven-occurrence question to a single finite instance, and improves the sparse energy bound.
 

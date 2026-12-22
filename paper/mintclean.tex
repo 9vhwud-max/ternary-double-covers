@@ -1,0 +1,70 @@
+\subsection{Purity of tricolour axes at twelve occurrences}
+\label{sec:mintclean}
+
+Call an axis \emph{tricolour} if all three distinct pair sides
+occur. Call a list \emph{clean} if on every tricolour axis
+every occurrence uses a pair. This property is inherited by
+fixed-letter restrictions: each surviving axis comes from
+one original axis, and every side seen on it already occurred
+there. In particular a tricolour axis of the restriction
+was tricolour before deletion and hence had no singletons.
+
+\begin{theorem}\label{th:mintclean}
+Let $(A,M)$ be mixed in dimension $D$ with $|A|=12$ and
+$12+|M|<2^D$. If the mixed floor in this dimension holds for
+lists with at most eleven ordinary occurrences, then $A$ is
+clean.
+\end{theorem}
+\begin{proof}
+Fix a tricolour axis and use the notation of
+Section~\ref{sec:limerate}: $p_j$ counts ordinary occurrences
+omitting $j$, $q_j$ counts ordinary singletons at $j$,
+$f=\sum_j q_j$, and $x_j$ is the size of the ordinary
+restriction at $j$. Since the projected singleton list $S$
+is even, $f=1$ is impossible. If $f=2$, the two projections
+have identical incidence functions, by evenness at each point.
+If the two singleton letters agree, replace both ordinary
+occurrences by a single mask. Otherwise combine them into
+one ordinary box with a pair on this axis, using either
+projection for its tail. Both operations preserve the mixed
+identity while decreasing the price and leaving at most eleven
+ordinary occurrences. This contradicts the assumed floor.
+
+Suppose $f\ge3$. Put $b=\min_j(p_j+q_j)$, so $3b\le12$.
+In addition to $b+x_j\le12+f$ we have
+\[
+ 2b\le12-p_j-q_j=x_j+f-2q_j,\qquad
+ 2b+x_j+f\le24-2p_j\le22 .
+\]
+The first inequality counts the two other classes, and
+the second uses the first and $p_j+x_j+f=12+q_j$.
+Sorting the sizes as $x\le y\le z$ gives
+\[
+ 2\le x\le y\le z<12,\qquad f=24-x-y-z,\qquad 3\le f\le9,
+\]
+\[
+ b\le b_0:=\min\left(4,12+f-z,
+      \left\lfloor (x+f)/2\right\rfloor,
+      \left\lfloor (x+y-2)/2\right\rfloor\right).
+\]
+Let $r(k)$ denote the eighth-unit bound
+$8\beta(L)\le 2^m r(k)$ for even lists of size $k$ in dimension $m$;
+only the entries
+$(r(0),\ldots,r(11))=(0,4,8,16,24,32,42,52,62,75,85,95)$
+are needed. For all the sorted triples above, the finite
+integer check gives
+\[
+ r(f)+8b_0+r(x)+r(y)+r(z)\le207 .
+\]
+The check enumerates $0\le x\le y\le z<12$ and tests the
+inequality whenever $x\ge2$ and $15\le x+y+z\le21$.
+Applying~\eqref{eq:limefree} with these bounds to $S$ and
+the three restrictions yields $8\beta(A)\le207\cdot2^{D-1}$.
+But~\eqref{eq:limedemand} gives
+$8\beta(A)\ge 8\cdot13\cdot2^D=208\cdot2^{D-1}$.
+Thus $f=0$ as required.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{MintPure.child}, \texttt{MintPure.notTwo},
+\texttt{MintClean.mixedAxis} and \texttt{MintClean.clean}.
+The integer certificate is checked by kernel reduction.\par}

@@ -1,0 +1,59 @@
+\subsection{Tricolour axes with singletons at sizes thirteen and fourteen}
+\label{sec:mintlarger}
+
+For this recursion use the eighth-unit rates $R(k)=r(k)$ for
+$0\le k\le11$ from Section~\ref{sec:mintclean}, and put
+\[
+              R(12)=109,\qquad R(13)=119,\qquad R(14)=127.
+\]
+In particular the estimate for a child of size twelve need not
+assume that its tricolour axes are pure.
+
+\begin{lemma}\label{lem:mintlarger}
+Let $A$ be an even list of size $n\in\{13,14\}$ in dimension
+$d+1$. Suppose a tricolour axis has at least two singleton
+occurrences. Assume $8\beta(B)\le 2^d R(|B|)$ for every even
+list $B$ of size less than $n$ in dimension $d$. Then
+\[
+  8\beta(A)\le 2^d C(n)\le 2^{d+1}R(n),
+  \qquad C(13)=232,\quad C(14)=253 .
+\]
+\end{lemma}
+\begin{proof}
+Use the counts $p_j,q_j,f,x_j$ and the projected singleton
+list $S$ from~\eqref{eq:limefree}. As before,
+$b=\min_j(p_j+q_j)$ satisfies $3b\le n$ and, for each $j$,
+\[
+ b+x_j\le n+f,\qquad 2b\le x_j+f,\qquad
+ 2b+x_j+f+2\le 2n .
+\]
+Indeed $x_j=n+q_j-p_j-f$, so the first bound follows from
+$b\le p_j+q_j$ and $q_j\le f$. The other two follow by
+counting the two other classes: $2b\le n-p_j-q_j$ and
+$p_j\ge1$.
+
+Sort the child sizes as $x\le y\le z$. They are at least
+two and less than $n$. Now $f=2n-x-y-z$ lies between two
+and $n-3$, and
+\[
+ b\le b_0:=\min\left(\left\lfloor n/3\right\rfloor,n+f-z,
+       \left\lfloor (x+f)/2\right\rfloor,
+       \left\lfloor (x+y-2)/2\right\rfloor\right).
+\]
+Applying the assumed bound to $S$ and the three children
+in~\eqref{eq:limefree} gives
+\[
+ 8\beta(A)\le 2^d\bigl(R(f)+8b_0+R(x)+R(y)+R(z)\bigr).
+\]
+The kernel checks that the parenthesis is at most $C(n)$
+for each of the two sizes. It enumerates $0\le x\le y\le z<n$,
+retaining only $x\ge2$ and $n+3\le x+y+z\le 2n-2$.
+Finally $232\le238$ and $253\le254$ give the asserted rates.
+\end{proof}
+
+The argument uses evenness alone. Since a list of exactly one
+projected singleton cannot be even, it covers every non-pure
+tricolour axis at these sizes.
+
+{\small\raggedright Lean: \texttt{Ternary.MintLarger.mixedSharp}
+and \texttt{Ternary.MintLarger.mixed}.\par}

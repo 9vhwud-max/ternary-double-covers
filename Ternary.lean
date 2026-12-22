@@ -127,6 +127,7 @@ import Ternary.JadeDense
 import Ternary.JadeDiagBank
 import Ternary.Kite
 import Ternary.Lime
+import Ternary.Mint
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -301,6 +302,10 @@ import Ternary.Lime
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Mint.noFiveHundred`, `twelveFloor`: the nine-dimensional test and mixed floor through twelve.
+* `Ternary.MintChain.chain`, `MintJoint.trade`: joint upper bounds for two successive free coordinates.
+* `Ternary.Mint.testFourteen`, `testThirteen`: finite unit-gap reductions at thirteen and fourteen.
+* `Ternary.MintEntropy.bound`, `wide`: unrestricted even-list weights and sparse coverage via dyadic prices.
 * `Ternary.Lime.tenFloor`, `exactTest`: unconditional mixed floor through ten, finite test at eleven.
 * `Ternary.Lime.evenRate`, `LimeChecker.bound`: recursive second-bit bounds for even lists.
 * `Ternary.LimeEnergy.projected`, `fast`, `wide`: radial incidence bounds for all projections.

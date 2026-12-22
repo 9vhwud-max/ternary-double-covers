@@ -641,6 +641,57 @@ def extra_checks():
     print("partner costs: all cube sizes and scores verified; at most 8 boxes imply P <= 83")
 
 
+def mint():
+    """Check the two profile recursions directly, independently of Lean."""
+    from itertools import product, permutations
+    from math import comb
+    # Six permutations, tested on all 64 windows of the ternary cube.
+    colours = range(3)
+    boxes = list(permutations(colours))
+    twice = [t for t in product(colours, repeat=3)
+             if sum(all(i != j for i, j in zip(t, b)) for b in boxes) == 2]
+    assert len(twice) == 24
+    assert sum(sum(all(i == j or i == 3 for i, j in zip(w, t))
+                   for t in twice) % 2 for w in product(range(4), repeat=3)) == 42
+    r = [0, 4, 8, 16, 24, 32, 42, 52, 62, 75, 85, 95, 109, 119, 127]
+    basic = [0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254]
+    joint = [0, 16, 32, 48, 72, 96, 120, 148, 172, 202, 232, 257, 289, 320, 350]
+    count = 0
+    for n in range(3, 15):
+        for x, y, z in product(range(2, n), repeat=3):
+            f = 2*n-x-y-z
+            if f < 0 or f == 1 or f > n-3:
+                continue
+            u, v, w = sorted([x, y, z])
+            b = min(n//3, n+f-w, (u+f)//2, (u+v-2)//2)
+            cost = r[x]+r[y]+r[z]+r[f]+8*b
+            if n <= 12 and (n, u, v, w) != (6, 4, 4, 4):
+                assert cost <= 2*r[n]
+            if n == 12 and f >= 3:
+                assert cost <= 207
+            if n >= 13 and f >= 2:
+                assert cost <= (232 if n == 13 else 253)
+            if f != 0:
+                continue
+            count += 1
+            p = basic[x]+basic[y]+basic[z]
+            q = p+min([16*(n-w)] + [joint[j]-basic[j] for j in (x, y, z)])
+            if x == y == z == 8:
+                assert q == 416
+                q = min(q, 292+basic[8])
+            assert q <= 2*basic[n] and p+16*n <= 2*joint[n]
+            assert n != 8 or p+q <= 456
+    assert r[11]*512//8 == 6080 < 6144 and basic[12] < 16*13
+    for d in range(120, 1001):
+        for cutoff, k, t, u, radius in ((180, 2*d//5, d//45, 4*d//9, d//3),
+                                         (120, d//3, d//15, 2*d//5, d//3),
+                                         (227, d//5, 5*d//17, 4*d//17, 5*d//17)):
+            if d >= cutoff:
+                assert 3*k*2**k <= 2**u and 2**k <= 3**radius
+                assert 2**(t+u)*3**radius <= 2**d and 2**(t+2*u) <= 64*comb(d, radius)
+    print(f"Appendix BF: 6080 < 6144, six-box equality, {count} ordered clean triples, energy ranges OK")
+
+
 def lime():
     """Independent check: enumerate the actual six class counts."""
     from itertools import combinations_with_replacement, product
@@ -1962,6 +2013,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    mint()
     lime()
     kite()
     jade()
