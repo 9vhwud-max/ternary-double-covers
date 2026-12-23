@@ -1,0 +1,153 @@
+\section{Thirteen support tables and a transverse obstruction}
+\label{app:wren}
+
+We return to unrestricted double covers. There are two notions of
+compatibility for the three sections at a coordinate. The first
+requires that each section can be realized, and that their support
+counts satisfy the sum and cap in~\eqref{eq:support}. The second
+requires the sections on \emph{different} coordinates to come from
+the same boxes.
+
+\begin{theorem}\label{th:wren}
+At size twelve in dimension three there are exactly thirteen
+pair-support count tables up to coordinate permutation.
+Even requiring all nine plane tables to be realized by exact double
+covers and imposing~\eqref{eq:support} on every cut does not suffice.
+\end{theorem}
+This counts tables, not isomorphism classes of covers.
+
+\subsection{Two transverse cuts in arbitrary dimension}
+Write $a=X_\varnothing$, $b_i=X_i$, $d_{ij}=X_{ij}$.
+Let $P_i(v)$ be the point count after fixing $i$ at $v$, and let
+$Y_{ij}(v)$ count occurrences whose remaining pair support is
+exactly $\{j\}$. Thus
+\[
+ \sum_v P_i(v)=a+2b_i,\quad
+ \sum_vY_{ij}(v)=b_j+2d_{ij},\quad
+ Y_{ij}(v)\le b_j+d_{ij}.
+\]
+Each $P_i(v)$ is even. With $P_i(v)=0$ the rank-one total in the
+section is odd, by volume modulo four, and no individual rank-one
+count can equal one.
+
+\begin{lemma}\label{lem:wren}
+If $a=0$ and $Y_{ij}$ is supported on at most one letter,
+then $Y_{ji}(w)\ne1$ for every $w$.
+\end{lemma}
+\begin{proof}
+Let $Z(v,w)$ count point boxes after fixing both letters.
+We have $Z(v,w)\le a+Y_{ij}(v)+Y_{ji}(w)$: a box counted on
+the left has original support contained in $\{i,j\}$.
+If $Y_{ji}(w)=1$, then $Z(v,w)\le1$ away from the one exceptional
+$v$, hence $Z(v,w)=0$ there by evenness. But
+$\sum_vZ(v,w)=P_j(w)+2$ and the exceptional entry is at most
+$P_j(w)+1$.
+\end{proof}
+
+One way to force the hypothesis is
+\[
+ b_i\le2,\qquad b_j+2d_{ij}\le3,\qquad
+ b_k+d_{ik}\le2\quad(k\ne i,j),\qquad a=0 .
+\]
+At least one $i$-section has no point boxes. In it only column $j$
+can make the required odd contribution. It contributes at least three,
+exhausting its budget over all letters.
+
+A second constraint counts the letters on which each column can
+contribute odd parity when the point count vanishes. Set $u=b_j+2d_{ij}$
+and define
+\[
+ R_{ij}=
+ \begin{cases}
+ 0 & b_j+d_{ij}<3\text{ or }(a=b_i=0,\ u=4),\\
+ \lfloor u/3\rfloor &\text{otherwise}.
+ \end{cases}
+ \qquad
+ 6\le a+2b_i+2\sum_{j\ne i}R_{ij}.
+\]
+Indeed each nonempty point list costs at least two. Every remaining
+letter needs an odd entry of at least three. When $a=b_i=0$ and
+$u=4$, even the one remaining unit after a payment of three cannot
+be placed at a different letter: a count of one is impossible.
+This proves the inequality. Also, for $a\le2$, $b_i=b_j=0$ implies
+$d_{ij}\ne1$: a single occurrence would put a count of one on two
+letters, but at most one letter has positive point count.
+
+\subsection{A table passing all nine independent tests}
+List the supports in binary order $\varnothing,i,j,ij,k,ik,jk,ijk$.
+Consider the string $00223104$, with one digit per entry.
+On the three cuts the following triples of plane tables satisfy the
+sum and cap. Plane coordinates keep their order after deletion.
+\[
+\begin{array}{c|ccc}
+ \text{cut}&0&1&2\\ \hline
+ i&0033&0303&0322\\
+ j&0033&2203&2203\\
+ k&2004&2113&2113
+\end{array}
+\]
+Every plane table displayed here has a witness. The following words
+use $0,1,2$ for singleton letters and $3,4,5$ for the pairs omitting
+$0,1,2$, respectively:
+\[
+\begin{array}{c|l@{\qquad}c|l}
+ 0033&03\ 04\ 05\ 33\ 34\ 35 &0303&30\ 33\ 40\ 43\ 50\ 53\\
+ 0322&03\ 03\ 30\ 33\ 33\ 40\ 50&2203&00\ 00\ 30\ 30\ 33\ 43\ 53\\
+ 2004&00\ 00\ 34\ 35\ 43\ 53 &2113&00\ 04\ 12\ 34\ 35\ 43\ 51
+\end{array}
+\]
+Nevertheless no common realization exists. The cut at $j$ forces
+$Y_{jk}$ onto one letter. By Lemma~\ref{lem:wren} each $Y_{kj}$
+is different from one, so all are even by the cap of two.
+All $P_k$ are two by their sum, evenness and the cap of three.
+Thus the rank-one total on each $k$-section is even. This forces
+all $Y_{ki}$ even, impossible as they sum to two with cap one.
+This argument excludes \emph{all} choices of the nine tables.
+
+\subsection{The finite classification}
+Enumerate the eight nonnegative entries of the table. Set $z=X_{ijk}$.
+Write $b$ and $c$ for the sums of the three $b$'s and the three
+$d$'s respectively. Require
+\[
+ a+b+c+z=12,\qquad a+2b+4c+8z=54.
+\]
+For every ordering $i,j,k$ apply the row bound and blank-pair
+test above, and discard $a=0,b_i=1$. Add the following tests:
+\begin{enumerate}
+\item If $a+2b_i=6$ and $b_j=b_k=0$, discard $d_{ij}+d_{ik}=1$.
+Otherwise each rank-one total after cutting $i$ would be at most
+one. Each section would therefore need point boxes, hence exactly
+two. The rank-one totals would be even and thus zero, contradicting
+their sum of two.
+\item If $a=b_i=b_j=0$ and $b_k+2\max(d_{ik},d_{jk})<9$,
+require $d_{ij}\ge4$. In either cut, column $k$ cannot pay for
+all three letters. Thus both directions choose each other, costing
+at least four by the two-cut parity argument of
+Appendix~\ref{app:matching}.
+\item In the transverse test assume
+\[
+ a=b_k=d_{ij}=0,\quad b_i\le2,\quad b_j=3,\quad d_{ik}\le2;
+\]
+exclude $d_{jk}=1$ by the transverse obstruction above with
+the axes permuted.
+\end{enumerate}
+The surviving representatives, in the same binary order, are
+\[
+\begin{array}{llll}
+00003333&00033033&00043023&00043113\\
+00063003&00203304&00223014&00233004\\
+02203005&20000343&20002224&20042004\\
+60000006&&&
+\end{array}
+\]
+The upper calculation loops only over the two compositions of $b,c$
+into three parts for each allowed rank profile. For the converse,
+\texttt{WrenTwelve.lean} lists twelve boxes per representative.
+The kernel checks the support table and all 27 point multiplicities
+in each case, as well as separation under the six permutations.
+For example, $02203005$ occurs for
+\[
+ 023,\ 024,\ 025,\ 052,\ 052,\ 302,\ 302,\ 333,\ 334,\ 345,\ 455,\ 555.
+\]
+This last example is a reason not to extend the bound $x_2\ge d-1$
+at $x_0=0,x_1=7$ from $d\ge4$ to $d=3$.

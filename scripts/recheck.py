@@ -644,6 +644,95 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def wren():
+    """BP: reproduce the support test and realize the 13 distinct tables."""
+    perms = [[sum(1 << p[i] for i in range(3) if k >> i & 1)
+              for k in range(8)] for p in permutations(range(3))]
+
+    def uses(a, b, c, f):
+        n = c + 2*f
+        return 0 if c+f < 3 or (a == b == 0 and n == 4) else n//3
+
+    def ok(a, b, c, d, e, f, g, z):
+        return not any((
+            a == 0 and b == 1,
+            a + 2*b + 2*(uses(a, b, c, d)+uses(a, b, e, f)) < 6,
+            a <= 2 and b == c == 0 and d == 1,
+            a + 2*b == 6 and c == e == 0 and d+f == 1,
+            a == b == c == 0 and e + 2*max(f, g) < 9 and d < 4,
+            a == d == e == 0 and b <= 2 and c == 3 and f <= 2 and g == 1))
+
+    def parts(m, n):
+        if n == 1:
+            yield (m,)
+        else:
+            for i in range(m+1):
+                for tail in parts(m-i, n-1):
+                    yield (i, *tail)
+
+    def orbit(v):
+        return [tuple(v[k] for k in p) for p in perms]
+
+    keep, count = set(), 0
+    for v in parts(12, 8):
+        if sum(x << k.bit_count() for k, x in enumerate(v)) != 54:
+            continue
+        rows = orbit(v)
+        if all(ok(*w) for w in rows):
+            count += 1
+            keep.add(min(rows))
+
+    def witness(raw, n):
+        boxes = [tuple(map(int, word)) for word in raw.split()]
+        assert all(len(b) == n and max(b) < 6 for b in boxes)
+        for x in product(range(3), repeat=n):
+            assert sum(all((s == u if s < 3 else s-3 != u)
+                           for s, u in zip(b, x)) for b in boxes) == 2
+        v = [0]*(1 << n)
+        for b in boxes:
+            v[sum(1 << i for i, s in enumerate(b) if s >= 3)] += 1
+        return tuple(v)
+
+    samples = [
+        '013 014 015 043 044 045 303 304 305 333 334 335',
+        '013 014 015 043 044 045 330 333 340 343 350 353',
+        '013 014 015 043 043 330 333 343 350 353 440 540',
+        '023 025 034 114 330 333 340 343 450 453 504 551',
+        '023 024 025 330 333 340 343 450 453 550 551 552',
+        '032 032 103 104 105 333 334 403 404 405 435 535',
+        '005 023 024 035 151 250 330 333 340 343 453 554',
+        '023 024 025 130 230 333 340 343 450 453 550 553',
+        '023 024 025 052 052 302 302 333 334 345 455 555',
+        '010 010 033 044 045 053 303 304 305 333 334 335',
+        '025 033 034 115 202 202 333 334 345 455 503 504',
+        '023 023 100 100 330 333 343 440 450 453 530 553',
+        '022 022 110 110 201 201 333 344 435 454 545 553',
+    ]
+    actual = {min(orbit(witness(raw, 3))) for raw in samples}
+    assert actual == keep and len(keep) == 13 and count == 55
+    ghost = (0, 0, 2, 2, 3, 1, 0, 4)
+    assert min(orbit(ghost)) not in keep
+    planes = {
+        '2004': '00 00 34 35 43 53',
+        '2113': '00 04 12 34 35 43 51',
+        '2203': '00 00 30 30 33 43 53',
+        '0033': '03 04 05 33 34 35',
+        '0303': '30 33 40 43 50 53',
+        '0322': '03 03 30 33 33 40 50',
+    }
+    for key, raw in planes.items():
+        assert witness(raw, 2) == tuple(map(int, key))
+    rows = (('0033', '0303', '0322'), ('0033', '2203', '2203'),
+            ('2004', '2113', '2113'))
+    for i, group in enumerate(rows):
+        col = [k for k in range(8) if not k >> i & 1]
+        for j, k in enumerate(col):
+            a, b = ghost[k], ghost[k + (1 << i)]
+            y = [int(p[j]) for p in group]
+            assert sum(y) == a+2*b and max(y) <= a+b
+    print('Appendix BP: 55 labelled tables, 13 support orbits; all nine ghost planes realized')
+
+
 def vale():
     """Appendix BO: keep negative face values and test the forced profile."""
     def cap(t):
@@ -2281,6 +2370,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    wren()
     vale()
     umbra()
     tide()
