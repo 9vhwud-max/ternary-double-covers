@@ -1080,6 +1080,50 @@ def aster(ok, small, canonical, printed):
     print('Appendix BT: 23 exact support orbits at 22, 10 rank profiles, 23 x 81 point checks')
 
 
+def birch():
+    from itertools import combinations, permutations
+    E = list(combinations(range(5), 2))
+    moves = [[E.index(tuple(sorted((p[i], p[j])))) for i, j in E]
+             for u in permutations(range(4)) for p in [u + (4,)]]
+
+    def dis(k, n):
+        if k == 1:
+            yield (n,)
+            return
+        for i in range(n + 1):
+            for tail in dis(k - 1, n - i):
+                yield (i,) + tail
+
+    seen = set()
+    for n in (4, 6):
+        for a, b, c, d, e, f, g, h, i, j in dis(10, n):
+            if 1 in (a, b, e, f, h) or d + g + i + j == 1:
+                continue
+            if not (e >= 4 or
+                    (max(a, f, g) >= 3 and max(b, h, i, e) >= 3) or
+                    (e >= 3 and max(b, h, i) >= 3)):
+                continue
+            u = (a, b, c + 4, d, e, f, g, h, i, j)
+            seen.add(min(''.join(str(u[k]) for k in p) for p in moves))
+    assert sorted(seen) == ["0003003400",
+                            "0003030400",
+                            "0030030400",
+                            "0030300400",
+                            "0030400003",
+                            "0030400300",
+                            "0040400000",
+                            "0040400002",
+                            "0040400011",
+                            "0040400200",
+                            "0040401010",
+                            "0040600000",
+                            "0050500000"]
+    profiles = [(8, 14, 11, 5), (10, 11, 12, 5), (8, 16, 8, 6),
+                (10, 13, 9, 6), (8, 18, 5, 7)]
+    assert [18 + 7*c + 8*t + 9*r + 10*z - 330 for c, t, r, z in profiles] == [5, 4, 4, 3, 3]
+    print('Appendix BU: 13 low-layer templates; cut excess 5,4,4,3,3')
+
+
 def vale():
     """Appendix BO: keep negative face values and test the forced profile."""
     def cap(t):
@@ -2721,6 +2765,7 @@ if __name__ == "__main__":
     yarrow()
     zinc()
     aster(*bp_faces)
+    birch()
     vale()
     umbra()
     tide()

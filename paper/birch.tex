@@ -1,0 +1,76 @@
+\section{Stability of the matching and thirteen low-layer templates}
+\label{app:birch}
+
+Retain the notation $x_k,b_i,p_{ij}$ of Appendix~\ref{app:zinc}.
+Throughout this appendix $x_0=0$ and $x_1=3$, so there is a unique
+centre $s$ with $b_s=3$. Write $n=d-1$, $e=x_2-2n$.
+
+\begin{theorem}\label{thm:birch}
+In every dimension, each noncentral axis can choose one other axis so that at most $e$ of these choices are not reciprocated.
+All but at most $2e$ noncentral axes $i$ have a reciprocal partner
+$j$ with $p_{ij}=4$ and $p_{ik}=0$ for every other $k$.
+Moreover
+\[
+ \sum_{j\ne s}p_{sj}\le 3e,\qquad b_j+p_{ij}\le5+e\quad(i\ne j).
+\]
+In particular if $x_2<3n$ there is a reciprocal pair.
+\end{theorem}
+
+\begin{proof}
+Use the choice from the matching argument (\texttt{Joint.target}).
+A singly chosen edge costs at least three and a doubly chosen one
+costs at least four. Put $u_{ij}=1$ for a choice from $i$ to $j$
+and zero otherwise (the centre makes no choice). The symmetric matrix
+\[
+ R_{ij}=p_{ij}-2(u_{ij}+u_{ji})
+\]
+is nonnegative with zero diagonal and sum $2e$. Each unreciprocated
+choice uses one unit of $R$ on its unordered edge. Each nonzero row
+costs at least one unit of the ordered sum. On a zero row all choices
+are reciprocal, giving the asserted row description. Each row sum is
+at most $e$, since its transpose uses the same amount off the row.
+Every edge at the centre satisfies $p_{sj}\le3R_{sj}$. Elsewhere
+$p_{ij}\le4+R_{ij}$, and on a spoke $p_{ij}\le2+R_{ij}$.
+\end{proof}
+
+\paragraph{Thirteen templates.}
+In dimension five suppose $x_2\in\{8,10\}$. Label the centre $4$
+and permute the other four axes. Read the ten pairs in lexicographic order:
+$01$, $02$, $03$, $04$, $12$, $13$, $14$, $23$, $24$, $34$.
+One of the following strings of single-digit entries is necessary:
+\[
+\begin{array}{llll}
+0040400000\\
+0003003400 &0003030400 &0030030400 &0030300400\\
+0030400003 &0030400300 &0040400002 &0040400011\\
+0040400200 &0040401010 &0040600000 &0050500000 .
+\end{array}
+\]
+They are inequivalent, but realizability is not asserted. To verify
+the list, first place a reciprocal pair at $03$, subtract four there
+and distribute four or six remaining units. Vertices $1,2$ either
+share an edge of weight at least four or use distinct edges of weight
+at least three each. No edge between noncentral axes can have weight
+one. The spoke sum $D=\sum_{j\ne s}p_{sj}$ cannot be one either:
+the central cuts each have two point boxes by evenness, the cap of
+three and a total of six. Their rank-one counts are even, at most
+$D$ each, and sum to $2D$. The finite test \texttt{Birch.use\_check}
+permutes all survivors into the list above.
+
+\paragraph{A cut with three near-optima.}
+Even for $x_2\le11$, every four-face has size at least $22$:
+a $21$-box face needs a single rank-one column of size nine,
+but $b_j+p_{ij}\le 8$. Write $h_i=\sum_v m(i=v)-66\ge0$.
+When $x_2\le10$ and $D>0$ we have $h_s\ge2$, improving to
+$h_s\ge3$ when $D$ is odd. Indeed $D\le6$, while a $22$-box face
+with two points has rank-one count zero or eight by
+Theorem~\ref{thm:aster}. At least two central faces have positive
+rank-one count, and all three do if $D$ is odd.
+
+For the five profiles left in Appendix~\ref{app:zinc}, in order
+$(x_2,x_3)=(8,14)$, $(10,11)$, $(8,16)$, $(10,13)$, $(8,18)$, the sums
+$\sum_i h_i$ are respectively $5,4,4,3,3$, by counting each
+rank-$k$ box $5+k$ times. Thus there is an axis with three
+$22$-box faces, except possibly for $(8,14)$ with all $h_i=1$.
+In that case every axis has sizes $22,22,23$ in some order.
+The conclusion concerns the same cover across all directions.
