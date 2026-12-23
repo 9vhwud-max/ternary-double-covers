@@ -644,6 +644,29 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def tide():
+    """Appendix BM: enumerate ordered side words and measure odd co-marks."""
+    checked = 0
+    for d in range(4):
+        words = list(product(range(1, 7), repeat=d))
+        windows = [w for w in product((1, 2, 4, 7), repeat=d) if w.count(7) % 2]
+        star = {b: sum(1 << i for i, v in enumerate(b) if v.bit_count() == 1)
+                for b in words}
+        marks = {b: sum(1 << j for j, w in enumerate(windows)
+                        if all((s & t).bit_count() % 2 for s, t in zip(b, w)))
+                 for b in words}
+        for b in words:
+            check(2*marks[b].bit_count() == 2**d * bool(star[b]), ("diagonal", b))
+            for c in words:
+                both = (star[b] & star[c]).bit_count()
+                dist = sum(s != t and s.bit_count() == t.bit_count() == 2
+                           for s, t in zip(b, c))
+                odd = 2*(marks[b] & marks[c]).bit_count()
+                check(star[b].bit_count()*2**dist*odd <= 2**d*both, (b, c))
+                checked += 1
+    print(f"Appendix BM: {checked} ordered pairs checked on actual odd windows")
+
+
 def sail():
     """Appendix BL: the two rounding steps and the sparse face fees."""
     for s in range(1, 22):
@@ -2195,6 +2218,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    tide()
     sail()
     ray()
     quartz()

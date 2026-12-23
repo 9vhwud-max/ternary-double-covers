@@ -1,0 +1,130 @@
+\section{Odd neighbours and shared singleton positions}\label{app:tide}
+
+A box that contributes to several singleton projections need not be
+charged in full in every projection. We give a bound which averages
+over the singleton coordinates of each occurrence. The key is to
+test the even-star windows, but charge the associated pairs
+\emph{only on the odd-star windows}. No assumption on which pair
+types occur is needed.
+
+Write $N=2^D$, $s=|A|$, $m=|M|$ and let $R$ be the number of
+ordinary occurrences with at least one singleton side. Let $z$ be
+the number of all-pair masks. Write $S_b$ for the set of singleton
+coordinates of $b$, and $f_i$ for the number of ordinary occurrences
+with singleton side on $i$, counting $b$ itself when $i\in S_b$.
+
+\begin{theorem}\label{th:tide}
+Suppose $A$ is even and $(A,M)$ is filled. Let $q$ be a positive
+integer. For each occurrence $b$ choose a nonnegative integer
+$u_b$ (the same for identical boxes) such that
+\[
+               q\sum_{i\in S_b} f_i\le |S_b|u_b .
+\]
+Then
+\begin{equation}\label{eq:tide}
+       q\bigl(48(N+1-s-m-z)+9R\bigr)\le\sum_{b\in A}u_b .
+\end{equation}
+In particular, if the average frequency on the singleton coordinates
+of every non-all-pair occurrence is at most nine, then
+$N+1\le s+m+z$. Consequently a mixed cover satisfies $s+m\ge N$
+in this case, and a double cover satisfies $s\ge N+1$.
+\end{theorem}
+
+One may take a common denominator of the nonzero $|S_b|$ in the
+theorem to average the resulting fractions over the $R$ occurrences.
+Alternatively, if every $f_i\le k$, set $q=1$, $u_b=k$ for
+$S_b\ne\varnothing$ and zero otherwise. Then
+\begin{equation}\label{eq:tideaxis}
+                   48(N+1-s-m-z)\le(k-9)R .
+\end{equation}
+Thus, for example, even a filled pair with masks of palette bound
+three and $s\le23$ satisfies $N\le s+m+2$ when every $f_i\le11$.
+The distinction between full and projected masks matters: $z\le1$
+for actual mixed masks, but this need not hold after projection.
+
+\subsection{Separating the two parity classes}
+
+Let $t(x)$ equal two for an even number of stars and zero otherwise,
+and let $o(x)=2-t(x)$. Retain $n(x),h(x)$ and $r(b,c)$ from
+Appendix~\ref{app:quartz}. Put
+\[
+ \begin{aligned}
+ C&=\sum_x t(x)\mathbf1_{n(x)=0}h(x),
+ & P&=\sum_x o(x)p(x),\\
+ J_o(b,c)&=\sum_x o(x)\mathbf1_{b,c\ \mathrm{both\ mark}\ x},
+ & E_o&=\sum_{b<c}2^{r(b,c)}J_o(b,c),
+ \end{aligned}
+\]
+where $p(x)$ counts incoming spokes. The factor two in $J_o$
+is intentional.
+
+\begin{lemma}\label{lem:tideprice}
+For every even $A$ and filled pair $(A,M)$,
+\begin{equation}\label{eq:tideprice}
+           24N(N+1-s-m-z)+4NR\le E_o .
+\end{equation}
+\end{lemma}
+\begin{proof}
+An all-pair box marks only points. Every other box has its marks
+equally split between even and odd windows, by flipping one
+singleton position between its letter and a star. Thus
+\[
+    \sum t(x)n(x)=N(2s-R),\qquad\sum o(x)n(x)=NR .
+\]
+On the even windows the filling inequality gives
+$2(N^2+N)\le N(2s-R)+2C+2N(m+z)$.
+Every source contributing to $C$ sends three spokes to neighbours
+of the opposite parity, so $3C\le P$. At each neighbour use the
+local estimate in Theorem~\ref{th:quartz} with $k=2$ and $Q=8$,
+dropping the denominator $n-1$ only when $n\ge2$. Multiply by
+$o(x)$ and sum to get $16P\le16NR+2E_o$. Eliminate $C,P$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Tide.across}, \texttt{route},
+\texttt{transfer}, \texttt{marks}, \texttt{fillPrice},
+\texttt{localBound}, \texttt{pressureBound}, \texttt{price}.\par}
+
+\subsection{The directed estimate}
+
+\begin{lemma}\label{lem:tidecharge}
+For every ordered pair of boxes, including equal ones,
+\[
+             |S_b|\,2^{r(b,c)}J_o(b,c)\le N|S_b\cap S_c| .
+\]
+\end{lemma}
+\begin{proof}
+Write $a=|S_b|$, $u=|S_b\cap S_c|$, and let $l$ count the
+positions with identical singleton sides. The side distance
+$\delta$ is at least $r+a-l$: every singleton in $b$ not
+matched identically adds a difference outside the $r$ different
+pair sides. With $J$ the ordinary common-mark count, this gives
+\[
+                     2^{a-l}2^r J\le 2^\delta J\le N .
+\]
+If $u=0$ there are no common marks on odd windows. If $l>0$,
+flipping an identical singleton position gives $J_o=J$. Use
+$a\le u2^{a-l}$ since $u\ge l\ge1$. Finally if $l=0$ and $u>0$,
+use $J_o\le2J$ and $2a\le 2^a\le u2^a$. This covers even the
+case where \emph{all} common marks are on odd windows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:tide}]
+Sum Lemma~\ref{lem:tidecharge} over the second occurrence.
+For $a>0$, cancel $a$ using the hypothesis on $u_b$ to get
+\[
+                   q\sum_c2^{r(b,c)}J_o(b,c)\le Nu_b .
+\]
+For $a=0$ the left side is zero. The diagonal contributes $N$
+per non-all-pair occurrence and zero otherwise. Hence
+$q(2E_o+NR)\le N\sum_bu_b$. Substituting
+\eqref{eq:tideprice} proves \eqref{eq:tide}. To obtain the
+frequency-nine criterion use $q=1$ and the choice $u_b=9$ when
+$a>0$, zero otherwise. Actual mixed masks are disjoint, so
+$z\le1$; for a double cover $M$ is empty.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Tide.step}, \texttt{noneShared},
+\texttt{equalClasses}, \texttt{distances}, \texttt{scale},
+\texttt{charge}, \texttt{self}, \texttt{doubleCount}, \texttt{mean},
+\texttt{ledger}, \texttt{byAxis}, \texttt{paletteEleven},
+\texttt{floor}, \texttt{strict}, \texttt{nine}.\par}
