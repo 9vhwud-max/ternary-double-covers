@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4576
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4624
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -313,8 +313,16 @@ jobs:
           grep -Fxq "'Ternary.Cedar.Row.flip' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Cedar.Row.back' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Larch.sample_ok' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 4868
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4868
+          grep -Fxq "'Ternary.Mallow.fast' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mallow.sky_volume' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mallow.residue' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Mallow.Trio.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mallow.Trio.back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mallow.Trio.size' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Mallow.first_add' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Mallow.next_add' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 4924
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4924
 
   independent-checks:
     runs-on: ubuntu-latest

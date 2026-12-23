@@ -1151,6 +1151,108 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def mallow():
+    """Cross-check modular rigidity without choosing side colours."""
+    from itertools import product
+    from math import comb
+
+    def comps(n, k):
+        if k == 1:
+            yield (n,)
+        else:
+            for first in range(n + 1):
+                for rest in comps(n - first, k - 1):
+                    yield (first,) + rest
+
+    def band(a, b, c, t, z):
+        return (a+2*b+4*c+8*t+16*z > 162 and (a+2*b) % 4 == 2
+                and 3*a+2*b >= 6 and 2*a+2*b+c >= 12
+                and 3*a+4*b+4*c+3*t >= 54 and b+2*c+3*t+4*z >= 52)
+
+    def early(a, b):
+        return a or (sum(b) >= 9 and (sum(b) != 9 or not any(v % 3 for v in b)))
+
+    def passes(x, i):
+        pos = [j for j in range(16) if not (j & i)]
+        y = [x[j] + 2*x[j+i] for j in pos]
+        u = [x[j] + x[j+i] for j in pos]
+        b, c = y[1]+y[2]+y[4], y[3]+y[5]+y[6]
+        assert sum(y) >= 34
+        if y[0] == 2 and not c and b < 20:
+            return False
+        if sum(y) >= 36:
+            return True
+        best = [r for r in (1, 2, 4) if u[r] >= 3 and u[7-r] >= 4 and u[7] >= 4]
+        if sum(y) == 35:
+            if y[0] > 4*(u[0]//2):
+                return False
+            return any(y[0] or b != 9 or c > 13 or all(
+                3*y[7-j] >= 2*y[j]+6*(r == j) for j in (1, 2, 4)) for r in best)
+        if (y[0] == 0 and b == 11 and c < 10) or (y[0] == 2 and b == 10 and c == 8):
+            return False
+        for r, s in product(best, repeat=2):
+            rest = y.copy()
+            for j in (r, s):
+                rest[j] -= 3
+                rest[7-j] -= 4
+                rest[7] -= 4
+            if all(0 <= a <= v for a, v in zip(rest, u)):
+                return True
+        return False
+
+    ranks = [r for r in comps(21, 5) if band(*r)]
+    assert len(ranks) == 15
+    tests = 0
+    axes = (1, 2, 4, 8)
+    for a, b, c, t, z in ranks:
+        for row in comps(b, 4):
+            i, j, k, l = row
+            if not (i <= j <= k <= l) or (not a and 1 in row):
+                continue
+            for col in comps(c, 6):
+                p, q, r, s, h, u = col
+                if ((i == j and (q, r) > (s, h)) or (j == k and (p, h) > (q, u))
+                        or (k == l and (q, s) > (r, h))):
+                    continue
+                x = [a, i, j, p, k, q, s, 0, l, r, h, 0, u, 0, 0, z]
+                if not all(early(a+2*x[w], [x[v]+2*x[v+w] for v in axes if v != w])
+                           for w in axes):
+                    continue
+                limits = [t+z+x[w]+sum(x[w+v] for v in axes if w != v)-13 for w in axes]
+                if min(limits) < 0:
+                    continue
+                for high in comps(t, 4):
+                    if any(v > lim for v, lim in zip(high, limits)):
+                        continue
+                    tests += 1
+                    for w, v in zip(axes, high):
+                        x[15-w] = v
+                    assert not all(passes(x, w) for w in axes), x
+    assert tests == 2648
+
+    data = [
+        (5, 40, [0, 0, 9, 18, 13, 155], 403200, 36288000),
+        (6, 73, [0, 0, 40, 72, 176, 355], 38707200, 464486400),
+        (7, 135, [0, 0, 126, 243, 432, 1110, 1591], 290304000, 4064256000),
+        (8, 250, [0, 0, 900, 1770, 3265, 4975, 16275, 10178], 4838400000, 77414400000)]
+    score = [0, 8400, 12600, 18900, 25200, 30240, 36000, 42000, 47250]
+    lower = 198
+    for d, target, f, mult, cap in data:
+        for k in range(d+1):
+            row = 2**k*sum(v*(25200*comb(d-k, t) + score[k]*comb(d-k, t-1))
+                           for t, v in enumerate(f) if t)
+            lifted = [45, 58, 67, 72, 81, 90][k] if d == 5 else d+k
+            assert row + mult*lifted <= cap
+        num = 50400*sum(comb(d, t)*3**(d-t)*v for t, v in enumerate(f))
+        assert (target-1)*cap < num + mult*3*d*lower
+        lower = target
+    a = 266
+    for i, expected in enumerate((524, 1036, 2054)):
+        a = (3*a + lower*2**i + 1)//2
+        assert a == expected
+    print("Appendix BX: 15 modular bands,", tests, "support tests; lifted 40, 73, 135, 250")
+
+
 def larch():
     """Re-evaluate the integer lifts in Appendix BW; no floating point."""
     from math import comb
@@ -2916,6 +3018,7 @@ if __name__ == "__main__":
     zinc()
     cedar(aster(*bp_faces))
     larch()
+    mallow()
     birch()
     vale()
     umbra()

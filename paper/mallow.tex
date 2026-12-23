@@ -1,0 +1,137 @@
+\section{Rigidity at the modular four-dimensional minimum}
+\label{app:mallow}
+
+Recall that a list is \emph{modular} if each window has total
+intersection volume $2\bmod 4$. Equivalently each point has multiplicity
+$2\bmod 4$: each window contains an odd number of points.
+No upper bound on the multiplicities is assumed. As before $x_k$ counts
+boxes with $k$ two-letter sides, with repetitions.
+
+\begin{theorem}\label{thm:mallows}
+Every modular list of $11$ boxes in dimension three, or $21$ boxes in
+dimension four, is an exact double cover. In particular the
+four-dimensional equality cases are precisely the same fourteen
+classes as in the exact problem. Every modular four-dimensional list
+of size $m$ satisfies
+\[
+                         9m+x_1\ge198 .
+\]
+The modular lower bounds in dimensions five through eight are
+$40,73,135,250$, respectively.
+\end{theorem}
+
+\paragraph{Where exactness starts.}
+Write $V=\sum 2^kx_k$. A modular list has $V\ge2\cdot3^d$,
+with equality exactly for double covers. Moreover
+$x_0+2x_1\equiv2\bmod4$. If the cover is not exact, \emph{every}
+axis has a non-exact child, since the three point sections partition
+the volume. Write $a,b,c,t$ for the three-dimensional ranks.
+The modular layer bounds give
+\[
+               3a+2b\ge6,\qquad 9a+10b+6c\ge54 .
+\]
+With $a+b+c+t=11$ these inequalities and $V\equiv2\bmod4$
+force $V=54$. Thus an eleven-box section has the known support
+pattern: three one-pair boxes on one axis, four two-pair boxes on
+the complementary pair of axes, and four full-rank boxes.
+
+\paragraph{Restrictions on a three-dimensional table.}
+Let $b_i$ and $p_{ij}$ be the counts on supports $\{i\}$ and
+$\{i,j\}$. On a cut at $i$, the three point-box counts sum to
+$a+2b_i$, are even and are each at most $a+b_i$. Hence
+$a=0$ implies $b_i\ne1$. If a section on $i$ has no point box,
+its rank-one total is odd, and one direction contributes at least
+three by the same argument in that section. Therefore, for
+$\{i,j,k\}=\{1,2,3\}$,
+\[
+  6\le a+2b_i+
+   2\left(\left\lfloor\frac{b_j+2p_{ij}}{3}\right\rfloor+
+          \left\lfloor\frac{b_k+2p_{ik}}{3}\right\rfloor\right).
+\]
+If $a=b_i=b_j=0$, then $p_{ij}\ne1$: otherwise the three
+rank-one counts on $j$ after cutting $i$ would sum to two, each
+at most one and none equal to one.
+
+We use three consequences.
+\begin{enumerate}
+\item If $(a,b)=(0,5)$ then $c\ge2$ by applying the inequality at
+a blank axis. If $(a,b)=(2,4)$ then $c\ge1$: for $c=0$ a blank
+axis fails, and $(2,1,1)$ fails at an axis with count one.
+With the two layer bounds and the congruence this also gives
+$a+2b\ge14$ when $a\le2$ and $c=0$.
+\item If $a=0$ then $b\ge3$. At $b=3$ the counts are concentrated
+on one axis $i$, and $c\ge4$.
+\item In the latter case if $c\le5$, then $p_{jk}\ge2$.
+Indeed the inequalities for $j,k$ require $p_{ij}+p_{jk}\ge3$
+and $p_{ik}+p_{jk}\ge3$, so $p_{jk}\ge1$, and one was excluded.
+Equivalently $3p_{jk}\ge2b_i$ for every choice of $i$.
+\end{enumerate}
+
+\paragraph{One common four-dimensional table.}
+Suppose a modular list of length $21$ is not exact. On each axis
+the three lengths sum to at least $34$, since each is at least
+eleven and not all are eleven. Thus at least thirteen occurrences
+have a two-letter side on each axis. The four-dimensional ranks
+$(a,b,c,t,z)$ satisfy
+\begin{align*}
+ a+b+c+t+z&=21,& a+2b+4c+8t+16z&>162,\\
+ 3a+2b&\ge6,& 2a+2b+c&\ge12,\\
+ 3a+4b+4c+3t&\ge54,& b+2c+3t+4z&\ge52.
+\end{align*}
+With $a+2b\equiv2\bmod4$ this leaves fifteen tuples
+(\texttt{Mallow.options}). Use the adjacent comparisons from
+Appendix~\ref{app:xylem} to label the axes. Enumerate the four
+singleton and six pair counts. A triple count missing $i$ is at most
+$b_i+\sum_{j\ne i}p_{ij}+t+z-13$.
+
+For each cut, let $A,B$ be the tables of occurrences with singleton
+and pair sides on that axis, with the cut axis deleted. Write
+$U=A+2B$ for the sum of the three child tables and $H=A+B$ for their
+entrywise upper bound. Use subscripts for rank totals and brackets
+for individual entries. The following tests use the \emph{same}
+sixteen parent counts on all four cuts.
+\begin{itemize}
+\item If $U_0=0$, then $U_1\ge9$, with every $U[\{i\}]$ divisible
+by three when $U_1=9$. If $U_0=2$ and $U_2=0$, then $U_1\ge20$
+by summing the first consequence above.
+\item At length sum $34$, choose two eleven-box tables bounded by
+$H$ and subtract both from $U$. Require a nonnegative remainder
+bounded by $H$ and test both exclusions in the first consequence.
+\item At length sum $35$ choose one eleven-box table $T\le H$.
+Then $U_0\le4\lfloor H_0/2\rfloor$. When $U_0=0$, $U_1=9$
+and $U_2\le13$, each child has $b=3$ and $4\le c\le5$.
+The last consequence above, with the stronger exact ratio on $T$,
+requires
+\[
+       3U[\{j,k\}]\ge 2U[\{i\}]+2T[\{i\}].
+\]
+\end{itemize}
+After the adjacent comparisons, singleton exclusions, blank-axis
+rank-one tests and degree bounds, the supplementary enumeration
+checks $2648$ completed tables. None pass. The Lean proof
+\texttt{Mallow.four\_exact} verifies the exhaustion and the
+emptiness directly by kernel reduction; the numerical count of
+iterations is not an input. Since the optimum has $x_1=9$ and
+$9m\ge198$ at every larger size, the stated price follows.
+
+\paragraph{Propagation and repair.}
+The lift of this price gives weights $(45,58,67,72,81,90)$
+and demand $2970$ in dimension five. Multiply by $403200$ and
+add the modular layer certificate with coefficients
+$(0,0,9,18,13,155)$ in the $50400$ normalization. The maximum
+per occurrence is $36288000$ and the demand exceeds $39$ times
+this maximum. The existing modular step certificates for dimensions
+six through eight with the improved preceding integer bounds now
+give $73,135,250$. This proves Theorem~\ref{thm:mallows}.
+
+For an exact cover with at most eight active axes, keep the
+exact bound $266$ in dimension eight and use $250$ only on the
+modular branch. Iterating
+\[
+  a_0=266,\qquad a_{j+1}=\left\lceil(3a_j+250\cdot2^j)/2\right\rceil
+\]
+gives $524,1036,2054$ in dimensions nine through eleven.
+The last value is strictly greater than $2048$. In dimension
+nine the repair inequality improves to $m+|R|\ge524$ on each
+axis, so a repair of size at most twelve suffices for $m\ge512$.
+This does not assert that such a repair always exists.

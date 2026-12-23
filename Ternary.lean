@@ -145,6 +145,7 @@ import Ternary.AsterExact
 import Ternary.BirchCentre
 import Ternary.CedarFinish
 import Ternary.LarchTail
+import Ternary.MallowLift
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -334,6 +335,9 @@ import Ternary.LarchTail
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
 * `Ternary.Larch.none_left`, `Ternary.Larch.first_five`: no exceptional profiles and a sharp-cut price.
 * `Ternary.Larch.six_new`, `Ternary.Larch.lower9`, `Ternary.Larch.lower16`: 77, 496 and 43112.
+* `Ternary.Mallow.four_exact`: every 21-box modular four-cover is exact.
+* `Ternary.Mallow.five`, `Ternary.Mallow.eight`: modular bounds 40 and 250.
+* `Ternary.Mallow.eleven_axes`: 2054 boxes in dimension eleven with at most eight active axes.
 * `Ternary.Cedar.ten_floor`: at least ten rank-two boxes at size 41, ranks zero and one equal to 0,3.
 * `Ternary.Birch.Charged.damage`: stability of the rank-two matching in any dimension.
 * `Ternary.Birch.graph`, `Ternary.Birch.pivot`: thirteen templates and a cut dichotomy.
