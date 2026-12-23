@@ -644,6 +644,37 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def quartz():
+    """Appendix BJ: explicit integer rates, loss tests and sorted face triples."""
+    from itertools import combinations_with_replacement
+
+    def rate(k, n):
+        return ((k+3)*(2 << k)-1+n)*n
+    for k, distance in product(range(21), range(41)):
+        check((2 << k)*(distance-k) <= 2**distance, ("slope", k, distance))
+    for n in range(1, 19):
+        g = (rate(2, n)-24)//48-n
+        check(17*g <= 2*n, ("lift", n, g))
+    for f in range(3, 18):
+        for b in range((20-f)//3+1):
+            h = int(f > 8) if b == 0 else (
+                3 if b >= 5 or f+4*b+16 > 40 else 2 if f+2*b+32 > 40 else 1)
+            check(any(rate(k, f) < 6*(2 << k)*(f+2+h-b) for k in range(3)),
+                  ("finite", f, b, h))
+    for s in range(3, 21):
+        for xyz in combinations_with_replacement(range(s+1), 3):
+            f = 2*s-sum(xyz)
+            if not 3 <= f <= s:
+                continue
+            b = min((s-f)//3, xyz[0]//2, s-xyz[2])
+            h = sum(1 <= x <= 15 for x in xyz) + int(xyz[1] == 0)
+            if all(rate(k, f) >= 6*(2 << k)*(f+2+h-b) for k in range(3)):
+                check(f >= 18 and h >= 1 and b == 0, ("screen", s, f, xyz))
+    margins = [4*rate(5, f)-512*(257+f) for f in range(74)]
+    check(max(margins[:73]) == -544 and margins[73] == 1568, margins)
+    print("Appendix BJ: direct energy, face test and integral surplus OK; 9D threshold 73")
+
+
 def peakmatch():
     """Appendix BI: the side kernel and the simultaneous face test."""
     from itertools import combinations_with_replacement
@@ -2126,6 +2157,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    quartz()
     peakmatch()
     opal()
     nova()

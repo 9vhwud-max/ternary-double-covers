@@ -131,6 +131,7 @@ import Ternary.Mint
 import Ternary.Nova
 import Ternary.OpalGap
 import Ternary.PeakMatch
+import Ternary.Quartz
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -307,6 +308,9 @@ import Ternary.PeakMatch
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
 * `Ternary.Peak.matching`, `twoFaces`, `reserve`: symmetric matching and forced face surplus.
 * `Ternary.Peak.strictFifteen`, `throughSixteen`, `throughSeventeen`: strict and ordinary mixed floors.
+* `Ternary.Quartz.bound`, `logarithmic`: direct mark and bit bounds for even lists of any length.
+* `Ternary.Quartz.surplus`, `lift`, `throughEighteen`: integer slack and the eighteen-occurrence floor.
+* `Ternary.Quartz.nine`, `nineCap`: 73 singletons per axis in any nine-dimensional counterexample.
 * `Ternary.Opal.throughFifteen`, `no8176`: joint parity and the fifteen-occurrence floor.
 * `Ternary.Opal.unitGap`, `quietSharp`: the only possible loss at sixteen, and face equalities.
 * `Ternary.Opal.axisBound`, `nine`, `nineCap`: loss terms and the 61-singleton test.

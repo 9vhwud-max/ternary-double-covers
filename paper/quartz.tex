@@ -1,0 +1,295 @@
+\section{Pair distances for arbitrary even lists}\label{app:quartz}
+
+We remove both the all-pair and the multiplicity-two assumptions
+from the affine estimate of Appendix~\ref{app:peakmatch}. Its
+replacement depends on actual common marks and holds at every
+integer scale. We then use an integral surplus to prove
+\[
+  \boxed{\quad n_A+2n_M=2,\quad |A|\le18
+             \quad\Longrightarrow\quad |A|+|M|\ge2^D.\quad}
+\]
+The same distance estimate gives a stronger necessary condition
+in the original nine-dimensional problem.
+
+\subsection{A bound without a size cutoff}
+
+Write $N=2^D$, $s=|A|$. Assume only that $n_A$ is even at
+each point. On a window $x$ let $n(x)$ be the number of ordinary
+marks and let $h(x)$ be the second bit of the ordinary trace sum.
+Thus $\Omega(A)$ counts windows with $n(x)>0$ or $h(x)=1$.
+Define
+\[
+ B(x)=n(x)+2\mathbf1_{n(x)=0}h(x),\qquad B=\sum_x B(x).
+\]
+Because $n(x)$ is even, $2\Omega(A)\le B$. For two distinct
+occurrences $b,c$, write $J(b,c)$ for the number of common marks
+and $r(b,c)$ for the number of coordinates where the two sides
+are \emph{different pairs}. A pair and a singleton contribute zero
+to $r$, even when the singleton belongs to the pair. Put
+\[
+ {\cal E}(A)=\sum_{b<c}2^{r(b,c)}J(b,c),\qquad
+ Q=2^{k+1},\qquad R_k(s)=((k+3)Q-1+s)s
+\]
+for an arbitrary integer $k\ge0$. Here $R_k(s)$ denotes a price,
+not the geometric cutoff $R_k$ of Appendix~\ref{app:opal}.
+
+\begin{theorem}\label{th:quartz}
+For every even list, with arbitrary multiplicities,
+\begin{equation}\label{eq:quartz}
+ 6Q\Omega(A)\le3QB\le(k+3)QNs+2{\cal E}(A)\le N R_k(s).
+\end{equation}
+In particular $48\Omega(A)\le N(39+s)s$.
+\end{theorem}
+\begin{proof}
+On a coordinate line call a box a carrier if it marks some
+position on that line. Each carrier marks precisely two positions.
+The field on axis $i$ counts the traces of the projected
+pair-side boxes, with multiplicity. A star with $n(x)=0$ and
+odd field on $i$ is a source on $i$. It has three fixed-letter
+neighbours; call the corresponding incidences at those neighbours
+spokes. Write $p(y)$ for the number of spokes at $y$.
+
+Every window with $n(x)=0$, $h(x)=1$ is a source in at least
+one direction. Indeed modulo four the trace sum is the mark
+count plus twice the sum of the fields on starred coordinates:
+a trace of size two contributes at its unique free pair side.
+Thus
+\begin{equation}\label{eq:quartzflow}
+             3B\le 3Ns+2\sum_y p(y).
+\end{equation}
+There is no upper bound on $n(y)$ in this count.
+
+All carriers on a source line have pair sides, since no carrier
+marks the star. Their number is odd by the field condition.
+For a fixed letter $v$, the number of carriers omitting $v$
+differs from the total by the even number of marks at $v$;
+it is therefore odd. At each fixed neighbour $y$ there are
+two nonempty classes of marked occurrences, with different pair
+sides. For $n=n(y)$ this cuts at least $n-1$ edges of the complete
+graph on the marked occurrences. Each edge is counted at most
+$r(b,c)$ times over all spokes at $y$. If $V_y$ is the marked
+list, then
+\[
+        (n-1)p(y)\le\sum_{b<c\ \mathrm{in}\ V_y}r(b,c)
+        \qquad(n>0).
+\]
+The product of two positive class sizes summing to $n$ is at
+least $n-1$; using just one edge here would lose the multiplicity
+correction.
+
+The integer inequality $Q r\le Q k+2^r$ follows for $r\ge k$
+from $2(r-k)\le2^{r-k}$, and is immediate otherwise.
+Multiply the last edge bound by $2Q$ and divide by $n-1$:
+\[
+       2Qp(y)\le Qkn+
+        \frac{2}{n-1}\sum_{b<c\ \mathrm{in}\ V_y}2^{r(b,c)} .
+\]
+Here $n\ge2$ whenever positive. Empty windows receive no spokes.
+Dropping the denominator, summing, and using
+\eqref{eq:quartzflow} proves the middle inequality.
+The last one holds term by term: a differing side permits at
+most one common mark instead of two, so $2^{r(b,c)}J(b,c)\le N$.
+Taking $k=2$ gives the stated affine bound.
+\end{proof}
+
+For $Q\ge s-1$ one has $6\Omega(A)\le(k+4)Ns$. The direct
+bound does not require a table of smaller lengths. In computations
+we keep the exact price $R_k(s)$ and may choose $k$ separately
+at each length.
+
+{\small\raggedright Lean: \texttt{Quartz.mod4},
+\texttt{lineMod}, \texttt{origin}, \texttt{missing},
+\texttt{witnesses}, \texttt{transfer}, \texttt{massBound},
+\texttt{splitEdge}, \texttt{flow}, \texttt{price},
+\texttt{bookBound}, \texttt{bound}, \texttt{logarithmic},
+\texttt{affine}. The proof of \texttt{price} also allows
+nonconstant vertex and edge charges.\par}
+
+\subsection{An integral surplus without a mask partition}
+
+Call a pair of lists $(A,U)$ \emph{filled} if at every window
+either the window is counted in $\Omega(A)$ or at least one
+member of $U$ marks it. A mixed cover is filled, but here $U$
+need not be disjoint, and we do not require any pointwise
+coverage equation involving $U$. Write $m=|U|$.
+
+\begin{lemma}\label{lem:quartzincrement}
+Let $A$ be even, nonempty and all-pair, and $(A,U)$ filled.
+If $s+m\le N$, then
+\begin{align}
+ s+m+z&\ge N+2,\label{eq:quartzz}\\
+ B+2Nm&\ge2N^2+N,\label{eq:quartzslack}\\
+ 6QN+3Q&\le R_k(s)+6Qm,\label{eq:quartzpure}
+\end{align}
+where $z$ counts all-pair occurrences in $U$.
+\end{lemma}
+\begin{proof}
+Let $C(x)=B(x)+2n_U^{\rm mark}(x)$, using the number of marks
+of $U$, not the number of points in its traces. Then $C(x)\ge2$.
+On windows with an even number of stars, $B(x)=n(x)$ because
+a nonzero unmarked ordinary trace is divisible by four.
+There are $(N^2+N)/2$ such windows. An all-pair box marks $N$
+of them, and any other box marks $N/2$, by toggling at a
+singleton side. Hence
+\[
+             N(s+m+z)=\sum_{x\ {\rm even}} C(x)\ge N^2+N.
+\]
+This implies $z>0$. But any all-pair member of $U$ meets any
+member of $A$ at a point. The point window is even and has
+at least two ordinary marks and one mask mark. Thus the last
+inequality is strict, giving \eqref{eq:quartzz} by integrality.
+The odd windows each cost at least two, proving
+\eqref{eq:quartzslack}. Apply \eqref{eq:quartz} to obtain
+\eqref{eq:quartzpure}. In particular, the $3Q$ in that
+inequality survives even when the projected masks overlap.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Quartz.Fills},
+\texttt{testCount}, \texttt{censusMark}, \texttt{vanish},
+\texttt{weighted}, \texttt{increment}, \texttt{surplus},
+\texttt{pureBound}.\par}
+
+\subsection{Passing through many coordinates}
+
+Call an ordinary list \emph{sparse in pair types} if on each
+axis either all sides are pairs or at least one of the three
+possible pair sides is absent. Different axes need not make
+the same choice.
+
+\begin{theorem}\label{th:quartzlifting}
+Let $n,a,b$ be nonnegative integers such that, for $1\le l\le n$
+and $g\ge0$ integral,
+\begin{equation}\label{eq:quartzrule}
+  \bigl(\ \forall k\ge0:\ 6Q(l+g)+3Q\le R_k(l)\ \bigr)
+                \quad\Longrightarrow\quad ag\le bl .
+\end{equation}
+For any filled $(A,U)$ with $A$ even, sparse in pair types and
+$s\le n$, one has $aN\le am+(a+b)s$. In particular
+\begin{equation}\label{eq:quartzeighteen}
+               s\le18\quad\Longrightarrow\quad17N\le17m+19s .
+\end{equation}
+\end{theorem}
+\begin{proof}
+If $s=0$, count mask marks on all windows. If $A$ is all-pair
+and $s>0$, apply \eqref{eq:quartzpure} with $s+m+g=N$ when
+$s+m\le N$; otherwise the conclusion is immediate. This includes
+dimension zero.
+
+Otherwise choose an axis missing a pair side. Use three fixed
+restrictions and a fourth child consisting of the singleton
+projections of both lists. Each child is filled: on fixed lifts
+both counts are unchanged, and on the free lift the ordinary
+indicator is at most the projected one, by the pointwise
+omitted-letter bound with the missing class. Mask marks on the
+free lift are exactly the marks of the singleton projections.
+Each ordinary child is even (for the fourth, sum along the axis
+modulo two), and inherits sparsity. Each occurrence contributes
+to exactly two children, whether it is a singleton or a pair
+on the deleted axis. Apply dimension induction to all four
+children and divide the resulting inequality by two.
+
+For $(n,a,b)=(18,17,2)$ use just $k=2$ in \eqref{eq:quartzrule}:
+$48(l+g)+24\le(39+l)l$. The resulting upper bounds on $g$
+are zero through eight, one from nine through sixteen, and two
+at seventeen and eighteen. Each implies $17g\le2l$. In particular
+at eighteen the uncorrected affine estimate allows $g=3$;
+the extra $24$ excludes it since $48\cdot21+24>57\cdot18$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Quartz.Sparse},
+\texttt{Rule}, \texttt{eighteenRule}, \texttt{singlesSparse},
+\texttt{singlesFill}, \texttt{lift}.\par}
+
+\subsection{Application to mixed covers}
+
+\begin{lemma}\label{lem:quartzdense}
+Let $s\le20$, $D=d+1$, $T=2^d$, and suppose that a mixed
+cover violates the floor. Assume the floor for smaller ordinary
+lists in this dimension, and for all three fixed restrictions
+on every coordinate. Then on each axis either all ordinary sides
+are pairs or at least nineteen are singletons. At least one axis
+is of the latter kind.
+\end{lemma}
+\begin{proof}
+Fix an axis with positive ordinary singleton count $f$. As in
+Appendix~\ref{app:peakmatch}, $f\ge3$. Let $b$ be the smallest
+omitted-letter class, $u$ the singleton mask count, $x_j$ the
+ordinary face lengths and $H$ the fee of
+Theorem~\ref{th:peakreserve} with cutoff fifteen. Its hypotheses
+hold by the strict floor through fifteen. Write $w=f+2+H$.
+That theorem, \eqref{eq:peakbill} and \eqref{eq:quartz} give
+\begin{align*}
+ u+w&\le T, &6Qw&\le R_k(f)+6Qb,\\
+ 3b+f&\le s, &2b\le x_j&\le s-b,\qquad \sum_j x_j=2s-f.
+\end{align*}
+
+Here is the full small numerical test. If $b=0$, use $H_0=1$
+when $f>8$ and $H_0=0$ otherwise. If $b>0$ take the first
+applicable row:
+\[
+\begin{array}{c|l}
+ H_0&\text{condition}\\ \hline
+ 3 & b\ge5\ \text{or}\ f+4b+16>40\\
+ 2 & f+2b+32>40\\
+ 1 & \text{otherwise}.
+\end{array}
+\]
+Then $H\ge H_0$. Indeed if $b>0$ no face vanishes, the largest
+is at most $20-b$, and the cost of one or two lengths above
+fifteen is at least $16+4b$ or $32+2b$ in the sum of lengths.
+For $b=0$ use the extra unit for two zero faces; when $f>8$
+the lengths sum to less than $32$. For $3\le f\le17$ and
+$0\le3b\le20-f$ the three comparisons at $k=0,1,2$ give
+\[
+ \min\{4(5+f)f,\,2(15+f)f,\,(39+f)f\}+48b
+                      <48(f+2+H_0).
+\]
+This finite inequality is checked by kernel reduction. Thus
+$f\ge18$, $b=0$, and $H\ge1$.
+
+Apply this result on \emph{all} axes. The ordinary list is
+sparse in pair types, since each axis with a singleton has at
+most two pairs. On any such axis the free child is filled and
+inherits sparsity. If $f=18$, \eqref{eq:quartzeighteen} gives
+$17T\le17u+19f$, whereas $u+f+3\le T$. This would require
+$51\le2f=36$. Thus $f\ge19$. Finally the all-pair case is
+excluded by Theorem~\ref{th:wall}, since the ordinary list is
+nonempty.
+\end{proof}
+
+\begin{theorem}\label{th:quartzeighteen}
+The mixed floor holds through eighteen ordinary occurrences in
+every dimension.
+\end{theorem}
+\begin{proof}
+Induct on dimension. In dimension zero use $s+2m=2$. All fixed
+restrictions satisfy the floor by induction. Smaller ordinary
+lists are covered by Theorem~\ref{th:peakfloor}. A violation
+would now need at least nineteen ordinary occurrences by
+Lemma~\ref{lem:quartzdense}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Quartz.minimum},
+\texttt{pay}, \texttt{feeBound}, \texttt{screen},
+\texttt{dense}, \texttt{throughEighteen}, \texttt{nineteen}.\par}
+
+\subsection{A necessary condition in dimension nine}
+
+Substitute \eqref{eq:quartz} for the singleton projection in
+\eqref{eq:opalraw}. For every axis in any mixed cover,
+\[
+ Q\Gamma_i+2QT(3T+f)\le T R_k(f)+2QT(3u+s).
+\]
+For a nine-dimensional counterexample to the original conjecture
+take $T=256$, $u=0$, $s\le511$, $k=5$. This gives
+\[
+          \Gamma_i+512(511-s)\le4(511+f)f-512(257+f).
+\]
+The right side is increasing for $f\ge0$, equals $-544$ at $72$
+and $1568$ at $73$. Thus every axis needs at least $73$ singleton
+sides. Equality on one axis implies $s\ge508$. This is a restriction
+on a possible counterexample, not a new lower bound for every
+cover in dimension nine.
+
+{\small\raggedright Lean: \texttt{Quartz.axisBound},
+\texttt{nine}, \texttt{nineCap}.\par}
