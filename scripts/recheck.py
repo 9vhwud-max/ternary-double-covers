@@ -644,6 +644,23 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def sail():
+    """Appendix BL: the two rounding steps and the sparse face fees."""
+    for s in range(1, 22):
+        k = 2 if s <= 18 else 3
+        q = 2**(k+1)
+        g = (((k+3)*q - 1 + s)*s - 3*q)//(6*q) - s
+        check(19*g <= 3*s, ("first lift", s))
+        for f in range(19, s+1):
+            allowed = (3 + (2*(2*s-f))//17)//2
+            check(17*allowed <= 2*s, ("second lift", s, f))
+    for x, y, z in product(range(22), repeat=3):
+        if x <= y <= z and 17 <= x+y+z <= 25:
+            fees = sum(1 for v in (x, y, z) if 0 < v <= 15) + (y == 0)
+            check(fees >= 1, ("face fees", x, y, z))
+    print("Appendix BL: disjoint mask layers, both roundings and sparse face fees OK")
+
+
 def ray():
     """Appendix BK: normalized slack, face lengths and the interval for r."""
     for delta in range(257):
@@ -2178,6 +2195,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    sail()
     ray()
     quartz()
     peakmatch()

@@ -1,0 +1,145 @@
+\section{Disjoint layers after one free projection}\label{app:sail}
+
+The masks of a free child need not be disjoint. They do, however,
+come from just three disjoint families, and this number is preserved
+under every subsequent fixed restriction. This observation gives
+a result with no bound on the number of ordinary occurrences,
+as well as the next step in the mixed floor.
+
+Retain $s=|A|$, $m=|M|$, $N=2^D$ and the notions of a filled pair
+and sparsity in pair types from Appendix~\ref{app:quartz}.
+Call a coordinate \emph{crowded} if it has at least seventeen
+ordinary singleton sides. Only the ordinary list enters this
+definition or the sparsity hypothesis.
+\begin{theorem}\label{th:sail}
+For any mixed cover, $s+m\ge N$ under any of these conditions:
+\begin{enumerate}
+\item the ordinary list is sparse in pair types and no ordinary
+box has singleton sides on two distinct crowded coordinates;
+\item the ordinary list is sparse in pair types and $s\le21$;
+\item $s\le20$.
+\end{enumerate}
+\end{theorem}
+For example, the first condition allows arbitrarily many crowded
+coordinates if their singleton occurrences are disjoint.
+It also includes every sparse list with at most one singleton
+side per ordinary box. This does not assert that sparsity alone
+suffices.
+
+\subsection{A hereditary restriction on the masks}
+
+Say a list $U$ has \emph{palette bound} $r$ if every nonnegative
+integer function on boxes whose sum is at most one on any disjoint
+list has sum at most $r$ on $U$. It suffices that $U$ is the
+concatenation, up to order, of $r$ disjoint lists. We do not need
+the converse. In particular a mixed mask list has bound one.
+
+Every fixed restriction preserves this bound: pull back the test
+by setting it to zero on occurrences missing the face and taking
+its value on the projection otherwise. A fixed restriction of a
+disjoint list is disjoint. The singleton projection of a list of
+bound $r$ has bound $3r$, by adding the three fixed test sums:
+every projected singleton is counted once and all other terms
+are nonnegative. The indicator of an all-pair box is an admissible
+test, since any two such boxes intersect.
+
+\begin{lemma}\label{lem:sailpure}
+Suppose $(A,U)$ is filled, $A$ is even, nonempty and all-pair,
+and $U$ has palette bound $r$. If $s+|U|\le N$, then
+\[
+                       N+2\le s+|U|+r .
+\]
+\end{lemma}
+\begin{proof}
+Apply \eqref{eq:quartzz} and bound the number of all-pair
+occurrences of $U$ by $r$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Sail.Palette}, \texttt{one},
+\texttt{packed}, \texttt{cap}, \texttt{face}, \texttt{split},
+\texttt{free}, \texttt{terminal}.\par}
+
+\subsection{Using the last projection only once}
+
+\begin{lemma}\label{lem:saillift}
+Let $(A,U)$ be filled with $A$ even and sparse in pair types,
+$s\le21$. Then
+\[
+ \begin{array}{ll}
+ N\le |U|+s+3 & \text{without a palette bound},\\
+ 17N\le17|U|+19s & \text{with palette bound three}.
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+For the first assertion use Theorem~\ref{th:quartzlifting} with
+$(n,a,b)=(21,19,3)$. Through eighteen, $17g\le2l$ implies
+$19g\le3l$. At $l=19,20,21$, the test
+$96(l+g)+48\le(95+l)l$ forces $g\le3$. Hence
+$19(N-|U|-s)\le3s\le63$, giving the integral bound.
+
+For the second assertion induct on dimension. Through eighteen
+use \eqref{eq:quartzeighteen} directly. For $19\le s\le21$,
+if the list is all-pair, Lemma~\ref{lem:sailpure} gives a
+shortfall of at most one. This also handles dimension zero.
+Otherwise choose an axis with a missing pair type. Write
+$T=N/2$, and let $f,u$ be the singleton counts of $A,U$.
+All four children are filled, even on the ordinary side, and
+sparse. The three fixed children retain palette bound three.
+Let $g_j$ be $T$ minus the sum of both lengths on fixed child
+$j$, and $g_*=T-f-u$. We have the exact identity
+\[
+                2(N-s-|U|)=g_*+\sum_j g_j.
+\]
+If $f\le18$, apply \eqref{eq:quartzeighteen} on the free child
+and induction on the others. If $f\ge19$,
+\[
+    17\sum_j g_j\le2(2s-f)\le46,\qquad g_*\le3.
+\]
+The first inequality uses induction, the second the unrestricted
+part of this lemma. Thus $\sum_j g_j\le2$, and
+$N-s-|U|\le2$ by a second rounding. Since $34\le2s$ this gives
+the stated price. We do not apply the three-colour bound to
+a second free projection.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Sail.rule}, \texttt{allowance},
+\texttt{lift}.\par}
+
+\subsection{Consequences in the actual mixed cover}
+
+\begin{proof}[Proof of Theorem~\ref{th:sail}]
+For the first two assertions induct separately on dimension.
+The floor in dimension zero follows from $s+2m=2$. Both sets
+of hypotheses are hereditary on a fixed face. In particular a
+coordinate crowded after restriction was crowded beforehand,
+and each surviving occurrence has simply lost one side.
+
+Suppose the floor fails. The ordinary list is nonempty, and
+cannot be all-pair by Theorem~\ref{th:wall}. On each axis with
+$f>0$ ordinary singleton sides there is a missing pair type
+by sparsity. Write $u$ for the mask singleton count. The three
+fixed floors imply $u+f+2\le T$. The free child has palette
+bound three and is filled. When $f\le21$, Lemma~\ref{lem:saillift}
+gives $17(T-u-f)\le2f$. Consequently each such axis is crowded.
+
+In case (1) the ordinary singleton projection on any such
+axis is now all-pair. Lemma~\ref{lem:sailpure} implies
+$T-u-f\le1$, a contradiction. In case (2) use the fees $H$
+from \eqref{eq:peakreserve} with cutoff fifteen. We have
+$17(2+H)\le2f\le42$, so $H=0$. At least two ordinary fixed
+lengths must be positive, and each positive length must be
+at least sixteen. Hence $f+32\le2s$, contrary to $f\ge17$
+and $s\le21$.
+
+Finally in case (3) induct on dimension without sparsity.
+All smaller ordinary lists at a first failure with $s=20$
+satisfy the floor by Theorem~\ref{th:rayfloor}. The fixed floors
+hold by induction. Lemma~\ref{lem:quartzdense} now forces
+sparsity, so case (2) finishes the proof.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Sail.sparseAxis}, \texttt{buckle},
+\texttt{sparseFloor}, \texttt{Scattered}, \texttt{ordinary},
+\texttt{down}, \texttt{isolated}, \texttt{solo},
+\texttt{network}, \texttt{throughTwenty}, \texttt{twentyOne}.\par}

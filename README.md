@@ -18,6 +18,18 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 投影后的三组掩码（[附录 BL](paper/sail.tex)）
+
+在任意维数，混合覆盖 $n_A+2n_M=2$ 满足以下任一条件，就有 $|A|+|M|\ge2^d$：
+
+- 普通盒至多 **20** 个。
+- 普通盒至多 **21** 个，且在有普通单元素侧的每个坐标上，普通盒都缺少至少一种双元素侧。下文称这个条件为“双元素侧类型稀疏”。
+- 双元素侧类型稀疏，且没有普通盒在两个各自拥有至少 17 个普通单元素侧的坐标上同时取单元素侧。**此项不限制普通盒总数。**
+
+关键是区分一次自由投影与连续多次自由投影。第一次投影的掩码可以按原来的三个字母分组。每组内互不相交，继续取任意固定切片都不会破坏这个性质。再做自由投影时不假定仍然只有三组。
+
+Lean：[三组掩码](Ternary/SailPalette.lean) · [两次取整](Ternary/SailLimit.lean) · [二十盒定理](Ternary/SailSparse.lean) · [坐标限制](Ternary/SailNetwork.lean) · [不限盒数的定理](Ternary/Sail.lean)。
+
 ## 十九盒与切片间的距离约束（[附录 BK](paper/ray.tex)）
 
 在任意维数，若混合覆盖满足 $n_A+2n_M=2$ 且 $|A|\le19$，则 $|A|+|M|\ge2^d$。这是普通盒数的界，不是维数的界。
@@ -469,7 +481,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4425 个声明的公理依赖。4179 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，44 个仅用 `propext` 和 `Quot.sound`，24 个仅用 `propext` 和 `Classical.choice`，156 个仅用 `propext`，1 个仅用 `Quot.sound`，21 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4447 个声明的公理依赖。4200 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，44 个仅用 `propext` 和 `Quot.sound`，25 个仅用 `propext` 和 `Classical.choice`，156 个仅用 `propext`，1 个仅用 `Quot.sound`，21 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -495,7 +507,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BK](paper/ray.tex) proves the mixed floor through nineteen ordinary occurrences in every dimension, by comparing the same distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
+[Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 

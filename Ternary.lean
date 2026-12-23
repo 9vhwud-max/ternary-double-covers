@@ -133,6 +133,7 @@ import Ternary.OpalGap
 import Ternary.PeakMatch
 import Ternary.Quartz
 import Ternary.Ray
+import Ternary.Sail
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -313,6 +314,7 @@ import Ternary.Ray
 * `Ternary.Quartz.surplus`, `lift`, `throughEighteen`: integer slack and the eighteen-occurrence floor.
 * `Ternary.Quartz.nine`, `nineCap`: 73 singletons per axis in any nine-dimensional counterexample.
 * `Ternary.Ray.odd`, `lift`, `throughNineteen`: simultaneous dyadic distance and face charges.
+* `Ternary.Sail.network`, `sparseFloor`, `throughTwenty`: disjoint mask layers and sparse projections.
 * `Ternary.Opal.throughFifteen`, `no8176`: joint parity and the fifteen-occurrence floor.
 * `Ternary.Opal.unitGap`, `quietSharp`: the only possible loss at sixteen, and face equalities.
 * `Ternary.Opal.axisBound`, `nine`, `nineCap`: loss terms and the 61-singleton test.
