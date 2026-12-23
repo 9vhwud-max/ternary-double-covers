@@ -12,15 +12,25 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界仍为 **489**，距 512 差 23。无条件的任意维统一下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界已提高到 **496**，距 512 差 16。无条件的任意维统一下界为
 
 $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除全部七种例外，突破旧定价上限（[附录 BW](paper/larch.tex)）
+
+五维的两种剩余分布都必须有一个方向切出三个 22 盒截面。对 12 种低阶表分别选取**第一个**这样的方向，同时保留前面各方向的严格不等式，重建并联合检查同一张五维支撑计数表。这排除了最后两种分布，因此对任意五维精确双覆盖都有
+
+$128m + 181x_0 + 122x_1 + 68x_2 + 24x_3 \ge 6622.$
+
+六维下界从 76 提至 **77**；将五维费用不等式和六维下界同时保留，七维下界提高到 143，再加入低阶稀疏约束，八维和九维分别提高到 **266、496**（九维旧界为 489）。因此九维每个方向的奇偶修复满足 $m+|R|\ge523$，只要有一个方向能用至多 11 盒修复，就达到 512。十维至多八个活跃轴时至少 1033 盒。
+
+Lean：[联合检验](Ternary/LarchOrder.lean) · [排除与下界](Ternary/LarchClose.lean) · [逐层证书](Ternary/LarchLift.lean) · [修复](Ternary/LarchTail.lean)。
+
 ## 五维联合重建（[附录 BV](paper/cedar.tex)）
 
-五维 41 盒二重覆盖没有点盒且恰有三个单轴盒时，二阶盒数至少为 10。这里的阶数指双元素侧的个数，和混合覆盖中的普通盒数是不同参数。选定一个 22、22、22 切片组后，四维支撑表和四个有界整数就足以重建所有五维支撑计数。若五个方向都是 22、22、23，则十个三阶计数已决定整个表；将五个方向的必要下界逐项取最大值，补足余量后，没有一张表通过全部切片检查。附录 BS 的五个候选秩分布只剩两种二阶盒数为 10 的情形。
+五维 41 盒二重覆盖没有点盒且恰有三个单轴盒时，二阶盒数至少为 10。这里的阶数指双元素侧的个数，和混合覆盖中的普通盒数是不同参数。选定一个 22、22、22 切片组后，四维支撑表和四个有界整数就足以重建所有五维支撑计数。若五个方向都是 22、22、23，则十个三阶计数已决定整个表；将五个方向的必要下界逐项取最大值，补足余量后，没有一张表通过全部切片检查。到本附录为止，附录 BS 的五个候选秩分布只剩两种二阶盒数为 10 的情形。
 
 Lean：[联合约束](Ternary/CedarRows.lean) · [重建](Ternary/CedarGate.lean) · [共同下界](Ternary/CedarJoin.lean) · [结论](Ternary/CedarFinish.lean)。
 
@@ -50,7 +60,7 @@ Lean：[公共平面判据](Ternary/AsterProbe.lean) · [排除清单](Ternary/A
 - $x_2=10$，$x_3=9,11,13$ 之一；
 - $x_2=12$，$x_3=6$。
 
-这个结论对实际切片成立，不只是对平均秩分布成立。**若**排除这七种分布，便有 $f(6)\ge77$ 和 $f(9)\ge493$；本附录没有把条件结论当作无条件下界。见 `Yarrow.necessary`、`Yarrow.six_if`、`Yarrow.nine_if`。
+这个结论对实际切片成立，不只是对平均秩分布成立。**若**排除这七种分布，便有 $f(6)\ge77$ 和 $f(9)\ge493$；本附录的条件已在附录 BW 中全部解除。见 `Yarrow.necessary`、`Yarrow.six_if`、`Yarrow.nine_if`。
 
 ## 四维最优值多一盒时的支撑限制（[附录 BQ](paper/xylem.tex)）
 
@@ -348,7 +358,7 @@ Lean：[选择最低维见证](Ternary/JadeTight.lean) · [匹配](Ternary/JadeD
 - **修正跨岛计费。** [按端点重新分配](Ternary/JunctionPrice.lean)正度数为 $(2,4,5)$ 的金线费用，且对基本报价至少 48 的洞每洞只返还一次 12 单位。在该岛上，原超额为 360，新返还至少 480，故[新判据能覆盖旧反例](Ternary/JunctionWitness.lean)。[全局联合不等式](Ternary/JunctionGlobal.lean)允许二次转移跨岛，但尚未证明右侧剩余费用总能抵消。
 - **实际盒子约束。** 五条金线相交时，如果十个相邻正窗口的生产线都是星号洞，且沿同一中心盒子翻转两轴所得的角均为轻窗，则五轴间形成[锦标赛](Ternary/HubBoxScore.lean)。除了七个基本盒子，还要有至少三个额外盒子；若新费用超过 18，五条线必须全为 $(3,3,5)$，至少要有[五个额外盒子](Ternary/JunctionCycle.lean)。轻窗条件包括可能在岛外的角，不能省略。
 - **统一下界。** [新定价](Ternary/HubTightFive.lean)排除了恰有一个低度正窗口的临界情形，证明强连通分量至多五轴时 $477m>434\cdot2^d$。若[新局部不等式恰好取等](Ternary/HubTightEnd.lean)，同一座岛上至少有 114 个交叉枢纽，且至多 5 个窗口不直接位于弱线上。这不是所有亏损岛都须满足的条件。
-- **九维五轴受限情形。** 反例至少需要 1025 个仍有费用的交叉窗口，或存在一个费用超过 18 的五金线交叉。后一种情况若同时满足上述邻域条件，至少需要 12 个不同的实际盒子。九维无条件下界仍为 489。
+- **九维五轴受限情形。** 反例至少需要 1025 个仍有费用的交叉窗口，或存在一个费用超过 18 的五金线交叉。后一种情况若同时满足上述邻域条件，至少需要 12 个不同的实际盒子。这里的局部分析本身没有排除所有九维反例。
 
 ## 弱线直接覆盖、交叉窗口与剩余费用（附录 AL）
 
@@ -439,8 +449,10 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 
 | 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 76 | 141 | 262 | 489 | 916 | 1724 | 3261 | 6185 |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 77 | 143 | 266 | 496 | 928 | 1745 | 3295 | 6241 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
+
+十四、十五、十六维的 Lean 下界依次为 **11855、22574、43112**。
 
 ### 新进展：三盒支撑与真实的亏损岛
 
@@ -497,7 +509,7 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 - **同一分量必须有多个枢纽（[附录 Q](paper/contacts.tex)）。** [FeedbackCore](Ternary/FeedbackCore.lean) 证明两种充分条件：最大分量至多 5，每个五坐标分量至多两个枢纽；或最大分量至多 7，每个大小为 5 至 7 的分量至多一个枢纽。任一条件都推出 $m\ge2^d$。[LineEnergy](Ternary/LineEnergy.lean) 和 [WeightedRivals](Ternary/WeightedRivals.lean) 给出的加权检验不预设分量大小。
 - **不能把这些竞争分散到互不相交的线上。** 有效线若在其零窗口处 $T=1$ 且与至少五条其他有效线相交，称为强竞争线。最大分量至多 5 时，[Crossing](Ternary/Crossing.lean) 证明反例必须有一条强竞争线与 $R=7$ 或 $8$ 条其他有效线相交。其中也属强竞争线的条数 $H$ 满足 $2R+H\ge19$，分别至少为 5 或 3。这里按线计数，同一方向可出现两次。附录 Q 的证明本身没有给出同线见证；附录 S 已经补上这一步。
 - **活跃坐标总数与投影修复（[附录 R](paper/modular.tex)）。** 活跃指 $G_i$ 不恒为零。[ActiveFive](Ternary/ActiveFive.lean) 证明活跃坐标至多 7 时 $m>2^d$，其中至多 5 个且 $d\ge5$ 时有 $32m\ge39\cdot2^d$。[ActiveFiveEight](Ternary/ActiveFiveEight.lean) 证明八维模四覆盖至少有 248 个盒子；[ActiveFiveMixed](Ternary/ActiveFiveMixed.lean) 证明活跃坐标至多 8 时，九维至少 517 个，十维至少 1024 个。这里限制的是全图活跃坐标总数，不是最大分量大小。
-- **九维。** 对任一坐标 $i$，若八维盒子列表 $R$ 的逐点覆盖次数与该方向的双元素侧投影逐点同奇偶，[Repair](Ternary/Repair.lean) 证明 $m+|R|\ge517$。因此任一坐标有 $|R|\le5$ 的修复就足以推出 $m\ge512$。反例的每个坐标都需要至少 6 个盒子修复；若 $m=489$ 则每个坐标至少需要 28 个。
+- **九维。** 对任一坐标 $i$，若八维盒子列表 $R$ 的逐点覆盖次数与该方向的双元素侧投影逐点同奇偶，结合 [Repair](Ternary/Repair.lean) 和 [新下界](Ternary/LarchTail.lean) 得 $m+|R|\ge523$。反例的每个坐标都需要至少 12 个盒子修复；若 $m=496$ 则每个坐标至少需要 27 个。
 
 这些同时成立的必要条件还没有导出一般矛盾。上述结果不改变无条件的九维下界。
 
@@ -506,7 +518,7 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 把一个盒子取两个字母的坐标集合叫作它的支撑。记 $x_k$ 为支撑恰有 $k$ 个坐标的盒子数，$z_{ik}$ 为其中支撑含坐标 $i$ 的盒子数。
 
 1. **九维的新不等式（[附录 I](paper/joint.tex)）。** [JointSlack](Ternary/JointSlack.lean) 证明 $285x_0+148x_1+230x_2+24x_3\ge2898$。附录 E 的整个定价系统在同一个左端上至多给出 2732。若前三项为 $(0,11,0)$，则 $x_3\ge54$，排除了旧检验向量的 46。
-2. **即使 27 个八维切片都通过也不够。** [JointModel](Ternary/JointModel.lean) 给出另一份 489 盒的整数计数表，逐片满足指定的分层、投影与边际计数检验。[ModelGap](Ternary/ModelGap.lean) 证明其八个非中心坐标必须两两配对，每对至少需要五个支撑避开中心的三阶盒。四对需要 20 个，而表中只有 16 个。[NeighbourPrice](Ternary/NeighbourPrice.lean) 进一步证明在该表的低阶条件下，单个非中心坐标就需要 $z_{i3}\ge13$，而表中只有 11。**这排除了这份联合表，不是排除所有大小为 489 的覆盖。**
+2. **即使 27 个八维切片都通过也不够。** [JointModel](Ternary/JointModel.lean) 给出另一份 489 盒的整数计数表，逐片满足指定的分层、投影与边际计数检验。[ModelGap](Ternary/ModelGap.lean) 证明其八个非中心坐标必须两两配对，每对至少需要五个支撑避开中心的三阶盒。四对需要 20 个，而表中只有 16 个。[NeighbourPrice](Ternary/NeighbourPrice.lean) 进一步证明在该表的低阶条件下，单个非中心坐标就需要 $z_{i3}\ge13$，而表中只有 11。这些论证只排除了该表；附录 BW 进一步排除了所有大小为 489 的覆盖。
 3. **九维的部分阈值结论。** [AxisPrice](Ternary/AxisPrice.lean) 证明任意坐标都有 $m+\sum_{k=6}^9 z_{ik}\ge527$，其中 $m$ 为盒子总数。因此只要有一个坐标在至多 15 个六阶及以上盒子的支撑中出现，即已证明 $m\ge512$。
 4. **任意维的支撑限制（[附录 H](paper/matching.tex)）。** [MatchPairs](Ternary/MatchPairs.lean) 证明 $x_0=0,x_1=3$ 时 $x_2\ge2(d-1)$，等号强制非中心坐标构成完美匹配。[MatchFive](Ternary/MatchFive.lean) 证明五维 $(0,3,8)$ 强制 $x_3\ge14$。
 5. **两个任意维结果。** [GramBound](Ternary/GramBound.lean)（[附录 J](paper/gram.tex)）用十一组边标记的平方项把统一下界的领先常数从 $147/8$ 提高到 $297/16$；未取整时从 $d=11$ 起更强，考虑取整后从 $d=424$ 起严格超过附录 E 的上限。[SupportMixed](Ternary/SupportMixed.lean)（[附录 K](paper/code.tex)）只用四阶及以上盒子的支撑生成二元线性空间；若每个非零向量的重量至少为 4，且每个生成支撑都不真包含另一个非零向量的支撑，则 $m>2^d$。不限制三阶及以下盒子的支撑。
@@ -558,7 +570,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4827 个声明的公理依赖。4536 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，51 个仅用 `propext` 和 `Quot.sound`，32 个仅用 `propext` 和 `Classical.choice`，178 个仅用 `propext`，1 个仅用 `Quot.sound`，29 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4868 个声明的公理依赖。4576 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，52 个仅用 `propext` 和 `Quot.sound`，32 个仅用 `propext` 和 `Classical.choice`，178 个仅用 `propext`，1 个仅用 `Quot.sound`，29 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -584,7 +596,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BV](paper/cedar.tex) excludes all three rank-two-eight profiles by simultaneous reconstruction of the five cuts. [Appendix BU](paper/birch.tex) gives a dimension-free stability estimate for rank two and thirteen necessary templates in dimension five. [Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
+[Appendix BW](paper/larch.tex) proves the new bounds by closing the five-dimensional exceptions and then lifting the resulting six-dimensional price. [Appendix BV](paper/cedar.tex) excludes all three rank-two-eight profiles by simultaneous reconstruction of the five cuts. [Appendix BU](paper/birch.tex) gives a dimension-free stability estimate for rank two and thirteen necessary templates in dimension five. [Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 
@@ -608,7 +620,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 [Appendix AW](paper/dawn.tex) disproves the auxiliary support estimate with a minimum five-box example, not the original conjecture. It determines the exact cost of completing this example over arbitrary tail partitions. It also gives a mixed-cover equivalence, a nine-instance reduction and a triangle-price test.
 
-For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $(31d+441)f(d)\ge576\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 76, 141, 262, 489, 916, 1724, 3261 and 6185 in dimensions six through thirteen. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. For $h\le5$ we improve the bound to $11m\ge10\cdot2^d$ and prove $m\ge2^d$ if each five-axis component has at most two hubs. A violation under that size cap requires intersecting lines with $2R+H\ge19$ as in Appendix Q. In any dimension a violation needs at least eight active axes in total. In dimension nine every projection would require at least six boxes to reproduce its parity. Appendix S forces pure triangles and intense crossings on the same lines, and realizes the combined pattern in a 269-box five-dimensional cover. Appendix T forces six or more strained cluster lines in a single deficient island of at most 1024 windows when $h\le5$; it also gives $17m\ge14\cdot2^d$ when $h\le6$. Appendices U and V reduce a violation for $h\le5$ to a mask with 197 to 1023 positions and 9 to 135 distinct projected boxes, and give a Lean checker for one proposed input. A separate five-axis result for ternary all-pair boxes of multiplicity zero or two bounds the number of boxes by ten and the number of complete lines by the support size. Both bounds are sharp. Appendix W gives a global triple count: when $h\le6$, a shortfall of $k$ boxes forces at least $192k$ distinct eligible triples. Appendix X exhibits a 15-box input accepted by the finite screen and an exact six-dimensional 183-box cover with a genuinely deficient five-axis island satisfying the strict suffix test. This is a limitation of the local method, not a counterexample.
+For every nonempty all-pair skeleton with a proper partition of its holes we prove $S+c\ge2^j+1$, answering White's Remark 8.3 negatively. A twisted binary cycle attains equality for every $j\ge2$. The resulting unbounded family yields $\limsup f(d)/2^d\le1$. The main Lean project classifies all optimal four-dimensional covers into exactly fourteen equivalence classes and proves $(31d+441)f(d)\ge576\cdot2^d$. It gives $f(4)=21$, $f(5)=41$ and lower bounds of 77, 143, 266, 496, 928, 1745, 3295 and 6241 in dimensions six through thirteen, and 11855, 22574 and 43112 in the next three. No Python is needed. In the specified layer-and-slice proof system the leading constant on the $2^d/d$ scale is exactly 18 and the ceilings in dimensions nine through eleven are exactly 489, 916 and 1724. These are limits on a method, not upper bounds on $f$. A joint price separates the old nine-dimensional profile; a second integer model passes one-step tests on all 27 sections but fails their shared-support constraints. A binary-span condition on large supports suffices for the strict threshold in every dimension. For a cover of size $m$ whose largest strongly connected component in the projection graph has $h$ axes, we obtain $(h+5)m\ge9\cdot2^d$. We also give a second-moment criterion for intersections of chosen lines, a signed inequality for each root and an exponential diversity condition: for $d\ge1024$, any cover with $m\le2^d$ uses more than $(23/20)^d$ distinct pair supports. For $h\le5$ we improve the bound to $11m\ge10\cdot2^d$ and prove $m\ge2^d$ if each five-axis component has at most two hubs. A violation under that size cap requires intersecting lines with $2R+H\ge19$ as in Appendix Q. In any dimension a violation needs at least eight active axes in total. In dimension nine every projection would require at least six boxes to reproduce its parity. Appendix S forces pure triangles and intense crossings on the same lines, and realizes the combined pattern in a 269-box five-dimensional cover. Appendix T forces six or more strained cluster lines in a single deficient island of at most 1024 windows when $h\le5$; it also gives $17m\ge14\cdot2^d$ when $h\le6$. Appendices U and V reduce a violation for $h\le5$ to a mask with 197 to 1023 positions and 9 to 135 distinct projected boxes, and give a Lean checker for one proposed input. A separate five-axis result for ternary all-pair boxes of multiplicity zero or two bounds the number of boxes by ten and the number of complete lines by the support size. Both bounds are sharp. Appendix W gives a global triple count: when $h\le6$, a shortfall of $k$ boxes forces at least $192k$ distinct eligible triples. Appendix X exhibits a 15-box input accepted by the finite screen and an exact six-dimensional 183-box cover with a genuinely deficient five-axis island satisfying the strict suffix test. This is a limitation of the local method, not a counterexample.
 
 Appendix Y restricts charges to the union of islands that still fall short after reserves. Under the five-axis cap, a shortage of $k\ge1$ boxes requires at least $192k+13$ distinct triples actually charging that union, before crediting the outside surplus. Appendix Z proves $182272m\ge182547\cdot2^d$ when a terminal five-axis component has only components of size at most three outside it. The proof uses a single budget per box across all islands.
 

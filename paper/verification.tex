@@ -606,6 +606,13 @@ For Appendix~\ref{app:cedar}, the main theorem is
 \texttt{Cedar.frontier\_ok} to obtain joint lower bounds and
 \texttt{Cedar.exhausted} to exclude all completions.
 
+For Appendix~\ref{app:larch}, the joint cut checks culminate in
+\texttt{Larch.none\_left}. The resulting price is
+\texttt{Larch.first\_five}; the dimension-six and dimension-nine bounds
+are \texttt{Larch.six\_new} and \texttt{Larch.lower9}.
+The other integer lifts use \texttt{Larch.Quote.certify}.
+See also \texttt{Larch.nine\_repair} and \texttt{Larch.ten\_axes}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from
@@ -618,7 +625,8 @@ nor any small-dimensional premise. Appendix~\ref{app:limit} is
 formalized with denominators cleared, not floating-point arithmetic.
 The profile inequalities apply only to the specified proof system.
 The two dimension-nine obstructions of Appendix~\ref{app:joint}
-exclude particular data, not the size $489$. The uniform bounds
+exclude particular data, not the size $489$ by themselves.
+Appendix~\ref{app:larch} does exclude this size independently. The uniform bounds
 are formalized with cleared denominators; the asymptotic lower
 coefficients are their direct limiting interpretations. The strict
 threshold in Appendix~\ref{app:code} is conditional on the support

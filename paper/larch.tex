@@ -1,0 +1,131 @@
+\section{Eliminating the last exceptions and lifting the six-dimensional bound}
+\label{app:larch}
+
+\begin{theorem}\label{thm:larch}
+Every five-dimensional double cover of size $m$ satisfies
+\[
+    128m+181x_0+122x_1+68x_2+24x_3\ \ge\ 6622.
+\]
+Consequently $f(6)\ge77$ and $f(9)\ge496$.
+\end{theorem}
+
+\begin{proof}
+By the seven-profile reduction in Appendix~\ref{app:yarrow}, the
+exchange in Appendix~\ref{app:zinc} and Theorem~\ref{thm:cedar}, a
+violation of the price requires $m=41$ and one of the rank vectors
+\[
+             (0,3,10,11,12,5),\qquad (0,3,10,13,9,6).
+\]
+The width excesses $h_i$ above $66$ are nonnegative with sum
+respectively four and three. In particular some direction has three
+size-$22$ children. Label the centre $4$ as before. Use the twelve
+remaining low-layer templates of Appendix~\ref{app:birch} and the
+following order for seeking such a direction.
+\[
+\begin{array}{cc@{\qquad}cc@{\qquad}cc}
+p&\mathrm{order}&p&\mathrm{order}&p&\mathrm{order}\\ \hline
+0003003400&40123&0030400003&34120&0040400200&23014\\
+0003030400&32410&0030400300&24130&0040401010&12034\\
+0030030400&23401&0040400002&34012&0040600000&12403\\
+0030300400&23401&0040400011&01234&0050500000&01234
+\end{array}
+\]
+The order affects only the work needed to certify the exclusions.
+At direction $i$ insist that all earlier directions have width
+at least $67$. This is justified inductively: the next direction
+has this property once we exclude width $66$ with the previous
+strict inequalities in force.
+
+Use the full-cut enumeration in Appendix~\ref{app:cedar} with
+the given template and each of the two rank tails. Permuting the
+pivot to the end also permutes the indices on which the strict
+inequalities must be imposed. The implementation carries them
+through this permutation (\texttt{Larch.recover\_width}). For
+the remaining cuts we need only the width, price and two-table
+tests of that appendix, including membership of the residual
+at width $66$. All twelve chains fail to admit a first full cut.
+The finite certificates \texttt{Larch.block0} through
+\texttt{Larch.block11} split the search by a residue of the
+first child, without identifying any tables with the same residue.
+The result \texttt{Larch.rule} contradicts existence of a full cut.
+
+This proves the price with no restriction on the size of the cover.
+In particular a six-dimensional cover with $76$ boxes, which by
+\texttt{Zinc.necessary} would have a five-dimensional section from
+the excluded list, is impossible. The earlier lower bound of $76$
+therefore increases by one. The propagation in
+Appendix~\ref{app:yarrow} already gives $493$ in dimension nine. To obtain $496$ we keep the
+five-dimensional price as well as the new scalar bound; the calculation
+below completes the proof.
+
+\paragraph{Consequences in higher dimensions.}
+The following are lower bounds, not proposed exact values:
+\[
+\begin{array}{c|rrrrrr}
+d&6&7&8&9&10&11\\ \hline
+f(d)\ge&77&143&266&496&928&1745\\[2pt]
+d&12&13&14&15&16&\\ \hline
+f(d)\ge&3295&6241&11855&22574&43112&
+\end{array}
+\]
+To describe the certificates, let a pair $(q,B)$ in dimension $n$
+mean that $\sum_k q(k)x_k\ge B$ on every actual cover. Start
+at a previously established dimension with $q(k)=u$ and $B=u b_0$
+for the established bound $b_0$. The lift to $n+1$ is
+\[
+    q'(k)=(n+1-k)q(k)+2kq(k-1),\qquad B'=3(n+1)B,
+\]
+where the second term vanishes at $k=0$. This is a sum over all
+ordinary slices. At any intermediate dimension we may add the
+two sides of a nonnegative layer price from
+Appendix~\ref{app:nonlinear}. In dimension seven add the twice-lifted five-dimensional
+price with a positive multiplier. For dimensions eight and nine
+also use the following inequalities valid for $d\ge8$:
+\[
+  9x_0+2x_1+x_2\ge18,\qquad 12x_0+3x_1+x_2\ge23.
+\]
+Indeed $x_0$ is even. If it vanishes then $x_1$ is odd and cannot
+be one: no rank-one column can equal one. For $x_1=3,5,7$
+the matching and sparse-column bounds give $x_2\ge14,12,7$
+respectively, and $x_1\ge9$ suffices by itself.
+At the final dimension check integers
+$a,c$ such that
+\[
+  q(k)\le c+a2^k\quad(0\le k\le d),\qquad
+  c(b-1)+2a3^d<B.
+\]
+Summation and volume give $m\ge b$. For reproducibility, the
+three critical steps use these integers, with layer multipliers
+listed from layer four onward (all omitted entries zero):
+\[
+\begin{array}{c|r|r|r|r}
+d&u&a&c&\text{layer multipliers}\\ \hline
+7&16128000&856800&387072000&(8,60,190,65)\\
+8&87091200&1360800&1132185600&(45,45,189,1)\\
+9&193536000&1512000&2903040000&(42,47,108,367)
+\end{array}
+\]
+Here $b_0=77,143,266$ respectively. At seven use $12600$ copies
+of the twice-lifted price. At eight the two sparse multipliers are
+$9844800,5980800$; at nine they are $10231200,0$.
+All certificates including the longer lifts are in
+\texttt{LarchLift.lean}. The
+improvement uses the new six-dimensional premise; it is not a
+contradiction of the ceilings for the earlier price system with
+its old starting data.
+\end{proof}
+
+\paragraph{Parity repair.}
+For every axis of a nine-dimensional cover, let $R$ be any list
+of proper eight-dimensional boxes with the same pointwise parity as the projected
+pair sides on this axis. In the repair argument the three exact
+sections now cost at least $266$ each and the repaired star section
+at least $248$. Thus
+\[
+                 2(m+|R|)\ge3\cdot266+248=1046 .
+\]
+Even one repair with $|R|\le11$ suffices for the original threshold
+in dimension nine; if $m=496$ every repair has at least $27$ terms.
+With at most eight active axes the recursion of
+\texttt{Active.mixed\_mask} starts at $266$, with modular base $248$.
+It gives $523$ in dimension nine and $1033$ in dimension ten.

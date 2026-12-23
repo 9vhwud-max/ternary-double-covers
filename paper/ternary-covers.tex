@@ -47,8 +47,8 @@ cubes. Its leading coefficient $576/31$ exceeds the sharp limit of
 $18$ for a system of layer and slice prices. We classify the
 four-dimensional optimizers into exactly fourteen equivalence classes.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$76,141,262,489,916,1724,3261,6185$
-for dimensions six through thirteen. These bounds and the classification
+$77,143,266,496,928,1745,3295,6241$ for dimensions six through
+thirteen and $11855,22574,43112$ in the next three dimensions. These bounds and the classification
 have Lean~4 proofs. In dimension nine a nonconstant price separates
 genuine covers from the price system. Even an integer model with all
 27 section profiles can fail joint support compatibility. In all
@@ -128,8 +128,8 @@ occurrences and is strict for one through eighteen. We also classify
 the thirteen pair-support tables at size twelve in dimension three
 up to coordinate permutation. At size twenty-two in dimension four,
 there are exactly twenty-three such tables and ten rank profiles.
-We also obtain eight prices in dimensions four and five. A cover of size $76$ in dimension
-six would have a minimum five-face in a list of five profiles. Any
+We also obtain eight prices in dimensions four and five. Joint compatibility across all directions excludes the last five-dimensional
+exceptions to a price needed in dimension six. Any
 nine-dimensional counterexample to the original conjecture
 needs at least 73 singleton sides on each coordinate. We have
 $f(d)>2^d$ through dimension eight; the general conjecture remains open.
@@ -255,6 +255,9 @@ matching and restricts the five-dimensional exceptions to thirteen
 low-layer templates.
 Appendix~\ref{app:cedar} uses joint four-face reconstruction to remove
 the three profiles with eight rank-two boxes.
+Appendix~\ref{app:larch} excludes the final two profiles, proving
+$f(6)\ge77$ and lifting the bound to dimensions seven through sixteen.
+It raises the sufficient repair size in dimension nine from five to eleven.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -644,5 +647,6 @@ different directions through the same window.
 \input{aster.tex}
 \input{birch.tex}
 \input{cedar.tex}
+\input{larch.tex}
 \input{verification.tex}
 \end{document}

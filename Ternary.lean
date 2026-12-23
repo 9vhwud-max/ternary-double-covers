@@ -144,6 +144,7 @@ import Ternary.ZincCharge
 import Ternary.AsterExact
 import Ternary.BirchCentre
 import Ternary.CedarFinish
+import Ternary.LarchTail
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -331,6 +332,8 @@ import Ternary.CedarFinish
 * `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Vale.reuse`, `five`, `roll23`: two extra projected boxes and two exact empty faces.
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
+* `Ternary.Larch.none_left`, `Ternary.Larch.first_five`: no exceptional profiles and a sharp-cut price.
+* `Ternary.Larch.six_new`, `Ternary.Larch.lower9`, `Ternary.Larch.lower16`: 77, 496 and 43112.
 * `Ternary.Cedar.ten_floor`: at least ten rank-two boxes at size 41, ranks zero and one equal to 0,3.
 * `Ternary.Birch.Charged.damage`: stability of the rank-two matching in any dimension.
 * `Ternary.Birch.graph`, `Ternary.Birch.pivot`: thirteen templates and a cut dichotomy.
