@@ -1,0 +1,119 @@
+\section{Exchanging two transverse columns}
+\label{app:zinc}
+
+\begin{theorem}\label{thm:zinc}
+Every five-dimensional exact double cover with $x_0=0$ and
+$x_1=3$, of \emph{any} size, satisfies
+\[
+                       3x_2+2x_3\ge52.
+\]
+In particular the two rows $(x_2,x_3)=(10,9),(12,6)$ in
+Appendix~\ref{app:yarrow} are impossible.
+\end{theorem}
+
+We give details of the local test used in the proof. Write $b_i$ for
+the multiplicity of support $\{i\}$ and $p_{ij}=p_{ji}$ for that of
+$\{i,j\}$, with $p_{ii}=0$. Put $d_i=\sum_j p_{ij}$. In the section
+$i=v$ the rank-one entry in direction $j\ne i$ is denoted by
+$Y_{ij}(v)$. Its sum over the three letters is $b_j+2p_{ij}$;
+its maximum is at most $b_j+p_{ij}$.
+
+\begin{lemma}\label{lem:zinc}
+Suppose a four-dimensional section has $(a,b,c)=(x_0,x_1,x_2)$
+and $7a+6b+4c=46$.
+\begin{enumerate}
+\item If $a=2$, then $b=0$ and every $d_i=4$.
+\item If $(a,b)=(0,5)$, the entries $b_i$ are $3,2,0,0$ in some
+order. All $p_{ij}$ are even. The entry $3$ has degree zero, and
+the entry $2$ sends equal multiplicities to the two zeros.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For reproducibility we specify the entire local enumeration,
+implemented with kernel reduction in \texttt{ZincLow}. Try
+$(a,b,c)=(2,0,8),(2,2,5),(2,4,2),(0,5,4)$; these are all
+possibilities in the two cases. Split $b,c$ into four labelled
+entries and six labelled edges. Apply the row price from
+Appendix~\ref{app:wren} to all four rows and, for $a=0$, forbid
+$b_i=1$. Use the following further test for $b_i=b_j=0$,
+$p_{ij}=3$, writing $k,l$ for the two remaining axes.
+
+In each of the two cuts $i,j$ some letter has no point boxes,
+since the three point counts sum to $a\le2$. At such a letter an
+odd rank-one total and the prohibition on a unit entry require an
+entry at least three. The two cuts cannot both use each other
+this way: if $Y_{ij}(v),Y_{ji}(w)\ge3$ and the $i=v$ section
+has no points, both entries equal three. The common two-cut point
+count is at least $3+3-p_{ij}=3$ and at most three, contradicting
+evenness. Hence at least one of
+\[
+             b_k+p_{ik},\ b_k+p_{jk},\ b_l+p_{il},\ b_l+p_{jl}
+\]
+is at least three. When $a=0$, one direction cannot use the other
+at \emph{any} letter. For this direction at least three units per
+letter must come from $k,l$, implying
+$b_k+b_l+2(p_{ik}+p_{il}+p_{jk}+p_{jl})\ge9$.
+The surviving labelled arrays in the four trials number $3,0,0,24$,
+respectively; checking the stated conclusions on them proves the
+lemma. These are necessary tests, not assertions of realizability.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:zinc}]
+Write $c=x_2$ and $t=x_3$. By \eqref{eq:yarrow} we have
+$3c+2t\ge48$; the volume equation modulo $16$ makes the left side
+a multiple of four. Assume equality at $48$. The matching bound gives
+$c\ge8$, and $c=8$ requires $t\ge14$. Hence $c\ge10$. The sum of the
+four-dimensional prices over the fifteen sections is exactly $690$,
+so \emph{each} has price $46$.
+
+Let $s$ have $b_s=3$; all other $b_i=0$. Each section in direction
+$s$ has exactly two points by parity, sum six and cap three. Thus
+Lemma~\ref{lem:zinc} gives $p_{si}=0$ for all $i$ by summing the
+rank-one entries, and
+\[
+      H_{si}:=\sum_v d_i(s=v)=12\qquad(i\ne s).
+\]
+Here $d_i(s=v)$ means the rank-two degree in the indicated section.
+As $H_{si}=d_i-p_{si}+2\sum_{u\notin\{s,i\}} X_{\{s,i,u\}}$,
+all $d_i$ are even. We write $X_S$ for the number of boxes of
+support $S$.
+
+For $i\ne s$ every section has no points, and rank-one total
+at most five: seven would require rank-two total one instead of
+at least three. The three rank-one totals sum to $3+2d_i$, so
+$d_i\le6$. Writing $W_i=\sum_v x_2(i=v)$, the three prices give
+\[
+                      W_i+3d_i=30 \qquad(i\ne s).
+\]
+Since $\sum d_i=2c\ge20$ and $d_s=0$, some $d_i=6$.
+All three sections there have rank-one total five. For distinct
+$i,j,k$ put
+\[
+            F_{ijk}=\sum_v p_{jk}(i=v)=p_{jk}+2X_{\{i,j,k\}}.
+\]
+By the lemma all edges avoiding $i$ are even, and then so are the
+remaining edges by even degrees.
+
+At cut $i$ column $s$ sums to three, with entries in $\{0,2,3\}$.
+At a letter where it vanishes, another column $j$ has entry three.
+Thus $p_{ij}\ge3$; also $2p_{ij}\le9$, hence $p_{ij}=4$. Column
+$j$ has entries $3,3,2$, with the two at the letter where column
+$s$ has three. For the two remaining axes $k,l$ the lemma now
+gives $F_{ijk}=F_{ijl}$, letter by letter.
+
+Finally the following identity holds for \emph{every} support
+table on the five distinct axes $s,i,j,k,l$:
+\begin{align*}
+ F_{ijk}+p_{ik}+H_{sk}+2p_{sk}+W_l+3d_l\\
+ {}=F_{ijl}+p_{il}+H_{sl}+2p_{sl}+W_k+3d_k .
+\end{align*}
+It follows by substituting the definitions, or by checking the
+$32$ individual supports. All terms except $p_{ik},p_{il}$ cancel
+in our case. These two even numbers must therefore be equal and
+sum to $6-4=2$, a contradiction.
+\end{proof}
+
+Consequently a size-$76$ six-dimensional cover would have an actual
+minimum five-face with $(x_0,x_1)=(0,3)$ and
+$(x_2,x_3)\in\{(8,14),(8,16),(8,18),(10,11),(10,13)\}$.
+The exclusions do not yet rule out all five alternatives.

@@ -912,6 +912,70 @@ def yarrow():
     print('Appendix BR: seven possible five-face profiles at size 76; nine-axis implication conditional')
 
 
+def zinc():
+    """All labelled low rows of Lemma Zinc, and all support exchanges."""
+    def split(total, n):
+        if n == 1:
+            yield (total,)
+        else:
+            for x in range(total+1):
+                for u in split(total-x, n-1):
+                    yield (x, *u)
+
+    edges = [(i, j) for i in range(4) for j in range(i+1, 4)]
+    def permitted(a, b, p):
+        if a == 0 and 1 in b:
+            return False
+        for i in range(4):
+            cap = 0
+            for j in range(4):
+                if i == j:
+                    continue
+                t = b[j]+2*p[i][j]
+                if b[j]+p[i][j] >= 3 and not (a == b[i] == 0 and t == 4):
+                    cap += t//3
+            if a+2*b[i]+2*cap < 6:
+                return False
+        for i, j in edges:
+            if b[i] or b[j] or p[i][j] != 3:
+                continue
+            k, l = sorted({0, 1, 2, 3}-{i, j})
+            if max(b[x]+p[y][x] for x in (k, l) for y in (i, j)) < 3:
+                return False
+            if a == 0 and b[k]+b[l]+2*(p[i][k]+p[i][l]+p[j][k]+p[j][l]) < 9:
+                return False
+        return True
+
+    counts = []
+    for a, u, v in [(2, 0, 8), (2, 2, 5), (2, 4, 2), (0, 5, 4)]:
+        n = 0
+        for b in split(u, 4):
+            for r in split(v, 6):
+                p = [[0]*4 for _ in range(4)]
+                for (i, j), x in zip(edges, r):
+                    p[i][j] = p[j][i] = x
+                if not permitted(a, b, p):
+                    continue
+                n += 1
+                if a == 2:
+                    assert u == 0 and all(sum(row) == 4 for row in p)
+                else:
+                    assert sorted(b) == [0, 0, 2, 3] and all(x % 2 == 0 for x in r)
+                    assert sum(p[b.index(3)]) == 0
+                    x, y = [i for i in range(4) if not b[i]]
+                    assert p[b.index(2)][x] == p[b.index(2)][y]
+        counts.append(n)
+    assert counts == [3, 0, 0, 24]
+    for s, i, j, k, l in product(range(2), repeat=5):
+        d = s+i+j+k+l
+        def side(k, l):
+            return ((1+i)*(d == 2+i)*j*k + (d == 2)*i*k +
+                    (1+s)*(d == 2+s)*k + 2*(d == 2)*s*k +
+                    (1+l)*(d == 2+l) + 3*(d == 2)*l)
+        assert side(k, l) == side(l, k)
+    print('Appendix BS: labelled boards', counts, 'and 32 support exchanges; five profiles remain')
+
+
 def vale():
     """Appendix BO: keep negative face values and test the forced profile."""
     def cap(t):
@@ -2551,6 +2615,7 @@ if __name__ == "__main__":
     compensation()
     xylem(*wren())
     yarrow()
+    zinc()
     vale()
     umbra()
     tide()
