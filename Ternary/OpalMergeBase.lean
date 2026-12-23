@@ -44,7 +44,7 @@ theorem smaller15 (s : A.length=15) : Smaller A := by
   exact Nova.throughFourteen _ _ _ h (by omega)
 
 theorem obstructionOf (h : Mixed A M) (s : Smaller A)
-    (bad : A.length+M.length < 2^(d+1)) (i : Fin (d+1))
+    (bad : A.length+M.length ≤ 2^(d+1)) (i : Fin (d+1))
     (B P : List (Box (d+1))) (a : Box d) (x y : Fin 3)
     (cap : B.length+P.length+2 ≤ A.length)
     (r : ∀ t, tally A t = tally B t + 2*tally P t +
@@ -76,7 +76,7 @@ theorem obstructionOf (h : Mixed A M) (s : Smaller A)
   have := s _ _ m (by simp only [List.length_cons];omega)
   simp only [List.length_cons,List.length_append] at this;omega
 
-theorem notTwoOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2^(d+1))
+theorem notTwoOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length ≤ 2^(d+1))
     (i : Fin (d+1)) : total A (HaloAxis.flag i) ≠ 2 := by
   intro n
   let f := fun b => decide (flag i b=1)
@@ -131,10 +131,10 @@ theorem obstruction (h : Mixed A M) (s : A.length=15)
     (r : ∀ t, tally A t = tally B t + 2*tally P t +
       ((Side.one x).hit (axis t i) + (Side.one y).hit (axis t i))*hit a (shrink t i)) :
     False :=
-  obstructionOf h (smaller15 s) bad i B P a x y cap r
+  obstructionOf h (smaller15 s) (Nat.le_of_lt bad) i B P a x y cap r
 
 theorem notTwo (h : Mixed A M) (s : A.length=15) (bad : A.length+M.length < 2^(d+1))
     (i : Fin (d+1)) : total A (HaloAxis.flag i) ≠ 2 :=
-  notTwoOf h (smaller15 s) bad i
+  notTwoOf h (smaller15 s) (Nat.le_of_lt bad) i
 
 end Ternary.OpalMerge

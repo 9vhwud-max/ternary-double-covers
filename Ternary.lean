@@ -130,6 +130,7 @@ import Ternary.Lime
 import Ternary.Mint
 import Ternary.Nova
 import Ternary.OpalGap
+import Ternary.PeakMatch
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -304,6 +305,8 @@ import Ternary.OpalGap
 * `Ternary.BeaconCut.Witness.minimum`: a sharp adaptive completion price.
 * `Ternary.Beacon.unrestricted`, `ninetySix`: dimension-free vertex and edge payments, without an SCC cap.
 * `Ternary.Active.Refine.Foot.Offset.BeaconT.ratio`: 101m > 92·2^d under the five-axis cap.
+* `Ternary.Peak.matching`, `twoFaces`, `reserve`: symmetric matching and forced face surplus.
+* `Ternary.Peak.strictFifteen`, `throughSixteen`, `throughSeventeen`: strict and ordinary mixed floors.
 * `Ternary.Opal.throughFifteen`, `no8176`: joint parity and the fifteen-occurrence floor.
 * `Ternary.Opal.unitGap`, `quietSharp`: the only possible loss at sixteen, and face equalities.
 * `Ternary.Opal.axisBound`, `nine`, `nineCap`: loss terms and the 61-singleton test.

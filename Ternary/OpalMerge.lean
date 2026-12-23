@@ -1,6 +1,6 @@
 import Ternary.OpalMergeBase
 
-/-! A three-occurrence singleton projection below the price threshold
+/-! A three-occurrence singleton projection at or below the price threshold
 with minimal ordinary size must use three distinct letters. -/
 namespace Ternary.OpalMerge
 open Lower Chart DawnMix CometCore HaloAxis
@@ -8,7 +8,7 @@ set_option maxHeartbeats 2500000
 variable {d : Nat} {A M : List (Box (d+1))}
 
 /-- If two letters agree, the carry is exactly one actual intersection. -/
-theorem noRepeatOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2^(d+1))
+theorem noRepeatOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length ≤ 2^(d+1))
     (i : Fin (d+1)) {a b c : Box (d+1)} {x y : Fin 3} {R : List (Box (d+1))}
     (l : R.length+3=A.length) (r : ∀ t, tally A t = hit a t+hit b t+hit c t+tally R t)
     (p : ∀ u, (hit (shrink a i) u + hit (shrink b i) u + hit (shrink c i) u) % 2 = 0)
@@ -27,7 +27,7 @@ theorem noRepeatOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2^
   rcases hx with z|z <;> rcases a0 with w|w <;>
     simp only [z,w,Nat.zero_mul,Nat.one_mul] <;> omega
 
-theorem witnessesOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2^(d+1))
+theorem witnessesOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length ≤ 2^(d+1))
     (i : Fin (d+1)) (u : total A (HaloAxis.flag i)=3) :
     ∃ a b c : Box (d+1), ∃ x y z : Fin 3,
       a ∈ A ∧ b ∈ A ∧ c ∈ A ∧ axis a i=.one x ∧ axis b i=.one y ∧ axis c i=.one z ∧
@@ -76,7 +76,7 @@ theorem witnessesOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2
     exact noRepeatOf (a:=b) (b:=c) (c:=a) h s bad i l (fun t => by have := r t;omega)
       (fun t => by have := p t;omega) eb ec ea
 
-theorem threeOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length < 2^(d+1))
+theorem threeOf (h : Mixed A M) (s : Smaller A) (bad : A.length+M.length ≤ 2^(d+1))
     (i : Fin (d+1)) (u : total A (HaloAxis.flag i)=3) :
     ∀ v, KiteCore.amount A i v = 1 := by
   obtain ⟨a,b,c,x,y,z,ma,mb,mc,ea,eb,ec,xy,xz,yz,_⟩ := witnessesOf h s bad i u
@@ -101,7 +101,7 @@ theorem noRepeat (h : Mixed A M) (s : A.length=15) (bad : A.length+M.length < 2^
     (p : ∀ u, (hit (shrink a i) u + hit (shrink b i) u + hit (shrink c i) u) % 2 = 0)
     (ea : axis a i=.one x) (eb : axis b i=.one x) (ec : axis c i=.one y) :
     False :=
-  noRepeatOf h (smaller15 s) bad i l r p ea eb ec
+  noRepeatOf h (smaller15 s) (Nat.le_of_lt bad) i l r p ea eb ec
 
 theorem witnesses (h : Mixed A M) (s : A.length=15) (bad : A.length+M.length < 2^(d+1))
     (i : Fin (d+1)) (u : total A (HaloAxis.flag i)=3) :
@@ -109,11 +109,11 @@ theorem witnesses (h : Mixed A M) (s : A.length=15) (bad : A.length+M.length < 2
       a ∈ A ∧ b ∈ A ∧ c ∈ A ∧ axis a i=.one x ∧ axis b i=.one y ∧ axis c i=.one z ∧
       x ≠ y ∧ x ≠ z ∧ y ≠ z ∧
       HaloLiftAxis.singles A i = [shrink a i,shrink b i,shrink c i] :=
-  witnessesOf h (smaller15 s) bad i u
+  witnessesOf h (smaller15 s) (Nat.le_of_lt bad) i u
 
 theorem three (h : Mixed A M) (s : A.length=15) (bad : A.length+M.length < 2^(d+1))
     (i : Fin (d+1)) (u : total A (HaloAxis.flag i)=3) :
     ∀ v, KiteCore.amount A i v = 1 :=
-  threeOf h (smaller15 s) bad i u
+  threeOf h (smaller15 s) (Nat.le_of_lt bad) i u
 
 end Ternary.OpalMerge

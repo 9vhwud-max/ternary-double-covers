@@ -13,12 +13,12 @@ theorem smaller16 (s : A.length=16) : Smaller A := by
 
 theorem notTwo (h : Mixed A M) (s : A.length=16) (bad : A.length+M.length < 2^(d+1))
     (i : Fin (d+1)) : total A (HaloAxis.flag i) ≠ 2 :=
-  notTwoOf h (smaller16 s) bad i
+  notTwoOf h (smaller16 s) (Nat.le_of_lt bad) i
 
 theorem three (h : Mixed A M) (s : A.length=16) (bad : A.length+M.length < 2^(d+1))
     (i : Fin (d+1)) (u : total A (HaloAxis.flag i)=3) :
     ∀ v, KiteCore.amount A i v = 1 :=
-  threeOf h (smaller16 s) bad i u
+  threeOf h (smaller16 s) (Nat.le_of_lt bad) i u
 
 private theorem residual (r t : Side) (v : Fin 3) (a : r.hit v=1) (b : t.hit v=1) :
     r=t ∨ ∃ z : Side, ∀ j, r.hit j+t.hit j=2*(Side.one v).hit j+z.hit j := by

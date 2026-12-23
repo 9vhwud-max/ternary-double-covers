@@ -644,6 +644,32 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def peakmatch():
+    """Appendix BI: the side kernel and the simultaneous face test."""
+    from itertools import combinations_with_replacement
+    for b, c in product(range(1, 7), repeat=2):
+        probed = bool(b & c) if b.bit_count() == 1 else not (c & (7-b))
+        mate = b == c or (b.bit_count() != c.bit_count() and bool(b & c))
+        check(probed == mate, ("probe", b, c))
+    rates = _BASIC + (282, 306, 329)
+    seen = set()
+    for s in range(1, 18):
+        g = int(s > 15)
+        for xyz in combinations_with_replacement([0, *range(2+g, s+1)], 3):
+            f = 2*s-sum(xyz)
+            if not 3 <= f <= s:
+                continue
+            h = sum(1 <= x <= 15 for x in xyz) + int(xyz[1] == 0)
+            w = f+2*g+h
+            b = min((s-f)//3, xyz[0]//2)
+            if 16*w > rates[f]+16*b or (f == 3 and 3*w > s):
+                continue
+            check(f == s >= 15 and (39+s)*s < 48*w, ("face", xyz, s, f, w))
+            seen.add(s)
+    check(seen == {15, 16, 17}, seen)
+    print("Appendix BI: symmetric probe and simultaneous face profiles through 17 OK")
+
+
 def opal():
     """Run the profile, residue, base-price and dimension-nine checks for BH."""
     rates = _BASIC + (282, 306, 329)
@@ -2100,6 +2126,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    peakmatch()
     opal()
     nova()
     mint()

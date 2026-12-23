@@ -1,0 +1,260 @@
+\section{Matching minimum partitions and the floor through seventeen}
+\label{app:peakmatch}
+
+For a mixed cover $n_A+2n_M=2$ in dimension $D$ write
+$s=|A|$, $m=|M|$, $N=2^D$. We prove
+\begin{equation}\label{eq:peakfloor}
+ \boxed{\quad 1\le s\le15\ \Longrightarrow\ s+m\ge N+1,\qquad
+                s\le17\ \Longrightarrow\ s+m\ge N.\quad}
+\end{equation}
+The first implication is strict. For the second, the case $s=16$
+excludes the unit gap of Theorem~\ref{th:opalgap}, including its
+quiet-coordinate alternative. The point is to compare two different
+partitions of a face by a symmetric rule that forces actual intersection.
+This gives a surplus which neither face needs in isolation.
+
+\subsection{A symmetric dual probe}
+
+Call two sides \emph{mates} if they are equal, or one is a singleton
+and the other a pair containing it. Two boxes are mates if their
+sides are mates on every coordinate. Write $K(b,c)$ for the indicator.
+This is symmetric, and $K(b,c)=1$ implies that $b,c$ intersect.
+The converse need not hold: two distinct pairs share a letter but are
+not mates.
+
+\begin{theorem}\label{th:peakmate}
+If a list $U$ of boxes in dimension $d$ has exactly $k$ odd marks
+on every window, then
+\[
+                   \sum_{c\in U}K(b,c)=k
+             \quad\hbox{for every proper box }b.
+\]
+Consequently between any two partitions of the ternary $d$-cube
+into $2^d$ proper boxes the mate relation is a perfect matching.
+\end{theorem}
+\begin{proof}
+The first claim also holds with fixed nonnegative integer weights
+on the occurrences, using the same weights in both counts.
+Induct on dimension, the zero-dimensional case being immediate.
+For each of the four windows on the first coordinate, multiply
+the weights by the first-side mark and apply induction to the
+tails with probe $b'$. The resulting four sums all equal $k$.
+Each side marks exactly two of these windows. Thus with the
+tail-mate factor retained but the first-side mark dropped the
+sum is $2k$. For a probe singleton $\{v\}$, the desired first-side
+factor is the mark at $v$, giving $k$. For a probe pair omitting
+$v$, it is one minus that mark, giving $2k-k=k$.
+
+In a partition the number of marks on any window is odd, since
+the window has odd size. Each box marks $2^d$ of the $4^d$ windows.
+Thus a partition of size $2^d$ has exactly one mark everywhere.
+Apply the first assertion with $k=1$ in both directions.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Peak.symm}, \texttt{meet},
+\texttt{dual}, \texttt{regular}, \texttt{marks}, \texttt{matching}.
+The conclusion is expressed by a unit sum in each row; by symmetry
+the same holds in each column.\par}
+
+\subsection{Two empty ordinary faces}
+
+Fix a coordinate in dimension $D=d+1$, and set $T=2^d$.
+A face is a fixed-letter restriction, with the coordinate removed.
+Let $u$ be the number of masks with singleton side here. Denote
+the projected masks of side $\{v\}$ by $C_v$ and of pair side
+omitting $v$ by $Q_v$. Throughout, all counts include occurrences.
+
+\begin{lemma}\label{lem:peakfaces}
+Suppose the masks on each of two faces $v\ne w$ form a partition
+of size $T$. Then $|Q_v|\le |C_v|$ and $m-u\le T$.
+\end{lemma}
+\begin{proof}
+Each member of $Q_v$ participates in the partition on $w$.
+Its mate in the partition on $v$ must belong to $C_v$: any
+other participant there has a pair side different from the
+one omitting $v$. Two such pair sides intersect, and mating
+tails intersect, so the two original masks would share a point.
+This is impossible in a mixed cover. By the matching theorem
+these mates are distinct. The partition on $v$ consists of
+$C_v$ and the two other pair classes. Hence
+$m-u=\sum_j |Q_j|=T-|C_v|+|Q_v|\le T$.
+\end{proof}
+
+Write $x_j$ for the ordinary length and $n_j$ for the full price
+on face $j$. Let $f$ be the number of ordinary singleton sides on
+the chosen coordinate. For an integer cutoff $a\ge0$ define
+\[
+ \ell_a(x)=\mathbf1_{1\le x\le a},\qquad
+ H=\sum_j\ell_a(x_j)+\mathbf1_{\text{at least two of the }x_j\text{ are zero}} .
+\]
+
+\begin{theorem}\label{th:peakreserve}
+Let $s>0$ and $s+m+g\le N$ with $g\ge0$. Assume either $g>0$
+or $s\le a$, and suppose $n_j\ge T+\ell_a(x_j)$ on all
+three faces. With $w=f+2g+H$, one has
+\begin{align}
+ u+w&\le T,\qquad Tw\le F_i(A),\qquad Nw\le\beta(A),\label{eq:peakreserve}\\
+ Tw&\le\Omega(S)+Tb,\label{eq:peakbill}
+\end{align}
+where $S$ is the ordinary singleton projection and $b$ is the
+least ordinary pair class size by omitted letter.
+No upper bound on the number of occurrences is needed.
+\end{theorem}
+\begin{proof}
+The identity $\sum_j n_j+f+u=2(s+m)$ follows by counting
+the faces containing each occurrence. We show $\sum_j n_j\ge3T+H$.
+Only the extra unit for two empty ordinary faces needs proof.
+In that case $f=s$ and the remaining face contains all ordinary
+occurrences. If both empty faces cost exactly $T$, their masks
+are minimum partitions. Lemma~\ref{lem:peakfaces} gives
+$m-u\le T$. Thus
+\[
+    \sum_j n_j=(s+m)+(m-u)\le3T-g.
+\]
+This is impossible for $g>0$, and for $g=0$ the remaining face
+costs at least $T+1$ because $1\le s\le a$. This proves the
+extra unit and hence $u+w\le T$.
+
+The free windows give $T^2\le F_i(A)+Tu$ by mixed parity.
+An odd free half-trace requires an odd half-trace on at least
+one fixed lift, giving $\beta(A)\ge2F_i(A)$. Finally use
+Lemma~\ref{lem:novaaxis} with a smallest omitted-letter class.
+\end{proof}
+
+For example, on a common singleton axis in Corollary~\ref{cor:opalquiet}
+the two empty faces and the active face all cost $T$. The lemma
+already rules out a loss there, without any classification of
+minimum partitions.
+
+{\small\raggedright Lean: \texttt{Peak.disjoint},
+\texttt{facePrice}, \texttt{twoFaces}, \texttt{alignedFloor},
+\texttt{reserve}, \texttt{freeDemand}, \texttt{bill}.\par}
+
+\subsection{Common pair positions with arbitrary singleton letters}
+
+\begin{lemma}\label{lem:peakaffine}
+Suppose the ordinary list has point multiplicities zero or two,
+and each coordinate has either all pairs or all singletons. The
+singleton letters may vary. Then
+\[
+                     48\beta(A)\le N(39+s)s .
+\]
+\end{lemma}
+\begin{proof}
+Induct on the dimension. For the all-pair case, including dimension
+zero, combine the affine estimate after Theorem~\ref{th:novapoint}
+with $2\sum J=Ns$. Otherwise choose an all-singleton coordinate.
+All three faces $A_j$ inherit the alternative on the remaining
+coordinates. They have $\sum_j x_j=s$, and
+$F_i(A)\le\sum_j\beta(A_j)$ by parity. Consequently
+\[
+ 48\beta(A)\le 96\sum_j\beta(A_j)
+   \le 2T\sum_j(39+x_j)x_j\le N(39+s)s .
+\]
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Peak.Uniform},
+\texttt{uniform}, \texttt{child}, \texttt{affine}.\par}
+
+\subsection{The simultaneous price test}
+
+\begin{lemma}\label{lem:peaktest}
+Assume the hypotheses of Theorem~\ref{th:peakreserve} on
+\emph{every} axis with $a=15$. Suppose also that covers
+with fewer ordinary occurrences in the same dimension cost
+at least $N$. Then neither of the following regimes is possible:
+\[
+       1\le s\le15,\quad g=0;\qquad
+       16\le s\le17,\quad g=1 .
+\]
+\end{lemma}
+\begin{proof}
+Fix a coordinate with $f>0$. We have $f\ne1$ by evenness.
+The two-singleton merger lowers the price by one, so $f\ne2$.
+Likewise when $f=3$ all three singleton letters are different:
+a repeated letter in Lemma~\ref{lem:opalmerge} replaces three
+occurrences by at most two. These two reductions work even at
+price $N$. In the regime $g=1$ we also have $x_j\ne2$ by the
+merger in Lemma~\ref{lem:opalshort}; that merger need only
+preserve price. Always $x_j\ne1$.
+
+Write $B'_f$ for the table of Theorem~\ref{th:opalbase}.
+By \eqref{eq:peakbill} and direct counting,
+\begin{equation}\label{eq:peaksieve}
+  16w\le B'_f+16b,\qquad 3b+f\le s,\qquad
+  2b\le x_j\le s,\qquad \sum_j x_j=2s-f .
+\end{equation}
+For $f=3$, use also $R=3T$, $P\le T(s-3)$ in
+\eqref{eq:opalresidue} and Lemma~\ref{lem:opaltriple}.
+These give $3Tw\le3F_i(A)\le Ts$, hence $3w\le s$.
+
+The numerical part consists of the following three comparisons
+for $3\le f$, $3b+f\le17$, verified by integer reduction:
+\begin{align*}
+ f\le14 &\ \Longrightarrow\ B'_f<16(f+2),\\
+ 3b+f\le15,\quad 16(f+3)\le B'_f+16b
+    &\ \Longrightarrow\ f=3,\\
+ B'_f+16b&<16(f+4).
+\end{align*}
+If $g=0$, then $H\ge2$ and $b>0$ would give $H=3$.
+The latter forces $f=3$ and $3w\ge18>s$. Hence $b=0$ and
+$f=s=15$, giving $w\ge17$.
+
+If $g=1$, then $\sum_j x_j\le31$. Thus at most one face
+has size greater than fifteen. We have $H\ge1$ even with empty
+faces, and $H\ge2$ if all three faces are nonempty. In particular
+$b>0$ would give $w\ge f+4$, impossible. Thus $b=0$.
+Since $B'_{15}=282<16\cdot18$, we must have $f\ge16$.
+If $f<s$, then $s=17$, $f=16$, and the face sizes sum to
+eighteen. None is one or two, and none exceeds seventeen,
+so at least two are in $[3,15]$. This forces $w\ge20$,
+contrary to $B'_{16}=306$.
+
+We have proved that every positive $f$ equals $s$, and forces
+\[
+\begin{array}{c|rrr}
+ s&15&16&17\\ \hline
+ w\ \text{at least}&17&19&20\\
+ (39+s)s&810&880&952
+\end{array}
+\]
+In every column $(39+s)s<48w$. But the alternatives $f=0,s$
+on all axes give Lemma~\ref{lem:peakaffine}, contradicting
+$Nw\le\beta(A)$ on any such positive axis. Every ordinary side
+is therefore a pair. The nonempty skeleton bound
+(Theorem~\ref{th:wall}) contradicts $s+m\le N$.
+\end{proof}
+
+\begin{theorem}\label{th:peakfloor}
+Both assertions of \eqref{eq:peakfloor} hold in every dimension.
+\end{theorem}
+\begin{proof}
+First induct on dimension for $s\le15$ with target price
+$N+\ell_{15}(s)$. Dimension zero follows from $s+2m=2$.
+The earlier floor through fifteen handles $s=0$ and supplies
+the smaller-list premise in Lemma~\ref{lem:peaktest}.
+In positive dimension the three face prices follow from
+induction. An exception is now impossible in the first regime
+of that lemma.
+
+Next increase the ordinary cutoff from fifteen to sixteen,
+then from sixteen to seventeen. At each step the preceding
+cutoff handles smaller ordinary lists. Induct on dimension
+for the new cutoff, starting with the immediate zero-dimensional
+case. A restriction never increases the ordinary length, so
+every face costs at least $T$ by induction. Those with one through
+fifteen ordinary occurrences cost at least $T+1$ by the first
+part. This supplies exactly the required face prices and the
+second regime excludes a violation.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Peak.adverse},
+\texttt{triple}, \texttt{sieve}, \texttt{impossible},
+\texttt{strictFifteen}, \texttt{next}, \texttt{throughSixteen},
+\texttt{throughSeventeen}, \texttt{eighteen}.\par}
+
+The matching theorem and the surplus inequalities apply without
+a size cutoff. The finite propagation here does use the cutoff:
+for example the affine comparison alone at $s=18$ gives
+$(39+s)s=1026$, whereas $48(s+3)=1008$. This calculation
+does not assert that any such extremal list exists.

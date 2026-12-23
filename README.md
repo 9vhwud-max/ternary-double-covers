@@ -18,7 +18,17 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 排除十五盒反例，十六盒只剩单位亏损（[附录 BH](paper/opal.tex)）
+## 十六盒、十七盒反例均已排除（[附录 BI](paper/peakmatch.tex)）
+
+设 $D$ 维混合覆盖逐点满足 $n_A+2n_M=2$，普通盒数为 $s$，掩码数为 $m$。在任意维数下，
+
+$$1\le s\le15\ \Longrightarrow\ s+m\ge2^D+1,\qquad s\le17\ \Longrightarrow\ s+m\ge2^D.$$
+
+这排除了十六个普通盒恰好亏损一个盒子的情形。关键是，任意两个恰用 $2^d$ 个盒子的 $d$ 维分割，都能将实际相交的盒子一一配对。如果某坐标上的两个空普通切片都恰好取等，每个在另一个切片出现的缺字母掩码都要占用一个对应的单元素侧掩码。这与总价亏损、第三个切片不亏损矛盾。再对每个坐标同时使用切片盈余与奇偶估计，即使各普通盒的单元素侧字母不同，也能排除剩余分布。
+
+Lean：[匹配定理](Ternary/PeakMate.lean) · [两个切片](Ternary/PeakFaces.lean) · [不限盒数的盈余估计](Ternary/PeakReserve.lean) · [共同支撑](Ternary/PeakSupport.lean) · [数值筛选](Ternary/PeakTable.lean) · [十七盒定理](Ternary/PeakMatch.lean)。
+
+## 十五盒定理与十六盒单位亏损的必要条件（[附录 BH](paper/opal.tex)）
 
 设 $D$ 维混合覆盖逐点满足 $n_A+2n_M=2$，$s=|A|$ 为普通盒数，$m=|M|$ 为掩码数。无论掩码怎样补全，均有：
 
@@ -439,7 +449,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4313 个声明的公理依赖。4078 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，41 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，150 个仅用 `propext`，1 个仅用 `Quot.sound`，20 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4345 个声明的公理依赖。4105 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，43 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，152 个仅用 `propext`，1 个仅用 `Quot.sound`，21 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -465,7 +475,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BH](paper/opal.tex) proves the mixed floor through fifteen ordinary occurrences in every dimension. At sixteen, the price is at worst one below the floor. The unrestricted parity correction and the new geometric estimate force at least 61 singleton sides per axis in a nine-dimensional counterexample. The full conjecture is open.
+[Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections. It proves the mixed floor through seventeen ordinary occurrences in every dimension, with a strict inequality for one through fifteen. [Appendix BH](paper/opal.tex) gives the unrestricted parity correction and geometric estimate forcing at least 61 singleton sides per axis in a nine-dimensional counterexample. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 
