@@ -1151,6 +1151,117 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def oak(comps, gate):
+    """Rebuild the top-rank-free certificate of Appendix BZ."""
+    from functools import lru_cache
+    from itertools import product
+    from math import comb
+
+    def loss(a, b, c, t):
+        return ((a+2*b) % 4 == 2 and 3*a+2*b >= 6 and 2*a+2*b+c >= 12
+                and 3*a+4*b+4*c+3*t >= 54 and
+                (127*a+126*b+96*c+36*t < 1302 or
+                 277*a+270*b+204*c+72*t < 2742 or
+                 25*a+24*b+18*c+6*t < 240))
+
+    def cut(x, i):
+        ids = [j for j in range(16) if not j & i][:-1]
+        return tuple(x[j]+2*x[j+i] for j in ids), tuple(x[j]+x[j+i] for j in ids)
+
+    def prices(y, h):
+        a, b, c = y[0], y[1]+y[2]+y[4], y[3]+y[5]+y[6]
+        return (7*a+6*b+6*c >= 126 and 21*a+26*b+12*c >= 378
+                and (h[0] >= 4 or (a+2*b+2*c >= 42 and 3*a+6*b+4*c >= 102))
+                and (h[0] >= 6 or (a+b+c >= 21 and 2*a+3*b+2*c >= 51
+                                   and 9*a+14*b+8*c >= 222)))
+
+    @lru_cache(None)
+    def cards(a, i, j, k):
+        if (a+2*(i+j+k)) % 4 != 2 or (not a and 1 in (i, j, k)):
+            return []
+        u = (i, j, k)
+        if u.count(0) != 2 or (a, sum(u)) not in ((0, 3), (2, 2)):
+            return [(0, 0, 0)]
+        # Generate the four minimal demands afresh in binary support order.
+        result = []
+        for p, q, r in product(range(5), repeat=3):
+            if not gate((a, i, j, p, k, q, r, 0), (1, 2, 4)):
+                continue
+            if not any(l <= p and m <= q and n <= r for l, m, n in result):
+                result.append((p, q, r))
+        assert len(result) == 4
+        return result
+
+    def shared(y, h):
+        if y[0] > 2 or y[1]+y[2]+y[4] > 13:
+            return True
+        rows = [[z for z in comps(y[i], 3) if max(z) <= h[i]]
+                for i in (0, 1, 2, 4)]
+        caps = (h[3], h[5], h[6])
+        for z in product(*rows):
+            for q in product(*(cards(*c) for c in zip(*z))):
+                if all(max(r) <= cap and sum(r) <= y[i]
+                       for r, cap, i in zip(zip(*q), caps, (3, 5, 6))):
+                    return True
+        return False
+
+    ranks = [(a, b, c, t, 0) for a in range(11) for b in range(11)
+             for c in range(14) for t in range(40) if loss(a, b, c, t)]
+    assert len(ranks) == 59
+    tests = final = 0
+    axes = (1, 2, 4, 8)
+    for a, b, c, t, z in ranks:
+        for row in comps(b, 4):
+            i, j, k, l = row
+            if not (i <= j <= k <= l) or (not a and 1 in row):
+                continue
+            for col in comps(c, 6):
+                p, q, r, s, h, u = col
+                if ((i == j and (q, r) > (s, h)) or (j == k and (p, h) > (q, u))
+                        or (k == l and (q, s) > (r, h))):
+                    continue
+                x = [a, i, j, p, k, q, s, 0, l, r, h, 0, u, 0, 0, z]
+                if not gate(x, axes):
+                    continue
+                for high in comps(t, 4):
+                    tests += 1
+                    for w, v in zip(axes, high):
+                        x[15-w] = v
+                    sections = [cut(x, w) for w in axes]
+                    if all(prices(*s) for s in sections):
+                        final += 1
+                        assert not all(shared(*s) for s in sections)
+    assert (tests, final) == (6680, 78)
+    profiles = [(a, b, c, t) for a in range(9) for b in range(13)
+                for c in range(22) for t in range(60)
+                if (a+2*b) % 4 == 2 and 3*a+2*b >= 6 and 9*a+8*b+3*c >= 54
+                and 45*a+50*b+36*c+18*t >= 810
+                and 13470*a+9340*b+5320*c+1944*t <= 115020]
+    assert profiles == [(0, 3, 10, 17)] and 10 < 2*5+5 % 2
+    lifts = {
+        7: (76, 140, [0, 0, 0, 3, 28, 57, 111, 0], 16865280, 488, 236219904),
+        8: (140, 259, [0, 0, 0, 7, 40, 61, 171, 173, 0], 56609280, 117, 905879520),
+        9: (259, 482, [0, 0, 0, 39, 167, 274, 377, 1589, 0, 0], 557383680, 72, 10033551360),
+    }
+    score = [0, 8400, 12600, 18900, 25200, 30240, 36000, 42000, 47250, 136080]
+    price = [127, 126, 96, 36, 0]
+    floor = 1302
+    for d in range(5, 10):
+        price = [(d-k)*a+2*k*b for k, (a, b) in enumerate(zip(price+[0], [0]+price))]
+        floor *= 3*d
+        if d not in lifts:
+            continue
+        prior, target, coeff, c, e, cap = lifts[d]
+        for k in range(d+1):
+            row = 2**k*sum(v*(25200*comb(d-k, t)+score[k]*comb(d-k, t-1))
+                           for t, v in enumerate(coeff) if t)
+            assert row+c*(d+k)+e*price[k] <= cap
+        total = 50400*sum(comb(d, t)*3**(d-t)*v for t, v in enumerate(coeff))
+        assert (target-1)*cap < total+c*3*d*prior+e*floor
+    assert (3*266+259+1)//2 == 529
+    print("Appendix BZ: 59 bands, 6680 tables, 78 shared tests; 76, 140, 259, 482")
+
+
 def nettle():
     """Recompute the 22 bands and the transverse contradiction (Appendix BY)."""
     from itertools import permutations
@@ -1310,6 +1421,7 @@ def nettle():
         a = (3*a + lower*2**i + 1)//2
         assert a == expected > 2**(i+9)
     print("Appendix BY: 22 bands,", tests, "tests, two shared-plane obstructions; 41, 75, 138, 255")
+    oak(comps, gate)
 
 
 def mallow():

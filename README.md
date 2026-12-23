@@ -18,6 +18,16 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 八个活跃轴：不再限制总维数（[附录 BZ](paper/oak.tex)）
+
+**任意维数**的精确双覆盖，只要活跃轴的总数至多八个，就有 $m>2^d$。当 $d\ge8$ 时还有 $m\ge259\cdot2^{d-8}$。这里的活跃轴指双元素侧投影在某个点处重数为奇数的轴，**并非**每个强连通分量有八轴。
+
+- 四维只给前四个秩定价，不限全双元素侧盒子的个数。59 个短缺秩型经正序和投票筛选后需检查 6680 张支撑表，其中 78 张通过各轴的总量检验，全部不满足三子切片的共同支撑要求。
+- 六维至多 75 盒会迫使前四秩为 $(0,3,10,17)$。五个非中心轴无法全部两两配对，第二秩至少为 11，产生矛盾。这条奇数修正适用于任意维数的模 4 覆盖。
+- 六至九维模 4 下界提高到 **76、140、259、482**。对九维精确双覆盖，任一坐标的奇偶修复都满足 $m+|R|\ge529$。有一个至多 17 盒的修复就足以达到 512，但并未证明总能找到这样的修复。九维无条件精确下界仍为 **496**。
+
+Lean：[共同支撑](Ternary/OakJoin.lean) · [奇数修正](Ternary/OakMatch.lean) · [四维定价](Ternary/OakTariff.lean) · [六维排除](Ternary/OakSix.lean) · [整数提升](Ternary/OakLift.lean) · [任意维定理](Ternary/OakActive.lean)。
+
 ## 两种切法必须在共同平面上相符（[附录 BY](paper/nettle.tex)）
 
 四维模 4 覆盖满足 $613x_0+566x_1+472x_2+414x_3+368x_4\ge9786$，其中 $x_k$ 是恰有 $k$ 个双元素侧的盒数。在可能低于这一价格的 22 盒情形，单独检验每个方向后还剩两张候选表。一个方向上的三个截面必须同时取等；在共同的二维平面上交换切片顺序，另一方向的费用合计至少为 18，而原表只给出 15。
@@ -524,8 +534,8 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 - **分量大小至多 5（[附录 P](paper/feedback.tex)）。** 设 $P,Z$ 分别为正窗口和零窗口数，$J$ 为 $T\ge2$ 的零窗口数。[PressureFive](Ternary/PressureFive.lean) 证明 $5Z+4J\le6P$，从而 $11m\ge10\cdot2^d$。若 $m<2^d$，则超过四分之三的零窗口只有一个有效方向。[ActiveStar](Ternary/ActiveStar.lean) 还迫使一条线上仅有一个方向在零窗口处为奇，该处为星号，另外三处 $N=2$，三处 $T$ 排序后只能是 $(3,3,4),(3,3,5),(3,4,4),(2,4,5)$ 之一。[ActiveCore](Ternary/ActiveCore.lean) 的三盒结论另需横线的零窗口均在星号处。
 - **同一分量必须有多个枢纽（[附录 Q](paper/contacts.tex)）。** [FeedbackCore](Ternary/FeedbackCore.lean) 证明两种充分条件：最大分量至多 5，每个五坐标分量至多两个枢纽；或最大分量至多 7，每个大小为 5 至 7 的分量至多一个枢纽。任一条件都推出 $m\ge2^d$。[LineEnergy](Ternary/LineEnergy.lean) 和 [WeightedRivals](Ternary/WeightedRivals.lean) 给出的加权检验不预设分量大小。
 - **不能把这些竞争分散到互不相交的线上。** 有效线若在其零窗口处 $T=1$ 且与至少五条其他有效线相交，称为强竞争线。最大分量至多 5 时，[Crossing](Ternary/Crossing.lean) 证明反例必须有一条强竞争线与 $R=7$ 或 $8$ 条其他有效线相交。其中也属强竞争线的条数 $H$ 满足 $2R+H\ge19$，分别至少为 5 或 3。这里按线计数，同一方向可出现两次。附录 Q 的证明本身没有给出同线见证；附录 S 已经补上这一步。
-- **活跃坐标总数与投影修复（[附录 R](paper/modular.tex)）。** 活跃指 $G_i$ 不恒为零。[ActiveFive](Ternary/ActiveFive.lean) 证明活跃坐标至多 7 时 $m>2^d$，其中至多 5 个且 $d\ge5$ 时有 $32m\ge39\cdot2^d$。[NettleLift](Ternary/NettleLift.lean) 将八维模四下界从 250 提至 255；结合 [ActiveFiveMixed](Ternary/ActiveFiveMixed.lean)，活跃坐标至多 8 时，九至十六维仍严格超过 $2^d$。这里限制的是全图活跃坐标总数，不是最大分量大小。
-- **九维。** 对任一坐标 $i$，若八维盒子列表 $R$ 的逐点覆盖次数与该方向的双元素侧投影逐点同奇偶，结合 [Repair](Ternary/Repair.lean) 和 [新下界](Ternary/NettleLift.lean) 得 $m+|R|\ge527$。反例的每个坐标都需要至少 16 个盒子修复；若 $m=496$ 则每个坐标至少需要 31 个。
+- **活跃坐标总数与投影修复（[附录 R](paper/modular.tex)）。** 活跃指 $G_i$ 不恒为零。[ActiveFive](Ternary/ActiveFive.lean) 证明活跃坐标至多 7 时 $m>2^d$，其中至多 5 个且 $d\ge5$ 时有 $32m\ge39\cdot2^d$。[OakLift](Ternary/OakLift.lean) 将八维模四下界从 255 提至 259；结合 [OakActive](Ternary/OakActive.lean)，活跃坐标至多 8 时，任意维数都严格超过 $2^d$。这里限制的是全图活跃坐标总数，不是最大分量大小。
+- **九维。** 对任一坐标 $i$，若八维盒子列表 $R$ 的逐点覆盖次数与该方向的双元素侧投影逐点同奇偶，结合 [Repair](Ternary/Repair.lean) 和 [新下界](Ternary/OakActive.lean) 得 $m+|R|\ge529$。反例的每个坐标都需要至少 18 个盒子修复；若 $m=496$ 则每个坐标至少需要 33 个。
 
 这些同时成立的必要条件还没有导出一般矛盾。上述结果不改变无条件的九维下界。
 
@@ -586,7 +596,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5008 个声明的公理依赖。4680 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，54 个仅用 `propext` 和 `Quot.sound`，36 个仅用 `propext` 和 `Classical.choice`，185 个仅用 `propext`，1 个仅用 `Quot.sound`，52 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5055 个声明的公理依赖。4717 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，54 个仅用 `propext` 和 `Quot.sound`，36 个仅用 `propext` 和 `Classical.choice`，185 个仅用 `propext`，1 个仅用 `Quot.sound`，62 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -612,7 +622,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BY](paper/nettle.tex) proves the modular bounds 41, 75, 138, 255 in dimensions five through eight and the strict threshold for exact covers with at most eight active axes through dimension sixteen. [Appendix BX](paper/mallow.tex) proves modular rigidity at 21 boxes in dimension four, a modular bound of 250 in dimension eight, and the exact-cover lower bound 2054 in dimension eleven with at most eight active axes. [Appendix BW](paper/larch.tex) proves the new bounds by closing the five-dimensional exceptions and then lifting the resulting six-dimensional price. [Appendix BV](paper/cedar.tex) excludes all three rank-two-eight profiles by simultaneous reconstruction of the five cuts. [Appendix BU](paper/birch.tex) gives a dimension-free stability estimate for rank two and thirteen necessary templates in dimension five. [Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
+[Appendix BZ](paper/oak.tex) removes the dimension cap for the strict bound with at most eight active axes. Its modular floors in dimensions six through nine are 76, 140, 259, 482. [Appendix BY](paper/nettle.tex) proves the modular bounds 41, 75, 138, 255 in dimensions five through eight and the strict threshold for exact covers with at most eight active axes through dimension sixteen. [Appendix BX](paper/mallow.tex) proves modular rigidity at 21 boxes in dimension four, a modular bound of 250 in dimension eight, and the exact-cover lower bound 2054 in dimension eleven with at most eight active axes. [Appendix BW](paper/larch.tex) proves the new bounds by closing the five-dimensional exceptions and then lifting the resulting six-dimensional price. [Appendix BV](paper/cedar.tex) excludes all three rank-two-eight profiles by simultaneous reconstruction of the five cuts. [Appendix BU](paper/birch.tex) gives a dimension-free stability estimate for rank two and thirteen necessary templates in dimension five. [Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 

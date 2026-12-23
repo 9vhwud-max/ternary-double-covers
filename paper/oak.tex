@@ -1,0 +1,191 @@
+\section{Eight active axes in arbitrary dimension}
+\label{app:oak}
+
+The obstruction at 255 disappears if we price only the first four
+ranks of a modular four-dimensional list. The all-pair multiplicity
+will never enter the search. This matters because a modular list,
+unlike a double cover, has no upper bound on its volume.
+
+\begin{theorem}\label{th:oak}
+In dimensions $6$ through $9$ the modular lower bounds are
+$76$, $140$, $259$ and $482$, in that order. If an exact double cover has at
+most eight active axes, then
+\[
+          m>2^d \quad\text{in every dimension},\qquad
+          m\ge259\cdot2^{d-8}\quad(d\ge8).
+\]
+In particular a counterexample, or even equality, needs at least
+nine active axes. This is a bound on the total number of active
+axes, not on the sizes of the strongly connected components.
+\end{theorem}
+
+\paragraph{Three simultaneous prices.}
+For a modular list in dimension four write $(a,b,c,t)=(x_0,x_1,x_2,x_3)$.
+We prove
+\begin{equation}\label{eq:oak}
+\begin{aligned}
+ 127a+126b+96c+36t&\ge1302,\\
+ 277a+270b+204c+72t&\ge2742,\\
+ 25a+24b+18c+6t&\ge240 .
+\end{aligned}
+\end{equation}
+Here and below a cut has three children, one per letter, and
+the ranks in a child are computed \emph{after} deleting the cut
+coordinate.
+
+We first give the three-dimensional tests. Denote the first three
+ranks of a child by $(o,s,e)$. We have $o+2s\equiv2\bmod4$.
+For $o=0$, we have $s\ge3$ and no single-axis count equals one.
+The following table gives lower bounds on $e$; all unlisted
+feasible cases can use zero:
+\[
+\begin{array}{c|rr|rrr|r}
+o&0&0&2&2&2&4\\
+s&3&5&0&2&4&1\\ \hline
+e\text{ at least}&4&2&7&4&2&3 .
+\end{array}
+\]
+The first two entries follow from Appendix~\ref{app:mallow}.
+For each of the last four columns enumerate the three weak
+parts of $s$ and the three weak parts of each smaller $e$.
+None passes the three vote bounds of Appendix~\ref{app:nettle}.
+Only these six entries and $o$ are needed.
+
+For a given cut let $U_S$ be the sum of the three child counts
+with pair support $S$ and let $H_S$ be an upper bound on each of
+them. In terms of the parent support counts $X$ and cut axis $i$,
+\[
+          U_S=X_S+2X_{S\cup\{i\}},\qquad
+          H_S=X_S+X_{S\cup\{i\}}\qquad (|S|\le2).
+\]
+Write $(A,B,C)$ for the sums of $U_S$ at ranks zero, one and two,
+respectively, and $h=H_\varnothing$. The table gives
+\[
+\begin{array}{ll}
+\text{always:}&
+ 7A+6B+6C\ge126,\quad21A+26B+12C\ge378,\\
+h<4:& A+2B+2C\ge42,\quad3A+6B+4C\ge102,\\
+h<6:& A+B+C\ge21,\quad2A+3B+2C\ge51,\quad9A+14B+8C\ge222 .
+\end{array}
+\]
+Indeed divide the right sides by three, substitute $(o,s,e)$
+and sum the resulting inequalities over the children. The cap on
+$o$ applies to \emph{each} child, so both conditional rows apply
+when $h<4$.
+
+\paragraph{The joint test.}
+A child with just one nonzero single-axis count $k$ is particularly
+restrictive when $(o,k)=(0,3)$ or $(2,2)$. Let $p$ be the opposite
+edge multiplicity and $q,r$ the two incident ones. Then $(p,q,r)$
+dominates one of the four triples
+\begin{equation}\label{eq:oakfan}
+             (4,0,0),\quad(3,k,0),\quad(3,0,k),\quad(0,k,k)
+\end{equation}
+componentwise. Indeed both blank axes need $k$ votes. When $p<3$,
+neither can use the opposite edge, forcing $q,r\ge k$ by the
+capacity bound. When $p=3$ they cannot both use it, by the reverse
+witness inequality; at least one of $q,r$ is at least $k$.
+
+For $A\le2$ and $B\le13$, split the four columns of ranks zero
+and one among the three \emph{labelled} children, respecting all
+four caps and testing the residue and the prohibition of a unit
+count when $o=0$. For each child choose one of
+\eqref{eq:oakfan}, with entries put on their proper edges, or
+the zero triple when that rule does not apply. Each demand must
+fit its own edge cap and the \emph{sum} of the demands on each
+edge must fit $U_S$. A cut fails if no such choices exist. Other
+cuts can skip this last test. These are necessary tests, not a
+characterization of realizable tables.
+
+\paragraph{Exhaustion.}
+For clarity, the full search region follows from
+\[
+ (a+2b)\bmod4=2,\quad3a+2b\ge6,\quad2a+2b+c\ge12,\quad
+ 3a+4b+4c+3t\ge54 .
+\]
+Failure of any price in \eqref{eq:oak} implies
+$13a+11b\le93$, $c\le13$, $t\le39$. The only pairs $(a,b)$ to
+test are
+\[
+ (0,3),(0,5),(0,7),\ (2,0),(2,2),(2,4),(2,6),\
+ (4,1),(4,3),(6,0).
+\]
+Use adjacent swaps as in Appendix~\ref{app:nettle}. The normal
+order requires only $c\le22$ for the integer potential argument,
+not a bound on the length. We distribute $b$ over four axes and
+$c$ over six edges, impose normal order, the unit test and the
+four vote inequalities, then distribute $t$ over the four triples.
+The 59 deficient rank tuples give 6680 tests after this pruning.
+Only 78 tables pass the summed inequalities on all four axes;
+none passes the joint test on all four. The counts describe the
+search loops, not equivalence classes. Neither $X_{\{1,2,3,4\}}$
+nor a bound on it has been used: this entry could affect only
+rank three of a child. This proves \eqref{eq:oak}.
+
+\paragraph{The odd matching surcharge.}
+In any dimension, a modular list with $x_0=0,x_1=3$ satisfies
+\begin{equation}\label{eq:oakmatch}
+               x_2\ge2(d-1)+((d-1)\bmod2).
+\end{equation}
+The three rank-one boxes share their axis $s$, by the unit test.
+Each other axis $i$ chooses an edge $ij$ with multiplicity at least
+three. Choose $j=s$ if $p_{is}\ge3$. Otherwise the three children
+of $i$ cannot all vote for $s$, since $3+2p_{is}<9$. A child not
+voting for $s$ must vote for some $j\ne s$. The cap then gives
+$p_{ij}\ge3$. An edge chosen twice costs at least four by the
+reverse witness bound. Each choice therefore costs two, with a
+surcharge of one for every unreciprocated choice. An odd number
+of choices cannot all be paired. This also extends the charging
+argument to lists of unbounded volume.
+
+\paragraph{The six-axis bottleneck.}
+Start with $P_4=(127,126,96,36,0)$, $D_4=1302$.
+For $n>4$ put $D_n=3nD_{n-1}$ and
+\[
+ P_n(k)=(n-k)P_{n-1}(k)+2kP_{n-1}(k-1),
+\]
+extending by zero. Summing over cuts gives
+$\sum_k P_n(k)x_k\ge D_n$ for all modular lists. In particular
+$P_6=(3810,5060,6200,6696,5760,2880,0)$ with $D_6=351540$.
+Suppose a six-axis list has at most 75 boxes. Add 2880 times
+$\sum_k(6+k)x_k\ge18\cdot41$ and subtract from $34560\cdot75$.
+Writing $(a,b,c,t)$ for the first four ranks here, we obtain
+\[
+  13470a+9340b+5320c+1944t\le115020.
+\]
+We also have $3a+2b\ge6$, $9a+8b+3c\ge54$ and
+$45a+50b+36c+18t\ge810$. Elimination gives
+$8610a+3940b+1432c\le27540$ and $12942a+364b\le5292$.
+Thus $a=0$ and $b$ is three or five by the residue. For $b=5$
+one must have $c=5$, $t\ge22$, which exceeds the budget.
+The only remaining possibility $(0,3,10,17)$ violates
+\eqref{eq:oakmatch} since $d-1=5$. Hence the lower bound is 76.
+
+\paragraph{Final lifts.}
+For reproducibility let $B_n(F,k)$ denote the modular layer
+budget in the normalization with demand
+$L_n(F)=50400\sum_j\binom nj3^{n-j}F_j$.
+In each row take the displayed entries of $F$ starting at $j=3$,
+and zeros elsewhere. Use $a_n=76,140,259$ respectively.
+\[
+\begin{array}{c|r|r|r|r}
+ n & F_3,F_4,\ldots & c & e & K\\ \hline
+ 7 & 3,28,57,111 &16865280&488&236219904\\
+ 8 & 7,40,61,171,173 &56609280&117&905879520\\
+ 9 & 39,167,274,377,1589 &557383680&72&10033551360
+\end{array}
+\]
+For $0\le k\le n$ the kernel verifies
+$B_n(F,k)+c(n+k)+eP_n(k)\le K$. The demand
+$L_n(F)+3nca_n+eD_n$ exceeds $139K,258K,481K$, respectively.
+This proves the modular bounds. Applying the inactive-axis lift
+to the eight-dimensional one proves Theorem~\ref{th:oak}
+(the smaller dimensions already satisfy the strict bound).
+
+In nine dimensions the exact bound 266 and the modular bound 259
+on the two kinds of children give $2(m+|R|)\ge3\cdot266+259$
+for every parity repair $R$ of every axis. Thus a repair of size
+at most seventeen suffices for $m\ge512$. A list of size 496
+would need at least 33 repair boxes on each axis. No existence of
+a small repair has been assumed or proved. The unconditional
+nine-dimensional exact bound remains 496.

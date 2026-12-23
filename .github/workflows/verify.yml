@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4680
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4717
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -349,8 +349,18 @@ jobs:
           grep -Fxq "'Ternary.Nettle.scan_0_5_2_10_5' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Nettle.scan_0_5_3_8_6' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Nettle.diag_votes' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5008
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5008
+          grep -Fxq "'Ternary.Oak.run_0_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_0_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_0_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_2_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_2_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_2_4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_2_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_4_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_4_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Oak.run_6_0' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5055
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5055
 
   independent-checks:
     runs-on: ubuntu-latest
