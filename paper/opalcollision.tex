@@ -1,0 +1,27 @@
+\subsection{A repeated mark in an omitted-letter class}
+\label{sec:opalcollision}
+
+\begin{lemma}\label{lem:opalcollision}
+Let $(A,M)$ be mixed in dimension $d+1$. Suppose each axis
+of $A$ has at most three singleton occurrences. Fix letter
+$0$ on axis $i$, obtaining the ordinary list $B$. If
+$|B|=9$, $\beta(B)\ge9\cdot2^d$, and four occurrences of $A$
+have side $\{0,2\}$ on axis $i$, then their projected list has at
+least two marks on some common window.
+\end{lemma}
+\begin{proof}
+The restricted list has multiplicities zero or two, and on
+each remaining axis its singleton count cannot increase.
+The nine-occurrence purity result therefore forces all
+remaining sides in $B$ to be pairs. All four occurrences
+with side $\{0,2\}$ participate at $0$. Any two of their
+projections have intersecting sides in every coordinate,
+so they contain a common point. Its fully fixed window
+marks both occurrences, even if their projections coincide.
+This last argument works for any two distinct letters and
+any participating omitted-letter class of size at least two.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.OpalNine.pure},
+\texttt{Ternary.OpalCollision.collision},
+\texttt{Ternary.OpalCollision.exists\_mark}.\par}

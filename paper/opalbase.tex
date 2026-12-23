@@ -1,0 +1,53 @@
+\subsection{A seventeen-occurrence base for the geometric bound}
+\label{sec:opalbase}
+
+We return to arbitrary even lists, with no upper bound on
+multiplicities. The saving $E(r,l)=\min\{4l,8(r-l)\}$ is the
+same as in Theorem~\ref{th:novaslope}. We change the starting
+scale from ten to seventeen.
+
+\begin{theorem}\label{th:opalbase}
+Let $L$ be even, of length $l\le17$ in dimension $D$. Extend
+the table of Theorem~\ref{th:novarate} by
+\[
+ B'_l=B_l\ (0\le l\le14),\qquad
+ B'_{15}=282,\quad B'_{16}=306,\quad B'_{17}=329.
+\]
+Then
+\[
+ 16\Omega(L)\le 2^D B'_l,\qquad
+ 72\Omega(L)+3\cdot2^D E(17,l)\le 88\cdot2^D l .
+\]
+\end{theorem}
+\begin{proof}
+Induct on dimension for the first inequality. The old table
+covers $l\le14$. If there is no tricolour coordinate, including
+in dimension zero, use Corollary~\ref{cor:novachecker} and
+$8l\le B'_l$. Otherwise choose any tricolour coordinate. Let
+$x\le y\le z$ be the three fixed child lengths in increasing
+order, $f$ the projected singleton length, and $b$ the smallest
+of the three omitted-letter pair counts. We have
+\[
+ f+x+y+z=2l,\quad f+3\le l,\quad z<l,\qquad
+ b\le b_0:=\min\{\lfloor(l-f)/3\rfloor,\lfloor x/2\rfloor,l-z\}.
+\]
+Indeed each fixed letter retains two pair classes and misses
+at least one class of size at least $b$.
+
+By \eqref{eq:novacharge} and induction on the four even
+children, $16\Omega(L)$ is at most $2^{D-1}$ times
+\[
+                  Q=B'_f+B'_x+B'_y+B'_z+16b_0 .
+\]
+For $l=15,16,17$ respectively the bounds on $Q$ are
+$563,611,657$, each equal to $2B'_l-1$. The kernel checks
+$0\le x\le y\le z<l$ with $l+3\le x+y+z\le2l$,
+substituting $f=2l-x-y-z$. These arithmetic bounds do not
+require the profiles to be realizable.
+Finally the eighteen integer checks
+$9B'_l+6E(17,l)\le176l$ give the second inequality.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalBase.cardRate},
+\texttt{initial}, \texttt{table}, \texttt{rate},
+\texttt{start}.\par}

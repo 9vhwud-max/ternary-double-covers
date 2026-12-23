@@ -1,0 +1,54 @@
+\subsection{Quiet coordinates at sixteen ordinary occurrences}
+\label{sec:opaldeep}
+
+\begin{lemma}\label{lem:opaldeep}
+Let $A$ have sixteen occurrences in dimension $D$, with point
+multiplicities zero or two. If $\beta(A)\ge17\cdot2^D$, then
+$A$ cannot split into two nonempty sublists each having point
+multiplicities zero or two. In particular all sides on any
+quiet coordinate are identical.
+\end{lemma}
+\begin{proof}
+Suppose $A$ splits as $B,C$. At each window the half-traces
+are integers and add, so the bit of their sum is at most the
+sum of their bits. Thus $\beta(A)\le\beta(B)+\beta(C)$.
+A nonempty even list has at least two occurrences. Hence
+$x=|B|$ and $16-x=|C|$ both lie in $[2,14]$. By
+Theorem~\ref{th:novarate},
+\[
+  16\beta(A)\le2^D(B_x+B_{16-x})
+             \le270\cdot2^D<16\cdot17\cdot2^D ,
+\]
+where $B_x$ denotes the numerical table entry. The second
+inequality is the check of the thirteen possible values of $x$.
+
+On a quiet coordinate take all occurrences of one side as
+$B$ and the rest as $C$. No point can be covered in both
+sublists, since an intersecting pair with different sides
+would witness a change. Each sublist therefore has point
+multiplicities zero or two. The complement of any nonempty
+side class must be empty, as claimed.
+\end{proof}
+
+\begin{lemma}\label{lem:opalthin}
+Let $A$ have sixteen occurrences and point multiplicities
+zero or two. If each coordinate has only pair sides or one
+common singleton side, then
+\[
+                    48\beta(A)\le880\cdot2^D,
+             \qquad \beta(A)<19\cdot2^D.
+\]
+\end{lemma}
+\begin{proof}
+Strip the common singleton coordinates as in
+Lemma~\ref{lem:opalstrip}. This preserves the length, the
+multiplicity condition and the normalized bit count. For
+the remaining all-pair list the affine distance estimate
+following Theorem~\ref{th:novapoint} gives the coefficient
+$39\cdot16+16^2=880<48\cdot19$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalDeep.subadd},
+\texttt{unitUnsplit}, \texttt{unitUniform}, \texttt{unsplit},
+\texttt{uniform}, \texttt{shape}, \texttt{upper},
+\texttt{thin}.\par}

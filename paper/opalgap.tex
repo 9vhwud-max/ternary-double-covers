@@ -1,0 +1,76 @@
+\subsection{At sixteen occurrences only a unit gap remains}
+\label{sec:opalgap}
+
+\begin{theorem}\label{th:opalgap}
+In every dimension, if $s\le16$ and $s+m<2^D$, then
+$s=16$ and $s+m=2^D-1$.
+\end{theorem}
+\begin{proof}
+Theorem~\ref{th:opalfloor} gives $s=16$.
+First suppose $\beta(A)\ge18N$. Every quiet axis is uniform by
+Lemma~\ref{lem:opaldeep}. A changing axis cannot have a single
+singleton occurrence by evenness, or two by Lemma~\ref{lem:opalshort}.
+Three or more would force a fixed restriction of length two
+by Lemma~\ref{lem:opalprofile}, also impossible. Thus every
+axis has only pairs or has a common singleton.
+Lemma~\ref{lem:opalthin} gives $\beta(A)<19N$.
+For every axis its free bit count satisfies
+\[
+                  T(T-u)\le F_i(A)\le\beta(A)/2<19T
+\]
+by the free-window parity test and the fact that an odd free bit
+requires at least one odd fixed bit. Here the lower bound may
+equivalently be written $T^2\le F_i(A)+Tu$.
+Thus $u\ge T-18$.
+
+Now induct on dimension for the bound $s+m\ge N-1$;
+dimension zero is immediate. A gap of at least two gives
+$\beta(A)\ge18N$ by the mixed demand. In the shape just proved,
+some axis must have a common singleton, since the all-pair case
+is excluded by the skeleton barrier. Fix that axis. Only one
+of its three fixed restrictions retains any ordinary occurrences.
+That restriction has price at least $T-1$ by induction, and
+the other two have price at least $T$ each by
+Theorem~\ref{th:opalfloor}. But the sum of the three prices is
+\[
+                 2(s+m)-16-u\le 2(2T-2)-16-(T-18)=3T-2,
+\]
+a contradiction.
+\end{proof}
+
+\begin{corollary}\label{cor:opalquiet}
+Suppose $s=16$, the price is below $N$ and every fixed-letter
+restriction costs at least $T$. On any quiet coordinate all
+ordinary sides are the same singleton, the mask singleton count
+is exactly $T-18$, and all three restrictions cost exactly $T$.
+If there is a quiet coordinate, then every coordinate has only
+pairs or has a common singleton, and
+\[
+                        18N\le\beta(A)\le(880/48)N.
+\]
+In particular the quiet-coordinate alternative is compulsory
+for $D\ge15$ under these assumptions.
+\end{corollary}
+\begin{proof}
+The price gives $\beta(A)\ge17N$. By Lemma~\ref{lem:opaldeep}
+a quiet coordinate is uniform. The fixed restriction bounds
+imply \eqref{eq:kitelocal}, so \texttt{KiteCore.seven} gives
+at least seven ordinary singletons there. Thus all sixteen sides
+are the same singleton. Summing the fixed prices now gives
+$u+18\le T$, whence $\beta(A)\ge2F_i(A)\ge36T=18N$.
+Apply the first part of the preceding proof and
+Lemma~\ref{lem:opalthin}. We have $u\ge T-18$, so equality
+holds in the price sum and hence on all three faces.
+Finally \texttt{KiteCore.normal} gives a quiet coordinate
+when $s<D+2$, which holds for $D\ge15$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Opal.rigid}, \texttt{maskMin},
+\texttt{almost}, \texttt{unitGap}, \texttt{quietSharp},
+\texttt{large}.\par}
+
+The fixed restriction hypothesis holds in particular in a first
+dimension violating the floor with at most sixteen ordinary
+occurrences. We have not ruled out a unit gap at sixteen.
+Nor do the unrestricted inequalities prove the nine-dimensional
+floor or the conjecture in all dimensions.

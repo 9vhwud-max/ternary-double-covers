@@ -1,0 +1,87 @@
+\subsection{Restarting the recursion and keeping the overlap terms}
+\label{sec:opalaxis}
+
+\begin{theorem}\label{th:opalaxis}
+Set $R_k=17(3/2)^k$ for integers $k\ge0$.
+For any even list $L$ of length $l\le R_k$ in dimension $D$,
+\begin{equation}\label{eq:opalrate}
+              72\Omega(L)/2^D+3E(R_k,l)\le(88+12k)l .
+\end{equation}
+Consequently a mixed cover with $s+m+g\le N$ and $s\le R_k$
+satisfies
+\[
+             72(s+g)+3E(R_k,s)\le(88+12k)s .
+\]
+\end{theorem}
+\begin{proof}
+More generally, an initial inequality of the form
+$72\Omega(L)/2^D+3E(t,l)\le r l$ for all even lists with
+$l\le t$, where $t,r$ are nonnegative integers and $r\ge36$,
+propagates with $t$ multiplied by $3/2$ and $r$ increased
+by $12$ at every step. Indeed, at a step with current threshold
+$u$, use dimension induction at the next threshold. Dimension
+zero follows from $2\Omega(L)\le l$, $E\le4l$ and $r+12\ge48$.
+For $l\le u$ the increase pays the new saving. Otherwise each
+child of size $y$ earns at least $3C(u,y)$ by the same split
+at $y=u$ as in Theorem~\ref{th:novaslope}. Multiply
+\eqref{eq:novaspread} by three: the children pay $72b$ for
+the free-coordinate charge and retain $6E(3u/2,l)$ in units
+of $2^{D-1}$. This proves the step. In Lean the denominators
+are cleared by multiplying by $2^k$.
+Apply Theorem~\ref{th:opalbase} with $(t,r)=(17,88)$ and
+use $(s+g)N\le\beta(A)\le\Omega(A)$ for the consequence.
+\end{proof}
+
+Return to axis $i$ and the notation of Lemmas~\ref{lem:novaaxis}
+and~\ref{lem:opalresidue}. The loss from repeated marks within
+the omitted-letter classes and the combined correction are
+\[
+          L_i=T(s-f)-P,\qquad
+          \Gamma_i=4H_i^*+2L_i+R .
+\]
+All three terms in $\Gamma_i$ are nonnegative. They record,
+respectively, marks on shared mask windows, cancellations
+within the ordinary pair classes and odd class counts among
+the singleton projections.
+
+\begin{theorem}\label{th:opalcost}
+On every coordinate of every mixed cover, for any $k$ with
+$f\le R_k$,
+\begin{align}
+ \Gamma_i+2T(3T+f)&\le6\Omega(S)+2T(3u+s),\label{eq:opalraw}\\
+ 12\Gamma_i/T+24(3T+f)+3E(R_k,f)
+      &\le(88+12k)f+24(3u+s).\label{eq:opalcost}
+\end{align}
+The first inequality does not require a choice of scale.
+\end{theorem}
+\begin{proof}
+Keep the second bit rather than replacing it by the larger
+covered-window indicator in the first estimate of
+Lemma~\ref{lem:novaaxis}: the same odd-parity test gives
+$2H_i^*+3T^2\le3(F+Tu)$. Double this inequality and substitute
+$6F\le2P+6\Omega(S)-R$ from \eqref{eq:opalresidue}.
+This proves \eqref{eq:opalraw}. Multiply by $12/T$ and apply
+\eqref{eq:opalrate} to the even list $S$.
+\end{proof}
+
+\begin{corollary}\label{cor:opalnine}
+In a nine-dimensional exact double cover of size $s<512$,
+every coordinate has at least $61$ singleton occurrences.
+If any coordinate has exactly $61$, then $s\ge509$ and
+$\Gamma_i\le1333$ on that coordinate.
+\end{corollary}
+\begin{proof}
+Take $T=256$, $u=0$, $k=4$ and $R_4=1377/16$.
+For $f\le61$ the inequality requires
+\[
+ 6168+24(511-s)+12\Gamma_i/256\le112f-3E(R_4,f).
+\]
+The right side increases with $f$ and at $60$ equals $6094.5$.
+At $61$ it equals $6230.5$, leaving only $62.5$ for the
+two nonnegative corrections. Integrality gives the claims.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalScale.restart},
+\texttt{Opal.geometric}, \texttt{deficit}, \texttt{star},
+\texttt{exactLoss}, \texttt{refined}, \texttt{axisBound},
+\texttt{nine}, \texttt{nineCap}.\par}

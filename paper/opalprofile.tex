@@ -1,0 +1,40 @@
+\subsection{A forced two-occurrence restriction at sixteen}
+\label{sec:opalprofile}
+
+\begin{lemma}\label{lem:opalprofile}
+Let $A$ have length sixteen and multiplicities zero or two
+in dimension $D\ge1$. Suppose $\beta(A)\ge18\cdot2^D$.
+If a changing axis has at least three singleton occurrences,
+then it has exactly fifteen. Its three fixed-letter restrictions
+have lengths $0,2,15$ in some order. The restriction of length
+two contains a projection of an occurrence having singleton
+side at the chosen letter.
+\end{lemma}
+\begin{proof}
+Write $f$ for the singleton count, $x\le y\le z$ for the
+restriction lengths and $b$ for the least omitted-letter pair
+count. Since the axis changes, $f,z<16$, by the same argument
+as in Lemma~\ref{lem:novachange}. The restrictions are even,
+so none has length one. Counting retained occurrences gives
+\[
+ f=32-x-y-z,\qquad
+ b\le b_0:=\min\{\lfloor(16-f)/3\rfloor,\lfloor x/2\rfloor,16-z\}.
+\]
+Unlike the tricolour step of Theorem~\ref{th:opalbase},
+we allow $b=0$. By that theorem on the four children and
+\eqref{eq:novacharge},
+\[
+ 576\cdot2^{D-1}\le16\beta(A)\le16\Omega(A)
+ \le 2^{D-1}\bigl(B'_f+B'_x+B'_y+B'_z+16b_0\bigr).
+\]
+The kernel checks the triples of lengths in $\{0,\ldots,15\}$
+excluding one, with sum from $17$ through $29$. Only
+$(0,2,15)$ up to permutation reaches the threshold $576$,
+giving $f=15$ and a bound of $580$. For the letter $v$ with
+restriction length two, let $p_v$ count the pair sides omitting
+$v$ and $q_v$ the singleton sides equal to $\{v\}$. Then
+$p_v+2+15=16+q_v$, hence $q_v\ge1$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.OpalProfile.table},
+\texttt{Ternary.OpalProfile.short}.\par}

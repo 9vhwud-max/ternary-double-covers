@@ -644,6 +644,62 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def opal():
+    """Run the profile, residue, base-price and dimension-nine checks for BH."""
+    rates = _BASIC + (282, 306, 329)
+
+    def profiles(n, sizes, lo, hi, changing):
+        # Test each admissible surcharge b, not just the maximal one.
+        for row in product(sizes, repeat=3):
+            f = 2*n - sum(row)
+            if not lo <= f <= hi or f == 1:
+                continue
+            for b in range(n//3 + 1):
+                if 3*b + f > n or any(2*b > m for m in row):
+                    continue
+                if changing and any(m + b > n for m in row):
+                    continue
+                yield row, f, b, rates[f] + sum(rates[m] for m in row) + 16*b
+
+    for row, f, b, bill in profiles(15, (0, *range(2, 15)), 2, 14, True):
+        check(bill < 544, ('fifteen', row, f, b, bill))
+        if f >= 3 and (f != 3 or max(row) + b <= 13) and bill >= 512:
+            sparse = 0 in row and any(m <= 3 and m + f > 15 for m in row)
+            check(sparse or (f == 3 and row == (9, 9, 9)), ('exceptions', row, f, b))
+    for row, f, b, bill in profiles(9, range(10), 2, 9, False):
+        check(bill <= 274 or (f == 9 and 9 in row), ('nine', row, f, b, bill))
+
+    # Pair and singleton parities, even total trace modulo 4, zero/nonzero mark count.
+    for a, b, c, x, y, z in product(range(2), repeat=6):
+        p, q = a + b + c, x + y + z
+        if any((p + v) % 2 != u for u, v in ((a, x), (b, y), (c, z))):
+            continue
+        for m, marked in product((0, 2), (False, True)):
+            if not marked and q:
+                continue
+            free = ((m + 2*p)//2) % 2
+            g = m//2
+            r = 1 if marked else g
+            check(3*free + q + g <= p + 4*r and 6*free + q <= 2*p + 6*r,
+                  ('residue', a, b, c, x, y, z, m, marked))
+
+    def save(r, x):
+        return min(4*x, 8*max(0, r-x))
+
+    maxima = []
+    for n in (15, 16, 17):
+        top = max(bill for _, _, _, bill in profiles(n, range(2, n), 0, n-3, True))
+        check(top <= 2*rates[n], ('extended rate', n, top))
+        maxima.append(top)
+    check(maxima == [563, 611, 657], maxima)
+    for n, rate in enumerate(rates):
+        check(9*rate + 6*save(17, n) <= 176*n, ('base 17', n))
+    margin = min(3*8*2**4*(3*256 + f - s) + 3*save(17*3**4, 2**4*f)
+                 - (88 + 12*4)*2**4*f for f, s in product(range(61), range(512)))
+    check(margin == 1176, ('9D cutoff', margin))
+    print(f"Appendix BH: profiles and residues OK; maxima {maxima}; 9D margin {margin}")
+
+
 def nova():
     """Check the covered-bit recurrence, slope base and nine-dimensional cutoff."""
     maxima = {13: 0, 14: 0}
@@ -2044,6 +2100,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    opal()
     nova()
     mint()
     lime()

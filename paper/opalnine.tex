@@ -1,0 +1,44 @@
+\subsection{Rigidity at the nine-occurrence equality}
+\label{sec:opalnine}
+
+\begin{theorem}\label{th:opalnine}
+Suppose $B$ is any even list of length nine in dimension $D$
+with $\Omega(B)\ge9\cdot2^D$. On each coordinate either all
+nine sides are pairs or all nine are the same singleton.
+In particular, if $B$ has multiplicities zero or two and
+$\beta(B)\ge9\cdot2^D$, then any coordinate with at most
+three singleton occurrences has none.
+\end{theorem}
+\begin{proof}
+In dimension zero there is no coordinate to consider.
+Fix any coordinate in dimension $D=d+1$, set $T=2^d$ and
+use the notation of Theorem~\ref{th:novarate}. Write $f$ for
+the number of singleton sides, $x,y,z$ for the fixed child
+lengths, and $b$ for the smallest omitted-letter pair count.
+If $f=0$ there is nothing to prove. The singleton projection
+is even, ruling out $f=1$. Thus
+\[
+  2\le f\le9,\quad f+x+y+z=18,\quad 0\le x,y,z\le9,\quad
+  3b+f\le9,\quad 2b\le\min(x,y,z).
+\]
+No change assumption is needed: in particular a restriction
+of length nine is allowed.
+
+By \eqref{eq:novacharge} and the covered-window bounds for
+the four children,
+\[
+ 288T\le 16\Omega(B)
+      \le T\bigl(B_f+B_x+B_y+B_z+16b\bigr).
+\]
+The parenthesis is at most $274$ unless $f=9$ and one
+restriction has length nine. For the integer check enumerate
+$x,y,z\in\{0,\ldots,9\}$ with $9\le x+y+z\le16$, substitute
+$f=18-x-y-z$, and take
+$b=\min(\lfloor(9-f)/3\rfloor,\lfloor\min(x,y,z)/2\rfloor)$.
+In the sole remaining profile, every side is a singleton and
+the same letter survives in all nine occurrences. The last
+assertion uses $\beta(B)\le\Omega(B)$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalNine.table},
+\texttt{shape}, \texttt{pure}.\par}

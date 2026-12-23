@@ -1,0 +1,35 @@
+\subsection{Short slices at minimal ordinary size}
+\label{sec:opalshort}
+
+\begin{lemma}\label{lem:opalshort}
+Suppose $(A,M)$ has price below $2^D$ and no cheaper-than-floor
+mixed cover in dimension $D$ has fewer ordinary occurrences.
+On each coordinate, the ordinary singleton count is not two,
+and if it is three the three singleton letters are distinct.
+In addition, no fixed-letter restriction has exactly two
+ordinary occurrences. These conclusions apply whenever
+$|A|=16$ and the price is below $2^D$.
+\end{lemma}
+\begin{proof}
+The mergers of Lemma~\ref{lem:opalmerge} use only this minimality
+of the ordinary count. For the further assertion, fix a letter
+$v$ and suppose that exactly two ordinary occurrences survive.
+Their projected indicators agree, since their sum is even
+everywhere. Denote their common tail by $C$ and their original
+sides on this coordinate by $r,t$, both containing $v$.
+
+If $r=t$, replace both occurrences by one mask. Otherwise
+$r\cap t=\{v\}$ and $(r\cup t)\setminus\{v\}$ has size one or
+two. Use a mask with side $\{v\}$ and an ordinary occurrence
+with side $(r\cup t)\setminus\{v\}$, both with tail $C$.
+This preserves the mixed equation, does not raise price, and
+strictly decreases the ordinary count. For sixteen ordinary
+occurrences the minimality hypothesis follows from the floor
+through fifteen.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalMerge.Smaller},
+\texttt{OpalMerge.notTwoOf}, \texttt{OpalMerge.threeOf},
+\texttt{OpalShort.doubleOf}, \texttt{OpalShort.notTwo},
+\texttt{OpalShort.three}, \texttt{OpalShort.double},
+\texttt{OpalShort.two}.\par}

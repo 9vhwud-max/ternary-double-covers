@@ -1,0 +1,39 @@
+\subsection{A short fixed-letter restriction with a singleton}
+\label{sec:opalsmall}
+
+\begin{lemma}\label{lem:opalsmall}
+Let $(A,M)$ be mixed with $|A|=15$ and $|A|+|M|<2^D$.
+Suppose that on coordinate $i$ some ordinary occurrence has
+side $\{v\}$, and at most one type of ordinary pair side
+contains $v$. Then the ordinary restriction at $v$ has at
+least four occurrences.
+\end{lemma}
+\begin{proof}
+Call an occurrence participating if its side contains $v$.
+Its projection is counted in the restriction, which is even.
+One participating occurrence is therefore impossible.
+Write $rX$ for the indicator of the box with side $r$ at $i$
+and projected indicator $X$.
+
+With two participating occurrences the projected indicators
+are identical, say $Z$, so their sum is $(r+t)Z$, where at
+least one of $r,t$ is the singleton. As indicators,
+$r+t$ is twice the singleton $\{v\}$ plus at most one other
+singleton. Thus we can use one mask and at most one ordinary
+occurrence instead.
+
+With three participating occurrences, two share a side $r$
+since only two side types are possible. Write the three boxes
+as $rX,rY,tZ$. Evenness of $X+Y+Z$ gives the pointwise identity
+\[
+             rX+rY+tZ=2rXY+(r+t)Z .
+\]
+The first term takes at most one mask: the actual intersection
+of the first two boxes, omitted if empty. The other term uses
+the preceding replacement, since one of $r,t$ is $\{v\}$.
+In both cases the price does not increase, and the ordinary
+list becomes strictly shorter. This contradicts
+Theorem~\ref{th:novafloor}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.OpalSmall.exclude}.\par}

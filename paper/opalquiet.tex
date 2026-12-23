@@ -1,0 +1,64 @@
+\subsection{Removing quiet coordinates at fifteen occurrences}
+\label{sec:opalquiet}
+
+\begin{lemma}\label{lem:opalstrip}
+Let $L$ have length fifteen and point multiplicities zero
+or two in dimension $D$. Suppose that on each coordinate
+either every side is a pair or all sides are the same singleton.
+Then $\beta(L)<17\cdot2^D$.
+\end{lemma}
+\begin{proof}
+Deleting a common singleton preserves the point multiplicities
+of the active slice and leaves the same alternatives on the
+other axes. Every projected window has four lifts: the free
+lift and the fixed lift at that letter reproduce the projected
+trace, and the other two traces vanish. Thus deletion preserves
+$\beta(L)/2^D$. After stripping all such coordinates, apply
+the affine distance estimate following
+Theorem~\ref{th:novapoint}. In the remaining dimension $r$,
+the all-pair list $L'$ satisfies
+\[
+ 48\beta(L')\le(39\cdot15+15^2)2^r=810\cdot2^r
+                  <48\cdot17\cdot2^r ,
+\]
+using $2\sum_{b<c}J(b,c)=15\cdot2^r$.
+\end{proof}
+
+\begin{theorem}\label{th:opalquiet}
+Suppose $(A,M)$ is mixed in dimension $d+1$, $|A|=15$,
+$|A|+|M|<2^{d+1}$ and \eqref{eq:kitelocal} holds. Assume
+the following changing-axis bound: a list of length fifteen
+with point multiplicities zero or two and at least two
+singletons on some changing axis has normalized bit count
+strictly below $17$. Then every coordinate of $A$ changes.
+\end{theorem}
+\begin{proof}
+Put $T=2^d$. On any quiet coordinate $i$, project the three
+singleton classes separately, obtaining lists $L_j$ of lengths
+$a_j$ with $f=\sum_j a_j\le15$. They have multiplicities zero
+or two. The quiet-axis demand of \texttt{KiteCore.demand} gives
+\[
+                        T(f+2)\le\sum_j\beta(L_j).
+\]
+If all $a_j\le14$, Theorem~\ref{th:novarate} implies
+$8\beta(L_j)\le T(8a_j+15\mathbf1_{a_j\ge9})$.
+At most one class qualifies for the extra allowance, leaving
+$8\sum_j\beta(L_j)\le T(8f+15)$, a contradiction. Consequently
+every quiet coordinate has a common singleton side.
+
+If even one quiet coordinate exists, its mask singleton count
+$u$ satisfies $u+15+2\le T$ by \eqref{eq:kitelocal}.
+On the free windows the mixed parity equation gives
+$T^2\le F_i(A)+Tu$, so $F_i(A)\ge17T$. The free bit is the
+parity of the three fixed bits, whence
+$\beta(A)\ge2F_i(A)\ge17\cdot2^{d+1}$.
+By the assumed bound every changing axis now has fewer than
+two singleton occurrences. Exactly one is impossible because
+the projected singleton list is even. Thus each changing
+coordinate is all-pair and every other coordinate has a common
+singleton, contradicting Lemma~\ref{lem:opalstrip}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{OpalQuiet.strip},
+\texttt{thin}, \texttt{concentrated}, \texttt{aligned},
+\texttt{changes}.\par}

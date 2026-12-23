@@ -18,6 +18,18 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除十五盒反例，十六盒只剩单位亏损（[附录 BH](paper/opal.tex)）
+
+设 $D$ 维混合覆盖逐点满足 $n_A+2n_M=2$，$s=|A|$ 为普通盒数，$m=|M|$ 为掩码数。无论掩码怎样补全，均有：
+
+$s\le15\ \Longrightarrow\ s+m\ge2^D,\qquad s\le16\ \Longrightarrow\ s+m\ge2^D-1.$
+
+- **十五盒。** 特别排除了 $(D,s,m)=(13,15,8176)$。唯一危险的非纯双元素侧分布有三个单元素侧，三个固定切片各有九个普通盒。要有亏损，三个切片必须同时取等，同一类的四个投影盒还必须没有共同标记。然而其中一个九盒切片取等就强制这四个投影盒全部由双元素侧组成，任意两个在某个点相交。
+- **十六盒。** 若普通盒数至多十六的最低维反例出现在 $D\ge15$，则每轴或全是双元素侧，或所有普通盒共用同一个单元素侧。至少有一个这样的共同单元素侧轴，其三个固定切片都恰好花费 $2^{D-1}$，这一轴恰有 $2^{D-1}-18$ 个掩码使用单元素侧。这未排除单位亏损。
+- **任意盒数。** 对长度 $l$ 的任意偶重数列表，取 $R_k=17(3/2)^k\ge l$，则 $72\Omega/2^D+3\min(4l,8(R_k-l))\le(88+12k)l$。按侧的类型和字母分别统计奇偶性，并保留同类重复标记造成的损失，得到九维原猜想的反例在**每个坐标上至少有 61 个单元素侧**。若某轴恰有 61 个，盒数只能是 509、510 或 511；该轴的修正项 $\Gamma_i\le1333$。
+
+Lean：[十五盒定理](Ternary/Opal.lean) · [分类奇偶约束](Ternary/OpalResidue.lean) · [支撑交叠](Ternary/OpalCollision.lean) · [等比分段法](Ternary/OpalScale.lean) · [不限盒数的轴估计](Ternary/OpalAxis.lean) · [十六盒亏损上限](Ternary/OpalGap.lean)。
+
 ## 十三盒与十四盒的有限判定（[附录 BG](paper/nova.tex)）
 
 **两组混合覆盖都不存在：** 十一维的 13 个普通盒加 2034 个掩码，以及十二维的 14 个普通盒加 4081 个掩码。更一般地，若普通盒列表 $A$ 和掩码列表 $M$ 逐点满足 $n_A+2n_M=2$，则
@@ -427,7 +439,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4230 个声明的公理依赖。3996 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，40 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，150 个仅用 `propext`，1 个仅用 `Quot.sound`，20 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4313 个声明的公理依赖。4078 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，41 个仅用 `propext` 和 `Quot.sound`，23 个仅用 `propext` 和 `Classical.choice`，150 个仅用 `propext`，1 个仅用 `Quot.sound`，20 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -452,6 +464,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BH](paper/opal.tex) proves the mixed floor through fifteen ordinary occurrences in every dimension. At sixteen, the price is at worst one below the floor. The unrestricted parity correction and the new geometric estimate force at least 61 singleton sides per axis in a nine-dimensional counterexample. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 

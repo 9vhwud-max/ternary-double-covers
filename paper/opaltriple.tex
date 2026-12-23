@@ -1,0 +1,26 @@
+\subsection{The covered statistic of an even triple}
+\label{sec:opaltriple}
+
+\begin{lemma}\label{lem:opaltriple}
+For any list $S$ of three boxes with even point multiplicities
+in dimension $d$,
+\[
+                      4\Omega(S)\le 6\cdot 2^d+\beta(S).
+\]
+\end{lemma}
+\begin{proof}
+Without a tricolour coordinate, Corollary~\ref{cor:novachecker}
+gives $2\Omega(S)\le3\cdot2^d$. Otherwise choose a tricolour
+coordinate. Each pair side occurs once, and each fixed-letter
+restriction consists of two projected occurrences. Their
+indicators agree pointwise by evenness. Hence on every child
+window their traces agree, say both are $v$. The second bit of
+$2v$ is precisely the indicator that at least one is marked,
+so $\Omega=\beta$ for the child. On the free windows no occurrence
+is marked since all sides on the chosen coordinate are pairs.
+Thus $\Omega(S)=\beta(S)$ in this case. The covered-bit rate
+at length three gives $\Omega(S)\le2\cdot2^d$, as required.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.OpalTriple}:
+\texttt{two}, \texttt{tricolour}, \texttt{bound}.\par}

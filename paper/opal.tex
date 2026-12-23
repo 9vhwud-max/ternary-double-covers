@@ -1,0 +1,190 @@
+\section{The fifteen-box threshold and parity within side classes}
+\label{app:opal}
+
+For a mixed cover, write $s=|A|$ for the number of ordinary
+occurrences and $m=|M|$ for the number of masks. Thus
+$n_A+2n_M=2$ pointwise. Write $N=2^D$. We prove
+\[
+ \boxed{\quad s\le15\ \Longrightarrow\ s+m\ge N,\qquad
+              s\le16\ \Longrightarrow\ s+m\ge N-1.\quad}
+\]
+The obstruction at fifteen is not a deficiency in any single
+child bound. Three restrictions of length nine could each take
+their maximum price in the numerical recursion. But equality
+would require a class of four actual boxes to have disjoint
+marks, while the geometry of a maximizing child forces a
+common mark. We first isolate this profile, then prove the
+incompatibility. The parity inequalities used to do so also
+give estimates without a size cutoff.
+
+\input{opalmerge.tex}
+\input{opalsmall.tex}
+
+\subsection{A numerical reduction on a changing coordinate}
+\label{sec:opalprice}
+
+Use $D=d+1$, $T=2^d$, and the counts $p_j,q_j,x_j,f,b$
+of Theorem~\ref{th:novarate}. A coordinate changes if two
+ordinary occurrences intersect and have different sides there.
+Otherwise it is quiet.
+
+\begin{lemma}\label{lem:opalprice}
+Let $A$ have length fifteen and point multiplicities zero or two.
+If a changing axis has $f\ge2$, then $\beta(A)<17N$.
+Suppose also that $(A,M)$ is mixed with price below $N$.
+If $f\ge3$ on this changing axis, then
+\[
+       f=3,\qquad (q_j,p_j,x_j)=(1,4,9)\quad(j=0,1,2).
+\]
+\end{lemma}
+\begin{proof}
+Just as in Lemma~\ref{lem:novachange}, $f$ and each $x_j$
+are strictly less than fifteen. No $x_j$ is one because each
+restriction is even. Write $(x,y,z)=(x_0,x_1,x_2)$ and $w=\max(x,y,z)$.
+Since a class omitting a given letter cannot survive there,
+\[
+ f=30-x-y-z,\qquad b\le b_0:=
+ \min\{\lfloor(15-f)/3\rfloor,\lfloor\min(x,y,z)/2\rfloor,15-w\}.
+\]
+Use \eqref{eq:novacharge} and Theorem~\ref{th:novarate} on
+the four children to get
+\[
+ 16\beta(A)\le16\Omega(A)\le T Q(b),\qquad
+ Q(c)=B_f+B_x+B_y+B_z+16c .
+\]
+For clarity, the complete integer check takes the $15^3$
+ordered triples from $\{0,\ldots,14\}^3$, discarding those
+with an entry one or with $f\notin[2,14]$. First
+$Q(b_0)<544$, which proves the strict bound.
+
+For the second assertion the mixed demand is $\beta(A)\ge16N$,
+so $Q(b)\ge512$. When $f=3$, Lemma~\ref{lem:opalmerge} and
+$x_j+p_j+f=15+q_j$ imply $x_j+p_j=13$.
+Consequently use $w\le13$ and replace $b_0$ by
+$\min(b_0,13-w)$ in this case only. For $f\ge3$ the same
+check leaves just the following alternatives at price at least
+$512$: either $f=3$ and $x=y=z=9$, or there are distinct
+letters $a,v$ with
+\[
+                        x_a=0,\qquad x_v\le3,\qquad x_v+f>15.
+\]
+In the latter case all pairs omit $a$ and $q_v>0$, contradicting
+Lemma~\ref{lem:opalsmall}. In the former case the balance
+identities give the stated class sizes.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Opal.table}, \texttt{price},
+\texttt{weak}. The integer check uses kernel reduction.\par}
+
+\input{opalquiet.tex}
+
+For a losing mixed cover with $s=15$ satisfying
+\eqref{eq:kitelocal}, Lemma~\ref{lem:opalprice} supplies the
+hypothesis of Theorem~\ref{th:opalquiet}. Thus every coordinate
+changes. Evenness of the singleton projection precludes $f=1$,
+and Lemma~\ref{lem:opalmerge} excludes $f=2$. Hence each
+coordinate is all-pair or has the displayed three-singleton
+profile (\texttt{Opal.shape}).
+
+\subsection{Parity within projected side classes}
+\label{sec:opalresidue}
+
+For any list $B$ in dimension $d$, define
+\[
+    r(B)=\sum_x(q_B(x)\bmod 2),\qquad
+    T|B|-r(B)=2\sum_x\lfloor q_B(x)/2\rfloor .
+\]
+The identity holds because every occurrence marks $T$ windows.
+In particular $r(B)=T$ for a single occurrence, and equality
+$r(B)=T|B|$ requires at most one mark at every window.
+
+On axis $i$ project each of the six ordinary side classes
+separately. Denote the lists for the pairs omitting $j$ by
+$P_j$, those for singletons at $j$ by $S_j$, and the full
+projected singleton list by $S$. Set
+\[
+           P=\sum_j r(P_j),\quad R=\sum_j r(S_j),\quad F=F_i(A).
+\]
+Here $F$ counts second bits, not covered windows.
+\begin{lemma}\label{lem:opalresidue}
+On every axis of every even list, of arbitrary length,
+\begin{equation}\label{eq:opalresidue}
+ 3F+R+\beta(S)\le P+4\Omega(S),\qquad
+ 6F+R\le 2P+6\Omega(S).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a tail window. Write $a_j,t_j$ for the parities of the
+mark counts in $P_j,S_j$, respectively, and put
+$p=\sum_j a_j$, $t=\sum_j t_j$, $k=p\bmod2$.
+Let $g=b_S(x)$, $\sigma=\sigma_S(x)$ and $h=b_A(x^*)$,
+where the star denotes the free lift. The three fixed traces
+are even, so $a_j\equiv k+t_j\pmod2$ for each $j$.
+The free trace doubles all projected pair traces and leaves
+the singleton traces unchanged. Thus $h\equiv g+k\pmod2$.
+
+If $k=0$, then $h=g$ and $p=t$, so both pointwise
+inequalities follow from $g\le\sigma$. Otherwise $h+g=1$,
+$p+t=3$ and $p\ge1$. If $\sigma=0$, then $t=g=0$,
+so $p=3$ and both inequalities are equalities. If $\sigma=1$,
+then $3h+g\le3$, $t\le2$ and $2p\ge2$ give
+$3h+t+g\le p+4$ and $6h+t\le2p+6$.
+Summing proves \eqref{eq:opalresidue}.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Opal.cap}, \texttt{one},
+\texttt{refund}, \texttt{localPrice}, \texttt{residues}.\par}
+
+\input{opaltriple.tex}
+\input{opalnine.tex}
+\input{opalcollision.tex}
+
+\subsection{Three tight restrictions cannot coexist}
+\label{sec:opalfloor}
+
+\begin{theorem}\label{th:opalfloor}
+A mixed cover with at most fifteen ordinary occurrences has
+price at least $2^D$. In particular $(D,s,m)=(13,15,8176)$
+is impossible.
+\end{theorem}
+\begin{proof}
+Induct on dimension. The zero-dimensional case is immediate.
+Suppose the price is below $N$; by Theorem~\ref{th:novafloor}
+we need only consider $s=15$. The three fixed restrictions
+on each axis cost at least $T$ by induction. Their sum gives
+\eqref{eq:kitelocal}. Hence every axis has at most three
+singletons, and if any occur we have the profile of
+Lemma~\ref{lem:opalprice}.
+
+Fix such a coordinate. We have $R=3T$ and $P\le12T$.
+Substitute Lemma~\ref{lem:opaltriple} into the first
+inequality of \eqref{eq:opalresidue}:
+\[
+     3F+3T\le P+4\Omega(S)-\beta(S)\le P+6T\le18T.
+\]
+Thus $F\le5T$. Each of the three restrictions $B_j$ has
+$\beta(B_j)\le9T$ by $B_9=144$ in the old table. Summing,
+\[
+              32T\le\beta(A)=F+\sum_j\beta(B_j)
+                        \le5T+27T=32T .
+\]
+The left inequality is the demand for a loss of at least one.
+Equality forces both $\beta(B_0)=9T$ and $P=12T$.
+In particular $r(P_1)=4T$, forbidding any repeated mark in
+that class. Lemma~\ref{lem:opalcollision} gives just such a mark.
+
+It follows that all ordinary sides are pairs. The nonempty
+skeleton barrier gives price at least $N+1$, a contradiction.
+Finally $15+8176=2^{13}-1$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.Opal}:
+\texttt{saturated}, \texttt{impossible}, \texttt{throughFifteen},
+\texttt{sixteen}, \texttt{no8176}.\par}
+
+\input{opalbase.tex}
+\input{opalaxis.tex}
+\input{opalshort.tex}
+\input{opalprofile.tex}
+\input{opaldeep.tex}
+\input{opalgap.tex}

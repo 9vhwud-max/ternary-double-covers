@@ -1,0 +1,39 @@
+\subsection{Merging repeated singleton letters at fifteen occurrences}
+\label{sec:opalmerge}
+
+\begin{lemma}\label{lem:opalmerge}
+Let $(A,M)$ be a mixed cover in dimension $D$ with $|A|=15$
+and $|A|+|M|<2^D$. On any coordinate the ordinary singleton
+count $f$ cannot be two. If $f=3$, each of the three letters
+occurs exactly once as a singleton.
+\end{lemma}
+\begin{proof}
+The projected singleton list is even. Indeed, sum the ordinary
+multiplicities along a line parallel to the chosen axis: a pair
+side contributes an even amount, leaving the parity of the
+singleton projections. Every replacement below preserves the
+mixed equation, does not increase price and leaves fewer than
+fifteen ordinary occurrences, contradicting the fourteen-box floor.
+
+With two singleton occurrences their projected indicators are
+equal everywhere. For different letters, merge the two into one
+ordinary box using the pair of letters and either projection.
+For equal letters replace both occurrences by a mask.
+
+With three occurrences, suppose two use the same letter $x$
+and the third uses $y$, possibly $x$ again. Denote their
+projected indicators by $a,b,c$ in that order. Evenness gives
+\[
+                         a+b=c+2ab .
+\]
+Use one mask at $x$ with the intersection of the first two
+projections as its tail, omitting this mask if the intersection
+is empty. The remaining multiplicity consists of two copies
+of the third projection, at $x$ and $y$ respectively. Merge
+these by the same two-letter rule. This excludes both a triple
+letter and a repeated pair of letters.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ternary.OpalMerge}:
+\texttt{obstruction}, \texttt{notTwo}, \texttt{meet},
+\texttt{noRepeat}, \texttt{witnesses}, \texttt{three}.\par}
