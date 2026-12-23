@@ -18,6 +18,14 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四维最优值多一盒时的支撑限制（[附录 BQ](paper/xylem.tex)）
+
+四维恰好 22 个盒子时，同时检查四个方向的切片，按坐标置换至多剩 **33 种支撑表、12 种秩分布**。这是必要条件清单，并不声称每种都能实现。由此得到 8 条对盒数没有限制的四维不等式，并提升到五维。例如五维最优覆盖中，若 $x_i$ 表示有 $i$ 个双元素侧的盒数，则
+
+$21x_0+42x_1+52x_2+40x_3\ge926.$
+
+这就排除了三个候选前缀 $(0,3,12,4),(0,5,9,5),(0,3,14,1)$。见 `Xylem.near`、`Xylem.histograms`、`Xylem.rates` 和 `Xylem.cone5`。
+
 ## 交叉切片：三维十二盒的 13 种支撑表（[附录 BP](paper/wren.tex)）
 
 三维、恰好 12 个盒子时，按坐标置换归类，双元素侧的支撑计数表恰有 **13 种**。这不是说覆盖本身只有 13 个等价类。每种都有 Lean 核验的实际覆盖见证。
@@ -516,7 +524,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4547 个声明的公理依赖。4297 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，46 个仅用 `propext` 和 `Quot.sound`，25 个仅用 `propext` 和 `Classical.choice`，157 个仅用 `propext`，1 个仅用 `Quot.sound`，21 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4605 个声明的公理依赖。4336 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，47 个仅用 `propext` 和 `Quot.sound`，30 个仅用 `propext` 和 `Classical.choice`，166 个仅用 `propext`，1 个仅用 `Quot.sound`，25 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -542,7 +550,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
+[Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 

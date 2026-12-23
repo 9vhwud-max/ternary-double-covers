@@ -1,0 +1,153 @@
+\section{Four-dimensional near minima and eight prices}
+\label{app:xylem}
+
+A cover of size $22$ in dimension four is only one occurrence
+above the optimum. Its four families of three sections give a useful
+filter for the supports even though not all sections need be optimal.
+All statements here concern the original exact double covers; the
+number of occurrences is not a bound on the ordinary part of a
+mixed cover.
+
+\begin{theorem}\label{th:xylem}
+Up to coordinate permutations the pair-support table of every
+four-dimensional exact double cover of size $22$ belongs to the
+following list. The entries are in binary order, starting with
+the empty support and with the first coordinate the low bit.
+\[
+\begin{array}{lll}
+0000004433020204&0000004333030204&0000004033040404\\
+0000004433000044&0000003434020204&0000034130050204\\
+0000034130040304&0000034030050304&0000034030040404\\
+0000034130040034&0000034030050034&0000034030040044\\
+0000000533303005&0000000433313005&0000033030053005\\
+0000034030052005&0000034030230025&0000034032030205\\
+0004200030000544&0004200030002335&0000000671111005\\
+0000000890000005&0000000690020005&0000002590000006\\
+2000005003040404&2000004004040404&2000004204020224\\
+2000000503304005&2000000403314005&2000000403304105\\
+2000000422223005&2000000442202006&2000000680000006
+\end{array}
+\]
+Consequently the rank vector $(x_0,x_1,x_2,x_3,x_4)$ belongs to
+\[
+\begin{array}{lll}
+(0,3,7,8,4)&(0,3,9,5,5)&(0,5,4,9,4)\\
+(0,5,6,6,5)&(0,7,3,7,5)&(0,9,0,8,5)\\
+(0,9,2,5,6)&(2,0,8,8,4)&(2,0,10,5,5)\\
+(2,2,7,6,5)&(2,4,6,4,6)&(2,8,0,6,6)
+\end{array}
+\]
+Both lists are upper lists; there is no assertion of realizability.
+\end{theorem}
+
+\begin{proof}
+Write $(a,b,c,t,z)$ for the rank vector. Start with
+\[
+ a+b+c+t+z=22,\qquad a+2b+4c+8t+16z=162,
+\]
+\[
+ 3a+2b\ge6,\quad 2a+2b+c\ge12,\quad b+2c+3t+4z\ge44.
+\]
+The first two inequalities are layer sums, and the last follows
+by adding the lower bound $11$ on all twelve three-sections.
+There are $64$ initial rank vectors.
+
+Write $i,j,k,l$ for the four rank-one entries and $p,q,r,s,u,v$
+for the rank-two entries in the order $01,02,03,12,13,23$.
+Among coordinate permutations minimize
+\[
+ 5000(3i+2j+k)+200p+100q+3r+2s+u.
+\]
+In particular $i\le j\le k\le l$. When adjacent entries are
+equal, the corresponding comparison, in lexicographic order, is
+\[
+ (q,r)\le(s,u),\qquad (p,u)\le(q,v),\qquad (q,s)\le(r,u),
+\]
+respectively. These follow by swapping those two axes, since
+the rank-two total is at most $22$.
+Enumerate compositions of $b,c$ with these restrictions. Apply
+the row price, the blank-pair exclusion and the exclusion of a
+rank-one entry of one at $a=0$ from Appendix~\ref{app:wren}.
+
+For each axis let $A,B$ be the two halves of the table, for
+supports not containing and containing the axis, respectively,
+with that axis then deleted. Put $U=A+2B$, $V=A+B$. The
+three section tables sum to $U$ and are individually bounded
+by $V$. Let $H$ be the sum of $U$, so $H=22+\sum B$.
+Write $h,y_1,y_2,y_3$ for the first two ranks of $U$.
+Two inexpensive tests bound $H$ before distributing the triples:
+\begin{enumerate}
+\item $H=33$ requires $h=0$, all $y_j$ divisible by three and
+$\sum y_j=9$.
+\item $H=34$ requires all $y_j\not\equiv1\bmod 3$, and either
+$h=0$ and $\sum y_j\le13$, or $h\in\{2,6\}$ and $\sum y_j\le8$.
+\end{enumerate}
+Indeed the first case uses three size-$11$ sections, each having
+three occurrences on just one rank-one support, four on its
+complement and four on the full support. The second uses two such
+sections and one of the size-$12$ tables of Appendix~\ref{app:wren}.
+A lower bound for $H$ gives an upper bound on the triple count
+omitting the axis, since this is the only missing triple in $B$.
+
+Enumerate the four triple counts with sum $t$ under these caps.
+Now check each cut. For $H\ge39$ impose no further condition.
+Otherwise the shortest section $X$ has size $11$ or $12$, the
+latter only for $H\ge36$. Try its three or $55$ labelled
+possibilities. Require $X\le V$ and
+$h\le X_\varnothing+4\lfloor V_\varnothing/2\rfloor$, since both
+other point counts are even. If $H-|X|\ge26$ this suffices for
+our test. Otherwise the next shortest section $Y$ has size at
+most $12$, so try the same lists with $2|Y|\le H-|X|$.
+Require
+\[
+ Y\le V,\quad X+Y\le U,\quad Z=U-X-Y\le V
+\]
+and impose the three-dimensional tests of Appendix~\ref{app:wren}
+on $Z$, with no size assumption on $Z$.
+This leaves $44$ ordered hits, contained in the permutations
+of the $33$ displayed tables. The finite implications, closure
+under the three swaps, and the rank-vector projection are checked
+in Lean.
+\end{proof}
+
+\subsection{Prices for all sizes}
+
+For every four-dimensional cover, each row on the left below gives
+$P x_0+Q x_1+R x_2+S x_3\ge M$. For every five-dimensional cover
+of size $m$, the corresponding row on the right gives
+$L m+A x_0+B x_1+C x_2+D x_3\ge N$.
+{\small\setlength{\arraycolsep}{3.5pt}
+\[
+\begin{array}{rrrrr|rrrrrr}
+ P&Q&R&S&M&L&A&B&C&D&N\\ \hline
+9&8&6&6&108&48&-24&-20&-17&-12&1539\\
+13&10&4&0&58&0&65&66&52&24&870\\
+27&26&20&20&354&320&-175&-142&-116&-80&10170\\
+29&26&20&8&282&128&21&42&52&40&6174\\
+115&118&92&88&1590&1408&-789&-618&-484&-328&45234\\
+297&306&244&104&3378&1664&-127&258&500&424&75942\\
+305&354&276&184&4290&2944&-1327&-734&-332&-184&109062\\
+423&494&396&216&5742&3456&-1233&-418&140&216&138618
+\end{array}
+\]}
+\begin{proof}
+At size $21$ use $(0,9,0,6,6)$, and at size $22$ use
+Theorem~\ref{th:xylem}. At size at least $23$ each inequality
+follows by integer linear arithmetic from that size bound,
+nonnegativity, volume $162$ and the first two layer inequalities
+in the proof above. For the right-hand column group, sum the
+corresponding left-hand price over all fifteen sections.
+A rank-$k$ box contributes to $5-k$ sections at rank $k$ and
+to $2k$ sections at rank $k-1$. Substitute
+\[
+ 16x_4=32m-486-31x_0-30x_1-28x_2-24x_3
+\]
+and cancel common factors.
+\end{proof}
+For example, at the minimum $m=41$ the first and fourth rows give
+\[
+ 24x_0+20x_1+17x_2+12x_3\le429,\qquad
+ 21x_0+42x_1+52x_2+40x_3\ge926.
+\]
+The latter alone rules out the three initial segments
+$(0,3,12,4),(0,5,9,5),(0,3,14,1)$.

@@ -138,6 +138,7 @@ import Ternary.TideAverage
 import Ternary.UmbraFloor
 import Ternary.ValeFloor
 import Ternary.WrenGate
+import Ternary.XylemLift
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -325,6 +326,8 @@ import Ternary.WrenGate
 * `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Vale.reuse`, `five`, `roll23`: two extra projected boxes and two exact empty faces.
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
+* `Ternary.Xylem.near`, `histograms`: upper lists for four-dimensional covers of size 22.
+* `Ternary.Xylem.rates`, `cone5`: eight simultaneous four- and five-axis prices.
 * `Ternary.Wren.one_forces_two`, `row_price`: simultaneous section constraints in all dimensions.
 * `Ternary.Wren.twelve`, `not_independent`: 13 support types at size 12 in dimension three and a false marginal.
 * `Ternary.Opal.throughFifteen`, `no8176`: joint parity and the fifteen-occurrence floor.

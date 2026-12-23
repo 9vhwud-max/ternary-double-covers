@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4297
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4336
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -271,8 +271,27 @@ jobs:
           grep -Fxq "'Ternary.Tide.countUnit' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Tide.flip' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Wren.diag' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 4547
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4547
+          grep -Fxq "'Ternary.Xylem.wt_add' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Xylem.plus_comm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.plus_assoc' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.cancel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.fits_add' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.pt_add' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Xylem.pt_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.Row.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.Row.back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.Row.size' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Xylem.Row.dual_ok' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.raw_view' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Xylem.select_ok' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Xylem.rank_count' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Xylem.rank_swap0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Xylem.rank_swap1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Xylem.rank_swap2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Xylem.count' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Xylem.form_exists' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 4605
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4605
 
   independent-checks:
     runs-on: ubuntu-latest

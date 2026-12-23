@@ -731,6 +731,130 @@ def wren():
             y = [int(p[j]) for p in group]
             assert sum(y) == a+2*b and max(y) <= a+b
     print('Appendix BP: 55 labelled tables, 13 support orbits; all nine ghost planes realized')
+    return ok, uses, parts, orbit, keep
+
+
+def xylem(ok, uses, parts, orbit, keep):
+    """BQ: independent four-dimensional sieve, using BP's labelled lists."""
+    from functools import lru_cache
+
+    small = [[(0, 0, 0, 4, 3, 0, 0, 4), (0, 0, 3, 0, 0, 4, 0, 4),
+              (0, 3, 0, 0, 0, 0, 4, 4)],
+             sorted({v for w in keep for v in orbit(w)})]
+
+    @lru_cache(None)
+    def section(u, v):
+        s = sum(u)
+        if s >= 39:
+            return True
+        if s < 33:
+            return False
+        pool = [x for group in small
+                for x in group if all(a <= b for a, b in zip(x, v))]
+        for x in pool:
+            if 3*sum(x) > s or u[0] > x[0]+4*(v[0]//2):
+                continue
+            if s-sum(x) >= 26:
+                return True
+            for y in pool:
+                if 2*sum(y) > s-sum(x):
+                    continue
+                z = tuple(t-p-q for t, p, q in zip(u, x, y))
+                if all(0 <= a <= b for a, b in zip(z, v)) and all(ok(*r) for r in orbit(z)):
+                    return True
+        return False
+
+    def cut(x, i):
+        a = x[0]
+        u = [x[j]+2*x[i+j] for j in bits if j != i]
+        if any(a <= 2 and x[i] == x[j] == 0 and x[i+j] == 1 for j in bits if j != i):
+            return 99
+        if a+2*x[i]+2*sum(uses(a, x[i], x[j], x[i+j]) for j in bits if j != i) < 6:
+            return 99
+        h = a+2*x[i]
+        if h == 0 and sum(u) == 9 and all(t % 3 == 0 for t in u):
+            return 11
+        if (all(t % 3 != 1 for t in u)
+                and ((h == 0 and sum(u) <= 13) or (h in (2, 6) and sum(u) <= 8))):
+            return 12
+        return 13
+
+    def legal(x, i):
+        cols = [j for j in range(16) if not j & i]
+        return section(tuple(x[j]+2*x[j+i] for j in cols),
+                       tuple(x[j]+x[j+i] for j in cols))
+
+    bits = (1, 2, 4, 8)
+    edges = (3, 5, 9, 6, 10, 12)
+    perms = [[sum(p[i] for i in range(4) if j >> i & 1) for j in range(16)]
+             for p in permutations(bits)]
+
+    def canonical(x):
+        return min(tuple(x[j] for j in perm) for perm in perms)
+
+    def tables(a, b, c, t, z):
+        v = [0]*16
+        v[0], v[15] = a, z
+        for g in parts(b, 4):
+            if sorted(g) != list(g) or (not a and 1 in g):
+                continue
+            for i, count in zip(bits, g):
+                v[i] = count
+            for d in parts(c, 6):
+                if ((g[0] == g[1] and d[1:3] > d[3:5])
+                        or (g[1] == g[2] and (d[0], d[4]) > (d[1], d[5]))
+                        or (g[2] == g[3] and (d[1], d[3]) > (d[2], d[4]))):
+                    continue
+                for i, count in zip(edges, d):
+                    v[i] = count
+                cap = [v[i]+sum(v[j] for j in edges if j & i)+t+z-cut(v, i) for i in bits]
+                if min(cap) < 0 or sum(cap) < t:
+                    continue
+                for e in parts(t, 4):
+                    if any(y > r for y, r in zip(e, cap)):
+                        continue
+                    for i, count in zip(bits, e):
+                        v[15-i] = count
+                    if all(legal(v, i) for i in bits):
+                        yield tuple(v)
+
+    rates = [
+        (9, 8, 6, 6, 108),
+        (13, 10, 4, 0, 58),
+        (27, 26, 20, 20, 354),
+        (29, 26, 20, 8, 282),
+        (115, 118, 92, 88, 1590),
+        (297, 306, 244, 104, 3378),
+        (305, 354, 276, 184, 4290),
+        (423, 494, 396, 216, 5742)]
+    hits, profiles = set(), set()
+    raw = normal = 0
+    for a, b, c, t, z in parts(22, 5):
+        if (a+2*b+4*c+8*t+16*z != 162 or 2*a+2*b+c < 12 or 3*a+2*b < 6
+                or b+2*c+3*t+4*z < 44):
+            continue
+        raw += 1
+        for v in tables(a, b, c, t, z):
+            normal += 1
+            hits.add(canonical(v))
+            profiles.add((a, b, c, t, z))
+            assert all(p*a+q*b+r*c+s*t >= cost for p, q, r, s, cost in rates)
+    printed = """
+        0000004433020204 0000004333030204 0000004033040404
+        0000004433000044 0000003434020204 0000034130050204
+        0000034130040304 0000034030050304 0000034030040404
+        0000034130040034 0000034030050034 0000034030040044
+        0000000533303005 0000000433313005 0000033030053005
+        0000034030052005 0000034030230025 0000034032030205
+        0004200030000544 0004200030002335 0000000671111005
+        0000000890000005 0000000690020005 0000002590000006
+        2000005003040404 2000004004040404 2000004204020224
+        2000000503304005 2000000403314005 2000000403304105
+        2000000422223005 2000000442202006 2000000680000006
+    """
+    assert hits == {canonical(tuple(map(int, w))) for w in printed.split()}
+    assert (raw, normal, len(hits), len(profiles)) == (64, 44, 33, 12)
+    print('Appendix BQ: 64 initial profiles, 44 normal hits; at most 33 orbits and 12 profiles')
 
 
 def vale():
@@ -2370,7 +2494,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
-    wren()
+    xylem(*wren())
     vale()
     umbra()
     tide()
