@@ -1,0 +1,120 @@
+\section{Every five-dimensional minimum has a minimum section}\label{app:quill}
+
+Here we require no hypothesis on the first few ranks. We use the same
+five-dimensional table both to bound the search and to test the
+sections in the four directions transverse to the first cut.
+
+\begin{theorem}\label{th:quill}
+Let $L$ be any five-dimensional double cover with $41$ boxes.
+\begin{enumerate}
+\item One of its fifteen four-dimensional sections has exactly $21$
+boxes. In particular $b_j+p_{ij}\ge9$ for some $i\ne j$.
+\item If $x_0=0$ and $x_1=3$, then $x_2\ge14$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Write $K=\sum kx_k$ and $W_i=\sum_v m(i=v)$. The two prices
+\[
+ P=181x_0+122x_1+68x_2+24x_3\ge1374,\qquad
+ Q=35x_0+38x_1+36x_2+24x_3\ge690
+\]
+follow from Appendices~\ref{app:larch} and~\ref{app:yarrow}.
+Coefficient comparison gives
+\[
+ 192K+3P+Q\le576\cdot41+12\cdot486.
+\]
+Thus $K\le128$ and $\sum W_i=205+K\le333$.
+
+Suppose all fifteen sections cost at least $22$. Every $W_i$ is
+then at least $66$, and at least two are exactly $66$. Move one such
+direction to the last position and use the notation of
+\eqref{eq:cedar}: $A,B$ are the tables of occurrences single and
+paired in that direction. Write $U=A+2B$ and $V=A+B$. The actual
+sections have tables $X,Y,Z$ of size $22$ with sum $U$.
+Entry by entry we have
+\[
+ H=\max\{X,Y,Z,\lceil U/2\rceil\}\le V\le U.
+\]
+For a table $F$ put $|F|=\sum_S F_S$,
+$M_j(F)=\sum_{S\not\ni j}F_S$ and $k(F)=\sum_S |S|F_S$.
+For every intermediate $H\le F\le V$ we have
+\begin{equation}\label{eq:quillthin}
+ |F|\le41,\qquad M_j(F)\le16\ (0\le j<4),\qquad k(F)\le103 .
+\end{equation}
+Indeed $M_j(V)=82-W_j$, while $k(V)=K-|B|$ and $|B|=25$.
+
+\paragraph{Normalizing an actual triple.}
+Order the $23$ representatives of Appendix~\ref{app:aster} by
+decreasing size of their coordinate orbit, preserving the printed
+order at ties. Choose the earliest orbit realizable by a section of
+a width-$66$ cut in any putative example. Move its cut to the last
+position, and call this section $X$. An axis permutation of the
+\emph{whole} cover, leaving the last position fixed, makes $X$ the
+printed representative. Both remaining sections $Y,Z$ still belong
+to this orbit or later ones. Interchanging the last two section
+labels is harmless. This gives $332065$ trials including
+repetitions. There is no assumption that two covers with the
+same table are equivalent.
+
+\paragraph{Completing the table.}
+Starting at $H$, insert $41-|H|$ units. Use nondecreasing rank
+and break ties by binary subset index. Discard an entry exceeding
+$U$ or a failure of \eqref{eq:quillthin}. If $n>0$ units are
+still needed at $F$, the next one has rank at most
+$\lfloor(103-k(F))/n\rfloor$. This follows by averaging over the
+remaining multiset, so the procedure is exhaustive. At a leaf
+$F=V$ recover $A=2F-U$ and $B=U-F$.
+
+For each transverse direction form the two new tables $A',B'$ by
+reindexing these same $32$ entries. Put $U'=A'+2B'$ and $V'=A'+B'$.
+Keep the three tests of Appendix~\ref{app:cedar}: the width
+$|U'|\ge66$, the price $7U'_0+6U'_1+4U'_2\ge138$ (subscripts here
+are rank sums), and, for $|U'|\le67$, two labelled size-$22$
+tables below $V'$ whose residual in $U'$ is nonnegative and at
+most $V'$. At width $66$ this residual must itself be a labelled
+size-$22$ table. These tests are necessary whichever cut was
+chosen first.
+
+The Lean checks \texttt{Quill.exclusion0} through
+\texttt{Quill.exclusion22} leave no survivor. As a cross-check,
+a second enumeration with ordinary integer tuples in
+\texttt{scripts/recheck.py} counts $46013$ completed tables with
+multiplicity before testing $P$, and $23986$ after testing it.
+Even dropping the two-table test at width $67$ in this second
+enumeration leaves zero survivors. The proof does not call that
+program. It uses base-$256$ digits in the kernel, including proofs
+that the maximum, ceiling, subset sums and reconstruction are exact.
+
+Thus some section has size $21$. By the four-dimensional
+classification it has nine one-pair occurrences in a single
+direction $j$. Only boxes on $\{j\}$ and $\{i,j\}$ can supply
+them, giving $b_j+p_{ij}\ge9$.
+
+\paragraph{A parity improvement in every odd dimension.}
+Suppose $x_0=0$, $x_1=3$ in dimension $d$. Recall the centre $s$,
+choices $u_{ij}$ and residual edge costs
+$R_{ij}=p_{ij}-2(u_{ij}+u_{ji})$ from
+Appendix~\ref{app:birch}. Let $z$ count choices that are not
+reciprocated, and $z_{ij}$ indicate an unordered edge with
+exactly one choice. We have
+\[
+ z\equiv d-1\pmod2,\qquad
+ R_{ij}+z\le x_2-2(d-1)+z_{ij}.
+\]
+Indeed each reciprocal pair uses two choices, and every remaining
+choice requires one unit of residual cost. Reserve that unit on
+every edge other than the specified one.
+
+For odd $d$ this implies, for every $i\ne j$,
+\[
+       b_j+p_{ij}+2(d-1)\le x_2+4.
+\]
+If $j\ne s$ we have $b_j=0$ and at most two choices on the edge.
+If $j=s$, then $b_j=3$ and the centre makes no choice. An
+incoming choice forces $z\ge2$, so at least one unit is reserved
+elsewhere. This saves the one unit needed in the column bound.
+In dimension five the column of size at least nine therefore
+requires $x_2\ge13$. Volume modulo eight makes $x_2$ even,
+giving the stated $14$.
+\end{proof}

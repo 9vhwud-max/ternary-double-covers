@@ -18,6 +18,14 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维最优覆盖必有四维最优切片（[附录 CB](paper/quill.tex)）
+
+任取一个含 41 个盒子的五维双覆盖，15 个固定字母切片中，至少一个恰好有 21 个盒子。因此某个有序轴对 $(i,j)$ 满足 $b_j+p_{ij}\ge9$。在 $x_0=0,\ x_1=3$ 的情形下，秩二盒数进一步满足 **$x_2\ge14$**。
+
+证明先由两条价格推出总双元素侧数至多 128。若所有切片都至少有 22 个盒子，就有一个方向的三个切片同时取 22。把三张支撑表放回同一个五维覆盖后，另外四个方向没有相容的补全。核验包括所有排列的归约和增量枚举的完备性，不把 Python 输出当作 Lean 输入。另对任意奇数维证明了未互选箭头的奇偶约束和加强的列上界。
+
+Lean：[切片定理](Ternary/QuillResult.lean) · [枚举完备性](Ternary/QuillWalk.lean) · [奇数维补偿](Ternary/QuillReserve.lean)。
+
 ## 任意维无条件下界：渐近系数 19（[附录 CA](paper/pine.tex)）
 
 [主定理](Ternary/PineBound.lean) 给出 $\liminf_{d\to\infty} d f(d)/2^d\ge19$，对 $d\ge6$ 严格改进附录 AV 的未取整公式。此处的 19 是相对于 $2^d/d$ 而非 $2^d$ 的系数。
@@ -605,7 +613,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5115 个声明的公理依赖。4772 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，55 个仅用 `propext` 和 `Quot.sound`，38 个仅用 `propext` 和 `Classical.choice`，186 个仅用 `propext`，1 个仅用 `Quot.sound`，63 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5197 个声明的公理依赖。4850 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，55 个仅用 `propext` 和 `Quot.sound`，39 个仅用 `propext` 和 `Classical.choice`，186 个仅用 `propext`，1 个仅用 `Quot.sound`，66 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -630,6 +638,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CB](paper/quill.tex) finds a minimum four-dimensional section in every minimum five-dimensional cover. It also gives an odd-dimensional column estimate.
 
 [Appendix CA](paper/pine.tex) proves the leading constant 19 via transverse parity and a clique exclusion for reverse squares. [Appendix BZ](paper/oak.tex) removes the dimension cap for the strict bound with at most eight active axes. Its modular floors in dimensions six through nine are 76, 140, 259, 482. [Appendix BY](paper/nettle.tex) proves the modular bounds 41, 75, 138, 255 in dimensions five through eight and the strict threshold for exact covers with at most eight active axes through dimension sixteen. [Appendix BX](paper/mallow.tex) proves modular rigidity at 21 boxes in dimension four, a modular bound of 250 in dimension eight, and the exact-cover lower bound 2054 in dimension eleven with at most eight active axes. [Appendix BW](paper/larch.tex) proves the new bounds by closing the five-dimensional exceptions and then lifting the resulting six-dimensional price. [Appendix BV](paper/cedar.tex) excludes all three rank-two-eight profiles by simultaneous reconstruction of the five cuts. [Appendix BU](paper/birch.tex) gives a dimension-free stability estimate for rank two and thirteen necessary templates in dimension five. [Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 

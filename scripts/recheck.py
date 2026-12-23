@@ -1151,6 +1151,79 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def quill(orbits):
+    """Minimum face theorem. Use ordinary tuples, not the Lean packed-word checker."""
+    from itertools import permutations, combinations_with_replacement
+    rank = [bin(i).count('1') for i in range(32)]
+    perms = [[sum(1 << p[i] for i in range(4) if k & (1 << i))
+              for k in range(16)] for p in permutations(range(4))]
+    blocks = [(x, {tuple(x[j] for j in p) for p in perms}) for x in orbits]
+    blocks.sort(key=lambda b: -len(b[1]))
+    faces = [y for x, orbit in blocks for y in sorted(orbit)]
+    assert len(set(faces)) == len(faces) == 345
+    # A bucket for each support and each allowed upper bound.
+    buckets = [[{z for z in faces if z[i] <= k} for k in range(10)]
+               for i in range(16)]
+    cuts = [(1 << j, [t for t in range(32) if not (t >> j & 1)]) for j in range(4)]
+    tested = [0, 0, 0, 0]
+
+    def check(a):
+        tested[1] += 1
+        if sum(v*w for v, w in zip(a, prices)) < 1374:
+            return
+        tested[2] += 1
+        for bit, f in cuts:
+            u = [a[t]+2*a[t+bit] for t in f]
+            if sum((7, 6, 4, 0, 0)[rank[t]]*v for t, v in zip(f, u)) < 138:
+                return
+            if sum(u) != 66:
+                continue
+            pool = set.intersection(*(buckets[j][min(9, a[t]+a[t+bit])]
+                                      for j, t in enumerate(f)))
+            if not any(tuple(w-b-c for w, b, c in zip(u, y, z)) in pool
+                       for y, z in combinations_with_replacement(pool, 2)):
+                return
+        tested[3] += 1
+
+    def extend(start, left, room):
+        if left == 0:
+            check([2*v-t for v, t in zip(h, u)] + [t-v for v, t in zip(h, u)])
+            return
+        for pos in range(start, 16):
+            j = order[pos]
+            if rank[j]*left > room:
+                break
+            if h[j] == u[j] or any(gap[i] == 0 for i in missing[j]):
+                continue
+            h[j] += 1
+            for i in missing[j]:
+                gap[i] -= 1
+            extend(pos, left-1, room-rank[j])
+            for i in missing[j]:
+                gap[i] += 1
+            h[j] -= 1
+
+    prices = [(181, 122, 68, 24, 0, 0)[r] for r in rank]
+    order = sorted(range(16), key=rank.__getitem__)
+    missing = [[i for i in range(4) if not (j >> i & 1)] for j in range(16)]
+    skip = 0
+    for x, block in blocks:
+        for y, z in combinations_with_replacement(faces[skip:], 2):
+            tested[0] += 1
+            u = [a+b+c for a, b, c in zip(x, y, z)]
+            h = [max(a, b, c, (t+1)//2) for a, b, c, t in zip(x, y, z, u)]
+            r = 41-sum(h)
+            if r < 0:
+                continue
+            gap = [16-sum(h[j] for j in range(16) if i in missing[j]) for i in range(4)]
+            if min(gap) < 0 or sum(max(0, s-r) for s in gap) > 3:
+                continue
+            extend(0, r, 103-sum(a*b for a, b in zip(rank, h)))
+        skip += len(block)
+    assert tested == [332065, 46013, 23986, 0], tested
+    print("Appendix CB: triples / completions / bill / survivors:", *tested)
+
+
 def pine():
     """Rebuild the fourteen-square test and sample both tails of the envelope."""
     rows = [
@@ -3341,7 +3414,9 @@ if __name__ == "__main__":
     bp_faces = xylem(*wren())
     yarrow()
     zinc()
-    cedar(aster(*bp_faces))
+    twenty_two = aster(*bp_faces)
+    cedar(twenty_two)
+    quill(twenty_two)
     larch()
     mallow()
     nettle()
