@@ -18,6 +18,12 @@ $(31d+441)f(d)\ge576\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四维 22 盒的完整支撑分类（[附录 BT](paper/aster.tex)）
+
+**恰有 23 种双元素侧支撑计数表、10 种秩分布**。支撑表按坐标置换分类，不是说盒族本身只有 23 个等价类。附录 BQ 的 33 种候选中，2 种违反空白轴对的费用约束，另 8 种会迫使同一二维平面上同一个计数既为正又为零。对剩下的 23 种，Lean 逐一检查了实际的 22 盒见证、全部 81 个点的覆盖次数和 16 项支撑计数。
+
+Lean：[公共平面判据](Ternary/AsterProbe.lean) · [排除清单](Ternary/AsterTrim.lean) · [23 组见证](Ternary/AsterWitness.lean) · [精确分类](Ternary/AsterExact.lean)。
+
 ## 跨切片的两列交换（[附录 BS](paper/zinc.tex)）
 
 **五维，不限盒数**：若没有点盒，且恰有三个盒子只有一个双元素侧，则 $3x_2+2x_3\ge52$，其中 $x_k$ 计恰有 $k$ 个双元素侧的盒子。旧估计为 48。若在 48 取等，十五个四维切片必须同时取等。比较相同盒子在两个不同方向上的计数，会迫使两个偶数相等且和为 2。
@@ -540,7 +546,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4672 个声明的公理依赖。4400 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，48 个仅用 `propext` 和 `Quot.sound`，30 个仅用 `propext` 和 `Classical.choice`，167 个仅用 `propext`，1 个仅用 `Quot.sound`，26 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 4698 个声明的公理依赖。4424 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，48 个仅用 `propext` 和 `Quot.sound`，30 个仅用 `propext` 和 `Classical.choice`，167 个仅用 `propext`，1 个仅用 `Quot.sound`，28 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -566,7 +572,7 @@ tectonic -o output/pdf paper/ternary-covers.tex
 
 ### English summary
 
-[Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
+[Appendix BT](paper/aster.tex) proves the exact 23-orbit, 10-profile classification at size 22 in dimension four. [Appendix BS](paper/zinc.tex) rules out two profiles by transverse exchange. [Appendix BR](paper/yarrow.tex) reduces the size-76 case in dimension six to seven possible minimum five-face profiles. [Appendix BQ](paper/xylem.tex) bounds the size-22 support tables in dimension four by 33 up to permutation, giving eight prices valid at all sizes. [Appendix BP](paper/wren.tex) classifies the 13 pair-support tables for size 12 in dimension three up to coordinate permutation. It exhibits nine realizable plane marginals with no common cover. [Appendix BO](paper/vale.tex) raises the unrestricted mixed cutoffs to twenty-three for the floor and eighteen for strictness. [Appendix BN](paper/umbra.tex) proves the mixed bound through twenty-one and strictness from one through sixteen, without sparsity. [Appendix BM](paper/tide.tex) bounds the shortfall by singleton frequencies averaged on individual boxes, without sparsity. [Appendix BL](paper/sail.tex) proves the mixed floor through twenty ordinary occurrences in every dimension. It also gives an unbounded case based on disjoint mask layers. [Appendix BK](paper/ray.tex) compares a single distance distribution on all faces. [Appendix BJ](paper/quartz.tex) forces at least 73 singleton sides per axis in a nine-dimensional counterexample. [Appendix BI](paper/peakmatch.tex) matches minimum partitions by actual intersections and proves a strict inequality for one through fifteen ordinary occurrences. The full conjecture is open.
 
 [Appendix BG](paper/nova.tex) rules out both mixed instances (11, 13, 2034) and (12, 14, 4081), proving the mixed floor through fourteen ordinary occurrences in every dimension. A geometric estimate for arbitrary even lists forces at least sixty singleton sides on each axis in a nine-dimensional counterexample.
 

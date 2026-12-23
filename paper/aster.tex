@@ -1,0 +1,75 @@
+\section{Exactly twenty-three four-dimensional support tables at size 22}
+\label{app:aster}
+
+\begin{theorem}\label{thm:aster}
+Up to permutations of the axes, exactly $23$ pair-support count
+tables occur for four-dimensional exact double covers with $22$
+occurrences. Exactly ten rank vectors occur.
+\end{theorem}
+
+Number the tables of Theorem~\ref{th:xylem} from $1$ to $33$
+left to right and then top to bottom. Delete precisely
+\[
+        2,5,7,10,14,25,29,30,31,32 .
+\]
+In the rank list delete $(2,2,7,6,5)$ and $(2,4,6,4,6)$.
+The count $23$ is not a count of isomorphism classes of covers.
+
+\paragraph{A column that stays positive.}
+In arbitrary dimension keep the notation of Appendix~\ref{app:zinc}.
+Set $a=x_0$ and $U_i=\sum_v x_1(i=v)$.
+Suppose $a=b_j=0$ and $i\ne j$. Each of the following two
+conditions implies $Y_{ij}(v)>0$ for every letter $v$:
+\begin{align*}
+ &b_i=0,\quad p_{ij}\text{ even},\quad U_i<2p_{ij}+9;\\
+ &b_i=p_{ij}=3,\quad U_i=6.
+\end{align*}
+In the first case, a zero would put the other two entries at the
+cap $p_{ij}$, both even. All three sections have no points, so each
+would need at least three rank-one occurrences in another direction.
+In the second case every letter has exactly two points. Each
+rank-one total is therefore even, and their sum is already used by
+column $j$. The cap three then forces the entries $2,2,2$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:aster}]
+Tables 5 and 25 fail the blank-pair test in the proof of
+Lemma~\ref{lem:zinc}: each has a blank pair of multiplicity three
+but insufficient alternatives. For the other eight exclusions use
+the following axis orders, with $0$ the low bit as before:
+\[
+\begin{array}{c|cccccccc}
+\text{table}&2&7&10&14&29&30&31&32\\\hline
+(i,j,k,l)&1203&1302&0312&0213&0123&0123&0213&0123 .
+\end{array}
+\]
+Take cuts on $i$ and on $j$. Some section on $i$ satisfies one of
+the positive-column conditions for the ordered pair $(j,k)$.
+Some section on $j$ has $b_k+p_{ik}=0$ in that section. These
+two statements contradict one another on the common plane: the
+number of occurrences with remaining support $\{k\}$ is positive
+in one order and zero in the other. The equality of the two counts
+uses the actual boxes and both chosen letters.
+
+Here is the full test of the two existential statements. The
+three-section total is at most $36$ on each indicated cut. If
+$X,Y,Z$ are the tables sorted by size, both $X$ and $Y$ have
+size $11$ or $12$. Try the three and the $55$ labelled tables
+from Appendices~\ref{app:wren} and~\ref{app:xylem}. Require the
+sum and cap of~\eqref{eq:support}; the sum determines $Z$.
+Apply the six ordered tests of Appendix~\ref{app:wren} to $Z$.
+Reject a triple whenever any entry already has the desired property.
+For the first cut the property is the positive-column condition;
+for the second cut it is the zero cap. In all sixteen runs no
+triple remains.
+
+For the converse, \texttt{AsterWitness.lean} gives $23$ explicit
+lists of length $22$ in the order of the remaining tables. In
+each four-digit code, padding with leading zeros, digits $0,1,2$
+are singletons and $3,4,5$ omit $0,1,2$, respectively. For each
+list check all $81$ point multiplicities and all $16$ support
+counts. The $23$ tables are pairwise inequivalent under the
+$24$ permutations, which transport witnesses in both directions.
+Taking the rank sums gives the ten claimed vectors. All the tests
+above, including the witness checks, are verified by the Lean
+kernel.
+\end{proof}

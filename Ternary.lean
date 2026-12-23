@@ -141,6 +141,7 @@ import Ternary.WrenGate
 import Ternary.XylemLift
 import Ternary.YarrowNine
 import Ternary.ZincCharge
+import Ternary.AsterExact
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -328,6 +329,8 @@ import Ternary.ZincCharge
 * `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Vale.reuse`, `five`, `roll23`: two extra projected boxes and two exact empty faces.
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
+* `Ternary.Aster.twenty_two`: exactly 23 support-table orbits in dimension four at size 22.
+* `Ternary.Aster.exact_rank`: exactly 10 rank profiles there.
 * `Ternary.Zinc.rank_gap`: 3x₂+2x₃ ≥ 52 in dimension five when x₀=0 and x₁=3.
 * `Ternary.Zinc.necessary`: five possible minimum faces remain at size 76.
 * `Ternary.Yarrow.necessary`: seven possible exceptional five-faces for a cover of size 76.

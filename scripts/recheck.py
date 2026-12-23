@@ -855,6 +855,7 @@ def xylem(ok, uses, parts, orbit, keep):
     assert hits == {canonical(tuple(map(int, w))) for w in printed.split()}
     assert (raw, normal, len(hits), len(profiles)) == (64, 44, 33, 12)
     print('Appendix BQ: 64 initial profiles, 44 normal hits; at most 33 orbits and 12 profiles')
+    return ok, small, canonical, printed
 
 
 def yarrow():
@@ -974,6 +975,109 @@ def zinc():
                     (1+l)*(d == 2+l) + 3*(d == 2)*l)
         assert side(k, l) == side(l, k)
     print('Appendix BS: labelled boards', counts, 'and 32 support exchanges; five profiles remain')
+
+
+def aster(ok, small, canonical, printed):
+    """Re-use the 33 upper representatives. Test transverse columns
+    and check all 23 lists independently against the 81 points."""
+    source = [None]+[tuple(map(int, w)) for w in printed.split()]
+    pool = small[0]+small[1]
+
+    def bright(y):
+        a, b, j, p, k, q = y[:6]
+        return a == j == 0 and ((b == 0 and not p % 2 and k+2*q < 9)
+                                or (b == p == 3 and k+2*q == 0))
+
+    def dark(y):
+        return y[2]+y[3] == 0
+
+    def escapes(x, order, event):
+        i, j, k, l = order
+        cols = (0, j, k, j+k, l, j+l, k+l, j+k+l)
+        u = [x[m]+2*x[m+i] for m in cols]
+        v = [x[m]+x[m+i] for m in cols]
+        assert sum(u) <= 36
+        def fits(y):
+            return not event(y) and all(0 <= t <= c for t, c in zip(y, v))
+        cand = [y for y in pool if fits(y)]
+        for r in cand:
+            for s in cand:
+                if sum(r) > sum(s) or sum(r)+2*sum(s) > sum(u):
+                    continue
+                z = [n-a-b for n, a, b in zip(u, r, s)]
+                if fits(z) and all(ok(z[0], z[p], z[q], z[p+q], z[t],
+                                      z[p+t], z[q+t], z[7])
+                                    for p, q, t in permutations((1, 2, 4))):
+                    return True
+        return False
+
+    directions = {
+        2: (1, 2, 0, 3),
+        7: (1, 3, 0, 2),
+        10: (0, 3, 1, 2),
+        14: (0, 2, 1, 3),
+        29: (0, 1, 2, 3),
+        30: (0, 1, 2, 3),
+        31: (0, 2, 1, 3),
+        32: (0, 1, 2, 3),}
+    for n, order in directions.items():
+        i, j, k, l = [1 << r for r in order]
+        assert not escapes(source[n], (i, j, k, l), bright)
+        assert not escapes(source[n], (j, i, k, l), dark)
+
+    for n in (5, 25):
+        x = source[n]
+        assert x[0] <= 2
+        # A blank pair of weight three fails the alternate-exit test.
+        def fails(i, j, k, l):
+            return (x[i] == x[j] == 0 and x[i+j] == 3 and
+                    (max(x[t]+x[r+t] for r in (i, j) for t in (k, l)) < 3 or
+                     (not x[0] and x[k]+x[l]+2*sum(x[r+t] for r in (i, j)
+                                                   for t in (k, l)) < 9)))
+        assert any(fails(*p) for p in permutations((1, 2, 4, 8)))
+    survivors = [x for n, x in enumerate(source)
+                 if n and n not in directions and n not in (5, 25)]
+    assert len({canonical(x) for x in survivors}) == len(survivors) == 23
+    profiles = {tuple(sum(x[i] for i in range(16) if bin(i).count("1") == k)
+                      for k in range(5)) for x in survivors}
+    assert len(profiles) == 10
+    samples = [
+        '2003 2004 2005 2340 2350 2430 2530 3033 3323 3353 4033 4323 4353 5114 5115 5223 5340 5430 5452 5455 5542 5545',
+        '2223 2224 2225 2352 2452 2532 2542 3255 3525 3555 4255 4525 4555 5223 5224 5225 5253 5254 5523 5524 5553 5554',
+        '2223 2224 2225 2352 2355 2452 2455 2532 2535 2542 2545 5223 5224 5225 5352 5355 5452 5455 5532 5535 5542 5545',
+        '2203 2204 2205 2330 2430 2540 2550 3233 3523 3553 4233 4523 4553 5132 5241 5251 5304 5330 5424 5454 5525 5555',
+        '2203 2204 2205 2332 2432 2542 2552 3235 3525 3555 4235 4525 4555 5133 5232 5240 5250 5303 5423 5453 5524 5554',
+        '2223 2224 2225 2352 2452 2532 2542 3255 3525 3555 4255 4525 4555 5232 5235 5242 5245 5252 5523 5524 5553 5554',
+        '1435 2103 2104 2105 2332 2335 2442 2452 2532 2535 3405 4425 4455 5232 5242 5252 5325 5355 5523 5524 5553 5554',
+        '0223 0224 0225 0352 0452 0532 0535 0542 0545 2355 2455 3232 3242 3252 3325 3425 3523 3524 3553 3554 5355 5455',
+        '1253 1254 1255 2223 2224 2225 2523 2524 2525 3552 3555 4352 4355 4452 4455 5223 5224 5225 5532 5535 5542 5545',
+        '2223 2224 2225 2253 2254 2255 2531 2541 2551 3524 3554 4524 4554 5232 5242 5252 5325 5355 5425 5455 5523 5553',
+        '2204 2205 2223 2233 2253 2330 2430 2540 2550 3523 3553 4523 4553 5232 5242 5252 5325 5355 5425 5455 5524 5554',
+        '0203 0204 0205 0332 0335 0432 0435 0540 0550 1513 2523 3232 3242 3252 3325 3355 3425 3455 3524 3554 4553 5543',
+        '2203 2204 2205 2332 2432 2542 2552 3235 3525 3555 4235 4525 4555 5013 5123 5232 5240 5250 5353 5443 5524 5554',
+        '2203 2204 2205 2232 2232 2535 2545 2553 2554 3235 3522 4235 4522 5245 5253 5254 5322 5422 5535 5545 5553 5554',
+        '0035 1135 2203 2204 2205 2232 2232 2545 2553 2554 3435 3522 4335 4522 5245 5253 5254 5322 5422 5545 5553 5554',
+        '0004 0005 1113 1114 1115 1403 2224 2225 2243 3413 3450 3540 3543 4003 4350 4353 4530 4533 5340 5343 5430 5433',
+        '0003 0004 0005 1113 1114 1115 2223 2224 2225 3450 3453 3540 3543 4350 4353 4530 4533 5340 5343 5430 5431 5432',
+        '0003 0004 0005 1113 1114 1115 2223 2224 2225 3450 3453 3540 3543 4350 4353 4530 4533 5340 5343 5413 5423 5430',
+        '0003 0004 0005 0430 1113 1114 1115 1430 2223 2224 2225 3450 3453 3540 3543 4350 4353 4530 4533 5340 5343 5433',
+        '2222 2222 2352 2452 2532 2542 3225 3255 3525 3555 4225 4255 4525 4555 5223 5224 5253 5254 5523 5524 5553 5554',
+        '0350 0530 1451 1541 2222 2222 2345 2435 3115 3254 3524 3554 4005 4253 4523 4553 5004 5113 5342 5345 5432 5435',
+        '2222 2222 2235 2245 2253 2254 2513 2514 2515 3542 3545 4542 4545 5223 5224 5225 5352 5355 5452 5455 5532 5535',
+        '0003 0004 0005 1113 1114 1115 2220 2221 2223 2224 3450 3453 3540 3543 4350 4353 4530 4533 5340 5343 5430 5433',
+    ]
+    assert len(samples) == len(survivors)
+    for codes, x in zip(samples, survivors):
+        group = [tuple(map(int, u)) for u in codes.split()]
+        assert len(group) == 22
+        seen = [0]*16
+        for b in group:
+            seen[sum(1 << i for i, w in enumerate(b) if w >= 3)] += 1
+        assert tuple(seen) == x
+        for p in product(range(3), repeat=4):
+            assert sum(all((w % 3 == t) == (w < 3) for w, t in zip(b, p))
+                       for b in group) == 2
+    print('Appendix BT: 23 exact support orbits at 22, 10 rank profiles, 23 x 81 point checks')
 
 
 def vale():
@@ -2613,9 +2717,10 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
-    xylem(*wren())
+    bp_faces = xylem(*wren())
     yarrow()
     zinc()
+    aster(*bp_faces)
     vale()
     umbra()
     tide()
