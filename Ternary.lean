@@ -143,6 +143,7 @@ import Ternary.YarrowNine
 import Ternary.ZincCharge
 import Ternary.AsterExact
 import Ternary.BirchCentre
+import Ternary.CedarFinish
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -330,6 +331,7 @@ import Ternary.BirchCentre
 * `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Vale.reuse`, `five`, `roll23`: two extra projected boxes and two exact empty faces.
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
+* `Ternary.Cedar.ten_floor`: at least ten rank-two boxes at size 41, ranks zero and one equal to 0,3.
 * `Ternary.Birch.Charged.damage`: stability of the rank-two matching in any dimension.
 * `Ternary.Birch.graph`, `Ternary.Birch.pivot`: thirteen templates and a cut dichotomy.
 * `Ternary.Aster.twenty_two`: exactly 23 support-table orbits in dimension four at size 22.

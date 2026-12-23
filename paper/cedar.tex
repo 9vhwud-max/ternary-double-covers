@@ -1,0 +1,120 @@
+\section{Joint reconstruction from parallel four-faces}
+\label{app:cedar}
+
+\begin{theorem}\label{thm:cedar}
+In a five-dimensional double cover of size $41$, if $x_0=0$ and
+$x_1=3$ then $x_2\ge10$.
+\end{theorem}
+
+\begin{proof}
+The rank-two matching gives $x_2\ge8$; the volume equation makes
+$x_2$ even. Suppose $x_2=8$. The inequality
+$3x_2+2x_3\ge52$ and the first inequality of
+\texttt{Xylem.cone5} give $14\le x_3\le19$. Volume modulo $16$
+makes $x_3$ even. The three possible tails $(x_3,x_4,x_5)$ are
+$(14,11,5)$, $(16,8,6)$ and $(18,5,7)$. Use the labelling of
+Appendix~\ref{app:birch}: the centre is $4$, and
+$p_{03}=p_{12}=4$, with all other edges zero.
+
+Write $X_S$ for the number of boxes with paired sides exactly on $S$.
+At a cut $i$ write $A_S=X_S$, $B_S=X_{S\cup\{i\}}$ for $i\notin S$.
+If the three actual children have tables $P,Q,R$, then entrywise
+\begin{equation}\label{eq:cedar}
+ U=P+Q+R=A+2B,\qquad P,Q,R\le V=A+B.
+\end{equation}
+The first identity counts the number of surviving copies; the
+inequalities express the fact that no copy survives twice in a given
+child. Write $|U|$ for the sum of its entries. At every cut,
+\[
+ |U|\ge66,\qquad 7U_\varnothing+6\sum_{|S|=1}U_S+
+                  4\sum_{|S|=2}U_S\ge138
+\]
+by the four-face bounds. In particular, when $|U|$ is $66$ or $67$,
+at least two children occur in the labelled list of
+Theorem~\ref{thm:aster}; for $66$ all three occur there. The key
+restriction is to use the \emph{same} array $X$ in all five tests.
+
+\paragraph{A cut of width $66$.}
+If some noncentral cut has this width, label it $0$ by a symmetry
+of the matching. Otherwise the only possible such cut is $4$, and
+all other widths are at least $67$. At the chosen cut, enumerate
+three labelled tables of size $22$, checking the known entries
+of \eqref{eq:cedar} in ranks zero and one. In rank two $A$ is
+known, so $B=(U-A)/2$ is forced; require integrality, nonnegativity
+and the three caps. On the full four-set $B=x_5$ is known.
+
+Only four coordinates of $B$ are left. For each three-set $S$
+among the four remaining axes choose $B_S$ between zero and
+\[
+ \min\bigl(\lfloor U_S/2\rfloor,\ U_S-\max(P_S,Q_S,R_S)\bigr),
+ \qquad A_S=U_S-2B_S.
+\]
+Their sum is $x_4$ minus the rank-four entry of $A$, so only
+three need be enumerated. A useful lower endpoint follows by
+putting all four choices temporarily equal to zero. For the
+unique remaining axis $j\notin S$ other than $i$, this overcounts
+the boxes unpaired at $j$ by precisely $B_S$. There are at most
+$16$ such boxes since the width at $j$ is at least $66$ and
+$2\cdot41-66=16$.
+
+Test the other cuts on the reconstructed array. For width at most
+$67$ try two size-$22$ tables under the cap, require
+$0\le U-P-Q\le V$, and at width $66$ require the residual table
+also to be on the list. In the central-pivot case with $x_3=16$
+we additionally test the residual's rank price, singleton condition
+and four three-dimensional cuts (\texttt{Xylem.scan}).
+The finite rejections are \texttt{Cedar.blank8} and
+\texttt{Cedar.centre8}. This eliminates both larger $x_3$ values;
+by the width sum in Appendix~\ref{app:birch} the only remaining
+possibility has $x_3=14$ and all five widths equal to $67$.
+
+\paragraph{Five simultaneous widths of $67$.}
+Index the ten third-layer variables by complementary edges:
+$t_{jk}=X_{[5]\setminus\{j,k\}}$, where $[5]=\{0,\ldots,4\}$.
+Let $\delta_j=\sum_{k\ne j}t_{jk}$. The price and width equations
+above give
+\[
+ \sum_{j<k}t_{jk}=14,\qquad
+ \begin{array}{c|cc}
+ j&\delta_j&X_{[5]\setminus\{j\}}\\ \hline
+ j\ne4&\le7&8-\delta_j\\
+ 4&\le6&7-\delta_4 .
+ \end{array}
+\]
+Indeed the cut at $j$ sees $14-\delta_j$ third-layer boxes
+paired at $j$, and exactly $67-41=26$ boxes of all ranks paired
+there. Hence $t$ alone now determines the entire table.
+
+At each cut consider the two size-$22$ children $P,Q$. On the
+first two layers check \eqref{eq:cedar} with $R=U-P-Q$ and reject
+a point-free $R$ with a singleton column of count one.
+Each two-set $S$ then gives the necessary lower demand
+\[
+ B_S\ \ge\ \max\left(0,P_S-A_S,Q_S-A_S,
+               \left\lceil(P_S+Q_S-A_S)/2\right\rceil\right).
+\]
+This bounds six entries of $t$ at once. The computation uses lists
+of $13$ lower bounds at each noncentral cut and $19$ at the
+centre. Only domination is required:
+\texttt{Cedar.safe} verifies that every admissible pair of children
+dominates some listed vector.
+
+Starting at the centre, combine one bound per direction by
+coordinatewise maximum, not by addition. Discard violations of
+the degree and total bounds, then insert single units in arbitrary
+positions until the total is $14$. Every genuine $t$ occurs along
+some such path: choose dominated vectors, then increment only
+coordinates still below $t$. At every leaf recover $X$ and check
+the five cuts using the two-table test. None survives
+(\texttt{Cedar.exhausted}). This proves the theorem.
+\end{proof}
+
+\paragraph{Scope of the finite certificate.}
+The tests require only necessary conditions; the existence of
+three compatible support tables is never treated as a construction
+of boxes. The packed list lookup uses base-$256$ entries, guarded
+subtraction and an inverted index. The lemmas
+\texttt{Cedar.sub\_ok}, \texttt{Cedar.contains} and
+\texttt{Cedar.quick\_ok} prove that these filters cannot lose an
+actual cover. The finite decisions reduce in the Lean kernel;
+the independent script for the uniform case is not a premise.

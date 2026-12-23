@@ -1078,6 +1078,77 @@ def aster(ok, small, canonical, printed):
             assert sum(all((w % 3 == t) == (w < 3) for w, t in zip(b, p))
                        for b in group) == 2
     print('Appendix BT: 23 exact support orbits at 22, 10 rank profiles, 23 x 81 point checks')
+    return survivors
+
+
+def cedar(orbits):
+    """Second implementation of the all-67 branch; not an input to Lean."""
+    from itertools import permutations, combinations, combinations_with_replacement
+    faces = set()
+    for p in permutations(range(4)):
+        order = [sum(1 << p[i] for i in range(4) if k & (1 << i)) for k in range(16)]
+        faces.update(tuple(x[k] for k in order) for x in orbits)
+    e = [sum(v) for v in combinations([1, 2, 4, 8, 16], 2)]
+    base = [0] * 32
+    base[16], base[9], base[6], base[31] = 3, 4, 4, 5
+    lo, mid = (0, 1, 2, 4, 8), (3, 5, 9, 6, 10, 12)
+    cuts = []
+    demands = []
+    for i in (1, 2, 4, 8, 16):
+        p = [k for k in range(32) if not k & i]
+        a, b = [base[k] for k in p], [base[k+i] for k in p]
+        pool = [x for x in faces if all(x[j] <= a[j]+b[j] for j in lo)]
+        cuts.append((i, p, pool))
+        costs = set()
+        for x, y in combinations_with_replacement(pool, 2):
+            r = [a[j]+2*b[j]-x[j]-y[j] for j in lo]
+            if any(not 0 <= v <= a[j]+b[j] for j, v in zip(lo, r)) or (not r[0] and 1 in r[1:]):
+                continue
+            d = [0]*10
+            for j in mid:
+                d[e.index(31-i-p[j])] = max(x[j]-a[j], y[j]-a[j], (x[j]+y[j]+1-a[j])//2, 0)
+            costs.add(tuple(d))
+        small = []
+        for x in sorted(costs, key=sum):
+            if not any(all(a <= b for a, b in zip(y, x)) for y in small):
+                small.append(x)
+        demands.append(small)
+    assert list(map(len, demands)) == [13, 13, 13, 13, 19]
+
+    def degrees(t):
+        return [sum(x for j, x in zip(e, t) if i & j) for i, _, _ in cuts]
+
+    def valid(t):
+        return sum(t) <= 14 and all(a <= b for a, b in zip(degrees(t), (7, 7, 7, 7, 6)))
+
+    seeds = {(0,)*10}
+    for i in (4, 0, 1, 2, 3):
+        seeds = {q for t in seeds for r in demands[i]
+                 for q in [tuple(map(max, t, r))] if valid(q)}
+    choices = set()
+    for t in seeds:
+        for extra in combinations_with_replacement(range(10), 14-sum(t)):
+            q = tuple(a+extra.count(k) for k, a in enumerate(t))
+            if valid(q):
+                choices.add(q)
+    assert len(choices) == 212
+
+    def possible(i, p, pool, u):
+        v = [u[k]+u[k+i] for k in p]
+        row = [u[k]+2*u[k+i] for k in p]
+        assert sum(row) == 67
+        allowed = [x for x in pool if all(a <= b for a, b in zip(x, v))]
+        return any(all(s-c <= a+b <= s for a, b, c, s in zip(x, y, v, row))
+                   for x, y in combinations_with_replacement(allowed, 2))
+
+    for t in choices:
+        u = base[:]
+        for j, a in zip(e, t):
+            u[31-j] = a
+        for (i, _, _), a in zip(cuts, degrees(t)):
+            u[31-i] = (8 if i != 16 else 7) - a
+        assert not all(possible(*cut, u) for cut in cuts)
+    print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
 def birch():
@@ -2764,7 +2835,7 @@ if __name__ == "__main__":
     bp_faces = xylem(*wren())
     yarrow()
     zinc()
-    aster(*bp_faces)
+    cedar(aster(*bp_faces))
     birch()
     vale()
     umbra()

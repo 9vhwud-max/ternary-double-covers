@@ -599,6 +599,13 @@ for the two exact classifications.
 application are \texttt{Birch.graph}, \texttt{Birch.centre\_cost}
 and \texttt{Birch.pivot}.\par}
 
+For Appendix~\ref{app:cedar}, the main theorem is
+\texttt{Cedar.ten\_floor}. The proof at a full cut is
+\texttt{Cedar.close}; the proof with five uniform widths is
+\texttt{Cedar.no\_uniform}. The latter uses
+\texttt{Cedar.frontier\_ok} to obtain joint lower bounds and
+\texttt{Cedar.exhausted} to exclude all completions.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

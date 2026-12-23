@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4451
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4536
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -299,8 +299,21 @@ jobs:
           grep -Fxq "'Ternary.Birch.move_frame' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Birch.Charged.double_edge' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Birch.five_intro' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 4729
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4729
+          grep -Fxq "'Ternary.Cedar.exhausted' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cedar.get' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.surface_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cedar.join_under' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.limits_under' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.strict_nil' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cedar.indexed' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cedar.plus_comm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.plus_assoc' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.cancel4' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.fits4_plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.Row.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cedar.Row.back' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 4827
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4827
 
   independent-checks:
     runs-on: ubuntu-latest
