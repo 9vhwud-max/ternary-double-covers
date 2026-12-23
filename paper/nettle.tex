@@ -1,0 +1,183 @@
+\section{A common-plane obstruction for modular covers}
+\label{app:nettle}
+
+The preceding appendix does not classify modular lists of size 22.
+Here we only need to exclude the ones below a particular linear price.
+The two arrays that pass our independent cut tests have a common
+obstruction: after fixing the same two letters, both the point count
+and the two single-axis counts have to agree, whichever cut came first.
+
+\begin{theorem}\label{th:nettle}
+For a modular list on four axes,
+\begin{equation}\label{eq:nettle}
+   613x_0+566x_1+472x_2+414x_3+368x_4\ \ge\ 9786 .
+\end{equation}
+In dimensions five through eight the modular lower bounds are
+$41,75,138,255$. In particular the modular minimum on five axes
+equals the ordinary double-cover minimum.
+\end{theorem}
+
+\paragraph{Simultaneous column capacities.}
+Put $a=x_0$, write $b_i$ for the number of boxes with pair support
+exactly $\{i\}$, and $p_{ij}$ for the count with support $\{i,j\}$.
+After the cut $i=v$ denote the point-box count by $a_i(v)$ and the
+single-axis count at $j$ by $Y_{ij}(v)$. For $i\ne j$,
+\[
+ \sum_v a_i(v)=a+2b_i,\quad
+ \sum_v Y_{ij}(v)=b_j+2p_{ij},\qquad Y_{ij}(v)\le b_j+p_{ij}.
+\]
+A letter votes for $j$ if $a_i(v)=0$ and $Y_{ij}(v)$ is odd.
+A vote costs at least three: a modular list without point boxes
+cannot have exactly one single-axis box in any direction (cut in
+that direction and use evenness). Every child with zero point
+boxes gives at least one vote by the volume residue. Thus the
+numbers $V_{ij}$ of votes satisfy
+\[
+ 6\le a+2b_i+2\sum_{j\ne i}V_{ij},\qquad
+ V_{ij}\le K_{ij}:=
+ \begin{cases}
+ 0& b_j+p_{ij}<3,\\
+ \lfloor(b_j+2p_{ij})/3\rfloor&\text{otherwise}.
+ \end{cases}
+\]
+
+If $b_i=b_j=0$, $p_{ij}=3$ and a vote goes from $j$ to $i$, then
+$Y_{ij}(v)\le2$ for \emph{every} $v$. Indeed a vote uses all
+three occurrences. If the opposite count also uses all three,
+the common subface has exactly three point boxes: no point boxes
+were present on the voting side and only those three occurrences
+can turn into points there. This contradicts evenness.
+Consequently, for the row at $i$ we may replace $K_{ij}$ by zero when
+\[
+ a\le2,\quad b_i=b_j=0,\quad p_{ij}=3,\qquad
+                 a+2\sum_{k\ne i,j}K_{jk}<6 .
+\]
+Call the resulting row tests the gate. The proof of this implication
+is independent of dimension (\texttt{Nettle.charge}).
+
+\paragraph{Three-axis input.}
+The gate implies the following two facts without a bound on list size.
+If $a=2$ and $x_1=0$, then $x_2\ge7$, with the three edge counts
+a permutation of $(0,3,4)$ at equality. If $a=0$, $b_i=3$ and
+$b_j=b_k=0$, then $p_{ij},p_{ik}\le2$ imply $p_{jk}\ge4$.
+For the first assertion test the nonnegative triples with sum at most
+seven, for the second the $3\cdot3\cdot4$ possible triples below
+the threshold.
+
+At length twelve we use the 55 labelled tables for exact covers
+and twelve additional possibilities, not asserted realizable.
+To obtain these, first note that on two axes a modular list with
+$a=0$ has length at least six, or eight if non-exact. In fact
+$x_1$ is odd and at least three, and $V+2x_1\le4m$, where $V$
+is the volume. In the non-exact case $V\ge22$; length at most
+seven forces $x_1=3$ concentrated on one axis. The opposite cut
+has total length at most $2m-x_1\le11$. Its three children need
+at least $3+3+6$ boxes since one is non-exact. Similarly, on three
+axes a non-exact list of length twelve with $a=0$ cannot have
+$x_1=5$: some $b_i$ vanishes and that cut has length at most
+$24-5<6+6+8$. Here we used, in any dimension,
+$\sum_v m_i(v)\le2m-a-x_1+b_i$.
+
+For the non-exact cases, the residue, $V>54$, the two layer
+bounds of Appendix~\ref{app:mallow} and its residual tests now
+leave just
+\[
+ (0,3,4,5),\quad (0,3,5,4),\quad (2,0,6,4),\quad (2,2,3,5).
+\]
+Expanding $x_1,x_2$ over the three axes and edges, applying the
+gate and excluding $b_i=1$ at $a=0$ gives the twelve extra tables.
+There are three single-axis boxes in one direction, at least four
+opposite edges, and at most one further edge. At length eleven
+we retain just the three optimal tables.
+
+\paragraph{The four-axis check.}
+Write the histogram as $(a,b,c,t,z)$. The three modular layer bounds
+\[
+  3a+2b\ge6,\quad 2a+2b+c\ge12,\quad
+  3a+4b+4c+3t\ge54
+\]
+imply \eqref{eq:nettle} at every size at least 23. At 21 the
+histogram $(0,9,0,6,6)$ gives equality. At 22 the three bounds,
+$V\ge162$ and $a+2b\equiv2\bmod4$ leave 22 histograms below the
+price; every one has $V>162$. Each cut thus has total length at
+least 34. Normalize by adjacent swaps as in the preceding appendix.
+Expand the one- and two-axis counts, apply the gate and the
+single-axis test, then expand the four missing-axis counts subject
+to the width bounds. There are 3385 arrays at this stage in the
+independent enumeration.
+
+For a fixed cut write $P,Q$ for the two halves of the support
+table (axis absent or present). The three child tables sum to
+$U=P+2Q$ and are individually bounded by $H=P+Q$. With total
+length 34 to 36, the two shortest children have length at most
+twelve. Try their tables, check nonnegative subtraction from $U$
+and require the remaining table to fit $H$ and pass the gate,
+using catalogue membership instead at twelve. At 37, allow
+any fitting eleven-box child; otherwise try $12,12,13$.
+For widths through 37 we also use the following test on the last
+of the three remaining axes. If $U$ has no point boxes and nine
+single-axis boxes, all at this axis, and both incident edge caps
+are at most two, the opposite entry in $U$ is at least twelve.
+Indeed each child has exactly three single-axis boxes, so apply
+the three-axis implication above three times. Larger widths can
+be left untested. The Lean search includes the cheaper preliminary
+tests from Appendix~\ref{app:mallow} and checks the finite implications
+by kernel reduction; no numerical iteration count is assumed.
+
+\paragraph{The last two tables.}
+Name the ordered axes $D,B,A,C$. The only possible nonzero
+counts are
+\[
+ b_C=3,\quad p_{DA}=3,\quad p_{BA}=4,\quad
+ p_{DBC}=4,\quad (p_{ABC},p_{DAC})\in\{(3,0),(0,3)\},\quad
+ p_{DBAC}=5 ,
+\]
+where subscripts denote exact supports. In the cut $C=w$, each
+child has two point boxes (even, at most three, sum six) and no
+single-axis boxes. Their edge counts sum to 21, so all three
+attain seven. The $DB$ counts sum to eight and hence are $4,4,0$ in
+some order. Let $p$ denote that count in a given child.
+
+Now cut $B=v$ first. In this child $a=b_D=0$, $b_A\le4$.
+If $b_C=0$ then $b_A=3$, and for every $w$ the common plane
+has no point boxes. Look at this plane instead from the child
+$C=w$, and denote its two single-axis counts by $y_A,y_D$.
+We claim
+\[
+                   2y_A+p\le8,\qquad 4y_D\le3p .
+\]
+At $p=0$ this is the cap test. At $p=4$ either $p_{BA}=0$ or
+$p_{BA}=3$ and $p_{DA}=0$ within this child. In the latter case
+$A$ must send a vote to $B$, hence $y_A\le2$ by the reverse
+bound. It cannot be one; the plane residue makes $y_D$ odd, hence
+at most three. This proves both inequalities.
+
+Summing over $w$ and interchanging the two cuts of the \emph{same}
+occurrences gives, in the child $B=v$,
+\[
+                   3+2p_{AC}\le8,\qquad 2p_{DC}\le6 .
+\]
+The three-axis implication forces $p_{DA}\ge3$. For $b_C\ne0$
+we instead have $b_C\ge2$. Thus in every $B$-child,
+$2p_{DA}+3b_C\ge6$. The totals of $p_{DA}$ and $b_C$ are both
+three, giving $18\le15$. This proves \eqref{eq:nettle}.
+
+\paragraph{Lifting.}
+The five-axis lift gives weights $(3065,3490,3680,3660,3680,3680)$
+with demand $15\cdot9786$. Twice this inequality plus nineteen times
+$30x_0+20x_1\ge60$ gives demand $294720>40\cdot7360$ with each
+weight at most $7360$. The modular step certificates used in
+Appendix~\ref{app:mallow} then give $75,138,255$, proving
+Theorem~\ref{th:nettle}.
+
+For exact double covers the repair inequality on every axis in
+dimension nine now reads $m+|R|\ge527$. Thus a repair of size at
+most fifteen suffices for $m\ge512$; no universal existence claim
+is made. With at most eight active axes, use the same recursion as
+before with 255 instead of 250. In dimensions nine through sixteen
+this gives respectively
+\[
+             527,\ 1046,\ 2079,\ 4139,\ 8249,\ 16454,\ 32841,\ 65582 ,
+\]
+all strictly above $2^d$. The modular bound 255 by itself is
+one short of what is needed to continue this argument indefinitely.

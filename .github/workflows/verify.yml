@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4624
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4680
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -321,8 +321,36 @@ jobs:
           grep -Fxq "'Ternary.Mallow.Trio.size' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Mallow.first_add' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Mallow.next_add' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 4924
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 4924
+          grep -Fxq "'Ternary.Nettle.catalog_size' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_6_7_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_6_8_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_6_9_4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_7_5_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_7_6_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_8_4_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_5_4_6_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_0_8_6_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_0_8_7_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_0_9_4_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.quick_of' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_8_5_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_9_2_8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.Section.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nettle.Section.back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nettle.Section.size' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_0_9_5_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_0_10_3_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_2_2_4_8_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_6_6_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_7_7_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_9_3_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_3_10_1_8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_5_2_9_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_5_2_10_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.scan_0_5_3_8_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nettle.diag_votes' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5008
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5008
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1151,6 +1151,167 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def nettle():
+    """Recompute the 22 bands and the transverse contradiction (Appendix BY)."""
+    from itertools import permutations
+    from math import comb
+
+    def comps(n, k):
+        if k == 1:
+            yield (n,)
+        else:
+            for first in range(n + 1):
+                for rest in comps(n - first, k - 1):
+                    yield (first,) + rest
+
+    def band(a, b, c, t, z):
+        return (a+2*b+4*c+8*t+16*z >= 162 and (a+2*b) % 4 == 2
+                and 3*a+2*b >= 6 and 2*a+2*b+c >= 12
+                and 3*a+4*b+4*c+3*t >= 54
+                and 613*a+566*b+472*c+414*t+368*z < 9786)
+
+    def gate(x, axes):
+        def cap(i, j):
+            p = x[i+j]
+            return (x[j]+2*p)//3 if x[j]+p >= 3 else 0
+
+        def toll(i, j):
+            if x[0] <= 2 and not x[i]+x[j] and x[i+j] == 3:
+                rest = sum(cap(j, k) for k in axes if k not in (i, j))
+                if x[0]+2*rest < 6:
+                    return 0
+            return cap(i, j)
+
+        return all(x[0]+2*x[i]+2*sum(toll(i, j) for j in axes if j != i) >= 6
+                   for i in axes)
+
+    def orbit(x):
+        return {tuple(x[j] for j in (0, a, b, a+b, c, a+c, b+c, 7))
+                for a, b, c in permutations((1, 2, 4))}
+
+    tables = {11: orbit((0, 0, 0, 4, 3, 0, 0, 4))}
+    exact = [
+        (0, 0, 0, 0, 3, 3, 3, 3),
+        (0, 0, 0, 3, 3, 0, 3, 3),
+        (0, 0, 0, 4, 3, 0, 2, 3),
+        (0, 0, 0, 4, 3, 1, 1, 3),
+        (0, 0, 0, 6, 3, 0, 0, 3),
+        (0, 0, 2, 0, 3, 3, 0, 4),
+        (0, 0, 2, 2, 3, 0, 1, 4),
+        (0, 0, 2, 3, 3, 0, 0, 4),
+        (0, 2, 2, 0, 3, 0, 0, 5),
+        (2, 0, 0, 0, 0, 3, 4, 3),
+        (2, 0, 0, 0, 2, 2, 2, 4),
+        (2, 0, 0, 4, 2, 0, 0, 4),
+        (6, 0, 0, 0, 0, 0, 0, 6)]
+    tables[12] = set().union(*(orbit(x) for x in exact))
+    assert len(tables[12]) == 55
+    for a, b, c, z in comps(12, 4):
+        if (a+2*b+4*c+8*z <= 54 or (a+2*b) % 4 != 2
+                or 9*a+10*b+6*c < 54 or 3*a+2*b < 6
+                or (not a and b == 5) or (a == 2 and b == 4 and not c)):
+            continue
+        for i, j, k in comps(b, 3):
+            if not a and 1 in (i, j, k):
+                continue
+            for p, q, r in comps(c, 3):
+                x = (a, i, j, p, k, q, r, z)
+                if gate(x, (1, 2, 4)):
+                    tables[12].add(x)
+    assert len(tables[12]) == 67
+
+    def passes(x, i):
+        pos = [j for j in range(16) if not (j & i)]
+        a = [x[j]+2*x[j+i] for j in pos]
+        h = [x[j]+x[j+i] for j in pos]
+        n = sum(a)
+        assert n >= 34
+        if n >= 38:
+            return True
+        if (a[:3] == [0, 0, 0] and a[4] == 9 and h[5] <= 2
+                and h[6] <= 2 and a[3] < 12):
+            return False
+        usable = {k: [y for y in tables[k] if all(b <= c for b, c in zip(y, h))]
+                  for k in (11, 12)}
+        if n == 37 and usable[11]:
+            return True
+        for first in range(11, n//3 + 1):
+            for second in range(first, (n-first)//2 + 1):
+                for u in usable[first]:
+                    for v in usable[second]:
+                        r = tuple(b-c-d for b, c, d in zip(a, u, v))
+                        if all(0 <= b <= c for b, c in zip(r, h)):
+                            if (r in tables[12] if sum(r) == 12 else gate(r, (1, 2, 4))):
+                                return True
+        return False
+
+    ranks = [r for r in comps(22, 5) if band(*r)]
+    assert len(ranks) == 22
+    survivors = set()
+    tests = 0
+    axes = (1, 2, 4, 8)
+    for a, b, c, t, z in ranks:
+        for row in comps(b, 4):
+            i, j, k, l = row
+            if not (i <= j <= k <= l) or (not a and 1 in row):
+                continue
+            for col in comps(c, 6):
+                p, q, r, s, h, u = col
+                if ((i == j and (q, r) > (s, h)) or (j == k and (p, h) > (q, u))
+                        or (k == l and (q, s) > (r, h))):
+                    continue
+                x = [a, i, j, p, k, q, s, 0, l, r, h, 0, u, 0, 0, z]
+                if not gate(x, axes):
+                    continue
+                limits = [t+z+x[w]+sum(x[w+v] for v in axes if w != v)-12 for w in axes]
+                if min(limits) < 0:
+                    continue
+                for high in comps(t, 4):
+                    if any(v > lim for v, lim in zip(high, limits)):
+                        continue
+                    tests += 1
+                    for w, v in zip(axes, high):
+                        x[15-w] = v
+                    if all(passes(x, w) for w in axes):
+                        survivors.add(tuple(x))
+    assert tests == 3385
+    assert survivors == {
+        (0, 0, 0, 0, 0, 3, 4, 0, 3, 0, 0, 4, 0, 0, 3, 5),
+        (0, 0, 0, 0, 0, 3, 4, 0, 3, 0, 0, 4, 0, 3, 0, 5)}
+    edges = {(p, q, r) for m in range(8) for p, q, r in comps(m, 3)
+             if gate((2, 0, 0, p, 0, q, r, 0), (1, 2, 4))}
+    assert edges == set(permutations((0, 3, 4)))
+    assert all(not gate((0, 0, 3, p, 0, q, r, 0), (1, 2, 4))
+               for p in range(3) for q in range(4) for r in range(3))
+    assert 6*3 > 2*3+3*3
+
+    cost = [613, 566, 472, 414, 368, 0]
+    lifted = [(5-i)*cost[i]+2*i*cost[i-1] for i in range(6)]
+    assert lifted == [3065, 3490, 3680, 3660, 3680, 3680]
+    assert max(2*v+19*g for v, g in zip(lifted, (30, 20, 0, 0, 0, 0))) == 7360
+    assert 2*15*9786+19*60 > 40*7360
+    data = [
+        (6, 75, [0, 0, 40, 72, 176, 355], 38707200, 464486400),
+        (7, 138, [0, 0, 126, 243, 432, 1110, 1591], 290304000, 4064256000),
+        (8, 255, [0, 0, 900, 1770, 3265, 4975, 16275, 10178], 4838400000, 77414400000)]
+    score = [0, 8400, 12600, 18900, 25200, 30240, 36000, 42000, 47250]
+    lower = 41
+    for d, target, f, mult, cap in data:
+        for k in range(d+1):
+            row = 2**k*sum(v*(25200*comb(d-k, t) + score[k]*comb(d-k, t-1))
+                           for t, v in enumerate(f) if t)
+            lifted = d+k
+            assert row + mult*lifted <= cap
+        num = 50400*sum(comb(d, t)*3**(d-t)*v for t, v in enumerate(f))
+        assert (target-1)*cap < num + mult*3*d*lower
+        lower = target
+    a = 266
+    for i, expected in enumerate((527, 1046, 2079, 4139, 8249, 16454, 32841, 65582)):
+        a = (3*a + lower*2**i + 1)//2
+        assert a == expected > 2**(i+9)
+    print("Appendix BY: 22 bands,", tests, "tests, two shared-plane obstructions; 41, 75, 138, 255")
+
+
 def mallow():
     """Cross-check modular rigidity without choosing side colours."""
     from itertools import product
@@ -3019,6 +3180,7 @@ if __name__ == "__main__":
     cedar(aster(*bp_faces))
     larch()
     mallow()
+    nettle()
     birch()
     vale()
     umbra()

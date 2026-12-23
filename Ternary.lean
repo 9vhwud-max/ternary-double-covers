@@ -146,6 +146,7 @@ import Ternary.BirchCentre
 import Ternary.CedarFinish
 import Ternary.LarchTail
 import Ternary.MallowLift
+import Ternary.NettleLift
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -338,6 +339,9 @@ import Ternary.MallowLift
 * `Ternary.Mallow.four_exact`: every 21-box modular four-cover is exact.
 * `Ternary.Mallow.five`, `Ternary.Mallow.eight`: modular bounds 40 and 250.
 * `Ternary.Mallow.eleven_axes`: 2054 boxes in dimension eleven with at most eight active axes.
+* `Ternary.Nettle.impossible`, `Ternary.Nettle.bill`: transverse exclusions and a modular 4D price.
+* `Ternary.Nettle.five`, `Ternary.Nettle.eight`: modular bounds 41 and 255.
+* `Ternary.Nettle.eight_strict`: at most eight active axes, in dimensions 8 through 16.
 * `Ternary.Cedar.ten_floor`: at least ten rank-two boxes at size 41, ranks zero and one equal to 0,3.
 * `Ternary.Birch.Charged.damage`: stability of the rank-two matching in any dimension.
 * `Ternary.Birch.graph`, `Ternary.Birch.pivot`: thirteen templates and a cut dichotomy.
