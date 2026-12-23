@@ -644,6 +644,27 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def ray():
+    """Appendix BK: normalized slack, face lengths and the interval for r."""
+    for delta in range(257):
+        q = Fraction(32, 2**delta)
+        h = 2 + (3 - delta)*q
+        check(h >= 0 and q <= 2 + h, ("slack", delta))
+        check(6 <= delta + q <= 6 + (delta + 1)*h, ("interval", delta))
+    cap = 2*comb(19, 2) + 3*304 - 1248
+    check(cap == 6 and all(34*n > 3*n*n + 4*cap for n in range(1, 11)), "face gap")
+    costs = [a*b + a*c + b*c for a, b, c in product(range(9), repeat=3)
+             if a + b + c == 19]
+    check((min(costs), max(costs)) == (112, 120), "varying coordinate")
+    lower = 6*comb(19, 2) - 304
+    check(120*6 < lower and lower + cap*8 < 112*7 and cap < 112, "no width")
+    prices = [sum((39+x)*x for x in t) for t in product(range(19), repeat=3)
+              if sum(t) == 19 and 1 not in t]
+    check(max(prices) == 1034 < 48*22, "split")
+    check(2166//96 == 22 and (17*22 + 19**2)//34 == 21, "four children")
+    print("Appendix BK: 19 occurrences; varying width >=7 and <=6; split maximum 1034")
+
+
 def quartz():
     """Appendix BJ: explicit integer rates, loss tests and sorted face triples."""
     from itertools import combinations_with_replacement
@@ -2157,6 +2178,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    ray()
     quartz()
     peakmatch()
     opal()

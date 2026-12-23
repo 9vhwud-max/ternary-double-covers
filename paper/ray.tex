@@ -1,0 +1,150 @@
+\section{Joint distances and the nineteen-occurrence floor}\label{app:ray}
+
+The numerical test of Appendix~\ref{app:quartz} alone does not
+rule out a saving of three at length nineteen. We first recover
+a constraint lost in summing over pairs: the very same distances
+must account for the intersections inside every face. They would
+force the number of varying coordinates to lie strictly between
+six and seven.
+
+\subsection{A common account for the whole list and its faces}
+
+Let $A$ consist of $s$ all-pair boxes in dimension $D$. Assume
+point multiplicities are zero or two, and put $N=2^D$.
+Write $\beta$ for the number of windows with second bit one.
+For each unordered pair of occurrences let $\delta$ be their
+Hamming distance as words of omitted letters. Their common
+marks are precisely their common points, numbering
+$J=N2^{-\delta}$. Set
+\[
+ q=32J/N,\qquad h=2+(3-\delta)q,\qquad H=\sum_{b<c}h_{bc}.
+\]
+These quantities may be dyadic; the formal proof multiplies
+by $N$. Every covered point gives just one pair, so
+$\sum q=16s$. The dyadic tangent gives $h\ge0$, and $q\le2+h$:
+for $\delta\le3$ use the formula for $h$, and otherwise $q\le2$.
+
+\begin{lemma}\label{lem:rayface}
+For the length $n$ of any one-letter restriction of $A$,
+\[
+                         34n\le 3n^2+4H .
+\]
+\end{lemma}
+\begin{proof}
+Keep the parent normalization $32/N$ on the face.
+The sum of the normalized intersections there is $8n$:
+the child still has multiplicities zero or two, and its boxes
+have size $N/2$. For two surviving occurrences the normalized
+intersection is $q/2$ when the deleted sides agree, and $q$
+otherwise. This is at most $1+h$ plus the indicator that the
+sides differ. Only two side types survive, so at most $n^2/4$
+pairs have different sides. Thus
+$8n\le\binom n2+H+n^2/4$, as required.
+\end{proof}
+
+\begin{theorem}\label{th:rayodd}
+If $s=19$, then $2\beta<45N$.
+\end{theorem}
+\begin{proof}
+Suppose otherwise. The all-pair distance bound
+$6\beta\le3Ns+2\sum\delta J$ gives
+$\sum\delta q\ge1248$. Consequently
+\[
+ H=2\binom{19}{2}+3\cdot304-\sum\delta q\le6 .
+\]
+Lemma~\ref{lem:rayface} excludes $1\le n\le10$. Each class
+of occurrences omitting a given letter on a coordinate has
+size either at most eight or exactly nineteen. On any varying
+coordinate its three class sizes $x,y,z$ sum to nineteen and
+are each at most eight. Thus $112\le xy+xz+yz\le120$.
+If $r$ coordinates vary and $L=\sum\delta$, this proves
+$112r\le L\le120r$.
+
+On the other hand, each pair satisfies
+\[
+                6\le\delta+q\le6+(r+1)h .
+\]
+For $\delta\le6$ check the seven values, using $\delta\le r$.
+For $\delta\ge7$ use $32(\delta-3)\le2^\delta$, by induction
+from seven, so $h\ge1$ and $q\le1$. Summing and subtracting
+$304$ gives $722\le L\le722+6(r+1)$. The lower bound forces
+$r\ge7$, while the upper bound forces $r\le6$.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ray.equality}, \texttt{tight},
+\texttt{lowerPair}, \texttt{upperPair}, \texttt{allowed},
+\texttt{interval}, \texttt{cost}, \texttt{classSize},
+\texttt{axisCost}, \texttt{odd}.\par}
+
+\subsection{Passing through the singleton projections}
+
+\begin{lemma}\label{lem:raylift}
+For a filled pair $(A,U)$, suppose $A$ is sparse in pair types,
+has point multiplicities zero or two and $s\le19$. Then
+$17N\le17|U|+19s$.
+\end{lemma}
+\begin{proof}
+Write $m=|U|$. Through eighteen use \eqref{eq:quartzeighteen}.
+At nineteen it suffices to prove $N\le m+21$.
+If all ordinary sides are pairs, then $B=2\beta$:
+at a marked window there can be no stars and exactly two
+boxes cover the point, and at an unmarked window this is the
+definition of the local charge. If $m+22\le N$ then
+\eqref{eq:quartzslack} implies $B\ge45N$, impossible by
+Theorem~\ref{th:rayodd}.
+
+Otherwise induct on dimension using an axis missing a pair
+type. Write $T=N/2$, and let $f,u$ be the ordinary and mask
+singleton counts. All four children are filled as in
+Theorem~\ref{th:quartzlifting}. Each fixed child still has
+ordinary point multiplicities zero or two. Summing induction
+on those three children gives
+\[
+                51T\le17(2m-u)+19(38-f).
+\]
+The free child need only be even. If $f\le18$, add
+\eqref{eq:quartzeighteen} on that child and divide by two.
+If $f=19$, counting all marks in the filling condition and
+applying \eqref{eq:quartz} at $k=3$ gives
+$96(T-u)\le R_3(19)=2166$, so $T-u\le22$. Substitution into the
+display gives $34(2T-m)\le735$, hence $2T\le m+21$.
+\end{proof}
+
+\begin{theorem}\label{th:rayfloor}
+In every dimension, $n_A+2n_M=2$ and $|A|\le19$ imply
+$|A|+|M|\ge2^D$.
+\end{theorem}
+\begin{proof}
+Induct on dimension; the zero-dimensional case is immediate.
+A violation must have $s=19$ by Theorem~\ref{th:quartzeighteen}.
+By Lemma~\ref{lem:quartzdense} the list is sparse in pair
+types. There is a coordinate with $f=19$ and $u+22\le T$.
+The free child is filled, but it is not yet known that the
+ordinary projection has multiplicities at most two.
+
+Let $x_j$ be the three ordinary face lengths. More generally
+for any mixed cover and any $u+w\le T$ one has
+\[
+                      6Qw\le\sum_{j=0}^2 R_k(x_j).
+\]
+Indeed the free second-bit count is at least $Tw$ by the mask
+budget. It is at most the sum of the three fixed second-bit
+counts by parity, since the free trace is their sum before
+taking the bit and all three traces are even. Apply
+\eqref{eq:quartz} to each fixed child.
+
+Here $\sum x_j=19$ and no $x_j$ is one by evenness. Unless one
+is nineteen they are all at most seventeen, with at least one
+strictly between zero and seventeen. For $0\le x\le17$,
+$R_2(x)\le56x$, with a saving of at least sixteen in the
+interior. Thus $\sum R_2(x_j)\le1048<48\cdot22$, impossible.
+All ordinary singleton letters on this axis therefore agree.
+The free ordinary projection is exactly the nonempty fixed
+child and inherits its point multiplicity bound. Now
+Lemma~\ref{lem:raylift} gives $17(T-u)\le19^2<17\cdot22$,
+the final contradiction.
+\end{proof}
+
+{\small\raggedright Lean: \texttt{Ray.booked}, \texttt{relaxed},
+\texttt{limit}, \texttt{lift}, \texttt{splitBill}, \texttt{common},
+\texttt{identify}, \texttt{throughNineteen}, \texttt{twenty}.\par}
