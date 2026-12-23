@@ -139,6 +139,7 @@ import Ternary.UmbraFloor
 import Ternary.ValeFloor
 import Ternary.WrenGate
 import Ternary.XylemLift
+import Ternary.YarrowNine
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -326,6 +327,8 @@ import Ternary.XylemLift
 * `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Vale.reuse`, `five`, `roll23`: two extra projected boxes and two exact empty faces.
 * `Ternary.Vale.strictEighteen`, `throughTwentyThree`: strict through 18, floor through 23.
+* `Ternary.Yarrow.necessary`: seven possible exceptional five-faces for a cover of size 76.
+* `Ternary.Yarrow.nine_if`: a conditional lift to 493 in dimension nine.
 * `Ternary.Xylem.near`, `histograms`: upper lists for four-dimensional covers of size 22.
 * `Ternary.Xylem.rates`, `cone5`: eight simultaneous four- and five-axis prices.
 * `Ternary.Wren.one_forces_two`, `row_price`: simultaneous section constraints in all dimensions.

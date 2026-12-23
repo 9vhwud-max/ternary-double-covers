@@ -857,6 +857,61 @@ def xylem(ok, uses, parts, orbit, keep):
     print('Appendix BQ: 64 initial profiles, 44 normal hits; at most 33 orbits and 12 profiles')
 
 
+def yarrow():
+    """BR. Integer price exceptions; no support sufficiency assumption."""
+    for a in range(7):
+        for b in range(10):
+            for c in range(12):
+                if (a+2*b+4*c) % 8 != 2 or 3*a+2*b < 6 or 2*a+2*b+c < 12:
+                    continue
+                if a == 0 and c < {3: 7, 5: 4, 7: 3}.get(b, 0):
+                    continue
+                if (a, b, c) == (2, 4, 0):
+                    continue
+                assert 7*a+6*b+4*c >= 46
+    hit = set()
+    for m in range(41, 6622//128+1):
+        for a in range(5):
+            for b in range(9):
+                for c in range(22):
+                    if 73*a+42*b+16*c+64*m > 2965 or 3*a+2*b < 6:
+                        continue
+                    if 15*a+14*b+6*c < 90 or (a == 0 and c < {3: 8, 5: 6, 7: 4}.get(b, 0)):
+                        continue
+                    for t in range(m+1):
+                        if 35*a+38*b+36*c+24*t < 690 or (a, b, c) == (0, 3, 8) and t < 14:
+                            continue
+                        if 128*m+181*a+122*b+68*c+24*t >= 6622:
+                            continue
+                        k = 486-a-2*b-4*c-8*t
+                        if k % 16:
+                            continue
+                        z = k//16-(m-a-b-c-t)
+                        r = m-a-b-c-t-z
+                        assert min(r, z) >= 0 and m == 41
+                        hit.add((a, b, c, t, r, z))
+    assert hit == {
+        (0, 3, 10, 9, 15, 4),
+        (0, 3, 12, 6, 16, 4),
+        (0, 3, 8, 14, 11, 5),
+        (0, 3, 10, 11, 12, 5),
+        (0, 3, 8, 16, 8, 6),
+        (0, 3, 10, 13, 9, 6),
+        (0, 3, 8, 18, 5, 7)}
+    p = (309, 250, 196, 152, 128, 128, 0)
+    lifted = [(6-i)*p[i]+2*i*p[i-1] for i in range(7)]
+    assert lifted == [1854, 1868, 1784, 1632, 1472, 1408, 1536]
+    for a in range(3):
+        for b in range(7):
+            for c in range(22):
+                if (a+2*b+4*c) % 8 != 2 or 3*a+2*b < 6 or 9*a+8*b+3*c < 54:
+                    continue
+                if a == 0 and c < {3: 10, 5: 8, 7: 5}.get(b, 0):
+                    continue
+                assert 231*a+102*b+28*c >= 614
+    print('Appendix BR: seven possible five-face profiles at size 76; nine-axis implication conditional')
+
+
 def vale():
     """Appendix BO: keep negative face values and test the forced profile."""
     def cap(t):
@@ -2495,6 +2550,7 @@ if __name__ == "__main__":
     witness_ratio()
     compensation()
     xylem(*wren())
+    yarrow()
     vale()
     umbra()
     tide()

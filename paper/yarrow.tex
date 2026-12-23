@@ -1,0 +1,106 @@
+\section{A seven-profile test for a six-dimensional minimum}
+\label{app:yarrow}
+
+We next eliminate the last two ranks from a five-dimensional
+price. The resulting short list refers to \emph{actual sections}
+of a putative size-$76$ cover, not a fractional combination of
+their averages.
+
+\begin{lemma}\label{lem:yarrow}
+Every four-dimensional cover satisfies
+$7x_0+6x_1+4x_2\ge46$.
+Consequently every five-dimensional cover satisfies
+\begin{equation}\label{eq:yarrow}
+35x_0+38x_1+36x_2+24x_3\ge690 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a,b,c$ for the first three ranks. In dimension four use
+\[
+ 3a+2b\ge6,\qquad 2a+2b+c\ge12,\qquad a+2b+4c\equiv2\pmod8 .
+\]
+At $a=0$ the cases $b=3,5,7$ have $c\ge7,4,3$, respectively,
+by the matching and sparse-axis bounds and parity.
+At $a=2$ we need only exclude $b=4,c=0$. In that case all
+$X_{ij}=0$. For each axis $i$ the total capacity
+$\sum_{j\ne i}R_{ij}$ from Appendix~\ref{app:wren} is at most
+$\lfloor4/3\rfloor=1$. Hence every $X_i\ge1$, making all
+four equal to one. This makes \emph{every} capacity zero, a
+contradiction. The remaining cases, including $a\ge4$,
+follow directly from the displayed constraints. Summing on all
+fifteen sections gives~\eqref{eq:yarrow}.
+\end{proof}
+
+\begin{theorem}\label{th:yarrow}
+If a six-dimensional cover of size $76$ exists, one of its
+eighteen five-dimensional sections has size $41$ and rank vector
+on the following list:
+\[
+\begin{array}{c|c|c|c}
+ (x_0,x_1)&x_2&x_3&(x_4,x_5)\\ \hline
+ (0,3)&8&14,16,18&(11,5),(8,6),(5,7)\\
+ (0,3)&10&9,11,13&(15,4),(12,5),(9,6)\\
+ (0,3)&12&6&(16,4)
+\end{array}
+\]
+Entries in the last two columns correspond in order.
+\end{theorem}
+\begin{proof}
+On a five-dimensional cover of size $m$ set
+\[
+ P=128m+181a+122b+68c+24t,\qquad (a,b,c,t)=(x_0,x_1,x_2,x_3).
+\]
+Suppose $P<6622$. Subtract~\eqref{eq:yarrow}, divide by two
+and round:
+\[
+ 73a+42b+16c+64(m-41)\le341 .
+\]
+Here $m\ge41$. Also $3a+2b\ge6$, $15a+14b+6c\ge90$, and
+$a+2b+4c+8t\equiv6\pmod{16}$ by volume.
+These conditions leave $a=0,2,4$ and rule out $4$.
+At $a=2$ only $(b,c)=(0,11),(2,6),(4,1)$ need checking;
+in each case~\eqref{eq:yarrow} and the congruence already
+give $P\ge6622$.
+
+At $a=0$ we have $b=3,5,7$ and $c\ge8,6,4$, respectively.
+The last case is impossible, and $b=5$ requires $c=7$,
+$t\ge12$, again too expensive. At $b=3$ we have $c=8,10,12$.
+When $c=8$, Theorem~\ref{th:matching} gives $t\ge14$.
+Substitution shows $m=41$ in all remaining cases and gives
+exactly the listed options for $t$. The two remaining entries
+are determined by size and volume.
+
+Now suppose none of the eighteen sections belongs to the list.
+Summing $P\ge6622$ gives
+\[
+ 1854x_0+1868x_1+1784x_2+1632x_3+1472x_4+
+ 1408x_5+1536x_6\ge119196.
+\]
+In dimension six we also have
+$\sum_k (6+k)x_k\ge738$, by the size bound on each section.
+Indeed the seven coefficients above have the form
+$3840+12\cdot 2^k-256(6+k)$, less $462,204,56$
+at the first three ranks, respectively. Thus size $76$
+and volume $1458$ give
+\[
+ 231x_0+102x_1+28x_2\le606 .
+\]
+But the left side is at least $614$: use
+$3x_0+2x_1\ge6$, $9x_0+8x_1+3x_2\ge54$ and volume modulo
+eight. In particular, at $x_0=0$ and $x_1=3,5,7$ the respective
+lower bounds on $x_2$ are $11,8,5$ by the same support tests
+as above. This proves the contradiction.
+\end{proof}
+
+\paragraph{Conditional propagation to dimension nine.}
+Excluding the seven profiles in dimension five would imply
+$f(6)\ge77$ and hence $f(9)\ge493$. For the second implication
+start with the constant price $104832000$ in dimension six
+and lift it three times without rounding. Add the nonlinear
+layer price in dimension nine with coefficients
+$(9828,7423,17472,51254)$ on layers $4,5,6,7$, respectively,
+and zero elsewhere, in the normalization of
+\texttt{Step.budget}. At rank $k$ the result is bounded above
+by $228953088000+481572000\cdot2^k$; summing excludes size
+$492$ or less. These implications do not assume that any
+of the seven exceptional profiles is realizable.
