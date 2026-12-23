@@ -42,8 +42,9 @@ even number of free coordinates. A binary cycle with a twisted boundary
 attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
 double cover. For arbitrary covers we prove
-$(31d+441)f(d)\ge576\cdot2^d$ using eleven flag squares on Boolean
-cubes. Its leading coefficient $576/31$ exceeds the sharp limit of
+$(3d+44)f(d)\ge57\cdot2^d$ using fourteen flag squares on Boolean
+cubes and a restriction on inverse square moves. The resulting
+leading coefficient $19$ exceeds the sharp limit of
 $18$ for a system of layer and slice prices. We classify the
 four-dimensional optimizers into exactly fourteen equivalence classes.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
@@ -265,6 +266,8 @@ Appendix~\ref{app:nettle} raises it to fifteen, by identifying a
 common-plane obstruction for modular four-dimensional covers.
 Appendix~\ref{app:oak} raises the threshold to seventeen and proves
 the strict bound in every dimension with at most eight active axes.
+Appendix~\ref{app:pine} improves the unconditional leading constant
+to nineteen by combining reverse square counts and transverse parity.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -658,5 +661,9 @@ different directions through the same window.
 \input{mallow.tex}
 \input{nettle.tex}
 \input{oak.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{C\Alph{section}}
+\renewcommand{\theHsection}{extC.\arabic{section}}
+\input{pine.tex}
 \input{verification.tex}
 \end{document}

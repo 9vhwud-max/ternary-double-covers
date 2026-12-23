@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4717
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4772
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -359,8 +359,13 @@ jobs:
           grep -Fxq "'Ternary.Oak.run_4_1' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Oak.run_4_3' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Oak.run_6_0' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5055
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5055
+          grep -Fxq "'Ternary.Chart.Square.mutual_hit' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Chart.Pine.live_child' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Chart.Pine.sumI_end' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Chart.Cube.PineTest.vertices' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Chart.Pine.Graph.nb_le' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5115
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5115
 
   independent-checks:
     runs-on: ubuntu-latest

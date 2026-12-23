@@ -17,13 +17,13 @@ namespace Square
 variable {d : Nat} {L : List (Box d)}
 
 /-- On a pair, this is the missing letter. -/
-private def away : Side → Fin 3
+def away : Side → Fin 3
   | .one v | .omitOne v => v
 
 private theorem escape {s : Side} (h : isPair s = 1) : s.hit (away s) = 0 := by
   cases s <;> simp_all [isPair, Side.hit, away]
 
-private theorem mutual_hit {s t : Side} (h : diff s t = 1) :
+theorem mutual_hit {s t : Side} (h : diff s t = 1) :
     isPair s = 1 ∧ isPair t = 1 ∧ t.hit (away s) = 1 ∧
     s.hit 0*t.hit 0 + s.hit 1*t.hit 1 + s.hit 2*t.hit 2 = 1 := by
   cases s <;> cases t <;> simp [diff] at h
@@ -42,7 +42,7 @@ private theorem opposite {s t : Side} (h : diff s t = 1) : diff t s = 1 := by
   cases s <;> cases t <;> simp [diff] at *
   grind
 
-private theorem labels {U : List (Box d)} {i : Fin d} {a b : Box d}
+theorem labels {U : List (Box d)} {i : Fin d} {a b : Box d}
     (hp : prodAt U i = 1) (ha : a ∈ U) (hb : b ∈ U) (hne : a ≠ b) :
     diff (axis a i) (axis b i) = 1 := by
   unfold prodAt at hp
@@ -53,7 +53,7 @@ private theorem labels {U : List (Box d)} {i : Fin d} {a b : Box d}
     grind
   · contradiction
 
-private theorem good_shape {U : List (Box d)} {i : Fin d}
+theorem good_shape {U : List (Box d)} {i : Fin d}
     (h : prodAt U i = 1) :
     U.length = 2 ∧ ∀ b ∈ U, isPair (axis b i) = 1 := by
   unfold prodAt at h
@@ -110,7 +110,7 @@ theorem good_prod (h : Double L) (c : Window d) (i : Fin d)
   rw [hu]
   exact prod_triangle _ _ (edge_pair L _ i) (even_degrees h _ hz i h₀) he v
 
-private theorem to_child (c : Window d) (i : Fin d) (b : Box d)
+theorem to_child (c : Window d) (i : Fin d) (b : Box d)
     (hb : b ∈ units L c) (v : Fin 3) (hv : (axis b i).hit v = 1) :
     b ∈ units L (child c i v) := by
   obtain ⟨t, ht⟩ := coordinate_factor c b i
@@ -279,15 +279,26 @@ end Square
 open Square
 variable {d : Nat} {L : List (Box d)}
 
-/-- A partner switch in both coordinates from a full square reaches
-a high window with a blocked first direction. -/
-theorem full_local (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
+private theorem forced_side (s t r : Side) (v : Cut)
+    (hs : diff s t = 1) (ha : diff s r = 1)
+    (ht : overlap v t = 1) (hr : overlap v r = 1) (hv : overlap v s = 1) : r = t := by
+  cases s <;> cases t <;> cases r <;> simp [diff] at hs ha
+  rename_i x y z
+  cases v with
+  | none => revert x y z; decide
+  | some u => revert x y z u; decide
+
+/-- Both arms of a full square keep a two-element column at the far
+letter. At the near letter the two occurrences have the same side. -/
+theorem full_panel (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
     (b p : Box d) (hu : units L c = [b,p] ∨ units L c = [p,b])
     (hi : good L c i = 1) (hj : good L c j = 1)
     (hij : good L (flip b c i) j = 1) (hji : good L (flip b c j) i = 1) :
     let w := flip p (flip p c i) j
     4 ≤ (units L w).length ∧ (edges L (put w i none) i).length = 4 ∧
-    isPair (axis p i) = 1 ∧ isPair (axis p j) = 1 := by
+    isPair (axis p i) = 1 ∧ isPair (axis p j) = 1 ∧
+    (units L (child w i (away (axis p i)))).length = 2 ∧
+    (∀ a ∈ units L (flip p w i), axis a i = axis p i) := by
   have hb : b ∈ units L c := by rcases hu with hu|hu <;> simp [hu]
   have hp : p ∈ units L c := by rcases hu with hu|hu <;> simp [hu]
   have hd (k : Fin d) (hg : good L c k = 1) : diff (axis b k) (axis p k) = 1 := by
@@ -306,8 +317,9 @@ theorem full_local (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
     unfold flip
     rw [axis_put_other c i j _ hne, ht i hi, ht j hj, put_comm _ i j _ _ hne]
     rfl
-  have hu' := line_high (L := L) u i (axis b i) hs.1 (by
-    intro v hv
+  have hu (v : Fin 3) (hv : (axis b i).hit v = 1) :
+      (units L (child u i v)).length = 2 ∧
+      ∀ a ∈ units L (child u i v), diff (axis b i) (axis a i) = 1 := by
     have hvb := to_child _ _ _ hb v hv
     have hvi := same_good L c i hi v
     have hvj : good L (child c i v) j = 1 := by
@@ -320,9 +332,37 @@ theorem full_local (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
       unfold u child
       rw [put_comm _ j i _ _ (Ne.symm hne)]
     rw [he']
-    exact side_step h _ i j b hvb hvi hvj hvk)
+    exact side_step h _ i j b hvb hvi hvj hvk
+  have hu' := line_high (L := L) u i (axis b i) hs.1 hu
   simp only [he]
-  exact ⟨hu'.1, hu'.2, hs.2.1, hf.2.1⟩
+  refine ⟨hu'.1, hu'.2, hs.2.1, hf.2.1, ?_, ?_⟩
+  · rw [child, child, put_twice]
+    exact (hu _ (mutual_hit (opposite (hd i hi))).2.2.1).1
+  · have e : flip p (child u i (away (axis b i))) i = u := by
+      rw [← he, flip_comm p c i j, flip_back]
+      unfold flip
+      rw [ht j hj]
+      rfl
+    rw [e]
+    intro a ha
+    have hiz := side_step h c i j b hb hi hj hji
+    have hv := vol_compatible (prod_at_mem ha) i
+    unfold u child at hv
+    rw [axis_put_other _ j i _ (Ne.symm hne)] at hv
+    exact forced_side _ _ _ _ (hd i hi) (hiz.2 a ha)
+      (vol_compatible (prod_at_mem hp) i) hv (vol_compatible (prod_at_mem hb) i)
+
+/-- A partner switch in both coordinates from a full square reaches
+a high window with a blocked first direction. -/
+theorem full_local (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
+    (b p : Box d) (hu : units L c = [b,p] ∨ units L c = [p,b])
+    (hi : good L c i = 1) (hj : good L c j = 1)
+    (hij : good L (flip b c i) j = 1) (hji : good L (flip b c j) i = 1) :
+    let w := flip p (flip p c i) j
+    4 ≤ (units L w).length ∧ (edges L (put w i none) i).length = 4 ∧
+    isPair (axis p i) = 1 ∧ isPair (axis p j) = 1 := by
+  obtain ⟨h1,h2,h3,h4,_⟩ := full_panel h c i j hne b p hu hi hj hij hji
+  exact ⟨h1,h2,h3,h4⟩
 
 private theorem rect_pair (h : Double L) (c : Window d) (i j : Fin d) (hne : i ≠ j)
     (b p : Box d) (hu : units L c = [b,p] ∨ units L c = [p,b]) :

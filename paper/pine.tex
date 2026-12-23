@@ -1,0 +1,243 @@
+\section{A leading constant of nineteen}\label{app:pine}
+
+We now put two restrictions on the same square count. One uses
+the actual boxes that can meet at a reverse image. The other keeps
+a cost for an unmarked corner in the flag calculation. We also
+compare all three children of a line, including lines wider than
+a triangle.
+
+\begin{theorem}\label{th:pine}
+For every $d\ge1$,
+\[
+ \boxed{\quad (3d+44)f(d)\ge57\cdot2^d .\quad}
+\]
+Thus $\liminf_{d\to\infty} d f(d)/2^d\ge19$.
+\end{theorem}
+
+This improves the bound of Appendix~\ref{app:comet} before rounding
+for $d\ge6$. It does not assume a cap on active axes, components,
+or the number of distinct boxes. It does not give $f(d)\ge2^d$ in
+general.
+
+\begin{proof}
+Use the weighted incidence sums of Appendix~\ref{app:squares}.
+Recall that $N(D)=2h(D)$ counts the box occurrences with a
+one-point trace on $D$. Call these the marks at $D$. At an incidence
+$(B,D)$ let $k$ count the pair sides of $B$, and retain the productive
+count $r$, good count $q$ and exclusion count $t$ from that appendix.
+Call an incidence light for $N=2$ and heavy for $N\ge4$. All
+incidences are of one of these types. The weight $w(D)$ has one
+factor $P$ per star and one factor $Q$ per letter.
+
+\paragraph{Live lines.}
+Call $i$ live at $D$ if $D_i$ is a letter and the parent obtained by
+putting a star there has no marks but has an odd number $e=n_{1,i}$
+of two-point traces along $i$. Write $a$ for the number of live
+directions, and $u=a-q$ for those that are wide ($e\ge5$).
+The three children are the vertex lists of the corresponding
+multigraph on three letters. All degrees are even; the three pair
+multiplicities have the same parity, hence are all odd. Thus every
+degree is between $2$ and $e-1$. At degree two the two labels are
+different. This gives $a\le r$ at light incidences, where $t=0$.
+At heavy incidences $q=0$ and $a+t\le k$: live and excluded
+directions require pair sides and have disjoint edge counts.
+
+Set $g=4(q+a)$ at light incidences and $g=5a$ at heavy ones. We have
+\begin{equation}\label{eq:pinecharge}
+ 48Q(P+3Q)^d\le\sum w(24Q+Pg).
+\end{equation}
+Indeed each nonempty window has at least two marks. Every empty
+window has an odd direction by the parity argument of
+Appendix~\ref{app:triangle}. A triangle earns $6\cdot8=48$ from
+its children. A wide line has at most one light child. If there is
+one, it earns at least $2\cdot4+8\cdot5=48$; otherwise it earns at
+least $12\cdot5$. Replacing the star by a letter accounts for the
+relative factor $P/Q$.
+
+\paragraph{A transverse parity constraint.}
+The three children of an empty $i$-parent cannot all be live in
+a common direction $j\ne i$. Indeed, if their shared $j$-coordinate
+is a letter $v$, choose any letter $z\ne v$. At each child count
+marks whose $j$-side is the pair omitting $z$. At a live child
+this is the odd edge count of its $j$-parent minus the even degree
+at $z$. But the three counts sum to an even number: each selected
+$i$-edge is counted twice. If their shared coordinate is a star
+none is live there.
+
+Consequently
+\begin{equation}\label{eq:pinepool}
+ \sum_{\rm light} w u(a-1)\ \le\ \sum_{\rm heavy} w a(k-a).
+\end{equation}
+For a wide $i$-line with one light child, take $j\ne i$ live at
+that child. Let $p_0,p_1,p_2$ count marks with a pair on $j$ at
+the light child and the two heavy children, respectively. They
+satisfy the triangle inequalities, as degrees of a submultigraph.
+Here $p_0=2$. If neither heavy child is live on $j$, together
+they have at least two such marks. If one is live then its count
+is at least four, forcing at least two at the other child, which
+cannot be live on $j$. Charge these two units to the heavy marks
+with $i$ live and $j$ a non-live pair direction. For fixed $i,j$
+the parent is determined, so this uses each such slot at most once.
+The three weights agree.
+
+\paragraph{Two budgets for a full square.}
+For each incidence use the Boolean $k$-cube of Appendix~\ref{app:squares}
+with edges kept in good directions. Let $D^i$ flip the letter on
+the pair side $i$ of $B$, and $x_i(D)$ be the good indicator.
+Write $R$ for the ordered full-square count at the incidence,
+including the diagonal contribution $q$, and put
+\[
+ Z=\mathbf1_{\{q=0\}}\sum_{i,j} x_j(D^i)x_i(D^j),
+\]
+where the sum is over pair sides. We claim
+\begin{equation}\label{eq:pinebills}
+ \sum w(R-q)\le\sum wZ,\qquad
+ 3\sum w(R-q)\le2\sum wt^2 .
+\end{equation}
+
+As in Appendix~\ref{app:squares}, route a full square with
+distinct axes $i,j$ to its other mark $p=P_{ab}$ at the opposite
+window $W=D_{22}$. In this description the flips at $W$ use the
+pair sides of $p$, not those of the source box. Both axes are
+excluded at $(p,W)$, and $N(W)\ge4$. At $W^i$ the direction $j$
+is good and the two marks have the same $i$-side as $p$. Replacing
+the $i$-letter of $W$ instead by the letter omitted by $p$ also
+gives exactly two marks. These facts follow from the two lists at
+$D_{02},D_{12}$ in the full-square argument. The same statements
+hold with the axes exchanged. This pays from $Z$: the ordered pair
+and destination recover the starting window by two flips, and its
+other mark recovers the source occurrence.
+
+At a fixed $(p,W)$ join two distinct excluded axes whenever they
+satisfy the preceding conditions in both orders. This graph has
+no $K_4$. In fact, for each nonisolated $j$, let $p_j$ be the
+other mark at $W^j$. It is also a mark at $W$ since it shares
+the $j$-side of $p$. For each neighbour $i$ its $i$-side is a
+pair different from that of $p$, since $i$ is good at $W^j$.
+Hence $p_j$ still marks the window with $i$ changed to the letter
+omitted by $p$. Adjacent $j,k$ have $p_j\ne p_k$ by comparison
+on $k$. Three mutually adjacent neighbours of $i$ would therefore
+force three distinct marks at a window with just two.
+
+The ordered edge count is at most $2t^2/3$. Indeed a maximum
+degree $\Delta$ leaves a triangle-free neighbourhood with at most
+$\Delta^2/2$ ordered edges, and all remaining edges contribute at
+most $2\Delta(t-\Delta)$. The triangle-free estimate follows in
+turn by the same split with an independent neighbourhood.
+This proves the second budget in~\eqref{eq:pinebills}.
+
+\paragraph{Fourteen flag squares.}
+On an abstract marked $3$-cube use $x_i=x_i(v)$, and let $R_v$
+count incident full faces without order or diagonals. Put
+\[
+ Z_v=\mathbf1_{\{\sum_i x_i=0\}}\sum_{i<j}x_j(v^i)x_i(v^j),\quad
+ s_{ij}=4x_j+2x_j(v^i)+x_i(v^j).
+\]
+For a row $(b,c,y)$ below set $Y_{ij}=\mathbf1_{\{x_i=b\}}y_{s_{ij}}$.
+\[
+\begin{array}{cc|rrrrrrrr}
+ b&c&y_0&y_1&y_2&y_3&y_4&y_5&y_6&y_7\\ \hline
+1&5&0&0&0&1&0&-1&0&0\\
+1&1&0&0&3&2&-3&-2&0&0\\
+1&1&0&0&2&-1&-2&1&0&0\\
+1&12&0&0&1&-1&-1&1&0&0\\
+0&10&0&1&1&1&1&1&0&-1\\
+1&4&3&0&0&1&0&1&-3&3\\
+1&1&1&0&0&1&0&1&-1&-3\\
+0&2&0&1&-3&-1&-3&-1&0&1\\
+1&1&1&0&-1&2&-1&2&-3&-2\\
+1&2&0&0&0&1&0&1&-1&-2\\
+1&1&0&0&0&1&0&1&-2&1\\
+0&1&0&0&0&3&0&3&0&-2\\
+0&6&0&0&1&-1&-1&1&0&0\\
+0&6&0&0&3&1&-3&-1&0&0
+\end{array}
+\]
+The finite inequality, checked in \texttt{PineTest.lean} on all
+$2^{12}$ edge assignments, is
+\[
+ \sum_v\left[180\sum_i x_i+168R_v-290\sum_{i<j}x_i x_j
+       -18Z_v-\sum_{\rm rows}c\sum_i Y_{ij}Y_{i\ell}\right]\ge0 ,
+\]
+where $j,\ell$ are the other two directions. Pull back on ordered
+triples with repetitions as in Appendix~\ref{app:gram}. The
+products give nonnegative squares after summation. When $q=0$,
+the unmarked-corner test always fires; for $q>0$ its contribution
+to the cost can be dropped. Summing and dividing by $3k$ per box
+for $k>0$ (the zero case is trivial) gives
+\[
+ \sum w(290q^2+18Z)\le\sum w(180kq+168R).
+\]
+Use $18$ units of the first budget and $150$ of the second
+(in the form $\sum w(R-q)\le\frac23\sum wt^2$) to get
+\begin{equation}\label{eq:pinemoment}
+ \sum w\,290q^2\le\sum w(180kq+168q+100t^2).
+\end{equation}
+
+\paragraph{Combining the costs.}
+For a positive integer $L$ set $M=L+5/3$ and
+\[
+\begin{split}
+ J={}&15L g+30q(2k+1-3r)+180kq+168q+100t^2-290q^2\\
+    &+100\begin{cases}u(1-a),&\text{light},\\a(k-a),&\text{heavy}.\end{cases}
+\end{split}
+\]
+By~\eqref{eq:compat}, \eqref{eq:pinepool} and~\eqref{eq:pinemoment},
+$15L\sum wg\le\sum wJ$. Put $H=240(M^2+2Mk+4k^2)$ and
+$C_L(k)=9\max\{H,1900k^2\}$ for $k>0$, with $C_L(0)=0$.
+We have $171J\le C_L(k)$. At a light incidence, $r\ge q+u$ gives
+\[
+ J\le Y=(120q+60u)M+240kq-380q^2-190qu-100u^2,
+\]
+and
+\[
+\begin{split}
+ 4(H-19Y)={}&5(76q+19u-12(M+2k))^2\\
+            &+15(4M-8k-19u)^2+380u^2 .
+\end{split}
+\]
+At a heavy incidence $J\le75La+100k(k-a)$, between $75Lk$ and
+$100k^2$. Use $19\cdot75Lk\le H$, which follows from
+$(M-2k)^2\ge0$. At $k=0$ all terms vanish.
+Thus~\eqref{eq:pinecharge} gives
+\begin{equation}\label{eq:pineweighted}
+ 123120LQ(P+3Q)^d\le
+ \sum_B (61560LQ+P C_L(k))(2Q)^k(P+Q)^{d-k}.
+\end{equation}
+
+\paragraph{The envelope.}
+Take $L=d+5$, $Q=d+15$, $P=Q+4$. Write $A=Q(Q+2)$,
+$V=2160LQ(3d+44)$ and $F=61560LQ+P C_L(k)$. We verify
+\begin{equation}\label{eq:pineenv}
+ F Q^k(Q+2)^{d-k}\le V(Q+1)^d .
+\end{equation}
+Write $d=2s+n$, $k=s+n$ on the right of the midpoint and
+$k=s$ on the left. In either case $(A+s)A^s\le A(A+1)^s$.
+It therefore suffices to verify $FA\le V(A+s)T$, where
+\[
+ T=\sum_{j=0}^4\binom nj Q^{-j}\quad\text{on the right},\qquad
+ T=\sum_{j=0}^5\binom nj (-(Q+2))^{-j}\quad\text{on the left}.
+\]
+These are lower bounds on $(1+1/Q)^n$ and $(1-1/(Q+2))^n$,
+respectively, by induction (the last term has the required sign).
+
+For reproducibility, clear the denominators by $24Q^4$ on the
+right or $120(Q+2)^5$ on the left. Expand the right side minus
+the left of $FA\le V(A+s)T$ after the following substitutions.
+On the right take each branch of the maximum separately, with
+$n=0,\ldots,6$ or $n=7+x$. On the left the first branch dominates
+when $s>0$; use $s=2+x$ or $s=1,n=32+x$. In these cases the
+coefficients in the remaining nonnegative variables are nonnegative.
+For $s=1,n<32$ on the left evaluate directly; for $s=0$ there
+use $C_L(0)=0$. These polynomial checks and the induction are
+formalized in \texttt{PineEnvelope} and \texttt{PineBinomial}.
+
+Since $P+Q=2(Q+2)$ and $P+3Q=4(Q+1)$, substitution of
+\eqref{eq:pineenv} into~\eqref{eq:pineweighted} proves the theorem.
+\end{proof}
+
+For $d\ge246$ this also strictly separates the integer lower bound
+from every uniform price in the system of Appendix~\ref{app:limit}.
+Indeed $57(d+1)-18(3d+44)\ge1$ and
+$2^d\ge(3d+44)(d+1)$ there. The strict comparison including the
+rounding step is \texttt{Chart.Relax.pine\_separation}.

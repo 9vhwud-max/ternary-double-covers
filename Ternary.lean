@@ -148,6 +148,7 @@ import Ternary.LarchTail
 import Ternary.MallowLift
 import Ternary.NettleLift
 import Ternary.OakActive
+import Ternary.PineBound
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -342,6 +343,7 @@ import Ternary.OakActive
 * `Ternary.Mallow.eleven_axes`: 2054 boxes in dimension eleven with at most eight active axes.
 * `Ternary.Oak.prices`, `Ternary.Oak.surcharge`: modular prices and the odd matching correction.
 * `Ternary.Oak.six_mod`, `Ternary.Oak.lower8m`, `Ternary.Oak.lower9m`: modular floors 76, 259, 482.
+* `Ternary.pine_bound`: the unconditional estimate (3d+44)m ≥ 57·2^d.
 * `Ternary.Oak.strict`: at most eight active axes in arbitrary dimension.
 * `Ternary.Nettle.impossible`, `Ternary.Nettle.bill`: transverse exclusions and a modular 4D price.
 * `Ternary.Nettle.five`, `Ternary.Nettle.eight`: modular bounds 41 and 255.

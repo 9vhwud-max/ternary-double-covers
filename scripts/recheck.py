@@ -1151,6 +1151,57 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def pine():
+    """Rebuild the fourteen-square test and sample both tails of the envelope."""
+    rows = [
+        (1, 5, (0, 0, 0, 1, 0, -1, 0, 0)),
+        (1, 1, (0, 0, 3, 2, -3, -2, 0, 0)),
+        (1, 1, (0, 0, 2, -1, -2, 1, 0, 0)),
+        (1, 12, (0, 0, 1, -1, -1, 1, 0, 0)),
+        (0, 10, (0, 1, 1, 1, 1, 1, 0, -1)),
+        (1, 4, (3, 0, 0, 1, 0, 1, -3, 3)),
+        (1, 1, (1, 0, 0, 1, 0, 1, -1, -3)),
+        (0, 2, (0, 1, -3, -1, -3, -1, 0, 1)),
+        (1, 1, (1, 0, -1, 2, -1, 2, -3, -2)),
+        (1, 2, (0, 0, 0, 1, 0, 1, -1, -2)),
+        (1, 1, (0, 0, 0, 1, 0, 1, -2, 1)),
+        (0, 1, (0, 0, 0, 3, 0, 3, 0, -2)),
+        (0, 6, (0, 0, 1, -1, -1, 1, 0, 0)),
+        (0, 6, (0, 0, 3, 1, -3, -1, 0, 0)),
+    ]
+    # Each edge indexed by its direction and endpoint with the low bit there.
+    ends = {(i, v): j for j, (i, v) in enumerate(
+        (i, v) for i in range(3) for v in range(8) if not (v >> i) & 1)}
+    eq = 0
+    for mask in range(4096):
+        def bit(i, v):
+            return (mask >> ends[i, v & ~(1 << i)]) & 1
+
+        margin = 0
+        for v in range(8):
+            x = [bit(i, v) for i in range(3)]
+            margin += 180*sum(x)
+            for i in range(3):
+                j, k = (i+1) % 3, (i+2) % 3
+                opposite = bit(j, v ^ (1 << i))*bit(i, v ^ (1 << j))
+                margin += x[i]*x[j]*(168*opposite - 290)
+                if not any(x):
+                    margin -= 18*opposite
+                u, t = [4*x[h]+2*bit(h, v ^ (1 << i))+bit(i, v ^ (1 << h))
+                        for h in (j, k)]
+                margin -= sum(a*row[u]*row[t] for b, a, row in rows if b == x[i])
+        assert margin >= 0, (mask, margin)
+        eq += margin == 0
+    for d in [*range(101), 245, 246, 1000]:
+        q, r = d+15, 3*(d+5)+5
+        cap = 2160*(d+5)*q*(3*d+44)*(q+1)**d
+        for k in range(d+1):
+            c = max(240*(r*r+6*r*k+36*k*k), 17100*k*k) if k else 0
+            price = 61560*(d+5)*q + (q+4)*c
+            assert price*q**k*(q+2)**(d-k) <= cap
+    print(f"Appendix CA: 4096 cubes, {eq} tight; envelope checked at 104 dimensions")
+
+
 def oak(comps, gate):
     """Rebuild the top-rank-free certificate of Appendix BZ."""
     from functools import lru_cache
@@ -1422,6 +1473,7 @@ def nettle():
         assert a == expected > 2**(i+9)
     print("Appendix BY: 22 bands,", tests, "tests, two shared-plane obstructions; 41, 75, 138, 255")
     oak(comps, gate)
+    pine()
 
 
 def mallow():
