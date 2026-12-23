@@ -135,6 +135,7 @@ import Ternary.Quartz
 import Ternary.Ray
 import Ternary.Sail
 import Ternary.TideAverage
+import Ternary.UmbraFloor
 
 /-!
 # Exact double covers by proper ternary boxes
@@ -318,6 +319,8 @@ import Ternary.TideAverage
 * `Ternary.Sail.network`, `sparseFloor`, `throughTwenty`: disjoint mask layers and sparse projections.
 * `Ternary.Tide.price`, `charge`, `ledger`: odd-window distance and singleton incidence prices.
 * `Ternary.Tide.floor`, `strict`, `byAxis`: a bound via singleton frequencies without sparsity.
+* `Ternary.Umbra.price`, `bands`, `roll`: a support cut and four-way descent for filled lists.
+* `Ternary.Umbra.strictSixteen`, `throughTwentyOne`: stronger mixed bounds in every dimension.
 * `Ternary.Opal.throughFifteen`, `no8176`: joint parity and the fifteen-occurrence floor.
 * `Ternary.Opal.unitGap`, `quietSharp`: the only possible loss at sixteen, and face equalities.
 * `Ternary.Opal.axisBound`, `nine`, `nineCap`: loss terms and the 61-singleton test.

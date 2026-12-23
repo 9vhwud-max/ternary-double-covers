@@ -644,6 +644,32 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def umbra():
+    """Appendix BN: integer bands and four-way length profiles."""
+    def cap(s):
+        return sum(s > n for n in (14, 16, 18))
+
+    for s in range(22):
+        for f in range(2, s-2):  # at least one pair of each type
+            bills = [((39+s)*s-f*(s-f))//48, ((95+s)*s-f*(s-f))//96]
+            check(min(bills) <= s+cap(s), ("cut", s, f, bills))
+    count = 0
+    for s in range(12, 22):
+        for f in range(12, s+1):
+            for b in range((s-f)//3+1):
+                check(b+cap(f) <= 3, ("free", s, f, b))
+                for i, j in product(range(2*b, s-b+1), repeat=2):
+                    x = (i, j, 2*s-f-i-j)
+                    if not 2*b <= x[2] <= s-b:
+                        continue
+                    cost = sum(min(2, cap(t)) for t in x)
+                    fees = sum(0 < t <= 16 for t in x) + (x.count(0) >= 2)
+                    check(cost+cap(f)+b < 6, ("roll", s, f, b, x))
+                    check(2+fees > (cap(f)+b if b else 2), ("floor", s, f, b, x))
+                    count += 1
+    print(f"Appendix BN: {count} ordered three-face and minimum-bucket profiles")
+
+
 def tide():
     """Appendix BM: enumerate ordered side words and measure odd co-marks."""
     checked = 0
@@ -2218,6 +2244,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    umbra()
     tide()
     sail()
     ray()

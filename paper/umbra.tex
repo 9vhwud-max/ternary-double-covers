@@ -1,0 +1,138 @@
+\section{A support cut and a four-child bound}\label{app:umbra}
+
+\begin{theorem}\label{th:umbra}
+For any mixed cover $n_A+2n_M=2$ of the ternary $D$-cube,
+write $s=|A|$, $m=|M|$ and $N=2^D$. Then
+\[
+        1\le s\le16\ \Longrightarrow\ s+m\ge N+1,\qquad
+        s\le21\ \Longrightarrow\ s+m\ge N .
+\]
+Neither conclusion requires a common axis, a cap on dimension or a
+restriction on the types of pairs used.
+\end{theorem}
+
+We first estimate $g=N-s-m$ under the weaker hypotheses that $A$
+is even and $(A,M)$ is filled. All deficits in this appendix are
+signed integers, not truncated at zero.
+
+\subsection{The saving across a cut}
+For any axis let $f$ count its ordinary singleton sides. Retain the
+notation of Appendix~\ref{app:quartz}. If $b,c$ are on opposite
+sides of this cut, they differ in at least $r(b,c)+1$ positions.
+Thus $2^{r(b,c)}J(b,c)\le N/2$ instead of $N$. There are
+$f(s-f)$ such unordered pairs of occurrences, so
+\[
+     2{\cal E}(A)\le N\bigl(s(s-1)-f(s-f)\bigr).
+\]
+Substitute into the middle step of~\eqref{eq:quartz}. Since
+$N^2\le\Omega(A)+Nm$, we have at every scale
+\begin{equation}\label{eq:umbra}
+                6Q(s+g)+f(s-f)\le R_k(s).
+\end{equation}
+
+\begin{lemma}\label{lem:umbra}
+For every even filled instance, with no condition on its masks,
+the following upper bounds hold:
+\[
+\begin{array}{c|rrrr}
+ s\text{ at most}&14&16&18&21\\\hline
+ g\text{ at most}&0&1&2&3 .
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+If the list is not sparse there is an axis with singletons and
+all three pair types. The singleton projection is even, hence
+cannot have length one. Therefore $2\le f\le s-3$ and
+$f(s-f)\ge2(s-2)$. Apply~\eqref{eq:umbra} with $k=2$ for
+the first three columns and $k=3$ for the fourth. For example,
+$R_3(21)-96\cdot21-38=382<384$. In each column the
+quadratic after subtracting $6Qs+2(s-2)$ is convex, and both
+endpoints give less than the price of the next integer.
+
+For sparse lists use the homogeneous induction of
+Appendix~\ref{app:quartz}. The respective inequalities to
+propagate are $g\le0$, $15g\le s$, $17g\le2s$, $19g\le3s$.
+The last two tests were checked in
+Appendices~\ref{app:quartz} and~\ref{app:sail}.
+For the first two, in the nonempty all-pair terminal case with
+$g\ge0$, the integral reserve gives
+$48(s+g)+24\le(39+s)s$. This forces $g\le0$ through fourteen
+and $g\le1$ at fifteen and sixteen, as required.
+\end{proof}
+
+\subsection{One bucket, four children}
+Let $D=d+1$, $T=2^d$. Write $u$ for the mask singleton count
+on the chosen axis, $x_j,y_j$ for the ordinary and mask lengths
+on fixed face $j$, and $b$ for the least of the three ordinary
+pair counts. Then
+\begin{equation}\label{eq:umbra-four}
+ 3b+f\le s,\quad 2b\le x_j\le s-b,\quad
+ \sum_jx_j=2s-f,\quad\sum_jy_j=2m-u.
+\end{equation}
+Write $g_*=T-f-u$ and $g_j=T-x_j-y_j$. Thus
+$2g=g_*+\sum_jg_j$. The fixed children are even and filled.
+The singleton projection is even, and can be filled by the
+projected singleton masks \emph{together with} the projections
+of the $b$ actual ordinary boxes in the least pair bucket.
+Indeed, for each tail window the ordinary mark indicator on its
+star lift is at most the indicator for the singleton list plus
+the number of marks from that bucket, by the pointwise free
+projection inequality. Hence Lemma~\ref{lem:umbra} bounds
+$g_*-b$ at size $f$. In particular
+\begin{equation}\label{eq:umbra-star}
+                  12\le f\le s\le21\quad\Longrightarrow\quad g_*\le3:
+\end{equation}
+in the four successive ranges $12$--$14$, $15$--$16$,
+$17$--$18$, $19$--$21$, the bucket has size at most
+$3,2,1,0$, respectively.
+
+\begin{lemma}\label{lem:umbra-palette}
+If $s\le21$ and the masks have palette bound three as in
+Appendix~\ref{app:sail}, then $g\le2$ for every even filled instance.
+\end{lemma}
+\begin{proof}
+Induct on dimension. Dimension zero is immediate. If every $f_i\le11$,
+apply~\eqref{eq:tideaxis} with $z\le3$ and $R\le21$.
+Otherwise choose $f\ge12$. Each fixed child retains the palette bound,
+so $g_j\le2$ by induction. A positive $g_j$ requires $x_j\ge15$
+by Lemma~\ref{lem:umbra}, and $g_j=2$ requires $x_j\ge17$.
+Since $\sum x_j\le30$, the sum of the three deficits is at most two.
+Together with~\eqref{eq:umbra-star} this gives $2g\le5$.
+In particular we did not assume that the augmented free child
+retained its parent's palette.
+\end{proof}
+
+\subsection{Returning to genuine mixed covers}
+\begin{proof}[Proof of Theorem~\ref{th:umbra}]
+First prove strictness through sixteen by induction on dimension.
+The empty ordinary list satisfies the non-strict bound, and the
+zero-dimensional assertion follows from $s+2m=2$. Suppose now
+$0<s\le16$ and $g\ge0$. If every $f_i\le8$, then
+\eqref{eq:tideaxis} with $z\le1$ forces $R=0$, contrary to the
+strict all-pair bound. Choose $f\ge9$. By induction each nonempty
+ordinary face has deficit at most $-1$ and an empty one has
+deficit at most zero. If two ordinary faces vanish, the matching
+reserve of Appendix~\ref{app:peakmatch} forces one additional unit.
+Thus $g_*\ge2$, and $g_*\ge3$ if $b>0$ since then all three
+faces are nonempty. For $b=0$, Lemma~\ref{lem:umbra} gives
+$g_*\le1$. For $b>0$, $3b+f\le16$ gives $b\le2$ and $f\le13$,
+so $g_*\le b\le2$, again impossible.
+
+Now induct on dimension for the non-strict assertion through
+twenty-one, and suppose $g\ge1$. Again the zero-dimensional case
+is immediate. By~\eqref{eq:tideaxis} some $f\ge12$, as
+$2\cdot21<48$. The fixed deficits are nonpositive by induction,
+strictly negative for $1\le x_j\le16$. Since $\sum x_j\le30$,
+at most one length exceeds sixteen. The same two-empty-face
+reserve therefore gives $g_*\ge3$, and $g_*\ge4$ if $b>0$.
+By~\eqref{eq:umbra-star} we must have $b=0$. But then the free
+child needs no extra masks and has palette bound three by
+projection from the genuine mask partition. Lemma~\ref{lem:umbra-palette}
+gives $g_*\le2$, the final contradiction.
+\end{proof}
+
+The axis estimate~\eqref{eq:umbra} has no size cutoff. In contrast,
+the four-child argument uses the numerical relation between the
+discrete bounds and the minimum bucket size. It does not assert
+that a projected child is a mixed cover.
