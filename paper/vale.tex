@@ -1,0 +1,161 @@
+\section{Reusing the colours of exact faces}\label{app:vale}
+
+\begin{theorem}\label{th:vale}
+In every dimension $D$, a mixed cover with $s$ ordinary boxes
+and $m$ masks satisfies
+\[
+ \boxed{\quad s\le23\ \Longrightarrow\ s+m\ge2^D,\qquad
+         1\le s\le18\ \Longrightarrow\ s+m\ge2^D+1.\quad}
+\]
+\end{theorem}
+
+There are two different uses of the colours here. One uses
+disjointness of the actual boxes before passing to a child. The
+other uses equality on two faces of an auxiliary problem where
+there is no disjointness hypothesis. We keep the notation and
+the signed deficits of Appendix~\ref{app:umbra}.
+
+\subsection{Two changes of palette}
+Recall that a test is a nonnegative integer function on boxes
+whose sum over any disjoint list is at most one. A palette bound
+of $r$ means that the sum of every such test is at most $r$.
+
+\begin{lemma}\label{lem:vale-reuse}
+In the free projection of a genuine mixed cover one may append
+up to two projected ordinary boxes from the same omitted-letter
+bucket to the projected singleton masks and still have palette
+bound three.
+\end{lemma}
+\begin{proof}
+Use one layer for the singleton masks at each letter. Each
+appended box uses a pair of letters, the same pair for both.
+It is disjoint after projection from all singleton masks on
+either of these letters, by the mixed equation on that face.
+Use a different one of the two available layers for each
+appended occurrence. No disjointness between the two appended
+boxes is required.
+\end{proof}
+
+\begin{lemma}\label{lem:vale-empty}
+In a filled instance of palette bound three, if two fixed faces
+have no ordinary occurrences and exactly $T=2^{D-1}$ masks each,
+the projected singleton masks have palette bound five.
+\end{lemma}
+\begin{proof}
+On either empty face every window has at least one mask mark.
+The total is exactly $T^2$, so every window, in particular each
+point, has exactly one. Such a face contributes at most one to
+a test. The third contributes at most three by restriction.
+Each projected singleton mask is counted in the corresponding
+fixed face, so the claimed bound follows. In this argument we
+do not assume that the parent masks are disjoint.
+\end{proof}
+
+\subsection{Integer bounds for even filled lists}
+We add two entries to Lemma~\ref{lem:umbra}. Write $G(s)$ for
+the resulting upper bounds on $g=2^D-s-m$:
+\[
+\begin{array}{c|rrrrrrr}
+s &0&1\text{--}9&10\text{--}14&15\text{--}16&
+17\text{--}18&19\text{--}21&22\text{--}23\\\hline
+G(s)&0&-1&0&1&2&3&4 .
+\end{array}
+\]
+For the negative entry, a nonempty all-pair list incurs the
+extra $24$ in the $k=2$ terminal estimate. Any nontrivial cut
+already gives strictness by~\eqref{eq:umbra} since $R_2(s)\le48s$.
+Otherwise choose an axis with $f=s$. Its free projection needs no
+augmentation. Apply dimension induction to it and to at least
+one nonempty fixed child. All other children have nonpositive
+deficit. This gives $2g\le-2$.
+
+For the final entry in the nonsparse case use
+$96(s+g)+2(s-2)\le R_3(s)$; at $s=23$ the saving is at least
+$42$, whereas $R_3(23)-96(23+5)=26$.
+For sparse lists propagate $11g\le2s$ by the homogeneous induction
+of Appendix~\ref{app:quartz}. Its terminal test through twenty-one
+follows from $19g\le3s$. At twenty-two and twenty-three it follows
+from $96(s+g)+48\le R_3(s)$ and integrality.
+
+When all $f_i\le8$ and $s>0$, we also have
+\begin{equation}\label{eq:vale-quiet}
+             g<0\quad\text{or}\quad g\le r-2
+\end{equation}
+for palette bound $r$. Indeed, if $g\ge0$, either some ordinary
+box is not all-pair and~\eqref{eq:tideaxis} is strict relative
+to $g\le r-1$, or the all-pair collision surplus
+\eqref{eq:quartzz} applies.
+
+\begin{theorem}\label{th:vale-pal}
+For even filled lists, with the indicated palette bound on masks,
+\[
+\begin{array}{c|ccc}
+ (r,\text{maximum }s)&(3,18)&(5,23)&(3,23)\\\hline
+ \text{maximum }g&1&3&2 .
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Prove the columns in order, each by induction on dimension.
+Dimension zero and $s=0$ are immediate for these bounds.
+On a fixed face use the lesser of $G(x_j)$ and the bound being
+proved. On the free child $g_*\le G(f)+b$ as before.
+
+For the first column, by~\eqref{eq:vale-quiet} we may choose
+$f\ge9$. From $3b+f\le18$, $G(f)+b\le2$, using the negative
+entry at $f=9$. At most one fixed face can have $x_j\ge15$
+because $\sum x_j\le27$. Hence $2g\le2+1$.
+
+For the second column assume $g\ge4$. We may again take $f\ge9$.
+In fact $f\ge15$. Otherwise~\eqref{eq:umbra} would give
+$96(s+4)+f(s-f)\le(95+s)s$ for $9\le f\le14$, $f\le s\le23$.
+The difference between right and left is convex in either variable;
+it is negative at $s=f$ and at $s=23$ (check both endpoints
+of the $f$ interval there). Thus $g_*\le4$ and
+$\sum x_j\le31$. Two positive deficits would then both be
+at most one, since $15+17>31$. Hence $2g\le4+3$, impossible.
+
+For the third column assume $g\ge3$. By~\eqref{eq:tideaxis}
+some $f\ge12$, so $\sum x_j\le34$. The fixed deficits sum
+to at most four. If $b=0$ this already forces $f\ge17$, since
+$G(f)\le1$ through sixteen. Thus either $\sum x_j\le31$
+or all three lengths are positive. In either case the fixed
+deficits sum to at most two: a sum of at least three needs lengths
+at least $17$ and $15$, leaving at most two for the third.
+In the all-positive case that third face contributes at most $-1$,
+and the first two cannot both have length at least seventeen.
+
+We now need $g_*\ge4$. The table and $3b+f\le23$ give precisely
+the following remaining possibilities:
+\[
+         (f,b)=(17,2),(19,1),(20,1),(22,0),(23,0).
+\]
+In each, $g_*=4$ and the fixed deficits sum to two.
+Since $\sum x_j\le29$, one face must have length at least
+seventeen and the other two sum to at most twelve. Neither
+of the latter two may have length in $[1,9]$. If $b>0$ both
+would be positive, which is impossible. If $b=0$ their sum
+is at most $46-22-17=7$, so both vanish. Both deficits must
+be zero. By Lemma~\ref{lem:vale-empty} the unaugmented free
+child has palette bound five. The second column contradicts
+$g_*=4$.
+\end{proof}
+
+\subsection{The mixed induction}
+\begin{proof}[Proof of Theorem~\ref{th:vale}]
+First assume $1\le s\le18$ and $g\ge0$, inducting on dimension
+for strictness. As in Appendix~\ref{app:umbra}, some $f\ge9$,
+and the matching reserve gives $g_*\ge2$, or $g_*\ge3$ if
+$b>0$. But $G(f)+b\le2$, forcing $b=0$. The first column of
+Theorem~\ref{th:vale-pal} then gives $g_*\le1$.
+
+Finally induct for the floor through twenty-three. A violation
+forces some $f\ge12$ since $2\cdot23<48$ in~\eqref{eq:tideaxis}.
+At most one fixed length exceeds eighteen since $\sum x_j\le34$.
+The matching reserve and strictness just proved give $g_*\ge3$,
+or $g_*\ge4$ if $b>0$. For $b=0$ the third column gives
+$g_*\le2$. For $1\le b\le2$ use Lemma~\ref{lem:vale-reuse}:
+if $f\le18$ we have $g_*\le1+b\le3$, and otherwise $b=1$
+and $g_*\le2+b=3$. The only remaining possibility is $b=3$,
+$f\le14$, when $G(f)+b\le3$. This finishes the induction.
+\end{proof}

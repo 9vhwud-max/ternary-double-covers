@@ -644,6 +644,43 @@ def extra_checks():
 _BASIC = (0, 8, 16, 32, 48, 64, 84, 100, 122, 144, 161, 185, 207, 230, 254)
 
 
+def vale():
+    """Appendix BO: keep negative face values and test the forced profile."""
+    def cap(t):
+        return sum(t > n for n in (14, 16, 18, 21)) - (0 < t <= 9)
+
+    profiles = 0
+    tight = set()
+    for s in range(9, 24):
+        for f in range(9, s+1):
+            if f < 15:
+                check((95+s)*s < 96*(s+4)+f*(s-f), ("jump", s, f))
+            for b in range((s-f)//3+1):
+                free = cap(f)+b
+                if f >= 12:
+                    refund = min(cap(f), 1 if f <= 18 else 2) if b <= 2 else cap(f)
+                    check(refund+b <= 2+(b > 0), ("reuse", s, f, b))
+                for i in range(2*b, s-b+1):
+                    for j in range(i, s-b+1):
+                        k = 2*s-f-i-j
+                        if not j <= k <= s-b:
+                            continue
+                        profiles += 1
+                        x = (i, j, k)
+
+                        def combined(bound):
+                            return free + sum(min(cap(t), bound) for t in x)
+
+                        if s <= 18:
+                            check(combined(1) < 4, ("small", s, f, b, x))
+                        if f >= 15:
+                            check(combined(3) < 8, ("five", s, f, b, x))
+                        if f >= 12 and combined(2) >= 6:
+                            tight.add((s, f, b, x, combined(2)))
+    check(tight == {(s, s, 0, (0, 0, s), 6) for s in (22, 23)}, ("tight", tight))
+    print(f"Appendix BO: {profiles} sorted profiles; only two exact empty faces survive")
+
+
 def umbra():
     """Appendix BN: integer bands and four-way length profiles."""
     def cap(s):
@@ -2244,6 +2281,7 @@ if __name__ == "__main__":
     block_prices()
     witness_ratio()
     compensation()
+    vale()
     umbra()
     tide()
     sail()

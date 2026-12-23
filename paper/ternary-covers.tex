@@ -123,8 +123,8 @@ specified joint side constraints. An auxiliary support inequality
 fails on a minimum five-box example in dimension three. We determine
 its exact completion cost over arbitrary tail partitions.
 We match any two minimum partitions by intersecting box pairs.
-For mixed covers the bound $2^d$ holds through twenty-one ordinary
-occurrences and is strict for one through sixteen. Any
+For mixed covers the bound $2^d$ holds through twenty-three ordinary
+occurrences and is strict for one through eighteen. Any
 nine-dimensional counterexample to the original conjecture
 needs at least 73 singleton sides on each coordinate. We have
 $f(d)>2^d$ through dimension eight; the general conjecture remains open.
@@ -228,6 +228,9 @@ box, without a sparsity hypothesis.
 Appendix~\ref{app:umbra} combines a cut on the ordinary occurrences
 with four child bounds to remove sparsity through twenty-one,
 and proves strictness for one through sixteen.
+Appendix~\ref{app:vale} exploits exact empty faces and reuses
+two mask layers to raise these two cutoffs to twenty-three and
+eighteen respectively.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -609,5 +612,6 @@ different directions through the same window.
 \input{sail.tex}
 \input{tide.tex}
 \input{umbra.tex}
+\input{vale.tex}
 \input{verification.tex}
 \end{document}
