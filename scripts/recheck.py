@@ -1151,6 +1151,33 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def willow():
+    """An independent check of the five-section price and missing column."""
+    frame = ((0, 1, 0, 3), (0, 2, 0, 4), (0, 3, 0, 4), (1, 0, 1, 12),
+             (1, 3, 0, 6), (0, 3, 1, 6), (1, 3, 1, 6))
+
+    def price(t, j, k):
+        w = (1 - j) * (k == 1) + (k == 2)
+        p = (2 * (t + 2*j) + (1-t) * (1-j) * (1-w)
+             + 2 * (1+t) * w - 2*t*j * (k == 1))
+        return p, t*j * (k == 4), (1-t)*j * (k == 1), w
+
+    for s, t, j in product(range(2), repeat=3):
+        for k in range(5):
+            p, _, _, w = price(t, j, k)
+            _, high, bad, _ = price(s, j, k)
+            assert p >= 0
+            for r in (t, t+1):
+                lhs = 2*(4+s+t+2*j) + 2*(1+t)*w + 2*r*high
+                assert lhs <= 8 + (1+s)*p + 2*r*bad
+    assert [sum(n * price(t, j, r+j)[a] for t, r, j, n in frame)
+            for a in range(4)] == [138, 6, 0, 7]
+    matrices = [z for z in product(range(3), repeat=3) if z.count(0) == z.count(1) == 1]
+    assert len(matrices) == 6 and all(z.count(2) == 1 for z in matrices)
+    assert 123 + 3*124 == 495 > 4*80+174
+    print("willow: 6 forced matrices, 80 price checks, 495 > 494")
+
+
 def violet():
     """Check the sharp conditional witness independently, in point coordinates."""
     from collections import Counter
@@ -3861,6 +3888,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    willow()
     violet()
     umber()
     thorn(twenty_two)

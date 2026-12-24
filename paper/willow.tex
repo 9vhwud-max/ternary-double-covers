@@ -1,0 +1,94 @@
+\section{Five minima suffice on two directions}\label{app:willow}
+
+The missing sixth section need not be close to optimal. Instead,
+the intersections with it inherit a charge from the five known
+minima. We use the labels of Appendix~\ref{app:violet} and write
+$D_s$ for the sum of the three section sizes on $s$.
+
+\begin{theorem}\label{th:willow}
+If at least five of the six sections on two distinct directions
+have size $41$, then $m\ge81$. The bound is sharp.
+If $m\le80$, there are at most six minimum sections in total,
+with equality only in the pattern $(2,2,2)$ on three directions.
+In particular $6m+K\ge750$, with $751$ in place of $750$ if there
+is a full direction.
+\end{theorem}
+
+\begin{proof}
+Let $s$ be full and let $v,w$ be two distinct minimum letters on $t$.
+By the common-face test all five sections agree on their label.
+For $C$, every box supported just on $t$ would give a point at
+one of $v,w$, so there is none. As before this contradicts
+$9=N(t)+2N(st)$. For $A(b,c)$, every box paired on $t$ is paired
+on $b$ by the three $s$-sections. It meets $v$ or $w$ and hence
+is also paired on $s$. There are $26$ occurrences paired on $t$
+in each $s$-section, so $D_t=m+39\ge123$.
+
+\paragraph{Recovering the missing column.}
+It remains to treat $J(j)$. In the four-face $(s=u,t=z)$ let $k$
+denote the residual rank after deleting $s,t$. Count a box if $k=2$
+or if $k=1$ and its side on $j$ is a singleton. Write $W_{uz}$ for
+this count. It is independent of the order of the cuts.
+
+For a fixed $u$, the sum over $z$ is seven by
+Theorem~\ref{th:thorn}. The three sizes sum to $65$. Each face
+has nine rank-one boxes, at least six of them on $j$, with $24$
+on $j$ across the three faces. At size at most $22$ all nine must
+be on $j$: this follows by inspection of the optimal support table
+and the size-$22$ list in Theorem~\ref{th:xylem}. Hence one face
+has size $23$ and the others have size $21$. A size-$21$ face has
+no rank-two boxes. Thus each row of $W$ contains one seven and
+two zeros. The two columns at $v,w$ have sum seven by the same
+support table in the opposite order. The remaining column must
+also have sum seven. In particular it too contains a seven.
+
+\paragraph{A joint inequality.}
+For a parent box use $S,T,J$ for the pair indicators on $s,t,j$.
+Use $r$ for the number of letters among $v,w$ that the $t$-side
+contains. We have $T\le r\le1+T$. Put
+\[
+ \begin{aligned}
+ W&=(1-J)[k=1]+[k=2],\\
+ P&=2(T+2J)+(1-T)(1-J)(1-W)+2(1+T)W-2TJ[k=1],\\
+ H&=SJ[k=4],\qquad B=(1-S)J[k=1].
+ \end{aligned}
+\]
+The following inequality holds for every box, including one
+absent from both selected columns:
+\[
+ \begin{aligned}
+ &2\big((1+S)+(1+T)+2(1+J)\big)+2(1+T)W+2rH\\
+ &\hspace{30mm}\le 8+(1+S)P+2rB .
+ \end{aligned}
+\]
+To check it, use
+$S+T+2J=S(1-T)(1-J)+(1+S)(T+2J)-(1+T)SJ$.
+The term $2S(1-T)(1-J)+2(1+T)W$ is bounded by
+$(1+S)((1-T)(1-J)(1-W)+2(1+T)W)$, separately for $W=0,1$.
+For the remaining terms use
+$(1+T)SJ+rB\ge(1+S)TJ[k=1]+rH$, separately for $k=1,4$
+and all other ranks.
+
+The three row charges for $P$ are $138$ each. Each of the two
+known columns has $H$-charge six and $B$-charge zero. All these
+numbers come from the seven entries in Theorem~\ref{th:thorn}.
+Finally $\sum (1+T)W\ge21$: in each column take just its one
+seven, which counts a subset of that column's occurrences.
+Summing gives
+\[
+ 2(D_s+D_t+2D_j)+42+24\le8m+414,\qquad
+ D_s+D_t+2D_j\le4m+174 .
+\]
+If $m\le80$, Theorem~\ref{th:violet} gives $D_t,D_j\ge124$.
+Then $495\le4m+174\le494$, a contradiction. The example of
+Appendix~\ref{app:violet} attains the bound.
+
+There are at most three marked axes. Below size $81$ any two
+contribute at most four minima, so their three pairwise sums add
+to at most twelve. Equality requires two minima on each axis.
+With a full axis there are at most $3+1+1$ minima. The claimed
+rank bounds follow by counting all eighteen sections.
+\end{proof}
+
+At size $78$ this requires $K\ge282$. The argument does not yet
+exclude size $78$ without further hypotheses.

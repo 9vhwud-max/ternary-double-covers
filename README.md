@@ -18,6 +18,13 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维任意两个方向，六张切片中只需五张最优（[附录 CH](paper/willow.tex)）
+
+[新定理](Ternary/WillowFive.lean) 将 81 盒门槛的条件从六张最优放宽到五张。对不同方向的切片取共同四维截面，按特定低秩支撑计数。在尚未排除的坐标角色下，$3\times3$ 计数矩阵必为置换矩阵的 7 倍。因此即使第六张切片不受最优性约束，也要分担同样的 7 个计数。
+
+- [联合不等式](Ternary/WillowBudget.lean)：设 $D_i$ 为沿轴 $i$ 的三张切片总盒数，则 $D_s+D_t+2D_j\le 4m+174$。若 $m\le80$，左边至少 495 而右边至多 494。
+- [全局限制](Ternary/WillowTripod.lean)：在 $m\le80$ 时，18 张切片中至多 6 张最优；6 张只能按 $(2,2,2)$ 分布。若有满方向则至多 5 张。78 盒候选的总秩至少 282。
+
 ## 六维共享四维截面：两个方向同时取等的精确门槛（[附录 CG](paper/violet.tex)）
 
 把至少有一张 41 盒切片的坐标称为标记方向，三张都是 41 盒的称为满方向。一个共同四维截面就能识别两张最优切片所用的坐标角色，进而限制它们在同一个覆盖中出现的方式。
@@ -661,7 +668,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5586 个声明的公理依赖。5188 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，67 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，200 个仅用 `propext`，1 个仅用 `Quot.sound`，84 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5618 个声明的公理依赖。5217 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，67 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，202 个仅用 `propext`，1 个仅用 `Quot.sound`，85 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -686,6 +693,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CH](paper/willow.tex) removes one minimum-section hypothesis: five of six on two axes force 81 boxes. Below 81, at most six of all eighteen sections are minimum, and six would have to split as (2,2,2).
 
 [Appendix CG](paper/violet.tex) shows that at most three directions of a six-cube can carry 41-box sections. Two directions with all sections minimum force at least 81 boxes. A Lean-checked witness attains this with nine minimum sections.
 
