@@ -1,0 +1,120 @@
+\section{Reserving whole edges and bounding a minimum profile}\label{app:rowan}
+
+The column of size nine in Appendix~\ref{app:quill} must coexist
+with the demands of all the axes \emph{outside} that column.
+Write $a=x_0$, $b=x_1$, $c=x_2$, $t=x_3$,
+$b_i=X_{\{i\}}$, $p_{ij}=X_{\{i,j\}}$ for $i\ne j$,
+$p_{ii}=0$, and $d_i=\sum_j p_{ij}$.
+
+\begin{theorem}\label{th:rowan}
+Suppose $a=0$. Let $g\in\{1,2\}$ and suppose either
+\begin{enumerate}
+\item $b+2g\le9$, or
+\item exactly one $b_i$ is odd and for all $i$,
+$b_i+2g\le7+3(b_i\bmod 2)$.
+\end{enumerate}
+For any set $S$ of axes and in any dimension,
+\[
+ \sum_{\{i,j\}\subseteq S}p_{ij}
+     +g\,\#\{k\notin S:b_k=0\}\le c.
+\]
+In particular, for $i\ne j$,
+\[
+  g(d-2)+b_i+b_j+p_{ij}\le b+c .
+\]
+The second alternative permits arbitrarily many axes with $b_i=2$,
+even when $g=2$.
+\end{theorem}
+\begin{proof}
+Use the fees of Section~\ref{sec:seven-axes}. A blank axis $k$
+($b_k=0$) charges $p_{kl}$ to its edge to a nonblank $l$. On a
+blank--blank edge it charges two precisely when the column from
+$k$ to $l$ has an odd entry. A nonblank axis charges nothing.
+The sum of both charges on each edge is at most its multiplicity,
+by the mutual-choice bound. Reserve each edge internal to $S$
+in full and keep only the charges made from outside $S$.
+It suffices to prove that each blank axis charges at least $g$.
+
+Fix a blank $k$ and suppose its charges total less than $g$. Its
+three sections have no points. In each at least one of the entries
+$Y_{kl}(v)$ is odd and every odd entry is at least three.
+All odd entries are in nonblank columns, since $g\le2$.
+These columns sum to $b$ plus twice the total charge, strictly
+less than nine under the first alternative.
+
+Under the second alternative each such column sums to
+$b_l+2p_{kl}<6+3(b_l\bmod 2)$. Hence a column of even sum
+has no odd entries and a column of odd sum has only one.
+This gives at most one odd entry in total rather than the
+required three. Finally, each nonblank axis outside $\{i,j\}$
+has $b_k\ge2$; adding these counts gives the two-axis inequality.
+\end{proof}
+
+For arbitrary $a$ we have the following companion inequality:
+\begin{equation}\label{eq:rowan}
+ 18(d-2)+4b_i+4b_j+8p_{ij}
+    \le (3a+2b)(d-2)+4b+8c.
+\end{equation}
+Indeed the row price of Appendix~\ref{app:wren} gives
+$18\le3a+2b+4b_k+4d_k$ since $3R_{kl}\le b_l+2p_{kl}$
+for $k\ne l$. Sum off $i,j$, using $\sum d_k=2c$ and
+$d_i+d_j\ge2p_{ij}$.
+
+\begin{theorem}\label{th:rowanfive}
+In every five-dimensional minimum we have
+\[
+ 9a+14b+8c\ge126,\qquad
+ \begin{cases}
+ c\ge11 & (a=0,\ b=5),\\
+ c\ge6  & (a=0,\ b=7).
+ \end{cases}
+\]
+Put $P=181a+122b+68c+24t$ and $R=13a+10b+6c+2t$.
+Then $P\ge1438$, $R\ge124$, and the total number of pair
+sides is at most $127$. Equality in this last bound requires
+$(0,3,14,5,14,5)$. For arbitrary size $m$ in dimension five,
+\[
+                       192m+P\ge9310.
+\]
+\end{theorem}
+\begin{proof}
+Take $i,j$ with $b_j+p_{ij}\ge9$. Apply \eqref{eq:rowan}
+and $b_j\le b$. For $a=0$ with $b=5$ or $7$ apply
+Theorem~\ref{th:rowan} with $g=2$ or $1$, respectively,
+then use volume modulo eight.
+
+For clarity, here is the entire rank test below $P=1550$.
+Use the three inequalities just obtained, $c\ge14$ and
+$3c+2t\ge52$ if $(a,b)=(0,3)$, and
+\[
+  3a+2b\ge6,\quad 15a+14b+6c\ge90,\quad
+  Q=35a+38b+36c+24t\ge690 .
+\]
+If $P<1550$, subtraction of $Q$ gives
+$73a+42b+16c\le429$. Thus $a=0$ or $2$;
+$b$ is one of $3,5,7,9$ or $0,2,4$, respectively.
+Substitution using size $41$ and volume $486$ leaves only
+\[
+\begin{array}{rrrrrr|r}
+a&b&c&t&x_4&x_5&P\\\hline
+0&3&14&5&14&5&1438\\
+0&3&14&7&11&6&1486\\
+0&3&14&9&8&7&1534\\
+0&3&16&2&15&5&1502\\
+0&5&11&6&14&5&1502\\
+0&7&6&10&13&5&1502\\
+0&9&1&14&12&5&1502\\
+2&0&15&5&14&5&1502\\
+2&2&10&9&13&5&1502\\
+\end{array}
+\]
+These are necessary profiles, not existence claims. Outside
+the table $192K+3P+Q\le576\cdot41+12\cdot486$
+from Appendix~\ref{app:quill} gives $K\le126$.
+For the second price, $R\le123$ would give
+$121a+82b+36c\le786$ by subtracting $Q$ from $12R$.
+Again $a=0$ or $2$, now with $b$ in $3,5,7,9$ or $0,2$.
+The same inequalities and volume modulo sixteen exclude all
+these cases. For $m\ge42$ add $64m$ to
+$128m+P\ge6622$ from Appendix~\ref{app:larch}.
+\end{proof}

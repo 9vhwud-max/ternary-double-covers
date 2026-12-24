@@ -18,6 +18,14 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 多轴同时预留与五维秩约束（[附录 CC](paper/rowan.tex)）
+
+没有点盒时，若秩一盒至多 5 个，可以先把任选轴集内部的秩二盒全数预留，再给集合外每个没有秩一盒的轴分配 2 个单位；秩一盒至多 7 个时可分配 1 个单位。这个定理不限制维数。奇偶版还允许任意多个秩一盒数为 2 的方向。
+
+五维 41 盒覆盖中，双元素侧总数至多 **127**，达到 127 只可能具有秩向量 $(0,3,14,5,14,5)$，尚未据此断言它能实现。若 $x_0=0$，则 $x_1=5$ 或 $7$ 时分别有 $x_2\ge11$ 或 $6$。另得到 $13x_0+10x_1+6x_2+2x_3\ge124$，以及五维任意盒数 $m$ 的不等式 $192m+181x_0+122x_1+68x_2+24x_3\ge9310$。
+
+Lean：[集合预留](Ternary/RowanRent.lean) · [奇偶估计](Ternary/RowanShape.lean) · [九个候选](Ternary/RowanNine.lean) · [第二条价格](Ternary/RowanSharp.lean)。
+
 ## 五维最优覆盖必有四维最优切片（[附录 CB](paper/quill.tex)）
 
 任取一个含 41 个盒子的五维双覆盖，15 个固定字母切片中，至少一个恰好有 21 个盒子。因此某个有序轴对 $(i,j)$ 满足 $b_j+p_{ij}\ge9$。在 $x_0=0,\ x_1=3$ 的情形下，秩二盒数进一步满足 **$x_2\ge14$**。
@@ -613,7 +621,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5197 个声明的公理依赖。4850 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，55 个仅用 `propext` 和 `Quot.sound`，39 个仅用 `propext` 和 `Classical.choice`，186 个仅用 `propext`，1 个仅用 `Quot.sound`，66 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5217 个声明的公理依赖。4869 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，55 个仅用 `propext` 和 `Quot.sound`，39 个仅用 `propext` 和 `Classical.choice`，187 个仅用 `propext`，1 个仅用 `Quot.sound`，66 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -638,6 +646,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CC](paper/rowan.tex) reserves all edges inside a chosen set of axes. A five-dimensional minimum has at most 127 pair sides.
 
 [Appendix CB](paper/quill.tex) finds a minimum four-dimensional section in every minimum five-dimensional cover. It also gives an odd-dimensional column estimate.
 

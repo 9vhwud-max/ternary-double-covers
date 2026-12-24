@@ -150,6 +150,7 @@ import Ternary.NettleLift
 import Ternary.OakActive
 import Ternary.PineBound
 import Ternary.QuillResult
+import Ternary.RowanSharp
 
 /-!
 # Exact double covers by proper ternary boxes

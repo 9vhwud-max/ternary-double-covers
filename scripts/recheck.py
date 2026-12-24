@@ -1151,6 +1151,48 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def rowan():
+    # Only the last rank screen of CC; no assumption of realizability.
+    rows = []
+    for a in range(0, 42, 2):
+        for b in range(42-a):
+            if 3*a+2*b < 6:
+                continue
+            for c in range(42-a-b):
+                if 9*a+14*b+8*c < 126 or 15*a+14*b+6*c < 90:
+                    continue
+                if a == 0 and c < {3: 14, 5: 11, 7: 6}.get(b, 0):
+                    continue
+                for t in range(42-a-b-c):
+                    if a == 0 and b == 3 and 3*c+2*t < 52:
+                        continue
+                    if 35*a+38*b+36*c+24*t < 690:
+                        continue
+                    v = 486-a-2*b-4*c-8*t
+                    n = 41-a-b-c-t
+                    if v % 16 or not 16*n <= v <= 32*n:
+                        continue
+                    z = v//16 - n
+                    p = 181*a+122*b+68*c+24*t
+                    k = b+2*c+3*t+4*(n-z)+5*z
+                    assert 13*a+10*b+6*c+2*t >= 124
+                    assert k < 127 or (a, b, c, t, n-z, z) == (0, 3, 14, 5, 14, 5)
+                    if p < 1550:
+                        rows.append((a, b, c, t, n-z, z, p))
+    assert rows == [
+        (0, 3, 14, 5, 14, 5, 1438),
+        (0, 3, 14, 7, 11, 6, 1486),
+        (0, 3, 14, 9, 8, 7, 1534),
+        (0, 3, 16, 2, 15, 5, 1502),
+        (0, 5, 11, 6, 14, 5, 1502),
+        (0, 7, 6, 10, 13, 5, 1502),
+        (0, 9, 1, 14, 12, 5, 1502),
+        (2, 0, 15, 5, 14, 5, 1502),
+        (2, 2, 10, 9, 13, 5, 1502),
+    ]
+    print("Appendix CC: rank screen below 1550 / minimum:", len(rows), min(x[-1] for x in rows))
+
+
 def quill(orbits):
     """Minimum face theorem. Use ordinary tuples, not the Lean packed-word checker."""
     from itertools import permutations, combinations_with_replacement
@@ -3416,6 +3458,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    rowan()
     quill(twenty_two)
     larch()
     mallow()
