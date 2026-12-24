@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5443
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5519
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -476,8 +476,44 @@ jobs:
           grep -Fxq "'Ternary.Oriole.opposite' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Oriole.regroup' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Oriole.flat' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5898
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5898
+          grep -Fxq "'Ternary.Pipit.lit_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_perm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.bulk_perm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.bulk_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.visits_perm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.Fits.permute' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.Front.point' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.Front.nine' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.prize_perm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.missing' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.distance' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.fill_model' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.empty_bound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.triangle_bound' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.native_hit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.native_mask' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.visits_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.visits_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.delta_perm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.empty_in' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.head_one' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_sub' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.part_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.in_parts' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.parts_cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.parts_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.parts_empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pipit.weight_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_put' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.lit_congr' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pipit.side_lift' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.pull' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pipit.pull_list' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 6010
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6010
 
   independent-checks:
     runs-on: ubuntu-latest

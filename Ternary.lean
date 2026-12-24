@@ -160,6 +160,7 @@ import Ternary.ElmEight
 import Ternary.JuncoLines
 import Ternary.TiliaFrontier
 import Ternary.OrioleComplete
+import Ternary.PipitOptimum
 
 /-!
 # Exact double covers by proper ternary boxes

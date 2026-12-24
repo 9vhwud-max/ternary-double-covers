@@ -39,7 +39,11 @@ A nonempty family of $S$ all-pair boxes covering its support twice in the
 ternary $j$-cube, together with $c$ proper boxes partitioning the complement,
 satisfies $S+c\ge 2^j+1$. The proof tests parity only on subcubes with an
 even number of free coordinates. A binary cycle with a twisted boundary
-attains equality with $S=2j$ for every $j\ge2$. Iterating the construction
+attains equality with $S=2j$ for every $j\ge2$. We classify all such
+ordinary lists by a decomposition into cycles, triangles, points and
+a four-dimensional affine block. For each list the exact minimum
+of $S+c$ is $2^j+1+q$, where $q$ counts the affine blocks.
+Iterating the construction
 gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
 double cover. For arbitrary covers we prove
 $(3d+44)f(d)\ge57\cdot2^d$ using fourteen flag squares on Boolean
@@ -298,6 +302,9 @@ bill at fixed dimension and at fixed number of occurrences.
 Appendix~\ref{app:oriole} upgrades this to a classification of the
 actual connected lists and proves uniqueness at the maximum size in
 dimension at least nine.
+Appendix~\ref{app:pipit} determines the exact cost of completing
+each such list by arbitrary proper masks and couples that cost
+to its odd-window bill.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -706,5 +713,6 @@ different directions through the same window.
 \input{junco.tex}
 \input{tilia.tex}
 \input{oriole.tex}
+\input{pipit.tex}
 \input{verification.tex}
 \end{document}

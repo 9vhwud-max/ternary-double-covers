@@ -18,6 +18,16 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维全双元素侧骨架的精确补全费（[附录 CM](paper/pipit.tex)）
+
+给定非空的全双元素侧部分双覆盖，设 $m$ 为普通盒数，$T=2^d$，$q$ 为其任意一棵生成树中四维仿射九盒叶子的个数。允许掩码为任意合法盒子，补集的最少掩码数[恰为](Ternary/PipitPrice.lean)
+
+$c_{\min}=T+1+q-m.$
+
+因此 $q$ 与分解选择无关。证明把[偶星号坐标集合的盈余](Ternary/PipitReserve.lean)分别分给两侧：[固定一个标记盒中的点](Ternary/PipitAnchor.lean)就看见另一侧的真实补全，两组非空星号集合不重叠。每个仿射叶子强制额外一盒，[三族拼接](Ternary/PipitJoin.lean)精确达到下界。
+
+奇窗口费用满足 $128b+150T\le(139m+51q)T$。原骨架下界取等时 $q=0$，此时系数从 $8/7$ 降至 $139/128$。任取 $s,t\ge0$，拼接 $s$ 个五维扭转循环与 $t$ 个仿射叶子，即可[同时取等](Ternary/PipitOptimum.lean)。此定理允许任意掩码，但普通盒的侧仍须全为双元素。
+
 ## 全双元素侧部分双覆盖的实际盒族分类（[附录 CL](paper/oriole.tex)）
 
 [结构分类](Ternary/OrioleClass.lean)：在维数至少 2 时，交互图连通的盒族只有两类（允许坐标置换、逐轴独立重标色和重排盒子）：
@@ -706,7 +716,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5898 个声明的公理依赖。5443 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，88 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，224 个仅用 `propext`，1 个仅用 `Quot.sound`，96 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6010 个声明的公理依赖。5519 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，97 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，245 个仅用 `propext`，1 个仅用 `Quot.sound`，102 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -733,6 +743,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CM](paper/pipit.tex) determines the exact minimum completion cost of every nonempty all-pair partial double. Each affine leaf costs one extra mask, irrespective of the tree. The sharp joint price is attained by joins of five-cycles and affine leaves.
 
 [Appendix CL](paper/oriole.tex) classifies the actual connected all-pair partial doubles: a twisted cycle or the affine nine. In every dimension at least nine the maximal list is unique up to relabelling.
 

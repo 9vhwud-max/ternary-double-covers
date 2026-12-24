@@ -1,0 +1,167 @@
+\section{Exact completion cost and the affine surcharge}
+\label{app:pipit}
+
+The skeleton inequality in Theorem~\ref{th:wall} gives a uniform
+lower bound on the number of masks needed to partition the complement
+of a nonempty all-pair partial double. We can now compute the minimum
+for \emph{each} such list, not just the extremum over all lists.
+Take any generation tree from Corollary~\ref{cor:oriole-tree}. As
+before, $d$ is the dimension, $m$ counts ordinary occurrences,
+$T=2^d$, and $q$ counts the four-dimensional nine-word leaves.
+
+\begin{theorem}\label{th:pipit}
+The minimum number of masks in an exact mixed completion is
+\[
+             \boxed{\quad c_{\min}=T+1+q-m.\quad}
+\]
+Thus $q$ is intrinsic, even if the tree is not unique. The
+skeleton threshold is attained for this particular list if and
+only if there are no nine-word leaves.
+\end{theorem}
+
+\subsection{Localizing the global surplus}
+
+Write $I$ for the axes. For a completion $\cM$ with $c$ masks and
+a subset $E\subseteq I$, let
+\[
+ P_I(E)=\sum_{B\in\cM:\ E\subseteq H(B)} |B|,
+ \qquad H(B)=\{i:B_i\text{ is a singleton}\}.
+\]
+This counts mask marks with star set exactly $E$. For $|E|\ge2$,
+\begin{equation}\label{eq:pipit-funding}
+                       P_I(E)\ge 3^{d-|E|}.
+\end{equation}
+Indeed, fix the other coordinates and sum the mixed equation
+over the resulting face. Ordinary contributions are multiples
+of four; mask contributions after division by two are odd only
+for masks singleton on every coordinate of $E$. Their number
+on this face must be odd. Sum over the fixed coordinates.
+This argument permits an empty ordinary list on the face.
+
+For even nonempty $E$ put $\delta_I(E)=P_I(E)-3^{d-|E|}$;
+put it equal to zero otherwise. Let $R_I=\sum_E\delta_I(E)$.
+Since every mask has a singleton side, summing $P_I(E)$ over
+all even $E$ gives $cT/2$. The corresponding baseline sum is
+$(4^d+T)/2$. At $E=\varnothing$ the difference is $-mT/2$
+by the mixed equation. Therefore
+\begin{equation}\label{eq:pipit-bank}
+                    2R_I=T(m+c-T-1).
+\end{equation}
+In particular every summand in this reserve is nonnegative.
+For a projected problem with no ordinary occurrences one can
+still use the nonnegative summands, without appealing to
+\eqref{eq:pipit-bank}.
+
+Here is the reason that surpluses from different branches cannot
+cancel. Split the axes as $I=J\sqcup K$. At each word $t$ on $K$,
+restrict the mixed completion to that word, and write $R_J(t)$
+for its reserve. Then
+\[
+ \sum_t R_J(t)=\sum_{E\subseteq J}\delta_I(E),\qquad
+ R_I\ \ge\ \sum_t R_J(t)+\sum_s R_K(s).
+\]
+For the equality, a mask contributing to a given $E\subseteq J$
+is counted at each of the $|B_K|$ points of its projection on $K$,
+with weight $|B_J|$ each time. The baselines add in exactly the
+same way. For the inequality, the two subset sums share only the
+empty subset, of cost zero.
+
+\subsection{Necessity for arbitrary masks}
+
+We prove $2R_I\ge qT$ by induction on the tree. Only the affine
+leaf needs a positive base term. Its nine uncovered points are
+precisely $(r,t,t+r,t-r)$ over $\mathbb F_3$, by a direct check.
+No two differ in just one coordinate, since any two coordinates
+determine the other two. A mask containing two or more points
+would contain adjacent points. Hence every mask is a point, so
+$c=9$ and $2R_I=16$ by \eqref{eq:pipit-bank}.
+
+A constant column gives two sections with the old ordinary list,
+which doubles the required reserve. For a join use the notation
+$A_J\times[x]+[y]\times B_K$ of Appendix~\ref{app:tilia}. At
+every point of the all-pair box $X$ specified by $x$, the list
+$B_K$ has precisely one hit: its completion by $x$ is a partial
+double. Thus the induced ordinary multiplicity function on $J$ is
+that of the child $A_J+[y]$. The projected masks give a genuine
+completion of that child. The same holds on the other side for
+the box $Y$. With $j=|J|$, $k=|K|$ and child counts $q_1,q_2$,
+the preceding inequality gives
+\[
+                2R_I\ge 2^k q_1 2^j+2^j q_2 2^k=qT.
+\]
+No hypothesis on how a mask crosses the split was used.
+
+\subsection{Constructing a completion at equality}
+
+A double point and the triangle need no masks. For the cycle
+use its twisted-walk completion, and for the affine model take
+the nine missed points. Adjoining a constant column copies the
+old masks with the same pair side and partitions the omitted
+letter face into $T$ boxes, with $T$ here taken before the step.
+
+For a join, choose optimal child completions $\cM_J,\cM_K$.
+The complement of a marked box $Y$ can be partitioned into
+$2^j-1$ proper boxes by splitting every axis at the corresponding
+side of $Y$ and removing $Y$ itself. Denote this partition by
+$\mathcal P_Y$ and use the analogous $\mathcal P_X$.
+Take the three lists
+\[
+       \mathcal P_Y\times\mathcal P_X,\qquad
+       \cM_J\times[X],\qquad [Y]\times\cM_K .
+\]
+They partition exactly the complement: off both marked boxes
+only the first list is needed, and on either marked box one
+sees the opposite child. On $Y\times X$ both ordinary contributions
+are one. The number of masks is therefore
+\[
+ (2^j-1)(2^k-1)+(2^j+1+q_1-m_1)+(2^k+1+q_2-m_2)
+     =T+1+q-m .
+\]
+This finishes the proof of Theorem~\ref{th:pipit}.
+
+\subsection{A sharp joint price}
+
+The intrinsic parameter also measures how much of the high local
+odd-window price can coexist with a cheap completion.
+
+\begin{theorem}\label{th:pipit-coupled}
+Write $b$ for the odd-window bill of the double region. Then
+\[
+                  128b+150T\le(139m+51q)T.
+\]
+In particular a completion with $c$ masks always satisfies
+\[
+          128b+(201+51T)T\le(190m+51c)T.
+\]
+If $m+c=T+1$, the sharp estimate is $128b\le(139m-150)T$.
+\end{theorem}
+\begin{proof}
+The first inequality is equivalent to
+$128F/T\le75(m-2)+51q$ by \eqref{eq:tilia-b}. Both sides
+are additive at a join and unchanged by constant columns.
+The affine leaf gives $576=75\cdot7+51$.
+For the cycle this asks for
+$128d(1-2/2^d)\le75(2d-2)$, immediate for $d\ge7$ and a
+direct check for $3\le d\le6$, with equality at five.
+The point and triangle satisfy the inequality. Substitute
+$q\le m+c-T-1$ for the second assertion.
+
+More precisely for any $s,t\ge0$ join $s$ five-cycles and
+$t$ affine leaves, starting with a double point as the neutral
+element. These examples have
+\[
+ \begin{aligned}
+ d&=5s+4t,& m&=8s+7t+2,\\
+ 16b&=(139s+128t+16)T,& m+c_{\min}&=T+1+t .
+ \end{aligned}
+\]
+The join formula for $b/T-1$ proves the price identity; the
+three-list construction gives the stated cost and the lower
+bound forces it to be optimal. Thus the coupled inequalities
+are equalities on this whole family.
+\end{proof}
+
+All conclusions here concern arbitrary proper \emph{masks}, but
+the ordinary list still has only two-letter sides. Allowing
+singletons in the ordinary list can already invalidate the
+divisibility argument for \eqref{eq:pipit-funding}.

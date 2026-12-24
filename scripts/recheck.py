@@ -1151,6 +1151,70 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def pipit():
+    """Check full mixed equations, each reserve and sharpness on explicit joins."""
+    from collections import Counter
+
+    # a >= 0 omits a; -a-1 retains only a.
+    def points(b):
+        return product(*[[i for i in range(3) if i != a] if a >= 0 else [-a-1]
+                         for a in b])
+
+    def shell(b):
+        return [p for p in product(*[(a, -a-1) for a in b]) if p != b]
+
+    def join(left, right):
+        A, C, s, t = left
+        B, D, u, v = right
+        x, y = A[0], B[0]
+        rows = [r+y for r in A[1:]] + [x+r for r in B[1:]]
+        masks = ([a+b for a in shell(x) for b in shell(y)]
+                 + [a+y for a in C] + [x+b for b in D])
+        return rows, masks, s+u, t+v
+
+    rows = [(r, t, (t+r) % 3, (t-r) % 3) for r, t in product(range(3), repeat=2)]
+    affine = rows, [tuple(-a-1 for a in b) for b in rows], 0, 1
+    rows, masks = [], [(-3,)*5]
+    for flips in product((0, 1), repeat=5):
+        if sum(flips) % 2 == 0:
+            continue
+        for state in (0, 1):
+            word = []
+            for flip in flips:
+                word.append((2 if sum(flips) == 1 else -state-1) if flip else 1-state)
+                state ^= flip
+            (rows if sum(flips) == 1 else masks).append(tuple(word))
+    cycle = rows, masks, 1, 0
+    for A, C, s, t in (affine, cycle, join(affine, affine), join(cycle, affine),
+                        join(cycle, cycle)):
+        d = 5*s+4*t
+        T = 2**d
+        count = Counter(x for b in A for x in points(b))
+        assert set(count.values()) == {2}
+        support = set(count)
+        for b in C:
+            for x in points(b):
+                count[x] += 2
+        assert len(count) == 3**d and set(count.values()) == {2}
+        lines = sum(all(x[:i]+(k,)+x[i+1:] in support for k in (1, 2))
+                    for x in support for i in range(d) if x[i] == 0)
+        assert 16*(len(support)+lines) == (139*s+128*t+16)*T
+        assert len(A)+len(C) == T+1+t
+        # Enumerate nonempty even star sets and add all mask contributions.
+        price = Counter()
+        for b in C:
+            H = sum(1 << i for i, a in enumerate(b) if a < 0)
+            E = H
+            while E:
+                if not E.bit_count() % 2:
+                    price[E] += 2**(d-H.bit_count())
+                E = (E-1) & H
+        reserves = [price[E]-3**(d-E.bit_count()) for E in range(1, T)
+                    if not E.bit_count() % 2]
+        assert min(reserves) >= 0 and 2*sum(reserves) == t*T
+    print("pipit: 5 mixed completions through d=10; all local reserves and prices")
+
+
 def oriole():
     """Enumerate normalized tournaments and test the leader on every subset."""
     from math import factorial
@@ -4060,6 +4124,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    pipit()
     oriole()
     tilia()
     junco()
