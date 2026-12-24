@@ -1151,6 +1151,40 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def oriole():
+    """Enumerate normalized tournaments and test the leader on every subset."""
+    from math import factorial
+    for d in range(3, 7):
+        rest = tuple(range(1, d))
+        pairs = [(i, j) for i in rest for j in rest if i < j]
+        same = 0
+        for bits in product((0, 1), repeat=len(pairs)):
+            rel = {(i, j) if bit else (j, i)
+                   for (i, j), bit in zip(pairs, bits)}
+            for mask in range(1, 2**(d-1)):
+                active = [i for i in rest if mask & (1 << (i-1))]
+                if sum(all(i == j or (i, j) in rel for j in active)
+                       for i in active) != 1:
+                    break
+            else:
+                same += 1
+                order = sorted(rest, key=lambda i: sum((j, i) in rel for j in rest))
+                assert all((i, j) in rel for i in rest for j in rest
+                           if order.index(i) < order.index(j))
+        assert same == factorial(d-1)
+    # All Latin squares whose first row is 012.
+    from itertools import permutations
+    letters = tuple(range(3))
+    squares = [(letters, p, q) for p, q in product(permutations(letters), repeat=2)
+               if all(len({j, p[j], q[j]}) == 3 for j in letters)]
+    assert len(squares) == 2
+    for f, g in permutations(squares):
+        assert len({(f[i][j], g[i][j]) for i, j in product(letters, repeat=2)}) == 9
+        for i, j in product(letters, repeat=2):
+            assert f[i][j] == (j+f[i][0]) % 3 and g[i][j] == (j-f[i][0]) % 3
+    print("oriole: normalized tournaments through d=6; two ordered Latin pairs")
+
+
 def tilia():
     """Recompute the profile recursion and the first over-budget splice."""
     from collections import Counter
@@ -4026,6 +4060,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    oriole()
     tilia()
     junco()
     elm()

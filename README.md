@@ -18,6 +18,15 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 全双元素侧部分双覆盖的实际盒族分类（[附录 CL](paper/oriole.tex)）
+
+[结构分类](Ternary/OrioleClass.lean)：在维数至少 2 时，交互图连通的盒族只有两类（允许坐标置换、逐轴独立重标色和重排盒子）：
+
+1. [扭转循环](Ternary/OrioleUnique.lean)：$d\ge3$，每个缺失字母行恰有一处 2，之前全为 $1-b$，之后全为 $b$，$b\in\{0,1\}$。
+2. [四维仿射九盒](Ternary/OrioleAffine.lean)：模 3 的 $(r,t,t+r,t-r)$。
+
+关键是对任一非空坐标子集构造[测试点](Ternary/OrioleTest.lean)，由实际重数强制选出唯一首轴。故 **$d\ge9$ 时，拥有最大盒数 $2d$ 的全双元素侧部分双覆盖只有一个等价类**。任意非空盒族的[充要生成规则](Ternary/OrioleComplete.lean)使用上述两类、零维双点、一维三角形、添加常数列及交叉拼接。若一棵生成树含 $q$ 个仿射叶子，则 $4q\le d$ 且 $7q+2\le m$。
+
 ## 全双元素侧部分双覆盖的数值分类与两个最优值（[附录 CK](paper/tilia.tex)）
 
 [充分必要条件](Ternary/TiliaRealize.lean)：记 $m$ 为非空盒族的盒数，$F$ 为支撑集的满线总数。所有可实现的 $(d,m,F)$ 恰由四类初始数据、常数列及拼接生成：
@@ -697,7 +706,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5827 个声明的公理依赖。5391 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，81 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，213 个仅用 `propext`，1 个仅用 `Quot.sound`，95 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5898 个声明的公理依赖。5443 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，88 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，224 个仅用 `propext`，1 个仅用 `Quot.sound`，96 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -724,6 +733,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CL](paper/oriole.tex) classifies the actual connected all-pair partial doubles: a twisted cycle or the affine nine. In every dimension at least nine the maximal list is unique up to relabelling.
 
 [Appendix CK](paper/tilia.tex) classifies all attainable triples of dimension, size and full lines for all-pair partial doubles. It determines sharp odd-window prices at fixed dimension and at fixed size, including the least dimension attaining each size bound.
 

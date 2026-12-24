@@ -1,0 +1,111 @@
+\section{A classification of the actual all-pair lists}
+\label{app:oriole}
+
+The numerical recursion in Appendix~\ref{app:tilia} does not say
+whether the two connected profiles determine actual lists. We now
+show that each does. The allowed symmetries are a permutation of the
+axes, independent permutations of the three letters on each axis,
+and a permutation of the list of occurrences. All words here are
+omission words, not points in the support.
+
+\begin{theorem}\label{th:oriole}
+Let a nonempty all-pair list in dimension $d\ge2$ cover each point
+zero or two times. If its interaction graph is connected, it is
+equivalent to exactly one of these two lists:
+\begin{enumerate}
+\item the twisted cycle on $d\ge3$ axes, with words
+\[
+ \big(\underbrace{1-b,\ldots,1-b}_{i-1},2,
+       \underbrace{b,\ldots,b}_{d-i}\big),
+       \qquad 1\le i\le d,\quad b\in\{0,1\};
+\]
+\item the nine words in dimension four
+\[
+        (r,t,t+r,t-r),\qquad r,t\in\mathbb F_3.
+\]
+\end{enumerate}
+In particular, for $d\ge9$ the unique maximum-size list, up to
+these symmetries, is the twisted cycle.
+\end{theorem}
+
+\begin{proof}
+A connected interaction graph is complete by
+Theorem~\ref{th:junco}. We consider its two possible profiles.
+
+\paragraph{Organizing the row pairs.}
+In the normal case choose on each column $i$ a letter $z_i$ that
+occurs twice. For $d\ge4$ the pairs of occurrences so obtained are
+disjoint by the small-class argument of Appendix~\ref{app:junco}.
+In dimension three all letters occur twice in every column. There
+is an uncovered point $z$ since $6\cdot 8<2\cdot27$. Each omission
+word agrees with $z$ somewhere. There are just six agreements among
+six words, so each agrees exactly once. This gives disjoint pairs
+also in the tied case. In all dimensions the two rows of each pair
+differ in every other column: a class of an interacting column cannot
+be constant on a neighbour.
+
+Call the special letters $2$. Choose one pivot $a$, and name the
+other two letters in each remaining column so that the pivot rows
+are $0$ everywhere else and $1$ everywhere else. Write $s_a,t_a$
+for these rows in this order. Choose the names $0,1$ at the pivot
+arbitrarily. In each other pair $i$, let $s_i$ be the row with
+letter $1$ at $a$, and $t_i$ the row with letter $0$ there.
+
+\paragraph{Ordering by test points.}
+For a nonempty subset $J$ of the nonpivot columns, test at the
+point with value $0$ at $a$, value $1$ on $J$ and value $2$
+elsewhere. Exactly one pivot row hits, namely $s_a$. All pairs
+outside $J$ other than the pivot fail at their special letter.
+In $J$ only rows $s_i$ can hit, and such a row hits exactly if
+\[
+                  s_i(j)=0\qquad(j\in J\setminus\{i\}).
+\]
+Thus every nonempty $J$ has exactly one such leader. For a
+two-element set this gives $s_i(j)=0$ if and only if $s_j(i)=1$.
+Repeatedly remove the leader, placing the pivot first. In this
+order $s_i$ has ones before its special letter and zeros after it,
+and $t_i$ is its opposite off the diagonal. This proves the
+assertion about the actual rows, without a search over permutations.
+
+\paragraph{The exceptional profile.}
+Fixing a point letter in any column leaves six rows on three
+columns. In those rows every other column has each letter twice.
+Before the cut the counts were three, so each ordered pair of
+letters occurs once on any two columns. Write the rows as
+$(x,y,f(x,y),g(x,y))$. The functions $f,g$ are orthogonal Latin
+squares. Relabel their outputs to make $f(0,y)=g(0,y)=y$.
+Every further row avoids the identity at all three positions,
+so is a translation by a nonzero letter. Put $r=f(x,0)$; these
+values permute the first coordinate. For $x\ne0$ the translation
+of $g$ must be different from $r$, or the pair of outputs would
+repeat a pair from the first row. Thus $g(x,0)=-r$, giving the
+claimed list. Conversely the cycle certificate and a direct
+$81$-point check give partial doubles, and their column counts
+force complete interaction graphs.
+
+Finally, in dimension at least nine a constant column or a
+nontrivial split is incompatible with $m=2d$ by the size estimates
+in the proof of Theorem~\ref{th:tilia-d}. This gives uniqueness at
+the maximum.
+\end{proof}
+
+\begin{corollary}[List generation]\label{cor:oriole-tree}
+All nonempty all-pair partial doubles, with repetitions allowed,
+can be obtained from a double point in dimension zero, a triangle
+in dimension one, and the two connected lists in
+Theorem~\ref{th:oriole}. The operations are the allowed symmetries,
+adjoining a constant column, and joining two lists by removing
+and crossing one marked occurrence from each as in
+Theorem~\ref{th:tilia}. Conversely these operations always produce
+partial doubles. If a generation tree contains $q$ nine-word leaves,
+then $4q\le d$ and $7q+2\le m$.
+\end{corollary}
+\begin{proof}
+Apply the constant-column and split reductions until no such
+reduction is needed. Each child has strictly smaller dimension.
+Live columns in dimension one force all three omissions, once
+each. In the reverse direction the two-indicator formula of
+Appendix~\ref{app:tilia} proves validity of a join. The bounds
+follow by adding the dimensions and the counts $m-2$. This does
+not assert uniqueness of the generation tree.
+\end{proof}
