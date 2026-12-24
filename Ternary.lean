@@ -174,10 +174,12 @@ import Ternary.WagtailExamples
 import Ternary.NuthatchShift
 import Ternary.SkylarkCuts
 import Ternary.HarrierDepth
+import Ternary.PetrelLimit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Petrel.units`, `five`, `depth`, `six_cases`: pairing, joint five-line constraints and six depth prefixes.
 * `Ternary.Harrier.core`, `fourth`, `depth`, `point78`: five-occurrence rigidity and exclusion of the depth apex.
 * `Ternary.Skylark.two_points`, `front`, `point_loss`, `entire_face`: internal prices and a six-dimensional depth test.
 * `Ternary.Nuthatch.uniform`, `nine`, `point_uniform`: homogeneous rank-three constraints and the shifted point-pair bound.

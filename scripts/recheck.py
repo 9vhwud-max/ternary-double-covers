@@ -1151,6 +1151,46 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def petrel():
+    # Independent projection of the inequalities in DA. No existence claim.
+    tail = []
+    for a in range(0, 4, 2):
+        for b in range(10):
+            for c in range(24):
+                if 3*a+2*b < 6 or 18*a+14*b+6*c < 108:
+                    continue
+                if (a+2*b+4*c)%8 != 2:
+                    continue
+                if (a,b) in [(2,0), (0,5)]:
+                    continue   # CZ and DA, respectively
+                if (a,b) == (0,7) and c < 4:
+                    continue
+                for t in range(55):
+                    if 36*a+32*b+28*c+18*t < 648:
+                        continue
+                    if (a,b) == (0,3):
+                        if 30*c+12*t < 550 or (c == 11 and t < 20):
+                            continue
+                    v = 129*a+98*b+68*c+40*t
+                    for e in range(1+(2162-v)//16):
+                        if (v+16*e-1458)%32:
+                            continue
+                        if 222*a+204*b+184*c+144*t+64*e < 6588:
+                            continue
+                        if 90*a+100*b+104*c+96*t+64*e < 4500:
+                            continue
+                        if 666*a+772*b+680*c+432*t+192*e < 21492:
+                            continue
+                        if (a,b) == (0,7) and c <= 5:
+                            if 160*b+184*c+144*t+64*e < 4500+4*459:
+                                continue
+                        tail.append((a,b,c,t,e,(v+16*e-1458)//32))
+    check(tail == [(0,3,11,20,18,21), (0,3,11,20,20,22),
+                    (0,3,11,22,15,22), (0,3,13,15,24,22),
+                    (0,3,13,17,19,22), (0,3,15,10,28,22)], tail)
+    print("DA: depth loss <=22 forces one of six prefixes, all (0,3)")
+
+
 def harrier():
     """CZ: a separate check of all labelled four-vertex three-cut graphs."""
     old = [x for x in product((0, 2, 3, 4), repeat=3) if sum(x) == 4]
@@ -4689,6 +4729,7 @@ if __name__ == "__main__":
     nuthatch()
     skylark()
     harrier()
+    petrel()
     linnet()
     kestrel()
     sora()

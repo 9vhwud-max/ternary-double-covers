@@ -1,0 +1,227 @@
+\section{The two highest depth levels}\label{app:petrel}
+
+Write $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$ and
+$W=\sum_k(6+k)x_k$ in dimension six. The next result does not
+assume a size bound. In particular the case of five lines is
+excluded from \emph{both} levels.
+
+\begin{theorem}\label{th:petrel}
+Every six-dimensional double cover has $10m-W\ge21$.
+If $10m-W\le22$, then $(a,b)=(0,3)$, the lines are parallel,
+and the following list is exhaustive as a list of necessary
+conditions:
+\[
+\begin{array}{c|l}
+10m-W &(c,t,e)\\ \hline
+21 &(11,20,18)\\
+22 &(11,20,20),\ (11,22,15),\ (13,15,24),\ (13,17,19),\ (15,10,28).
+\end{array}
+\]
+No realization of a row is asserted.
+\end{theorem}
+
+\subsection{A pairing inequality in every dimension}
+
+Let $b_i$ be the line count in direction $i$ and $p_{ij}$ the
+pair count on $\{i,j\}$. A direction with $b_i=0$ is blank.
+Write $z_i(v)$ for the point count after cutting $i=v$, and
+$Y_{ij}(v)$ for the line count there in direction $j\ne i$.
+We use
+\[
+ \sum_v z_i(v)=a+2b_i,\qquad
+ \sum_vY_{ij}(v)=b_j+2p_{ij},\qquad Y_{ij}(v)\le b_j+p_{ij}.
+\]
+Point counts are even. In a point-free cut the line total is
+odd and no individual direction has count one. Thus at least
+one direction has count at least three. Say $i$ calls $j$ if
+this happens for $j$ on some point-free letter of $i$.
+
+\begin{lemma}\label{lem:petrel-units}
+If $a\le2$ and all $b_i\le1$, then $b+c\ge2d+(d\bmod 2)$.
+\end{lemma}
+\begin{proof}
+Each direction has a point-free letter since $a+2b_i\le4$.
+For each call $i\to j$ charge $2-b_i$ to $p_{ij}$.
+The two charges on a pair fit: $p_{ij}\ge3-b_j$ for a call,
+and reciprocal calls between blanks cost at least four by
+Appendix~\ref{app:hazel}. This gives $c\ge2d-b$.
+Equality requires exactly one call per direction and no unused
+capacity on any edge. A one-way call at equality would require
+$b_i=0,b_j=1,p_{ij}=2$. But $i$ then has at least two
+point-free letters, so the unique called direction needs six
+hits in total and has only five. All calls are therefore
+reciprocal, giving a perfect matching. This rules out equality
+in odd dimension.
+\end{proof}
+
+\subsection{Two prices with one exception}
+
+In dimension five put
+\[
+ g=m+x_5-46,\qquad P=3c+4b,\qquad Q=2c+3b+4g .
+\]
+By Appendix~\ref{app:skylark}, $g\ge0$ and
+$16g=15a+14b+12c+8t-250$.
+Call a cut weak if $(a,b,c)=(2,6,0)$, and let $w$ be its
+indicator. We use the following lower bounds.
+\[
+\begin{array}{c|cc}
+ a&P&Q\\ \hline
+ 0&36&29\\
+ 2&30-6w&22-4w\\
+ 4&15&11
+\end{array}
+\]
+Here and below volume modulo eight fixes the parity of $c$.
+For $a=0$ and $b=3,5,7,9$ the respective bounds on $c$ are
+$8,7,4,1$, by matching, the sparse bounds of
+Appendices~\ref{app:hazel} and~\ref{app:avocet}, and parity.
+At $b=3$ we also have $c+2g\ge10$ by the cut bound of
+Appendix~\ref{app:harrier} when $g=0$.
+For $a=2$ and $b=0,2,4$ the corresponding bounds are $11,8,5$:
+use the shifted matching and the two-point bounds of
+Appendix~\ref{app:avocet}. At $b=0$ we have $c+2g\ge13$,
+since $c=11$ forces $t\ge13$ by Appendix~\ref{app:skylark}.
+For $a=4,b=1$ use the four-point bound of
+Appendix~\ref{app:avocet}; the remaining entries follow
+from parity and nonnegativity.
+
+In a weak cut every nonzero direction has at least three lines.
+Indeed there is a blank and the zero-pair lemma of
+Appendix~\ref{app:myrtle} applies since $3a+2b=18$.
+The table gives $6a+P\ge36$ and $11a+2Q\ge58$ for all
+five-dimensional covers, i.e.
+\[
+ 6a+4b+3c\ge36,\qquad 37a+26b+20c+8t\ge366.
+\]
+For nonweak cuts we even have $9a+2Q\ge58$; when
+$a=6,b=c=0$ use $t\ge22$ from Appendix~\ref{app:myrtle}.
+Summing over the eighteen cuts of a six-dimensional cover gives
+\begin{align*}
+ \sum P &=20b+28c+18t,\\
+ 4\sum Q+4500&=90a+160b+184c+144t+64e,\\
+ 36a+32b+28c+18t&\ge648,\\
+ 222a+204b+184c+144t+64e&\ge6588.
+\end{align*}
+
+\subsection{Coupling five lines across directions}
+
+Suppose $a=0,b=5$. The line directions consist either of a
+single centre or of two centres $r,s$ with $b_r=2,b_s=3$.
+For each blank $i$ use the charge $T_i$ from
+Appendix~\ref{app:hazel}: two per called blank, plus the
+weights $p_{ij}$ to all centres $j$. Then $T_i\ge2$ and
+$\sum T_i$ is at most $c$ minus the weight between centres.
+In particular $c\ge8$ and $c$ is even.
+
+\paragraph{Eight pairs.}
+Both centres are necessary, $p_{rs}=0$ and each blank pays
+exactly two. If a blank $i$ has any edge to the centres it can
+call only them. Then $Y_{ir}(v)+Y_{is}(v)\ge3$ for each
+letter. The sum over letters is at most $5+2\cdot2=9$, so
+equality holds throughout. Neither column can have count one,
+hence $Y_{ir}$ is always zero or three. Its sum is
+$2+2p_{ir}$, forcing $p_{ir}=2$, $p_{is}=0$ and two threes.
+
+For such an $i$ consider the point counts after also cutting
+$r=w$. In each row $v$ these counts are even, at most
+$Y_{ir}(v)$, and sum to $2Y_{ir}(v)$. Hence the rows are
+constant: two rows of twos and one row of zeros. Summing in
+the reverse direction gives
+\[
+                    z_r(w)+2Y_{ri}(w)=4
+                    \qquad\text{for every }w .
+\]
+This is a constraint on the same actual pairs seen from both
+directions. Write $h$ for the number of such blanks.
+The cuts at $r$ have point counts $0,2,2$. The blank
+directions contribute $2h,h,h$ lines respectively. At the
+point-free letter the contribution from $s$ must be odd and
+not one, so it spends all three lines there. Thus the line
+counts at $r$ are $3+2h,h,h$, with $h$ even, and the latter
+two cuts have at most one line per direction. When $h=2,4$
+Lemma~\ref{lem:petrel-units} with parity gives $c'\ge10,7$,
+respectively, in each of these two cuts. For $h=0$ use the
+bounds on $c'+2g'$ at $(0,3)$ and $(2,0)$. Putting these
+bounds together gives $\sum_{r}P\ge102$, $\sum_{r}Q\ge81$,
+where the sums here run over the three cuts of $r$.
+
+The three cuts of $s$ have two points each, and only two
+lines in total, so their profiles start with $(2,0),(2,0),(2,2)$.
+They give at least $98,74$ respectively. Including the
+twelve cuts at blanks gives $\sum P\ge632$ and $\sum Q\ge503$.
+The two identities above and volume modulo $16$ now yield
+\[
+                    t\ge19,\qquad 9t+4e\ge265 .
+\]
+
+\paragraph{Ten pairs.}
+For a single centre all five blanks pay exactly two, so no
+direction in a centre cut has more than two lines. No such cut
+can be weak. The point counts at the centre are $4,4,2$ in
+some order; the price table gives $\sum P\ge600$ and
+$\sum Q\ge479$.
+
+For two centres call one active if at least two of its cuts
+are weak. An edge from an active centre $j$ to a blank $i$
+is either absent or has weight at least three. Otherwise
+$Y_{ji}$ must vanish on both weak letters, making it impossible
+to supply $2p_{ij}$ hits. Let $D_i$ be the total edge weight
+from blank $i$ to active centres. Since $T_i\ge\max(2,D_i)$
+and $D_i$ is zero or at least three, $3T_i\ge6+D_i$.
+It follows that the sum of the degrees of active centres
+is at most $3(10-p_{rs})-24+2p_{rs}\le6$.
+But for each centre $j$ the three cuts have a total of only
+$5-b_j+2\deg(j)$ lines. Two weak letters require degree at
+least five and three require at least eight. Thus there are
+at most three weak cuts across the two centres combined.
+The centres have five cuts with two points and one without
+points. The price table gives $\sum P\ge600$, $\sum Q\ge475$.
+In either arrangement we have
+\[
+                    t\ge14,\qquad 9t+4e\ge235 .
+\]
+
+\subsection{Projection to the top two levels}
+
+Use the size and volume identity
+\[
+ \Phi=129a+98b+68c+40t+16e=1458+32(10m-W).
+\]
+Suppose $\Phi\le2162$. Eliminating $e$ from the last lifted
+row above and the second lifted row in
+Appendix~\ref{app:skylark}, then using the lifted $P$ bound
+to eliminate $t$, yields
+\[
+ 1179a+478b+92c\le4086,\qquad
+ 1179a+718b+284c\le6678.
+\]
+Use also $18a+14b+6c\ge108$, $3a+2b\ge6$ and
+$a+2b+4c\equiv2\pmod8$. This leaves $(2,0)$, already
+excluded in Appendix~\ref{app:harrier}, or $a=0$ with
+$b=3,5,7$. For five lines the inequalities just proved
+exclude $c=8,10$; for $c\ge12$ the two lifted prices already
+contradict $\Phi\le2162$ (use the volume residue modulo $32$).
+
+For seven lines $c\le5$. There are at least four blanks by
+Appendix~\ref{app:avocet}, and each pays at least one.
+Some blank pays at most one, so the narrow-row bound of that
+appendix gives $b_j\ge3$ at every centre. Edges to blanks
+have weight at most two; edges between centres have weight
+at most one. A weak cut would be at a centre $i$ and could
+use no lines from blank directions. For $j\ne i$ a centre,
+$Y_{ij}\le b_j+1\le4b_j/3$. This gives at most $16/3$ lines,
+not six. Thus $9a'+2Q'\ge58$ in all cuts, giving
+$\sum Q\ge459$. Since $4\le c\le5$ and $c$ is odd,
+$c=5$. The lifted $P$ price requires $t\ge16$, whereas
+$\Phi\le2162$ and $\sum Q\ge459$ give $t\le15$.
+
+Finally $b=3$ forces a common direction, and $c=11,13,15$.
+Use $30c+12t\ge550$ from Appendix~\ref{app:nuthatch},
+$t\ge20$ at $c=11$ from Appendix~\ref{app:wagtail}, and
+$168c+64t\le3272$ from the first lifted row of
+Appendix~\ref{app:skylark}. By volume modulo $16$ the
+respective possibilities for $t$ are $\{20,22\}$,
+$\{15,17\}$ and $\{10\}$. The same lifted row, the lifted
+$Q$ price and $\Phi\le2162$ now give exactly the alternatives
+of Theorem~\ref{th:petrel} after imposing volume modulo $32$.

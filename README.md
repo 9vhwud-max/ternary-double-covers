@@ -18,6 +18,23 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维的两层边界（附录 DA）
+
+设 $x_k$ 是恰有 $k$ 个双元素侧的盒子数（按出现次数计），
+$W=\sum_k(6+k)x_k$ 是六维覆盖的 18 个截面的盒数之和，$m$ 是总盒数。
+[附录 DA](paper/petrel.tex) 证明，**不假设 $m=78$**，总有 $W\le10m-21$。
+若 $W\ge10m-22$，则一定没有点盒，三个线盒方向相同，
+而 $(x_2,x_3,x_4)$ 只可能是
+
+- $W=10m-21$：$(11,20,18)$；
+- $W=10m-22$：$(11,20,20),(11,22,15),(13,15,24),(13,17,19),(15,10,28)$。
+
+这是必要条件，不是六种构造。关键步骤是对五个线盒的两个方向联合计费：
+两个方向上不能各自任意选最便宜的截面。另得任意维下的配对界：
+若至多两个点盒且每个方向至多一个线盒，则 $x_1+x_2\ge 2d+(d\bmod 2)$。
+见 [PetrelUnits](Ternary/PetrelUnits.lean)、
+[PetrelDepth](Ternary/PetrelDepth.lean) 和 [PetrelLimit](Ternary/PetrelLimit.lean)。
+
 ## 六维：排除唯一的 758 边界（[附录 CZ](paper/harrier.tex)）
 
 若 $x_0=2,x_1=0$，则六维 18 个切片的总盒数满足
@@ -862,7 +879,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7053 个声明的公理依赖。6463 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，303 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7120 个声明的公理依赖。6529 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，128 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，303 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -889,6 +906,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DA](paper/petrel.tex) proves W ≤ 10m − 21 without a size assumption. At depth loss at most 22 only six low-rank prefixes remain, all point-free with three parallel lines. An independent pairing bound works in every dimension.
 
 [Appendix CZ](paper/harrier.tex) rules out that six-dimensional depth apex: for two points and no lines the sum of the 18 section sizes is at most 10m minus 23, independently of the size m.
 

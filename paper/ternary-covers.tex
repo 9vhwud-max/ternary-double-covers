@@ -335,6 +335,8 @@ Appendix~\ref{app:skylark} removes the artificial centre in the
 two-point case and gives a six-dimensional depth test.
 Appendix~\ref{app:harrier} excludes its unique depth apex by
 coupling the three letters on each coordinate.
+Appendix~\ref{app:petrel} reduces the two highest levels to
+six prefixes, all with three parallel lines.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -757,5 +759,9 @@ different directions through the same window.
 \input{nuthatch.tex}
 \input{skylark.tex}
 \input{harrier.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{D\Alph{section}}
+\renewcommand{\theHsection}{extD.\arabic{section}}
+\input{petrel.tex}
 \input{verification.tex}
 \end{document}
