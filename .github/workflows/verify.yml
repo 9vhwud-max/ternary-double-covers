@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5519
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5687
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -512,8 +512,32 @@ jobs:
           grep -Fxq "'Ternary.Pipit.side_lift' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Pipit.pull' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Pipit.pull_list' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 6010
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6010
+          grep -Fxq "'Ternary.Sora.same' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.vanish' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.three' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.other' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.wide_bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.row_symm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.row_self' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.realize' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.Block.reverse' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.Block.flip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.Block.other_zero' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.Block.sep' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.free_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.free_of_ne' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.match_block' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.early12' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.early23' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.pair_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.face_flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.Gap.rev' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.monoT' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sora.Loose.swap' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.Loose.turn' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sora.Loose.rev' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 6202
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6202
 
   independent-checks:
     runs-on: ubuntu-latest

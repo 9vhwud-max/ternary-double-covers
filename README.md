@@ -18,6 +18,16 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 低阶支撑的联合定价（[附录 CN](paper/sora.tex)）
+
+设 $x_k$ 为恰有 $k$ 个双元素侧的盒数。若 $x_0=0,\ x_1=3$，令 $r=\max(3(d-1)-x_2,0)$。在任意维数，[不限制二阶支撑图](Ternary/SoraStability.lean)就有
+
+$6x_3\ge 5r\max(r-2,0).$
+
+若唯一的一阶支撑轴不参与二阶盒，右侧可换为 $5r^2$。特别地，$x_2=2(d-1)$ 强迫 $6x_3\ge5(d-1)^2$；除非存在五个盒子共享同一三轴支撑、该支撑内三条边的二阶计数均为零且三个二维投影都有奇重数点，否则 $x_3\ge(d-1)^2$。
+
+证明将[共用同一邻轴的两条支撑](Ternary/SoraFork.lean)与[同一组三阶盒的三个投影](Ternary/SoraUnmatched.lean)联合计费。九维在 $(x_0,x_1,x_2)=(0,3,16)$ 或 $(0,3,18)$ 时，分别推出 $x_3\ge54$ 或 $x_3\ge21$；这不是对九维总盒数的无条件改进。
+
 ## 任意维全双元素侧骨架的精确补全费（[附录 CM](paper/pipit.tex)）
 
 给定非空的全双元素侧部分双覆盖，设 $m$ 为普通盒数，$T=2^d$，$q$ 为其任意一棵生成树中四维仿射九盒叶子的个数。允许掩码为任意合法盒子，补集的最少掩码数[恰为](Ternary/PipitPrice.lean)
@@ -716,7 +726,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6010 个声明的公理依赖。5519 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，97 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，245 个仅用 `propext`，1 个仅用 `Quot.sound`，102 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6202 个声明的公理依赖。5687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，107 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，259 个仅用 `propext`，1 个仅用 `Quot.sound`，102 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -743,6 +753,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CN](paper/sora.tex) gives a quadratic rank-three bound from the first three ranks. With no point boxes, three rank-one boxes and minimum rank-two cost, there must be at least $5(d-1)^2/6$ rank-three boxes. The stability theorem also handles excess rank-two cost without a matching assumption.
 
 [Appendix CM](paper/pipit.tex) determines the exact minimum completion cost of every nonempty all-pair partial double. Each affine leaf costs one extra mask, irrespective of the tree. The sharp joint price is attained by joins of five-cycles and affine leaves.
 

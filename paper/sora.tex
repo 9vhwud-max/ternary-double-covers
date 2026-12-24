@@ -1,0 +1,232 @@
+\section{A quadratic obstruction from simultaneous projections}
+\label{app:sora}
+
+Write $x_r$ for the number of boxes with exactly $r$ two-letter
+sides. As in Appendix~\ref{app:birch}, assume $x_0=0,\ x_1=3$;
+let $s$ be the unique rank-one axis and $n=d-1$. Put
+$p_{ij}=X_{\{i,j\}}$ for distinct axes, $p_{ii}=0$, and
+$t_{ijk}=X_{\{i,j,k\}}$ for three distinct axes. These are
+\emph{exact} supports: a box of rank four contributes nothing to
+any of these counts.
+
+\begin{theorem}\label{th:sora}
+Set $r=(3n-x_2)_+$, where $z_+=\max(0,z)$. Then
+\[
+ \boxed{\quad 6x_3\ \ge\ 5r(r-2)_+ .\quad}
+\]
+If $p_{sj}=0$ for all $j$, the right hand side improves to $5r^2$.
+In particular,
+\[
+ x_2=2n\quad\Longrightarrow\quad
+ x_3\ge\left\lceil\frac{5n^2}{6}\right\rceil .
+\]
+At $x_2=2n$ one even has $x_3\ge n^2$ unless some triple with
+all three pair counts zero has exactly five boxes and all three
+of its projections are active, in the sense defined below.
+\end{theorem}
+
+For example, in dimension nine the initial rank profiles
+$(x_0,x_1,x_2)=(0,3,16)$ and $(0,3,18)$ force $x_3\ge54$ and
+$x_3\ge21$, respectively. The second bound uses oddness of $x_3$:
+$6+4x_2+8x_3\equiv2\cdot3^9\pmod {16}$. These are conditional
+support estimates, not bounds on $f(9)$ by themselves.
+
+\subsection{Which axes can be charged?}
+
+Call $i$ a leaf with mate $j$ if $i,j\ne s$ are distinct,
+$3\le p_{ij}\le5$ and $p_{ik}=0$ for every $k\ne j$. At weight
+five require also $p_{jk}=0$ for $k\ne i$. At weights three and
+four the mate need not be a leaf. Let $g$ count leaves, $b$ count
+leaves whose mate is a leaf, and $f$ be one if the centre is isolated
+and zero otherwise. A gap is an ordered pair of distinct axes
+$i,k$ chosen from the leaves and, if $f=1$, the centre, with
+$p_{ik}=0$. Their number is
+\[
+ G=g^2-g-b+2fg.
+\]
+
+\begin{lemma}\label{lem:sora-leaves}
+One has $g\ge r$. Equivalently, of the $n$ noncentral axes at most
+$x_2-2n$ fail to be leaves.
+\end{lemma}
+\begin{proof}
+Call $i\to j$ a primary incidence between noncentral axes when some
+cut on $i$ leaves an odd rank-one count in direction $j$. By
+Appendix~\ref{app:matching}, every noncentral axis admits such an
+incidence of weight at least three, or has $p_{is}\ge3$.
+A primary incidence of weight three is never reciprocal. Also a
+positive noncentral edge has weight at least two: at weight one
+its three section counts would sum to two, each at most one, and
+none can equal one.
+
+Allocate at most $2p_{ij}$ credits on each unordered pair. A spoke
+gives all credits to its noncentral end. On a noncentral edge of
+weight two give two to each end; at weight three give four to a
+primary end and two to any other end. At weight four or five give
+four to each end, except that at weight five an endpoint with
+no other neighbours gets six if the opposite endpoint has another
+neighbour. At weight at least six give six to each.
+Zero edges pay nothing.
+
+Every noncentral axis receives at least four. If it has another
+positive edge it receives at least six. If it has just one edge
+and receives less than six then it is a leaf by the allocation
+rule. Therefore $2x_2\ge4g+6(n-g)$.
+\end{proof}
+
+\subsection{The two parity tests}
+
+For any choice of fixed letters in a section, the point count
+is even, and if it vanishes the total rank-one count is odd.
+Both facts follow by reducing volume modulo four. Apply these
+tests throughout to the \emph{same} list of occurrences.
+
+For a leaf $i$ all three rank-one boxes fix the same letter
+$\alpha_i$: the counts on $s$ after cutting $i$ sum to three,
+and none is one. For a leaf $i$ with mate $j$ write $P_{ij}$ for
+the $p_{ij}$ actual boxes. At $v\ne\alpha_i$ the number of them
+hitting $i=v$ is odd and at least three: after cutting at $v$,
+only $j$ can contribute to rank one and no individual rank-one
+count equals one. For every letter $u$ on $j$, an even number of
+these boxes contain $j=u$ as well, by the point test with $i,j$
+fixed. So at least one of them omits $u$. At weight five apply
+the latter observation with $i,j$ exchanged to see that at least
+one of the five omits $v$ on $i$. Consequently at all three
+weights the number hitting $v$ is exactly three, and
+\begin{equation}\label{eq:sora-one}
+ \#\{B\in P_{ij}: v\in B_i,\ u\notin B_j\}=1
+ \qquad(v\ne\alpha_i,\ \text{every }u).
+\end{equation}
+At weight five the omission multiplicities on each axis are
+$1,2,2$, the singleton being at its anchor.
+
+Fix now a gap $i,k$ and a third axis $j$. In the section $i=v,k=w$
+write $R_{ik;j}(v,w)$ for the number of rank-one occurrences in
+direction $j$. Its possible sources are the three original
+rank-one boxes if $j=s$, the two pair families $P_{ij},P_{kj}$
+and the triple family $T_{ijk}$. When both endpoints are leaves
+the section has no points. With one endpoint the centre, it has
+no points whenever the leaf letter is not its anchor. In either
+case if a leaf letter is not its anchor there is no contribution
+from the original rank-one boxes.
+
+We frequently replace a hit on $j$ by an \emph{omission stripe}:
+among boxes from the two pair families and the triple family
+meeting $v,w$, count only those omitting a prescribed $u$ on
+$j$. This does not change the parity of their combined count.
+Indeed in the three-cut point test the pair $ik$ is absent.
+The only other possible contribution is from rank one if $s$ is
+present. In every application below the two other axes then have
+zero pair count with $s$. Their singleton sides in the star are
+fixed by the same argument as for $\alpha_i$, so this contribution
+is even by the one-cut point test at $s$.
+
+\subsection{Loose triples}
+
+Call a triple loose if all three pair counts vanish. Its projection
+to $i,k$ is active if some $v,w$ meet an odd number of the
+$t=t_{ijk}$ triple occurrences. Let $a$ be its number of active
+projections. An odd cell in a projection needs at least three
+hits: every omission stripe in the remaining direction must
+contribute. In particular, activity requires every letter to be
+omitted at least once in the dropped direction. This gives $t\ge3$
+for $a>0$, and $t\ge4$ for $a\ge2$, since a second active projection
+forces a miss at one of the letters of an odd cell.
+
+Suppose $a=3$. An odd cell $(v,w)$ has another odd cell $(v,w')$
+in the same row, since each occurrence there contributes twice to
+the row sum. Let $h$ count the occurrences hitting $v$ and $m_z$
+those omitting $z$ on $k$. With $N$ the cell counts,
+\[
+ 8\le N(v,w)+N(v,w')+m_w+m_{w'}\le t+h\le2t-1.
+\]
+Indeed each occurrence hitting $v$ contributes twice to the middle
+sum and each other occurrence at most once. Thus $t\ge5$.
+It follows that $2a\le t$ except possibly at $a=3,t=5$,
+where the excess is one.
+
+\subsection{Pricing both ends of one support}
+
+Suppose $i$ is a leaf with mate $j$ and $p_{ik}=p_{jk}=0$.
+Put $B_i(v,w)=R_{ik;j}(v,w)\bmod 2$. The boxes here come exactly
+from $P_{ij}$ and $T_{ijk}$. Each nonanchor row has odd weight:
+it receives three hits from $P_{ij}$, while each contributing
+triple gives two. Each column has even weight, as all boxes are
+wide on $i$. Assign a price $\pi_i$ of two if a nonanchor row is
+full, one if neither is full and the two nonanchor rows differ,
+and zero otherwise.
+
+\paragraph{Full rows.}
+If row $v$ is full, then in each $j$-omission stripe at least
+one triple occurrence must hit $v$. Otherwise the stripe consists
+of just the one occurrence in~\eqref{eq:sora-one}, which fixes
+one letter on $k$. Hence $t\ge3$. If $j$ is also a leaf and its
+price is two, its full row forces a further occurrence omitting
+$v$ on $i$. Thus the two prices together cost at most $t$ whenever
+either is two.
+
+\paragraph{Changing rows.}
+Let $d_u$ count the $P_{ij}$ boxes omitting $u$ on $j$. If $d_u=1$
+then the very same box serves both nonanchor rows in that stripe.
+A triple omitting $\alpha_i$ also hits both rows identically.
+Consequently, if the rows differ then for each $u$,
+\[
+ d_u+\#\{B\in T_{ijk}:\alpha_i\in B_i,\ u\notin B_j\}\ge2.
+\]
+Summing gives $t\ge6-p_{ij}$. This suffices to pay for both
+non-full prices unless $p_{ij}=5$ and both prices are one.
+In that case take $u=\alpha_j$ so that $d_u=1$. A triple hitting
+$\alpha_i$ and omitting $\alpha_j$ is necessary. Interchanging
+the axes forces a different triple. We have thus established
+\begin{equation}\label{eq:sora-budget}
+             \pi_i+\pi_j\le t,
+\end{equation}
+where a non-leaf end has price zero.
+
+\paragraph{Siblings.}
+Suppose two distinct leaves $i,k$ have the same mate $j$, and
+no loose triple projects actively onto $i,k$. For each pair of
+nonanchor letters $v,w$, the only direction that can supply
+odd parity is $j$. In particular, in \emph{every} $j$-omission
+stripe the combined count from $P_{ij},P_{kj},T_{ijk}$ is odd.
+If the stripe contains no triple, $d_u=1$ is impossible. Indeed
+the sole box of $P_{ij}$ fixes one $k$-letter; choose a nonanchor
+$w$ outside it. The two nonanchor letters on $i$ would both
+have to be met by the single $P_{kj}$ occurrence in the stripe
+hitting $w$, contrary to its singleton $i$-side. Hence
+$d_u+\#\{B\in T_{ijk}:u\notin B_j\}\ge2$. Summing gives
+$t\ge6-p_{ij}\ge2$: weight five would preclude the sibling.
+
+\subsection{Closing the account}
+
+Each unordered gap requires two units. If a loose triple projects
+actively onto the gap, allocate two there. If not, siblings have
+already been dealt with. At a centre--leaf gap each nonanchor
+leaf row must be full: the point count is zero and the mate is
+the only direction that can give odd parity.
+
+It remains to check leaves $i,k$ with different mates $j,l$.
+At any pair of letters with at least one nonanchor, the two
+bits from $B_i(v,w)$ and $B_k(w,v)$ must sum to one. Indeed
+all other directions can only come from loose triples or the
+original star, and their contributions here are even. If both
+prices are positive we have two units. If $\pi_i=0$, the two
+nonanchor rows are the same singleton, and by column parity
+the anchor row is zero. Take a nonanchor $w$ outside that
+singleton. This zero column forces a full row of $B_k$, again
+giving the two units.
+
+No support has been overspent. A triple containing one positive
+pair pays only for gaps from its two ends to the third axis, by
+\eqref{eq:sora-budget}. With two positive pairs it can only pay
+for the sibling gap; with three it pays nothing. A loose triple
+pays at most $2a$. Let $E$ count the exceptional loose triples
+with $a=3$ and $t=5$, each unordered triple counted once. Thus
+\[
+ \boxed{\qquad G\le x_3+E,\qquad 5E\le x_3.\qquad}
+\]
+In the formalization the two sides of each gap are charged by
+directed tickets; summing all six orders gives the same accounting.
+Since $b\le g$ and $g\ge r$, we obtain $G\ge r(r-2)_+$ and, for
+$f=1$, $G\ge r^2$. The matching theorem gives $f=1$, $g=b=n$
+when $x_2=2n$. This proves Theorem~\ref{th:sora}.

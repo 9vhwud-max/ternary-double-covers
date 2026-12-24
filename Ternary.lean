@@ -161,10 +161,12 @@ import Ternary.JuncoLines
 import Ternary.TiliaFrontier
 import Ternary.OrioleComplete
 import Ternary.PipitOptimum
+import Ternary.SoraStability
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sora.quadratic`, `Ternary.Sora.stability`: joint rank-three prices at rank one equal to three.
 * `Ternary.Wall.barrier`, `Ternary.no_threshold`: an obstruction in every dimension.
 * `Ternary.sharp`, `Ternary.optimal_masks`: the cyclic family attains this obstruction.
 * `Ternary.lift_bound`, `Ternary.quantitative`, `Ternary.asymptotic_upper`: upper bounds.

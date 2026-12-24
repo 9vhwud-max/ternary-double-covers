@@ -1151,6 +1151,37 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def sora():
+    # Local checks only: no extension to a global cover is assumed.
+    from itertools import combinations_with_replacement as multisets
+
+    words = list(product(range(3), repeat=3))
+    signatures = []
+    for x in words:
+        joint = sum(1 << r for r, y in enumerate(words)
+                    if all(a != b for a, b in zip(x, y)))
+        for i in range(3):
+            m, n = (x[j] for j in range(3) if j != i)
+            plane = sum(1 << (3*a+b) for a, b in product(range(3), repeat=2)
+                        if a != m and b != n)
+            joint |= plane << (27 + 9*i)
+        signatures.append(joint)
+    for t in range(1, 6):
+        for bag in multisets(range(27), t):
+            flag = 0
+            for key in bag:
+                flag ^= signatures[key]
+            if flag % (1 << 27):  # A loose support must project evenly on all three axes.
+                continue
+            a = sum(bool((flag >> (27+9*i)) & 511) for i in range(3))
+            check(2*a <= t + int(t == 5 and a == 3), (bag, t, a))
+    for x2, lower, expected in [(16, 5*8*8, 54), (18, 5*6*4, 21)]:
+        x3 = next(k for k in range(100) if 6*k >= lower
+                  and (6+4*x2+8*k-2*3**9) % 16 == 0)
+        check(x3 == expected, (x2, x3))
+    print("sora: all local omission multisets of size at most five; rank-three floors 54, 21")
+
+
 def pipit():
     """Check full mixed equations, each reserve and sharpness on explicit joins."""
     from collections import Counter
@@ -4124,6 +4155,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    sora()
     pipit()
     oriole()
     tilia()
