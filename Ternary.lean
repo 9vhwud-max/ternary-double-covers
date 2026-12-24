@@ -153,6 +153,7 @@ import Ternary.QuillResult
 import Ternary.RowanSharp
 import Ternary.SpruceFix
 import Ternary.ThornSupport
+import Ternary.UmberRepair
 
 /-!
 # Exact double covers by proper ternary boxes

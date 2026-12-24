@@ -1,0 +1,122 @@
+\section{A six-axis obstruction by integrality}\label{app:umber}
+
+\begin{theorem}\label{th:umber}
+Every six-dimensional exact double cover has at least $78$ boxes.
+In particular, $f(7)\ge145$, $f(8)\ge269$ and $f(9)\ge501$.
+\end{theorem}
+
+One can use a rigid equality case even when a weighted average of
+the sections is not itself a minimum. Here it suffices to do this
+three times, with three different linear forms.
+
+\begin{proof}
+Suppose a linear form $P$ in the five-dimensional ranks satisfies
+$P\ge B$ for all covers and has value $B+\delta$ at size $41$,
+where $\delta\ge0$. Then
+\[
+              P+\delta m\ge B+42\delta .
+\]
+Indeed this holds with equality at $41$, and the original bound
+suffices at every larger size. By Theorem~\ref{th:thorn} the
+following three rows can be used:
+\[
+\begin{array}{l|rr}
+P&B&\delta\\ \hline
+15x_0+14x_1+6x_2&90&48\\
+13x_0+10x_1+6x_2+2x_3&110&24\\
+x_2&0&16
+\end{array}
+\]
+The first bound is a layer price, the second is
+Theorem~\ref{th:spruce}, and the third is just nonnegativity.
+The last row is useful precisely because the minimum has sixteen
+rank-two boxes.
+
+In dimension six it remains to exclude size $77$. Write
+$X=(a,b,c,t,e,f,g)$ for the ranks. Summing each strengthened
+inequality over the eighteen sections and dividing by two gives
+the following rows $P_iX\ge B_i$:
+\[
+\begin{array}{c|rrrrrrr|r}
+i & a & b & c & t & e & f & g & B_i\\ \hline
+1&189&218&232&234&240&264&288&18954\\
+2&111&122&128&129&128&132&144&10062\\
+3&48&56&66&75&80&88&96&6048
+\end{array}
+\]
+Indeed the fee at rank $k$ before division is
+$(6-k)p_k+2kp_{k-1}$ for the strengthened five-dimensional
+fee vector $p$; out-of-range terms are zero. We also use
+$3a+2b\ge6$ and $9a+8b+3c\ge54$.
+
+The next four inequalities follow from nonnegative combinations
+of the three rows. The multipliers are given on the left.
+Subtract the combined row from an affine function of size $77$
+and volume $1458$:
+\[
+\begin{array}{rcl}
+ (89,206,24)&:&7311a+2422b+752e\le9870,\\
+ (0,56,48)&:&2073a+1106b+356c+80e\le7458,\\
+ (0,2,1)&:&74+51a+22b+2c\le5t,\\
+ (0,0,4)&:&129a+98b+60c+28t+16e\le1906 .
+\end{array}
+\]
+The respective coefficients of size and volume are
+$(48000,150),(10560,33),(320,1),(320,1)$.
+Volume forces $a$ even, so the first line gives $a=0$,
+then $b\le4$. Since $b$ is odd and $b\ge3$, it is three.
+The layer inequality gives $c\ge10$, the second line gives
+$c\le11$, and volume modulo eight gives $c=11$.
+The last two lines give $33\le t\le34$; volume modulo sixteen
+forces $t=34$. Thus $e=0$ by the last line. But
+$1458-2\cdot3-4\cdot11-8\cdot34=1136$ is not divisible by
+$32$. This proves the obstruction with no search over six-dimensional
+boxes.
+
+For dimension seven combine $7200000$ times the size bound $78$
+and $22500$ times the single lift of the \emph{original} second
+row of the five-dimensional table, with floor $110$.
+Lift this sum to seven axes. Add the integer layer weights
+$1,14,41,9$ at levels four through seven in the normalization of
+Appendix~\ref{app:spruce}. The charge at rank $k$ is at most
+$86443200+112500\cdot2^k$. The bill is strictly greater than
+$144\cdot86443200+112500\cdot 2\cdot3^7$.
+To get dimensions eight and nine, start afresh at seven with
+$145$ and use the following data:
+\[
+\begin{array}{r|r|l|r|r}
+ d&\text{scale}&\text{layers starting at four}
+  &\text{constant}&\text{volume fee}\\ \hline
+8&2000000&1,1,4,5&26000000&31250\\
+9&360000&2,2,4,14&70560000&84375
+\end{array}
+\]
+In both cases lift to the target dimension before adding the
+layer weights. Comparing the total bill with the indicated
+affine function proves the claims.
+\end{proof}
+
+\begin{corollary}
+In dimension nine any parity repair satisfies $m+|R|\ge533$.
+A counterexample therefore needs at least $22$ repair boxes on
+every axis, and at size $501$ it needs at least $32$ on each.
+\end{corollary}
+\begin{proof}
+By the repair inequality and Appendix~\ref{app:oak},
+$2(m+|R|)\ge3\cdot269+259=1066$.
+\end{proof}
+
+The same method gives the following further bounds.
+\[
+\begin{array}{c|rrrrrr}
+ d&10&11&12&13&14&15\\ \hline
+ f(d)\ge&938&1764&3328&6298&11949&22751\\[4pt]
+ d&16&17&18&19&20&\\ \hline
+ f(d)\ge&43425&83060&159244&306060&589178&
+\end{array}
+\]
+All integer certificates are given in the Lean modules beginning
+with \texttt{Umber}. The independent arithmetic in
+\texttt{scripts/recheck.py} also enumerates the size-$77$
+profiles directly. The remaining gap to $512$ in dimension nine
+is eleven.
