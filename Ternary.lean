@@ -167,10 +167,12 @@ import Ternary.LinnetRepair
 import Ternary.LyraPeak
 import Ternary.MyrtleGap
 import Ternary.HazelCubic
+import Ternary.IbisCubic
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Ibis.paired`, `nine_shape`, `four`: parity of two integral ballots and exact profiles in the cubic transfer.
 * `Ternary.Hazel.tariff`, `nine_cubic`, `six_cubic`: dimension-uniform four-term price and fourth-rank bounds.
 * `Ternary.Myrtle.frontier`, `nine_gap`, `points_gap`: quadratic third-rank demand and Steiner rigidity.
 * `Ternary.Lyra.necessary`, `attained`, `lower12`–`lower28`: sharp endpoint rates at every rank.

@@ -18,6 +18,16 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两次投票与缺边图的奇度顶点（[附录 CT](paper/ibis.tex)）
+
+设 $x_i$ 为恰有 $i$ 个双元素侧的盒数，$(x_0,x_1)=(0,3)$，$u=d-1$。记附录 CN 的缺边图有 $G$ 条有序边、$O$ 个奇度顶点。一般情形[按顶点奇偶计费](Ternary/IbisDegrees.lean)给出 $6x_3\ge5G+O$。若 $x_2=2u$，将匹配对排成两个相反的顺序，每个顺序都覆盖全部缺边，而且同一支撑上的两笔半额费用一起取整。[Lean 主定理](Ternary/IbisCount.lean)得到
+
+$6x_3\ge 5u^2+2u.$
+
+- 七、九、十一维的匹配分支分别至少需要 **32、56、88** 个三阶盒。
+- 在附录 CS 的两个三阶取等分支，[所有切片的前三秩分布都已确定](Ternary/IbisShape.lean)。对 $(0,9,0,n(n-1))$，恰有 $3n$ 个切片取 $(0,3,2(n-1))$，其余三个取 $(6,0,0)$。
+- 因而在该分支，$d=n+1$、$n\ge5$ 时有 [更强的四阶下界](Ternary/IbisCubic.lean) $16x_4\ge(3n+7)n(n-1)$。八、十维的下界从 70、144 提升为 **74、154**。这些数字不是总盒数下界。
+
 ## 从重合点盒到四阶盒的三次下界（[附录 CS](paper/hazel.tex)）
 
 设 $x_i$ 计数恰有 $i$ 个双元素侧的盒子。在 $n$ 维，若 $(x_0,x_1)=(2,0)$，两个点盒必定重合。把它们升到多一维的三盒星形后，新增的三阶盒全部不可能是例外三元组。[Lean 证明](Ternary/HazelSquare.lean) 得到 $x_2\ge 2n$ 和
@@ -785,7 +795,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6615 个声明的公理依赖。6050 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，121 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，290 个仅用 `propext`，1 个仅用 `Quot.sound`，106 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6681 个声明的公理依赖。6114 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，121 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，291 个仅用 `propext`，1 个仅用 `Quot.sound`，107 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -812,6 +822,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CT](paper/ibis.tex) uses two opposite orders to round matched claims on triples. This sharpens the conditional third-rank bound in dimension nine from 54 to 56, and the fourth-rank bounds for two profiles from 70 and 144 to 74 and 154.
 
 [Appendix CS](paper/hazel.tex) gives a common four-term price in every dimension from five on. The proof suspends two coincident points into an isolated star. At two third-rank thresholds this forces cubic fourth-rank counts.
 

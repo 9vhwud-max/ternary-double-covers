@@ -1151,6 +1151,34 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def ibis():
+    """The integer ballot costs, degree parity penalties and conditional floors."""
+    def bill(m):
+        return 5*m + (2 if m in (1, 2) else 0)
+
+    for selected, price in enumerate([0, 3, 4, 5]):
+        assert bill(selected) <= 3*price
+    for (x, y), price in [((0, 0), 0), ((0, 1), 2), ((0, 2), 3),
+                          ((1, 1), 2), ((1, 2), 4), ((2, 2), 4)]:
+        counts = [int(x >= k) + int(y >= k) for k in (1, 2)]
+        assert sum(map(bill, counts)) <= 6*price
+    for g in (0, 1):
+        for e in range(25):
+            fee = max(0, g-e) + 5*max(0, e-g)
+            assert 5*g + e + fee == 6*max(g, e)
+
+    for n in range(5, 513):
+        u = n - 1
+        star = 5*u*u + 2*u
+        assert n*star + 6*n*u == (2*(n-2) + 3*n+7)*n*u
+        assert 5*n*n + 2*n - 12*n == 5*n*(n-2)
+        for a, b, c in [(0, 3, 2*u), (2, 0, 2*n), (6, 0, 0)]:
+            assert 3*n*a + (2*n+4)*b + 6*c == 18*n
+    assert [2*((5*u*u+2*u+11)//12) for u in (6, 8, 10)] == [32, 56, 88]
+    assert [2*(((3*n+7)*n*(n-1)+31)//32) for n in (7, 9)] == [74, 154]
+    print("ibis: matched third-rank floors 32,56,88; conditional fourth-rank floors 74,154")
+
+
 def hazel():
     """Independent arithmetic checks for the rank-three tariff and its transfer."""
     floors = {}
@@ -4430,6 +4458,7 @@ if __name__ == "__main__":
     lyra()
     myrtle()
     hazel()
+    ibis()
     linnet()
     kestrel()
     sora()

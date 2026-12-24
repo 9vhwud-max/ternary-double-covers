@@ -1,0 +1,145 @@
+\section{Two ballots and the parity of gap degrees}
+\label{app:ibis}
+
+Use the setting and notation of Appendix~\ref{app:sora}:
+$x_0=0$, $x_1=3$, centre $s$, $u=d-1$. The gap graph has
+$G$ \emph{ordered} edges. Let $O$ be the number of vertices of
+odd degree in the corresponding simple graph.
+\begin{theorem}\label{th:ibis}
+For every rank-two support table, $6x_3\ge5G+O$.
+When $x_2=2u$ one has the stronger inequality
+\[
+ \boxed{\quad 6x_3\ge5G+2O=5u^2+2u.\quad}
+\]
+In dimensions $7,9,11$, the matched case therefore needs at least
+$32,56,88$ rank-three boxes, respectively.
+\end{theorem}
+Indeed $u$ is even in the matched case by volume modulo eight.
+The gap graph is the complete graph on $u+1$ vertices minus the
+perfect matching on the $u$ noncentral vertices. The centre has
+degree $u$ and every other vertex has degree $u-1$.
+The three rounded counts also use volume modulo sixteen.
+
+\subsection{The cost of exceptional triangles}
+
+For each ordered pair $i,k$ let $g_{ik}$ be its gap indicator and
+let $e_{ik}$ count exceptional loose triples through this pair.
+Each exception of Appendix~\ref{app:sora} is a five-box support
+active on all three projections. Hence $\sum_k e_{ik}$ is even
+at every vertex and $\sum_{i,k}e_{ik}=6E$, where $E$ counts
+unordered exceptions.
+
+Let $r_{ik}$ count the directed tickets from $i$ to $k$ of
+Appendix~\ref{app:sora}, before discarding any overpayment.
+Then $r_{ik}+r_{ki}\ge2\max(g_{ik},e_{ik})$.
+In particular, with $z_+=\max(0,z)$,
+\[
+ 5g_{ik}+e_{ik}+(g_{ik}-e_{ik})_+
+              +5(e_{ik}-g_{ik})_+\le3(r_{ik}+r_{ki}).
+\]
+Sum and use $\sum r_{ik}\le x_3+E$. This proves
+\[
+ 6x_3\ge5G+\sum_{i,k}\bigl((g_{ik}-e_{ik})_+
+                               +5(e_{ik}-g_{ik})_+\bigr).
+\]
+Each odd-degree row costs at least one additional unit. This
+proves the first bound without assuming a matching.
+
+\subsection{Rounding a matched support in two opposite orders}
+
+Assume now $x_2=2u$. Each positive pair has weight four. Use
+two ballots: totally order the matched pairs and the singleton
+block $\{s\}$, and then reverse that order. In either ballot
+a loose triple selects each gap on which it is active.
+A triple with one matched pair $ij$ and third axis $k$ can select
+the two gaps $ik,jk$. Use the two prices $\pi_i,\pi_j$ of
+Appendix~\ref{app:sora}. At either end a price of two selects
+the gap in both ballots, and zero in neither. At price one select
+the gap exactly when the block $ij$ precedes the block of $k$.
+Thus two prices of one on the same support are rounded \emph{together}.
+
+Every gap is selected in both ballots, possibly more than once.
+Without an active loose projection, a gap involving the centre
+has a full row at the leaf end. For two different matched blocks
+the opposite prices sum to at least two. If both are one, exactly
+one of the two blocks precedes the other.
+
+\paragraph{A mixed price needs four boxes.}
+Let $t$ be the number of occurrences on $ijk$, with matched pair
+$ij$. If $i$ has a full nonanchor row at $v$, at least three
+triple occurrences hit $v$. If $j$ has changing nonanchor rows,
+the changing-stripe inequality of Appendix~\ref{app:sora} forces
+a further triple omitting $v$ on $i$: just one of the four
+pair occurrences omits $v$, since three hit it. Thus $t\ge4$
+for opposite prices two and one as well as for two and two.
+
+\paragraph{Account for a single ballot.}
+On one support write $m$ for the number of selected unordered
+edges, $o$ for the number of vertices of odd degree among them,
+and charge $5m+o$. On a triangle $o=2$ for $m=1,2$ and is zero
+otherwise. In a loose triple each ballot costs at most $3t$,
+since $m=1,2,3$ require $t\ge3,4,5$, respectively.
+In a matched triple the following table accounts for both ballots:
+\[
+\begin{array}{c|r|r|c}
+ \{\pi_i,\pi_j\}&\text{sum of charges}&
+   \text{lower bound on }t&\text{two edge counts, up to order}\\ \hline
+ \{0,0\}&0&0&(0,0)\\
+ \{0,1\}&7&2&(1,0)\\
+ \{0,2\}&14&3&(1,1)\\
+ \{1,1\}&12&2&(2,0)\\
+ \{1,2\}&19&4&(2,1)\\
+ \{2,2\}&24&4&(2,2)
+\end{array}
+\]
+In particular the two charges together never exceed $6t$.
+
+For one ballot let $D_i$ be the number of incident selections at
+$i$, with multiplicity. The sum of local parity indicators at $i$
+is at least $D_i\bmod2$. Since $D_i$ dominates the gap degree and
+$5z+2(z\bmod2)$ is increasing on the nonnegative integers,
+the sum of charges in this ballot is at least $(5G+2O)/2$.
+Summing both ballots proves Theorem~\ref{th:ibis}.
+
+\subsection{Exactly which sections can occur?}
+
+Let $d=n+1$, $n\ge5$, and write $(a,b,c,t,e)$ for the parent
+ranks zero through four. In dimension $n$, the only possible
+profiles at equality in~\eqref{eq:hazel-pair} are
+\[
+   S=(0,3,2(n-1)),\qquad D=(2,0,2n),\qquad B=(6,0,0).
+\]
+Indeed the entries of costs 10 and 14 in the table of
+Appendix~\ref{app:hazel} give strict inequality for $n\ge5$.
+At cost at least 18 equality forces zero rank one and rank two.
+
+At either threshold of Theorem~\ref{th:hazel-cubic}, the sum
+of~\eqref{eq:hazel-pair} over all $3(n+1)$ sections is an
+equality. Thus every section has a profile in this three-element
+list. More precisely:
+\begin{itemize}
+\item At $(a,b,c,t)=(0,9,0,n(n-1))$, the total of rank one is
+$9n$, so exactly $3n$ sections have type $S$. The total of
+rank zero is 18, forcing the three remaining sections to have type $B$.
+\item At $(a,b,c,t)=(6,0,0,n(n+1))$, there are no type $S$
+sections. The mean number of point boxes is two, so all sections
+have type $D$.
+\end{itemize}
+Consequently if $w_S,w_D,w_B$ are any lower bounds for
+\emph{six times} the rank-three count on the respective types,
+we have, in the same order,
+\[
+ n w_S+w_B\le2((n-2)t+8e),\qquad
+ (n+1)w_D\le2((n-2)t+8e).
+\]
+In the first case use Theorem~\ref{th:ibis} and
+Appendix~\ref{app:myrtle}, so that
+$w_S=5(n-1)^2+2(n-1)$ and $w_B=6n(n-1)$. This gives
+\[
+ \boxed{\quad (a,b,c,t)=(0,9,0,n(n-1))
+       \quad\Longrightarrow\quad 16e\ge(3n+7)n(n-1).\quad}
+\]
+For $d=8,10$ this raises the conditional bounds of
+Appendix~\ref{app:hazel} to $74,154$, respectively; the second
+uses $e$ even by volume modulo 32. This refinement is at the
+threshold, not a change to the earlier tariff away from it.
