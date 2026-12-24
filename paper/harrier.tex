@@ -1,0 +1,140 @@
+\section{Excluding the depth apex}\label{app:harrier}
+
+Let $p_{ij}$ and $q_{ijk}$ count occurrences with pair supports
+exactly $\{i,j\}$ and $\{i,j,k\}$, respectively. We keep the
+notation $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$.
+The histogram left open in Appendix~\ref{app:skylark} cannot
+occur. In fact the obstruction does not use $m=78$.
+
+\begin{theorem}\label{th:harrier}
+In dimension six with $(a,b)=(2,0)$,
+\[
+ (c,t)=(12,20)\ \Longrightarrow\ e\ge20,\qquad
+ W=\sum_{r=0}^6(6+r)x_r\ \le\ 10m-23.
+\]
+In particular, if $m=78$ then $751\le W\le757$. If also
+$x_6=4$ then $c=12$, $t\ge22$, $e\le15$ and $x_5\ge23$.
+\end{theorem}
+
+\subsection{A marginal forced down to two}
+
+We first work in any dimension $d\ge3$ with $(a,b)=(2,0)$,
+$c=2d$ and $6t\le5d(d-2)$. The positive pairs form a perfect
+matching of weight four per edge. Every positive triple is
+loose (its three pairs are zero), has five occurrences, and
+has all three projections active. Here active means that some
+entry of the two-coordinate incidence table is odd.
+
+Indeed, suspend the two coincident points as in
+Appendix~\ref{app:hazel}. The new axis is the isolated centre,
+and the matching theorem applies to the $d$ old axes.
+The suspended ranks begin $(0,3,2d,t+2d)$. The matching counts
+are unchanged on old pairs: an added double side can only make
+a rank-two occurrence containing the centre. The exception
+count $E$ in \eqref{eq:wagtail-ledger} satisfies
+\[
+ 2d(2d+3)\le (d+3)2d+2(t+2d)+2E,\qquad 5E\le t.
+\]
+Our hypothesis forces $5E=t$. All exceptions are charged to
+old triples, and each costs five. Hence every old occurrence
+is accounted for. Each old rank-three occurrence survives
+once with its original three sides, so its incidence tables
+transfer back unchanged.
+
+Fix one such triple. Write $N_i(v)$ for the number of its five
+occurrences hitting letter $v$ on axis $i$. Each letter is
+missed at least once by the spread estimate of
+Appendix~\ref{app:sora}. Since $\sum_v N_i(v)=10$, we have
+$2\le N_i(v)\le4$.
+
+\begin{lemma}\label{lem:harrier-thin}
+On at least two axes of the triple, some letter has count two.
+\end{lemma}
+\begin{proof}
+Suppose $N_k(w)\ge3$ for all $w$. In the projection onto $i,k$
+let $F(v,w)$ count those hitting both letters. Row and column
+sums are even. A row containing an odd entry has two, in
+columns $w,w'$, each at least three by the odd-cell bound
+of Appendix~\ref{app:sora}. At least three occurrences miss
+one of $w,w'$ since at most two miss the third letter. Thus
+\[
+  9\le F(v,w)+F(v,w')+(5-N_k(w))+(5-N_k(w'))
+       \le 5+N_i(v).
+\]
+The upper bound counts each occurrence at most once plus one
+more if it hits $v$. Activity and column parity give two rows
+of count at least four. The remaining row has count two.
+This argument applies to either choice of $i\ne k$.
+\end{proof}
+
+\subsection{All eighteen sections}
+
+Assume now $d=6$, $c=12$, $t=20$, $e=18$. Fix any axis $i$
+with mate $j$. In the three cuts on $i$, the point counts
+are $2,0,0$ in some order. Every line comes from the pair $ij$,
+so has direction $j$. The line counts sum to eight and are
+at most four per cut. In a point-free cut the count is odd
+and at least three, giving the three profiles
+$(a',b')=(2,2),(0,3),(0,3)$.
+
+By the first lifted price of Appendix~\ref{app:skylark},
+all eighteen cuts have $G'=250$. Each satisfies $c'+a'\ge10$.
+For $(2,2)$ use $30\le3c'+8$ from Appendix~\ref{app:avocet}.
+For $(0,3)$ the matching bound gives $c'\ge8$ and $G'=250$
+forces $c'$ even. At $c'=8$ it gives $t'=14$, contradicting
+$6t'\ge88$ from Appendix~\ref{app:ibis}. But
+\[
+ \sum c'=4c+6t=168,\qquad \sum a'=6a+2b=12.
+\]
+Consequently $c'+a'=10$ in every section. In particular, for
+the three letters on each axis the edge totals are $8,10,10$.
+
+\subsection{A four-vertex obstruction}
+
+Take any positive triple $i,k,r$ and let the matched pairs be
+$ij,k\ell,rs$. In each child graph on cutting $i$, the vertex
+$j$ is isolated: there are no old pairs to the other four,
+and a positive triple through $ij$ is forbidden. The other four
+vertices are blank, meaning that no line has their direction.
+
+Two facts hold in each child graph.
+\begin{enumerate}
+\item No edge between blanks has weight one. Cutting at a blank
+gives at least two point-free letters, since point counts are
+even and sum to at most two. A single occurrence on an edge
+would create a unique line in the other blank direction in
+at least one point-free cut, which is impossible.
+\item Every blank has an incident edge of weight at least three.
+On each point-free letter just considered some direction must
+have at least three lines. Direction $j$ can do this on at most
+one letter, because it is isolated and there are at most three
+lines in the child. Any other direction must be supplied by
+the corresponding edge.
+\end{enumerate}
+
+An old edge $k\ell$ or $rs$ sums to four over the three
+letters. There are no triples above it. Hence it cannot have
+weight three in any child, by the first fact. Each of the four
+cross edges is either always zero or comes from a five-occurrence
+triple on adjoining $i$. In the latter case it sums to ten and
+has weight at least two on \emph{every} letter. Since
+$8+10+10=2\cdot4+2\cdot10$, precisely two cross edges are present.
+
+Suppose one cross edge has weight two on some letter. If both
+old edges have weight at least three, they cost eight, leaving
+no room for the second cross edge. If just one old edge has
+weight at least three, the two opposite vertices cannot both
+meet a heavy edge: only one other cross edge is available and
+it touches just one of them. With neither old edge heavy,
+one cross edge cannot cover all four vertices either.
+These cases exhaust the possibilities. This contradicts
+Lemma~\ref{lem:harrier-thin}, since we could choose any axis of
+any positive triple as the cut axis and $t>0$.
+
+Finally the rank parametrization of Appendix~\ref{app:skylark}
+before imposing $m=78$ gives $e+3v=18+4k+2z$,
+$k\le8z$ and $W+22+v+z=10m$. At $(c,t)=(12,20)$ we have
+$k=v=0$, so the exclusion just proved gives $e\ge20$.
+In all cases $v=z=0$ would force $k=0$ and the excluded ranks.
+This proves the depth bound. The assertions at $m=78$ follow
+by substitution in Theorem~\ref{th:skylark-apex}.

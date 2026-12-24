@@ -18,6 +18,19 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维：排除唯一的 758 边界（[附录 CZ](paper/harrier.tex)）
+
+若 $x_0=2,x_1=0$，则六维 18 个切片的总盒数满足
+$W=\sum_r(6+r)x_r\le10m-23$，其中 $m$ 为原覆盖盒数。
+因此 $m=78$ 时有 $751\le W\le757$。若还有 $x_6=4$，则
+$x_2=12,x_3\ge22,x_4\le15,x_5\ge23$。
+
+[任意维数的取等结构](Ternary/HarrierCore.lean)把正三轴支撑限制在五次出现的情形；
+[奇偶性](Ternary/HarrierThin.lean)迫使其中至少两个轴各有一个字母只命中两次。
+在六维候选 $(2,0,12,20,18,22,4)$ 上，同一坐标的三个切片必须共用一组旧配对。
+[四顶点图的联合检查](Ternary/HarrierSquare.lean)反而禁止任何新边只命中两次。
+[最终结论](Ternary/HarrierDepth.lean)不依赖 Python，不改变六维总盒数的已证下界 78。
+
 ## 两个点盒与六维边界（[附录 CY](paper/skylark.tex)）
 
 令 $x_k$ 表示有 $k$ 个双元素侧的盒数，$m$ 表示盒数。对 $(x_0,x_1)=(2,0)$，[删去升维时加入的中心轴](Ternary/SkylarkShift.lean)后得到
@@ -26,7 +39,7 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 - $d\ge7$ 时，$12x_3+5(d-1)x_2\ge10d(2d-3)$；
 - $d\ge5$ 为奇数且 $x_2=2d+1$ 时，$6x_3+5\ge5d(d-2)$。因此五维 $x_2=11$ 时必须有 $x_3\ge13$。
 
-所有五维覆盖都有 $m+x_5\ge46$ 和[可取等的不等式](Ternary/SkylarkSharp.lean) $111x_0+110x_1+60x_2+24x_3\ge1194$。六维若只有 78 盒且 $(x_0,x_1)=(2,0)$，则 [18 个切片的盒数之和](Ternary/SkylarkDepth.lean)最多为 758；达到 758 时，秩向量只能是 $(2,0,12,20,18,22,4)$。在这一分支，$x_6=4$ 与[所有切片同时满足 $m'+x'_5=46$](Ternary/SkylarkCuts.lean)等价。尚未断言存在这种覆盖。
+所有五维覆盖都有 $m+x_5\ge46$ 和[可取等的不等式](Ternary/SkylarkSharp.lean) $111x_0+110x_1+60x_2+24x_3\ge1194$。六维若只有 78 盒且 $(x_0,x_1)=(2,0)$，则 [18 个切片的盒数之和](Ternary/SkylarkDepth.lean)最多为 758；达到 758 时，秩向量只能是 $(2,0,12,20,18,22,4)$。在这一分支，$x_6=4$ 与[所有切片同时满足 $m'+x'_5=46$](Ternary/SkylarkCuts.lean)等价。附录 CZ 进一步排除了达到 758 的情形。
 
 ## 三阶齐次下界（[附录 CX](paper/nuthatch.tex)）
 
@@ -849,7 +862,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7004 个声明的公理依赖。6417 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，300 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7053 个声明的公理依赖。6463 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，303 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -876,6 +889,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CZ](paper/harrier.tex) rules out that six-dimensional depth apex: for two points and no lines the sum of the 18 section sizes is at most 10m minus 23, independently of the size m.
 
 [Appendix CY](paper/skylark.tex) removes the artificial centre in the two-point case. It proves a sharp five-dimensional rank inequality and isolates the only possible histogram at depth 758 for a 78-box six-dimensional cover with two points and no lines.
 

@@ -173,10 +173,12 @@ import Ternary.QuailLimit
 import Ternary.WagtailExamples
 import Ternary.NuthatchShift
 import Ternary.SkylarkCuts
+import Ternary.HarrierDepth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Harrier.core`, `fourth`, `depth`, `point78`: five-occurrence rigidity and exclusion of the depth apex.
 * `Ternary.Skylark.two_points`, `front`, `point_loss`, `entire_face`: internal prices and a six-dimensional depth test.
 * `Ternary.Nuthatch.uniform`, `nine`, `point_uniform`: homogeneous rank-three constraints and the shifted point-pair bound.
 * `Ternary.Wagtail.arbitrary`, `one_extra`, `shifted`, `six_equal`: joint rank-three pricing on arbitrary pair-support graphs.

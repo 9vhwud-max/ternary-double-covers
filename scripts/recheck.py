@@ -1151,6 +1151,28 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def harrier():
+    """CZ: a separate check of all labelled four-vertex three-cut graphs."""
+    old = [x for x in product((0, 2, 3, 4), repeat=3) if sum(x) == 4]
+    new = [(0, 0, 0)] + [x for x in product((2, 3, 4), repeat=3) if sum(x) == 10]
+    weak = valid = tried = 0
+    for u, r, s, t in product(new, repeat=4):
+        if sum(map(sum, (u, r, s, t))) != 20:
+            continue
+        for p, q in product(old, repeat=2):
+            tried += 1
+            for a, b, c, d, e, f in zip(p, q, u, r, s, t):
+                if a+b+c+d+e+f > 10:
+                    break
+                if min(max(a, c, d), max(a, e, f), max(b, c, e), max(b, d, f)) < 3:
+                    break
+            else:
+                valid += 1
+                weak += any(2 in x for x in (u, r, s, t))
+    check(tried == 7776 and weak == 0, (tried, valid, weak))
+    print("harrier: labelled three-cut graphs, valid, weak", tried, valid, weak)
+
+
 def skylark():
     """CY: residues, two lifted prices and simultaneous equality at the apex."""
     def lift(row):
@@ -4666,6 +4688,7 @@ if __name__ == "__main__":
     wagtail()
     nuthatch()
     skylark()
+    harrier()
     linnet()
     kestrel()
     sora()
