@@ -1,0 +1,54 @@
+\section{An eight-for-seven obstruction for partial covers}
+\label{app:elm}
+
+Return to the support estimate of Appendix~\ref{app:dawn}. Can one
+control $b(L)$, the number of odd window traces of the double region,
+by the number of boxes, if there is \emph{no} singly covered point
+and \emph{all} sides have two elements? Write $T=2^d$. Even here
+the coefficient of $|L|$ in an affine upper bound for $b(L)/T$
+must be at least $8/7$.
+
+\begin{theorem}\label{th:elm}
+For every $s\ge0$ there is a list $L_s$ of all-pair boxes in dimension
+$d=4s$ with multiplicities in $\{0,2\}$ and
+\[
+              |L_s|=7s+2,\qquad b(L_s)=(8s+1)T .
+\]
+In particular, for $a,c,K\in\mathbb N$ with $7a<8c$, there exists
+such a list with $(a|L_s|+K)T<c\,b(L_s)$.
+\end{theorem}
+
+\begin{proof}
+Use the following nine omission words in dimension four, with the
+first one designated $v$:
+\[
+  1110,\ 0011,\ 2000,\ 1201,\ 2121,\ 0220,\ 0102,\ 2212,\ 1022 .
+\]
+Direct evaluation on the 81 points gives only zero and double
+multiplicities. Remove $v$, calling the remaining list $G$. Now the
+single region is $v$. Counting on the 256 windows gives $b(G)=128$.
+These are two finite kernel checks; neither uses the recurrence.
+
+For any all-pair box $v$, an odd trace on $v$ can occur only on a
+point window inside $v$: any star contributes a factor of two to a
+nonempty trace. In particular no window can meet both $v$ and the
+double region of $G$ oddly. Given a nonempty partial double cover
+$B=(u,B')$ in dimension $r$, form
+\[
+  (G\times\{u\})\ \sqcup\ (\{v\}\times B').
+\]
+Its double region is the disjoint union of $D_G\times u$ and
+$v\times D_B$, with no other covered points. On a product window the
+two parity contributions are disjoint by the observation above.
+Since any one box has $2^{\dim}$ odd traces in its own dimension,
+the new bill is $128\cdot 2^r+16b(B)$. Thus one step adds seven
+occurrences and eight units of normalized bill. Start with two copies
+of the zero-dimensional point, of bill one. For the strict inequality,
+take $s=2a+K+1$ and use $7a+1\le8c$.
+\end{proof}
+
+At $s=2$ the sixteen boxes give $4352>16\cdot256$ odd windows.
+These lists need not cover the entire cube. In particular this is not
+a counterexample to the original conjecture or to a bound that also
+prices the complement. The coefficient here concerns partial-cover
+support, not the size of a construction of full double covers.

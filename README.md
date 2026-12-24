@@ -18,6 +18,12 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 全双元素侧部分覆盖：支撑定价系数至少为 8/7（[附录 CI](paper/elm.tex)）
+
+对只覆盖零次或两次的盒族，用 $b$ 记双覆盖区域与窗口交集为奇数的窗口数。[四维九盒构件](Ternary/ElmSeed.lean)去掉一个盒子后，可用其余八个盒子替换已有的一个盒子；[替换定理](Ternary/ElmSplice.lean)保证奇窗口数精确相加（按维数归一化）。
+
+[任意次迭代](Ternary/ElmEight.lean)得到 $d=4s$、$m=7s+2$、$b/2^d=8s+1$。即使允许固定加性常数，也不能用小于 $8/7$ 的斜率给出统一上界。八维十六盒例子的 $b=4352$。这是**部分覆盖**的支撑估计障碍，不是原始猜想的反例。
+
 ## 六维任意两个方向，六张切片中只需五张最优（[附录 CH](paper/willow.tex)）
 
 [新定理](Ternary/WillowFive.lean) 将 81 盒门槛的条件从六张最优放宽到五张。对不同方向的切片取共同四维截面，按特定低秩支撑计数。在尚未排除的坐标角色下，$3\times3$ 计数矩阵必为置换矩阵的 7 倍。因此即使第六张切片不受最优性约束，也要分担同样的 7 个计数。
@@ -668,7 +674,9 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5618 个声明的公理依赖。5217 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，67 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，202 个仅用 `propext`，1 个仅用 `Quot.sound`，85 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5631 个声明的公理依赖。5225 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，69 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，205 个仅用 `propext`，1 个仅用 `Quot.sound`，85 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+
+若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -693,6 +701,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CI](paper/elm.tex) constructs partial all-pair double covers on 4s axes with 7s+2 boxes and normalized odd-window count 8s+1. This rules out slopes below 8/7 even with an additive constant, not the original conjecture.
 
 [Appendix CH](paper/willow.tex) removes one minimum-section hypothesis: five of six on two axes force 81 boxes. Below 81, at most six of all eighteen sections are minimum, and six would have to split as (2,2,2).
 

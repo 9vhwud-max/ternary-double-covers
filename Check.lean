@@ -5755,3 +5755,16 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Willow.tripod
 #print axioms Ternary.Willow.full_budget
 #print axioms Ternary.Willow.new_floor
+#print axioms Ternary.Elm.growNine
+#print axioms Ternary.Elm.amplify
+#print axioms Ternary.Elm.barrier
+#print axioms Ternary.Elm.sixteen
+#print axioms Ternary.Elm.pureNine
+#print axioms Ternary.Elm.affine
+#print axioms Ternary.Elm.eight
+#print axioms Ternary.Elm.petalsCost
+#print axioms Ternary.Elm.atomic
+#print axioms Ternary.Elm.apartRoot
+#print axioms Ternary.Elm.pureTensor
+#print axioms Ternary.Elm.pureInsert
+#print axioms Ternary.Elm.twiceInsert

@@ -1151,6 +1151,40 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def elm():
+    """Recount double points and odd windows independently, without splice prices."""
+    nine = "1110 0011 2000 1201 2121 0220 0102 2212 1022".split()
+    seed = [tuple(map(int, word)) for word in nine]
+
+    def census(rows):
+        n = len(rows[0])
+        multiplicity = [0] * (3**n)
+        for w in rows:
+            for point in product(*[[v for v in range(3) if v != u] for u in w]):
+                m = 0
+                for t in point:
+                    m = 3*m + t
+                multiplicity[m] += 1
+        assert max(multiplicity) <= 2
+        trace = [int(m == 2) for m in multiplicity]
+        stride = 1
+        for _ in range(n):
+            out = []
+            for i in range(0, len(trace), 3*stride):
+                out.extend(trace[i:i+3*stride])
+                out.extend(trace[j] ^ trace[j+stride] ^ trace[j+2*stride]
+                           for j in range(i, i+stride))
+            trace = out
+            stride *= 4
+        return multiplicity.count(1), multiplicity.count(2), sum(trace)
+
+    assert census(seed) == (0, 72, 144)
+    assert census(seed[1:]) == (16, 56, 128)
+    rows = [w + seed[0] for w in seed[1:]] + [seed[0] + w for w in seed[1:]]
+    assert census(rows) == (0, 2048, 4352)
+    print("elm: 9/8/16 boxes; 144/128/4352 odd traces")
+
+
 def willow():
     """An independent check of the five-section price and missing column."""
     frame = ((0, 1, 0, 3), (0, 2, 0, 4), (0, 3, 0, 4), (1, 0, 1, 12),
@@ -3888,6 +3922,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    elm()
     willow()
     violet()
     umber()
