@@ -165,10 +165,12 @@ import Ternary.SoraStability
 import Ternary.KestrelThreshold
 import Ternary.LinnetRepair
 import Ternary.LyraPeak
+import Ternary.MyrtleGap
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Myrtle.frontier`, `nine_gap`, `points_gap`: quadratic third-rank demand and Steiner rigidity.
 * `Ternary.Lyra.necessary`, `attained`, `lower12`–`lower28`: sharp endpoint rates at every rank.
 * `Ternary.Linnet.sharp`, `lower8`–`lower20`: sharp five-dimensional price, higher bounds from 270 and 503.
 * `Ternary.Kestrel.six_marks`, `Ternary.Kestrel.floor751`: six minimum sections force size 81.

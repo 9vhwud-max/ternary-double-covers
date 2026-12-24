@@ -1151,6 +1151,63 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def myrtle():
+    """Check the small vote budgets and sample the rounded formulas."""
+    # With two blank pivots the two saturation bounds at u=4
+    # must not be used simultaneously.
+    def row(u):
+        return 0 if u < 3 else (2 if u == 3 else min(u, 6))
+
+    def up(z):
+        return (z + 3) // 4
+
+    for u in range(51):
+        for blanks in range(4):
+            for p in range(blanks * row(u) + 1):
+                if u == 4 and blanks == 2 and p == 8:
+                    continue
+                for w in range(min(4 if blanks == 2 else p, p) + 1):
+                    if blanks == 3 and w or blanks == 1 and p != w:
+                        continue
+                    assert p + 5 * up(w) <= 3 * u
+                    if blanks != 2 or w <= 2:
+                        assert p + 2 * w <= 3 * u
+                    for z in range(w + 1):
+                        if 0 < z < w and blanks > 1:
+                            continue
+                        assert 4 * p + 5 * w + 4 * up(z) <= 12 * u + z
+
+    for d in range(5, 513):
+        for a, b in [(0, 9), (2, 6), (4, 3), (6, 0)]:
+            for t_mod in [0, 1]:
+                if (a + 2 * b + 8 * t_mod - 2 * pow(3, d, 16)) % 16:
+                    continue
+                assert (d % 2, t_mod) == {0: (0, 0), 2: (1, 1), 4: (0, 1), 6: (1, 0)}[a]
+                for h in range(int(b > 0), b // 3 + 1):
+                    n = d - h
+                    base = n * (3 * d - 3 - b // 3)
+                    debt = n * (3 * h - b // 3)
+                    bill = 4 * (base + 5 * up(debt))
+                    if a == 2 and h == 1:
+                        bill = max(bill, 4 * (base + 2 * debt))
+                    if a == 2 and h == 2:
+                        bill = max(bill, 4 * base + 5 * debt + 4 * up(2 * n) - 2 * n)
+                    t = (bill + 11) // 12
+                    t += (t_mod - t) % 2
+                    assert t >= (d - 1) * (d - 2)
+                    if a == 0:
+                        assert h == 1 or t > (d - 1) * (d - 2)
+                    elif a == 2:
+                        assert t >= (d - 1) ** 2 + 1
+                    elif a == 4:
+                        assert 6 * t >= 6 * (d - 1) ** 2 + 3 * (d - 1) + 5
+                    else:
+                        assert t >= d * (d - 1)
+                    if (a, h, d % 6) in [(0, 1, 0), (6, 0, 5)]:
+                        assert t % 6 == 2
+    print("Myrtle: triple budgets and dimensions 5..512 checked")
+
+
 def lyra():
     """CQ: integer harmonic prices, all bounds from 12 through 28."""
     g = 52389924889302000
@@ -4338,6 +4395,7 @@ if __name__ == "__main__":
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
     lyra()
+    myrtle()
     linnet()
     kestrel()
     sora()

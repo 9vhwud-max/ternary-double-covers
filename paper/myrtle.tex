@@ -1,0 +1,168 @@
+\section{Third-rank costs and a forced triple system}\label{app:myrtle}
+
+Write $x_r$ for the number of boxes with exactly $r$ pair sides.
+Here we consider a different part of the low-rank boundary from
+Appendix~\ref{app:sora}: there are no supports of size two. An
+axis is \emph{blank} in this appendix if no rank-one box uses it
+as its pair axis. Write $n$ for the number of blanks and $h=d-n$.
+These names concern only rank one, not the parity projection graph.
+
+\begin{theorem}\label{th:myrtle}
+Suppose $d\ge5$, $x_2=0$ and $3x_0+2x_1=18$ in an exact double cover.
+Put $t=x_3$. Then
+\[
+                         t\ge(d-1)(d-2).
+\]
+The individual bounds on this boundary are as follows.
+\[
+\begin{array}{c|cc|l}
+(x_0,x_1)& d\bmod 2&t\bmod 2&\text{bound}\\ \hline
+(0,9)&0&0&t\ge(d-1)(d-2)\\
+(2,6)&1&1&t\ge(d-1)^2+1\\
+(4,3)&0&1&6t\ge6(d-1)^2+3(d-1)+5\\
+(6,0)&1&0&t\ge d(d-1)
+\end{array}
+\]
+In the first row equality requires $h=1$.
+At equality in the first or last row, the positive three-axis
+supports form a Steiner triple system on the blanks: every pair
+of blanks belongs to exactly one such support, no other axes occur
+and every block has multiplicity six. At any of its three axes
+each letter is hit by four of those six occurrences.
+
+In particular add two to the first bound if $d\equiv0\pmod6$ and
+to the last if $d\equiv5\pmod6$. Both the six-dimensional case
+$(0,9,0)$ and the five-dimensional case $(6,0,0)$ therefore need
+at least $22$ rank-three boxes, not just $20$.
+\end{theorem}
+
+\begin{proof}
+We count choices on the three children of every blank, charging
+each triple of axes only once for all its uses.
+
+\paragraph{The low columns.}
+Let $b_i$ count the rank-one supports $\{i\}$. In any dimension
+with at least one coordinate, the point count $a$ and rank-one
+count $b$ obey $a+2b\equiv2\pmod4$. When $a=0$ no individual
+rank-one column can be one: fixing a letter on its axis would give
+an odd point count. Hence $3a+2b\ge6$. At a blank $i$ the sum
+of these three costs is exactly $18$, since $b_i=x_2=0$.
+Consequently each child has either $(a,b)=(2,0)$ or $(0,3)$.
+In the latter case all three occurrences use one axis, called the
+centre of that child. In particular, $b_j/3$ is the number of
+letters of this cut with centre $j$ for $j\ne i$.
+
+For completeness the volume modulo sixteen gives the parities
+in the table, since $2\cdot3^d\equiv x_0+2x_1+8t\pmod {16}$.
+There is always a blank. This follows from $d\ge5$ and the bound
+on the number of occupied columns except possibly at $(2,6)$.
+If every column there is positive, some $b_i=1$. The point counts
+in its children sum to four and are even, so one child has no
+points. Its odd rank-one count requires some column of size at
+least three. This forces $b_j\ge3$ on another axis since $x_2=0$,
+impossible with six units on at least five occupied columns.
+
+\paragraph{One choice per noncentral axis.}
+In a child of $i$ every remaining axis $j$ except the centre,
+if any, chooses a neighbour $k$. Write $p$ for the multiplicity of
+the edge $jk$ in this child. A choice costs $p\ge3$, and two
+opposite choices require $p\ge4$. Here are the choices, including
+the case of two points. In a child with a centre, use the
+construction of Appendix~\ref{app:matching}: take the centre if
+its edge costs at least three. Otherwise some $j$-letter sees an
+even centre column, since the sum is at most seven. Choose an odd
+column there. In a child with two points, choose any $j$-letter
+leaving no points, then an odd column. In either procedure a
+noncentral target is witnessed by a letter leaving zero points
+and an odd column of size at least three. If two opposite choices
+used just three occurrences, both witnesses would see all three.
+The common point count would then be three, a contradiction.
+The argument uses the same occurrences in both cuts.
+
+\paragraph{Two pivots cannot both saturate four.}
+Fix a triple with multiplicity $u$. For a blank pivot $i$ in it,
+let $p_v$ be the multiplicity of the opposite edge in the child
+at $v$. Only these $u$ occurrences contribute, so
+$\sum_v p_v=2u$ and $p_v\le u$. In each child the number of
+choices along the edge is at most $p_v/2$, with equality only at
+zero or at four with both choices. The pivot total is at most
+$u$; at $u=3$ it is at most two. If it reaches $u>0$ then $u=4$
+or $6$. Indeed each nonempty entry is four and at least two
+entries are nonempty.
+
+At $u=4$ a saturated pivot has entries $4,4,0$. If a second
+pivot also saturates, take a nonempty child of the first. The
+two choices are reciprocal. The witness for the second axis
+as source must see an odd count among the four occurrences.
+But the second pivot has entries $4,4,0$ as well, so that
+intersection has size zero or four. This excludes simultaneous
+saturation without any assumption on the other boxes.
+
+\paragraph{The premium.}
+Let $P$ count all choices charged to this triple and let $W$
+count just those whose source is a nonblank axis of the original
+cover. Then
+\begin{equation}\label{eq:myrtle-premium}
+                 P+5\lceil W/4\rceil\le3u.
+\end{equation}
+With all axes blank use the three pivot bounds. With at most
+one blank, $P=W\le u$ and $W\le6$. A positive $W$ needs $u\ge3$,
+which gives the claim for $W\le4$; for $W=5,6$ use $u\ge W$.
+With exactly two blanks, $P\le2u$ and $W\le4$: the remaining
+axis is a centre at least once at each pivot. For positive $W$
+we need only check $u=3,4$. At three, $P\le4$; at four,
+$P\le7$ by the preceding obstruction.
+
+If every positive $b_j$ is at least six, one can instead use
+$P+2W\le3u$. In the two-blank case $W\le2$; at $u=3$ use
+$P\le4$ again. In addition, for a distinguished nonblank $s$,
+let $W_s$ count its share as source. Then
+\[
+             4P+5W+4\lceil W_s/4\rceil \le 12u+W_s.
+\]
+For $W_s=0,W$ this follows from~\eqref{eq:myrtle-premium}.
+Otherwise two nonblanks are present so $P\le u$, $W\le P$,
+and the rounding error is at most three.
+
+\paragraph{Summation.}
+Put $r=x_1/3$. Over all triples the totals of $P,W$ are
+\[
+              B=n(3d-3-r),\qquad D=n(3h-r).
+\]
+Indeed a blank pivot has three letters, losing one choice for
+each centre, always on a nonblank axis. Sum the local bounds
+and round only after passing to unordered triples:
+\[
+        3t\ge B+5\lceil D/4\rceil,\qquad
+        3t\ge B+2D\quad\text{if all positive } b_j\ge6 .
+\]
+If $b_s=3$, its total as source is $2n$, giving
+$12t+2n\ge4B+5D+4\lceil 2n/4\rceil$.
+In Lean the six permutations are summed explicitly, but each
+rounded bill is a multiple of six after this sum, by taking
+the representative $i<j<k$. Losing that divisibility could
+lose the gap in the two-centre case.
+
+For $(0,9)$, $h$ is one, two or three. At one we get the stated
+bound. At two the bill is $3n^2+5\lceil3n/4\rceil>3n(n+1)$.
+At three $n$ is odd and at least three. Then
+$5\lceil6n/4\rceil>6n+6$, so the bill exceeds
+$3(n+1)(n+2)$. For $(2,6)$ a single centre gives $t\ge(d-1)^2$
+before parity. With two centres each has $b_s=3$ and $n=d-2$
+is odd. The distinguished bill gives $12t\ge12n(n+2)+2$,
+hence again $t\ge(d-1)^2$ before parity. For $(4,3)$ take
+$h=1$, $n=d-1$ odd, and use $D=2n$. At $(6,0)$ all axes are blank.
+
+At equality in the first or last row, $B=3t$. Thus every
+positive triple uses three blank pivots and saturates them all.
+Only $u=6$ is possible, with all three entries equal to four
+and both choices made in each child. For two distinct blanks
+$i,j$, the cut at $i$ has exactly three choices from $j$.
+Each positive triple through the pair uses all three, proving
+existence and uniqueness. Finally $6\mid t$ at equality, which
+combined with parity gives the two strict improvements.
+\end{proof}
+
+These estimates are conditional on the first three ranks. They
+do not rule out the corresponding dimensions or change the
+unconditional nine-dimensional minimum bound by themselves.

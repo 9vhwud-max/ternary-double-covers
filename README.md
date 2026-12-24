@@ -18,6 +18,19 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三阶盒的二次下界与 Steiner 刚性（[附录 CR](paper/myrtle.tex)）
+
+设 $x_i$ 为恰有 $i$ 个双元素侧的盒数。若 $d\ge5,\ x_2=0,\ 3x_0+2x_1=18$，则 [Lean 主定理](Ternary/MyrtleGap.lean) 给出 $x_3\ge(d-1)(d-2)$，并按前两秩细分：
+
+| $(x_0,x_1)$ | 结论 |
+|---|---|
+| $(0,9)$ | $x_3\ge(d-1)(d-2)$，若 $d\equiv0\pmod6$ 再加 2 |
+| $(2,6)$ | $x_3\ge(d-1)^2+1$ |
+| $(4,3)$ | $6x_3\ge6(d-1)^2+3(d-1)+5$ |
+| $(6,0)$ | $x_3\ge d(d-1)$，若 $d\equiv5\pmod6$ 再加 2 |
+
+首行或末行若达到原二次式，所有三阶盒的支撑必须在没有一阶盒的轴上形成 [Steiner 三元系](Ternary/MyrtleSteiner.lean)：每对轴只属于一组三元支撑，每组恰有六盒，每轴的每个字母命中其中四盒。证明的关键是[同一组四个盒子不能同时让两个方向取等](Ternary/MyrtlePeak.lean)。因此六维 $(0,9,0)$ 和五维 $(6,0,0)$ 两个分支都至少需要 22 个三阶盒。这里的 22 是分支内的秩计数，不是总盒数下界。
+
 ## 任意秩三角形定价的最优解（[附录 CQ](paper/lyra.tex)）
 
 在只有两个标记的窗口上，若把每个秩 $k$ 的盒子预算均分给它的有效方向，并要求每条三角线单独收足 1，则各秩的最小预算可以同时达到。写 $2k+1=3v+r$，$0\le r<3$，则
@@ -757,7 +770,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6462 个声明的公理依赖。5913 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，115 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，282 个仅用 `propext`，1 个仅用 `Quot.sound`，104 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6556 个声明的公理依赖。6001 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，118 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，285 个仅用 `propext`，1 个仅用 `Quot.sound`，104 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -784,6 +797,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CR](paper/myrtle.tex) proves quadratic third-rank bounds on the boundary $x_2=0$, $3x_0+2x_1=18$. Equality for the two outer profiles requires a Steiner triple system with each block used six times.
 
 [Appendix CQ](paper/lyra.tex) determines the least equally divided rank budget on triangles for all ranks. Actual double covers force every price. The resulting integer certificates give $f(12)\ge3334$, $f(20)\ge598833$ and $f(28)\ge120484031$.
 
