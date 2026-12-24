@@ -1,0 +1,148 @@
+\section{Removing the artificial centre}\label{app:skylark}
+
+Write $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$, where rank counts
+two-letter sides, and write $m$ for the size of the cover.
+With two point occurrences and no lines, the suspension of
+Appendix~\ref{app:hazel} adds an axis. Its new pairs of gaps
+need not be paid for at all. The important point is that we
+can also \emph{delete their budgets}.
+
+\begin{theorem}\label{th:skylark}
+If $(a,b)=(2,0)$ then
+\begin{align}
+  12t+5dc &\ge 20d(d-1) &&(d\ge5),\label{eq:skylark-normal}\\
+  12t+5(d-1)c &\ge 10d(2d-3) &&(d\ge7).\label{eq:skylark-steep}
+\end{align}
+For odd $d\ge5$ at $c=2d+1$ we have
+\begin{equation}\label{eq:skylark-odd}
+                    6t+5\ge 5d(d-2).
+\end{equation}
+\end{theorem}
+
+Each of the first two bounds gains $15(c-2d)$ on the corresponding
+requirement on $12t$ in Appendix~\ref{app:nuthatch}.
+At $d=9$ we have $10c+3t\ge338$ by integrality. Including
+\eqref{eq:skylark-odd} and volume modulo $16$, the values
+$c=19,21,23,25$ give $t\ge53,44,37,30$, respectively.
+
+\begin{proof}
+Work in the suspension of dimension $D=d+1$ with isolated
+centre $s$. Its first four ranks are $(0,3,c,t+c)$.
+Consider the $8\binom d2$ units of demand between blanks,
+including the direct payment on occupied pairs. Delete from
+the account every triple containing $s$ with a positive pair
+opposite $s$. This does not remove any payment towards a
+\emph{missing} pair of blanks: the only possible such pair
+on that triple would be the positive pair itself. The test
+is symmetric in the three axes, so the six ordered terms of a
+joint bound are kept together or discarded together.
+Every new rank-three occurrence includes $s$ and retains its
+old positive pair, so at most $t$ rank-three occurrences remain.
+
+Use the budget of Appendix~\ref{app:nuthatch}. On an edge of
+size $p>0$ we have removed the whole reserve $R(p)=2\lfloor
+p/2\rfloor$ on the third axis $s$: there is no chosen arrow
+to $s$, and no size-two discount there. Thus the total
+$Z$ per edge including the direct payment satisfies
+\[
+\begin{array}{c|c}
+ p&\text{upper bound on }Z\\ \hline
+ 2 & d+5\\
+ 3 & 2d+4\\
+ p\ge4 &(d-2)R(p)+4+2K
+\end{array}
+\]
+where $K$ counts choices along the edge. No unit edge occurs.
+For $d\ge5$ these are at most $dp$; for $d\ge7$ they are at
+most $(d-1)p+2K$. Now use
+\[
+  4d(d-1)\le\sum Z+\tfrac{12}{5}t,\qquad
+  \sum p=c,\qquad\sum K=d,
+\]
+which proves the first two assertions.
+
+For the odd case go back to the account of
+Appendix~\ref{app:wagtail}. There the edge totals including
+direct payments, before deletion, sum to $(D+2)c-4d-U$.
+Here $U\ge D$ by the single extra pair argument in that appendix.
+On the deleted axis the reserve is again $R(p)$ and
+$R(p)\ge2K$. Consequently
+\[
+  4d(d-1)\le(d+3)(2d+1)-6d-(d+1)+\tfrac{12}{5}t .
+\]
+This is \eqref{eq:skylark-odd}.
+\end{proof}
+
+\subsection{Two prices in dimension five}
+
+Every double cover in dimension five satisfies
+\begin{align}
+ G=15a+14b+12c+8t &\ge250
+                  &&\Longleftrightarrow\quad m+x_5\ge46,\label{eq:skylark-top}\\
+ P=111a+110b+60c+24t &\ge1194.\label{eq:skylark-price}
+\end{align}
+The second inequality is sharp, by the $43$-box example of
+Appendix~\ref{app:linnet}. We make no sharpness claim for the first.
+
+Indeed $G=16(m+x_5)-486$ by volume, so failure gives $G\le234$.
+By Appendix~\ref{app:yarrow}, $3G\ge690+10a+4b$.
+This and $3a+2b\ge6$ force $(a,b)=(0,3)$; then
+$3c+2t\ge52$ by Appendix~\ref{app:zinc}, a contradiction.
+
+For $P$, start from \eqref{eq:avocet-price}, adding $12(a+2b)$.
+By volume modulo four and $3a+2b\ge6$, the only case with
+$a+2b<6$ is $(2,0)$. Here $c\ge10$ by Appendix~\ref{app:hazel}
+and $c$ is odd. At $c=11$, \eqref{eq:skylark-odd} and volume
+modulo $16$ require $t\ge13$, excluding the profile $(2,0,11,11)$
+which passes the previous five-dimensional prices of
+Appendices~\ref{app:linnet} and~\ref{app:avocet} at equality.
+At $c=13,15$, \eqref{eq:skylark-normal} and the same residue
+give $t\ge8,3$, respectively. This proves $5c+2t\ge81$,
+which is exactly the missing case.
+
+\subsection{A six-dimensional boundary with all sections retained}
+
+In dimension six let $W=\sum_r(6+r)x_r$, the sum of the sizes
+of the $18$ sections. Adding \eqref{eq:skylark-top} and
+\eqref{eq:skylark-price} over sections gives, respectively,
+\begin{align*}
+ 90a+100b+104c+96t+64e &\ge4500,\\
+ 666a+772b+680c+432t+192e &\ge21492.
+\end{align*}
+The following use of the first row retains its equality conditions.
+
+\begin{theorem}\label{th:skylark-apex}
+Let $d=6$, $(a,b)=(2,0)$ and $m=78$.
+There are nonnegative integers $k,v,z$ with $k\le8z$, $v+z\le7$ and
+\[
+\begin{aligned}
+ c&=12+2k,& t&=20-5k+2v,& e&=18+4k-3v+2z,\\
+ x_5&=22-k+v-3z,& x_6&=4+z,& W&=758-v-z .
+\end{aligned}
+\]
+Thus $W\le757$ except possibly at the single histogram
+\[
+                 (2,0,12,20,18,22,4).
+\]
+Moreover $x_6=4$ if and only if \emph{every} five-dimensional
+section has $m'+x'_5=46$.
+\end{theorem}
+
+\begin{proof}
+The rank-two bound $c\ge12$, \eqref{eq:skylark-normal} and
+volume modulo $16$ give the parametrizations of $c,t$.
+The first lifted row gives $4(e+3v)\ge72+17k$, and
+$e+3v$ is even by volume modulo $32$. This gives $z$ as
+stated. Size and volume now determine $x_5,x_6,W$, and
+$W\ge751$ by Appendix~\ref{app:kestrel}. In particular $W=758$
+forces $v=z=k=0$.
+
+The sum of $m'+x'_5-46$ over sections is exactly $8z-k$.
+Indeed it is $W+x_5+12x_6-828$. Each term is nonnegative, so
+$z=0$ forces all terms to vanish. Conversely, if $k=8z$ and
+$z\ge1$, then $t\ge0$ gives $2v\ge40z-20\ge20$, contrary to
+$v+z\le7$.
+\end{proof}
+
+This is a restriction on a putative cover, not a construction
+of the exceptional histogram or an improvement to $f(6)$.

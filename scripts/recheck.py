@@ -1151,6 +1151,36 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def skylark():
+    """CY: residues, two lifted prices and simultaneous equality at the apex."""
+    def lift(row):
+        x = row + [0]
+        return [(6-j)*x[j] + (2*j*x[j-1] if j else 0) for j in range(5)]
+
+    check(lift([15, 14, 12, 8]) == [90, 100, 104, 96, 64], "top")
+    check(lift([111, 110, 60, 24]) == [666, 772, 680, 432, 192], "front")
+    row = [next(t for t in range(100) if 10*c+3*t >= 338
+                and (c != 19 or 6*t+5 >= 315)
+                and (2+4*c+8*t-2*3**9) % 16 == 0) for c in range(19, 26, 2)]
+    check(row == [53, 44, 37, 30], row)
+    found = []
+    for v, z in product(range(8), repeat=2):
+        if v+z > 7:
+            continue
+        for k in range(8*z+1):
+            x = [2, 0, 12+2*k, 20-5*k+2*v, 18+4*k-3*v+2*z, 22-k+v-3*z, 4+z]
+            if min(x) < 0:
+                continue
+            w = sum((6+i)*n for i, n in enumerate(x))
+            check(sum(x) == 78 and sum(n << i for i, n in enumerate(x)) == 1458, x)
+            check(w+v+z == 758 and w+x[5]+12*x[6]-828 == 8*z-k, x)
+            check((8*z == k) == (z == 0), x)
+            if w == 758:
+                found.append(x)
+    check(found == [[2, 0, 12, 20, 18, 22, 4]], found)
+    print("skylark: d9 two-point floors", row, "d6 conditional apex", found[0])
+
+
 def nuthatch():
     """CX: local rounding, three packet columns, central balance and residues."""
     def rate(p):
@@ -4635,6 +4665,7 @@ if __name__ == "__main__":
     quail()
     wagtail()
     nuthatch()
+    skylark()
     linnet()
     kestrel()
     sora()

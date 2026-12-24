@@ -18,6 +18,16 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个点盒与六维边界（[附录 CY](paper/skylark.tex)）
+
+令 $x_k$ 表示有 $k$ 个双元素侧的盒数，$m$ 表示盒数。对 $(x_0,x_1)=(2,0)$，[删去升维时加入的中心轴](Ternary/SkylarkShift.lean)后得到
+
+- $d\ge5$ 时，$12x_3+5d x_2\ge20d(d-1)$；
+- $d\ge7$ 时，$12x_3+5(d-1)x_2\ge10d(2d-3)$；
+- $d\ge5$ 为奇数且 $x_2=2d+1$ 时，$6x_3+5\ge5d(d-2)$。因此五维 $x_2=11$ 时必须有 $x_3\ge13$。
+
+所有五维覆盖都有 $m+x_5\ge46$ 和[可取等的不等式](Ternary/SkylarkSharp.lean) $111x_0+110x_1+60x_2+24x_3\ge1194$。六维若只有 78 盒且 $(x_0,x_1)=(2,0)$，则 [18 个切片的盒数之和](Ternary/SkylarkDepth.lean)最多为 758；达到 758 时，秩向量只能是 $(2,0,12,20,18,22,4)$。在这一分支，$x_6=4$ 与[所有切片同时满足 $m'+x'_5=46$](Ternary/SkylarkCuts.lean)等价。尚未断言存在这种覆盖。
+
 ## 三阶齐次下界（[附录 CX](paper/nuthatch.tex)）
 
 令 $n=d-1$，$x_k$ 为有 $k$ 个双元素侧的盒数。对 $d\ge8$、$(x_0,x_1)=(0,3)$，不要求二阶支撑形成匹配，[Lean 证明](Ternary/NuthatchBound.lean)
@@ -839,7 +849,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6970 个声明的公理依赖。6384 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，300 个仅用 `propext`，1 个仅用 `Quot.sound`，111 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7004 个声明的公理依赖。6417 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，300 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -866,6 +876,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CY](paper/skylark.tex) removes the artificial centre in the two-point case. It proves a sharp five-dimensional rank inequality and isolates the only possible histogram at depth 758 for a 78-box six-dimensional cover with two points and no lines.
 
 [Appendix CX](paper/nuthatch.tex) proves the homogeneous third-rank bound for three lines and its suspension for two points, using the joint capacity of central edges.
 
