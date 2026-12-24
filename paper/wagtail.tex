@@ -1,0 +1,161 @@
+\section{Joint prices on an arbitrary pair graph}\label{app:wagtail}
+
+For $x_r$ the number of occurrences with $r$ two-element sides, set
+$(a,b,c,t)=(x_0,x_1,x_2,x_3)$. The matching hypothesis of
+Appendix~\ref{app:ibis} is not needed for the following estimate.
+The point is to count the two uses of the same pair support
+\emph{together} in each transverse column.
+
+\begin{theorem}\label{th:wagtail}
+For $d\ge4$ and $(a,b)=(0,3)$,
+\begin{equation}\label{eq:wagtail}
+            12t+5(d+2)c\ \ge\ 10(d-1)(2d+1).
+\end{equation}
+For even $d$ at $c=2d-1$ one has the stronger conclusion
+\begin{equation}\label{eq:wagtail-odd}
+                        6t\ge5d(d-2).
+\end{equation}
+Equality in either display forces every occupied triple support
+to be loose with exactly five occurrences and three active projections.
+For $d\ge3$ and $(a,b)=(2,0)$ one has
+\begin{equation}\label{eq:wagtail-point}
+                   12t+(5d+25)c\ge10d(2d+3).
+\end{equation}
+\end{theorem}
+
+For example, \eqref{eq:wagtail-odd} gives $t\ge20$ at $(d,c)=(6,11)$
+and $t\ge40$ at $(8,15)$. In the first case $t=20$ would require
+four distinct five-occurrence supports. In dimension nine, at
+$c=18,20,22$, respectively, \eqref{eq:wagtail} and the volume
+congruence give $t\ge45,36,27$. These are restrictions on rank
+profiles, not new bounds on total size.
+
+\subsection{Charging a missing pair}
+
+Assume $(a,b)=(0,3)$. Use the centre $s$, anchors $o_i$, and
+one-cut line counts $Y_{ij}(v)$ of Appendix~\ref{app:sora}.
+All three lines have direction $s$; if $p_{is}=0$ they are
+fixed at $o_i$ on $i$. Here $p_{ij}$ counts rank-two occurrences
+with pair support $\{i,j\}$; write $q_{ijk}$ for the analogous
+rank-three count. Call $i\ne s$ blank. From each blank choose a
+target $j\ne i$ as follows. Prefer a blank with some $Y_{ij}(v)$
+odd. The sum over $v$ is $2p_{ij}$, so at least two entries are
+odd, each at least three. If none exists, all three entries
+towards $s$ are odd by the one-cut line parity, and their sum
+is $3+2p_{is}$. In both cases $p_{ij}\ge3$. Reciprocal choices
+require $p_{ij}\ge4$ by the two-arrow bound. Also $p_{ij}=1$ is
+impossible between blanks: all three entries would be at most
+one, hence zero, contradicting their sum.
+
+Give each unordered pair demand $8$ between blanks, $6$ at
+the centre. On a positive edge the demand is paid directly.
+On a gap $p_{ik}=0$, cut $i=v,k=w$. Use all nine cells if both
+ends are blank; for $i=s$ omit the column $w=o_k$, and for
+$k=s$ omit the row $v=o_i$. At any retained cell the section
+has no point, so its total line count is odd. For a third
+direction $j$ let $N_j(v,w)$ be its line count in this section,
+and $h_j$ the number of retained cells where this is odd.
+Each such cell costs at least three. With $\delta_j=[j=s]$,
+$p=p_{ij}$, $r=p_{jk}$, $q=q_{ijk}$, the exact mass gives
+\begin{equation}\label{eq:wagtail-mass}
+       3h_j\le\sum_{v,w}N_j(v,w)=3\delta_j+2p+2r+4q .
+\end{equation}
+The four terms count original lines, each of the two pair
+supports, and the triple support. If $j=s$ then $h_j$ is odd.
+
+Put $R(m)=2\lfloor m/2\rfloor$. The contribution through $j$
+is symmetric in the two ends. Use the following rules:
+\begin{enumerate}
+\item If $p=r=0$, pay four for an active projection onto $i,k$
+and zero for an inactive one. Activity concerns the triple
+occurrences alone, as in Appendix~\ref{app:sora}.
+\item If exactly one arm is positive, pay $h_j-\delta_j$.
+\item If both are positive, pay
+$R(p)+R(r)-2[\{p,r\}=\{3,4\}]+2q$.
+\end{enumerate}
+The last payment covers $h_j-\delta_j$ by
+\eqref{eq:wagtail-mass}: $2p+2r\le3R(p)+3R(r)+2$ except at
+$(1,1)$; the discounted case follows by substituting $3,4$.
+At $(1,1)$ necessarily $j=s$, and oddness of $h_j$ gives
+$h_j\le 1+2q$.
+
+In the first rule inactivity leaves at most the joint anchor
+when $j=s$ and nothing otherwise. For a centre gap an active
+loose projection has at most four retained odd cells: each of
+the two available columns has even sum, after interchanging the
+ends if necessary. Thus a centre gap gets at least six, and
+a blank gap with no active loose projection gets at least
+$9-1=8$. For the remaining blank gaps, the four units from one
+active loose projection suffice together with the two chosen
+targets. Indeed a target gives at least two: in rule 2 the row
+parities are the parities of $Y_{ij}(v)$ by summing over $w$,
+and in rule 3 its arm has size at least three. A common target
+gives at least four by rule 3. No target is the loose middle
+direction. This argument avoids incorrectly assuming that every
+active projection has just four odd cells.
+
+\subsection{The joint column bound}
+
+For a triple with just the positive edge $ij$, fix the letter
+$w$ on $k$. Let $M_w$ count occurrences with support $ij$ or
+$ijk$ hitting $w$. Then $\sum_w M_w=p_{ij}+2q$. Except when
+one of $i,j$ is $s$ and $w=o_k$, the two line-count columns
+for gaps $ik$ and $jk$ count precisely this same list, projected
+onto $i$ and $j$ respectively. Each column sums to $2M_w$;
+each has at most two odd entries and needs $M_w\ge3$ for a
+retained odd entry.
+
+If both have a retained odd entry then $M_w\ge4$. Otherwise
+all three occurrences must hit both selected letters $v,u$.
+The three-cut point count at $(v,u,w)$ is then at least three,
+and at most three: any such point comes from a point or a
+$j$-line after the $i,k$ cuts, and the former are absent.
+This contradicts evenness. Thus the two retained odd counts
+together cost at most $R(M_w)$. In the exceptional column,
+one projection is blocked and the other has total at most
+$2M_w+3$, so its odd count is at most $1+R(M_w)$. The extra
+one is deducted in rule 2. Summing and using
+$\sum_w R(M_w)\le R(p_{ij})+2q$ bounds the joint payment
+by $R(p_{ij})+2q$.
+
+\subsection{Summing the prices}
+
+For each positive edge $ij$, on each third axis $k$ reserve
+$R(p_{ij})$, reduced by two if $p_{ij}=3$ and one of
+$p_{ik},p_{jk}$ is four. Let $B_{ij}$ be the sum of these
+reserves. On any non-loose triple the total contribution is at
+most the three reserves plus $2q$: use the joint column bound
+for one edge, rule 3 for two edges, and zero payment for three
+edges. On a loose triple the contribution is four times the
+number of active projections, hence at most $2q$ except for
+the five-occurrence, three-active case, which costs $2q+2$
+by Appendix~\ref{app:sora}. Let $E$ count these exceptions.
+
+Write $n=d-1$, $K_{ij}$ for the number of choices along an edge,
+and $D_{ij}$ for its demand if positive, zero otherwise. The
+unused amount
+\[
+       U_{ij}=(d+2)p_{ij}-D_{ij}-4K_{ij}-B_{ij}
+\]
+is nonnegative: $D_{ij}+4K_{ij}\le4p_{ij}$ for $p_{ij}\ge2$,
+while a unit edge is central, untargeted, and has zero reserve.
+Set $U=\sum_{i<j}U_{ij}$. Total demand is
+$8\binom n2+6n$ and there are $n$ choices, giving
+\begin{equation}\label{eq:wagtail-ledger}
+      2(d-1)(2d+1)+U\le(d+2)c+2t+2E,\qquad 5E\le t .
+\end{equation}
+This gives \eqref{eq:wagtail}. If $n$ is odd and $c=2n+1$,
+the nonnegative integers $p_{ij}-2K_{ij}$ sum to one. There
+must be a nonreciprocal choice $i\to j$; it consumes the entire
+one with $p_{ij}=3$. Either $j=s$ or $j$ makes a reciprocal
+choice on an edge of size four. In the first case the direct
+demand is only six, in the second a reserve is reduced by two.
+Both give $U_{ij}\ge d$, proving \eqref{eq:wagtail-odd}.
+Equality in either bound requires $5E=t$, proving the support
+claim.
+
+Finally apply the suspension of Appendix~\ref{app:hazel} to
+$(a,b)=(2,0)$. In dimension $d+1$ its ranks start with
+$(0,3,c,t+c)$. None of the $c$ new triple occurrences is loose,
+so $5E\le t$, not just $5E\le t+c$. Substitution in
+\eqref{eq:wagtail-ledger} proves \eqref{eq:wagtail-point}.

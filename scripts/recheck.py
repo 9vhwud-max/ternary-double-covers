@@ -1151,6 +1151,33 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def wagtail():
+    """CW: local price inequalities and the low-rank congruence."""
+    def rate(m):
+        return 2*(m//2)
+
+    for p, r, q in product(range(1, 13), range(1, 13), range(9)):
+        bound = (2*p+2*r+4*q)//3
+        pay = rate(p)+rate(r)-2*({p, r} == {3, 4})+2*q
+        if p == r == 1:
+            bound -= bound % 2
+        check(bound <= pay, (p, r, q, bound, pay))
+    for m in range(16):
+        for i, j in product((0, 1, 2), repeat=2):
+            if (i or j) and m < 3 or i and j and m < 4:
+                continue
+            check(i+j <= rate(m), (m, i, j))
+        check((2*m+3)//3 <= rate(m)+1, m)
+    for d in range(4, 33, 2):
+        c = 2*d-1
+        check(10*(d-1)*(2*d+1)+5*d-5*(d+2)*c == 10*d*(d-2), d)
+    for c, want in [(18, 45), (20, 36), (22, 27)]:
+        first = next(t for t in range(100) if 55*c+12*t >= 1520
+                     and (6+4*c+8*t-2*3**9) % 16 == 0)
+        check(first == want, (c, first))
+    print("wagtail: arbitrary graphs; d6 >=20, d8 >=40 at 2d-1; d9 >=45/36/27 at 18/20/22")
+
+
 def quail():
     """CV: recompute the tree, the descent and the obstruction independently."""
     tree = [a+b+c for a in ("333", "334", "345", "455", "555")
@@ -4582,6 +4609,7 @@ if __name__ == "__main__":
     ibis()
     avocet()
     quail()
+    wagtail()
     linnet()
     kestrel()
     sora()

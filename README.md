@@ -18,6 +18,18 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意交叠图上的三阶下界（[附录 CW](paper/wagtail.tex)）
+
+令 $x_k$ 表示恰有 $k$ 个双元素侧的盒数（计重数）。对 $d\ge4$、$(x_0,x_1)=(0,3)$，即使二阶支撑图不是匹配，[联合列计数](Ternary/WagtailJoint.lean)也能给出
+
+$$
+12x_3+5(d+2)x_2\ge10(d-1)(2d+1).
+$$
+
+- 偶数维且 $x_2=2d-1$ 时，[还可加强为](Ternary/WagtailBound.lean) $6x_3\ge5d(d-2)$。例如六维 $x_2=11$ 要求 $x_3\ge20$，八维 $x_2=15$ 要求 $x_3\ge40$。
+- [取等时](Ternary/WagtailExamples.lean)，每个出现的三阶支撑都恰有五个盒，其内部三个二阶支撑均为空，且三个投影都活跃。
+- 对 $d\ge3$、$(x_0,x_1)=(2,0)$，[悬挂归约](Ternary/WagtailShift.lean)给出 $12x_3+(5d+25)x_2\ge10d(2d+3)$。以上均为分秩约束，不代表已经证明总盒数猜想。
+
 ## 同一覆盖的切片为什么不能独立取等（[附录 CV](paper/quail.tex)）
 
 设 $x_k$ 是恰有 $k$ 个双元素侧的盒数。对所有偶数 $n\ge6$，若 $d=n+1$ 且 $(x_0,x_1)=(0,3)$，则有[严格不等式](Ternary/QuailStrict.lean)
@@ -815,7 +827,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6770 个声明的公理依赖。6200 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，121 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，291 个仅用 `propext`，1 个仅用 `Quot.sound`，110 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6888 个声明的公理依赖。6307 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，125 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，297 个仅用 `propext`，1 个仅用 `Quot.sound`，111 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -842,6 +854,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CW](paper/wagtail.tex) proves a joint rank-three bound on arbitrary pair graphs, with a separate parity improvement at one extra rank-two occurrence.
 
 [Appendix CV](paper/quail.tex) separates transverse parity from uniform five-section rank tests. Its 507-box histogram is not a cover or a new size lower bound.
 

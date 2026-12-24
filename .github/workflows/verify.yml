@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6200
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6307
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -591,8 +591,19 @@ jobs:
           grep -Fxq "'Ternary.Quail.other_rows' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Quail.volume_exact' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Quail.mass' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 6770
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6770
+          grep -Fxq "'Ternary.Wagtail.Strip.rev' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.line_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.residue_rev' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.plane_mul' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.base_sum' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.strip_reserve' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.vote_rev' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Wagtail.Routing.aim' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.bonus_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.col_blocked' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wagtail.both_blank' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 6888
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6888
 
   independent-checks:
     runs-on: ubuntu-latest

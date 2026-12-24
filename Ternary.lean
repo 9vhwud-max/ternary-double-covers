@@ -170,10 +170,12 @@ import Ternary.HazelCubic
 import Ternary.IbisCubic
 import Ternary.AvocetRange
 import Ternary.QuailLimit
+import Ternary.WagtailExamples
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Wagtail.arbitrary`, `one_extra`, `shifted`, `six_equal`: joint rank-three pricing on arbitrary pair-support graphs.
 * `Ternary.Quail.strict`, `optimum`, `all_five`, `impossible`: strict odd-dimensional rank price and a five-section obstruction at 507.
 * `Ternary.Avocet.sharp`, `even_price`, `lower9`–`lower12`: integral nine-dimensional face and bounds 504, 942, 1769, 3335.
 * `Ternary.Ibis.paired`, `nine_shape`, `four`: parity of two integral ballots and exact profiles in the cubic transfer.
