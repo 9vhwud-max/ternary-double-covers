@@ -1151,6 +1151,56 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def quail():
+    """CV: recompute the tree, the descent and the obstruction independently."""
+    tree = [a+b+c for a in ("333", "334", "345", "455", "555")
+            for b, c in product("03", repeat=2)]
+    tree += ("40230 50230 30240 30250 30233 30243 30253 "
+             "02303 02403 02504 02505 02533 02534 02535 "
+             "03200 04200 05200 03234 03235 05243 05253 04233").split()
+    split = [w for w in tree if w != "03200"] + ["01200", "02200"]
+    twist = [word+u for word in
+             ("5330 5333 5440 5443 4530 4533 3540 3543 4450 4453 3350 3353 "
+              "0103 0104 0105 1013 1014 1015 2223 2224 2225").split() for u in "03"]
+
+    def profile(words):
+        hits = {}
+        counts = [0]*6
+        for word in words:
+            counts[sum(j >= "3" for j in word)] += 1
+            sides = [[v for v in range(3) if (v == j if j < 3 else v != j-3)]
+                     for j in map(int, word)]
+            for x in product(*sides):
+                hits[x] = hits.get(x, 0)+1
+        check(len(hits) == 243 and set(hits.values()) == {2}, counts)
+        return counts
+
+    rows = [profile(words) for words in (tree, split, twist)]
+    check(sum((5+k)*x for k, x in enumerate(rows[0])) == 342, rows[0])
+    rows += [[0, 3, 16, 4, 12, 6], [0, 3, 8, 16, 12, 4]]
+    mult = [6895, 2536, 528, 243, 4]
+    x = [0, 3, 24, 20, 110, 81, 119, 124, 8, 18]
+    check(sum(x) == 507 and sum(t << j for j, t in enumerate(x)) == 2*3**9, x)
+    check(17*x[2]+6*x[3] == 528, x)
+    num = 1
+    for d in range(9, 5, -1):
+        check(sum(x) >= num*{9: 504, 8: 270, 7: 145, 6: 78}[d], x)
+        for t in range(1, d+1):
+            bill = 50400*num*comb(d, t)*3**(d-t)
+            charge = 0
+            for k, m in enumerate(x):
+                v, r = divmod(2*k+1, 3)
+                price, rem = divmod(25200*v*(v+1), 3*v+3-r)
+                check(not rem, k)
+                charge += (m << k)*(25200*comb(d-k, t)+price*comb(d-k, t-1))
+            check(charge >= bill, (d, t))
+        x = [(d-k)*x[k]+2*(k+1)*x[k+1] for k in range(d)]
+        num *= 3*d
+    check(num == 24*sum(mult), num)
+    check(x == [24*sum(m*y for m, y in zip(mult, col)) for col in zip(*rows)], x)
+    print("quail: depth 342; 10206 five-sections; 507 profile excluded by 528 < 532")
+
+
 def avocet():
     """CU: independent integral certificates, no LP solver or Python-to-Lean input."""
     from math import comb
@@ -4531,6 +4581,7 @@ if __name__ == "__main__":
     hazel()
     ibis()
     avocet()
+    quail()
     linnet()
     kestrel()
     sora()

@@ -18,6 +18,18 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一覆盖的切片为什么不能独立取等（[附录 CV](paper/quail.tex)）
+
+设 $x_k$ 是恰有 $k$ 个双元素侧的盒数。对所有偶数 $n\ge6$，若 $d=n+1$ 且 $(x_0,x_1)=(0,3)$，则有[严格不等式](Ternary/QuailStrict.lean)
+
+$$(7n-5)x_2+18x_3>24n^2+6n.$$
+
+在九维，体积同余进一步给出 $17x_2+6x_3\ge532$。关键在于：三个字母都取等的空轴不能收到另一空轴的奇列。若所有轴都取等，各方向就只能把费用送到同一中心；中心三个切片的容量之和却至多为 18。
+
+- [五维 42 盒构造](Ternary/QuailTree.lean)达到深度 $\sum_k(5+k)x_k=342$，所以不能再降低这个上限。
+- [一个不能实现的九维分布](Ternary/QuailProfile.lean)为 $(0,3,24,20,110,81,119,124,8,18)$，总数 507。它的五维切片总表恰好是五种真实覆盖的非负整数组合，[因而通过所有均匀提升的五维仿射秩不等式](Ternary/QuailBarrier.lean)。但 $17\cdot24+6\cdot20=528<532$，故不存在这样的覆盖。
+- **507 是指定线性方法的限制，不是九维新下界。** 这里的限制不包括保留逐轴数据或中间整数取整的证明。
+
 ## 排除九维 503 盒（[附录 CU](paper/avocet.tex)）
 
 [Lean 主定理](Ternary/AvocetNine.lean)无条件给出 $f(9)\ge504$。若有反例，九维只能比 $512$ 少 1 至 8 个盒子。[继续提升](Ternary/AvocetRange.lean)得 $f(10)\ge942$、$f(11)\ge1769$、$f(12)\ge3335$。
@@ -803,7 +815,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6720 个声明的公理依赖。6153 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，121 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，291 个仅用 `propext`，1 个仅用 `Quot.sound`，107 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6770 个声明的公理依赖。6200 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，121 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，291 个仅用 `propext`，1 个仅用 `Quot.sound`，110 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -830,6 +842,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CV](paper/quail.tex) separates transverse parity from uniform five-section rank tests. Its 507-box histogram is not a cover or a new size lower bound.
 
 [Appendix CU](paper/avocet.tex) rules out 503 boxes in dimension nine by comparing two new prices and retaining the volume residue modulo 32. The updated lower bounds for dimensions 9–12 are 504, 942, 1769 and 3335.
 

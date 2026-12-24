@@ -1,0 +1,176 @@
+\section{Strict odd-dimensional pricing and the five-section limit}\label{app:quail}
+
+Two questions about section prices have different answers. Can
+one improve the depth ceiling for a five-dimensional cover of
+length $42$? No: a three-line construction attains it. Can the
+common origin of sections force more than \emph{all} averaged
+five-dimensional affine rank inequalities put together? Yes, even
+on an integral vector of the correct volume.
+
+\subsection{Strictness from transverse columns}
+
+Write $a,b,c,t$ for $x_0,x_1,x_2,x_3$. As before $b_i$ counts
+rank-one occurrences in direction $i$, and $p_{ij}$ counts those
+with pair support exactly $\{i,j\}$. Put $Y_{ij}(v)$ equal to the
+rank-one count in direction $j$ after cutting $i=v$, for $i\ne j$.
+
+\begin{theorem}\label{th:quail}
+Let $n\ge6$ be even. For every exact double cover in dimension
+$n+1$ with $a=0$, $b=3$,
+\begin{equation}\label{eq:quail-strict}
+                    (7n-5)c+18t>24n^2+6n .
+\end{equation}
+In particular in dimension nine,
+$17c+6t\ge532$. At $c=24$ this requires $t\ge22$.
+\end{theorem}
+
+\begin{proof}
+For an $n$-dimensional section use primes for its counts and put
+\[
+ K=2n-1,\qquad R=K(3a'+2b')+12c'.
+\]
+First, $R\ge18K$. If $a'=0$, equality requires
+$b'=3$ or $(b',c')=(9,0)$. If $a'=2$, we have the stronger
+$R\ge18K+12$, with equality requiring $b'\le6$.
+
+Here are details for these claims. In the two bottom cases
+$(a',b')=(0,3),(2,0)$, the bounds on $c'$ are respectively
+$2n-1,2n$ by Appendices~\ref{app:avocet} and~\ref{app:hazel}.
+When $3a'+2b'=10$, use $c'\ge2(n-2)$; at $14$ use $c'\ge n-2$.
+For $a'=2$ these last two bounds improve to $2n-2$ and $n-1$,
+respectively, by Appendix~\ref{app:avocet}.
+The only remaining values are at least $18$, by the volume
+residue and the first rank price. At $(a',b')=(2,6)$, volume
+modulo eight makes $c'$ odd, so at least one. These estimates
+give all three assertions.
+
+There is one centre $s$ with $b_s=3$ and $n$ blanks with $b_i=0$.
+The three centre sections have $a'=2$ each: the counts are even,
+at most three and sum to six. Blank sections have $a'=0$. Summing
+the slack $R-18K-6a'$ over the $3(n+1)$ sections gives exactly
+\[
+ 4\big((7n-5)c+18t-24n^2-6n\big),
+\]
+since the three rank totals are $6$, $3n+4c$, $(n-1)c+6t$.
+Suppose the slack vanishes. We may assume $c\ge13$: the matching
+bound gives $c\ge2n$, and $(n,c)=(6,12)$ cannot give equality
+with integral $t$.
+
+Call a blank $j$ tight if its three individual slacks vanish.
+For such a $j$ and any $i\ne j$, all $Y_{ji}(w)$ are multiples
+of three at most nine. Indeed, for $b'=3$ this is the star
+description; for $(b',c')=(9,0)$ use the blank and the
+zero-pair column lemma of Appendix~\ref{app:myrtle}. Moreover,
+at least one letter has $b'=3$. Otherwise, summing over $j=w$,
+\[
+  2c+b\le b_j+\sum_w(b'_w+2c'_w)=27,
+\]
+a contradiction. The inequality follows by counting the
+contribution of each rank-one and rank-two occurrence.
+
+No other blank $i$ can have an odd entry $Y_{ij}(v)$ directed
+towards a tight $j$. To see this let $p=p_{ij}$. The three
+reverse entries sum to $2p$, and each is at most $p$. If one
+is $p$, the corresponding $j=w$ retains every occurrence
+supported on $\{i,j\}$; the two-coordinate cut at $(v,w)$
+then has exactly $Y_{ij}(v)$ point occurrences, an even number.
+Thus an odd forward entry would make all reverse entries
+strictly less than $p$. They are multiples of three, one at most
+three and the others at most nine. Hence $3\mid p$, $2p\le21$
+and $2p\le3(p-3)$. This leaves $p=9$, impossible since
+$3+6+6<18$.
+
+Now all blanks are tight. The target lemma of the matching
+bound says that each blank either has such an odd entry towards
+another blank or has $p_{is}\ge3$. Thus cutting at the centre
+gives rank-one total $2\sum_{i\ne s}p_{is}\ge6n$. Yet the three
+tight centre letters together have at most $3\cdot6=18$.
+This proves strictness. For $n=8$ it gives $17c+6t>528$;
+volume modulo sixteen gives $c+2t\equiv0\pmod4$, as needed.
+\end{proof}
+
+\subsection{Attaining depth 342}
+
+In dimension five let $W=\sum_k(5+k)x_k$. The identity
+\[
+ 16(8m+6-W)=49a+34b+20c+8t-390
+\]
+and Appendix~\ref{app:linnet} give $W\le8m+6$. For $m=42$
+the upper bound $342$ is exact. Here is a construction, with
+digits $0,1,2$ denoting singletons and $3,4,5$ denoting
+their respective complements. Denote the coordinates by
+$X,Y,Z,u,v$.
+
+Take each of $333,334,345,455,555$ followed by the four
+suffixes in $\{0,3\}^2$. On the first three coordinates these
+give multiplicity two except on a set of seven points of
+multiplicity zero: the union of the three lines $*02,0*2,02*$.
+Add the following 22 words:
+\begin{center}\small\ttfamily
+40230 50230 30240 30250 30233 30243 30253\\
+02303 02403 02504 02505 02533 02534 02535\\
+03200 04200 05200 03234 03235 05243 05253 04233
+\end{center}
+To check the rule, root the path of three lines at $X$ when
+$u\ne0,v=0$, at $Z$ when $u=0,v\ne0$, and at $Y$ otherwise.
+The root line gets each of its three pairs once. Each other
+line gets twice the pair omitting its junction with its parent.
+This allocates both copies of every junction to just one line.
+The resulting histogram is $(0,3,8,16,10,5)$.
+
+\subsection{What no averaged five-dimensional price can detect}
+
+Consider the formal nine-dimensional histogram
+\begin{equation}\label{eq:quail-vector}
+ x=(0,3,24,20,110,81,119,124,8,18).
+\end{equation}
+It has mass $507$ and volume $2\cdot3^9$, but is impossible
+by Theorem~\ref{th:quail}. For a vector $r$ in dimension $j$
+write
+\[
+ (D_jr)_k=(j-k)r_k+2(k+1)r_{k+1}\qquad(0\le k<j).
+\]
+Set $r_9=x$, $r_{j-1}=D_jr_j$ and $N_9=1$,
+$N_{j-1}=3jN_j$. These are totals over ordered cuts, not a
+claim of joint realizability. Direct calculation gives
+\[
+ r_5/24=6895T+2536S+528P+243B+4L
+\]
+with the following five \emph{actual} histograms:
+\begin{center}\small
+\begin{tabular}{ccl}
+ & $(x_0,x_1,x_2,x_3,x_4,x_5)$ & Construction\\ \hline
+$T$ & $(0,3,8,16,10,5)$ & three lines above\\
+$S$ & $(2,2,8,16,10,5)$ & replace $03200$ by $01200,02200$\\
+$P$ & $(0,9,9,6,12,6)$ & a $21$-box cover times $\{0,3\}$\\
+$B$ & $(0,3,16,4,12,6)$ & PatternBoost example\\
+$L$ & $(0,3,8,16,12,4)$ & Appendix~\ref{app:linnet}
+\end{tabular}
+\end{center}
+The weights sum to $10206=\binom95 3^4$; the factor $24$
+restores the order of the four cuts. Thus \emph{every} affine
+rank inequality valid on all five-dimensional covers survives
+uniform lifting to $x$, with no restriction on signs. No
+classification of five-dimensional covers is needed.
+
+For clarity, the ordered totals also pass the following
+additional tests. The masses at levels $9,8,7,6,5$ are
+$507,7327,94358,1065810,10342776$, respectively. At levels
+$6$ through $9$ the means $r_j/N_j$ satisfy the size floors
+$78,145,270,504$, the optimized unit layer rows of
+Appendix~\ref{app:lyra}, and the pair prices of
+Appendices~\ref{app:hazel} and~\ref{app:avocet} in their
+respective dimensions. At even levels they also satisfy
+$R\ge18K$; the level-six mean has depth above $751$.
+This last comparison is numerical, not an averaging of a
+conditional bound.
+
+Consequently nonnegative linear combinations of the stated
+rows, volume in either direction, and coefficientwise weakening
+cannot certify more than $507$ by a final size comparison.
+Indeed if a combined row is $b+p\cdot x\le c+q\cdot x$ with
+$q_k\le p_k+M$, it necessarily has $b\le c+507M$. This
+obstruction does not cover intermediate integer rounding,
+nonuniform tests with retained section data, or further
+inequalities in higher dimensions. In particular it is
+\emph{not} a lower bound of $507$ for the covering problem.
