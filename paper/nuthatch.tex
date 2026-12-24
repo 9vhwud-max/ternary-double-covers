@@ -1,0 +1,159 @@
+\section{A homogeneous third-rank inequality}\label{app:nuthatch}
+
+Write $(a,b,c,t)=(x_0,x_1,x_2,x_3)$ and $n=d-1$. Retain the
+gaps, targets, column counts and demands of
+Appendix~\ref{app:wagtail}. We now save on a pair even when
+neither of its endpoints chooses it.
+
+\begin{theorem}\label{th:nuthatch}
+Every exact double cover with $(a,b)=(0,3)$ satisfies
+\begin{align}
+ 12t+5dc &\ge 10(d-1)(2d-1) &&(d\ge6),\label{eq:nuthatch-small}\\
+ 12t+5nc &\ge 20n^2 &&(d\ge8).\label{eq:nuthatch}
+\end{align}
+For $(a,b)=(2,0)$ the corresponding bounds are
+\begin{align}
+ 12t+(5d+15)c &\ge 10d(2d+1) &&(d\ge5),\label{eq:nuthatch-pts}\\
+ 12t+(5d+10)c &\ge 20d^2 &&(d\ge7).\label{eq:nuthatch-point}
+\end{align}
+\end{theorem}
+
+The gain in the required value of $12t$ over
+\eqref{eq:wagtail} is $15(c-2n)$ in \eqref{eq:nuthatch}.
+The separate matching and odd-order estimates can still be
+stronger at the first possible $c$. In dimension nine, for
+$(a,b)=(0,3)$, we get $10c+3t\ge320$. Using volume modulo
+$16$ as well gives
+\[
+\begin{array}{c|rrrrrrr}
+ c&18&20&22&24&26&28&30\\ \hline
+ t\text{ at least}&47&40&35&28&21&14&7 .
+\end{array}
+\]
+In particular the obstruction at $c=24$ in
+Appendix~\ref{app:quail} now needs $t\ge28$, not just $22$.
+
+\subsection{Rounding a wedge}
+
+Let $p=p_{ij},r=p_{jk}$ be the two arms of a gap $ik$, and
+write $q=q_{ijk}$. For $p,r>0$ replace rule 3 by
+\[
+ R(p)+R(r)-\Delta(p,r)+2q,\qquad
+ \Delta(p,r)=2[\,p,r\ge2,\ (p,r)\ne(3,3)\,].
+\]
+This still pays at least two for a target and four for a common
+target. To see that it covers $h_j-\delta_j$, first note that
+\[
+ h_j\not\equiv\delta_j\pmod 2\quad\Longrightarrow\quad
+ 3h_j+3\le2p+2r+4q .
+\]
+Indeed, between blanks parity agrees by total mass. For $i=s$,
+the omitted column on $k$ must have odd total. This total has
+the parity of $Y_{kj}(o_k)$ and is at least that large: cutting
+further on $s$ preserves each old line once and adds any new
+lines twice. Since $k$ is blank, this odd number is at least
+three. The other centre orientation is symmetric.
+
+For $\Delta=2$ let $P$ denote the new payment. Then
+$2p+2r+4q\le3P+4$: each of $2p-3R(p)$ and $2r-3R(r)$ is at
+most zero, and at least one is at most $-2$. By
+\eqref{eq:wagtail-mass}, a violation can only be
+$h_j=P+\delta_j+1$. As $P$ is even, the omitted-column bound
+rules this out. For $\Delta=0$ the previous argument applies.
+Thus the new rules still pay the full demand.
+
+\subsection{A solitary edge of size two}
+
+Suppose $p_{ij}=2$ and $p_{ik}=p_{jk}=0$. The joint payment
+of rule 2 is at most
+\begin{equation}\label{eq:nuthatch-tiny}
+                    1+\tfrac{12}{5}q .
+\end{equation}
+For $q\ge3$ use the previous bound $2+2q$. For $q\le2$, the
+three packet sizes $M_w$ of Appendix~\ref{app:wagtail} sum to
+$2+2q$ and each is at most $2+q$. Hence
+$\sum_w(M_w-2)_+\le q$ (separate one or at least two positive
+parts). In an ordinary column, at most $2(M_w-2)_+$ retained
+entries are odd across the two projections: one active column
+requires three occurrences, two require four. The exceptional
+column can add at most two to this estimate by its bound
+$2M_w+3$ on total hits, and one is then deducted in rule 2.
+This proves \eqref{eq:nuthatch-tiny}.
+
+\subsection{Reserves at the two endpoints}
+
+Start an edge $ij$ of size $p$ with $R(p)$ on each third axis
+$k$. Reduce this as follows:
+\begin{itemize}
+\item For $p\ge4$ subtract two for each endpoint choosing $k$.
+\item For $p=2$ subtract two if at least one endpoint chooses $k$.
+Otherwise subtract one if $k\ne s$ and neither $p_{ik}$ nor
+$p_{jk}$ equals one.
+\item For other $p$ subtract nothing.
+\end{itemize}
+The new reserves are nonnegative. On a wedge of two positive
+edges the sum of the reductions is at most $\Delta$: only
+the common vertex can choose the opposite end of another
+edge, and a chosen edge has size at least three. Without such a
+choice each size-two edge saves at most one. An adjacent unit
+edge prevents that saving. On a solitary edge only the
+one-unit reduction is possible, covered by
+\eqref{eq:nuthatch-tiny}. No payment is needed on a triangle.
+
+Let $\Pi$ count rank-three occurrences except those on supports
+containing $s$ with a positive pair on the other two axes.
+Each triple costs at most its reserves plus $2q$, allowing
+a further $2q/5$ only for supports counted by $\Pi$. Indeed,
+loose triples qualify, and in the solitary case the one-unit
+reduction requires $k\ne s$. Write $B_{ij}$ for the sum of the
+new reserves and $Z_{ij}=D_{ij}+B_{ij}$ for the cost including
+direct payment. We have proved
+\begin{equation}\label{eq:nuthatch-ledger}
+       4n^2+2n\le\sum_{i<j} Z_{ij}+2t+\tfrac25\Pi .
+\end{equation}
+
+\subsection{The centre pays for its own exceptions}
+
+Let $A$ and $B$ count edges of sizes one and two, respectively,
+incident to $s$. With $K=K_{ij}$ the number of choices along
+$ij$, the edge estimates are
+\[
+\begin{array}{c|l}
+p & Z_{ij}\text{ at most}\\ \hline
+0&0\\
+1&6\\
+2\ \text{between blanks}& d+6\\
+2\ \text{at the centre}&\min(2d,d+3+A)\\
+3&2d+4\\
+p\ge4&(d-2)R(p)+4+2K .
+\end{array}
+\]
+For size two between blanks there are $d-3$ blank third axes
+with a reduction of at least one. The target of either end
+saves at least one more, since it cannot be the opposite end.
+At the centre there are at least $d-2-A$ third axes saving one,
+and the blank endpoint has a target saving two. This gives at
+least $d-1-A$ in total, and always at least two. For $p\ge4$
+each blank endpoint not choosing the opposite end saves two.
+A centre endpoint cannot choose, but direct demand is then
+smaller by two.
+
+For $d\ge6$ the table gives $Z_{ij}\le dp$. For $d\ge8$ it
+gives $Z_{ij}\le np+2K$, with one unit to spare on every unit
+edge, except for a possible shortfall of $(A+5-d)_+$ on each
+central size-two edge. In fact
+\[
+          (A+5-d)_+ B\le A .
+\]
+If the left side is positive, $A\ge d-4\ge4$, and $A+B\le d-1$
+bounds the product by $(4-B)B\le4$. Thus the exceptions cancel
+\emph{within this cover}. Since $\sum K=n$,
+\eqref{eq:nuthatch-ledger} and $\Pi\le t$ give
+\eqref{eq:nuthatch-small} and \eqref{eq:nuthatch}.
+
+For the suspension of Appendix~\ref{app:hazel}, all $c$ new
+rank-three occurrences use the new centre and retain a positive
+pair on their two old axes. Consequently $\Pi\le t$ although
+the new third rank is $t+c$. Substitution in the same ledger in
+dimension $d+1$ gives \eqref{eq:nuthatch-pts} and
+\eqref{eq:nuthatch-point}. This completes the proof.

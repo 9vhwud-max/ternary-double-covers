@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6307
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6384
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -602,8 +602,13 @@ jobs:
           grep -Fxq "'Ternary.Wagtail.bonus_sum' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Wagtail.col_blocked' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Wagtail.both_blank' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 6888
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6888
+          grep -Fxq "'Ternary.Nuthatch.pick_axis' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nuthatch.hint_bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nuthatch.stake_rev' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nuthatch.stake_centre' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nuthatch.stake_blank' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 6970
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 6970
 
   independent-checks:
     runs-on: ubuntu-latest

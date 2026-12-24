@@ -1151,6 +1151,30 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def nuthatch():
+    """CX: local rounding, three packet columns, central balance and residues."""
+    def rate(p):
+        return 2*(p//2)
+
+    for p, r in product(range(2, 25), repeat=2):
+        if p == r == 3:
+            continue
+        payment = rate(p)+rate(r)-2
+        check(2*p+2*r <= 3*payment+4, (p, r))
+        check(payment >= (4 if min(p, r) >= 3 else 2), payment)
+    for q in range(3):
+        for loads in product(range(3+q), repeat=3):
+            if sum(loads) == 2+2*q:
+                check(sum(max(m-2, 0) for m in loads) <= q, loads)
+    for d in range(8, 80):
+        for a in range(d):
+            check(max(0, a+5-d)*(d-1-a) <= a, (d, a))
+    row = [next(t for t in range(80) if 10*c+3*t >= 320
+                and (6+4*c+8*t-2*3**9) % 16 == 0) for c in range(18, 31, 2)]
+    check(row == [47, 40, 35, 28, 21, 14, 7], row)
+    print("nuthatch: d9 rank-three floors", row)
+
+
 def wagtail():
     """CW: local price inequalities and the low-rank congruence."""
     def rate(m):
@@ -4610,6 +4634,7 @@ if __name__ == "__main__":
     avocet()
     quail()
     wagtail()
+    nuthatch()
     linnet()
     kestrel()
     sora()

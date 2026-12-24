@@ -18,6 +18,18 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三阶齐次下界（[附录 CX](paper/nuthatch.tex)）
+
+令 $n=d-1$，$x_k$ 为有 $k$ 个双元素侧的盒数。对 $d\ge8$、$(x_0,x_1)=(0,3)$，不要求二阶支撑形成匹配，[Lean 证明](Ternary/NuthatchBound.lean)
+
+$$
+12x_3+5n x_2\ge20n^2.
+$$
+
+- 相比附录 CW，右侧对 $12x_3$ 的要求提高了 $15(x_2-2n)$。九维 $x_2=18,20,22,24,26,28,30$ 时，分别得到 $x_3\ge47,40,35,28,21,14,7$。这些都是条件下界。
+- 关键是[被排除列的奇偶性](Ternary/NuthatchMargin.lean)、[只有两个盒子的二阶支撑](Ternary/NuthatchTiny.lean)以及[中心上不同边的联合计数](Ternary/NuthatchPool.lean)。
+- 对 $d\ge7$、$(x_0,x_1)=(2,0)$，[移位形式](Ternary/NuthatchShift.lean)为 $12x_3+(5d+10)x_2\ge20d^2$。两类分支分别还有从六维、五维开始适用的较弱版本。
+
 ## 任意交叠图上的三阶下界（[附录 CW](paper/wagtail.tex)）
 
 令 $x_k$ 表示恰有 $k$ 个双元素侧的盒数（计重数）。对 $d\ge4$、$(x_0,x_1)=(0,3)$，即使二阶支撑图不是匹配，[联合列计数](Ternary/WagtailJoint.lean)也能给出
@@ -827,7 +839,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6888 个声明的公理依赖。6307 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，125 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，297 个仅用 `propext`，1 个仅用 `Quot.sound`，111 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6970 个声明的公理依赖。6384 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，127 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，300 个仅用 `propext`，1 个仅用 `Quot.sound`，111 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -854,6 +866,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CX](paper/nuthatch.tex) proves the homogeneous third-rank bound for three lines and its suspension for two points, using the joint capacity of central edges.
 
 [Appendix CW](paper/wagtail.tex) proves a joint rank-three bound on arbitrary pair graphs, with a separate parity improvement at one extra rank-two occurrence.
 
