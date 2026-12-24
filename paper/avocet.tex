@@ -1,0 +1,227 @@
+\section{The integer obstruction at 503 boxes}\label{app:avocet}
+
+Write $a,b,c,t,e$ for $x_0,\ldots,x_4$, respectively.
+We do not assume a minimum cover, an active-axis bound, or distinct
+occurrences.
+
+\begin{theorem}\label{th:avocet}
+The following bounds hold for the original exact double cover problem:
+\[
+ f(9)\ge504,\qquad f(10)\ge942,\qquad
+ f(11)\ge1769,\qquad f(12)\ge3335 .
+\]
+In particular, a violation in dimension nine would save between
+one and eight boxes from $512$.
+\end{theorem}
+
+The new input is a pair of inequalities for \emph{different}
+dimensions. In dimension five,
+\begin{equation}\label{eq:avocet-price}
+ H'=99a+86b+60c+24t\ge1122 .
+\end{equation}
+The 43-box example of Appendix~\ref{app:linnet} attains equality.
+For every even $n\ge6$, in dimension $n$ we have
+\begin{equation}\label{eq:avocet-even}
+ 3na+(2n+2)b+6c\ge18n .
+\end{equation}
+Compared with Appendix~\ref{app:hazel}, the coefficient of $b$
+drops by two. A volume congruence is essential again \emph{after}
+combining the inequalities.
+
+\subsection{Two refinements of the blank-axis count}
+
+Use the notation $b_i,p_{ij},z_v,y_{jv}$ of
+Appendix~\ref{app:hazel}, with $h$ nonblank axes. Say $i$ calls
+$j$ if some $i=v$ section has $z_v=0$ and $y_{jv}\ge3$.
+Every point-free section has such a column, since its rank-one
+total is odd and no column is one. On an edge between blanks a call
+needs $p_{ij}\ge3$, and reciprocal calls need $p_{ij}\ge4$.
+
+\paragraph{Unit columns.}
+Suppose $a\le2$ and every $b_j\le1$. Then
+\begin{equation}\label{eq:avocet-thin}
+                         6n\le 3c+4b .
+\end{equation}
+Charge a blank $i$ six for each call to another blank, and
+$2p_{ij}$ on edges to nonblanks. Charge a nonblank $i$ just $p_{ij}$
+on every edge. Each unordered edge pays at most $3p_{ij}$.
+A nonblank axis has a point-free section: its three point counts
+are even and sum to at most four. The call gives $b_j+p_{ij}\ge3$,
+so this axis pays at least two. A blank has at least two point-free
+sections. If charged below six, it can only call nonblanks with
+$p_{ij}\ge2$, and there is room for only one such column, with
+$p_{ij}=2$. But its sum over the letters is $b_j+2p_{ij}=5$, too
+little for both calls. Thus each blank pays at least six. Summing
+proves~\eqref{eq:avocet-thin}.
+
+\paragraph{Clipped columns.}
+For $3a+2b\le14$ we claim the dichotomy
+\begin{equation}\label{eq:avocet-clip}
+                3h\le b\qquad\text{or}\qquad 2(n-h)\le c .
+\end{equation}
+Return to the charge $w_i$ of Appendix~\ref{app:hazel}: a blank
+pays two per called blank and $p_{ij}$ per nonblank neighbour.
+Its sum over blanks is at most $c$. If some blank has $w_i\le1$,
+every call there is to a nonblank. Give three units to each
+nonblank column with $y_{jv}\ge3$, zero otherwise.
+For fixed nonblank $j$ these payments total at most
+$b_j+2p_{ij}$, and are strictly smaller if $b_j=1$ or $2$:
+$p_{ij}\le1$, the only potential nonzero tie being a total of
+three with $b_j=1,p_{ij}=1$, when every entry is at most two.
+If $u$ counts the nonblank columns of size one or two, summation
+therefore gives
+\[
+             18+2u\le 3a+2b+4w_i\le18.
+\]
+Indeed a letter with positive $z_v$ supplies $3z_v\ge6$ and a
+point-free letter supplies at least three payment units, counted twice.
+Thus $u=0$, proving the first alternative. If there is no such
+blank, the second alternative follows.
+
+For reference, these arguments give the following four estimates
+in dimension $n\ge5$:
+\[
+\begin{array}{c|cccc}
+ (a,b)&(2,2)&(2,4)&(4,1)&(0,7)\\ \hline
+ \text{lower bound on }c& (6n-8)/3 & n-1 & 2n-2 & n-2 .
+\end{array}
+\]
+For the first two cases use~\eqref{eq:avocet-thin} when $h=b$.
+Otherwise $h\le b-1$. For $(2,2)$ use $c\ge2(n-h)$.
+For $(2,4)$ use $c\ge n-h$ when $h\le1$, and the second
+alternative of~\eqref{eq:avocet-clip} otherwise. For $(4,1)$
+use $h=1$. For $(0,7)$ we have $h\le3$; if $h=3$ use the
+second alternative, else use $c\ge n-h$.
+
+\subsection{The two prices}
+
+In dimension five, $H'\equiv2\pmod{16}$ by subtracting three times
+the volume. If $H'\le1106$, subtraction of
+$35a+38b+36c+24t\ge690$ gives
+$8a+6b+3c\le52$. Together with $3a+2b\ge6$ and the volume
+congruence, this restricts $a$ to $0,2,4,6$ and $b$ to the
+following short lists:
+\[
+ (0;3,5,7),\quad(2;0,2,4,6),\quad(4;1,3),\quad(6;0).
+\]
+For transparency, the entire residual integer test before the
+new estimates is shown here. Impose
+$41a+34b+20c+8t\ge390$,
+$35a+38b+36c+24t\ge690$,
+$a+2b+4c+8t\equiv6\pmod{16}$ and $H'\le1106$:
+\[
+\begin{array}{c|l}
+ (a,b)&\text{remaining }(c,t)\\ \hline
+ (0,5)&(5,15)\\
+ (0,7)&(0,19),(0,21),(2,16)\\
+ (2,2)&(6,15)\\
+ (2,4)&(1,19),(1,21),(3,16)\\
+ (4,1)&(4,16)\\
+ (6,0)&(0,20)
+\end{array}
+\]
+The first row violates $c\ge2(n-2)$. The four middle rows
+violate the estimates just proved. The last row violates the
+congruence improvement of Appendix~\ref{app:myrtle}, which gives
+$t\ge22$. This proves~\eqref{eq:avocet-price}.
+
+For~\eqref{eq:avocet-even}, if $(a,b)=(0,3)$ we have $c\ge2n-2$,
+but $c$ must be odd since $2\cdot3^n\equiv2\pmod8$.
+Thus $c\ge2n-1$. At $(2,0)$ use $c\ge2n$.
+For $3a+2b=10$ use $c\ge2n-4$ from Appendix~\ref{app:hazel};
+at cost fourteen use the table above. At cost at least eighteen
+the inequality is immediate. These cases exhaust the possibilities
+since $a$ is even and $3a+2b\equiv2\pmod4$.
+
+\subsection{The last two integer candidates}
+
+\begin{proof}[Proof of Theorem~\ref{th:avocet}]
+Use the lift and the normalized layer rows $[r:t]$ of
+Appendix~\ref{app:linnet}. In dimension nine form the row
+\[
+ Q=59850[5:H']+38610432000[8:0]
+       +4788[9:4]+14383[9:5],
+\]
+where $[8:0]$ uses $270$. Its right side is $312705406137600$.
+Write $Q_k$ for its fee on rank $k$. The exact identity
+\[
+ Q_k+8400D_k=617766912000+150822000\cdot 2^k
+          \qquad(0\le k\le9)
+\]
+has
+\[
+ (D_0,\ldots,D_4)=(22813623,15295798,9552858,4375206,1072512),
+ \qquad D_k=0\quad(k>4).
+\]
+Thus $m\le503$ implies $\sum_k D_k x_k\le472453506$.
+Do not round the linear relaxation here. The next three layer
+rows and the lift of $4a+3b+c\ge24$ from dimension eight give
+\[
+\begin{array}{rrrrrrl}
+ 126a&+140b&+105c&+66t&+24e&\ge&6804,\\
+ 54a&+52b&+27c&+9t&&\ge&972,\\
+ 27a&+22b&+6c&&&\ge&162,\\
+ 36a&+32b&+19c&+6t&&\ge&648.
+\end{array}
+\]
+Multiply them respectively by $44688,17690,62021,211098$.
+Comparison with the cap gives $6953580a\le4362768$, hence $a=0$.
+Eliminating just $e$ now gives
+\[
+              9039478b+4860618c+1425798t\le168396354.
+\]
+Eliminating $t$ with the second and fourth rows separately gives
+\[
+ \begin{split}
+ 7213806b+5249016c&\le129691530,\\
+ 8611332b+2073546c&\le86461020 .
+ \end{split}
+\]
+Use $b\ge3$ odd, $c\ge14$ at $b=5$ and $c\ge7$ at $b=7$.
+The first of the latter two bounds uses $h\le2$ and the
+two-unit charge for cost ten. Apply the volume congruence modulo
+eight, then modulo sixteen:
+\[
+\begin{array}{c|l|l}
+ b& \text{possible }c& \text{remaining }(c,t)\\ \hline
+ 3&16,18,20 &(16,44),(18,37)\\
+ 5&15,17&\text{none}\\
+ 7&8,10,12&\text{none}\\
+ 9&1,3&\text{none}
+\end{array}
+\]
+For the two survivors the first row and the cap force respectively
+$e=75$ and $e=86$. Both give $2b+4c+8t+16e\equiv22\pmod{32}$
+instead of $6$. No enumeration of actual nine-cube boxes is needed.
+
+\paragraph{Propagation.}
+For $d=10,11,12$ use the rank budget of
+Appendix~\ref{app:lyra} with scale $144G$, where
+$G=52389924889302000$. In the notation $[r:t]$ now use this
+layer normalization, retaining $[9:0]$ as the size row with bill
+$504$ and $[5:H']$ as written in~\eqref{eq:avocet-price}.
+Write $[r:u..v]_{\boldsymbol{\lambda}}$ for the sum of the
+consecutive layers with the indicated multipliers. The three
+certificates are, in order,
+\begin{align*}
+ &265465737984011[5:H']+10[8:8]+2740116110211969187840[9:0]\\
+ &\qquad+[10:4..8]_{(1,3,5,6,13)},\\
+ &3856337805037054[5:H']+19902405158284048728064[9:0]\\
+ &\qquad+110[9:8]+2757[10:9]+[11:4..7]_{(121,282,493,641)},\\
+ &418750508990264377344[9:0]+51[10:9]+918[10:10]\\
+ &\qquad+[12:4..8]_{(50,42,97,166,62)} .
+\end{align*}
+For a row with fees $P_k$ and bill $B$, put
+$U=\max_k(P_k-v2^k)$ and check
+$B-2v3^d-U(f_0-1)>0$ at the stated lower bound $f_0$.
+Here are the volume prices and the resulting positive gaps:
+\[
+\begin{array}{c|r|r}
+d&v&\text{gap}\\\hline
+10&5476935871775289723&20487021077663926489034\\
+11&776927086463465864953&49348137641274131894586\\
+12&491898520888206284160&2109587095946181489834240
+\end{array}
+\]
+The integer comparisons and all earlier steps are checked in Lean.
+\end{proof}

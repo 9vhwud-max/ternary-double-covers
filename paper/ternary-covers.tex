@@ -54,7 +54,7 @@ four-dimensional optimizers into exactly fourteen equivalence classes.
 Every five-dimensional optimum has the same pair-support table
 up to permutation, with rank vector $(0,3,16,4,12,6)$.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,145,270,503,940,1767,3334,6314$ for dimensions six through
+$78,145,270,504,942,1769,3335,6314$ for dimensions six through
 thirteen and $12000,22873,43756$ in the next three dimensions. These bounds and the classification
 have Lean~4 proofs. With at most eight active projections we prove
 $m>2^d$ in arbitrary dimension. In dimension nine a nonconstant price separates
@@ -323,6 +323,8 @@ Appendix~\ref{app:hazel} prices the next rank by suspending a
 repeated point and summing a four-term tariff over all sections.
 Appendix~\ref{app:ibis} improves the matching bound by rounding in
 two opposite orders and determines the section types at equality.
+Appendix~\ref{app:avocet} excludes a nine-dimensional cover of size
+$503$ by retaining five low ranks until the final congruence.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -739,5 +741,6 @@ different directions through the same window.
 \input{myrtle.tex}
 \input{hazel.tex}
 \input{ibis.tex}
+\input{avocet.tex}
 \input{verification.tex}
 \end{document}

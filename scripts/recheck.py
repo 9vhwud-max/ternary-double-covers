@@ -1151,6 +1151,77 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def avocet():
+    """CU: independent integral certificates, no LP solver or Python-to-Lean input."""
+    from math import comb
+
+    five = [99, 86, 60, 24, 0, 0]
+    check(sum(x*y for x, y in zip(five, (0, 3, 8, 16, 12, 4))) == 1122, five)
+
+    def add(d, g, terms):
+        costs, bill = [0]*(d+1), 0
+        for r, t, f in terms:
+            if t < 0:
+                assert r == 5
+                a, b = five, 1122
+            elif t == 0:
+                a, b = [1]*(r+1), {8: 270, 9: 504}[r]
+            else:
+                a = []
+                for k in range(r+1):
+                    v, z = divmod(2*k+1, 3)
+                    s, rem = divmod(g*v*(v+1), 2*(3*v+3-z))
+                    assert not rem
+                    a.append((1 << k)*((g//2)*comb(r-k, t) + s*comb(r-k, t-1)))
+                b = g*comb(r, t)*3**(r-t)
+            for j in range(r+1, d+1):
+                a = [(j-i)*x+2*i*y for i, (x, y) in enumerate(zip(a+[0], [0]+a))]
+                b *= 3*j
+            costs = [x+f*y for x, y in zip(costs, a)]
+            bill += f*b
+        return costs, bill
+
+    # The two layers in Q use ranks up to six, where the old and new rates agree.
+    D = [22813623, 15295798, 9552858, 4375206, 1072512] + [0]*5
+    Q, B = add(9, 50400, [(5,-1,59850), (8,0,38610432000), (9,4,4788), (9,5,14383)])
+    assert B == 312705406137600
+    assert all(x + 8400*D[k] == 617766912000 + 150822000*2**k for k, x in enumerate(Q))
+    assert 617766912000*503 + 150822000*39366 - B == 8400*472453506
+
+    rows = [[126,140,105,66,24], [54,52,27,9,0], [27,22,6,0,0], [36,32,19,6,0]]
+    rhs = [6804, 972, 162, 648]
+    weights = [44688, 17690, 62021, 211098]
+    assert [sum(u*v for u, v in zip(weights, col)) for col in zip(*rows)] == [D[0]-6953580]+D[1:5]
+    assert 472453506 - sum(u*v for u, v in zip(weights, rhs)) == 4362768
+    last = []
+    for b in range(3, 472453506//D[1]+1, 2):
+        for c in range({5: 14, 7: 7}.get(b, 0), 472453506//D[2]+1):
+            if 22*b+6*c < 162:
+                continue
+            for t in range(1+472453506//D[3]):
+                if ((2*b+4*c+8*t)%16 != 6 or 52*b+27*c+9*t < 972 or 32*b+19*c+6*t < 648):
+                    continue
+                lo = max(0, (6804-140*b-105*c-66*t+23)//24)
+                hi = (472453506-D[1]*b-D[2]*c-D[3]*t)//D[4]
+                last.extend((b, c, t, e) for e in range(lo, hi+1))
+    check(last == [(3,16,44,75), (3,18,37,86)], last)
+    assert all((2*b+4*c+8*t+16*e)%32 == 22 for b, c, t, e in last)
+    assert 2*3**9 % 32 == 6
+
+    for d, goal, v, cap, gap, terms in [
+        (10, 942, 5476935871775289723, 49290052455746932622672, 20487021077663926489034,
+         [(5,-1,265465737984011), (8,8,10), (9,0,2740116110211969187840), (10,4,1), (10,5,3), (10,6,5), (10,7,6), (10,8,13)]),
+        (11, 1769, 776927086463465864953, 7165911596567803348925664, 49348137641274131894586,
+         [(5,-1,3856337805037054), (9,0,19902405158284048728064), (9,8,110), (10,9,2757), (11,4,121), (11,5,282), (11,6,493), (11,7,641)]),
+        (12, 3335, 491898520888206284160, 2863050006892202358865920, 2109587095946181489834240,
+         [(9,0,418750508990264377344), (10,9,51), (10,10,918), (12,4,50), (12,5,42), (12,6,97), (12,7,166), (12,8,62)]),
+    ]:
+        prices, bill = add(d, 144*52389924889302000, terms)
+        check(max(x - (v << k) for k, x in enumerate(prices)) == cap, d)
+        check(bill - v*2*3**d - cap*(goal-1) == gap > 0, d)
+    print("avocet: residues 22,22 instead of 6; dimensions 9-12: 504,942,1769,3335")
+
+
 def ibis():
     """The integer ballot costs, degree parity penalties and conditional floors."""
     def bill(m):
@@ -4459,6 +4530,7 @@ if __name__ == "__main__":
     myrtle()
     hazel()
     ibis()
+    avocet()
     linnet()
     kestrel()
     sora()
