@@ -1,0 +1,200 @@
+\section{A shared-triple obstruction and a seven-dimensional lift}\label{app:spruce}
+
+The ten triples on five axes are not ten independent resources.
+A triple counted in the row for $i$ must reappear in the rows
+for its other two axes. Even after enforcing these ten common
+multiplicities, the \emph{letters} on the corresponding boxes
+are important.
+
+\begin{theorem}\label{th:spruce}
+In dimension five, without a size assumption,
+\[
+       (x_0,x_1,x_2)=(0,3,8)\quad\Longrightarrow\quad x_3\ge16.
+\]
+Consequently every five-dimensional double cover satisfies
+\[
+ R=13x_0+10x_1+6x_2+2x_3\ge110,\qquad 14m+R\ge698.
+\]
+\end{theorem}
+
+\begin{proof}
+The earlier bound gives $x_3\ge14$ (\texttt{Joint.five\_gap}),
+and volume modulo sixteen gives $x_3$ even. Suppose $x_3=14$.
+Write $b_i=X_{\{i\}}$, $p_{ij}=X_{\{i,j\}}$ and
+$\tau_{ijk}=X_{\{i,j,k\}}$ for exact supports, not supersets.
+By the matching theorem, there is a centre $s$ with $b_s=3$
+and two matched pairs $ij,kl$ with $p_{ij}=p_{kl}=4$.
+All other entries in these two ranks vanish.
+
+\paragraph{What each cut remembers.}
+For a pivot $i$ order the other axes as $(j,s,l,k)$.
+For the centre $s$ use $(i,j,l,k)$. For any such four labels
+take the six pairs in lexicographic order of their positions.
+Let $P$ record their old multiplicities and $T$ the six triples
+formed by adjoining the pivot. Thus for a noncentral cut
+\[
+ H(i,j,k,l,s)=T=(\tau_{ijs},\tau_{ijl},\tau_{ijk},
+                     \tau_{isl},\tau_{isk},\tau_{ilk}),
+\]
+and the central cut uses $H(s,i,k,l,j)$. In the same order let
+$A,B,C$ record rank-two multiplicities in the three sections.
+The exact relations, entry by entry, are
+\begin{equation}\label{eq:sprucemix}
+ A+B+C=P+2T,\qquad \max(A,B,C)\le P+T .
+\end{equation}
+Indeed each old pair contributes once and each triple contributes
+twice at distinct letters. We abbreviate a six-entry row of
+single digits by concatenation. Here $P=000004$ off the centre
+and $P=400004$ at the centre.
+
+At $s$ all three children have two points and no rank-one boxes.
+At $i$ they have no points. Their columns on $s$ sum to three
+and those on $j$ sum to eight with cap four. The other two
+columns vanish. Every rank-one total is odd and no entry equals
+one. Hence, in a suitable order, the four columns are
+$(2,3,0,0)$ in $A$ and $(3,0,0,0)$ in both $B,C$.
+The three types of children have rank-two minima $8,4,7$
+respectively, by \texttt{Joint.center\_low}, \texttt{anchored}
+and \texttt{off\_low}. The next possibility in each case costs
+at least two more by volume modulo eight.
+
+For each type distribute the minimum over the six edges and
+use exactly the test of Lemma~\ref{lem:zinc}, including its
+test at a blank pair of multiplicity three. In the last type
+also require an edge of size at least four between two blank
+axes. Indeed, each of the three blanks chooses an edge costing
+at least three by \texttt{Joint.target}. The choices cannot all
+be distinct, and mutual choice costs at least four. This gives
+the following complete lists of necessary rows at minimum cost:
+\[
+\begin{array}{c|c|l}
+ &\text{cost}&\text{possible rows in the test}\\\hline
+\text{central}&8&004400,\ 040040,\ 400004\\
+\text{anchored}&4&000004,\ 022000\\
+\text{ordinary}&7&000034,\ 000043,\ 000304,\ 000340,\ 000403,\\
+ &&000430,\ 003400,\ 030040,\ 300004
+\end{array}
+\]
+We do not infer the existence of a cover from membership.
+
+\paragraph{Two inexpensive rows suffice.}
+Write $|T|$ for the sum of its entries. Equation~\eqref{eq:sprucemix}
+gives $|T|\ge7$ off the centre and $|T|\ge8$ at the centre.
+At equality try all three children from the table and enforce
+\eqref{eq:sprucemix}; the possible $T$ are exactly the nine
+ordinary rows or the three central rows, respectively.
+One above the minimum, at least two children $U,V$ still
+attain their minima. For each choice keep all rows of the
+required sum satisfying
+\[
+                  \max(0,U-P,V-P)\le T\le U+V .
+\]
+Here the upper bound uses the cap on the third child.
+This relaxed test gives $37$ noncentral and $16$ central rows.
+At higher cost impose no further row restriction.
+
+We record three implications of the same loops. Put
+$D=\{000340,030040\}$ and $D'=D\cup\{040040\}$.
+\begin{enumerate}
+\item If $T\in D$ or $T=000043$ off the centre, $B=C=T$.
+\item If $T\in D'$ off the centre, the fifth entry of $A$ is
+zero. For $040040$ the two minimum children must be ordinary,
+each with fifth entry four, so \eqref{eq:sprucemix} gives zero.
+\item For central $T=004400$ at least one child has third entry zero.
+\end{enumerate}
+
+\paragraph{Joint test.}
+The sum of the five row weights is $3\cdot14=42$, just six
+above $4\cdot7+8$. At least two rows are therefore at most one
+above minimum: four larger excesses would cost eight. For each
+of the ten choices of two such rows, try the two short lists.
+Require agreement on their three shared triples. The two rows
+then specify nine triples and the sum fourteen fixes the tenth.
+Reject a negative entry and check the five rows. In the kernel
+calculation subtraction is truncated and the total is checked
+again. Equivalently one may enumerate all nonnegative ten-tuples
+of sum fourteen. This second enumeration in
+\texttt{scripts/recheck.py} gives $68\,479$ with the five lower
+bounds on row weights, then $26$ with all five row tests.
+
+In every remaining case one of the eight ordered choices of $i,k$
+from different pairs, with mates $j,l$, satisfies
+\[
+\begin{array}{lll}
+\text{I:}& H(i,j,k,l,s)\in D,    & H(k,l,i,j,s)\in D',\\
+\text{or II:}&H(i,j,k,l,s)=000043,& H(s,i,k,l,j)=004400 .
+\end{array}
+\]
+This is the full terminal predicate of the finite check, proved
+for the shared ten-tuple in \texttt{Spruce.no\_ten}. The kernel
+argument does not rely on either count from the second enumeration.
+
+\paragraph{Why the two patterns are impossible.}
+Take the ordinary child $B$ at $i$. In I set $(x,y)=(k,s)$
+and in II set $(x,y)=(s,k)$. In both cases $b_x^B=b_y^B=0$,
+$p_{xy}^B=4$, and no other edge in $B$ touches $x$. The total
+rank-one cost of the three sections of $B$ at $x$ is
+$3+2\cdot4=11$. Thus $Y^B_{xy}(w)>0$ for every letter $w$:
+if it vanished once, its sum eight and cap four would force
+$0,4,4$; each section needs at least three further rank-one
+boxes to supply an odd column, giving at least seventeen.
+
+Concretely, at any $w$, a box responsible for this column is
+either already a rank-one box in $B$ on $y$, an old edge $xy$,
+or a triple $ixy$ meeting both cuts. In any dimension the count
+is bounded above by
+\[
+ b_y^B+p_{xy}+p_{iy}^{\,x=w}
+ \qquad\text{(\texttt{Spruce.cross\_charge})}.
+\]
+The first two terms vanish here. Hence every $x=w$ child
+has a positive entry on $iy$. In I this contradicts the zero
+fifth entry of the anchored child at $k$; in II it contradicts
+the zero third entry in one of the central children. This proves
+the first assertion.
+
+\paragraph{The price.}
+Put $(a,b,c,t)=(x_0,x_1,x_2,x_3)$. If $R\le109$, subtraction
+of $35a+38b+36c+24t\ge690$ from $12R$ yields
+$121a+82b+36c\le618$. Together with $3a+2b\ge6$,
+$15a+14b+6c\ge90$ and volume modulo sixteen, this forces
+$a=0$, $b\in\{3,5,7\}$. Indeed $a$ is even and at most four;
+at $a=2$ only $b=0,2,4$ need be tested. For $b=5,7$ the sparse
+bounds $c\ge6,4$ contradict the cut. For $b=3$ we have $c\ge8$
+and $3c+2t\ge52$; the only remaining possibility has $c=8$,
+where $t\ge16$ gives $R\ge110$. For $m=41$ use $R\ge124$ from
+Appendix~\ref{app:rowan}; for $m\ge42$ use $R\ge110$.
+\end{proof}
+
+\begin{corollary}
+The following are unconditional lower bounds:
+\[
+\begin{array}{c|rrrrr}
+d&7&8&9&10&11\\ \hline
+f(d)\ge&144&267&498&932&1754\\[2pt]
+d&12&13&14&15&16\\ \hline
+f(d)\ge&3311&6270&11902&22657&43268
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Use the integer certificates of Appendix~\ref{app:larch}.
+In dimension seven add the lift of the constant six-dimensional
+price $10^6$ with floor $77$, $27027$ times the double lift of
+$(27,24,20,16,14,14)$ with floor $698$, and the layer vector
+$(0,0,0,0,0,13,36,2)$ indexed from zero. The resulting fee at
+rank $k$ is at most $57459404+157095\cdot2^k$, and the bill
+exceeds $143\cdot57459404+157095\cdot2\cdot3^7$.
+For each larger dimension start anew at seven with floor $144$.
+All multipliers and integer comparisons are in
+\texttt{SpruceLift.lean}, with a separate arithmetic check
+in \texttt{scripts/recheck.py}.
+\end{proof}
+
+In particular every parity repair in dimension nine satisfies
+$2(m+|R|)\ge3\cdot267+259=1060$, by Appendix~\ref{app:oak}.
+A counterexample requires at least nineteen repair boxes
+at every axis. Here $R$ denotes a repair, not the price above.
+The cascade with at most eight active axes can likewise start at
+$267$ with modular base $259$. The gap of fourteen from $512$
+for unrestricted nine-dimensional covers remains.

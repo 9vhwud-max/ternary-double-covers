@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4869
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4926
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -369,8 +369,29 @@ jobs:
           grep -Fxq "'Ternary.Quill.tick_atom' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Quill.mass_atom' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Rowan.total_const_I' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5217
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5217
+          grep -Fxq "'Ternary.Spruce.bandC' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.bandA' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.bandB' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.swap12' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Spruce.swap23' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Spruce.coverPairs_use' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Spruce.baseC' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.baseN' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p01_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p02_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p03_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p04_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p12_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p13_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p14_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p23_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p24_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.p34_run' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spruce.Net.flip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Spruce.Net.reverse' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Spruce.Net.mirror' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5295
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5295
 
   independent-checks:
     runs-on: ubuntu-latest

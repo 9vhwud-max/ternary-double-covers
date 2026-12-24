@@ -151,6 +151,7 @@ import Ternary.OakActive
 import Ternary.PineBound
 import Ternary.QuillResult
 import Ternary.RowanSharp
+import Ternary.SpruceFix
 
 /-!
 # Exact double covers by proper ternary boxes

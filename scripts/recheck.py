@@ -1151,6 +1151,174 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def spruce():
+    """Independent check for CD: use all 10-entry compositions, not pairs of rows."""
+    from itertools import combinations, product
+    from math import comb
+
+    def comp(n, k):
+        if k == 1:
+            yield (n,)
+            return
+        for j in range(n+1):
+            for rest in comp(n-j, k-1):
+                yield (j,) + rest
+
+    edge = list(combinations(range(4), 2))
+
+    def child(a, b, budget):
+        for v in comp(budget, 6):
+            p = {(x, y): w for (i, j), w in zip(edge, v) for x, y in ((i, j), (j, i))}
+
+            def room(i, j):
+                cost = b[j] + 2*p[i, j]
+                if b[j]+p[i, j] < 3 or (a == b[i] == 0 and cost == 4):
+                    return 0
+                return cost//3
+
+            def gate(i, j):
+                if b[i] or b[j] or p[i, j] != 3:
+                    return True
+                rest = set(range(4)) - {i, j}
+                return (any(b[k]+max(p[i, k], p[j, k]) >= 3 for k in rest) and
+                        (a or sum(b[k]+2*p[i, k]+2*p[j, k] for k in rest) >= 9))
+
+            if budget == 7 and max(v[3:]) < 4:
+                continue
+            if all(a+2*b[i]+2*sum(room(i, j) for j in range(4) if i != j) >= 6
+                   for i in range(4)) and all(gate(i, j) for i, j in edge):
+                yield v
+
+    hub = set(child(2, (0, 0, 0, 0), 8))
+    anchor = set(child(0, (2, 3, 0, 0), 4))
+    normal = set(child(0, (3, 0, 0, 0), 7))
+    assert (len(hub), len(anchor), len(normal)) == (3, 2, 9)
+
+    def records(s):
+        p = (4*s, 0, 0, 0, 0, 4)
+        x, y = (hub, hub) if s else (anchor, normal)
+        zero, one = set(), set()
+        for a, b, c in product(x, y, y):
+            t = tuple((i+j+k-w)//2 for i, j, k, w in zip(a, b, c, p))
+            if min(t) >= 0 and all(i+j+k == w+2*r and max(i, j, k) <= w+r
+                   for i, j, k, w, r in zip(a, b, c, p, t)):
+                zero.add(t)
+                if s and t == (0, 0, 4, 4, 0, 0):
+                    assert 0 in (a[2], b[2], c[2])
+                if not s:
+                    if t in ((0, 0, 0, 3, 4, 0), (0, 3, 0, 0, 4, 0), (0, 0, 0, 0, 4, 3)):
+                        assert t == b == c
+                    if t in ((0, 0, 0, 3, 4, 0), (0, 3, 0, 0, 4, 0)):
+                        assert not a[4]
+        assert zero == y
+        for x1, x2 in product(x | y, y):
+            for t in product(*(range(max(0, max(i, j)-w), i+j+1)
+                               for i, j, w in zip(x1, x2, p))):
+                if sum(t) != 8+s:
+                    continue
+                one.add(t)
+                if not s and t == (0, 4, 0, 0, 4, 0):
+                    assert x1[4] == 0 if x1 in x else x1[4]+x2[4] == 8
+        assert len(one) == (16 if s else 37)
+        return zero | one
+
+    lists = (records(0), records(1))
+    axes = range(5)
+    order = list(combinations(axes, 2))
+
+    def triple(i, j, k):
+        return order.index(tuple(sorted(set(axes)-{i, j, k})))
+
+    def row(i, j, k, l, s):
+        return tuple(triple(i, x, y) for x, y in combinations((j, s, l, k), 2))
+
+    rows = [row(i, i ^ 1, i ^ 2, i ^ 3, 4) for i in range(4)] + [row(4, 0, 2, 3, 1)]
+    near = {(0, 0, 0, 3, 4, 0), (0, 3, 0, 0, 4, 0)}
+    stop = near | {(0, 4, 0, 0, 4, 0)}
+    incidences = [[r for r, e in enumerate(order) if i in e] for i in axes]
+    count = survivors = 0
+    for v in comp(14, 10):
+        if any(sum(v[e] for e in ix) > 7-(i == 4) for i, ix in enumerate(incidences)):
+            continue
+        count += 1
+
+        def read(q):
+            return tuple(v[x] for x in q)
+
+        def conflict(i, k):
+            a = read(row(i, i ^ 1, k, k ^ 1, 4))
+            b = read(row(k, k ^ 1, i, i ^ 1, 4))
+            c = read(row(4, i, k, k ^ 1, i ^ 1))
+            return ((a in near and b in stop) or
+                    (a == (0, 0, 0, 0, 4, 3) and c == (0, 0, 4, 4, 0, 0)))
+
+        if all(sum(read(q)) >= 9+(i == 4) or read(q) in lists[i == 4]
+               for i, q in enumerate(rows)):
+            survivors += 1
+            assert any(conflict(i, k) for i in range(4) for k in range(4) if i//2 != k//2)
+    assert (count, survivors) == (68479, 26)
+
+    def lift(f):
+        n = len(f)
+        return [(n-k)*x + 2*k*y for k, (x, y) in enumerate(zip(f+[0], [0]+f))]
+
+    cert = [
+        (7, 144, 1000000, 157095, 57459404,
+         {7: [0, 0, 0, 0, 0, 13, 36, 2]}),
+        (8, 267, 10000000, 156250, 130000000,
+         {8: [0, 0, 0, 0, 5, 5, 22, 26]}),
+        (9, 498, 10000000, 2343750, 1960000000,
+         {9: [0, 0, 0, 0, 56, 53, 120, 387]}),
+        (10, 932, 1000000, 3000000, 3364838400,
+         {10: [0, 0, 0, 0, 55, 45, 116, 80, 597]}),
+        (11, 1754, 1000000, 38250000, 64530677760,
+         {11: [0, 0, 0, 0, 556, 351, 1178, 709, 1292, 8979]}),
+        (12, 3311, 100000, 50625000, 137088000000,
+         {11: [0, 0, 0, 0, 74],
+          12: [0, 0, 0, 0, 0, 336, 1085, 827, 1495, 1776, 12244]}),
+        (13, 6270, 10000000, 70537500000, 319334400000000,
+         {11: [0, 0, 0, 0, 9444],
+          12: [0, 0, 0, 0, 0, 43284],
+          13: [0, 0, 0, 0, 0, 0, 1158312, 677279, 2155534, 1011235, 1322491, 27409992]}),
+        (14, 11902, 1000000, 103950000000, 809069604940800,
+         {11: [0, 0, 0, 0, 1167],
+          12: [0, 0, 0, 0, 0, 5393],
+          13: [0, 0, 0, 0, 0, 0, 166885],
+          14: [0, 0, 0, 0, 0, 0, 0, 738978, 2166375, 1712441, 2253745, 10470144, 18723712]}),
+        (15, 22657, 10000000, 20386512083632, 187243708850185216,
+         {11: [0, 0, 0, 0, 6645],
+          12: [0, 0, 0, 0, 0, 158944],
+          13: [0, 0, 0, 0, 0, 0, 374226],
+          14: [0, 0, 0, 0, 0, 0, 0, 28948761],
+          15: [0, 0, 0, 0, 0, 0, 0, 0, 0, 436865053, 0, 670415279, 1909590660]}),
+        (16, 43268, 1000000, 34533406287775, 523520089453004800,
+         {11: [0, 0, 0, 0, 601],
+          12: [0, 0, 0, 0, 0, 22039],
+          14: [0, 0, 0, 0, 0, 0, 0, 4427903],
+          16: [0, 0, 0, 0, 0, 0, 0, 0, 0, 439335797, 196922090, 419717412, 1866084861, 0, 4679291951]}),
+    ]
+    price = [0, 8400, 12600, 18900, 25200, 30240, 36000, 42000, 47250]
+    for d, target, start, a, cap, layers in cert:
+        base, low = (6, 77) if d == 7 else (7, 144)
+        fees, bill = [start]*(base+1), low*start
+        def choose(n, k):
+            return comb(n, k) if n >= k >= 0 else 0
+        for j in range(base+1, d+1):
+            fees, bill = lift(fees), bill*3*j
+            if j == 7:
+                fees = [x+27027*y for x, y in zip(fees, lift(lift([27, 24, 20, 16, 14, 14])))]
+                bill += 27027*698*18*21
+            for t, weight in enumerate(layers.get(j, [])):
+                bill += 50400*weight*comb(j, t)*3**(j-t)
+                for k in range(j+1):
+                    s = price[k] if k < len(price) else 15120*k
+                    fees[k] += weight*2**k*(25200*choose(j-k, t) + s*choose(j-k, t-1))
+        assert max(x-a*2**k for k, x in enumerate(fees)) <= cap
+        assert bill > (target-1)*cap + a*2*3**d
+    print("Appendix CD: triple profiles / two-row survivors / conflicts / lifts:",
+          count, survivors, survivors, len(cert))
+
+
 def rowan():
     # Only the last rank screen of CC; no assumption of realizability.
     rows = []
@@ -3458,6 +3626,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    spruce()
     rowan()
     quill(twenty_two)
     larch()
