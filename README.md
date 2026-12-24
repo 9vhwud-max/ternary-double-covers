@@ -18,6 +18,20 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 全双元素侧部分双覆盖的数值分类与两个最优值（[附录 CK](paper/tilia.tex)）
+
+[充分必要条件](Ternary/TiliaRealize.lean)：记 $m$ 为非空盒族的盒数，$F$ 为支撑集的满线总数。所有可实现的 $(d,m,F)$ 恰由四类初始数据、常数列及拼接生成：
+
+- $(0,2,0)$、$(1,3,1)$、$(4,9,72)$、$(d,2d,d(2^d-2))$（最后一类 $d\ge3$）；
+- 加常数列时维数加一，$F$ 翻倍；
+- 将两个正维三元组 $(j,m,F),(k,n,H)$ 拼为 $(j+k,m+n-2,2^k F+2^j H)$。
+
+这不只是参数拟合：[实际分拆](Ternary/TiliaSplit.lean)与[单盒补全](Ternary/TiliaPatch.lean)给出必要性，反向由真实盒族实现。令 $T=2^d$，奇窗口费用 $b=mT/2+F$。
+
+- [固定维数](Ternary/TiliaPeak.lean)：$d$ 模 4 余 0、1、2 或 3 时，$b$ 的最大值分别为 $(2d+1)T$、$2dT$、$2d(T-1)$、$2d(T-1)$。
+- [固定盒数](Ternary/TiliaRate.lean)：写 $m-2=7s+r$，则 $28b+(36+P_r)T\le32mT$，其中 $P=(0,4,8,12,9,13,10)$。[等号首次可达](Ternary/TiliaFrontier.lean)的维数为 $4s+w_r$，$w=(0,1,2,3,3,4,4)$。
+- 若 $d\le6$ 或 $m\le12$，则 $b\le mT$；[7 维 13 盒](Ternary/TiliaFirst.lean)首次出现 $1696>1664$。这否定旧的局部费用上界，不是否定原猜想。
+
 ## 任意维全双元素侧部分覆盖的交互图（[附录 CJ](paper/junco.tex)）
 
 将每个盒子写成各轴的缺失字母。若两轴的缺失字母对不能被一行加一列盖住，就在这两轴间连边。[结构定理](Ternary/JuncoTheorem.lean)证明：**每个连通分量必为完全图**。若 $d\ge2$ 且存在与其余所有轴相连的轴，则只能有下列两种计数：
@@ -683,7 +697,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5731 个声明的公理依赖。5315 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，72 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，206 个仅用 `propext`，1 个仅用 `Quot.sound`，91 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5827 个声明的公理依赖。5391 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，81 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，213 个仅用 `propext`，1 个仅用 `Quot.sound`，95 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -710,6 +724,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CK](paper/tilia.tex) classifies all attainable triples of dimension, size and full lines for all-pair partial doubles. It determines sharp odd-window prices at fixed dimension and at fixed size, including the least dimension attaining each size bound.
 
 [Appendix CJ](paper/junco.tex) proves the omission interaction graph is a union of cliques in every dimension. With a universal pivot and at least two axes, only 2d boxes or the four-dimensional nine-box profile can occur.
 

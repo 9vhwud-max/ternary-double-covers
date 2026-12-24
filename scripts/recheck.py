@@ -1151,6 +1151,61 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def tilia():
+    """Recompute the profile recursion and the first over-budget splice."""
+    from collections import Counter
+
+    fee = (0, 4, 8, 12, 9, 13, 10)
+    width = (0, 1, 2, 3, 3, 4, 4)
+    for i, j in product(range(7), repeat=2):
+        assert fee[(i+j) % 7] <= fee[i]+fee[j]
+        if fee[(i+j) % 7] == fee[i]+fee[j]:
+            assert i+j < 7 and width[i+j] <= width[i]+width[j]
+    levels = [{(2, 1)}]
+    for d in range(1, 21):
+        T = 2**d
+        row = {(m, 2*b) for m, b in levels[-1]}
+        if d == 1:
+            row.add((3, 4))
+        if d == 4:
+            row.add((9, 144))
+        if d >= 3:
+            row.add((2*d, 2*d*(T-1)))
+        for j in range(1, d//2+1):
+            row.update((m+n-2, a*2**(d-j)+b*2**j-T)
+                       for m, a in levels[j] for n, b in levels[d-j])
+        levels.append(row)
+        assert max(m for m, b in row) == 2*d + (d in (1, 4))
+        peak = ((2*d+1)*T, 2*d*T, 2*d*(T-1), 2*d*(T-1))
+        assert max(b for m, b in row) == peak[d % 4]
+        tight = set()
+        for m, b in row:
+            s, r = divmod(m-2, 7)
+            slack = 32*m*T-28*b-(36+fee[r])*T
+            assert slack >= 0
+            if slack == 0:
+                tight.add(m)
+            assert b <= m*T or (d >= 7 and m >= 13)
+            if d >= 9 and m == 2*d:
+                assert b == 2*d*(T-1)
+        assert tight == {7*s+r+2 for s in range(d//4+1) for r in range(7)
+                         if 4*s+width[r] <= d}
+    # No table used in computing the support of the actual 7-axis witness.
+    x = [tuple(2 if j == i else int(j < i) ^ b for j in range(3))
+         for b in range(2) for i in range(3)]
+    y = [tuple(map(int, w)) for w in
+         "1110 0011 2000 1201 2121 0220 0102 2212 1022".split()]
+    rows = [w+y[0] for w in x[1:]] + [x[0]+w for w in y[1:]]
+    support = Counter(p for w in rows for p in product(
+        *[[u for u in range(3) if u != v] for v in w]))
+    assert set(support.values()) == {2} and len(support) == 832
+    traces = Counter(w for p in support for w in product(*[(a, 3) for a in p]))
+    assert sum(n % 2 for n in traces.values()) == 1696
+    assert (13, 1696) in levels[7]
+    print("tilia:", sum(map(len, levels)), "profiles through d=20;",
+          "49 residue pairs; (7,13): 832 points and 1696 odd windows")
+
+
 def junco():
     """Check concrete interacting profiles, all sections and one split example."""
     from collections import Counter
@@ -3971,6 +4026,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    tilia()
     junco()
     elm()
     willow()

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5315
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5391
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -437,8 +437,28 @@ jobs:
           grep -Fxq "'Ternary.Junco.Cross.only' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Junco.total_eq' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Junco.list_two' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5731
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5731
+          grep -Fxq "'Ternary.Tilia.centre_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.Anchor.pinned' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Tilia.pure_six' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.hit_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.agree_hit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Tilia.agree_test' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Tilia.fixed_sum' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.pure_front' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.pure_solid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.pure_single' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.pure_wide' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.attained_point' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.attained_unused' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.attained_triangle' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.Split.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.Split.nodup' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.axes_len' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tilia.proj_equal' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Tilia.freq_put' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tilia.single_nil' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5827
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5827
 
   independent-checks:
     runs-on: ubuntu-latest
