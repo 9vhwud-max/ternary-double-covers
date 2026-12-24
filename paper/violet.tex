@@ -1,0 +1,139 @@
+\section{Simultaneous minima on the six-cube}\label{app:violet}
+
+Call a direction \emph{marked} if at least one of its three
+five-dimensional sections has size $41$, and \emph{full} if all
+three do. Count sections with multiplicity, so there are $18$ in
+total. Put $K=\sum_k kx_k$ for the six-dimensional cover.
+
+\begin{theorem}\label{th:violet}
+There are at most three marked directions. If two directions are
+full then $m\ge81$, and at $81$ a third direction must also be full.
+These assertions are sharp. In particular, if $z$ counts the sections
+of size $41$, then
+\[
+     6m+K\ge756-z,\qquad z\le9,\qquad m\le80\ \Longrightarrow\ z\le7 .
+\]
+\end{theorem}
+
+\begin{proof}
+\textit{Reading a label from one intersection.}
+Fix a minimum section on $s$ and use the names $a,b,c,i,j$ of
+Theorem~\ref{th:thorn} for its remaining directions. Give each
+transverse direction $t$ one of the following labels:
+\[
+\begin{array}{c|ccccc}
+t&a&b&c&i&j\\ \hline
+\text{label}&A(b,c)&A(a,c)&C&J(j)&J(i).
+\end{array}
+\]
+We claim that the label is determined by the common four-face at
+\emph{any one} value of $t$, with the remaining directions named
+by their original indices. For a support $T$ in this face, the
+sum of its counts over the three letters of $t$ is
+$N(T)+2N(T\cup\{t\})$ and the count at any letter is at most
+$N(T)+N(T\cup\{t\})$. Write $y_r$ for the number of rank-one
+boxes supported on $r$ in the face and $y=\sum_r y_r$.
+
+\begin{itemize}
+\item For $C$ the three point counts sum to six and each is at
+most three. Volume parity makes each two. For both other types
+there are no points.
+\item For $J(j)$ the three sizes sum to $65$ and the three
+values of $y$ sum to $27$. The four-dimensional bounds give size
+at least $21$, with $y=9$ at $21$ and $y\le9$ at $22$.
+If one size is $23$, the other two are $21$. Thus in all cases
+$y=9$ in each face. The sum of the $y_j$ is $24$, so $j$ is
+the unique direction with $y_j\ge6$.
+\item For $A(b,c)$ only $y_b,y_c$ can be positive. Their respective
+sums are eight and three, with $y_b\le4$. In a point-free face no
+$y_r$ equals one: cutting $r$ would give an odd point count
+somewhere. Moreover $y$ is odd by volume modulo four. Thus
+$(y_b,y_c)$ is $(3,0),(3,0),(2,3)$ in some order, and $b$ is
+identified by $y+2y_b=9$.
+
+Among the three remaining directions, $c$ is the only one for
+which every rank-two support containing it also contains $b$.
+Indeed, the only possible rank-two supports are $bc$ and $ij$.
+If $ij$ were absent, cutting $i$ would give three point-free
+three-faces sharing a total of at most five rank-one boxes. Each
+needs at least three, by the same oddness and exclusion of a
+single rank-one box. This proves the claim about $c$.
+\end{itemize}
+
+\textit{Compatibility of labels.}
+If $s,t$ are marked, take any minimum in each direction. Their
+intersection has the same counts when read in either order.
+Consequently the label from $s$ to $t$ equals that from $t$ to $s$
+and does not depend on either minimum chosen.
+
+Suppose $a$ is marked. A minimum on $a$ must label $s$ by
+$A(b,c)$, so the labels on $c,i,j$ in the two frames coincide.
+If $c$ were marked, its frame would have to assign $C$ twice.
+If $i$ were marked, its frame would have to assign $J(j)$ twice.
+The same applies to $j$. Thus all marks lie in $\{s,a,b\}$.
+The argument is symmetric in $a,b$.
+
+If $i$ is marked, its frame labels $s$ by $J(j)$. That frame
+labels $c$ either by $C$, or by an $A$ label. In the first case
+a mark on $c$ would again require two $C$ labels. In the second
+case the preceding argument in the frame on $i$ would forbid the
+mark on $s$. Thus $c$ is not marked. Exchanging $i,j$ proves
+the other case. This leaves at most $\{s,i,j\}$ or $\{s,c\}$ if
+neither $a$ nor $b$ is marked.
+
+\textit{The price of two full directions.}
+Let $s,t$ be full. All nine intersections have the same label.
+It cannot be $C$: counting rank-one boxes on $t$ in the three
+$s$-sections gives
+$9=N(t)+2N(st)$ in the parent. But $N(t)=0$, since no minimum
+$t$-section contains points.
+
+For label $A(b,c)$ test whether the residual support, after deleting
+$s,t$, contains $b$. For $J(j)$ test whether it contains $j$ or
+has size at least three. In an $s$-section charge each box according
+to this test and the side on $t$:
+\[
+\begin{array}{c|cc}
+ &\text{singleton}&\text{pair}\\ \hline
+\text{test succeeds}&3&2\\
+\text{test fails}&4&0
+\end{array}
+\]
+Use the reversed rule in a $t$-section. For a parent box with two
+singletons the charge is at most $2\cdot4$; with two pairs it is
+at most $4\cdot2$. In the mixed case it is $2\cdot3+2$ or
+$2\cdot4+0$. The test is unchanged under reversal, which is
+essential here.
+
+In case $A$ the support table gives $112$ per section, whence
+$8m\ge672$. In case $J$ it gives $106$, but one can do better
+by retaining only boxes singleton on $j$. These contribute
+$4(3+4)+3\cdot4+2\cdot6=52$ per section. There must be at least
+$6\cdot52/8=39$ such parent boxes. Adding their number to the
+sum of the three section sizes on $j$ gives $2m$, hence
+$2m\ge39+123=162$. At equality the three sections on $j$ are
+all minima.
+
+Finally the sum of all section sizes is $6m+K$. Each nonminimum
+costs at least $42$. There are at most nine minima, and at most
+$3+2+2$ if a second full direction is excluded.
+\end{proof}
+
+\paragraph{A sharp example.}
+Write $S_t=\{t\}$ and $D_t=\{0,1,2\}\setminus S_t$. Use two groups
+of three coordinates, separated below by a semicolon. For each
+$t\in\{0,1,2\}$ take
+\[
+\begin{array}{ll}
+(S_t,S_t,D_x;S_t,S_t,S_t)&x=0,1,2,\\
+(D_a,D_b,S_c;S_t,S_t,S_t)&(a,b,c)\text{ a permutation},\ c\ne t,\\
+(S_t,S_t,S_t;D_a,D_b,D_c)&(a,b,c)\text{ a permutation}.
+\end{array}
+\]
+For each permutation $(a,b,c)$ also take $(D_a,D_b,D_c;U,V,W)$
+for the seven triples in $\{S_c,D_c\}^3$ other than $(S_c,S_c,S_c)$.
+This gives $3(3+4+6)+6\cdot7=81$ boxes, of ranks
+$(0,9,12,18,18,18,6)$. The Lean kernel checks the multiplicities
+at all $729$ points and the nine section sizes on the last three
+axes. The example proves sharpness under the two-full-direction
+hypothesis, not an unconditional lower bound of $81$.

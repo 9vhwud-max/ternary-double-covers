@@ -18,6 +18,14 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维共享四维截面：两个方向同时取等的精确门槛（[附录 CG](paper/violet.tex)）
+
+把至少有一张 41 盒切片的坐标称为标记方向，三张都是 41 盒的称为满方向。一个共同四维截面就能识别两张最优切片所用的坐标角色，进而限制它们在同一个覆盖中出现的方式。
+
+- [坐标相容性](Ternary/VioletTrio.lean)：六维至多有三个标记方向。18 张切片中，41 盒的至多有 9 张。
+- [两个满方向](Ternary/VioletShort.lean)：若有两个满方向，至少要 **81 盒**，等号还强迫第三个满方向。[81 盒构造](Ternary/VioletWitness.lean) 在 729 个点上全部恰好二重覆盖，并同时达到 9 张最优切片。构造和下界均已由 Lean 验证。
+- [切片总账](Ternary/VioletBudget.lean)：若总盒数 $m\le80$，至多有 7 张 41 盒切片，故 $6m+\sum_k kx_k\ge749$。这把 78 盒候选的总秩下限提高到 281；六维无条件下界仍为 78。
+
 ## 六维排除 77 盒：九维达到 501（[附录 CF](paper/umber.tex)）
 
 五维最优覆盖的秩向量固定后，原来只对最优情形有用的信息也可以转成对任意盒数成立的不等式。若五维线性费用 $P$ 总满足 $P\ge B$，并在 41 盒时等于 $B+\delta$，其中 $\delta\ge0$，则 $P+\delta m\ge B+42\delta$。
@@ -653,7 +661,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5499 个声明的公理依赖。5108 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，65 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，195 个仅用 `propext`，1 个仅用 `Quot.sound`，84 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5586 个声明的公理依赖。5188 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，67 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，200 个仅用 `propext`，1 个仅用 `Quot.sound`，84 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -678,6 +686,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CG](paper/violet.tex) shows that at most three directions of a six-cube can carry 41-box sections. Two directions with all sections minimum force at least 81 boxes. A Lean-checked witness attains this with nine minimum sections.
 
 [Appendix CF](paper/umber.tex) excludes size 77 in dimension six by integer rank and volume identities. This gives $f(9)\ge501$, with 11 still to reach 512. The lower bounds for dimensions 17 through 20 are 83060, 159244, 306060 and 589178.
 

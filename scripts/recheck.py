@@ -1151,6 +1151,33 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def violet():
+    """Check the sharp conditional witness independently, in point coordinates."""
+    from collections import Counter
+    letters = range(3)
+    p = tuple(permutations(letters))
+    single = tuple((x,) for x in letters)
+    pair = tuple(tuple(x for x in letters if x != a) for a in letters)
+    boxes = []
+    for t in letters:
+        st = single[t]
+        boxes.extend((st, st, pair[x], st, st, st) for x in letters)
+        boxes.extend((pair[a], pair[b], single[c], st, st, st)
+                     for a, b, c in p if c != t)
+        boxes.extend((st, st, st, pair[a], pair[b], pair[c]) for a, b, c in p)
+    for a, b, c in p:
+        boxes.extend((pair[a], pair[b], pair[c]) + h
+                     for h in product((single[c], pair[c]), repeat=3)
+                     if h != (single[c],) * 3)
+    hits = Counter(x for box in boxes for x in product(*box))
+    ranks = Counter(sum(len(s) == 2 for s in b) for b in boxes)
+    sections = [[sum(t in b[i] for b in boxes) for t in letters] for i in range(6)]
+    assert len(boxes) == 81 and len(hits) == 729 and set(hits.values()) == {2}
+    assert [ranks[k] for k in range(7)] == [0, 9, 12, 18, 18, 18, 6]
+    assert sections[3:] == [[41] * 3] * 3 and sum(row.count(41) for row in sections) == 9
+    print("violet: 81 boxes, 729 double hits; sections", sections)
+
+
 def umber():
     """CF: the integer obstruction at 77 and all subsequent lifts."""
     from math import comb
@@ -3834,6 +3861,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    violet()
     umber()
     thorn(twenty_two)
     spruce()

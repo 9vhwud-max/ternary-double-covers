@@ -154,6 +154,7 @@ import Ternary.RowanSharp
 import Ternary.SpruceFix
 import Ternary.ThornSupport
 import Ternary.UmberRepair
+import Ternary.VioletBudget
 
 /-!
 # Exact double covers by proper ternary boxes
