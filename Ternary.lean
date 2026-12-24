@@ -166,10 +166,12 @@ import Ternary.KestrelThreshold
 import Ternary.LinnetRepair
 import Ternary.LyraPeak
 import Ternary.MyrtleGap
+import Ternary.HazelCubic
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Hazel.tariff`, `nine_cubic`, `six_cubic`: dimension-uniform four-term price and fourth-rank bounds.
 * `Ternary.Myrtle.frontier`, `nine_gap`, `points_gap`: quadratic third-rank demand and Steiner rigidity.
 * `Ternary.Lyra.necessary`, `attained`, `lower12`–`lower28`: sharp endpoint rates at every rank.
 * `Ternary.Linnet.sharp`, `lower8`–`lower20`: sharp five-dimensional price, higher bounds from 270 and 503.

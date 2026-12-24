@@ -1151,6 +1151,39 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def hazel():
+    """Independent arithmetic checks for the rank-three tariff and its transfer."""
+    floors = {}
+    for n in range(5, 513):
+        u = n - 1
+        k = max(10*n + 5, 15*u - 20, 0 if n % 2 else 20*u - 15)
+        p = 2*k*n - n*(n+4)
+        q = 2*k*(n+2) - n*n - 4*n - 10
+        quota = 72*n*u + 18*p
+        assert min(p, q) > 0
+        for x in range(n+2):
+            r = max(0, n-x)
+            assert 5*r*r - 5*(2*n+x) + k*x >= 5*n*n - 10*n
+            if x == 1 and n % 2:
+                continue
+            g = max(0, u-x)
+            assert 5*g*(max(0, g-2) if x else g) + k*x >= 5*u*u
+        for a, b, c in [(0, 5, 2*n-4), (2, 2, 2*n-4),
+                        (0, 7, n-3), (2, 4, n-4), (4, 1, n-1),
+                        (0, 9, 0), (2, 6, 0), (4, 3, 0), (6, 0, 0)]:
+            primitive = 108*n*u - 6*n*u*a - (4*n+16)*u*b - (28*n-8)*c
+            assert primitive + 3*p*a + 2*q*b + 12*k*c >= quota
+        for a, b, t, m in [(0, 9, n*u, 3*n+5), (6, 0, n*(n+1), 3*(n-2))]:
+            need = 3*(n+1)*quota - 3*p*((n+1)*a + 2*b) - 2*q*n*b
+            assert need == 36*(m + 2*(k+n-2))*t
+            if n+1 in (8, 9, 10) and (n+1) % 2 == (a == 6):
+                e = (m*t+15)//16
+                residue = (2*3**(n+1) - a - 2*b - 8*t) % 32
+                floors[n+1] = e + (16*e % 32 != residue)
+    assert floors == {8: 70, 9: 82, 10: 144}
+    print("hazel: transferred rank-four floors on the three specified profiles", floors)
+
+
 def myrtle():
     """Check the small vote budgets and sample the rounded formulas."""
     # With two blank pivots the two saturation bounds at u=4
@@ -4396,6 +4429,7 @@ if __name__ == "__main__":
     cedar(twenty_two)
     lyra()
     myrtle()
+    hazel()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,165 @@
+\section{Suspending a point pair and pricing the fourth rank}
+\label{app:hazel}
+
+Write $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$, with multiplicity.
+The equality cases in Appendix~\ref{app:myrtle} lead to two
+different cubic estimates:
+\begin{theorem}\label{th:hazel-cubic}
+For an exact double cover in dimension $n+1$ with $n\ge5$,
+\[
+\begin{array}{c|c|c}
+ (a,b,c)&t&\text{necessary fourth-rank count}\\ \hline
+ (0,9,0)&n(n-1)&16e\ge(3n+5)n(n-1)\\
+ (6,0,0)&n(n+1)&16e\ge3(n-2)n(n+1).
+\end{array}
+\]
+In particular the first row gives $e\ge70$ for $n=7$ and
+$e\ge144$ for $n=9$; the second gives $e\ge82$ for $n=8$.
+Here the rounding uses $a+2b+4c+8t+16e\equiv2\cdot3^{n+1}\pmod{32}$.
+These are conditional statements about ranks, not assertions
+that the equality profiles exist.
+\end{theorem}
+
+We prove a version allowing surplus in $t$, by giving every section
+the \emph{same} linear inequality. In particular we need not guess
+which sections use which equality profile.
+
+\subsection{Blank axes in the presence of point boxes}
+
+Work for now in dimension $n$. Use the counts $b_i,p_{ij}$ of
+Appendix~\ref{app:birch}. Put $h=\#\{i:b_i>0\}$.
+For an integer $0\le m\le2$ we claim
+\begin{equation}\label{eq:hazel-blank}
+     3a+2b+4m\le18\quad\Longrightarrow\quad c\ge m(n-h).
+\end{equation}
+At a blank $i$ (one with $b_i=0$), let $z_v$ count the points
+after cutting at $i=v$, and let $y_{jv}$ count the resulting
+rank-one boxes in direction $j$. Then
+$\sum_v z_v=a$ and $\sum_v y_{jv}=b_j+2p_{ij}$ for $j\ne i$.
+If $z_v=0$, the rank-one total is odd, with no column equal to
+one. Hence some column has at least three.
+
+Charge $i$ all $p_{ij}$ on edges to nonblank $j$. On edges to
+other blanks charge it two if some $v$ has $z_v=0$ and
+$y_{jv}\ge3$, and zero otherwise. This never overcharges a pair.
+Indeed a charge in either direction needs three actual boxes.
+If both directions charge and there are only three, all three meet
+both chosen letters. There is no other point contribution at the
+common cut, as the first section has no points and its $j$-column
+has size three. This contradicts evenness.
+
+Let $w_i$ be the charge at $i$. If $w_i<2$, every section with
+$z_v=0$ has at least three rank-one boxes on nonblank axes.
+Also $z_v\ge2$ whenever positive, by evenness. Summing the
+resulting inequalities over the letters gives
+$18\le3a+2b+4w_i$. This proves~\eqref{eq:hazel-blank}.
+Since $h\le b$, and $2h\le b$ when $a=0$, we have
+\[
+\begin{array}{c|c|c}
+ 3a+2b&(a,b)&\text{lower bound for }c\\ \hline
+ 6 &(0,3),(2,0)&2n-2,\ 2n\\
+ 10&(0,5),(2,2)&2n-4\\
+ 14&(0,7),(2,4),(4,1)&n-3,\ n-4,\ n-1 .
+\end{array}
+\]
+The entry $(0,3)$ uses the star and matching bound.
+These exhaust costs below 18 by parity modulo four and the
+exclusion of a single rank-one occurrence at $a=0$.
+Thus, in dimension $n\ge4$,
+\begin{equation}\label{eq:hazel-pair}
+  3na+(2n+4)b+6c\ge18n .
+\end{equation}
+Merely summing the cost-six inequality over sections would have
+given coefficient eight, not six, on $c$.
+
+\subsection{A repeated point becomes a star}
+
+Suppose $(a,b)=(2,0)$. The two points are identical:
+in each coordinate the counts at the three letters are even.
+Write the list, up to ordering, as $x,x,R$. Introduce a fresh
+coordinate $s$. Replace $x,x$ by the three products of $x$ with
+the three pairs on $s$. For each occurrence in $R$, take its two
+products with $\{0\}$ and $\{1,2\}$. Every old point has the same
+multiplicity at each new letter, so this is an exact double cover.
+Its first four ranks are $(0,3,c,t+c)$; the centre $s$ is isolated
+in rank two. More generally the new rank $k+1$ is $x_k+x_{k+1}$
+for $k\ge1$.
+
+Let $r=(3n-c)_+$. The isolated-centre argument of
+Appendix~\ref{app:sora} gives $r^2\le t+c+E$, where $E$ counts
+exceptional loose triples. The extra $c$ triples all contain an
+old positive pair: its copy on $\{0\}$ is still present.
+Thus \emph{none} can be exceptional and $5E\le t$, rather than
+$5E\le t+c$. Consequently
+\begin{equation}\label{eq:hazel-square}
+  \boxed{\quad (a,b)=(2,0)\ \Longrightarrow\
+       c\ge2n,\qquad 6t+5c\ge5(3n-c)_+^2 .\quad}
+\end{equation}
+
+\subsection{A common price for all sections}
+
+Let $n\ge5$, $u=n-1$. Choose an integer $K$ satisfying
+\[
+ K\ge 10n+5,\qquad K\ge15u-20,\qquad
+ K\ge20u-15\quad\text{if $n$ is even}.
+\]
+Set $P=2Kn-n(n+4)$ and $Q=2K(n+2)-n^2-4n-10$.
+\begin{theorem}\label{th:hazel-tariff}
+Every exact double cover in dimension $n$ satisfies
+\begin{equation}\label{eq:hazel-price}
+ \boxed{\quad 3Pa+2Qb+12Kc+72t\ge72nu+18P .\quad}
+\end{equation}
+\end{theorem}
+\begin{proof}
+For $(a,b)=(2,0)$, put $x=c-2n$. By~\eqref{eq:hazel-square},
+$6t+Kx\ge5n^2-10n$, since $(n-x)_+^2\ge n^2-2nx$.
+This is precisely the claimed price.
+For $(a,b)=(0,3)$, put $x=c-2u$. We need $6t+Kx\ge5u^2$.
+At $x=0$ this is Appendix~\ref{app:sora}. At $x=1$ the
+volume forces $n$ even and $5(u-1)(u-3)+K\ge5u^2$.
+For $2\le x\le u$ the estimate follows from the same appendix
+and the identity
+\[
+ 5(u-x)(u-x-2)+(15u-20)x-5u^2=5(x-2)(u+x).
+\]
+For $x>u$ the term $Kx$ alone suffices.
+
+In all remaining cases sum~\eqref{eq:hazel-pair} in the $3n$
+sections of dimension $u$ and double the result. The sum of
+rank $j$ over these sections is $(n-j)x_j+2(j+1)x_{j+1}$. Thus
+\[
+ 6nua+(4n+16)ub+(28n-8)c+72t\ge108nu .
+\]
+To reach~\eqref{eq:hazel-price} it suffices to show
+\[
+ (18-3a-2b)R\le2bD+Jc,
+\]
+where, with $\ell=K-10n-5$,
+\[
+ R=n(17n+8+2\ell),\quad D=32n+18+4\ell,\quad J=92n+68+12\ell.
+\]
+This is immediate at cost at least 18. The three remaining tests,
+using the table above and writing $y=n-5$, are
+\begin{align*}
+ 4D+2(n-2)J-8R &=48y^2+312y+160+8\ell(y+1),\\
+ 8D+(n-4)J-4R &=24y^2+164y+92+4\ell(y+1),\\
+ 2D+(n-1)J-4R &=24y^2+248y+608+4\ell(y+4).
+\end{align*}
+All are nonnegative.
+\end{proof}
+
+\paragraph{Transfer to rank four.}
+In dimension $n+1$ the sums of the first four ranks over
+the $3(n+1)$ sections are
+\[
+ (n+1)a+2b,\qquad nb+4c,\qquad (n-1)c+6t,\qquad(n-2)t+8e .
+\]
+Substitute in~\eqref{eq:hazel-price}. With $H=2(K+n-2)$ the result is
+\[
+\begin{array}{ll}
+ (0,9,0):& 16e+H\bigl(t-n(n-1)\bigr)\ge(3n+5)n(n-1),\\
+ (6,0,0):& 16e+H\bigl(t-n(n+1)\bigr)\ge3(n-2)n(n+1).
+\end{array}
+\]
+The third-rank surpluses are nonnegative by Appendix~\ref{app:myrtle}.
+Setting them to zero proves Theorem~\ref{th:hazel-cubic}.
