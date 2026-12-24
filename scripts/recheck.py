@@ -1151,6 +1151,32 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def kestrel():
+    # The full compatibility proof is in Lean; check its small integer projections.
+    rows = set()
+    for a, b, c in product(range(7), range(4), range(3)):
+        if a+2*b+3*c != 6:
+            continue
+        for d in range(13):
+            pairs = [36-6*a-3*d, 12*a+3*d-6*b, 12+6*b-6*a-6*c-d]
+            if min(pairs) < 0 or any(n % k for n, k in zip(pairs, (2, 4, 8))):
+                continue
+            e, f, g = [n//k for n, k in zip(pairs, (2, 4, 8))]
+            rows.add(((a, b, c), (d, e, f, g)))
+    check(rows == {((0, 0, 2), (0, 18, 0, 0)), ((0, 3, 0), (6, 9, 0, 3)),
+                   ((1, 1, 1), (6, 6, 6, 0)), ((2, 2, 0), (4, 6, 6, 1))}, rows)
+    for i in (1, 2, 3):
+        cuts = [x for x in product(range(max(i-1, 0), min(i, 2)+1), repeat=3)
+                if sum(x) == 2*i]
+        check(min(sum((-a) % 4 for a in x) for x in cuts) >= 6, cuts)
+    for i, j, C in product(range(1, 4), range(5), range(27)):
+        P = i+j
+        for X in range(6, 4*(C-P)+1):
+            V = 2*i+4*j+X
+            check(32*C+V+128 > 64*P or (48-V) % 8, (i, j, C, X))
+    print("kestrel: four profiles, transverse residue costs and final exclusion")
+
+
 def sora():
     # Local checks only: no extension to a global cover is assumed.
     from itertools import combinations_with_replacement as multisets
@@ -4155,6 +4181,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    kestrel()
     sora()
     pipit()
     oriole()

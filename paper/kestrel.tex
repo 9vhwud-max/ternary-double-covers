@@ -1,0 +1,213 @@
+\section{Six arbitrary minima force size 81}\label{app:kestrel}
+
+There are eighteen sections of codimension one in a ternary
+six-cube. We call a section of size $41$ a minimum, and write $K$
+for the total number of two-element sides in the cover.
+
+\begin{theorem}\label{th:kestrel}
+Six or more minima, in any positions, force $m\ge81$. This is sharp.
+If $m\le80$ then $6m+K\ge751$, and in particular $m=78$ requires
+$K\ge283$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{th:willow}, below $81$ only the pattern $(2,2,2)$
+remains. Let $H$ be these three axes, $R$ the remaining three. On
+each axis of $H$ call the two minimum letters selected. Write $e$
+for the point of $H$ with no selected letter. For a parent box write
+$p,r$ for its numbers of pairs on $H,R$, respectively. Summing
+section sizes on $H$ gives
+\begin{equation}\label{eq:kestrel-depth}
+                     3m+\sum p\ge3(41+41+42)=372 .
+\end{equation}
+By the compatibility of labels in Appendix~\ref{app:violet},
+in each selected plane the two remaining $H$-axes occupy either
+the two $A$ positions or the two $J$ positions, consistently across
+all six planes. Indeed, if an $A$ position is marked, the only
+possible third marked axis is its partner. Otherwise the two marks
+must be the $J$ positions: a marked $J$ excludes the centre.
+Reversing a marked pair fixes the corresponding positions in the
+opposite frame, and reversing again fixes the other selected letter.
+The names on $R$ need not be fixed in advance.
+
+\paragraph{The $A$ case: a common binary subcube.}
+In a selected plane the other two $H$-sides have equal pair flags
+by Theorem~\ref{th:thorn}. Every pair hits a selected letter,
+so $p=2$ is impossible. The 26 boxes paired on both transverse
+$H$-axes must therefore have $p=3$. Their total $R$-volume in the
+plane is
+\[
+                    4+4\cdot2+12\cdot4+6\cdot8=108.
+\]
+Fix a point on $R$. At most four of these squares can appear:
+they have area four each and the plane has double area $18$.
+As $108=27\cdot4$, this is equality at every point on $R$,
+for each of the six planes.
+
+In the resulting three-cube on $H$, let $z$ count the full pair
+boxes. For each such box let $\ell$ count the axes on which it
+omits the unselected letter. Its number of selected planes hit is
+$3+\ell$, and it contributes $2^\ell\ge2\ell$ incidences to the same
+eight selected points. Consequently
+\[
+                   16\ge 2(24-3z),\qquad 8z\le54.
+\]
+Hence $z=6$. For the numbers $y_i$ of boxes of rank $i$ in this
+three-cube we have $y_0+2y_1+4y_2=6$ and
+$9y_0+10y_1+6y_2\ge54$ by the three-dimensional price used in
+Appendix~\ref{app:thorn}. Thus $y_0=6$, $y_1=y_2=0$.
+
+Returning to the parent, only $p=0,3$ occur. The total $R$-volume
+for $p=0$ is $162$. On either selected letter of one fixed axis
+there are 15 such boxes of total $R$-volume $3\cdot2+12\cdot4=54$.
+These two lists are disjoint. The last letter still needs volume
+$54$, hence at least seven boxes. Thus at least $37$ boxes have
+$p=0$; \eqref{eq:kestrel-depth} now gives $m\ge81$.
+
+\paragraph{The $J$ case: pinned points.}
+Call the boxes with $(p,r)=(3,0)$ the \emph{core}, all boxes
+with $r=3$ the \emph{high} boxes, and the others \emph{low}.
+Write $Z$ for the number of core boxes. In each selected plane
+the support table on the other two $H$-axes and $R$ reads
+\[
+\begin{array}{c|rrrrrr}
+(\text{transverse rank},r)&(0,1)&(0,2)&(0,3)&(2,0)&(1,3)&(2,3)\\ \hline
+\text{count}&3&4&4&12&12&6 .
+\end{array}
+\]
+A box of rear rank zero meeting a selected plane belongs to the
+core: its transverse sides are pairs and cutting at a selected
+letter of one of them forces the third pair. A low box has $p\le1$.
+If $p=1$ both front singletons must be unselected, for otherwise
+the low box would have positive transverse rank at a selected cut.
+We call such a box a bridge.
+
+The seven low boxes of a selected plane occur at a single point
+of its two transverse axes. Indeed they are exactly the seven
+contributions pinned in Appendix~\ref{app:willow}, applied separately
+on each transverse axis. Thus every point $y\ne e$ of $H$ has
+either all seven (three of rear rank one, four of rear rank two)
+or none. Call the first kind weak. At a nonweak point different
+from $e$, the number of core occurrences is $6$ modulo eight,
+since the remaining volume on $R$ is supplied by high boxes.
+In each selected plane the core contributes $4\cdot12=48$
+occurrences. Eight nonweak points already require $48$, so each
+has exactly six and the weak point has none.
+
+\paragraph{Four integral profiles.}
+Write $w_i$ for the number of weak points with exactly $i$ selected
+letters, $W=w_1+w_2+w_3$. For the core let $n_\ell$ count boxes
+omitting the unselected letter on exactly $\ell$ front axes.
+The polynomial $(1+x)^{3-\ell}(2x)^\ell$ counts the front points
+hit by such a box according to their number of selected letters.
+Comparing coefficients and counting the six pins gives
+\[
+\begin{aligned}
+ w_1+2w_2+3w_3&=6,\\
+ 3n_0+2n_1&=6(6-w_1),\\
+ 3n_0+4n_1+4n_2&=6(12-w_2),\\
+ n_0+2n_1+4n_2+8n_3&=6(8-w_3).
+\end{aligned}
+\]
+In particular $n_0$ is the core count at $e$. The nonnegative
+integer possibilities are
+\[
+\begin{array}{c|c|c}
+(w_1,w_2,w_3)&(n_0,n_1,n_2,n_3)&Z\\ \hline
+(0,0,2)&(0,18,0,0)&18\\
+(0,3,0)&(6,9,0,3)&18\\
+(1,1,1)&(6,6,6,0)&18\\
+(2,2,0)&(4,6,6,1)&17 .
+\end{array}
+\]
+For instance, first choose $w_3=0,1,2$ and
+$2w_2\le6-3w_3$. Then
+$n_0+8n_3=12+6(w_2-w_1-w_3)$,
+$3n_0\le36-6w_1$ and $3n_0\ge6w_2-12w_1$.
+
+\paragraph{Bridges and their price.}
+Every bridge meets $e$. To see this, a bridge meets at least one
+weak point of the first shell, and hence $w_1>0$. By the table
+some core box meets $e$. Its pair on the bridge axis intersects
+the bridge pair. If their intersection contained a selected
+letter, the two boxes would meet the same weak point on $H$,
+which has no core. Thus the bridge connects $e$ to exactly one
+point of the first shell.
+
+Let $P$ be the number of bridges, $C$ the low count at $e$, and $V$
+the total rear volume of those $C$ occurrences. Then
+\[
+ P\le\min(C,7w_1),\quad V\ge2P,\qquad
+ n_0+V+8k=54,\quad n_0+C+k\ge11
+\]
+where $k$ counts the high boxes at $e$. The last bound uses the
+three-dimensional lower bound. Counting on all of $H$, the number
+of low boxes with $p=0$ is $7W+C-2P$, and the total six-dimensional
+volume of all low boxes is $22W+V$.
+
+For a high box let $h$ count the selected planes it hits with
+transverse rank zero. For any other box put $h=0$. We have
+$\sum h=24$ by the table. For a high box,
+$4p+h\le4+2^p$: the bounds on $h$ for $p=0,1,2,3$ are $3,2,0,0$.
+Give each parent box the price
+\[
+                     32(1-p)+2^{p+r}-8h .
+\]
+This is nonnegative for high boxes and equals $-56$ for a core
+box. The total is at most
+$32(4m-372)+1458-8\cdot24\le-398$. Substituting the two low counts,
+\begin{equation}\label{eq:kestrel-price}
+                   398+32C+246W+V\le56Z+64P .
+\end{equation}
+The first row is excluded by $C\ge5$ and $P=0$; the second by
+$P=0$. In the last row $C\ge P$, $V\ge2P$ would require
+$430\le30P$, whereas $P\le14$. Only $(1,1,1)$ remains, with
+\[
+                   128+32C+V\le64P,\qquad P\ge5.
+\]
+
+\paragraph{The last point and the shared rear axis.}
+All bridges meet the unique weak point $y$ in the first shell.
+Use its selected plane to name the rear axis $c$ supporting
+the three rank-one boxes. The four rank-two boxes are paired
+on the other two rear axes. In the rear three-cube at $y$, cutting
+$c$ at any letter gives double area $18$. All contributions except
+those of the three rank-one boxes are multiples of four. Thus
+exactly two of the three meet each letter.
+
+At any of the $23$ nonweak points different from $e$, the six
+core occurrences contribute exactly two to each letter of $c$:
+the other area is a multiple of four, so each letter requires at
+least two. The three weak points have no core. The total number
+of core hits at a fixed letter over all of $H$ is divisible by
+eight, since each core box covers eight front points. At $e$ the
+missing contribution lies between zero and six, and $46$ plus
+that contribution is a multiple of eight. It is therefore two
+here as well.
+
+Let $i,j$ count the bridges of rear ranks one and two, respectively.
+We have $i+j=P$, $1\le i\le3$, $j\le4$. At $e$ let $X$ be the
+volume contributed by the $C-P$ low boxes that are not bridges.
+For a letter $t$ on $c$ let $X_t$ be their area there and $A_t$
+the number of rank-one bridges there. Since these bridges are a
+sublist of the three at $y$,
+\[
+ \max(0,i-1)\le A_t\le\min(2,i),\quad
+ \sum_t A_t=2i,\quad \sum_t X_t=X,\quad A_t+X_t\equiv0\pmod4 .
+\]
+The congruence uses the two core points just proved, and the
+fact that the rank-two bridges are singleton on this same axis.
+If $i=1$, then $X_t\ge3A_t$. If $i\ge2$, all three $A_t$ are
+positive, so $X\ge12-2i$. Either way $X\ge6$.
+
+Now $X\le4(C-P)$, hence $C\ge P+2$. The price inequality forces
+$P=7$ and $C=9$. Thus $i=3,j=4$ and
+$28\le V=2i+4j+X\le30$, contradicting $6+V+8k=54$.
+
+This excludes both labels. The example of Appendix~\ref{app:violet}
+shows sharpness. With at most five minima the sum of the eighteen
+section sizes is at least $5\cdot41+13\cdot42=751$, as claimed.
+\end{proof}
+
+This improves the necessary rank threshold below $81$; it does
+not rule out all covers of size $78$.

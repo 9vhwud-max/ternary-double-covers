@@ -18,6 +18,15 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维任意六张最小切片的门槛（[附录 CO](paper/kestrel.tex)）
+
+[主定理](Ternary/KestrelThreshold.lean)：在六维精确双覆盖中，18 张五维切片只要任意 6 张有 41 个盒子，就至少需要 **81** 个盒子，且 81 可达到。原先剩下的 $(2,2,2)$ 分布已经排除。因此 $m\le80$ 时至多有 5 张最小切片，$6m+\sum kx_k\ge751$；78 盒候选必须有总秩至少 283。
+
+- [A 型](Ternary/KestrelASix.lean)：把六个方向与字母的组合放到同一个八点子立方体上计数，证明每条剩余三维纤维都恰有 6 个全双元素盒。
+- [J 型](Ternary/KestrelFour.lean)：按前面三个坐标中入选字母的个数分层，仅余四组整数解。[联合费用](Ternary/KestrelPrice.lean)将它们缩到唯一的第一层弱点，再利用[同一根后轴的三个余数](Ternary/KestrelResidue.lean)，逼出至少 6 单位的额外体积，与总量模 8 的限制矛盾。
+
+这并不证明无条件的 $f(6)\ge81$；没有六张最小切片的情形仍须处理。
+
 ## 低阶支撑的联合定价（[附录 CN](paper/sora.tex)）
 
 设 $x_k$ 为恰有 $k$ 个双元素侧的盒数。若 $x_0=0,\ x_1=3$，令 $r=\max(3(d-1)-x_2,0)$。在任意维数，[不限制二阶支撑图](Ternary/SoraStability.lean)就有
@@ -81,7 +90,7 @@ $c_{\min}=T+1+q-m.$
 [新定理](Ternary/WillowFive.lean) 将 81 盒门槛的条件从六张最优放宽到五张。对不同方向的切片取共同四维截面，按特定低秩支撑计数。在尚未排除的坐标角色下，$3\times3$ 计数矩阵必为置换矩阵的 7 倍。因此即使第六张切片不受最优性约束，也要分担同样的 7 个计数。
 
 - [联合不等式](Ternary/WillowBudget.lean)：设 $D_i$ 为沿轴 $i$ 的三张切片总盒数，则 $D_s+D_t+2D_j\le 4m+174$。若 $m\le80$，左边至少 495 而右边至多 494。
-- [全局限制](Ternary/WillowTripod.lean)：在 $m\le80$ 时，18 张切片中至多 6 张最优；6 张只能按 $(2,2,2)$ 分布。若有满方向则至多 5 张。78 盒候选的总秩至少 282。
+- [全局限制](Ternary/WillowTripod.lean)：在 $m\le80$ 时，18 张切片中至多 6 张最优；6 张只能按 $(2,2,2)$ 分布。若有满方向则至多 5 张。78 盒候选的总秩至少 282。后续[附录 CO](paper/kestrel.tex)排除了这一等号情形。
 
 ## 六维共享四维截面：两个方向同时取等的精确门槛（[附录 CG](paper/violet.tex)）
 
@@ -726,7 +735,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6202 个声明的公理依赖。5687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，107 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，259 个仅用 `propext`，1 个仅用 `Quot.sound`，102 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 6396 个声明的公理依赖。5849 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，115 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，282 个仅用 `propext`，1 个仅用 `Quot.sound`，103 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -753,6 +762,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CO](paper/kestrel.tex) proves that six minimum sections anywhere on the six-cube force at least 81 boxes. Below 81 there are at most five minima. For a putative 78-box cover the total rank must be at least 283.
 
 [Appendix CN](paper/sora.tex) gives a quadratic rank-three bound from the first three ranks. With no point boxes, three rank-one boxes and minimum rank-two cost, there must be at least $5(d-1)^2/6$ rank-three boxes. The stability theorem also handles excess rank-two cost without a matching assumption.
 
