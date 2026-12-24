@@ -1,0 +1,76 @@
+import Ternary.LyraGeometry
+
+/-! The sharp rank budget summed on any weighted collection of layers. -/
+namespace Ternary.Lyra
+open Lower Chart
+set_option maxHeartbeats 8400000
+set_option maxRecDepth 4096
+
+
+variable {d : Nat} {L : List (Box d)} (s : Scheme) (F : Nat → Nat)
+
+private def fee (L : List (Box d)) (i : Fin d) (c : Window d) :=
+  F (stars c + 1) * endpoint s.score s.g (units L c) i
+
+private def demand (L : List (Box d)) (i : Fin d) (c : Window d) :=
+  if axis c i = none then sum3 (fun v => fee s F L i (child c i v)) else 0
+
+private theorem collect (h : Double L) (c : Window d) :
+    144*s.g * F (stars c) ≤ 72*s.g * F (stars c) * (units L c).length +
+      sumI (fun i => demand s F L i c) := by
+  by_cases hz : units L c = []
+  · obtain ⟨i, hi, ho⟩ := odd_dir h c hz
+    have ht : 144*s.g * F (stars c) ≤ demand s F L i c := by
+      simp only [demand, hi, ite_true, fee, stars_child c i hi, child_edges L c hz i hi,
+        sum3, ← Nat.mul_add]
+      rw [Nat.mul_comm (144*s.g)]
+      apply Nat.mul_le_mul_left
+      apply odd_endpoint s _ _ (edge_pair L c i) (even_degrees h c hz i hi) ho
+      intro j hj
+      refine ⟨axis c j, ?_⟩
+      intro b hb
+      have hp := of_decide_eq_true (List.mem_filter.mp hb).2
+      exact edge_compatible i hi hp.1 hp.2 j hj
+    exact Nat.le_trans (Nat.le_trans ht (sumI_ge (fun i => demand s F L i c) i)) (Nat.le_add_left _ _)
+  · have he := even_units h c
+    have := List.length_pos_iff.mpr hz
+    have hm := Nat.mul_le_mul_left (72*s.g * F (stars c)) (show 2 ≤ (units L c).length by omega)
+    grind
+
+private theorem sum_fee (c : Window d) (L : List (Box d)) :
+    72*s.g*F (stars c)*(units L c).length + sumI (fun i => fee s F L i c) ≤
+    total (units L c) (fun b => 72*s.g*F (stars c) + F (stars c+1)*s.score (pairs b)) := by
+  unfold fee endpoint
+  rw [sumI_mul, sumI_swap, total_plus, total_const, total_scale]
+  apply Nat.add_le_add_left
+  apply Nat.mul_le_mul_left
+  apply total_le
+  intro b _
+  by_cases h : (units L c).length = 2
+  · simp only [h, ite_true, sumI_mul]
+    exact Nat.div_mul_le_self _ _
+  · simp only [h, ite_false, sumI_mul, sumI_pairs]
+    exact floor s _
+
+theorem layer (h : Double L) :
+    allWeight d (fun t => 144*s.g*F t) 0 ≤
+      total L (fun b => 2^pairs b * costWeight (d-pairs b)
+        (fun t => 72*s.g*F t + F (t+1)*s.score (pairs b)) 0) := by
+  have hj (i : Fin d) : census 1 1 (demand s F L i) ≤ census 1 1 (fee s F L i) := by
+    have ht := transport 1 1 i (fee s F L i)
+    simp only [Nat.one_mul] at ht
+    unfold demand
+    rw [ht]
+    apply census_mono
+    intro c
+    split <;> omega
+  have hh := sumI_mono hj
+  rw [← census_sumI, ← census_sumI] at hh
+  have hu := census_mono 1 1 (collect s F h)
+  rw [census_add] at hu
+  have htotal := Nat.le_trans hu (Nat.add_le_add_left hh _)
+  rw [← census_add] at htotal
+  rw [← layer_total, ← layer_units L (fun k t => 72*s.g*F t + F (t+1)*s.score k)]
+  exact Nat.le_trans htotal (census_mono 1 1 fun c => sum_fee s F c L)
+
+end Ternary.Lyra

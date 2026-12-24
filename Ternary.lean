@@ -164,10 +164,12 @@ import Ternary.PipitOptimum
 import Ternary.SoraStability
 import Ternary.KestrelThreshold
 import Ternary.LinnetRepair
+import Ternary.LyraPeak
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Lyra.necessary`, `attained`, `lower12`–`lower28`: sharp endpoint rates at every rank.
 * `Ternary.Linnet.sharp`, `lower8`–`lower20`: sharp five-dimensional price, higher bounds from 270 and 503.
 * `Ternary.Kestrel.six_marks`, `Ternary.Kestrel.floor751`: six minimum sections force size 81.
 * `Ternary.Sora.quadratic`, `Ternary.Sora.stability`: joint rank-three prices at rank one equal to three.

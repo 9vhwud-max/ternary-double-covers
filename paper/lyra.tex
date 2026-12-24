@@ -1,0 +1,177 @@
+\section{Sharp endpoint prices in every rank}\label{app:lyra}
+
+We can replace the finite table and the linear tail of
+Appendix~\ref{app:nonlinear} by one formula. The price is forced
+by triangles in actual exact double covers. We normalize the demand
+at an empty window to one. Write
+\[
+  2k+1=3v_k+r_k,\qquad 0\le r_k<3,\qquad
+  D_k=3v_k+3-r_k .
+\]
+At a mark of rank $k$ in a two-mark window, divide the budget $S(k)$
+equally among the $x$ productive directions, paying nothing if $x=0$.
+
+\begin{theorem}\label{th:lyra}
+The coordinatewise least nonnegative budgets which pay for every
+three-edge odd direction at every empty window of every double cover are
+\[
+                \boxed{\displaystyle S(k)=\frac{v_k(v_k+1)}{2D_k}.}
+\]
+They suffice also for all larger odd families, with a suitable
+payment at heavy windows. The resulting lower bounds include
+\[
+\begin{array}{c|rrrrrr}
+d&12&13&14&15&16&17\\ \hline
+f(d)\ge&3334&6314&12000&22873&43756&83923\\[3pt]
+d&18&19&20&21&22&23\\ \hline
+f(d)\ge&161284&310460&598833&1157704&2240278&4339927\\[3pt]
+d&24&25&26&27&28\\ \hline
+f(d)\ge&8419976&16354371&31791221&61854801&120484031
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+We first show why each price is necessary.
+Fix $k\ge1$. Let $x,y,z$ consist of $3-r_k$ copies of $v_k$ and
+$r_k$ copies of $v_k+1$. Each entry lies between $1$ and $k$.
+In dimension $k$ take three all-pair boxes $A,B,C$. In the first
+coordinate they omit $0,1,2$, respectively. Fill the other $k-1$
+coordinates by the following columns of omitted letters:
+\[
+\begin{array}{c|ccc}
+ (A,B,C)&(0,0,1)&(0,1,0)&(1,0,0)\\ \hline
+ \text{multiplicity}&k-x&k-y&k-z .
+\end{array}
+\]
+These multiplicities sum to $k-1$. No point belongs to all three
+boxes. On the line with tail $(2,\ldots,2)$ every point is covered
+twice. Thus we can fill the remaining deficits with point boxes
+without touching that line. The line is an empty window, meaning
+it has no one-point traces. At its three vertices the productive
+counts for $AB,AC,BC$ are exactly $x,y,z$. Consequently any candidate
+budget $T$ must have
+\[
+ 1\le 2 T(k)(1/x+1/y+1/z)
+    = 2 T(k)\frac{D_k}{v_k(v_k+1)} .
+\]
+This proves necessity even if each divided payment is rounded down.
+For $k=0$ the claimed budget is zero.
+
+\paragraph{A uniform lower estimate for each share.}
+For convenience multiply all prices by $144$, writing $B_k=144S(k)$.
+The identity
+\[
+   (16k+8)D_k=72v_k(v_k+1)+8r_k(3-r_k)
+\]
+shows that $16k+4\le B_k\le16k+8$ for $k\ge1$, since $D_k\ge4$.
+For $k\ge3$ we have $D_k\ge8$ and hence $B_k\ge16k+6$.
+In particular the budgets are increasing. At a window with at
+least four marks pay $15$ on every pair side. This fits the budget.
+An odd family of at least five edges supplies at least ten endpoints.
+Each pays at least $15$: at a vertex of degree two the direction
+is productive. This suffices for demand $144$.
+
+\paragraph{A triangle with equal least ranks.}
+Use $a\le b\le c$ and $x,y,z$ as in
+\eqref{eq:pairwise-triangle}. Write $P=(B_a+B_b)/x$,
+$Q=(B_a+B_c)/y$, $R=(B_b+B_c)/z$. Suppose first $a=b$. For every
+positive integer $w$ and $v=v_a$,
+\[
+ (2v+1)w\le v(v+1)+w^2,
+ \qquad D_a B_a/w\ge72(2v+1-w).
+\]
+These inequalities use $(w-v)(w-v-1)\ge0$. Adding the six
+contributions gives
+\[
+ D_a(P+Q+R)\ \ge\ 144\bigl(3(2v+1)-x-y-z\bigr)\ \ge\ 144D_a,
+\]
+since $x+y+z\le2a+1$.
+
+\paragraph{Unequal least ranks.}
+Suppose $a<b$ and put $m=a+b+1$. If $b\ge3$, the preceding lower
+estimates give
+\[
+ Px\ge16m-e,\qquad Qy\ge16m-e,\qquad Rz\ge16m+2e
+\]
+with $e=6$, using $c\ge b\ge a+1$ in the third inequality. For
+$(a,b)=(1,2)$ the same assertions hold with $e=4$ because
+$B_1=24$ and $B_2=36$.
+
+The key is to allow opposite errors on the two sides of the
+integer tangent. For integers $m,w$ and $0\le j\le16$ we have
+\[
+  32mw+jm\le16m^2+16w^2+jw .
+\]
+Indeed $16(m-w)^2\ge j(m-w)$. Substitute $(m,3x,e)$ and $(m,3y,e)$
+for $(m,w,j)$, and reverse the order in the last substitution,
+using $(3z,m,2e)$. With the three bounds above this gives
+\[
+\begin{aligned}
+ 96m&\le Pm+144x+3e,\\
+ 96m&\le Qm+144y+3e,\\
+ 96m+6e&\le Rm+144z.
+\end{aligned}
+\]
+The errors cancel. As $x+y+z\le m$, we get $P+Q+R\ge144$.
+This argument has no rank cutoff.
+
+\paragraph{Integer implementation.}
+Given a finite horizon $h$, multiply the prices just used by
+$g=h!\prod_{k=1}^hD_k$. Then $gB_k$ is an integer divisible by
+every positive $x\le k\le h$. In Lean a scheme with budget $F_k$
+in units of $1/(144g)$ is admitted whenever
+\[
+     72g v_k(v_k+1)\le \lfloor F_k/x\rfloor xD_k
+                \qquad(1\le x\le k).
+\]
+The proof above applies directly, using these lower estimates
+on the payments. Conversely, testing on the completed triples
+gives $72g v_k(v_k+1)\le F_kD_k$. The construction realizes
+equality simultaneously through $h$; ranks above $h$ can simply
+be assigned $72g v_k(v_k+1)+k$.
+
+\paragraph{From local payments to lower bounds.}
+For the table we use $g=52389924889302000$, checking the divisibilities
+through $28$ in the kernel. In dimension $d$, the layer with $t\ge1$
+stars gives the inequality
+\[
+  \sum_{k=0}^d 2^k
+       \left(72g\binom{d-k}{t}+F_k\binom{d-k}{t-1}\right)x_k
+  \ \ge\ 144g\binom dt 3^{d-t}.
+\]
+Here $x_k$ counts rank-$k$ occurrences. Each nonempty window pays
+from two or more marks at that window. Each empty one collects
+from its children along an odd direction. A child pays at most once
+per direction, and a fixed box has $2^k\binom{d-k}{j}$ marks on
+layer $j$. This proves the inequality.
+
+We lift such rows and size bounds by the section recurrence in
+Appendix~\ref{app:linnet}. For example, in dimension $12$ use
+$87520676540998615040$ copies of the bound $270$ at dimension $8$,
+add $188$ copies of layer $9$ at dimension $10$, and add the
+following layers at dimension $12$:
+\[
+\begin{array}{c|rrrrrr}
+ t&4&5&6&7&8&10\\ \hline
+ \text{copies}&211&151&368&592&122&6170
+\end{array}
+\]
+The coefficient at rank $k$ is at most $M+A2^k$, where
+\[
+ M=9072546700694093862884688,\qquad A=2340002688709340480427.
+\]
+The right side is exactly
+\[
+  3333M+2\cdot3^{12}A+882054663325490029020282.
+\]
+By the volume identity this proves the first entry.
+The other integer certificates are checked in the same
+way by \texttt{Lyra.lower13} through \texttt{Lyra.lower28}.
+\end{proof}
+
+Optimality concerns the equal division of a rank budget at a mark
+and the demand on each individual triangle. It is not an optimality
+claim for methods which track compatibility across windows, nor
+an upper bound on $f$. The completed triples can contain many
+point boxes away from the designated line.
