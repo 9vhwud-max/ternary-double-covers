@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 4926
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5087
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -390,8 +390,30 @@ jobs:
           grep -Fxq "'Ternary.Spruce.Net.flip' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Spruce.Net.reverse' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Spruce.Net.mirror' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5295
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5295
+          grep -Fxq "'Ternary.Thorn.fill_frame' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Thorn.merge' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.combine_done' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.consume' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Registered.row' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Registered.goal' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Mat.order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.augmented' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Band.swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Band.swapTail' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.alternatives_in' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Fair.allowed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Fair.points' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Fair.full' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Thorn.grade_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Rated.leftover' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.check_all' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Thorn.Seen.low' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.tips' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Thorn.band_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Thorn.Band.padTot' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Thorn.Band.padID' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5478
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5478
 
   independent-checks:
     runs-on: ubuntu-latest

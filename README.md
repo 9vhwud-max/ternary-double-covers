@@ -18,6 +18,21 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维最优覆盖的唯一支撑表（[附录 CE](paper/thorn.tex)）
+
+对任意 41 盒五维精确双覆盖，可将坐标命名为 $a,b,c,j,i$，使每个盒子的**双元素侧所在坐标集合**只可能取下列七种值：
+
+| 支撑 | $c$ | $ab$ | $abc$ | $ij$ | $abcj$ | $abci$ | $abcij$ |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| 盒数 | 3 | 4 | 4 | 12 | 6 | 6 | 6 |
+
+因此，按双元素侧个数的秩向量恰为 **$(0,3,16,4,12,6)$**，总标记数恰为 **125**。这里的唯一性允许坐标重排，不表示实际盒子及其字母只有一个等价类。
+
+证明选取具有 21 盒切片的最窄轴，在同一三维截面上比较两个切片次序。三个剩余轴还必须分摊同一张表，不能分别挑选有利的盒数。最后两种分配中，一种违反空轴的奇偶费用约束。
+
+- [同一三维截面](Ternary/ThornCross.lean) · [六个宽度分支的汇合](Ternary/ThornAnswer.lean) · [实际盒族到枚举的归约](Ternary/ThornMap.lean)
+- [秩与总标记数](Ternary/ThornResult.lean) · [完整支撑定理](Ternary/ThornSupport.lean)。Lean 内核直接检查所有枚举及中间表，不依赖 Python。
+
 ## 共享三轴支撑：九维提高到 498（[附录 CD](paper/spruce.tex)）
 
 五维精确双覆盖只要满足 $(x_0,x_1,x_2)=(0,3,8)$，便有 **$x_3\ge16$**，不限制总盒数。$x_k$ 表示恰有 $k$ 个双元素侧的盒数。排除 $x_3=14$ 时，五个切片方向合用十个三轴支撑计数。每两个低费用方向确定其中九项，总和确定最后一项。全部候选都迫使某个实际切片中的秩二计数既为零又为正。
@@ -30,7 +45,7 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 没有点盒时，若秩一盒至多 5 个，可以先把任选轴集内部的秩二盒全数预留，再给集合外每个没有秩一盒的轴分配 2 个单位；秩一盒至多 7 个时可分配 1 个单位。这个定理不限制维数。奇偶版还允许任意多个秩一盒数为 2 的方向。
 
-五维 41 盒覆盖中，双元素侧总数至多 **127**，达到 127 只可能具有秩向量 $(0,3,14,5,14,5)$，尚未据此断言它能实现。若 $x_0=0$，则 $x_1=5$ 或 $7$ 时分别有 $x_2\ge11$ 或 $6$。另得到 $13x_0+10x_1+6x_2+2x_3\ge124$，以及五维任意盒数 $m$ 的不等式 $192m+181x_0+122x_1+68x_2+24x_3\ge9310$。
+五维 41 盒覆盖中，双元素侧总数至多 **127**，达到 127 只可能具有秩向量 $(0,3,14,5,14,5)$；附录 CE 已排除此候选，并证明恰为 125。若 $x_0=0$，则 $x_1=5$ 或 $7$ 时分别有 $x_2\ge11$ 或 $6$。另得到 $13x_0+10x_1+6x_2+2x_3\ge124$，以及五维任意盒数 $m$ 的不等式 $192m+181x_0+122x_1+68x_2+24x_3\ge9310$。
 
 Lean：[集合预留](Ternary/RowanRent.lean) · [奇偶估计](Ternary/RowanShape.lean) · [九个候选](Ternary/RowanNine.lean) · [第二条价格](Ternary/RowanSharp.lean)。
 
@@ -629,7 +644,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5295 个声明的公理依赖。4926 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，61 个仅用 `propext` 和 `Quot.sound`，39 个仅用 `propext` 和 `Classical.choice`，187 个仅用 `propext`，1 个仅用 `Quot.sound`，81 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 5478 个声明的公理依赖。5087 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，65 个仅用 `propext` 和 `Quot.sound`，46 个仅用 `propext` 和 `Classical.choice`，195 个仅用 `propext`，1 个仅用 `Quot.sound`，84 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 以下是**可选的独立交叉检验**（Python 3.10+ 标准库）。最后两个脚本分别按支撑和点集重新排除四维候选，最后一个耗时较长。所有脚本都不向 Lean 提供证明数据。
 
@@ -654,6 +669,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CE](paper/thorn.tex) determines the complete pair-support table of every 41-box double cover in dimension five up to permutation. Its rank vector is $(0,3,16,4,12,6)$. This does not classify the letter choices.
 
 [Appendix CD](paper/spruce.tex) rules out fourteen rank-three boxes at profile $(0,3,8)$ by comparing actual carriers across five cuts. In dimension nine the new lower bound is 498.
 

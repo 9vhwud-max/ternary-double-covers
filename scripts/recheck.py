@@ -1151,6 +1151,82 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def thorn(orbits):
+    """CE: ordinary tuple arithmetic for the final transverse test and a sharp example."""
+    from itertools import permutations, product, combinations_with_replacement
+    from collections import Counter
+
+    def pack(x, width):
+        return tuple(sum(x[b+j] for j in range(1 << width) if bin(j).count("1") == k)
+                     for b in range(0, 16, 1 << width) for k in range(width+1))
+
+    full = set()
+    for p in permutations(range(4)):
+        perm = [sum(1 << p[j] for j in range(4) if i >> j & 1) for i in range(16)]
+        full.update(tuple(x[i] for i in perm) for x in orbits)
+    assert len(full) == 345
+    js, rs = set(), set()
+    for x in full:
+        b, r = pack(x, 3), pack(x, 2)
+        if b[0]+b[4] >= 6 and b[3]+b[7] >= 6:
+            js.add(b)
+        if r[3]+r[9] >= 3 and r[2]+r[8] >= 4 and r[5]+r[11] >= 4:
+            rs.add(r)
+    assert len(js) == 5 and len(rs) == 56
+
+    def le(x, y):
+        return all(a <= b for a, b in zip(x, y))
+
+    def transverse(o, t):
+        # o counts singleton masks on this axis, t opposite pair masks.
+        a = (0, 3-o, t, 0, 0, 0, 0, 0, 0, 12, 0, 0)
+        b = (o, 4-t, 4, 0, 0, 6, 0, 0, 6, 0, 0, 6)
+        cap = tuple(i+j for i, j in zip(a, b))
+        total = tuple(i+2*j for i, j in zip(a, b))
+        n = sum(total)
+        if not 66 <= n <= 68:
+            return False
+        rows = [v for v in rs if le(v, cap)]
+        if n == 68:
+            return bool(rows)
+        for l, r in combinations_with_replacement(rows, 2):
+            last = tuple(i-j-k for i, j, k in zip(total, l, r))
+            if min(last) >= 0 and le(last, cap) and (n == 67 or last in rs):
+                return True
+        return False
+
+    tips = [(o, t) for o, t in product(range(4), range(5)) if transverse(o, t)]
+    candidates = [g for g in combinations_with_replacement(tips, 3)
+                  if sum(x for x, _ in g) == 3 and sum(y for _, y in g) == 4]
+
+    def pay(g, i):
+        s = g[i][0]
+        for j, (c, _) in enumerate(g):
+            if i != j:
+                f = g[3-i-j][1]
+                if c+f >= 3 and (g[i][0] or c+2*f != 4):
+                    s += (c+2*f)//3
+        return s >= 3
+
+    winners = [g for g in candidates if all(pay(g, i) for i in range(3))]
+    assert winners == [((0, 0), (0, 0), (3, 4))]
+
+    # Negative side codes are complements, -(a+1) omits letter a.
+    ring = [(-3, -1), (-3, -2), (-1, -3), (-2, -3)]
+    boxes = [(i, i, i)+v for i in range(3) for v in ring]
+    boxes += [w+v for w in permutations((-1, -2, -3))
+              for v in [(-3, -3), (-3, 2), (2, -3)]]
+    boxes += [v+(i, 2, 2) for v in ring for i in (2, -3)]
+    boxes += [(2, 2, i, 2, 2) for i in (-1, -2, -3)]
+    for p in product(range(3), repeat=5):
+        assert sum(all((x == y if x >= 0 else y != -x-1) for x, y in zip(b, p))
+                   for b in boxes) == 2
+    counts = Counter(sum(1 << i for i, a in enumerate(b) if a < 0) for b in boxes)
+    assert counts == {4: 3, 3: 4, 7: 4, 24: 12, 15: 6, 23: 6, 31: 6}
+    print("Appendix CE: transverse tips / triples / priced / sharp five-cover:",
+          len(tips), len(candidates), len(winners), len(boxes))
+
+
 def spruce():
     """Independent check for CD: use all 10-entry compositions, not pairs of rows."""
     from itertools import combinations, product
@@ -3626,6 +3702,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    thorn(twenty_two)
     spruce()
     rowan()
     quill(twenty_two)

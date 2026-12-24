@@ -1,0 +1,139 @@
+\section{The unique support table in dimension five}\label{app:thorn}
+
+For a box occurrence let its support be the set of coordinates on
+which its side has size two. This forgets the letters, but retains
+more than the rank. Write $N(S)$ for the multiplicity of support $S$.
+
+\begin{theorem}\label{th:thorn}
+In every exact double cover of the ternary five-cube by $41$ boxes,
+the axes can be named $a,b,c,j,i$ so that the only nonzero
+multiplicities are
+\[
+\begin{array}{c|rrrrrrr}
+ S & c & ab & abc & ij & abcj & abci & abcij\\ \hline
+ N(S)&3&4&4&12&6&6&6 .
+\end{array}
+\]
+Here juxtaposition denotes a set. In particular
+$(x_0,\ldots,x_5)=(0,3,16,4,12,6)$ and $\sum_k kx_k=125$.
+\end{theorem}
+
+This is uniqueness of the support table up to coordinate permutations,
+not uniqueness of the labelled boxes. We give the reduction and the
+finite verification. The key is that different cuts share an
+\emph{actual three-face}, not just a total volume.
+
+\begin{proof}
+\textit{Choice of axes.}
+The width $n_i$ is the sum of the three section sizes along $i$;
+it equals $41$ plus the number of pairs on $i$. Among the axes
+admitting a section of size $21$, choose one of minimum width $n$.
+Such a section exists by Appendix~\ref{app:quill}. All other
+widths are at least $b_0=\min(n,66)$. Since their sum including $n$
+is $205+K$, with $K=\sum kx_k\le127$ by Appendix~\ref{app:rowan},
+we have
+\[
+ 63\le n\le68,\qquad n+4b_0-205\le K.
+\]
+Name the chosen axis $i$ and the special axis of its minimum
+section $j$. Call the remaining triple $R$. In that section the
+only supports are $j,R,Rj$, of sizes $9,6,6$ respectively.
+
+\textit{Shared three-faces.}
+Cut this minimum section on $j$. Only the empty and full supports
+can remain, of multiplicities $u,v$ with $u\le9$ and $u+8v=54$.
+Thus $(u,v)=(6,6)$ for each letter. On any $r\in R$ the width
+of the minimum section is $33$, so all three children have size $11$.
+The three-dimensional minimum table and the available supports
+force multiplicities $3,4,4$ on $j,R\setminus r,(R\setminus r)j$.
+Reading these same three-faces in the opposite order gives lower
+bounds on projections of \emph{every} child on $j$ or $r$.
+
+More explicitly, for each cut let $A,B$ be the projected support
+tables of boxes with respectively a singleton or a pair on that
+axis. The three child tables sum to $U=A+2B$, and each lies below
+$V=A+B$ entrywise. These statements survive grouping entries.
+For each child on $j$ forget the remaining axis $i$ and group by
+rank on $R$. The entries at ranks zero and three must each be
+at least six. For a child on $r$ forget $i$ but retain $j$; the
+three entries specified above must be at least $3,4,4$. Applying
+these tests to the four-dimensional tables leaves just one grouped
+label of size $21$ in each case. At size $22$ the two lists have
+respectively five and fifty-six labels, before forgetting $i$.
+These are necessary conditions, not assertions of realizability.
+
+\textit{Finite reduction.}
+Let $F=(A_0,A_j,A_i,A_{ij})$, each column recording four
+multiplicities indexed by the rank $0,1,2,3$ on $R$ with the
+indicated intersection with $\{i,j\}$. We describe the main tests
+in the kernel enumeration; auxiliary filters also have forward
+proofs. A four-dimensional child $y$ of size $m$ pays
+\[
+  7y_0+6y_1+4y_2\ge46,\quad 3y_0+2y_1\ge6,\quad 2m+y_4\ge48.
+\]
+For the last inequality use the small tables for $m=21,22$,
+and $8m+8y_4=162+7y_0+6y_1+4y_2$ thereafter.
+The nine children along $i,j$ also pay the three-dimensional
+price $9x_0+10x_1+6x_2\ge54$ individually. Its sum is the
+scalar product of $(9,10,6,0)$ with $A_0+2A_j+2A_i+4A_{ij}$.
+
+\begin{enumerate}
+\item Enumerate the six ranks by size $41$, volume $486$ and
+the previous inequalities in \texttt{eligible}. Enumerate the
+degrees on $i$ within ranks one through four, using the known
+width. The minimum child fixes one summand of $U$. When the second
+smallest child is known to have size at most $22$, try all its
+allowed labels and obtain the last one by subtraction. Otherwise
+retain an unrestricted remainder. Split the counts by the bit $j$,
+enforcing the caps, prices and row tests on both axes.
+\item For a residual cut, in each column $(z,o,t,h)$ let $p$
+count the singleton masks on the cut direction and $q$ the
+two-element masks missing it, within $R$. The two projected columns
+are exactly
+\[
+   (z,o-p,q),\qquad(p,t-q,h).
+\]
+Thus across the three residual directions the four pairs $(p,q)$
+must sum columnwise to $(o,t)$. This last common constraint would
+be lost by testing the three directions independently.
+\item Pooling offers an inexpensive preliminary test. For example,
+the sum of the three $U$ columns above is $(3z+2o,2o+4t,t+6h)$.
+If no $21$ label fits the common upper envelope
+$(z+o,o+t,t+h)$ and the remaining widths sum to $198$,
+all nine labels have size $22$. Each entry of their average must lie
+between the extreme values on that list. Moreover each cut preserves
+the four projected volumes $z+2o+4t+8h$. The implementation uses
+these conditions before enumerating the residual choices.
+\end{enumerate}
+
+The six kernel checks \texttt{width63} through \texttt{width68}
+exclude every outcome except
+\[
+ F=\big((0,3,4,4),(0,0,0,6),(0,0,0,6),(12,0,0,6)\big).
+\]
+The intermediate lists are stored as integers for economy. Their
+equalities to the enumerations are checked too. In particular we
+do not assume a list supplied by a search program to be exhaustive.
+
+\textit{Ungrouping.}
+Only the first column can have nonzero $(p,q)$. In it the residual
+test returns
+\[
+ (0,0),(0,1),(1,0),(2,1),(2,2),(3,2),(3,4).
+\]
+The entry $p=1$ is impossible since $x_0=0$. The sums $3,4$
+leave, up to order, $(0,0),(0,0),(3,4)$ or
+$(0,1),(0,1),(3,2)$. In the latter case take a direction with
+$p=0$. Its edge to the centre has multiplicity one, and the edge
+to the other blank direction has multiplicity two. In the row
+price of \texttt{Wren.row\_price}, these can contribute only
+$\lfloor(3+2)/3\rfloor=1$ and zero, respectively. The latter
+uses the forbidden total four on a blank row. There are no
+other contributions and three are required. This excludes the
+second case and proves the theorem.
+\end{proof}
+
+As a separate check, \texttt{scripts/recheck.py} recomputes
+the two short lists and the residual test using ordinary tuples.
+It also verifies a sharp example pointwise.
+The Lean proof does not use this check.
