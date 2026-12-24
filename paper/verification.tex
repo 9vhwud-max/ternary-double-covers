@@ -1,6 +1,6 @@
 \section*{Verification and scope}
-The main Lean~4.37.1 project uses the standard library with no external
-packages. A word of length $d$ is an iterated product with
+The main Lean~4.37.1 project imports only \texttt{Init} and its own
+modules, with no external packages. A word of length $d$ is an iterated product with
 $d$ coordinates, ending in the unit type. A side specifies either its
 unique letter or its unique omitted letter. The function \texttt{hit}
 multiplies the coordinate indicators; \texttt{tally} sums over a list.
@@ -741,6 +741,12 @@ The integral profiles are in \texttt{four\_cases}, the common price
 in \texttt{deficit}, and the transverse cuts in \texttt{centre\_stripe},
 \texttt{Pin.mod4} and \texttt{Pin.unpaid}. The conclusions are
 \texttt{sharp\_threshold}, \texttt{mark\_five} and \texttt{floor751}.
+
+Appendix~\ref{app:linnet} is formalized in \texttt{Linnet}.
+The theorems \texttt{price} and \texttt{sharp} include the lower price
+and an explicit equality example. The bounds \texttt{lower8} through
+\texttt{lower20} use integer certificates. The repair results are
+\texttt{nine\_repair}, \texttt{repair\_edge} and \texttt{repair\_necessary}.
 
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older

@@ -1,0 +1,101 @@
+\section{A sharp price from the volume residue}\label{app:linnet}
+
+\begin{theorem}\label{th:linnet}
+Every exact double cover of the five-cube satisfies
+\[
+             H=41x_0+34x_1+20x_2+8x_3\ \ge\ 390.
+\]
+This is best possible without a size restriction. The following
+lower bounds hold for the original problem:
+\[
+\begin{array}{c|rrrrrrr}
+d&8&9&10&11&12&13&14\\ \hline
+f(d)\ge&270&503&940&1767&3332&6303&11957\\[3pt]
+d&15&16&17&18&19&20\\ \hline
+f(d)\ge&22766&43448&83097&159304&306108&589196
+\end{array}
+\]
+In dimension nine any parity repair satisfies $m+|R|\ge535$.
+\end{theorem}
+
+\begin{proof}
+Write $a,b,c,t,e,f$ for the ranks in dimension five. The point
+count $a$ is even, and
+\[
+ H-486=40a+32b+16c-16e-32f.
+\]
+Thus $H\equiv6\pmod{16}$. If the claimed price fails then $H\le374$.
+Subtract $35a+38b+36c+24t\ge690$ from $3H$ to get
+$11a+8b+3c\le54$. The layer estimates
+$3a+2b\ge6$, $15a+14b+6c\ge90$ give $7a+2b\le18$.
+Testing $a=0,2$ and $a+2b+4c\equiv6\pmod8$ leaves just
+$(0,3,8)$ and $(0,3,10)$. At $c=8$ use $t\ge16$ from
+Appendix~\ref{app:spruce}; at $c=10$ use
+$3c+2t\ge52$ from Appendix~\ref{app:zinc}. Either gives $H\ge390$.
+
+\paragraph{An equality example.}
+In two dimensions let $X$ consist of the four all-pair boxes with
+omission words $01,02,10,20$. They cover twice except at $00$,
+which they miss. Let $P_j$ be the product partition using the
+singleton $\{0\}$ and its complement in each of $j$ positions,
+and let $D$ consist of all three pairs in one dimension.
+Concatenate
+\[
+       X\times P_3,\qquad
+       \{00\}\times X\times P_1,\qquad
+       \{0000\}\times D .
+\]
+The three supports are disjoint and exhaustive. There are
+$32+8+3=43$ occurrences, with ranks $(0,3,8,16,12,4)$ and price
+$390$. In particular, raising the constant term alone cannot close
+the nine-dimensional gap.
+
+\paragraph{The lift.}
+Use the operator $L_n$ of~\eqref{eq:slice}, which takes a fee $p$
+and bill $B$ from dimension $n-1$ to dimension $n$ by
+\[
+  p'_k=(n-k)p_k+2kp_{k-1},\qquad B'=3nB
+\]
+with the usual zero extension. A row at dimension $n$ can also add a
+nonnegative combination of the layer inequalities in
+Appendix~\ref{app:nonlinear}. Below, $[r:t]$ denotes the single
+layer $t$ at dimension $r$, with the integer normalization $50400$.
+Write $[r:0]$ instead for the \emph{size} bound at dimension $r$,
+and $[5:H]$ for the new row. Lift each named term separately to
+the target dimension before adding:
+\begin{align*}
+d=8:\quad&
+  61314[5:H]+941780729[7:0]+193[7:5]\\
+ &{}+243[8:4]+73[8:5]+2015[8:6]+3482[8:7],\\
+d=9:\quad&
+  126[5:H]+27099952[8:0]+18[8:7]+3[9:4]\\
+ &{}+9[9:5]+16[9:6]+19[9:7]+30[9:8].
+\end{align*}
+The size inputs are $145$ and then $270$. For the resulting fee
+$P$ and bill $B$ check every rank against $P_k\le U+v2^k$.
+The exact gaps in the last comparison are
+\[
+\begin{array}{r|r|r|r|r}
+ d & U & v & b & B-U(b-1)-2v3^d\\ \hline
+ 8 &13184335781&7366968&270&6187655\\
+ 9 &432469516&114666&503&8309852
+\end{array}
+\]
+so $m\ge b$ by volume. The same operations for $10\le d\le20$
+are given in \texttt{LinnetLift}, \texttt{LinnetRange},
+\texttt{LinnetHigh} and \texttt{LinnetTail}. All constants are
+integers. Each call to \texttt{certify} checks both the entire
+fee vector and the strictly positive gap in Lean.
+
+\paragraph{Repair boundary.}
+Use the exact bound $270$ on each of the three fixed sections and
+the modular bound $259$ on the singleton projection with two copies
+of $R$ appended. The four sizes sum to $2(m+|R|)$, at least
+$3\cdot270+259=1069$. At $m+|R|=535$ there is just one unit
+of slack. Either the three fixed sizes are all $270$ and the
+repaired size is $260$, or the fixed sizes are $270,270,271$
+in some order and the repaired size is $259$. In particular, a
+counterexample needs at least $24$ repair boxes on every axis, and
+at size $503$ at least $32$. The mixed-mask argument of
+Appendix~\ref{app:oak} also applies with the updated exact input.
+\end{proof}

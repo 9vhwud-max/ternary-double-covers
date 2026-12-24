@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Integer binomial estimates for the two possible signs of 2k-d.
 The fourth- and fifth-order remainders have one sign; no real logarithms. -/

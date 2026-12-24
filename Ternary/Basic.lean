@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Common model of the ternary cube. A list counts occurrences, not distinct boxes. -/
 namespace Ternary

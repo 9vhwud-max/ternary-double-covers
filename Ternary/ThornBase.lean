@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Numerical profiles admitted by size, volume and previous prices. -/
 namespace Ternary.Thorn

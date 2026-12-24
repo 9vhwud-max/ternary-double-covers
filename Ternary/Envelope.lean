@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-!
 # A discrete envelope for the triangle weights

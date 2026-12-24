@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Integer recurrence certificate. Values are in quarters of the
 per-box mark count, not in units of the tail mark count. -/

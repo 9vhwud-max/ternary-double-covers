@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Dyadic piecewise-linear potential and the dispersion of the four child sizes. -/
 namespace Ternary.MintEntropy

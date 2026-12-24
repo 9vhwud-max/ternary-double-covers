@@ -1,4 +1,4 @@
-import Std
+import Init
 
 /-! Two simultaneous tariffs for an even list on pure tricolour axes.
 All entries are integers in sixteenths. -/
