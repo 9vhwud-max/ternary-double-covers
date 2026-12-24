@@ -157,6 +157,7 @@ import Ternary.UmberRepair
 import Ternary.VioletBudget
 import Ternary.WillowTripod
 import Ternary.ElmEight
+import Ternary.JuncoLines
 
 /-!
 # Exact double covers by proper ternary boxes

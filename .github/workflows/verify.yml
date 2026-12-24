@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5225
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 5315
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -427,8 +427,18 @@ jobs:
           grep -Fxq "'Ternary.Elm.petalsCost' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Elm.pureTensor' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Elm.pureInsert' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 5631
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5631
+          grep -Fxq "'Ternary.Junco.twoOthers' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Junco.third' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Junco.exhaust' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.Edge.symm' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.Cross.symm' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.Cross.notEdge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.Edge.center' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.Cross.only' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Junco.total_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Junco.list_two' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 5731
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 5731
 
   independent-checks:
     runs-on: ubuntu-latest

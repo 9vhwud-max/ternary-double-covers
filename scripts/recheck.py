@@ -1151,6 +1151,55 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def junco():
+    """Check concrete interacting profiles, all sections and one split example."""
+    from collections import Counter
+
+    def cycle(n):
+        return [tuple(2 if i == j else int(j < i) ^ b for j in range(n))
+                for b in range(2) for i in range(n)]
+
+    def verify(rows):
+        d = len(rows[0])
+        support = Counter(p for w in rows for p in product(
+            *[[u for u in range(3) if u != v] for v in w]))
+        assert set(support.values()) == {2}
+        axes = range(d)
+        adj = [set() for _ in axes]
+        for i in axes:
+            for j in range(i):
+                if all(any(w[i] != a and w[j] != b for w in rows)
+                       for a, b in product(range(3), repeat=2)):
+                    adj[i].add(j)
+                    adj[j].add(i)
+        for i in axes:
+            for j in adj[i]:
+                assert adj[i] - {j} <= adj[j]
+        if max(map(len, adj)) == d-1 and d >= 2:
+            normal = len(rows) == 2*d
+            assert d >= 3 and (normal or (d, len(rows)) == (4, 9))
+            profile = [2, d-1, d-1] if normal else [3]*3
+            for i in axes:
+                assert sorted(Counter(w[i] for w in rows).values()) == profile
+            lines = sum(all(p[:i]+(v,)+p[i+1:] in support for v in (1, 2))
+                        for p in support for i in axes if p[i] == 0)
+            assert lines == (d*(2**d-2) if normal else 72)
+            assert 14*lines <= 9*(len(rows)-2)*2**d
+        return sorted(len(g) for g in adj)
+
+    examples = [cycle(d) for d in range(3, 10)]
+    examples.append([tuple(map(int, w)) for w in
+                     "1110 0011 2000 1201 2121 0220 0102 2212 1022".split()])
+    for rows in examples:
+        d = len(rows[0])
+        assert verify(rows) == [d-1]*d
+        for i, a in product(range(d), range(3)):
+            verify([w[:i]+w[i+1:] for w in rows if w[i] != a])
+    x, y = cycle(3), cycle(4)
+    assert verify([w+y[0] for w in x[1:]] + [x[0]+w for w in y[1:]]) == [2]*3+[3]*4
+    print("junco: 8 complete profiles, 138 sections and a 3+4 split")
+
+
 def elm():
     """Recount double points and odd windows independently, without splice prices."""
     nine = "1110 0011 2000 1201 2121 0220 0102 2212 1022".split()
@@ -3922,6 +3971,7 @@ if __name__ == "__main__":
     zinc()
     twenty_two = aster(*bp_faces)
     cedar(twenty_two)
+    junco()
     elm()
     willow()
     violet()

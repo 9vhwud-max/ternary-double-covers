@@ -1,0 +1,196 @@
+\section{The interaction graph of all-pair partial doubles}
+\label{app:junco}
+
+We now give an arbitrary-dimensional structural result for the model
+of Section~\ref{sec:fiber-pair}. Write $I$ for the $d$ axes, $L$ for
+the list of $m$ omission words, and $F$ for the number of complete
+lines of its support, summed over the axes. Every multiplicity is
+zero or two. All counts are of occurrences. In particular, a repeated
+word is not silently identified with a single occurrence.
+
+Join distinct axes $i,j$ when their projected omission pairs cannot
+be covered by one row and one column. Equivalently,
+\[
+ i\sim j\quad\Longleftrightarrow\quad
+ \forall a,b\ \exists w\in L:\quad w_i\ne a,\quad w_j\ne b .
+\]
+Call the opposite condition a \emph{cross} with centres $a,b$.
+An axis joined to all other axes is a universal pivot.
+
+\begin{theorem}\label{th:junco}
+Every connected component of this graph is complete. If $d\ge2$
+and there is a universal pivot, the graph is complete and exactly one
+of the following numerical profiles holds:
+\[
+\begin{array}{c|c|c|c}
+d&m&\text{omission counts on every axis, up to order}&F\\ \hline
+d\ge3&2d&(2,d-1,d-1)&d(2^d-2)\\
+4&9&(3,3,3)&72
+\end{array}
+\]
+In particular $14F\le 9(m-2)2^d$ under the pivot hypothesis.
+The classification here concerns profiles, not uniqueness up to
+relabelling of whole lists.
+\end{theorem}
+
+\subsection{Choosing a section with a universal pivot}
+
+Write $L_{j:a}$ for the list after fixing the point coordinate
+$j$ to $a$, thus deleting words with $w_j=a$ and ignoring axis $j$.
+Every such section is again a partial double. Call a column live
+if all three omission letters occur. If two occur, so must the
+third: two tail boxes intersect, and at that point the three class
+counts must be $000$, $111$, or a permutation of $200$.
+Consequently $i\sim j$ implies that $i$ stays live in all three
+$j$-sections. Each $i$-class then varies on $j$, so has size at least
+two.
+
+A cross $w_i=p$ or $w_k=q$ has a useful persistence property:
+for $t\ne q$, in $L_{k:t}$ every edge from $i$ to a third axis $j$
+survives. Indeed, in each $L_{j:b}$ the two $i$-letters different
+from $p$ survive the further cut $k:t$. This suffices for the edge.
+
+We prove the theorem by induction on $d$. If a pivot $i$ has two
+neighbours but is not universal, cut at a non-neighbour as just
+described. The two neighbours are joined by induction, hence also
+in the original list. It remains to prove the two profiles for
+a universal pivot. Each profile forces the complete graph, since
+the two largest column counts on any two axes sum to less than $m$.
+
+For $d\ge4$ choose $U=L_{j:\alpha}$, $j\ne i$, maximizing the
+retained degree of $i$ over all such cuts. We claim that $i$ is
+universal in $U$. Otherwise let $k$ be a remaining non-neighbour,
+with cross $w_i=p$ or $w_k=q$ in $U$. Let $t,u$ be the other two
+$k$-letters. In $L_{k:t}$ and $L_{k:u}$ every $i$-edge of $U$
+survives: first take the further section of $U$ and then undo
+the $j$-cut. Thus $j$ cannot be joined to $i$ in either, by
+maximality. Write the resulting three constraints as
+\[
+\begin{array}{rcl}
+ w_j\ne\alpha &\Longrightarrow& w_i=p\ \text{or}\ w_k=q,\\
+ w_k\ne t &\Longrightarrow& w_i=b\ \text{or}\ w_j=s,\\
+ w_k\ne u &\Longrightarrow& w_i=c\ \text{or}\ w_j=r .
+\end{array}
+\]
+Both $s,r$ differ from $\alpha$, since $i$ is live in $U$.
+If $s=r$, choose in $L_{j:s}$ an $i$-letter different from $b,c$;
+its $k$-letter must be both $t$ and $u$. Therefore $s\ne r$.
+Every $i$-letter in $U$ other than $p$ now belongs to $\{b,c\}$,
+so $p,b,c$ are distinct.
+
+Relabel $j$ by $\alpha,s,r\mapsto p,b,c$ and $k$ by
+$q,t,u\mapsto p,b,c$, respectively. The three constraints say that
+the resulting $i,j,k$ letters are pairwise distinct on every word:
+this follows by considering the nine possible $j,k$ pairs.
+In particular $w_i=p$ implies $w_k\ne q$. If $\ell$ were a neighbour
+of $i$ in $U$, it could not be joined to $k$ there, by induction.
+The $\ell,k$ cross must have the same $k$-centre $q$, since
+$i\sim\ell$ in $U$. Hence all words of $U$ with $w_i=p$ would
+have the same $\ell$-letter, a contradiction.
+
+Thus any fourth axis $\ell$ is another non-neighbour in $U$.
+Repeat the argument with $\ell$ instead of $k$. Both relabellings
+of $j$ coincide: each $j$-class varies on $i$, so there is at most
+one missing $i$-letter. Therefore the relabelled $k$ and $\ell$
+letters agree in all words, being the remaining third letter.
+This is impossible for two live columns: fixing one coordinate
+would leave exactly two omission letters on the other. This proves
+the claim.
+
+\subsection{The small colours of a normal section}
+
+Call the first profile, without the formula for $F$, normal.
+In two dimensions a pivot requires at least six words, impossible
+by Section~\ref{sec:fiber-pair}. In three dimensions it forces
+six, and each count is two. In four dimensions the preceding
+choice gives a six-word section, and at least two words were deleted.
+The eight- and nine-word columns in Section~\ref{sec:fiber-pair}
+give the result.
+
+We record a useful observation in any dimension at least three.
+If the two words of an $i$-class of size two differ on every other
+axis, then $i$ is universal. In a putative cross with $k$, the
+$i$-centre would have to be this class. Cutting at the $k$-centre
+leaves just one or both of its words. A singleton cannot be valid;
+if both survive they still differ on another axis, whereas a valid
+two-word list must be identical on the retained axes.
+
+Let $U$ be a normal section on $n\ge4$ axes in the induction.
+Each axis $k$ has a unique small colour $z_k$ of frequency two.
+Cutting at $z_k$ preserves the small pairs on every other axis
+and gives a normal list on $n-1$ axes. To see this, take any other
+axis $i$. Its two small-colour words differ everywhere else.
+Cut at the third $k$-letter to keep both. The preceding observation
+gives a universal pivot on $n-1$ axes. Induction gives a normal
+list, not the exceptional profile since a count of two remains.
+Thus exactly two occurrences were removed, identifying the cut as
+$z_k$. In particular the $n$ small pairs in $U$ are disjoint.
+
+\subsection{Recovering the deleted class}
+
+Suppose the original list has $n+1$ axes, $n\ge4$.
+Use the maximizing section $U=L_{j:\alpha}$ above. Its profile
+is normal: an exceptional section would require at least eleven
+words on five axes, excluded by Theorem~\ref{th:fiber-pair}.
+Call the deleted class $D$; split $U$ by the two other $j$-letters
+into classes $B,C$ of sizes $b\le c$. Then $2\le b\le c$,
+$b+c=2n$. For $k\ne j$ put $V_k=L_{k:z_k}$ and denote the losses
+from $B,C$ by $B_k,C_k$. The small pairs are disjoint, so
+\[
+ B_k+C_k=2,\qquad \sum B_k\le b,\qquad\sum C_k\le c .
+\]
+In particular both sum inequalities are equalities.
+
+The further $\alpha$-section of $V_k$ is normal on $n-1$ axes.
+If both alternate class sizes $b-B_k,c-C_k$ are at least two,
+then $j$ must be universal in $V_k$. Indeed all axes other than $j$
+are already joined to one another. By induction, if $j$ is not
+universal it has crosses with all of them, with the same $j$-centre.
+Each noncentral class would consist of identical projected words,
+so has size at most one. Two identical occurrences already use all
+capacity where they meet any word of the central class; that class
+is nonempty since the other axes vary.
+
+In the universal case $V_k$ is normal. An exceptional $V_k$ would
+have $n=4$ and three survivors in $D$, again requiring at least
+eleven original words. The normal profile shows that two words of
+$D$ survive and that $b-B_k=c-C_k=n-1$.
+As $c-C_k\ge n-2$, we have proved
+\[
+                 b-B_k\le1 \quad\text{or}\quad b-B_k=n-1 .
+\]
+If $b\le n-2$ then each $B_k\ge1$, contradicting $\sum B_k=b$.
+If $b=n-1$, each $B_k$ is zero except possibly when $n=4$, when
+it may also be two. Neither alternative allows a sum of $n-1$.
+Thus $b=c=n$ and every $V_k$ is normal with precisely two words
+of $D$ surviving.
+
+For $n=4$ the five-dimensional cap already implies $|D|=2$.
+For $n\ge5$, let $x\in D$ survive in $V_k$. It avoids every other
+small colour $z_i$: in $V_k$ the $j$-colour $\alpha$ is small, so
+cutting there preserves the small colour on $i$. In the common
+$(n-1)$-dimensional section this colour is unique, and is $z_i$
+by the same argument from $U$. Disjointness of small pairs in
+$V_k$ gives $x_i\ne z_i$.
+
+Consequently two words of $D$ avoid all the small colours, and
+any additional word would have all of them. Such an additional
+word would meet each of the other $2n+2$ words in at most two
+points, since they agree in at most one omission. Here we used
+disjointness in $U$, and there cannot be a second copy of that
+additional word in the presence of any other box. Its intersections
+with the other words must sum to its size $2^{n+1}$, but
+$2(2n+2)<2^{n+1}$. Thus $|D|=2$ in all cases.
+
+The two words of $D$ differ at every other coordinate: each edge
+at $j$ is visible in some $V_k$. On each $k$ they avoid $z_k$,
+so they add one to each of the two large counts of $U$ and none
+to its small count. This gives the normal profile, completing
+the induction.
+
+Finally the two projected words of a small class meet in just
+one point. The singly covered part of that class, hence its
+full-line count, is $2^d-2$. Sum over the axes. The exceptional
+value $72$ was proved in Section~\ref{sec:fiber-pair}.
+Substitution proves the inequality, checking $d=3,4$ separately
+and using $4d\ge18$ for $d\ge5$.
