@@ -180,10 +180,13 @@ import Ternary.MagpieOdd
 import Ternary.MartinUniform
 import Ternary.FinchSieve
 import Ternary.MerlinTop
+import Ternary.OspreyBill
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Osprey.no_mixed_cycle`, `balanced`: a five-axis obstruction and six-axis incidence rigidity.
+* `Ternary.Osprey.twenty_two`, `depth`: exclude the last depth-22 row.
 * `Ternary.Merlin.at_ten`, `five`: exclude 11 triples and deduce the new price 82.
 * `Ternary.Merlin.six`, `last`: six-axis lift, one candidate at depth 22.
 * `Ternary.Finch.pair_budget`, `capacity`, `capital_bound`: labelled support tests.

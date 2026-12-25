@@ -1151,7 +1151,7 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
-def merlin():
+def _shared_triples(words, mass):
     # Independent replay on ten shared triple entries; no per-row relabelling.
     from itertools import combinations
     axes = range(5)
@@ -1178,7 +1178,7 @@ def merlin():
     def test(w):
         p = dict(zip(pairs, map(int, w)))
         need = sum(6 if j == 4 else 8 for (i, j), t in p.items() if not t)
-        payments = [[price(p, u, n) for n in range(12)] for u in triples]
+        payments = [[price(p, u, n) for n in range(mass+1)] for u in triples]
         roof = [max(5*v-12*n for n, v in enumerate(row)) for row in payments]
         table = []
 
@@ -1202,11 +1202,30 @@ def merlin():
                 table.append(n)
                 search(r+1, t-n, b-roof[r]+5*payments[r][n]-12*n)
                 table.pop()
-        search(0, 11, sum(roof)+132-5*need)
+        search(0, mass, sum(roof)+12*mass-5*need)
 
-    for p in ('0030400003', '0030400300', '0040400002',
-              '0040400011', '0040400200', '0040401010'):
+    for p in words:
         test(p)
+    return totals
+
+
+def osprey():
+    bent, skew = '0230340000', '0230430000'
+    rows = _shared_triples((bent, skew), 8)
+    check(len(rows) == 19 and all(p == skew and q[:3] == '000'
+                                  for p, q in rows), rows)
+    # Left letter uses both cross edges four times. The anchor
+    # must leave one of the other three edges at weight two.
+    last = {(3-q, 6-u, 6-j) for u in (3, 4) for j in (3, 4)
+            for q in range(4) if u+q+j == 7}
+    check(last == {(2, 3, 3), (3, 2, 3), (3, 3, 2)}, last)
+    check(4*20-71 < 5*2 <= 4*22-71, 'rank-four reserve')
+    print('osprey: 19 bare diagonals; three mixed cycles; W <= 10m-23')
+
+
+def merlin():
+    totals = _shared_triples(('0030400003', '0030400300', '0040400002',
+                              '0040400011', '0040400200', '0040401010'), 11)
     check(totals == [('0040400002', s) for s in ('0040502000', '0050402000')]
           + [('0040400200', s) for s in ('1250000003', '2150000003',
                                          '2240000003', '2250000002')], totals)
@@ -4935,6 +4954,7 @@ if __name__ == "__main__":
     martin()
     finch()
     merlin()
+    osprey()
     linnet()
     kestrel()
     sora()

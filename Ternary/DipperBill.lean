@@ -17,13 +17,13 @@ variable {v w : Z}
 def scale (r s i : Fin 6) :=
   27+(if i=r then 1 else 0)+(if i=s then 1 else 0)
 
-theorem Peak.budget (H : Peak A s o) (i : Fin 6) : lineSum A gap i≤1 := by
-  have t : sumI (lineSum A gap)=1 := H.sums.2.1
+theorem Peak.budget (H : Peak A s o) (E : C A 4=18) (i : Fin 6) : lineSum A gap i≤1 := by
+  have t : sumI (lineSum A gap)=1 := (H.sums E).2.1
   exact Nat.le_trans (sumI_ge _ _) (Nat.le_of_eq t)
 
-theorem Arms.bill (H : Arms A s r o) (i : Fin 6) : scale r s i≤row2 A i := by
+theorem Arms.bill (H : Arms A s r o) (E : C A 4=18) (i : Fin 6) : scale r s i≤row2 A i := by
   have p := H.stem
-  have g := H.budget i
+  have g := H.budget E i
   by_cases ir : i=r
   · subst i; rw [scale,ite_eq_left rfl,ite_eq_right H.rs]
     have := H.row_fee H.rs (show 0<Xij A r s by omega); omega
@@ -41,27 +41,27 @@ theorem Arms.bill (H : Arms A s r o) (i : Fin 6) : scale r s i≤row2 A i := by
   have := H.row_fee is' D.cut
   simp only [scale,ite_eq_right ir,ite_eq_right is']; omega
 
-theorem Arms.tight (H : Arms A s r o) (i : Fin 6) : row2 A i=scale r s i := by
-  have t : sumI (row2 A)=164 := H.sums.2.2
+theorem Arms.tight (H : Arms A s r o) (E : C A 4=18) (i : Fin 6) : row2 A i=scale r s i := by
+  have t : sumI (row2 A)=164 := (H.sums E).2.2
   have q : sumI (scale r s)=164 := by
     unfold scale; rw [sumI_add,sumI_add,sumI_delta,sumI_delta,Wagtail.p_one]
-  exact (each_eq H.bill (by omega) i).symm
+  exact (each_eq (H.bill E) (by omega) i).symm
 
-theorem Arms.no_gap (H : Arms A s r o) (ir : i≠r) : lineSum A gap i=0 := by
+theorem Arms.no_gap (H : Arms A s r o) (E : C A 4=18) (ir : i≠r) : lineSum A gap i=0 := by
   have f := H.row_fee H.rs (show 0<Xij A r s by rw [H.stem]; decide)
-  rw [H.tight,H.stem,scale,ite_eq_left rfl,ite_eq_right H.rs] at f
+  rw [H.tight E,H.stem,scale,ite_eq_left rfl,ite_eq_right H.rs] at f
   have g := sum_two_le (lineSum A gap) ir
-  have t : sumI (lineSum A gap)=1 := H.sums.2.1
+  have t : sumI (lineSum A gap)=1 := (H.sums E).2.1
   omega
 
-theorem Arms.cuts (H : Arms A s r o) (ir : i≠r) (is' : i≠s) (v : Z) :
+theorem Arms.cuts (H : Arms A s r o) (E : C A 4=18) (ir : i≠r) (is' : i≠s) (v : Z) :
     let B := restrictList A i v
     C B 0=0 ∧ ((C B 1=3 ∧ C B 2=10) ∨ (C B 1=5 ∧ C B 2=7)) := by
   obtain ⟨j,_,_,_,x,_⟩ := H.pair _ ir is'
   have b := H.lines_sum (show 0<Xij A i j by omega)
   rw [x,H.rest i is'] at b
-  have t := H.tight i; rw [scale,ite_eq_right ir,ite_eq_right is'] at t
-  have g := H.no_gap ir
+  have t := H.tight E i; rw [scale,ite_eq_right ir,ite_eq_right is'] at t
+  have g := H.no_gap E ir
   obtain ⟨w,z,m,n,p⟩ := other v
   unfold row2 at t; unfold lineSum at t b g
   rw [perm3 _ m n p] at t b g

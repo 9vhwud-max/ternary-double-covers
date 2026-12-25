@@ -22,14 +22,14 @@ theorem Arms.blank (H : Arms A s r o) (p : 0<Xij A i j) (k : Fin 6) (kj : k≠j)
   rw [H.rest k ks,H.unique p kj] at t
   omega
 
-theorem Arms.no_anchor (H : Arms A s r o) (ir : i≠r) (is' : i≠s)
+theorem Arms.no_anchor (H : Arms A s r o) (E : C A 4=18) (ir : i≠r) (is' : i≠s)
     (b : C (restrictList A i v) 1=3) : Y A i s v=0 := by
   obtain ⟨j,ij,jr,js,x,u⟩ := H.pair _ ir is'
   have atV := H.anchor i is' (u s js.symm) v
   have p (w : Z) : Y A i j w+Y A i s w≤C (restrictList A i w) 1 := by
     rw [←sumY]; exact sum_two_le (fun k => Y A i k w) js
   have q (w : Z) : Y A i j w≤3 := by
-    have t := H.cuts ir is' w
+    have t := H.cuts E ir is' w
     have d := H.anchor i is' (u s js.symm) w
     have e := Y_cap A i j ij w
     rw [H.rest j js,x] at e

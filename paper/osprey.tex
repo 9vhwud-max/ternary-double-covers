@@ -1,0 +1,165 @@
+\section{Eliminating the last six-axis row}\label{app:osprey}
+
+\begin{theorem}\label{th:osprey}
+For every six-dimensional exact double cover,
+\[
+     (x_0,x_1,x_2,x_3)=(0,3,11,20)\quad\Longrightarrow\quad x_4\ge22 .
+\]
+Consequently $W\le10m-23$ without a profile assumption. In particular
+$m=78$ requires $751\le W\le757$.
+\end{theorem}
+
+The proof needs both a local obstruction in dimension five and a
+way of forcing its occurrence in a six-dimensional cover. We first
+give the obstruction, then explain why the same edges must be used
+at the three letters of a cut.
+
+\subsection{A directed refinement of the nine-cell count}
+
+For distinct $i,j,k$, let $h_{ijk}$ count cells of the $i,k$ grid
+with no points and an odd line count in direction $j$. In addition
+to the floor in Theorem~\ref{th:finch-pair}, we have
+\begin{equation}\label{eq:osprey-col}
+ h_{ijk}\le p_{ij}+2q_{ijk}+
+                   \sum_w\left\lfloor Y_{kj}(w)/3\right\rfloor .
+\end{equation}
+Indeed, fix $k=w$ and let $n_w$ count the pairs on $i,j$ in that
+section. The total number of lines in direction $j$ after the next
+cut on $i$ is $Y_{kj}(w)+2n_w$. Each counted cell costs at least
+three, so at most $\lfloor Y_{kj}(w)/3\rfloor+n_w$ can be counted.
+Sum over $w$. In particular, if blank $j$ calls blank $k$ and
+$p_{jk}=3$, then $Y_{kj}(w)\le2$: it is at most three, and an odd
+value would give calls in both directions, costing at least four.
+
+\begin{lemma}\label{lem:osprey-cycle}
+In dimension five suppose $(a,b,c,t)=(0,3,12,8)$ and the line centre
+is isolated in the pair graph. The graph on the four blanks cannot
+be a four-cycle with weights $2,3,3,4$ in any order.
+\end{lemma}
+\begin{proof}
+Label the blanks $0,1,2,3$ and the centre $4$. Up to relabelling
+there are two tables, according as weights two and four meet or
+are opposite. Use the lexicographic edge and triple orders of
+Appendices~\ref{app:finch} and~\ref{app:merlin}.
+\[
+\begin{array}{c|c|c}
+ (p_{ij})&\text{surviving triple tables}&\text{necessary condition}\\ \hline
+ 0230340000&0&\text{---}\\
+ 0230430000&19&q_{012}=q_{013}=q_{014}=0
+\end{array}
+\]
+Here the entries in the pair column are individual digits. The
+finite test is exactly the one in Appendix~\ref{app:merlin} with
+total triple mass eight: enumerate nonnegative entries summing to
+eight, enforce \eqref{eq:finch-label} and all ten inequalities of
+Theorem~\ref{th:finch-pair}. For the proof we need only the zero
+and the displayed implication, both checked by kernel reduction in
+\texttt{OspreyWalk}; the count 19 is a separate reproducibility
+statistic from \texttt{scripts/recheck.py}.
+
+In the second table $0$ must call $3$ and $3$ must then call $1$:
+the reverse call would require $p_{03}\ge4$. On the $0,1$ grid
+all nine cells are point-free. The middle axes $2,4$ can supply
+at most four and one odd directions respectively by the ordinary
+floors. Axis $3$ supplies at most three by \eqref{eq:osprey-col}
+with $(i,j,k)=(0,3,1)$. This accounts for at most eight cells.
+\end{proof}
+
+\subsection{Incidence rigidity before fixing rank four}
+
+Now assume the four low ranks in Theorem~\ref{th:osprey}, with
+no restriction yet on $e=x_4$. Write $s$ for the line centre,
+$p_i=\sum_j p_{ij}$, $t_i=\sum_{\{j,k\}}q_{ijk}$ with distinct
+indices, and $B_i=\sum_v c'_{iv}$ for the rank-two total in the
+three sections on axis $i$. Counting surviving pairs gives
+\[
+ B_i+p_i=11+2t_i\equiv1\pmod {10},
+ \qquad \sum_i(B_i+p_i)=164+22=186 .
+\]
+Indeed equality in \eqref{eq:wagtail-odd} makes every positive
+triple a fivefold support avoiding every old edge.
+
+We claim $p_i\le7$ for each $i$. Make the five choices of
+Appendix~\ref{app:wagtail}, reserving two per choice. Let $R_i$
+be the sum at $i$ of the remaining edge weights. There is exactly
+one unreciprocated edge of weight three; denote its target by $j$.
+Every other occupied edge is reciprocal of weight four. Thus
+\[
+ 4+4{\bf1}_{i=j}\le p_i+R_i+4{\bf1}_{i=s}.
+\]
+For a blank its own choice already ensures four on the right
+(including the residue if necessary). At $j$, either $j=s$ or
+it has another edge of weight four. Both sides sum to 28, so
+equality holds. Since $R_j\ge1$, this proves the claim.
+
+Every five-dimensional point-free section satisfies
+$6c'+7b'\ge69$. For $b'=3,5,7,9$ use $c'\ge8,7,4,1$
+respectively from Appendix~\ref{app:petrel} and volume modulo
+eight; larger odd $b'$ suffice alone. For a blank $i$, summing gives
+$6B_i+7(3+2p_i)\ge207$. Thus $B_i+p_i>21$, and the congruence
+raises this to 31. If $p_s=0$ then all three central cuts have
+$(a',b')=(2,0)$ and $c'\ge11$, contradicting $186$.
+Hence the exceptional edge ends at $s$; call it $rs$. The other
+two edges $ij,k\ell$ have weight four. The central cuts now have
+$a'=2$, with lines possible only along $r$ and at most three
+there, hence $b'=0$ or $2$. Thus $B_s\ge24$ and $p_s=3$,
+so rounding gives $B_s+p_s\ge31$ as well. Equality follows on
+all six axes:
+\[
+            t_i=10,\qquad B_r=B_s=28,\qquad
+            B_u=27\quad(u\ne r,s).
+\]
+
+\subsection{Coupling the three letters}
+
+Put $g'=m'+x'_5-46$ and $g_i=\sum_v g'_{iv}$ as before.
+On $r$ all three sections are point-free with three lines,
+because the line counts are at least three and sum to nine.
+Theorem~\ref{th:merlin} and its three-line consequence
+$c'+4g'\ge12$ give $28+4g_r\ge36$, so $g_r\ge2$.
+
+Fix one of the other four blanks $i$, with mate $j$. Upon
+cutting $i$, axis $j$ is isolated in every section: no occupied
+triple can use $ij$. The three old lines appear together on $s$
+at the anchor. Away from it, lines can only come from $ij$, at
+most four, hence exactly three. The line counts sum to eleven,
+so the anchor has five lines, three on $s$ and two on $j$.
+
+Suppose $g_i\le1$. At the anchor $c'\ge7$; off the anchor
+$c'\ge8$ and $c'+4g'\ge12$. Since $B_i=27$, the only possibility,
+ordering the two non-anchor letters suitably, is
+\[
+\begin{array}{c|rrr}
+ &\text{anchor}&\text{first}&\text{last}\\ \hline
+ b'&5&3&3\\
+ c'&7&8&12\\
+ g'&0&1&0
+\end{array}
+\]
+Write $P,Q$ for the section weights on $k\ell,rs$, with sums
+four and three. Each cross edge between $\{k,\ell\}$ and
+$\{r,s\}$ either vanishes throughout or has total ten and between
+two and four at every letter (Appendices~\ref{app:harrier}
+and~\ref{app:dipper}).
+
+The first non-anchor letter is a perfect matching of weight four
+on each matched edge, by the minimum pair count. It cannot use
+$rs$, so after exchanging $k,\ell$ if necessary the two edges are
+$kr,\ell s$. Write their weights $U,J$. Both other cross edges
+vanish at every letter. At the anchor $U,J\ge2$, and $U\ne2$ by
+\eqref{eq:dipper-tiny}. The old edge $P$ between blanks can have
+neither weight one nor two, hence is zero by $P+Q+U+J=7$.
+Now $\ell$ sees only $\ell s$, so the row price gives
+$3\le\lfloor(3+2J)/3\rfloor$ and $J\ge3$.
+
+At the last letter $P=4$, while $Q\le3$ and both cross
+weights are at most $10-4-3=3$. They sum with $Q$ to eight.
+This forces a four-cycle with weights $2,3,3,4$. The condition
+$g'=0$ gives $t'=8$ by the five-dimensional weight identity.
+The centre $j$ is isolated, contradicting Lemma~\ref{lem:osprey-cycle}.
+
+Thus all five noncentral directions cost at least two each.
+The exact identity of Appendix~\ref{app:petrel} gives
+$4e-71=\sum_i g_i\ge10$. Volume modulo 32 forces $e$ even,
+so $e\ge22$. Theorems~\ref{th:dipper} and~\ref{th:merlin}
+now give the asserted bound on $W$.

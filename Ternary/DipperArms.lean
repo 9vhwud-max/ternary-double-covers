@@ -18,7 +18,7 @@ open Wagtail
 
 variable {f : Fin 6 → Fin 6}
 
-theorem Peak.split (H : Peak A s o) (F : Routing A s f) :
+theorem Peak.split (H : Peak A s o) (hp : 0<spoke A s) (F : Routing A s f) :
     ∃ r, r≠s ∧ Xij A r s=3 ∧
     ∀ i, i≠s → i≠r → ∀ j, Xij A i j=2*votes s f i j := by
   obtain ⟨r,j,rj,t,v,_⟩ := odd_edge H.toHub F (by decide) (by rw [H.c])
@@ -51,7 +51,7 @@ theorem Peak.split (H : Peak A s o) (F : Routing A s f) :
       by_cases g : 0<votes s f s i
       · have := p g; omega
       omega
-    have d := H.spoke_pos
+    have d := hp
     rw [spoke,funext h,sumI_zero] at d; omega
   rcases c with c|c
   · subst r
@@ -65,9 +65,9 @@ structure Arms (A : List (Box 6)) (s r : Fin 6) (o : Fin 6 → Z) : Prop extends
   pair : ∀ i, i≠r → i≠s →
     ∃ j, i≠j ∧ j≠r ∧ j≠s ∧ Xij A i j=4 ∧ ∀ k, k≠j → Xij A i k=0
 
-theorem Peak.arms (H : Peak A s o) : ∃ r, Arms A s r o := by
+theorem Peak.arms (H : Peak A s o) (hp : 0<spoke A s) : ∃ r, Arms A s r o := by
   obtain ⟨f,F⟩ := routing H.toHub
-  obtain ⟨r,rs,stem,h⟩ := H.split F
+  obtain ⟨r,rs,stem,h⟩ := H.split hp F
   have bit (i j) : pick s f i j≤1 := by unfold pick; split <;> grind
   have back (i j) (ir : i≠r) (is' : i≠s) (p : 0<Xij A i j) :
       Xij A i j=4 ∧ j=f i ∧ j≠s ∧ i=f j := by

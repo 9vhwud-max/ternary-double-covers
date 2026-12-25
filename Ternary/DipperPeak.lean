@@ -14,16 +14,16 @@ open Hazel Ibis Harrier Petrel
 variable {A : List (Box 6)} {B : List (Box 5)} {s r i j k l : Fin 6} {o : Fin 6 → Z}
 variable {v w : Z}
 
+/-- Low ranks only. Rank four is needed for the old depth-21 bill, not the matching geometry. -/
 structure Peak (A : List (Box 6)) (s : Fin 6) (o : Fin 6 → Z) : Prop extends Hub A s o where
   c : C A 2=11
   t : C A 3=20
-  e : C A 4=18
 
 theorem Peak.five (H : Peak A s o) (D : Distinct i j k) (q : 0<count A i j k) :
     Five A i j k :=
   Wagtail.six_equal H.double H.noPoints H.lines H.c H.t i j k D q
 
-theorem Peak.sums (H : Peak A s o) :
+theorem Peak.sums (H : Peak A s o) (E : C A 4=18) :
     sumCuts premium A=509 ∧ sumCuts gap A=1 ∧ sumCuts (fun B => C B 2) A=164 := by
   have g := Skylark.joint_weight H.double
   have e : sumCuts gap A+828=sumCuts Skylark.weight A := by
@@ -35,7 +35,7 @@ theorem Peak.sums (H : Peak A s o) :
     exact x
   have q := (rates H.double).2
   have a : sumCuts (fun B => C B 2) A=4*C A 2+6*C A 3 := all_axes A 2
-  rw [H.noPoints,H.lines,H.c,H.t,H.e] at g q
+  rw [H.noPoints,H.lines,H.c,H.t,E] at g q
   rw [H.c,H.t] at a; omega
 
 theorem Peak.centre (H : Peak A s o) (v : Z) :
@@ -51,7 +51,7 @@ theorem Peak.centre (H : Peak A s o) (v : Z) :
   have := p x; have := p y; have := p v
   omega
 
-theorem Peak.spoke_pos (H : Peak A s o) : 0<spoke A s := by
+theorem Peak.spoke_pos (H : Peak A s o) (E : C A 4=18) : 0<spoke A s := by
   apply Classical.byContradiction; intro z
   have g := line_total A s
   rw [H.center,H.lines] at g
@@ -69,7 +69,7 @@ theorem Peak.spoke_pos (H : Peak A s o) : 0<spoke A s := by
     omega
   have t := sumI_mono r
   rw [Wagtail.p_one,sumI_add,sumI_mul,sumI_delta] at t
-  have u : sumI (lineSum A premium)=509 := H.sums.1
+  have u : sumI (lineSum A premium)=509 := (H.sums E).1
   omega
 
 end Ternary.Dipper

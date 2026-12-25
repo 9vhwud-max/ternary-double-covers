@@ -18,6 +18,18 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维切片总数再降一档（[附录 DG](paper/osprey.tex)）
+
+对任意六维精确双覆盖，令 $m$ 为盒数、$W$ 为 18 个切片的盒数总和。
+现已证明 **$W\le 10m-23$**；特别地，若 $m=78$，则 $W\le757$。
+当 $(x_0,x_1,x_2,x_3)=(0,3,11,20)$ 时，[下一秩至少为 22](Ternary/OspreyBill.lean)。
+
+证明保留了同一批盒子在三个字母上的共同支撑。[固定方向计数](Ternary/OspreyBalance.lean)
+先迫使每个方向恰好落在两个五重三轴支撑上。若一个配对方向的盈余至多为 1，
+[它的三个切片](Ternary/OspreyOrder.lean)就必须分别有 7、8、12 个秩二盒。
+最后一片必须出现边权为 2、3、3、4 的四环；[定向列约束](Ternary/OspreyDiagonal.lean)
+排除了这种情况。原猜想的任意维数情形仍未解决。
+
 ## 排除五维十盒临界行（[附录 DF](paper/merlin.tex)）
 
 五维 $(x_0,x_1,x_2)=(0,3,10)$ 强制 $x_3\ge13$，不限覆盖总大小。
@@ -934,7 +946,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7381 个声明的公理依赖。6757 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，120 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7422 个声明的公理依赖。6796 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -961,6 +973,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DG](paper/osprey.tex) closes the six-axis depth-22 case: W ≤ 10m − 23. At ranks (0,3,11,20) the next rank is at least 22; the last letter would otherwise have a forbidden four-cycle.
 
 [Appendix DF](paper/merlin.tex) excludes (0,3,10,11) at every size in dimension five. The new universal price 7a + 6b + 4c + 2t ≥ 82 leaves a single six-axis candidate through rank four when 10m − W = 22.
 
