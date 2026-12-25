@@ -178,10 +178,13 @@ import Ternary.PetrelLimit
 import Ternary.DipperDepth
 import Ternary.MagpieOdd
 import Ternary.MartinUniform
+import Ternary.FinchSieve
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Finch.pair_budget`, `capacity`, `capital_bound`: labelled support tests.
+* `Ternary.Finch.normal_form`: six possible pair tables at (0,3,10,11) in five axes.
 * `Ternary.Martin.all_costs`, `two_points`: a second slope improvement for d ≥ 9.
 * `Ternary.Martin.incident`, `ranks`, `two_nine`: odd edge charges and rank tests.
 * `Ternary.Magpie.joint`: degree savings for an arbitrary pair graph with three parallel lines.

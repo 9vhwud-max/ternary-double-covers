@@ -1,0 +1,153 @@
+\section{Two tests on labelled supports}\label{app:finch}
+
+The inequalities of this appendix keep the identities of the axes.
+The first does not require a centre. As before $a=x_0$, $b_i=X_{\{i\}}$,
+$p_{ij}=X_{\{i,j\}}$, $q_{ijk}=X_{\{i,j,k\}}$, and
+$(c,t)=(x_2,x_3)$.
+
+\begin{theorem}\label{th:finch-pair}
+For any distinct $i,k$, whether or not $p_{ik}$ is positive,
+\[
+ 18\le a+2b_i+2b_k+4p_{ik}
+    +2\sum_{j\notin\{i,k\}}
+        \left\lfloor\frac{b_j+2p_{ij}+2p_{jk}+4q_{ijk}}{3}\right\rfloor .
+\]
+\end{theorem}
+\begin{proof}
+Over the nine sections obtained by fixing $i,k$, the point totals
+sum to $a+2b_i+2b_k+4p_{ik}$. Each positive point total uses
+at least two units by parity. In every remaining section at least
+one line direction has odd multiplicity; such a multiplicity is
+at least three. Across all nine sections the line counts in
+direction $j$ sum to $b_j+2p_{ij}+2p_{jk}+4q_{ijk}$, which gives
+the individual floors. The argument counts section incidences of
+actual boxes, not independent lower bounds for nine unrelated covers.
+\end{proof}
+
+\subsection{A price for each triangle}
+
+Suppose now that $(x_0,x_1)=(0,3)$ and write $s$ for the centre.
+Let $D$ be the sum over positive edges of $6$ for an edge at $s$
+and $8$ for any other edge. For an unordered triple let $m$ be the
+number of positive edges, $p$ the sum of its three edge weights,
+$z$ the number of positive edges at $s$ and $q$ its triple weight.
+Use
+\[
+ B(u)=4\lfloor u/4\rfloor+2[u\bmod 4=3],
+ \qquad R(p)=2\lfloor p/2\rfloor .
+\]
+Define two prices $\Phi$ and $K$ by the following table. Write
+$(x)_+=\max(x,0)$.
+\[
+\begin{array}{c|c|c}
+ m& \Phi & K\\\hline
+ 0 & 4\min(3,(q-2)_+) &0\\
+ 1 & S(p,z,q) & P(p,z)\\
+ 2 & 2\lfloor(p+2q)/3\rfloor &10\lfloor p/3\rfloor\\
+ 3 & 0 &0
+\end{array}
+\]
+For the one-edge row use
+\begin{align*}
+ S(p,z,q)&=
+ \begin{cases}
+ 2q+z & p=2,\ q\le2,\\
+ \min(12,B(p+2q)) &\text{otherwise, }z=0,\\
+ R(p)+2q &\text{otherwise},
+ \end{cases}\\
+ P(p,z)&=
+ \begin{cases}
+ 4+z&p=2,\\
+ \min(60,5R(p)-2[p\equiv2\pmod4])&p\ne2,\ z=0,\\
+ 5R(p)&\text{otherwise}.
+ \end{cases}
+\end{align*}
+
+\begin{theorem}\label{th:finch}
+Every such cover satisfies
+\begin{align}
+ 2(d-1)(2d-1)&\le D+\sum\Phi,\label{eq:finch-label}\\
+ 10(d-1)(2d-1)&\le5D+\sum K+12t.\label{eq:finch-linear}
+\end{align}
+All sums of prices here are over unordered triples.
+\end{theorem}
+\begin{proof}
+Use the gap payments from Appendix~\ref{app:magpie} with one
+refinement. In its two-arm rule take the floor \emph{after}
+including the triple mass. In fact put $M=p+2q$ and write $h$
+for the number of cells to be paid in the middle direction, with
+$\delta=1$ if it is the centre and zero otherwise. We have
+$3h\le3\delta+2M$. For $h-\delta$ even this implies
+$h\le\delta+2\lfloor M/3\rfloor$. Otherwise the parity-mismatch
+estimate gives $3h+3\le2M$, which implies the same bound.
+The refined rule still pays two for a target and four for a
+common target. This is also the version now used by
+\texttt{Magpie.wage}; the earlier displayed upper estimate remains
+valid. For $m=0$, one, two or three active projections require
+respectively at least three, four or five occurrences by
+Appendix~\ref{app:sora}. Each pays four. There is nothing to pay
+on a triangle of three positive edges.
+
+For a single edge with two blank endpoints group the payments
+in both directions by the letter on the third axis. A group of
+load $u$ pays at most four; it pays nothing below three and at most
+two at three, since simultaneous activity costs at least four.
+Thus it pays at most $B(u)$. The function $B$ is superadditive
+(check the residues of two summands modulo four), and the three
+loads sum to $p+2q$. This proves the new bound in the second
+line of $S$. The remaining one-edge bounds follow from
+Appendices~\ref{app:wagtail} and~\ref{app:nuthatch}: for $p=2$
+and $q\le2$ the two cell counts sum to at most $2q+2z$ before
+subtracting the centre allowance $z$.
+
+These estimates prove \eqref{eq:finch-label}. For
+\eqref{eq:finch-linear} use $5\Phi\le K+12q$ term by term.
+In the one-edge case with $p=2$ and $q\ge3$ use
+$5(2+2q)\le4+12q$. For a blank edge of weight $2\bmod4$,
+$B(p)=p-2$ at $q=0$, while for $q\ge1$ the extra $2q$
+in the linear allowance already saves at least two. In all
+other one-edge cases the claim is immediate from $R$ and the
+cap at twelve where applicable. For two edges use
+$\lfloor(p+2q)/3\rfloor\le\lfloor p/3\rfloor+q$.
+\end{proof}
+
+\subsection{The first unmatched five-dimensional equality test}
+
+\begin{corollary}\label{cor:finch}
+In dimension five, if $(a,x_1,c,t)=(0,3,10,11)$ then, labelling
+the centre $4$ and the four blanks $0,1,2,3$ suitably, the pair
+weights have one of the following forms. The column order is
+$01,02,03,04,12,13,14,23,24,34$. The last column is
+$5D+\sum K+132-360$.
+\[
+\begin{array}{c|rrrrrrrrrr|r}
+ &01&02&03&04&12&13&14&23&24&34&\text{slack}\\\hline
+ A&0&0&3&0&4&0&0&0&0&3&2\\
+ B&0&0&3&0&4&0&0&3&0&0&2\\
+ C&0&0&4&0&4&0&0&0&0&2&12\\
+ D&0&0&4&0&4&0&0&0&1&1&12\\
+ E&0&0&4&0&4&0&0&2&0&0&16\\
+ F&0&0&4&0&4&0&1&0&1&0&12
+\end{array}
+\]
+\end{corollary}
+\begin{proof}
+Each blank chooses an edge of weight at least three, and a
+reciprocal choice requires four. If all choices used distinct
+edges then $c\ge3(d-1)$, so a reciprocal edge exists here.
+Label it $12$ and distribute six further units among ten
+entries. Reject any unit edge between blanks. The degree of $4$
+cannot be one: the rank-one total in each of its three sections
+would be at most one, and their sum would be two. But the three
+point counts are all two, by their sum six, cap three and parity;
+all three rank-one counts must therefore be even.
+
+The two remaining blanks $0,3$ must both be able to choose.
+If $p_{03}<4$, at least one must have another edge of weight
+at least three, and if $p_{03}<3$ both must. Of the 5005
+splits, 32 pass these tests. Of those, 20 satisfy
+\eqref{eq:finch-linear}. Swapping the endpoints of either pair
+$03,12$ and exchanging the pairs gives the displayed six
+representatives. The implication is checked by kernel reduction
+in \texttt{FinchSieve}; the test is necessary only.
+\end{proof}

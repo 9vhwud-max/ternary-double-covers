@@ -17,7 +17,7 @@ variable {f : Fin d → Fin d}
 
 open Wagtail
 
-def wage (p r t : Nat) := 2*((p+r)/3)+2*t
+def wage (p r t : Nat) := 2*((p+r+2*t)/3)
 
 theorem wage_rev (p r t : Nat) : wage p r t = wage r p t := by unfold wage; omega
 

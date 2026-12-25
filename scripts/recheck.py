@@ -1151,6 +1151,65 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def finch():
+    # Independent check of the five-axis projection, not a realization test.
+    from itertools import combinations, permutations
+
+    edges = list(combinations(range(5), 2))
+
+    def split(n, k):
+        if k == 1:
+            yield (n,)
+        else:
+            for a in range(n+1):
+                for rest in split(n-a, k-1):
+                    yield (a,) + rest
+
+    def inside(x, y, z, centre):
+        weights = [v for v in (x, y, z) if v]
+        n = len(weights)
+        if n == 2:
+            return 10*(sum(weights)//3)
+        if n != 1:
+            return 0
+        a, = weights
+        hub = centre and (y > 0 or z > 0)
+        if a == 2:
+            return 4+int(hub)
+        if hub:
+            return 10*(a//2)
+        return min(60, 10*(a//2)-2*(a % 4 == 2))
+
+    passed = 0
+    survivors = []
+    for r in split(6, 10):
+        w = dict(zip(edges, r))
+        w[1, 2] += 4
+        if any(w[i, j] == 1 for i, j in edges if j < 4):
+            continue
+        if sum(w[i, 4] for i in range(4)) == 1:
+            continue
+        a = max(w[0, 1], w[0, 2], w[0, 4])
+        b = max(w[1, 3], w[2, 3], w[3, 4])
+        c = w[0, 3]
+        if c < 4 and not (min(a, b) >= 3 or (c == 3 and max(a, b) >= 3)):
+            continue
+        passed += 1
+        base = sum(6 if j == 4 else 8 for i, j in edges if w[i, j])
+        fund = sum(inside(w[i, j], w[i, k], w[j, k], k == 4)
+                   for i, j, k in combinations(range(5), 3))
+        if 5*base + fund + 132 >= 360:
+            survivors.append(w)
+    relabel = [p+(4,) for p in permutations(range(4))]
+    types = {min(tuple(w[tuple(sorted((p[i], p[j])))] for i, j in edges)
+                 for p in relabel) for w in survivors}
+    check((passed, len(survivors)) == (32, 20), (passed, len(survivors)))
+    check(sorted(''.join(map(str, u)) for u in types) == [
+        '0030400003', '0030400300', '0040400002',
+        '0040400011', '0040400200', '0040401010'], types)
+    print('finch: 5005 pair tables, 32 preliminary, 20 solvent, 6 forms')
+
+
 def martin():
     # Numerical checks independent of the proofs with unrestricted d and p.
     count = 0
@@ -4809,6 +4868,7 @@ if __name__ == "__main__":
     dipper()
     magpie()
     martin()
+    finch()
     linnet()
     kestrel()
     sora()

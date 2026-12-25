@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6683
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 6732
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -621,8 +621,21 @@ jobs:
           grep -Fxq "'Ternary.Magpie.sumI_right'' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Martin.ternary_sq' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Martin.due_trim' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 7283
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 7283
+          grep -Fxq "'Ternary.Finch.identical_iff' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Finch.listed_iff' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Finch.reverseIL_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.reverseIL_fr' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Finch.reverseJK_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.reverseJK_fr' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Finch.exchange_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.exchange_fr' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Finch.front_use' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.block_use' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.normal_use' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Finch.mark_rev' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Finch.sift' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 7345
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 7345
 
   independent-checks:
     runs-on: ubuntu-latest
