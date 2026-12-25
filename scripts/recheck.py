@@ -1209,6 +1209,73 @@ def _shared_triples(words, mass):
     return totals
 
 
+def dunlin():
+    def step(d, w):
+        return [(d-j)*(w[j] if j < len(w) else 0)
+                + (2*j*w[j-1] if 0 < j <= len(w) else 0)
+                for j in range(d+1)]
+
+    def curve(d):
+        return [2**k+2**(d-1)*(d-2-k) for k in range(d+1)]
+
+    # Enumerate only under the price ceiling, without a solver.
+    def cheap(w, left, prefix=()):
+        if not w:
+            yield prefix
+            return
+        for z in range((left-1)//w[0]+1):
+            yield from cheap(w[1:], left-z*w[0], prefix+(z,))
+
+    def eligible(a, b, c, t, e):
+        if (a+2*b+4*c+8*t+16*e-1458) % 32:
+            return False
+        if a == 0 and b == 3 and t < {11: 20, 13: 17, 15: 12}.get(c, 0):
+            return False
+        if a == 0 and b == 5 and t < {8: 19, 10: 14}.get(c, 0):
+            return False
+        if (a, b) == (2, 0) and 5*c+2*t < 100:
+            return False
+        if c < {(0, 7): 4, (2, 2): 10, (2, 4): 5, (4, 1): 10}.get((a, b), 0):
+            return False
+        return (3*a+2*b >= 6 and 18*a+14*b+6*c >= 108
+                and 36*a+32*b+28*c+18*t >= 648
+                and 51*a+38*b+20*c+8*t >= 494
+                and 129*a+98*b+68*c+40*t+16*e >= 2194
+                and 90*a+100*b+104*c+96*t+64*e >= 4500
+                and 42*a+44*b+40*c+30*t+16*e >= 1476
+                and 222*a+204*b+184*c+144*t+64*e >= 6588)
+
+    q = [14, 10, 6, 3, 1]
+    # Fix four ranks first; the congruence determines rank four mod 2.
+    rows = []
+    for x in cheap(q[:4], 182):
+        low = sum(j*k for j, k in zip(q, x))
+        residue = (1458-sum(j*2**k for k, j in enumerate(x))) % 32
+        if residue % 16 == 0:
+            rows.extend(x+(e,) for e in range(residue//16, 182-low, 2)
+                        if eligible(*x, e))
+    expected = [
+        (0, 3, 11, 20, 22), (0, 3, 11, 20, 24), (0, 3, 11, 22, 17),
+        (0, 3, 11, 22, 19), (0, 3, 11, 24, 12), (0, 3, 13, 17, 21),
+        (0, 3, 13, 19, 16), (0, 3, 15, 12, 25), (0, 3, 17, 5, 34),
+        (0, 5, 8, 19, 25), (0, 5, 8, 21, 20), (0, 5, 10, 14, 29),
+        (0, 7, 5, 16, 33), (2, 0, 12, 20, 20), (2, 0, 14, 15, 24)]
+    check(rows == expected, rows)
+    check(min(sum(j*k for j, k in zip(q, x)) for x in rows) == 178, q)
+    r = [5263, 3134, 1564, 600, 144, 0, 0, 0, 0]
+    check([8*x+y for x, y in zip(step(8, step(7, q)), r)]
+          == [15*z for z in curve(8)], r)
+    w = [1+(7-k)*(6-k)//2 for k in range(10)]
+    check([256*x+y for x, y in zip(w, step(9, curve(8)))]
+          == [7*z+2*2**k for k, z in enumerate(curve(9))], w)
+    check([256*z-2*2**k for k, z in enumerate(w)]
+          == [5630, 4092, 2808, 1776, 992, 448, 128, 0, 0, 0], w)
+    gap = 27*313+2*1413-14*805
+    price = 504*182-(240*312+16780)
+    check((gap, price, gap*price//4, 14*price//4) == (7, 68, 119, 238), gap)
+    print('dunlin:', len(rows), 'rows; ordered count >= 119 + 238s')
+
+
 def falcon():
     # Each price is (dimension, low-to-high coefficients, lower bound).
     def lift(d, price):
@@ -5059,6 +5126,7 @@ if __name__ == "__main__":
     osprey()
     wigeon()
     falcon()
+    dunlin()
     linnet()
     kestrel()
     sora()

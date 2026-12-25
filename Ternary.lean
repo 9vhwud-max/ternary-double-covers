@@ -183,10 +183,13 @@ import Ternary.MerlinTop
 import Ternary.OspreyBill
 import Ternary.WigeonNine
 import Ternary.FalconTwelve
+import Ternary.DunlinBurden
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Dunlin.obstruction`: any 511-box counterexample needs at least 119 ordered restrictions in fifteen six-dimensional rows.
+* `Ternary.Dunlin.sparse`: at most 118 such occurrences implies the target 512.
 * `Ternary.Falcon.at8` through `at12`: strengthened section estimates from five low-rank prices.
 * `Ternary.Falcon.lower9` through `lower12`: unconditional bounds 511, 958, 1801, 3395.
 * `Ternary.Wigeon.first`, `second`, `seven_price`: two six-axis prices and a seven-axis price.

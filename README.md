@@ -18,6 +18,12 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 九维反例必须含有多少个例外切片？（[附录 DJ](paper/dunlin.tex)）
+
+若九维存在 511 盒反例，依次固定三个不同坐标和各自的字母，在 $27\times24\times21=13608$ 个**有序**六维切片中，[至少 119 个](Ternary/DunlinBurden.lean)的前五个秩计数落在[指定的 15 行](Ternary/DunlinRows.lean)里。相同坐标按不同顺序固定会重复计数。
+
+更精确地，令 $s$ 为全部 27 个八维切片超过 273 盒的总数（逐片减去 273 后求和）。则 $0\le s\le 11$，所需例外切片数至少为 $119+238s$。证明先在每个八维切片上[计算短缺](Ternary/DunlinLoss.lean)，再用[九维秩的二次矩](Ternary/DunlinIdentity.lean)合并。例外行只是必要条件，尚未证明它们能同时实现，也没有据此无条件得到 512。
+
 ## 九维只剩 511 盒（[附录 DI](paper/falcon.tex)）
 
 对同一个覆盖同时使用两条低秩计数不等式，分别控制恰有两个和三个双元素侧的盒数。
@@ -976,7 +982,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7447 个声明的公理依赖。6821 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7475 个声明的公理依赖。6849 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1003,6 +1009,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DJ](paper/dunlin.tex) proves that a 511-box cover in dimension nine would require at least 119 ordered restrictions with one of fifteen specified low-rank profiles in dimension six.
 
 [Appendix DI](paper/falcon.tex) combines five low-rank prices to prove lower bounds 511, 958, 1801 and 3395 in dimensions 9–12. A nine-dimensional counterexample would have exactly 511 boxes.
 

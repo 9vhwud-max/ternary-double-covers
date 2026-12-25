@@ -1,0 +1,146 @@
+\section{A necessary density of exceptional restrictions}\label{app:dunlin}
+
+Let $L$ denote summation over all one-coordinate, one-letter
+sections. We use $L^j$ for \emph{ordered} restrictions: the same
+coordinates fixed in a different order are counted separately.
+As in Appendix~\ref{app:falcon}, write
+$\Delta_d=(2d-2)m-W_d$. Put
+\[
+ Q=14a+10b+6c+3t+e,\qquad
+ \ell=(182-Q)_+,\qquad I=\mathbf 1_{\{Q<182\}}
+ \quad(d=6)
+\]
+where $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$ and $z_+=\max(z,0)$.
+
+\begin{theorem}\label{th:dunlin}
+Any nine-dimensional cover of size at most $511$ has exactly $511$
+boxes. For $s=W_9-7371$ one has $0\le s\le11$ and
+\[
+ L(313-\Delta_8)_+\ge7+14s,\qquad
+ L^3\ell\ge476+952s,\qquad L^3 I\ge119+238s .
+\]
+Every restriction counted by $I$ has one of the fifteen rows below.
+In particular, at most $118$ such incidences among the $13608$
+ordered restrictions suffice to guarantee size at least $512$.
+\end{theorem}
+
+\subsection{Six-dimensional exceptions}
+
+The following table is a necessary list, not an existence claim.
+In each row the choices of $e$ are independent alternatives.
+\[
+\begin{array}{rrrr|l@{\qquad}rrrr|l}
+a&b&c&t&e&a&b&c&t&e\\\hline
+0&3&11&20&22,24 &0&3&11&22&17,19\\
+0&3&11&24&12    &0&3&13&17&21\\
+0&3&13&19&16    &0&3&15&12&25\\
+0&3&17&5&34     &0&5&8&19&25\\
+0&5&8&21&20     &0&5&10&14&29\\
+0&7&5&16&33     &2&0&12&20&20\\
+2&0&14&15&24    &&&&&
+\end{array}
+\]
+For a short way to verify the list, enumerate the nonnegative
+tuples with $Q<182$. Use the six-dimensional tests for $P,D$ in
+Appendix~\ref{app:wigeon}, including the subsidiary restrictions
+used to prove $P$. Require $a+2b+4c+8t+16e\equiv1458\pmod{32}$
+and impose
+\begin{align*}
+90a+100b+104c+96t+64e&\ge4500,\\
+42a+44b+40c+30t+16e&\ge1476,\\
+222a+204b+184c+144t+64e&\ge6588.
+\end{align*}
+These are the section bounds of Appendices~\ref{app:petrel},
+\ref{app:merlin} and~\ref{app:skylark}. In particular the minimum
+$Q$ in the table is $178$, so $\ell\le4I$.
+
+\subsection{A budget in each eight-dimensional section}
+
+Use the following additional prices, checked by exactly the
+low-rank tests of Appendix~\ref{app:falcon} in the indicated dimensions:
+\[
+\begin{array}{c|rrrr|r}
+ &a&b&c&t&\text{bound}\\\hline
+ U_7&231&174&92&24&2394\\
+ V_7&97&66&36&8&886\\
+ U_8&627&462&188&24&5166
+\end{array}
+\]
+We claim the following integer bound:
+\[
+ R=5263a+3134b+1564c+600t+144e\ge62590 .
+\]
+To check it, use $3a+2b\ge6$, $P_8,Q_8,U_8$ and
+$LP_7,LU_7,LV_7$ with the notation of Appendix~\ref{app:falcon}.
+Loop over $a,b,c,t$ with partial cost below $62590$. Take the
+smallest nonnegative $e$ satisfying the three lifted inequalities
+and the volume residue modulo 32, skipping cases with no such $e$.
+The minimum possible $R$ is attained in this test at $(0,5,12,27,83)$.
+
+Writing $u_d(k)=2^k+2^{d-1}(d-2-k)$, the two-term lift formula
+gives the coefficient identity
+$8L^2Q+R=15\sum_k u_8(k)x_k$. Hence
+\[
+ L^2Q\le 240\Delta_8+16780 .
+\]
+At $\Delta_8=312$ this falls short of $504\cdot182$ by $68$.
+Each further unit of decrease adds $240$ to the shortfall.
+Thus $L^2\ell\ge68(313-\Delta_8)_+$ pointwise, before summing
+over the 27 sections. This order of rounding matters: a large
+excess on a different section cannot reduce the number of
+exceptional restrictions already found.
+
+\subsection{A second moment at the top}
+
+In dimension nine set
+\[
+ w(k)=1+(7-k)(6-k)/2,\qquad K=\sum_k w(k)x_k .
+\]
+The identity $256w+Lu_8=7u_9+2\cdot 2^k$ holds rank by rank.
+Since $27\cdot 2\cdot 3^8=9\cdot 2\cdot 3^9$, this says
+\[
+                       2K+L\Delta_8=14\Delta_9 .
+\]
+Here the integrality of the second moment gives $K\ge1413$.
+For the details write $(u,v)=(x_5,x_6)$. If $K\le1412$, then
+\[
+ 256K-2\cdot39366
+ =5630a+4092b+2808c+1776t+992e+448u+128v\le282740 .
+\]
+Multiply the upper bound by 60 and subtract $L^3P$ to obtain
+\[
+ 312096a+215616b+136560c+75936t+33984e+9600u\le10242048 .
+\]
+Subtract either $5L^2U_7$ or $5L^2P_7$ to get
+\begin{align*}
+228936a+129936b+59280c+18336t+2304e&\le2485488,\\
+236856a+136816b+65200c+22656t+4224e&\le2913168 .
+\end{align*}
+These two lines give an upper bound on $e$; the lower bound
+comes from $LP_8,LQ_8$ and $e\ge0$. For reproducibility, enumerate
+$(a,b,c,t)$ subject to the last two lines with $e=0$, imposing
+$3a+2b\ge6$, $P_9,Q_9$ and volume modulo 16. Require the
+\emph{real} interval for $e$ to be nonempty. The remaining tuples,
+with integer endpoints after rounding, are
+\[
+\begin{array}{rrrr|rr}
+a&b&c&t&e_{\min}&e_{\max}\\\hline
+0&3&22&35&65&65\\
+0&3&24&28&69&69\\
+0&5&13&47&75&74
+\end{array}
+\]
+The last interval is empty in integers, and the second row
+fails volume modulo 32. In the first row $L^2U_7,L^2P_7$
+require $u\ge180$, but the upper bound before eliminating $u$
+gives $u\le179$.
+
+Finally Appendix~\ref{app:falcon} implies $m=511$,
+$W_9\ge27\cdot273=7371$ and $\Delta_9=805-s\ge794$.
+Consequently
+\[
+ L(313-\Delta_8)_+\ge 27\cdot313-14(805-s)+2\cdot1413=7+14s.
+\]
+The eight-dimensional budget and $\ell\le4I$ prove the theorem.
+This is a conditional route to $512$; it does not exclude the
+fifteen alternatives.
