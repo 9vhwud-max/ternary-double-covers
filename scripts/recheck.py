@@ -1209,6 +1209,41 @@ def _shared_triples(words, mass):
     return totals
 
 
+def rail():
+    # Independently reconstruct the 16 x 3 incidence ledger.
+    from itertools import combinations, product
+    axes = set(range(6))
+    active = [set(x) for x in ((0, 2, 4), (0, 3, 5), (1, 2, 5), (1, 3, 4))]
+    empty = [set(t) for t in combinations(sorted(axes), 3) if set(t) not in active]
+    check(len(empty) == 16, empty)
+    by_extension = {}
+    for s in empty:
+        kinds = {}
+        for z in axes-s:
+            w = s | {z}
+            kinds[z] = sum(t <= w for t in active)
+            by_extension.setdefault(tuple(sorted(w)), []).append(kinds[z])
+        for a, b, c in ((0, 3, 3), (2, 0, 4)):
+            p = {frozenset(t): n for t, n in zip(((0, 1), (2, 3), (4, 5)), (4, 4, c))}
+            old = a//2 + b*(5 in s) + 2*sum(n for t, n in p.items() if t <= s)
+            for z in axes-s:
+                if z == 4 and 5 in s and c == 3:
+                    continue
+                mass = b*(z == 5)+2*sum(p.get(frozenset({z, u}), 0) for u in s)
+                old += mass//3
+            check(old+4*sum(kinds.values()) == 19, (s, a, old))
+            check((1458-a-2*b-4*(8+c)-8*20) % 32 == 0, (a, b, c))
+    shape = sorted((len(lst), sum(lst)) for lst in by_extension.values())
+    check(shape == [(3, 3)]*12+[(4, 0)]*3, shape)
+    transversal = sum(all(x//2 != y//2 for x, y in combinations(s, 2)) for s in empty)
+    check(transversal == 4, transversal)
+    possible = [p+q for p, q in product(range(27), repeat=2)
+                if 4*p//3+5*q//4 >= 32 and 5*q//4 >= 8 and (p+q) % 2 == 0]
+    check(min(possible) == 26, possible)
+    print('rail: gaps', len(empty), 'incidences', sum(x for x, _ in shape),
+          'mixed-only', transversal, 'rank-four floor', min(possible))
+
+
 def godwit():
     # Arithmetic after the parity and joint-intersection lemmas.
     def splits(n):
@@ -5162,6 +5197,7 @@ if __name__ == "__main__":
     falcon()
     dunlin()
     godwit()
+    rail()
     linnet()
     kestrel()
     sora()

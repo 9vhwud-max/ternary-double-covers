@@ -185,10 +185,12 @@ import Ternary.WigeonNine
 import Ternary.FalconTwelve
 import Ternary.DunlinBurden
 import Ternary.GodwitPure
+import Ternary.RailReserve
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Rail.Plan.reserve`: sixteen triple demands force at least 26 boxes of rank four.
 * `Ternary.Godwit.Pure.bound` and `Fan.bound`: charge the four-coordinate extensions of even triples.
 * `Ternary.Dunlin.obstruction`: any 511-box counterexample needs at least 119 ordered restrictions in fifteen six-dimensional rows.
 * `Ternary.Dunlin.sparse`: at most 118 such occurrences implies the target 512.

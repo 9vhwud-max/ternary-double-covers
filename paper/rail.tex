@@ -1,0 +1,115 @@
+\section{Sixteen empty triples}\label{app:rail}
+
+A pair support is the set of coordinates on which an occurrence
+has a two-element side. When fixing a set $S$ of letters (one
+per coordinate in $S$), retain only occurrences meeting all
+the letters, and delete those coordinates. We call the resulting
+occurrences with empty support \emph{points} and those with
+one pair coordinate \emph{lines}. For any list, not necessarily
+a cover, say it is even on $S$ if the point count is even for
+every choice of those letters.
+
+\begin{theorem}\label{th:rail}
+Label six axes $i,j,k,l,r,s$. Consider an exact double cover
+satisfying the following conditions.
+\begin{enumerate}
+\item The first three ranks have one of two forms. There are
+four occurrences on each of $ij,kl$. In addition there are
+either two points and four occurrences on $rs$, or three lines
+in direction $s$ and three occurrences on $rs$. All other
+supports of size at most two are absent.
+\item The sublist of these first three ranks is even on every
+three- and four-set. In the three-line case at most two of
+the occurrences on $rs$ hit any given letter of $s$.
+\item The only occupied supports of size three are
+$ikr,ils,jks,jlr$. On each there are five occurrences giving
+an even sheet with three active projections in the sense of
+Appendix~\ref{app:godwit}.
+\end{enumerate}
+Then $x_4\ge26$.
+\end{theorem}
+
+This is an incidence theorem. The projection hypotheses matter;
+the numerical entries of the first four ranks alone are not
+used as substitutes for them.
+
+\subsection{Demand from a missing triple}
+
+For a missing triple $S$, consider the $27$ ways to fix $S$.
+Write $P$ for the resulting point count in one of these cells
+and $N_z$ for the line count in a remaining direction $z$.
+The volume of the section gives
+\[
+             P+2\sum_{z\notin S} N_z\equiv2\pmod4.
+\]
+A cell with points costs at least two points. In a cell without
+points some $N_z$ is odd. Write $N_z=B_z+D_z$, separating the
+old ranks (zero through two) from the new ranks (three and four).
+If $B_z$ is odd it is at least three: fixing any further letter
+of $z$ gives an even number of old points, and a single line
+would violate this. Thus, summing over cells,
+\[
+  27\le \frac12\sum P+
+    \sum_{z\notin S}\left(b_z+h_z\right),\qquad
+  b_z=\left\lfloor\frac{\sum B_z}{3}\right\rfloor,\quad
+  h_z=\#\{D_z\text{ odd}\}.
+\]
+In this notation $b_z$ may be replaced by zero whenever every
+$B_z\le2$. We make that replacement for $z=r$ with $s\in S$
+in the three-line case, by the hypothesis on $rs$.
+
+With $a$ original points, $b(u)$ original lines in direction $u$
+and $p_{uv}$ the pair multiplicities, the totals are
+\[
+ \sum P=a+2\sum_{u\in S}b(u)+4\sum_{uv\subset S}p_{uv},
+ \qquad \sum B_z=b(z)+2\sum_{u\in S}p_{uz}.
+\]
+Consequently $\frac12\sum P+\sum b_z$ is one, plus eight
+per whole matched pair in $S$, plus two per split pair.
+For example, in the three-line case the last pair $rs$
+contributes $1,3,3,9$ when $S$ contains neither, only $r$,
+only $s$, or both. In the two-point case the constant one
+comes from the two points.
+
+Call a four-set pure if it consists of two whole matched pairs,
+and mixed otherwise. A pure four-set contains no occupied
+triple and a mixed one contains exactly one. For the incidence
+$S\subset S\cup\{z\}$ assign the charge
+\[
+ c(S,z)=
+ \begin{cases}
+ 2\mathbf1_{\{h_z>0\}}&\text{pure},\\
+ \beta(h_z)&\text{mixed}.
+ \end{cases}
+\]
+Here $\beta$ is from Appendix~\ref{app:godwit}. An empty
+transversal has three mixed extensions; a triple containing
+a whole matched pair has two. In either case the old bound plus
+four per mixed extension equals $19$, since $7+12=11+8=19$.
+If the sum of charges were at most one, all pure extensions
+would have $h_z=0$ and every mixed extension would have
+$h_z\le4+7c(S,z)$. This would give $27\le19+7$, a contradiction.
+Hence \emph{each} missing triple requires at least two units.
+
+\subsection{Reusing a fourth-rank occurrence}
+
+Now sum in the other order. For a fixed four-set $W$, take
+the occurrences of ranks at least three supported inside $W$.
+On $W$ they cover every point evenly: the full point count
+is even by volume, and the old ranks have even point counts by
+hypothesis. For every missing $S\subset W$ all these occurrences
+have a pair on $z\in W\setminus S$, so their projection onto $S$
+has exactly $h_z$ odd cells. The same list controls all the
+charges for this $W$. If its fourth-rank count is $q_W$,
+Theorem~\ref{th:godwit} gives total charge at most $4q_W/3$
+in the pure case and $5q_W/4$ in the mixed case.
+
+Write $X,Y$ for the pure and mixed charges over all $48$
+incidences. The sixteen missing triples give $X+Y\ge32$.
+The four missing transversals alone give $Y\ge8$. Thus
+\[
+ x_4=\sum_W q_W\ge \tfrac34 X+\tfrac45 Y
+ =\tfrac34(X+Y)+\tfrac1{20}Y\ge24+\tfrac25 .
+\]
+The total volume $1458$ modulo $32$ forces $x_4$ even in both
+cases, which proves Theorem~\ref{th:rail}.
