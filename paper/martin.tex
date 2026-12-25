@@ -1,0 +1,164 @@
+\section{A second change of slope at rank two}\label{app:martin}
+
+The savings for incident edges in Appendix~\ref{app:magpie}
+can also be spent without an upper bound on $c=x_2$.
+Put $(a,b,t)=(x_0,x_1,x_3)$.
+
+\begin{theorem}\label{th:martin}
+In every dimension $d\ge9$,
+\begin{align}
+ (a,b)=(0,3)&\quad\Longrightarrow\quad
+  5(d-2)c+12t\ge10(d-1)(2d-3)-10[d\text{ odd}],\label{eq:martin}\\
+ (a,b)=(2,0)&\quad\Longrightarrow\quad
+  5(d-2)c+12t\ge20d(d-2).\label{eq:martinpts}
+\end{align}
+\end{theorem}
+
+Relative to \eqref{eq:nuthatch} and \eqref{eq:skylark-steep},
+the gains in the required value of $12t$ are
+$5(c-2(d-1))-10[d\text{ odd}]$ and $5(c-2d)$, respectively.
+At small $c$ we also keep the separate bounds above.
+Here are the two new tests in dimension nine, including volume
+modulo 16:
+\[
+\begin{array}{c|rrrrrrr}
+ (a,b)=(0,3),\quad c&20&22&24&26&28&30&32\\
+ t\text{ at least}&42&35&30&25&18&13&6\\ \hline
+ (a,b)=(2,0),\quad c&23&25&27&29&31&33&35\\
+ t\text{ at least}&39&34&27&22&15&10&3
+\end{array}
+\]
+For example, at $(0,3,30)$ the previous test gave seven,
+not thirteen. These are restrictions on rank counts, not
+claims that any of the listed bounds is sharp.
+
+\subsection{The common account}
+
+Use the notation of Appendix~\ref{app:magpie}. Let $r_i$ count
+the incident odd weights at least three; $h_i\le g_i+r_i$.
+Write $R_*=\sum r_i$, $n=d-1$, $b_*=b_s$ and let $D_i,J_i$
+be the sums of the ordered debits and credits at $i$. We have
+\begin{equation}\label{eq:martinfee}
+ D_i\ge b_ih_i+2u_ig_i+2g_i(h_i-1)_+,\qquad J_i=u_ib_i .
+\end{equation}
+Write $D_*,J_*$ for their respective totals. Let $A$ be twice
+the sum of direct payments and $V_*$ twice the sum of the
+budgets $R(p)$ over all choices of a third direction. Then
+\begin{equation}\label{eq:martincommon}
+ 20n(2d-1)\le 5(A+V_*)+10(J_*-D_*)+24t.
+\end{equation}
+This is just the gap and triple accounting before collecting
+the savings. In particular no bound on $U=u_s$ is required.
+For a blank $i$, let $y_i=[p_{si}=2]$. Recall that
+$u_i=[p_{si}=1]$, so $u_i+y_i\le1$ and $\sum_{i\ne s}y_i=b_*$.
+
+\subsection{A charge for odd weights in dimensions at least ten}
+
+Mark both ends of every odd edge of weight at least three.
+Also mark $s$ if $U>0$. Let $m_i$ indicate a mark and let
+$M_*=\sum m_i$. We prove the stronger inequality
+\begin{equation}\label{eq:martinmark}
+ 5(d-2)c+12t+10\ge10n(2d-3)+10M_* .
+\end{equation}
+For a weight $p$ write $\rho(p)=[p\ge3,\ p\text{ odd}]$.
+The per-incidence inequality
+\[
+ 8[p>0]+(d-2)R(p)+8\rho(p)+(d-10)[1\le p\le2]
+ \le(d-2)p+8[p\ge3]
+\]
+follows by distinguishing $1,2$ and the two parities above two.
+Summing, using $B\ge2b_*$, and deducting $4(U+b_*+h_s)$
+for direct payments at the centre gives
+\[
+ A+V_*+8R_*+4h_s+2(d-8)(U+b_*)\le2(d-2)c+8H.
+\]
+
+At a blank we have
+\[
+ 4h_i+J_i+y_i+2m_i\le4+4r_i+D_i.
+\]
+Indeed $J_i+y_i\le b_ih_i$. If $g_i\ge2$, the last term
+of \eqref{eq:martinfee} already pays $4(h_i-1)$;
+if $g_i=0,1$, use $h_i\le g_i+r_i$.
+At the centre, put $D=d-10$. The two inequalities needed are
+\begin{align*}
+ U b_* +2[U+b_*>0]&\le(2+D)(U+b_*)+b_*,\\
+ 2h_s+2[r_s>0]&\le2+2g_s(h_s-1)_++4r_s.
+\end{align*}
+For the first one, $U\le2$ is immediate. Otherwise substitute
+$(U-3)b_*\le(U-3)(9+D-U)$ and use $(U-5)^2\ge0$.
+For the second distinguish $g_s=0$ from $g_s\ge1$.
+Adding the centre and blank estimates gives
+\[
+ 4H+J_*+2M_*+4\le4d+4R_*+D_*+2h_s+2+(d-8)(U+b_*).
+\]
+Substitution in \eqref{eq:martincommon} proves \eqref{eq:martinmark}.
+When $d$ is even, volume modulo eight gives $c$ odd, hence there
+must be a mark. This proves \eqref{eq:martin} for $d\ge10$.
+
+\subsection{The missing unit in dimension nine}
+
+Here the coefficient $d-10$ is negative. Instead use
+\[
+ A+V_*+7R_*+4h_s+2U+4b_*\le14c+8H+B,
+\]
+by the preceding per-incidence count with $7\rho(p)$ in
+place of $8\rho(p)$ and the exact total $2U+B$ of the small
+incidences. Define
+\begin{align*}
+ L_i&=8h_i+b_i+2J_i+8[i=s],\\
+ Z_i&=8+7r_i+2D_i+(4h_s+2U+4b_*)[i=s].
+\end{align*}
+It suffices to show $\sum L_i\le\sum Z_i+4$, by
+\eqref{eq:martincommon}. Assume $c\le33$, since $35c\ge1190$
+already for $c\ge34$.
+
+For any blank the following estimates hold simultaneously:
+\[
+ L_i+y_i\le Z_i+2u_i,\qquad
+ L_i+4u_i+2y_i+1\le Z_i+h_i+b_i .
+\]
+To check, use \eqref{eq:martinfee} and
+$8(h_i-1)\le7r_i+4g_i(h_i-1)$, which follows by separating
+$g_i=0,1,\ge2$ and using $1\le h_i\le8$.
+If $u_i=0$, use $y_i\le b_i$. If $u_i=1$, then $y_i=0$;
+for $h_i=1$ use $b_i\le6$ and $g_i+r_i\ge1$, and for
+$h_i\ge2$ use $b_ih_i\ge2b_i$ and $h_i\le g_i+r_i$.
+
+If $U\le2$, \eqref{eq:martinfee} gives
+$L_s+2U\le Z_s+4+b_*$. Add the first blank inequality.
+If $U\ge3$, it gives
+$L_s+2U+3b_*\le Z_s+2Ub_*$. Now add the second to get
+\[
+ \sum L_i+6U+5b_*+8\le\sum Z_i+H+B+2Ub_*.
+\]
+But \eqref{eq:magpie-rows} implies $U+B+H\le c-8\le25$,
+and $7U+5b_*\ge16+2Ub_*$ from $U+b_*\le8$ (check
+$U=3,4,5$ and then $U\ge6$). This proves the desired estimate.
+
+\subsection{Two points instead of three lines}
+
+Suspend as in Appendix~\ref{app:skylark}. Write $m=d+1$
+for the ambient dimension in this paragraph only.
+The new centre is isolated, so there are no unit edges and no
+credits. Delete the centre gaps and the budgets for their
+strips. This retains every debit: a deleted triple has only one
+positive edge. As in Appendix~\ref{app:skylark}, the remaining
+rank-three payment is bounded by $24t$ in the scaling of
+\eqref{eq:martincommon}, where $t$ counts the original triples.
+Thus with $V_*'$ denoting just the retained budgets,
+\[
+ 40d(d-1)\le5(A+V_*')-10D_*+24t.
+\]
+For $p\ne1$ we have
+\[
+ 8[p>0]+(m-3)(R(p)+\rho(p))
+      \le(m-3)p+8[p\ge3]+[p=2].
+\]
+Each blank has $1\le h_i\le m-2$ and
+$8(h_i-1)\le(m-3)r_i+4g_i(h_i-1)$: separate $g_i=0,1,\ge2$,
+using $h_i\le8$ when $m=10$.
+Adding \eqref{eq:martinfee} yields
+$8H+B\le8d+(m-3)R_*+2D_*$.
+Summing the per-incidence bound therefore gives
+$A+V_*'-2D_*\le2(d-2)c+8d$, proving \eqref{eq:martinpts}.

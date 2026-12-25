@@ -177,10 +177,13 @@ import Ternary.HarrierDepth
 import Ternary.PetrelLimit
 import Ternary.DipperDepth
 import Ternary.MagpieOdd
+import Ternary.MartinUniform
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Martin.all_costs`, `two_points`: a second slope improvement for d ≥ 9.
+* `Ternary.Martin.incident`, `ranks`, `two_nine`: odd edge charges and rank tests.
 * `Ternary.Magpie.joint`: degree savings for an arbitrary pair graph with three parallel lines.
 * `Ternary.Magpie.even_bound`, `odd_bound`: sharpen the first two nonminimal costs.
 * `Ternary.Magpie.three`, `nine`: three depth candidates in dimension six; a test in dimension nine.

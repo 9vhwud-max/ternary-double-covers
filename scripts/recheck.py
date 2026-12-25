@@ -1151,6 +1151,31 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def martin():
+    # Numerical checks independent of the proofs with unrestricted d and p.
+    count = 0
+    for h in range(1, 9):
+        for g in range(h+1):
+            r = h-g  # least permitted
+            for u in (0, 1):
+                for b in range(9-h-u):
+                    for y in range(min(b, 1-u)+1):
+                        L = 8*h + b + 2*u*b
+                        Z = 8 + 7*r + 2*(b*h + 2*u*g + 2*g*(h-1))
+                        check(L+y <= Z+2*u, (h, g, u, b, y))
+                        check(L+4*u+2*y+1 <= Z+h+b, (h, g, u, b, y))
+                        count += 1
+    for u in range(3, 9):
+        for b in range(9-u):
+            check(16+2*u*b <= 7*u+5*b, (u, b))
+    for a, b, rhs, cs, ts in ((0, 3, 1190, range(20, 33, 2), [42, 35, 30, 25, 18, 13, 6]),
+                               (2, 0, 1260, range(23, 36, 2), [39, 34, 27, 22, 15, 10, 3])):
+        lower = [next(t for t in range(100) if 35*c+12*t >= rhs
+                      and (a+2*b+4*c+8*t-2*3**9) % 16 == 0) for c in cs]
+        check(lower == ts, lower)
+    print("martin: checked", count, "blank rows and both nine-dimensional tables")
+
+
 def magpie():
     from itertools import product
 
@@ -4783,6 +4808,7 @@ if __name__ == "__main__":
     petrel()
     dipper()
     magpie()
+    martin()
     linnet()
     kestrel()
     sora()

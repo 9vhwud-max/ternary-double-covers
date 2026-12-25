@@ -18,6 +18,17 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 不限秩二盒数的加强（[附录 DD](paper/martin.tex)）
+
+对所有 $d\ge9$，记 $(a,b,c,t)$ 为秩 0 至 3 的盒数：
+
+- [三条线、无点](Ternary/MartinUniform.lean)：$5(d-2)c+12t\ge10(d-1)(2d-3)-10(d\bmod2)$。
+- [两个点、无线](Ternary/MartinPoints.lean)：$5(d-2)c+12t\ge20d(d-2)$。
+
+[九维的单独论证](Ternary/MartinRates.lean)给出 $35c+12t\ge1190$（三条线），
+两个点时下界是 1260。三条线且 $c=30$ 时 $t$ 至少为 13，附录 CX 给出的是 7。
+十维起还可按[奇权边的端点数](Ternary/MartinBound.lean)再加价。两条不等式不要求 $c$ 接近最小值。
+
 ## 相邻边的联合计数（[附录 DC](paper/magpie.tex)）
 
 记 $a,b,c,t,e$ 为秩 0 至 4 的盒数。对 $(a,b)=(0,3)$，
@@ -904,7 +915,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7241 个声明的公理依赖。6643 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，131 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，307 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7283 个声明的公理依赖。6683 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，132 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，308 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -931,6 +942,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DD](paper/martin.tex) lowers the coefficient of c to 5(d − 2) in the two third-rank inequalities for all d ≥ 9. In dimension nine, 35c + 12t is at least 1190 for three lines with no points, and at least 1260 for two points with no lines.
 
 [Appendix DC](paper/magpie.tex) uses the degrees of incident edge types to reduce the five six-dimensional candidates at W = 10m − 22 to three. In dimension nine, (a,b,c) = (0,3,18) forces t ≥ 49.
 
