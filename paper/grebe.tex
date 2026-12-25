@@ -1,0 +1,267 @@
+\clearpage
+\section{The cost of a jump across an unmarked edge}\label{app:grebe}
+
+\begin{theorem}\label{th:grebe}
+For every $d\ge1$,
+\[
+ \boxed{\qquad 2(d+26)f(d)\ \ge\ 39\cdot2^d .\qquad}
+\]
+In particular $\liminf_{d\to\infty}df(d)/2^d\ge39/2$.
+\end{theorem}
+This bound is strictly stronger before rounding than the one in
+Appendix~\ref{app:drake} for every $d$, and than the one in
+Appendix~\ref{app:pine} for $d\ge417$. It still has a factor of
+order $1/d$ relative to the conjectured bound.
+
+\paragraph{What is different.}
+When the four edges of a square are good, the reverse construction
+charges a heavy window. The graph at a heavy window bounds how many
+such bills it can receive. But the graph also forces some of its
+neighbours to have many good edges. Instead of discarding every
+square of a difference in the flag calculation, we keep exactly
+the one that measures these jumps. It pays for part of the bill
+\emph{at its destination}. The argument uses the actual boxes;
+it would not follow just from the rank distribution.
+
+\subsection{A square retained in the cube calculation}
+
+Use the notation of Appendices~\ref{app:squares}, \ref{app:pine}
+and \ref{app:drake}. Each window with $s$ stars has weight
+$w=P^sQ^{d-s}$, where $P,Q$ are positive integers. Unless otherwise
+specified, sums below run over marked incidences $(B,v)$, counting
+occurrences. Put $k=k(B)$, the number of pair sides. At fixed $B$
+and fixed coordinates on its singleton sides the marks form the
+vertices of a Boolean $k$-cube. All vertices in this cube have the
+same weight. Write $v^i$ for the other endpoint of the edge on
+axis $i$ and $x_i(v)$ for its good indicator, and set
+\[
+ q(v)=\sum_i x_i(v),\qquad
+ J(v)=\sum_{i:x_i(v)=0}\big(q(v^i)-q(v)\big)_+^2 .
+\]
+Let $R(v)$ count ordered fully good squares, including the $q(v)$
+diagonal terms. For each cube we have
+\begin{equation}\label{eq:grebe-cube}
+ \sum_v\big(13kq(v)^2+2J(v)\big)
+ \ \le\ 8k\sum_v\big(kq(v)+R(v)\big).
+\end{equation}
+
+Here is a finite certificate. On an abstract three-cube abbreviate
+$x_i(v)$ to $x_i$. In the flag notation
+$s_{ij}=4x_j+2x_j(v^i)+x_i(v^j)$, a row $(b,c,y)$ gives
+$Y_{ij}=\mathbf1_{\{x_i=b\}}y_{s_{ij}}$.
+In addition to the rows below use
+$D_{ij}=(1-x_i)(x_j-x_j(v^i))$.
+\[
+\begin{array}{cc|rrrrrrrr}
+ b&c&y_0&y_1&y_2&y_3&y_4&y_5&y_6&y_7\\\hline
+0&12&0&0&3&-1&-3&1&0&0\\
+1&13&0&0&1&3&-1&-3&0&0\\
+1&26&0&0&3&-1&-3&1&0&0\\
+1&12&0&0&3&-2&-3&2&0&0\\
+1&96&0&0&0&1&0&1&-2&0\\
+0&27&0&1&-3&-1&-3&-1&0&1\\
+1&39&3&0&0&0&0&0&-1&4\\
+1&6&2&0&0&1&0&1&-3&4\\
+0&11&0&1&3&4&3&4&0&-3\\
+0&6&0&1&4&3&4&3&0&-3\\
+1&51&4&0&0&1&0&1&-2&0\\
+\end{array}
+\]
+Write $R_v$ for the number of incident full faces without order or
+diagonals on the three-cube. The check in \texttt{GrebeTest.lean} is
+\[
+\begin{split}
+ 240\sum_v\left(13\sum_{i<j}x_ix_j+\sum_i D_{ij}D_{i\ell}\right)
+   +\sum_v\sum_{\rm rows} c\sum_i Y_{ij}Y_{i\ell}\\
+ \le 1920\sum_v\left(\sum_i x_i+R_v\right).
+\end{split}
+\]
+In a product with distinguished direction $i$, the other two
+directions are $j,\ell$. The Lean kernel checks all $2^{12}$ edge
+assignments. Pull back along ordered triples of axes, with
+repetitions, and sum over starting vertices. Flips permute the
+vertices, so all eight positions have the same total.
+Each flag product sums to a square in the two auxiliary directions.
+Drop the eleven row squares and divide by $3\cdot240$.
+The retained sum for $D$ is
+$\sum_{v,i}(1-x_i)(q(v)-q(v^i))^2=2\sum_v J(v)$:
+the two orientations exchange the positive and negative parts.
+This proves~\eqref{eq:grebe-cube}, also when $k=0$.
+
+\subsection{A degree budget at the receiving window}
+
+Let $t$ count the excluded axes at a mark. Write $r_i$ for the
+degree of $i$ in the reverse graph of Appendix~\ref{app:pine}
+and $n=\sum_i r_i$. The two facts about this graph we use are
+\[
+ \sum wR\le\sum w(q+n),\qquad 3n\le2t^2.
+\]
+If $r_i>0$ the mark is heavy, $q(v)=0$, and each neighbour $j$ of $i$
+is good at $v^i$. Thus $q(v^i)\ge r_i$ and
+$J\ge\sum_i r_i^2$. For $t\le y\le k$, sum
+$(3r_i-2y)^2\ge0$ over the $t$ excluded axes:
+\[
+ 12yn\le9J+4y^2t .
+\]
+Together with $(24k-8y)3n\le(24k-8y)2y^2$ this gives
+\begin{equation}\label{eq:grebe-reverse}
+             72kn+8y^3\le48ky^2+18J .
+\end{equation}
+We will take $y=k-a$, where $a$ is the number of live axes.
+The dependence on $a$ is important: it is not enough here just
+to apply a uniform estimate at $y=k$.
+
+\subsection{Balancing the two charges}
+
+Let $N$ be the number of marks at the window and write $u=a-q$.
+Use the tariff $g$ of Appendix~\ref{app:drake}; in the same units
+as there, let $H$ be receipts minus payments in the transverse
+transfer. Explicitly,
+\[
+\begin{array}{c|c|l}
+ N &g&H\\\hline
+ 2&128q+12u&4u(k-2a+1)\\
+ 4&93a&4a(k-a)+a-a^2\\
+ \ge6&64a&4a(k-a).
+\end{array}
+\]
+In particular $\sum wH\ge0$. For any $\ell\ge0$ and $k>0$,
+\begin{equation}\label{eq:grebe-cost}
+\begin{split}
+ \frac{117}{4}\left(\frac{\ell g}{32}+8(kq+q+n)-13q^2
+                -\frac{2J}{k}+\frac{11}{12}H\right)\\
+ \le 72k\ell+104(\ell-2k)^2+144k+96 .
+\end{split}
+\end{equation}
+
+\paragraph{Light marks.}
+Here $n=0$. Drop the contribution of $J$ and put
+$z=13q-8k,\ h=\ell-2k$. The difference between the right
+and left sides is
+\[
+\begin{split}
+ &\tfrac14(3z-6h+11u-12)^2+\tfrac{705}{64}(h+u)^2\\
+ &+\tfrac94(4h-2)^2+\tfrac{165}{32}(4u-1)^2\\
+ &+\tfrac{3071}{64}h^2+\tfrac{5807}{64}u^2
+    +\tfrac{45}{16}ku+\tfrac{1467}{32}.
+\end{split}
+\]
+
+\paragraph{Heavy marks.}
+Here $q=0$. Use~\eqref{eq:grebe-reverse} to replace
+$8n-2J/k$ by the upper bound $16y^2/3-8y^3/(9k)$.
+Write $p=93$ at four marks, $p=64$ otherwise, and
+$\gamma=117p/128$. The linear cost $(429/16)a$ at four marks
+is covered by $144k$. Discard the rest of $144k+96$.
+After multiplication by $k$ the gap is
+\[
+  \frac{k}{416}(208\ell-344k-\gamma a)^2
+  +\frac{A a^3+B a^2y+C ay^2+D y^3}{416\cdot128^2},
+\]
+where $k=a+y$ and
+\[
+\begin{array}{r|rrrr}
+ p&A&B&C&D\\\hline
+93&2659071&106511103&-62871552&10485760\\
+64&181039104&583692288&235929600&10485760
+\end{array}
+\]
+For the first row subtract $400000y(16a-5y)^2$ from the cubic
+numerator. All the remaining coefficients are nonnegative.
+
+\paragraph{Cancellation.}
+Take $\ell=(2d+6-4s)_+$. First sum on each fixed box.
+By~\eqref{eq:grebe-cube} we may replace the combination
+$8kq-13q^2-2J/k$ on the left by $-8R$ after summation.
+For $k=0$ the desired inequality after replacement is immediate,
+as $q=n=a=0$. Now sum over the boxes and use
+$\sum w(q+n-R)\ge0$ and $\sum wH\ge0$.
+These two cancellations must occur \emph{after} removing the factor
+$k$ from the cube inequality: the other box at the reverse image
+need not have the original rank.
+
+For $P\ge Q$ the vertical charge of Appendix~\ref{app:drake} gives
+\[
+ 768Q\sum_{v} w(v)\ell(v)
+ \le P\sum_{B,v} w(v)\ell(v)(384+g).
+\]
+Here we retain the actual $\ell$ on nonempty windows rather
+than replacing it by its maximum. Multiply by $117/128$
+and use the preceding cancellation. Thus
+\begin{equation}\label{eq:grebe-global}
+ 702Q\sum_v w(v)\ell(v)\le P\sum_{B,v}w(v)M(k,s),
+\end{equation}
+where, putting $l=2d+6-4s$ without truncation,
+\[
+      M(k,s)=72kl+104(l-2k)^2+144k+400+351l .
+\]
+Indeed, for $l=-x<0$ the replacement is valid by
+$351x\le104x^2+304$. All divisions in this argument
+are cleared in the formal proof.
+
+\subsection{The signed first moment}
+
+Take
+\[
+ P=d+19,\quad Q=d+11,\quad V=d+13,\quad H_0=d+15 .
+\]
+Thus $P+3Q=4V$ and $P+Q=2H_0$.
+Over all windows, the mean of the unclipped $l$ is
+$d+78/V$. This is a lower bound for the mean of $\ell$.
+
+On the marks of a given box let $j=d-k$. Its weighted mass is
+$(2Q)^k(2H_0)^j$. Conditional on such a mark, $s$ has the
+binomial law with $j$ trials and parameter $P/(2H_0)$.
+Consequently
+\[
+ \mathbb E(l-2k)=6-\frac{8j}{H_0},\qquad
+ \mathbb E[(l-2k)^2]\le4j+36 ,
+\]
+For the latter inequality the variance is at most $4j$
+and the absolute mean at most six. Retain the full first formula
+in the term with coefficient $72k+351$. We get
+$H_0\mathbb E M\le G(k)$, where
+\begin{align*}
+ G(k)&=H_0(144k^2+862k+416d+6250)-(576k+2808)(d-k)\\
+     &=H_0(144k^2+286k+416d+3442)+(576k+2808)(k+15).
+\end{align*}
+
+\paragraph{The envelope.}
+Set $Z(k)=G(k)Q^k H_0^{d-k}$ and
+$C=36Q(dV+78)H_0(d+26)$. We claim that for $d\ge410$,
+\begin{equation}\label{eq:grebe-env}
+                           PV Z(k)\le C V^d .
+\end{equation}
+Here are the details to check the integer maximum.
+
+\begin{itemize}
+\item For $k\le40$ use $G(k)\le G(40)$ and
+$H_0^d\le9V^d$ by the two-step binomial estimate of
+Appendix~\ref{app:drake}. The polynomial
+$C-9PV G(40)$ has nonnegative coefficients in $d-410$.
+\item For $k\ge40$ compare $QG(k+1)$ with $H_0G(k)$.
+For the increasing side, substitute $d=2k+3+x,\ k=40+y$ or
+$d=2k+2,\ k=204+y$; the difference has nonnegative
+coefficients in $x,y$. For $k<d\le2k+1$ take the negative
+of the same difference: substitute $d=2k+1$, or $d=k+n$
+and $k=n+z$. The coefficients are again nonnegative.
+Hence the maximum on this interval is at $r=\lfloor d/2\rfloor$.
+\item Put $T=H_0(36d^2+703d+7006)$.
+Use $(V^2+4r)(QH_0)^r\le V^2(V^2)^r$ by induction,
+as $QH_0=V^2-4$. When $d=2r$, $G(r)=T-11340$.
+When $d=2r+1$, $H_0G(r)\le VT$ by expansion at $r=204$.
+Thus $(V^2+4r)Z(r)\le T V^2 V^d$.
+Finally $PTV^3\le C(V^2+2d-2)$ by expanding the
+difference at $d=410$, and $2d-2\le4r$.
+\end{itemize}
+This proves~\eqref{eq:grebe-env}.
+
+Apply the two moment estimates to~\eqref{eq:grebe-global},
+multiply by $VH_0$, and apply~\eqref{eq:grebe-env} to each box.
+For a cover of size $m$ this gives
+\[
+ 702Q(dV+78)H_0(4V)^d\le C(2V)^d m .
+\]
+Cancelling proves the theorem for $d\ge410$. In lower dimensions
+use Appendix~\ref{app:pine}, since
+$39(3d+44)\le114(d+26)$ for $d\le416$.

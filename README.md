@@ -16,9 +16,17 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。两个无条件的任意维下界为
 
-$(3d+44)f(d)\ge57\cdot2^d$ 和 [$3(d+40)f(d)\ge58\cdot2^d$](Ternary/DrakeBound.lean)。
+$(3d+44)f(d)\ge57\cdot2^d$ 和 [$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean)。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le8$ 时 $f(d)>2^d$，$d=9$ 时 $f(d)\ge2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维下界：保留度数变化的平方（[附录 DT](paper/grebe.tex)）
+
+[Lean 主定理](Ternary/GrebeBound.lean) `Ternary.Grebe.main_bound` 证明了 $2(d+26) f(d)\ge39\cdot2^d$。这把 $d f(d)/2^d$ 的下极限估计提高到 **$39/2$**。直接比较未取整的下界，新式在所有维数都强于附录 DR，自 $d=417$ 起也强于此前的 $(3d+44) f(d)\ge57\cdot2^d$。它仍是 $2^d/d$ 量级，不是对原猜想的证明。
+
+* 固定一个实际盒子，在它的双元素侧上翻转字母。沿未标记边比较两端的好方向数，[把差值的平方保留下来](Ternary/GrebeEnergy.lean)。局部检验由 Lean 内核覆盖三维布尔立方体的 [4096 种边标记](Ternary/GrebeTest.lean)。
+* [反向图的每条边](Ternary/GrebeReserve.lean)都迫使一个邻窗多出一个好方向。利用这一项，可以在收到完整方形费用的重窗直接扣减账单。
+* [精确保留星号数的一阶矩](Ternary/GrebeMean.lean)使分母的常数项也从 DR 的 40 降至 26。有限维结论仍取各已证下界中的较强者。
 
 ## 同一覆盖中两个匹配切片的相容性（[附录 DS](paper/egret.tex)）
 
@@ -1046,7 +1054,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8529 个声明的公理依赖。7533 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，146 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，348 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8569 个声明的公理依赖。7571 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，147 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，348 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1073,6 +1081,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DT](paper/grebe.tex) proves **$2(d+26)f(d)\ge39\cdot2^d$** for all dimensions. The key step is to [charge a reverse image](Ternary/GrebeReserve.lean) against a squared change of degree on the Boolean cube of a box. The [new bound](Ternary/GrebeBound.lean) improves the leading constant to $39/2$ on the scale $2^d/d$; the conjecture remains open in general.
 
 [Appendix DS](paper/egret.tex) rules out the six-dimensional rank prefix $(0,5,8,19)$ by comparing matching edges in two orders of restriction. The new [depth estimates](Ternary/EgretEight.lean) leave at most two excess occurrences over the 24 section bounds at size 273 in dimension eight. [Dimensions 10–15](Ternary/EgretLevel15.lean): **962, 1811, 3417, 6462, 12252, 23285**. This does not settle dimension ten.
 

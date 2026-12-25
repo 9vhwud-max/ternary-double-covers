@@ -947,6 +947,14 @@ the seven-dimensional depth. The statements \texttt{seven},
 \texttt{depth15} prove the depth estimates. The last six size
 bounds are \texttt{size10} through \texttt{size15}.
 
+In Appendix~\ref{app:grebe}, \texttt{Ternary.Grebe.Check.vertices}
+checks all three-cubes, \texttt{energy} keeps the difference of
+the two degrees and \texttt{reserve} estimates the bill at the reverse
+image. The proofs \texttt{pay} and \texttt{total\_bill} cancel the
+rank and then reverse the squares. The signed moment calculation is
+\texttt{expectation}; \texttt{envelope} and \texttt{main\_bound}
+give the unrestricted bound.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

@@ -52,9 +52,10 @@ There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
-In arbitrary dimension we prove $3(d+40)f(d)\ge58\cdot2^d$
-by charging pairs of directions and conditioning on the rank
-of a box. This complements $(3d+44)f(d)\ge57\cdot2^d$.
+In arbitrary dimension we prove $2(d+26)f(d)\ge39\cdot2^d$
+by measuring changes of degree on a Boolean cube associated
+with each box. This improves on $(3d+44)f(d)\ge57\cdot2^d$
+from dimension $417$ onward.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -312,6 +313,9 @@ different cuts and retains an integer correction on each
 seven-dimensional section. The resulting depth bounds
 $107,316,812$ in dimensions seven through nine improve the
 size estimates in dimensions ten through fifteen.
+Appendix~\ref{app:grebe} pays part of each reverse charge
+using the change of degree across unmarked edges. This gives
+$2(d+26)f(d)\ge39\cdot2^d$ in all dimensions.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -755,5 +759,6 @@ different directions through the same window.
 \input{canary.tex}
 \input{drake.tex}
 \input{egret.tex}
+\input{grebe.tex}
 \input{verification.tex}
 \end{document}

@@ -1209,6 +1209,69 @@ def _shared_triples(words, mass):
     return totals
 
 
+def grebe():
+    # Check the 4096 flag inequalities and the signs of the two cubic
+    # remainders independently of the Lean files. No certificate is imported.
+    flags = (
+        (0, 12, (0, 0, 3, -1, -3, 1, 0, 0)),
+        (1, 13, (0, 0, 1, 3, -1, -3, 0, 0)),
+        (1, 26, (0, 0, 3, -1, -3, 1, 0, 0)),
+        (1, 12, (0, 0, 3, -2, -3, 2, 0, 0)),
+        (1, 96, (0, 0, 0, 1, 0, 1, -2, 0)),
+        (0, 27, (0, 1, -3, -1, -3, -1, 0, 1)),
+        (1, 39, (3, 0, 0, 0, 0, 0, -1, 4)),
+        (1, 6, (2, 0, 0, 1, 0, 1, -3, 4)),
+        (0, 11, (0, 1, 3, 4, 3, 4, 0, -3)),
+        (0, 6, (0, 1, 4, 3, 4, 3, 0, -3)),
+        (1, 51, (4, 0, 0, 1, 0, 1, -2, 0)),
+    )
+    for mask in range(4096):
+        def edge(v, i):
+            col = v & ((1 << i)-1) | (v >> (i+1)) << i
+            return (mask >> (4*i+col)) & 1
+
+        slack = 0
+        for v in range(8):
+            for i in range(3):
+                j, k = (i+1) % 3, (i+2) % 3
+                x, y, z = edge(v,i), edge(v,j), edge(v,k)
+                a, b = edge(v ^ (1 << i), j), edge(v ^ (1 << i), k)
+                c, e = edge(v ^ (1 << j), i), edge(v ^ (1 << k), i)
+                s, t = 4*y+2*a+c, 4*z+2*b+e
+                slack += 240*(8*x+8*x*y*a*c-13*x*y-(1-x)*(y-a)*(z-b))
+                slack -= sum(m*r[s]*r[t] for f,m,r in flags if f == x)
+        assert slack >= 0, (mask,slack)
+    for p, coeff in ((93, (2659071, 106511103, -62871552, 10485760)),
+                     (64, (181039104, 583692288, 235929600, 10485760))):
+        A, B, C, D = coeff
+        if p == 93:
+            assert min(A,B-400000*256,C+400000*160,D-400000*25) >= 0
+        else:
+            assert min(coeff) >= 0
+        for a in range(7):
+            for y in range(7):
+                k = a+y
+                poly = A*a**3+B*a*a*y+C*a*y*y+D*y**3
+                t = 144*128*k*k-2*117*p*k*a-13728*a*y-156*128*y*y
+                if p == 93:
+                    t += 3432*a*a
+                assert poly == (416*128*(t*k+26*128*y**3)
+                                -k*(72*128*k-117*p*a)**2)
+
+    # The maximum need not be guessed: check every rank near the cutoff.
+    for d in range(405, 436):
+        P, Q, V, H = d+19, d+11, d+13, d+15
+        values = []
+        for k in range(d+1):
+            g = H*(144*k*k+286*k+416*d+3442)+(576*k+2808)*(k+15)
+            assert g == H*(144*k*k+862*k+416*d+6250)-(576*k+2808)*(d-k)
+            values.append(g*Q**k*H**(d-k))
+        assert values[d//2] == max(values)
+        assert P*V*max(values) <= 36*Q*(d*V+78)*H*(d+26)*V**d
+    assert 39*(3*416+44) == 114*(416+26)
+    assert 39*(3*417+44) > 114*(417+26)
+
+
 def egret():
     # Independent arithmetic checks. The common-cut proof itself is in Lean.
     from itertools import product
@@ -6015,6 +6078,7 @@ if __name__ == "__main__":
     canary()
     drake()
     egret()
+    grebe()
     linnet()
     kestrel()
     sora()
