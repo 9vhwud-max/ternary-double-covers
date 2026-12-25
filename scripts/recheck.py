@@ -1151,6 +1151,33 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def magpie():
+    from itertools import product
+
+    def budget(p):
+        return 1 if p == 2 else 2*(p//2)
+
+    def fee(p, r):
+        return ((p == 2 and r >= 3) + 2*(p == 1 and r == 4) +
+                2*(p in (3, 4) and r >= 4))
+
+    def pair(p, r):
+        return fee(p, r) + fee(r, p)
+
+    for p, r in product(range(1, 6), repeat=2):
+        cost = 2*((p+r)//3) + pair(p, r)
+        check(cost <= budget(p)+budget(r)+({p, r} == {1, 2}), (p, r))
+    for p, r, u in product(range(6), repeat=3):
+        cost = pair(p, r)+pair(p, u)+pair(r, u)
+        check(cost <= budget(p)+budget(r)+budget(u), (p, r, u))
+    for d, c, lower in ((6, 13, 17), (6, 15, 12), (9, 18, 49)):
+        rhs = 10*(d-1)*(2*d-1)+(30 if d == 6 else 20)
+        least = next(t for t in range(100) if 5*d*c+12*t >= rhs
+                     and (6+4*c+8*t-2*3**d) % 16 == 0)
+        check(least == lower, (d, c, least))
+    print("magpie: 25 incident pairs, 216 triples; t >= 17, 12, 49")
+
+
 def dipper():
     # The six row totals and the allocation of the single spare unit.
     from itertools import product
@@ -4755,6 +4782,7 @@ if __name__ == "__main__":
     harrier()
     petrel()
     dipper()
+    magpie()
     linnet()
     kestrel()
     sora()

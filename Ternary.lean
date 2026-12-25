@@ -176,10 +176,14 @@ import Ternary.SkylarkCuts
 import Ternary.HarrierDepth
 import Ternary.PetrelLimit
 import Ternary.DipperDepth
+import Ternary.MagpieOdd
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Magpie.joint`: degree savings for an arbitrary pair graph with three parallel lines.
+* `Ternary.Magpie.even_bound`, `odd_bound`: sharpen the first two nonminimal costs.
+* `Ternary.Magpie.three`, `nine`: three depth candidates in dimension six; a test in dimension nine.
 * `Ternary.Dipper.tiny_price`, `Arms.cuts`, `no_peak`, `depth`: rule out the highest six-dimensional depth.
 * `Ternary.Petrel.units`, `five`, `depth`, `six_cases`: pairing, joint five-line constraints and six depth prefixes.
 * `Ternary.Harrier.core`, `fourth`, `depth`, `point78`: five-occurrence rigidity and exclusion of the depth apex.

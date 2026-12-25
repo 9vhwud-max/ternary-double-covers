@@ -18,6 +18,19 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 相邻边的联合计数（[附录 DC](paper/magpie.tex)）
+
+记 $a,b,c,t,e$ 为秩 0 至 4 的盒数。对 $(a,b)=(0,3)$，
+[偶数维](Ternary/MagpieEven.lean) $d\ge6$ 且 $c=2d+1$ 或 $2d+3$ 时，
+$5dc+12t\ge10(d-1)(2d-1)+30$。
+六维 $W=10m-22$ 时，$(c,t,e)$ 的候选从五组减到
+**(11,20,20)、(11,22,15)、(13,17,19)**，还不知道这些候选是否能实现。
+[奇数维](Ternary/MagpieOdd.lean)也有改进：九维 $c=18$ 时 $t\ge49$，
+此前由附录 CX 得到的是 47。这里限制的是秩分布，并非九维总盒数的新下界。
+
+[联合不等式](Ternary/MagpieJoint.lean)保留每个顶点的相邻边数；
+[有限计费表](Ternary/MagpieTables.lean)由 Lean 直接核验，不依赖外部穷举。
+
 ## 六维最高层已排除（[附录 DB](paper/dipper.tex)）
 
 **六维任意大小的覆盖都有 $W\le 10m-22$**。这里 $W$ 是 18 个切片的总盒数。
@@ -891,7 +904,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7165 个声明的公理依赖。6569 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，130 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，306 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7241 个声明的公理依赖。6643 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，131 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，307 个仅用 `propext`，1 个仅用 `Quot.sound`，112 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -918,6 +931,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DC](paper/magpie.tex) uses the degrees of incident edge types to reduce the five six-dimensional candidates at W = 10m − 22 to three. In dimension nine, (a,b,c) = (0,3,18) forces t ≥ 49.
 
 [Appendix DB](paper/dipper.tex) excludes the top level from DA. Thus W ≤ 10m − 22, with just five candidate prefixes at equality. This is not a new bound on m itself.
 

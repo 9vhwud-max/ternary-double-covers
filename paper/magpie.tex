@@ -1,0 +1,158 @@
+\section{Charging pairs of incident edges}\label{app:magpie}
+
+Retain $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$.
+The estimate below detects the first two admissible values of
+$c$ above the smallest allowed by the previous pair bounds.
+In particular it excludes two more six-dimensional profiles.
+
+\begin{theorem}\label{th:magpie}
+Suppose $(a,b)=(0,3)$. Then
+\[
+ 5dc+12t\ \ge\ 10(d-1)(2d-1)+
+ \begin{cases}
+   30& d\ge6\text{ even},\ c\in\{2d+1,2d+3\},\\
+   15& d=7,\ c=14,\\
+   20& d\ge7\text{ odd},\ c\in\{2d,2d+2\},\ (d,c)\ne(7,14).
+ \end{cases}
+\]
+Thus $t\ge49$ for $d=9,c=18$. In dimension six, $t\ge17$
+for $c=13$ and $t\ge12$ for $c=15$. In particular $W=10m-22$
+in dimension six is equivalent, among actual covers, to
+$(a,b)=(0,3)$ and
+\[
+            (c,t,e)\in\{(11,20,20),(11,22,15),(13,17,19)\}.
+\]
+This does not assert the existence of any of these three profiles.
+\end{theorem}
+
+\subsection{Local payments}
+
+Write $n=d-1$. Keep the centre $s$ and the demands on pairs of
+Appendix~\ref{app:wagtail}. Their sum is $2n(2d-1)$.
+Keep the payments there except when both arms of a gap have
+positive weights $p,r$. In this case use
+\[
+                    2\lfloor(p+r)/3\rfloor +2q ,
+\]
+where $q$ is the number on the triple support.
+It still pays two for a target and four for a common target.
+The payment plus $\delta_j$ covers $h_j$ by
+\eqref{eq:wagtail-mass} and the parity-mismatch bound of
+Appendix~\ref{app:nuthatch}: when $h_j-\delta_j$ is even
+round down to an even integer, and when it is odd use
+$3h_j+3\le 2p+2r+4q$. Thus the same argument pays all gaps.
+
+Budget $R(p)=2\lfloor p/2\rfloor$ per third direction, except
+that $R(2)=1$. Put $G=\{4\}\cup\{6,7,\ldots\}$.
+At two ordered incident edges of weights $p,r$ at a vertex, debit
+\[
+ D(p,r)=[p=2][r\ge3]+2[p=1][r\in G]
+       +2[p=3][r\ge4]+2[p\in G][r\ge4],
+\]
+and credit $J(p,r)=[p=1][r=2]$.
+On every unordered triple, the payments for gaps plus all
+debits are at most the three budgets, all credits and
+$12q/5$ together. For zero or one positive edge this is
+the loose and solitary-edge analysis of
+Appendices~\ref{app:wagtail} and~\ref{app:nuthatch}.
+With two positive edges the finite test is
+\[
+ 2\lfloor(p+r)/3\rfloor+D(p,r)+D(r,p)
+ \ \le\ R(p)+R(r)+J(p,r)+J(r,p).
+\]
+With three positive edges just sum the six debits and compare
+with the three budgets. For both tests replace every $p\ge6$
+by 4. The debits and credits are unchanged and
+$p-4\le3(R(p)-4)/2$, so even the increase in the rounded
+payment on undoing the replacement is affordable.
+The tests on $\{0,\ldots,5\}$ are checked by reduction in Lean.
+
+\subsection{Savings at a vertex}
+
+Let $u_i,b_i,a_i,g_i,v_i,h_i$ count incident weights
+$1,2,3,\in G,5,\ge3$, respectively. Thus $h_i=a_i+g_i+v_i$.
+Here $b_i$ counts weight-two edges, not lines.
+Write $U=u_s$ and use $B,T,H$ for the sums of $b_i,a_i,h_i$
+over the vertices; $V$ is the total number of incidences of
+weights \emph{at least} five, not just five. These four totals
+are even. Every weight-one edge touches $s$, so $\sum u_i=2U$.
+The target choices give
+\begin{equation}\label{eq:magpie-rows}
+  2n+T\le2H,\qquad 2U+2B+4H\le2c+T ,
+\end{equation}
+since a weight-three edge carries at most one choice and
+every other heavy edge at most two. The second inequality
+is exact if $V=0$.
+
+Define the two sums
+\[
+ M=\sum_i 2u_i g_i,\qquad
+ P=\sum_i 2g_i(h_i-1)_+ + 2h_s .
+\]
+Let $K=[U=0]$ and $S=T+2V+KB+M+P$.
+For $d\ge6$ and either $U\le2$ or $b_s=0$, we claim
+\begin{equation}\label{eq:magpie-joint}
+ \begin{split}
+ 10dc+24t\ \ge\ &20n(2d-1)+10S\\
+                 &+5(d-6)(2U+B+T).
+ \end{split}
+\end{equation}
+
+Indeed, twice the direct payments on positive edges are
+$8\sum_i(u_i+b_i+h_i)-4(U+b_s+h_s)$.
+For $p\ge0$ we have
+\[
+ 8[p>0]+(d-2)R(p)+2[p=3]+4[p\ge5]
+ +(d-6)[1\le p\le3]\le dp+2[p=1].
+\]
+Sum over both ends of every edge. The last term cancels
+$4U$. Thus, from twice the direct payments and twice the
+budgets, we have already saved
+$2T+4V+4(b_s+h_s)+(d-6)(2U+B+T)$ against $2dc$.
+
+The ordered debits at $i$ add up to
+\[
+ b_i h_i+2u_i g_i+2g_i(h_i-1)_++2a_i v_i.
+\]
+The credits $u_i b_i$ plus $K b_i$ fit in
+$b_i(h_i+2[i=s])$: off the centre use $h_i\ge1$ and $u_i\le1$,
+and at the centre use the hypothesis. Thus total debits
+minus credits plus $2(b_s+h_s)$ pay $KB+M+P$.
+Adding the triple allowances and multiplying by five proves
+\eqref{eq:magpie-joint}.
+
+\subsection{Four elementary degree estimates}
+
+\begin{enumerate}
+\item If $T+V\le2$ then $P\ge 2(H-n)$. At a blank vertex
+at most one heavy edge is outside $G$, so $h_i>1$ forces
+$g_i\ge1$. The centre is paid separately.
+\item If $T\le4,V=0$ then $P+T\ge2(H-n)$. Now a blank
+with $g_i=0$ can have $h_i=2$, but then $a_i=2$ pays the loss.
+\item For $V=0$ we have $M+T\ge2U$. A blank endpoint
+of a weight-one edge either meets $G$ or chooses a weight-three
+edge. Each such choice consumes a different edge.
+\item If $T=V=0$ and $U>0$, then $P+M\ge4(H-n)+2U$.
+At a blank, $2h_i(h_i-1)\ge4(h_i-1)$ and $2u_ih_i\ge2u_i$.
+At $s$ use $2h_s(h_s-1)+2h_s+2Uh_s\ge4h_s$.
+\end{enumerate}
+
+For either range of $c$ in the theorem, \eqref{eq:magpie-rows}
+and evenness give $U+B\le4$. Hence $U\le2$ or $b_s=0$.
+
+For even $d$ we have $H\ge d$. We show $S\ge6$.
+Suppose $T+2V<6$. If $V>0$, the first estimate gives
+$P\ge2$. For $V=0,T=4$, we have $H\ge d+2$ and use the
+second estimate. For $V=0,T=2$, the first suffices unless
+$H=d$. In this case $U+B$ is 2 or 4. Either $KB\ge2$
+or $U\ge2$ and the third estimate gives $M\ge2$.
+Finally if $V=T=0$, $U$ is odd, so use the fourth estimate.
+
+For odd $d$ we may assume $T+2V<4$. Then $V=0$, $T\le2$,
+and the first estimate gives $S\ge4$ unless $H=n$. In that
+case $T=0$ and $U+B=c-2n$ is 2 or 4. By the third estimate,
+$S\ge4$ unless $U=0,B=2$. In that last case $S\ge2$ and
+the last term in \eqref{eq:magpie-joint} is at least $10(d-6)$.
+This proves the displayed bounds. The integer examples use
+volume modulo 16, and the equivalence follows from
+Theorems~\ref{th:petrel} and~\ref{th:dipper}.
