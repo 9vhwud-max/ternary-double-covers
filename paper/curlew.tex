@@ -1,0 +1,259 @@
+\clearpage
+\section{One more unit of six-dimensional depth}\label{app:curlew}
+
+A section through a blank direction can specify not only the
+number of pairs at a different direction but also their other
+endpoints. We use this fact to rule out the last profiles at
+depth $24$.
+
+\begin{theorem}\label{th:curlew}
+For a six-dimensional exact double cover let $x_k$ count
+occurrences with exactly $k$ pair sides. Put
+$(a,b,c,t,e)=(x_0,\ldots,x_4)$, let $m$ be the size and let
+$W_6$ be the sum of the sizes of its $18$ letter sections. Then
+\begin{equation}\label{eq:curlew-goal}
+ \Delta_6=10m-W_6\ge25,\qquad
+ 129a+98b+68c+40t+16e\ge2258 .
+\end{equation}
+Moreover, when $a=0$,
+\[
+\begin{array}{c|rrr}
+ (b,c)&(7,5)&(5,12)&(5,10)\\\hline
+ t\ge&20&11&16
+\end{array}
+\]
+without any restriction on $m$.
+\end{theorem}
+
+\subsection{Recovering old edges}
+
+Use the notation of Appendices~\ref{app:egret} and~\ref{app:stilt}.
+Write $p_i=\sum_jp_{ij}$, where $p_{ij}$ counts boxes of rank two
+with support $\{i,j\}$ and $p_{ii}=0$. Write $K_i$ for $p_i$ plus
+the number of rank-three boxes through $i$. In a calculation at
+one axis we abbreviate $(b_i,p_i,K_i)$ to $(j,p,K)$. In particular
+$\sum_i K_i=2c+3t$. Until the last subsection suppose $a=0$.
+
+If $b_i=0$ and $b+2p_i=9$, each section at $i$ has no points
+and at least three lines. Hence each has exactly three, all
+parallel. It follows that
+\begin{equation}\label{eq:curlew-column}
+ Y_{ir}(v)\in\{0,3\},\qquad
+ \sum_v Y_{ir}(v)=b_r+2p_{ir}\equiv0\pmod3
+ \qquad (r\ne i).
+\end{equation}
+Suppose two of the sections are light (type $(0,3,8)$) with
+centre $r$. In both of them the pair table vanishes at $r$.
+For every $k\ne i,r$, the last letter must therefore contain
+$p_{rk}+2q_{irk}$ pairs on $rk$, with cap $p_{rk}+q_{irk}$
+by~\eqref{eq:egret-arm}. Hence $q_{irk}=0$ and the remaining
+table at $r$ is exactly the old table, omitting the edge $ri$.
+
+In particular, when all three sections are light:
+\begin{itemize}
+\item If $b_r+2p_{ir}=9$, then $p_r=p_{ir}$.
+\item If $b_r+2p_{ir}=6$, then $p_r=p_{ir}+4$, and apart from
+$ri$ there is just one edge at $r$, of weight four. Indeed in
+the third section $r$ is not the centre, so it is matched.
+\end{itemize}
+
+We also use the blank charge from Appendix~\ref{app:petrel}.
+A blank $i$ calls a blank $k$ if $Y_{ik}(v)\ge3$ at some letter.
+It pays two per called blank and the full weight of each edge to a
+nonblank. A call costs the edge at least three, and opposite calls
+cost it at least four. Thus the total charge is at most $c$.
+Each blank pays at least one, and at least two when $b=5$.
+
+\subsection{Seven lines and five pairs}
+
+We prove $K_i+b_i\ge12$ for every $i$. First, if one axis $s$
+has all seven lines, its five blanks each pay exactly one. There
+can be no calls between blanks, and $p_{si}=1$ for every blank.
+In particular $p_s=5$, as needed.
+
+For $j\le5$, \eqref{eq:stilt-rates} gives $K+j\ge11$, with
+equality only if all three sections are basic, as listed
+in~\eqref{eq:stilt-basic}. Since $b=7$, the table of possible
+$p$ in the seven-line calculation of Appendix~\ref{app:stilt}
+is unchanged. At $j=2,3,4$ each option violates $p\le5$ or the
+cap $z\le5+K-2p$. The cases $j=1,6$ are impossible since a
+direction cannot have a single line.
+
+For equality at a blank $i$ we would have $p_i=1$ and three
+light sections. Let $r$ be the other end of its only edge.
+By~\eqref{eq:curlew-column}, $b_r=4$ or $7$. At seven we get
+$p_r=1$, contradicting $p_r=5$ above. At four, $p_r=5$ and the
+only other edge is of weight four. The three axes not met by
+these edges cannot be blank, since a blank has $p\ge1$. Their
+six or more lines do not fit beside the four at $r$.
+
+Finally if $b_s=5$, the remaining two lines lie on one axis.
+Each of the four blanks $i$ has $p_i\ge2$: otherwise
+$5+2p_{is}$ with $p_{is}\le1$ violates~\eqref{eq:curlew-column}.
+Thus $p_s=5$, required for equality, would give $\sum p_i>10$.
+Summing the strict improvement gives $10+3t+7\ge72$.
+Volume modulo $16$ makes $t$ even, so $t\ge20$.
+
+\subsection{Prices at five lines}
+
+Let $b=5$ and $c=10$ or $12$. Either there is a single centre
+with five lines, or there are two centres $r,s$ with two and
+three lines respectively. The following bounds are useful:
+\begin{equation}\label{eq:curlew-cost}
+\begin{array}{c|rrrr}
+ j&0&2&3&5\\\hline
+ 2K+c\ge&30&28&26&22
+\end{array}
+\end{equation}
+Indeed the sum of the three costs $R$ in~\eqref{eq:stilt-rates}
+is $8(j+K)+30+4c\ge150$. Equality requires the three basic
+types. For $j=2,3,5$ this would force $p=6,8,6$, respectively,
+by the sums of $x$ and $y$. At $j=2$ this violates the cap
+on the required $z=8$, and at $j=3,5$ it violates $p\le K$.
+This proves the table. At $j=3$ equality in the table gives
+$\sum R=158$. At least two sections are basic and all $x=2$,
+so at least two $z$ vanish. Comparing the sum of $z$ with the
+cap for the remaining letter gives $p=K$.
+
+At every blank $p_i\ge2$. Call a blank with $p_i=2$ a ray.
+Equality at a blank in~\eqref{eq:curlew-cost} forces a ray
+with three light sections. Every ray, even without equality,
+has both its pairs at the centre carrying two or five lines:
+\eqref{eq:curlew-column} forces the multiplicity there to be two.
+
+\paragraph{Twelve pairs.}
+Suppose $t\le9$, so $\sum K_i\le51$. With one centre $r$,
+each blank satisfies $2K_i+p_{ri}\ge20$. Also $K_r\ge5$ and
+$K_r\ge p_r$, hence $2\sum K_i\ge100+5$, impossible. With two
+centres the four blanks and the two centres cost at least
+$4\cdot9+8+7=51$, so all must be tight. Four rays give
+$p_r-p_{rs}=8$, and equality at $s$ gives $p_s=7$. Their union
+requires $15$ distinct occurrences among twelve pairs. As $t$
+is odd, we obtain $t\ge11$.
+
+\subsection{Ten pairs: two centres}
+
+Suppose now $c=10$ and $t\le14$, so $\sum K_i\le62$. For the
+two centres we need three refinements:
+\begin{enumerate}
+\item If $K_r=9$, then $p_r\ge3$. In fact at least two sections
+are basic since $\sum R=158$, and the $x$ values are $0,2,2$.
+One basic section has $y=6$, with cap $3+p_r$.
+\item If there is any ray $i$, then $K_r\ge10$. Otherwise the
+two basic sections at $r$ each have $x\le2$. In either type
+$(0,3,8)$ or $(2,6,0)$ a nonzero line column is at least three
+(the latter by the zero-pair column lemma). But the column on $i$
+has cap two and sum four. It cannot vanish twice.
+\item If $K_s\le9$, then $p_s\ge4$. Otherwise all three $x=2$
+and $y\le2+p_s\le5$, so none is basic. This requires a cost
+at least $174$, against $\sum R\le166$.
+\end{enumerate}
+
+A blank $i$ costing $K_i=10$ would be a ray with three light
+sections. Since $b_r+2p_{ir}=6$, the old-edge calculation gives
+$p_r=6$ with just one other edge of weight four. No other ray is
+possible. Thus $K_r\ge10$ and the other blanks cost at least
+eleven each. This gives $K_s\le9$, so
+$\sum p_i\ge 2+6+3\cdot3+4>20$. Hence all blanks cost at least
+eleven. If a ray remains, then $K_s\le8$, giving $K_s=p_s=8$.
+Outside $s$ the two pairs on that ray exhaust the budget.
+No second ray is possible, and the other three blanks each
+require at least three pairs at $s$, again impossible.
+
+Consequently every blank has degree at least three.
+We also have $p_r+p_s\ge7$: if $K_s=8$ this is immediate,
+and otherwise both centres must cost nine. Thus every blank has
+degree at most four. If a blank $i$ of degree three meets another
+blank $k$, the edge has weight at least two, since a positive
+line column cannot equal one. Whenever $p_i-p_{ik}\le1$ there
+must be a call from $i$ to $k$: without one, the other columns
+at each letter contain at least three lines, whereas their
+total is $5+2(p_i-p_{ik})\le7$. The call raises the required
+weight to three, so $p_k-p_{ik}\le1$ forces the reverse call.
+Weight four is impossible at $i$. Thus every degree-three blank
+sees only centres. In particular
+\[
+              12\le3p_i+p_{ri}+p_{si}
+\]
+on every blank. Summing gives $48\le3(20-p_r-p_s)+p_r+p_s$,
+contrary to $p_r+p_s\ge7$.
+
+\subsection{Ten pairs: one centre}
+
+Write $s$ for the centre. The five blanks each pay two and
+exhaust the budget. Each edge between blanks therefore has weight
+zero or four: one call alone could not pay for its weight.
+Any blank meeting $s$ has no other edge and is a ray. Thus
+$10-p_s$ is a multiple of four. We have either $p_s\le2$ or
+$p_s\ge6$.
+
+If $p_s\le2$, all letters at $s$ have $y\le2$, with $x=2,4,4$
+in some order, so all $z\ge8$. At $p_s=2$ the sum of $z$ gives
+$K_s\ge10$. At $p_s\le1$ the letter with $x=2$ needs $z\ge11$;
+also the two letters with $x=4$ require odd $y$, so $p_s\ge1$.
+Again $K_s\ge10$. Now $2K_i+p_{si}\ge22$ at every blank,
+giving $2\sum K_i\ge110-2+20>124$.
+
+If $p_s\ge6$, we claim every ray $i$ costs at least twelve.
+Otherwise at least two letters at $i$ are light since
+$\sum R\le158$. All three have centre $s$ by~\eqref{eq:curlew-column},
+and the last has $z\le10$ by~\eqref{eq:stilt-flow}. Its pair
+entries at $s$ are the old ones, all at most two. Each of the
+other four axes in this section must call another blank.
+Indeed, cut at such an axis. The three column counts on $s$ sum
+to at most $3+2\cdot2=7$, so they cannot all be odd (a unit
+column is impossible). At a letter where this column is even,
+the odd total line count requires an odd column of at least
+three elsewhere. Hence the four blanks reserve at least eight
+pairs away from $s$. At most two remain at $s$, giving $p_s\le2+2$,
+a contradiction. Consequently $2K_i\ge22+p_{si}$ on every
+blank, and $2\sum K_i\ge110+p_s+2K_s\ge128$. This finishes the
+one-centre case. Since $t$ is even, $t\ge16$.
+
+\subsection{Excluding the former depth floor}
+
+Return to arbitrary $a$. By volume,
+$D=129a+98b+68c+40t+16e=1458+32\Delta_6$.
+Appendix~\ref{app:drake} gives $\Delta_6\ge24$. Suppose $D=2226$.
+Eliminate $e$ using~\eqref{eq:canary-cut} and
+\eqref{eq:egret-price}, respectively, to get
+\[
+ 213a+146b+84c+32t\le2058,\qquad
+ 289a+246b+100c+28t\ge2622 .
+\]
+Combining the first with $36a+32b+28c+18t\ge648$ and with the
+second gives
+\[
+ 1341a+802b+308c\le8154,\qquad
+ 821a+946b+212c\ge6570 .
+\]
+Use $a+2b+4c\equiv2\pmod8$. For clarity, the entire integer
+elimination is as follows. The upper bound gives $a\le6$ even,
+$b\le10$. For each $a,b$, round the lower and upper bounds
+on $c$ inward, retaining only the indicated parity. This gives
+\[
+\begin{array}{c|c|l}
+ a& b& c\\\hline
+ 0&5&10,12\\
+ 0&7&1,3,5,7\\
+ 0&9&0,2\\
+ 2&4,6&6,\ 1\text{ respectively}
+\end{array}
+\]
+For $a=2$ use $36a+39b+32c+18t\ge720$ from
+Appendix~\ref{app:egret} and volume modulo $16$. For $a=0,b=7$
+we already have $c\ge4$ by Appendix~\ref{app:avocet}.
+The upper bound on $32t$ and volume modulo $16$ give the
+following remaining upper bounds, alongside the proved minima:
+\[
+\begin{array}{c|rrrrrr}
+ (b,c)&(5,10)&(5,12)&(7,5)&(7,7)&(9,0)&(9,2)\\\hline
+ t\le&14&9&18&13&22&17\\
+ t\ge&16&11&20&15&24&19
+\end{array}
+\]
+The last three minima are from Theorem~\ref{th:stilt}.
+This contradiction proves~\eqref{eq:curlew-goal}. In particular
+a six-dimensional cover of size $78$, if one exists, has at
+most $755-18\cdot41=17$ units above the section floors.
+This is a depth improvement, not a proof that $78$ is unattainable.

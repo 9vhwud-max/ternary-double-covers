@@ -195,10 +195,12 @@ import Ternary.DrakeBound
 import Ternary.EgretLevel15
 import Ternary.GrebeBound
 import Ternary.StiltSeven
+import Ternary.CurlewBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Curlew.six`: the sum of the 18 section sizes in dimension six is at most 10m - 25.
 * `Ternary.Stilt.nine_lines`, `six_points`: a further third-rank gap in two residue classes.
 * `Ternary.Grebe.main_bound`: the all-dimensional inequality 39 * 2^d ≤ 2 * (d + 26) * m.
 * `Ternary.Egret.charge`: shared matching sections and sharper bounds in dimensions 10 through 15.

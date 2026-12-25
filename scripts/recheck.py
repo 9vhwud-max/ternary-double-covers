@@ -1209,6 +1209,50 @@ def _shared_triples(words, mass):
     return totals
 
 
+def curlew():
+    # Eliminate low-rank profiles at depth 24 without reproducing
+    # Lean's two projected inequalities. The six t floors are inputs
+    # from the support arguments, not consequences of scalar pricing.
+    residual = {}
+    floors = {(5, 10): 16, (5, 12): 11, (7, 5): 20,
+              (7, 7): 15, (9, 0): 24, (9, 2): 19}
+    D = 2*3**6+32*24
+    for a in range(0, D//129+1, 2):
+        for b in range((D-129*a)//98+1):
+            for c in range((D-129*a-98*b)//68+1):
+                if not a and b == 7 and c < 4:
+                    continue
+                rem = D-129*a-98*b-68*c
+                for t in range(rem//40+1):
+                    e, r = divmod(rem-40*t, 16)
+                    if r or (a+2*b+4*c+8*t+16*e) % 32 != 18:
+                        continue
+                    if 45*a+50*b+52*c+48*t+32*e < 2394:
+                        continue
+                    if 298*a+233*b+144*c+77*t+28*e < 4551:
+                        continue
+                    if 36*a+32*b+28*c+18*t < 648:
+                        continue
+                    if a == 2 and 36*a+39*b+32*c+18*t < 720:
+                        continue
+                    assert not a and t < floors[b, c]
+                    residual[b, c] = max(residual.get((b, c), 0), t)
+    assert residual == {(5, 10): 14, (5, 12): 9, (7, 5): 18,
+                        (7, 7): 13, (9, 0): 22, (9, 2): 17}
+
+    # In a light section the available edge weights are 0 and 4.
+    # An old edge absent twice cannot gain any triple contribution.
+    for old in range(13):
+        for triple in range(13):
+            last = old+2*triple
+            if last <= old+triple:
+                assert last == old and not triple
+    for pr in range(11):
+        for ps in range(11):
+            if pr+ps >= 7 and 20-pr-ps >= 12:
+                assert 3*(20-pr-ps)+pr+ps < 48
+
+
 def stilt():
     # Direct low-rank enumeration for the three six-dimensional profiles.
     # This test uses the three letter budgets, not the costs R used by Lean.
@@ -6127,6 +6171,7 @@ if __name__ == "__main__":
     egret()
     grebe()
     stilt()
+    curlew()
     linnet()
     kestrel()
     sora()
