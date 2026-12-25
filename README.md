@@ -14,11 +14,19 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。无条件的任意维统一下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。两个无条件的任意维下界为
 
-$(3d+44)f(d)\ge57\cdot2^d.$
+$(3d+44)f(d)\ge57\cdot2^d$ 和 [$3(d+40)f(d)\ge58\cdot2^d$](Ternary/DrakeBound.lean)。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le8$ 时 $f(d)>2^d$，$d=9$ 时 $f(d)\ge2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维的联合计数下界（[附录 DR](paper/drake.tex)）
+
+对有重复盒的精确双覆盖同样成立：[Lean 主定理](Ternary/DrakeBound.lean) `Ternary.Drake.main_bound` 证明 $3(d+40)f(d)\ge58\cdot2^d$。这把 $d f(d)/2^d$ 的下极限估计从 $19$ 提高到 $58/3$。比较未取整的分数，新公式自 $d=1430$ 起更强。它仍是 $2^d/d$ 量级。
+
+* **同一条线上的两个方向。** 若宽线的两个子窗都在另一方向上活跃，那么每条边在该方向上都是双元素侧。这样，[四个标记的窗口也能参与计费](Ternary/DrakeCirculation.lean)。
+* **根据星号数调整费用。** [窗口乘数](Ternary/DrakeTilt.lean)只依赖星号数 $s$。在给定一个秩为 $k$ 的真实盒产生标记后，$2d+6-4s$ 的均值与 $2k$ 相差至多 $6$。[二阶矩估计](Ternary/DrakeVariance.lean)和[整数秩最大值](Ternary/DrakeRoof.lean)给出统一界。
+* **另外的有限维改进。** 合并 18 个切片的取整余量，排除附录 DQ 留下的最后一个六维低价候选，得到 [$Q\ge182$](Ternary/DrakeSeven.lean)、[$\Delta_6\ge24$](Ternary/DrakeDepth.lean) 和 [$\Delta_7\ge106$](Ternary/DrakeShort.lean)。若七维恰有 146 盒，21 个六维切片超出每片 78 盒的部分合计至多 8 盒。
 
 ## 九维的无条件下界（[附录 DQ](paper/canary.tex)）
 
@@ -1030,7 +1038,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8374 个声明的公理依赖。7381 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，145 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，346 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8429 个声明的公理依赖。7436 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，145 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，346 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1057,6 +1065,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DR](paper/drake.tex) gives **$3(d+40)f(d)\ge58\cdot2^d$** without restrictions on the cover. The [Lean proof](Ternary/DrakeBound.lean) uses charges on pairs of directions and the distribution of stars conditional on a mark. This improves the asymptotic constant from 19 to $58/3$, not the order in $d$. A separate carry argument gives $\Delta_6\ge24$ and $\Delta_7\ge106$.
 
 [Appendix DQ](paper/canary.tex) proves the conjectured lower bound in dimension nine: **$f(9)\ge512$**. [Lean theorem](Ternary/CanaryThreshold.lean): `Ternary.Canary.lower9`. The proof establishes $m+x_5\ge47$ in dimension five by inverting three letter sections at once, and excludes the last cases using their common subcuts. It also gives lower bounds 961, 1807, 3407 in dimensions 10–12. The case of arbitrary dimension remains open. The earlier results below are listed in reverse chronological order.
 

@@ -1,0 +1,262 @@
+\clearpage
+\section{A two-direction bound in every dimension}\label{app:drake}
+
+We give two improvements. In low dimensions one can keep a
+rounding term that would otherwise be lost in summing over cuts.
+For the general bound we use the distribution of stars
+\emph{conditional on a mark}. This lets the price adapt to the
+rank of a box even though the vertical charge is chosen before
+the box is known.
+
+\begin{theorem}\label{th:drake}
+For an arbitrary exact double cover we have
+\[
+ 14x_0+10x_1+6x_2+3x_3+x_4\ge182\quad(d=6),\qquad
+ \Delta_6\ge24,\qquad \Delta_7\ge106 .
+\]
+For all $d\ge1$,
+\[
+ \boxed{\qquad 3(d+40)f(d)\ge58\cdot2^d.\qquad}
+\]
+In particular $\liminf_{d\to\infty}d f(d)/2^d\ge58/3$.
+\end{theorem}
+
+The second bound improves on Theorem~\ref{th:pine} before rounding
+from $d=1430$ onward. The statement on $\Delta_7$ leaves at most
+eight excess box occurrences across all $21$ sections of a
+seven-dimensional cover of size $146$.
+
+\subsection{Keeping the carry in eighteen sections}
+
+Write $(a,b,c,t,e)=(x_0,\ldots,x_4)$ and use $w$ for the
+indicator of $(a,b,c)=(2,6,0)$ in dimension five. We claim
+\[
+ 72+18\lceil a/6\rceil\le 2(4b+3c)+15a+12w .
+\]
+Indeed $a$ is even. At $a=0,2,4$ the lower bounds on $4b+3c+6w$
+in Appendix~\ref{app:petrel} are $36,30,15$, respectively;
+for $a\ge6$ the term $15a$ suffices. In dimension six the
+eighteen point counts sum to $6a+2b$. Thus their ceilings
+after division by six sum to at least $a+\lceil b/3\rceil$.
+Summing the claim and dividing by two gives
+\[
+ 648+9\lceil b/3\rceil
+ \le 36a+35b+28c+18t+6\sum w .
+\]
+The only row left below $182$ in Appendix~\ref{app:canary}
+has $(a,b,c,t,e)=(0,7,5,16,33)$. It admits no weak section
+by Appendix~\ref{app:petrel}. But then the two sides are
+$675$ and $673$, respectively.
+
+Next suppose $\Delta_6=23$, the previous minimum. Put
+$D=129a+98b+68c+40t+16e=2194$ and write
+$14a+10b+6c+3t+e=182+z$. Subtracting $D$ from sixteen
+times this price gives
+\[
+ Y=95a+62b+28c+8t=718+16z .
+\]
+Subtract \eqref{eq:canary-cut} from $2D$ to get
+$213a+146b+84c+32t\le1994$. Combine this with $4Y$;
+also subtract four times $36a+32b+28c+18t\ge648$
+from $9Y$. In terms of $s=3a+2b$ and $v=a+2c$ this yields
+\[
+ 878+64z\le51s+14v,\qquad 215s+66v+8c\le3870+144z .
+\]
+Hence $3768+2208z\le356s$ and $215s\le3870+144z$,
+so $0\le z\le1$ and $11\le s\le18$. Since $a$ is even,
+$v$ is even and
+$31s+2v\equiv718\pmod8$ gives $s=14$ or $18$.
+For $s=14$ the inequalities force $z=0$, $v=12$, violating
+the congruence. For $s=18$ they give $v\le2$; the
+congruence forces $v=0$, whence $z=0$ and $(a,b,c,t)=(0,9,0,20)$, contradicting $t\ge22$
+in Appendix~\ref{app:myrtle}. Thus $D\ge2226$.
+
+Add four times $55a+41b+24c+12t+4e\ge731$ to this last
+bound. Sum the result over the $21$ sections in dimension seven
+and add $231a+174b+92c+24t\ge2394$
+(Appendix~\ref{app:dunlin}) and $68(3a+2b)\ge408$.
+The resulting inequality is
+\[
+ 10(4374+64\Delta_7)-332a\ge21\cdot5150+2802=110952 .
+\]
+It implies $\Delta_7\ge106$ and, at size $146$,
+$21\cdot78\le W_7\le1646$.
+
+\subsection{A refund from the complementary edge set}
+
+We turn to arbitrary dimension and change notation. As in
+Appendix~\ref{app:pine}, $N=N(D)$ counts the marks (box occurrences
+with one-point trace) at the window $D$; $k$ is the rank of the
+particular mark. The live count $a=q+u$ consists of good directions
+($q$, a triangle at the parent) and wide directions ($u$, an odd
+number of edges at least five). We use $t$ for the exclusion count
+at the incidence. Thus $a\le k$, $t=0$ if $N=2$, and $q=0$,
+$a+t\le k$ if $N\ge4$. Unless the subscript $D$ indicates a sum
+over windows, sums below run over \emph{incidences}, with weight
+$w=P^s Q^{d-s}$ where $s$ is the number of stars in $D$.
+
+Set $\beta(2)=4$, $\beta(4)=1$ and $\beta(n)=0$ otherwise.
+The new transfer inequality is
+\begin{equation}\label{eq:drake-refund}
+ \sum w\beta(N)ua\le\sum w\bigl(4u(k-a)+\beta(N)u\bigr).
+\end{equation}
+Unlike~\eqref{eq:pinepool}, it makes a demand at four marks too.
+
+Fix a wide $i$-line and $j\ne i$. The three children have the same
+weight. At a child of degree $n$ where $j$ is live, demand
+$n\beta(n)$ units. At a child where $j$ is not live, allow four
+units per incident edge with a pair on $j$. At most two children
+are live on $j$ by the parity argument of Appendix~\ref{app:pine}.
+If only one is live, all its edges have a pair there; their other
+ends pay the demand. If two are live, \emph{every} edge has a pair
+there. Indeed the complementary subgraph of edges without a pair
+has degree zero at two vertices, hence also at the third.
+For degrees $n,m,r$ with the first two vertices live, we have
+\[
+ n\beta(n)+m\beta(m)\le4r.
+\]
+When both exceed two, the left side is at most eight. If one is
+two, the other two degrees are at least four: the two incident
+edge multiplicities are one each, and the remaining multiplicity
+is odd and at least three. This proves the inequality in both
+cases. Summing over ordered $i,j$ gives~\eqref{eq:drake-refund};
+the term $\beta(N)u$ restores the diagonal $j=i$.
+
+\subsection{An adaptive vertical charge}
+
+Use the nonnegative multiplier $\ell=(2d+6-4s)_+$ on a window
+and the following price on each mark:
+\[
+ g=\begin{cases}
+      128q+12u,&N=2,\\
+      93a,&N=4,\\
+      64a,&N\ge6.
+    \end{cases}
+\]
+For $Q\le P$ we have
+\begin{equation}\label{eq:drake-vertical}
+ 768Q\sum_D w\ell\le P\sum w\bigl(384(2d+6)+\ell g\bigr).
+\end{equation}
+At a nonempty window the constant part suffices since $N\ge2$.
+At an empty window there is a live line to its three children
+by the odd-direction lemma of Appendix~\ref{app:triangle}.
+The multiplier cannot decrease on passing to a child.
+For a triangle the price earned on that direction is
+$6\cdot128=768$. On a wide line a degree-two child pays $24$,
+a degree-four child pays $372$ and larger degrees pay at
+least $384$. There is at most one degree-two child, and
+$24+2\cdot372=768$. For each direction the parent of a child is
+unique and the weight ratio is $P/Q$, proving the claim.
+
+Put
+\[
+ J=\ell g/32+\tfrac{2}{45}(180kq+168q+100t^2-290q^2)
+    +4u(k-a)+\beta(N)u(1-a).
+\]
+Equations~\eqref{eq:pinemoment} and~\eqref{eq:drake-refund}
+give $\sum w\ell g\le32\sum wJ$. At each incidence we claim
+\begin{equation}\label{eq:drake-roof}
+ 29J\le72k\ell+87(\ell-2k)^2+232k .
+\end{equation}
+For $N=2$, subtract $J$ from the right side divided by $29$.
+Writing $z=\ell-2k$, the difference is
+\begin{align*}
+ &\frac{(58q+18u-9(\ell+2k))^2}{261}
+ +\frac{78z^2+22zu+196u^2}{29}\\
+ &\hspace{30mm}+\frac{25\ell u}{232}
+ +8k-\frac{112}{15}q-4u \ \ge\ 0
+\end{align*}
+by $q+u\le k$. For the other two cases write $y=k-a$,
+replace $t^2$ by $y^2$ in $J$ and put
+$(b,c)=(11529,1)$ at four marks, $(10688,0)$ otherwise.
+The corresponding difference is
+\[
+ 3\left(\ell-\frac{ba+8832y}{5568}\right)^2
+ +(12+c)a^2+20ay+\tfrac{68}{9}y^2
+ -3\left(\frac{ba+8832y}{5568}\right)^2+8k-ca .
+\]
+The quadratic in $a,y$ outside the first square has all three
+coefficients positive in both cases. This proves~\eqref{eq:drake-roof}.
+
+Write $l=2d+6-4s$, now without clipping. If $l<0$, replacing
+$\ell=0$ by $l$ on the right of~\eqref{eq:drake-roof} only increases
+it, since the change is $87l^2-276kl$. Substituting into
+\eqref{eq:drake-vertical} yields
+\begin{equation}\label{eq:drake-net}
+ 696Q\sum_D w\ell\le
+ P\sum w\bigl(348(2d+6)+72kl+87(l-2k)^2+232k\bigr).
+\end{equation}
+
+\subsection{Two different binomial distributions}
+
+Choose $P=d+37$, $Q=d+29$, $M=d+31$, so $P+3Q=4M$.
+On all windows the mean number of stars is $dP/(P+3Q)$;
+hence the mean of $\ell$ is at least
+$2d+6-4dP/(P+3Q)=d+186/M$.
+
+Now condition instead on a fixed rank-$k$ box giving a mark.
+Its $k$ pair sides must be letters, each with two choices.
+On the other $n=d-k$ sides one can use a star or the unique
+letter. Thus its total weight is $(2Q)^k(P+Q)^n$ and $s$ is
+binomial with parameters $n$ and $P/(P+Q)$. In particular
+\[
+ \mathbb E(l-2k)=6-\frac{8n}{d+33}\in[-2,6],\qquad
+ \mathbb E[(l-2k)^2]\le4n+36
+\]
+since $\mathrm{Var}(4s)=16nPQ/(P+Q)^2\le4n$. In Lean these are
+identities and inequalities of integer sums, with denominators
+cleared. The mean of the bill in~\eqref{eq:drake-net} at this
+box is therefore at most
+\[
+ G(d,k)=144k^2+316k+1044d+5220.
+\]
+Put $Z_k=G(d,k)(M-2)^k(M+2)^{d-k}$. We conclude that
+\begin{equation}\label{eq:drake-weight}
+ 696dQ(4M)^d\le P\,2^d\sum_B Z_{k(B)} .
+\end{equation}
+
+\subsection{Bounding the rank maximum}
+
+For $d\ge1000$ we prove
+\begin{equation}\label{eq:drake-max}
+ P Z_k\le36Qd(d+40)M^d\qquad(0\le k\le d).
+\end{equation}
+At $k\le65$ use $(M+2)^d\le9M^d$ and
+$9P G(d,65)\le36Qd(d+40)$. For the former, induction gives
+\[
+ M^2(M+1)^j\le(M^2+jM+j^2)M^j\quad(0\le j\le M);
+\]
+take $j=d$, square and use $(M+2)M\le(M+1)^2$.
+For the latter expand in $d-1000$.
+
+On $65\le k<d$, the sign of $Z_{k+1}-Z_k$ is the sign of
+\[
+ (d+29)(288k+460)-4G(d,k).
+\]
+This increases in $d$ at fixed $k$. At $d=2k+1$ it is
+$-56k-11256$, and at $d=2k+2$ it is $232k-14972>0$.
+So it suffices to check $r=\lfloor d/2\rfloor$. At this
+rank one must retain the saving from pairing factors.
+By induction,
+\[
+ (M^2+4r)(M^2-4)^r\le M^2(M^2)^r .
+\]
+With $H=36d^2+1202d+5220$ we have $G(d,r)=H$ for $d=2r$
+and $(M+2)G(d,r)\le MH$ for $d=2r+1$ (expand in $r-499$).
+Thus $(M^2+4r)Z_r\le H M^2 M^d$. Finally
+\[
+ P H M^2\le36Qd(d+40)(M^2+2d-2)
+          \le36Qd(d+40)(M^2+4r).
+\]
+The first inequality again has nonnegative coefficients on
+expansion of the difference in $d-1000$.
+This proves~\eqref{eq:drake-max}. Substituting it into
+\eqref{eq:drake-weight} and cancelling $12dQ(2M)^d$ proves
+the asserted bound for $d\ge1000$. For smaller $d$ it follows
+from Theorem~\ref{th:pine}, since $58(3d+44)\le57(3d+120)$
+through $d=1429$.
+
+The adaptive charge removes the need to use one scale for all
+ranks. Even so, the largest per-box bound here grows quadratically
+in $d$, whereas the guaranteed mean multiplier grows only linearly.
+This does not prove $f(d)\ge2^d$ in general.

@@ -52,7 +52,9 @@ There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
-In arbitrary dimension we prove $(3d+44)f(d)\ge57\cdot2^d$.
+In arbitrary dimension we prove $3(d+40)f(d)\ge58\cdot2^d$
+by charging pairs of directions and conditioning on the rank
+of a box. This complements $(3d+44)f(d)\ge57\cdot2^d$.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -301,6 +303,10 @@ Appendix~\ref{app:canary} rules out $511$ boxes. It proves
 $m+x_5\ge47$ in dimension five without a rank assumption.
 A tilted price in dimension six then yields
 $\Delta_8\ge313$, $\Delta_9\ge806$ and $f(9)\ge512$.
+Appendix~\ref{app:drake} excludes the last exception to the
+six-dimensional price $182$. Its main bound in arbitrary dimension
+is $3(d+40)f(d)\ge58\cdot2^d$, using a charge on ordered pairs
+of directions and a multiplier depending on the number of stars.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -742,5 +748,6 @@ different directions through the same window.
 \input{albatross.tex}
 \input{bittern.tex}
 \input{canary.tex}
+\input{drake.tex}
 \input{verification.tex}
 \end{document}

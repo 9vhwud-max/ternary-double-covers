@@ -1209,6 +1209,49 @@ def _shared_triples(words, mass):
     return totals
 
 
+def drake():
+    # Independent small incidence tests; neither kernels nor input to the proof.
+    from math import comb
+    from itertools import product
+
+    # A live odd line has three odd positive edge multiplicities.
+    for x, y, z in product(range(1, 12, 2), repeat=3):
+        deg = (x+y, x+z, y+z)
+        if x+y+z == 3:
+            assert 128*sum(deg) == 768
+            continue
+        tariff = {2: 12, 4: 93}
+        assert sum(n*tariff.get(n, 64) for n in deg) >= 768
+        debt = {2: 8, 4: 4}
+        # Colour edges by whether they use a transverse pair.
+        for i, j, k in product(range(x+1), range(y+1), range(z+1)):
+            pair = (i+j, i+k, j+k)
+            for live in ((1, 0, 0), (1, 1, 0)):
+                if all(not a or n == s for a, n, s in zip(live, deg, pair)):
+                    assert sum(debt.get(n, 0)*a for n, a in zip(deg, live)) <= \
+                        4*sum(s*(1-a) for s, a in zip(pair, live))
+
+    for d in range(1, 31):
+        p, q = d+37, d+29
+        for k in range(d+1):
+            n = d-k
+            # Sum the signed polynomial before the two moment estimates.
+            def bill(s):
+                u = 2*d+6-4*s
+                return 348*(2*d+6)+72*k*u+87*(u-2*k)**2+232*k
+            raw = sum(comb(n, s)*p**s*q**(n-s)*bill(s) for s in range(n+1))
+            assert raw <= (144*k*k+316*k+1044*d+5220)*(p+q)**n
+
+    # Direct integer maxima on either side of the crossover.
+    for d in (1000, 1001, 1429, 1430, 2048):
+        def term(k):
+            g = 144*k*k+316*k+1044*d+5220
+            return g*(d+29)**k*(d+33)**(d-k)
+        best = max(map(term, range(d+1)))
+        assert best == term(d//2)
+        assert (d+37)*best <= 36*(d+29)*d*(d+40)*(d+31)**d
+
+
 def canary():
     # Independent check by orbit generation and direct enumeration.
     # No residue bands, compressed tables of hits, or five capacity tests.
@@ -5858,6 +5901,7 @@ if __name__ == "__main__":
     albatross()
     bittern()
     canary()
+    drake()
     linnet()
     kestrel()
     sora()

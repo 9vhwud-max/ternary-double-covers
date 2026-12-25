@@ -191,10 +191,12 @@ import Ternary.SandpiperSlots
 import Ternary.AlbatrossFinal
 import Ternary.BitternBill
 import Ternary.CanaryLift
+import Ternary.DrakeBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Drake.main_bound`: 58/3 as leading lower constant; `rate6`, `six`, `depth7` for small dimensions.
 * `Ternary.Canary.lower9`: the unconditional 512 bound; `weight`, `price6`, `eight`, `nine`, `size10` through `size12`.
 * `Ternary.Bittern.rank_gap`, `floor`, `obstacle`: a double point also forces weight 47; seven low rows remain.
 * `Ternary.Albatross.rank_gap`, `weight`, `remaining`: three lines force weight 47; ten low rows remain.
