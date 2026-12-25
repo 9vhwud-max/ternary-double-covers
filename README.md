@@ -20,6 +20,19 @@ $(3d+44)f(d)\ge57\cdot2^d$ 和 [$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.l
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le8$ 时 $f(d)>2^d$，$d=9$ 时 $f(d)\ge2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三轴盒数量的第二个缺口（[附录 DU](paper/stilt.tex)）
+
+记 $a,b,c,t$ 为恰有零、一、二、三个双元素侧的盒数，按重数计。对 $d\ge5$，已有的三轴盒条件下界在两族维数上都能再加 2：
+
+| $(a,b,c)$ | 维数条件 | 新下界 |
+|---|---|---|
+| $(6,0,0)$ | $d\equiv5\pmod6$ | [$t\ge d(d-1)+4$](Ternary/StiltGap.lean) |
+| $(0,9,0)$ | $d\equiv0\pmod6$ | [$t\ge(d-1)(d-2)+4$](Ternary/StiltNine.lean) |
+
+第一族的五维和第二族的六维都从 22 提高到 **24**。关键是[同一批四个盒子的交叉约束](Ternary/StiltHinge.lean)：如果一个方向用满，另一个方向就不允许出现双向选择。把其余费用按轴而非只按总数相加，又能排除恰有两个五重支撑的情形。
+
+六维还得到两个独立限制：$(0,9,2)$ 时 [$t\ge19$](Ternary/StiltTail.lean)，$(0,7,7)$ 时 [$t\ge15$](Ternary/StiltSeven.lean)。这些是实际覆盖的必要条件，不是对任意维原猜想的证明。
+
 ## 任意维下界：保留度数变化的平方（[附录 DT](paper/grebe.tex)）
 
 [Lean 主定理](Ternary/GrebeBound.lean) `Ternary.Grebe.main_bound` 证明了 $2(d+26) f(d)\ge39\cdot2^d$。这把 $d f(d)/2^d$ 的下极限估计提高到 **$39/2$**。直接比较未取整的下界，新式在所有维数都强于附录 DR，自 $d=417$ 起也强于此前的 $(3d+44) f(d)\ge57\cdot2^d$。它仍是 $2^d/d$ 量级，不是对原猜想的证明。
@@ -1054,7 +1067,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8569 个声明的公理依赖。7571 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，147 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，348 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8629 个声明的公理依赖。7630 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，148 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，348 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1081,6 +1094,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DU](paper/stilt.tex) excludes the first even excess over the triple-system bound in two residue classes. Both the [six-point family](Ternary/StiltGap.lean) and the [nine-line family](Ternary/StiltNine.lean) need at least 24 rank-three boxes in their smallest eligible dimensions. These are conditional rank bounds.
 
 [Appendix DT](paper/grebe.tex) proves **$2(d+26)f(d)\ge39\cdot2^d$** for all dimensions. The key step is to [charge a reverse image](Ternary/GrebeReserve.lean) against a squared change of degree on the Boolean cube of a box. The [new bound](Ternary/GrebeBound.lean) improves the leading constant to $39/2$ on the scale $2^d/d$; the conjecture remains open in general.
 

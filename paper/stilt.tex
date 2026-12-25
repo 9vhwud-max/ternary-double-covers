@@ -1,0 +1,185 @@
+\clearpage
+\section{A second gap in the number of triples}\label{app:stilt}
+
+Let $a,b,c,t$ be the numbers of boxes with respectively zero, one,
+two and three pair sides. We count occurrences, not distinct boxes.
+
+\begin{theorem}\label{th:stilt}
+For every exact double cover in dimension $d\ge5$,
+\[
+\begin{array}{c|c|l}
+(a,b,c)& d\bmod 6 & \text{bound}\\ \hline
+(6,0,0)&5&t\ge d(d-1)+4\\
+(0,9,0)&0&t\ge(d-1)(d-2)+4 .
+\end{array}
+\]
+In particular both $d=5$ in the first row and $d=6$ in the second
+require at least $24$ triples. In dimension six we also have
+\[
+ (a,b,c)=(0,9,2)\ \Longrightarrow\ t\ge19,\qquad
+ (a,b,c)=(0,7,7)\ \Longrightarrow\ t\ge15 .
+\]
+\end{theorem}
+
+The gain in the first two rows over Appendix~\ref{app:myrtle}
+is two. Divisibility excluded an exact triple system there; we
+now exclude its first possible deviation as well.
+
+\subsection{Why an excess of two is impossible}
+
+Use the choices of Appendix~\ref{app:myrtle}. Write $b_i$ for the
+number of lines on axis $i$, and call $i$ blank if $b_i=0$.
+First suppose that every $b_i$ is either zero or nine. There are
+$n$ blanks, where $n=d$ or $d-1$, respectively. For each ordered
+pair of distinct blanks $(i,j)$, cutting $i$ gives exactly three
+choices from $j$, one per letter. Other ordered pairs make none.
+Put $N=n(n-1)$. We have $N\equiv2\pmod6$ and total demand $3N$.
+We know $t$ is even and $t\ge N+2$.
+
+For an unordered triple of axes of multiplicity $u$, let $P$ count
+its choices. The contribution at pivot $i$ counts choices in either
+direction along the opposite edge after cutting $i$. Write
+$H(u)={\bf1}_{u\ge6}$. We claim
+\begin{equation}\label{eq:stilt-price}
+                     5P\le12u+18H(u).
+\end{equation}
+At a nonempty triple equality requires either $u=6$ with six choices
+per pivot or $u=5$ with four per pivot.
+
+Indeed a pivot contributes at most six and at most $u$. Equality
+with $u>0$ in the latter bound is possible only at four or six.
+The only case needing care is $u=4$. If no pivot contributes four
+then $P\le9$. Otherwise its three entries are $4,4,0$. A reciprocal
+choice at another pivot would have to see an odd intersection, of
+size at least three, with some letter of the first pivot. The two
+choices would require all four occurrences, so this intersection
+would have size zero or four. Thus at the second pivot each letter
+makes at most one choice along this edge, costing at least three
+occurrences. Its total is at most $\lfloor8/3\rfloor=2$.
+This also applies to the third pivot. This proves the claim.
+
+Suppose $t=N+2$. Write $H$ for the number of triples with $u\ge6$
+and $S=t-6H$. Summing~\eqref{eq:stilt-price} gives
+\[
+      15N\le12t+18H,\qquad 0\le S\le10,\qquad S\equiv4\pmod6.
+\]
+\begin{itemize}
+\item If $S=4$, an ordered pair not incident with a triple of
+multiplicity at least six has at most four occurrences available.
+Each contributes to two letters and every choice costs at least
+three. Hence this pair cannot supply three choices. All $N$
+ordered pairs of distinct blanks must therefore be covered by
+the $H$ triples. But $6H=N-2$.
+\item If $S=10$, the sum is sharp. There are exactly two
+multiplicity-five triples; every other nonempty triple has
+multiplicity six. At each pivot the total number of choices is
+divisible by three. Each incident five contributes four and each
+incident six contributes six. Thus the number of incident fives
+is a multiple of three, impossible with just two in all.
+\end{itemize}
+The last step uses incidence at actual axes, not just a histogram
+of the multiplicities.
+
+For nine lines let $h$ be the number of occupied axes. If $h>1$
+then $h=2$ or $3$ and $n=d-h$. When $d\ge12$ the premium from
+Appendix~\ref{app:myrtle} already suffices. With $h=2$ it gives
+$3t\ge3n^2+5\lceil3n/4\rceil$, more than $3n(n+1)+6$ as $n\ge10$.
+With $h=3$ it gives $3t\ge3n(n+1)+5\lceil6n/4\rceil$.
+Subtracting $3(n+1)(n+2)$ leaves at least $3n/2-6>6$.
+Use parity in both cases. It remains to handle dimension six.
+
+\subsection{A second count from the three letters}
+
+Assume $d=6$ and $a=0$. On an axis put $j=b_i$, let $p$ and $q$
+count the incident rank-two and rank-three boxes, and set $K=p+q$.
+Over all axes,
+\[
+          \sum j=b,\qquad \sum p=2c,\qquad \sum K=2c+3t.
+\]
+Let $(x,y,z)$ denote the first three ranks in a five-dimensional
+letter section. Summing over the three letters on this axis gives
+\begin{equation}\label{eq:stilt-flow}
+\begin{aligned}
+ \sum x&=2j,& \sum y&=b-j+2p,& \sum z&=c-3p+2K,\\
+ x&\le j,& y&\le b-j+p,& z&\le c+K-2p.
+\end{aligned}
+\end{equation}
+Only boxes having a pair on the cut axis decrease in rank. They
+appear twice overall but at most once at a given letter. This
+explains both rows, including the cap on $z$.
+
+Set $R=7x+6y+4z$. We will use
+\begin{align}
+ \sum R&=8(j+K)+6b+4c,\label{eq:stilt-rates}\\
+ R&\ge42,\qquad
+ x\le5\ \Longrightarrow\ R\ge50.\notag
+\end{align}
+If $x\le5$, either $R\ge58$ or $R=50$ and the section has type
+\begin{equation}\label{eq:stilt-basic}
+             (0,3,8),\qquad (2,6,0),\qquad (4,3,1).
+\end{equation}
+Indeed $x+2y+4z\equiv6\pmod8$ by volume. For $x=0$, $y\ge3$;
+at $y=3,5,7$ we have $z\ge8,7,4$ respectively. For $x=2$,
+at $y=0,2,4$ the bounds are $11,8,5$. For $x=4,y=1$ we have
+$z\ge8$. These are the five-dimensional bounds used in
+Appendix~\ref{app:petrel}, with the parity rounding included.
+The remaining values follow by nonnegativity and the congruence.
+
+\paragraph{Nine lines, no pairs.}
+If $h\ge2$ then $j=0,3,6$ and $p=0$. At $j=0$,
+\eqref{eq:stilt-rates} gives $K\ge12$. At $j=3$ all $x=2$.
+If $K\le10$ then $\sum R\le158$, so two letters have type
+$(2,6,0)$, contradicting $\sum y=6$. At $j=6$ we have
+$\sum y=3$. If $K\le7$ then all $z\le7$. Each letter with
+$x\le4$ must then have $x=4,y=3$ by the preceding bounds.
+There is at most one such letter, contradicting $\sum x=12$.
+Therefore $K+j\ge12+2{\bf1}_{j>0}$. Summing gives
+$3t+9\ge72+2h$, so $t\ge24$ by parity. This completes the
+two dimension-uniform assertions.
+
+\paragraph{Nine lines, two pairs.}
+We have $j\ne8$ since no other axis can carry a single line.
+We claim $198+p\le18K+22j$. At $j=0$, $K\ge11$ and equality
+requires all three letters to have type $(0,3,8)$, so $p=0$.
+For $1\le j\le5$ use $K+j\ge11$ and $p\le2$; at $j=9$ use $K\ge p$.
+
+For $j=6,7$ it suffices to show $j+K\ge10$. Otherwise
+$\sum R\le134$, $y\le5$ and $z\le5$.
+At least one $x$ is at most four since $\sum x\le14$.
+Hence the only possible costs are $50,42,42$. A letter costing
+$42$ has $x=6$; the one costing $50$ must have $x=4$ by the caps
+and~\eqref{eq:stilt-basic}. This contradicts $\sum x\le14$.
+Summation now yields $6\cdot198+4\le18(4+3t)+22\cdot9$.
+Since $t$ is odd, $t\ge19$.
+
+\paragraph{Seven lines, seven pairs.}
+Here $j\ne1,6$. For $j\le5$, $K+j\ge10$.
+Equality forces three letters from~\eqref{eq:stilt-basic}.
+For each possible $j$ use the sum of $x$ to list the unordered
+types, then use the sum of $y$:
+\[
+\begin{array}{c|c|c}
+ j & \text{three }x\text{ values} & p\\ \hline
+ 0 & 0,0,0 & 1\\
+ 2 & 0,2,2 & 5\\
+ 3 & 2,2,2 & 7\\
+ 4 & 0,4,4\ \text{or}\ 2,2,4 & 3\ \text{or}\ 6\\
+ 5 & 2,4,4 & 5
+\end{array}
+\]
+At $j=2$ and in the first option at $j=4$ the cap on $z$
+excludes the required eight.
+
+At $j=7$ we have $K\ge3$ and equality requires $p=3$.
+Indeed suppose $K\le3$ and $p\le2$. Then $y\le p$ and
+$z\le10-2p$. If $p\le1$, no $x\le2$ is possible; at $p=2$
+even $x=4$ is impossible. Thus $\sum x=14$ requires two letters
+with $x=4$, costing at least sixteen in $z$, against $\sum z\le13$.
+
+Consequently $K+j\ge10$ on every axis, and equality implies
+$p+j=1+9{\bf1}_{j>0}$. If $t\le13$ then $\sum(K+j)\le60$,
+so every axis is tight. But the second identity would give
+$21=6+9h$ with $h$ integral. Parity now gives $t\ge15$.
+This proves Theorem~\ref{th:stilt}. The estimates concern low-rank
+profiles and by themselves do not change the unconditional size
+bound in dimension nine.

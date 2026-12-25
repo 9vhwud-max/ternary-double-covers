@@ -1209,6 +1209,53 @@ def _shared_triples(words, mass):
     return totals
 
 
+def stilt():
+    # Direct low-rank enumeration for the three six-dimensional profiles.
+    # This test uses the three letter budgets, not the costs R used by Lean.
+    from itertools import product
+
+    def least(x, y):
+        floors = {(0, 3): 8, (0, 5): 7, (0, 7): 4, (2, 0): 11,
+                  (2, 2): 8, (2, 4): 5, (4, 1): 8}
+        if x == 0 and y < 3:
+            return 100
+        for z in range(floors.get((x, y), 0), 13):
+            if (x + 2*y + 4*z) % 8 == 6:
+                return z
+        return 100
+
+    assert [(x, y, z) for x in range(0, 6, 2) for y in range(10)
+            for z in range(least(x, y), 15, 2) if 7*x+6*y+4*z < 58] == [
+                (0, 3, 8), (2, 6, 0), (4, 3, 1)]
+    for b, c in [(7, 7), (9, 2), (9, 0)]:
+        for j in range(b+1):
+            if j in (1, b-1) or (not c and j not in (0, 3, 6)):
+                continue
+            for p in range(c+1):
+                for x in product(range(0, j+1, 2), repeat=3):
+                    if sum(x) != 2*j or tuple(sorted(x)) != x:
+                        continue
+                    for y0, y1 in product(range(b-j+p+1), repeat=2):
+                        y = y0, y1, b-j+2*p-y0-y1
+                        if not 0 <= y[2] <= b-j+p:
+                            continue
+                        z = [least(r, s) for r, s in zip(x, y)]
+                        K = max(p, (sum(z)+3*p-c+1)//2, max(z)+2*p-c)
+                        if b == 7:
+                            assert K+j >= 10
+                            assert K+j != 10 or p+j == 1+9*(j > 0)
+                        elif c == 2:
+                            assert 198+p <= 18*K+22*j
+                        else:
+                            assert K+j >= 12+2*(j > 0)
+    for n in range(5, 501, 6):
+        demand, t = 3*n*(n-1), n*(n-1)+2
+        vals = [s for s in range(0, 11) if (t-s) % 6 == 0 and
+                5*demand <= 12*t + 18*((t-s)//6)]
+        assert vals == [4, 10]
+        assert t-4 < n*(n-1) and 5*demand == 12*t + 3*(t-10)
+
+
 def grebe():
     # Check the 4096 flag inequalities and the signs of the two cubic
     # remainders independently of the Lean files. No certificate is imported.
@@ -6079,6 +6126,7 @@ if __name__ == "__main__":
     drake()
     egret()
     grebe()
+    stilt()
     linnet()
     kestrel()
     sora()

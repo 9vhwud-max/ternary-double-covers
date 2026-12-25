@@ -194,10 +194,12 @@ import Ternary.CanaryLift
 import Ternary.DrakeBound
 import Ternary.EgretLevel15
 import Ternary.GrebeBound
+import Ternary.StiltSeven
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Stilt.nine_lines`, `six_points`: a further third-rank gap in two residue classes.
 * `Ternary.Grebe.main_bound`: the all-dimensional inequality 39 * 2^d ≤ 2 * (d + 26) * m.
 * `Ternary.Egret.charge`: shared matching sections and sharper bounds in dimensions 10 through 15.
 * `Ternary.Drake.main_bound`: 58/3 as leading lower constant; `rate6`, `six`, `depth7` for small dimensions.
