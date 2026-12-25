@@ -34,113 +34,32 @@ for ternary double covers\par}
 \noindent\rule{\textwidth}{.45pt}
 
 \begin{abstract}
-We answer the threshold question in White's Remark~8.3 negatively.
-A nonempty family of $S$ all-pair boxes covering its support twice in the
-ternary $j$-cube, together with $c$ proper boxes partitioning the complement,
-satisfies $S+c\ge 2^j+1$. The proof tests parity only on subcubes with an
-even number of free coordinates. A binary cycle with a twisted boundary
-attains equality with $S=2j$ for every $j\ge2$. We classify all such
-ordinary lists by a decomposition into cycles, triangles, points and
-a four-dimensional affine block. For each list the exact minimum
-of $S+c$ is $2^j+1+q$, where $q$ counts the affine blocks.
-Iterating the construction
-gives $\limsup f(d)/2^d\le1$ for the minimum size $f(d)$ of an exact
-double cover. For arbitrary covers we prove
-$(3d+44)f(d)\ge57\cdot2^d$ using fourteen flag squares on Boolean
-cubes and a restriction on inverse square moves. The resulting
-leading coefficient $19$ exceeds the sharp limit of
-$18$ for a system of layer and slice prices. We classify the
-four-dimensional optimizers into exactly fourteen equivalence classes.
-Every five-dimensional optimum has the same pair-support table
-up to permutation, with rank vector $(0,3,16,4,12,6)$.
+Let $f(d)$ be the minimum number of products of nonempty proper
+subsets of $\{0,1,2\}$ that cover each point of the $d$-cube exactly
+twice, counting repetitions. We prove $f(9)\ge512$. Thus the bound
+$f(d)\ge2^d$ holds through dimension nine, strictly through dimension
+eight. The proof reconstructs five-dimensional support counts from
+three letter sections, then compares the two orders of restriction at
+a common cell. This gives $m+x_5\ge47$ for every five-dimensional
+double cover of size $m$ with $x_5$ all-pair boxes. A change in the
+relative prices of points and lines in dimension six lets this
+inequality propagate to dimension nine. The argument, including
+the finite cases, is formalized in Lean~4.
+
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,146,273,511,959,1804,3403,6314$ for dimensions six through
-thirteen and $12000,22873,43756$ in the next three dimensions. These bounds and the classification
-have Lean~4 proofs. With at most eight active projections we prove
-$m>2^d$ in arbitrary dimension. In dimension nine a nonconstant price separates
-genuine covers from the price system. Even an integer model with all
-27 section profiles can fail joint support compatibility. In all
-dimensions we prove the $2^d$ bound when every strongly connected
-component of a projection graph has at most four axes. For components
-of size at most five we obtain $101m>92\cdot2^d$.
-With at most two five-axis components this improves to
-$37748736m>34395347\cdot2^d$, and with at most one to
-$384m>353\cdot2^d$. Pricing only the light endpoints gives a
-sufficient net trigger density of $1/19$ regardless of the number
-of components under this cap. We combine lower trigger densities
-with parity constraints on hidden rectangles and prove a
-vertex and edge fee bound for co-marking boxes without a cap. A violation of $m\ge2^d$
-would require all twenty arrows in one component and at least 62
-distinct pairs of boxes charged at mass two. Without a size bound
-a different count forces at least 193 pairs even after transfers
-along the edges of actual boxes. Each such pair has at least
-nine two-letter sides in total and simultaneous completions in
-at least four directions. In dimension nine at least 199 pairs
-must survive. At equality at least 197 are fully charged and
-each pair has identical pair supports. Under the five-axis cap
-the weak closure can exceed $96.77\%$ of the grid, but a violation
-would force simultaneous excesses on one island of at most 1024
-windows. We realize both excesses in a 310-window island with
-ten units of surplus, and give a revised test which clears it.
-At a five-way crossing, under local star and lightness conditions,
-a tournament forces at least three further boxes beyond seven
-carriers. Five cyclic triples with compatible exterior codes force two
-heavy windows at distance five, even when different boxes support
-different corners. If all five extensions fail, six distinct
-binary patterns occur with odd multiplicity. A six-dimensional
-cover realizes this minimum with no ordinary heavy witnesses
-at distances two through five. A reserve including stars pays
-all ordinary sources in that example. In a second cover the entire
-fibre has zero reserve. A parity argument forces at least 135 heavy
-windows in a sibling fibre for a fixed singleton prefix. Under
-the component cap, arbitrary prefix colours and arbitrary
-completions of the same visible tails force at least 270 heavy
-windows across the three siblings. They pay all residual charges.
-An explicit family violates a proposed sufficient
-test for paying these charges by an unbounded factor; a reserve
-from heavy windows pays for the whole family.
-The conjecture holds if each box has
-at most three two-letter sides in each component.
-In any dimension the full bound holds if deleting at most three
-axes per component leaves only forward arrows in a suitable order.
-A violation under the size cap forces
-a single line with both a pure triangle and several intense crossings.
-We construct a double cover realizing this combination and prove
-that a violation requires a mask of 197 to 1023 windows and
-9 to 135 distinct projected boxes. A 183-box cover in dimension
-six has a genuinely deficient five-axis island, so a local deficit
-alone is not sufficient. Its best trigger selection has gain 36
-against a threshold of 235, yet the unused line payments
-and the high-tariff credits cover all charges for every
-completion under the cap. Three disjoint translates have total surplus
-27 times this deficit. We prove simultaneous compensation with
-$182272m\ge182547\cdot2^d$ for a terminal five-axis component
-when deleting at most two axes per remaining component breaks
-all its cycles. Under
-the five-axis cap a violation requires at least 205 distinct
-triples charging a union of islands after reserves.
-At exterior width four a terminal five gives
-$17920m\ge17289\cdot2^d$. For any partition into five-axis blocks
-under the five-axis component cap, if each block's activity
-depends only on its own symbols, we prove $16m\ge17\cdot2^d$
-even with arrows between blocks.
-When component sizes are at most six,
-we prove $17m\ge14\cdot2^d$ and show that a shortfall of $k$
-boxes from $2^d$ requires at least $192k$ distinct triples with
-specified joint side constraints. An auxiliary support inequality
-fails on a minimum five-box example in dimension three. We determine
-its exact completion cost over arbitrary tail partitions.
-We match any two minimum partitions by intersecting box pairs.
-For mixed covers the bound $2^d$ holds through twenty-three ordinary
-occurrences and is strict for one through eighteen. We also classify
-the thirteen pair-support tables at size twelve in dimension three
-up to coordinate permutation. At size twenty-two in dimension four,
-there are exactly twenty-three such tables and ten rank profiles.
-We also obtain eight prices in dimensions four and five. Joint compatibility across all directions excludes the last five-dimensional
-exceptions to a price needed in dimension six. Any
-nine-dimensional counterexample to the original conjecture
-needs at least 73 singleton sides on each coordinate. We have
-$f(d)>2^d$ through dimension eight; the general conjecture remains open.
+$78,146,273,512,961,1807,3407$ in dimensions six through twelve.
+There are fourteen equivalence classes of four-dimensional
+optimizers. The five-dimensional optimizers have a common
+pair-support table up to coordinate permutation.
+
+In arbitrary dimension we prove $(3d+44)f(d)\ge57\cdot2^d$.
+We establish the $2^d$ bound when every strongly connected
+component of the projection graph has at most four axes.
+We also answer White's Remark~8.3 negatively: a nonempty list
+of all-pair boxes covering its support twice in dimension $j$,
+together with a proper-box partition of its complement, has at
+least $2^j+1$ members in total. A family attaining this bound gives
+$\limsup f(d)/2^d\le1$. The general lower-bound conjecture remains open.
 \end{abstract}
 
 \section{The two thresholds}
@@ -376,10 +295,13 @@ $(x_0,x_1)=(0,3)$. This excludes two more of the
 six-dimensional exceptions.
 Appendix~\ref{app:bittern} proves $3x_2+2x_3\ge59$ at
 $(x_0,x_1)=(2,0)$ and removes three more exceptions. A
-nine-dimensional cover with $511$ boxes now needs at least
+nine-dimensional cover with $511$ boxes would need at least
 $238$ ordered restrictions to one of the seven remaining rows.
-The general conjecture remains
-open in this work.
+Appendix~\ref{app:canary} rules out $511$ boxes. It proves
+$m+x_5\ge47$ in dimension five without a rank assumption.
+A tilted price in dimension six then yields
+$\Delta_8\ge313$, $\Delta_9\ge806$ and $f(9)\ge512$.
+It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
 on the binary span of large pair supports.
@@ -819,5 +741,6 @@ different directions through the same window.
 \input{sandpiper.tex}
 \input{albatross.tex}
 \input{bittern.tex}
+\input{canary.tex}
 \input{verification.tex}
 \end{document}

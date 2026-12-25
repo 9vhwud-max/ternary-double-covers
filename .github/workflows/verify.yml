@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7213
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7381
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -839,8 +839,183 @@ jobs:
           grep -Fxq "'Ternary.Bittern.key13_3_0' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Bittern.band13_3' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Bittern.safe13' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 8031
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8031
+          grep -Fxq "'Ternary.Canary.lane1_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_10' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_13_13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_13_41' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_13_50' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_14_14' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_14_57' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_15' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_16' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_17' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_18' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_22' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_28' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_34' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_36' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_37' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_40' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_42' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_46' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_49' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane1_52' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_9' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_13_13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_13_17' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_13_22' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_14' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_16' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane3_21' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_13_13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_13_17' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_13_23' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_13_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_13_33' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_14' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_16' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_18' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_20' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_24' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_26' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane2_34' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_0_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_0_13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_0_58' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_12' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_38' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_50' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_53' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_58' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_62' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_65' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_13_68' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_14_14' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_14_38' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_14_64' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_15' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_16_16' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_16_53' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_17_17' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_17_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_17_57' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_18' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_20_20' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_20_50' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_21' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_23' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_24_24' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_24_54' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_25' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_27' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_29' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_30' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_31' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_33_33' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_33_58' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_34' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_37' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_38' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_39' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_44' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_46' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_53' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_61' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_62' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_68' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_46_69' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_47' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_50' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_53' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_55' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_59' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_61_61' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_61_66' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_62' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.lane0_70' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.four' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.six' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop9' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop10' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stop11' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit5b' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4a0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4a1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4a2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4c' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4d' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.bars_left' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.bars_right' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.roofs_left' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.roofs_right' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.leader5' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.equal0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal9' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.equal10' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.both0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.both1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.both2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.both3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.both4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.combine' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.by_code' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.by_all' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stable0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stable1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.stable2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.checkTops' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.Cut.one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.three_keys' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.five_keys' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.single' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.small0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.small1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.small2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.small3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit6a' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit5a' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.hit4b' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.split_scan' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.link' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Canary.Meet.move0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.Meet.move1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.Meet.move2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.unequal0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.unequal1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Canary.unequal2' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 8374
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8374
 
   independent-checks:
     runs-on: ubuntu-latest

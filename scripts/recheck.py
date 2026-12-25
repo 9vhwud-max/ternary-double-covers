@@ -1209,6 +1209,219 @@ def _shared_triples(words, mass):
     return totals
 
 
+def canary():
+    # Independent check by orbit generation and direct enumeration.
+    # No residue bands, compressed tables of hits, or five capacity tests.
+    from itertools import (combinations, combinations_with_replacement,
+                           permutations, product)
+
+    others = range(4)
+    edges = list(combinations(others, 2))
+    reps = ('00003003400', '00003030400', '00023020200', '00023400000',
+            '20000004400', '40003000000', '60000000001')
+
+    def digits(s):
+        return tuple(map(int, s))
+
+    own = {}
+    for i, code in enumerate(reps):
+        x = digits(code)
+        for r in permutations(others):
+            y = (x[0],) + tuple(x[j+1] for j in r) + tuple(
+                x[5+edges.index(tuple(sorted((r[u], r[v]))))] for u, v in edges)
+            check(own.setdefault(y, i) == i, (i, code, r))
+    check(len(own) == 73, len(own))
+
+    def bill(x):
+        return 7*x[0] + 6*sum(x[1:5]) + 4*sum(x[5:])
+
+    def rows(a, b, p):
+        if a == 0 and 1 in b:
+            return False
+        for i, v in enumerate(b):
+            need = 6-a-2*v
+            for j, w in enumerate(b):
+                if i == j:
+                    continue
+                u = p[min(i, j), max(i, j)]
+                if a <= 2 and not v and not w and u == 1:
+                    return False
+                if w+u >= 3 and (a or v or w+2*u != 4):
+                    need -= 2*((w+2*u)//3)
+            if need > 0:
+                return False
+        return True
+
+    def legal(x):
+        price = bill(x)
+        if price == 46:
+            return x in own
+        if price < 54 or price % 8 != 6:
+            return False
+        a, b, p = x[0], x[1:5], dict(zip(edges, x[5:]))
+        if not rows(a, b, p):
+            return False
+        if a <= 2:
+            for (i, j), w in p.items():
+                if w != 3 or b[i] or b[j]:
+                    continue
+                v = [(b[k], p[min(i, k), max(i, k)], p[min(j, k), max(j, k)])
+                     for k in others if k not in (i, j)]
+                if max(c+max(e, f) for c, e, f in v) < 3:
+                    return False
+                if not a and sum(c+2*e+2*f for c, e, f in v) < 9:
+                    return False
+        return True
+
+    def cut(a, b, p, q, order):
+        s, *r = order
+        A = (a,) + tuple(b[i] for i in r) + tuple(
+            p[tuple(sorted(e))] for e in combinations(r, 2))
+        B = (b[s],) + tuple(p[min(i, s), max(i, s)] for i in r) + tuple(
+            q[tuple(sorted((s, i, j)))] for i, j in combinations(r, 2))
+        return A, B
+
+    def choices(A, B, full=False):
+        V = tuple(a+b for a, b in zip(A, B))
+        U = tuple(a+2*b for a, b in zip(A, B))
+        m = bill(U)
+        if m >= 162:
+            yield (None,)
+            return
+        shortlist = [x for x in own if all(v <= c for v, c in zip(x, V))]
+        for x in shortlist:
+            if m == 154 and not full:
+                yield (x,)
+                return
+            if m == 154:
+                ys = product(*(range(max(0, b-w), min(u-w, v)+1)
+                               for b, w, u, v in zip(B, x, U, V)))
+            else:
+                ys = shortlist
+            for y in ys:
+                z = tuple(u-w-t for u, w, t in zip(U, x, y))
+                if (all(0 <= t <= v for t, v in zip(z, V)) and legal(z)
+                        and (m != 154 or legal(y))):
+                    yield x, y, z
+
+    # Choose the two axis orders that share a cell, directly from counts.
+    def clash(a, b, p, q):
+        for s, i, j, k, l in permutations(range(5)):
+            row = cut(a, b, p, q, (s, i, j, k, l))
+            col = cut(a, b, p, q, (i, s, j, k, l))
+            if max(bill(u)+2*bill(v) for u, v in [row, col]) >= 154:
+                continue
+            left, right = list(choices(*row)), list(choices(*col))
+            if (all(any(x[:8] == digits('20000004') for x in group) for group in left)
+                    and all(any(y[4]+y[7] <= 1 for y in group) for group in right)):
+                return 1
+            if (all(sum(x[2]+x[5] <= 2 and x[3]+x[6] <= 2 for x in group) >= 2
+                    for group in left)
+                    and all(any(y[0]+2*y[1] <= 2 and y[4]+y[7] <= 2 for y in group)
+                            for group in right)):
+                return 2
+        return 0
+
+    def parts(n, caps):
+        if len(caps) == 1:
+            if 0 <= n <= caps[0]:
+                yield (n,)
+            return
+        for x in range(max(0, n-sum(caps[1:])), min(caps[0], n)+1):
+            for y in parts(n-x, caps[1:]):
+                yield (x,)+y
+
+    ordinary = [0, 0, 0]
+    visited = set()
+
+    def test(x, y, z, m, fixed=None):
+        U = tuple(u+v+w for u, v, w in zip(x, y, z))
+        ranges = [range(min(t//2, t-max(i, j, k))+1)
+                  for i, j, k, t in zip(x, y, z, U)]
+        for head in (product(*ranges[:5]) if fixed is None else [fixed]):
+            a = U[0]-2*head[0]
+            b = tuple(u-2*v for u, v in zip(U[1:5], head[1:]))+(head[0],)
+            if 3*a+2*sum(b) < 10 or 10*a+4*sum(b) > 60 or (not a and 1 in b):
+                continue
+            for tail in product(*ranges[5:]):
+                c = sum(U[5:])-2*sum(tail)+sum(head[1:])
+                gap = 250-15*a-14*sum(b)-12*c-8*sum(tail)
+                if gap < 0 or gap % 8:
+                    continue
+                p = {e: u-2*v for e, u, v in zip(edges, U[5:], tail)}
+                p.update({(i, 4): head[i+1] for i in others})
+                if not rows(a, b, p):
+                    continue
+                key = m, a, b, tuple(p.values()), tail
+                if key in visited:
+                    continue
+                visited.add(key)
+                n = gap//8
+                # Every additional triple increases three cut prices by eight.
+                q = {e+(4,): t for e, t in zip(edges, tail)}
+                caps = []
+                for i in others:
+                    incident = sum(t for e, t in p.items() if i in e)
+                    inside = sum(t for e, t in q.items() if i in e)
+                    price = 7*a+6*sum(b)+4*c+8*(b[i]+incident+inside)
+                    caps.append(n+(price-m)//8)
+                if min(caps) < 0:
+                    continue
+                for r in parts(n, caps):
+                    for i in others:
+                        q[tuple(j for j in others if i != j)] = r[i]
+                    cuts = [cut(a, b, p, q, (i,)+tuple(j for j in range(5) if j != i))
+                            for i in others]
+                    if not all(any(choices(*c)) for c in cuts):
+                        continue
+                    check(m == 138, (a, b, p, q))
+                    if not all(any(choices(*c, full=True)) for c in cuts):
+                        ordinary[0] += 1
+                        continue
+                    mark = clash(a, b, p, q)
+                    check(mark, (a, b, p, q))
+                    ordinary[mark] += 1
+
+    for i, code in enumerate(reps):
+        pool = [y for y in own if own[y] >= i]
+        for y, z in combinations_with_replacement(pool, 2):
+            test(digits(code), y, z, 138)
+    check(ordinary == [7, 1, 4], ordinary)
+
+    # For the level branch allow all ordered types of tight letters,
+    # not just the seven chosen in the formal proof.
+    small = [x for x in own if x[0] in (2, 4)]
+    for x, y in combinations_with_replacement(small, 2):
+        for n in [3, 5]:
+            points = 2*n-x[0]-y[0]
+            if max(x[0], y[0], points) > n or points < 0:
+                continue
+            A = (0, 0, 0, 5-n)
+            for sides in product(*(range(u+v+1) for u, v in zip(x[1:5], y[1:5]))):
+                z = tuple(w+2*t-u-v for w, t, u, v in zip(A, sides, x[1:5], y[1:5]))
+                if min(z) < 0 or any(max(u, v) > w+t
+                                     for w, t, u, v in zip(A, sides, x[1:5], y[1:5])):
+                    continue
+                left = 54-7*points-6*sum(z)
+                if left < 0 or left % 4:
+                    continue
+                for rest in parts(left//4, [left//4]*6):
+                    test(x, y, (points,)+z+rest, 146, (n,)+sides)
+
+    def lift(v):
+        return [(len(v)-i)*(v[i] if i < len(v) else 0)
+                + (2*i*v[i-1] if i else 0) for i in range(len(v)+1)]
+
+    tilted = lift(lift([55, 41, 24, 12, 4, 0, 0]))
+    residual = [5375, 3106, 1484, 552, 144, 0, 0, 0, 0]
+    for i, (t, r) in enumerate(zip(tilted, residual)):
+        check(2*t+r == 15*(2**i+128*(6-i)), (i, t, r))
+    check(2*504*731+59202 > 15*(2*3**8+128*312), 'depth 8')
+    check(27*273+806 == 16*511+1, 'threshold')
+    print('canary: 7 full-test exclusions, 1+4 intersection conflicts, '
+          'no level case; dimension nine >= 512')
+
+
 def bittern():
     # An independent enumeration, with a different pair order and no
     # symmetry reduction of the triples. Generate the 60 labels by orbits.
@@ -5644,6 +5857,7 @@ if __name__ == "__main__":
     sandpiper()
     albatross()
     bittern()
+    canary()
     linnet()
     kestrel()
     sora()

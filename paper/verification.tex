@@ -916,6 +916,17 @@ covers by \texttt{impossible}. See \texttt{rank\_gap},
 \texttt{weight}, \texttt{six}, \texttt{remaining} and
 \texttt{obstacle} for the bounds.
 
+For Appendix~\ref{app:canary}, \texttt{Ternary.Canary.list\_all}
+proves the necessity of the catalogue. \texttt{no\_perfect}
+combines the finite inverse checks with \texttt{matching\_conflict}
+and \texttt{two\_rows}. The other branch is \texttt{no\_uniform}.
+Together they give \texttt{weight}. The formal bounds
+\texttt{price6}, \texttt{eight}, \texttt{nine} culminate in
+\texttt{Ternary.Canary.lower9} in \texttt{CanaryThreshold.lean},
+for any list satisfying \texttt{Double}. No graph hypothesis
+or external enumeration certificate is used. The next three
+cardinalities are in \texttt{CanaryLift.lean}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

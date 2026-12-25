@@ -190,10 +190,12 @@ import Ternary.OuzelBurden
 import Ternary.SandpiperSlots
 import Ternary.AlbatrossFinal
 import Ternary.BitternBill
+import Ternary.CanaryLift
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Canary.lower9`: the unconditional 512 bound; `weight`, `price6`, `eight`, `nine`, `size10` through `size12`.
 * `Ternary.Bittern.rank_gap`, `floor`, `obstacle`: a double point also forces weight 47; seven low rows remain.
 * `Ternary.Albatross.rank_gap`, `weight`, `remaining`: three lines force weight 47; ten low rows remain.
 * `Ternary.Sandpiper.at7`, `nine`, `size10` to `size12`: depth 104 in seven, at most four excess in nine.

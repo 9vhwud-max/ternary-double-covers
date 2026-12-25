@@ -1,0 +1,339 @@
+\section{The nine-dimensional threshold}\label{app:canary}
+
+Write $m$ for the number of occurrences and $(a,b,c,t,e)=(x_0,\ldots,x_4)$
+for the first five ranks. Rank counts two-element sides.
+The result of this appendix concerns arbitrary exact double covers:
+there is no restriction on the projection graph.
+
+\begin{theorem}\label{th:canary}
+One has
+\begin{align*}
+ m+x_5&\ge47 &&(d=5),\\
+ 55a+41b+24c+12t+4e&\ge731 &&(d=6),\\
+ \Delta_8&\ge313,\qquad \Delta_9\ge806,\\
+ f(9)&\ge512.
+\end{align*}
+\end{theorem}
+
+We first explain why the five-dimensional statement suffices.
+The main issue is that one of the six-dimensional exceptions in
+Appendix~\ref{app:bittern} is \emph{not} excluded by simply lifting
+this statement. The coefficient of a line relative to that of a
+point matters.
+
+\subsection{Paying for the last exception}
+
+Put $G=15a+14b+12c+8t$. In dimension five
+$16(m+x_5)=486+G$. Assume for now that $G\ge266$.
+Summing over all one-letter sections of a six-dimensional cover
+and dividing by two gives
+\begin{equation}\label{eq:canary-cut}
+ 45a+50b+52c+48t+32e\ge2394.
+\end{equation}
+Of the seven remaining alternatives for $Q=14a+10b+6c+3t+e<182$,
+this leaves just $(0,7,5,16,33)$, with $Q=181$. Use
+\[
+             T=4Q+b-a
+\]
+instead. The remaining alternative has $T=731$. At $a=0$
+all other rows have $Q\ge182$ and $b\ge3$, so $T\ge731$.
+
+For $a>0$ use $H=18a+14b+6c\ge108$ and the prices
+$P=51a+38b+20c+8t\ge494$ and
+$D=129a+98b+68c+40t+16e\ge2194$
+of Appendix~\ref{app:wigeon}. Subtracting ten times $H$,
+eighteen times $P$ and three times the left side of
+\eqref{eq:canary-cut} from $24T$, and $P+D$ from $4T$,
+shows that $T\le730$ requires
+\[
+       87a+10b\le366,\qquad 40a+28b+8c\le232.
+\]
+Use $a+2b+4c+8t+16e\equiv18\pmod{32}$. Only $a=2,4$
+are possible. At $a=4$ one needs $b=1$ and the inequalities
+are inconsistent. At $a=2$ it remains to test $(b,c)=(0,12)$,
+$(0,14)$, $(2,9)$ and $(4,4)$.
+For each, range over $0\le12t\le730-55a-41b-24c$.
+Take the smallest nonnegative $e$ satisfying $D$, the cut bound
+and the congruence, discarding impossible residues.
+No case has $P\ge494$ and $T\le730$.
+
+Write $L$ for the ordered sum of restrictions as in
+Appendix~\ref{app:dunlin}. In dimension eight use
+\[
+ R'=5375a+3106b+1484c+552t+144e\ge59202 .
+\]
+Indeed $R'$ is the sum of $1496a$ and the following combination
+of earlier prices (the notation is that of Appendices~\ref{app:falcon}
+and~\ref{app:dunlin}):
+\[
+   191(3a+2b)+\tfrac34 LP_7+
+                \tfrac{11}{14}U_8+\tfrac{57}{14}Q_8.
+\]
+The right sides here are respectively $6,54288,5166,3262$
+before multiplication. Coefficient by coefficient,
+\[
+ 2L^2 T+R'=15\sum_{k=0}^8(2^k+128(6-k))x_k.
+\]
+The left side is at least $2\cdot504\cdot731+59202=796050$.
+At $\Delta_8\le312$ the right side is at most
+$15(13122+128\cdot312)=795870$. Thus $\Delta_8\ge313$.
+Now the shortage of Appendix~\ref{app:dunlin} vanishes in
+every eight-dimensional section. The moment inequality there
+gives $14\Delta_9\ge11277$, or $\Delta_9\ge806$.
+Finally $16m\ge W_9+806\ge27\cdot273+806=8177>16\cdot511$.
+
+\subsection{Eleven simultaneous counts}
+
+Suppose, to the contrary, that a five-dimensional cover has $G<266$.
+By Appendix~\ref{app:skylark} and the identity for $16(m+x_5)$
+we have $G=250$. The inequality of Appendix~\ref{app:bittern}
+then gives $3a+2b\ge10$.
+
+A label $x$ in dimension four consists of a point count $n$,
+four line counts $b'_i$ and six pair counts $p'_{ij}$ in
+lexicographic order. Its price
+\[
+ P(x)=7n+6\sum_i b'_i+4\sum_{i<j}p'_{ij}
+\]
+is at least $46$ and congruent to $46$ modulo eight.
+At $46$ there is a necessary list of $73$ labels:
+\begin{itemize}
+\item For $n=0$ use the $60$ labels of Appendix~\ref{app:albatross}.
+\item For $n=2$ use the three matchings of weight four per edge,
+with no lines, by Appendix~\ref{app:bittern}.
+\item For $n=4$ the case of one line is excluded by
+\texttt{Avocet.four\_one}; the row test leaves just three parallel
+lines, with no pairs. For $n=6$ there is one pair and no line.
+These give four and six labels respectively.
+\end{itemize}
+This list is an outer bound. At higher prices use the row test
+\[
+ n+2b'_i+2\sum_{j\ne i}R_i(b'_j,p'_{ij})\ge6
+\]
+where $R_i(u,v)=\lfloor(u+2v)/3\rfloor$ is set to zero if
+$u+v<3$ or if $n=b'_i=0$ and $u+2v=4$.
+For $n\le2$ forbid a single pair between two blank axes and use
+the extra tests of \texttt{Zinc.allowed}: for a pair of weight three
+between blanks use the first of the two corresponding conditions
+in Appendix~\ref{app:albatross}, and at $n=0$ use both.
+A point-free label has no line count one.
+
+Denote the five-dimensional line, pair and triple counts by
+$b_i,p_{ij},q_{ijk}$ respectively. At a cut on coordinate $s$ put
+\[
+ A=(a;(b_i);(p_{ij})),\qquad B=(b_s;(p_{si});(q_{sij})),
+ \qquad i,j\ne s.
+\]
+For the three labels at its letters we have entrywise
+\begin{equation}\label{eq:canary-rib}
+ x+y+z=A+2B,\qquad x,y,z\le A+B .
+\end{equation}
+Indeed a support not using $s$ contributes to one letter and a
+support using it contributes to two different letters.
+The total price $M_s=P(A)+2P(B)$ satisfies
+\[
+ M_s\ge138,\qquad \sum_s M_s+10a+4b=3G.
+\]
+In particular $10a+4b\le60$. Either some $M_s=138$, or
+all $M_s\ge146$. In the second case $10a+4b\le20$ and
+$3a+2b\ge10$ force $a=0$, $b=5$ and every $M_s=146$.
+
+\subsection{An inverse enumeration}
+
+Call a price-$46$ label tight. Here are the details of the finite
+test. They also specify a way to reproduce the proof without the
+speedups used for kernel reduction.
+
+\paragraph{Checking a cut.}
+Put $U=A+2B$, $V=A+B$. Reject $M<138$. At $M=138,146$ there
+must be two tight letters. Try all two tight labels $x,y\le V$,
+allowing repetition, and test the third $z=U-x-y$ for
+nonnegativity, the cap $V$ and the label conditions above.
+At $M=154$ initially require only a single tight label $\le V$.
+No test is needed at $M\ge162$. For a \emph{full} test at $154$,
+after choosing the tight $x$ take
+\[
+  \max(0,B-x)\le y\le\min(U-x,V),\qquad z=U-x-y
+\]
+entrywise. Test both $y,z$, including the price and its residue.
+
+\paragraph{Recovering the five-dimensional counts.}
+Choose an axis $s$ of minimum price and a triple $x,y,z$ as
+specified below. Invert \eqref{eq:canary-rib} independently
+in each of the eleven entries. With $u=x_j+y_j+z_j$, try
+\[
+ 0\le B_j\le\min(\lfloor u/2\rfloor,u-\max(x_j,y_j,z_j)),
+ \qquad A_j=u-2B_j.
+\]
+This determines the points, lines, all ten pairs, and the six
+triples containing $s$. Enforce $3a+2b\ge10$, $10a+4b\le60$,
+the five-axis row test, the ban on a unit line at $a=0$ and
+the ban on a single pair between blanks at $a\le2$.
+Write $r_i$ for the multiplicity of the triple omitting $s,i$.
+With superscript $0$ denoting evaluation at $r=0$, try
+\[
+ h=(250-G^0)/8,\qquad
+ \sum_{i\ne s} r_i=h,\qquad
+ 0\le 8r_i\le M_i^0+8h-M_s.
+\]
+Use only nonnegative integral solutions. Indeed $M_i=M_i^0+8(h-r_i)$.
+Check the other four cuts as above.
+
+\paragraph{Optional early rejection.}
+For a label let $F_k,H_k,K_k$ sum $\lfloor v/k\rfloor$
+over the point, line and pair entries respectively. Write $B_*,C_*$
+for the sums of the line and pair entries of size at least two.
+On the $73$ tight labels one checks
+\begin{align*}
+ K_2+4F_2+4F_4+2B_*+C_*&\ge16,&
+ H_3+3K_4+2F_4+4F_6+B_*&\ge6,\\
+ K_2+2F_4&\ge2,& 2H_3+K_4+2F_6&\ge2,\\
+ K_3+3F_2+B_*&\ge5.
+\end{align*}
+At least $(162-M)/8$ letters are tight.
+For each left side an upper bound on its sum over the three
+letters is obtained by using $\lfloor U_j/k\rfloor$ if $V_j\ge k$
+and zero otherwise, and $U_j$ if $V_j\ge2$ and zero otherwise
+for the starred sums. Compare with the corresponding right
+side times $(162-M)/8$. These five checks, proved for actual
+cuts in \texttt{CanaryCheap}, do not rely on numerical fitting.
+
+\subsection{A cut of price 138}
+
+All three letters are tight. In the following table each
+string gives first the point entry, then the four lines and
+the six pairs, in order. The table lists one representative
+of each orbit of tight labels, and the size of the union of
+that orbit with the subsequent ones.
+\[
+\begin{array}{c|rrrr}
+j&0&1&2&3\\ \hline
+x_j&00003003400&00003030400&00023020200&00023400000\\
+\text{size}&73&61&37&25\\[2pt]
+\hline
+j&4&5&6\\ \hline
+x_j&20000004400&40003000000&60000000001\\
+\text{size}&13&10&6
+\end{array}
+\]
+Choose the earliest possible orbit on any price-$138$ axis,
+and relabel the four other axes for its representative.
+In Lean we minimize first the orbit index, then the string;
+checking against just the three adjacent transpositions already
+leaves only the seven displayed labels. With $x$ fixed, take
+$y,z$ from the indicated union, as an unordered pair with
+repetition. This gives $5787$ triples before inversion.
+
+Here is the complete list needed after the cut tests, as an
+inclusion, with $s$ last and $i,j,k,l$ numbered $0,1,2,3$.
+The last column gives a cut failing the full test at $154$ or
+the intersection obstruction below.
+\[
+\begin{array}{r|ccc|c}
+ & A&B&r&\text{test}\\\hline
+0&00043003400&00003400000&0000&3\\
+1&00403003400&00003040000&0000&3\\
+2&05000003400&00004000400&2000&1\\
+3&00003030400&20000400004&0040&\mathrm{I}\\
+4&20000042240&20000003300&0000&\mathrm{II}\\
+5&20000402204&20000003300&0000&\mathrm{II}\\
+6&20000024420&20000030030&0000&\mathrm{II}\\
+7&20000204402&20000300003&0000&\mathrm{II}\\
+8&00000004400&50003000000&2004&1\\
+9&00000004400&50030000000&0240&0\\
+10&00000004400&50300000000&0420&0\\
+11&00000004400&53000000000&4002&1
+\end{array}
+\]
+For I and II permute all five axes afresh. The two cuts on
+$s$ and $i$, with remaining axes in the orders $(i,j,k,l)$
+and $(s,j,k,l)$ respectively, have the following inputs.
+\[
+\begin{array}{c|cc|cc}
+ &A_s&B_s&A_i&B_i\\\hline
+\mathrm{I}&02000000043&30000004400&03000000043&20000004400\\
+\mathrm{II}&20200040002&02004300000&20200004002&02040300000
+\end{array}
+\]
+Apply the two-tight-letter test again, keeping the possible
+decompositions instead of just a Boolean.
+
+\paragraph{I.}
+Some letter on $s$ has two points, no line, and only the pair
+$i l$ of weight four among pairs incident to $i$.
+On further cutting it along $i$, the only possible lines are
+parallel to $l$, with total eight and per-letter cap four.
+The point counts are even and sum to two. At each of the two
+point-free letters the number of lines is odd by volume modulo
+four and cannot be one, so is three. The remaining letter has
+two. But some letter on $i$ has $b'_l+p'_{sl}\le1$.
+At its intersection with the chosen letter on $s$, there can
+be at most one such line. The two orders of restriction count
+the same occurrences, a contradiction.
+
+\paragraph{II.}
+Two different letters on $s$ each have
+$b'_j+p'_{ij}\le2$ and $b'_k+p'_{ik}\le2$.
+Some letter on $i$ has $n+2b'_s\le2$ and $b'_l+p'_{sl}\le2$.
+In each common cell, all three line counts are therefore at
+most two. With no points they would each be zero or two,
+whereas the sum must be odd. So each of the two cells has
+at least two points. Yet all three cells in the chosen letter
+on $i$ together have at most two. This is the second
+contradiction. These arguments use common sections of the
+actual cover; independent numerical tests on the two axes
+would not suffice.
+
+\subsection{All cuts of price 146}
+
+Here $a=0$, $b=5$, with no unit line multiplicity. Choose
+$s$ with largest line count $m_s$, then $l$ with largest
+remaining one. We have either
+\[
+ (m_s;b_i,b_j,b_k,b_l)=(3;0,0,0,2)
+ \quad\text{or}\quad (5;0,0,0,0).
+\]
+The first two tight labels $x,y$ have point entries at most
+$m_s$ with sum between $m_s$ and $2m_s$. The third label
+has point entry $2m_s-x_0'-y_0'$, where primes denote
+the point entry of a label, and price $54$.
+
+For clarity put $A'=x_4$, $B'=20000040040$, $C'=x_5$,
+$D'=40030000000$, $E'=43000000000$ in the orbit table notation.
+Among the above choices maximize the two ranks of $x,y$
+lexicographically, where the rank of a label is
+\[
+ \min\{31,\begin{cases}
+  10+2p'_{il}+p'_{ik},& n=2,\\
+  3b'_l+2b'_k+b'_j,& n\ne2 .
+ \end{cases}\}
+\]
+Check the $73^2$ ordered pairs against exchange of the letters
+and simultaneous adjacent swaps of $i,j,k$ (also $k,l$ at
+$m_s=5$). The resulting list is
+\[
+\begin{array}{r|l}
+3&(A',A'),(A',B')\\
+5&(A',C'),(A',D'),(A',E'),(C',C'),(C',D').
+\end{array}
+\]
+For each line entry we already know $A_j$. Try
+$0\le B_j\le x_j+y_j$ and set $z_j=A_j+2B_j-x_j-y_j$,
+checking \eqref{eq:canary-rib}. The upper bound follows from
+$z_j\le A_j+B_j$. Distribute the remaining price of $z$
+divided by four among its six pair entries. Invert the pair
+entries and finish as before, explicitly rejecting a neighbouring
+cut below $146$. There are no survivors, even without a
+row test on $z$ itself. In Lean, some loops are partitioned
+by the residue of the dot product of these six entries with
+$(1,2,3,5,7,11)$. Every residue is checked.
+
+This exhausts the alternatives for $G=250$ and proves
+Theorem~\ref{th:canary}. Applying the depth bounds
+$1924,4427,9901$ of Appendix~\ref{app:sandpiper} successively
+in $(2d-2)f(d)\ge3df(d-1)+\Delta_d^{\min}$ gives
+\[
+ f(10)\ge961,\qquad f(11)\ge1807,\qquad f(12)\ge3407 .
+\]
+The dimension-nine result is a lower bound, not a construction
+at equality, and does not prove the conjecture in every dimension.

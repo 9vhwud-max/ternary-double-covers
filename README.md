@@ -4,7 +4,9 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。设 $m$ 是精确双覆盖的盒数。**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
+研究草稿，尚未同行评审。**九维已证明：[$f(9)\ge512$](Ternary/CanaryThreshold.lean)**。设 $m$ 是精确双覆盖的盒数。
+
+**只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
 $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
@@ -12,23 +14,33 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界已提高到 **511**，距 512 差 1。无条件的任意维统一下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。无条件的任意维统一下界为
 
 $(3d+44)f(d)\ge57\cdot2^d.$
 
-**原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+**任意维的原猜想尚未解决。** 已证明 $1\le d\le8$ 时 $f(d)>2^d$，$d=9$ 时 $f(d)\ge2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 九维的无条件下界（[附录 DQ](paper/canary.tex)）
+
+任意九维精确双覆盖都至少有 **512** 个盒子，允许重复，不限制投影图。Lean 入口是 [`Ternary.Canary.lower9`](Ternary/CanaryThreshold.lean)。这里证明的是下界，不是存在 512 盒的构造。
+
+1. **五维。** 记 $x_k$ 为恰有 $k$ 个双元素侧的盒数。联合反推同一轴三个字母切片的支撑，证明 $m+x_5\ge47$。[最低价分支](Ternary/CanaryCombine.lean)留下的 12 张表中，7 张无法完成另一方向的三个切片，另外 5 张在[共同截面](Ternary/CanaryCross.lean)上矛盾。[每轴同价的分支](Ternary/CanaryUniform.lean)也被排除。
+2. **六至九维。** 对六维价格 $Q=14x_0+10x_1+6x_2+3x_3+x_4$，改用 [$4Q+x_1-x_0\ge731$](Ternary/CanaryCastle.lean)。[两次提升](Ternary/CanaryTower.lean)后有 $\Delta_8\ge313$，故九维的切片短缺为零，$\Delta_9\ge806$。于是 $16m\ge27\cdot273+806=8177=16\cdot511+1$。
+3. **继续提升。** [十、十一、十二维的下界](Ternary/CanaryLift.lean)分别为 **961、1807、3407**。这些数仍低于对应的 $2^d$。
+
+以下按研究时间倒序记录各附录当时得到的界。早期附录中关于九维反例的必要条件不再代表当前的开放情形。
 
 ## 五维双点情形与六维的七行候选（[附录 DP](paper/bittern.tex)）
 
 五维恰二覆盖若恰有两个点盒且没有线盒，则 [$3x_2+2x_3\ge59$，等价于 $m+x_5\ge47$](Ternary/BitternBound.lean)。一条新约束来自[带点的四维切片](Ternary/BitternMatching.lean)：若它恰好取到最低价格，就必须同时有两条互不相交的四重边。
 
-六维价格 $Q=14x_0+10x_1+6x_2+3x_3+x_4$ 因此至少为 180，低于 182 的必要候选由 10 行缩至 7 行。若九维存在 511 盒覆盖，令 $s=W_9-7371$，则[有序三步限制中至少 $\max(238+476s,1680s-1482)$ 次](Ternary/BitternBill.lean) 落到这七行之一。这是必要条件，尚未排除 511 盒，也未解决一般猜想。
+六维价格 $Q=14x_0+10x_1+6x_2+3x_3+x_4$ 因此至少为 180，低于 182 的必要候选由 10 行缩至 7 行。若九维存在 511 盒覆盖，令 $s=W_9-7371$，则[有序三步限制中至少 $\max(238+476s,1680s-1482)$ 次](Ternary/BitternBill.lean) 落到这七行之一。本节仅给出必要条件，排除 511 盒见附录 DQ。
 
 ## 五维三线情形的严格下界（[附录 DO](paper/albatross.tex)）
 
 对任意五维恰二覆盖，若没有点盒且恰有三个线盒，则 [$3x_2+2x_3\ge56$，等价于 $m+x_5\ge47$](Ternary/AlbatrossFinal.lean)。这里 $x_k$ 表示恰有 $k$ 个双元素侧的盒数，重复盒按出现次数计。
 
-Lean 检查了三组临界计数 $(x_2,x_3)=(12,8),(14,5),(16,2)$。[五组初筛后剩下的支撑表](Ternary/AlbatrossLeaves.lean) 都[不能来自同一实际覆盖](Ternary/AlbatrossEliminate.lean)。提升到六维后，又排除 $(0,3,11,24,12)$、$(0,3,13,19,16)$ 两行，六维价格低于 182 的候选由 12 行减到 10 行。九维 511 盒情形与一般猜想仍未解决。
+Lean 检查了三组临界计数 $(x_2,x_3)=(12,8),(14,5),(16,2)$。[五组初筛后剩下的支撑表](Ternary/AlbatrossLeaves.lean) 都[不能来自同一实际覆盖](Ternary/AlbatrossEliminate.lean)。提升到六维后，又排除 $(0,3,11,24,12)$、$(0,3,13,19,16)$ 两行，六维价格低于 182 的候选由 12 行减到 10 行。九维 511 盒情形后来由附录 DQ 排除。
 
 ## 九维反例至多有四个额外盒次（[附录 DN](paper/sandpiper.tex)）
 
@@ -42,7 +54,7 @@ Lean 检查了三组临界计数 $(x_2,x_3)=(12,8),(14,5),(16,2)$。[五组初�
 
 对任何六维精确双覆盖，若 $(x_0,x_1,x_2,x_3)$ 为 [$(0,3,11,20)$](Ternary/OuzelStar.lean) 或 [$(2,0,12,20)$](Ternary/OuzelPoints.lean)，则 $x_4\ge26$。这里不再假设投影兼容性。证明的关键是[二元纤维在联合切片下仍为偶数](Ternary/OuzelClean.lean)，以及[跨匹配对必有共同三元组](Ternary/OuzelCompanion.lean)。
 
-因此 $Q=14x_0+10x_1+6x_2+3x_3+x_4\ge179$，附录 DJ 的 15 行候选缩至 [12 行](Ternary/OuzelTwelve.lean)。若九维存在 511 盒覆盖，按次序固定三个坐标及其字母，至少有 [161 次](Ternary/OuzelBurden.lean)落在这 12 行中。尚未排除这一可能性。
+因此 $Q=14x_0+10x_1+6x_2+3x_3+x_4\ge179$，附录 DJ 的 15 行候选缩至 [12 行](Ternary/OuzelTwelve.lean)。若九维存在 511 盒覆盖，按次序固定三个坐标及其字母，至少有 [161 次](Ternary/OuzelBurden.lean)落在这 12 行中。本节不排除这一可能性。
 
 ## 十六个空三元组怎样共同约束第四层？（[附录 DL](paper/rail.tex)）
 
@@ -60,7 +72,7 @@ Lean 检查了三组临界计数 $(x_2,x_3)=(12,8),(14,5),(16,2)$。[五组初�
 
 更精确地，令 $s$ 为全部 27 个八维切片超过 273 盒的总数（逐片减去 273 后求和）。则 $0\le s\le 11$，所需例外切片数至少为 $119+238s$。证明先在每个八维切片上[计算短缺](Ternary/DunlinLoss.lean)，再用[九维秩的二次矩](Ternary/DunlinIdentity.lean)合并。例外行只是必要条件，尚未证明它们能同时实现，也没有据此无条件得到 512。
 
-## 九维只剩 511 盒（[附录 DI](paper/falcon.tex)）
+## 九维的早期归约：只剩 511 盒（[附录 DI](paper/falcon.tex)）
 
 对同一个覆盖同时使用两条低秩计数不等式，分别控制恰有两个和三个双元素侧的盒数。
 将[五条新不等式](Ternary/FalconPrices.lean)与前一维已舍入的切片估计合并，得到：
@@ -74,7 +86,7 @@ Lean 检查了三组临界计数 $(x_2,x_3)=(12,8),(14,5),(16,2)$。[五组初�
 | 12 | 9849 | 3395 | [FalconTwelve](Ternary/FalconTwelve.lean) |
 
 这里 $W_d$ 是沿所有坐标切出的 $3d$ 个截面的盒数之和。
-九维有 $16m\ge27\cdot273+794=8165>16\cdot510$，排除了 510 盒，但尚未排除 511 盒。
+九维有 $16m\ge27\cdot273+794=8165>16\cdot510$，排除了 510 盒，本节尚未排除 511 盒。
 
 ## 九维下界提高到 510（[附录 DH](paper/wigeon.tex)）
 
@@ -896,7 +908,7 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 
 | 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | 511 | 959 | 1804 | 3403 | 6314 |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | [512](Ternary/CanaryThreshold.lean) | 961 | 1807 | 3407 | 6314 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
 
 十四、十五、十六维的 Lean 下界依次为 **12000、22873、43756**。十七至二十维的下界为 **83923、161284、310460、598833**。
@@ -1005,7 +1017,7 @@ $ S+c\ge 2^j+1. $
 | $f(d)\ge297\cdot2^d/[4(4d+57)]$ | [gram_bound](Ternary/GramBound.lean) |
 | $f(d)\ge57\cdot2^d/(3d+44)$ | [pine_bound](Ternary/PineBound.lean) |
 | $f(d)\ge576\cdot2^d/(31d+441)$ | [comet_bound](Ternary/CometBound.lean) |
-| 前八维严格下界，九至十三维新下界 | [through_eight_verified](Ternary/Verified.lean)、[step_nine、step_ten](Ternary/StepNine.lean)、[projected_eleven 至 projected_thirteen](Ternary/ProjectedBounds.lean) |
+| 前八维严格下界，九维达到门槛，十至十三维下界 | [CanaryThreshold](Ternary/CanaryThreshold.lean)、[CanaryLift](Ternary/CanaryLift.lean)、 [through_eight_verified](Ternary/Verified.lean)、[step_nine、step_ten](Ternary/StepNine.lean)、[projected_eleven 至 projected_thirteen](Ternary/ProjectedBounds.lean) |
 
 上极限至多为 1 并不推出每一维的比值都至少为 1。即便每个固定宽度骨架的极限系数都大于 1，允许宽度随维数增长，仍可把上界系数逼近 1。
 
@@ -1018,7 +1030,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8031 个声明的公理依赖。7213 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，145 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，340 个仅用 `propext`，1 个仅用 `Quot.sound`，285 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8374 个声明的公理依赖。7381 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，145 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，346 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1045,6 +1057,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DQ](paper/canary.tex) proves the conjectured lower bound in dimension nine: **$f(9)\ge512$**. [Lean theorem](Ternary/CanaryThreshold.lean): `Ternary.Canary.lower9`. The proof establishes $m+x_5\ge47$ in dimension five by inverting three letter sections at once, and excludes the last cases using their common subcuts. It also gives lower bounds 961, 1807, 3407 in dimensions 10–12. The case of arbitrary dimension remains open. The earlier results below are listed in reverse chronological order.
 
 [Appendix DP](paper/bittern.tex) proves $3x_2+2x_3\ge59$ for two points and no lines in dimension five. The six-dimensional price is at least 180. Only seven numerical alternatives below 182 remain. A 511-box cover in dimension nine would need at least 238 ordered restrictions ending at these alternatives.
 
