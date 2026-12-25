@@ -1,0 +1,410 @@
+\clearpage
+\section{Two matching sections cannot be priced independently}
+\label{app:egret}
+
+Let $x_k$ count boxes with $k$ two-element sides and write
+$(a,b,c,t,e)=(x_0,\ldots,x_4)$. As before,
+$W_d=\sum_k(d+k)x_k$ and $\Delta_d=(2d-2)m-W_d$.
+All arguments count occurrences. There is no bound on their number
+unless one is explicitly imposed.
+
+\begin{theorem}\label{th:egret}
+In dimension six,
+\begin{align}
+ (a,b,c)=(0,5,8)&\ \Longrightarrow\ t\ge21,\label{eq:egret-raise}\\
+ 298a+233b+144c+77t+28e&\ge4551 .\label{eq:egret-price}
+\end{align}
+The following bounds hold without a profile assumption:
+\[
+\begin{array}{c|rrrrr}
+ d&7&8&9&10&11\\\hline
+ \Delta_d\ge &107&316&812&1944&4462\\
+ f(d)\ge &146&273&512&962&1811\\[2pt]
+ d&12&13&14&15&\\\hline
+ \Delta_d\ge &9961&21821&47132&100627&\\
+ f(d)\ge &3417&6462&12252&23285&
+\end{array}
+\]
+In particular a cover of size $273$ in dimension eight has at
+least $22$ of its $24$ sections of size $146$; in at least six
+directions all three sections have that size. These implications
+do not assert that the lower bounds are attained.
+\end{theorem}
+
+\subsection{Transporting a positive entry}
+
+Use the line counts $b_i$, pair counts $p_{ij}$ and triple counts
+$q_{ijk}$ with \emph{exact} supports. Denote by $Y_{ij}(v)$ and
+$E_{i;jk}(v)$ the line count on $j$ and pair count on $jk$
+after cutting $i=v$. On distinct axes,
+\begin{equation}\label{eq:egret-arm}
+ \sum_v E_{i;jk}(v)=p_{jk}+2q_{ijk},\qquad
+ E_{i;jk}(v)\le p_{jk}+q_{ijk}.
+\end{equation}
+In particular if $p_{jk}=0$, an entry cannot occur at just one
+letter. These statements use the actual boxes, not only the three
+section sizes.
+
+Call a five-dimensional section \emph{light} if it starts with
+$(0,3,8)$. Its three lines have a common direction, called the
+centre of that section. Its pair table consists of a matching on
+the other four axes, each edge of weight four. If $jk$ is an edge,
+each further cut at $j=w$ has a line on $k$: the three counts
+sum to eight and have cap four. A zero would force two fours.
+Each four would then need at least three lines in the centre
+direction to make the total odd, since unit columns are impossible.
+Only three centre lines are available across all three cuts.
+
+Thus in a light section at $i=v$ we have the implication
+\begin{equation}\label{eq:egret-post}
+ E_{i;jk}(v)>0,\quad p_{jk}=0
+ \quad\Longrightarrow\quad E_{j;ik}(w)>0\quad\text{for every }w .
+\end{equation}
+Indeed the further line count on $k$ is at most
+$Y_{ik}(v)+p_{jk}+E_{j;ik}(w)$ by the common-cut estimate
+of Appendix~\ref{app:spruce}; the first two terms vanish.
+Importantly, the conclusion includes letters giving sections
+that are not light.
+
+We will also use a small reserve. In a five-dimensional section
+starting with $(0,5,7)$ or $(0,7,4)$, if a direction has two lines,
+every edge from a blank to a nonblank has weight less than four.
+For the blank charges of Appendix~\ref{app:petrel}, a charge of at
+most one would give $18+2\le2b'+4$ by the clipped column
+estimate of Appendix~\ref{app:avocet}, since at least one
+direction has two lines. This is impossible. Each blank therefore pays
+at least two. There are at least three or two blanks respectively;
+an edge of weight four to a nonblank would raise the totals to
+at least eight or six respectively, above $c'$.
+
+\subsection{The four blanks in six dimensions}
+
+Assume $(a,b,c,t)=(0,5,8,19)$. From Appendix~\ref{app:petrel}
+there are two centres $r,s$ with $b_r=2,b_s=3$, no edge between
+them, and four blanks. All eight pairs are spent by the blanks,
+two per blank. Each blank is either joined only to $r$ by a
+weight-two edge (a \emph{spoke}) or joined to another blank by
+a weight-four edge (a \emph{matched pair}). Indeed, in the latter
+case the call to a blank needs at least three pairs, so its
+payment of two needs the reverse payment on the same edge to
+exhaust the table. No other edge can remain.
+
+Let $P_i$ be the sum of $4b'+3c'$ over the three sections of
+axis $i$. Thus
+\[
+ \sum_iP_i=20b+28c+18t=666.
+\]
+With $h=0,2,4$ spokes we have $P_s\ge98$ and
+$P_r\ge102,116,118$, respectively. For the last two bounds the
+three line totals at $r$ are $3+2h,h,h$, and the last two
+sections have two points and at most one line per direction.
+The lower bounds on their pair totals are $10,10$ for $h=2$
+and $7,7$ for $h=4$. Use also $c'\ge4$ for the point-free
+seven-line section at $h=2$.
+
+\paragraph{Matched directions.}
+At a blank $i$ matched to $j$, the columns at $r,s$ are
+concentrated at one letter each: they sum to two and three,
+respectively, with no entry one. The $j$-column sums to eight
+with cap four. Oddness of each line total forces $2,3,3$, with
+the two at the letter of the $s$-column. Thus, up to order,
+\[
+\begin{array}{c|c|c}
+ \text{line totals}&\text{minimum pair totals}&\text{minimum }P_i\\\hline
+ 7,3,3&4,8,8&112\\
+ 5,5,3&7,7,8&118
+\end{array}
+\]
+Any increase in a pair total costs at least six in $P_i$, by
+the volume congruence modulo eight. At $112$ there are two light
+sections centred at $j$ and a section with seven lines and four
+pairs. At $P_i<124$ there is at least one light section centred at
+$j$, and, for either remaining blank $k$,
+\begin{equation}\label{eq:egret-short}
+                              q_{ijk}<4 .
+\end{equation}
+To see this, consider $E_{i;jk}$. It vanishes at the light
+section. If both three-line sections are light, use
+\eqref{eq:egret-arm} with $p_{jk}=0$. Otherwise the letter with
+two lines on $j$ attains its minimum in the table. At this
+letter $k$ is blank and the reserve bounds the entry by three.
+The third entry is at most $q_{ijk}$, so $2q_{ijk}\le3+q_{ijk}$.
+
+\paragraph{Spokes.}
+The three sections of a spoke $i$ each have three lines, twice
+on $r$ and once on $s$. The two with centre $r$ cannot both be
+light. If they were, every pair entry at $r$ in the remaining
+section would be at most its old value by~\eqref{eq:egret-arm}.
+These values are at most two and are zero towards $s$.
+In that section $r$ is blank. Cutting it at each of its three
+letters needs an odd line column of size at least three.
+Only $s$ could supply one, but its total is three, not nine.
+Consequently $P_i\ge114$, and equality requires a light
+section centred at $s$ and one centred at $r$.
+
+\paragraph{Closing the three cases.}
+Four spokes would give $98+118+4\cdot114>666$.
+For two spokes $k,l$ and one matched pair $i,j$, the total
+is at least $98+116+2\cdot114+2\cdot112=666$.
+Thus all these prices are exact. In a light section at $i$,
+the matching cannot join $s$ to $k$ or $l$: by
+\eqref{eq:egret-post} this would force a positive pair at $s$
+in a light section centred at $s$ on that spoke. Thus the
+matching uses $kl$. The same argument applies at $j$.
+As $p_{kl}=0$, transporting both edges into a light section at
+$k$ centred at $r$ puts both $il$ and $jl$ in its matching,
+a contradiction.
+
+It remains to treat two matched pairs $ij,kl$. The four blanks
+cost at most $666-98-102=466$. As $4\cdot118>466$, we may
+assume $P_i=112$. As $2\cdot112+2\cdot124>466$, choose $k$
+in the other pair with $P_k<124$. In particular there is a
+light section at $k$ centred at $l$.
+
+Suppose one light section at $i$ matches $k$ to $x\in\{r,s\}$.
+Since $p_{kx}=0$, an $ix$ edge appears in the light section at
+$k$. Transport back, now using $p_{ix}=0$. This forces $kx$
+in \emph{all} sections at $i$. Both light sections therefore
+have no $kl$. But $p_{kl}=4$, so the remaining section would
+have to contain at least four $kl$ and a positive $kx$, though
+its entire pair count is four.
+
+Thus both light sections at $i$ match $k$ to $l$. Every other
+entry incident to $k$ in those sections has old value zero,
+so vanishes also in the seven-line section by
+\eqref{eq:egret-arm}. There $k,l$ are blank and $k$ must
+call $l$: otherwise its blank charge is zero, which is impossible
+with only seven lines by the blank charge bound of
+Appendix~\ref{app:hazel}. This gives $E_{i;kl}\ge3$ there.
+Hence $4+2q_{ikl}\ge4+4+3$, contradicting
+$q_{kli}<4$ from~\eqref{eq:egret-short}. This finishes the
+exclusion. The earlier bound $t\ge19$ and volume modulo sixteen
+give~\eqref{eq:egret-raise}.
+
+\subsection{Two other six-dimensional restrictions}
+
+\paragraph{Sections with points.}
+Set $H=6a'+5b'+3c'$ in dimension five. One has
+\[
+  H\ge36,\qquad a'\ne6\ \Longrightarrow\ H\ge39,\qquad
+  a'\notin\{0,6\}\ \Longrightarrow\ H\ge42 .
+\]
+Indeed use the table for $4b'+3c'$ of Appendix~\ref{app:petrel}.
+At $a'=0$ use $b'\ge3$. At $a'=2$ even the exception
+$(2,6,0)$ has $H=42$. At $a'=4$ use $b'\ge3$ or the special
+bound $c'\ge8$ at $b'=1$. The remaining even values are immediate.
+
+If $a=2$ or if $a=4$ and $b\le3$, then
+\begin{equation}\label{eq:egret-band}
+                      36a+39b+32c+18t\ge720 .
+\end{equation}
+In fact, for $j=b_i$, the three values of $a'$ sum to $a+2j$
+and each is at most $a+j$. We claim $\sum_v H(i=v)+2j\ge120$.
+Without a six at least one count is positive. For $j\ge6$
+the uniform bound suffices. For $j=5$ not all three counts can
+be six. Otherwise a six requires $j\ge2$, there is at most one
+six, and at least one of the other counts is positive.
+This proves the claim, and summing gives~\eqref{eq:egret-band}.
+
+\paragraph{Many pairs on three lines.}
+If $(a,b)=(0,3)$, then
+\begin{equation}\label{eq:egret-many}
+                        127c+90t\ge2613 .
+\end{equation}
+The line directions coincide. Put $B_i=\sum_v b'(i=v)$,
+$C_i=\sum_v c'(i=v)$. On a blank axis all three sections
+have no points and satisfy $7b'+6c'\ge69$ by $4b'+3c'\ge36$
+and the residue modulo eight (check $b'=3,5,7,9$).
+On the centre axis, $\sum_v a'=6$, so
+$8B_i+6C_i\ge144$ by the basic five-dimensional price.
+Also $B_i+2C_i\ge2c$: each old pair gives two lines or
+one pair. Taking four times the former bound and three times
+the latter, we get $35B_i+30C_i\ge576+6c$. For either type
+of axis we therefore have
+\[
+ 1035+2cb_i\le35B_i+30C_i+153b_i .
+\]
+Summation gives~\eqref{eq:egret-many}.
+
+\subsection{Checking the price}
+
+Write $z=\Delta_6-24\ge0$ and
+\[
+ D=129a+98b+68c+40t+16e=2226+32z
+\]
+by Appendix~\ref{app:drake}. Denote the left side
+of~\eqref{eq:egret-price} by $E$. If $E\le4550$,
+then the following inequalities hold:
+\begin{align*}
+ 221a+226b+60c+448z&\le1778,\\
+ 289a+246b+100c+28t+224z&\le2618,\\
+ 213a+146b+84c+32t&\le2058+64z,\\
+ 91a+66b+28c+8t+32z&\ge698.
+\end{align*}
+For the first two take $8E-14D-7P$ and $4E-7D$, where
+$P=51a+38b+20c+8t\ge494$. For the last two subtract
+the five-dimensional lift~\eqref{eq:canary-cut} from $2D$
+and subtract $D$ from $4T$ with $T$ of Appendix~\ref{app:canary}.
+In particular $151a+118b+28c+192z\ge734$.
+
+Use $3a+2b\ge6$, $18a+14b+6c\ge108$ and
+$a+2b+4c+8t\equiv2\pmod{16}$. These give $z\le1$
+and $a+b\le8$. The remaining arithmetic is as follows.
+\begin{itemize}
+\item At $z=1$, $41a+86b\le250$, and the first display
+of inequalities with the pair bound and congruences forces
+$(a,b)=(2,0)$. The pair counts are $12,14$.
+Use $5c+2t\ge100$ from Appendix~\ref{app:skylark}.
+Only $c=12,t=20$ remains, and then $e=24$, whereas
+Appendix~\ref{app:ouzel} requires $e\ge26$.
+\item For the rest let $z=0$. When $a=0$, the only possible
+$b$ are $3,5,7$. At three lines, $c=15,17$; use respectively
+$t\ge12$ from Appendix~\ref{app:magpie} and
+\eqref{eq:egret-many}, with the residue modulo sixteen.
+At five lines, $c=8,10$; use respectively $t\ge21$ from
+\eqref{eq:egret-raise} and $t\ge14$ from
+Appendix~\ref{app:petrel}. At seven lines use $c\ge4$.
+\item When $a=2$, eliminating $t$ with~\eqref{eq:egret-band}
+gives $690b+244c\le4320$. For $b=0,2,4$ the remaining
+$c$ are respectively $16,11,6$, using also $c\ge10,5$
+for the last two rows (Appendix~\ref{app:avocet}).
+In each case the bounds on $t$ and the parity test contradict one another.
+\item At $a\ge4$ use $36a+32b+28c+18t\ge648$
+to get $1341a+802b+308c\le8154$. Hence $a=4,b\le3$.
+Now~\eqref{eq:egret-band} leaves only $b=1$, incompatible
+with $c\ge10$.
+\end{itemize}
+This proves~\eqref{eq:egret-price}.
+
+\subsection{Keeping the integer jump in a second lift}
+
+Let $L$ sum over the $3d$ sections and put
+$G_d=\sum_k(2^k+2^{d-1}(d-2-k))x_k
+=2\cdot3^d+2^{d-1}\Delta_d$. In dimension seven
+we have the coefficient identity
+\[
+ 35G_7=4LE+3P_7+2264a+568b ,
+ \qquad P_7=209a+162b+84c+24t\ge2262 .
+\]
+Here and below the short prices $P_i,Q_i$ are those of
+Appendix~\ref{app:falcon}. Thus
+\begin{equation}\label{eq:egret-refund}
+                  2240\Delta_7\ge235980+2264a+568b .
+\end{equation}
+Since $3a+2b\ge6$, $\Delta_7\ge107$.
+Moreover, unless $(a,b)=(0,3)$ or $(0,5)$,
+one has $\Delta_7\ge108$ by the volume residue.
+We claim
+\begin{equation}\label{eq:egret-mixed}
+ 160(\Delta_7-107)+119a+158b+76c+24t\ge2154 .
+\end{equation}
+
+For clarity, the following is a short check of the rounding.
+In all cases use $a+2b+4c+8t\equiv6\pmod{16}$ and
+\[
+ 126a+120b+86c+36t\ge2268
+\]
+from Appendix~\ref{app:wigeon}. At $(0,3)$ we have
+$c\ge12$ and $35c+12t\ge780$. For $c=12$ use
+$t\ge32$ (Appendix~\ref{app:ibis}); for $c=14$ use
+$35c+12t\ge795$ (Appendix~\ref{app:magpie}).
+Check $16,18$ with parity; $c\ge20$ suffices directly.
+At $(0,5)$ we have $c\ge10$; check $11,13$ and $c\ge15$.
+For $a=0,b\ge7$ use the jump to $108$.
+For $a=2$ use the same jump. At $b=0$ use
+$30c+12t\ge770$ from Appendix~\ref{app:skylark}
+and $21a+18b+6c\ge126$; at $b=2,4$ use
+$c\ge12,6$ respectively, checking parity also at $(b,c)=(2,12)$.
+For $b\ge6$ the displayed bound already suffices. Finally
+$a\ge4$ gives $\Delta_7\ge110$ by~\eqref{eq:egret-refund}
+and either $b\ge1$ or $a\ge6$.
+
+The point of~\eqref{eq:egret-mixed} is that the integer jump
+and the four low ranks belong to the \emph{same} section.
+Equivalently,
+\[
+ S=5G_7+238a+316b+152c+48t\ge60418 .
+\]
+In dimension eight put $R=3449a+1410b+424c+96t$.
+One has $R\ge14430$: compare $14R$ with
+$15U_8+41P_8+378(3a+2b)$, where
+$U_8=627a+462b+188c+24t\ge5166$ from
+Appendix~\ref{app:dunlin}. Now
+\[
+ 60G_8=2LS+L^2P+4R
+    \ge 2\cdot24\cdot60418+24\cdot21\cdot494+4\cdot14430 .
+\]
+This exceeds $60(2\cdot3^8+128\cdot315)$ by $240$.
+Hence $\Delta_8\ge316$. This and $f(7)\ge146$ leave at most
+$14\cdot273-316-24\cdot146=2$ excess occurrences at size $273$.
+The second-moment estimate of Appendix~\ref{app:dunlin} gives
+\[
+ 14\Delta_9\ge 27\cdot316+2\cdot1413=11358 ,
+\]
+so $\Delta_9\ge812$.
+
+\subsection{Dimensions ten through fifteen}
+
+Here are integer certificates for the last six columns. Write
+$B_j=3x_0+2x_1\ge6$ and
+$H_j=3jx_0+(2j+2+2(j\bmod 2))x_1+6x_2\ge18j$.
+Use $P$ at dimension six, $P_7,P_8,Q_8,P_9,Q_9$ at their
+subscripted dimensions, and the already rounded lower bounds on
+$G_9,G_{10}$. Every term is lifted by $L$ to the displayed
+dimension before addition. For example, a row $(r_i)$ with
+bound $b$ at $d-1$ becomes $((d-i)r_i+2ir_{i-1})$ with bound
+$3db$ at $d$, interpreting out-of-range entries as zero.
+\begin{align*}
+ T_{10}={}&174143648B_{10}+149744P_{9}+921592Q_{9}+26128P_{8}\\
+ &+16668Q_{8}+5586P_{7}+931P+391020G_{9} .
+\end{align*}
+\begin{align*}
+ T_{11}={}&1680148736B_{11}+695285248H_{11}+401898P_{9}\\
+ &+2474934Q_{9}+60882P_{8}+19998Q_{8}+8379P_{7}+1197P\\
+ &+4021920G_{10} .
+\end{align*}
+\begin{align*}
+ T_{12}={}&35872123952448B_{12}+3978716087808H_{12}\\
+ &+811204789248H_{11}+1594693848P_{9}+3296473260Q_{9}\\
+ &+25721460Q_{8}+10058088P_{7}+822781P+1700835360G_{10} .
+\end{align*}
+\begin{align*}
+ T_{13}={}&670797270320278464B_{13}+27124084244429568H_{12}\\
+ &+467269657310P_{9}+8670705681186Q_{9}+7833975904Q_{8}\\
+ &+12633889218P_{7}+874357175P+1262073273440G_{10} .
+\end{align*}
+\begin{align*}
+ T_{14}={}&3319589821284937728B_{14}\\
+ &+371524024397002752H_{14}+10521841913928576H_{12}\\
+ &+106113060522624H_{11}+3149915729682Q_{9}\\
+ &+1931009466Q_{8}+3812373972P_{7}+277613231P\\
+ &+28968102492G_{9} .
+\end{align*}
+\begin{align*}
+ T_{15}={}&3332453707775838537472B_{15}\\
+ &+459623477024555350528H_{15}\\
+ &+46145296002368550400H_{14}\\
+ &+3627707195314472704H_{13}\\
+ &+655990261792510848H_{12}+41345430138770688H_{11}\\
+ &+271813044643308Q_{9}+273132499851P_{7}+17825921028P\\
+ &+1587779720100G_{9} .
+\end{align*}
+For each $d$ the coefficient of $T_d$ at every $0\le k\le d$
+is at most $v(2^k+2^{d-1}(d-2-k))$. In the table, $R_d$ is
+the sum of the lifted right sides. Thus
+$\Delta_d\ge\lceil(R_d-2v3^d)/(2^{d-1}v)\rceil$.
+\[
+\begin{array}{r|r|r}
+ d&v&R_d\\\hline
+10&3128160&3481725820608\\
+11&36197280&178181800023360\\
+12&153075182400&3285386213561470080\\
+13&1249452540705600&115657131110431315971456\\
+14&2753128460839680&1089311579456753392920576\\
+15&1961733599777952000&3290535880453337659439396352
+\end{array}
+\]
+The size bounds follow successively from $W_d\ge3d f(d-1)$
+and $f(9)\ge512$. The finite multipliers merely certify the
+displayed lower bounds. In particular they do not resolve
+$f(10)\ge1024$ or the general conjecture.

@@ -47,7 +47,7 @@ inequality propagate to dimension nine. The argument, including
 the finite cases, is formalized in Lean~4.
 
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,146,273,512,961,1807,3407$ in dimensions six through twelve.
+$78,146,273,512,962,1811,3417$ in dimensions six through twelve.
 There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
@@ -307,6 +307,11 @@ Appendix~\ref{app:drake} excludes the last exception to the
 six-dimensional price $182$. Its main bound in arbitrary dimension
 is $3(d+40)f(d)\ge58\cdot2^d$, using a charge on ordered pairs
 of directions and a multiplier depending on the number of stars.
+Appendix~\ref{app:egret} transports matching edges between
+different cuts and retains an integer correction on each
+seven-dimensional section. The resulting depth bounds
+$107,316,812$ in dimensions seven through nine improve the
+size estimates in dimensions ten through fifteen.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -749,5 +754,6 @@ different directions through the same window.
 \input{bittern.tex}
 \input{canary.tex}
 \input{drake.tex}
+\input{egret.tex}
 \input{verification.tex}
 \end{document}

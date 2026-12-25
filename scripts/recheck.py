@@ -1209,6 +1209,118 @@ def _shared_triples(words, mass):
     return totals
 
 
+def egret():
+    # Independent arithmetic checks. The common-cut proof itself is in Lean.
+    from itertools import product
+
+    # Line counts on three letters of a matched blank.
+    found = set()
+    for j in product((0, 2, 3, 4), repeat=3):
+        if sum(j) != 8:
+            continue
+        for r in ((2, 0, 0), (0, 2, 0), (0, 0, 2)):
+            counts = tuple(x+y+z for x, y, z in zip(j, r, (3, 0, 0)))
+            if all(x % 2 for x in counts):
+                assert j == (2, 3, 3)
+                found.add(counts)
+    assert found == {(7, 3, 3), (5, 5, 3), (5, 3, 5)}
+
+    # Project a hypothetical price below 4551, before the four exclusions.
+    rows = set()
+    for a, b, c, z in product(range(0, 9, 2), range(9), range(30), range(2)):
+        if 3*a+2*b < 6 or 18*a+14*b+6*c < 108 or (a+2*b+4*c) % 8 != 2:
+            continue
+        if (a, b) in {(0, 7), (2, 2), (2, 4), (4, 1)}:
+            if c < {(0, 7): 4, (2, 2): 10, (2, 4): 5, (4, 1): 10}[a, b]:
+                continue
+        if 221*a+226*b+60*c+448*z > 1778:
+            continue
+        for t in range(94):
+            if (a+2*b+4*c+8*t) % 16 != 2:
+                continue
+            if 289*a+246*b+100*c+28*t+224*z > 2618:
+                continue
+            if 213*a+146*b+84*c+32*t > 2058+64*z or 91*a+66*b+28*c+8*t+32*z < 698:
+                continue
+            if 36*a+32*b+28*c+18*t < 648 or 51*a+38*b+20*c+8*t < 494:
+                continue
+            if (a == 2 or (a == 4 and b <= 3)) and 36*a+39*b+32*c+18*t < 720:
+                continue
+            rows.add((a, b, c, t, z))
+    assert rows == {(0, 3, 15, 10, 0), (0, 3, 17, 5, 0),
+                    (0, 5, 8, 19, 0), (2, 0, 12, 20, 1)}
+
+    # Check all higher coefficients in the native rank basis.
+    def curve(d):
+        return [2**k+2**(d-1)*(d-2-k) for k in range(d+1)]
+
+    def lift(d, v):
+        return [(d-i)*x+2*i*y for i, (x, y) in
+                enumerate(zip(v+[0], [0]+v))]
+
+    p = [51, 38, 20, 8, 0, 0, 0]
+    six = [298, 233, 144, 77, 28, 0, 0]
+    p7 = [209, 162, 84, 24, 0, 0, 0, 0]
+    assert [4*x+3*y+z for x, y, z in zip(lift(7, six), p7, [2264, 568]+[0]*6)] == [
+        35*k for k in curve(7)]
+    sig = [5*x+y for x, y in zip(curve(7), [238, 316, 152, 48]+[0]*4)]
+    bill = zip(lift(8, sig), lift(8, lift(7, p)), [3449, 1410, 424, 96]+[0]*5)
+    assert [2*x+y+4*z for x, y, z in bill] == [60*k for k in curve(8)]
+    assert 2*24*60418+24*21*494+4*14430-60*(2*3**8+128*315) == 240
+    assert (27*316+2*1413+13)//14 == 812
+
+    prices = {"P": (6, p, 494), "P7": (7, p7, 2262),
+              "P8": (8, [403, 294, 76, 24]+[0]*5, 2982),
+              "Q8": (8, [383, 294, 116, 16]+[0]*5, 3262),
+              "P9": (9, [151, 110, 44, 8]+[0]*6, 1482),
+              "Q9": (9, [131, 102, 28, 8]+[0]*6, 1202),
+              "D9": (9, curve(9), 2*3**9+256*812)}
+    lower = 512
+    for d, depth, size, v, target, terms in (
+        (10, 1944, 962, 3128160, 3481725820608, {
+            "line10": 174143648, "P9": 149744, "Q9": 921592,
+            "P8": 26128, "Q8": 16668, "P7": 5586,
+            "P": 931, "D9": 391020}),
+        (11, 4462, 1811, 36197280, 178181800023360, {
+            "line11": 1680148736, "pair11": 695285248, "P9": 401898,
+            "Q9": 2474934, "P8": 60882, "Q8": 19998,
+            "P7": 8379, "P": 1197, "D10": 4021920}),
+        (12, 9961, 3417, 153075182400, 3285386213561470080, {
+            "line12": 35872123952448, "pair12": 3978716087808, "pair11": 811204789248,
+            "P9": 1594693848, "Q9": 3296473260, "Q8": 25721460,
+            "P7": 10058088, "P": 822781, "D10": 1700835360}),
+        (13, 21821, 6462, 1249452540705600, 115657131110431315971456, {
+            "line13": 670797270320278464, "pair12": 27124084244429568, "P9": 467269657310,
+            "Q9": 8670705681186, "Q8": 7833975904, "P7": 12633889218,
+            "P": 874357175, "D10": 1262073273440}),
+        (14, 47132, 12252, 2753128460839680, 1089311579456753392920576, {
+            "line14": 3319589821284937728, "pair14": 371524024397002752, "pair12": 10521841913928576,
+            "pair11": 106113060522624, "Q9": 3149915729682, "Q8": 1931009466,
+            "P7": 3812373972, "P": 277613231, "D9": 28968102492}),
+        (15, 100627, 23285, 1961733599777952000, 3290535880453337659439396352, {
+            "line15": 3332453707775838537472, "pair15": 459623477024555350528, "pair14": 46145296002368550400,
+            "pair13": 3627707195314472704, "pair12": 655990261792510848, "pair11": 41345430138770688,
+            "Q9": 271813044643308, "P7": 273132499851, "P": 17825921028,
+            "D9": 1587779720100}),
+    ):
+        prices["line"+str(d)] = (d, [3, 2]+[0]*(d-1), 6)
+        prices["pair"+str(d)] = (d, [3*d, 2*d+2+2*(d % 2), 6]+[0]*(d-2), 18*d)
+        left, rhs = [0]*(d+1), 0
+        for key, factor in terms.items():
+            assert factor > 0
+            s, row, r = prices[key]
+            for j in range(s+1, d+1):
+                row, r = lift(j, row), 3*j*r
+            assert len(row) == d+1
+            left = [x+factor*y for x, y in zip(left, row)]
+            rhs += factor*r
+        assert rhs == target and all(x <= v*y for x, y in zip(left, curve(d)))
+        assert (rhs-2*v*3**d-1)//(v*2**(d-1))+1 == depth
+        prices["D"+str(d)] = (d, curve(d), 2*3**d+depth*2**(d-1))
+        lower = (3*d*lower+depth-1)//(2*d-2)+1
+        assert lower == size
+
+
 def drake():
     # Independent small incidence tests; neither kernels nor input to the proof.
     from math import comb
@@ -5902,6 +6014,7 @@ if __name__ == "__main__":
     bittern()
     canary()
     drake()
+    egret()
     linnet()
     kestrel()
     sora()
