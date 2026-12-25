@@ -186,10 +186,12 @@ import Ternary.FalconTwelve
 import Ternary.DunlinBurden
 import Ternary.GodwitPure
 import Ternary.RailReserve
+import Ternary.OuzelBurden
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Ouzel.lines` and `two`: rank four at least 26 for both tight six-axis prefixes.
 * `Ternary.Rail.Plan.reserve`: sixteen triple demands force at least 26 boxes of rank four.
 * `Ternary.Godwit.Pure.bound` and `Fan.bound`: charge the four-coordinate extensions of even triples.
 * `Ternary.Dunlin.obstruction`: any 511-box counterexample needs at least 119 ordered restrictions in fifteen six-dimensional rows.

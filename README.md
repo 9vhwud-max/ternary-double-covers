@@ -18,6 +18,12 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维排除三个候选，九维反例至少需要 161 个例外切片（[附录 DM](paper/ouzel.tex)）
+
+对任何六维精确双覆盖，若 $(x_0,x_1,x_2,x_3)$ 为 [$(0,3,11,20)$](Ternary/OuzelStar.lean) 或 [$(2,0,12,20)$](Ternary/OuzelPoints.lean)，则 $x_4\ge26$。这里不再假设投影兼容性。证明的关键是[二元纤维在联合切片下仍为偶数](Ternary/OuzelClean.lean)，以及[跨匹配对必有共同三元组](Ternary/OuzelCompanion.lean)。
+
+因此 $Q=14x_0+10x_1+6x_2+3x_3+x_4\ge179$，附录 DJ 的 15 行候选缩至 [12 行](Ternary/OuzelTwelve.lean)。若九维存在 511 盒覆盖，按次序固定三个坐标及其字母，至少有 [161 次](Ternary/OuzelBurden.lean)落在这 12 行中。尚未排除这一可能性。
+
 ## 十六个空三元组怎样共同约束第四层？（[附录 DL](paper/rail.tex)）
 
 在[指定的六轴构型](Ternary/RailPlan.lean)中，三对匹配轴之间有四个取值为 5 的三元组，另十六个三元组为空。在低阶奇偶与投影条件下，[每个空三元组](Ternary/RailDemand.lean)都需要至少两单位费用。把全部 48 个关联按四元组重新相加，至少八单位只能由混合四元组提供。因此 [Lean 证明](Ternary/RailReserve.lean) $x_4\ge26$。这里的条件包含实际投影信息，不是只给出前四个秩的盒数。
@@ -992,7 +998,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7670 个声明的公理依赖。7025 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，140 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，330 个仅用 `propext`，1 个仅用 `Quot.sound`，127 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7735 个声明的公理依赖。7087 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，142 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，331 个仅用 `propext`，1 个仅用 `Quot.sound`，127 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1019,6 +1025,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DM](paper/ouzel.tex) deduces the rank-four bound from either of the two numerical prefixes alone. A 511-box cover in dimension nine now needs at least 161 ordered restrictions in twelve remaining rows.
 
 [Appendix DL](paper/rail.tex) charges all 48 triple/four-set incidences of a labelled six-axis configuration, proving a conditional lower bound of 26 on rank four.
 

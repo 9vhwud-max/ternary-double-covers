@@ -1,0 +1,138 @@
+\section{Removing three exceptional rows}\label{app:ouzel}
+
+We now prove all the hypotheses of Theorem~\ref{th:rail} from
+the counts in ranks zero through three. The argument uses two
+facts valid in every ambient dimension: a light pair needs a
+common triple, and an even fibre of size two cannot split under
+several cuts if it cannot split under any of them individually.
+
+\begin{theorem}\label{th:ouzel}
+For every exact double cover in dimension six,
+\[
+ (x_0,x_1,x_2,x_3)\in\{(0,3,11,20),(2,0,12,20)\}
+                 \quad\Longrightarrow\quad x_4\ge26.
+\]
+In particular $Q=14x_0+10x_1+6x_2+3x_3+x_4\ge179$.
+Among the fifteen alternatives in Appendix~\ref{app:dunlin}
+the rows $(0,3,11,20,22)$, $(0,3,11,20,24)$ and
+$(2,0,12,20,20)$ are impossible. The only remaining numerical
+alternative at $Q=179$ is $(0,3,11,22,17)$.
+\end{theorem}
+
+\subsection{Forcing the four transversals}
+
+Write $p_{ij}$ for the multiplicity of support $ij$,
+$q_{ijk}$ for that of $ijk$, $b_i$ for the lines in direction
+$i$ and $d_i=\sum_jp_{ij}$. As before $a=x_0$, $b=x_1$.
+If $i\ne k$, $p_{ik}=0$ and $q_{ijk}=0$ for all $j$ distinct
+from $i,k$, the nine-cell count of Appendix~\ref{app:finch}
+gives
+\begin{align*}
+ 54 &\le 3a+6(b_i+b_k)+2\sum_{j\notin\{i,k\}}
+                  (b_j+2p_{ij}+2p_{jk})\\
+    &\le 3a+6b+4(d_i+d_k).
+\end{align*}
+Thus a strict reverse inequality in the second line forces
+a triple through this pair.
+
+For the two-point prefix, use the matching and equality
+analysis of Appendix~\ref{app:harrier}. The pair supports
+are three disjoint edges of multiplicity four. All positive
+triples avoid these edges, have multiplicity five, and have
+an odd cell in each of their three projections. For the last
+assertion under suspension, each old triple occurs once with a
+new singleton. Neither a suspended point nor an occurrence
+given a new pair side can contribute to the old triple. Thus
+all entries of the three projected incidence tables transfer.
+
+For the three-line prefix let $s$ be the line direction.
+The positive-spoke argument of Appendix~\ref{app:osprey} and
+the matching in Appendix~\ref{app:dipper} give a pair $rs$ of
+multiplicity three and two other edges $ij,kl$ of multiplicity
+four. Here as well, equality in the triple bound of
+Appendix~\ref{app:wagtail} makes every positive triple
+a transversal of multiplicity five with all three projections
+active.
+
+In both cases the right side of the nine-cell inequality is
+at most $18+32<54$. Hence each of the twelve pairs joining
+different matched edges lies in a positive triple. There are
+just four positive triples, each accounting for three such
+pairs, so each cross pair occurs in exactly one of them.
+With the edge names above we may interchange $i,j$ to put
+$ikr$ among the four. The other three triples are then forced:
+$ils,jks,jlr$.
+
+\subsection{From individual cuts to joint cuts}
+
+For a list on supports contained in $ij$, consider its fibres
+at fixed letters on $i,j$. Suppose each fibre has size zero
+or two, and each becomes even after fixing one further letter
+on any outside axis. Then the list is even on every set of
+axes in the sense of Appendix~\ref{app:rail}. Indeed, fixing an
+outside letter retains either the entire fibre or none. This
+continues to hold for any number of such tests. If a coordinate
+of $ij$ is not fixed, sum over its three letters. An occurrence
+with a pair there contributes twice and hence disappears modulo
+two; one with a singleton contributes once. This gives exactly
+the parity of the desired point count. The proof works for
+labelled occurrences, including repetitions.
+
+Decompose ranks zero through two into the points and three
+lists, one for each matched edge $ij$ with the following
+orientation: $i$ is blank, and the list consists of the lines
+on $j$ and the pairs on $ij$. In particular the lines on $s$
+belong to the list for $rs$. The point list is empty or is
+two coincident occurrences by the suspension lemma. The fibre
+counts of each edge list are even by the two-coordinate point
+test, subtracting the point list. We check the other conditions
+of the preceding paragraph.
+
+First, the number hitting any fixed letter of $i$ is at most
+three. In the two-point case the three counts are $3,3,2$
+by Appendix~\ref{app:harrier}. On either noncentral edge
+in the three-line case the two non-anchor letters give three
+each, and at the anchor the five lines of the section include
+the three original lines on $s$; this leaves two. For $rs$
+the three cuts on $r$ are point-free, so each has at least
+three lines, all on $s$. Their sum is $3+2\cdot3=9$.
+Thus the even fibres always have size at most two.
+
+Second, for an outside axis $k$, the point count after fixing
+$i,j,k$ is even. No other pair support is contained in $ijk$,
+and there is no triple on this set. Besides the point list,
+the only possible extra contribution is that of lines on $k$.
+When $k=s$, these lines have common singleton letters on $i,j$
+by the anchor property; each letter on $s$ is hit an even
+number of times. Thus the extra contribution is even as well.
+This proves the claimed joint parity of the three edge lists.
+
+Finally, in the three-line case, a cut on $s$ gives two
+points and all its lines are on $r$. The line count is even
+by volume modulo four. It is at most three, hence at most two.
+This is exactly the last condition on the support $rs$.
+On any triple the point count is even, and we have just
+shown that the part of ranks at most two is even. Subtracting
+it proves the even-sheet condition on every positive triple.
+Theorem~\ref{th:rail} now applies. Deleting the three excluded
+rows from the table in Appendix~\ref{app:dunlin} gives the
+remaining assertions of Theorem~\ref{th:ouzel}.
+
+\subsection{A stronger nine-dimensional obstruction}
+
+Use the notation $L,I,s,\Delta$ of Appendix~\ref{app:dunlin}.
+Every nine-dimensional cover of size $511$ satisfies
+\[
+                      L^3 I\ge161+322s.
+\]
+To see the rounding, fix an eight-dimensional section and put
+$u=(313-\Delta_8)_+$. If $u>0$, the budget there gives
+\[
+   3L^2 I\ \ge\ 504\cdot182-L^2 Q
+       \ \ge\ 68+240(u-1).
+\]
+Indeed $182-Q\le3I$ by the new floor. When $u=1$, rounding
+gives $L^2I\ge23$; when $u\ge2$ the right side is at least
+$69u$. Thus $L^2I\ge23u$ in all cases. Sum over the $27$
+sections and use $Lu\ge7+14s$. The count concerns ordered
+restrictions and is not a proof of nonexistence.

@@ -1209,6 +1209,48 @@ def _shared_triples(words, mass):
     return totals
 
 
+def ouzel():
+    from itertools import combinations, product
+    # Keep all choices of four transversals covering the twelve cross pairs.
+    axes = range(6)
+    tr = list(product((0, 1), (2, 3), (4, 5)))
+    cross = {(u, v) for u, v in combinations(axes, 2) if u//2 != v//2}
+    tables = [t for t in combinations(tr, 4)
+              if {e for w in t for e in combinations(w, 2)} == cross]
+    check(len(tables) == 2, tables)
+    check([t for t in tables if tr[0] in t] == [
+        ((0, 2, 4), (0, 3, 5), (1, 2, 5), (1, 3, 4))], tables)
+    # All even subfamilies of the same two-element fibre survive intersection.
+    for a, b in product(range(4), repeat=2):
+        if a.bit_count() % 2 == b.bit_count() % 2 == 0:
+            check((a & b).bit_count() % 2 == 0, (a, b))
+    rows = [
+        (0, 3, 11, 20, 22),
+        (0, 3, 11, 20, 24),
+        (0, 3, 11, 22, 17),
+        (0, 3, 11, 22, 19),
+        (0, 3, 11, 24, 12),
+        (0, 3, 13, 17, 21),
+        (0, 3, 13, 19, 16),
+        (0, 3, 15, 12, 25),
+        (0, 3, 17, 5, 34),
+        (0, 5, 8, 19, 25),
+        (0, 5, 8, 21, 20),
+        (0, 5, 10, 14, 29),
+        (0, 7, 5, 16, 33),
+        (2, 0, 12, 20, 20),
+        (2, 0, 14, 15, 24),
+    ]
+    rows = [r for r in rows if r[:4] not in ((0, 3, 11, 20), (2, 0, 12, 20)) or r[4] >= 26]
+    prices = [14*a+10*b+6*c+3*t+e for a, b, c, t, e in rows]
+    check(len(rows) == 12 and min(prices) == 179, prices)
+    check([x for x, q in zip(rows, prices) if q == 179] == [(0, 3, 11, 22, 17)], rows)
+    for u in range(1, 314):
+        check((68+240*(u-1)+2)//3 >= 23*u, u)
+    print('ouzel: patterns', len(tables), 'remaining rows', len(rows),
+          'floor', min(prices), 'ordered exceptions at least', 23*7)
+
+
 def rail():
     # Independently reconstruct the 16 x 3 incidence ledger.
     from itertools import combinations, product
@@ -5198,6 +5240,7 @@ if __name__ == "__main__":
     dunlin()
     godwit()
     rail()
+    ouzel()
     linnet()
     kestrel()
     sora()
