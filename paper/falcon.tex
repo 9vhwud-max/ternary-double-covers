@@ -1,0 +1,119 @@
+\section{One box short in dimension nine}\label{app:falcon}
+
+\begin{theorem}\label{th:falcon}
+For every exact double cover the following bounds hold, without
+assumptions on the projection graph:
+\[
+\begin{array}{c|rrrrr}
+ d&8&9&10&11&12\\ \hline
+ \Delta_d=(2d-2)m-W_d\ \ge&307&794&1910&4399&9849\\
+ f(d)\ \ge&273&511&958&1801&3395
+\end{array}
+\]
+Thus the only size left to rule out in dimension nine is 511.
+\end{theorem}
+
+We keep the notation of Appendix~\ref{app:wigeon}. A single price
+per dimension need not be optimal: the next lift and the current
+dimension can favour different tradeoffs between ranks two and
+three. We use two different prices on the same covers in each
+of dimensions eight and nine.
+
+\subsection{Five low-rank prices}
+
+The entries in each row are the coefficients at ranks zero through
+three and the guaranteed lower bound on the resulting sum.
+\[
+\begin{array}{c|rrrr|r}
+ & a & b & c & t &\text{bound}\\\hline
+ P_7 &209&162&84&24&2262\\
+ P_8 &403&294&76&24&2982\\
+ Q_8 &383&294&116&16&3262\\
+ P_9 &151&110&44&8&1482\\
+ Q_9 &131&102&28&8&1202
+\end{array}
+\]
+To check these prices, use $B_d,H_d,LH_{d-1}$ and
+$a+2b+4c+8t\equiv 2\cdot3^d\pmod {16}$. Add
+\[
+\begin{array}{c|l}
+(a,b) &\text{extra restrictions}\\\hline
+(0,5)& c\ge2(d-2)\\
+(0,7)& c\ge d-2\\
+(2,2)& 3c+8\ge6d\\
+(2,4)& c\ge d-1\\
+(4,1)& c\ge2d-2
+\end{array}
+\]
+For $(0,5)$ at least $d-2$ axes are blank, so the sparse
+bound in Appendix~\ref{app:hazel} applies. The other four lines
+follow from Appendix~\ref{app:avocet}.
+
+For $(2,0)$ use the bounds of Appendices~\ref{app:skylark}
+and~\ref{app:martin}:
+\[
+\begin{cases}
+ 5(d-1)c+12t\ge10d(2d-3)&(d=7,8),\\
+ 35c+12t\ge1260&(d=9).
+\end{cases}
+\]
+
+For $(0,3)$ use the following table. A pair $(j,r)$ means
+$c=j$ requires $t\ge r$:
+\[
+\begin{array}{c|c|l}
+d&\text{general}&\text{special}\\\hline
+7&35c+12t\ge780 &(12,32)\\
+8&35c+12t\ge980 &(15,40),\quad40c+12t\ge1080\ \text{if }c=17,19\\
+9&35c+12t\ge1190 &(16,56),(18,49).
+\end{array}
+\]
+These are the bounds of Appendices~\ref{app:nuthatch},
+\ref{app:ibis}, \ref{app:wagtail}, \ref{app:magpie}
+and~\ref{app:martin}. To check any claimed row with bound $M$,
+loop over $a,b,c$ with partial cost below $M$ and satisfying the
+restrictions not involving $t$. Take the least nonnegative integer
+$t$ allowed by the linear bounds. Skip the tuple if the residue
+modulo eight fails, otherwise add one to $t$ if necessary to give
+the required residue modulo sixteen. In each case the cost is at
+least $M$. The Lean proofs use case splits and linear integer
+arithmetic.
+
+\subsection{Multipliers}
+
+In the next table an entry $zF$ in row $d$ means $z$ copies of
+$F$ lifted to dimension $d$. In particular, $P$ without subscript
+is the six-dimensional price of Appendix~\ref{app:wigeon}.
+Use $D_7$ from that appendix and the new, rounded values for
+$D_8,D_9,D_{10}$.
+\begin{align*}
+T_8={}&441P+4410D_7+59192H_8+1764P_7+3408P_8+180Q_8,\\
+T_9={}&2793P+13965P_7+36202P_8+37866Q_8\\
+      &+281750P_9+1164142Q_9+167580D_8,\\
+T_{10}={}&931P+174143648B_{10}+5586P_7+26128P_8+16668Q_8\\
+      &+149744P_9+921592Q_9+391020D_9,\\
+T_{11}={}&1197P+695285248H_{11}+1680148736B_{11}+8379P_7\\
+      &+60882P_8+19998Q_8+401898P_9+2474934Q_9+4021920D_{10},\\
+T_{12}={}&822781P+811204789248H_{11}+3978716087808H_{12}\\
+      &+35872123952448B_{12}+10058088P_7+25721460Q_8\\
+      &+1594693848P_9+3296473260Q_9+1700835360D_{10}.
+\end{align*}
+For each $T_d$, let $J$ be its right hand side. Applying the
+two-term lift formula gives:
+\[
+\begin{array}{r|r|r|r}
+d&v&J&\lceil(J-2v3^d)/(v2^{d-1})\rceil\\\hline
+8&26460&1385477352&307\\
+9&1173060&284485348952&794\\
+10&3128160&3427671215808&1910\\
+11&36197280&175871351772480&4399\\
+12&153075182400&3250211740928576640&9849
+\end{array}
+\]
+At each rank the coefficient of $T_d$ is at most $v u_d(k)$;
+equality holds except at rank zero and, for $d=12$, also at rank
+nine. Thus the last column bounds $\Delta_d$ from below.
+Apply $W_d\ge3df(d-1)$ starting with $f(7)\ge146$.
+In particular $16m\ge27\cdot273+794=8165>16\cdot510$.
+All five combinations and the integer rounding steps are checked
+in Lean, independently of the choice of multipliers.

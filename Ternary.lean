@@ -182,10 +182,13 @@ import Ternary.FinchSieve
 import Ternary.MerlinTop
 import Ternary.OspreyBill
 import Ternary.WigeonNine
+import Ternary.FalconTwelve
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Falcon.at8` through `at12`: strengthened section estimates from five low-rank prices.
+* `Ternary.Falcon.lower9` through `lower12`: unconditional bounds 511, 958, 1801, 3395.
 * `Ternary.Wigeon.first`, `second`, `seven_price`: two six-axis prices and a seven-axis price.
 * `Ternary.Wigeon.lower7`, `lower8`, `lower9`: 146, 273, 510 by rounding section sums before lifting.
 * `Ternary.Osprey.no_mixed_cycle`, `balanced`: a five-axis obstruction and six-axis incidence rigidity.

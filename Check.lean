@@ -7571,3 +7571,16 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Wigeon.lower7
 #print axioms Ternary.Wigeon.first
 #print axioms Ternary.Wigeon.second
+#print axioms Ternary.Falcon.cut8
+#print axioms Ternary.Falcon.at11
+#print axioms Ternary.Falcon.lower11
+#print axioms Ternary.Falcon.five_lines
+#print axioms Ternary.Falcon.cut7
+#print axioms Ternary.Falcon.at9
+#print axioms Ternary.Falcon.lower9
+#print axioms Ternary.Falcon.cut9
+#print axioms Ternary.Falcon.at8
+#print axioms Ternary.Falcon.at10
+#print axioms Ternary.Falcon.lower10
+#print axioms Ternary.Falcon.at12
+#print axioms Ternary.Falcon.lower12

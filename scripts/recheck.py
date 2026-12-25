@@ -1209,6 +1209,67 @@ def _shared_triples(words, mass):
     return totals
 
 
+def falcon():
+    # Each price is (dimension, low-to-high coefficients, lower bound).
+    def lift(d, price):
+        k, w, b = price
+        w = w+[0]*(k+1-len(w))
+        for i in range(k+1, d+1):
+            w = [(i-j)*(w[j] if j < i else 0)+2*j*(w[j-1] if j else 0)
+                 for j in range(i+1)]
+            b *= 3*i
+        return w, b
+
+    def test(d, v, n, sources):
+        w = [0]*(d+1)
+        b = 0
+        for z, p in sources:
+            fees, low = lift(d, p)
+            w = [x+z*y for x, y in zip(w, fees)]
+            b += z*low
+        c = v*2**(d-1)
+        r = 2*3**d
+        slack = [c*(d-2-i)+v*2**i-x for i, x in enumerate(w)]
+        check(min(slack) >= 0 and (b-v*r+c-1)//c == n, (d, w, b))
+        print('falcon:', d, 'rhs', b, 'slack', slack, 'depth', n)
+        return (d, [2**i+2**(d-1)*(d-2-i) for i in range(d+1)],
+                r+2**(d-1)*n)
+
+    P = (6, [51, 38, 20, 8], 494)
+    D7 = (7, [2**i+64*(5-i) for i in range(8)], 4374+64*103)
+    H8, H11, H12 = (8, [24, 18, 6], 144), (11, [33, 26, 6], 198), (12, [36, 26, 6], 216)
+    B10, B11, B12 = [(d, [3, 2], 6) for d in range(10, 13)]
+    p7 = (7, [209, 162, 84, 24], 2262)
+    p8 = (8, [403, 294, 76, 24], 2982)
+    q8 = (8, [383, 294, 116, 16], 3262)
+    p9 = (9, [151, 110, 44, 8], 1482)
+    q9 = (9, [131, 102, 28, 8], 1202)
+    dp8 = test(8, 26460, 307, [
+        (441, P), (4410, D7), (59192, H8),
+        (1764, p7), (3408, p8), (180, q8)])
+    dp9 = test(9, 1173060, 794, [
+        (2793, P), (13965, p7), (36202, p8),
+        (37866, q8), (281750, p9), (1164142, q9),
+        (167580, dp8)])
+    dp10 = test(10, 3128160, 1910, [
+        (931, P), (174143648, B10), (5586, p7),
+        (26128, p8), (16668, q8), (149744, p9),
+        (921592, q9), (391020, dp9)])
+    test(11, 36197280, 4399, [
+        (1197, P), (695285248, H11), (1680148736, B11),
+        (8379, p7), (60882, p8), (19998, q8),
+        (401898, p9), (2474934, q9), (4021920, dp10)])
+    test(12, 153075182400, 9849, [
+        (822781, P), (811204789248, H11), (3978716087808, H12),
+        (35872123952448, B12), (10058088, p7), (25721460, q8),
+        (1594693848, p9), (3296473260, q9), (1700835360, dp10)])
+    m = 146
+    for d, n, target in [(8, 307, 273), (9, 794, 511), (10, 1910, 958),
+                         (11, 4399, 1801), (12, 9849, 3395)]:
+        m = (3*d*m+n+2*d-3)//(2*d-2)
+        check(m == target, (d, m))
+
+
 def wigeon():
     # Each price is (dimension, low-to-high coefficients, lower bound).
     def lift(d, price):
@@ -4997,6 +5058,7 @@ if __name__ == "__main__":
     merlin()
     osprey()
     wigeon()
+    falcon()
     linnet()
     kestrel()
     sora()

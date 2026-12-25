@@ -12,11 +12,27 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界已提高到 **510**，距 512 差 2。无条件的任意维统一下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。九维无条件下界已提高到 **511**，距 512 差 1。无条件的任意维统一下界为
 
 $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 九维只剩 511 盒（[附录 DI](paper/falcon.tex)）
+
+对同一个覆盖同时使用两条低秩计数不等式，分别控制恰有两个和三个双元素侧的盒数。
+将[五条新不等式](Ternary/FalconPrices.lean)与前一维已舍入的切片估计合并，得到：
+
+| 维数 $d$ | $(2d-2)m-W_d$ 下界 | $f(d)$ 下界 | Lean |
+| --- | --- | --- | --- |
+| 8 | 307 | 273 | [FalconRound](Ternary/FalconRound.lean) |
+| 9 | 794 | **511** | [FalconLast](Ternary/FalconLast.lean) |
+| 10 | 1910 | 958 | [FalconTen](Ternary/FalconTen.lean) |
+| 11 | 4399 | 1801 | [FalconEleven](Ternary/FalconEleven.lean) |
+| 12 | 9849 | 3395 | [FalconTwelve](Ternary/FalconTwelve.lean) |
+
+这里 $W_d$ 是沿所有坐标切出的 $3d$ 个截面的盒数之和。
+九维有 $16m\ge27\cdot273+794=8165>16\cdot510$，排除了 510 盒，但尚未排除 511 盒。
 
 ## 九维下界提高到 510（[附录 DH](paper/wigeon.tex)）
 
@@ -30,7 +46,7 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 关键在于[先对整数切片总数舍入，再向上逐维传递](Ternary/WigeonQuote.lean)，
 不是对最后的覆盖盒数做一次舍入。三组证书都由 Lean 内核检查。
-这将九维反例的可能大小缩小到 510 或 511，尚未排除这两种大小。
+这一步将九维反例的可能大小缩小到 510 或 511；附录 DI 进一步排除了 510。
 
 ## 六维切片总数再降一档（[附录 DG](paper/osprey.tex)）
 
@@ -838,7 +854,7 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 
 | 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | 510 | 942 | 1769 | 3335 | 6314 |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | 511 | 958 | 1801 | 3395 | 6314 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
 
 十四、十五、十六维的 Lean 下界依次为 **12000、22873、43756**。十七至二十维的下界为 **83923、161284、310460、598833**。
@@ -960,7 +976,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7434 个声明的公理依赖。6808 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7447 个声明的公理依赖。6821 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -987,6 +1003,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DI](paper/falcon.tex) combines five low-rank prices to prove lower bounds 511, 958, 1801 and 3395 in dimensions 9–12. A nine-dimensional counterexample would have exactly 511 boxes.
 
 [Appendix DH](paper/wigeon.tex) proves f(7) ≥ 146, f(8) ≥ 273 and f(9) ≥ 510 by rounding the section-sum bound before each lift. Thus any nine-dimensional violation saves at most two boxes.
 
