@@ -184,10 +184,12 @@ import Ternary.OspreyBill
 import Ternary.WigeonNine
 import Ternary.FalconTwelve
 import Ternary.DunlinBurden
+import Ternary.GodwitPure
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Godwit.Pure.bound` and `Fan.bound`: charge the four-coordinate extensions of even triples.
 * `Ternary.Dunlin.obstruction`: any 511-box counterexample needs at least 119 ordered restrictions in fifteen six-dimensional rows.
 * `Ternary.Dunlin.sparse`: at most 118 such occurrences implies the target 512.
 * `Ternary.Falcon.at8` through `at12`: strengthened section estimates from five low-rank prices.

@@ -1,0 +1,140 @@
+\section{Simultaneous parity in a fourth direction}\label{app:godwit}
+
+We work with lists, counting repeated occurrences. A list on
+three axes is called an \emph{even sheet} if all sides are pairs
+and every point has even multiplicity, not necessarily zero or two.
+Project onto two axes by forgetting the third, retaining every
+occurrence. Let $h_{ij}$ count the cells of odd multiplicity in
+the projection onto $i,j$. Call a projection active if $h_{ij}>0$.
+Use the analogous convention for projecting from four axes to three.
+Define
+\[
+        \beta(n)=
+          \begin{cases}0&n\le4,\\1&5\le n\le11,\\2&n\ge12.\end{cases}
+\]
+
+\begin{theorem}\label{th:godwit}
+Consider lists of boxes on four axes $i,j,k,l$, covering each point
+an even number of times.
+\begin{enumerate}
+\item If all $q$ boxes have four pair sides, the number $r$ of
+active projections onto triples satisfies $3r\le2q$.
+\item Suppose instead that $q$ boxes have four pair sides and
+five more have pairs on $i,j,k$ and singletons on $l$. Suppose the
+latter five, forgetting $l$, give an even sheet $T$ with all three
+projections active. Write $n_{ab}$ for the number of odd cells on
+$l,a,b$ in the projection of the entire list, for $ab=ij,ik,jk$.
+Then
+\[
+           4\big(\beta(n_{ij})+\beta(n_{ik})+\beta(n_{jk})\big)\le 5q .
+\]
+\end{enumerate}
+No compatibility of the five singleton colours is assumed.
+\end{theorem}
+
+The first estimate pays for two units per active projection
+at a rate of at most $4/3$ per box. In the second estimate
+the corresponding rate is at most $5/4$ per new box, after
+allowing four odd cells per projection from the old five.
+The key is that a split which would cost six units with just
+four new boxes cannot use the same occurrences in all projections.
+
+\subsection{Three-axis accounting}
+
+For an even sheet of size $m$ let $N_i(v)$ count the occurrences
+hitting $v$ on $i$, and $F_{ij}(v,w)$ those hitting both letters.
+An odd entry of $F_{ij}$ is at least three. Otherwise the single
+occurrence would give odd multiplicity on the full three-axis
+grid. Row and column sums are even, so $h_{ij}=0,4$ or $6$.
+A row having odd entries costs $N_i(v)\ge3$. If it has odd
+entries in both $ij$ and $ik$, then $N_i(v)\ge4$: at three,
+all three occurrences would hit a common triple of letters.
+
+It follows that the number $p$ of active projections satisfies
+$p=0$ or $m\ge p+2$. Indeed, two active projections share
+an axis with a common active row, since each uses at least
+two letters there. If the third projection is active as well,
+not all occurrences can hit that row: otherwise the third
+projection would be even by the sheet condition.
+In particular, for a fivefold sheet with three active projections
+one has $2\le N_i(v)\le4$ on every axis, since the sum is ten.
+
+In fact $h_{ij}=6$ implies $m\ge6$. Otherwise $N_j(w)\ge3$
+for every $w$, and in any row with odd entries, if $N_i(v)=3$,
+every cell has count at least $3+3-5=1$. Two odd entries
+require at least $3+3+1>2N_i(v)$ in this row, a contradiction.
+Thus all three rows would cost at least four each, exceeding
+$2m$. If all three projections have six odd cells and $m=6$,
+then each $N_i(v)=4$ by the common-row argument.
+
+\subsection{The forbidden joint maximum}
+
+Suppose that three even sheets $T,U,V$ have projection matrices
+summing to zero modulo two, for every pair of axes. Suppose
+$T$ is as in the theorem, $U$ has size six and $U,V$ both
+have six odd cells in each of their three projections.
+We claim $T$ and $U$ have at most one occurrence in common,
+counting multiplicity. It suffices to prove the claim for
+lists labelled by the original box identities.
+
+Call an axis thin in $T$ if some $N_i(v)=2$. At least two axes
+are thin. Indeed if $N_j(w)\ge3$ for every $w$, the preceding
+row argument makes the two active rows of $ij$ cost at least
+four each, leaving just two for the remaining row. Choose thin
+axes $i,j$ with letters $v,w$ respectively.
+
+The two occurrences hitting $v$ on $i$ omit a common letter
+on $j$ and a common letter $u$ on $k$: each projection row is
+even and consists of two pairs. On $j$ the omitted letter must
+be $w$, since the other two letters have count four.
+In the $jk$ projection of $T$, row $w$ is even throughout.
+So is column $u$. Indeed in either other row at most two
+occurrences can hit $u$, as two of the four omit it.
+Thus the odd cells in this projection form the complementary
+two-by-two rectangle.
+
+In the two full projections of $U,V$ each row and column has
+two odd cells. Outside row $w$, their parities differ in the
+two columns other than $u$ and agree at $u$, so both entries
+at $u$ are odd. Thus the $U$ entry at $(w,u)$ is even. It is
+exactly two: the row sum is eight, the other two entries cost
+at least three each, and $4+4-6=2$ is a lower bound.
+No occurrence of $U$ can omit both $w$ and $u$, by equality
+in this last bound. This excludes both occurrences hitting
+$v$ in $T$. Interchanging $i,j$ excludes the two hitting $w$.
+The two excluded pairs are disjoint, proving the claim.
+
+\subsection{Adding the three letters}
+
+Fixing $l$ gives three even sheets. In the pure case their sizes
+$m_x$ sum to $2q$. Write $b=1$ if the projection onto $i,j,k$
+is active, and zero otherwise. Then $m_x\le q-b$ for each $x$.
+Each of the $r-b$ other active projections is active on at least
+two letters: summing a projected cell over $x$ is even. Thus
+\[
+              2(r-b)\le\sum_x p_x,\qquad
+              p_x\le\max(0,m_x-2).
+\]
+For $q\ge6$ the claimed bound follows from $r\le4$. For $q<6$
+the two estimates imply $r\le\lfloor2q/3\rfloor$: one may loop
+over $b=0,1$ and three integers from zero through $q-b$ with
+sum $2q$.
+
+In the mixed case $\sum_x m_x=5+2q$, and each projected cell
+has parity sum equal to that in $T$. Hence every pair is
+active on at least one letter. If it is active on just one, it
+contributes four odd cells, not six. If at most one sheet has
+size at least six, a pair active on two letters contributes
+at most ten odd cells. The sum of the three charges is therefore
+at most $\sum_x p_x-3$. For $q=0,1,2,3,4$, the bounds
+$p_x\le\min(3,\max(0,m_x-2))$ give respective upper bounds
+$3,3,5,6,7$ on $\sum_xp_x$. This proves the claim in this case.
+For $q\ge5$ the three charges cost at most six in total.
+
+The only remaining possibility with two sheets of size at least
+six has $q=4$ and sizes $6,7,0$ in some order: an even sheet
+cannot have size one. A violation would require all three
+charges to be two. Both nonempty sheets would then have six
+odd cells in every projection. But the sheet of size six
+contains at least two of the five old occurrences, contradicting
+the forbidden joint maximum. This proves Theorem~\ref{th:godwit}.

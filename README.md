@@ -18,6 +18,12 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四轴联合奇偶约束（[附录 DK](paper/godwit.tex)）
+
+在四轴上只要求每个点被覆盖偶数次。若 $q$ 个盒子全是双元素侧，则删掉一个坐标后仍有奇数重数点的投影至多有 $\lfloor 2q/3\rfloor$ 个（[Lean](Ternary/GodwitPure.lean)）。
+
+更难的情形是加入五个旧盒子：前三轴上这五个盒子构成偶覆盖，三个二维投影都含奇数重数点；第四轴的单元素侧可以任意分配颜色。[联合定价定理](Ternary/GodwitCharge.lean)把三个投影的总费用限制在 $5q/4$ 以内。关键是[共同出现次数上界](Ternary/GodwitBlend.lean)：当三个字母切片的盒数为 6、7、0 时，前两片不能在三个投影上同时取满。
+
 ## 九维反例必须含有多少个例外切片？（[附录 DJ](paper/dunlin.tex)）
 
 若九维存在 511 盒反例，依次固定三个不同坐标和各自的字母，在 $27\times24\times21=13608$ 个**有序**六维切片中，[至少 119 个](Ternary/DunlinBurden.lean)的前五个秩计数落在[指定的 15 行](Ternary/DunlinRows.lean)里。相同坐标按不同顺序固定会重复计数。
@@ -982,7 +988,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7475 个声明的公理依赖。6849 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7558 个声明的公理依赖。6924 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，326 个仅用 `propext`，1 个仅用 `Quot.sound`，122 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1009,6 +1015,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DK](paper/godwit.tex) bounds simultaneous odd projections after extending an even fivefold triple. The three singleton colours on the new coordinate may all occur.
 
 [Appendix DJ](paper/dunlin.tex) proves that a 511-box cover in dimension nine would require at least 119 ordered restrictions with one of fifteen specified low-rank profiles in dimension six.
 

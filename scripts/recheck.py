@@ -1209,6 +1209,40 @@ def _shared_triples(words, mass):
     return totals
 
 
+def godwit():
+    # Arithmetic after the parity and joint-intersection lemmas.
+    def splits(n):
+        for i in range(n+1):
+            for j in range(n-i+1):
+                yield (i, j, n-i-j)
+
+    def pulse(t):
+        return min(3, max(0, t-2))
+
+    mixed = [max(sum(map(pulse, row)) for row in splits(5+2*q))
+             for q in range(5)]
+    check(mixed == [3, 3, 5, 6, 7], mixed)
+    pure = []
+    exceptional = set()
+    for q in range(6):
+        r = max(b+sum(map(pulse, row))//2 for b in (0, 1)
+                for row in splits(2*q) if max(row)+b <= q)
+        pure.append(r)
+        check(3*r <= 2*q, (q, r))
+        if q >= 5:
+            continue
+        for row in splits(5+2*q):
+            if 1 in row:
+                continue
+            if sorted(row)[1] >= 6:
+                exceptional.add(tuple(sorted(row)))
+                continue
+            checks = sum(map(pulse, row))-3
+            check(4*checks <= 5*q, (q, row))
+    check(exceptional == {(0, 6, 7)}, exceptional)
+    print('godwit: pure', pure, 'mixed', mixed, 'split', sorted(exceptional))
+
+
 def dunlin():
     def step(d, w):
         return [(d-j)*(w[j] if j < len(w) else 0)
@@ -5127,6 +5161,7 @@ if __name__ == "__main__":
     wigeon()
     falcon()
     dunlin()
+    godwit()
     linnet()
     kestrel()
     sora()
