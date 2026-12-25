@@ -1,0 +1,129 @@
+\section{A single spare unit is impossible}\label{app:dipper}
+
+\begin{theorem}\label{th:dipper}
+Every six-dimensional exact double cover satisfies
+\[
+                       W\le 10m-22 .
+\]
+At equality $(a,b)=(0,3)$ and $(c,t,e)$ belongs to the
+second row of Theorem~\ref{th:petrel}. In particular $m=78$
+requires $751\le W\le758$.
+\end{theorem}
+
+We exclude the first row by using two different kinds of
+five-dimensional sections of the same parent. The proof does
+not need a classification of the full six-dimensional supports.
+
+\subsection{A price for unused edges in any dimension}
+
+Let $n_0$ count blank directions, and $n_2$ count unordered
+pairs of blanks whose edge has weight exactly two. Then
+\begin{equation}\label{eq:dipper-tiny}
+                a=0,\quad b\le5 \quad\Longrightarrow\quad
+                c\ge 2n_0+2n_2 .
+\end{equation}
+Indeed each blank pays at least two by the row charge of
+Appendix~\ref{app:hazel}. A weight-two edge between blanks
+cannot carry a call in either direction, so we can add one
+unit at each end without overdrawing any edge. In particular
+a five-dimensional section with $(a',b',c')=(0,5,7)$ admits
+no such edge: there are at least three blanks, since a positive
+direction has at least two lines.
+
+\subsection{The three matched pairs}
+
+Assume $(a,b,c,t,e)=(0,3,11,20,18)$. Keep the notation
+$P,Q,g$ of Appendix~\ref{app:petrel} for the eighteen sections.
+The exact identities there give
+\[
+               \sum g=1,\qquad \sum Q=509,\qquad
+               \sum c'=164 .
+\]
+Let $s$ be the direction of the three lines. It is not isolated
+in the pair graph. Otherwise each of its cuts would have
+$(a',b')=(2,0)$, hence $Q\ge26$. The fifteen cuts on blanks
+have $Q\ge29$, giving at least $513$ in total.
+
+Use the target choices of Appendix~\ref{app:wagtail}.
+Reserving two per choice leaves just one unit on the entire
+graph. A nonreciprocal choice is necessary since there are
+five blanks, and its edge needs three, exhausting this unit.
+Every other occupied edge is therefore a reciprocal choice of
+weight four. As $s$ cannot make a choice, it must be the target
+of the nonreciprocal choice, say from $r$. Thus we have exactly
+\[
+                     p_{rs}=3,\qquad p_{ij}=p_{k\ell}=4
+\]
+on six distinct axes.
+
+Equality in \eqref{eq:wagtail-odd} now applies. Every occupied
+triple avoids the three old edges, has five occurrences and
+all three projections active. By Lemma~\ref{lem:harrier-thin}
+at least two of its axes are thin: some letter hits exactly
+two of the five occurrences.
+
+\subsection{Rounding each of the six sums}
+
+Write $B_u=\sum_{u}c'$ and $g_u=\sum_{u}g$, summing over the
+three cuts of $u$. Its mate is isolated in each child pair graph:
+there is no old edge from the mate to any other remaining
+vertex, and triples through the cut pair are forbidden.
+The remaining two old edges each contribute their weight to
+$B_u$ over the three letters. A cross edge comes entirely from
+a triple containing $u$, so contributes either zero or ten
+and, in the latter case, between two and four on each letter.
+Consequently
+\[
+         B_r,B_s\equiv8\pmod {10},\qquad
+         B_i,B_j,B_k,B_\ell\equiv7\pmod {10}.
+\]
+At $s$ all three cuts have two points and two lines: line
+counts are even, at most three, and sum to six. This gives
+$B_s\ge24$, hence $B_s\ge28$. At a blank $u$ with mate $v$
+the three cuts have $3+2p_{uv}$ lines in total. Summing
+$Q\ge29$ gives
+\[
+                      B_u+3p_{uv}+2g_u\ge39 .
+\]
+Since $g_u\le1$ we obtain $B_r\ge28$ and, by rounding, at
+least $27$ on each of the four remaining axes. But
+$28+28+4\cdot27=164$, so all these bounds are attained.
+In particular $g_r=1$ and the other five rows have $g_u=0$.
+At $i$ the three line counts are $3,3,5$ in some order, and
+each of the three cuts has $Q=29$. Its profiles therefore are
+\[
+           (0,3,10),\quad(0,3,10),\quad(0,5,7).
+\]
+This holds at each of $i,j,k,\ell$. Also there are exactly two
+new cross edges in each row since $27-4-3=20$.
+
+\subsection{Where could a thin letter go?}
+
+Suppose a triple on $i,r,k$ is occupied. Cut at $i$.
+Both $r$ and $k$ are blank in every cut, so the edge $rk$
+cannot have weight two in the five-line cut by
+\eqref{eq:dipper-tiny}. In a three-line cut all lines are in
+direction $j$. Indeed the old lines at $s$ occur together on
+one letter, while the counts towards $j$ sum to eight and are
+at most four. Off that letter they must be odd and at least
+three, so they equal three there. On that letter they equal two.
+
+In each three-line cut every vertex of $\{k,\ell,r,s\}$ must
+meet an edge of weight at least three, since $j$ is isolated
+and cannot supply a call on all three letters. The old edge
+$k\ell$ has total four and cannot have weight one in any cut
+(both ends are blank even in the five-line cut). Thus if it
+is heavy it costs four. If $rk$ has weight two, only one
+other cross edge can be heavy, touching one endpoint of each
+old edge. Both old edges must therefore be heavy. The cost is
+at least $4+3+2+2=11$, exceeding the available ten.
+This excludes every thin letter on $i$. Interchanging the two
+weight-four pairs excludes every thin letter on $k$ as well,
+contrary to the two thin axes of the triple.
+
+The argument applies to either endpoint of each weight-four
+pair. Thus no triple contains $r$: it cannot use $s$ or both
+ends of either other pair. But $B_r=28$ requires two new
+cross edges in addition to the two old edges of total weight
+eight. This contradiction proves the theorem, using
+Appendix~\ref{app:kestrel} for the lower bound at $m=78$.

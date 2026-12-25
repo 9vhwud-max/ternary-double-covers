@@ -1151,6 +1151,30 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def dipper():
+    # The six row totals and the allocation of the single spare unit.
+    from itertools import product
+    rows = []
+    for h in range(6):
+        lower = [24, 30, 27, 27, 27, 27]
+        if h:
+            lower[h] -= 2
+        base = [8, 8, 7, 7, 7, 7]
+        row = [l+(b-l)%10 for l,b in zip(lower,base)]
+        if sum(row) <= 164:
+            rows.append((h, row))
+    check(rows == [(1, [28,28,27,27,27,27])], rows)
+    thin = 0
+    for p,q,u,v,w in product((0,2,4), (0,2,3), (0,2,3,4),
+                             (0,2,3,4), (0,2,3,4)):
+        if (u > 0)+(v > 0)+(w > 0) != 1 or p+q+2+u+v+w != 10:
+            continue
+        if min(max(p,2,u), max(p,v,w), max(q,2,v), max(q,u,w)) >= 3:
+            thin += 1
+    check(thin == 0, thin)
+    print("dipper: row totals", rows[0][1], "admissible thin cuts", thin)
+
+
 def petrel():
     # Independent projection of the inequalities in DA. No existence claim.
     tail = []
@@ -4730,6 +4754,7 @@ if __name__ == "__main__":
     skylark()
     harrier()
     petrel()
+    dipper()
     linnet()
     kestrel()
     sora()
