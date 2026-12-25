@@ -1209,6 +1209,177 @@ def _shared_triples(words, mass):
     return totals
 
 
+def albatross():
+    # Independent count of low-price arrays. The geometric exclusions
+    # at the five leaves are proved on actual restrictions in Lean.
+    from itertools import combinations, permutations
+
+    axes = range(5)
+    edges = list(combinations(axes, 2))
+    faces = list(combinations(axes, 3))
+    six = list(combinations(range(4), 2))
+
+    def split(n, k):
+        if k == 1:
+            yield (n,)
+        else:
+            for a in range(n+1):
+                for rest in split(n-a, k-1):
+                    yield (a,) + rest
+
+    def label_ok(w):
+        b, pairs = w[:4], dict(zip(six, w[4:]))
+        if 1 in b:
+            return False
+
+        def p(i, j):
+            return pairs[min(i, j), max(i, j)]
+
+        for i in range(4):
+            room = b[i]
+            for j in range(4):
+                if i != j and b[j]+p(i, j) >= 3:
+                    m = b[j]+2*p(i, j)
+                    if b[i] or m != 4:
+                        room += m//3
+            if room < 3:
+                return False
+        for i, j in six:
+            if b[i] or b[j] or p(i, j) != 3:
+                continue
+            rest = set(range(4)) - {i, j}
+            if max(b[k]+max(p(i, k), p(j, k)) for k in rest) < 3:
+                return False
+            if sum(b[k]+2*(p(i, k)+p(j, k)) for k in rest) < 9:
+                return False
+        if sum(b) == 3 and sum(w[4:]) == 7:
+            return any(not b[i] and not b[j] and p(i, j) >= 4
+                       for i, j in six)
+        return True
+
+    labels = [b+p for n, m in [(3, 7), (5, 4)] for b in split(n, 4)
+              if 1 not in b for p in split(m, 6) if label_ok(b+p)]
+    check(len(labels) == 60, len(labels))
+
+    def gate(v, p, q):
+        other = [i for i in axes if i != v]
+        ext = tuple(combinations(other, 2))
+        a = [3*(i == 4) for i in other] + [p[e] for e in ext]
+        b = ([p[tuple(sorted((v, i)))] for i in other]
+             + [q[tuple(sorted(e+(v,)))] for e in ext])
+        top = [u+w for u, w in zip(a, b)]
+        total = [u+w for u, w in zip(top, b)]
+        bill = 6*sum(total[:4])+4*sum(total[4:])
+        if bill >= 154:
+            return True
+        if bill < 138:
+            return False
+        bank = [x for x in labels if all(t <= r for t, r in zip(x, top))]
+        for x in bank:
+            for y in bank:
+                z = tuple(t-u-w for t, u, w in zip(total, x, y))
+                if all(0 <= n <= r for n, r in zip(z, top)) and label_ok(z):
+                    return True
+        return False
+
+    def price(p, u, n):
+        edges = [e for e in combinations(u, 2) if p[e]]
+        k = sum(p[e] for e in edges)
+        if not edges:
+            return 4*max(0, min(n-2, 3))
+        if len(edges) == 3:
+            return 0
+        if len(edges) == 2:
+            return 2*((k+2*n)//3)
+        if k == 2 and n <= 2:
+            return 2*n+int(4 in edges[0])
+        if 4 in edges[0]:
+            return 2*(k//2+n)
+        m = k+2*n
+        return min(12, 4*(m//4)+2*(m % 4 == 3))
+
+    order = [0, 1, 2, 4, 5, 7, 3, 6, 8, 9]
+    maps = [[edges.index(tuple(sorted((r[i], r[j]))))
+             for i, j in (edges[k] for k in order)]
+            for v in permutations(range(4)) for r in [v+(4,)]]
+    omitted = [list(set(axes)-set(f)) for f in faces]
+    found = []
+
+    def pair_rows(c):
+        # Start with the six blank edges, then fill four spokes.
+        def step(prefix, n):
+            i = len(prefix)
+            if i == 6:
+                if n == 1:
+                    return
+                for spokes in split(n, 4):
+                    x = tuple((prefix+spokes)[order.index(k)] for k in range(10))
+                    if any(max(x[h] for h, e in enumerate(edges) if j in e) < 3
+                           for j in range(4)):
+                        continue
+                    if sum(v >= 3 for v in x)+sum(v >= 4 for v in prefix) < 4:
+                        continue
+                    if all(prefix+spokes >= tuple(x[k] for k in a) for a in maps):
+                        yield x
+                return
+            hi = n if i == 0 else prefix[0] if i in (1, 5) else prefix[1]
+            for v in range(min(n, hi)+1):
+                if v != 1:
+                    yield from step(prefix+(v,), n-v)
+        yield from step((), c)
+
+    for c, t in [(12, 8), (14, 5), (16, 2)]:
+        for x in pair_rows(c):
+            p = dict(zip(edges, x))
+            d = [sum(x[j] for j, e in enumerate(edges) if i in e) for i in axes]
+            caps = [v+t+c//2-(15 if i < 4 else 14 if v else 12)
+                    for i, v in enumerate(d)]
+            if min(caps) < 0:
+                continue
+            need = sum(6 if j == 4 else 8 for (i, j), n in p.items() if not n)
+            pay = [[5*price(p, f, n)-12*n for n in range(t+1)] for f in faces]
+            budget = sum(max(row) for row in pay)+12*t-5*need
+            if budget < 0:
+                continue
+            losses = [[max(row)-v for v in row] for row in pay]
+            entries = []
+
+            def go(j, n, money):
+                if j < 10:
+                    u, v = omitted[j]
+                    for r in range(n if j == 9 else 0, min(n, caps[u], caps[v])+1):
+                        if losses[j][r] > money:
+                            continue
+                        entries.append(r)
+                        caps[u] -= r
+                        caps[v] -= r
+                        go(j+1, n-r, money-losses[j][r])
+                        caps[v] += r
+                        caps[u] += r
+                        entries.pop()
+                    return
+                q = dict(zip(faces, entries))
+                for i, k in edges:
+                    m = 3*(k == 4)+2*p[i, k]
+                    for r in axes:
+                        if r != i and r != k:
+                            a = p[tuple(sorted((i, r)))]+p[tuple(sorted((k, r)))]
+                            m += (3*(r == 4)+2*a+4*q[tuple(sorted((i, r, k)))])//3
+                    if m < 9:
+                        return
+                if all(gate(i, p, q) for i in range(4)):
+                    found.append((''.join(map(str, x)), ''.join(map(str, entries))))
+
+            go(0, t, budget)
+    check(sorted(found) == [
+        ('3300030300', '0000040400'), ('4200020400', '0000040400'),
+        ('4200020400', '0000400040'), ('4200020400', '0001301030'),
+        ('4200020400', '1100300030')], found)
+    for c, t, e in [(11, 24, 12), (13, 19, 16)]:
+        check(270+68*c+48*t+32*e < 2610, (c, t, e))
+    print('albatross: 60 minimum labels; five leaves; two six-axis exclusions')
+
+
 def sandpiper():
     # The two short arithmetic searches use no floating point numbers.
     six = []
@@ -5357,6 +5528,7 @@ if __name__ == "__main__":
     rail()
     ouzel()
     sandpiper()
+    albatross()
     linnet()
     kestrel()
     sora()

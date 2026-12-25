@@ -188,10 +188,12 @@ import Ternary.GodwitPure
 import Ternary.RailReserve
 import Ternary.OuzelBurden
 import Ternary.SandpiperSlots
+import Ternary.AlbatrossFinal
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Albatross.rank_gap`, `weight`, `remaining`: three lines force weight 47; ten low rows remain.
 * `Ternary.Sandpiper.at7`, `nine`, `size10` to `size12`: depth 104 in seven, at most four excess in nine.
 * `Ternary.Ouzel.lines` and `two`: rank four at least 26 for both tight six-axis prefixes.
 * `Ternary.Rail.Plan.reserve`: sixteen triple demands force at least 26 boxes of rank four.

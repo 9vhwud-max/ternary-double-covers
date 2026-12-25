@@ -1,0 +1,201 @@
+\section{Three lines force a strict five-dimensional gap}\label{app:albatross}
+
+Here $m$ is the number of occurrences, $x_k$ counts those with
+$k$ two-letter sides, and $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$.
+We use the two arrays $p_{ij},q_{ijk}$ of
+Appendix~\ref{app:finch}. A test on these arrays is a necessary
+condition, not a realization theorem.
+
+\begin{theorem}\label{th:albatross}
+In dimension five, if $a=0$ and $b=3$, then
+\[
+                 3c+2t\ge56,\qquad m+x_5\ge47 .
+\]
+Without the profile restriction one has
+\begin{align*}
+ 35a+22b+12c+8t&\ge290 &&(d=5),\\
+ 105a+90b+68c+48t+32e&\ge2610 &&(d=6).
+\end{align*}
+The six-dimensional rows $(0,3,11,24,12)$ and $(0,3,13,19,16)$
+are therefore impossible. Of the twelve rows in
+Appendix~\ref{app:ouzel} at $Q<182$, ten remain.
+\end{theorem}
+
+\subsection{A test on the three letters of one axis}
+
+The identity
+\[
+ 16(m+x_5)=486+15a+14b+12c+8t
+\]
+makes the first two assertions equivalent. Suppose $(a,b)=(0,3)$
+and equality holds in the old bound $m+x_5\ge46$.
+Then $3c+2t=52$ and $c\ge8$. At $c=8,10$ the known lower
+bounds on $t$ are $16,13$ respectively. Thus only
+\[
+                    (c,t)=(12,8),(14,5),(16,2)
+\]
+need to be tested. The three lines are parallel; label their
+direction $4$, the centre, and the blanks $0,1,2,3$.
+
+A letter section in dimension four carries a label $x$ consisting
+of its four individual line counts $b_j'$ and six pair counts
+$p_{jk}'$, in the induced order. Write
+$P(x)=6\sum b'_j+4\sum p'_{jk}$. For a blank cut each section
+has no points. By the four-dimensional price bound and volume
+modulo eight, $P(x)=46$ or $P(x)\ge54$.
+At $46$ the possible line and pair totals are $(3,7)$ and
+$(5,4)$. Enumerate all compositions of the two totals
+into four and six entries respectively, discarding unit line counts.
+Apply the row and pair tests of \texttt{Zinc.allowed}.
+For completeness, a row $i$ must satisfy
+\[
+ b'_i+\sum_{j\ne i} R_i(b'_j,p'_{ij})\ge3,\qquad
+ R_i(u,v)=\left\lfloor\frac{u+2v}{3}\right\rfloor
+\]
+where the summand is set to zero if $u+v<3$ or
+if $b'_i=0$ and $u+2v=4$. When $b'_i=b'_j=0$ and
+$p'_{ij}=3$, the other two indices must satisfy
+\begin{align*}
+ \max_{k\ne i,j}(b'_k+\max(p'_{ik},p'_{jk}))&\ge3,\\
+ \sum_{k\ne i,j}(b'_k+2p'_{ik}+2p'_{jk})&\ge9 .
+\end{align*}
+At $(3,7)$ require a pair of weight at least four between
+blanks, by \texttt{Spruce.heavy\_pair}. The resulting catalogue
+has $36+24=60$ labels, not necessarily all realizable.
+
+For an axis $i$ define two ten-entry arrays, with $j,k\ne i$:
+\[
+ A_i=((b_j)_j,(p_{jk})_{j<k}),\qquad
+ B_i=((p_{ij})_j,(q_{ijk})_{j<k}).
+\]
+If $x,y,z$ are the three labels on this axis then, entrywise,
+\begin{equation}\label{eq:albatross-join}
+ x+y+z=A_i+2B_i,\qquad x,y,z\le A_i+B_i .
+\end{equation}
+Indeed the old contributions hit one letter and the new ones
+hit two. Put $F_i=P(A_i)+2P(B_i)$. At a blank require
+$F_i\ge138$. If $F_i<154$, two labels must be in the catalogue.
+Try each such ordered pair, require \eqref{eq:albatross-join},
+and test the remaining label by the row and pair conditions,
+including the extra condition if its price is $46$.
+
+At the centre there are two points on each letter by parity,
+the point cap and the sum six. Thus $P(x)=32$ or $P(x)\ge40$;
+in the former case there are no lines, by the four-dimensional
+equality test \texttt{Zinc.pattern}. Require $F_4\ge96$.
+If the centre has positive pair degree, two letters must
+have lines by \eqref{eq:albatross-join}, so require $F_4\ge112$.
+
+\subsection{The finite implication}
+
+Choose the lexicographically greatest pair table in the order
+$01,02,03,12,13,23,04,14,24,34$ under permutations of the blanks.
+Each blank must meet an edge of weight at least three.
+The total number of available choices is at least four:
+an edge of weight at least three supplies one, with one
+additional choice if both ends are blank and its weight is
+at least four. This follows by charging reciprocal choices
+to a common edge. No blank edge has weight one and the centre
+degree is not one, as in Appendix~\ref{app:finch}.
+
+For each eligible table impose Theorem~\ref{th:finch-pair}
+on all pairs and \eqref{eq:finch-label} on the common triple
+table. One can use the nonnegative losses of
+Appendix~\ref{app:merlin} with initial budget
+$5D+\sum K+12t-360$. Here is a second pruning rule. Let
+$d_i=\sum_{j\ne i}p_{ij}$ and let $u_i$ be the total of the
+triples \emph{omitting} $i$. Then
+\[
+ F_i=18[i\ne4]+4c+8(d_i+t-u_i).
+\]
+Consequently $u_i\le c/2+t+d_i-\lambda_i$ where $\lambda_i=15$
+at a blank, $12$ at an isolated centre and $14$ at any other
+centre. Each assigned triple consumes its weight from exactly
+two such allowances. Rejecting a partial assignment on either
+test loses no feasible table. The Lean computation divides the
+pair search into intervals and proves that their union covers
+the full range. It needs only some of the lexicographic comparisons.
+
+After the three-letter tests above, the following five rows
+cover all possibilities. Here pairs and triples are both in
+ordinary lexicographic order on $\{0,1,2,3,4\}$, with one digit
+per entry.
+\[
+\begin{array}{c|cc}
+ &p&q\\\hline
+ A&3300030300&0000040400\\
+ B&4200020400&0000040400\\
+ C&4200020400&0000400040\\
+ D&4200020400&0001301030\\
+ E&4200020400&1100300030
+\end{array}
+\]
+All have $(c,t)=(12,8)$. No independent relabelling of
+the triple table is permitted.
+
+\subsection{Why none of the five rows works}
+
+\paragraph{Rows A and B.}
+The test at axis $0$ gives a letter on which $p'_{34}\le1$:
+for every passing pair of catalogue labels, one of the three
+labels has this property. We show that \emph{every} letter
+must have $p'_{34}\ge2$.
+
+The centre is isolated, so all three of its sections have no
+lines. Their total price is $112$, forcing some price $32$.
+In such a section the three pair counts at vertex $0$ sum to
+four by \texttt{Zinc.pattern}. None can be one, and they cannot
+all be at most two by the row bound (two points, no lines).
+Thus one of the three is four. It is not $02$, of total at
+most three. If it is $03$ we have found a centre section with
+\[
+                   (p'_{01},p'_{02},p'_{03})=(0,0,4).
+\]
+If it is $01$, then both other sections have $p'_{01}=0$ and
+$p'_{03}=4$, since the latter count has total eight and cap
+four. At least one has $p'_{02}=0$ since unit counts are
+forbidden. This gives the same conclusion.
+
+Cut this centre section again, at $0$. Of the remaining line
+directions only $3$ can contribute. Its three counts total
+eight with cap four. Two of the point counts are zero and
+one is two; the two point-free counts of lines must be odd
+and cannot be one, so both are three. The third count is two.
+As the old $03$ pair count and the line count in direction $3$
+of the centre section vanish, each such line needs a $34$ pair
+in the corresponding section at $0$ (equivalently, apply
+\texttt{Spruce.cross\_charge}). This is the contradiction.
+
+\paragraph{Row C.}
+The same catalogue test at $0$ supplies a letter with
+$b'_3+p'_{23}\le2$ and $b'_4+p'_{24}\le2$. At $2$ it supplies
+a letter with $b''_0=0$ and $b''_1+p''_{01}\le2$.
+Intersect these two sections. It has no point by the second
+cut's zero line count in direction $0$. Its line counts in
+directions $3,4$ are at most two by the first bounds and that
+in direction $1$ is at most two by the second bound. Cutting
+in either order gives the same count for each direction,
+occurrence by occurrence. None can equal one, so their sum
+is even, contrary to volume modulo four.
+
+\paragraph{Rows D and E.}
+At axis $2$ for D and axis $0$ for E, $F_i=154$. Thus at least
+one label has price $46$. For each first label $x$ in the
+catalogue, use $U=A_i+2B_i-x$ and $V=A_i+B_i$. Enumerate
+$\max(0,U-V)\le y\le\min(U,V)$ entrywise and put $z=U-y$.
+Require for both $y,z$ the previous label tests and price
+$46$ or at least $54$. No choice passes, as checked by kernel
+reduction in \texttt{Albatross.high\_left} and
+\texttt{Albatross.high\_right}. The finite implications here
+do not depend on a Python result.
+
+\subsection{Lifting the gap}
+
+For $a=0$, the line total is odd and at least three. At $b=3$
+use the new bound; at $b\ge5$ add $8b$ to
+$15a+14b+12c+8t\ge250$. For $a>0$ use $a\ge2$ and add
+$20a+8b$ instead. This proves the unrestricted five-dimensional
+price. Sum over the eighteen sections and divide by two for
+the six-dimensional price. The two excluded rows give $2554$
+and $2578$, respectively, on its left side. This leaves the
+price-$179$ alternative of Appendix~\ref{app:ouzel} open.
