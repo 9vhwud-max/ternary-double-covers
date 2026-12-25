@@ -1,0 +1,141 @@
+\section{The last four excess occurrences}\label{app:sandpiper}
+
+Recall $W_d=\sum_k(d+k)x_k$ and
+$\Delta_d=(2d-2)m-W_d$. The three exclusions of
+Appendix~\ref{app:ouzel} change a seven-dimensional integer bound
+and hence every subsequent lift below.
+
+\begin{theorem}\label{th:sandpiper}
+For exact double covers the following bounds hold.
+\[
+\begin{array}{c|rrrrrr}
+d&7&8&9&10&11&12\\\hline
+\Delta_d\ge&104&310&801&1924&4427&9901\\
+f(d)\ge&146&273&511&959&1804&3403
+\end{array}
+\]
+A nine-dimensional cover with at most $511$ boxes must have
+exactly $511$. At least $23$ of its $27$ one-letter sections
+have exactly $273$ boxes; at least five coordinates attain this
+at all three letters.
+\end{theorem}
+
+\subsection{A six-dimensional price}
+
+In the notation $(a,b,c,t,e,u)=(x_0,\ldots,x_5)$ we claim
+\[
+ J=1143a+846b+476c+216t+48e\ge13342\quad(d=6).
+\]
+With $P,D$ from Appendix~\ref{app:wigeon}, we have
+$J=12P+3D+16(9a+6b+2c)$. Thus $J<13342$ requires
+$9a+6b+2c<52$. Here and below a price name in a linear
+combination denotes its left side, and the same combination
+applies to the right sides.
+
+For a short integer check, take all nonnegative tuples below
+the two strict ceilings for $J$ and $9a+6b+2c$. Require
+$P\ge494$, $D\ge2194$, $3a+2b\ge6$, $18a+14b+6c\ge108$
+and the volume residue modulo $32$. For $(a,b)=(0,7),(2,2),
+(2,4),(4,1)$ use the respective lower bounds $4,10,5,10$ on
+$c$ from Appendix~\ref{app:avocet}. At $(0,3)$ the values
+$c=11,13,15$ require $t\ge20,17,12$, respectively.
+The only survivors are precisely the three rows excluded by
+Theorem~\ref{th:ouzel}.
+
+\subsection{Excluding depth 103}
+
+If $\Delta_7=103$, then
+\[
+ 321a+258b+196c+136t+80e+32u=10966.
+\]
+Use the lifts of $P,D,J$:
+\begin{align*}
+ 357a+330b+252c+152t+64e &\ge10374,\\
+ 903a+846b+732c+568t+368e+160u &\ge46074,\\
+ 8001a+7362b+5764c+3720t+1872e+480u &\ge280182.
+\end{align*}
+Subtract the first and twice the second from ten times the
+equality. Also subtract the second from five times the equality,
+then use the resulting bound on $32e$ in the third inequality.
+This gives
+\begin{align*}
+ 1047a+558b+244c+72t&\le7138,\\
+ 702a+444b+248c+112t+32e&\le8756,\\
+ 11556a+5832b+2384c+672t&\le68184.
+\end{align*}
+Use the first and third together with
+$3a+2b\ge6$, $21a+18b+6c\ge126$,
+$126a+120b+86c+36t\ge2268$ and the lower bound $6890$
+on the first left side (Appendix~\ref{app:wigeon}).
+The depth equality gives $a+2b+4c+8t\equiv6\pmod{16}$.
+Looping over the four integers in the third bound leaves
+only $(0,3,12,32)$ and $(0,3,14,25)$. For these the second
+bound and the depth equality force $e\le26$ and $e\le35$,
+respectively, including the required parity of $e$. Substituting
+for $u$ in the lift of $J$ then gives upper bounds $280086$
+and $280022$ on a quantity at least $280182$. This excludes
+$103$; smaller depths were already impossible.
+
+\subsection{Lifting the improvement}
+
+Write $D_d$ for the price with coefficients
+$2^k+2^{d-1}(d-2-k)$ and right side
+$2\cdot3^d+2^{d-1}\delta_d$, where $\delta_d$ is the depth
+bound just proved in dimension $d$. As in
+Appendix~\ref{app:falcon}, use $B_d$ for $3a+2b\ge6$ and $H_d$
+for the pair bound
+$3da+(2d+2+2(d\bmod2))b+6c\ge18d$.
+We use $P_7,P_8,Q_8,Q_9$ from that appendix and $U_8$
+from Appendix~\ref{app:dunlin}. The additional price is
+\[
+              U_9=241a+166b+68c+12t\ge2258.
+\]
+Use the same tests as for $Q_9$ in Appendix~\ref{app:falcon}:
+enumerate $a,b,c$ with partial price below $2258$ and use the
+least nonnegative $t$ satisfying the lower bounds and the
+volume residue modulo $16$. In particular at $(a,b)=(0,9)$
+with $c=1$ and at $(2,6)$ with $c=0$, the lift of $H_8$ and
+the residue give $t\ge58$ and $t\ge65$ respectively. Both
+give equality in this arithmetic test.
+
+Lift each term to the indicated dimension. The integer
+multipliers are as follows:
+\begin{align*}
+ T_{8}={}&252J+22680D_{7}+267344H_{8}+9702P_{7}\\
+ &+21675P_{8}+6801U_{8},\\
+ T_{9}={}&72618J+3449355P_{7}+10116262P_{8}+10859160Q_{8}\\
+ &+23501968U_{9}+308639142Q_{9}+32678100D_{8},\\
+ T_{10}={}&56885903200B_{10}+36309J+1996995P_{7}\\
+ &+9170876P_{8}+6613035Q_{8}+21799904U_{9}\\
+ &+311637501Q_{9}+91498680D_{9},\\
+ T_{11}={}&443045330560H_{11}+1049141308880B_{11}\\
+ &+108927J+6644547P_{7}\\
+ &+42412344P_{8}+19057077Q_{8}\\
+ &+135748032U_{9}+1648062423Q_{9}\\
+ &+1646976240D_{10},\\
+ T_{12}={}&41281841189760H_{11}+207704097920320H_{12}\\
+ &+1854717477285920B_{12}+5038917J\\
+ &+536923413P_{7}+1428431823Q_{8}\\
+ &+49561830144U_{9}+176355237501Q_{9}\\
+ &+755029613520D_{11}.
+\end{align*}
+For a direct check write $R$ for the combined right side.
+For each $0\le k\le d$ the coefficient of $T_d$ is at most
+$v(2^k+2^{d-1}(d-2-k))$ with the following values.
+\[
+\begin{array}{c|r|r|r}
+d&v&R&\lceil(R-2v3^d)/(v2^{d-1})\rceil\\\hline
+8&158760&8363358864&310\\
+9&274496040&67022982017264&801\\
+10&914986800&1009189043976960&1924\\
+11&19763714880&96580137600871680&4427\\
+12&9835948886400&209880525953634312000&9901
+\end{array}
+\]
+This proves the depth bounds by the volume identity. Use
+$W_d\ge3df(d-1)$, starting from $f(6)\ge78$, for the size
+bounds. Finally, in dimension nine at $511$ boxes,
+$7371=27\cdot273\le W_9\le16\cdot511-801=7375$.
+The sum of the excesses over $273$ is at most four. Each
+nonminimal section costs at least one unit, proving both
+section assertions. This does not exclude size $511$.

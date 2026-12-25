@@ -1209,6 +1209,121 @@ def _shared_triples(words, mass):
     return totals
 
 
+def sandpiper():
+    # The two short arithmetic searches use no floating point numbers.
+    six = []
+    for a in range(0, 6, 2):
+        for b in range(9):
+            for c in range(26):
+                if (9*a+6*b+2*c >= 52 or 3*a+2*b < 6
+                        or 18*a+14*b+6*c < 108):
+                    continue
+                for t in range(62):
+                    if 51*a+38*b+20*c+8*t < 494:
+                        continue
+                    v = 1458-a-2*b-4*c-8*t
+                    if v % 16:
+                        continue
+                    w = 1143*a+846*b+476*c+216*t
+                    for e in range((v//16) % 2, (13341-w)//48+1, 2):
+                        if 129*a+98*b+68*c+40*t+16*e < 2194:
+                            continue
+                        six.append((a, b, c, t, e))
+    def ruled_out(a, b, c, t, e):
+        if (a, b, c, t) in ((0, 3, 11, 20), (2, 0, 12, 20)):
+            return e < 26
+        if (a, b) == (0, 3):
+            return t < {11: 20, 13: 17, 15: 12}.get(c, 0)
+        return ((a == 0 and b == 7 and c < 4)
+                or (a == 2 and b == 2 and 3*c+8 < 36)
+                or (a == 2 and b == 4 and c < 5)
+                or (a == 4 and b == 1 and c < 10))
+
+    check(all(ruled_out(*r) for r in six), six)
+    ar = []
+    for a in range(0, 6, 2):
+        for b in range(12):
+            for c in range(29):
+                if 3*a+2*b < 6 or 21*a+18*b+6*c < 126:
+                    continue
+                for t in range(102):
+                    r = 1047*a+558*b+244*c+72*t
+                    if not 6890 <= r <= 7138 or 126*a+120*b+86*c+36*t < 2268:
+                        continue
+                    if 11556*a+5832*b+2384*c+672*t > 68184:
+                        continue
+                    if (a+2*b+4*c+8*t) % 16 != 6:
+                        continue
+                    ar.append((a, b, c, t))
+                    for e in range((8756-702*a-444*b-248*c-112*t)//32+1):
+                        x = 10966-321*a-258*b-196*c-136*t-80*e
+                        if x < 0 or x % 32:
+                            continue
+                        cost = 8001*a+7362*b+5764*c+3720*t+1872*e+480*(x//32)
+                        check(cost < 280182, (a, b, c, t, e, cost))
+    check(ar == [(0, 3, 12, 32), (0, 3, 14, 25)], ar)
+
+    def curve(d):
+        return [2**k+2**(d-1)*(d-2-k) for k in range(d+1)]
+
+    src = {
+        'High': (6, [1143, 846, 476, 216, 48], 13342),
+        'P7': (7, [209, 162, 84, 24], 2262),
+        'P8': (8, [403, 294, 76, 24], 2982),
+        'U8': (8, [627, 462, 188, 24], 5166),
+        'Q8': (8, [383, 294, 116, 16], 3262),
+        'U9': (9, [241, 166, 68, 12], 2258),
+        'Q9': (9, [131, 102, 28, 8], 1202),
+        'B10': (10, [3, 2], 6),
+        'B11': (11, [3, 2], 6),
+        'H11': (11, [33, 26, 6], 198),
+        'H12': (12, [36, 26, 6], 216),
+        'B12': (12, [3, 2], 6),
+        'H8': (8, [24, 18, 6], 144),
+        'D7': (7, curve(7), 4374+64*104),
+    }
+    cert = [
+        (8, 158760, 310, 273, {
+            'High': 252, 'D7': 22680, 'H8': 267344,
+            'P7': 9702, 'P8': 21675, 'U8': 6801}),
+        (9, 274496040, 801, 511, {
+            'High': 72618, 'P7': 3449355, 'P8': 10116262,
+            'Q8': 10859160, 'U9': 23501968, 'Q9': 308639142,
+            'D8': 32678100}),
+        (10, 914986800, 1924, 959, {
+            'B10': 56885903200, 'High': 36309, 'P7': 1996995,
+            'P8': 9170876, 'Q8': 6613035, 'U9': 21799904,
+            'Q9': 311637501, 'D9': 91498680}),
+        (11, 19763714880, 4427, 1804, {
+            'H11': 443045330560, 'B11': 1049141308880, 'High': 108927,
+            'P7': 6644547, 'P8': 42412344, 'Q8': 19057077,
+            'U9': 135748032, 'Q9': 1648062423, 'D10': 1646976240}),
+        (12, 9835948886400, 9901, 3403, {
+            'H11': 41281841189760, 'H12': 207704097920320, 'B12': 1854717477285920,
+            'High': 5038917, 'P7': 536923413, 'Q8': 1428431823,
+            'U9': 49561830144, 'Q9': 176355237501, 'D11': 755029613520}),
+    ]
+    last = 146
+    for d, v, bound, size, weights in cert:
+        out = [0]*(d+1)
+        rhs = 0
+        for key, mul in weights.items():
+            level, f, b = src[key]
+            z = f+[0]*(level+1-len(f))
+            for j in range(level+1, d+1):
+                z = [(j-k)*(z[k] if k < j else 0)+2*k*z[k-1] for k in range(j+1)]
+                b *= 3*j
+            rhs += mul*b
+            out = [x+mul*y for x, y in zip(out, z)]
+        check(all(x <= v*y for x, y in zip(out, curve(d))), (d, out))
+        check((rhs-v*2*3**d-1)//(v*2**(d-1))+1 == bound, (d, rhs))
+        check((3*d*last+bound-1)//(2*d-2)+1 == size, d)
+        src['D'+str(d)] = (d, curve(d), 2*3**d+2**(d-1)*bound)
+        last = size
+    print('sandpiper: below price', len(six), 'before final congruence', ar,
+          'depths', [104]+[s[2] for s in cert])
+
+
 def ouzel():
     from itertools import combinations, product
     # Keep all choices of four transversals covering the twelve cross pairs.
@@ -5241,6 +5356,7 @@ if __name__ == "__main__":
     godwit()
     rail()
     ouzel()
+    sandpiper()
     linnet()
     kestrel()
     sora()

@@ -18,6 +18,14 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 九维反例至多有四个额外盒次（[附录 DN](paper/sandpiper.tex)）
+
+把六维的三行排除结果用于[新的加权下界](Ternary/SandpiperStrong.lean)，再利用[七维的整数条件](Ternary/SandpiperIntegrality.lean)，得到 $\Delta_7\ge104,\ \Delta_8\ge310,\ \Delta_9\ge801$。因此若九维存在 511 盒反例，27 个八维切片的盒数超过 273 的部分相加[至多为 4](Ternary/SandpiperNine.lean)，[至少 23 个切片恰有 273 盒，且至少五个坐标的三个切片全部取等](Ternary/SandpiperSlots.lean)。
+
+| 维数 | 10 | 11 | 12 |
+|---|---:|---:|---:|
+| 已验证下界 | [959](Ternary/SandpiperTen.lean) | [1804](Ternary/SandpiperEleven.lean) | [3403](Ternary/SandpiperTwelve.lean) |
+
 ## 六维排除三个候选，九维反例至少需要 161 个例外切片（[附录 DM](paper/ouzel.tex)）
 
 对任何六维精确双覆盖，若 $(x_0,x_1,x_2,x_3)$ 为 [$(0,3,11,20)$](Ternary/OuzelStar.lean) 或 [$(2,0,12,20)$](Ternary/OuzelPoints.lean)，则 $x_4\ge26$。这里不再假设投影兼容性。证明的关键是[二元纤维在联合切片下仍为偶数](Ternary/OuzelClean.lean)，以及[跨匹配对必有共同三元组](Ternary/OuzelCompanion.lean)。
@@ -876,7 +884,7 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 
 | 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | 511 | 958 | 1801 | 3395 | 6314 |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | 511 | 959 | 1804 | 3403 | 6314 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
 
 十四、十五、十六维的 Lean 下界依次为 **12000、22873、43756**。十七至二十维的下界为 **83923、161284、310460、598833**。
@@ -998,7 +1006,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7735 个声明的公理依赖。7087 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，142 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，331 个仅用 `propext`，1 个仅用 `Quot.sound`，127 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7752 个声明的公理依赖。7104 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，142 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，331 个仅用 `propext`，1 个仅用 `Quot.sound`，127 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1025,6 +1033,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DN](paper/sandpiper.tex) proves depth bounds 104, 310 and 801 in dimensions 7, 8 and 9. The lower bounds in dimensions 10 through 12 are now 959, 1804 and 3403.
 
 [Appendix DM](paper/ouzel.tex) deduces the rank-four bound from either of the two numerical prefixes alone. A 511-box cover in dimension nine now needs at least 161 ordered restrictions in twelve remaining rows.
 

@@ -187,10 +187,12 @@ import Ternary.DunlinBurden
 import Ternary.GodwitPure
 import Ternary.RailReserve
 import Ternary.OuzelBurden
+import Ternary.SandpiperSlots
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sandpiper.at7`, `nine`, `size10` to `size12`: depth 104 in seven, at most four excess in nine.
 * `Ternary.Ouzel.lines` and `two`: rank four at least 26 for both tight six-axis prefixes.
 * `Ternary.Rail.Plan.reserve`: sixteen triple demands force at least 26 boxes of rank four.
 * `Ternary.Godwit.Pure.bound` and `Fan.bound`: charge the four-coordinate extensions of even triples.
