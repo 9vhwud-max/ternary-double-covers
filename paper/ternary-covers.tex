@@ -52,10 +52,10 @@ There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
-In arbitrary dimension we prove $2(d+26)f(d)\ge39\cdot2^d$
-by measuring changes of degree on a Boolean cube associated
-with each box. This improves on $(3d+44)f(d)\ge57\cdot2^d$
-from dimension $417$ onward.
+In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$.
+Two missing edges of a Boolean square can force a nonempty
+neighbour. Counting at the opposite corner limits how many
+times that neighbour can be used.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -323,6 +323,9 @@ sections to prove $10m-W_6\ge25$ in dimension six.
 Appendix~\ref{app:tanager} transfers conditional prices through
 a single line direction. This raises the bounds to $274$ and $514$
 in dimensions eight and nine and proves strictness through nine.
+Appendix~\ref{app:shrike} bounds the cost of a missing corner
+by following its two edges to a common diagonal. This gives
+$(d+80) f(d)\ge20\cdot2^d$ without a structural hypothesis.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -770,5 +773,6 @@ different directions through the same window.
 \input{stilt.tex}
 \input{curlew.tex}
 \input{tanager.tex}
+\input{shrike.tex}
 \input{verification.tex}
 \end{document}

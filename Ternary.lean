@@ -197,10 +197,12 @@ import Ternary.GrebeBound
 import Ternary.StiltSeven
 import Ternary.CurlewBound
 import Ternary.TanagerLevel16
+import Ternary.ShrikeBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Shrike.main_bound`: exposed corners yield `20*2^d ≤ (d+80)*L.length` in all dimensions.
 * `Ternary.Tanager.size8`, `size9`: 274 and 514. `transfer` for a single line direction; `size10` through `size16`.
 * `Ternary.Curlew.six`: the sum of the 18 section sizes in dimension six is at most 10m - 25.
 * `Ternary.Stilt.nine_lines`, `six_points`: a further third-rank gap in two residue classes.

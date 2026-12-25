@@ -14,11 +14,21 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。两个无条件的任意维下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。三个无条件的任意维下界为
 
-$(3d+44)f(d)\ge57\cdot2^d$ 和 [$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean)。
+$(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维下界的渐近系数达到 20（[附录 DX](paper/shrike.tex)）
+
+对任意精确双覆盖，[Lean 定理](Ternary/ShrikeBound.lean)给出
+$$ (d+80) f(d) \ge 20\cdot 2^d. $$
+因此 $\liminf_{d\to\infty}d f(d)/2^d\ge20$。从 $d=2081$ 起，新估计在取整前严格强于原来的 $39/2$ 系数估计。**这里仍有一个量级为 $d$ 的差距**，不能据此推出任意维的 $2^d$ 下界。
+
+* 在一个盒子的布尔立方体上，若方形中靠近当前顶点的两条边都不是好边，而对面两条都是好边，那么当该顶点只有两个标记时，[至少一个父窗口非空](Ternary/ShrikeTwin.lean)。
+* 每个空窗口只选一个奇方向付款。把费用移到方形对角后，[两个标记分别翻到两个不同字母](Ternary/ShrikeSignal.lean)，同一个横向方向又只能在至多两个子窗口付款。这限制了[重复收费的总量](Ternary/ShrikeSpark.lean)。
+* [三维布尔立方体的全部 4096 种边标记](Ternary/ShrikeTest.lean)由 Lean 内核逐一核验。Python 复核不参与定理证明。
 
 ## 九维达到严格下界（[附录 DW](paper/tanager.tex)）
 
@@ -1084,7 +1094,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8762 个声明的公理依赖。7760 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，149 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，350 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8822 个声明的公理依赖。7818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，150 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，350 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1111,6 +1121,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DX](paper/shrike.tex) proves **$(d+80)f(d)\ge20\cdot2^d$** with [no structural assumptions](Ternary/ShrikeBound.lean). A [missing pair of edges](Ternary/ShrikeTwin.lean) at a light window forces a nonempty parent when the opposite two edges are good. Counting at the diagonal [limits reuse](Ternary/ShrikeSpark.lean). This improves the earlier unrestricted estimates before rounding for $d\ge2081$, but it does not establish the conjecture in all dimensions.
 
 [Appendix DW](paper/tanager.tex) proves **$f(8)\ge274$ and $f(9)\ge514$**, so the conjectured inequality is [strict through dimension nine](Ternary/TanagerStrict.lean). A [transfer theorem](Ternary/TanagerTransfer.lean) in arbitrary dimension, conditional on zero point boxes and three lines, excludes the [last eight-dimensional row](Ternary/TanagerLimit.lean) by 64 units. The general conjecture remains open.
 

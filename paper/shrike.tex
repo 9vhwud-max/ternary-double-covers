@@ -1,0 +1,296 @@
+\clearpage
+\section{Exposed corners and a leading constant of twenty}\label{app:shrike}
+
+\begin{theorem}\label{th:shrike}
+Every list of $m$ proper boxes covering each ternary point exactly
+twice satisfies
+\[
+       \boxed{\qquad (d+80)m\ \ge\ 20\cdot2^d .\qquad}
+\]
+In particular $\liminf_{d\to\infty} d f(d)/2^d\ge20$.
+\end{theorem}
+
+This improves both Appendices~\ref{app:pine} and \ref{app:grebe}
+before rounding from $d=2081$ onwards. It still loses a factor of
+order $d$. The new restriction concerns a square with two good
+edges meeting at a corner and neither of the other edges good.
+We first show that the opposite corner, if light, exposes a nonempty
+window nearby. We then count at the good corner, where the two
+actual box labels make the count economical.
+
+\subsection{The two changes of endpoint}
+
+Use the notation of Appendices~\ref{app:pine}--\ref{app:grebe}.
+A window $v$ with $s$ stars has weight $w=P^sQ^{d-s}$,
+where $P\ge Q>0$. Its $N(v)$ marks are the box occurrences with
+a one-point trace there. A light window has $N=2$.
+Write $H_i v$ for the window with coordinate $i$ replaced by a
+star. In the Boolean cube of a marked box $B$ let $k$ be its
+number of pair sides, $v^i$ the other endpoint on pair axis $i$,
+and $x_i$ the indicator that direction $i$ is good: the parent
+$H_i v$ has no marks and its $i$-edges form a triangle.
+Put $p_{ij}=x_j(v^i)$, $q=\sum_i x_i$ and
+\[
+ U_{ij}=(1-x_i)(1-x_j)p_{ij}p_{ji},\qquad T=\sum_{i,j}U_{ij}.
+\]
+These sums use the pair axes of $B$, with order and repetitions.
+In particular $U_{ii}=0$.
+
+\paragraph{A constraint on the two lists.}
+Suppose $N(v)=N(v^i)=2$, $x_i(v)=0$, and $H_i v$ has no marks.
+Then the two lists of marks are identical, and both occurrences
+have the same $i$-side. Indeed, these lists are the two vertex
+lists in the edge multigraph at the parent. Each edge hits at least
+one of the two letters and $B$ hits both, so there are at most
+three edges. Three would give a triangle by evenness of all
+degrees. There are therefore two, both incident with both letters.
+
+It follows that
+\begin{equation}\label{eq:shrike-expose}
+  N(v)=2,\ U_{ij}=1
+  \quad\Longrightarrow\quad N(H_i v)+N(H_j v)\ge2 .
+\end{equation}
+Otherwise apply the preceding observation in both directions:
+$v^i$ and $v^j$ are light because of their good edges. The two marks
+at $v$ have identical $j$-sides, and the same two marks occur at
+$v^i$, contradicting $x_j(v^i)=1$. This is a restriction on
+occurrences in one cover, not just on a Boolean edge colouring.
+
+\paragraph{Choosing one direction.}
+At each empty window choose one starred axis with an odd number of
+edges, possible by the parity identity. Call a good edge booked
+if its axis was chosen at its parent. Write $b_i$ for this
+indicator and $t=\sum_i(x_i-b_i)$. Define
+\[
+ S(B,z)=\sum_{i,j} b_i(z)x_j(z)\,N(H_i(z^j)).
+\]
+The diagonal terms vanish since a good edge has an empty parent.
+For fixed $B$, summing over its marked windows gives
+\begin{equation}\label{eq:shrike-walk}
+ \sum_v w\,\mathbf1_{\{N=2\}}T
+ \ \le\ \sum_v w\big(2t(k-q)+S(B,v)\big).
+\end{equation}
+To see this, charge two units per ordered light turn.
+If $N(H_i v)>0$, first move to $v^j$. Here $i$ is good and
+$j$ is not. If $i$ is unbooked, charge two units to this ordered
+pair, using at most $2t(k-q)$ in total at this endpoint.
+If it is booked, move on to $z=v^{ji}$. Both directions are
+good there, $i$ remains booked and $H_i(z^j)=H_i v$.
+The corresponding summand of $S$ is at least two.
+Use also the reversed rule for $N(H_j v)>0$.
+By~\eqref{eq:shrike-expose} at least one rule applies.
+For each ordered pair the moves are weight-preserving bijections;
+the two rules have the same total bound by swapping indices.
+Dividing by two gives~\eqref{eq:shrike-walk}.
+
+\paragraph{Limiting reuse.}
+Now sum over all marked occurrences. We claim
+\begin{equation}\label{eq:shrike-signal}
+ P\sum_{B,v}w S(B,v)\ \le\ 4dQ\sum_v wN(v).
+\end{equation}
+Fix the booked direction $i$ at a parent and a transverse letter
+axis $j$. For each child good in direction $j$, the two marks have
+different $j$-pairs containing the displayed letter. Their flips
+therefore reach the two \emph{different} other letters. The
+combined charge is exactly the sum of $N$ at the two corresponding
+neighbours of the parent. At most two children are good in
+direction $j$, by the transverse parity restriction of
+Appendix~\ref{app:pine}. There is at most one booked direction
+at the parent. Finally, summing over parents at fixed $j$, each
+window with a letter there is a neighbour twice; a star contributes
+nothing. The weight ratio of child to parent is $Q/P$. This proves
+the claim, including its factor four.
+
+\subsection{A cube certificate with an exposed term}
+
+Let $R$ count ordered fully good squares, including the $q$
+diagonals. Put $Z=\mathbf1_{\{q=0\}}\sum_{i,j}p_{ij}p_{ji}$.
+We use the reverse graph degree sum $n$ of Appendix~\ref{app:pine}:
+\[
+ n\le Z,\quad 3n\le2(k-a)^2,\qquad
+ \sum_{B,v}wR\le\sum_{B,v}w(q+n).
+\]
+Here $a$ counts live directions, $u=a-q$ counts wide directions,
+and $n=0$ at a light window. For each box separately we have
+\begin{equation}\label{eq:shrike-energy}
+ \sum_v wk(1500q^2+141Z)
+ \le \sum_v w\big(k(892kq+1021R)+1400qT\big).
+\end{equation}
+
+For reproducibility we give the certificate. On an abstract
+three-cube take $Y_{ij}=\mathbf1_{\{x_i=b\}}y_{4x_j+2p_{ij}+p_{ji}}$
+for each row $(b,c,y)$ below:
+\[
+\begin{array}{cc|rrrrrrrr}
+ b&c&y_0&y_1&y_2&y_3&y_4&y_5&y_6&y_7\\\hline
+1&43&0&0&1&-2&-1&2&0&0\\
+1&7&0&0&2&-3&-2&3&0&0\\
+1&4&2&-3&0&1&0&1&-3&3\\
+0&18&0&0&4&-1&-4&1&0&0\\
+0&21&0&3&2&-1&2&-1&4&-1\\
+1&1&3&-3&0&1&0&1&-2&-1\\
+1&6&3&-4&0&1&0&1&-3&4\\
+0&6&0&3&3&-1&3&-1&4&-1\\
+0&17&0&4&2&-1&2&-1&4&-1\\
+1&16&4&-4&0&1&0&1&-3&1\\
+1&16&0&1&0&0&0&0&1&-4\\
+\end{array}
+\]
+At each vertex put
+\[
+ Q_0=\sum_{i<j}x_ix_j,\quad R_0=\sum_{i<j}x_ix_jp_{ij}p_{ji},
+ \quad X_0=\sum_{i<j}x_\ell U_{ij},\quad
+ Z_0=\mathbf1_{\{\sum_i x_i=0\}}\sum_{i<j}p_{ij}p_{ji},
+\]
+where $\ell$ in $X_0$ is the third axis. The Lean kernel checks
+all $4096$ assignments of the twelve edge bits for
+\[
+ \sum_v\left(1500Q_0+141Z_0+\sum_{\rm rows}c\sum_i Y_{ij}Y_{i\ell}\right)
+ \le\sum_v\left(892\sum_i x_i+1021R_0+1400X_0\right).
+\]
+In each flag product $j,\ell$ are the two axes other than $i$.
+Pull back along ordered triples of pair axes with repetitions
+and sum over starting vertices, as in Appendix~\ref{app:grebe}.
+Each flag row sums to a nonnegative square after summing over
+the two auxiliary directions. Each of the eight positions gives
+the same total. After dropping the squares and dividing by three,
+$Q_0,R_0,X_0$ give $kq^2,kR,qT$, respectively, and $Z_0$
+gives at least $kZ$. This proves~\eqref{eq:shrike-energy}.
+
+Since $T\le(k-q)^2$ and a heavy mark has $q=0$,
+\[
+ 27qT\le18k\mathbf1_{\{N=2\}}T+k^2(3q-2k)_+ .
+\]
+Indeed when $3q>2k$ we have $9T\le k^2$.
+Insert this and~\eqref{eq:shrike-walk} into~\eqref{eq:shrike-energy}.
+Cancel $k$ \emph{before} summing over boxes (the rank-zero case
+is trivial). Apply the two comparisons involving $Z,R$ above.
+With sums now over all incidences, this gives
+\begin{align}
+ \sum w\,1.5q^2 &\le
+ \sum w\left(.892kq+1.021q+.88n+D+\tfrac{14}{15}S\right),
+ \label{eq:shrike-transfer}\\
+ D&=\tfrac7{135}\big(36t(k-q)+k(3q-2k)_+\big).\notag
+\end{align}
+All terminating decimals here and below are exact.
+
+\subsection{Combining the two budgets}
+
+Set $\ell=(2d+6-4s)_+$. Here is the new tariff $g$, together
+with the unchanged transverse balance $H$ from
+Appendix~\ref{app:drake}, so $\sum wH\ge0$:
+\[
+\begin{array}{c|l|l}
+ N &g&H\\\hline
+ 2&128(q-t)+20u&4u(k-2a+1)\\
+ 4&91a&4a(k-a)+a-a^2\\
+ \ge6&64a&4a(k-a).
+\end{array}
+\]
+For a chosen triangle the six marks pay $6\cdot128=768$.
+For a chosen wide line with $e\ge5$ edges each child degree is
+even, between $2$ and $e-1$, and the three sum to $2e$.
+At most one child is light, so at least $40+2\cdot364=768$
+is paid. Nonempty windows have at least two marks.
+Since $\ell$ does not decrease from a parent to a child,
+\begin{equation}\label{eq:shrike-vertical}
+ 768Q\sum_v w\ell \le P\sum_{B,v}w\ell(384+g).
+\end{equation}
+
+The local inequality is
+\begin{equation}\label{eq:shrike-receipt}
+\begin{split}
+ \ell g/256+.892kq+1.021q+.88n-1.5q^2+.12H+D\\
+ \le .30 k\ell+2(\ell-2k)^2+1.1k .
+\end{split}
+\end{equation}
+Here are details of an exact check. At a light incidence
+$1.021q+.48u\le1.1k$. Remove these linear terms and multiply the
+remaining gap (right minus left) by $864000$. It is affine in
+$t\in[0,q]$; take both endpoints, and for $(3q-2k)_+$ test
+both $0$ and $3q-2k$. The first pivot of the symmetric matrix
+in order $(\ell,q,u,k)$ is $1728000$. Successive elimination
+gives the other three pivots:
+\[
+\begin{array}{cc|rrr}
+ t&\text{part used}&2&3&4\\\hline
+0&0&1269000&1308461607/1880&214295736096/80769235\\
+0&3q-2k&1269000&1308461607/1880&2899792703264/726923115\\
+q&0&2908800&9950066541/12928&12512153708064/1842604915\\
+q&3q-2k&2908800&9950066541/12928&77766235826464/1842604915
+\end{array}
+\]
+At a heavy incidence $q=t=0$. Put $y=k-a$, replace $n$ by
+$2y^2/3$, and pay the possible linear term $.12a$ from $1.1k$.
+In the same scaling, eliminate $\ell$ with pivot $1728000$.
+The remaining matrices on $(a,y)$, for four and at least six
+marks respectively, are
+\[
+ \begin{pmatrix}15355305/2048&91395/16\\91395/16&1800\end{pmatrix},
+ \qquad
+ \begin{pmatrix}86130&93420\\93420&1800\end{pmatrix}.
+\]
+Entrywise nonnegativity suffices as $a,y\ge0$.
+
+Sum~\eqref{eq:shrike-receipt}, use~\eqref{eq:shrike-transfer}
+and $\sum wH\ge0$, then multiply by $30$.
+By~\eqref{eq:shrike-signal} the remaining $28S$ costs at most
+$112d$ per mark in the sum. Multiply~\eqref{eq:shrike-vertical}
+by $30/256$ and combine to get
+\begin{equation}\label{eq:shrike-window}
+ 90Q\sum_v w\ell \le P\sum_{B,v}w M(k,s),
+ \qquad
+ M=9kl+60(l-2k)^2+33k+45l+112d,
+\end{equation}
+where $l=2d+6-4s$ is signed. Replacing $\ell$ by $l$ on the
+right is valid: when $l=-x<0$ the difference is
+$231kx+60x^2-45x\ge0$ for integer $x\ge1$.
+
+\subsection{The rank maximum}
+
+Take $P=d+81$, $Q=d+73$, $V=d+75$, $H_0=d+77$.
+The mass of all windows is $(4V)^d$ and the mean of $\ell$ is
+at least the mean of $l$, namely $d+450/V$.
+For a box with $j=d-k$ singleton sides the marked mass is
+$2^dQ^kH_0^j$. The star count on those sides is binomial with
+parameter $P/(2H_0)$, so
+\[
+ \mathbb E(l-2k)=6-8j/H_0,\qquad
+ \mathbb E[(l-2k)^2]\le4j+36.
+\]
+Hence $\mathbb EM\le G(k)=18k^2+289d+63(d-k)+2430$.
+
+For $d\ge2000$ set $Z_k=G(k)Q^kH_0^{d-k}$ and
+$C=9Q(dV+450)(d+80)$. We claim
+\begin{equation}\label{eq:shrike-envelope}
+                    2PVZ_k\le C V^d .
+\end{equation}
+\begin{itemize}
+\item For $k\le128$ use $G(k)\le18\cdot128^2+352d+2430$
+and $H_0^d\le9V^d$ as in Appendix~\ref{app:drake}.
+Subtracting $18PV(18\cdot128^2+352d+2430)$ from $C$
+gives a polynomial with nonnegative coefficients in $d-2000$.
+\item For $128\le k<d$ the sign of $Z_{k+1}-Z_k$ is that of
+$(36k-45)(d+73)-4G(k)$. For $d\ge2k+2$ this is nonnegative:
+expand with $d=2k+7+x,\ k=128+y$ or $d=2k+2+x,\ k=400+y$,
+which together cover the range. For $d\le2k$ the sign is
+nonpositive: substitute $d=k+1+n,\ k=n+1+z$ and use
+$z(n+z)\ge40z$. Thus only the two middle ranks remain.
+\item Put $F=9d^2+641d+4860$, $r=\lfloor d/2\rfloor$.
+For even $d$, $2G(r)=F$. For odd $d$ we have
+\[
+ 2H_0G(r)-VF=15264-32d,\qquad
+ 2QG(r+1)-VF=-13662-22d .
+\]
+Both are nonpositive in range. Since $QH_0=V^2-4$,
+$2Z_k\le FV^d$ at either middle rank. Finally $C-PVF$
+has nonnegative coefficients in $d-2000$.
+\end{itemize}
+This proves~\eqref{eq:shrike-envelope}.
+Apply it to~\eqref{eq:shrike-window}, after multiplying by $2V$:
+\[
+      180Q(dV+450)(4V)^d\le m C(2V)^d .
+\]
+Cancellation proves Theorem~\ref{th:shrike} for $d\ge2000$.
+Below this range use Theorem~\ref{th:grebe}, since
+$40(d+26)\le39(d+80)$ for $d\le2080$.

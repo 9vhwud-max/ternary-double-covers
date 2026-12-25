@@ -1209,6 +1209,80 @@ def _shared_triples(words, mass):
     return totals
 
 
+def shrike():
+    # The 4096 cube inequalities, exact rational pivots, and boundary ranks.
+    from fractions import Fraction
+
+    flags = (
+        (1, 43, (0, 0, 1, -2, -1, 2, 0, 0)),
+        (1, 7, (0, 0, 2, -3, -2, 3, 0, 0)),
+        (1, 4, (2, -3, 0, 1, 0, 1, -3, 3)),
+        (0, 18, (0, 0, 4, -1, -4, 1, 0, 0)),
+        (0, 21, (0, 3, 2, -1, 2, -1, 4, -1)),
+        (1, 1, (3, -3, 0, 1, 0, 1, -2, -1)),
+        (1, 6, (3, -4, 0, 1, 0, 1, -3, 4)),
+        (0, 6, (0, 3, 3, -1, 3, -1, 4, -1)),
+        (0, 17, (0, 4, 2, -1, 2, -1, 4, -1)),
+        (1, 16, (4, -4, 0, 1, 0, 1, -3, 1)),
+        (1, 16, (0, 1, 0, 0, 0, 0, 1, -4)),
+    )
+    for mask in range(4096):
+        def edge(v, i):
+            col = v & ((1 << i)-1) | (v >> (i+1)) << i
+            return (mask >> (4*i+col)) & 1
+
+        slack = 0
+        for v in range(8):
+            for i in range(3):
+                j, k = (i+1) % 3, (i+2) % 3
+                x, y, z = edge(v,i), edge(v,j), edge(v,k)
+                a, b = edge(v ^ (1 << i), j), edge(v ^ (1 << i), k)
+                c, e = edge(v ^ (1 << j), i), edge(v ^ (1 << k), i)
+                s, t = 4*y+2*a+c, 4*z+2*b+e
+                turn = (1-x)*(1-y)*a*c
+                slack += (892*x + 1021*x*y*a*c - 1500*x*y
+                          + 1400*z*turn - 141*(1-z)*turn)
+                slack -= sum(m*r[s]*r[t] for f,m,r in flags if f == x)
+        assert slack >= 0, (mask,slack)
+
+    def eliminate(form, size, steps):
+        # Symmetric matrix of the form in the indicated variable order.
+        basis = [[int(i == j) for j in range(size)] for i in range(size)]
+        A = [[Fraction(form(*[a+b for a,b in zip(x,y)]) - form(*x) - form(*y), 2)
+              for x in basis] for y in basis]
+        for _ in range(steps):
+            assert A[0][0] > 0
+            A = [[row[j] - row[0]*A[0][j]/A[0][0] for j in range(1,len(A))]
+                 for row in A[1:]]
+        assert all(x >= 0 for row in A for x in row)
+
+    for lose in (0, 1):
+        for above in (0, 1):
+            def light(l, q, u, k):
+                t = lose*q
+                return (1728000*(l*l+4*k*k) + 1296000*q*q + 829440*u*(q+u)
+                        - 6652800*k*l - 3375*l*(128*(q-t)+20*u)
+                        - 770688*k*q - 1612800*t*(k-q)
+                        - 44800*above*(3*q-2*k)*k - 414720*u*k)
+            eliminate(light, 4, 4)
+    for p, beta in ((91,1),(64,0)):
+        def heavy(l, a, y):
+            k = a+y
+            return (1728000*(l*l+4*k*k)+103680*beta*a*a-6652800*k*l
+                    -3375*l*p*a-506880*y*y-414720*a*y)
+        eliminate(heavy, 3, 1)
+
+    for d in (2000,2001,2080,2081):
+        P, Q, V, H = d+81, d+73, d+75, d+77
+        def rank(k):
+            return (18*k*k-63*k+352*d+2430)*Q**k*H**(d-k)
+        peak = max(rank(d//2), rank((d+1)//2))
+        assert all(rank(k) <= peak for k in range(d+1))
+        assert 2*P*V*peak <= 9*Q*(d*V+450)*(d+80)*V**d
+    assert 39*(2080+80) == 40*(2080+26)
+    assert 39*(2081+80) < 40*(2081+26)
+
+
 def tanager():
     """Appendix DW: check the rounding, projections and rank certificates."""
     def up(x, y):
@@ -6313,6 +6387,7 @@ if __name__ == "__main__":
     stilt()
     curlew()
     tanager()
+    shrike()
     linnet()
     kestrel()
     sora()
