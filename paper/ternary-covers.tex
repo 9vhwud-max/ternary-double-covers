@@ -54,7 +54,7 @@ four-dimensional optimizers into exactly fourteen equivalence classes.
 Every five-dimensional optimum has the same pair-support table
 up to permutation, with rank vector $(0,3,16,4,12,6)$.
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,145,270,504,942,1769,3335,6314$ for dimensions six through
+$78,146,273,510,942,1769,3335,6314$ for dimensions six through
 thirteen and $12000,22873,43756$ in the next three dimensions. These bounds and the classification
 have Lean~4 proofs. With at most eight active projections we prove
 $m>2^d$ in arbitrary dimension. In dimension nine a nonconstant price separates
@@ -350,6 +350,9 @@ $(x_0,x_1,x_2,x_3)=(0,3,10,11)$ in dimension five and leaves
 one possible rank profile through rank four at $10m-W=22$ in dimension six.
 Appendix~\ref{app:osprey} excludes that profile by coupling the
 three letters of each matched direction, proving $10m-W\ge23$.
+Appendix~\ref{app:wigeon} rounds the section-sum inequality
+at every intermediate dimension, giving $146,273,510$ in
+dimensions seven through nine.
 The general conjecture remains
 open in this work.
 Appendix~\ref{app:code}
@@ -782,5 +785,6 @@ different directions through the same window.
 \input{finch.tex}
 \input{merlin.tex}
 \input{osprey.tex}
+\input{wigeon.tex}
 \input{verification.tex}
 \end{document}

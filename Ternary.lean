@@ -181,10 +181,13 @@ import Ternary.MartinUniform
 import Ternary.FinchSieve
 import Ternary.MerlinTop
 import Ternary.OspreyBill
+import Ternary.WigeonNine
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Wigeon.first`, `second`, `seven_price`: two six-axis prices and a seven-axis price.
+* `Ternary.Wigeon.lower7`, `lower8`, `lower9`: 146, 273, 510 by rounding section sums before lifting.
 * `Ternary.Osprey.no_mixed_cycle`, `balanced`: a five-axis obstruction and six-axis incidence rigidity.
 * `Ternary.Osprey.twenty_two`, `depth`: exclude the last depth-22 row.
 * `Ternary.Merlin.at_ten`, `five`: exclude 11 triples and deduce the new price 82.

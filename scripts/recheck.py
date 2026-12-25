@@ -1209,6 +1209,47 @@ def _shared_triples(words, mass):
     return totals
 
 
+def wigeon():
+    # Each price is (dimension, low-to-high coefficients, lower bound).
+    def lift(d, price):
+        k, w, b = price
+        w = w+[0]*(k+1-len(w))
+        for i in range(k+1, d+1):
+            w = [(i-j)*(w[j] if j < i else 0)+2*j*(w[j-1] if j else 0)
+                 for j in range(i+1)]
+            b *= 3*i
+        return w, b
+
+    def test(d, v, n, sources):
+        w = [0]*(d+1)
+        b = 0
+        for z, p in sources:
+            fees, low = lift(d, p)
+            w = [x+z*y for x, y in zip(w, fees)]
+            b += z*low
+        c = v*2**(d-1)
+        r = 2*3**d
+        slack = [c*(d-2-i)+v*2**i-x for i, x in enumerate(w)]
+        check(min(slack) >= 0 and (b-v*r+c-1)//c == n, (d, w, b))
+        print('wigeon:', d, 'rhs', b, 'slack', slack, 'depth', n)
+        return (d, [2**i+2**(d-1)*(d-2-i) for i in range(d+1)],
+                r+2**(d-1)*n)
+
+    p, q = (6, [51, 38, 20, 8], 494), (6, [129, 98, 68, 40, 16], 2194)
+    r = (7, [1047, 558, 244, 72], 6890)
+    h7, h8 = (7, [21, 18, 6], 126), (8, [24, 18, 6], 144)
+    h9 = (9, [27, 22, 6], 162)
+    d7 = test(7, 10, 103, [(1, p), (2, q), (1, r)])
+    d8 = test(8, 540, 306, [(9, p), (12, r), (90, d7),
+                             (64, h7), (528, h8), (3444, (8, [3, 2], 6))])
+    test(9, 3780, 788, [(9, p), (15, r), (152, h7), (1536, h8),
+                        (14800, h9), (46696, (9, [3, 2], 6)), (540, d8)])
+    m = 78
+    for d, n, target in [(7, 103, 146), (8, 306, 273), (9, 788, 510)]:
+        m = (3*d*m+n+2*d-3)//(2*d-2)
+        check(m == target, (d, m))
+
+
 def osprey():
     bent, skew = '0230340000', '0230430000'
     rows = _shared_triples((bent, skew), 8)
@@ -4955,6 +4996,7 @@ if __name__ == "__main__":
     finch()
     merlin()
     osprey()
+    wigeon()
     linnet()
     kestrel()
     sora()

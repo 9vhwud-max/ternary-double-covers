@@ -7559,3 +7559,15 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Osprey.readout
 #print axioms Ternary.Osprey.widths
 #print axioms Ternary.Osprey.rounds
+#print axioms Ternary.Wigeon.depth8
+#print axioms Ternary.Wigeon.lower8
+#print axioms Ternary.Wigeon.depth9
+#print axioms Ternary.Wigeon.lower9
+#print axioms Ternary.Wigeon.near
+#print axioms Ternary.Wigeon.seven_price
+#print axioms Ternary.Wigeon.sections
+#print axioms Ternary.Wigeon.round_down
+#print axioms Ternary.Wigeon.depth7
+#print axioms Ternary.Wigeon.lower7
+#print axioms Ternary.Wigeon.first
+#print axioms Ternary.Wigeon.second
