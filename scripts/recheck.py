@@ -1209,6 +1209,120 @@ def _shared_triples(words, mass):
     return totals
 
 
+def bittern():
+    # An independent enumeration, with a different pair order and no
+    # symmetry reduction of the triples. Generate the 60 labels by orbits.
+    from itertools import combinations, permutations
+
+    axes = range(5)
+    edges = list(combinations(axes, 2))
+    faces = list(combinations(axes, 3))
+    six = list(combinations(range(4), 2))
+    labels = set()
+    for x in [(0, 0, 0, 3, 4, 3, 0, 0, 0, 0),
+              (0, 0, 0, 3, 4, 0, 0, 0, 0, 3),
+              (0, 0, 2, 3, 4, 0, 0, 0, 0, 0),
+              (0, 0, 2, 3, 0, 2, 0, 2, 0, 0)]:
+        for r in permutations(range(4)):
+            labels.add(tuple(x[i] for i in r) + tuple(
+                x[4+six.index(tuple(sorted((r[i], r[j]))))] for i, j in six))
+    check(len(labels) == 60, labels)
+
+    def gate(v, p, q):
+        other = [i for i in axes if i != v]
+        ext = tuple(combinations(other, 2))
+        a = [0]*4 + [p[e] for e in ext]
+        b = ([p[tuple(sorted((v, i)))] for i in other]
+             + [q[tuple(sorted(e+(v,)))] for e in ext])
+        top = [u+w for u, w in zip(a, b)]
+        total = [u+w for u, w in zip(top, b)]
+        bill = 6*sum(total[:4])+4*sum(total[4:])
+        if bill < 124:
+            return False
+        if bill >= 140 or any(min(top[i], top[13-i]) >= 4 for i in range(4, 7)):
+            return True
+        if bill < 132:
+            return False
+        bank = [x for x in labels if all(t <= r for t, r in zip(x, top))]
+        return any(all(u+v <= w for u, v, w in zip(x, y, total))
+                   for x in bank for y in bank)
+
+    def price(p, u, n):
+        edges = [e for e in combinations(u, 2) if p[e]]
+        k = sum(p[e] for e in edges)
+        if not edges:
+            return 4*max(0, min(n-2, 3))
+        if len(edges) == 3:
+            return 0
+        if len(edges) == 2:
+            return 2*((k+2*n)//3)
+        if k == 2 and n <= 2:
+            return 2*n
+        m = k+2*n
+        return min(12, 4*(m//4)+2*(m % 4 == 3))
+
+    maps = [[edges.index(tuple(sorted((r[i], r[j])))) for i, j in edges]
+            for r in permutations(axes)]
+    omitted = [list(set(axes)-set(f)) for f in faces]
+    found = []
+
+    def pair_rows(c):
+        def step(x, n):
+            if len(x) == 10:
+                if any(max(x[h] for h, e in enumerate(edges) if j in e) < 3
+                       for j in axes):
+                    return
+                if all(x >= tuple(x[k] for k in a) for a in maps):
+                    yield x
+                return
+            hi = n if not x else min(n, x[0])
+            for v in range(n if len(x) == 9 else 0, hi+1):
+                if v != 1:
+                    yield from step(x+(v,), n-v)
+        yield from step((), c)
+
+    for c, t in [(13, 8), (15, 5), (17, 2)]:
+        for x in pair_rows(c):
+            p = dict(zip(edges, x))
+            d = [sum(x[j] for j, e in enumerate(edges) if i in e) for i in axes]
+            caps = [v+t+c//2-15
+                    for i, v in enumerate(d)]
+            if min(caps) < 0:
+                continue
+            need = 8*x.count(0)
+            pay = [[5*price(p, f, n)-12*n for n in range(t+1)] for f in faces]
+            budget = sum(max(row) for row in pay)+12*t-5*need
+            if budget < 0:
+                continue
+            losses = [[max(row)-v for v in row] for row in pay]
+            entries = []
+
+            def go(j, n, money):
+                if j < 10:
+                    u, v = omitted[j]
+                    for r in range(n if j == 9 else 0, min(n, caps[u], caps[v])+1):
+                        if losses[j][r] > money:
+                            continue
+                        entries.append(r)
+                        caps[u] -= r
+                        caps[v] -= r
+                        go(j+1, n-r, money-losses[j][r])
+                        caps[v] += r
+                        caps[u] += r
+                        entries.pop()
+                    return
+
+                q = dict(zip(faces, entries))
+                if all(gate(i, p, q) for i in axes):
+                    found.append((x, tuple(entries)))
+
+            go(0, t, budget)
+    check(not found, found)
+    for a, b, c, t, e in [(0, 3, 11, 22, 17), (0, 5, 8, 21, 20), (2, 0, 14, 15, 24)]:
+        check(81*a+82*b+68*c+48*t+32*e < 2610, (a, b, c, t, e))
+    print('bittern: no two-point leaves; three more six-axis exclusions')
+
+
 def albatross():
     # Independent count of low-price arrays. The geometric exclusions
     # at the five leaves are proved on actual restrictions in Lean.
@@ -5529,6 +5643,7 @@ if __name__ == "__main__":
     ouzel()
     sandpiper()
     albatross()
+    bittern()
     linnet()
     kestrel()
     sora()

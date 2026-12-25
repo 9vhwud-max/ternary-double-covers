@@ -1,0 +1,150 @@
+\section{A repeated point forces the same strict gap}\label{app:bittern}
+
+Retain $(a,b,c,t,e)=(x_0,x_1,x_2,x_3,x_4)$, the pair and
+triple arrays $p,q$ and the four-dimensional label price $P$ of
+Appendix~\ref{app:albatross}. All counts include repetitions.
+
+\begin{theorem}\label{th:bittern}
+In dimension five, if $a=2$ and $b=0$, then
+\[
+             3c+2t\ge59,\qquad m+x_5\ge47 .
+\]
+For arbitrary exact double covers we have
+\begin{align*}
+   27a+22b+12c+8t&\ge290 &&(d=5),\\
+   81a+82b+68c+48t+32e&\ge2610 &&(d=6).
+\end{align*}
+In particular $Q=14a+10b+6c+3t+e\ge180$ in dimension six.
+There are only seven remaining numerical alternatives below $182$.
+\end{theorem}
+
+\subsection{Preserving the labels under suspension}
+
+At $(a,b)=(2,0)$ the two points coincide, as in
+Appendix~\ref{app:hazel}. Suspend the cover by adding a first
+coordinate $s$. Replace the two point occurrences by the three
+lines on this coordinate through that point. Replace every
+other box by its products with $\{0\}$ and with $\{1,2\}$.
+This gives an exact double cover with three lines and no points.
+Every pair and triple count on the old axes is preserved:
+only the product with $\{0\}$ contributes. For the new labels,
+\[
+                 p_{si}=0,\qquad q_{sij}=p_{ij}.
+\]
+Every old vertex has an incident pair of weight at least three by
+\texttt{Wagtail.choose\_aim}; the new axis cannot serve as that
+neighbour. No pair has weight one by \texttt{Wren.no\_lone\_pair}.
+
+Write $D=8|\{ij:p_{ij}>0\}|$, counting unordered edges on the
+old axes. Use the prices $\Phi,K$ of Appendix~\ref{app:finch}
+with $z=0$ throughout. Then, on the original five axes,
+\begin{equation}\label{eq:bittern}
+              80\le D+\sum_{i<j<k}\Phi_{ijk}.
+\end{equation}
+Indeed, retain only the demand between old axes by
+\texttt{Skylark.core\_demand}. Its ordered total is $8\cdot5\cdot4$.
+The occupied edges pay $2D$. On each unordered triple the sum of
+the six remaining directed payments is at most twice the price
+by \texttt{Finch.budget}. The trimming operation of
+Appendix~\ref{app:skylark} commutes with that six-term sum.
+A triple $sij$ is trimmed to zero if $p_{ij}>0$; otherwise all
+three edges and the triple itself have weight zero, so its price
+is zero anyway. Divide by two. In particular, a positive
+$p_{ij}$ cannot be used again to pay for an old gap via $sij$.
+
+\subsection{A matching or two minimum labels}
+
+Cut the original cover on any axis $i$. The three point counts
+are $2,0,0$ in some order. On the four remaining axes put
+\[
+ A_i=((0)_j,(p_{jk})_{j<k}),\qquad
+ B_i=((p_{ij})_j,(q_{ijk})_{j<k}),\qquad
+ U=A_i+2B_i,\quad V=A_i+B_i.
+\]
+Let $z$ label the section with the repeated point, and $x,y$ the
+two other sections. Entrywise we have
+$x+y+z=U$ and $x,y,z\le V$. In particular $P(U)\ge124$:
+each point-free section costs at least $46$ and the point
+section costs at least $32$.
+
+If $P(z)=32$, it has no lines and the sum of its pair weights
+at each vertex is four by \texttt{Zinc.pattern}. One edge out
+of the first vertex has weight four by
+\texttt{Albatross.at\_center}. Its two endpoints are saturated,
+so the opposite edge must also have weight four. Thus $V$
+dominates a fourfold perfect matching. If this fails, then
+$P(z)\ge40$. In that case $P(U)\ge132$, and if also
+$P(U)<140$ both $x,y$ must cost exactly $46$. Require two
+possibly equal entries of the sixty-label catalogue of
+Appendix~\ref{app:albatross}, both bounded by $V$, with sum
+bounded by $U$. These are necessary tests only.
+
+\subsection{Finite check and lift}
+
+Suppose $m+x_5=46$. The weight identity gives $3c+2t=55$,
+and \texttt{Petrel.paid} gives $c\ge13$. This leaves
+\[
+                    (c,t)=(13,8),(15,5),(17,2).
+\]
+For each case enumerate pair tables with sum $c$ satisfying the
+edge tests above. Take a lexicographically maximal pair word under
+relabelling, in the order $01,02,03,12,13,23$, $04,14,24,34$. Only some comparisons with other
+permutations are needed in the formal check. Enumerate triple
+tables of sum $t$ subject to \eqref{eq:bittern}, imposing the
+same five cut tests on these two tables. Two bounds make this
+short. Each assigned triple consumes the nonnegative amount
+$K+12q-5\Phi$ from $5D+\sum K+12t-400$. Moreover, if
+$d_i=\sum_{j\ne i}p_{ij}$, then
+\[
+ \sum_{i\notin T}q_T\le \lfloor c/2\rfloor+t+d_i-15
+\]
+by $P(U)\ge124$ and odd $c$. No table passes. The three
+finite statements \texttt{safe13}, \texttt{safe15},
+\texttt{safe17} use kernel reduction, without a list of
+survivors supplied by an external program.
+
+Since $m+x_5\ge46$ always, this proves the strict bound, and
+the rank inequality follows by the weight identity.
+For the unrestricted bound add $12a+8b$ to
+$15a+14b+12c+8t\ge250$. When $3a+2b<10$ the only possible
+profiles are $(0,3),(2,0)$ by parity and the minimum line count
+at $a=0$. Both now have the stronger right side $266$.
+Sum the resulting price over all eighteen cuts in dimension
+six and divide by two. Its left side at
+\[
+             (0,3,11,22,17),\quad(0,5,8,21,20),\quad
+             (2,0,14,15,24)
+\]
+is respectively $2594,2602,2602$. Removing these leaves
+\[
+\begin{array}{c|rrrrr}
+ Q & a & b & c & t & e\\\hline
+ 180&0&3&13&17&21\\
+ 180&0&5&8&19&25\\\hline
+ 181&0&3&11&22&19\\
+ 181&0&3&15&12&25\\
+ 181&0&3&17&5&34\\
+ 181&0&5&10&14&29\\
+ 181&0&7&5&16&33
+\end{array}
+\]
+No existence claim is made about these rows.
+
+\subsection{Two incidence bounds at size 511}
+
+For an eight-dimensional section let $r=(313-\Delta_8)_+$
+and let $N$ count ordered two-step restrictions ending at a
+row of the table. Since $(182-Q)_+\le2[Q<182]$, the budget
+in Appendix~\ref{app:dunlin} gives $34r\le N$. Keeping the
+constant in the same estimate also gives $120r\le N+86$:
+for $\Delta_8<313$ use
+$504\cdot182-240\Delta_8-16780=240r-172$, and otherwise $r=0$.
+Consequently in dimension nine at $m=511$, with $s=W_9-7371$,
+the number $H$ of ordered three-step restrictions ending at one
+of the seven rows satisfies
+\[
+        H\ge\max\{238+476s,\;1680s-1482\}.
+\]
+Indeed, sum both estimates over the $27$ sections and use
+$\sum r\ge7+14s$. This improves the incidence requirement;
+it does not rule out $511$ boxes.

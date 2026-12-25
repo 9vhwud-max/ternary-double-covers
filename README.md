@@ -18,6 +18,12 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维双点情形与六维的七行候选（[附录 DP](paper/bittern.tex)）
+
+五维恰二覆盖若恰有两个点盒且没有线盒，则 [$3x_2+2x_3\ge59$，等价于 $m+x_5\ge47$](Ternary/BitternBound.lean)。一条新约束来自[带点的四维切片](Ternary/BitternMatching.lean)：若它恰好取到最低价格，就必须同时有两条互不相交的四重边。
+
+六维价格 $Q=14x_0+10x_1+6x_2+3x_3+x_4$ 因此至少为 180，低于 182 的必要候选由 10 行缩至 7 行。若九维存在 511 盒覆盖，令 $s=W_9-7371$，则[有序三步限制中至少 $\max(238+476s,1680s-1482)$ 次](Ternary/BitternBill.lean) 落到这七行之一。这是必要条件，尚未排除 511 盒，也未解决一般猜想。
+
 ## 五维三线情形的严格下界（[附录 DO](paper/albatross.tex)）
 
 对任意五维恰二覆盖，若没有点盒且恰有三个线盒，则 [$3x_2+2x_3\ge56$，等价于 $m+x_5\ge47$](Ternary/AlbatrossFinal.lean)。这里 $x_k$ 表示恰有 $k$ 个双元素侧的盒数，重复盒按出现次数计。
@@ -1012,7 +1018,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7921 个声明的公理依赖。7166 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，144 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，336 个仅用 `propext`，1 个仅用 `Quot.sound`，227 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8031 个声明的公理依赖。7213 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，145 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，340 个仅用 `propext`，1 个仅用 `Quot.sound`，285 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1039,6 +1045,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DP](paper/bittern.tex) proves $3x_2+2x_3\ge59$ for two points and no lines in dimension five. The six-dimensional price is at least 180. Only seven numerical alternatives below 182 remain. A 511-box cover in dimension nine would need at least 238 ordered restrictions ending at these alternatives.
 
 [Appendix DO](paper/albatross.tex) proves that every five-dimensional cover with no points and three lines satisfies $3x_2+2x_3\ge56$, or equivalently $m+x_5\ge47$. Ten numerical rows remain below the six-dimensional price 182; none is asserted to be realizable.
 

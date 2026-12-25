@@ -907,6 +907,15 @@ actual sections uses \texttt{observed}, \texttt{isolated} and
 \texttt{no\_cross}. The conclusions are \texttt{rank\_gap},
 \texttt{weight}, \texttt{six} and \texttt{remaining}.
 
+In Appendix~\ref{app:bittern}, \texttt{Bittern.raise} and
+\texttt{account} preserve the old labels and remove the
+artificial centre. The matching is formalized by
+\texttt{point\_cut}. The kernel checks \texttt{safe13},
+\texttt{safe15}, \texttt{safe17} are applied to actual
+covers by \texttt{impossible}. See \texttt{rank\_gap},
+\texttt{weight}, \texttt{six}, \texttt{remaining} and
+\texttt{obstacle} for the bounds.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

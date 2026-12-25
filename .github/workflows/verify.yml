@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7166
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7213
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -776,8 +776,71 @@ jobs:
           grep -Fxq "'Ternary.Albatross.key12_2_3' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Albatross.band12_2' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Albatross.safe12' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 7921
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 7921
+          grep -Fxq "'Ternary.Bittern.after' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bittern.sum_tail' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bittern.noCharge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_0_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_1_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_1_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_2_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_3_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_3_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_4_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_5_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_5_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_6_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_7_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key15_8_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band15_8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.safe15' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.leaf' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.splice' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.sealedBand' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.link' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.axis_above' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bittern.raise_star' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_0_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_1_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_2_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_3_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_4_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_5_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_6_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_7_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_8_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_9_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_9' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key17_10_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band17_10' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.safe17' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key13_0_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band13_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key13_1_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band13_1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key13_2_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band13_2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.key13_3_0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.band13_3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bittern.safe13' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 8031
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8031
 
   independent-checks:
     runs-on: ubuntu-latest
