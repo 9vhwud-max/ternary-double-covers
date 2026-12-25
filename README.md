@@ -18,6 +18,16 @@ $(3d+44)f(d)\ge57\cdot2^d.$
 
 **原猜想尚未解决。** 目前在 $1\le d\le8$ 已严格证明 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除五维十盒临界行（[附录 DF](paper/merlin.tex)）
+
+五维 $(x_0,x_1,x_2)=(0,3,10)$ 强制 $x_3\ge13$，不限覆盖总大小。
+[Lean 内核穷举](Ternary/MerlinCases.lean)保留所有切片共有的十个三轴重数，
+再用[单轴定价](Ternary/MerlinPivot.lean)和[三个字母的相容性](Ternary/MerlinBridge.lean)排除剩余六行。
+
+[无条件秩不等式](Ternary/MerlinTop.lean)：
+五维 $7a+6b+4c+2t\ge82$；六维 $42a+44b+40c+30t+16e\ge1476$。
+六维 $10m-W=22$ 时只剩 $(a,b,c,t,e)=(0,3,11,20,20)$，不表示这行可以实现。
+
 ## 带标号的支撑约束（[附录 DE](paper/finch.tex)）
 
 [任意两轴的九个切片](Ternary/FinchPair.lean)给出逐方向取整的必要条件，
@@ -924,7 +934,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7345 个声明的公理依赖。6732 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，313 个仅用 `propext`，1 个仅用 `Quot.sound`，114 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 7381 个声明的公理依赖。6757 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，138 个仅用 `propext` 和 `Quot.sound`，47 个仅用 `propext` 和 `Classical.choice`，318 个仅用 `propext`，1 个仅用 `Quot.sound`，120 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -951,6 +961,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DF](paper/merlin.tex) excludes (0,3,10,11) at every size in dimension five. The new universal price 7a + 6b + 4c + 2t ≥ 82 leaves a single six-axis candidate through rank four when 10m − W = 22.
 
 [Appendix DE](paper/finch.tex) retains labelled supports: a two-axis floor inequality for every double cover and triangle prices for the three-line case. At (0,3,10,11) in five dimensions the linear test leaves six possible pair tables up to relabelling.
 

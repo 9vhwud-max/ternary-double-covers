@@ -179,10 +179,13 @@ import Ternary.DipperDepth
 import Ternary.MagpieOdd
 import Ternary.MartinUniform
 import Ternary.FinchSieve
+import Ternary.MerlinTop
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Merlin.at_ten`, `five`: exclude 11 triples and deduce the new price 82.
+* `Ternary.Merlin.six`, `last`: six-axis lift, one candidate at depth 22.
 * `Ternary.Finch.pair_budget`, `capacity`, `capital_bound`: labelled support tests.
 * `Ternary.Finch.normal_form`: six possible pair tables at (0,3,10,11) in five axes.
 * `Ternary.Martin.all_costs`, `two_points`: a second slope improvement for d ≥ 9.

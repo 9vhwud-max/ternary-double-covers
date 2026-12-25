@@ -847,6 +847,12 @@ and \texttt{capital\_bound} for both support inequalities, and
 \texttt{normal\_form} for the deduction of the six tables.
 The finite implication \texttt{sift} uses kernel reduction.
 
+Appendix~\ref{app:merlin} is formalized in \texttt{Merlin}.
+The six kernel checks in \texttt{MerlinCases} feed
+\texttt{support\_tables}, followed by \texttt{no\_spoke} and
+\texttt{no\_bridge}. See \texttt{at\_ten}, \texttt{five},
+\texttt{six} and \texttt{last} for the resulting inequalities.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

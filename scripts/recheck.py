@@ -1151,6 +1151,71 @@ def cedar(orbits):
     print('Appendix BV: all-67 branch: 212 candidate third layers, zero pass all five cuts')
 
 
+def merlin():
+    # Independent replay on ten shared triple entries; no per-row relabelling.
+    from itertools import combinations
+    axes = range(5)
+    pairs = list(combinations(axes, 2))
+    triples = list(combinations(axes, 3))
+    totals = []
+
+    def price(p, u, n):
+        edges = [e for e in combinations(u, 2) if p[e]]
+        k = sum(p[e] for e in edges)
+        if not edges:
+            return 4*max(0, min(n-2, 3))
+        if len(edges) == 3:
+            return 0
+        if len(edges) == 2:
+            return 2*((k+2*n)//3)
+        if k == 2 and n <= 2:
+            return 2*n+int(4 in edges[0])
+        if 4 in edges[0]:
+            return 2*(k//2+n)
+        m = k+2*n
+        return min(12, 4*(m//4)+2*(m % 4 == 3))
+
+    def test(w):
+        p = dict(zip(pairs, map(int, w)))
+        need = sum(6 if j == 4 else 8 for (i, j), t in p.items() if not t)
+        payments = [[price(p, u, n) for n in range(12)] for u in triples]
+        roof = [max(5*v-12*n for n, v in enumerate(row)) for row in payments]
+        table = []
+
+        def search(r, t, b):
+            if b < 0:
+                return
+            if r == 10:
+                q = dict(zip(triples, table))
+                for i, k in pairs:
+                    s = 3*(k == 4)+2*p[i, k]
+                    for j in axes:
+                        if j in (i, k):
+                            continue
+                        a = p[tuple(sorted((i, j)))] + p[tuple(sorted((j, k)))]
+                        s += (3*(j == 4)+2*a+4*q[tuple(sorted((i, j, k)))])//3
+                    if s < 9:
+                        return
+                totals.append((w, ''.join(map(str, table))))
+                return
+            for n in (range(t+1) if r < 9 else [t]):
+                table.append(n)
+                search(r+1, t-n, b-roof[r]+5*payments[r][n]-12*n)
+                table.pop()
+        search(0, 11, sum(roof)+132-5*need)
+
+    for p in ('0030400003', '0030400300', '0040400002',
+              '0040400011', '0040400200', '0040401010'):
+        test(p)
+    check(totals == [('0040400002', s) for s in ('0040502000', '0050402000')]
+          + [('0040400200', s) for s in ('1250000003', '2150000003',
+                                         '2240000003', '2250000002')], totals)
+    costs = [132+40*c+30*t+16*e for c, t, e in
+             [(11, 20, 20), (11, 22, 15), (13, 17, 19)]]
+    check(costs == [1492, 1472, 1466], costs)
+    print('merlin: six shared tables before the letter tests; costs', costs)
+
+
 def finch():
     # Independent check of the five-axis projection, not a realization test.
     from itertools import combinations, permutations
@@ -4869,6 +4934,7 @@ if __name__ == "__main__":
     magpie()
     martin()
     finch()
+    merlin()
     linnet()
     kestrel()
     sora()

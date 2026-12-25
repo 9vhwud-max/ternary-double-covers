@@ -1,0 +1,120 @@
+\section{Closing the ten-pair case}\label{app:merlin}
+
+\begin{theorem}\label{th:merlin}
+In every five-dimensional exact double cover,
+\[
+   (x_0,x_1,x_2)=(0,3,10)\quad\Longrightarrow\quad x_3\ge13 .
+\]
+Without restrictions on the first three ranks,
+\begin{align}
+ 7x_0+6x_1+4x_2+2x_3&\ge82 &&(d=5),\label{eq:merlin-5}\\
+ 42x_0+44x_1+40x_2+30x_3+16x_4&\ge1476 &&(d=6).\label{eq:merlin-6}
+\end{align}
+In particular at $d=6$, equality $10m-W=22$ is equivalent
+among covers to $(x_0,\ldots,x_4)=(0,3,11,20,20)$.
+\end{theorem}
+
+\subsection{Shared triple counts}
+
+Use the notation of Appendix~\ref{app:finch}. Suppose
+$(a,x_1,c)=(0,3,10)$. Then $3c+2t\ge52$ by
+Appendix~\ref{app:zinc}, and $t$ is odd by volume modulo $16$.
+It suffices to rule out $t=11$. For each of the six pair tables
+in Corollary~\ref{cor:finch}, we now consider ten common
+multiplicities in the order
+\[
+             012,013,014,023,024,034,123,124,134,234 .
+\]
+Apply Theorem~\ref{th:finch-pair} to all ten pairs and
+\eqref{eq:finch-label} to all ten triples together. The following
+is the full list left by these tests. There is no additional
+symmetry reduction on the triple entries.
+\[
+\begin{array}{c|rrrrrrrrrr}
+ &012&013&014&023&024&034&123&124&134&234\\\hline
+ C&0&0&4&0&5&0&2&0&0&0\\
+ C&0&0&5&0&4&0&2&0&0&0\\
+ E&1&2&5&0&0&0&0&0&0&3\\
+ E&2&1&5&0&0&0&0&0&0&3\\
+ E&2&2&4&0&0&0&0&0&0&3\\
+ E&2&2&5&0&0&0&0&0&0&2
+\end{array}
+\]
+Here are reproduction details for the finite implication.
+Start with the slack in the last column of Corollary~\ref{cor:finch}.
+In order $124,023,123,034,012,013,014,024,234,134$ try each
+entry from zero to the remaining total, using the remainder
+itself for the last entry. Subtract $K+12q-5\Phi$ at each step.
+Every subtraction is nonnegative, and fitting the initial slack
+is exactly \eqref{eq:finch-label} since $\sum q=11$. Thus one
+can stop a branch as soon as it exceeds the budget. At the
+leaves test the ten pair inequalities. The six evaluations
+\texttt{siftA} through \texttt{siftF} use Lean kernel reduction.
+The implication from actual covers, including the validity of
+the early exits, is \texttt{Merlin.support\_tables}.
+
+\paragraph{The two rows of type C.}
+Write $d_i=\sum_jp_{ij}$ and $t_i$ for the sum of the triple
+entries through $i$. In fact every five-dimensional cover
+and every axis $i$ satisfy
+\[
+ 138\le7a+6x_1+4c+8(b_i+d_i+t_i).
+\]
+Sum $7a'+6b'+4c'\ge46$ on the three sections, using sums
+$a+2b_i$, $x_1-b_i+2d_i$ and $c-d_i+2t_i$ respectively.
+For both C rows, $b_3=0$, $d_3=6$, $t_3=2$, giving only $122$.
+
+\subsection{One path on three letters}
+
+All four E rows are excluded by cutting axis $2$. We give the
+argument in detail because individual tests on unlabelled ranks
+miss this obstruction. Each section has no points. Its only
+possible line counts are $A,B,C$ in directions $1,3,4$;
+its only possible pair counts are $X,Y,Z$ on $01,03,34$,
+respectively. In particular the available edges form the path
+$1,0,3,4$. Using the three letters $w$, we have
+\[
+ A_w\le4,\quad B_w\le2,\quad B_w\ne1,\quad
+ \sum B_w=4,\quad X_w\le2,\quad \sum Y_w=4,\quad \sum Z_w\le6.
+\]
+Indeed the old weights on $12,23$ are $4,2$. On $01$ there
+are only the contributions from $012$, on $03$ only the old
+four, and on $34$ only the contributions from $234$. The old
+three lines give $C=3$ on one letter and zero on the other two.
+
+Write $R(u,p)$ for the row allowance of Appendix~\ref{app:wren}
+when the row is blank and the section has no points:
+\[
+ R(u,p)=
+ \begin{cases}
+ 0 & u+p<3\ \text{or}\ u+2p=4,\\
+ \lfloor(u+2p)/3\rfloor&\text{otherwise}.
+ \end{cases}
+\]
+On either letter with $C=0$, row $0$ needs three units.
+Direction $1$ supplies at most two since $A+2X\le8$.
+Consequently $R(B,Y)>0$, requiring $Y\ge2$ and, at $Y=2$,
+$B=2$. Row $4$ likewise needs $R(B,Z)>0$, so $Z\ge2$.
+The two letters therefore exhaust both $Y$ and $B$.
+On the letter with $C=3$ we have $Y=B=0$ and $Z\le2$.
+Since the total line count is odd, $A$ is now even. Thus
+$R(A,0)=0$, and row $3$ would need $R(3,Z)\ge3$, impossible.
+This proves the exclusion at every size.
+
+\subsection{An unconditional price}
+
+Put $b=x_1$ and retain $g=m+x_5-46$ and $Q=2c+3b+4g$
+from Appendix~\ref{app:petrel}. We claim
+\[
+              13a+2Q+4b+8g\ge78 .
+\]
+For $a=0,b=3$ we have $c+4g\ge12$: use $c\ge8$ even,
+$c+2g\ge10$, and the new exclusion when $c=10,g=0$.
+For $a=0,b\ge5$ use $Q\ge29$. At $a=2,b=0$ use
+$c+2g\ge13$; at $a=2,b\ge2$ use $Q\ge22$ except that
+$b=6$ allows $Q=18$. At $a=4$ use $b\ge1$ and $Q\ge11$;
+for $a\ge6$ nothing more is needed. Substitution of
+$16g=15a+14b+12c+8t-250$ gives \eqref{eq:merlin-5}.
+Summing it over the eighteen sections gives \eqref{eq:merlin-6}.
+On the three rows in Theorem~\ref{th:magpie} the left side is
+$1492,1472,1466$ respectively, leaving just the first.
