@@ -1,0 +1,415 @@
+\clearpage
+\section{Strictness in dimension nine}\label{app:tanager}
+
+The gain from $512$ to $514$ comes from dimension eight.
+It suffices there to improve the depth by three. Four
+linear estimates on seven-dimensional sections leave exactly one
+possible low-rank profile at depth at most $318$. We exclude it by
+accounting for the pair boxes shared by different sections.
+
+\begin{theorem}\label{th:tanager}
+In the original exact double cover problem the following are
+unconditional lower bounds:
+\[
+\begin{array}{c|rrrrrrrrrr}
+d&7&8&9&10&11&12&13&14&15&16\\\hline
+\Delta_d&108&319&818&1958&4494&10028&21956&47385&101114&213759\\
+f(d)&146&274&514&966&1819&3433&6494&12313&23400&44566
+\end{array}
+\]
+In particular $f(d)>2^d$ for $1\le d\le9$.
+\end{theorem}
+
+As before, let $x_k$ count the boxes with exactly $k$ pair sides,
+including repetitions. Write $(a,b,c,t,e,u)=(x_0,\ldots,x_5)$,
+$W_d=\sum_k(d+k)x_k$ and $\Delta_d=(2d-2)m-W_d$. For a
+quantity on sections let $L$ denote its sum over the $3d$ choices
+of an axis and a letter in dimension $d$. In particular
+$Lx_k=(d-k)x_k+2(k+1)x_{k+1}$. We use
+\[
+ \sum_k 2^k x_k=2\cdot3^d,\qquad
+ G_d=\sum_k\bigl(2^k+2^{d-1}(d-2-k)\bigr)x_k
+     =2\cdot3^d+2^{d-1}\Delta_d .
+\]
+The last two coefficients of $G_d$ vanish.
+
+\subsection{Transferring a conditional bound}
+
+Here is the part of the argument that works in any dimension.
+It converts a bound that deteriorates with the number of lines in a
+section into a single estimate on the parent. Write $z_+=\max(z,0)$.
+
+\begin{lemma}\label{lem:tanager-transfer}
+Let $\Pi$ be a nonnegative integer statistic on covers in
+dimension $n$, and suppose that for nonnegative integers
+$\beta,k$ we have
+\[
+ a=0\ \Longrightarrow\ \Pi+k(b-5)_+\ge\beta,\qquad
+ a=2\ \Longrightarrow\ \Pi+kb\ge\beta+2k.
+\]
+Every cover in dimension $n+1$ with $a=0$ and $b=3$ satisfies
+\begin{equation}\label{eq:tanager-transfer}
+ L\Pi+6kc\ \ge\ 3(n+1)\beta+6k(2n+1).
+\end{equation}
+\end{lemma}
+\begin{proof}
+No line direction can have count one, so the three lines have
+one direction $s$. Use $p_{ij},p_i$ as in
+Appendix~\ref{app:curlew}. The essential estimate is
+\begin{equation}\label{eq:tanager-cap}
+ p_s+\sum_{i\ne s}(p_i-4)_++6n\le3c.
+\end{equation}
+Indeed, each of the three sections at a blank $i$ is point-free.
+In each such section some direction has at least three lines;
+say that $i$ calls that direction. If $i$ calls another blank
+$j$, then $p_{ij}\ge3$. If there is no such call, all three
+letters call $s$, so $3+2p_{is}\ge9$ and $p_{is}\ge3$.
+In particular $p_i\ge3$.
+
+Let each blank reserve $2+\mathbf{1}_{p_i=3}$ units on
+one of these edges of weight at least three. If two blanks
+choose the same edge, the calls are reciprocal. By
+Appendix~\ref{app:hazel}, $p_{ij}\ge4$, hence both charges
+are two and they fit. Thus $\sum_{i\ne s}(2+\mathbf{1}_{p_i=3})
+\le c$. Adding $\sum_i p_i=2c$ gives~\eqref{eq:tanager-cap}.
+
+Let $y_v$ be the number of lines in letter section $v$ at $i$.
+At a blank we have $y_v\ge3$ and $\sum_v y_v=3+2p_i$. Thus
+$\sum_v(y_v-5)_+\le2(p_i-4)_+$: if some letter exceeds five,
+the other two letters cost at least three each, and each further
+excess letter costs at least five before its excess is counted.
+At $s$ the three point counts are even, at most three, and sum
+to six; each is two. Here $\sum_v y_v=2p_s$. Applying the two
+section bounds and then~\eqref{eq:tanager-cap} proves
+\eqref{eq:tanager-transfer}.
+\end{proof}
+
+\subsection{Paying for point residues}
+
+Two six-dimensional inequalities are needed. In the second one
+we retain an extra term which depends on $a\bmod 4$:
+\begin{align}
+ P_*&=135a+94b+60c+24t\ge1422,\label{eq:tanager-star}\\
+ H_*&=33a+22b+12c\ge198+12\mathbf{1}_{a\equiv2\pmod4}.
+ \label{eq:tanager-edge}
+\end{align}
+Here are details of the short integer check. Always use
+$3a+2b\ge6$ and $a+2b+4c+8t\equiv2\pmod{16}$.
+For $H_*$ one may stop at $210$. In the remaining range
+$a\in\{0,2,4,6\}$. The needed floors on $c$ after parity are
+\[
+\begin{array}{c|rrrrrrrrrr}
+(a,b)&(0,3)&(0,5)&(0,7)&(0,9)&(2,0)&(2,2)&(2,4)&(2,6)&(4,1)&(6,0)\\\hline
+c\ge&11&8&5&0&12&11&6&1&10&1 .
+\end{array}
+\]
+Use~\eqref{eq:avocet-even} at $(0,3),(2,0)$ and the sparse
+pair bounds of Appendices~\ref{app:hazel} and~\ref{app:avocet}
+for the other nontrivial entries. At $(4,3)$ no pair bound is
+needed.
+
+For $P_*$ use $36a+32b+28c+18t\ge648$ from
+Appendix~\ref{app:petrel}. This proves the claim when
+$261a+154b+68c\ge1674$. At $(a,b)=(0,3),(2,0)$ it follows
+from $P=51a+38b+20c+8t\ge494$. For all remaining possibilities
+the following are the lower bounds on $t$ used, in the order of
+the displayed $c$ values:
+\[
+\begin{array}{c|l|l@{\qquad}c|l|l}
+(a,b)&c&t\ge &(a,b)&c&t\ge\\\hline
+(0,5)&8,10,12&21,16,11 &(2,4)&6&18\\
+(0,7)&5,7&20,15 &(2,6)&1,3&22,19\\
+(0,9)&0,2,4&24,19,14 &(4,3)&0,2&27,22\\
+(2,2)&11&14 &(6,0)&1&23
+\end{array}
+\]
+At $a=0$ use Appendices~\ref{app:egret}, \ref{app:stilt}
+and~\ref{app:curlew} for the first seven entries with $a=0$. For $a=2,4$
+in the table one has $36a+39b+32c+18t\ge720$ by
+Appendix~\ref{app:egret}. The other entries use the preceding
+inequality from Appendix~\ref{app:petrel}. Round using the volume residue in each case.
+
+In dimension seven the lift of $H_*$ gives
+\begin{equation}\label{eq:tanager-joint}
+ J=231a+198b+148c+72t\ge4158+\eta .
+\end{equation}
+Here $\eta=60$ at $(a,b,c)=(0,5,11)$, $\eta=84$ at
+$(a,b)=(2,2)$, $\eta=36$ at $(2,4)$, and $\eta=0$ otherwise.
+Indeed, in the first case no axis can have four or more lines.
+Otherwise all other axes are blank, as count one is impossible.
+The blank charges of Appendix~\ref{app:hazel} then need
+$c\ge2\cdot6=12$. Thus for an axis with $j$ lines the three
+point counts are even, each at most $j\le3$, and sum to $2j$.
+Exactly $j$ of them earn the bonus in~\eqref{eq:tanager-edge}.
+For $a=2$ and $j\le2$, the counts are even, at most $2+j$,
+and sum to $2+2j$. At least one is two. This gives seven
+bonuses when $b=2$, and at least $7-4$ when $b=4$.
+
+\subsection{A depth bound that remembers points}
+
+\begin{lemma}\label{lem:tanager-seven}
+In dimension seven, $D=G_7-32a\ge11286$, or equivalently
+$2(\Delta_7-108)\ge a$.
+\end{lemma}
+\begin{proof}
+In the identity
+\[
+ 30G_7=6LG_6+LP_*+R,\qquad R=3267a+1830b+812c+216t
+\]
+the first two lifted prices satisfy $LG_6\ge47418$ and
+$LP_*\ge29862$ by~\eqref{eq:curlew-goal} and
+\eqref{eq:tanager-star}. Thus $R+183150\le1920\Delta_7$.
+At depth at most $107$, Appendix~\ref{app:egret} requires depth
+$107$, $a=0$, $b=3$ or $5$, and $158b+76c+24t\ge2154$.
+Consequently
+\[
+ 19386+408b+128c\le R\le22290 .
+\]
+We have $c\ge11$ at five lines, and $c\ge12$ even at three.
+Only $(b,c)=(3,12)$ remains. The same bounds and the residue
+modulo $16$ give $t=32$. Now $G_7$ implies $5e+2u=234$,
+while $LP_*\ge29862$ gives $e\ge25$ and
+$LG_6=48218-32e\ge47418$ gives $e\le25$.
+This is impossible since $e$ is even.
+
+For $a\ge4$ use~\eqref{eq:egret-refund} (and integrality for
+$a=4$). At $a=2$ we must rule out $\Delta_7=108$, i.e.\
+$R\le24210$. The inequality
+\begin{equation}\label{eq:tanager-near}
+ 126a+120b+86c+36t\ge2268
+\end{equation}
+gives $R\ge13608+2511a+1110b+296c$. For $b=2,4$ use
+$c\ge12,6$ respectively. For $b\ge6$ this already suffices.
+For $b=0$ use $c\ge15$ and $30c+12t\ge770$
+from Appendix~\ref{app:skylark} to get
+$R\ge6534+13860+272c>24210$.
+\end{proof}
+
+\subsection{Rounding three prices together}
+
+Four more statistics in dimension seven are
+\begin{align*}
+ A&=39a+22b+12c,\\
+ B&=331a+278b+204c+120t+48e,\\
+ C&=999a+814b+492c+216t+48e,\\
+ T&=105a+82b+68c+40t+16e.
+\end{align*}
+We claim
+\begin{equation}\label{eq:tanager-quotes}
+ A\ge210,\qquad B\ge8370,\qquad C\ge16506,
+\end{equation}
+and that $T$ satisfies the hypotheses of
+Lemma~\ref{lem:tanager-transfer} with $(\beta,k)=(2758,16)$.
+The small pair bounds of Appendices~\ref{app:hazel}
+and~\ref{app:avocet}, with $a+2b+4c\equiv6\bmod 8$, give
+\[
+\begin{array}{c|rrrrrrrr}
+(a,b)&(0,3)&(0,5)&(0,7)&(0,9)&(2,0)&(2,2)&(2,4)&(4,1)\\\hline
+c\ge&12&11&6&1&15&12&7&12 .
+\end{array}
+\]
+Together with $3a+2b\ge6$ and the residue, this proves the claim
+for $A$.
+
+Put $j=5t+2e$ and $s=a+2b+4c$. Now $B,C,T$ have respective
+last terms $24j$, $96t+24j$, $8j$ in place of the $t,e$ terms.
+The identities
+\begin{align*}
+ 12B&=3LP_*+J+906a+636b+272c,\\
+ 12C&=3LP_*+17J+5226a+3900b+1360c,\\
+ 36T&=3LP_*+J+714a+252b+272c
+\end{align*}
+prove all the claims if
+\begin{align*}
+ 906a+636b+272c&\ge6696,\\
+ 5226a+3900b+1360c&\ge37800,\\
+ 252b+272c+576(b-5)_+&\ge5544 &&(a=0),\\
+ 1428+828b+272c&\ge6696 &&(a=2).
+\end{align*}
+The last two tests are conditional. The exceptional triples are
+listed below, with lower bounds in the same order as the $c$
+entries. To see exhaustiveness, $a\ge8$, $b\ge11$ or $c\ge28$
+suffices for all applicable tests; for the rest use the pair
+floors and the residue of $s$.
+\[
+\begin{array}{c|l|l|l}
+ (a,b)&c&t\ge&j\ge\\\hline
+ (0,3)&12,14,16,18&32,27,20,13&212,195,178,165\\
+ (0,5)&11,13,15&24,19,14&200,183,166\\
+ (0,7)&6,8&28,23&218,201\\
+ (0,9)&1,3&32,27&236,219\\
+ (2,0)&15,17,19&27,22,17&195,178,165\\
+ (2,2)&12,14&24,19&196,183\\
+ (2,4)&7&28&218\\
+ (2,6)&0,2&37,32&253,236\\
+ (4,3)&1,3&37,32&253,236\\
+ (6,0)&0,2,4&42,39,34&270,253,236
+\end{array}
+\]
+Here are reproducible instructions for the two right columns.
+First take the least nonnegative $t$ satisfying
+\eqref{eq:tanager-joint}, \eqref{eq:tanager-near} and
+$s+8t\equiv6\pmod{16}$, with the following additional constraints
+as in Appendix~\ref{app:egret}:
+\begin{itemize}
+\item At $(a,b)=(0,3)$ use $35c+12t\ge780$; for $c=12$
+use $t\ge32$, and for $c=14$ use $35c+12t\ge795$.
+\item At $(a,b)=(2,0)$ use $30c+12t\ge770$.
+\end{itemize}
+Next take the least $j\ge5t$ with $s+8j\equiv22\pmod{32}$ and
+\begin{align*}
+ 32j&\ge10374+8t-357a-330b-252c,\\
+ 96j&\ge29862+24t-945a-834b-676c .
+\end{align*}
+These are $LP$ and $LP_*$ respectively. All these lower bounds
+on $j$ increase with $t$, and the residue class of $j$ does not
+change. Substitution of the two columns now proves the claims.
+
+\subsection{Excluding the last row}
+
+Suppose $\Delta_8\le318$. Abbreviate $x=(a,b,c,t,e,u)$ and
+take a row of six integers to mean its scalar product with
+$x$. The inequalities we need are
+\[
+\begin{array}{r|rrrrrr|r}
+ &a&b&c&t&e&u&\text{bound}\\\hline
+ U_8&627&462&188&24&0&0&\ge5166\\
+ R_8&3449&1410&424&96&0&0&\ge14430\\
+ LA&312&232&160&72&0&0&\ge5040\\
+ LB&2648&2608&2336&1824&1152&480&\ge200880\\
+ LC&7992&7696&6208&4032&1920&480&\ge396144\\
+ Z&1151&734&444&248&112&32&\le26046
+\end{array}
+\]
+The first two are from Appendices~\ref{app:dunlin}
+and~\ref{app:egret}. The next three are lifts
+of~\eqref{eq:tanager-quotes}. The last is $Z=(6G_8-LD)/2$,
+using Lemma~\ref{lem:tanager-seven}. In addition
+\[
+ a+2b+4c+8t+16e+32u\equiv2\pmod{64}.
+\]
+Eliminate $u$ using $Z$ against $LB,LC$ and then eliminate $e$.
+The result and its consequences on eliminating $t$ against
+$LA,U_8,R_8$ are
+\begin{align*}
+ 10943a+4904b+1662c+378t&\le55566,\\
+ 9305a+3686b+822c&\le29106,\\
+ 103194+4271a&\le9490b+5196c,\\
+ 20034&\le42199a+10366b+120c .
+\end{align*}
+Thus $a=0$ or $2$, $b\le7$ and $c\le35$. Checking the residue
+modulo eight leaves only $a=0$ and the first two rows of the
+following table. Restore $t$ with the first inequality, the three
+lower bounds not involving $e,u$, and the residue modulo sixteen:
+\[
+\begin{array}{c|rrrrr}
+ b&3&3&3&3&5\\
+ c&15&17&19&21&12\\\hline
+ t&40,42&33&24&15&29
+\end{array}
+\]
+For each entry take $0\le112e\le26046-734b-444c-248t$.
+For each $e$ take the interval for $u$ from $LB,LC,Z$
+and check the residue modulo $64$. The only possible row is
+\begin{equation}\label{eq:tanager-last}
+                  x=(0,3,15,40,44,72).
+\end{equation}
+But now apply~\eqref{eq:tanager-transfer} with $\Pi=T$,
+$n=7$, $\beta=2758$ and $k=16$. At $a=0$ this says
+\[
+ LT+96c=784b+832c+608t+384e+160u\ge67632.
+\]
+The candidate~\eqref{eq:tanager-last} gives only $67568$, short by $64$. Hence
+$\Delta_8\ge319$, without any assumption on $m$.
+
+Since each seven-dimensional section has size at least $146$,
+we obtain $14m\ge24\cdot146+319=3823$ in dimension eight,
+so $f(8)\ge274$. In dimension nine the second-moment inequality
+of Appendix~\ref{app:dunlin} yields
+\[
+ 14\Delta_9\ge27\cdot319+2\cdot1413=11439,\qquad\Delta_9\ge818 .
+\]
+Consequently $16m\ge27\cdot274+818=8216$, so $f(9)\ge514$.
+
+\subsection{Integer certificates through dimension sixteen}
+
+For completeness, here are all the multipliers for the remaining
+bounds. As in Appendix~\ref{app:egret}, write
+\[
+ B_j=3a+2b\ge6,\qquad
+ H_j=3ja+(2j+2+2(j\bmod2))b+6c\ge18j .
+\]
+Use $P_7,P_8,Q_8,P_9,Q_9$ from Appendix~\ref{app:falcon},
+$C$ from~\eqref{eq:tanager-quotes} in dimension seven, and
+$G_8\ge13122+128\cdot319$. Lift each term to dimension $d$
+before adding it to $Y_d$. Thus a row $r$ with lower bound $l$
+at dimension $i-1$ becomes the row with entries
+$(i-h)r_h+2hr_{h-1}$ and bound $3il$ at dimension $i$,
+with missing entries zero.
+\begin{align*}
+ Y_{10}={}&18927942640B_{10}+6354500896H_{10}+6348522P_{8}\\
+ &+7367418Q_{8}+19317P_{7}+323124C+7383420G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{11}={}&62799866997280B_{11}+25743059095040H_{11}\\
+ &+107579202864Q_{9}+2545462926P_{8}+1826544606Q_{8}\\
+ &+107377081P_{7}+105901348C+1680107100G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{12}={}&1189052832456160B_{12}+110607946285760H_{12}\\
+ &+28467984437760H_{11}+111066915456Q_{9}\\
+ &+2388044934P_{8}+1065677904Q_{8}+84745059P_{7}\\
+ &+68557272C+803497590G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{13}={}&168472392529194864B_{13}+6713368004125728H_{12}\\
+ &+5128726260P_{9}+2316694692324Q_{9}+8255313747Q_{8}\\
+ &+2155670176P_{7}+477039856C+5237588259G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{14}={}&882066088465064448B_{14}+184116566050165760H_{14}\\
+ &+6318500839325312H_{13}+2733009283956864H_{12}\\
+ &+127042259457024H_{11}+1152722836260Q_{9}\\
+ &+3347885088Q_{8}+906855759P_{7}+175347378C\\
+ &+1602480780G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{15}={}&3009073720145173838080B_{15}\\
+ &+424852733062812060160H_{15}\\
+ &+70346415099463050240H_{14}+997794031289440000H_{12}\\
+ &+27695859647591296H_{11}+283813566535884Q_{9}\\
+ &+200994855005P_{7}+26806240874C\\
+ &+228368833380G_{8} .
+\end{align*}
+\begin{align*}
+ Y_{16}={}&4479490129648431260436353280B_{16}\\
+ &+1186370962721146393355324160H_{16}\\
+ &+12485799112224220013911680H_{14}\\
+ &+221070305249475514176960H_{13}\\
+ &+77272951988604402233280H_{12}\\
+ &+5886252238953360193920H_{11}\\
+ &+25806436176814898220Q_{9}+14786863909827542P_{7}\\
+ &+1978830106266783C+14126058240603210G_{8} .
+\end{align*}
+For each row the table gives the multiplier $v$ and the sum $F$
+of the lifted lower bounds. Direct comparison gives
+$[x_h]Y_d\le v(2^h+2^{d-1}(d-2-h))$ for every $0\le h\le d$.
+{\small
+\[
+\begin{array}{r|r|r}
+d&v&F\\\hline
+10&413471520&463266123858240\\
+11&846773978400&4195882424138677440\\
+12&4049627853600&87467539806895133760\\
+13&290371893078960&27038549519450394098976\\
+14&1066098413318400&424032433039589722900992\\
+15&1975079827123603200&3328683244222251252981557760\\
+16&1710396692788147645881600&12127618442477058082976682943234560
+\end{array}
+\]
+}
+Thus $\Delta_d\ge\lceil(F-2v3^d)/(2^{d-1}v)\rceil$.
+Use $(2d-2)m\ge3d f(d-1)+\Delta_d$ successively to obtain
+the stated sizes. The bound $966$ in dimension ten still falls
+short of $1024$; the argument does not establish the conjecture
+in arbitrary dimension.

@@ -196,10 +196,12 @@ import Ternary.EgretLevel15
 import Ternary.GrebeBound
 import Ternary.StiltSeven
 import Ternary.CurlewBound
+import Ternary.TanagerLevel16
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Tanager.size8`, `size9`: 274 and 514. `transfer` for a single line direction; `size10` through `size16`.
 * `Ternary.Curlew.six`: the sum of the 18 section sizes in dimension six is at most 10m - 25.
 * `Ternary.Stilt.nine_lines`, `six_points`: a further third-rank gap in two residue classes.
 * `Ternary.Grebe.main_bound`: the all-dimensional inequality 39 * 2^d ≤ 2 * (d + 26) * m.

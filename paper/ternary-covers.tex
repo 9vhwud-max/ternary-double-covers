@@ -36,18 +36,18 @@ for ternary double covers\par}
 \begin{abstract}
 Let $f(d)$ be the minimum number of products of nonempty proper
 subsets of $\{0,1,2\}$ that cover each point of the $d$-cube exactly
-twice, counting repetitions. We prove $f(9)\ge512$. Thus the bound
-$f(d)\ge2^d$ holds through dimension nine, strictly through dimension
-eight. The proof reconstructs five-dimensional support counts from
-three letter sections, then compares the two orders of restriction at
-a common cell. This gives $m+x_5\ge47$ for every five-dimensional
-double cover of size $m$ with $x_5$ all-pair boxes. A change in the
-relative prices of points and lines in dimension six lets this
-inequality propagate to dimension nine. The argument, including
-the finite cases, is formalized in Lean~4.
+twice, counting repetitions. We prove $f(8)\ge274$ and $f(9)\ge514$.
+In particular $f(d)>2^d$ for $1\le d\le9$. We compare the
+three letter sections along a common coordinate. In dimension
+five this recovers the support counts of an optimizer. In higher
+dimensions it gives prices depending on the point and line counts
+of a section. A global bound on how often different sections
+can spend the same pair box excludes the last eight-dimensional
+count vector below the new threshold. The proofs, including
+the finite cases, are formalized in Lean~4.
 
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,146,273,512,962,1811,3417$ in dimensions six through twelve.
+$78,146,274,514,966,1819,3433$ in dimensions six through twelve.
 There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
@@ -320,6 +320,9 @@ Appendix~\ref{app:stilt} excludes a further pair of triples
 above the triple-system threshold in two residue classes.
 Appendix~\ref{app:curlew} uses shared pair entries in three letter
 sections to prove $10m-W_6\ge25$ in dimension six.
+Appendix~\ref{app:tanager} transfers conditional prices through
+a single line direction. This raises the bounds to $274$ and $514$
+in dimensions eight and nine and proves strictness through nine.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -766,5 +769,6 @@ different directions through the same window.
 \input{grebe.tex}
 \input{stilt.tex}
 \input{curlew.tex}
+\input{tanager.tex}
 \input{verification.tex}
 \end{document}

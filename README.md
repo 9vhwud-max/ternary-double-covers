@@ -4,7 +4,7 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**九维已证明：[$f(9)\ge512$](Ternary/CanaryThreshold.lean)**。设 $m$ 是精确双覆盖的盒数。
+研究草稿，尚未同行评审。**[八维 $f(8)\ge274$、九维 $f(9)\ge514$](Ternary/TanagerStrict.lean)**。设 $m$ 是精确双覆盖的盒数。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
@@ -18,7 +18,15 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$ 和 [$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean)。
 
-**任意维的原猜想尚未解决。** 已证明 $1\le d\le8$ 时 $f(d)>2^d$，$d=9$ 时 $f(d)\ge2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+**任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 九维达到严格下界（[附录 DW](paper/tanager.tex)）
+
+[Lean 定理](Ternary/TanagerStrict.lean)给出 **$f(8)\ge274$、$f(9)\ge514$**。九维不仅达到猜想的 512 门槛，连 512 盒和 513 盒的覆盖也都不存在。
+
+* 固定坐标与字母所得到的切片不是独立的。对同一轴的三个切片，利用点盒数模 4 的余数[同时提高计价](Ternary/TanagerAxis.lean)，得到 $W_7\le12m-108$ 及依赖点盒数的加强式。
+* 假如 $14m-W_8\le318$，各有零至五个双元素侧的盒数[只能是](Ternary/TanagerLimit.lean) $(0,3,15,40,44,72)$。但[三线传递定理](Ternary/TanagerTransfer.lean)限制了同一批二轴盒在不同切片中能补偿的费用。这行数据比必要下界少 **64**，所以 $14m-W_8\ge319$。
+* 计入每一维的整数舍入，十至十六维的下界依次为 $966,1819,3433,6494,12313,23400,44566$。这是下界，不是最小覆盖的构造。
 
 ## 六维切片总数再降一单位（[附录 DV](paper/curlew.tex)）
 
@@ -954,10 +962,10 @@ $f(d)$ 是用非空真子集的笛卡尔积恰好覆盖 $\{0,1,2\}^d$ 中每个�
 
 | 维数 $d$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | 273 | [512](Ternary/CanaryThreshold.lean) | 962 | 1811 | 3417 | 6462 |
+| Lean 下界 | 3 | 6 | 11 | 21 | 41 | 78 | 146 | [274](Ternary/TanagerStrict.lean) | [514](Ternary/TanagerStrict.lean) | 966 | 1819 | 3433 | 6494 |
 | 猜想阈值 $2^d$ | 2 | 4 | 8 | 16 | 32 | 64 | 128 | 256 | 512 | 1024 | 2048 | 4096 | 8192 |
 
-十四、十五、十六维的 Lean 下界依次为 **12252、23285、43756**。十七至二十维的下界为 **83923、161284、310460、598833**。
+十四、十五、十六维的 Lean 下界依次为 **12313、23400、44566**。十七至二十维的下界为 **83923、161284、310460、598833**。
 
 ### 新进展：三盒支撑与真实的亏损岛
 
@@ -1076,7 +1084,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8697 个声明的公理依赖。7695 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，149 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，350 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8762 个声明的公理依赖。7760 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，149 个仅用 `propext` 和 `Quot.sound`，48 个仅用 `propext` 和 `Classical.choice`，350 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1103,6 +1111,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DW](paper/tanager.tex) proves **$f(8)\ge274$ and $f(9)\ge514$**, so the conjectured inequality is [strict through dimension nine](Ternary/TanagerStrict.lean). A [transfer theorem](Ternary/TanagerTransfer.lean) in arbitrary dimension, conditional on zero point boxes and three lines, excludes the [last eight-dimensional row](Ternary/TanagerLimit.lean) by 64 units. The general conjecture remains open.
 
 [Appendix DV](paper/curlew.tex) proves **$10m-W_6\ge25$** for every six-dimensional double cover, with $W_6$ the sum of its 18 section sizes. Recovering the [old pair entries](Ternary/CurlewFrost.lean) in the third section excludes the remaining cases at [depth 24](Ternary/CurlewBound.lean).
 

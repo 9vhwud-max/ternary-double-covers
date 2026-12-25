@@ -1209,6 +1209,146 @@ def _shared_triples(words, mass):
     return totals
 
 
+def tanager():
+    """Appendix DW: check the rounding, projections and rank certificates."""
+    def up(x, y):
+        return -(-x//y)
+
+    # Seven-dimensional linear reduction. The three-line and two-point
+    # estimates, pair floors and section bonuses are proved in Lean.
+    rare = []
+    for a in range(0, 9, 2):
+        for b in range(12):
+            for c in range(29):
+                s = a+2*b+4*c
+                if s % 8 != 6 or 3*a+2*b < 6 or 39*a+22*b+12*c < 210:
+                    continue
+                if ((a, b) in ((0, 3), (2, 2), (4, 1)) and c < 12
+                        or (a, b) == (0, 5) and c < 10 or (a, b) == (0, 7) and c < 5
+                        or (a, b) == (2, 0) and c < 15 or (a, b) == (2, 4) and c < 6):
+                    continue
+                if (906*a+636*b+272*c >= 6696 and 5226*a+3900*b+1360*c >= 37800
+                        and (a or 252*b+272*c+576*max(0, b-5) >= 5544)
+                        and (a != 2 or 1428+828*b+272*c >= 6696)):
+                    continue
+                bonus = {(2, 2): 84, (2, 4): 36}.get((a, b), 0)
+                if (a, b, c) == (0, 5, 11):
+                    bonus = 60
+                t = max(0, up(4158+bonus-231*a-198*b-148*c, 72),
+                        up(2268-126*a-120*b-86*c, 36))
+                if (a, b) == (0, 3):
+                    t = max(t, up((795 if c == 14 else 780)-35*c, 12), 32 if c == 12 else 0)
+                if (a, b) == (2, 0):
+                    t = max(t, up(770-30*c, 12))
+                t += int((s+8*t) % 16 != 6)
+                j = max(5*t, up(10374+8*t-357*a-330*b-252*c, 32),
+                        up(29862+24*t-945*a-834*b-676*c, 96))
+                while (s+8*j) % 32 != 22:
+                    j += 1
+                assert 331*a+278*b+204*c+24*j >= 8370
+                assert 999*a+814*b+492*c+96*t+24*j >= 16506
+                val = 105*a+82*b+68*c+8*j
+                assert a != 0 or val+16*max(0, b-5) >= 2758
+                assert a != 2 or val+16*b >= 2790
+                rare.append((a, b, c, t, j))
+    assert len(rare) == 24
+
+    # Eight dimensions. Eliminate e,u, then restore both, modulo 64.
+    rows, prefix = [], []
+    for a in range(0, 4, 2):
+        for b in range(8):
+            for c in range(36):
+                s = a+2*b+4*c
+                if (s % 8 != 2 or 9305*a+3686*b+822*c > 29106
+                        or 103194+4271*a > 9490*b+5196*c or 42199*a+10366*b+120*c < 20034):
+                    continue
+                for t in range(1+(55566-10943*a-4904*b-1662*c)//378):
+                    if ((s+8*t) % 16 != 2 or 627*a+462*b+188*c+24*t < 5166
+                            or 3449*a+1410*b+424*c+96*t < 14430
+                            or 312*a+232*b+160*c+72*t < 5040):
+                        continue
+                    prefix.append((a, b, c, t))
+                    h = 26046-1151*a-734*b-444*c-248*t
+                    for e in range(1+h//112):
+                        if (s+8*t+16*e) % 32 != 2:
+                            continue
+                        l = 200880-2648*a-2608*b-2336*c-1824*t-1152*e
+                        r = 396144-7992*a-7696*b-6208*c-4032*t-1920*e
+                        for u in range(max(0, up(max(l, r), 480)), 1+(h-112*e)//32):
+                            if (s+8*t+16*e+32*u) % 64 == 2:
+                                rows.append((a, b, c, t, e, u))
+    assert len(prefix) == 6 and rows == [(0, 3, 15, 40, 44, 72)]
+    a, b, c, t, e, u = rows[0]
+    assert 24*2758+6*16*15-(784*b+832*c+608*t+384*e+160*u) == 64
+    assert up(24*146+319, 14) == 274
+    assert up(27*319+2*1413, 14) == 818 and up(27*274+818, 16) == 514
+
+    # Check all higher coefficients in the native rank basis.
+    def curve(d):
+        return [2**k+2**(d-1)*(d-2-k) for k in range(d+1)]
+
+    def lift(d, v):
+        return [(d-i)*x+2*i*y for i, (x, y) in
+                enumerate(zip(v+[0], [0]+v))]
+
+    prices = {"P7": (7, [209, 162, 84, 24]+[0]*4, 2262),
+              "P8": (8, [403, 294, 76, 24]+[0]*5, 2982),
+              "Q8": (8, [383, 294, 116, 16]+[0]*5, 3262),
+              "P9": (9, [151, 110, 44, 8]+[0]*6, 1482),
+              "Q9": (9, [131, 102, 28, 8]+[0]*6, 1202),
+              "cutC7": (7, [999, 814, 492, 216, 48]+[0]*3, 16506),
+              "D8": (8, curve(8), 2*3**8+128*319)}
+    lower = 514
+    for d, depth, size, v, target, terms in (
+        (10, 1958, 966, 413471520, 463266123858240, {
+            "line10": 18927942640, "pair10": 6354500896, "P8": 6348522,
+            "Q8": 7367418, "P7": 19317, "cutC7": 323124,
+            "D8": 7383420}),
+        (11, 4494, 1819, 846773978400, 4195882424138677440, {
+            "line11": 62799866997280, "pair11": 25743059095040, "Q9": 107579202864,
+            "P8": 2545462926, "Q8": 1826544606, "P7": 107377081,
+            "cutC7": 105901348, "D8": 1680107100}),
+        (12, 10028, 3433, 4049627853600, 87467539806895133760, {
+            "line12": 1189052832456160, "pair12": 110607946285760, "pair11": 28467984437760,
+            "Q9": 111066915456, "P8": 2388044934, "Q8": 1065677904,
+            "P7": 84745059, "cutC7": 68557272, "D8": 803497590}),
+        (13, 21956, 6494, 290371893078960, 27038549519450394098976, {
+            "line13": 168472392529194864, "pair12": 6713368004125728, "P9": 5128726260,
+            "Q9": 2316694692324, "Q8": 8255313747, "P7": 2155670176,
+            "cutC7": 477039856, "D8": 5237588259}),
+        (14, 47385, 12313, 1066098413318400, 424032433039589722900992, {
+            "line14": 882066088465064448, "pair14": 184116566050165760, "pair13": 6318500839325312,
+            "pair12": 2733009283956864, "pair11": 127042259457024, "Q9": 1152722836260,
+            "Q8": 3347885088, "P7": 906855759, "cutC7": 175347378,
+            "D8": 1602480780}),
+        (15, 101114, 23400, 1975079827123603200, 3328683244222251252981557760, {
+            "line15": 3009073720145173838080, "pair15": 424852733062812060160, "pair14": 70346415099463050240,
+            "pair12": 997794031289440000, "pair11": 27695859647591296, "Q9": 283813566535884,
+            "P7": 200994855005, "cutC7": 26806240874, "D8": 228368833380}),
+        (16, 213759, 44566, 1710396692788147645881600, 12127618442477058082976682943234560, {
+            "line16": 4479490129648431260436353280, "pair16": 1186370962721146393355324160, "pair14": 12485799112224220013911680,
+            "pair13": 221070305249475514176960, "pair12": 77272951988604402233280, "pair11": 5886252238953360193920,
+            "Q9": 25806436176814898220, "P7": 14786863909827542, "cutC7": 1978830106266783,
+            "D8": 14126058240603210}),
+    ):
+        prices["line"+str(d)] = (d, [3, 2]+[0]*(d-1), 6)
+        prices["pair"+str(d)] = (d, [3*d, 2*d+2+2*(d % 2), 6]+[0]*(d-2), 18*d)
+        left, rhs = [0]*(d+1), 0
+        for key, factor in terms.items():
+            assert factor > 0
+            s, row, r = prices[key]
+            for j in range(s+1, d+1):
+                row, r = lift(j, row), 3*j*r
+            assert len(row) == d+1
+            left = [x+factor*y for x, y in zip(left, row)]
+            rhs += factor*r
+        assert rhs == target and all(x <= v*y for x, y in zip(left, curve(d)))
+        assert (rhs-2*v*3**d-1)//(v*2**(d-1))+1 == depth
+        prices["D"+str(d)] = (d, curve(d), 2*3**d+depth*2**(d-1))
+        lower = (3*d*lower+depth-1)//(2*d-2)+1
+        assert lower == size
+
+
 def curlew():
     # Eliminate low-rank profiles at depth 24 without reproducing
     # Lean's two projected inequalities. The six t floors are inputs
@@ -6172,6 +6312,7 @@ if __name__ == "__main__":
     grebe()
     stilt()
     curlew()
+    tanager()
     linnet()
     kestrel()
     sora()
