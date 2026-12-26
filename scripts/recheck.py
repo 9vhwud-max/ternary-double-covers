@@ -1209,6 +1209,59 @@ def _shared_triples(words, mass):
     return totals
 
 
+def quetzal():
+    # Use occurrence counts, including at all nonbinary corners, and
+    # independently recover the centres of the predicted heavy pairs.
+    from itertools import combinations, product
+
+    I = tuple(range(5))
+    pairs = tuple(combinations(I, 2))
+    words = tuple(product(range(3), repeat=5))
+    hit = {w: tuple(product(*[[b for b in range(3) if b != a]
+                              for a in w])) for w in words}
+    outcomes = {}
+    for bits in product((0, 1), repeat=len(pairs)):
+        T = [[0]*5 for _ in I]
+        for (i, j), x in zip(pairs, bits):
+            T[i][j] = x
+            T[j][i] = 1-x
+        cycles = [(i, j, k) for i, j, k in combinations(I, 3)
+                  if T[i][j] == T[j][k] == T[k][i]]
+        A = [(1,)*5, (2,)*5]
+        A.extend(tuple(0 if i == j else 1+T[i][j] for j in I) for i in I)
+        E = {C: tuple(0 if j in C else 1+sum(T[i][j] for i in C) % 2
+                      for j in I) for C in cycles}
+        A.extend(E.values())
+        if sum((1,)*5 in hit[w] for w in A) % 2:
+            A.append((0,)*5)
+        n = dict.fromkeys(words, 0)
+        for w in A:
+            for p in hit[w]:
+                n[p] += 1
+        assert all(v % 2 == 0 and (v <= 2 or 0 not in p)
+                   for p, v in n.items())
+        charge = {}
+        for C, D in combinations(cycles, 2):
+            shared = set(C) & set(D)
+            if len(shared) != 1:
+                continue
+            a, = shared
+            for t in (1, 2):
+                p = tuple(t if j == a else 3-(E[C][j] or E[D][j]) for j in I)
+                assert p in hit[E[C]] and p in hit[E[D]]
+                assert n[p] >= 4
+                f = [(p[i]-1+sum(T[k][i] for k in I)) % 2 for i in I]
+                assert sum(f) == t+1
+                candidates = [i for i in I if sum(T[i]) == 2
+                              and all(T[i][j] == f[j] for j in I if i != j)]
+                assert candidates == [a]
+                assert charge.setdefault(p, (a, t)) == (a, t)
+        assert set(charge) == {p for p, k in n.items() if k >= 4}
+        outcomes[len(charge)] = outcomes.get(len(charge), 0)+1
+    assert outcomes == {0: 600, 2: 240, 6: 160, 10: 24}
+    print("quetzal: five-axis pairs and centres OK", outcomes)
+
+
 def peafowl():
     # Test the candidate list directly, not via the obstruction.
     # Omission letters 0,1,2 here mean base, false, true respectively.
@@ -7166,6 +7219,7 @@ if __name__ == "__main__":
     nightjar()
     owlet()
     peafowl()
+    quetzal()
     linnet()
     kestrel()
     sora()

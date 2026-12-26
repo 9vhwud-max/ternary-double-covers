@@ -212,10 +212,12 @@ import Ternary.MurreCost
 import Ternary.NightjarStrict
 import Ternary.OwletEach
 import Ternary.PeafowlLabel
+import Ternary.QuetzalSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Quetzal.twin`: distinct pairs of overloads at five changes; sharp on a regular tournament.
 * `Ternary.Peafowl.labelled`: forced omission words around two antipodes in light all-pair grids.
 * `Ternary.Owlet.tradeoff` and `Ternary.Owlet.equality`: stability and rigidity in a cover punctured at the root.
 * `Ternary.Nightjar.quantitative`: exponential positive surplus at every root; `Ternary.Nightjar.strict_protected` treats nonempty mixed covers.

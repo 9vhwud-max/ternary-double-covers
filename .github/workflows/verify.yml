@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8599
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8652
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1241,8 +1241,20 @@ jobs:
           grep -Fxq "'Ternary.Peafowl.turn_on' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Peafowl.Upper.turn' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Peafowl.result' depends on axioms: [Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9819
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9819
+          grep -Fxq "'Ternary.Quetzal.mark_perm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.code_perm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.mark_five' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.marks_view' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.letters_full' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.incidence' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.patterns' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Quetzal.miss' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Quetzal.Ring.turn' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Quetzal.by_centre' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.fifth' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Quetzal.sample_ring' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9884
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9884
 
   independent-checks:
     runs-on: ubuntu-latest

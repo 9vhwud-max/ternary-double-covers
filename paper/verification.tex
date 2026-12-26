@@ -1139,6 +1139,16 @@ The coordinate encoding is \texttt{Option Bool} with
 \texttt{Rows.normal}. The list-level statements are
 \texttt{labelled} and \texttt{forced\_heavy}.
 
+For Appendix~\ref{app:quetzal} see \texttt{Ternary.Quetzal}.
+The projection lemma is \texttt{deck\_count}.
+For the rows and their joint extension use
+\texttt{Local.obtain\_data} and \texttt{Data.prescribed}.
+Use \texttt{Gate.both}, \texttt{patterns}, \texttt{Gate.third}
+and \texttt{twin} for the two endpoints, \texttt{Gate.read},
+\texttt{Data.decode} and \texttt{Data.budget} for the disjoint
+charges. The last two conclusions are \texttt{Data.ten} and
+\texttt{sharp}, with the finite check in \texttt{incidence}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

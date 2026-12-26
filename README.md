@@ -24,6 +24,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五轴正则锦标赛恰需十个重窗（[附录 EM](paper/quetzal.tex)）
+
+在含两个对跖盒的全双元素侧偶网格中，允许出现重窗，只要求改变至多四轴时的命中数不超过 2。若两个有向三角形仅在一个轴相交，就必有两个相邻的重窗，恰好改变这五轴。即使支撑集相同，只要共同轴不同，这些重窗也不会重复。[解码证明](Ternary/QuetzalDecode.lean)
+
+在五轴正则锦标赛上，五个共同轴同时给出**至少十个不同的重窗**。[13 盒示例](Ternary/QuetzalExample.lean)在 243 个点上恰好达到十个，已由 Lean 内核检查。这里的结论是局部偶网格上的精确界，并非所有实际覆盖都满足四轴邻域内无重窗的前提。
+
 ## 从两个对跖盒恢复整个带标号盒族（[附录 EL](paper/peafowl.tex)）
 
 考虑所有侧都是双元素的盒族，每个点恰被命中零次或两次。若有两个盒在**每个方向**上都不同，就能从它们及每个单轴方向给出的一个盒，恢复完整的遗漏字列表，而不只得到盒数和满线数。
@@ -1234,7 +1240,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9819 个声明的公理依赖。8599 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，184 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，497 个仅用 `propext`，2 个仅用 `Quot.sound`，485 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9884 个声明的公理依赖。8652 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，188 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，502 个仅用 `propext`，2 个仅用 `Quot.sound`，488 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1261,6 +1267,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EM](paper/quetzal.tex) requires the cap only up to four changes. Two cycles meeting at one vertex then [force an adjacent pair of heavy points](Ternary/QuetzalTwin.lean). The bound of [ten distinct points](Ternary/QuetzalRing.lean) on a regular five-set is [sharp](Ternary/QuetzalSharp.lean).
 
 [Appendix EL](paper/peafowl.tex) [reconstructs every labelled omission word](Ternary/PeafowlLabel.lean) in light all-pair grids with two antipodes. A directed triangle forces a unique XOR extension. Two triangles sharing just one vertex force overload.
 

@@ -1,0 +1,111 @@
+\clearpage
+\section{Counting forced heavy pairs}\label{app:quetzal}
+
+We now allow genuine overload. In the notation of
+Appendix~\ref{app:peafowl}, keep the two antipodes, and
+suppose every multiplicity is even. Impose the cap of two
+only within Hamming distance four of the base point.
+Here zero is the base letter; a nonzero letter is still
+encoded by a bit, with $-$ denoting false and $+$ true.
+Call a point \emph{heavy} if its multiplicity is at least four.
+
+\begin{theorem}\label{th:quetzal}
+The rows determine a unique tournament, and every directed
+triangle has its simultaneous extension~\eqref{eq:peafowl}.
+Call $(J,a)$ a site if $J$ is a five-set of axes and two directed
+triangles with union $J$ intersect exactly at $a$.
+Every site gives two different heavy points, differing only
+at $a$, both with nonzero positions exactly $J$.
+The pairs for different sites are disjoint, even on the same $J$.
+On a regular five-set at least ten heavy points are forced,
+and this is sharp.
+\end{theorem}
+
+\subsection{What can be inferred in the small ball?}
+
+Fix the point off a set $P$ of at most four coordinates at
+zero. Keep only the occurrences with no zero omission off $P$,
+then project onto $P$. This operation preserves the multiplicity
+at every tested point, including the cap; the projected list
+need not be simplified. The one-axis sections supply rows in
+the original list with just the prescribed zero each. They are
+unique, since two choices would already give three hits with
+an antipode in the one-axis section. The two-axis sections
+give skewness. Similarly a triangle has a carrier with exactly
+those three zeros, by its own three-axis section. To determine
+its bit at any exterior coordinate $i$, include $i$ in the
+section. The \emph{same} carrier survives and must obey
+\eqref{eq:peafowl}. There is no need to assume a cap on the
+five-axis section.
+
+\subsection{Two witnesses, not just one}
+
+Let $(a,b,c)$ and $(a,d,e)$ be the two cycles in cyclic order.
+Use $x,y,z,t$ and $B,C',D',E$ as in the four-bit test of
+Appendix~\ref{app:peafowl}. The following prescription makes
+both triangle words hit a point $p$:
+\[
+     (p_a,p_b,p_c,p_d,p_e)
+       =(1-s,1-B,1-C',1-D',1-E),\qquad s\in\{0,1\}.
+\]
+The displayed values are bits; set every other letter to the
+base letter. We need a \emph{third} hit for each $s$, not
+necessarily the same one. The sufficient tests below use
+the table from that appendix.
+\begin{itemize}
+\item If all four entries are $s$, use the constant of bit $s$.
+\item A matching row (ignoring its blank) works at $a$ for
+either value of $s$ if it is $r_a$. For $r_b,r_d$ require
+$s=0$; for $r_c,r_e$ require $s=1$.
+\item If $y=z=1$ the crossed triangle $(a,b,e)$ works for
+both choices, by the two bit agreements in that proof.
+\end{itemize}
+At least one test applies in each of the $2^5$ cases of
+$(x,y,z,t,s)$. In Lean, \texttt{patterns} checks the Boolean
+statement; \texttt{Gate.third} supplies an actual distinct
+occurrence. Evenness now gives the fourth hit.
+
+\subsection{Recovering the shared axis}
+
+The two points are not charged again at a different site.
+First recover $J$ as the set of nonzero letters. For $i\in J$
+compute the check bit
+\[
+      f_i=p_i\oplus\bigoplus_{k\in J}T_{ki}.
+\]
+At $b,c,d,e$ the values are respectively $1,0,1,0$, exactly
+$T_{ai}$ there. This follows by cancelling the three terms
+of~\eqref{eq:peafowl} and reading the remaining incident edge.
+At $a$ the indegree is two, so $f_a=1-s$.
+The ordinary integer sum of the check bits is $2+(1-s)$.
+Hence the point determines $s$. If another site had centre
+$a'\ne a$, then both $T_{aa'}$ and $T_{a'a}$ would equal
+$1-s$. This contradicts skewness. We count sites, not all
+choices of the two triangles witnessing a site.
+
+\subsection{Sharpness}
+
+Order a regular five-set cyclically, with each vertex beating
+the next two. The cycles $(i,i+1,i+3)$ and $(i,i+2,i+4)$
+give a site at each $i$ (indices modulo five). This gives
+ten different heavy points.
+
+For the reverse example, use actual letters $0,1,2$, with
+$1,2$ denoting $-,+$ respectively. Take the omission list
+\[
+\begin{array}{lllll}
+11111 & 22222 & 00000\\
+02211 & 10221 & 11022 & 21102 & 22110\\
+00102 & 02001 & 01020 & 20010 & 10200 .
+\end{array}
+\]
+Its rows are those of the specified tournament. Checking
+all $243$ points gives even multiplicities, none above two
+at distance at most four, and just ten heavy points.
+The computation is by kernel reduction of the incidence
+predicate on this displayed list.
+
+This local result differs from Appendix~\ref{app:ring}:
+it gives a sharp count under an all-pair and small-ball
+hypothesis, not a bound for arbitrary incomplete or split
+carriers. It does not price every island of a double cover.
