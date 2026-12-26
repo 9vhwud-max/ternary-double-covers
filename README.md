@@ -24,6 +24,21 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 所有根层给出的平方和界（[附录 ER](paper/warbler.tex)）
+
+在任意混合覆盖、任意根，取一个 $s_B=0$ 的普通盒，令它的 $k$ 个漏根双元素侧确定一个大小为 $m=2^k$ 的二元角。沿第 $i$ 个方向改成根色后，令 $X_i$ 为 $s_C=1$ 的盒子在该面上的覆盖次数之和（掩码计两次）。令 $Z=\sum_i \max(0,m-2X_i)^2$。现在有[全整数指数界](Ternary/WarblerScale.lean)和[与方向数无关的平方和界](Ternary/WarblerSquares.lean)：
+
+$$
+(s+1)^{sZ} \le 4^{m^2}s^{sZ}\quad(s=1,2,\ldots),\qquad 5Z<7m^2 .
+$$
+
+所以任意 $\ell$ 个方向合计至少收到 $m(\ell-\sqrt{7\ell/5})/2$，主项是附录 EQ 两两估计的两倍。若普通双覆盖的盒数不超过 $2^d$，则每个根都必须有同一行，除满足 EQ 的所有限制外，还对所有 $0\le z\le k,\ 5(k-z)^2\ge7k$ 的整数 $z$ 满足[更强的费用下界](Ternary/WarblerNecessary.lean)
+
+$$
+2(m-2)\sum_i H_i> z^2m .
+$$
+
+这是关于实际覆盖的无条件局部估计；要证明原猜想，还需排除每个根都有这种行的情况。
 ## 分方向估算第一层补偿（[附录 EQ](paper/veery.tex)）
 
 在附录 EP 的根点上，对每个 $s_B=0$ 的普通盒，分别看它漏掉根色的 $k$ 个双元素侧。沿第 $i$ 个方向把根外二元角中的一个字母改为根色，只统计与这些点相交、且 $s_C=1$ 的盒子 $C$。令 $H_i$ 为这些盒子中最大的 $2^{k_C}$，无接触时取 1。
@@ -1282,7 +1297,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10185 个声明的公理依赖。8859 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，215 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，551 个仅用 `propext`，3 个仅用 `Quot.sound`，505 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10253 个声明的公理依赖。8922 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，215 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，555 个仅用 `propext`，3 个仅用 `Quot.sound`，506 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1309,6 +1324,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ER](paper/warbler.tex) bounds the [sum of squared directional shortfalls](Ternary/WarblerSquares.lean) using all root layers. It [doubles the leading coefficient](Ternary/WarblerNecessary.lean) of the necessary total fee at a violating row.
 
 [Appendix EQ](paper/veery.tex) replaces the single ceiling with a [sum of reciprocal directional fees](Ternary/VeeryMarket.lean). A violation forces [simultaneous lower bounds on fee concentration](Ternary/VeeryObstruction.lean) for a single occurrence at each root.
 

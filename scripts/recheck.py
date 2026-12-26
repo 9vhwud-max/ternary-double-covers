@@ -1209,6 +1209,58 @@ def _shared_triples(words, mass):
     return totals
 
 
+def warbler():
+    from itertools import product
+    from random import Random
+    from math import prod
+    rng = Random(130)
+    tests = 0
+    for k in range(1, 8):
+        m = 1 << k
+        I = range(k)
+        for trial in range(9):
+            # Distinguished box {1,2}^k. Each corner point has a
+            # partner allowed to extend a subset of its equal letters.
+            H, Y = {}, {}
+            for x in product((1, 2), repeat=k):
+                v = (1 if 2*x.count(1) >= k else 2) if not trial else rng.randint(1, 2)
+                H[x] = {i for i in I if x[i] == v and
+                        (trial <= 3 or rng.randrange(2))}
+                Y[x] = Y.get(x, 0) + 1
+                for y in product(*[(a, 0) if i in H[x] else (a,)
+                                   for i, a in enumerate(x)]):
+                    Y[y] = Y.get(y, 0) + 1
+            assert all(t <= 2 for t in Y.values())
+            # Complete missing hits by point boxes, retaining multiplicities.
+            R = {y: 2-Y.get(y, 0) for y in product((0, 1, 2), repeat=k)}
+            X = [sum(z for y, z in R.items() if y[i] == 0 and y.count(0) == 1)
+                 for i in I]
+            D = [max(0, m-2*f) for f in X]
+            Z = sum(z*z for z in D)
+            assert 5*Z < 7*m*m
+            if k <= 5:
+                for s in (1, 2, 5):
+                    assert (s+1)**(s*Z) <= 4**(m*m)*s**(s*Z)
+            q = 2 + trial
+            u = q+1
+            w = [rng.randrange(5) for i in I]
+            W, Q = sum(w), sum(a*a for a in w)
+            P = sum(w[i]*X[i] for i in I)
+            lift = [sum(w[i] for i in h) for h in H.values()]
+            assert sum(lift) + P == m*W
+            assert 5*max(0, m*W-2*P)**2 <= 7*m*m*Q
+            M = prod(q**(2*a)+u**(2*a) for a in w)
+            corner = m*q**(2*W)
+            partners = sum(q**(2*(W-h))*u**(2*h) for h in lift)
+            rest = sum(z*prod((q**(2*w[i]) if y[i] else
+                              u**(2*w[i])-q**(2*w[i])) for i in I)
+                       for y, z in R.items() if z)
+            assert corner + partners + rest == 2*M
+            assert M*(2*q*u)**Q <= m*(q*u)**W*(2*q*u+1)**Q
+            tests += 1
+    print(f"warbler: {tests} exact mixed moments OK")
+
+
 def veery():
     from itertools import product, combinations
     from random import Random
@@ -7539,6 +7591,7 @@ if __name__ == "__main__":
     spoonbill()
     tropicbird()
     veery()
+    warbler()
     linnet()
     kestrel()
     sora()

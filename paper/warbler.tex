@@ -1,0 +1,148 @@
+\clearpage
+\section{A square-sum bound from all root layers}\label{app:warbler}
+
+The pair tests of Appendix~\ref{app:veery} allow $X_i=m/4$
+in every direction at once. This would mean that the partners
+of $B$ at its binary corner can follow three quarters of the
+possible moves to the root letter. We show that the higher
+layers prevent this, even if the fees are arbitrary.
+
+\begin{theorem}\label{th:warbler}
+In any mixed cover, at any root, consider an ordinary regular
+occurrence $B$. Keep $K,k,m,X_i$ as in Appendix~\ref{app:veery}.
+Set $D_i=(m-2X_i)_+$ and $Z=\sum_{i\in K}D_i^2$. Then
+\begin{equation}\label{eq:warbler}
+      (s+1)^{s Z}\le 4^{m^2}s^{s Z}
+      \quad(s=1,2,\ldots),\qquad 5Z<7m^2.
+\end{equation}
+In particular for nonnegative integer weights $w_i$, writing
+$W=\sum w_i$, $Q=\sum w_i^2$, $P=\sum w_iX_i$, we have
+\begin{equation}\label{eq:warbler-weight}
+      5(mW-2P)_+^2\le 7m^2 Q.
+\end{equation}
+\end{theorem}
+
+For example, on any $l$ directions the total receipt is at least
+$m(l-\sqrt{7l/5})/2$. The leading term is twice the bound from
+pairs. The all-base statement in~\eqref{eq:warbler} is an integer
+form of $Z\le 2(\log 2)m^2$, by the limit of $(1+1/s)^s$.
+Lean proves the full integer family and the displayed rational
+bound without a real limit.
+
+\subsection{Tilting all the coordinates at once}
+
+Write $v(C)=v_0(B,C)$ for the number of points of the binary
+corner of $B$ in $C$. Delete just the distinguished ordinary
+occurrence from the weighted list. Sum over the remaining list
+with multiplicities $p_C$. Put
+\[
+ h(C)=\sum_{i\in K:\,r_i\in C_i} w_i .
+\]
+The following are exact:
+\begin{equation}\label{eq:warbler-joint}
+   \sum_C p_C v(C)=m,\qquad
+   \sum_C p_C v(C) h(C)=mW-P .
+\end{equation}
+Indeed the deleted occurrence contributes $m$ to the original
+zeroth sum and zero to the second. In a bridge direction a
+regular side containing the root letter has exactly one
+non-root letter. Thus for a regular $C$ the count after moving
+that direction to the root is $v(C)$ if $r_i\in C_i$, and zero
+otherwise. The nonregular terms are precisely the contacts,
+with total $X_i$. The moved face has $m/2$ points and
+multiplicity two. Multiply by $w_i$ and sum.
+
+Take an integer $q\ge1$ and put $u=q+1$, $b=qu$, $D=2b$,
+$C_j=q^{2j}+u^{2j}$ and $A=C_1=D+1$. On bridge $i$ give
+each non-root letter weight $q^{2w_i}$ and the root letter
+weight $u^{2w_i}-q^{2w_i}$. On all other coordinates give
+weight one to the unique non-root letter of $B$ and zero
+elsewhere. This nonnegative product measure has total mass
+$M=\prod_{i\in K}C_{w_i}$. A box of mass $f(C)$ satisfies
+\[
+    f(C)\ge v(C)\,q^{2W}(u/q)^{2h(C)} .
+\]
+There is equality on regular boxes by the same one-letter
+observation. For other boxes $v(C)=0$. In particular
+$\sum_C p_C f(C)\le 2M$ even after deleting $B$.
+
+If $m\ell+2P\le mW$ for an integer $\ell\ge0$, the
+$v$-weighted mean of $2h$ is at least $W+\ell$.
+For nonnegative integers $x,n$ the geometric sequence satisfies
+\[
+   \left(1+\frac{x-n}{u}\right)(u/q)^n\le (u/q)^x.
+\]
+For $x\ge n$ use Bernoulli's inequality for $(1+1/q)^{x-n}$;
+for $x<n$ use it for $(1-1/u)^{n-x}$. Applying this with
+$x=2h(C)$ and $n=W+\ell$, then using~\eqref{eq:warbler-joint},
+gives
+\begin{equation}\label{eq:warbler-support}
+           m b^W (u/q)^\ell \le 2M .
+\end{equation}
+
+\subsection{Eliminating the auxiliary weights}
+
+We need $C_j\le 2b^j (A/D)^{j^2}$. To see this, first note that
+\[
+   C_{j+2} C_j D^2 \le C_{j+1}^2 A^2 .
+\]
+With $a=q^2$, $c=u^2$, $x=a^j$, $y=c^j$, the difference
+of the two sides (right minus left) is
+$(a-c)^2(ax-cy)^2$. Thus successive quotients $C_{j+1}/C_j$
+start at $A/2$ and grow by factors at most $(A/D)^2$.
+Multiplication gives the claimed bound, so
+$M\le m b^W(A/D)^Q$. Also
+$(A/D)^{2q}\le u/q$, by
+$(1-1/A)^{2q}\ge1-2q/A\ge q/u$.
+Consequently if $Q=q\ell$, squaring~\eqref{eq:warbler-support}
+and cancelling yields $(u/q)^\ell\le4$.
+
+Choose $w_i=smD_i$, $q=sm^2$, $\ell=sZ$.
+Then $m\ell+2P=mW$ by the definition of $D_i$, and
+$Q=q\ell$. Since $(1+1/q)^{m^2}\ge 1+1/s$, this proves the
+first part of~\eqref{eq:warbler}. For the second choose $s=64$
+and compare $65^{64\cdot7}>4^5\,64^{64\cdot7}$.
+Finally $(mW-2P)_+\le\sum_i w_iD_i$, so Cauchy--Schwarz gives
+\eqref{eq:warbler-weight}.
+
+\subsection{Two tests on the actual fees}
+
+Use $w_i=T/H_i$ with $T=2^d$, and $F_B=\sum_iH_i$ as before.
+Every regular ordinary row can now choose independently among
+\eqref{eq:veery-price} and the following two tests:
+\begin{align}
+ &mW+4T\ge 2mT,\quad
+      5(mW+4T-2mT)^2\ge 7m^2 Q; \label{eq:warbler-flat}\\
+ &\exists z\in\{0,\ldots,k\}:\quad
+       5(k-z)^2\ge7k,\qquad 2(m-2) F_B\le z^2 m.
+       \label{eq:warbler-aggregate}
+\end{align}
+For~\eqref{eq:warbler-flat} use~\eqref{eq:warbler-weight}
+to get $P\ge T(m-2)$. For~\eqref{eq:warbler-aggregate}
+let $a_i=\min(m,2X_i)$. By~\eqref{eq:warbler} and
+Cauchy--Schwarz we have
+\[
+   \sum_i a_i=km-\sum_iD_i\ge zm,\qquad
+   T\Big(\sum_i a_i\Big)^2\le F_B\sum_i w_i a_i^2
+                                \le 2m F_B P .
+\]
+Again $P\ge T(m-2)$, trivially so if $F_B=0$.
+Either test therefore pays for the row using the very same
+reimbursement as in Appendix~\ref{app:veery}.
+
+\begin{corollary}\label{cor:warbler}
+The conclusion of Theorem~\ref{th:veery} holds with these
+alternative tests for ordinary rows and the unchanged mask test.
+If an ordinary double cover has $n\le T$, at each root there must
+be one row satisfying the obstructions of Corollary~\ref{cor:veery},
+failing~\eqref{eq:warbler-flat} and satisfying
+\[
+   2(m-2) F_B>z^2m\qquad
+   (0\le z\le k,\ z\text{ integral},\ 5(k-z)^2\ge7k).
+\]
+\end{corollary}
+Taking $z=\lfloor k-\sqrt{7k/5}\rfloor$ for $k\ge2$
+changes the leading coefficient of the lower bound on $F_B$
+from $1/4$ to $1/2$. This is a condition on the same occurrence
+at each fixed root, not an identification of the witnesses
+at different roots.
