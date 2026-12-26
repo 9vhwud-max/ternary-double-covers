@@ -1209,6 +1209,46 @@ def _shared_triples(words, mass):
     return totals
 
 
+def peafowl():
+    # Test the candidate list directly, not via the obstruction.
+    # Omission letters 0,1,2 here mean base, false, true respectively.
+    from itertools import combinations, product
+
+    I = range(5)
+    pairs = list(combinations(I, 2))
+    words = list(product(range(3), repeat=5))
+    index = {w: j for j, w in enumerate(words)}
+    hit = {w: [index[p] for p in product(*[[b for b in range(3) if b != a]
+                                           for a in w])] for w in words}
+    outcomes = {}
+    for bits in product((0, 1), repeat=len(pairs)):
+        T = [[0]*5 for _ in I]
+        for (i, j), x in zip(pairs, bits):
+            T[i][j] = x
+            T[j][i] = 1-x
+        cycles = [(i, j, k) for i, j, k in combinations(I, 3)
+                  if T[i][j] == T[j][k] == T[k][i]]
+        W = [(1,)*5, (2,)*5]
+        W.extend(tuple(0 if j == i else 1+T[i][j] for j in I) for i in I)
+        W.extend(tuple(0 if j in C else 1+sum(T[i][j] for i in C) % 2
+                       for j in I) for C in cycles)
+        assert len(set(W)) == len(W)
+        n = [0]*len(words)
+        for w in W:
+            for p in hit[w]:
+                n[p] += 1
+        light = all(v in (0, 2) for v in n)
+        bow = any(len(set(c) & set(t)) == 1 for c, t in combinations(cycles, 2))
+        assert all(v in (0, 2) for p, v in zip(words, n) if 0 in p)
+        assert light != bow
+        sig = (len(cycles), light)
+        outcomes[sig] = outcomes.get(sig, 0)+1
+    assert outcomes == {(0, True): 120, (1, True): 120, (2, True): 240,
+                        (3, True): 120, (3, False): 120, (4, False): 280,
+                        (5, False): 24}
+    print("peafowl: five-axis incidence audit OK; 600 light lists, 424 obstructions")
+
+
 def owlet():
     # Exhaust all regular fillings around the root mask in dimensions
     # two and three with at most two more packets than at equality.
@@ -7125,6 +7165,7 @@ if __name__ == "__main__":
     murre()
     nightjar()
     owlet()
+    peafowl()
     linnet()
     kestrel()
     sora()

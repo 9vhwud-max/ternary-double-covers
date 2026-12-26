@@ -24,6 +24,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 从两个对跖盒恢复整个带标号盒族（[附录 EL](paper/peafowl.tex)）
+
+考虑所有侧都是双元素的盒族，每个点恰被命中零次或两次。若有两个盒在**每个方向**上都不同，就能从它们及每个单轴方向给出的一个盒，恢复完整的遗漏字列表，而不只得到盒数和满线数。
+
+把这两个遗漏字逐轴改名成全 1 和全 2。其余遗漏字只有两类：每轴一个只在该轴为 0 的字；锦标赛的每个有向三角形一个恰在三角形上为 0 的字。后一类的其他字母由[三行异或](Ternary/PeafowlVote.lean)唯一决定。[五轴排除](Ternary/PeafowlFork.lean)证明，两个有向三角形不可能恰好只共用一个顶点。[完整列表定理](Ternary/PeafowlLabel.lean)还排除了重复和其他所有遗漏字。
+
+这是任意维的局部结构定理。有重窗、含单元素侧或没有对跖盒的情形不自动符合假设。
+
 ## 单点掩码的尖锐费用界（[附录 EK](paper/owlet.tex)）
 
 设混合覆盖有一个点掩码 $r$，其余盒子的单元素侧都不匹配 $r$。对 $d\ge 2$，记总费用为 $n$、普通盒数为 $s$，则
@@ -1226,7 +1234,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9750 个声明的公理依赖。8546 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，183 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，491 个仅用 `propext`，1 个仅用 `Quot.sound`，478 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9819 个声明的公理依赖。8599 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，184 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，497 个仅用 `propext`，2 个仅用 `Quot.sound`，485 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1253,6 +1261,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EL](paper/peafowl.tex) [reconstructs every labelled omission word](Ternary/PeafowlLabel.lean) in light all-pair grids with two antipodes. A directed triangle forces a unique XOR extension. Two triangles sharing just one vertex force overload.
 
 [Appendix EK](paper/owlet.tex) proves a [sharp stability inequality](Ternary/OwletMixed.lean) when the only exception at a root is the root point itself as a mask. At total cost $2^d+1$ a nonempty ordinary part must consist of $2d$ all-pair boxes, without any a priori all-pair restriction.
 

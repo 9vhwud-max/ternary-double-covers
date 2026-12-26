@@ -1,0 +1,154 @@
+\clearpage
+\section{Two antipodes determine the remaining types}\label{app:peafowl}
+
+We return to the light all-pair grids of
+Appendices~\ref{app:junco} and~\ref{app:tilia}.
+The numerical spectrum alone does not say how the boxes
+meet. In the presence of two antipodes one can reconstruct
+the entire labelled family from the two boxes and their
+one-axis neighbours. This also gives a five-axis obstruction
+which does not require a regular tournament.
+
+Let $I$ be a nonempty finite set of axes. Represent each
+box by its omission word: a point $x$ belongs to the box $w$
+if $x_i\ne w_i$ for every $i$. Write the three letters as
+$0,-,+$, using bits $0,1$ for $-,+$ respectively when doing
+Boolean arithmetic. Suppose two words differ everywhere,
+and relabel the letters separately on each axis so that the
+two words are the constants $-,+$. The base point is all $0$.
+
+\begin{theorem}\label{th:peafowl}
+Suppose the multiplicity at every point is zero or two.
+There are no repeats. There is a unique tournament $T$ on $I$
+with the following description of the list, up to order:
+\begin{enumerate}
+\item The two constants $-,+$.
+\item One row $r_i$ for each $i$. It has a zero at $i$ and
+bit $T_{ij}$ at $j\ne i$, where $T_{ij}=1$ means $i\to j$.
+\item One word $w_C$ for each directed triangle $C$. Its
+zeros are precisely $C$ and its remaining bits are
+\begin{equation}\label{eq:peafowl}
+              w_C(j)=\bigoplus_{i\in C}T_{ij}\qquad(j\notin C).
+\end{equation}
+\end{enumerate}
+No two directed triangles of $T$ share exactly one vertex.
+\end{theorem}
+In particular a list with the two constants and the specified
+rows, and even multiplicities, has a point of multiplicity
+at least four if the forbidden pair of triangles occurs.
+
+\subsection{From single changes to a forced extension}
+
+Any two boxes meet. Thus a repeat is impossible in the presence
+of the two distinct constants. Three different words must
+display all three letters in some coordinate, since otherwise
+one could choose a point avoiding them all. We use this
+test for triples throughout the proof.
+
+Only the constants have no zeros, by testing at the base.
+On changing the base point just at $i$ to $-$, the constant
+$+$ needs a mate, giving $r_i$. Two choices for the same row
+would violate the cap. Testing the two rows $i,j$ with a
+constant shows $T_{ij}\ne T_{ji}$. Set $T_{ii}=0$ by convention.
+
+Here is a useful pinning rule. If a word $w$ has zero set
+$J\ne\varnothing$, and another nonconstant word $v$ has
+nonempty zero set contained in $J$ and only $+$ at its nonzero
+positions in $J$, then $w=v$. Indeed the two and the constant
+$+$ cover the point equal to $-$ on $J$ and $0$ off $J$.
+The same rule holds with the signs exchanged. In particular
+a source or sink of $T|_J$ forces $w$ to be its row.
+
+For a directed triangle $C=(a,b,c)$ in cyclic order, set just
+its three letters to $-$. The constant $+$ has a mate.
+The mate must have a nonempty zero set contained in $C$.
+A proper such set has a source, but no row of $C$ covers
+the chosen point. This proves existence and uniqueness of
+the word with zero set $C$.
+
+For $j\notin C$, write $(x,y,z)=(T_{ja},T_{jb},T_{jc})$.
+When $x=y=z$ test $w_C,r_j$ with the constant of bit $x$.
+Only coordinate $j$ can separate them, forcing $w_C(j)=1-x$.
+Otherwise cyclically rotate so that $y=1,z=0$.
+Now test $w_C,r_j,r_a$. Again only $j$ can separate them,
+so $w_C(j)\ne T_{aj}$, giving $w_C(j)=x$. These are precisely
+the cases of~\eqref{eq:peafowl}.
+
+\subsection{A four-bit test on five axes}
+
+Suppose $C=(a,b,c)$ and $D=(a,d,e)$ are directed triangles on
+five distinct axes. Write
+\[
+ (x,y,z,t)=(T_{bd},T_{be},T_{dc},T_{ce}),\qquad
+ (B,C',D',E)=(w_D(b),w_D(c),w_C(d),w_C(e)).
+\]
+By~\eqref{eq:peafowl} the second tuple equals
+\[
+  (1\oplus x\oplus y,\;1\oplus z\oplus t,\;
+                         x\oplus z,\; y\oplus t).
+\]
+No row below may agree with this tuple everywhere except
+at the indicated blanks:
+\[
+\begin{array}{c|cccc}
+   & b&c&d&e\\ \hline
+ r_a&1&0&1&0\\
+ r_b& &1&x&y\\
+ r_c&0& &1-z&t\\
+ r_d&1-x&z& &1\\
+ r_e&1-y&1-t&0&
+\end{array}
+\]
+Indeed such a row together with $w_C,w_D$ would fail the
+triple test. The 16 cases leave only $y=z=1$ as a possibility
+(\texttt{sixteen} in Lean). But then $(a,b,e)$ is a third
+triangle. Its word agrees with $w_D$ at $c$ since $T_{bc}=T_{dc}$,
+and with $w_C$ at $d$ since $T_{ed}=T_{cd}$. There is no
+coordinate displaying all three letters on the three words.
+This rules out the last case.
+
+\subsection{Ruling out every other word}
+
+We prove that on every nonempty $J\subseteq I$, either
+there is a source or there is a triangle $C\subseteq J$
+whose word has only $+$ on $J\setminus C$.
+The pinning rule then finishes the theorem, even if $J$
+is arbitrarily large.
+
+If there is no triangle the tournament is transitive.
+Otherwise choose a directed triangle $C=(a,b,c)$, and let
+$U\subset J$ be the vertices beating every member of $C$.
+Every vertex $i\in U$ beats every $j\in J\setminus U$:
+if $j\notin C$ beats $i$, take $k\in C$ beating $j$.
+The triangle $(i,k,j)$ meets $C$ just at $k$.
+Hence for nonempty $U$ the assertion follows by induction on
+$|J|$, since the XOR of three ones is one.
+
+Suppose $U$ is empty and $C$ does not work.
+Some exterior vertex $d$ has an even number of incoming
+arrows from $C$, necessarily two. Cyclically rotate so that
+$b\to d\to a$. On the belt
+\[
+                 M=\{i\in J:b\to i\to a\}
+\]
+there are now at least two vertices, $c,d$.
+The belt is transitive: a triangle inside it would meet
+one of the triangles on $a,b$ in just one vertex.
+
+For $k\in M$ and $i\notin M\cup\{a,b\}$ we have
+\[
+                      T_{ai}\le T_{ki}\le T_{bi}.
+\]
+A violation creates a triangle on $a,i,k$ or $b,i,k$,
+sharing just one vertex with $(a,b,\ell)$ for
+$\ell\in M\setminus\{k\}$. The endpoints of this inequality
+must agree, since otherwise $i\in M$. They must both be one:
+otherwise $i$ beats $a,b,c$. Choose $k$ the sink of the belt.
+The triangle $(a,b,k)$ therefore gives bit one on all exterior
+vertices outside the belt, and also on $M\setminus\{k\}$
+where the three input bits are $0,1,0$. This proves the assertion.
+
+The theorem is a necessary labelled form. It requires neither
+an interaction-graph hypothesis nor bounds on the dimension,
+but the cap and the antipodes matter. It does not give the
+same form for arbitrary grids with heavy points.

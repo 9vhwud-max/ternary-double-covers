@@ -211,10 +211,12 @@ import Ternary.LapwingLight
 import Ternary.MurreCost
 import Ternary.NightjarStrict
 import Ternary.OwletEach
+import Ternary.PeafowlLabel
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Peafowl.labelled`: forced omission words around two antipodes in light all-pair grids.
 * `Ternary.Owlet.tradeoff` and `Ternary.Owlet.equality`: stability and rigidity in a cover punctured at the root.
 * `Ternary.Nightjar.quantitative`: exponential positive surplus at every root; `Ternary.Nightjar.strict_protected` treats nonempty mixed covers.
 * `Ternary.Murre.iff_fit`: exact characterization of arbitrary lists at an all-star exterior; `Ternary.Murre.actual` transfers the grid obstruction to genuine covers.

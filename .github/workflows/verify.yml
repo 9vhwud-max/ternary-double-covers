@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8546
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8599
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1225,8 +1225,24 @@ jobs:
           grep -Fxq "'Ternary.Owlet.z_scale' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Owlet.eq_total' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Owlet.dot_match' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9750
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9750
+          grep -Fxq "'Ternary.Peafowl.thin_list' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.sixteen' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Same.left' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.ends_differ' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.binary' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.filter_simple' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.other_word' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.dot_ne_end' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Tri.turn' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.extra' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Marks.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Marks.dot' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Marks.out' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.turn_on' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Peafowl.Upper.turn' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Peafowl.result' depends on axioms: [Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9819
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9819
 
   independent-checks:
     runs-on: ubuntu-latest
