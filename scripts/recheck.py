@@ -1209,6 +1209,47 @@ def _shared_triples(words, mass):
     return totals
 
 
+def lapwing():
+    from collections import Counter
+    from itertools import product
+
+    R = range(3)
+    # An exhaustive audit of the small uniform table distribution.
+    for n in range(3):
+        N = 1 << n
+        u = n+1
+        X = list(product(R, repeat=u))
+        L = [(i, y) for i in range(u) for y in product(R, repeat=n)]
+        triples = [[x[:i]+(v,)+x[i:] for v in R] for i, x in L]
+        targets = {y: list(product(*[[v for v in R if v != a] for a in y])) for y in X}
+        total = good = 0
+        for cols in product(list(product(range(N), repeat=2)), repeat=u):
+            total += 1
+            T = [c+(0,) for c in cols]
+            A = [[] for _ in range(N)]
+            for y in X:
+                k = 0
+                for a, v in zip(T, y):
+                    k ^= a[v]
+                A[k].append(y)
+            for b, part in enumerate(A):
+                h = Counter(x for y in part for x in targets[y])
+                assert all(k % 2 == 0 for k in h.values())
+                lines = sum(all(h[x] == 2 for x in t) for t in triples)
+                if b == 0:
+                    shared = lines
+                    good += lines
+                else:
+                    assert lines == shared
+                if n == 2 and b == 3 and cols == ((3, 3), (3, 2), (2, 1)):
+                    assert (len(part), sum(h.values()), lines) == (6, 48, 14)
+                    assert Counter(h[x] for x in X) == {0: 4, 2: 22, 4: 1}
+        numerator = 1
+        for j in range(n):
+            numerator *= N - 2**j
+        assert good*N**n == total*len(L)*numerator
+
+
 def kittiwake():
     from collections import Counter
     from itertools import product
@@ -6858,6 +6899,7 @@ if __name__ == "__main__":
     hoopoe()
     jackdaw()
     kittiwake()
+    lapwing()
     linnet()
     kestrel()
     sora()

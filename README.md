@@ -24,6 +24,19 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 偶数重全双侧网格的线性障碍（[附录 EH](paper/lapwing.tex)）
+
+允许每点覆盖次数为任意非负偶数。设 $M$ 是网格总标记数，$F$ 是三个位置都恰有两次覆盖的坐标线数。对每个正宽度 $u$ 都存在同一份实际双元素侧盒族，使
+
+$$
+0<M\le 2\cdot3^u,\qquad
+6F\ge uM\prod_{j=1}^{u-1}(1-2^{-j})\ge \frac{4725}{16384}uM.
+$$
+
+[构造与同时选择](Ternary/LapwingScore.lean)先选一张对所有方向共同有效的二元标签表，再选其中一个较小的标签类。每条计入的线都由三种遗漏色各一个实际盒子支撑，见[投影公式](Ternary/LapwingProject.lean)和[三点等价](Ternary/LapwingLight.lean)。
+
+[直接推论](Ternary/LapwingBound.lean)：从 $u=14$ 起，放开重数上限后，附录 DZ 中无重窗网格的常数定价就有反例。这不否定原猜想；这里的网格本身允许空点和重合四次以上的点。
+
 ## 同一组坐标上的双矩形障碍（[附录 EG](paper/kittiwake.tex)）
 
 称一个没有普通标记也没有掩码标记的星号窗口为方向 $i$ 的源，如果它在 $i$ 上是星号，且沿 $i$ 的四个普通标记数之和模 4 等于 2。每轴允许的符号为三个字母和星号。
@@ -1179,7 +1192,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9413 个声明的公理依赖。8306 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，168 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，426 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9492 个声明的公理依赖。8356 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，173 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，439 个仅用 `propext`，1 个仅用 `Quot.sound`，472 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1206,6 +1219,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EH](paper/lapwing.tex) constructs [even all-pair grids of every width](Ternary/LapwingGrid.lean) in which lines with exactly two hits at each point alone give a linear number of live directions per unit mass. The [uniform coefficient is at least 4725/16384](Ternary/LapwingBound.lean). These grids may have heavy points or holes; they are not counterexamples to the conjecture.
 
 [Appendix EG](paper/kittiwake.tex) proves a [strict bound by rectangular exceptions](Ternary/KittiwakeBound.lean). It uses the actual empty stars with an odd field. On every nonempty subset of the rich axes it suffices to find a direction whose sources, projected onto that subset, fit in two products of two-symbol sets. A violation needs [one common subset resisting every such choice](Ternary/KittiwakeModes.lean).
 

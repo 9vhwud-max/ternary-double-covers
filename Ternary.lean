@@ -207,10 +207,12 @@ import Ternary.GreylagBlocks
 import Ternary.HoopoeBound
 import Ternary.JackdawMain
 import Ternary.KittiwakeModes
+import Ternary.LapwingLight
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Lapwing.sharp`: linear light-triangle pressure on even all-pair grids of arbitrary width.
 * `Ternary.Kittiwake.filled`: price several rectangular exceptions together. See `sound_tree` for the adaptive rule and `necessary` for the common obstruction.
 * `Ternary.Jackdaw.filled`: strict bound for rich witness coordinates ranked in blocks of three. See `paired` for the joint cut and `strict` for double covers.
 * `Ternary.Hoopoe.filled`: strict threshold when the rich-axis graph has outdegree at most one. See `sparse` for arbitrary pair-type sparse lists.

@@ -1,0 +1,110 @@
+\clearpage
+\section{Linear pressure from light triangles}\label{app:lapwing}
+
+Can one remove the heavy-window term from the grid estimate in
+Appendix~\ref{app:heron} just by using evenness and the actual
+joint support of all the boxes? Even a bound sublinear in the
+width would be of interest there. We show that this particular
+local approach cannot work.
+
+An \emph{even grid} of width $u$ is a list of all-pair boxes on
+$\A^u$ whose multiplicity $q(x)$ at each point is even.
+Holes and multiplicities above two are allowed. Let $M=\sum_x q(x)$,
+and let $F$ count the coordinate lines on which all three
+multiplicities are exactly two. At such a line count the boxes
+meeting the other $u-1$ letters, by omission colour on the line.
+The three pairwise sums of these counts are two, so the counts
+are $1,1,1$. Conversely these counts imply the three multiplicities.
+Thus each such line gives a live direction at three light points,
+contributing six to the doubled direction count of
+Appendix~\ref{app:heron} on a clean grid.
+
+\begin{theorem}\label{th:lapwing}
+For every $u=n+1\ge1$ there exists an even grid with
+\begin{equation}\label{eq:lapwing}
+ 0<M\le 2\cdot3^u,\qquad
+ 6F\ \ge\ p_n\,uM,\qquad
+ p_n=\prod_{j=1}^n(1-2^{-j})\ \ge\ \frac{4725}{16384}.
+\end{equation}
+In particular $7\cdot6F>27M$ is possible at every width $u\ge14$.
+\end{theorem}
+
+This is a counterexample to extending a price, not to the
+double-cover conjecture. For comparison, Kuang and Wang
+(\arx{2608.13252}, Section~2) use induced graph parity to obtain
+an ordinary cover by binary subcubes. Here we want many full
+triangles in one even list, with no requirement to cover all
+points. We use independent binary labels instead.
+
+\begin{proof}
+Let $G=\mathbb F_2^n$ and $N=2^n$. A column $j$ has three labels
+$c_{j,0},c_{j,1},c_{j,2}$ in $G$, the first two independent
+and uniform and the third zero. Choose the columns independently.
+Given a table and a label $b\in G$, keep exactly the boxes with
+omission words $y$ satisfying
+\[
+                 \sum_{j=1}^u c_{j,y_j}=b .
+\]
+The class of an occurrence is fixed once for the whole grid.
+At a ternary point $x$ each $y_j$ has the two choices other than
+$x_j$. Thus the $2^u$ possible contributions to labels form an
+affine image of the binary $u$-cube. Every occupied label has
+an even number of preimages, since $u>n$. This proves evenness
+for every table and every label.
+
+Here is the elementary counting argument used in Lean.
+For any partial set of $k$ columns, let $g(b)$ be the number
+of preimages under the two allowed choices per column. Then
+$\sum_b g(b)=2^k$ and
+\[
+          g(a)g(b)>0\quad\Longrightarrow\quad
+          g(x+a)=g(x+b)\quad\text{for all }x\in G.
+\]
+Indeed the initial function is the point mass at zero. A new
+column replaces $g$ by $g'(x)=g(x+r)+g(x+s)$, for the two
+allowed labels $r,s$. Two support witnesses in the same summand
+give equal translates term by term; witnesses in different
+summands interchange the two terms, by applying the old identity
+at $x$ and $x+r+s$. Also, if the two translated supports
+intersect then the summands are identical. Inductively either
+all counts are at most one or all are even. At $k=u$ the first
+alternative is impossible by total mass.
+
+\paragraph{Simultaneous line count.}
+Fix any direction $i$ and any other $n$ letters. Call the line
+good if the $2^n$ choices outside $i$ have distinct labels.
+They then give every label once. For every $b$ and each choice
+of the omission colour $v$ at $i$ there is a unique completion
+to $b$, since the other columns must sum to $b+c_{i,v}$. Thus
+every good line counts in $F$ for \emph{every} class.
+
+Suppose the first $k$ of these $n$ columns have distinct sums.
+For any occupied $a$, the new translates can intersect only if
+$g(a+r+s)>0$. The difference $r+s$ is uniform on $G$ for each
+of the three possible excluded letters. The chance of losing
+distinctness is at most $2^k/N$. This reasoning also works at
+$k=0$. Multiplication gives a good-line probability at least
+\[
+                  \prod_{k=0}^{n-1}(1-2^k/N)=p_n.
+\]
+The unused column $i$ is arbitrary. Summing over the $u3^n$
+lines, one table has at least $p_n u3^n$ good lines. We did
+not assume independence between lines.
+
+Now take a smallest class of \emph{that table}. Its size is at
+most $3^u/N$ by the partition into labels. It is nonempty because
+there is a good line. Its mass is its size times $2^u$, so
+$M\le2\cdot3^u$ and $6F\ge6p_nu3^n\ge p_nuM$.
+
+Finally for $n\ge4$ bound the product over $j>4$ from below by
+$1-\sum_{j>4}2^{-j}=15/16$, using the infinite sum for the
+subtraction. Keeping the first four factors gives $4725/16384$.
+The smaller widths satisfy the same estimate directly. The
+formal proof uses finite products and integer cross multiplication.
+\end{proof}
+
+A small check uses columns $(3,3,0),(3,2,0),(2,1,0)$, with
+two-bit labels added by exclusive or. Class $3$ has six boxes.
+Its multiplicities $0,2,4$ occur at $4,22,1$ points respectively,
+and it has fourteen light triangles. Neither this example nor
+the small table audit is used to prove~\eqref{eq:lapwing}.
