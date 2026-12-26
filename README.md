@@ -18,11 +18,22 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-新的[显式下界族](Ternary/SkuaBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+240/58481$**，不需要限制重窗口数量。
+新的[显式下界族](Ternary/ZosteropsBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+16/1235$**，不需要限制重窗口数量。
 
 如果重窗口足够少，另有[多出对数因子的条件下界](Ternary/HeronBound.lean)。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 重窗口与同向切片联合计费（[附录 ET](paper/zosterops.tex)）
+
+不限制投影图、重窗口数量或盒子形状。对 $a\ge1$，令 $A=37070a+18444$、$B=18525a+18444$，[有限维不等式与任意有理逼近](Ternary/ZosteropsBound.lean)给出
+
+$$
+12A\,2^d\le ((B+1)d+K_a)f(d),\qquad
+\liminf_{d\to\infty}\frac{df(d)}{2^d}\ge24+\frac{16}{1235}.
+$$
+
+改进来自同一网格中的两项计数。设 $T$ 是重窗口数，$U$ 是重窗口上活跃方向总数的四倍，$Q_0$ 是所有方向中不含重窗口的平行切片数。在 $u$ 个干净方向上，[第二个重窗口](Ternary/ZosteropsTwin.lean)既占去一个切片，又给出不同的邻点，因此 $4TQ_0+U\le8uT$ 且 $U\le4T(T-1)$。利用这两条约束，[递归估计](Ternary/ZosteropsCovered.lean)可以同时支付部分活跃方向的费用。新结果把超过 24 的部分提高到附录 EA 的三倍以上；维数门槛仍然很大，尚未达到 $2^d$。
 
 ## 单行估计的平方根误差不能消去（[附录 ES](paper/yellowleg.tex)）
 
@@ -1308,7 +1319,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10314 个声明的公理依赖。8960 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，220 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，570 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10361 个声明的公理依赖。9007 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，220 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，570 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1335,6 +1346,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ET](paper/zosterops.tex) proves **$\liminf d f(d)/2^d\ge24+16/1235$** without assumptions. It [charges quiet sections and live heavy incidences simultaneously](Ternary/ZosteropsPurchase.lean) and provides a [dimension threshold for each smaller rational coefficient](Ternary/ZosteropsBound.lean).
 
 [Appendix ES](paper/yellowleg.tex) realizes [square-root directional shortfalls](Ternary/YellowlegSharp.lean) in genuine double covers. Weighted majority gives an exact formula for every nonnegative integer weight vector.
 

@@ -1,0 +1,150 @@
+\clearpage
+\section{Charging only unused heavy directions}\label{app:zosterops}
+
+Appendix~\ref{app:skua} charged a heavy point in each clean
+direction, even when that point was on a live line in the
+direction being charged. Such an incidence already forces a
+second heavy point. Keeping track of their positions in the
+parallel sections improves the unconditional bound.
+
+\begin{theorem}\label{th:zosterops}
+For all exact double covers, with no restriction on support,
+components or multiplicities of marks,
+\[
+  \boxed{\displaystyle
+  \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+       \ \ge\ \frac{12\cdot37070}{18525}
+       \ =\ 24+\frac{16}{1235}.}
+\]
+More precisely, for each integer $a\ge1$ take
+\[
+\begin{gathered}
+ A=37070a+18444,\quad B=18525a+18444,\quad F=30000a(2a+5),\\
+ r=6F,\qquad K_a=4(B+1)+2r+18A(2\cdot9^{2r}+1).
+\end{gathered}
+\]
+Then for every $d$,
+\begin{equation}\label{eq:zosterops-finite}
+          12A\,2^d\le ((B+1)d+K_a) f(d).
+\end{equation}
+In particular, $1921\cdot2^d\le80d f(d)$ for
+$d\ge1921K_{65536}$.
+\end{theorem}
+The gain over $24$ more than triples relative to
+Theorem~\ref{th:skua}. The very large cutoff makes this an
+asymptotic improvement, not a substitute for the low-dimensional
+bounds.
+
+\subsection{How many sections can be quiet?}
+
+Use the notation of Appendix~\ref{app:skua} on a clean letter
+grid of dimension $u$. Recall that $M$ is the number of marks
+with multiplicity, $T$ the number of heavy points, and $S$
+twice the number of live point-direction incidences. A point is
+heavy when it has at least four marks. Let $U$ be \emph{four}
+times the number of live incidences at heavy points. Let $q_i$
+count the parallel sections perpendicular to $i$ with no heavy
+point, and put $Q_0=\sum_i q_i$.
+For $T>0$,
+\begin{equation}\label{eq:zosterops-slots}
+ Q_0\le2u,\qquad U\le4uT,\qquad
+ U+4T\le4T^2,\qquad 4TQ_0+U\le8uT .
+\end{equation}
+
+To see this, take a heavy point $x$ on a live line in
+direction $i$. There must be another heavy point on this line.
+Indeed its three degrees are even, at least two and strictly
+smaller than the edge count $e$, with sum $2e$. Two degrees
+equal to two would imply $2e-4<e$, hence $e=3$ and all
+degrees two. This second heavy point lies in a different
+$i$-section. Thus $q_i\le1$ for every direction live at $x$;
+otherwise use $q_i\le2$. Summing at all heavy points gives
+the last inequality in~\eqref{eq:zosterops-slots}.
+At a fixed $x$ the second points for different directions are
+distinct, so the live degree is at most $T-1$. In Lean we
+delete one direction at a time: the section through $x$
+retains $x$ but loses at least one heavy point whenever the
+deleted direction was live at $x$.
+
+\subsection{A joint price for cuts}
+
+Recall $b_j,c_j$ of Appendix~\ref{app:skua} and put
+\[
+ d_j=\left\lfloor\frac{(2j+3)b_j}{4(j+2)}\right\rfloor,\qquad
+ h_u=\sum_{j<u} d_j .
+\]
+The nonzero $d_j$, in order from $j=1$ to $6$, are
+$252,388,1198,3663,4189,3600$. Hence $h_u=13290$ and
+$c_u=58314$ for $u\ge7$.
+
+Let $u=j+1$, $T>0$. The key estimate is
+\begin{equation}\label{eq:zosterops-joint}
+              d_j U+b_j Q_0\le2u b_j T.
+\end{equation}
+If $U+4u\le4uT$, use $4d_j\le2b_j$ and $Q_0\le2u$.
+Otherwise $T\ge u+1$: for $T\le u$ we would have
+$U\le4T(T-1)\le4u(T-1)$. Also $Q_0\le u$, since
+$Q_0\ge u+1$ would force $U+4T\le4uT$.
+Use $U\le4uT$ and $4Td_j+b_j\le2Tb_j$, the latter valid
+at $T=j+2$ by definition and thereafter by $4d_j\le2b_j$.
+
+We now prove on every grid that
+\begin{equation}\label{eq:zosterops-grid}
+       182S+h_u U\le u(81M+c_u T+b_u\mathbf1_{T=0}).
+\end{equation}
+At $T=0$ this is the quiet-grid estimate. For $u=0,1$
+the additional term vanishes; use~\eqref{eq:skua-rec}.
+Otherwise let $u=j+1$ with $j>0$ and $T>0$. Apply
+induction to all three parallel sections for each choice of
+deleted axis. Both incidence counts on the left are counted
+$j$ times. Each dimension-$j$ section pays $j b_j$ for being
+quiet, not for each of its points. Dividing by $j$ yields
+\[
+      182S+h_j U\le u(81M+c_j T)+ b_j Q_0.
+\]
+Now~\eqref{eq:zosterops-joint} and $c_{j+1}=c_j+2b_j$
+give~\eqref{eq:zosterops-grid}.
+
+\subsection{Eliminating the remaining heavy cost}
+
+For $u\ge7$ use the stabilized coefficients. For $u<7$ use
+$S\le uM$, $U\le4uT$ and $4\cdot13290\le58314$. In both cases,
+\begin{equation}\label{eq:zosterops-sparse}
+   182S+13290U\le (81u+1092)M+58314uT .
+\end{equation}
+This holds unchanged on a panel with the product weights of
+Appendix~\ref{app:plover}, now using the same letters for
+weighted sums. Indeed, $U$ also vanishes at a star on a clean
+axis, so the same grid summation applies to all four totals.
+
+Retain the two inequalities of Appendix~\ref{app:skua}
+\emph{before} substituting for $U$. Writing $w$ for the
+weighted sum of the light deficits $p$ and $g$ for the
+weighted distance cost, these are
+\[
+ \begin{split}
+   (2a+1)S+a(w+4uT)&\le (a+1)uM+g+aU,\\
+                  U&\le(3u+2)T+w .
+ \end{split}
+\]
+Multiply~\eqref{eq:zosterops-sparse} by $a$ and these
+two inequalities by $18444$ and $5154a$, respectively.
+The two cancellations are exact:
+\[
+      13290+5154=18444,\qquad 58314+3\cdot5154=4\cdot18444 .
+\]
+Drop the remaining $13290aw$ on the left. Using
+$4T\le M$, $2g\le3a(2a+5)M$ and $5a\le a(2a+5)$, we get
+\[
+    A S\le B u M + (1092a+2577a)M+18444g
+         \le B u M + F M .
+\]
+
+The passage to~\eqref{eq:zosterops-finite} is the same sampling
+argument as in Appendix~\ref{app:skua}. We formalize this step
+for any three positive integer prices $A,B,F$ satisfying the
+corresponding census inequality. For every $p,q\ge1$ with
+$18525p<12\cdot37070q$, the choice $a=18445p+1$ ensures
+$p(B+1)<12qA$, hence $p2^d\le qdf(d)$ for all $d\ge pK_a$.
+This proves the lower limit with the quantifiers in this order.
+The estimate is still of order $2^d/d$, not $2^d$.

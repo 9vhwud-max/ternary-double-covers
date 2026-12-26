@@ -1209,6 +1209,62 @@ def _shared_triples(words, mass):
     return totals
 
 
+def zosterops():
+    from itertools import product
+    from random import Random
+    rng = Random(132)
+    b = [0, 606, 888, 2664, 7992, 9024, 7680, 0, 0]
+    r = [(2*j+3)*v//(4*j+8) for j, v in enumerate(b)]
+    assert r[1:7] == [252, 388, 1198, 3663, 4189, 3600]
+    assert 606+2*sum(b) == 58314 and sum(r) == 13290
+    assert 58314-3*sum(r) == 18444 and 18444-sum(r) == 5154
+    assert 1921*(18525*65536+18445) < 80*12*(37070*65536+18444)
+    trials = 0
+    for u in range(1, 9):
+        I = range(u)
+        C = range(3)
+        for trial in range(12):
+            words = []
+            for _ in range(trial):
+                x = tuple(rng.choice(C) for i in I)
+                i = rng.choice(I)
+                if rng.randrange(3):
+                    words.extend(x[:i]+(a,)+x[i+1:] for a in C)
+                else:
+                    words.extend([x, x])
+            hits = {}
+            for x in words:
+                for y in product(*[[a for a in C if a != k] for k in x]):
+                    hits[y] = hits.get(y, 0)+1
+            assert all(t % 2 == 0 for t in hits.values())
+            H = {x for x in hits if hits[x] >= 4}
+            T = len(H)
+            M = sum(hits.values())
+            S = U = 0
+            for x in hits:
+                D = 0
+                for i in I:
+                    v = [hits.get(x[:i]+(z,)+x[i+1:], 0) for z in C]
+                    if sum(v) % 4 == 2:
+                        D += 1
+                        if x in H:
+                            assert sum(k >= 4 for k in v) >= 2
+                S += 2*D
+                if x in H:
+                    U += 4*D
+                    assert 1+D <= T
+            Q = sum(3-len({x[i] for x in H}) for i in I)
+            assert 4*T*Q+U <= 8*u*T and U+4*T <= 4*T*T
+            if T:
+                assert Q <= 2*u
+                assert U+4*u <= 4*u*T or (T >= u+1 and Q <= u)
+                assert r[u-1]*U+b[u-1]*Q <= 2*u*b[u-1]*T
+            assert 182*S+sum(r[:u])*U <= u*(81*M+(606+2*sum(b[:u]))*T+b[u]*(not T))
+            assert 182*S+13290*U <= (81*u+1092)*M+58314*u*T
+            trials += 1
+    print(f"zosterops: {trials} even grids, quiet sections, heavy incidences and joint bounds OK")
+
+
 def yellowleg():
     from itertools import product
     from random import Random
@@ -7631,6 +7687,7 @@ if __name__ == "__main__":
     veery()
     warbler()
     yellowleg()
+    zosterops()
     linnet()
     kestrel()
     sora()
