@@ -1209,6 +1209,59 @@ def _shared_triples(words, mass):
     return totals
 
 
+def spoonbill():
+    # Check whole downsets, not just the number of heavy points.
+    from itertools import combinations, product
+    from random import Random
+
+    def check(n, bits):
+        I = range(n)
+        T = [[0]*n for _ in I]
+        for (i, j), b in zip(combinations(I, 2), bits):
+            T[i][j], T[j][i] = b, 1-b
+        masks = range(1 << n)
+        tri = [sum(1 << i for i in (a, b, c))
+               for a, b, c in combinations(I, 3)
+               if T[a][b] == T[b][c] == T[c][a]]
+        bad = {a | b for a, b in combinations(tri, 2) if (a & b).bit_count() == 1}
+        unsafe = {k for k in masks if any(k & b == b for b in bad)}
+        rows = [sum(v << j for j, v in enumerate(r)) for r in T]
+        flow = [0] * len(masks)
+        selected = []
+        for k in masks:
+            if k:
+                flow[k] = flow[k & (k-1)] ^ rows[(k & -k).bit_length()-1]
+            if sum(j & k == j and not k & ~(j | flow[j]) for j in selected) % 2 == 0:
+                selected.append(k)
+        assert {0, *(1 << i for i in I), *tri} == set(selected) - unsafe
+        hits = {}
+        for k in [-1] + selected:
+            w = [2 if k < 0 else 0 if (k >> i) & 1 else 1 + ((flow[k] >> i) & 1)
+                 for i in I]
+            for x in product(*[[a for a in range(3) if a != b] for b in w]):
+                hits.setdefault(x, []).append(k)
+        overloaded = set()
+        for x, H in hits.items():
+            assert len(H) % 2 == 0
+            s = sum(1 << i for i, v in enumerate(x) if v)
+            if len(H) > 2:
+                overloaded.add(s)
+            if s in unsafe:
+                continue
+            t = sum(1 << i for i, v in enumerate(x) if v == 1)
+            colours = [int(k == 0) if k <= 0 else (t & k).bit_count() % 2 for k in H]
+            assert sorted(colours) == [0, 1]
+        assert unsafe == {k for k in masks if any(k & b == b for b in overloaded)}
+
+    for bits in product((0, 1), repeat=10):
+        check(5, bits)
+    rng = Random(127)
+    for n in (6, 7, 8):
+        for _ in range(16):
+            check(n, [rng.randrange(2) for _ in range(n*(n-1)//2)])
+    print("spoonbill: 1024 five-axis and 48 larger tournament downsets OK")
+
+
 def razorbill():
     # Directly compare the two-colour test with the triangular coefficients.
     from itertools import combinations, product
@@ -7271,6 +7324,7 @@ if __name__ == "__main__":
     peafowl()
     quetzal()
     razorbill()
+    spoonbill()
     linnet()
     kestrel()
     sora()

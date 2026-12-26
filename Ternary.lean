@@ -214,10 +214,12 @@ import Ternary.OwletEach
 import Ternary.PeafowlLabel
 import Ternary.QuetzalSharp
 import Ternary.RazorbillTwins
+import Ternary.SpoonbillCharacter
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Spoonbill.simultaneous`: the exact light-support criterion and its simultaneous realization.
 * `Ternary.Razorbill.even`: a universal XOR lift and an intrinsic selection test.
 * `Ternary.Quetzal.twin`: distinct pairs of overloads at five changes; sharp on a regular tournament.
 * `Ternary.Peafowl.labelled`: forced omission words around two antipodes in light all-pair grids.

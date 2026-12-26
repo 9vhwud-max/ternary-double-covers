@@ -1,0 +1,120 @@
+\clearpage
+\section{Which tournaments are realizable?}\label{app:spoonbill}
+
+Here the axis set $I$ is finite and nonempty. A realization
+of a table $T$ with zero diagonal is an even list of all-pair
+omission words containing the two antipodes and all prescribed
+rows. Multiplicities are allowed. A \emph{bow} is a pair of
+directed triangles meeting in exactly one vertex. Call
+$P\subseteq I$ safe if the induced table contains no bow.
+The panel on $P$ fixes all letters outside $P$ at the base
+letter. It is light if every point on it has at most two hits.
+In restricting a list to this panel we discard all words with
+a base omission outside $P$ and project the others.
+
+\begin{theorem}\label{th:spoonbill}
+A table has a realization light within radius four if and
+only if it is a tournament. It has a realization light
+everywhere if and only if it is a tournament with no bow.
+
+More precisely, for every tournament $T$ the single list
+of Appendix~\ref{app:razorbill} has the following property,
+simultaneously for every $P\subseteq I$:
+\[
+  \boxed{\quad\text{the panel on }P\text{ is light}
+          \quad\Longleftrightarrow\quad P\text{ is safe}.\quad}
+\]
+No realization can have a light panel on an unsafe set.
+If another realization is light on a nonempty panel, its
+restricted list there is the same as the constructed one,
+up to permutation.
+\end{theorem}
+
+For necessity, a radius-four cap already gives skewness by
+Appendix~\ref{app:quetzal}. Restriction to a panel preserves
+all tested counts, the endpoints and the prescribed rows.
+On a nonempty light panel Appendix~\ref{app:peafowl} excludes
+a bow and determines the whole restricted list without
+repetitions. For the empty panel the safety test is vacuous.
+It remains to prove that every safe panel of the constructed
+list is light. This is a converse to the obstruction, not an
+assumption on the rest of the list.
+
+\subsection{Retained sets on a safe panel}
+
+Let $J$ be a nonempty retained subset of a safe $P$.
+By Appendix~\ref{app:razorbill} it admits no directed cut
+and no twins. We claim that $J$ is a singleton or a directed
+triangle. We give the details since a pair of triangles
+sharing an \emph{edge} is allowed in $P$.
+
+Suppose that $(a,b,c)$ and $(a,b,d)$ are cycles in $J$,
+with $c\ne d$. Let
+\[
+                 M=\{i\in J:b\to i\to a\}.
+\]
+A directed triangle in $M$ would form a bow with a triangle
+through $a,b$ and one of its vertices. Hence $M$ is transitive.
+For $i\notin M\cup\{a,b\}$ in $J$ we have
+\[
+                   T_{ai}\le T_{ci}\le T_{bi}.
+\]
+Indeed a failure would create the bow consisting of
+$(a,b,d),(a,i,c)$ or of $(b,d,a),(b,c,i)$.
+The extremes agree, since the only remaining unequal case
+would put $i$ in $M$. This argument works for any $c$ in
+$M$ by using a different $d$ in $M$. All elements of $M$
+therefore have the same directions towards its exterior.
+The first two vertices in its transitive order are twins,
+a contradiction.
+
+Fix any directed triangle $(a,b,c)$ in $J$. Every other
+vertex has uniform directions towards this triangle:
+if it beats $a$ it must beat $b$, or there is a second
+triangle on the edge $ab$, and we may rotate. The vertices
+beating the triangle dominate all the others, since an
+arrow back from one below the triangle produces a bow.
+By the cut restriction there are none above; the triangle
+then dominates the rest, so there is no rest. If there is
+no triangle at all, a first vertex in the transitive order
+similarly exhausts $J$. This proves the claim.
+
+\subsection{Two colours for all hits at once}
+
+Fix a point $x$ on the panel. At a non-base position write
+$t_i$ for the complement of its bit, and set $t_i$ arbitrarily
+elsewhere. Colour a constant omission word of bit $b$ by
+$1+b$, and each other hitting word $w_J$ by
+\[
+                           \chi_J=\sum_{i\in J}t_i
+                           \pmod 2 .
+\]
+Such a $J$ is a nonempty subset of the non-base positions.
+It has odd size and $p_J(i)=e_J$ for all $i\in J$, where
+$e_J$ is zero for a singleton and one for a cycle. If the
+constant word of bit $b$ also hits, then $t_i=b$ on $J$,
+so $\chi_J=b$ and the colours differ.
+
+For two such nonempty sets $J,K$ put $r=|J\cap K|\bmod 2$.
+Skewness gives
+\[
+     \sum_{i\in K}p_J(i)+\sum_{i\in J}p_K(i)=1+r\pmod2 ,
+\]
+by counting ordered pairs in $J\times K$ off the diagonal.
+On $K\setminus J$ we must have $t_i=p_J(i)$, and symmetrically
+on $J\setminus K$. Removing the common positions gives
+\begin{equation}\label{eq:spoonbill}
+                  \chi_J+\chi_K=1+r(1+e_J+e_K)\pmod 2 .
+\end{equation}
+Thus equal colours require odd intersection and the same
+type. For singletons this gives equality of the two sets.
+For triangles an intersection of size one is excluded,
+so again the two sets coincide. The list has no repetitions;
+there is at most one hit of either colour. This proves the cap.
+
+Every four-set is safe. Thus the list always satisfies the
+hypothesis of Appendix~\ref{app:quetzal}, including in the
+presence of bows. Each bow gives the two explicit heavy
+points there, whereas no point supported on a safe set can
+be heavy. The classification concerns these normalized panels;
+it is not a reduction of every double cover to a light panel.

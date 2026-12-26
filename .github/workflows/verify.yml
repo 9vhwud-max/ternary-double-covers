@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8713
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8758
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1307,8 +1307,17 @@ jobs:
           grep -Fxq "'Ternary.Razorbill.back_plus' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Razorbill.self_hit' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Razorbill.restrict_hit' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9999
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9999
+          grep -Fxq "'Ternary.Spoonbill.orth_sym' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.orth_plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.inked' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.agree' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.Safe.restrict' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.Round.turn' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.apart' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.flip' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Spoonbill.safe_all' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10053
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10053
 
   independent-checks:
     runs-on: ubuntu-latest

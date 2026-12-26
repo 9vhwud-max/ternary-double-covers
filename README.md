@@ -24,6 +24,16 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 哪些锦标赛能实现？（[附录 EO](paper/spoonbill.tex)）
+
+对任意非空有限轴集，给定两个对跖遗漏词和全部单轴行：
+
+- 若只要求半径四内命中数至多为 2，则[每个锦标赛都能实现](Ternary/SpoonbillRadius.lean)。
+- 若要求整个偶网格都不超过 2，则充要条件是**没有两个有向三角形恰好共用一个顶点**。
+- 更强地，附录 EN 的同一构造[同时实现所有可行的局部上限](Ternary/SpoonbillCharacter.lean)。固定轴集外的点坐标为基准字母后，所得面上没有重窗，当且仅当这个轴集内没有上述障碍。若另一个实现也在该非空面上无重窗，则限制后的遗漏词列表只差排列。
+
+证明对同一点的所有命中盒[染两种颜色](Ternary/SpoonbillCap.lean)，证明每种颜色至多有一次命中。这解决了带对跖盒的全双元素侧局部分类，不假设所有实际覆盖都由这种面组成。
+
 ## 从任意布尔表构造偶网格（[附录 EN](paper/razorbill.tex)）
 
 给定任意有限的 0–1 表 $T$（不必来自锦标赛），可以反向构造一个含两个对跖盒和全部指定行的全双元素侧偶网格。对每个轴集 $J$，候选遗漏词只在 $J$ 上取基准字母，其他位置取 $J$ 内各行的异或。取舍判据是一个只涉及 $J$ 内部的[奇偶方程组](Ternary/RazorbillAccept.lean)仅有空解。固定这个候选规则和正对跖盒后，选法[唯一](Ternary/RazorbillUniqueness.lean)。
@@ -1246,7 +1256,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9999 个声明的公理依赖。8713 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，206 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，525 个仅用 `propext`，3 个仅用 `Quot.sound`，500 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10053 个声明的公理依赖。8758 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，206 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，530 个仅用 `propext`，3 个仅用 `Quot.sound`，504 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1273,6 +1283,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EO](paper/spoonbill.tex) gives an [if and only if criterion](Ternary/SpoonbillCharacter.lean) for light all-pair grids with prescribed antipodes and rows: the table must be a tournament with no two directed triangles meeting in just one vertex. The same lift simultaneously realizes every feasible light panel.
 
 [Appendix EN](paper/razorbill.tex) [constructs an even grid](Ternary/RazorbillLift.lean) with two antipodes and arbitrary prescribed Boolean rows. The XOR rule fixes its coefficients uniquely; in tournaments every nonempty selected set has odd size, no directed cut and [no twins](Ternary/RazorbillTwins.lean).
 
