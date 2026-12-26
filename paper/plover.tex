@@ -1,0 +1,267 @@
+\clearpage
+\section{Comparing two walks on a common panel}\label{app:plover}
+
+\begin{theorem}\label{th:plover}
+For unrestricted exact double covers,
+\[
+                 \boxed{\displaystyle\liminf_{d\to\infty}
+                             \frac{d f(d)}{2^d}\ \ge\ 24 .}
+\]
+More precisely, for integers $a\ge1$ define
+\[
+ Z=a(2a+5),\qquad r=9Z,\qquad E_r=9^{2r},\qquad
+ C_a=4(a+2)+2r+18(2a+1)(2E_r+1).
+\]
+Then in every dimension
+\begin{equation}\label{eq:plover-bound}
+                  (24a+12)2^d\le\big((a+2)d+C_a\big)f(d).
+\end{equation}
+In particular, if $n\ge1$ and $d\ge (24n-1)C_{36n}$, then
+\[
+                         (24n-1)2^d\le n d f(d).
+\]
+\end{theorem}
+
+The finite correction is very large. The point is the leading
+coefficient, not a new estimate in small dimensions.
+There is still a factor of order $d$ between this result and
+the conjectured lower bound.
+
+\paragraph{Why compare walks?}
+At a window with exactly two marks, many live directions mean that
+the two marked boxes differ on many axes. A product average on
+ternary letters magnifies the contribution of such a pair relative
+to a walk confined to the marks of the first box. The latter
+walk is a square of a reversible operator. This lets us bound
+the total excess distance even if some windows have arbitrarily
+many marks. There is a restriction: both boxes need pair sides on
+the axes of the walk. We obtain these axes by sampling a panel,
+and estimate what is lost by discarding the other axes. We do not
+sample the boxes or assume that their sides are independent.
+
+\subsection{Two product operators}
+
+Use windows $v\in(\A\cup\{*\})^d$ with weights
+$w(v)=P^{s(v)}Q^{d-s(v)}$ for $Q\le P\le2Q$, $Q>0$.
+Write $M_B(v)=\mathbf1_{\{|B\cap v|=1\}}$ and
+$N(v)=\sum_B M_B(v)$, counting occurrences. As before, $N$ is
+even and a window is light if $N=2$. A panel fixes all symbols,
+including any stars, outside a set $I$ of axes.
+Call $j\in I$ clean if every window in the panel with a star at
+$j$ has $N=0$. Let $J$ be the set of clean axes and $u=|J|$.
+Every box marked anywhere on the panel has pairs on all axes in
+$J$: for a singleton, replacing its letter by a star preserves
+the mark. In particular, a marked window has letters on $J$.
+
+In this subsection fix the panel and put
+\[
+         A=a^2+a+1,\qquad H=(a+1)^2=A+a,\qquad G=a^2+1=A-a .
+\]
+Use the following unnormalized operators:
+\begin{itemize}
+\item $T_i$ fixes a star with weight $A$ and on the three letters
+has diagonal $(a-1)^2+a$ and off-diagonal $a$.
+Let $T=\prod_{i\in J}T_i$. It multiplies the weighted sum on the
+panel by $A^u$, since it mixes only letters.
+\item On the marks of $B$, let $F_i$ flip the letter to the
+other member of the $i$-pair of $B$.
+Put $S_B=\prod_{i\in J}(a\,\mathrm{Id}+F_i)$ and $K_B=S_B^2$.
+The factors commute. Each flip is a weight-preserving involution,
+so $S_B$ is self-adjoint for the weighted sum on those marks,
+and multiplies that sum by $(a+1)^u$. The factors of $K_B$ are
+$G\,\mathrm{Id}+2aF_i$.
+\end{itemize}
+
+If $B,C$ both have marks somewhere on the panel, let $t$ be the
+number of different pair labels on $J$ and $s=u-t$.
+At every mark of $B$ one has the exact identity
+\begin{equation}\label{eq:plover-link}
+                  H^u T M_C=G^s H^t K_B M_C .
+\end{equation}
+Indeed on an axis with the same pair, the ternary operator
+contributes $G$ and the binary square contributes $H$.
+On an axis with different pairs, both contribute $G$ at the
+shared letter and $2a$ at the other letter of $B$.
+The product formula follows because $M_C$ factors over the
+coordinates. No comparison is needed for a box that never marks
+the panel: its contribution to either side is zero.
+
+\subsection{A distance budget without a multiplicity cap}
+
+Write $X=\mathbf1_{\{N=2\}}$. At a light window let $t$ be the
+distance between its two marks on $J$. Define $g=0$ off the light
+windows and
+\[
+             g=\big((2a+1)t-(a+1)u\big)_+
+               =\big(a(t-s)-s\big)_+
+\]
+on them. Here and below, all sums restricted to this panel retain
+the original weights.
+
+\paragraph{The integer tangent.}
+For arbitrary $s,t\ge0$, $u=s+t$,
+\begin{equation}\label{eq:plover-tangent}
+              A^u\big(a(t-s)-s\big)_+^2\le Z^2 G^s H^t .
+\end{equation}
+For a positive left side put $m=t-s$ and $n=\lceil s/a\rceil$,
+so $n\le m$. Since $GH=A^2-a^2$, for $0\le j\le a$,
+\[
+ \left(\frac{GH}{A^2}\right)^j\frac{H}{A}
+   \ \ge\ \left(1-\frac{ja^2}{A^2}\right)\frac{H}{A}\ \ge\ 1 .
+\]
+The last comparison uses $a^2H\le A^2$.
+Group the $s$ factors $GH/A^2$ in batches of at most $a$,
+using one $H/A$ per batch. There remain $l=m-n$ factors.
+By expansion at $a=1$,
+$H/A\ge(1+1/(2a+5))^2$. Consequently
+\[
+   \frac{G^s H^t}{A^u}\ge \left(1+\frac{l}{2a+5}\right)^2,
+   \qquad am-s\le a(l+1).
+\]
+This proves~\eqref{eq:plover-tangent}.
+
+\paragraph{Applying the square.}
+On the marks of $B$, the one other occurrence at a light
+window pays the left side of~\eqref{eq:plover-tangent}.
+Thus $A^u g^2\le Z^2\sum_C G^{s(B,C)}H^{t(B,C)}M_C$;
+unmarked boxes can be omitted. Apply $K_B$ and then
+\eqref{eq:plover-link} to get
+\begin{equation}\label{eq:plover-compare}
+                   A^u K_B(g^2)\le Z^2 H^u T N .
+\end{equation}
+This is an inequality of functions on the marks of $B$, not
+an estimate on the number of candidate partners.
+
+For a weighted sum over these marks write $\langle f,h\rangle_B$
+for the sum of $fh$. By symmetry and nonnegativity of the kernel,
+\[
+  \langle S_Bg,S_Bg\rangle_B
+   =\langle g,K_B g\rangle_B\le\langle X,K_B(g^2)\rangle_B.
+\]
+Indeed $2g(v)g(w)\le X(v)g(w)^2+X(w)g(v)^2$.
+Multiply~\eqref{eq:plover-compare} by $X$ and sum over the
+marks of all boxes. As $NX=2X\le2$,
+\[
+ \sum_B\langle S_Bg,S_Bg\rangle_B
+       \le 2Z^2 H^u\sum_v w(v)N(v).
+\]
+In particular the possibly large values of $N$ on the right of
+\eqref{eq:plover-compare} have cost only their \emph{first} moment.
+Use $2xy\le x^2+y^2$ with $x=Z(a+1)^u$ and $y=S_Bg$ and
+use the sum multiplier of $S_B$. We obtain
+\begin{equation}\label{eq:plover-budget}
+                   2\sum_v wNg\le3Z\sum_v wN .
+\end{equation}
+The proof up to this point works for an arbitrary list on the
+panel. It makes no assumption that the multiplicities are bounded
+or even away from the light windows.
+
+\subsection{Which directions can be used?}
+
+Recall that $i$ is live at $v$ if $v_i$ is a letter and its
+star parent is empty but has an odd number of $i$-edges.
+At a live direction $N(v)\ge2$. If $N(v)=2$, the two marks
+have different $i$-pairs, by the three-letter degree argument
+in Appendix~\ref{app:pine}. Let $Y(v)$ be twice the number of
+live directions in $J$, and write $k_I(B)$ for the number of
+pair sides of $B$ inside $I$. We have, pointwise,
+\[
+ (2a+1)Y(v)\le (a+1)\sum_B M_B(v)k_I(B)+N(v)g(v).
+\]
+For $N=2$ use $Y\le2t$ and $k_I(B)\ge u$ at both marks.
+For $N\ge4$ use $Y\le2u$; for $N=0$ both sides vanish.
+Sum this inequality and~\eqref{eq:plover-budget} over the panels
+for fixed $I$. We get
+\begin{equation}\label{eq:plover-meter}
+  2(2a+1)\sum_v wY\le
+    2(a+1)\sum_{B,v}w M_B k_I(B)+3Z\sum_v wN .
+\end{equation}
+
+At each empty window $p$ choose a single odd starred direction
+as in Appendix~\ref{app:shrike}. Write $x_i(p)$ for the indicator
+of this choice and use zeros at nonempty windows. Set
+\[
+  b_I(p)=\mathbf1_{\{\text{some window agreeing with }p
+                            \text{ off }I\text{ has a mark}\}},
+  \qquad
+  e_I(p)=\sum_{i\in I}x_i(p)b_{I\setminus\{i\}}(p).
+\]
+If the chosen axis is in $I$ but is not clean, then $e_I(p)=1$:
+the witness to failure of cleanliness is itself starred at $i$.
+Otherwise a chosen direction in $I$ is live and clean at all
+three children. Thus
+\[
+ 6Q\sum_p w\sum_{i\in I}x_i(p)
+       \le P\sum_v wY+6Q\sum_p w e_I(p).
+\]
+The deletion of $i$ in the definition of $e_I$ is essential.
+
+\paragraph{Sampling and the exceptional term.}
+For $d\ge4$ take $P=d+4$, $Q=d$. Let $r$ for now be any positive
+integer. Include each axis in $I$ independently with probability
+$\theta=r/(d+r)$. Since $b_{I\setminus\{i\}}$ is independent
+of whether $i$ was included, $b_{I\setminus\{i\}}\le b_I$,
+and $\sum_i x_i\le1$,
+\[
+                \mathbb E e_I(p)\le\theta\,\mathbb E b_I(p).
+\]
+For a fixed $I$, $\sum_p wb_I(p)\le5^{|I|}\sum_v wN(v)$.
+Indeed for $I=\varnothing$ use the indicator of $N>0$.
+Adding one axis is bounded by summing over its four replacements.
+This multiplies the weighted sum by at most $(P+3Q)/Q\le5$.
+Consequently
+\[
+ \mathbb E\sum_p w e_I(p)
+   \le\theta\left(\frac{d+5r}{d+r}\right)^d\sum_v wN
+   \le\theta E_r\sum_v wN.
+\]
+In the last step increase $d+r$ by two at a time, using
+$(m+2)^d\le9m^d$ for $m\ge d$ as in Appendix~\ref{app:drake}.
+There are $2r$ steps. The Lean proof uses integer weights
+$r^{|I|}d^{d-|I|}$, not Monte Carlo estimates.
+
+Let $W=(P+3Q)^d$, $M_0=\sum_v wN$ and
+$M_1=\sum_{B,v}wM_B k(B)$, with $k(B)$ the full pair rank.
+Combine the two charges, take expectations, and use
+$\mathbb E k_I(B)=\theta k(B)$ and
+$2\sum_i x_i(p)+N(p)\ge2$. After division by $\theta$,
+\begin{equation}\label{eq:plover-pool}
+\begin{split}
+ 24(2a+1)QW \le {}& 4(a+1)P M_1\\
+   &+\big(6ZP/\theta +12(2a+1)Q(2E_r+1)\big) M_0 .
+\end{split}
+\end{equation}
+
+\subsection{Two rank moments}
+
+For $V=d+1$ and $0\le k\le d$, let $F_k=d^k(d+2)^{d-k}$.
+Then
+\[
+                      F_k\le3V^d,\qquad 2kF_k\le dV^d .
+\]
+For the first inequality use
+$m^2(m+1)^j\le(m^2+jm+j^2)m^j$ for $j\le m$, by induction
+on $j$, with $m=V$ and $j=d$.
+For the second pair off factors using $d(d+2)\le V^2$.
+If $d=2k+n$, it remains to show $(d-n)(d+2)^n\le dV^n$;
+this follows from $(1-1/(d+2))^n\ge1-n/(d+2)$.
+If $2k=d+n$, use $(d+n)d^n\le dV^n$.
+
+A rank-$k$ box has marked mass $2^d F_k$.
+For a cover of size $m$, therefore,
+$M_0\le3m(2V)^d$ and $2M_1\le dm(2V)^d$.
+Since $W=(4V)^d$, substitution in~\eqref{eq:plover-pool} gives
+the two-parameter estimate
+\begin{equation}\label{eq:plover-gross}
+\begin{split}
+ 12(2a+1)dr\,2^d\le m\big(& (a+1)(d+4)rd+9Z(d+4)(r+d)\\
+                         &+18(2a+1)dr(2E_r+1)\big).
+\end{split}
+\end{equation}
+Take $r=9Z$, use $(d+4)(r+d)\le d(d+2r+4)$,
+and divide by $dr$ to get~\eqref{eq:plover-bound}.
+For $d<4$ it follows from Theorem~\ref{th:shrike}
+by $(24a+12)(d+80)\le20((a+2)d+C_a)$.
+Finally use $a=36n$ and the identity
+$n(24\cdot36n+12)-(24n-1)(36n+2)=2$.
+This proves the cutoff assertion and Theorem~\ref{th:plover}.

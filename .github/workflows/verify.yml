@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7818
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7922
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1025,8 +1025,24 @@ jobs:
           grep -Fxq "'Ternary.Curlew.spoke_of' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Shrike.Check.tr_mul' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Shrike.Check.vertices' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 8822
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8822
+          grep -Fxq "'Ternary.Plover.draw_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.draw_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.turn_comm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.factor' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.recorded' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.same' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.shares.symm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.shares.trans' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.shares.update' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.count_marks' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.shares.restrict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.shares.fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.add_axis' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.no_repeat' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Plover.sums' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Plover.axes_size' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 8942
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8942
 
   independent-checks:
     runs-on: ubuntu-latest

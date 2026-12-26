@@ -198,10 +198,12 @@ import Ternary.StiltSeven
 import Ternary.CurlewBound
 import Ternary.TanagerLevel16
 import Ternary.ShrikeBound
+import Ternary.PloverBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Plover.eventual`: every leading coefficient below 24 holds from an explicit dimension on.
 * `Ternary.Shrike.main_bound`: exposed corners yield `20*2^d ≤ (d+80)*L.length` in all dimensions.
 * `Ternary.Tanager.size8`, `size9`: 274 and 514. `transfer` for a single line direction; `size10` through `size16`.
 * `Ternary.Curlew.six`: the sum of the 18 section sizes in dimension six is at most 10m - 25.

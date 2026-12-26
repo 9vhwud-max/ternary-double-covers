@@ -52,10 +52,12 @@ There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
-In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$.
-Two missing edges of a Boolean square can force a nonempty
-neighbour. Counting at the opposite corner limits how many
-times that neighbour can be used.
+In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
+and $\liminf_{d\to\infty}d f(d)/2^d\ge24$.
+On a set of axes where every contributing box has a pair,
+we compare ternary averaging with a reversible walk on the
+marks of one box. Randomly choosing the axes bounds the cost
+of exceptions without assumptions about the cover.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -326,6 +328,9 @@ in dimensions eight and nine and proves strictness through nine.
 Appendix~\ref{app:shrike} bounds the cost of a missing corner
 by following its two edges to a common diagonal. This gives
 $(d+80) f(d)\ge20\cdot2^d$ without a structural hypothesis.
+Appendix~\ref{app:plover} compares two product averaging operators
+on the same box occurrences. It improves the asymptotic leading
+coefficient from $20$ to $24$, with a large explicit cutoff.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -774,5 +779,6 @@ different directions through the same window.
 \input{curlew.tex}
 \input{tanager.tex}
 \input{shrike.tex}
+\input{plover.tex}
 \input{verification.tex}
 \end{document}

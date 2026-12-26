@@ -14,11 +14,21 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 若再假设每个块是否活跃只由本块符号决定，将坐标划成任意多个五轴块时有 $16m\ge17\cdot2^d$；每块至多七轴时有 $40m\ge41\cdot2^d$。
 
-更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。三个无条件的任意维下界为
+更一般地，若每个强连通分量都可删去至多三轴使剩余箭头无环（不要求分量大小至多五），则 $m\ge2^d$。当 $d\ge1024$ 时，反例必须有超过 $(23/20)^d$ 种不同的双元素侧支撑。下面三个显式下界对任意维数成立：
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
+另有对任意正整数参数成立的[显式下界族](Ternary/PloverBound.lean)，其渐近系数可任意接近 24。
+
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维下界：渐近系数从 20 提到 24（[附录 DY](paper/plover.tex)）
+
+对每个整数 $n\ge1$，[Lean 定理](Ternary/PloverBound.lean)给出显式的 $D(n)$，使得
+$$ d\ge D(n) \quad\Longrightarrow\quad (24n-1)\,2^d\le n\,d\,f(d). $$
+因此 **$\liminf_{d\to\infty}d f(d)/2^d\ge24$**。门槛很大，不宜用来替换小维数的数值结果。这是 $2^d/d$ 量级的下界，**任意维原猜想仍未解决**。
+
+先固定一组坐标和组外的窗口。在所有参与的盒子都取双元素侧的坐标上，[两种换字平均有精确比例](Ternary/PloverLink.lean)，比例只取决于两个盒子在哪些坐标上不同。由此可以[控制只有两个标记的窗口上，两个盒子分歧过多的总量](Ternary/PloverBudget.lean)。最后随机抽取坐标，在每个空窗口只选一个奇方向，[限制被排除方向造成的损失](Ternary/PloverMean.lean)。不假设盒子之间独立。
 
 ## 任意维下界的渐近系数达到 20（[附录 DX](paper/shrike.tex)）
 
@@ -1094,7 +1104,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8822 个声明的公理依赖。7818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，150 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，350 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8942 个声明的公理依赖。7922 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，151 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，365 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1121,6 +1131,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DY](paper/plover.tex) proves **$\liminf_{d\to\infty} d f(d)/2^d\ge24$**. The [Lean theorem](Ternary/PloverBound.lean) gives the explicit cutoff for every coefficient $24-1/n$. It compares [two product operators](Ternary/PloverLink.lean) on the same box occurrences and [bounds the cost of discarding axes](Ternary/PloverSample.lean). The cutoff is very large. The result does not give $f(d)\ge2^d$ in general.
 
 [Appendix DX](paper/shrike.tex) proves **$(d+80)f(d)\ge20\cdot2^d$** with [no structural assumptions](Ternary/ShrikeBound.lean). A [missing pair of edges](Ternary/ShrikeTwin.lean) at a light window forces a nonempty parent when the opposite two edges are good. Counting at the diagonal [limits reuse](Ternary/ShrikeSpark.lean). This improves the earlier unrestricted estimates before rounding for $d\ge2081$, but it does not establish the conjecture in all dimensions.
 

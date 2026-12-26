@@ -1209,6 +1209,56 @@ def _shared_triples(words, mass):
     return totals
 
 
+def plover():
+    # Independent small checks of the two kernels and the integer envelope.
+    from itertools import product
+
+    for a in (1, 2, 3, 8, 19, 36):
+        A, H, G = a*a+a+1, (a+1)**2, a*a+1
+        for b, c, v in product(range(3), repeat=3):
+            if b == v:
+                continue
+            f = lambda y: int(y != c)
+            T = (a-1)**2*f(v) + a*sum(map(f, range(3)))
+            S2 = G*f(v) + 2*a*f(3-b-v)
+            assert H*T == (G if b == c else H)*S2
+        for s in range(48):
+            for t in range(48):
+                g = max(0, a*(t-s)-s)
+                assert A**(s+t)*g*g <= (a*(2*a+5))**2*G**s*H**t
+        assert (G*H)**a * H >= A**(2*a+1)
+        assert H*(2*a+5)**2 >= A*(2*a+6)**2
+    # Every subset of a ternary two-panel as a test for weighted folding.
+    words = list(product(range(3), repeat=2))
+    def hit(b, x):
+        return all(i != j for i, j in zip(b, x))
+    for mask in range(512):
+        L = [b for i, b in enumerate(words) if mask >> i & 1]
+        h = {x: [b for b in L if hit(b, x)] for x in words}
+        a, A, H, G = 2, 7, 9, 5
+        for v in words:
+            if len(h[v]) != 2:
+                continue
+            for b in h[v]:
+                lhs = H**2*sum((3 if v[0] == x[0] else a) *
+                               (3 if v[1] == x[1] else a) * len(h[x])
+                               for x in words)
+                rhs = 0
+                for x in words:
+                    if b not in h[x]:
+                        continue
+                    weight = (G if v[0] == x[0] else 2*a)*(G if v[1] == x[1] else 2*a)
+                    rhs += weight*sum((G if b[0] == c[0] else H) *
+                                      (G if b[1] == c[1] else H) for c in h[x])
+                assert lhs == rhs
+    for d in range(1, 101):
+        for k in range(d+1):
+            w = d**k*(d+2)**(d-k)
+            assert w <= 3*(d+1)**d and 2*k*w <= d*(d+1)**d
+    for n in range(1, 101):
+        assert n*(24*36*n+12) - (24*n-1)*(36*n+2) == 2
+
+
 def shrike():
     # The 4096 cube inequalities, exact rational pivots, and boundary ranks.
     from fractions import Fraction
@@ -6388,6 +6438,7 @@ if __name__ == "__main__":
     curlew()
     tanager()
     shrike()
+    plover()
     linnet()
     kestrel()
     sora()
