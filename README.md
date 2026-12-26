@@ -24,6 +24,17 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 十三轴前缀与任意维尾部（[附录 EC](paper/fulmar.tex)）
+
+把坐标分成 $j$ 轴前缀和 $d$ 轴尾部。每个普通块由一组全双元素侧的前缀盒与同一个尾盒做乘积得到，前缀组在每个点的覆盖次数为 0 或 2。不同块的尾盒可以不同，掩码盒没有形状限制。记 $n$ 为普通盒和掩码盒的总个数。
+
+- **只要 $j\le13$，就有 $n\ge2^{d+j}$**，不限制尾部维数、块数或活跃模式。[Lean 证明](Ternary/FulmarUnion.lean)不需要低维归纳假设。如果所有普通盒恰好在相同的至多 13 个坐标上取双元素侧，其余坐标的单元素颜色任意，则[按尾部字母分组](Ternary/FulmarUniform.lean)就能应用这个结论。
+- 当 $j\le21$ 时，令 $b$ 为块数，$H$ 为至少与一个尾盒奇数次相交的尾窗口数。则
+  $$2^d(2^{d+j}+b)\le 2^dn+\left\lfloor j(j+31)/288\right\rfloor H.$$
+  [二次定价](Ternary/FulmarPrice.lean)在每个活跃块上省下一单位，而[取整费用](Ternary/FulmarRounding.lean)只对窗口并集收一次。
+
+前缀宽度不是总维数。若普通盒没有上述分块，目前不能用该结论排除反例。
+
 ## 负贡献之间的干扰（[附录 EB](paper/gannet.tex)）
 
 固定任意根 $r$，把每个盒子在根上匹配的单元素轴记作 $D$。有匹配轴的盒子在二进制测试中占据一个带正负号的面。记 $H_r$ 为 $|D|\ge2$ 的盒子数，按出现次数计。对总费用 $n$ 的任意混合覆盖，[全局不等式](Ternary/GannetBudget.lean)为
@@ -1132,7 +1143,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9139 个声明的公理依赖。8074 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，159 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，398 个仅用 `propext`，1 个仅用 `Quot.sound`，457 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9200 个声明的公理依赖。8126 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，159 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，403 个仅用 `propext`，1 个仅用 `Quot.sound`，461 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1159,6 +1170,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EC](paper/fulmar.tex) proves [the mixed threshold](Ternary/FulmarUnion.lean) for ordinary blocks on a common head of width at most 13, with separate tail boxes and arbitrary masks. In particular the result holds for the [same set of at most 13 pair positions](Ternary/FulmarUniform.lean) in all ordinary boxes. Singleton letters may vary freely. A bound through width 21 charges the union of active tail windows only once.
 
 [Appendix EB](paper/gannet.tex) bounds the possible shortfall by [interference between signed faces](Ternary/GannetBudget.lean) at **every** root. If at some root the exceptional faces are disjoint or coincident, [the mixed bound gains one for each face of dimension at least two](Ternary/GannetCoherent.lean), counting occurrences. [An infinite family](Ternary/GannetSharp.lean) makes this correction sharp.
 

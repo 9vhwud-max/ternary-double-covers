@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8074
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8126
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1086,8 +1086,17 @@ jobs:
           grep -Fxq "'Ternary.Gannet.tag_sum' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Gannet.layer_tally' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Gannet.wheels_tally' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9139
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9139
+          grep -Fxq "'Ternary.Fulmar.unmerge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulmar.stack_len' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulmar.split_merge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulmar.hit_merge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulmar.mass_merge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulmar.price0' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulmar.price1' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulmar.total_reduce' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulmar.tally_cons' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9200
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9200
 
   independent-checks:
     runs-on: ubuntu-latest

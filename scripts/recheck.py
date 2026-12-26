@@ -1209,6 +1209,52 @@ def _shared_triples(words, mass):
     return totals
 
 
+def fulmar():
+    from itertools import product
+    from math import comb, prod
+
+    def price(k):
+        return 72 + (-1)**k * (17*k-k*k)
+
+    for j in range(22):
+        assert price(j) >= 0
+        T = 2**j
+        gross = sum(comb(j, k)*3**(j-k)*price(k) for k in range(j+1))
+        assert 4*gross + j*(j+31)*T == 288*T*T
+        for s in range(j+1):
+            value = sum(comb(s, k)*price(k) for k in range(s+1))
+            assert value == (64 if s == 1 else 72)*2**s - 2*(s == 2)
+        assert j*(j+31)//288 == (j >= 8)+(j >= 14)+(j >= 18)
+
+    # Two disjoint tails whose projections can be active together.
+    A = range(3)
+    words = [(1-b,)*i+(2,)+(b,)*(2-i) for i in A for b in (0, 1)]
+    cycle = [tuple(tuple(x for x in A if x != t) for t in r) for r in words]
+    tails = [((i,), (0, 1)) for i in (0, 1)]
+    fixed = [((2,), (0, 1)), ((0, 1), (2,)), ((2,), (2,))]
+    partition = list(product([(0, 1), (2,)], repeat=3))
+    holes = [tuple((v,) for v in x) for x in [(0, 1, 0), (1, 0, 1), (2, 2, 2)]]
+    masks = list(product(holes, tails)) + list(product(partition, fixed))
+    S = [h+t for h, t in product(cycle, tails)]
+    M = [h+t for h, t in masks]
+
+    def trace(x, b):
+        return prod(len(s) if v == 3 else int(v in s) for v, s in zip(x, b))
+
+    for x in product(A, repeat=5):
+        assert sum(trace(x, b) for b in S)+2*sum(trace(x, b) for b in M) == 2
+    hits = 0
+    for y in product(range(4), repeat=2):
+        active = sum(trace(y, t) % 2 for t in tails)
+        paid = [h for h, t in masks if trace(y, t) % 2]
+        hits += active > 0
+        assert 8+active <= 6*active+len(paid)
+        for c in product(range(4), repeat=3):
+            double = sum(trace(c, h) for h in cycle)//2
+            assert (active*double+sum(trace(c, h) for h in paid)) % 2 == 1
+    assert hits == 6
+
+
 def gannet():
     # Build the boxes themselves; take each contraction directly.
     from itertools import product
@@ -6588,6 +6634,7 @@ if __name__ == "__main__":
     heron()
     skua()
     gannet()
+    fulmar()
     linnet()
     kestrel()
     sora()

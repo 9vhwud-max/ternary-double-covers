@@ -1,0 +1,133 @@
+\clearpage
+\section{Quadratic prices for blocks on a common head}\label{app:fulmar}
+
+A partial double cover on a few axes can be used on just part
+of a higher-dimensional cube. We allow many such blocks to be
+active, with arbitrary masks filling the complement. The issue
+is that after an odd-trace projection the masks need not avoid
+the projected blocks. In particular a projected mask may have
+only pair sides even at a window where a block is active.
+The following price pays for these masks too.
+
+Split the coordinates into a head of width $j$ and a tail of
+length $d$, and put $T=2^j$, $U=2^d$. A block is a product
+$C_a\times B_a$: $C_a$ is a nonempty list of head boxes with
+all sides of size two, covering each head point zero or two
+times, and $B_a$ is one proper tail box. Let $D_a$ be the
+set of head points covered twice. Write $s_a=|C_a|$ and
+let $b$ count the blocks. With a list of arbitrary masks
+$P_\ell\times Q_\ell$ the mixed equation becomes
+\begin{equation}\label{eq:fulmar-cover}
+    \sum_a {\bf1}_{D_a}{\bf1}_{B_a}
+    +\sum_\ell {\bf1}_{P_\ell}{\bf1}_{Q_\ell}=1.
+\end{equation}
+Here the two variables in each product are the head and the
+tail, respectively. The price $n$ of the cover is $\sum_a s_a$
+plus the number of masks. The tails $B_a$ need not partition
+the tail cube. They are disjoint as point sets, since any two
+all-pair head boxes meet. Their sets of odd-trace windows,
+however, can overlap.
+
+For a tail window $y$ call a block active if $|y\cap B_a|$
+is odd. Let $a(y)$ count those blocks and let $H$ count the
+windows with $a(y)>0$. In particular $H\le\min(U^2,Ub)$.
+
+\begin{theorem}\label{th:fulmar}
+If $j\le13$, then $n\ge TU$. In particular this holds if
+all ordinary boxes have the \emph{same} set of at most thirteen
+pair positions and the remaining singleton letters are arbitrary.
+More generally, for $0\le j\le21$ one has
+\begin{equation}\label{eq:fulmar}
+             U(TU+b)\ \le\ Un+
+                  \left\lfloor\frac{j(j+31)}{288}\right\rfloor H .
+\end{equation}
+There is no bound on $d$. Neither conclusion requires a
+lower-dimensional instance of the conjecture.
+\end{theorem}
+
+For example, widths up to seven give $n\ge TU+b$. At widths
+eight through thirteen the improvement over $TU$ is at least
+$b-H/U$. At widths fourteen through seventeen a sufficient
+condition for $n\ge TU$ is $2H\le Ub$; at widths eighteen
+through twenty-one it is $3H\le Ub$. Thus coincidences of
+active windows can pay for a larger head.
+
+\paragraph{An alternating quadratic.}
+For a head window $c$ with $k$ stars use the price
+\[
+                 p(k)=72+(-1)^k(17k-k^2).
+\]
+It is nonnegative for $0\le k\le21$. In particular $p(0)=72$
+and $p(1)=56$. The ratio $56/72=7/9$ is chosen to match
+the all-pair bound in Appendix~\ref{app:tilia}. We need three
+identities.
+
+First, a head mask with $s$ singleton sides has total price
+on its odd traces
+\[
+        2^{j-s}\sum_{k=0}^s\binom sk p(k)\ \le\ 72T .
+\]
+In fact a pair contributes two fixed letters, while a singleton
+permits one fixed letter and one star. For $s=0,1,2$ the inner
+sum is $72,128,286$, respectively. For $s\ge3$ the third
+binomial average cancels the alternating quadratic:
+$p(k)+3p(k+1)+3p(k+2)+p(k+3)=576$.
+
+Second, if $G_j$ denotes the total price of all head windows,
+\[
+       G_j=\sum_{k=0}^j\binom jk 3^{j-k}p(k),\qquad
+       4G_j+j(j+31)T=288T^2 .
+\]
+To see the cancellation, replace $p(k)$ in the sum by $p(k+r)$
+and call the result $G_j(r)$. The recursion
+$G_{j+1}(r)=3G_j(r)+G_j(r+1)$ gives
+\[
+ 4G_j(r)=288\cdot4^j+
+ (-1)^r 2^j\big(4(17r-r^2)+4(r-8)j-j(j-1)\big)
+\]
+by induction for $r+j\le21$.
+
+Third, the price of all windows meeting $D_a$ oddly is at most
+$72T(s_a-1)$. Indeed such a window has at most one star:
+with two or more stars every nonzero box trace is divisible
+by four. There are $s_aT/2$ point windows in the support.
+If $\beta_a$ counts all its odd traces,
+Theorem~\ref{th:tilia-m} gives $7\beta_a+9T\le8s_aT$.
+The price is therefore
+\[
+                 56\beta_a+16(s_aT/2)\le72T(s_a-1).
+\]
+This saving does not require $C_a$ to have a connected
+interaction graph. The ordinary unweighted estimate
+$\beta_a\le s_aT$ alone would be false, for instance at
+$j=8$, $s_a=16$ in the same theorem.
+
+\paragraph{Projection and rounding.}
+For fixed $y$ put
+\[
+                 q(y)=\sum_{a\ {\rm active}}s_a+
+                 \#\{\ell:|y\cap Q_\ell|\text{ is odd}\}.
+\]
+Sum \eqref{eq:fulmar-cover} over $c\times y$ and reduce
+modulo two. Because this window has odd size, for every $c$
+at least one active block has odd head support trace or a
+counted mask has odd head trace. The three price estimates give
+\[
+            G_j\le72T(q(y)-a(y)),\qquad
+            T+a(y)\le q(y)+\left\lfloor\frac{j(j+31)}{288}\right\rfloor.
+\]
+The floor is taken \emph{before} summing over $y$. If no block
+is active we can instead use unit prices: each head mask marks
+exactly $T$ windows, so $q(y)\ge T$ with no rounding charge.
+Each proper tail box marks $U$ windows. Hence
+$\sum_y q(y)=Un$ and $\sum_y a(y)=Ub$, proving
+\eqref{eq:fulmar}. The floor is at most one through width
+thirteen, since $13\cdot44=572<576$.
+
+Finally, if the ordinary pair positions are fixed and the
+remaining sides are singletons, put the pair positions first.
+Group the ordinary list by its tail point. At each such point,
+the original mixed equation forces every head multiplicity of
+the group to be zero or two. Discard empty groups and apply
+the theorem. This grouping need not work when the ordinary
+pair positions themselves vary.

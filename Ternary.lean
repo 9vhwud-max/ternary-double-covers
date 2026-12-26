@@ -202,10 +202,12 @@ import Ternary.PloverBound
 import Ternary.HeronBound
 import Ternary.SkuaBound
 import Ternary.GannetSharp
+import Ternary.FulmarUniform
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Fulmar.thirteen`: head blocks of width at most thirteen, arbitrary tails and masks. See `union_bound` and `uniform_floor`.
 * `Ternary.Gannet.mixed_bound`: a quantitative bound on interference of signed faces. See `ordinary_safe`, `obstruction` and `wheels_sharp`.
 * `Ternary.Skua.uniform_bound`: unrestricted estimates combining the two panel costs. See `advance` for the coefficient 6001/250.
 * `Ternary.Heron.storm_bound`: a tradeoff with the number of distinct heavy windows. See also `scarce` and `unavoidable`.
