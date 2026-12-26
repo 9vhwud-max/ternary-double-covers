@@ -1,0 +1,119 @@
+\clearpage
+\section{A canonical even grid for any table}\label{app:razorbill}
+
+We reverse the question about the rows. Start with a finite
+axis set $I$ and \emph{any} Boolean table $T$ on $I\times I$.
+Keep the ternary alphabet of Appendix~\ref{app:quetzal}.
+The base letter is distinct from either bit. As before,
+a word hits a point when it differs from it in every position.
+In this appendix sums of bits are taken modulo two.
+
+For $J\subseteq I$ put $p_J(i)=\sum_{j\in J}T_{ji}$.
+The candidate $w_J$ has the base letter on $J$ and bit
+$p_J(i)$ off $J$. Write $z_i=[i\in Z]$. Retain $J$ if the
+only solution of
+\begin{equation}\label{eq:razorbill}
+  Z\subseteq J,\qquad
+  p_Z(i)=z_i(1+p_J(i))\quad(i\in J)
+\end{equation}
+is the empty set. Thus the decision uses only the subtable on $J$.
+Take one copy of $w_J$ for each retained $J$, and add one
+copy of the constant positive word.
+
+\begin{theorem}\label{th:razorbill}
+The resulting list hits every point evenly. It includes both
+antipodes and the row with a single base letter at $i$ and
+bits $T_{ij}$ elsewhere, for every $i$. For $I\ne\varnothing$
+there are no repetitions. With the positive word fixed, this
+is the unique selection from the displayed candidates giving
+even counts.
+
+When $T$ is a tournament (zero diagonal, complementary opposite
+arrows), each retained nonempty $J$ has odd size. It admits
+neither a partition into two nonempty parts with all arrows
+going from the first to the second, nor two vertices having
+identical directions towards every other vertex of $J$.
+\end{theorem}
+
+\subsection{A two-set sum}
+
+The empty set and every singleton pass the test directly.
+The base positions recover $J$, and for nonempty $I$ no
+candidate equals the positive word. To prove evenness it
+suffices to count all solutions in~\eqref{eq:razorbill}
+instead of retaining only sets with a unique solution.
+Indeed the empty solution always exists; translation by any
+nonempty solution, using symmetric difference, pairs up
+the solutions without fixed points.
+
+Write $M=J\setminus Z$. Sum over \emph{all} ordered pairs
+$(Z,M)$, enforcing disjointness in the summand. At axis $i$
+abbreviate
+\[
+ z=[i\in Z],\qquad m=[i\in M],\qquad u=p_Z(i),\qquad v=p_M(i).
+\]
+The local factor $F_i$ tests the following conditions together
+with the hit on the specified letter $x_i$. If $z=m=1$ it
+vanishes. If $z=1,m=0$ we need $v=1$; if $z=0,m=1$ we
+need $u=0$. Both cases give a base omission. When $z=m=0$
+the omission is the bit $u+v$. These tests are exactly
+\eqref{eq:razorbill} and the hit after the change of variables.
+Direct expansion gives $F_i=H_i+L_i$ with
+\[
+\begin{array}{c|cc}
+ x_i & H_i & L_i\\ \hline
+ \text{base} & zm & 1+z+m\\
+ \text{bit }b & (1+b)zm+zu+mv & b+bz+(1+b)m+u+v .
+\end{array}
+\]
+
+In the sum over the $2|I|$ independent bits we may replace
+$\prod_i F_i$ by $\prod_i H_i$. In fact every term using
+at least one $L_i$ expands as a sum of functions each reading
+at most $2|I|-1$ bits. Flipping an unread bit cancels that
+function. This reasoning allows shared variables, even a
+nonzero diagonal of $T$.
+
+Now the product of the $H_i$ is symmetric in $Z,M$.
+Only $Z=M$ contributes. There $H_i$ is $z$ times the indicator
+that the positive word hits $x_i$ locally. Hence the entire
+sum is the indicator that the positive word hits $x$:
+the sole possible contributing pair is $Z=M=I$. Adding
+the positive word makes the total even.
+
+For uniqueness, test the point with negative bits on $K$
+and base letters elsewhere. Only $w_J$ with $J\subseteq K$
+can hit it among the candidates, and $w_K$ does hit it.
+Induction on $|K|$ fixes each coefficient.
+
+\subsection{Three exclusions for tournaments}
+
+For $Y\subseteq J$ let $b_Y(i)=\sum_{j\in Y}T_{ij}$. If
+$J$ is retained then the dual equations
+\[
+ b_Y(i)=y_i(1+p_J(i))\qquad (i\in J)
+\]
+also have only the empty solution. Indeed, on subsets $Z$
+of $J$ the map with bits $p_Z(i)+z_i(1+p_J(i))$ is
+additive with trivial kernel, hence bijective. A dual solution
+has zero dot product with every output, by interchanging
+the two sums, so it is zero by testing each singleton.
+
+In a tournament $b_Y(i)+p_Y(i)=|Y|+[i\in Y]$ modulo two.
+If $|J|$ is even, $Y=J$ solves the dual equations. Thus
+a nonempty retained set is odd. If $J=A\sqcup B$ with every
+arrow from $A$ to $B$, then for even $|A|$ the set $A$
+solves the dual equations. For odd $|A|$, $B$ solves the
+original equations. This excludes a nontrivial split.
+
+Finally suppose $a,b\in J$ are distinct with equal directions
+towards every other vertex of $J$. The bits $p_J(a),p_J(b)$
+are complementary. For $Q=\{a,b\}$, both $p_Q$ and $b_Q$
+vanish on $J\setminus Q$. On $Q$ they give the two possible
+orders of complementary bits. One therefore agrees with
+$1+p_J$ at both vertices. This gives a nonempty solution
+of one of the two systems, a contradiction.
+
+The construction is about even multiplicities. It does not
+impose an upper bound of two, nor does uniqueness cover
+other choices of the bits outside the base positions.

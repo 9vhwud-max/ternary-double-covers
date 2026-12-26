@@ -24,6 +24,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 从任意布尔表构造偶网格（[附录 EN](paper/razorbill.tex)）
+
+给定任意有限的 0–1 表 $T$（不必来自锦标赛），可以反向构造一个含两个对跖盒和全部指定行的全双元素侧偶网格。对每个轴集 $J$，候选遗漏词只在 $J$ 上取基准字母，其他位置取 $J$ 内各行的异或。取舍判据是一个只涉及 $J$ 内部的[奇偶方程组](Ternary/RazorbillAccept.lean)仅有空解。固定这个候选规则和正对跖盒后，选法[唯一](Ternary/RazorbillUniqueness.lean)。
+
+若 $T$ 是锦标赛，每个选中的非空 $J$ 都有奇数个轴，不允许从一部分到另一部分全部同向，也[不允许两个轴对其余各轴的方向完全相同](Ternary/RazorbillTwins.lean)。构造保证命中数为偶数，不保证至多为 2，不能把它直接当作原问题的二重覆盖。
+
 ## 五轴正则锦标赛恰需十个重窗（[附录 EM](paper/quetzal.tex)）
 
 在含两个对跖盒的全双元素侧偶网格中，允许出现重窗，只要求改变至多四轴时的命中数不超过 2。若两个有向三角形仅在一个轴相交，就必有两个相邻的重窗，恰好改变这五轴。即使支撑集相同，只要共同轴不同，这些重窗也不会重复。[解码证明](Ternary/QuetzalDecode.lean)
@@ -1240,7 +1246,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9884 个声明的公理依赖。8652 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，188 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，502 个仅用 `propext`，2 个仅用 `Quot.sound`，488 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9999 个声明的公理依赖。8713 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，206 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，525 个仅用 `propext`，3 个仅用 `Quot.sound`，500 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1267,6 +1273,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EN](paper/razorbill.tex) [constructs an even grid](Ternary/RazorbillLift.lean) with two antipodes and arbitrary prescribed Boolean rows. The XOR rule fixes its coefficients uniquely; in tournaments every nonempty selected set has odd size, no directed cut and [no twins](Ternary/RazorbillTwins.lean).
 
 [Appendix EM](paper/quetzal.tex) requires the cap only up to four changes. Two cycles meeting at one vertex then [force an adjacent pair of heavy points](Ternary/QuetzalTwin.lean). The bound of [ten distinct points](Ternary/QuetzalRing.lean) on a regular five-set is [sharp](Ternary/QuetzalSharp.lean).
 

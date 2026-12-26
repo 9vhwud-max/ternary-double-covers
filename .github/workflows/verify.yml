@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8652
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8713
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1253,8 +1253,62 @@ jobs:
           grep -Fxq "'Ternary.Quetzal.by_centre' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Quetzal.fifth' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Quetzal.sample_ring' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9884
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9884
+          grep -Fxq "'Ternary.Razorbill.local_test' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.convert' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.local_iff' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.accept_iff' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.accept_empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.accept_plus' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.diagonal' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Split.left' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Split.right' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Split.inc' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Tournament.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Beats.blank' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Beats.solid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Beats.no_back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.adjoint' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.quiet' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.expand' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.swap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.coincident' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.peel_step' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.every_congr' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_single' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.translated_pass' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.tile_none' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.injective' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.tile_empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Low.raise' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.const_low' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_low' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.sub_empty' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.distinct_map' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_congr' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_off' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_xor' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_and' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_map' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_flat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_perm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.parity_filter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.every_iff' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.response_step' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.response_zero' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.response_sub' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.plus_twice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.plus_right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.plus_left' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.commute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.flow_zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.flow_plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.Twin.other' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Razorbill.back_plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.self_hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Razorbill.restrict_hit' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9999
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9999
 
   independent-checks:
     runs-on: ubuntu-latest

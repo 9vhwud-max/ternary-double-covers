@@ -1209,6 +1209,56 @@ def _shared_triples(words, mass):
     return totals
 
 
+def razorbill():
+    # Directly compare the two-colour test with the triangular coefficients.
+    from itertools import combinations, product
+
+    def check(T, tournament):
+        n = len(T)
+        I = range(n)
+        J = range(1 << n)
+        vectors = {k: tuple(i for i in I if (k >> i) & 1) for k in J}
+        flow = {k: tuple(sum(T[i][j] for i in vectors[k]) % 2 for j in I)
+                for k in J}
+        A = [(2,)*n]
+        for k in J:
+            S = vectors[k]
+            solutions = [z for z in J if z & k == z and all(
+                flow[z][i] == ((z >> i) & (1-flow[k][i])) for i in S)]
+            assert solutions and (len(solutions) == 1) == (len(solutions) % 2 == 1)
+            p = tuple(1 if i in S else 0 for i in I)
+            triangular = sum(all(x != y for x, y in zip(w, p)) for w in A) % 2
+            assert triangular == (len(solutions) == 1)
+            if not triangular:
+                continue
+            if tournament and S:
+                assert len(S) % 2
+                for u in J:
+                    if u in (0, k) or u & k != u:
+                        continue
+                    assert any(not T[i][j] for i in vectors[u] for j in vectors[k ^ u])
+                for i, j in combinations(S, 2):
+                    assert any(T[i][v] != T[j][v] for v in S if v not in (i, j))
+            A.append(tuple(0 if j in S else 1+flow[k][j] for j in I))
+        assert len(set(A)) == len(A)
+        assert (1,)*n in A and all(
+            tuple(0 if j == i else 1+T[i][j] for j in I) in A for i in I)
+        counts = dict.fromkeys(product(range(3), repeat=n), 0)
+        for w in A:
+            for x in product(*[[a for a in range(3) if a != b] for b in w]):
+                counts[x] += 1
+        assert all(c % 2 == 0 for c in counts.values())
+
+    for x in product((0, 1), repeat=9):
+        check([x[i:i+3] for i in (0, 3, 6)], False)
+    for x in product((0, 1), repeat=10):
+        T = [[0]*5 for _ in range(5)]
+        for (i, j), b in zip(combinations(range(5), 2), x):
+            T[i][j], T[j][i] = b, 1-b
+        check(T, True)
+    print("razorbill: 512 arbitrary tables and 1024 tournaments OK")
+
+
 def quetzal():
     # Use occurrence counts, including at all nonbinary corners, and
     # independently recover the centres of the predicted heavy pairs.
@@ -7220,6 +7270,7 @@ if __name__ == "__main__":
     owlet()
     peafowl()
     quetzal()
+    razorbill()
     linnet()
     kestrel()
     sora()

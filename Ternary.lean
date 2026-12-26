@@ -213,10 +213,12 @@ import Ternary.NightjarStrict
 import Ternary.OwletEach
 import Ternary.PeafowlLabel
 import Ternary.QuetzalSharp
+import Ternary.RazorbillTwins
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Razorbill.even`: a universal XOR lift and an intrinsic selection test.
 * `Ternary.Quetzal.twin`: distinct pairs of overloads at five changes; sharp on a regular tournament.
 * `Ternary.Peafowl.labelled`: forced omission words around two antipodes in light all-pair grids.
 * `Ternary.Owlet.tradeoff` and `Ternary.Owlet.equality`: stability and rigidity in a cover punctured at the root.
