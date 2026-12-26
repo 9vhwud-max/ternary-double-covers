@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9149
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9172
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1401,8 +1401,30 @@ jobs:
           grep -Fxq "'Ternary.Brant.axis_eq' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Brant.axes_const' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Brant.axis_mul' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 10529
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10529
+          grep -Fxq "'Ternary.Cormorant.breadth_pos' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.spare' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.distinct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.distinct_twice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.head_sep' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Twins.valid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Twins.extend' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.determined' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.pair_cut' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.row_read' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.product_mem' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.product_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.paths_cons' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.prepend' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.paths_axes' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Rows.cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Rows.vol' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Rows.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Thin.trans' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Cormorant.Thin.cons' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.thin_rows' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cormorant.pivot_eq' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10574
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10574
 
   independent-checks:
     runs-on: ubuntu-latest

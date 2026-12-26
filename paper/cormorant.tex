@@ -1,0 +1,124 @@
+\clearpage
+\section{Simultaneous omissions on a complete grid}\label{app:cormorant}
+
+We give a way to force marks of \emph{arbitrarily high}
+multiplicity using only the omitted letters of actual boxes. It
+does not assume a bound on the multiplicity at intervening windows.
+The first step concerns a single panel. We retain the notation
+$N$ for the number of marks, and count occurrences unless
+distinct boxes are specified.
+
+Let $V_1,\ldots,V_r$ be disjoint rows of $q$ different coordinates
+each, and let $I$ be their union. A transversal $t$ chooses
+one coordinate from each row in row order. The $I$-panel at $y$
+consists of the windows agreeing with $y$ off $I$.
+Call $t$ a \emph{conflict} at $y$ if some box $B_t$ in the
+list meets the following two conditions:
+\begin{enumerate}
+\item $B_t$ marks a window agreeing with $y$ outside $t$;
+\item at every coordinate of $t$ the symbol of $y$ is a letter
+and the side of $B_t$ is the pair omitting that letter.
+\end{enumerate}
+The same box must do both jobs. A coordinate is clean if no
+window of the panel with a star there has a mark.
+
+\begin{theorem}\label{th:cormorant}
+There are explicit finite widths $b_r$, independent of $d$, with
+the following property. Suppose every axis of the panel is
+clean and every transversal is a conflict at $y$. If $q\ge b_r$,
+some window on the panel has marks from at least $2^r$
+\emph{distinct boxes}. The statement holds for arbitrary lists
+of boxes, without a double-cover hypothesis.
+\end{theorem}
+
+In particular, a list with all $N<2^r$ must miss a transversal
+on every such clean panel. We will use this in the direction
+from many live axes to high multiplicities, not to assert
+that arbitrary panels with many axes contain complete grids.
+
+\paragraph{Finite widths.}
+For $p$ colours and requested row size $n\ge1$ put
+\[
+ T_0(p,n)=n,\qquad
+ T_{k+1}(p,n)=\max\{w,n(p+1)^{w^k}\},\qquad w=T_k(p,n).
+\]
+A colouring of the transversals of $k$ rows of size at least
+$T_k(p,n)$ admits $n$ entries per row for which all transversals
+have one colour. Indeed keep $w$ entries of each of the last
+$k$ rows when proving the assertion for $k+1$ rows. A first-row
+entry has a colour table with $w^k$ cells. Thin the first row by
+each cell in turn, retaining at least a fraction $1/(p+1)$ at
+each step. Keep $n$ entries with identical tables and apply the
+induction hypothesis to the common table. The empty transversal
+settles the initial case.
+
+Use the following widths in Theorem~\ref{th:cormorant}:
+\[
+ b_0=1,\qquad b_{k+1}=\max\{w,2\cdot4^{w^k\,wk}\},
+ \qquad w=T_k(9,b_k).
+\]
+These large sufficient widths are not claimed to be necessary.
+
+\paragraph{An avoidance lemma.}
+Fix a base letter $y_l$ at every coordinate in $I$. For every
+transversal $t$ let $f_t$ be a word on $I$ such that
+\[
+               f_t(l)=y_l \quad\Longleftrightarrow\quad l\in t .
+\]
+There exists a single word $z$ avoiding at least $2^r$
+of these words in \emph{every} coordinate: $z_l\ne f_t(l)$
+for all $l\in I$ and all the selected $t$.
+
+To prove this by induction, start with the one empty word.
+At $r=k+1$ keep $w$ entries per tail row, where $w$ is as in
+the formula for $b_{k+1}$. For a first-row entry $i$, record
+$f_{(i,t)}(l)$ for every tail transversal $t$ and every
+retained tail coordinate $l$. This table has $w^k\,wk$ cells,
+each with three possibilities. By the same thinning argument,
+two different first-row entries $i,j$ have identical tables.
+This equality is needed for \emph{all} the remaining coordinates,
+not just the ones chosen by $t$.
+
+Colour each tail transversal by the pair
+\[
+                \big(f_{(j,t)}(i), f_{(i,t)}(j)\big).
+\]
+There are at most nine colours, so one can retain $b_k$ entries
+per tail row making both letters constant. Set $z_i$ different
+from $y_i$ and the first constant, and $z_j$ different from $y_j$
+and the second. Apply induction to the words with first entry
+$i$ restricted to the retained tail. Their $2^k$ successful
+transversals work also with first entry $j$, since the two
+tables agree. On every unused coordinate keep the base letter:
+none of the selected transversals uses that coordinate, so it
+is automatically avoided. This gives $2^{k+1}$ different
+transversals as claimed.
+
+\begin{proof}[Proof of Theorem~\ref{th:cormorant}]
+All coordinates in $I$ have letters at $y$, since each lies on
+a transversal. Each chosen box marks a window in the panel
+and thus has pair sides throughout $I$: changing a marked
+singleton to a star would violate cleanliness. Take $f_t(l)$ to
+be its omitted letter on $l$. A chosen box already marks all
+coordinates off $t$ at $y$, so these labels satisfy the exact
+equivalence in the avoidance lemma. Apply that lemma and use
+$z$ on $I$, leaving the outside unchanged. Every selected box
+now marks the same window. Two different transversals cannot
+give the same box because their sets of agreements with $y$ are
+different.
+\end{proof}
+
+\paragraph{Sharpness in the word problem.}
+The number $2^r$ cannot be improved for the avoidance lemma.
+Order the entries in each row, set the base to zero and, when
+entry $a$ is chosen, use letter $0$ at $a$, $2$ before $a$ and
+$1$ after it. If three choices were all avoided in a row,
+at the middle of the three positions their words would have
+all three letters, a contradiction. Each row therefore allows
+at most two choices. The product upper bound is $2^r$.
+This sharpness statement is about the word problem, not about
+the optimal multiplicity forced in exact double covers.
+
+As a check independent of the proofs, \texttt{scripts/recheck.py}
+enumerates all label tables with base zero on two rows of size
+two, and tests the ordered construction on sixteen grids.

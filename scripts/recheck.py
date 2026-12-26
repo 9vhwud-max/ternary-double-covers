@@ -1209,6 +1209,38 @@ def _shared_triples(words, mass):
     return totals
 
 
+def cormorant():
+    from collections import Counter
+    from itertools import product
+
+    def peak(words):
+        # Count all assignments that avoid the labels of each word.
+        marks = Counter()
+        for word in words:
+            choices = [[x for x in range(3) if x != letter] for letter in word]
+            marks.update(product(*choices))
+        return max(marks.values())
+
+    hist = Counter()
+    routes = list(product(range(2), repeat=2))
+    for flags in product((1, 2), repeat=8):
+        it = iter(flags)
+        words = [tuple(0 if k == u[j] else next(it)
+                       for j in range(2) for k in range(2)) for u in routes]
+        hist[peak(words)] += 1
+
+    assert dict(hist) == {2: 112, 3: 128, 4: 16}
+    checks = 0
+    for r, q in [(1, i) for i in range(2, 11)] + [(2, 2), (2, 3), (2, 4),
+                                                 (3, 2), (3, 3), (4, 2), (5, 2)]:
+        words = [tuple(0 if k == u[j] else (1 if u[j] < k else 2)
+                       for j in range(r) for k in range(q))
+                 for u in product(range(q), repeat=r)]
+        assert len(set(words)) == q**r and peak(words) == 2**r
+        checks += 1
+    print(f"cormorant: {checks} ordered grids and {sum(hist.values())} tables {sorted(hist.items())}")
+
+
 def brant():
     from collections import Counter
     from functools import lru_cache
@@ -7890,6 +7922,7 @@ if __name__ == "__main__":
     zosterops()
     auk()
     brant()
+    cormorant()
     linnet()
     kestrel()
     sora()

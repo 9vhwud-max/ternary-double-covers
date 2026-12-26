@@ -24,6 +24,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意阶的共同支撑（[附录 EW](paper/cormorant.tex)）
+
+把互不相交的坐标分为 $r$ 行，每行至少有显式门槛 $b_r$ 个坐标。若每行任选一轴，都能找到同一个盒子恰在这些轴漏掉基准字母、在其余位置作标记，且整个面板的这些轴上都没有带星的标记，则[某个窗口至少同时被 $2^r$ 个不同盒子标记](Ternary/CormorantForce.lean)。各组选择可以使用不同的盒子。结论不要求覆盖重数为二。
+
+[证明](Ternary/CormorantCommon.lean)先在第一行找两项，使两张尾部标签表完全相同，再让两个交叉标签分别恒定。每递归一次，可以放在同一窗口的盒子数就翻一倍。[有序构造](Ternary/CormorantSharp.lean)说明 $2^r$ 在抽象标签问题中恰好最优。这里要求所有横截选择都出现，还不是对一般覆盖的全局估计。
+
 ## 重窗口稀疏时的多项式改进（[附录 EV](paper/brant.tex)）
 
 对任意 $d\ge1$ 的精确双覆盖，记 $m$ 为盒数，$M=2^dm$ 为总标记数，$H$ 为至少四个标记的窗口数。每个重窗口在 $H$ 中只计一次。[无条件权衡式](Ternary/BrantBound.lean)为
@@ -1338,7 +1344,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10529 个声明的公理依赖。9149 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，226 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，590 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10574 个声明的公理依赖。9172 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，239 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，598 个仅用 `propext`，3 个仅用 `Quot.sound`，510 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1365,6 +1371,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EW](paper/cormorant.tex) forces [at least $2^r$ distinct marks](Ternary/CormorantForce.lean) from complete $r$-row grids of omissions on clean panels. The [abstract avoidance bound is sharp](Ternary/CormorantSharp.lean).
 
 [Appendix EV](paper/brant.tex) proves a [sixth-power tradeoff](Ternary/BrantBound.lean). If $H=O(M/d)$ the lower bound improves to $\Omega(2^d/d^{5/6})$, by counting both the creation and reuse of opening witnesses.
 

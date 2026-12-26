@@ -222,10 +222,12 @@ import Ternary.YellowlegSharp
 import Ternary.ZosteropsBound
 import Ternary.AukQuartet
 import Ternary.BrantBound
+import Ternary.CormorantSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cormorant.clean_force`: exponential multiplicity forced by a complete grid of omissions.
 * `Ternary.Brant.balance`: a sixth-power inequality and a polynomial gain when heavy windows are sparse.
 * `Ternary.Auk.force`: rigid opening witnesses and the three-axis collision obstruction.
 * `Ternary.Zosterops.eventual`: unrestricted threshold for every rational below 24 + 16/1235.
