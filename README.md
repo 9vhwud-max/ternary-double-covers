@@ -18,11 +18,19 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-另有对任意正整数参数成立的[显式下界族](Ternary/PloverBound.lean)，其渐近系数可任意接近 24。
+新的[显式下界族](Ternary/SkuaBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+240/58481$**，不需要限制重窗口数量。
 
 如果重窗口足够少，另有[多出对数因子的条件下界](Ternary/HeronBound.lean)。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维下界：无条件越过系数 24（[附录 EA](paper/skua.tex)）
+
+[Lean 定理](Ternary/SkuaBound.lean)给出一族有限维不等式：对任意正整数 $a$，令 $A=116982a+58400$、$B=58481a+58400$，则
+$$12A\,2^d\le ((B+1)d+K_a)m.$$
+$K_a$ 是文中给出的显式常数。特别地，$d\ge6001K_{200000}$ 时有 $6001\cdot2^d\le250dm$。门槛非常大，这个结论不替代低维数值下界。
+
+证明把每个重窗口在[所有平行切片](Ternary/SkuaDivide.lean)中承担的费用控制在每个干净方向至多一个固定常数，再比较[同一条线的三个子窗口](Ternary/SkuaTrio.lean)。两种不等式中的重窗口项可以[完全抵消](Ternary/SkuaPool.lean)。提高的是 $2^d/d$ 前的系数，尚未得到一般的 $2^d$ 下界。
 
 ## 重窗口的数量与盒数（[附录 DZ](paper/heron.tex)）
 
@@ -1116,7 +1124,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9002 个声明的公理依赖。7974 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，153 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，371 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9047 个声明的公理依赖。8019 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，153 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，371 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1143,6 +1151,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EA](paper/skua.tex) proves **$\liminf d f(d)/2^d\ge24+240/58481$** with no sparsity assumption. The [finite estimates](Ternary/SkuaBound.lean) include a cutoff for $6001/250$. The argument [charges quiet sections](Ternary/SkuaDivide.lean) to heavy windows and [recovers a fraction of that cost](Ternary/SkuaConvex.lean) from the children of live lines.
 
 [Appendix DZ](paper/heron.tex) gives a [tradeoff with the number of distinct heavy windows](Ternary/HeronGross.lean). If no window has four marks, the lower bound gains a factor of order $\log d$. Conversely, a family with $dm/2^d$ bounded must have [at least a constant times $4^d/d$ heavy windows](Ternary/HeronBound.lean).
 

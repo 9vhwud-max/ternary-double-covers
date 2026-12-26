@@ -1016,6 +1016,17 @@ The quantitative estimates are \texttt{storm\_bound},
 The logarithmic and divergence statements in the text are
 asymptotic consequences of those integer estimates.
 
+Appendix~\ref{app:skua} is in \texttt{Ternary.Skua}.
+The quiet-grid table uses \texttt{Tilia.Atlas.rate} and
+\texttt{Tilia.Atlas.budget}. See \texttt{paid} for the recursion,
+\texttt{sparse} for the transfer to weighted panels, and
+\texttt{funded} for the live-line inequality.
+The two-walk estimate is used in \texttt{dense}.
+The cancellation and finite estimates are \texttt{blend},
+\texttt{aggregate}, \texttt{uniform\_bound},
+\texttt{stretch} and \texttt{advance}. The lower limit in
+the paper is a consequence of the family of finite inequalities.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

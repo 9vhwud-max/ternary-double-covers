@@ -53,8 +53,10 @@ optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
 In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
-and $\liminf_{d\to\infty}d f(d)/2^d\ge24$.
-The proof compares two product walks on random sets of axes.
+and $\liminf_{d\to\infty}d f(d)/2^d\ge24+240/58481$.
+The proof combines a comparison of two product walks with a
+recursive count of windows meeting four or more boxes in one
+point each.
 If at most two boxes meet any window (a product of singletons
 or full sides) in exactly one point each, the lower bound
 improves by a logarithmic factor.
@@ -335,6 +337,10 @@ Appendix~\ref{app:heron} counts distinct windows with at least
 four marks. With few such windows the bound improves by a
 logarithmic factor; the sparsity hypothesis is essential to
 the argument.
+Appendix~\ref{app:skua} uses all parallel sections of the
+same grid and the three children of each live line. Combining
+the two estimates gives a leading coefficient strictly above
+$24$ without a sparsity hypothesis.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -785,5 +791,9 @@ different directions through the same window.
 \input{shrike.tex}
 \input{plover.tex}
 \input{heron.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{E\Alph{section}}
+\renewcommand{\theHsection}{extE.\arabic{section}}
+\input{skua.tex}
 \input{verification.tex}
 \end{document}

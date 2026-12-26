@@ -1209,6 +1209,53 @@ def _shared_triples(words, mass):
     return totals
 
 
+def skua():
+    # Independently propagate the numerical profile operations.
+    atlas = [{(2, 0)}]
+    b = [0, 606, 888, 2664, 7992, 9024, 7680, 0, 0, 0]
+    for u in range(1, 10):
+        row = {(m, 2*t) for m, t in atlas[-1]}
+        if u == 1:
+            row.add((3, 1))
+        if u == 4:
+            row.add((9, 72))
+        if u >= 3:
+            row.add((2*u, u*2**u-2*u))
+        for j in range(1, u):
+            for m, t in atlas[j]:
+                for n, s in atlas[u-j]:
+                    row.add((m+n-2, 2**(u-j)*t+2**j*s))
+        assert all(1092*t <= u*(81*2**u*m+b[u]) for m, t in row)
+        atlas.append(row)
+    reserve = 606
+    for delta in b:
+        for r in range(1, 32):
+            assert reserve*r+2*delta <= (reserve+2*delta)*r
+        reserve += 2*delta
+    assert reserve == 58314
+    # Check live-line costs against all small odd edge multiplicities.
+    from itertools import product
+    for u in range(1, 8):
+        for x, y, z in product((1, 3, 5), repeat=3):
+            deg = [x+y, y+z, z+x]
+            for k in product(range(1, u+1), repeat=3):
+                if sum(k) > 2*u+1:
+                    continue
+                cost = sum(4*j for j, n in zip(k, deg) if n >= 4)
+                fund = sum(3*u+2 if n >= 4 else max(2*u-4*j, 0)
+                           for j, n in zip(k, deg))
+                assert cost <= fund
+    for a in (1, 3, 2920, 2921, 200000):
+        A, B = 116982*a+58400, 58481*a+58400
+        Z = a*(2*a+5)
+        assert 2*A == 182*2*a + 58400*2*(2*a+1)
+        assert 2*B == 81*2*a + 58400*2*(a+1)
+        assert 58400*(3*Z+a)+2184*a <= 200000*Z
+        if a == 200000:
+            assert 6001*(B+1) < 250*12*A
+    assert 12*116982 - 24*58481 == 240
+
+
 def heron():
     # Exhaust the even all-pair lists with no duplicate in two axes.
     from itertools import combinations, product
@@ -6479,6 +6526,7 @@ if __name__ == "__main__":
     shrike()
     plover()
     heron()
+    skua()
     linnet()
     kestrel()
     sora()

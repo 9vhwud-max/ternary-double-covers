@@ -200,10 +200,12 @@ import Ternary.TanagerLevel16
 import Ternary.ShrikeBound
 import Ternary.PloverBound
 import Ternary.HeronBound
+import Ternary.SkuaBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Skua.uniform_bound`: unrestricted estimates combining the two panel costs. See `advance` for the coefficient 6001/250.
 * `Ternary.Heron.storm_bound`: a tradeoff with the number of distinct heavy windows. See also `scarce` and `unavoidable`.
 * `Ternary.Plover.eventual`: every leading coefficient below 24 holds from an explicit dimension on.
 * `Ternary.Shrike.main_bound`: exposed corners yield `20*2^d ≤ (d+80)*L.length` in all dimensions.

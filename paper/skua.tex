@@ -1,0 +1,208 @@
+\clearpage
+\section{Combining the two prices for heavy windows}\label{app:skua}
+
+We now remove the sparsity hypothesis for a smaller gain. The
+key is to charge a heavy window once per clean direction,
+\emph{not} once per point of a grid containing it. A second
+inequality saves part of the price of each heavy window. The
+two terms then cancel.
+
+\begin{theorem}\label{th:skua}
+For unrestricted double covers,
+\[
+      \boxed{\displaystyle
+        \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+          \ \ge\ \frac{12\cdot116982}{58481}
+          \ =\ 24+\frac{240}{58481}.}
+\]
+For each integer $a\ge1$, put
+\[
+ \begin{gathered}
+ Z=a(2a+5),\quad A=116982a+58400,\quad B=58481a+58400,\\
+ F=100000Z,\qquad r=6F,\qquad E_r=9^{2r},\\
+ K_a=4(B+1)+2r+18A(2E_r+1).
+ \end{gathered}
+\]
+Then, in every dimension,
+\begin{equation}\label{eq:skua-finite}
+        12A\,2^d\le \big((B+1)d+K_a\big) f(d).
+\end{equation}
+In particular $6001\cdot2^d\le250d f(d)$ for every
+$d\ge6001K_{200000}$.
+\end{theorem}
+
+The numerical gain over Appendix~\ref{app:plover} is small,
+and the explicit cutoff is far too large for computations.
+The issue addressed here is whether one can separate the
+leading coefficient strictly from $24$ in this method.
+
+\subsection{A recursive charge with bounded reserve}
+
+Keep the notation for panels and clean axes from
+Appendix~\ref{app:heron}. For a fixed panel, with clean set $J$
+of size $u$, let $N$ be the number of marks, $H=\mathbf1_{N\ge4}$
+and $Y$ twice the number of live directions in $J$.
+Start on a grid of the $3^u$ choices of letters on $J$, with
+the other symbols fixed. For this subsection only, write
+$M=\sum N$, $T=\sum H$, $S=\sum Y$ on this unweighted grid.
+
+Define $b_1,\ldots,b_6$ to be
+\[
+          606,\quad888,\quad2664,\quad7992,\quad9024,\quad7680,
+\]
+and $b_j=0$ at every other nonnegative index.
+Let $c_0=606$ and $c_{j+1}=c_j+2b_j$. In particular,
+$c_j\le58314<58400$. We claim that
+\begin{equation}\label{eq:skua-rec}
+      182 S \le u(81M+D_u(T)),\qquad
+      D_u(T)=
+      \begin{cases} b_u & T=0,\\ c_u T & T>0.\end{cases}
+\end{equation}
+
+\paragraph{Grids without a heavy point.}
+The actual list of omission words from
+Appendix~\ref{app:heron} has length $m'$ and covers each grid
+point zero or two times. Put $t$ for the number of complete
+support lines. We have $S\le6t$ and $M=2^u m'$. For $m'>0$,
+the profiles of Appendix~\ref{app:tilia} give
+\[
+       1092t \le u(81\cdot 2^u m'+b_u).
+\]
+Here are details for reproducing the small numerical bounds.
+For $1\le u\le6$ use respectively
+$m'\le3,4,6,9,10,12$ and
+$2t\le(m'-2+\delta)2^u$, where $\delta$ may be taken
+to be $0,0,1,2,2,2$ respectively. For $u=3$ and $m'=6$ also
+use $t\le18$. For $u=7$ one has $m'\le14$; take $\delta=2$
+through $m'=12$, then $t\le864,928$ at $m'=13,14$,
+respectively. The three extra bounds follow from the corrected
+profile inequality
+$28t+(36+\mathrm{fee}(m'-2))2^u\le18m'2^u$
+with fees $9,9,13$. For $u=8$, use $m'\le16$ and
+$14t\le9(m'-2)2^u$. This last inequality alone suffices
+for $u\ge9$. If $u=0$ or the list is empty, $S=0$.
+
+\paragraph{Grids with a heavy point.}
+For $u=1$, $S\le6$ and $S\le M$ give $182S\le81M+606$.
+For $u\ge2$ and each direction $i$, cut into three grids of
+dimension $u-1$ by fixing its letter. The new live counts omit
+$i$. The pair-side requirement on every remaining axis is
+inherited since any occurrence on the smaller grid also occurs
+on the original one. The three heavy counts $T_z$ sum to $T$;
+at most two can vanish. Thus
+\[
+      \sum_z D_{u-1}(T_z)\le c_{u-1}T+2b_{u-1}\le c_u T .
+\]
+Use induction on all three sections. Summing over the $u$ choices
+of $i$ counts each live direction exactly $u-1$ times, so
+$182(u-1)S\le u(u-1)(81M+c_uT)$. Cancellation
+proves~\eqref{eq:skua-rec}.
+
+On the small grids with $T=0$, we can alternatively use
+$S\le uM$ when $u\le6$. Hence on \emph{every} grid
+\[
+        182S\le (81u+1092)M+58400uT.
+\]
+From now on $M,T,S$ denote the sums on a full panel with weights
+$w(v)=P^{s(v)}Q^{d-s(v)}$, where $P\ge Q>0$. The grid estimate gives
+\begin{equation}\label{eq:skua-sparse}
+        182S\le (81u+1092)M+58400uT.
+\end{equation}
+Indeed the three functions vanish at any star on $J$, and the
+weight is constant on each grid. In the formal proof the grid
+sum is taken at every base window of the panel; multiplication
+by $Q^u$ leaves a common factor $(P+3Q)^u$.
+
+\subsection{Saving a fraction of the heavy price}
+
+At a window write
+\[
+   p=\mathbf1_{N=2}(2u-2Y)_+,\qquad
+   U=2YH,\qquad V=(3u+2)H+p.
+\]
+We first show $\sum wU\le\sum wV$. Work on a line in a live
+direction $i\in J$ and take the three children of its star
+parent. Each transverse direction can be live on at most two
+children by Appendix~\ref{app:pine}; $i$ itself contributes three
+times. Hence $\sum Y\le4u+2$ on these children.
+
+If one child is heavy, at least two are heavy. In fact the three
+degrees of the odd line are even, at least two and less than the
+number $e$ of edges. If two degrees are two, the remaining
+degree is $2e-4<e$, forcing $e=3$. With all three heavy the
+inequality $\sum U\le\sum V$ follows from $2\sum Y\le8u+4$.
+With two heavy and one light, writing $y$ for $Y$ at the light
+child gives
+\[
+           \sum U\le8u+4-2y\le2(3u+2)+(2u-2y)_+.
+\]
+If none is heavy there is no cost.
+
+All children have the same weight. Sum over the live lines to get
+$\sum wYU\le\sum wYV$. The extra factor $Y$ can be removed.
+Put $k=3u+2$. At each window,
+\[
+                    kU+2YV\le2YU+kV.
+\]
+For $2Y\le k$ we have $U\le V$, and for $2Y>k$ we have $p=0$
+and $U\ge V$. Summation followed by cancellation gives the
+claimed inequality for $U,V$.
+
+Use $g$ from Appendix~\ref{app:plover}, the positive part of
+$(2a+1)t-(a+1)u$ at light windows of pair distance $t$,
+and zero elsewhere. Pointwise we have
+\[
+ (2a+1)Y+a(p+4uH)\le (a+1)uN+gN+aU .
+\]
+At a light window use $Y\le2t$ for $Y>u$, and
+$(2a+1)Y+ap=Y+2au$ otherwise. At a heavy window
+use $N\ge4$ and $Y\le2u$; at an unmarked window $Y=0$.
+Summing, using $\sum wU\le\sum wV$, and cancelling the
+$p$ terms leaves
+\[
+ (2a+1)S+auT\le(a+1)uM+\sum wNg+2aT .
+\]
+The two-walk estimate~\eqref{eq:plover-budget} and $4T\le M$
+therefore give
+\begin{equation}\label{eq:skua-dense}
+       2(2a+1)S+2auT\le2(a+1)uM+(3Z+a)M .
+\end{equation}
+
+\subsection{Cancellation and passage to all boxes}
+
+Multiply~\eqref{eq:skua-sparse} by $2a$ and
+\eqref{eq:skua-dense} by $58400$. The terms in $uT$ cancel.
+Since $58400(3Z+a)+2184a\le200000Z$, division by two yields
+\[
+                         A S\le B u M+ F M .
+\]
+In particular $A-2B=20a-58400$. Every marked box has pair
+sides on $J$, so $uM$ is bounded by the marked sum of pair
+ranks inside the sampled set $I$.
+
+For clarity, repeat the substitution in the sampling argument
+of Appendix~\ref{app:plover}. At $d\ge4$ set $P=d+4$, $Q=d$,
+with inclusion probability $\theta=r/(r+d)$ for each axis.
+Write $W=(P+3Q)^d$, and $M_0,M_1$ for the total marked mass and
+its pair-rank moment, as there. With the new panel price the
+analogue of~\eqref{eq:plover-pool} is
+\[
+ 12AQW\le2BPM_1+\big(2FP/\theta+6AQ(2E_r+1)\big)M_0.
+\]
+Substituting the same two rank bounds gives, for $m$ boxes,
+\[
+ \begin{split}
+ 12Adr\,2^d\le m\big(&B(d+4)rd+6F(d+4)(r+d)\\
+                       &+18Adr(2E_r+1)\big).
+ \end{split}
+\]
+Take $r=6F$ and use $(d+4)(r+d)\le d(d+2r+4)$.
+This gives~\eqref{eq:skua-finite}. For $d<4$ it follows from
+Theorem~\ref{th:shrike} since $12A(d+80)\le20K_a$.
+
+For any positive integers $p,q$ with $p(B+1)<12qA$,
+the finite estimate implies $p2^d\le qdm$ once $d\ge pK_a$.
+In particular use $(a,p,q)=(200000,6001,250)$.
+Taking the lower limit first in $d$ for fixed $a$ and then
+letting $a$ increase proves Theorem~\ref{th:skua}.
+The $2^d$ lower bound in arbitrary dimension is still open.
