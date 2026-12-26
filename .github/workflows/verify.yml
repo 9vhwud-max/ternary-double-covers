@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8165
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8211
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1106,8 +1106,19 @@ jobs:
           grep -Fxq "'Ternary.Greylag.heads_cons' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Greylag.pure_stair' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Greylag.stair_crop' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9250
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9250
+          grep -Fxq "'Ternary.Hoopoe.child_hit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.fills_zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.joint_solo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.joint_ne' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.pure_thin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.pop_hue' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.old_box' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.old_window' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.solo_old' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.joint_old' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Hoopoe.rich_old' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9307
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9307
 
   independent-checks:
     runs-on: ubuntu-latest

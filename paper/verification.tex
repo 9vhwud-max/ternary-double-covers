@@ -1057,6 +1057,15 @@ The unrestricted-width block theorem is \texttt{blocks},
 with pointwise input \texttt{window\_floor}; \texttt{common}
 uses the grouping from Appendix~\ref{app:fulmar}.
 
+The joint-witness graph of Appendix~\ref{app:hoopoe} is
+defined in \texttt{HoopoeLinks.lean}. Within the namespace
+\texttt{Ternary.Hoopoe}, see \texttt{loss} for the necessary
+witnesses and \texttt{all\_levels} for the two allowances.
+The light-coordinate reduction uses \texttt{pay\_light}
+and \texttt{raise}. The main results are \texttt{filled},
+\texttt{fine\_mixed}, \texttt{fine\_double} and
+\texttt{sparse}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

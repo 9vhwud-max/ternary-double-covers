@@ -1209,6 +1209,59 @@ def _shared_triples(words, mass):
     return totals
 
 
+def hoopoe():
+    from itertools import combinations, product
+    from collections import Counter
+
+    alphabet = range(3)
+    sides = [(v,) for v in alphabet] + list(combinations(alphabet, 2))
+    one, pair = (2,), (0, 1)
+    cells = [one, pair]
+
+    # Exhaust local cuts. A lost test needs marks of all three pair types.
+    for sizes in product(range(3), repeat=6):
+        row = [sum(n for n, s in zip(sizes, sides) if v in s) for v in alphabet]
+        if any(n % 2 for n in row):
+            continue
+        if sum(sizes[:3]) == 0 and sum(sizes[3:]) % 2:
+            assert all(n > 0 for n in sizes[3:])
+        live = sum(n > 0 for n in row)+int(sum(sizes[:3]) > 0)
+        assert live >= 2*int(any(sizes))
+        if all(sizes[3:]):
+            assert live >= 3+int(sum(sizes[:3]) > 0)
+
+    # Two separate directed two-cycles on rich axes; an actual mixed example.
+    A, M = [], []
+    for label, tail in enumerate(product(cells, repeat=4)):
+        i = label//4
+        j = i ^ 1
+        for s in sides[3:]:
+            p = [pair]*4
+            p[i] = s
+            p[j] = one
+            A.append(tuple(p)+tail)
+        for head in product(cells, repeat=4):
+            if head[j] != one or any(head[k] != pair for k in range(4) if k not in (i, j)):
+                M.append(head+tail)
+    assert (len(A), len(M)) == (48, 224)
+    hits = Counter()
+    for B, price in ((A, 1), (M, 2)):
+        for b in B:
+            for x in product(*b):
+                hits[x] += price
+    assert len(hits) == 3**8 and set(hits.values()) == {2}
+    rich = []
+    for i in range(8):
+        row = Counter(b[i] for b in A)
+        if any(row[s] for s in sides[:3]) and min(row[s] for s in sides[3:]) >= 4:
+            rich.append(i)
+    assert rich == [0, 1, 2, 3]
+    for i in rich:
+        links = [j for j in rich if all(
+            any(b[i] == s and len(b[j]) == 1 for b in A) for s in sides[3:])]
+        assert links == [i ^ 1]
+
+
 def greylag():
     from itertools import product
     from math import prod
@@ -6695,6 +6748,7 @@ if __name__ == "__main__":
     gannet()
     fulmar()
     greylag()
+    hoopoe()
     linnet()
     kestrel()
     sora()

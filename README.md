@@ -24,6 +24,17 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三种颜色的共同见证（[附录 EE](paper/hoopoe.tex)）
+
+只看普通盒。把既有单元素侧、又有三种双元素侧且**每种都至少出现 4 次**的坐标叫作富轴。在富轴之间，从 $i$ 向 $j$ 画箭头，当且仅当 $i$ 上的每一种双元素侧，都能在某个 $j$ 上取单元素侧的盒中找到。三种侧可以用不同的盒作见证。
+
+如果每个富轴至多指向另一个富轴，非空普通盒族的混合覆盖就满足 [**$n\ge 2^d+1$**](Ternary/HoopoeBound.lean)。富轴个数不限，允许有向环。特别地：
+
+- 至多两个富轴就足够。也允许任意多个坐标在出现单元素侧的同时，三种双元素侧都出现，但其中一种至多出现 3 次。
+- 附录 BJ 的“双元素侧类型稀疏”不再需要盒数或拥挤坐标限制。实际上，对任意偶普通列表和满足覆盖测试的掩码列表都成立，不要求掩码不相交。
+
+这里的箭头以实际盒子为见证，与投影奇偶图的箭头定义不同。[证明](Ternary/HoopoeNarrow.lean)在消去轻轴之后，把删去所有点测试的费用控制在 1，再删去某一方向上的全部单星窗口，总费用至多为 2。一般盒族未必满足这个图条件。
+
 ## 任意宽度的前缀与嵌套支撑（[附录 ED](paper/greylag.tex)）
 
 [四分支归纳](Ternary/GreylagInduction.lean)去掉了附录 EC 的 13 轴限制，给出两个结论。记 $n$ 为普通盒与掩码盒的总数，掩码盒的形状不受限制。
@@ -1152,7 +1163,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9250 个声明的公理依赖。8165 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，161 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，411 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9307 个声明的公理依赖。8211 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，163 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，420 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1179,6 +1190,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EE](paper/hoopoe.tex) gives a [strict mixed bound](Ternary/HoopoeBound.lean) from joint singleton witnesses. Call an axis rich if it has an ordinary singleton and each of the three pair types occurs at least four times. Draw an arrow between rich axes when each pair type on the first occurs with a singleton on the second. Outdegree at most one suffices; directed cycles are allowed. This also settles every pair-type sparse list, with no size limit, even for the weaker filling tests.
 
 [Appendix ED](paper/greylag.tex) removes the width limit: [every such block saves a full unit](Ternary/GreylagBlocks.lean), with arbitrary masks and tail boxes. The [four-cut induction](Ternary/GreylagInduction.lean) allows one unit for dropping all point tests. It also gives [a strict mixed bound](Ternary/GreylagStrict.lean) for any nonempty ordinary list whose sets of pair coordinates form a chain, in the corresponding coordinate order.
 

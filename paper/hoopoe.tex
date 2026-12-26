@@ -1,0 +1,124 @@
+\clearpage
+\section{Three colours and joint singleton witnesses}\label{app:hoopoe}
+
+We replace the ordered carry hypothesis by a test on actual
+occurrences. It allows cycles. The argument also removes the
+size restrictions in the sparse case of Appendix~\ref{app:quartz}.
+
+Let $A$ be an even list of ordinary boxes in dimension $d$.
+Call a coordinate \emph{mixed} here if it has an ordinary
+singleton side. Colour its pair sides by the letter they omit.
+A \emph{rich} coordinate is mixed and has at least four occurrences
+of each pair colour. Write $i\leadsto j$ if, for each of the three
+colours at $i$, some ordinary occurrence with that colour has a
+singleton at $j$. There may be a different witness for each colour.
+This relation has no loops. It is distinct from the parity projection
+graph of Appendix~\ref{app:active}.
+
+\begin{theorem}\label{th:hoopoe}
+Let $(A,M)$ be filled in the sense of Appendix~\ref{app:quartz},
+with $A$ even. If every rich coordinate has at most one outgoing
+arrow to a rich coordinate, then
+\[
+                 |A|+|M|\ge 2^d+[A\ne\varnothing].
+\]
+In particular this holds for mixed covers under the same graph
+condition, and is strict for double covers. At most two rich
+coordinates suffice. In the sparse case there are none.
+\end{theorem}
+
+Recall that a window passes the filling test if a mask marks it,
+an ordinary box marks it, or the second bit of its ordinary
+trace sum is one. Marks mean odd intersection. No disjointness
+of masks or bound on the point multiplicities of $A$ is needed.
+Recall also the four cuts of Appendix~\ref{app:greylag}, now
+taken at any coordinate $i$.
+
+\paragraph{A lost test.}
+The three letter children inherit every corresponding test.
+On the free child retain only singleton sides at $i$ before
+deleting $i$, for both lists. All four ordinary lists remain
+even. Suppose $(\ast,w)$ passes but $w$ fails on the free child.
+Then for \emph{each} colour $v$ there is an occurrence of that
+colour whose projection marks $w$. Indeed no projected singleton
+or mask contributes a mark. The pair contributions to the
+parent second bit must have odd total parity after the factor
+two at $i$ is removed. At each letter the ordinary count is even,
+so the sum for the two incident colours is even. The three colour
+parities are therefore all one. In particular
+\begin{equation}\label{eq:hoopoe-witness}
+       j\text{ a star of }w \quad\Longrightarrow\quad i\leadsto j ,
+\end{equation}
+using the original coordinate names: a projected mark requires
+a singleton at every such $j$. This argument concerns lost
+tests only, not all nonzero carries.
+
+\paragraph{Accounting.}
+Let $q=|A|+|M|$, $a=[A\ne\varnothing]$, and $H$ be the number
+of children with nonempty ordinary list. Since every occurrence
+is retained twice, $H\ge 2a$ and the four costs sum to $2q$.
+Call $i$ tricoloured when all three pair colours occur.
+Then $H\ge3$; if $i$ is also mixed, $H=4$.
+In positive dimension, suppose the three letter children have
+the asserted bound with allowance $e$ and the free child has it
+with allowance $w$, meaning these amounts may be added to their
+costs. For the parent allowance $r$ it suffices that
+\begin{equation}\label{eq:hoopoe-round}
+                2a+3e+w\le H+2r+1.
+\end{equation}
+Indeed $2q+3e+w\ge 2\cdot2^d+H$, and $2(q+r)$ is even.
+
+\paragraph{One protected direction.}
+First assume that every mixed coordinate has at most one
+outgoing arrow, including arrows to non-rich targets. This
+property survives all cuts, since every witness lifts and every
+remaining mixed coordinate was mixed before the cut. We prove
+the following three statements together:
+\begin{enumerate}
+\item With all tests, the allowance is zero.
+\item With the point tests omitted, it is one.
+\item Omit also the one-star tests with star at a specified
+coordinate $i$ of outdegree at most one. The allowance is two.
+Here $i$ need not itself be mixed.
+\end{enumerate}
+In dimension zero a nonempty ordinary list pays at least two;
+if it is empty we need a mask or an allowance.
+
+For the first two statements take any mixed coordinate when
+possible and otherwise any coordinate. The letter children
+take $e=r$. For the free child:
+\begin{itemize}
+\item If a colour is absent, there is no loss, so $w=0$.
+\item If all colours occur but there is no mixed coordinate,
+\eqref{eq:hoopoe-witness} allows only lost point tests, so
+$w=1$ and $H\ge3$.
+\item Otherwise all colours and a singleton occur. The only
+additional possible losses are one-star tests in the unique
+target direction. That target was mixed, so it still has
+outdegree at most one, even if no surviving box has a
+singleton there. We can take $w=2$ and $H=4$.
+\end{itemize}
+Each row satisfies \eqref{eq:hoopoe-round} for $r=0,1$.
+For the third statement cut the specified $i$ itself. The
+letter children take $e=1$. On the free child the old exemption
+concerns only points, and any new loss is controlled by
+\eqref{eq:hoopoe-witness} as above. Thus $w\le2$ suffices,
+and \eqref{eq:hoopoe-round} follows from $H\ge2a$.
+
+\begin{proof}[Proof of Theorem~\ref{th:hoopoe}]
+Induct on dimension, using only the full test at this stage.
+Richness, like an arrow, lifts through each cut: the occurrence
+count in each colour can only decrease. If all mixed coordinates
+are rich the preceding argument applies, since every arrow
+ends at a mixed coordinate. Otherwise cut a mixed coordinate
+that is not rich. If a colour is absent take $e=w=0$.
+If all colours occur, choose one occurring at most three times.
+Add its projections as masks on the free child. The lost-test
+argument repairs every failure, so induction gives $e=0$ and
+$w\le3$ for the original child costs. Now $H=4$ pays this
+amount by \eqref{eq:hoopoe-round} with $r=0$.
+\end{proof}
+
+This leaves a concrete obstruction: any mixed violation must
+have a rich coordinate with at least two distinct rich targets.
+The witnesses for these targets need not be disjoint.
