@@ -203,10 +203,12 @@ import Ternary.HeronBound
 import Ternary.SkuaBound
 import Ternary.GannetSharp
 import Ternary.FulmarUniform
+import Ternary.GreylagBlocks
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Greylag.blocks`: a strict bound at every head width. See `induction_bound` and `ordered_bound` for the carry criterion.
 * `Ternary.Fulmar.thirteen`: head blocks of width at most thirteen, arbitrary tails and masks. See `union_bound` and `uniform_floor`.
 * `Ternary.Gannet.mixed_bound`: a quantitative bound on interference of signed faces. See `ordinary_safe`, `obstruction` and `wheels_sharp`.
 * `Ternary.Skua.uniform_bound`: unrestricted estimates combining the two panel costs. See `advance` for the coefficient 6001/250.

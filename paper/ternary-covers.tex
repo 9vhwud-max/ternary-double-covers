@@ -65,8 +65,10 @@ component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
 of all-pair boxes covering its support twice in dimension $j$,
 together with a proper-box partition of its complement, has at
-least $2^j+1$ members in total. A family attaining this bound gives
-$\limsup f(d)/2^d\le1$. The general lower-bound conjecture remains open.
+least $2^j+1$ members in total. An attaining family gives
+$\limsup f(d)/2^d\le1$. The strict mixed bound extends to nested
+pair supports and, with a surplus per block, to all-pair head
+blocks with arbitrary tail boxes. The general conjecture remains open.
 \end{abstract}
 
 \section{The two thresholds}
@@ -349,6 +351,10 @@ Appendix~\ref{app:fulmar} proves the full mixed threshold
 for partial all-pair doubles on a common head of at most
 thirteen axes. Each block may use its own tail box; the
 masks are unrestricted.
+Appendix~\ref{app:greylag} removes this width restriction
+and proves a surplus of one per nonempty block. Its induction
+also applies directly to ordinary boxes with nested sets of
+pair coordinates, even with unrestricted masks.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -805,5 +811,6 @@ different directions through the same window.
 \input{skua.tex}
 \input{gannet.tex}
 \input{fulmar.tex}
+\input{greylag.tex}
 \input{verification.tex}
 \end{document}

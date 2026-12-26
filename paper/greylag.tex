@@ -1,0 +1,121 @@
+\clearpage
+\section{Four cuts and a one-unit allowance}\label{app:greylag}
+
+The width restriction in Appendix~\ref{app:fulmar} comes
+from its choice of prices. Here we remove it entirely. The key is to allow a failure on
+\emph{all} point tests at a cost of one, not one per point.
+
+\begin{theorem}\label{th:greylag}
+In the setting of \eqref{eq:fulmar-cover}, with $b$ nonempty
+blocks and $n$ boxes including masks,
+\[
+                        n\ge 2^{d+j}+b
+\]
+for every $d,j$. Separately, in a mixed cover of $\A^r$ with
+a nonempty ordinary list, if the sets of pair coordinates of
+its ordinary boxes are nested, then $n\ge 2^r+1$.
+Both conclusions allow arbitrary masks.
+\end{theorem}
+
+\paragraph{Even groups.}
+In dimension $r$ take a list of groups $C$, each a list of
+proper boxes, and a list $M$ of mask boxes. Empty groups are
+allowed. For a window $w$ let
+\[
+  V_C(w)=\sum_{B\in C}|B\cap w|,\qquad
+  h_C(w)=\bigl(V_C(w)/2\bigr)\bmod 2,\qquad
+  m_B(w)=|B\cap w|\bmod2 .
+\]
+Assume each $V_C$ is even everywhere, as can be checked on
+points. A cut at $u\in\{0,1,2,*\}$ keeps a box if its leading
+side has odd intersection with $u$, and then drops that side.
+Write $C_u$ for the resulting list and $B'$ for a tail. Then
+\begin{equation}\label{eq:greylag-carry}
+ V_C(u,w)=V_{C_u}(w)+2[\,u=*\,]P_C(w),\qquad
+ P_C(w)=\sum_{\substack{B\in C\\|B_1|=2}}|B'\cap w|.
+\end{equation}
+Thus the cut lists are even. For masks, the sum of the marks
+passes to the cut list exactly, with no extra term.
+
+We use the following \emph{ordered carry condition}: at this
+step and after any sequence of previous cuts, $P_C(w)$ is
+even if the remaining window $w$ contains a star. This condition
+is vacuous in dimension zero. It holds if, in the chosen
+coordinate order, every box has a singleton prefix followed
+by a pair suffix, with either part possibly empty. Indeed this
+property survives every cut, and every summand of $P_C$ then
+has all-pair tail.
+
+\begin{lemma}\label{lem:greylag}
+Suppose the even groups satisfy the ordered carry condition.
+Let $q=\sum_C |C|+|M|$ and let $a$ count the nonempty groups.
+For $\delta=0$ require the test
+\begin{equation}\label{eq:greylag-test}
+              \sum_C h_C(w)+\sum_{B\in M}m_B(w)\ge1
+\end{equation}
+at all windows. For $\delta=1$ require it only at windows
+containing a star. Then $q+\delta\ge 2^r+a$.
+\end{lemma}
+
+\begin{proof}
+We induct for both values of $\delta$ together. In dimension
+zero a nonempty group has even length at least two, so it
+pays its own unit and at least one more. With no such group,
+the test forces a mask unless $\delta=1$.
+
+For $r>0$ let $\tau=1$ if some group uses two different
+leading sides, and $\tau=0$ otherwise. Write $q_u,a_u$ for
+the counts after each of the four cuts. Each side is kept in
+exactly two cuts: for a singleton these are its letter and
+the star, and for a pair they are its two letters. Distinct
+sides give distinct two-element sets. Consequently
+\[
+                   \sum_u q_u=2q,\qquad
+                   \sum_u a_u\ge2a+\tau.
+\]
+At a letter the child inherits the same test. At a star the
+parent test always applies, even when $\delta=1$. By
+\eqref{eq:greylag-carry} it passes to the child at least at
+windows still containing a star. If $\tau=0$, it passes
+everywhere: a group with a common singleton side has zero
+carry, and for a common pair side $P_C(w)$ equals the even
+parent volume at either letter in the pair. Hence the star
+child can take allowance $\tau$, independently of $\delta$.
+Summing the four inductive bounds gives
+\[
+                 2q+3\delta+\tau
+                 \ \ge\ 4\cdot 2^{r-1}+2a+\tau .
+\]
+Cancel $\tau$ and round down after division by two, using
+$\lfloor3\delta/2\rfloor=\delta$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:greylag}]
+Fix a tail window $y$ as in Appendix~\ref{app:fulmar}. Take
+the active head lists as groups and the heads of the marked
+masks as the mask list. They satisfy \eqref{eq:greylag-test}
+with $\delta=0$ by the odd sum over $w\times y$; $h_C(w)$
+is exactly the parity of the trace of the double support.
+The groups are all-pair. Thus $q(y)\ge 2^j+a(y)$, without
+a rounding charge or any disjointness assumption on the
+projections. Sum over $y$ and use
+$\sum_y q(y)=2^d n$, $\sum_y a(y)=2^d b$.
+
+For the second assertion order the coordinates so that
+all pair sets are suffixes: place those outside the largest
+set first, then its difference from the next smaller set,
+and so on. Use the entire ordinary list as a single group.
+It is even by the mixed equation; summing that equation
+over $w$ and dividing by two gives an odd total since $|w|$
+is odd. The full test follows. Apply the lemma with $a=1$.
+This last argument needs only the ordered carry condition,
+not the suffix description itself.
+\end{proof}
+
+Without the condition, a star cut need not preserve the test
+even on the remaining starred windows. For instance the three
+pairs in one coordinate times a fixed singleton in another
+give $P_C(*)=3$ when the pair coordinate is cut first:
+the parent bit at $(*,*)$ is one, but the star child is empty.
+The theorem makes no general assertion that an admissible order
+exists.

@@ -24,6 +24,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意宽度的前缀与嵌套支撑（[附录 ED](paper/greylag.tex)）
+
+[四分支归纳](Ternary/GreylagInduction.lean)去掉了附录 EC 的 13 轴限制，给出两个结论。记 $n$ 为普通盒与掩码盒的总数，掩码盒的形状不受限制。
+
+- 前缀与尾部分别有 $j,d$ 轴。若普通盒分成 $b$ 个非空块，每块是前缀上的全双元素侧部分双覆盖与一个尾盒的乘积，则对**任意** $j,d$ 有 [**$n\ge 2^{d+j}+b$**](Ternary/GreylagBlocks.lean)。不同块可以用不同的尾盒。投影后，无需假设各块与掩码互不相交。
+- 若普通盒非空，且能把全部 $r$ 个坐标排成一个顺序，使每个普通盒先取单元素侧、再取双元素侧，切换位置和颜色可以各不相同，则 [**$n\ge 2^r+1$**](Ternary/GreylagStrict.lean)。更一般的条件只要求在每一步切分后，[进位在还有星号的剩余窗口上消失](Ternary/GreylagCarry.lean)。
+
+证明同时处理完整窗口测试和删去所有点测试的情形，后者至多损失一个单位。这个办法仍要求进位满足条件，并不覆盖任意普通盒族。
+
 ## 十三轴前缀与任意维尾部（[附录 EC](paper/fulmar.tex)）
 
 把坐标分成 $j$ 轴前缀和 $d$ 轴尾部。每个普通块由一组全双元素侧的前缀盒与同一个尾盒做乘积得到，前缀组在每个点的覆盖次数为 0 或 2。不同块的尾盒可以不同，掩码盒没有形状限制。记 $n$ 为普通盒和掩码盒的总个数。
@@ -1143,7 +1152,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9200 个声明的公理依赖。8126 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，159 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，403 个仅用 `propext`，1 个仅用 `Quot.sound`，461 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9250 个声明的公理依赖。8165 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，161 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，411 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1170,6 +1179,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ED](paper/greylag.tex) removes the width limit: [every such block saves a full unit](Ternary/GreylagBlocks.lean), with arbitrary masks and tail boxes. The [four-cut induction](Ternary/GreylagInduction.lean) allows one unit for dropping all point tests. It also gives [a strict mixed bound](Ternary/GreylagStrict.lean) for any nonempty ordinary list whose sets of pair coordinates form a chain, in the corresponding coordinate order.
 
 [Appendix EC](paper/fulmar.tex) proves [the mixed threshold](Ternary/FulmarUnion.lean) for ordinary blocks on a common head of width at most 13, with separate tail boxes and arbitrary masks. In particular the result holds for the [same set of at most 13 pair positions](Ternary/FulmarUniform.lean) in all ordinary boxes. Singleton letters may vary freely. A bound through width 21 charges the union of active tail windows only once.
 

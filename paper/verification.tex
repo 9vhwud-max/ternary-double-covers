@@ -1046,6 +1046,17 @@ The combined projection and rounding are \texttt{odd\_cover},
 for the correction, \texttt{thirteen} for the mixed result,
 and \texttt{uniform\_floor} for the common pair pattern.
 
+Appendix~\ref{app:greylag} is in \texttt{Ternary.Greylag}.
+See \texttt{crop\_total}, \texttt{step\_groups} and
+\texttt{inherit\_test} for the projection and its accounting.
+The simultaneous induction is \texttt{induction\_bound}.
+See \texttt{ordered\_bound} for the carry test. For nested
+supports use \texttt{staircase} or \texttt{staircase\_double}
+in the indicated coordinate order.
+The unrestricted-width block theorem is \texttt{blocks},
+with pointwise input \texttt{window\_floor}; \texttt{common}
+uses the grouping from Appendix~\ref{app:fulmar}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

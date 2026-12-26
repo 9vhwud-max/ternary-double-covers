@@ -1209,6 +1209,65 @@ def _shared_triples(words, mass):
     return totals
 
 
+def greylag():
+    from itertools import product
+    from math import prod
+
+    cuts = range(4)
+    sides = [(i,) for i in range(3)] + [(1, 2), (0, 2), (0, 1)]
+
+    def hit(s, u):
+        return len(s) if u == 3 else int(u in s)
+
+    def vol(b, w):
+        return prod(hit(s, u) for s, u in zip(b, w))
+
+    def crop(C, u):
+        return [b[1:] for b in C if hit(b[0], u) % 2]
+
+    def check(r, A, M, delta=0):
+        q = sum(map(len, A))+len(M)
+        a = sum(bool(C) for C in A)
+        for w in product(cuts, repeat=r):
+            amounts = [sum(vol(b, w) for b in C) for C in A]
+            assert all(v % 2 == 0 for v in amounts)
+            ok = any((v//2) % 2 for v in amounts) or any(vol(b, w) % 2 for b in M)
+            assert ok or (delta and 3 not in w)
+        if r:
+            toll = int(any(len({b[0] for b in C}) > 1 for C in A))
+            counts = []
+            for u in cuts:
+                child = [crop(C, u) for C in A]
+                branch = toll if u == 3 else delta
+                counts.append(check(r-1, child, crop(M, u), branch))
+                for w in product(cuts, repeat=r-1):
+                    for C, D in zip(A, child):
+                        gross = sum(vol(b, (u,)+w) for b in C)
+                        cut = sum(vol(b, w) for b in D)
+                        carry = sum(vol(b[1:], w) for b in C if len(b[0]) == 2)
+                        assert gross == cut+2*(u == 3)*carry
+                        assert carry % 2 == 0 or (toll and 3 not in w)
+            assert sum(v for v, _ in counts) == 2*q
+            assert sum(v for _, v in counts) >= 2*a+toll
+        assert q+delta >= 2**r+a
+        return q, a
+
+    assert len({tuple(u for u in cuts if hit(s, u) % 2) for s in sides}) == 6
+    for r in range(1, 5):
+        # Replace selected last-coordinate partitions by three pairs.
+        A, M = [], []
+        for p in product([(2,), (0, 1)], repeat=r-1):
+            if list(map(len, p)) == sorted(map(len, p)):
+                A.append([p+(s,) for s in sides[3:]])
+            else:
+                M.extend([p+((2,),), p+((0, 1),)])
+        assert check(r, A, M) == (2**r+r, r)
+        check(r, [sum(A, [])], M)
+        # Removing the all-pair member of a product partition can
+        # leave only point tests unpaid. The allowance is used here.
+        check(r, [], list(product([(2,), (0, 1)], repeat=r))[:-1], 1)
+
+
 def fulmar():
     from itertools import product
     from math import comb, prod
@@ -6635,6 +6694,7 @@ if __name__ == "__main__":
     skua()
     gannet()
     fulmar()
+    greylag()
     linnet()
     kestrel()
     sora()
