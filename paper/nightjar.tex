@@ -1,0 +1,150 @@
+\clearpage
+\section{Exponential surplus in the signed tests}\label{app:nightjar}
+
+The signed tests at a root give one extra positive term in
+Appendix~\ref{app:root}. We now force exponentially many.
+No bound on the number or the intersections of exceptional
+faces is needed for this statement about positive terms.
+
+For a root $r$ and a list $A$ put
+\[
+     P_r(A)=\sum_{B\in A}2^{\max(0,c_r(B)-1)},\qquad
+     c_r(B)=\#\{i:B_i=\{r_i\}\}.
+\]
+Call $B$ regular at $r$ if $c_r(B)=0$. In the mixed equation
+write $A$ for the ordinary list and $M$ for the mask list.
+
+\begin{theorem}\label{th:nightjar}
+For every exact double cover $A$ and \emph{every} root $r$,
+\begin{equation}\label{eq:nightjar}
+ \boxed{\displaystyle
+         P_r(A)-2^d\ \ge\ \frac{2^d}{\min\{d+7,2d+3\}} .}
+\end{equation}
+If $c_r(B)\le1$ throughout the list, $P_r(A)=|A|$.
+If every occurrence is regular we have the stronger bound
+\[
+                   (d+4)(|A|-2^d)\ \ge\ 2\cdot2^d .
+\]
+For mixed covers the following also hold:
+\begin{enumerate}
+\item If $c_r(B)\le1$ on $A$ and every mask is regular, then
+\begin{equation}\label{eq:nightjar-mixed}
+                   (2d+4)(|A|+|M|-2^d)\ge |A|.
+\end{equation}
+\item If $A$ is nonempty, $P_r(A)+P_r(M)>2^d$ at every root.
+In particular, at a protected root of
+Appendix~\ref{app:gannet}, $|A|+|M|>2^d$.
+\end{enumerate}
+\end{theorem}
+
+The distinction between the two counts matters. For example,
+if $|A|\le2^d$ in the ordinary problem, the sum of
+$2^{c_r(B)-1}-1$ over the boxes with at least two matches
+must pay not only the shortfall but also the whole right-hand
+side of~\eqref{eq:nightjar}, at every root. We have no general
+upper bound on that payment.
+
+\subsection{One positive term, two alternatives}
+
+Use the Boolean tests of Appendix~\ref{app:gannet}. Index a
+vertex by the set $S$ of coordinates using column one. The
+other coordinates evaluate at the root letter. Each signed
+product includes its price, one on $A$ or two on $M$.
+The products sum to two at every $S$, and each nonzero product
+has magnitude a power of two. Let $1+e(S)$ be the number of
+positive terms. Define $p(S),q(S)$ to count terms in
+$\{1,2\}$ and $\{-1,-2\}$ respectively, and let $b(S)$ count
+the mask terms included in $p(S)$. Set
+\[
+    E=\sum_S e(S)=P_r(A)+P_r(M)-2^d,\qquad
+    U(S)=\sum_{i\in S}e(S\setminus\{i\}).
+\]
+We claim the local inequality
+\begin{equation}\label{eq:nightjar-spend}
+         1+p(S)\le 3e(S)+2U(S)+q(S)+2b(S).
+\end{equation}
+For $e\ge1$ use $p\le e+1$. Otherwise there is a unique positive
+term. If there is any negative term, the positive is at least
+four and divisible by four. Thus $p=0$ and $q\ge1$, since the
+sum is two modulo four.
+
+Suppose instead that the only nonzero term is $+2$. A mask
+pays via $b$. For an ordinary box there must be a factor two,
+at an $i\in S$ where the side is the pair of nonroot letters.
+Keep the other tests fixed, and replace the $i$-test by evaluation
+at each of these two letters separately. Both new totals are two;
+the distinguished occurrence contributes one in each.
+Thus each evaluation needs a positive among the remaining
+occurrences, which all contributed zero at $S$.
+
+If such an occurrence contributes positively to either
+evaluation, the product off $i$ is positive. Its zero at $S$
+therefore comes from the $i$-side itself. This side must be
+a pair containing the root, so it contributes positively to
+only one of the two evaluations and positively at
+$S\setminus\{i\}$. This forces two distinct occurrences at that
+lower vertex. In particular $U(S)\ge1$, proving
+\eqref{eq:nightjar-spend} even if the lower vertex has negatives.
+
+\subsection{Moving the charge down one level}
+
+Any occurrence with a matching singleton has a free direction
+on its signed face. Flipping that bit pairs each small negative
+term with a small positive term of the same occurrence. Regular
+terms have no negatives. Hence $\sum q\le\sum p$. In an ordinary
+cover, $b=0$; summing~\eqref{eq:nightjar-spend} and using
+$\sum U\le dE$ gives $2^d\le(2d+3)E$.
+
+Now put $w(l)=2l+5$ for $l=|S|$. Its change in a flip is at most
+two. The same pairing gives
+\[
+       \sum_S w(|S|)\big(q(S)-p(S)\big)
+                    \le 2\sum_S(1+e(S))=2(2^d+E).
+\]
+A term $e(S)$ at level $l$ occurs in $d-l$ upper neighbours'
+bills. Its coefficient after weighting is bounded by
+\[
+  3w(l)+2(d-l)w(l+1)
+    =d^2+10d+19-(2l+2-d)^2 .
+\]
+Since $\sum_S w(|S|)=(d+5)2^d$, the weighted inequality gives
+\[
+                  (d+3)2^d\le (d+3)(d+7)E.
+\]
+This proves~\eqref{eq:nightjar}.
+
+If all boxes are regular and ordinary there are no negatives,
+so every vertex either pays via $e\ge1$ or forces $U\ge1$.
+Weight $1\le e+U$ by $l$ instead. Four times the coefficient
+of $e(S)$ is
+\[
+      4\big(l+(l+1)(d-l)\big)=d^2+4d-(2l-d)^2 .
+\]
+As $2\sum_S |S|=d2^d$, cancellation gives the stated bound
+for $d>0$. For $d=0$ it follows directly.
+
+\subsection{What survives in a mixed cover}
+
+If all masks are regular, none contributes negatively. Apply
+the unweighted pairing just to the ordinary list. The mask
+part of $p$ cancels one of the two copies of $b$ on the right
+of~\eqref{eq:nightjar-spend}. Each regular mask contributes
+at most once to $\sum b$. Thus $2^d\le(2d+3)E+|M|$. If the
+ordinary occurrences have at most one match each, $E$ is the
+actual excess and this gives~\eqref{eq:nightjar-mixed}.
+
+For the last part of Theorem~\ref{th:nightjar}, no regularity
+is needed. Write $D(B)=\{i:r_i\notin B_i\}$ for the base
+pattern of $B$; this is not its set of matching singletons.
+At its own base pattern each box has a positive term.
+Every distinct pattern shared by two ordinary occurrences
+covering a common point therefore gives an extra positive term.
+
+When $A$ is nonempty choose an ordinary occurrence minimizing
+$|D(B)|$. Choose a point $x\in B$ equal to the root off $D(B)$.
+The other occurrence covering $x$ must be ordinary. Its base
+pattern is contained in $D(B)$, hence equal by minimality.
+This proves $E\ge1$. At a protected root, if there is an
+occurrence with at least two matching singletons, the bound
+of Appendix~\ref{app:gannet} is already strict. Otherwise
+$P_r(A)+P_r(M)=|A|+|M|$, completing the proof.

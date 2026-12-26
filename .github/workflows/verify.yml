@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8402
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8462
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1194,8 +1194,21 @@ jobs:
           grep -Fxq "'Ternary.Murre.absent' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Murre.vol_letter' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Murre.sky_mass' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9575
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9575
+          grep -Fxq "'Ternary.Nightjar.no_grant' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.flat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.grow' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.mirror' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.base_point' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.base_bid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.funded' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.take_one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.vanish' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.tag_price' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.flat_price' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.clean_tag' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightjar.entry' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9648
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9648
 
   independent-checks:
     runs-on: ubuntu-latest

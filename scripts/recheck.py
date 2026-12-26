@@ -1209,6 +1209,68 @@ def _shared_triples(words, mass):
     return totals
 
 
+def nightjar():
+    from itertools import product
+
+    # Simultaneously allow both types of occurrences and repetitions.
+    # In two dimensions, fill the first unfinished point, breaking
+    # duplicate choices by a single multiset key.
+    R = range(3)
+    X = list(product(R, repeat=2))
+    B = list(product(((0,), (1,), (2,), (1, 2), (0, 2), (0, 1)), repeat=2))
+    hit = [set(product(*b)) for b in B]
+    seed = {x: 2 for x in X}
+    seen = set()
+
+    def visit(need, chosen):
+        if len(chosen) > 6 or sum(need.values()) > 8*(6-len(chosen)):
+            return
+        if not any(need.values()):
+            seen.add(tuple(sorted(chosen)))
+            return
+        x = next(x for x in X if need[x])
+        for j, s in enumerate(hit):
+            if x not in s:
+                continue
+            for w in (1, 2):
+                if all(need[y] >= w for y in s):
+                    t = need.copy()
+                    for y in s:
+                        t[y] -= w
+                    # Equal prices and identical boxes are allowed.
+                    visit(t, chosen+[(j, w)])
+
+    # Use the six-box cap in this independent audit to keep the check small.
+    # Recurse only on covers compatible with the cap.
+    masks = list(product((0, 1), repeat=2))
+    visit(seed, [])
+    assert len(seen) == 2154
+    assert sum(all(v == 1 for _, v in C) for C in seen) == 63
+    assert all(len(C) == 6 for C in seen if all(v == 1 for _, v in C))
+    r = (0, 0)
+    values = {}
+    for j, b in enumerate(B):
+        for m in masks:
+            z = 1
+            for s, a, u in zip(b, r, m):
+                z *= len(s)-2*(a in s) if u else int(a in s)
+            values[j, m] = z
+    for C in seen:
+        gap, subs, small, debt = {}, {}, {}, {}
+        for m in masks:
+            bids = [v*values[j, m] for j, v in C]
+            assert sum(bids) == 2
+            gap[m] = sum(x > 0 for x in bids)-1
+            subs[m] = sum(v == 2 and v*values[j, m] in (1, 2) for j, v in C)
+            small[m] = sum(x in (1, 2) for x in bids)
+            debt[m] = sum(x in (-2, -1) for x in bids)
+        for m in masks:
+            prev = sum(gap[m[:i]+(0,)+m[i+1:]] for i in range(2) if m[i])
+            assert 1+small[m] <= 3*gap[m]+2*prev+debt[m]+2*subs[m]
+        if any(v == 1 for j, v in C):
+            assert sum(gap.values()) > 0
+
+
 def murre():
     from collections import Counter
     from itertools import product
@@ -6970,6 +7032,7 @@ if __name__ == "__main__":
     kittiwake()
     lapwing()
     murre()
+    nightjar()
     linnet()
     kestrel()
     sora()

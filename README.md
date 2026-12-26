@@ -24,6 +24,20 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 每个根字上的指数级额外正项（[附录 EJ](paper/nightjar.tex)）
+
+令 $c_r(B)$ 为盒子 $B$ 的单元素侧恰好取根字 $r$ 对应字母的次数，$P_r=\sum_B 2^{\max(0,c_r(B)-1)}$。对任意精确双覆盖、任意根字，都有
+
+$$
+P_r-2^d \ge \frac{2^d}{\min(d+7,2d+3)} .
+$$
+
+此前的通用结论只有 $P_r-2^d\ge1$。若某根字使每个盒子至多匹配一次，则 $P_r$ 就是盒数；若完全没有匹配，还可把盒数的额外下界提升至 $2\cdot2^d/(d+4)$。[Lean 定理](Ternary/NightjarRoot.lean)
+
+证明把唯一正项的测试分为两类。有负项时考察模 4；没有负项时，用同一方向上的两个真实字母，迫使相邻较低层多付一个正项。按汉明重量加权后，同一项不会被任意多次复用。
+
+另有[混合覆盖定量界](Ternary/NightjarMixed.lean)。只要普通盒非空，附录 EB 的受保护根判据也[必然给出严格不等式](Ternary/NightjarStrict.lean)。多重匹配时 $P_r$ 可以大于实际盒数，所以一般猜想仍未解决。
+
 ## 精确双覆盖的全星外部投影定理（[附录 EI](paper/murre.tex)）
 
 给定任意 $d$ 维盒子列表 $A$，取 $k\ge1$ 且 $3^k\ge|A|$。考虑 $d+k$ 维的精确双覆盖，保留前 $k$ 轴全部为单元素侧的盒子，再删除这 $k$ 轴。所得列表可以恰好是 $A$（包括顺序和重复），**当且仅当 $A$ 每点的覆盖次数均为偶数**。这里对 $A$ 不要求全双元素侧，也不要求逐点重数上限。[Lean 充要条件](Ternary/MurreTrace.lean)
@@ -1200,7 +1214,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9575 个声明的公理依赖。8402 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，179 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，466 个仅用 `propext`，1 个仅用 `Quot.sound`，476 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9648 个声明的公理依赖。8462 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，182 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，475 个仅用 `propext`，1 个仅用 `Quot.sound`，477 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1227,6 +1241,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EJ](paper/nightjar.tex) improves the [positive signed count at every root](Ternary/NightjarRoot.lean) to at least $(1+1/(d+7))2^d$. This counts occurrences if no box has two matching singletons. The mixed bound is [strict at every protected root](Ternary/NightjarStrict.lean) with a nonempty ordinary part.
 
 [Appendix EI](paper/murre.tex) proves a [realization theorem](Ternary/MurreTrace.lean): a list of arbitrary proper boxes can be the exact ordered trace with all exterior symbols starred if and only if its multiplicities are even, provided there is at least one exterior axis and at least one exterior site per occurrence. An [edge completion theorem](Ternary/MurreSolve.lean) gives logarithmic overhead. In particular the [linear pressure obstruction really occurs in exact double covers](Ternary/MurreBound.lean).
 

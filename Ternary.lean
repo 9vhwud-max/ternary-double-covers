@@ -209,10 +209,12 @@ import Ternary.JackdawMain
 import Ternary.KittiwakeModes
 import Ternary.LapwingLight
 import Ternary.MurreCost
+import Ternary.NightjarStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Nightjar.quantitative`: exponential positive surplus at every root; `Ternary.Nightjar.strict_protected` treats nonempty mixed covers.
 * `Ternary.Murre.iff_fit`: exact characterization of arbitrary lists at an all-star exterior; `Ternary.Murre.actual` transfers the grid obstruction to genuine covers.
 * `Ternary.Lapwing.sharp`: linear light-triangle pressure on even all-pair grids of arbitrary width.
 * `Ternary.Kittiwake.filled`: price several rectangular exceptions together. See `sound_tree` for the adaptive rule and `necessary` for the common obstruction.
