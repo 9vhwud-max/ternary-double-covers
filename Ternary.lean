@@ -218,10 +218,12 @@ import Ternary.SpoonbillCharacter
 import Ternary.TropicbirdStrict
 import Ternary.VeeryPeak
 import Ternary.WarblerNecessary
+import Ternary.YellowlegSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Yellowleg.sharpness`: genuine covers attaining square-root directional loss.
 * `Ternary.Warbler.square_bound`: a width-independent square-sum estimate on actual contacts.
 * `Ternary.Veery.market_bound`: separate prices per direction and a quadratic fee obstruction.
 * `Ternary.Tropicbird.first_boundary`: the first-boundary inequality and local sharing rule.

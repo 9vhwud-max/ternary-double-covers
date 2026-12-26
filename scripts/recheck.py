@@ -1209,6 +1209,44 @@ def _shared_triples(words, mass):
     return totals
 
 
+def yellowleg():
+    from itertools import product
+    from random import Random
+    rng = Random(131)
+    tests = 0
+    for k in range(8):
+        I = range(k)
+        m = 1 << k
+        for trial in range(8):
+            w = [1 if not trial else rng.randrange(9) for i in I]
+            W = sum(w)
+            Q = sum(t*t for t in w)
+            H, A, Z = {}, {}, {}
+            L = 0
+            for x in product((-1, 1), repeat=k):
+                a = sum(x[i]*w[i] for i in I)
+                A[x] = abs(a)
+                L += abs(a)
+                vote = 1 if a >= 0 else -1
+                H[x] = tuple(i for i in I if x[i] == vote)
+                for y in product(*[(x[i], 0) if i in H[x] else (x[i],) for i in I]):
+                    Z[y] = Z.get(y, 0)+1
+            assert all(Z[x] == 1 for x in A)
+            assert all(t <= 2 for t in Z.values())
+            P = 0
+            for y in product((-1, 0, 1), repeat=k):
+                if y.count(0) == 1:
+                    P += w[y.index(0)]*(2-Z.get(y, 0))
+            assert 2*P+L == m*W and 2*L*L >= m*m*Q
+            V = sum(a*a for a in A.values())
+            E = sum((A[x]-A[x[:i]+(-x[i],)+x[i+1:]])**2 for x in A for i in I)
+            assert V == m*Q and 8*m*V <= 8*L*L + m*E and E <= 4*m*Q
+            if k == 2 and trial == 0:
+                assert 2*L*L == m*m*Q
+            tests += 1
+    print(f"yellowleg: {tests} pinned receipts and cube energy tests OK")
+
+
 def warbler():
     from itertools import product
     from random import Random
@@ -7592,6 +7630,7 @@ if __name__ == "__main__":
     tropicbird()
     veery()
     warbler()
+    yellowleg()
     linnet()
     kestrel()
     sora()

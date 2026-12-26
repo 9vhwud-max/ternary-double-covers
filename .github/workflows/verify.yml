@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8922
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8960
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1352,8 +1352,31 @@ jobs:
           grep -Fxq "'Ternary.Warbler.check_base' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Warbler.add_boost' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Warbler.width_sum' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 10253
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10253
+          grep -Fxq "'Ternary.Yellowleg.corner_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.corner_reg' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.petal_hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.leaf_hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.deck_count' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.fork' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.abs_center' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.example_mem' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.abs_level' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.edge_congr' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.load_step' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.petal_co' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.leaf_mass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.tag_total' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.split_deck' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.fold_diff' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.zero_mag' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.signed_step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.flipped' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.even_abs' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.flip_sum_all' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowleg.inv_part' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10314
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10314
 
   independent-checks:
     runs-on: ubuntu-latest

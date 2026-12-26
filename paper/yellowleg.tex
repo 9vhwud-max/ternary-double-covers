@@ -1,0 +1,98 @@
+\clearpage
+\section{How sharp is the directional estimate?}\label{app:yellowleg}
+
+Can one remove the square-root term in
+Appendix~\ref{app:warbler} simply by using the fact that all the
+partners belong to a genuine double cover? Here is a negative
+answer, for arbitrary weights. It concerns a single row rather
+than covers close to the conjectured threshold.
+
+\begin{theorem}\label{th:yellowleg}
+Given any $k\ge1$ and nonnegative integer weights $w_i$, put
+$m=2^k$, $W=\sum w_i$ and $Q=\sum w_i^2$. There is a double
+cover in dimension $k$, a root and an ordinary regular row with
+$k$ bridges for which $P=\sum w_i X_i$ satisfies
+\begin{equation}\label{eq:yellowleg}
+  mW-2P=\sum_{\varepsilon\in\{-1,1\}^k}
+              \left|\sum_i w_i\varepsilon_i\right|,
+  \qquad
+  2(mW-2P)^2\ge m^2 Q .
+\end{equation}
+In particular for unit weights there are actual rows with
+\[
+   m\sqrt{k/2}\le km-2\sum_i X_i\le m\sqrt{7k/5}.
+\]
+Thus both the leading coefficient and the order of the error
+in the lower estimate for $\sum X_i$ are sharp. We do not
+determine the best constant in the error term.
+\end{theorem}
+
+\subsection{From a list of partners to an exact cover}
+
+Take the root $0^k$ and $B=\{1,2\}^k$. Assign to each
+$x\in B$ an arbitrary subset $H(x)$ of the coordinates.
+Use just one partner $C_x$ at $x$, with side $\{x_i,0\}$
+for $i\in H(x)$ and $\{x_i\}$ elsewhere. These boxes
+together with $B$ extend to a double cover if and only if
+\begin{quote}
+for every nonempty $J$ and every assignment of letters $1,2$
+off $J$, at most two of its completions $x$ satisfy
+$J\subseteq H(x)$.
+\end{quote}
+Indeed the corresponding point, with zeros on $J$, is outside
+$B$ and covered once for each such completion. At the points
+of $B$ the count is already two. If the test holds, add point
+boxes to fill out every deficit.
+
+In \emph{every} extension the first receipts are pinned:
+\[
+        P+\sum_{x\in B}\sum_{i\in H(x)}w_i=mW.
+\]
+This is~\eqref{eq:warbler-joint} since no further occurrence
+can meet $B$. In particular the construction tests the exact
+receipts of Appendix~\ref{app:veery}, not a proxy based on
+box sizes.
+
+Choose one of the two letters at each $x$, arbitrarily and
+independently, and let $H(x)$ consist of all positions of
+that letter. The test holds: all erased positions have to
+be equal, leaving at most two completions. Now choose the
+letter of larger total weight (breaking ties consistently).
+Twice the lifted weight at $x$ is $W+|\sum w_i\varepsilon_i|$,
+with $\varepsilon_i$ the sign of $x_i$. This proves the equality
+in~\eqref{eq:yellowleg}.
+
+\subsection{An integer proof of the lower estimate}
+
+For completeness, the proof of the required lower Khintchine
+inequality uses two elementary inequalities on a Boolean cube.
+Write $U(f)=\sum_x f(x)^2$, $L(f)=\sum_x f(x)$,
+$E(f)=\sum_{x,i}(f(x)-f(x^i))^2$, counting directed edges.
+For an integer function on $m$ vertices,
+\[
+  4mU(f)\le 4L(f)^2+mE(f).
+\]
+If $f(-x)=f(x)$ then also
+\[
+  8mU(f)\le 8L(f)^2+mE(f).
+\]
+Here $x^i$ flips sign $i$. To prove both inequalities,
+split $f$ into its two restrictions $a,b$, and put
+$g=a+b$, $h=a-b$. Then
+\[
+  2U(f)=U(g)+U(h),\quad L(f)=L(g),\quad
+  2E(f)=E(g)+E(h)+4U(h).
+\]
+The ordinary inequality for $g$ gives the first assertion
+by induction, dropping the nonnegative $E(h)$.
+If $f$ is even, so is $g$ and $L(h)=0$. Use the second
+inequality inductively on $g$ and $4U(h)\le E(h)$ from
+the first on $h$. The one-vertex cases are identities.
+
+For $f(x)=\sum_i w_i x_i$, $U(f)=mQ$ and $E(f)=4mQ$.
+Taking absolute values preserves $U$, cannot increase $E$
+and gives an even function. The second inequality now gives
+$2L(|f|)^2\ge m^2 Q$ as claimed. In Lean signed scalars
+are pairs of natural numbers, so all comparisons are integral.
+The examples allow many point boxes; they do not violate the
+conjecture or show that all the rows can be extremal at once.
