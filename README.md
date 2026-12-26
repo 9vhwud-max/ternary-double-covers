@@ -24,6 +24,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 负贡献之间的干扰（[附录 EB](paper/gannet.tex)）
+
+固定任意根 $r$，把每个盒子在根上匹配的单元素轴记作 $D$。有匹配轴的盒子在二进制测试中占据一个带正负号的面。记 $H_r$ 为 $|D|\ge2$ 的盒子数，按出现次数计。对总费用 $n$ 的任意混合覆盖，[全局不等式](Ternary/GannetBudget.lean)为
+$$2(2^d+H_r)\le 2n+\sum_m L_r(m).$$
+一个负贡献盒若在每一条匹配轴上都与相邻两个顶点的所有负贡献共用该轴，就能使该顶点的损失 $L_r(m)$ 为零。没有负贡献也不计损失。证明的关键是把这一轴的测试[换成两个非根字母的取值](Ternary/GannetCap.lean)，再结合[符号和整除性](Ternary/GannetLarge.lean)。
+
+如果某个根下任意两个相交的例外面都重合，则 $n\ge 2^d+H_r$，普通双覆盖还满足[严格下界](Ternary/GannetCoherent.lean)。[一族分拆](Ternary/GannetSharp.lean)在每个 $d\ge2$ 都取等，且 $H_r=2^{d-2}$。一般情形仍须控制[同一顶点及其一位邻居中的联合干扰](Ternary/GannetStrict.lean)，不能直接丢掉损失项。
+
 ## 任意维下界：无条件越过系数 24（[附录 EA](paper/skua.tex)）
 
 [Lean 定理](Ternary/SkuaBound.lean)给出一族有限维不等式：对任意正整数 $a$，令 $A=116982a+58400$、$B=58481a+58400$，则
@@ -1124,7 +1132,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9047 个声明的公理依赖。8019 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，153 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，371 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9139 个声明的公理依赖。8074 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，159 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，398 个仅用 `propext`，1 个仅用 `Quot.sound`，457 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1151,6 +1159,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EB](paper/gannet.tex) bounds the possible shortfall by [interference between signed faces](Ternary/GannetBudget.lean) at **every** root. If at some root the exceptional faces are disjoint or coincident, [the mixed bound gains one for each face of dimension at least two](Ternary/GannetCoherent.lean), counting occurrences. [An infinite family](Ternary/GannetSharp.lean) makes this correction sharp.
 
 [Appendix EA](paper/skua.tex) proves **$\liminf d f(d)/2^d\ge24+240/58481$** with no sparsity assumption. The [finite estimates](Ternary/SkuaBound.lean) include a cutoff for $6001/250$. The argument [charges quiet sections](Ternary/SkuaDivide.lean) to heavy windows and [recovers a fraction of that cost](Ternary/SkuaConvex.lean) from the children of live lines.
 

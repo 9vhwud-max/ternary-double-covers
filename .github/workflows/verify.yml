@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8019
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8074
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1049,8 +1049,45 @@ jobs:
           grep -Fxq "'Ternary.Heron.NoStar.step' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Heron.row_le' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Heron.read_label' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9047
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9047
+          grep -Fxq "'Ternary.Gannet.mask_mono' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Gannet.maskZ_cast' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Gannet.maskZ_scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.flip_free' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.fixed_coherent' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.wheels_cons' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.wheel_unique' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.wheels_fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.powered' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Gannet.test_const' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.raw_cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.tests_norm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.structure_cell' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.omitted' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.simple_sides' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.price_ge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Gannet.replace_norm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.act_point' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.large_app' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.large_layer' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.apart_put' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.tests_put' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.bid_put' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.put_mask' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.bid_here' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.bid_there' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.zsum_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.zsum_cast' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.zsum_nonneg' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.alt' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.cheap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.other_hit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gannet.zsum_cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.tag_len' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.tag_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.layer_tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gannet.wheels_tally' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9139
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9139
 
   independent-checks:
     runs-on: ubuntu-latest

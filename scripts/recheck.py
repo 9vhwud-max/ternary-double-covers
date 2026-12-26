@@ -1209,6 +1209,66 @@ def _shared_triples(words, mass):
     return totals
 
 
+def gannet():
+    # Build the boxes themselves; take each contraction directly.
+    from itertools import product
+    from math import prod
+
+    def audit(items, d, root, sharp=False):
+        masks = list(product(range(2), repeat=d))
+        match = [{i for i, (s, r) in enumerate(zip(b, root)) if s == (r,)}
+                 for b, _ in items]
+        high = sum(len(D) >= 2 for D in match)
+        value = {m: [p*prod(len(s)-2*(r in s) if t else int(r in s)
+                            for s, r, t in zip(b, root, m))
+                     for b, p in items] for m in masks}
+        for a, D in enumerate(match):
+            row = [value[m][a] for m in masks]
+            assert sum(x != 0 for x in row) == 2**len(D)
+            if D:
+                assert sum(row) == 0
+        neg = {m: {a for a, x in enumerate(v) if x < 0} for m, v in value.items()}
+        revenue, count, tickets, loss = 0, 0, 0, 0
+        for m, v in value.items():
+            assert sum(v) == 2
+            clear = set()
+            for i in range(d):
+                u = m[:i] + (1-m[i],) + m[i+1:]
+                if all(i in match[a] for a in neg[m] | neg[u]):
+                    clear.add(i)
+            reg = [x for a, x in enumerate(v) if x and not match[a]]
+            R, C = sum(reg), len(reg)
+            J = sum(len(match[a]) == 1 for a in neg[m])
+            fee = max(0, -sum(v[a] for a in neg[m])-2*J)
+            if clear:
+                assert R <= 4
+                fee = min(fee, 2)
+            if any(match[a] <= clear for a in neg[m]):
+                fee = 0
+            assert R <= 2*(C+J)+fee
+            revenue += R
+            count += C
+            tickets += J
+            loss += fee
+        assert revenue == 2*2**d and count+tickets+high == len(items)
+        assert 2*(2**d+high) <= 2*len(items)+loss
+        if sharp:
+            assert not loss and high == 2**(d-2) and 2**d+high == len(items)
+
+    B = [((0,), (0,)), ((0, 1), (1,)), ((1,), (0, 2)),
+         ((0, 2), (2,)), ((2,), (0, 1))]
+    for d in range(2, 5):
+        points = list(product(range(3), repeat=d))
+        assert len(B) == 5*2**(d-2)
+        for x in points:
+            assert sum(all(u in s for u, s in zip(x, b)) for b in B) == 1
+        audit([(b, 2) for b in B], d, (0,)*d, True)
+        shifted = [tuple(tuple((v+1) % 3 for v in s) for s in b) for b in B]
+        for root in points:
+            audit([(b, 1) for b in B+shifted], d, root)
+        B = [(s,) + b for s in [(0, 1), (2,)] for b in B]
+
+
 def skua():
     # Independently propagate the numerical profile operations.
     atlas = [{(2, 0)}]
@@ -6527,6 +6587,7 @@ if __name__ == "__main__":
     plover()
     heron()
     skua()
+    gannet()
     linnet()
     kestrel()
     sora()

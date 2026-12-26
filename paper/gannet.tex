@@ -1,0 +1,146 @@
+\clearpage
+\section{Interference between signed faces}\label{app:gannet}
+
+The test in Appendix~\ref{app:root} counts positive terms. A box
+with many singleton matches can supply a large number of them.
+We now use the \emph{negative} terms too. Rather than charge
+a box for its whole positive support, we ask which other boxes
+can interfere with cancellation at a pair of adjacent tests.
+
+Use a list of $n$ occurrences, with price $p_b=1$ for an ordinary
+box and $p_b=2$ for a mask box. In this section a cover means
+$\sum_b p_b{\bf1}_b=2$ pointwise. Fix a root $r$ and put
+\[
+ D_b=\{i:b_i=\{r_i\}\},\qquad
+ H_r=\#\{b:|D_b|\ge2\}.
+\]
+Call an occurrence regular if $D_b$ is empty, exceptional
+otherwise. For $m\in\{0,1\}^d$ let $v_b(m)$ be the price times
+the product of the entries in column $m_i$ of the following
+table, with $x,y$ the two letters other than $r_i$.
+\[
+\begin{array}{c|rr}
+ b_i&0&1\\\hline
+ \{r_i\}&1&-1\\
+ \{r_i,x\}\text{ or }\{r_i,y\}&1&0\\
+ \{x\}\text{ or }\{y\}&0&1\\
+ \{x,y\}&0&2
+\end{array}
+\]
+Column zero is evaluation at the root letter; column one is
+the sum of the two other evaluations minus the root evaluation.
+Both send a constant one to one. Hence $\sum_b v_b(m)=2$.
+The support of $v_b$ is a face with free directions $D_b$;
+a flip in any free direction reverses the sign.
+
+Write $m^i$ for a flip and $N_m=\{b:v_b(m)<0\}$. A direction
+$i$ is \emph{clear at $m$} if $i\in D_b$ for every
+$b\in N_m\cup N_{m^i}$. Put $I_m=\{i:i\text{ is clear at }m\}$.
+A negative occurrence $b\in N_m$ is \emph{protected} if
+$D_b\subseteq I_m$. The root is protected if every nonempty
+$N_m$ contains at least one protected occurrence.
+
+\begin{theorem}\label{th:gannet}
+At any protected root one has
+\[
+                         n\ge 2^d+H_r.
+\]
+An ordinary double cover with a protected root satisfies
+$n>2^d$. A sufficient condition for protection is that any
+two intersecting exceptional faces coincide. The coefficient
+of $H_r$ in the mixed bound is sharp in every $d\ge2$.
+\end{theorem}
+
+Here is a quantitative version for \emph{every} root. Put
+\[
+ J_m=\#\{b\in N_m:|D_b|=1\},\quad
+ P_m=\sum_{b\in N_m}|v_b(m)|,\quad
+ U_m=\max(0,P_m-2J_m).
+\]
+Define $L_r(m)$ by the first applicable case below:
+\[
+ L_r(m)=
+ \begin{cases}
+  0&\text{if some } b\in N_m \text{ is protected},\\
+  \min(2,U_m)&\text{if } I_m\ne\varnothing,\\
+  U_m&\text{otherwise}.
+ \end{cases}
+\]
+In particular the loss is zero when $N_m$ is empty. Then
+\begin{equation}\label{eq:gannet}
+                  2(2^d+H_r)\le 2n+\sum_m L_r(m).
+\end{equation}
+
+\paragraph{Two alternative evaluations.}
+Let $R_m$ be the sum of the regular terms and $C_m$ the number
+of nonzero regular terms at $m$. Suppose $i$ is clear. Keep
+the other tests fixed and evaluate at $x$ or $y$ in direction
+$i$. Each total is still two. All terms in both equations
+are nonnegative. Indeed the matching singleton vanishes,
+and for every other side the coefficient left after removing
+the $i$th factor must be nonnegative: one of the two columns
+in that row is positive, and neither old vertex has a negative
+term from that box.
+
+For each regular term the old entry is at most the number
+of nonroot letters on the side. Adding the equations therefore
+gives $R_m\le4$. Furthermore, a regular term exceeding two
+must have $m_i=1$ and $b_i=\{x,y\}$: every other nonzero
+entry is one, in which case one new equation would already
+exceed two.
+
+\paragraph{The local charge.}
+We claim
+\[
+               R_m\le2C_m+2J_m+L_r(m).
+\]
+Only $R_m>2C_m$ requires proof, and then $C_m\ge1$. Without
+a protected negative use $R_m\le 2+P_m$, and, if any
+direction is clear, also $R_m\le4$. These give exactly the
+claimed bound by the definition of $L_r(m)$.
+
+Otherwise take a protected $b\in N_m$. It has a nonempty
+free set, so $R_m\le4$ and $C_m=1$. The unique nonzero
+regular term exceeds two. Applying the preceding argument
+to every $i\in D_b$ shows that $m_i=1$ there and that
+$2^{|D_b|}$ divides that regular term. The sign of $v_b(m)$
+is now $(-1)^{|D_b|}$, so $|D_b|$ is odd. A positive multiple
+of $2^{|D_b|}$ is at most four; hence $|D_b|=1$. This yields
+$J_m\ge1$, as required.
+
+\paragraph{Summation and the obstruction.}
+Every exceptional face has signed sum zero. Each regular
+occurrence contributes to $C_m$ at exactly one vertex and
+each one-dimensional face contributes to $J_m$ at exactly
+one vertex. Thus
+\[
+              \sum_m R_m=2\cdot2^d,\qquad
+              \sum_m(C_m+J_m)=n-H_r.
+\]
+The local charge gives \eqref{eq:gannet}. At a protected root
+the loss vanishes. If $H_r=0$ in an ordinary double cover,
+Theorem~\ref{th:root} gives the strict conclusion as well.
+For the sufficient condition, the face of $b\in N_m$ contains
+both $m$ and $m^i$ for $i\in D_b$. An exceptional face
+contributing at either vertex then has the same free directions.
+
+In particular, if $n<2^d$, \emph{each} root has a vertex with
+a nonempty negative set such that for every $b$ in that set
+some $i\in D_b$ admits a different negative occurrence at
+$m$ or $m^i$ without $i$ in its free set. More quantitatively
+these unresolved vertices have total loss at least
+$2H_r+2(2^d-n)$. We do not have an upper bound on this
+total that rules out all such simultaneous conflicts.
+
+\paragraph{Sharpness for mixed covers.}
+In two dimensions isolate $(0,0)$ and partition the remaining
+points into the four dominoes
+\[
+ \{0,1\}\times\{1\},\quad \{1\}\times\{0,2\},\quad
+ \{0,2\}\times\{2\},\quad \{2\}\times\{0,1\}.
+\]
+Take the product with the partition $\{0,1\},\{2\}$ on each
+additional axis and assign price two to every box. At the
+all-zero root the exceptional faces are parallel squares
+with different fixed bits. There are $2^{d-2}$ of them,
+and the $5\cdot2^{d-2}$ boxes give equality.
