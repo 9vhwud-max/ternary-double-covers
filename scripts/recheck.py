@@ -1209,6 +1209,75 @@ def _shared_triples(words, mass):
     return totals
 
 
+def murre():
+    from collections import Counter
+    from itertools import product
+
+    def edges(f, request=None):
+        # f is a table indexed by ternary tuples. Remove one prescribed
+        # incidence iff its weight is odd. Return a list of endpoint pairs.
+        p = next(iter(f)) if request is None else request
+        odd = sum(f.values()) % 2
+        if len(p) == 1:
+            r = [f[i,] - odd*(p == (i,)) for i in range(3)]
+            h = sum(r)//2
+            assert sum(r) == 2*h and max(r) <= h
+            return [(((i+1) % 3,), ((i+2) % 3,)) for i in range(3) for _ in range(h-r[i])]
+        t, q = p[0], p[1:]
+        row = [{x[1:]: f[x] for x in f if x[0] == i} for i in range(3)]
+        ports = [i for i in range(3) if (sum(row[i].values()) + (i == t)*odd) % 2]
+        assert len(ports) in (0, 2)
+        prepared = edges(row[t], q)
+        if odd and t in ports:
+            j = next(k for k, e in enumerate(prepared) if q in e)
+            x, y = prepared.pop(j)
+            q = x if y == q else y
+        out = []
+        for i in range(3):
+            part = prepared if i == t else edges(row[i], q)
+            out.extend((((i,)+x), ((i,)+y)) for x, y in part)
+        if ports:
+            out.append(((ports[0],)+q, (ports[1],)+q))
+        return out
+
+    R = range(3)
+    V = list(product(R, repeat=2))
+    for h in product([1, 2], repeat=9):
+        f = dict(zip(V, h))
+        for p in V:
+            E = edges(f, p)
+            c = Counter(x for e in E for x in e)
+            c[p] += sum(h) % 2
+            assert c == f
+            assert all(sum(i != j for i, j in zip(x, y)) == 1 for x, y in E)
+
+    # Complete the six-box class in Appendix EH with two auxiliary axes.
+    X = list(product(R, repeat=3))
+    labels = [(3, 3, 0), (3, 2, 0), (2, 1, 0)]
+    A = [y for y in X if (labels[0][y[0]] ^ labels[1][y[1]] ^ labels[2][y[2]]) == 3]
+    unit = lambda x: tuple((i,) for i in x)
+    pair = lambda y: tuple(tuple(i for i in R if i != j) for j in y)
+    L = [unit(p)+pair(y) for p, y in zip(V, A)]
+    assert len(L) == 6
+    for x in X:
+        f = dict.fromkeys(V, 2)
+        for p, y in zip(V, A):
+            if all(i != j for i, j in zip(x, y)):
+                f[p] -= 1
+        assert sum(f.values()) % 2 == 0
+        for a, b in edges(f):
+            L.append(tuple(tuple(sorted({i, j})) for i, j in zip(a, b))+unit(x))
+    assert len(L) == 6+(2*3**5-6*8)//2
+    assert all(len(b) == 5 and all(len(s) in (1, 2) for s in b) for b in L)
+    assert Counter(x for b in L for x in product(*b)) == dict.fromkeys(product(R, repeat=5), 2)
+    assert [b[2:] for b in L if all(len(s) == 1 for s in b[:2])] == list(map(pair, A))
+    D = Counter(x for b in L for x in product(*(s+((3,) if len(s) == 1 else ()) for s in b)))
+    panel = {x: D[(3, 3)+x] for x in product(range(4), repeat=3)}
+    assert not any(panel[x] for x in panel if 3 in x)
+    assert sum(panel.values()) == 48
+    assert sum(all(panel[x[:i]+(v,)+x[i:]] == 2 for v in R) for i in R for x in V) == 14
+
+
 def lapwing():
     from collections import Counter
     from itertools import product
@@ -6900,6 +6969,7 @@ if __name__ == "__main__":
     jackdaw()
     kittiwake()
     lapwing()
+    murre()
     linnet()
     kestrel()
     sora()

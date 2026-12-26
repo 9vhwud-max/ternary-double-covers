@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8356
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8402
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1157,8 +1157,45 @@ jobs:
           grep -Fxq "'Ternary.Lapwing.switch' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Lapwing.parallel' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Lapwing.lines_nil' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9492
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9492
+          grep -Fxq "'Ternary.Murre.hinge_dim' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.bar_dim' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.repeated' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.hinge_load' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.resident_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.edge_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.tile_tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.join_tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.dim_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.dim_lift' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.bridge' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.divide' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Murre.pref_glue' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Murre.suffix_glue' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Murre.hit_glue' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.vol_glue' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.source_of_two' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.read_new' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.put_new' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.stay' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.strip_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.strip_good' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.strip_bad' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.strip_place' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.tally_head' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.other' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.fan_dims' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Murre.stack_load' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.stack_strip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.no_trace' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.repair_load' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.split_weight' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.narrow' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Murre.here' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.absent' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.vol_letter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Murre.sky_mass' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9575
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9575
 
   independent-checks:
     runs-on: ubuntu-latest

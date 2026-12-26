@@ -1,0 +1,141 @@
+\clearpage
+\section{Realizing an even list in an exact cover}\label{app:murre}
+
+The grids of Appendix~\ref{app:lapwing} can be quite far from
+double covers. A possible way to save the grid price would be
+to ask that the grid arise from one panel of a true double cover.
+We show that this extra requirement, by itself, imposes no
+further restriction when enough exterior sites are available.
+
+Use $k$ exterior coordinates followed by $d$ interior ones.
+Write $\pi_k L$ for the list obtained by keeping the occurrences
+whose exterior sides are \emph{all} singletons and then dropping
+those sides. Keep order and repetitions. Call a list even if
+every point multiplicity is even, with no upper bound.
+
+\begin{theorem}[Realization]\label{th:murre}
+Let $A$ be any list of proper boxes in dimension $d$. For any
+$k\ge1$ with $3^k\ge |A|$,
+\[
+  \boxed{\quad A=\pi_k L\text{ for some exact double cover }L
+          \text{ of }\A^{k+d} \quad\Longleftrightarrow\quad
+           A\text{ is even}.\quad}
+\]
+In the forward implication there is no size assumption. In
+the reverse implication one possible price is
+\begin{equation}\label{eq:murre-volume}
+             2|L|+\sum_{y\in\A^d}n_A(y)=2|A|+2\cdot3^{k+d}.
+\end{equation}
+\end{theorem}
+
+The construction uses an edge multiset on the exterior cube.
+Edges join points differing in exactly one coordinate. Repeated
+edges are allowed, loops are not.
+
+\begin{lemma}[One prescribed defect]\label{lem:murre}
+In every positive dimension, assign each vertex demand one or
+two. If the sum of demands is even, the demands are the degrees
+of an edge multiset. If it is odd, choose \emph{any} one vertex
+and subtract one from its demand. The resulting demands are again
+the degrees of an edge multiset.
+\end{lemma}
+
+\begin{proof}
+For a triangle let the adjusted demands be $b_i$ and their sum
+$2s$. Each $b_i\le s$: at most one of the three demands could
+drop to zero, and if one exceeds the sum of the others then
+the total cannot be even. Take $s-b_i$ edges opposite $i$.
+
+Now split along the first coordinate into three layers of
+positive dimension. Let $\epsilon$ be the parity of the total,
+and put the requested defect at $(i,p)$, choosing any such
+vertex if $\epsilon=0$. In layer $j$ let $w_j$ be the
+\emph{original} total and set
+\[
+        a_j=\epsilon[j=i],\qquad
+        b_j=(w_j+a_j)\bmod 2 .
+\]
+We need a common transverse position $q$ such that in each
+layer we can meet its demands except for $a_j$ units at $p$
+and $b_j$ units at $q$.
+
+In the designated layer, if $a_i=0$, choose $q=p$ and apply
+induction. If $a_i=1$ and $w_i$ is odd, induction already gives
+the requested defect at $p$, and $b_i=0$. In the remaining case
+the layer has even total. Realize it exactly and remove one
+edge incident with $p$, possible by the original positive
+demand. Take its other endpoint for $q$. This is why the
+designated layer is processed first.
+
+All other layers now accept this particular $q$ by induction.
+The $b_j$ are bits with even sum. If two are one, join those
+two layers by a single transverse edge at $q$. This leaves
+exactly the requested defect, completing the induction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:murre}]
+For any window $w$ in the original coordinates,
+\begin{equation}\label{eq:murre-trace}
+            N_L(*^k,w)=N_{\pi_k L}(w).
+\end{equation}
+An occurrence with even one exterior pair has even trace
+volume. All others pass their marks unchanged. In a double
+cover every window has an even number of marks. Taking $w$
+to be a point proves necessity.
+
+Conversely, put each occurrence of $A$ at its own exterior
+site, using singleton exterior sides. This is possible by
+the size assumption. At fixed interior point $y$ let $g_y(p)$
+be the resulting multiplicity at the exterior site $p$. It is
+zero or one, and $\sum_p g_y(p)=n_A(y)$. The demands
+$2-g_y(p)$ are positive and have even sum. Apply
+Lemma~\ref{lem:murre} at $y$ and turn every resulting edge
+into a box by attaching the singleton interior point $y$.
+
+Do this independently for all $y$. These new boxes have a
+pair on an exterior axis, so they are all discarded by $\pi_k$.
+They fill exactly the remaining multiplicities. Place the
+original occurrences first in their original order. The number
+of new boxes is half the total remaining demand, giving
+\eqref{eq:murre-volume}. This price need not be efficient.
+\end{proof}
+
+\subsection{The obstruction on an actual panel}
+
+At an all-star exterior call the panel clean if there are no
+marks at any window having a star also on an interior axis.
+Let $M$ be the sum of its mark counts, and let $F$ count the
+interior coordinate lines whose three children have exactly
+two marks each and whose star parent is a source in that
+direction, as in Appendix~\ref{app:kittiwake}, with no masks.
+
+\begin{corollary}\label{cor:murre}
+For every $u=n+1\ge1$ and every $k\ge1+\lceil 3n/8\rceil$
+there is an exact double cover in dimension $u+k$ with
+a clean $u$-axis panel satisfying
+\[
+           0<M\le2\cdot3^u,\qquad
+           6F\ge p_n u M\ge \frac{4725}{16384}uM .
+\]
+\end{corollary}
+
+\begin{proof}
+Take the grid $A$ of Theorem~\ref{th:lapwing}. From its mass
+bound, $2^n|A|\le3^{n+1}$. Since $3^5\le2^8$, we have
+$3^n\le 2^n3^{\lceil3n/8\rceil}$ by taking eighth powers.
+Hence $|A|\le3^k$ and Theorem~\ref{th:murre} applies.
+All sides of $A$ are pairs, so \eqref{eq:murre-trace} gives
+cleanliness and preserves the entire ternary grid of mark counts.
+For a line with three light children the parent count is zero,
+and the sum over the four symbols is $6\equiv2\pmod4$.
+Thus its parent really is a source. Conversely every line
+counted by $F$ has these three light children.
+\end{proof}
+
+For example the six boxes in Appendix~\ref{app:lapwing} fit
+at nine exterior sites. The independent audit completes them
+to a five-dimensional double cover of size $225$, retaining
+all fourteen lines. This is deliberately a test of realizability,
+not a small cover. The corollary leaves open any bound that
+also uses the cost of the rest of the cover or relations
+between panels.

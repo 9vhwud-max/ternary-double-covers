@@ -208,10 +208,12 @@ import Ternary.HoopoeBound
 import Ternary.JackdawMain
 import Ternary.KittiwakeModes
 import Ternary.LapwingLight
+import Ternary.MurreCost
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Murre.iff_fit`: exact characterization of arbitrary lists at an all-star exterior; `Ternary.Murre.actual` transfers the grid obstruction to genuine covers.
 * `Ternary.Lapwing.sharp`: linear light-triangle pressure on even all-pair grids of arbitrary width.
 * `Ternary.Kittiwake.filled`: price several rectangular exceptions together. See `sound_tree` for the adaptive rule and `necessary` for the common obstruction.
 * `Ternary.Jackdaw.filled`: strict bound for rich witness coordinates ranked in blocks of three. See `paired` for the joint cut and `strict` for double covers.
