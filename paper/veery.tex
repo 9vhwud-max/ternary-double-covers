@@ -1,0 +1,126 @@
+\clearpage
+\section{Separate prices for all bridge directions}\label{app:veery}
+
+A single large contact in~\eqref{eq:tropicbird-condition}
+can invalidate the test even if every other direction is inexpensive.
+Here we replace the maximum over a whole row by a sum of
+reciprocals. We keep the pointwise mixed equation and the notation
+of Appendix~\ref{app:tropicbird}. In particular $T=2^d$.
+
+Fix a root $r$. Let $B\in R$, let $K$ be its bridge set, put
+$k=|K|$, $p=p_B$ and $m=2^k$. A contact $B\rightsquigarrow C$
+has a unique direction, the matching singleton of $C$. This must
+be the coordinate moved to its root letter, so it belongs to $K$.
+In direction $i\in K$ let
+\[
+    H_i=\max\big(\{1\}\cup
+          \{p_C 2^{k_C}:B\rightsquigarrow C
+                              \text{ in direction }i\}\big),
+       \qquad S_B=\sum_{i\in K}\frac{1}{H_i}.
+\]
+There is no charge from a mere projection which does not
+give a contact.
+
+\begin{theorem}\label{th:veery}
+If for some root and every $B\in R$ we have
+\begin{equation}\label{eq:veery-price}
+   S_B\ \ge\
+     \begin{cases}
+      4(1-2/m),&p=1,\\
+      1-1/m,&p=2 ,
+     \end{cases}
+\end{equation}
+then the total cost $n$ satisfies
+$n\ge T+\#\{B:s_B\ge2\}$. For an ordinary double cover,
+$n>T$. In the ordinary case it suffices that every regular
+box with $k\ge2$ have four directions with $H_i=1$, with
+arbitrary costs on all other directions.
+\end{theorem}
+
+The four-direction condition is not needed for small $k$:
+use~\eqref{eq:veery-price} directly. At $k=2$ it asks for
+two unit fees, at $k=3$ for three. At $k=4$ the vector
+$(1,1,1,2)$ attains the threshold exactly, whereas
+\eqref{eq:tropicbird-condition} rejects it.
+
+\subsection{Any subset of directions can be tested}
+
+Let $X_i$ count the first-layer contacts from $B$ in direction $i$,
+with weights $p_C v_1(B,C)$. In the polynomial construction of
+Appendix~\ref{app:tropicbird} choose $I\subseteq K$ and switch off
+the linear coefficient in every position outside $I$. Keep every
+constant coefficient unchanged. In particular the corner still has
+$m$ points, even when $I$ is very small.
+For $l=|I|$ and $G_I=\sum_{i\in I}X_i$, the new layer sums are
+$2m,lm,l(l-1)m/4$ in degrees zero through two, respectively.
+The regular factors are still constant or $1+z$.
+A contact retains precisely its original contribution if
+its direction is in $I$ and vanishes otherwise.
+Thus for every nonnegative integer $t$ the same quadratic gives
+\[
+           4t(lm-G_I)\le l(l-1)m+2t(t+1)(2-p)m .
+\]
+In particular, using $t=1$ on pairs or on one direction gives
+\begin{equation}\label{eq:veery-pair}
+    X_i+X_j\ge m/2 \quad(i\ne j),\qquad
+    X_i\ge m \quad\text{if }p=2 .
+\end{equation}
+The $X_i$ in all these inequalities come from the same row.
+
+\subsection{Paying for a direction just once}
+
+For any nonnegative weights $w_i$ such that $2w_i\le\sum_j w_j$
+for every $i$, the first bound in~\eqref{eq:veery-pair} implies
+\[
+              \sum_i w_i X_i\ge (m/4)\sum_i w_i .
+\]
+Indeed, at most one $X_i$ is below $m/4$. If its deficit
+is $\delta$, every other coordinate has a surplus at least
+$\delta$. The remaining weight is at least $w_i$.
+
+Set $w_i=1/H_i$. The contribution $p w_i p_C v_1(B,C)$
+of a contact in direction $i$ is at most
+$p\,2^{-k_C}v_1(B,C)$. Hence the shared reimbursement $U_B$
+of Appendix~\ref{app:tropicbird} satisfies
+\[
+              U_B\ge p\sum_i w_i X_i.
+\]
+For $p=1$ and $m\ge4$, the threshold in~\eqref{eq:veery-price}
+is at least two. Since $w_i\le1$, the weights are balanced.
+This proves $U_B\ge m-2$. Smaller ordinary rows need nothing.
+For $p=2$ no balance is needed: we get $U_B\ge 2m-2$.
+Sum $pm\le 2+U_B$ and use
+$\sum_{B\in R}pm=2T$ and $\sum_{B\in R}U_B\le2|F|$.
+This proves the theorem, using Appendix~\ref{app:root}
+for strictness as before. The proof in Lean uses the integers
+$T/H_i$: for $C\in F$, $k_C+1\le d$, so even for a mask
+every possible fee divides $T$.
+
+\subsection{An obstruction at all fee levels simultaneously}
+
+\begin{corollary}\label{cor:veery}
+Suppose $n<T$ in the mixed problem or $n\le T$ in the
+ordinary one. At \emph{every} root there is a single $B\in R$
+violating~\eqref{eq:veery-price}. With
+$F_B=\sum_{i\in K}H_i$, this same $B$ satisfies, simultaneously
+for all integers $z\ge1$,
+\[
+\begin{array}{c|cc}
+ &\#\{i\in K:H_i\le z\}&\text{total fee}\\ \hline
+ p=1 & <4z & 4(m-2) F_B > k^2 m\\
+ p=2 & < z & (m-1) F_B > k^2 m .
+\end{array}
+\]
+In particular an ordinary witness has $k\ge2$ and at least
+$k-3$ distinct directions with a contact of fee greater than one.
+\end{corollary}
+
+\begin{proof}
+The theorem supplies the row. A fee at most $z$ contributes at
+least $1/z$ to the failed test. For the last column,
+$F_B S_B\ge k^2$ by summing
+$H_i/H_j+H_j/H_i\ge2$ over ordered pairs.
+Both conclusions hold even for any coordinatewise larger
+fee schedule. They do not show that such rows at different
+roots are incompatible.
+\end{proof}

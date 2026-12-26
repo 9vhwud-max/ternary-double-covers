@@ -216,10 +216,12 @@ import Ternary.QuetzalSharp
 import Ternary.RazorbillTwins
 import Ternary.SpoonbillCharacter
 import Ternary.TropicbirdStrict
+import Ternary.VeeryPeak
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Veery.market_bound`: separate prices per direction and a quadratic fee obstruction.
 * `Ternary.Tropicbird.first_boundary`: the first-boundary inequality and local sharing rule.
 * `Ternary.Spoonbill.simultaneous`: the exact light-support criterion and its simultaneous realization.
 * `Ternary.Razorbill.even`: a universal XOR lift and an intrinsic selection test.

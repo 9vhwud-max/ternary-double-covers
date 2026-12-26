@@ -24,6 +24,20 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 分方向估算第一层补偿（[附录 EQ](paper/veery.tex)）
+
+在附录 EP 的根点上，对每个 $s_B=0$ 的普通盒，分别看它漏掉根色的 $k$ 个双元素侧。沿第 $i$ 个方向把根外二元角中的一个字母改为根色，只统计与这些点相交、且 $s_C=1$ 的盒子 $C$。令 $H_i$ 为这些盒子中最大的 $2^{k_C}$，无接触时取 1。
+
+若存在一个根，使每个这样的普通盒都满足
+
+$$
+\sum_{i=1}^k \frac1{H_i}\ge 4\left(1-\frac2{2^k}\right),
+$$
+
+则该精确双覆盖的[盒数严格大于 $2^d$](Ternary/VeeryMarket.lean)。特别地，存在四个 $H_i=1$ 的方向就足够，不论其余方向的费用有多高。
+
+反过来，若盒数不超过 $2^d$，则**每个根**都有同一个盒子同时满足[全部限制](Ternary/VeeryObstruction.lean)：$k\ge2$，上式严格反向；任意正整数 $n$ 下，至多 $4n-1$ 个方向满足 $H_i\le n$，且 $4(2^k-2)\sum_iH_i>2^k k^2$。尚未证明这种集中在所有根上同时出现会产生矛盾。
+
 ## 只看第一层边界的全局下界（[附录 EP](paper/tropicbird.tex)）
 
 回到原始二重覆盖。任取根点 $r$，令 $s_B$ 为盒子 $B$ 与根同色的单元素侧数，$k_B$ 为恰好漏掉根色的双元素侧数。用第一、第二层的[实际交叠数](Ternary/TropicbirdRow.lean)可以证明
@@ -1268,7 +1282,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10125 个声明的公理依赖。8813 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，209 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，543 个仅用 `propext`，3 个仅用 `Quot.sound`，505 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10185 个声明的公理依赖。8859 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，215 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，551 个仅用 `propext`，3 个仅用 `Quot.sound`，505 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1295,6 +1309,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EQ](paper/veery.tex) replaces the single ceiling with a [sum of reciprocal directional fees](Ternary/VeeryMarket.lean). A violation forces [simultaneous lower bounds on fee concentration](Ternary/VeeryObstruction.lean) for a single occurrence at each root.
 
 [Appendix EP](paper/tropicbird.tex) proves a [first-boundary inequality](Ternary/TropicbirdUnscaled.lean) at every root. A [local contact test](Ternary/TropicbirdStrict.lean) implies the strict ordinary bound, with no conditions on boxes having two or more matching singleton sides.
 

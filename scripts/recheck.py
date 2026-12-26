@@ -1209,6 +1209,104 @@ def _shared_triples(words, mass):
     return totals
 
 
+def veery():
+    from itertools import product, combinations
+    from random import Random
+    rng = Random(129)
+    tests = 0
+
+    def audit(C):
+        nonlocal tests
+        tests += 1
+        W, P = zip(*C)
+        d = len(W[0])
+        U = range(d)
+        T = 1 << d
+        n = len(W)
+        D = [[i for i in U if b[i] == 0] for b in W]
+        K = [[i for i in U if b[i] == 3] for b in W]
+        V = [1 << len(k) for k in K]
+        R = [i for i in range(n) if not D[i]]
+        F = [i for i in range(n) if len(D[i]) == 1]
+        X = {}
+        for i, b in enumerate(W):
+            for x in product(*[[a for a in range(3) if (a == y % 3) == (y < 3)]
+                               for y in b]):
+                X.setdefault(x, []).append(i)
+        assert len(X) == 3**d and all(sum(P[i] for i in L) == 2 for L in X.values())
+        paid, old = True, True
+        for i in R:
+            p, m, k = P[i], V[i], len(K[i])
+            price = {j: 1 for j in K[i]}
+            flow = {j: 0 for j in K[i]}
+            for j in K[i]:
+                sides = [[a for a in (1, 2) if (a == y % 3) == (y < 3)] for y in W[i]]
+                sides[j] = [0]
+                for x in product(*sides):
+                    for z in X[x]:
+                        if D[z]:
+                            assert D[z] == [j]
+                            price[j] = max(price[j], P[z]*V[z])
+                            flow[j] += P[z]
+            assert all(2*(flow[j]+flow[l]) >= m for j, l in combinations(K[i], 2))
+            if p == 2:
+                assert all(y == m for y in flow.values())
+            S = sum(T//z for z in price.values())
+            G = sum(T//price[j]*flow[j] for j in K[i])
+            assert S*sum(price.values()) >= k*k*T
+            if p == 1 and 2*T <= S:
+                assert 4*G >= m*S
+            f = 4 if p == 1 else 1
+            if f*T*(p*m-2) <= p*S*m:
+                assert T*(p*m-2) <= p*G
+            else:
+                paid = False
+                assert p*k*k*m < f*(p*m-2)*sum(price.values())
+                for z in price.values():
+                    assert sum(y <= z for y in price.values()) < f*z
+            cap = max([1]+list(price.values()))
+            if 2 < p*m and 1 < cap and k < 4*cap:
+                old = False
+        if paid:
+            assert T <= len(R)+len(F)
+            if all(p == 1 for p in P):
+                assert n > T
+        return paid, old
+
+    # Partition the root strata. Two identical ordinary occurrences at each
+    # block, with independently varied widths for the first-boundary blocks.
+    for d in range(2, 7):
+        for test in range(5):
+            C = []
+            for pattern in product((False, True), repeat=d):
+                if sum(pattern) == 1:
+                    j = pattern.index(True)
+                    if test == 0:
+                        K = [1] if j == 0 else []
+                    else:
+                        K = [i for i in range(d) if i != j and rng.randrange(2)]
+                else:
+                    K = range(d)
+                for b in product(*[[0] if a else [3] if i in K else [1, 2]
+                                   for i, a in enumerate(pattern)]):
+                    C.extend([(b, 1)]*2 if not test or rng.randrange(2) else [(b, 2)])
+            e, u = audit(C)
+            if d == 4 and test == 0:
+                assert e and not u
+    # Nonidentical partners: multiply a proper partition by a triangle.
+    for d in range(1, 7):
+        for _ in range(7):
+            C = [()]
+            for j in range(d-1):
+                L = []
+                for b in C:
+                    z = rng.randrange(3)
+                    L.extend([b+(z,), b+(z+3,)])
+                C = L
+            audit([(b+(z,), 1) for b in C for z in (3, 4, 5)])
+    print(f"veery: {tests} directional budget tests OK")
+
+
 def tropicbird():
     # Enumerate a family by actual boxes. Verify the budgets by point incidence,
     # not by expanding the affine products in the formal proof.
@@ -7440,6 +7538,7 @@ if __name__ == "__main__":
     razorbill()
     spoonbill()
     tropicbird()
+    veery()
     linnet()
     kestrel()
     sora()
