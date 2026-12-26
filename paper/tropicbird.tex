@@ -1,0 +1,141 @@
+\clearpage
+\section{Only the first boundary at a root}\label{app:tropicbird}
+
+We return to the original covering equation. This argument
+uses real point incidences, with no signed coefficients.
+Fix an arbitrary root $r\in\A^d$ and write
+\[
+       X=\prod_i(\A\setminus\{r_i\}),\qquad T=2^d .
+\]
+An ordinary occurrence has price $p_B=1$, a mask has price
+$p_B=2$ and the sum of prices covering any point is two.
+Let $s_B$ be the number of singleton sides equal to the
+root letter and $k_B$ the number of \emph{bridges}, the pair
+sides omitting the root letter. Write $R$ for the occurrences
+with $s_B=0$ and $F$ for those with $s_B=1$.
+Put
+\[
+  E=\#\{B\in R:k_B=0,\ p_B=1\}
+       +2\,\#\{B\in R:k_B\ge4\}.
+\]
+
+For $B\in R$ start at $B\cap X$ and change exactly $j$
+bridge positions to their root letters. The set of resulting
+points is layer $j$ of $B$, counting a point only once.
+Let $v_j(B,C)$ be the number of points of this layer in $C$.
+Write $B\rightsquigarrow C$ if $B\in R$, $C\in F$ and
+$v_1(B,C)>0$. These are contacts at actual points outside
+$B$, not intersections of the two boxes.
+
+\begin{theorem}\label{th:tropicbird}
+For every root,
+\begin{equation}\label{eq:tropicbird}
+                  2T+E\le 2|R|+2\sum_{C\in F}p_C\,2^{k_C}.
+\end{equation}
+Suppose that for every $B\rightsquigarrow C$ with
+$p_B2^{k_B}>2$ one has
+\begin{equation}\label{eq:tropicbird-condition}
+       p_C2^{k_C}=1\qquad\text{or}\qquad 4p_C2^{k_C}\le k_B .
+\end{equation}
+Then
+\[
+                2T+E\le2(|R|+|F|).
+\]
+In particular the total number of occurrences is at least
+$T+\#\{C:s_C\ge2\}+E/2$. An ordinary double cover satisfying
+the condition has strictly more than $T$ occurrences.
+A sufficient condition in the ordinary case is $k_C=0$ for
+every $C\in F$. There is no condition on the sides or
+mutual intersections of occurrences with $s_C\ge2$.
+\end{theorem}
+
+\subsection{A two-layer estimate at a single occurrence}
+
+Fix $B\in R$, abbreviate $p=p_B$, $k=k_B$, $m=2^k$ and
+$v_j(C)=v_j(B,C)$. The sizes of the layers give
+\[
+ \sum_C p_C v_0(C)=2m,\qquad
+ \sum_C p_C v_1(C)=km,\qquad
+ 4\sum_C p_C v_2(C)=k(k-1)m .
+\]
+Indeed each selected bridge loses its binary choice.
+For $C\in R$ and every integer $t\ge0$ we have
+\begin{equation}\label{eq:tropicbird-convex}
+             2t v_1(C)\le 2 v_2(C)+t(t+1)v_0(C).
+\end{equation}
+Here is a proof by coefficient multiplication that also
+covers zero intersections. Form the polynomial whose
+coefficient of $z^j$ is $v_j(C)$. Each local factor has
+constant coefficient equal to the number of common non-root
+letters. Its linear coefficient is one if the side of $B$
+is a bridge and the side of $C$ contains the root letter,
+and zero otherwise. For regular $C$ a nonconstant factor
+must be $1+z$. On multiplying by this factor, the required
+inequality at $t>0$ is exactly the old one at $t-1$; at
+$t=0$ it is automatic. Constant factors preserve it.
+
+Let
+\[
+                         G_B=\sum_{C\in F}p_C v_1(C).
+\]
+An occurrence with at least two matching singletons misses
+both layers zero and one. Reserve $C=B$ separately: it has
+$v_0(B)=m$, $v_1(B)=v_2(B)=0$. Sum
+\eqref{eq:tropicbird-convex} over the remaining regular
+occurrences. Retaining all contributions as an upper bound
+on the second-layer sum gives
+\begin{equation}\label{eq:tropicbird-row}
+         4t(km-G_B)\le k(k-1)m+2t(t+1)(2-p)m .
+\end{equation}
+For $k\ge2$, taking $t=k-1$ gives
+\[
+                  4G_B\ge (2p-1)km .
+\]
+For a mask with $k=1$, take $t=1$ to obtain $G_B\ge2$.
+Consequently, if $e_B$ denotes the contribution to $E$,
+\begin{equation}\label{eq:tropicbird-pay}
+                       pm+e_B\le2+G_B .
+\end{equation}
+For $k=2,3$ the ordinary lower bounds for $G_B$ are $2,6$;
+for $k\ge4$ the bound is at least $pm$. This explains the
+surplus in the definition of $E$.
+
+\subsection{Paying only once for each contact}
+
+For fixed $C\in F$, let $i$ be its matching singleton.
+Open that side to both non-root letters and intersect all
+other sides with their non-root pairs. The result is a
+subset $Y_C$ of $X$ with $2^{1+k_C}$ points. Every point
+counted by $v_1(B,C)$ gives two points in $B\cap Y_C$:
+the change must have taken place on bridge $i$. Different
+points lift disjointly. Summing over $B$ and using the
+original equation on $Y_C$ yields
+\begin{equation}\label{eq:tropicbird-column}
+            \sum_{B\in R}p_B v_1(B,C)\le 2^{1+k_C}.
+\end{equation}
+Now sum~\eqref{eq:tropicbird-pay}, using
+$\sum_{B\in R}p_B2^{k_B}=2T$ on $X$. The column bound
+proves~\eqref{eq:tropicbird}.
+
+To remove the weights on $F$, give $B$ the share
+\[
+              U_B=p_B\sum_{C\in F}2^{-k_C}v_1(B,C).
+\]
+Equation~\eqref{eq:tropicbird-column} gives
+$\sum_{B\in R}U_B\le2|F|$. Let $n_B$ be the maximum of
+one and the fees $p_C2^{k_C}$ over contacts from $B$.
+Then $n_BU_B\ge p_BG_B$. If $n_B=1$, use
+\eqref{eq:tropicbird-pay}. If $pm\le2$, no share is needed.
+Otherwise the contact condition for $n_B>1$ gives
+$4n_B\le k$, and $4G_B\ge km$ gives $U_B\ge pm$.
+In each case $pm+e_B\le2+U_B$. This proves the claim.
+All share comparisons in Lean are multiplied by $T$.
+More generally the same proof works if the inequalities
+\eqref{eq:tropicbird-row} for nonnegative integer $G_B$
+imply $n_B(pm+e_B-2)\le p_BG_B$.
+
+For an ordinary cover the bound is already strict if
+some $s_C\ge2$. Otherwise apply Appendix~\ref{app:root}.
+The argument does not yet supply a qualifying root in
+every cover. The weighted term in~\eqref{eq:tropicbird}
+cannot simply be replaced by $|F|$ in this proof.

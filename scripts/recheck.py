@@ -1209,6 +1209,120 @@ def _shared_triples(words, mass):
     return totals
 
 
+def tropicbird():
+    # Enumerate a family by actual boxes. Verify the budgets by point incidence,
+    # not by expanding the affine products in the formal proof.
+    from itertools import product
+    from random import Random
+
+    rng = Random(128)
+
+    def audit(C):
+        d = len(C[0][0])
+        T = 1 << d
+        n = len(C)
+        W, P = zip(*C)
+        U = range(d)
+        D = [w.count(0) for w in W]
+        k = [w.count(3) for w in W]
+        R = [i for i in range(n) if D[i] == 0]
+        F = [i for i in range(n) if D[i] == 1]
+        points = {}
+        for i, w in enumerate(W):
+            for x in product(*[[a for a in range(3) if (a == v % 3) == (v < 3)]
+                               for v in w]):
+                points.setdefault(x, []).append(i)
+        assert len(points) == 3**d and all(sum(P[i] for i in L) == 2
+                                            for L in points.values())
+        spent = [0]*n
+        extra = 0
+        compatible = True
+        for i in R:
+            v = 1 << k[i]
+            rows = [0, 0, 0]
+            gifts = {}
+            for x, hits in points.items():
+                j = x.count(0)
+                if j > 2:
+                    continue
+                if any(W[i][a] != 3 and
+                       (x[a] == 0 or (x[a] == W[i][a] % 3) != (W[i][a] < 3))
+                       for a in U):
+                    continue
+                rows[j] += sum(P[b] for b in hits)
+                if j == 1:
+                    for b in hits:
+                        if b in F:
+                            spent[b] += P[i]
+                            gifts[b] = gifts.get(b, 0) + 1
+            assert rows[0] == 2*v and rows[1] == k[i]*v
+            assert 4*rows[2] == k[i]*(k[i]-1)*v
+            G = sum(P[b]*g for b, g in gifts.items())
+            for t in range(d+2):
+                assert 4*t*(k[i]*v-G) <= 4*rows[2]+2*t*(t+1)*(2-P[i])*v
+            bonus = int(k[i] == 0 and P[i] == 1) + 2*int(k[i] >= 4)
+            extra += bonus
+            assert P[i]*v + bonus <= 2 + G
+            cap = max([P[b] << k[b] for b in gifts] + [1])
+            if P[i]*v <= 2 or cap == 1 or 4*cap <= k[i]:
+                assert T*(P[i]*v + bonus - 2) <= P[i]*sum(
+                    g << (d-k[b]) for b, g in gifts.items())
+            else:
+                compatible = False
+        assert all(spent[b] <= (2 << k[b]) for b in F)
+        assert 2*T + extra <= 2*len(R) + 2*sum(P[b] << k[b] for b in F)
+        if compatible:
+            assert 2*T + extra <= 2*(len(R)+len(F))
+        if all(p == 1 for p in P) and compatible:
+            assert n > T
+
+    # One ordinary two-pair occurrence is fixed in the 2D enumeration.
+    sides = list(product(range(6), repeat=2))
+    hits = [[j for j, x in enumerate(product(range(3), repeat=2))
+             if all((u == v % 3) == (v < 3) for u, v in zip(x, b))]
+            for b in sides]
+    opts = [[i for i, H in enumerate(hits) if j in H] for j in range(9)]
+    counts = [int(j in hits[21]) for j in range(9)]
+    num = 0
+
+    def visit(A, start=0):
+        nonlocal num
+        if min(counts) == 2:
+            num += 1
+            if num % 13 == 1:
+                pairs = []
+                for b in sorted(set(A)):
+                    p = A.count(b)
+                    if p == 2 and rng.randrange(2):
+                        pairs.append((sides[b], 2))
+                    else:
+                        pairs.extend([(sides[b], 1)]*p)
+                audit(pairs)
+            return
+        j = next(j for j, c in enumerate(counts) if c < 2)
+        for b in opts[j]:
+            if b >= start and all(counts[p] < 2 for p in hits[b]):
+                for p in hits[b]:
+                    counts[p] += 1
+                visit(A+[b], b if counts[j] < 2 else 0)
+                for p in hits[b]:
+                    counts[p] -= 1
+    visit([21])
+    assert num == 6192
+    for d in range(1, 8):
+        for _ in range(3):
+            # A product of a triangle with a random partition.
+            A = [()]
+            for j in range(d-1):
+                B = []
+                for a in A:
+                    v = rng.randrange(3)
+                    B.extend([a+(v,), a+(v+3,)])
+                A = B
+            audit([(a+(v,), 1) for a in A for v in (3, 4, 5)])
+    print("tropicbird: 6192 completions enumerated; sampled layer and sharing checks OK")
+
+
 def spoonbill():
     # Check whole downsets, not just the number of heavy points.
     from itertools import combinations, product
@@ -7325,6 +7439,7 @@ if __name__ == "__main__":
     quetzal()
     razorbill()
     spoonbill()
+    tropicbird()
     linnet()
     kestrel()
     sora()

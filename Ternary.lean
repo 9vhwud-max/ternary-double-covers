@@ -215,10 +215,12 @@ import Ternary.PeafowlLabel
 import Ternary.QuetzalSharp
 import Ternary.RazorbillTwins
 import Ternary.SpoonbillCharacter
+import Ternary.TropicbirdStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Tropicbird.first_boundary`: the first-boundary inequality and local sharing rule.
 * `Ternary.Spoonbill.simultaneous`: the exact light-support criterion and its simultaneous realization.
 * `Ternary.Razorbill.even`: a universal XOR lift and an intrinsic selection test.
 * `Ternary.Quetzal.twin`: distinct pairs of overloads at five changes; sharp on a regular tournament.

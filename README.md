@@ -24,6 +24,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 只看第一层边界的全局下界（[附录 EP](paper/tropicbird.tex)）
+
+回到原始二重覆盖。任取根点 $r$，令 $s_B$ 为盒子 $B$ 与根同色的单元素侧数，$k_B$ 为恰好漏掉根色的双元素侧数。用第一、第二层的[实际交叠数](Ternary/TropicbirdRow.lean)可以证明
+
+$$
+2^d\le \#\{B:s_B=0\}+\sum_{B:s_B=1}2^{k_B}.
+$$
+
+特别地，只要存在一个根，使所有 $s_B=1$ 的盒子都满足 $k_B=0$，就能证明该覆盖的盒子数**严格大于** $2^d$。对 $s_B\ge 2$ 的盒子无任何附加限制。
+
+更一般地，对每个 $s_B=0,\ k_B\ge 2$ 的盒子，只检查与它的第一层边界实际相交、且 $s_C=1$ 的盒子 $C$。若每次都有 $k_C=0$ 或 $4\cdot 2^{k_C}\le k_B$，则[严格下界同样成立](Ternary/TropicbirdStrict.lean)。论文还给出混合覆盖的版本。未证明任意覆盖总有满足判据的根。
+
 ## 哪些锦标赛能实现？（[附录 EO](paper/spoonbill.tex)）
 
 对任意非空有限轴集，给定两个对跖遗漏词和全部单轴行：
@@ -1256,7 +1268,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10053 个声明的公理依赖。8758 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，206 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，530 个仅用 `propext`，3 个仅用 `Quot.sound`，504 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10125 个声明的公理依赖。8813 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，209 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，543 个仅用 `propext`，3 个仅用 `Quot.sound`，505 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1283,6 +1295,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EP](paper/tropicbird.tex) proves a [first-boundary inequality](Ternary/TropicbirdUnscaled.lean) at every root. A [local contact test](Ternary/TropicbirdStrict.lean) implies the strict ordinary bound, with no conditions on boxes having two or more matching singleton sides.
 
 [Appendix EO](paper/spoonbill.tex) gives an [if and only if criterion](Ternary/SpoonbillCharacter.lean) for light all-pair grids with prescribed antipodes and rows: the table must be a tournament with no two directed triangles meeting in just one vertex. The same lift simultaneously realizes every feasible light panel.
 
