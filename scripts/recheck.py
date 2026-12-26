@@ -1209,6 +1209,132 @@ def _shared_triples(words, mass):
     return totals
 
 
+def brant():
+    from collections import Counter
+    from functools import lru_cache
+    from itertools import product, permutations
+    C = range(3)
+
+    def lifted(words):
+        # Solve the nine exterior degree demands directly by backtracking.
+        V = list(product(C, repeat=2))
+
+        @lru_cache(None)
+        def fill(demand):
+            if not any(demand):
+                return ()
+            i = next(i for i, x in enumerate(demand) if x)
+            for j in range(i+1, 9):
+                if demand[j] and sum(a != b for a, b in zip(V[i], V[j])) == 1:
+                    q = list(demand)
+                    q[i] -= 1
+                    q[j] -= 1
+                    sol = fill(tuple(q))
+                    if sol is not None:
+                        return ((V[i], V[j]),)+sol
+
+        boxes = [tuple((x,) for x in p)+tuple(tuple(x for x in C if x != y) for y in w)
+                 for p, w in zip(V, words)]
+        for v in product(C, repeat=len(words[0])):
+            degree = [2-int(all(x != y for x, y in zip(v, w))) for w in words]
+            for p, q in fill(tuple(degree+[2]*(9-len(degree)))):
+                boxes.append(tuple(tuple(sorted({a, b})) for a, b in zip(p, q))
+                             + tuple((x,) for x in v))
+        return boxes
+
+    def setat(x, i, a):
+        return x[:i]+(a,)+x[i+1:]
+
+    def audit(boxes):
+        d = len(boxes[0])
+        I = range(d)
+        T = list(product(range(4), repeat=d))
+        N, E = Counter(), Counter()
+        for box in boxes:
+            parts = [s+((3,) if len(s) == 1 else ()) for s in box]
+            N.update(product(*parts))
+            for i in I:
+                if len(box[i]) == 2:
+                    E.update((x, i) for x in product(*setat(tuple(parts), i, (3,))))
+        assert all(N[x] == 2 for x in T if 3 not in x)
+        assert all(not v % 2 for v in N.values())
+        M = sum(N.values())
+        H = sum(v >= 4 for v in N.values())
+        assert M == 2**d*len(boxes) and 4*H <= M
+        A = {}
+        for p in T:
+            if not N[p]:
+                A[p] = max(i for i in I if E[p, i] % 2)
+        hit = {x: {i for i in I if x[i] != 3 and A.get(setat(x, i, 3)) == i} for x in T}
+        K = sum(map(len, hit.values()))
+        B = sum(len(v)**3 for v in hit.values())
+        assert 6*4**d <= 3*M+2*K and 4*K**3 <= M*M*B
+
+        def line(x, i):
+            return [N[setat(x, i, a)] for a in C]
+
+        def alts(x, i):
+            return [setat(x, i, a) for a in C if a != x[i]]
+
+        def firm(x, J):
+            pts = product(*(range(4) if t in J else [x[t]] for t in I))
+            return all(N[y] <= 2 and (not N[y] or all(y[i] != 3 for i in J)) for y in pts)
+
+        def spoke(y, i, j, k):
+            return (any(line(y, i)) and not any(line(y, j)) and
+                    any(all(line(z, j)) for z in alts(y, k)))
+
+        def color(x, i, k):
+            a = next((v[k] for v in alts(x, k) if not all(line(v, i))), 0)
+            return a == (1 if x[k] == 0 else 0)
+
+        cert = set()
+        for x in T:
+            for j, k in permutations(hit[x], 2):
+                for i in I:
+                    if i in (j, k) or x[i] == 3:
+                        continue
+                    for u in alts(x, k):
+                        for y in alts(u, i):
+                            if spoke(y, i, j, k):
+                                cert.add((y, i, j, k))
+        G = F = 0
+        for x in T:
+            for i, j, k in permutations(hit[x], 3):
+                if color(x, i, k) != color(x, j, k):
+                    continue
+                G += 1
+                if firm(x, (i, j, k)):
+                    F += 1
+                    assert any((y, a, b, k) in cert for a, b in ((i, j), (j, i))
+                               for u in alts(x, k) for y in alts(u, a))
+        r = Counter((y, i, j) for y, i, j, k in cert)
+        for y, i, j, k in cert:
+            for l in I:
+                if l != k and (y, i, j, l) in cert:
+                    assert not firm(y, (j, k, l))
+        R = len(cert)
+        Z = sum(v*v for v in r.values())
+        assert B <= 2*G+6*d*d*M
+        assert G <= 64*d**3*H+18*d*d*M+8*R
+        assert R*R <= d*d*M*Z and Z <= 145*d**3*M+64*d**4*H
+        assert (4**d)**6 <= 64*d**5*M**6+32*d**6*M**5*H
+        return M, H, K, B, G, F, R, Z
+
+    five = [(0,0,0), (0,0,1), (0,1,2), (1,2,2), (2,2,2)]
+    records = [audit(lifted(five)), audit(lifted(five[:2]*2)),
+               audit(lifted(five+[(0,0,0)]*2))]
+    for d in range(1, 6):
+        records.append(audit([(p,)+b for p in [(0,1),(1,2),(2,0)]
+                              for b in product([(0,), (1,2)], repeat=d-1)]))
+    two = [(a,b,c,0) for a,b,c in five[1:]]+[(a,b,0,c) for a,b,c in five[1:]]
+    records.append(audit(lifted(two)))
+    assert records[0] == (7296, 590, 270, 414, 16, 16, 4, 4)
+    assert records[2][4:6] == (16, 0)
+    assert records[-1] == (43072, 2704, 951, 1647, 112, 32, 28, 32)
+    print(f"brant: {len(records)} covers; tickets, collisions and polynomial bound OK")
+
+
 def auk():
     from itertools import product, combinations, permutations
     C = range(3)
@@ -7763,6 +7889,7 @@ if __name__ == "__main__":
     yellowleg()
     zosterops()
     auk()
+    brant()
     linnet()
     kestrel()
     sora()

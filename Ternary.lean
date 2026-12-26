@@ -221,10 +221,12 @@ import Ternary.WarblerNecessary
 import Ternary.YellowlegSharp
 import Ternary.ZosteropsBound
 import Ternary.AukQuartet
+import Ternary.BrantBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Brant.balance`: a sixth-power inequality and a polynomial gain when heavy windows are sparse.
 * `Ternary.Auk.force`: rigid opening witnesses and the three-axis collision obstruction.
 * `Ternary.Zosterops.eventual`: unrestricted threshold for every rational below 24 + 16/1235.
 * `Ternary.Yellowleg.sharpness`: genuine covers attaining square-root directional loss.

@@ -1,0 +1,176 @@
+\clearpage
+\section{A polynomial tradeoff for heavy windows}\label{app:brant}
+
+We now count the openings of Appendix~\ref{app:auk} over all
+choices of three axes. The clean light hypothesis is no
+longer assumed. We pay for exceptions twice, first where a
+witness should be produced, and then where a second witness
+tries to use the same line.
+
+\begin{theorem}\label{th:brant}
+Let $L$ be any exact double cover in dimension $d\ge1$, and
+put
+\[
+ m=|L|,\qquad W=4^d,\qquad M=2^d m=\sum_x N(x),
+ \qquad H=\#\{x:N(x)\ge4\}.
+\]
+Here $x$ ranges over all windows and $N$ counts marks,
+with repetitions. Then
+\begin{equation}\label{eq:brant-main}
+ \boxed{\quad W^6\le 64d^5M^6+32d^6M^5H.\quad}
+\end{equation}
+In particular, for any nonnegative integer $a$,
+\begin{equation}\label{eq:brant-sparse}
+ dH\le aM\quad\Longrightarrow\quad
+ (2^d)^6\le(64+32a)d^5m^6.
+\end{equation}
+Conversely, if $dm\le a2^d$ and $d\ge128a^6$, then
+\begin{equation}\label{eq:brant-dense}
+                 M\le64a^6 H .
+\end{equation}
+\end{theorem}
+
+For $H=0$ the lower bound is $2^d/(2d^{5/6})$. More generally
+the order is at least $2^d/d^{5/6}$ under $H=O(M/d)$, replacing
+the logarithmic improvement over $2^d/d$ in
+Appendix~\ref{app:heron} by a polynomial one in this regime.
+The theorem charges each heavy window only once in $H$,
+independently of how many marks it carries. It does not give
+the same polynomial improvement for unrestricted $H$.
+
+\subsection{A request with three receipts}
+
+Write $x[i\gets t]$ for changing coordinate $i$ of $x$ to $t$.
+Each window $p$ with $N(p)=0$ requests one star direction
+having an odd number of edges, as in Appendix~\ref{app:plover}.
+No other window requests a direction. Put $a_i(x)=1$ if
+$x_i$ is a letter and $x[i\gets *]$ requests $i$, and zero
+otherwise. These are indicators of live directions, though we
+need not use every live direction. Write
+\[
+     A_x=\sum_i a_i(x),\qquad K=\sum_x A_x,\qquad B=\sum_x A_x^3 .
+\]
+Each request has three children, and each nonempty window has
+at least two marks. Therefore
+\begin{equation}\label{eq:brant-first}
+      6W\le3M+2K,\qquad 4K^3\le M^2 B .
+\end{equation}
+For the second inequality, $A_x>0$ implies $N(x)\ge2$. Thus
+$2K^2\le M\sum_x A_x^2$ by Cauchy, and
+$(\sum_x A_x^2)^2\le KB$. Cancel $K$ if positive.
+
+For a list $I$ of other axes let $b_I(p)$ indicate that
+some window differing from $p$ only within $I$ has a mark.
+For a requested direction define the cost
+\[
+    D(i;I;x)=a_i(x)b_I(x[i\gets *]).
+\]
+The two-fold neighbourhood bound of Appendix~\ref{app:heron}
+gives $2\sum_p b_I(p)\le 2^{|I|} M$. Indeed each mark at
+one window has two choices in each resampled coordinate, so
+the total multiplicity over all resamplings is at least
+$2^{|I|}$ times the original multiplicity. The latter is at
+least two at any marked witness. Summation over base windows
+multiplies mass by $4^{|I|}$. Consequently
+\begin{equation}\label{eq:brant-pay}
+       2\sum_{x,i}D(i;I;x)\le 6\sum_p b_I(p)\le 3\cdot2^{|I|}M.
+\end{equation}
+Here the same $I$ is used for the entire sum over $i$; the
+definition and inequality allow repetitions. This grouping
+saves a factor of $d$, since a parent can request only one axis.
+
+\subsection{The first count: producing witnesses}
+
+At each $x$, colour $i$ relative to $k$ as in
+Appendix~\ref{app:auk}. If the construction of the colour
+is not forced, extend the colouring arbitrarily using just
+the two axes. Count ordered triples $(i,j,k)$ of distinct
+requested directions at $x$ for which the colours of $i,j$
+relative to $k$ agree. Let $G$ be the total over $x$.
+For each requested $k$, even colouring $k$ itself, the sum
+of squares of the two colour populations is at least $A_x^2/2$.
+The three possible equalities among the indices cost at most
+$3d^2$ at a marked window. Thus
+\begin{equation}\label{eq:brant-colour}
+                      B\le 2G+6d^2M .
+\end{equation}
+
+A certificate $(y;i,j,k)$ is a witness in the sense of
+Appendix~\ref{app:auk}, with the following extra condition:
+changing the letters of $y$ on $i,k$ to other letters must
+give some $x$ with $a_j(x)=a_k(x)=1$. Count certificates
+without counting their possible sources. Write $R$ for their
+total number. Then
+\begin{equation}\label{eq:brant-G}
+              G\le64d^3H+18d^2M+8R.
+\end{equation}
+Indeed the three-axis panel at $x$ can contain a heavy window,
+giving at most $4^3d^3H$ possibilities. A failure of cleanliness
+at $i$ gives $D(i;\{j,k\};x)=1$ and similarly for $j,k$. Apply
+\eqref{eq:brant-pay} with two other indices fixed, and then
+sum over the two indices. Finally, in a clean light panel the
+proof of Theorem~\ref{th:auk} produces a certificate. In one
+orientation $y$ differs from $x$ exactly at $i,k$, both letter
+changes, and in the other exactly at $j,k$. Each orientation
+costs at most four sources, not all $64$ windows of the panel.
+
+\subsection{The second count: reusing witnesses}
+
+Let $r(y,i,j)$ count the certifying $k$ for fixed $(y,i,j)$,
+and put $Z=\sum_{y,i,j}r(y,i,j)^2$. A positive value implies
+$b_{[i]}(y)=1$, because the $i$-line has a mark. Hence
+\begin{equation}\label{eq:brant-second}
+             R^2\le d^2 M Z,\qquad Z\le145d^3M+64d^4H .
+\end{equation}
+The first inequality is Cauchy and the one-axis bound
+$\sum_y b_{[i]}(y)\le M$. For the second inequality, the
+diagonal $k=l$ in the square costs at most $d^3M$ by the same
+bound. Otherwise $k,l$ both open $j$ at $y$. The $j,k,l$ panel
+at $y$ cannot be clean and light. A heavy window costs at most
+$4^3 d^4 H$ in total.
+
+It remains to count failures of cleanliness. For the first
+certificate choose a source $x$ as above, and for the second a
+source $x'$. If the failed axis is $j$, there is a marked star
+at $j$ somewhere on the $j,k,l$ panel through $y$. It differs
+from $x[j\gets *]$ only on $i,k,l$. Since $a_j(x)=1$, this
+gives $D(j;\{i,k,l\};x)=1$. The three cases are
+\[
+\begin{array}{c|c|c|c}
+ \text{failed axis} & \text{source} & \text{axes changed to reach }y
+      & I\text{ in }D\\ \hline
+ j & x & i,k & i,k,l \\
+ k & x & i,k & i,j,l \\
+ l & x'& i,l & i,j,k
+\end{array}
+\]
+Each source has at most four possible targets per row. Each
+row thus contributes at most $4\cdot12d^3M$ by
+\eqref{eq:brant-pay}. Together with the diagonal this gives
+$1+3\cdot4\cdot12=145$. Neither count assumes independence
+of the panels or of the selected sources.
+
+\subsection{Eliminating the auxiliary counts}
+
+By~\eqref{eq:brant-colour} and~\eqref{eq:brant-G},
+\[
+ B\le42d^2M+128d^3H+16R.
+\]
+Bound the square of this sum by three times the sum of squares.
+Use $4H\le M$, $d\ge1$ and~\eqref{eq:brant-second}. We get
+\[
+\begin{split}
+ B^2 &\le 3\big((1764+37120)d^5M^2+
+                      (4096+16384)d^6MH\big)\\
+     &\le 45^2(64d^5M^2+32d^6MH).
+\end{split}
+\]
+If $W\le2M$, \eqref{eq:brant-main} already holds. Otherwise
+$9W\le4K$, so $45W^3\le4K^3\le M^2B$ by
+\eqref{eq:brant-first}. Squaring proves the claimed tradeoff.
+
+For~\eqref{eq:brant-sparse}, insert $dH\le aM$ and cancel
+$(2^d)^6$. For~\eqref{eq:brant-dense}, raise $dM\le aW$ to
+the sixth power and use~\eqref{eq:brant-main}. The term
+$64a^6d^5M^6$ is at most half of $d^6M^6$; cancelling the
+remaining powers gives the assertion.

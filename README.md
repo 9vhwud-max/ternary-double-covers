@@ -20,9 +20,22 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 新的[显式下界族](Ternary/ZosteropsBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+16/1235$**，不需要限制重窗口数量。
 
-如果重窗口足够少，另有[多出对数因子的条件下界](Ternary/HeronBound.lean)。
+若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 重窗口稀疏时的多项式改进（[附录 EV](paper/brant.tex)）
+
+对任意 $d\ge1$ 的精确双覆盖，记 $m$ 为盒数，$M=2^dm$ 为总标记数，$H$ 为至少四个标记的窗口数。每个重窗口在 $H$ 中只计一次。[无条件权衡式](Ternary/BrantBound.lean)为
+
+$$
+(4^d)^6\le64d^5M^6+32d^6M^5H.
+$$
+
+- 若 $dH\le aM$，则 $m\ge 2^d/\big((64+32a)^{1/6}d^{5/6}\big)$。特别是 $H=0$ 时，分母为 $2d^{5/6}$。在这一范围内，原先对 $2^d/d$ 的对数改进变为多项式改进。
+- 反过来，若 $dm\le a2^d$ 且 $d\ge128a^6$，则 $M\le64a^6 H$。因此若盒数长期只有 $2^d/d$ 的常数倍，重窗口数就不能是 $o(M)$。
+
+证明在全体窗口上数三条同点活跃轴，既给[同色三元组](Ternary/BrantCover.lean)定价，又单独给[两个开启方向重用同一空线](Ternary/BrantCollision.lean)定价。两次均追溯到同一个空父窗原先选择的方向，无须假设不同切片独立。重窗口有正密度时仍未证明原猜想。
 
 ## 三轴切片的刚性与唯一开启方向（[附录 EU](paper/auk.tex)）
 
@@ -1325,7 +1338,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10432 个声明的公理依赖。9065 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，221 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，582 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10529 个声明的公理依赖。9149 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，226 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，590 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1352,6 +1365,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EV](paper/brant.tex) proves a [sixth-power tradeoff](Ternary/BrantBound.lean). If $H=O(M/d)$ the lower bound improves to $\Omega(2^d/d^{5/6})$, by counting both the creation and reuse of opening witnesses.
 
 [Appendix EU](paper/auk.tex) proves [uniqueness of the opening direction of an empty line](Ternary/AukQuartet.lean) on clean light panels. Four live axes force openings via a [rigid pair of identical punctured planes](Ternary/AukRigid.lean).
 

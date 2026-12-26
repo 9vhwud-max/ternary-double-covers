@@ -57,9 +57,9 @@ and $\liminf_{d\to\infty}d f(d)/2^d\ge24+16/1235$.
 The proof combines a comparison of two product walks with a
 recursive count of windows meeting four or more boxes in one
 point each.
-If at most two boxes meet any window (a product of singletons
-or full sides) in exactly one point each, the lower bound
-improves by a logarithmic factor.
+For a cover of size $m$ we obtain $m=\Omega(2^d/d^{5/6})$
+if only $O(2^dm/d)$ windows meet four or more boxes in one
+point each, by counting simultaneous openings of empty lines.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -413,6 +413,9 @@ quiet sections jointly.
 Appendix~\ref{app:auk} shows that an empty line on a clean
 light panel can have at most one opening direction and that
 four live axes force openings.
+Appendix~\ref{app:brant} counts these witnesses across
+overlapping panels, improving the logarithmic gain to a
+polynomial one when heavy windows are sparse.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -887,5 +890,6 @@ different directions through the same window.
 \input{yellowleg.tex}
 \input{zosterops.tex}
 \input{auk.tex}
+\input{brant.tex}
 \input{verification.tex}
 \end{document}
