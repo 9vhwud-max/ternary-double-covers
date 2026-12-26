@@ -1209,6 +1209,97 @@ def _shared_triples(words, mass):
     return totals
 
 
+def owlet():
+    # Exhaust all regular fillings around the root mask in dimensions
+    # two and three with at most two more packets than at equality.
+    from itertools import product
+
+    def trial(d):
+        S = tuple(product((0, 1), repeat=d))
+        T = 2**d
+        X = tuple(product(range(3), repeat=d))
+        B = list(product(((1,), (2,), (1, 2), (0, 1), (0, 2)), repeat=d))
+        G = [[] for _ in X]
+        choices = []
+        for b in B:
+            m = tuple(int(0 not in v) for v in b)
+            if sum(m) % 2 != 1:
+                continue
+            # Enumerate even the nominal bids of 4.
+            J = tuple(i for i, v in enumerate(b) if v == (1, 2))
+            cover = tuple(X.index(x) for x in product(*b))
+            for p in (1, 2):
+                if p*2**len(J) > 4:
+                    continue
+                for j in cover:
+                    G[j].append(len(choices))
+                choices.append((cover, p, m, J))
+        base = [0]+[2]*(len(X)-1)
+        budget = {m: 4 for m in S if sum(m) % 2}
+        count = {}
+        marks = set()
+
+        def visit(C):
+            n = len(C)
+            if n > T + 2:
+                return
+            j = next((j for j, val in enumerate(base) if val), None)
+            if j is None:
+                sig = tuple(sorted(C))
+                if sig in marks:
+                    return
+                marks.add(sig)
+                A = [choices[i] for i in C]
+                s = sum(p == 1 for _, p, _, _ in A)
+                key = n, s
+                count[key] = count.get(key, 0)+1
+                assert T <= n and s <= 2*d+d*(n-T)
+                if n == T:
+                    assert s in (0, 2*d)
+                    assert all(len(J) == sum(m) == 1 for _, p, m, J in A if p == 1)
+                leaf, paid, busy = {}, set(), set()
+                for m in budget:
+                    a = [(p, J) for _, p, x, J in A if x == m]
+                    assert sum(p*2**len(J) for p, J in a) == 4
+                    assert all(p*2**len(J) <= 2 for p, J in a)
+                    if len(a) == 4:
+                        paid.add(m)
+                    for p, J in a:
+                        if J:
+                            i, = J
+                            v = m[:i]+(0,)+m[i+1:]
+                            assert leaf.setdefault(m, v) == v
+                            busy.add(v)
+                for v in busy:
+                    for i in range(d):
+                        u = v[:i]+(1-v[i],)+v[i+1:]
+                        assert u in paid or leaf.get(u) == v
+                assert len(busy-{S[0]}) <= len(paid)
+                return
+            if n == T+2:
+                return
+            for a in G[j]:
+                H, p, m, J = choices[a]
+                cost = p*2**len(J)
+                if budget[m] < cost or any(base[x] < p for x in H):
+                    continue
+                for x in H:
+                    base[x] -= p
+                budget[m] -= cost
+                visit(C+[a])
+                budget[m] += cost
+                for x in H:
+                    base[x] += p
+
+        visit([])
+        return count
+
+    for d in (2, 3):
+        counts = trial(d)
+        assert (2**d, 2*d) in counts and (2**d, 0) in counts
+        assert sum(counts.values()) == (33 if d == 2 else 444)
+
+
 def nightjar():
     from itertools import product
 
@@ -7033,6 +7124,7 @@ if __name__ == "__main__":
     lapwing()
     murre()
     nightjar()
+    owlet()
     linnet()
     kestrel()
     sora()

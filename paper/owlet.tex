@@ -1,0 +1,128 @@
+\clearpage
+\section{A sharp price for one point mask}\label{app:owlet}
+
+The mixed construction~\eqref{eq:q} has $2d$ ordinary boxes and
+total cost $2^d+1$. The point mask at its root spoils the
+hypotheses of~\eqref{eq:nightjar-mixed}. Here we show that in
+this regime the population $2d$ is forced at minimum cost.
+We also give a stability bound away from that minimum. We do
+not assume all-pair ordinary boxes, or any symmetry of the masks.
+
+\begin{theorem}\label{th:owlet}
+Let $d\ge2$. Write $s$ for the number of ordinary occurrences,
+$n$ for the total number including masks. Suppose the mixed
+cover contains the point $r$ as a mask and all remaining
+occurrences are regular at $r$, i.e.\ have no singleton side
+matching $r$. Then
+\[
+        n\ge 2^d+1,\qquad
+        \boxed{\displaystyle s\le 2d+d(n-2^d-1).}
+\]
+If $n=2^d+1$, then $s=0$ or $s=2d$.
+In the second case every ordinary box has pair sides throughout,
+omitting $r_i$ on just one axis $i$. There are two such
+occurrences for each $i$.
+\end{theorem}
+
+\subsection{First and second colour moments}
+
+Delete the point mask, leaving a list $L$. Use the signed tests
+at $r$ and retain the price in each bid $v_S(b)$ of $b\in L$.
+All bids are nonnegative. The deleted bid was $2(-1)^{|S|}$, so
+\[
+               \sum_{b\in L}v_S(b)=
+          \begin{cases}4& |S|\text{ odd},\\0& |S|\text{ even}.\end{cases}
+\]
+Each remaining occurrence contributes at exactly one vertex.
+Call a pair side omitting $r_i$ a bridge in direction $i$.
+Any positive bid is at most two. Indeed at an odd vertex each
+direction is clear in Appendix~\ref{app:gannet}; a bid greater
+than two requires a bridge and bit one in every direction.
+Then $d$ is odd and at least three, so the bid is at least eight.
+
+Take the other letters in cyclic order $x_i,y_i$ and let
+$\tau_i(b)={\bf1}_{x_i\in b_i}-{\bf1}_{y_i\in b_i}$.
+It is zero on a bridge and $\pm1$ otherwise. Write
+$\langle g\rangle_S=\sum_{b\in L}g(b)v_S(b)$.
+For odd $S$ and $i\ne j$,
+\begin{equation}\label{eq:owlet}
+ \langle\tau_i\rangle_S=0,\qquad
+ \langle\tau_i\tau_j\rangle_S+
+ \langle\tau_i\tau_j\rangle_{S\triangle\{i,j\}}=0.
+\end{equation}
+Indeed, multiplying the sum of the two signed columns in one
+axis by $\tau_i$ gives precisely the difference of the two
+real letter evaluations. Take this difference along an edge
+and then the two differences on a square. They vanish for the
+constant cover, the deleted point contributes zero and even
+vertices of $L$ have no bids.
+
+If $v_S(b)=2$ and $\tau_j(b)=\pm1$, the remaining two units
+must have the opposite sign on $j$. The first moment on $i$
+therefore gives the exact identity
+\[
+         \langle\tau_i\tau_j\rangle_S
+                       =4\tau_i(b)\tau_j(b).
+\]
+This argument uses no distinctness. In Lean we apply
+nonnegativity to $(1\pm\tau_i)(1+\tau_j(b)\tau_j)$.
+
+\subsection{Stars with shared boundary}
+
+Call $S$ a leaf pointing to $U=S\setminus\{i\}$ if a positive
+bid at $S$ has a bridge $i$. Such a bid is two, is ordinary
+and has no other bridge. Every other bid of two at $S$ must
+also have bridge $i$: otherwise its nonzero first moment there
+could not be cancelled. Thus a leaf has a unique centre. Call
+an odd vertex paid if all four units are separate bids of one.
+
+\paragraph{Every neighbour of a centre is its leaf or is paid.}
+Fix the leaf $S$ above. For $j\ne i$ its correlation
+$\langle\tau_i\tau_j\rangle_S$ vanishes by the identity just
+proved. At the opposite vertex $V=U\triangle\{j\}$ it vanishes
+too. Any bid of two at $V$ must therefore have a bridge in
+$\{i,j\}$. But $i\notin V$, so this is a bridge in $j$ and $V$
+points to $U$. If there is no such bid, $V$ is paid. In
+particular a nonempty centre has at least two paid neighbours:
+it has even size and all lower neighbours are paid.
+
+\paragraph{A counting lemma on the cube.}
+Let $A$ be the nonempty centres and $C$ the paid vertices.
+Then $|A|\le |C|$, even though many centres can use the same
+paid vertex. For $U\in A$ let $t(U)$ be its number of neighbours
+in $C$, and for $V\in C$ let $q(V)$ be its number in $A$.
+On every such incidence $U,V$ one has $t(U)\ge q(V)$.
+In fact, if $U=V\triangle\{i\}$, each other centre
+$V\triangle\{j\}$ forces $U\triangle\{j\}$ to be paid, since
+it cannot point to both centres. Together with $V$ these are
+$q(V)$ different paid neighbours. Send $1/t(U)$ to each paid
+neighbour. Every $U$ sends one and every $V$ receives at most
+one. The argument is formalized with integer shares scaled by
+$d!$; it applies to arbitrary vertex sets with the stated
+square condition and at least one paid neighbour per centre.
+
+\subsection{Accounting and equality}
+
+Put $E=|L|-2^d=n-2^d-1$, and let $H$ count leaves.
+The empty centre contributes at most $d$ leaves, so
+\[
+              H\le d+(d-2)|C|.
+\]
+The total of all bids is $2\cdot 2^d$; every occurrence of $L$
+bids once and at most two. Thus exactly $2E$ bids are units
+and $2E\ge4|C|$. An ordinary bid of two requires a bridge.
+Consequently
+\[
+           s\le 2E+2H\le 2d+dE.
+\]
+If the empty vertex is not a centre, the same argument gives
+$s\le dE$.
+
+At $E=0$ there are no paid vertices or unit bids, so no
+nonempty centre can occur. If $s>0$, the empty centre occurs
+and every singleton vertex must be its leaf. Both bids there
+are ordinary with that bridge. Every other bit is zero,
+requiring a side containing the root, necessarily a pair by
+regularity. This proves Theorem~\ref{th:owlet}. It constrains
+the population and sides, not the full order or the masks.
+It does not handle arbitrary interacting exceptional faces.

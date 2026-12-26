@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8462
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 8546
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1207,8 +1207,26 @@ jobs:
           grep -Fxq "'Ternary.Nightjar.flat_price' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Nightjar.clean_tag' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Nightjar.entry' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 9648
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9648
+          grep -Fxq "'Ternary.Owlet.weight_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.hue_set' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.hue_dot' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.tilt_row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.col_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.hue_off' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.tag_ord' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Owlet.dot_axis' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.scale_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Owlet.axis_away' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.put_swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.swap_bits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.away_bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.z_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.z_zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.z_scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.eq_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Owlet.dot_match' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9750
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9750
 
   independent-checks:
     runs-on: ubuntu-latest

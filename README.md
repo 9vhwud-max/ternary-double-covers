@@ -24,6 +24,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 单点掩码的尖锐费用界（[附录 EK](paper/owlet.tex)）
+
+设混合覆盖有一个点掩码 $r$，其余盒子的单元素侧都不匹配 $r$。对 $d\ge 2$，记总费用为 $n$、普通盒数为 $s$，则
+
+$$
+n\ge 2^d+1,\qquad s\le 2d+d(n-2^d-1).
+$$
+
+当 $n=2^d+1$ 且 $s>0$ 时，**必有 $s=2d$**。每个普通盒的所有侧都是双元素侧，且只在一个方向上不含根字对应的字母。每个方向恰有两个这样的普通盒。这里没有预设普通盒全是双元素侧。[Lean 定理](Ternary/OwletMixed.lean)
+
+证明同时使用每个坐标的两种非根字母。在布尔正方形的两个奇顶点上，两坐标颜色的相关量必须相反。由此得到带有共享边界的星形结构；用[邻域计数引理](Ternary/OwletCollar.lean)控制同一边界被不同中心使用的总量。定理给出扭转循环构造的数目刚性，尚未排除不同异常面相互干扰的一般情形。
+
 ## 每个根字上的指数级额外正项（[附录 EJ](paper/nightjar.tex)）
 
 令 $c_r(B)$ 为盒子 $B$ 的单元素侧恰好取根字 $r$ 对应字母的次数，$P_r=\sum_B 2^{\max(0,c_r(B)-1)}$。对任意精确双覆盖、任意根字，都有
@@ -1214,7 +1226,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9648 个声明的公理依赖。8462 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，182 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，475 个仅用 `propext`，1 个仅用 `Quot.sound`，477 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9750 个声明的公理依赖。8546 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，183 个仅用 `propext` 和 `Quot.sound`，51 个仅用 `propext` 和 `Classical.choice`，491 个仅用 `propext`，1 个仅用 `Quot.sound`，478 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1241,6 +1253,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EK](paper/owlet.tex) proves a [sharp stability inequality](Ternary/OwletMixed.lean) when the only exception at a root is the root point itself as a mask. At total cost $2^d+1$ a nonempty ordinary part must consist of $2d$ all-pair boxes, without any a priori all-pair restriction.
 
 [Appendix EJ](paper/nightjar.tex) improves the [positive signed count at every root](Ternary/NightjarRoot.lean) to at least $(1+1/(d+7))2^d$. This counts occurrences if no box has two matching singletons. The mixed bound is [strict at every protected root](Ternary/NightjarStrict.lean) with a nonempty ordinary part.
 
