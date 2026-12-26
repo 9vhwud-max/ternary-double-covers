@@ -1,0 +1,179 @@
+\clearpage
+\section{Rectangular exceptions and a common obstruction}\label{app:kittiwake}
+
+In a free cut, some tests that had passed may now fail.
+Instead of dropping all tests on a specified set of axes, we
+keep the symbols on those axes. Two sets with the same coordinate
+projections can behave quite differently under this rule.
+
+Keep the even ordinary list $A$, masks $M$, and filling test from
+Appendix~\ref{app:hoopoe}. Write $N(x)$ for the number of ordinary
+marks at a window $x\in\Sigma^d$, where $\Sigma=\A\cup\{*\}$.
+An \emph{$i$-source} is a window $x$ with $x_i=*$, no ordinary
+or mask marks, and
+\begin{equation}\label{eq:kittiwake-source}
+                  \sum_{u\in\Sigma} N(x_{i\leftarrow u})
+                                  \equiv 2\pmod 4 .
+\end{equation}
+Thus the projected pair field on $i$ is odd, by
+Appendix~\ref{app:quartz}. Let $E_i$ be the set of these windows
+and $U_{ij}=\{x_j:x\in E_i\}$. A binary rectangle on a coordinate
+set $S$ is a product of sets of at most two symbols in $\Sigma$,
+one set for each coordinate of $S$.
+
+\begin{theorem}\label{th:kittiwake}
+Suppose $(A,M)$ is filled, and let $R$ be the rich coordinates
+of $A$. Either of the following tests suffices for
+\[
+                      |A|+|M|\ge 2^d+[A\ne\varnothing].
+\]
+\begin{enumerate}
+\item For every nonempty $S\subseteq R$ there is an $i\in S$
+such that the projection of $E_i$ onto $S$ is contained in
+the union of two binary rectangles on $S$.
+\item There is an order on $R$ such that $|U_{ij}|\le3$ for
+$i<j$, and for $i<k<j$,
+\[
+   *\in U_{ik}\quad\Longrightarrow\quad
+                \min(|U_{ij}|,|U_{kj}|)\le2 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The first test does not require a common missing symbol. Even
+$U_{ij}=\Sigma$ for every pair of distinct rich coordinates
+is compatible with that test. The two rectangles must work
+simultaneously in all their coordinates. The second test permits a
+single rectangle to have arbitrarily many three-symbol sides.
+
+\begin{corollary}\label{cor:kittiwake}
+In an exact double cover with $m\le 2^d$ there must be a
+\emph{single nonempty set} $S$ of rich coordinates such that,
+for every $i\in S$, the projection of $E_i$ onto $S$ is not
+coverable by two binary rectangles. In particular for every
+$i\in S$ there are at least five distinct projected words and
+there are distinct $j,k\in S\setminus\{i\}$ such that
+$|U_{ij}|,|U_{ik}|\ge3$. The same obstruction is necessary for
+a mixed cover violating the displayed bound of the theorem.
+\end{corollary}
+
+\begin{proof}
+Use the first test and negate its quantifiers. Any two words
+fit in one binary rectangle. If all but at most one coordinate
+display at most two symbols, simply split the remaining alphabet
+into two pairs; $i$ itself displays at most the star. This gives
+both numerical consequences.
+\end{proof}
+
+\subsection{An adaptive rule}
+
+A ticket is an arbitrary rectangle $P=\prod_j P_j$ of windows;
+its price is one even if some sides have three or four symbols.
+Keep a list $\mathcal C$ of tickets and allow a test to fail
+only inside their union. With $a=[A\ne\varnothing]$ our target is
+\begin{equation}\label{eq:kittiwake-fee}
+             2^d+a\le |A|+|M|+|\mathcal C|.
+\end{equation}
+The initial list is empty. The following sufficient rule allows
+different choices at different nodes of the recursion.
+
+Cut on $i$, using the four children of Appendix~\ref{app:greylag}.
+Send an old ticket to each child in $P_i$ and delete coordinate $i$
+from it. On the free child only, issue a list $\mathcal F$ of new
+tickets covering all tests which passed on the lifted window
+but now fail. With $H$ the number of nonempty ordinary children,
+require
+\begin{equation}\label{eq:kittiwake-account}
+          2a+\sum_{P\in\mathcal C}|P_i|+|\mathcal F|
+                         \le H+2|\mathcal C|+1 .
+\end{equation}
+Continue recursively, stopping in dimension zero, or when there
+are no mixed coordinates and every ticket is contained in the
+point windows.
+
+\begin{lemma}\label{lem:kittiwake-tree}
+Any such recursion proves \eqref{eq:kittiwake-fee}.
+\end{lemma}
+\begin{proof}
+At a stopping node the full test applies with no tickets.
+With at least one ticket it suffices to omit the point tests.
+The two bounds of Appendix~\ref{app:hoopoe} apply since no
+coordinate has an ordinary singleton. This includes dimension
+zero. Otherwise every child has all failed tests covered, as
+letter children incur no new failures. Sum the four inductive
+estimates. The ordinary and mask counts double, and the
+ticket counts add to $\sum_P|P_i|+|\mathcal F|$. Hence
+\[
+       2\big(2^d+a\big)
+              \le 2\big(|A|+|M|+|\mathcal C|\big)+1 .
+\]
+Integrality proves the assertion.
+\end{proof}
+
+\paragraph{Why the actual sources suffice.}
+In a lost free test, the lifted window has no marks of either
+kind: mark counts pass to the cut child exactly. The change
+of the second bit requires an odd projected pair field by
+\eqref{eq:greylag-carry}. Thus this window is in $E_i$.
+All three pair colours at $i$ occur, so $H\ge3$.
+Also every source in any remaining direction of a child lifts
+to a source of the parent, by the four individual counts in
+\eqref{eq:kittiwake-source}. This still holds if extra masks
+were added to the child. Finally, if $j\ne i$ is pure (no
+ordinary singleton), $*\notin U_{ij}$: every term of the
+projected pair field on $i$ would be even at that star.
+
+\subsection{Building the two recursions}
+
+At first impose either test on the set of all mixed coordinates.
+Keep the surviving part $S$ of this original set, even if some
+coordinates in it have since become pure. Outside $S$ the
+ordinary sides remain pairs. Require every ticket to exclude
+stars on those outside axes. Thus $S=\varnothing$ is a stopping
+node. In both constructions issue nothing at a cut without all
+three pair colours; the inequality $H\ge 2a$ then suffices.
+
+\paragraph{Two rectangles.}
+Choose $i\in S$ by the first test. The hypothesis on all
+subsets survives in the children by lifting sources. When
+tricoloured, issue the two covering rectangles on the free
+branch, deleting $i$ and allowing exactly the three letters
+outside $S$. They cover all new failures by the source
+property. Every old ticket has $|P_i|\le2$, and for this
+cut $H\ge3$, so \eqref{eq:kittiwake-account} holds even
+if $i$ is no longer mixed.
+
+\paragraph{Three symbols.}
+Cut the first remaining coordinate $i$ in the order. When
+tricoloured, issue just one ticket, with sides $U_{ij}$ for
+all remaining axes $j$ as computed at the current node.
+These sides can only shrink compared to the initial displays.
+At any subsequent cut on $j$, at most one old ticket can have
+three symbols there. Otherwise let their issuing axes be
+$i<k<j$. The first ticket survived a star at $k$, since the
+second was issued. Thus the initial display $U_{ik}$ contained
+the star, contradicting the second test. Hence
+$\sum_P |P_j|\le2|\mathcal C|+1$; the one new ticket, when
+needed, is paid by $H\ge3$. This proves the rule throughout.
+
+\begin{proof}[Proof of Theorem~\ref{th:kittiwake}]
+To impose a test only on rich coordinates, induct on dimension
+with no initial tickets. If all mixed coordinates are rich,
+apply the corresponding construction above. Otherwise cut a
+nonrich mixed coordinate. As in Appendix~\ref{app:hoopoe}, add
+at most three masks to the free child using a smallest pair
+colour, none if a colour is absent. Richness and source
+membership lift, including through the mask addition. Thus the
+test on rich coordinates is inherited by the four filled
+children. When a payment is required $H=4$, so summation and
+rounding as in \eqref{eq:kittiwake-account} pay for it.
+\end{proof}
+
+\paragraph{A check on the difference between the tests.}
+The independent script checks an ordinary six-dimensional
+example with all six coordinates rich and all $30$ transverse
+displays equal to $\Sigma$. For each direction the $64$
+sources fall in two rectangles, each with $32$ words.
+This is a check on the first test, not a near-minimizer:
+the example has $116$ boxes. Neither test has been proved
+necessary for a cover to attain the bound.

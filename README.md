@@ -24,6 +24,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一组坐标上的双矩形障碍（[附录 EG](paper/kittiwake.tex)）
+
+称一个没有普通标记也没有掩码标记的星号窗口为方向 $i$ 的源，如果它在 $i$ 上是星号，且沿 $i$ 的四个普通标记数之和模 4 等于 2。每轴允许的符号为三个字母和星号。
+
+在富轴的每个非空子集 $S$ 中，若能选到一个方向 $i\in S$，使该方向所有源在 $S$ 上的投影落在两个矩形的并中（每个矩形在每轴至多用两个符号），就得到[严格下界](Ternary/KittiwakeBound.lean)。不要求联合见证图可分成小块。两个矩形可以在每条横轴上合起来覆盖四种符号，但同一个源必须整体落在其中一个矩形内。
+
+[反向结论](Ternary/KittiwakeModes.lean)：若普通双覆盖的盒数不超过 $2^d$，必有同一非空富轴集 $S$，其中每个方向至少需要五种不同源投影，并在至少两条横轴上各出现至少三种符号。附录还给出了[可逐支改变矩形的归纳规则](Ternary/KittiwakeRule.lean)和另一项三符号判据。仍未排除上述障碍。
+
 ## 完全双向三轴块的联合切分（[附录 EF](paper/jackdaw.tex)）
 
 仍用附录 EE 的富轴和共同见证箭头。如果能把富轴分成有序块，每块至多三个坐标，箭头只在块内或指向更低的块，那么有非空普通盒的混合覆盖就满足[严格下界 $n\ge 2^d+1$](Ternary/JackdawMain.lean)。不限制块数、跨块箭头数和单个坐标的出度。特别地，至多三个富轴时，块内六条箭头可以全部出现。
@@ -1171,7 +1179,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9353 个声明的公理依赖。8250 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，168 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，422 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9413 个声明的公理依赖。8306 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，168 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，426 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1198,6 +1206,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EG](paper/kittiwake.tex) proves a [strict bound by rectangular exceptions](Ternary/KittiwakeBound.lean). It uses the actual empty stars with an odd field. On every nonempty subset of the rich axes it suffices to find a direction whose sources, projected onto that subset, fit in two products of two-symbol sets. A violation needs [one common subset resisting every such choice](Ternary/KittiwakeModes.lean).
 
 [Appendix EF](paper/jackdaw.tex) proves the [strict bound for ranked blocks of up to three rich coordinates](Ternary/JackdawMain.lean), with unrestricted arrows within a block and arbitrarily many arrows to lower blocks. Its [joint cut](Ternary/JackdawPair.lean) uses both reverse witness arrows in a complete triple. This graph is not the parity projection graph.
 

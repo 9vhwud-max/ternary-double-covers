@@ -1209,6 +1209,61 @@ def _shared_triples(words, mass):
     return totals
 
 
+def kittiwake():
+    from collections import Counter
+    from itertools import product
+
+    # Each matched binary edge corresponds to two cells of the partition.
+    # Either replace them by a triangle, or rotate their one-axis partition.
+    d = 6
+    letters = range(3)
+    cuts = range(4)  # 3 denotes a star here
+    pair = [tuple(v for v in letters if v != j) for j in letters]
+    base = (pair[2], (2,))
+    A, used = [], set()
+    for i in range(d):
+        for code in (1, 30, 14, 5):
+            t = [0]*d
+            for j in range(d-1):
+                t[(i+j+1) % d] = code >> j & 1
+            for bit in (0, 1):
+                t[i] = bit
+                assert tuple(t) not in used
+                used.add(tuple(t))
+            s = [base[j] for j in t]
+            if code in (1, 30):
+                choices = pair
+            else:
+                k = int(code == 5)
+                choices = [pair[k], (k,)]*2
+            for u in choices:
+                s[i] = u
+                A.append(tuple(s))
+    for t in product((0, 1), repeat=d):
+        if t not in used:
+            A.extend([tuple(base[j] for j in t)]*2)
+    assert len(A) == 116 and len(used) == 48
+    hits, marks = Counter(), Counter()
+    for b in A:
+        hits.update(product(*b))
+        marks.update(product(*(z if len(z) == 2 else z+(3,) for z in b)))
+    assert len(hits) == 3**d and set(hits.values()) == {2}
+    assert len(marks) == 3712 and set(marks.values()) == {2}
+    for i in range(d):
+        row = Counter(b[i] for b in A)
+        assert min(row[z] for z in pair) >= 4 and row[(2,)] > 0
+        src = {x for x in product(cuts, repeat=d) if x[i] == 3 and marks[x] == 0
+               and sum(marks[x[:i]+(u,)+x[i+1:]] for u in cuts) % 4 == 2}
+        assert len(src) == 64
+        for j in range(d):
+            if i != j:
+                assert {x[j] for x in src} == set(cuts)
+                assert all(any(b[i] == z and len(b[j]) == 1 for b in A) for z in pair)
+        # Reconstruct the two full rectangles from their common binary pattern.
+        groups = Counter(tuple(x[j]//2 for j in range(d) if i != j) for x in src)
+        assert len(groups) == 2 and set(groups.values()) == {32}
+
+
 def jackdaw():
     from collections import Counter
     from itertools import combinations, product
@@ -6802,6 +6857,7 @@ if __name__ == "__main__":
     greylag()
     hoopoe()
     jackdaw()
+    kittiwake()
     linnet()
     kestrel()
     sora()
