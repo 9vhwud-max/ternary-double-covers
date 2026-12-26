@@ -20,7 +20,19 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 另有对任意正整数参数成立的[显式下界族](Ternary/PloverBound.lean)，其渐近系数可任意接近 24。
 
+如果重窗口足够少，另有[多出对数因子的条件下界](Ternary/HeronBound.lean)。
+
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 重窗口的数量与盒数（[附录 DZ](paper/heron.tex)）
+
+令 $N(v)$ 表示恰好与窗口 $v$ 交于一点的盒子个数，$H$ 为 $N(v)\ge4$ 的窗口数。每个重窗口只计一次。对任意正整数 $k$ 满足 $2k\le d+1$，[Lean 证明](Ternary/HeronGross.lean)给出
+$$42k\,4^d \le \big(27d+21k(1+2^k)\big) 2^d m + 14dk\,3^k H.$$
+
+* 若 $H=0$，取略小于 $\log_2 d$ 的 $k$，得到 $\liminf dm/(2^d\log_2 d)\ge14/9$。若只知道 $H=o(2^d m)$，仍有 $dm/2^d\to\infty$。
+* 反过来，若 $dm\le C\,2^d$，其中 $C$ 是正整数，且 $d\ge21C(1+2^C)$，则[至少有 $4^d/(d\,3^C)$ 个不同的重窗口](Ternary/HeronBound.lean)。
+
+证明在每个抽取的面板中[提取实际的全双元素侧盒族](Ternary/HeronWords.lean)，对没有重窗口的部分应用完整直线计数，再对[恰好抽取 $k$ 个坐标时失效的选择](Ternary/HeronFee.lean)计费。这不是无条件的对数改进。
 
 ## 任意维下界：渐近系数从 20 提到 24（[附录 DY](paper/plover.tex)）
 
@@ -1104,7 +1116,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 8942 个声明的公理依赖。7922 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，151 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，365 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9002 个声明的公理依赖。7974 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，153 个仅用 `propext` 和 `Quot.sound`，49 个仅用 `propext` 和 `Classical.choice`，371 个仅用 `propext`，1 个仅用 `Quot.sound`，454 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1131,6 +1143,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix DZ](paper/heron.tex) gives a [tradeoff with the number of distinct heavy windows](Ternary/HeronGross.lean). If no window has four marks, the lower bound gains a factor of order $\log d$. Conversely, a family with $dm/2^d$ bounded must have [at least a constant times $4^d/d$ heavy windows](Ternary/HeronBound.lean).
 
 [Appendix DY](paper/plover.tex) proves **$\liminf_{d\to\infty} d f(d)/2^d\ge24$**. The [Lean theorem](Ternary/PloverBound.lean) gives the explicit cutoff for every coefficient $24-1/n$. It compares [two product operators](Ternary/PloverLink.lean) on the same box occurrences and [bounds the cost of discarding axes](Ternary/PloverSample.lean). The cutoff is very large. The result does not give $f(d)\ge2^d$ in general.
 

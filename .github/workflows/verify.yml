@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7922
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 7974
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1041,8 +1041,16 @@ jobs:
           grep -Fxq "'Ternary.Plover.no_repeat' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Plover.sums' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Plover.axes_size' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 8942
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 8942
+          grep -Fxq "'Ternary.Heron.square' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Heron.mem_names' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Heron.simple_names' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Heron.pick_mul' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Heron.pick_const' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Heron.NoStar.step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Heron.row_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Heron.read_label' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 9002
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 9002
 
   independent-checks:
     runs-on: ubuntu-latest

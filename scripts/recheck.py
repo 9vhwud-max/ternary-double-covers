@@ -1209,6 +1209,45 @@ def _shared_triples(words, mass):
     return totals
 
 
+def heron():
+    # Exhaust the even all-pair lists with no duplicate in two axes.
+    from itertools import combinations, product
+    grid = list(product(range(3), repeat=2))
+    rows = [[int(x != a and y != b) for x, y in grid] for a, b in grid]
+    light, heavy = 0, 0
+    for subset in range(1 << len(rows)):
+        n = [sum(row[j] for i, row in enumerate(rows) if subset >> i & 1)
+             for j in range(len(grid))]
+        if any(x % 2 for x in n):
+            continue
+        h = sum(x >= 4 for x in n)
+        lines = [n[3*i:3*i+3] for i in range(3)] + [n[i::3] for i in range(3)]
+        # Complete support lines dominate live lines even without the cap.
+        F = sum(all(line) for line in lines)
+        assert sum(n) == 4*subset.bit_count()
+        if h:
+            heavy += 1
+        elif subset:
+            light += 1
+            assert 14*F <= 9*4*(subset.bit_count()-2)
+        assert 42*F <= 27*sum(n) + 14*2*9*h
+    assert light and heavy
+    # Check the deleted-axis bound against every choice of one ticket.
+    for d in range(1, 10):
+        for k in range(1, (d+1)//2+1):
+            rsets = list(combinations(range(d), k-1))
+            ksets = list(combinations(range(d), k))
+            for i in range(d):
+                reduced = [tuple(x for x in a if x != i) for a in ksets if i in a]
+                assert len(set(reduced)) == len(reduced)
+                assert set(reduced) <= set(rsets) and len(rsets) <= 2*len(reduced)
+                assert k*len(ksets) == d*len(reduced)
+    for c in range(1, 50):
+        d = 21*c*(1+2**c)
+        assert 27*d + 21*c*(1+2**c) == 28*d
+        assert 42*c - 28*c == 14*c
+
+
 def plover():
     # Independent small checks of the two kernels and the integer envelope.
     from itertools import product
@@ -6439,6 +6478,7 @@ if __name__ == "__main__":
     tanager()
     shrike()
     plover()
+    heron()
     linnet()
     kestrel()
     sora()

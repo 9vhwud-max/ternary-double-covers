@@ -1,0 +1,134 @@
+\clearpage
+\section{A tradeoff with the number of heavy windows}\label{app:heron}
+
+Use \emph{unweighted} windows here. A mark is an occurrence of
+a box meeting a window in exactly one point. Let $N(v)$ count
+the marks at $v$, and write
+\[
+      W=4^d,\qquad M=\sum_v N(v)=2^d m,\qquad
+      H=\#\{v:N(v)\ge4\}.
+\]
+The quantity $H$ counts distinct windows. A window with a large
+number of marks still contributes only one to $H$.
+
+\begin{theorem}\label{th:heron}
+For every exact double cover and integer $k\ge1$ with $2k\le d+1$,
+\begin{equation}\label{eq:heron-storm}
+ \boxed{\displaystyle
+   42kW\le \big(27d+21k(1+2^k)\big)M+14dk\,3^kH .}
+\end{equation}
+In particular, if $t\ge1$ is an integer,
+\begin{equation}\label{eq:heron-small}
+ d\ge21tk(1+2^k),\qquad 14tk\,3^k H\le M
+ \quad\Longrightarrow\quad
+             42tk\,2^d\le(27t+2)d m.
+\end{equation}
+Conversely for every positive integer $C$,
+\begin{equation}\label{eq:heron-large}
+ d\ge21C(1+2^C),\qquad d m\le C\,2^d
+ \quad\Longrightarrow\quad 4^d\le d\,3^C H .
+\end{equation}
+\end{theorem}
+
+Thus along any sequence with $d\to\infty$ and $H=o(M)$
+one has $dm/2^d\to\infty$: use~\eqref{eq:heron-small} with
+$t=1$ and any fixed $k$. If every window has at most two marks,
+the improvement is at least logarithmic:
+\begin{equation}\label{eq:heron-log}
+        \liminf_{d\to\infty}\frac{d m}{2^d\log_2 d}
+                 \ \ge\ \frac{14}{9}.
+\end{equation}
+Indeed take $k=\lfloor(1-\epsilon)\log_2 d\rfloor$ in
+\eqref{eq:heron-storm} for any fixed $0<\epsilon<1$.
+Then $k(1+2^k)=o(d)$, and one can let $\epsilon$ decrease to zero.
+More generally the same conclusion holds if $H/M=O(d^{-\log_2 3})$,
+since $k3^k H/M=o(1)$ with this choice.
+These are conditional improvements: the original multiplicity
+condition bounds $N$ at point windows but does not give the cap
+at all windows.
+
+\subsection{A partial double cover inside a panel}
+
+As in Appendix~\ref{app:plover}, choose a set $I$ of axes, now
+of fixed cardinality $k$. Partition the windows into panels by
+their symbols off $I$. Within a panel let $J\subseteq I$ be the
+clean axes: for $i\in J$ no window on the panel having a star at
+$i$ has a mark. Write $u=|J|$, and let $Y_I(v)$ be twice the
+number of live directions of $v$ in $J$. A direction $i$ is live
+when $v_i$ is a letter and the parent with a star there has no
+marks but has an odd number of $i$-edges. All three children
+then have at least two marks.
+
+Fix also the symbols on $I\setminus J$. Windows with any star
+on $J$ have $Y_I=N=0$. On the remaining ternary grid retain
+every occurrence marking at least one grid point. It has pair
+sides on $J$, and its marks on this grid are exactly the points
+of the corresponding all-pair box. Indeed off $J$ its trace has
+size one, and on $J$ the only requirement is to avoid its omitted
+letters. This gives an actual list of omission words, with
+multiplicities, say of length $b$.
+
+If there is no heavy window on the grid, the list is a partial
+double cover: $N$ is even and is at most two. Let $F$ count the
+complete lines of its support, over all axes of $J$. For $b>0$,
+Theorem~\ref{th:tilia} and the sharp line bound of
+Appendix~\ref{app:tilia} give $14F\le9(b-2)2^u$.
+Since a live direction can be counted at most three times per
+complete line,
+\[
+          7\sum_{\rm grid}Y_I\le42F\le27\sum_{\rm grid}N.
+\]
+For $b=0$ the same final inequality holds. If there is a heavy
+window, use simply $Y_I\le2k$ at each of the $3^u$ points and
+charge $14k\,3^k$ to one such window. Summing disjoint grids
+and panels proves
+\begin{equation}\label{eq:heron-panel}
+                7\sum_v Y_I(v)\le27M+14k\,3^k H.
+\end{equation}
+In Lean, changing all the letters of $J$ at every starting window
+repeats each grid sum $4^u$ times; this common factor cancels.
+
+\subsection{Fixed-size sampling and the lost direction}
+
+Write $B_R(v)$ for the indicator that some window agreeing with
+$v$ off $R$ has a mark. Compared to the general weighted estimate
+of Appendix~\ref{app:plover}, one saves an exponential factor here:
+\[
+                    2\sum_v B_R(v)\le2^{|R|}M.
+\]
+In fact any nonempty panel in these directions contains two marks
+at some window by evenness. Each of their two occurrences marks at
+exactly $2^{|R|}$ windows inside that panel, since each side has
+two possible symbols. The panel contains $4^{|R|}$ windows in all.
+
+Choose one odd starred direction at each empty window, once and
+for all. Write $S$ for the number of such windows and $S_I$
+for the number whose chosen direction belongs to $I$. Then
+$S\ge W-M/2$. Among the $S_I$ choices count as failures those
+for which $B_{I\setminus\{i\}}(v)=1$ with $i$ the chosen axis.
+Their number is $E_I$. For every nonfailure $i$ is clean and
+live at the three children. Thus
+\[
+                 6S_I\le\sum_v Y_I(v)+6E_I.
+\]
+Put $A=\binom{d-1}{k-1}$. Summing over the $k$-subsets gives
+\[
+ \sum_I S_I=AS,\qquad
+ 2\sum_I E_I\le 2\sum_{|R|=k-1}\sum_v B_R(v)
+             \le\binom d{k-1}2^{k-1}M\le2A\,2^{k-1}M .
+\]
+For the first inequality, a given $R,v$ can occur at most once:
+$v$ determines $i$ and then $I=R\cup\{i\}$. The last comparison
+uses $2k\le d+1$. In particular we do not need independence of
+axis choices at different windows.
+
+Using~\eqref{eq:heron-panel} now gives
+\[
+ 42A(W-M/2)\le\binom dk(27M+14k\,3^k H)+42A\,2^{k-1}M .
+\]
+Multiply by $k/A$ to obtain~\eqref{eq:heron-storm}.
+Under the two hypotheses in~\eqref{eq:heron-small}, multiply
+by $t$ and charge each of the last two costs to $dM$.
+For~\eqref{eq:heron-large} use $k=C$; the coefficient of $M$
+is at most $28d$, so this term is at most $28CW$.
+This proves Theorem~\ref{th:heron}.

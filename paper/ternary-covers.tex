@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 25 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 26 December 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -54,10 +54,10 @@ pair-support table up to coordinate permutation.
 
 In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
 and $\liminf_{d\to\infty}d f(d)/2^d\ge24$.
-On a set of axes where every contributing box has a pair,
-we compare ternary averaging with a reversible walk on the
-marks of one box. Randomly choosing the axes bounds the cost
-of exceptions without assumptions about the cover.
+The proof compares two product walks on random sets of axes.
+If at most two boxes meet any window (a product of singletons
+or full sides) in exactly one point each, the lower bound
+improves by a logarithmic factor.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -331,6 +331,10 @@ $(d+80) f(d)\ge20\cdot2^d$ without a structural hypothesis.
 Appendix~\ref{app:plover} compares two product averaging operators
 on the same box occurrences. It improves the asymptotic leading
 coefficient from $20$ to $24$, with a large explicit cutoff.
+Appendix~\ref{app:heron} counts distinct windows with at least
+four marks. With few such windows the bound improves by a
+logarithmic factor; the sparsity hypothesis is essential to
+the argument.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -780,5 +784,6 @@ different directions through the same window.
 \input{tanager.tex}
 \input{shrike.tex}
 \input{plover.tex}
+\input{heron.tex}
 \input{verification.tex}
 \end{document}
