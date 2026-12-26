@@ -205,10 +205,12 @@ import Ternary.GannetSharp
 import Ternary.FulmarUniform
 import Ternary.GreylagBlocks
 import Ternary.HoopoeBound
+import Ternary.JackdawMain
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Jackdaw.filled`: strict bound for rich witness coordinates ranked in blocks of three. See `paired` for the joint cut and `strict` for double covers.
 * `Ternary.Hoopoe.filled`: strict threshold when the rich-axis graph has outdegree at most one. See `sparse` for arbitrary pair-type sparse lists.
 * `Ternary.Greylag.blocks`: a strict bound at every head width. See `induction_bound` and `ordered_bound` for the carry criterion.
 * `Ternary.Fulmar.thirteen`: head blocks of width at most thirteen, arbitrary tails and masks. See `union_bound` and `uniform_floor`.

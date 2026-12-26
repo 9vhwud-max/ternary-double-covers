@@ -1209,6 +1209,58 @@ def _shared_triples(words, mass):
     return totals
 
 
+def jackdaw():
+    from collections import Counter
+    from itertools import combinations, product
+
+    letters = range(3)
+    pairs = list(combinations(letters, 2))
+    one, pair = (2,), (0, 1)
+    sides = [(v,) for v in letters]+pairs
+
+    # One witness per first-axis pair, plus any two extra rows.
+    # Check the occurrence lemma even when some columns are singletons.
+    samples = 0
+    for t in product(sides, repeat=3):
+        seed = list(zip(pairs, t))
+        for x, y in product(sides, repeat=2):
+            rows = seed+[(one, x), (pair, y)]
+            if len({b for a, b in rows}) <= 1:
+                continue
+            variable = {v for v in letters if len({b for a, b in rows if v in a}) >= 2}
+            assert any(set(a) <= variable for a, b in rows)
+            samples += 1
+    assert samples == 6**5-6
+
+    # Two complete bidirected triples with all nine cross-rank arrows.
+    # Each tail cell selects one full direction on a head of length six.
+    A, M = [], []
+    for index, tail in enumerate(product((one, pair), repeat=5)):
+        i = index % 6
+        template = [one if j//3 <= i//3 else pair for j in range(6)]
+        for s in pairs:
+            template[i] = s
+            A.append(tuple(template)+tail)
+        for cell in product((one, pair), repeat=6):
+            if any(cell[j] != template[j] for j in range(6) if i != j):
+                M.append(cell+tail)
+    assert (len(A), len(M)) == (96, 1984)
+    hits = Counter()
+    for L, c in ((A, 1), (M, 2)):
+        for b in L:
+            for x in product(*b):
+                hits[x] += c
+    assert len(hits) == 3**11 and set(hits.values()) == {2}
+    for i in range(11):
+        row = Counter(b[i] for b in A)
+        assert (min(row[s] for s in pairs) >= 4 and row[one] > 0) == (i < 6)
+    arrows = {(i, j) for i, j in product(range(6), repeat=2)
+              if all(any(b[i] == s and len(b[j]) == 1 for b in A) for s in pairs)}
+    assert len(arrows) == 21
+    assert arrows == {(i, j) for i, j in product(range(6), repeat=2)
+                      if i != j and i//3 >= j//3}
+
+
 def hoopoe():
     from itertools import combinations, product
     from collections import Counter
@@ -6749,6 +6801,7 @@ if __name__ == "__main__":
     fulmar()
     greylag()
     hoopoe()
+    jackdaw()
     linnet()
     kestrel()
     sora()

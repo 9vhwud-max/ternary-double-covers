@@ -1,0 +1,132 @@
+\clearpage
+\section{Ranked triples of rich coordinates}\label{app:jackdaw}
+
+Keep the rich coordinates and the arrows $i\leadsto j$ of
+Appendix~\ref{app:hoopoe}. A coordinate is mixed when it has
+at least one ordinary singleton. A rich coordinate is mixed
+and has at least four occurrences of each pair colour.
+Here a rank means an integer label of a coordinate, not the
+number of pairs in a box.
+
+\begin{theorem}\label{th:jackdaw}
+Let $A$ be even and $(A,M)$ filled. Suppose the rich coordinates
+can be ranked with at most three of each rank, so that
+\[
+   i,j\text{ rich},\quad i\leadsto j
+                      \quad\Longrightarrow\quad f(j)\le f(i).
+\]
+Then $|A|+|M|\ge 2^d+[A\ne\varnothing]$. In particular the
+strict bound applies to mixed covers with a nonempty ordinary
+list and to double covers under this hypothesis.
+\end{theorem}
+
+Thus a block of three may have all six internal arrows, and
+there is no bound on the number of arrows to earlier blocks.
+Even three rich coordinates already allow configurations not
+covered by the preceding outdegree bound.
+
+\paragraph{The difficulty with three.}
+As in Appendix~\ref{app:hoopoe}, first prove the result with
+a ranking on \emph{all mixed} coordinates. Ranks can be inherited
+under any cut since witnesses lift. Let
+\[
+       T=2^d,\qquad K=|A|+|M|-T,\qquad a=[A\ne\varnothing].
+\]
+For any cut, $\sum_u K_u=2K$. Put $H=\sum_u a_u$, where
+the subscript denotes the corresponding child.
+We have $H\ge 2a$, and $H\ge3$ whenever two different sides
+occur on the cut axis. A tricoloured axis with a singleton
+gives $H=4$.
+
+With all tests, or with the point tests omitted, the desired
+inequality is $K\ge a-e$, with $e=0,1$ respectively. When
+cutting a tricoloured mixed coordinate, the three letter children
+give $\sum_v K_v\ge3(1-e)$. Thus it suffices to have
+$K_*\ge-1$, by integrality. But on cutting $i$ from a lowest
+rank $\{i,j,k\}$ we might lose \emph{all} tests whose remaining
+stars are contained in $\{j,k\}$. Charging one unit each for
+the four possible star sets would only give $K_*\ge-3$.
+
+\paragraph{The joint cut.}
+We prove the following auxiliary bounds simultaneously with the
+two main bounds, always for even ordinary lists with a ranking
+on all mixed coordinates. A restriction on outgoing arrows in
+these bounds concerns all coordinates, not just the mixed ones.
+A test \emph{outside} $S$ is a test with at least one star in a
+direction outside $S$.
+
+\begin{enumerate}
+\item If $i$ has no outgoing arrow, tests outside $\{i\}$ give
+$K\ge a-2$, and $K\ge0$ if the sides on $i$ vary. In fact
+cut $i$. All children pass all nonpoint tests, by
+\eqref{eq:hoopoe-witness}. Thus $2K\ge H-4$.
+\item The bound $K\ge a-2$ on tests outside $\{i\}$ still
+holds if $i$ has at most one target $j$, and $j$ has no target
+other than possibly $i$. Cut $i$ as before. The letter children
+need allowance one each. The free child may need allowance two,
+by the preceding case at $j$ after deleting $i$. Thus
+$2K\ge H-5$, which suffices.
+\item Suppose $i,j$ are tricoloured, distinct and have no
+targets outside $\{i,j\}$. With just the tests outside
+$\{i,j\}$, one has $K\ge-1$.
+\end{enumerate}
+
+For the third assertion cut $i$ first. In each child the tests
+outside $\{j\}$ hold, and $j$ has no remaining target.
+Thus the first assertion applies in each child.
+
+There is one ordinary occurrence $B$ such that \emph{every}
+letter of its $i$-side gives a child with varying $j$-sides.
+Indeed, otherwise choose for each occurrence a letter in its
+$i$-side giving a constant $j$-side in that child. Any two
+chosen letters belong to a common pair, which actually occurs
+at $i$. That occurrence connects the two constant values, so
+the original $j$-sides must all agree, a contradiction.
+
+Put $s=|B_i|$. Every letter child is nonempty, since $i$ is
+tricoloured. For the $s$ indicated children $K_v\ge0$, and
+for the rest $K_v\ge-1$. Moreover $K_*\ge-s$: when $s=1$,
+$B$ itself survives into the free child, and when $s=2$
+the weaker bound suffices. Consequently
+\[
+               2K=\sum_v K_v+K_*
+                    \ge -(3-s)-s=-3,
+\]
+so $K\ge-1$. This is where using the \emph{same} occurrence
+in several children matters.
+
+\paragraph{Using the reverse arrows.}
+All these inductions start in dimension zero, where only
+the main bounds apply and are immediate. In positive dimension
+with no mixed coordinate the main bounds follow from
+Appendix~\ref{app:hoopoe}. Otherwise take the mixed coordinates
+of least rank. Their set is closed under outgoing arrows,
+because every target has a singleton.
+
+If one of them has at most one target, cut it. Any remaining
+target in this rank has at most one further target, which in
+turn can point only back, so the second auxiliary bound gives
+$K_*\ge-1$ when the cut axis is tricoloured. With no target
+only the point tests can be lost. If a colour is absent, no
+test is lost on the free child; then $2K\ge H-3e$ and $H\ge2a$
+suffice.
+
+Otherwise this lowest rank consists of exactly three coordinates
+with all six arrows. Cut one of them, say $i$. In the free
+child the tests outside $\{j,k\}$ pass. By $j\leadsto i$, each
+pair colour on $j$ occurs with a singleton at $i$ and hence
+survives this very cut. Likewise $k\leadsto i$ supplies all
+three colours at $k$. Neither has a target outside $\{j,k\}$.
+The third auxiliary bound now gives $K_*\ge-1$, completing
+the simultaneous induction.
+
+\begin{proof}[Proof of Theorem~\ref{th:jackdaw}]
+It remains to reduce from a ranking on rich coordinates only.
+The full test suffices throughout this reduction. Whenever
+a mixed coordinate is not rich, use the last step of
+Appendix~\ref{app:hoopoe}: pay at most three masks on the
+free child if tricoloured, and none otherwise. Richness and
+arrows lift from any child, so all four children inherit the
+ranking on rich coordinates. Induct on dimension, applying the
+result just proved when all mixed coordinates are rich.
+\end{proof}

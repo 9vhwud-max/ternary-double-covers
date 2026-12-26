@@ -24,6 +24,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 完全双向三轴块的联合切分（[附录 EF](paper/jackdaw.tex)）
+
+仍用附录 EE 的富轴和共同见证箭头。如果能把富轴分成有序块，每块至多三个坐标，箭头只在块内或指向更低的块，那么有非空普通盒的混合覆盖就满足[严格下界 $n\ge 2^d+1$](Ternary/JackdawMain.lean)。不限制块数、跨块箭头数和单个坐标的出度。特别地，至多三个富轴时，块内六条箭头可以全部出现。
+
+关键是[同时切分两个方向](Ternary/JackdawPair.lean)。在最低块的完全双向三角形中，切掉一个方向后，其余两条轴各有三种双元素侧留下。利用同一个普通盒在多个固定切片中强制产生的变化，可以在只检查含块外星号的窗口时，把子问题的亏损控制在 1 以内。
+
+此处的箭头以实际盒子为见证，并非投影奇偶图中的箭头。一般情形仍没有证明所有富轴都能这样分块。
+
 ## 三种颜色的共同见证（[附录 EE](paper/hoopoe.tex)）
 
 只看普通盒。把既有单元素侧、又有三种双元素侧且**每种都至少出现 4 次**的坐标叫作富轴。在富轴之间，从 $i$ 向 $j$ 画箭头，当且仅当 $i$ 上的每一种双元素侧，都能在某个 $j$ 上取单元素侧的盒中找到。三种侧可以用不同的盒作见证。
@@ -1163,7 +1171,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9307 个声明的公理依赖。8211 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，163 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，420 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 9353 个声明的公理依赖。8250 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，168 个仅用 `propext` 和 `Quot.sound`，50 个仅用 `propext` 和 `Classical.choice`，422 个仅用 `propext`，1 个仅用 `Quot.sound`，462 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1190,6 +1198,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EF](paper/jackdaw.tex) proves the [strict bound for ranked blocks of up to three rich coordinates](Ternary/JackdawMain.lean), with unrestricted arrows within a block and arbitrarily many arrows to lower blocks. Its [joint cut](Ternary/JackdawPair.lean) uses both reverse witness arrows in a complete triple. This graph is not the parity projection graph.
 
 [Appendix EE](paper/hoopoe.tex) gives a [strict mixed bound](Ternary/HoopoeBound.lean) from joint singleton witnesses. Call an axis rich if it has an ordinary singleton and each of the three pair types occurs at least four times. Draw an arrow between rich axes when each pair type on the first occurs with a singleton on the second. Outdegree at most one suffices; directed cycles are allowed. This also settles every pair-type sparse list, with no size limit, even for the weaker filling tests.
 
