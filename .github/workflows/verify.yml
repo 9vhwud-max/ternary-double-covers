@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9007
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9065
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1375,8 +1375,21 @@ jobs:
           grep -Fxq "'Ternary.Yellowleg.even_abs' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Yellowleg.flip_sum_all' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Yellowleg.inv_part' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 10361
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10361
+          grep -Fxq "'Ternary.Auk.tint_unique' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.Firm.sub' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.allow_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.ink3' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.other_two' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.last_ink' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.sum3_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Auk.inside' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.home' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.read_tile' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.tile_i' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.tile_j' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Auk.tile_k' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10432
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10432
 
   independent-checks:
     runs-on: ubuntu-latest

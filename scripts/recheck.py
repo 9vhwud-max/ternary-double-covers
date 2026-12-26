@@ -1209,6 +1209,80 @@ def _shared_triples(words, mass):
     return totals
 
 
+def auk():
+    from itertools import product, combinations, permutations
+    C = range(3)
+    grid = list(product(C, repeat=3))
+    unit = {v: 1 << i for i, v in enumerate(grid)}
+    mask = [sum(unit[v] for v in grid if all(x != y for x, y in zip(v, w)))
+            for w in grid]
+
+    def change(v, i, a):
+        return v[:i]+(a,)+v[i+1:]
+
+    def line(v, i):
+        return sum(unit[change(v, i, a)] for a in C)
+
+    def gap(v, i, k, m):
+        p = [a for a in C if m & line(change(v, k, a), i) != line(change(v, k, a), i)]
+        assert len(p) == 1 and p[0] != v[k]
+        return p[0]
+
+    def door(v, j, k, m):
+        return not m & line(v, j) and any(m & line(change(v, k, a), j)
+                                         == line(change(v, k, a), j) for a in C)
+
+    answers = [0]*7
+    pins = twoway = doors = 0
+    # Each word contributes eight hits, so n <= 6. A duplicate
+    # excludes any third word: any two pair boxes intersect.
+    for n in range(7):
+        sets = [(i, i) for i in range(27)] if n == 2 else []
+        for s in combinations(range(27), n):
+            odd = 0
+            for i in s:
+                odd ^= mask[i]
+            if not odd:
+                sets.append(s)
+        for s in sets:
+            m = 0
+            for i in s:
+                m |= mask[i]
+            if m.bit_count() != 4*n:
+                continue
+            answers[n] += 1
+            for v in grid:
+                for j in C:
+                    r = sum(door(v, j, k, m) for k in C if k != j)
+                    assert r <= 1
+                    doors += r
+                if not all(m & line(v, i) == line(v, i) for i in C):
+                    continue
+                for i, j, k in permutations(C):
+                    t = gap(v, i, k, m)
+                    if t != gap(v, j, k, m):
+                        continue
+                    pins += 1
+                    layers = [{(w[i], w[j]) for w in grid if w[k] == r and m & unit[w]}
+                              for r in C]
+                    a0, a1 = [r for r in C if r != t]
+                    assert len(layers[t]) == 4 and len(layers[a0]) == 8
+                    assert layers[a0] == layers[a1]
+                    u = change(v, k, t)
+                    a, = [x for x in C if not m & unit[change(u, i, x)]]
+                    b, = [x for x in C if not m & unit[change(u, j, x)]]
+                    p = change(u, i, a)
+                    q = change(u, j, b)
+                    assert not m & (line(p, j) | line(q, i))
+                    good = (door(p, j, k, m) and bool(m & line(p, i)),
+                            door(q, i, k, m) and bool(m & line(q, j)))
+                    assert any(good)
+                    twoway += all(good)
+    assert answers == [1, 0, 27, 27, 81, 162, 36]
+    assert (pins, twoway, doors) == (2592, 0, 2268)
+    print(f"auk: {sum(answers)} light grids, {pins} rigid pins, {doors} single openings OK")
+
+
 def zosterops():
     from itertools import product
     from random import Random
@@ -7688,6 +7762,7 @@ if __name__ == "__main__":
     warbler()
     yellowleg()
     zosterops()
+    auk()
     linnet()
     kestrel()
     sora()

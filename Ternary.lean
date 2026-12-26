@@ -220,10 +220,12 @@ import Ternary.VeeryPeak
 import Ternary.WarblerNecessary
 import Ternary.YellowlegSharp
 import Ternary.ZosteropsBound
+import Ternary.AukQuartet
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Auk.force`: rigid opening witnesses and the three-axis collision obstruction.
 * `Ternary.Zosterops.eventual`: unrestricted threshold for every rational below 24 + 16/1235.
 * `Ternary.Yellowleg.sharpness`: genuine covers attaining square-root directional loss.
 * `Ternary.Warbler.square_bound`: a width-independent square-sum estimate on actual contacts.

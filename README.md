@@ -24,6 +24,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三轴切片的刚性与唯一开启方向（[附录 EU](paper/auk.tex)）
+
+对同一面板，若每个变动轴取星号时都没有标记，且每窗至多两个标记，则一条空线**至多被一个横向坐标的改变变为满线**。否则按两个方向分别计数，同一三维网格至少有 24 个、至多有 22 个正位置。
+
+反过来，若同一点有四条活跃轴，则每一条都必须在面板内开启某条空线。[二色构造](Ternary/AukForce.lean)只使用两轴平面上的唯一空位；两轴同色时，[平行层的实际共同遗漏计数](Ternary/AukRigid.lean)强迫三个层的大小是 4、8、8，两个八点层完全相同，且恰有一个候选方向开启。[面板定理](Ternary/AukQuartet.lean)适用于任意维。证明不靠枚举；另用 334 个有标号的轻网格交叉检查。
+
 ## 重窗口与同向切片联合计费（[附录 ET](paper/zosterops.tex)）
 
 不限制投影图、重窗口数量或盒子形状。对 $a\ge1$，令 $A=37070a+18444$、$B=18525a+18444$，[有限维不等式与任意有理逼近](Ternary/ZosteropsBound.lean)给出
@@ -1319,7 +1325,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10361 个声明的公理依赖。9007 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，220 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，570 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10432 个声明的公理依赖。9065 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，221 个仅用 `propext` 和 `Quot.sound`，52 个仅用 `propext` 和 `Classical.choice`，582 个仅用 `propext`，3 个仅用 `Quot.sound`，509 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1346,6 +1352,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EU](paper/auk.tex) proves [uniqueness of the opening direction of an empty line](Ternary/AukQuartet.lean) on clean light panels. Four live axes force openings via a [rigid pair of identical punctured planes](Ternary/AukRigid.lean).
 
 [Appendix ET](paper/zosterops.tex) proves **$\liminf d f(d)/2^d\ge24+16/1235$** without assumptions. It [charges quiet sections and live heavy incidences simultaneously](Ternary/ZosteropsPurchase.lean) and provides a [dimension threshold for each smaller rational coefficient](Ternary/ZosteropsBound.lean).
 

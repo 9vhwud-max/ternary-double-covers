@@ -1,0 +1,130 @@
+\clearpage
+\section{Rigid openings on three axes}\label{app:auk}
+
+The following test uses the \emph{same} list of occurrences
+in parallel sections. It will allow us to bound how often
+a local configuration can be used in a count across panels.
+
+Use $N$ for the number of marks at a window. A panel fixes
+all coordinates except a set $I$ of axes. An axis is clean
+if every window of the panel with a star on that axis has
+$N=0$. Call the panel clean and light if all its axes are
+clean and $N\le2$ everywhere on it. Thus $N$ is either $0$
+or $2$ by parity. In this appendix, lines use only the three
+letters on the varying axis. A full line has a mark at all
+three positions, an empty line at none. A live axis at $x$
+has a letter at $x$, and its star parent has no marks and an
+odd number of edges in that direction. The three children
+then all have at least two marks, so the line is full.
+
+At a window $v$ with letters on $j,k$, say that $k$ \emph{opens}
+$j$ if the $j$-line through $v$ is empty but changing $v_k$
+can make it full. Other coordinates stay fixed. A witness
+$(v;i,j,k)$ additionally has a letter on $i$ and at least one
+mark somewhere on the $i$-line through $v$. The three axes
+must be distinct.
+
+\begin{theorem}\label{th:auk}
+In a clean light panel of an exact double cover:
+\begin{enumerate}
+\item For an empty $j$-line at most one transverse axis opens it.
+\item Fix a window $x$ and a live axis $k$ there. The other live
+axes admit a two-colouring such that any two distinct axes $i,j$
+of the same colour force a witness $(v;i,j,k)$ or $(v;j,i,k)$.
+Only $i,j,k$ need be changed from $x$ to $v$.
+\end{enumerate}
+In particular, each of four live axes at a common window
+must open a line somewhere on the panel.
+\end{theorem}
+
+The two parts are local in different ways. For the first,
+to exclude two openings $k,l$ one needs only the $j,k,l$
+panel at $v$ to be clean and light. For the second, the colour
+of $i$ depends only on the $i,k$ plane at $x$, and the proof
+for a particular pair needs only the $i,j,k$ panel at $x$ to
+be clean and light. These smaller panels need not coincide.
+
+\subsection{A shared omission count}
+
+Take three clean axes. On their letter grid the marks come
+from a list of all-pair boxes: an occurrence contributing a
+mark somewhere on the grid cannot use a singleton on a clean
+axis, since changing that letter to a star would preserve the
+mark. Keep just the contributing occurrences and record the
+omitted letter on each of the three axes. Every such occurrence
+marks exactly the positions avoiding its three omissions.
+
+Write $F=N/2$ on a light grid. On a plane with the last letter
+fixed, let $m$ be the number of retained words, $P$ the
+restriction of $F$, and $R_a,C_b$ the sums in row $a$ and
+column $b$. Write $v_{ab}$ for the number of retained words
+omitting $a,b$ on the two free axes. Then
+\begin{equation}\label{eq:auk-plane}
+ |P|=2m,\qquad v_{ab}+R_a+C_b=m+2P(a,b).
+\end{equation}
+Here $|P|$ is the sum of its nine entries. Each retained word
+contributes four hits and contributes two on any row or column
+it meets. Inclusion-exclusion gives the second identity. A
+nonempty line has at least two occupied positions. Moreover,
+writing $v_{ab}(t)$ for the counts across parallel planes,
+\begin{equation}\label{eq:auk-link}
+       2v_{ab}(t)\le\sum_{z\in\A}v_{ab}(z).
+\end{equation}
+Indeed each word survives at exactly two letters. This is
+where separate plane tests would lose information.
+
+Every plane has at most eight occupied positions, since $|P|$
+is even. Two intersecting full lines force exactly eight:
+each of the other two parallel lines has at least two occupied
+positions, giving at least seven. In an eight-point plane
+$v_{ab}\le1$. More precisely it is one exactly when the unique
+hole lies on exactly one of row $a$ and column $b$, by
+\eqref{eq:auk-plane}.
+
+\subsection{A collision would require twenty-four positions}
+
+Suppose $k$ and $l$ both open $j$ at $v$. At each fixed
+$j$-letter, the $k,l$ plane has a hole at $(v_k,v_l)$,
+with both lines through the hole containing two occupied
+positions: each contains at least one by the respective
+opening, and neither is full. Equation~\eqref{eq:auk-plane}
+gives $m\ge4$, hence eight occupied positions on each of these
+three planes. This requires $24$ in total. But at $l=v_l$
+there are precisely six, and the other two $l$-planes have
+at most eight each. The resulting upper bound of $22$ proves
+the first assertion.
+
+\subsection{The forced orientation}
+
+For $i,k$ live at $x$, colour $i$ by the $k$-letter of the
+only hole on the $i,k$ plane at $x$. There are just two choices,
+since this letter differs from $x_k$. Suppose $i,j$ have the
+same colour $c$. Denote the other two $k$-letters by $z=x_k$
+and $t$. In the $i,j$ planes at $z,t$ both lines through
+$(x_i,x_j)$ are full, so each plane has eight occupied positions.
+
+At $c$, the point $(x_i,x_j)$ is occupied but its two lines
+have holes, say at $(a,x_j)$ and $(x_i,b)$. Thus $R_{x_i}=
+C_{x_j}=2$. This plane cannot have eight occupied positions,
+so $m\le3$. By~\eqref{eq:auk-plane} at the two holes,
+$R_a,C_b\le1$. Both must be zero. Only a $2$ by $2$ rectangle
+remains; the two lines through the occupied point force all
+four positions. Hence $m=2$ and $v_{ab}(c)=2$.
+
+By~\eqref{eq:auk-link}, $v_{ab}(z)=v_{ab}(t)=1$. Thus in
+each of these planes exactly one of row $a$ and column $b$
+is full, and the other has size two. In fact the planes are
+identical. Their holes must lie in that row or column, which
+are empty at $c$. Along $k$ a single occupied letter is
+impossible, so the holes agree. In particular, if row $a$
+opens, take $v=(a,x_j,c)$ in the displayed axes; the
+$i$-line hits $(x_i,x_j,c)$. If column $b$ opens, take
+$v=(x_i,b,c)$ and exchange $i,j$. This proves the second
+assertion. The last assertion follows by applying the
+two-colouring to the three other live axes.
+
+For example the omission list $000,001,012,122,222$ at
+$x=(1,1,0)$ has successive plane sizes $8,8,4$. The two holes
+give $a=b=0$ at $c=2$. Row zero and column zero then have
+sizes $2,3$ at $z=0$, illustrating why one should ask for
+one opening, not both. No enumeration is needed for the proof.
