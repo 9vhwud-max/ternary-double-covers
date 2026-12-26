@@ -1209,6 +1209,72 @@ def _shared_triples(words, mass):
     return totals
 
 
+def dotterel():
+    from collections import defaultdict
+    from itertools import product
+
+    # Test the grid density lemma on *every* small relation of two or three arguments.
+    tables = 0
+    for d, r in [(3, 2), (2, 3)]:
+        tuples = list(product(range(d), repeat=r))
+        samples = list(product(range(d), repeat=2))
+        needed = [sum(1 << tuples.index(t) for t in set(product(*A)))
+                  for A in product(samples, repeat=r)]
+        for mask in range(1 << len(tuples)):
+            g = sum((mask & z) == z for z in needed)
+            assert d**(2*r)*mask.bit_count()**(2**r) <= d**(r*2**r)*g
+            tables += 1
+
+    # Four marked pairs on a two-star section, with genuine exterior completions.
+    # Digits are singletons and a,b,c denote pairs omitting 0,1,2 respectively.
+    boxes = (
+        "00ab 01ac 02ba 10ca 0c00 0c00 c200 c200 1c00 1c00 2c00 2b00 2a00 "
+        "0c01 0c01 c201 1c01 1a01 2c01 2b01 2a01 0c02 0c02 c202 1c02 1a02 "
+        "2c02 2b02 2a02 0c10 c210 c210 1c10 1c10 2c10 2b10 2a10 0c11 0b11 "
+        "c211 1c11 1a11 2c11 2b11 2a11 0c12 0a12 c212 1c12 1a12 2c12 2b12 "
+        "2a12 0c20 c220 c220 1c20 1c20 2c20 2b20 2a20 0c21 0b21 1c21 1c21 "
+        "a221 a221 2c21 2c21 0c22 0a22 1c22 1c22 a222 a222 2c22 2c22"
+    ).split()
+    I, W = range(4), list(product(range(4), repeat=4))
+    marked, odd = defaultdict(list), set()
+    for b in boxes:
+        cuts = [[3, int(s)] if s.isdigit() else
+                [i for i in range(3) if i != 'abc'.index(s)] for s in b]
+        for x in product(*cuts):
+            marked[x].append(b)
+        for i in I:
+            if not b[i].isdigit():
+                for v in product(*(cuts[:i]+[[3]]+cuts[i+1:])):
+                    odd.symmetric_difference_update([(v, i)])
+    assert all(len(marked[x]) == 2 for x in W if 3 not in x)
+    M = sum(map(len, marked.values()))
+    requests = {x: max(i for i in I if (x, i) in odd) for x in W if not marked[x]}
+    assert all(len(marked[x]) % 2 == 0 for x in W)
+    hist = []
+    for r in (1, 2, 3):
+        D = K = power_sum = 0
+        witnesses = set()
+        for x in W:
+            if not marked[x]:
+                continue
+            hit = [i for i in I if x[i] != 3 and requests.get(x[:i]+(3,)+x[i+1:]) == i]
+            p, b, c = max((sum(b[i] != c[i] for i in hit), b, c)
+                          for b in marked[x] for c in marked[x])
+            assert len(hit) <= len(marked[x])*p
+            K += len(hit)
+            D += p
+            power_sum += p**r
+            for t in product([i for i in hit if b[i] != c[i]], repeat=r):
+                y = tuple('abc'.index(b[i]) if i in t else x[i] for i in I)
+                assert c in marked[y] and b not in marked[y]
+                witnesses.add((t, y))
+        assert K == 3*len(requests) and K*K <= 4*M*D
+        assert M*D**r <= M**r*power_sum and power_sum <= 4**r*len(witnesses)
+        hist.append((K, D, power_sum, len(witnesses)))
+    assert hist[-1][2] > hist[0][2]
+    print(f"dotterel: {tables} relations; 4D transfer {hist}")
+
+
 def cormorant():
     from collections import Counter
     from itertools import product
@@ -7923,6 +7989,7 @@ if __name__ == "__main__":
     auk()
     brant()
     cormorant()
+    dotterel()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,198 @@
+\clearpage
+\section{A polynomial gain for every fixed cap}\label{app:dotterel}
+
+We remove the requirement in Appendix~\ref{app:brant} that the
+tail start at four. This is important because a clean grid may
+have linear pressure from light triangles even when its average
+multiplicity is bounded (Appendix~\ref{app:lapwing}). A bound on
+the maximum multiplicity behaves quite differently.
+
+Let $d\ge1$ and let $L$ be any exact double cover, with
+$m=|L|$, $W=4^d$ and $M=2^d m=\sum_y N(y)$. For $r\ge1$ set
+\[
+ H_r=\#\{y:N(y)\ge 2^r\}.
+\]
+Use any integer $q\ge b_r$ from Appendix~\ref{app:cormorant}
+and abbreviate
+\[
+ t=qr,\qquad Q=q^r,\qquad p=2rQ,\qquad B_t=t^2+3t8^t+1 .
+\]
+No parameter here depends on $d$ if $r$ and $q$ are fixed.
+
+\begin{theorem}\label{th:dotterel}
+One has the unconditional estimate
+\begin{equation}\label{eq:dotterel}
+       \boxed{\quad d M W^p \le (2dM)^p(B_tM+4^t dH_r).\quad}
+\end{equation}
+In particular, for any nonnegative integer $u$,
+\begin{equation}\label{eq:dotterel-cap}
+ dH_r\le uM \quad\Longrightarrow\quad
+ d(2^d)^p \le (2dm)^p(B_t+4^tu).
+\end{equation}
+In the other direction, for an integer $a\ge1$,
+\begin{equation}\label{eq:dotterel-tail}
+ dm\le a2^d,\quad d\ge 2(2a)^p B_t
+ \quad\Longrightarrow\quad M\le 2(2a)^p4^t H_r .
+\end{equation}
+\end{theorem}
+
+Thus for \emph{every fixed} $K$, covers with $N\le K$ satisfy
+$m=\Omega_K(2^d/d^{1-\epsilon_K})$ for some $\epsilon_K>0$.
+Take $2^r>K$ and $\epsilon_K=1/p$. The same gain holds if
+the number of exceptions is $O(M/d)$. The exponent may be
+very small; for the threshold four use the substantially better
+exponent in Appendix~\ref{app:brant}.
+
+More generally, if $dm/2^d$ stays bounded as $d\to\infty$, then
+every fixed threshold must be reached at a positive fraction
+of $M$ distinct windows. These fractions may depend on the
+threshold. This conclusion neither implies a common positive
+fraction for all thresholds nor rules out such a sequence.
+
+\subsection{Turning a pair of marks into conflicts}
+
+We use two elementary inequalities. Write $\sum$ for a finite
+sum with unit weights, possibly with repetitions. For integers
+$f,u\ge0$ with $u\ge1$ wherever $f>0$, and $j\ge1$, one has
+\begin{equation}\label{eq:dotterel-moment}
+    (\sum u)(\sum f)^j\le (\sum u)^j\sum f^j .
+\end{equation}
+Indeed $\sum f\sum f^j\le\sum u\sum f^{j+1}$ by adding the
+two orders of each pair. When both values $a,b$ of $f$ are
+positive, use $ab^j+ba^j\le a^{j+1}+b^{j+1}$ by monotonicity
+of powers. If either vanishes both cross terms vanish. This
+proves~\eqref{eq:dotterel-moment} by induction from $j=1$.
+We also use $(\sum f)^2\le\sum u\sum g$ if $f^2\le ug$,
+by Cauchy.
+
+As in Appendix~\ref{app:brant}, each empty window requests one
+star axis with odd edge count. At $x$ call $i$ requested if $x_i$
+is a letter and its star parent requests $i$. Let $A_x$ be
+the number of these axes and $K_0=\sum A_x$. Recall
+$6W\le3M+2K_0$. At every requested axis all marks of $x$ have
+pair sides. Both possible omitted letters occur: the number
+omitting either one is the odd number of edges at the parent
+minus the even number of marks at the child with that letter.
+
+Put $D_x=0$ at an empty window. Otherwise maximize, over pairs
+$B,C$ of marks, the number of requested axes on which their
+omitted letters differ. This maximum is $D_x$. Fixing $C$,
+each requested axis is counted for at least one $B$. Hence
+$A_x\le N(x)D_x$ even at heavy windows. Since $A_x\le d$,
+\begin{equation}\label{eq:dotterel-cross}
+                    K_0^2\le dM\sum_x D_x .
+\end{equation}
+
+At each $y$ consider the following relation on ordered
+$r$-tuples $s$ of axes, allowing repetitions:
+\begin{enumerate}
+\item $y$ has a mark and $s$ is a conflict there, in the
+sense of Appendix~\ref{app:cormorant};
+\item some $x$ agreeing with $y$ outside $s$ has \emph{all}
+axes of $s$ requested.
+\end{enumerate}
+Let $F_y$ be the number of tuples in this relation, and put
+$F=\sum_y F_y$. For the pair attaining $D_x$, choose any of
+its $D_x^r$ ordered tuples. Replace the selected letters by
+the letters omitted by $B$. The resulting $y$ is still marked
+by $C$, and $B$ itself supplies the conflict. Given $s,y$,
+there were at most $4^r$ possible sources $x$. Thus
+\[
+                         \sum_x D_x^r\le4^r F .
+\]
+If $M<W$, then $W\le K_0$. Equations
+\eqref{eq:dotterel-moment} and~\eqref{eq:dotterel-cross},
+using $u(x)=N(x)$, give
+\begin{equation}\label{eq:dotterel-first}
+                 M W^{2r}\le (4d M^2)^r F .
+\end{equation}
+
+\subsection{Counting complete arrays}
+
+Sample an ordered $r$-by-$q$ array of axes with replacement.
+At $y$ it is complete if every transversal belongs to the
+relation defining $F_y$. Write $G_y$ for the number of complete
+arrays and $G=\sum_y G_y$. We claim
+\begin{equation}\label{eq:dotterel-grid}
+            d^t F_y^Q\le(d^r)^QG_y.
+\end{equation}
+
+In fact the density of complete arrays is at least the $Q$th
+power of the density of the relation, for \emph{any} relation
+on a nonempty finite alphabet. Induct on the number of rows.
+For each possible first entry $i$, restrict the relation by
+fixing this entry, and write $\rho_i$ for its density on tails.
+For a sampled tail array let $Z$ be the fraction of entries
+$i$ making that tail array complete. If there are $k$ tail
+rows, induction and the power-mean inequality give
+\[
+       \mathbb E Z\ge\mathbb E_i \rho_i^{q^k}
+                  \ge (\mathbb E_i\rho_i)^{q^k}.
+\]
+The desired density is $\mathbb E Z^q\ge(\mathbb E Z)^q$,
+since the $q$ first-row draws are independent. The empty array
+is the base case. This proves~\eqref{eq:dotterel-grid}, without
+assuming independence between different transversals. All the
+averages are cleared in Lean by~\eqref{eq:dotterel-moment}.
+
+Since $F_y=0$ if $N(y)=0$, summation and another use of
+\eqref{eq:dotterel-moment} give
+$M d^t F^Q\le M^Q (d^r)^Q G$.
+Raise~\eqref{eq:dotterel-first} to power $Q$ and cancel $M^Q$
+to obtain, for $M<W$,
+\begin{equation}\label{eq:dotterel-demand}
+                   M d^t W^p\le (2dM)^p G .
+\end{equation}
+
+\subsection{The price of a sampled coordinate}
+
+Flatten each array into a list $I$ of length $t$. There are
+three charges for a complete array at $y$.
+
+\begin{enumerate}
+\item If an axis occurs twice, pay $N(y)$. The union bound
+over pairs of slots gives total cost at most $t^2d^{t-1}M$.
+\item If all axes are different and clean in the panel of $I$
+at $y$, Theorem~\ref{th:cormorant} gives a window with at least
+$2^r$ marks in that panel. For a fixed array each such window
+accounts for at most $4^t$ base windows. The total cost is at
+most $4^td^t H_r$.
+\item Suppose an axis $i$ is not clean. It belongs to a
+transversal, so there exists $x$ on the panel where $i$ is
+requested. Distinguish this slot of $I$ and let $J$ be the
+list of the other $t-1$ slots. At the parent $x[i\gets *]$
+a marked window is reachable by changing only coordinates in
+$J$, since the witness to non-cleanliness has a star at $i$.
+\end{enumerate}
+
+For the last charge, let $a_i(x)$ be the request indicator,
+and let $b_J(v)$ indicate that a mark is reachable from $v$
+by changing coordinates in $J$. For each fixed $J$,
+Appendix~\ref{app:brant} gives
+\[
+      2\sum_{i,x} a_i(x)b_J(x[i\gets *])
+            \le 3\cdot2^{t-1}M .
+\]
+Indeed transfer to the parent, which can request only one axis,
+and use the two-choice bound for $b_J$. Every such $x$
+accounts for at most $4^t$ choices of $y$. The $t$ choices
+of distinguished slot have equal costs by exchange of slots;
+there are $d^{t-1}$ choices of $J$. Even counting all failures
+therefore costs at most $3t8^t d^{t-1}M$. Thus
+\[
+             d G\le d^t(B_t M+4^t d H_r).
+\]
+Inserting this into~\eqref{eq:dotterel-demand} proves
+\eqref{eq:dotterel} for $M<W$. If $M\ge W$ use $B_t\ge1$
+and $(2d)^p\ge d$ directly.
+
+To get~\eqref{eq:dotterel-cap} insert $dH_r\le uM$ and cancel
+$M(2^d)^p$. For~\eqref{eq:dotterel-tail}, use $dM\le a W$
+and cancel $W^p$. The term $(2a)^pB_t M$ costs at most
+$dM/2$, which gives the claimed conclusion.
+
+The separate audit tests the array inequality on every binary
+relation on three letters and every ternary relation on two
+letters. It also checks the transfer for $r=1,2,3$ on an
+actual four-dimensional cover. None of these checks is an
+input to the general proof.

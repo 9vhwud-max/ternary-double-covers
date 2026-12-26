@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9172
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9223
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1423,8 +1423,38 @@ jobs:
           grep -Fxq "'Ternary.Cormorant.Thin.cons' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Cormorant.thin_rows' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Cormorant.pivot_eq' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 10574
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10574
+          grep -Fxq "'Ternary.Dotterel.equal_on' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.map_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.append_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.product_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_rows' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_card' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_head' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_empty' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_push' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_len' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_wide' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.sample_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.flatten_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.front' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.lift_grid' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.combine_pairs' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.combine_blocks' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.normalize' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.combine_both' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.Symmetric.tail' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.Symmetric.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.clear' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.power_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Dotterel.small_tail' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.dir_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.dir_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.peak_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dotterel.mark_data' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10655
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10655
 
   independent-checks:
     runs-on: ubuntu-latest

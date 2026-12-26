@@ -223,10 +223,12 @@ import Ternary.ZosteropsBound
 import Ternary.AukQuartet
 import Ternary.BrantBound
 import Ternary.CormorantSharp
+import Ternary.DotterelTail
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Dotterel.tradeoff`: a tail inequality for every fixed mark threshold.
 * `Ternary.Cormorant.clean_force`: exponential multiplicity forced by a complete grid of omissions.
 * `Ternary.Brant.balance`: a sixth-power inequality and a polynomial gain when heavy windows are sparse.
 * `Ternary.Auk.force`: rigid opening witnesses and the three-axis collision obstruction.
