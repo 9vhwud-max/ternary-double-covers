@@ -1,0 +1,171 @@
+\clearpage
+\section{The high-mass three-axis test}\label{app:blackcap}
+
+The previous estimates priced a fork or a crossing separately.
+Here we keep the three parallel pages of a grid together.
+The key information is a parity pattern shared by all three
+omission classes. Without it a page can have negative score
+even when the other two pages are quite large.
+
+\paragraph{Sheets and pages.}
+Take three lists of pairs of ternary letters. Write $A,B,C$
+for their incidence matrices, \emph{not} divided by two:
+an occurrence $(u,v)$ adds a one at each $(x,y)$ with
+$x\ne u$ and $y\ne v$. Write $a,b,c$ for the list lengths.
+Suppose that $A,B,C$ agree entrywise modulo two, with common
+binary matrix $G$. Put $q=\sum G$. For the pair $A,B$ the page
+is $P=(A+B)/2$, of mass $m=a+b=\sum P/2$. Use the same
+conventions for the other two pairs. These are precisely the
+three pages obtained by grouping omission words by their
+last letter, when all the resulting counts are even.
+
+\paragraph{Price.}
+At a cell let $p$ be its entry in $P$, $i,j$ its row and column
+sums, $h$ its entry in $G$, and $z$ the indicator that the
+two entries of $A,B$ agree. Put
+\[
+  L=(i\bmod 2)+(j\bmod 2),\quad D=2-L,\qquad
+  d_3=[i=3]+[j=3],\; r=[i=2],\; s=[j=2].
+\]
+Let $c_*$ be one if $p=0$, $r=s=1$, and both the row and the
+column of $G$ have sum two; otherwise it is zero.
+A cell pays $149496p-311450h+V$. For $p=0$ put
+\begin{equation}\label{eq:blackcap-cheap}
+ V=-78750rs-7500(r+s)-286650c_* .
+\end{equation}
+For $p=1$ use
+\[
+\begin{aligned}
+ V={}&w(2h-1)+35803(4h-4[L=2]-1)+35379(L-2h)\\
+     &+15240(2[L=2]-hL)+62229d_3(L-1-h).
+\end{aligned}
+\]
+For $p\ge2$ use
+\[
+\begin{aligned}
+ V={}&1219\big(60(1-h-[D=2])-100h[D=2]-9h\big)\\
+     &+33335(D-2(1-h))+82293(2[D=2]-(1-h)D)\\
+     &+[p=2]w'(4z-3(1-h)).
+\end{aligned}
+\]
+Here $w=38321+\lambda$ and $w'=\mu$. With $x=\min(i,j)$,
+$y=\max(i,j)$, the following are all nonzero filter values:
+\[
+\begin{array}{ccc|r@{\qquad}ccc|r}
+ m&x&y&\lambda&m&x&y&\mu\\\hline
+ 2&2&2&67843&4&4&4&99645\\
+ 3&2&3&93639&5&4&4&258940\\
+ 4&2&3&153357&5&4&5&103214\\
+ 4&2&4&165786&6&4&5&30622\\
+ 5&2&3&285476&6&4&6&27645\\
+ 5&2&4&90478&6&5&5&42044\\
+ 5&3&3&358305&&&&
+\end{array}
+\]
+Denote by $J(A,B)$ the sum over the nine cells. The Lean
+code shifts each price up by $2000000$. This does not cut off
+any negative terms: $w\le396626$, $w'\le258940$, $h\le1$,
+and the formulas, even on discarding positive summands in
+the expanded expressions, fit the shift.
+
+\begin{theorem}\label{th:blackcap}
+If $a+b+c\ge9$, then
+\[
+ J(A,B)+J(B,C)+J(C,A)\ge
+ \begin{cases}
+ 271798 &q=0,\\
+ 856 &q=4,\\
+ 741 &q=6 .
+ \end{cases}
+\]
+The same sum is also at least $76(a+b+c)$.
+These are the only possibilities for $q$. Repetitions are
+allowed, with no bound on the size of an individual list.
+\end{theorem}
+
+\begin{proof}
+Each row or column of $G$ has even sum, hence zero or two.
+A nonzero row forces two nonzero columns. This proves the
+claim about $q$. Also $q\le4a$, and $a=1$ implies $q=4$,
+with identical restrictions on $b,c$.
+
+First consider $m\ge9$. The filters vanish. For positive $p$,
+substitution of $0\le d_3\le L\le2$ and $h\in\{0,1\}$ gives
+$V-311450h\ge-116098-206323h$. For vacant cells $h=0$;
+the same bound holds with an extra cost of $264302c_*$.
+The row sums of $P$ are at most $m$ and total $2m$.
+Two rows of sum two would imply $2m\le4+m$, and similarly
+for columns. Thus there is at most one cell with $c_*=1$.
+At that cell $G$ vanishes, so the two ones on its column and
+the nonzero row through it force all three rows to be nonzero.
+In particular $q=6$. Summing gives the lower bound
+\[
+  H_q(a,b)=298992m-1044882-206323q-264302[q=6].
+\]
+
+For $m\le8$ we use the following table for $H_q$.
+A dash is an inadmissible pair; exchange the lists if $a>b$.
+\[
+\begin{array}{cc|rrr}
+ a&b&H_0&H_4&H_6\\\hline
+0&0&0&\text{--}&\text{--}\\
+0&2&116&\text{--}&\text{--}\\
+0&3&80172&\text{--}&\text{--}\\
+0&4&-398355&\text{--}&\text{--}\\
+0&5&-836620&\text{--}&\text{--}\\
+0&6&1066574&\text{--}&\text{--}\\
+0&7&1603504&\text{--}&\text{--}\\
+0&8&2001690&\text{--}&\text{--}\\
+1&1&\text{--}&-106556&\text{--}\\
+1&2&\text{--}&-130008&\text{--}\\
+1&3&\text{--}&-209543&\text{--}\\
+1&4&\text{--}&-426333&\text{--}\\
+1&5&\text{--}&187680&\text{--}\\
+1&6&\text{--}&617112&\text{--}\\
+1&7&\text{--}&853522&\text{--}\\
+2&2&225&-901918&-286420\\
+2&3&753002&-426268&38484\\
+2&4&1274292&177548&-178894\\
+2&5&1603504&617112&143762\\
+2&6&2001690&853522&358554\\
+3&3&1644417&308613&247\\
+3&4&1603504&617112&143762\\
+3&5&2130929&853522&445458\\
+4&4&2001690&853522&358554\\
+\end{array}
+\]
+Here is the finite verification. Store the nine raw counts as
+base-sixteen digits, and the upper left two-by-two parity
+pattern as a four-bit key. Starting with the empty sheet,
+insert the nine types of occurrences in nondecreasing order
+with repeats, adding a packed stamp and taking the exclusive
+or of the keys. There are no carries at these sizes.
+The insertion lemma proves that every list is represented,
+including lists presented in a different order. Test pairs
+with the same key, sorting rows and columns by the
+corresponding sums of $32A+B$. Each sum in $B$ is at most
+$24$, so this orders $A$ first. Independent row and column
+permutations preserve $J$ and $q$. Ties need not be broken.
+The inequalities $J(A,B)\ge H_q(a,b)$ for the resulting
+pairs are checked by kernel reduction. A separate audit
+without sorting tests all $59377$ pairs.
+
+Finally replace each length by its minimum with nine.
+The total remains at least nine, the restrictions involving
+$q$ remain true, and no $H_q$ increases: a changed pair uses
+the affine formula both before and after the replacement.
+Taking the minimum of
+$H_q(a,b)+H_q(b,c)+H_q(c,a)$ on the three resulting finite
+domains gives the three stated bounds. The same check gives
+at least $76$ times the capped total. Each length unit
+removed above nine reduces two affine terms by $298992$
+each, so this linear lower bound also holds before capping. For example, at
+$q=6$ the tuple $(3,3,3)$ gives $3\cdot247$. No assertion
+that the three individual minima can be attained together
+is required.
+\end{proof}
+
+The size restriction is important. At smaller masses one
+cannot simply add the entries of the table. In particular
+$3H_4(2,2)$ is negative. This test alone is not a bound for
+arbitrary-dimensional covers.

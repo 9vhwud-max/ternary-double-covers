@@ -1209,6 +1209,81 @@ def _shared_triples(words, mass):
     return totals
 
 
+def blackcap_price(p, i, j, h, m, z, empty):
+    """Signed score; empty is a *signed* vacant contribution."""
+    x, y = sorted((i, j))
+    a = i%2+j%2
+    b = 2-a
+    d = (i==3)+(j==3)
+    if p==1:
+        w = 38321+{(2,2,2):67843,(3,2,3):93639,(4,2,3):153357,(4,2,4):165786,
+                 (5,2,3):285476,(5,2,4):90478,(5,3,3):358305}.get((m,x,y), 0)
+        v = (w*(2*h-1)+35803*(4*h-4*(a==2)-1)+35379*(a-2*h)
+             +15240*(2*(a==2)-h*a)+62229*d*(a-1-h))
+    elif p>=2:
+        w = {(4,4,4):99645,(5,4,4):258940,(5,4,5):103214,(6,4,5):30622,
+             (6,4,6):27645,(6,5,5):42044}.get((m,x,y), 0) if p==2 else 0
+        v = (w*(4*z-3*(1-h))+1219*(60*(1-h-(b==2))-100*(b==2)*h-9*h)
+             +33335*(b-2*(1-h))+82293*(2*(b==2)-(1-h)*b))
+    else:
+        v = empty
+    return 149496*p-311450*h+v
+
+
+def blackcap_sets():
+    from collections import defaultdict
+    from itertools import combinations_with_replacement as multi
+    patterns = [tuple(int(i//3!=j//3 and i%3!=j%3) for i in range(9)) for j in range(9)]
+    sets = defaultdict(list)
+    for m in range(9):
+        for w in multi(patterns,m):
+            a = tuple(map(sum,zip(*w))) if m else (0,)*9
+            sets[m,tuple(x%2 for x in a)].append(a)
+    return sets
+
+
+def blackcap():
+    from itertools import product
+    sets = blackcap_sets()
+    low = {}
+    seen = 0
+    def rows(a):
+        return [sum(a[i:i+3]) for i in (0,3,6)]
+    def cols(a):
+        return [sum(a[i::3]) for i in range(3)]
+    for (a,g),s in sets.items():
+        q = sum(g)
+        assert q in (0,4,6)
+        gx, gy = rows(g),cols(g)
+        for b in range(a,9-a):
+            for A,B in product(s,sets.get((b,g),())):
+                p = [(i+j)//2 for i,j in zip(A,B)]
+                I,J = rows(p),cols(p)
+                cost = 0
+                for n in range(9):
+                    x,y = divmod(n,3)
+                    i,j = I[x],J[y]
+                    r,t = i==2,j==2
+                    corner = r and t and gx[x]==gy[y]==2
+                    empty = -78750*r*t-7500*(r+t)-286650*corner
+                    cost += blackcap_price(p[n],i,j,g[n],a+b,A[n]==B[n],empty)
+                key = q,a,b
+                low[key] = min(low.get(key,cost),cost)
+                seen += 1
+    assert seen==59377 and len(low)==42
+    def quote(q,a,b):
+        if a+b<=8:
+            return low[q,min(a,b),max(a,b)]
+        return 298992*(a+b)-1044882-206323*q-264302*(q==6)
+    for q,gap in [(0,271798),(4,856),(6,741)]:
+        lengths = [a for a in range(10) if q<=4*a and (a!=1 or q==4)]
+        assert all(quote(q,a,b)+quote(q,b,c)+quote(q,c,a)>=76*(a+b+c)
+                   for a,b,c in product(lengths,repeat=3) if a+b+c>=9)
+        assert min(quote(q,a,b)+quote(q,b,c)+quote(q,c,a)
+                   for a,b,c in product(lengths,repeat=3) if a+b+c>=9)==gap
+    print("FT: all",seen,"two-sheet pairs;",len(low),"entries; gaps 271798, 856, 741")
+
+
 def anhinga():
     from fractions import Fraction
     for u in range(25):
@@ -9012,6 +9087,7 @@ if __name__ == "__main__":
     yelkouan()
     zapata()
     anhinga()
+    blackcap()
     linnet()
     kestrel()
     sora()

@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三张平行切片的共同奇偶型（[附录 FT](paper/blackcap.tex)）
+
+在一个三轴局部网格内，按第三轴排除的字母把盒子分成三组。每组投影到前两轴的覆盖次数模二相同，所以三组的奇数格数量 $q$ 只能同时为 $0,4,6$ 之一。若三组合计至少九个盒子，按附录 FT 的价格，[三张切片总分](Ternary/BlackcapHigh.lean)分别至少为 **271798、856、741**（已扣除平移量），同时至少为局部盒子总数的 76 倍。这比逐片独立取下界强：其中一片可以有负分。
+
+[Lean 内核穷举](Ternary/BlackcapTests.lean)处理两组合计至多八个的表格，[解析估计](Ternary/BlackcapRebate.lean)处理更大的切片。独立的 Python 复算不做行列对称约化，共检查 59377 对。此处的“九”是局部盒子数，不是维数；结论尚未处理低于九的三组总数。
+
 ## 无条件渐近下界再提高（[附录 FS](paper/anhinga.tex)）
 
 把四标记点上的均分约束与整张网格的三方向计数合在一起，再按每个窗口上**最远**的盒对付费，得到
@@ -1582,7 +1588,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11375 个声明的公理依赖。9878 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，264 个仅用 `propext` 和 `Quot.sound`，61 个仅用 `propext` 和 `Classical.choice`，652 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11472 个声明的公理依赖。9932 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，269 个仅用 `propext` 和 `Quot.sound`，88 个仅用 `propext` 和 `Classical.choice`，659 个仅用 `propext`，4 个仅用 `Quot.sound`，520 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1609,6 +1615,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FT](paper/blackcap.tex) tests [three parallel pages together](Ternary/BlackcapHigh.lean) for at least nine omission words, using a [kernel-checked table](Ternary/BlackcapTests.lean) of two-sheet prices and an [uncapped affine estimate](Ternary/BlackcapRebate.lean).
 
 [Appendix FS](paper/anhinga.tex) gives an [unrestricted bound](Ternary/AnhingaBound.lean): the lower limit of $d f(d)/2^d$ is at least $126856/5191>24.4375$. The [local inequality](Ternary/AnhingaPrice.lean) uses the diameter of **all** marks, with no cutoff.
 

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9878
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9932
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1518,8 +1518,51 @@ jobs:
           grep -Fxq "'Ternary.Zapata.same_rates' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Zapata.same_rebate' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Zapata.square_eq' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 11375
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11375
+          grep -Fxq "'Ternary.Blackcap.quote_swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.bit_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Blackcap.fork_cap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.join_flip' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_flip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_08' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_17' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_26' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_35' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_44' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.gap_test' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Blackcap.Order3.undo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.Order3.move' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.read_relabel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.binary_step' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.swivel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.sheet_cons' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.sheet_zero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Blackcap.sheet_append' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.Shared.rename' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.rename_length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.ready_of' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_00' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_01' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_02' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_03' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_04' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_05' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_06' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_07' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_11' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_12' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_13' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_14' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_15' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_16' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_22' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_23' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_24' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_25' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_33' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.page_34' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Blackcap.tray_more' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 11472
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11472
 
   independent-checks:
     runs-on: ubuntu-latest

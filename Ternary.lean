@@ -245,10 +245,12 @@ import Ternary.XantusSample
 import Ternary.YelkouanCost
 import Ternary.ZapataSpent
 import Ternary.AnhingaBound
+import Ternary.BlackcapHigh
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Blackcap.high`: a common-parity lower bound for three pages of total omission count at least nine.
 * `Ternary.Anhinga.eventual`: unrestricted liminf at least 126856/5191 via the farthest marked pair.
 * `Ternary.Zapata.shared`: eliminate unbalanced four-mark fees from the joint count.
 * `Ternary.Yelkouan.reduced_moment`: price the reduced idle count by the diameter and the mass above four marks.
