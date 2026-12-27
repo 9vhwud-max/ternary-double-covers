@@ -230,10 +230,12 @@ import Ternary.GallinulePrice
 import Ternary.HoatzinBound
 import Ternary.HornbillBill
 import Ternary.JacanaSum
+import Ternary.KiskadeeBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kiskadee.eventual`: every rational below 3186/131 is eventually a lower bound on d times the number of boxes divided by 2^d.
 * `Ternary.Jacana.same_budget`: one transverse price for the opening moment and both kinds of crossing.
 * `Ternary.Hornbill.cubic_rebate`: a parity test and an opening rebate in the cubic count.
 * `Ternary.Hoatzin.eventual`: every rational below 25008/1037 is an eventual lower bound on d times the list size divided by 2^d.

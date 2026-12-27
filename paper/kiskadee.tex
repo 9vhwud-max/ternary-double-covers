@@ -1,0 +1,148 @@
+\clearpage
+\section{Unrestricted bounds from the shared budget}\label{app:kiskadee}
+
+Retaining the two savings in Appendix~\ref{app:hornbill}
+changes the sign of a heavy term in the elimination of
+Appendix~\ref{app:hoatzin}. It is now possible to improve
+the asymptotic coefficient without first bounding the
+number of heavy points by a multiple of the deficit.
+
+\begin{theorem}\label{th:kiskadee}
+For the original exact double cover problem,
+\begin{equation}\label{eq:kiskadee}
+  \boxed{\displaystyle \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+        \ \ge\ \frac{3186}{131}=24+\frac{42}{131}.}
+\end{equation}
+For an integer $b\ge1$, put
+\[
+\begin{gathered}
+ A_b=531(2b+1),\qquad B_b=262(2b+1)+438,\\
+ F_b=366(2b+1)+1314b(2b+5),\qquad r_b=6F_b,\\
+ K_b=4(B_b+1)+2r_b+18A_b(2\cdot9^{2r_b}+1).
+\end{gathered}
+\]
+For every list of $m$ proper boxes covering every point of
+$\A^d$ exactly twice, including lists with repeated boxes,
+\begin{equation}\label{eq:kiskadee-finite}
+             12A_b\,2^d\le\bigl((B_b+1)d+K_b\bigr)m .
+\end{equation}
+In particular, $608\cdot2^d\le25dm$ for $d\ge608K_{65536}$.
+\end{theorem}
+
+The estimate remains of order $2^d/d$. The explicit threshold
+for the coefficient $24.32$ is too large for small dimensions.
+The result concerns the unrestricted asymptotic regime, not
+the full conjecture.
+
+\paragraph{A weighted square.}
+Use the notation of Appendices~\ref{app:gallinule}--\ref{app:jacana}.
+Since $r_j o_j=0$, at each point
+\[
+        768 R o_j+144r_j R^2\le1024o_j^2+144R^2 .
+\]
+For $r_j=0$ the difference is $(32o_j-12R)^2$.
+Sum over $j$ and use $9R(u-4R)^2\ge0$. Then
+\begin{equation}\label{eq:kiskadee-mix}
+          768\sum RO\le1024U+72uR_2+9u^2R_1 .
+\end{equation}
+We also use the bound $2\sum DG\le u\sum G+u^2X$
+of Appendix~\ref{app:gallinule}, which holds for $G^+$
+as well since $G^+\le G\le u^2$.
+
+\paragraph{Using the two opening estimates together.}
+Multiply~\eqref{eq:hornbill} by $96$ and use these three
+bounds. Moving the opening credit to the right leaves
+\[
+\begin{aligned}
+ 96D_3\le {}&256U+72uR_2+9u^2R_1+192u\sum G\\
+            &+96u\sum G^++288u^2X+384D_2 .
+\end{aligned}
+\]
+Now use the following three payments:
+\begin{enumerate}
+\item $18u$ times~\eqref{eq:gallinule-plane} at $r=2$
+pays $72uR_2+54u\sum G$.
+\item $46$ times~\eqref{eq:jacana} pays
+$184U+138u\sum(G+G^+)$.
+\item $18$ times $4U\le u^3T+3uJ_2+4uR_1$
+pays the remaining $72U$.
+\end{enumerate}
+The second payment has $42u\sum G^+$ to spare.
+Using $\sum O\le uR_1$ gives
+\begin{equation}\label{eq:kiskadee-pool}
+\begin{aligned}
+ 96D_3\le {}&(18u+384)D_2+(9u^2+328u)R_1\\
+            &+420u^2J_1+36u^3T+330uJ_2+288u^2X .
+\end{aligned}
+\end{equation}
+
+\paragraph{Keeping the heavy term.}
+Use $L,T,A,V,V_2,W,S,M$ as in Appendix~\ref{app:hoatzin}.
+The tangent on the light points, with difference
+$(2D-u)^2(96D+78u)$, gives
+\[
+           72uD_2+216u^2D_1\le384D_3+78u^3L .
+\]
+Insert four times~\eqref{eq:kiskadee-pool}. As before,
+\[
+\begin{gathered}
+   uL+X\le2D_1+V+W,\qquad 4R_1+X\le uL+W,\\
+   D_2\le u^2L,\qquad 2R_1\le uL.
+\end{gathered}
+\]
+Consequently
+\[
+\begin{aligned}
+ 21u^3L\le {}&2192u^2L+1680u^2J_1+144u^3T+1320uJ_2\\
+             &+1035u^2X+117u^2W+108u^2V .
+\end{aligned}
+\]
+By the weighted half of~\eqref{eq:hoatzin-funds},
+$4J_2+5uV\le4u^2T+2V+uW$. After substitution, use
+$V=uT-J_1$ on the terms of order $u^2V$.
+The coefficient of $u^3T$ is now $144+1320-1650+108=-78$.
+Bound $660uV$ by $660u^2T$ and use $2L+4T\le M$.
+After cancellation we get
+\begin{equation}\label{eq:kiskadee-deficit}
+     21uL+78uT\le3222J_1+447W+1035X+1096M .
+\end{equation}
+This is also true for $u=0$. As $J_1\le uT$, we have
+\[
+      21u(L+2T)\le3186J_1+447W+1035X+1096M .
+\]
+Multiply $S=u(L+2T)+X-W-2J_1$ by $1593$.
+Use this last inequality on $21$ copies of $u(L+2T)$
+and $2L+4T\le M$ on the remaining $1572$.
+This gives $1593 S\le786uM+2628X+1096M$ and hence
+\begin{equation}\label{eq:kiskadee-grid}
+          \boxed{531S\le(262u+366)M+876X .}
+\end{equation}
+
+\paragraph{A reusable conversion.}
+For any nonnegative integers $A,B,C,E$, the argument applies
+to a local certificate
+\[
+                AS\le(Bu+E)M+2CX
+\]
+on all invariant clean fields. On weighted panels,
+$2(2b+1)X\le uM+3b(2b+5)M$ by the distance estimate.
+The same transfer as in Appendix~\ref{app:hoatzin} gives
+the price parameters
+\[
+\begin{gathered}
+  A'=A(2b+1),\quad B'=B(2b+1)+C,\\
+  F'=E(2b+1)+3Cb(2b+5).
+\end{gathered}
+\]
+If $A,E>0$, any integers $p,q\ge0$ with $pB<12qA$
+give $p2^d\le qdm$ beyond an explicit dimension:
+$b=(C+1)p+1$ ensures $p(B'+1)<12qA'$ and one uses
+the threshold of Appendix~\ref{app:zosterops}.
+
+Apply this conversion to~\eqref{eq:kiskadee-grid}, with
+$(A,B,C,E)=(531,262,438,366)$. This proves
+\eqref{eq:kiskadee-finite}. For $131p<3186q$ one can
+use the smaller parameter $b=110p+1$: multiplying
+$131p+1\le3186q$ by $2(2b+1)$ covers the correction $439p$
+strictly. Thus $p2^d\le qdm$ for $d\ge pK_b$, the rational
+form of~\eqref{eq:kiskadee} checked in Lean.

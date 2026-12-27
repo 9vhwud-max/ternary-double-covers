@@ -1209,6 +1209,33 @@ def _shared_triples(words, mass):
     return totals
 
 
+def kiskadee():
+    squares = tangents = cutoffs = 0
+    for u in range(257):
+        for y in range(u+1):
+            t = 384*y**3 + 78*u**3 - 72*u*y*y - 216*u*u*y
+            assert t == (2*y-u)**2*(96*y+78*u) >= 0
+            tangents += 1
+            x = 9*u*u*y + 144*y**3 - 72*u*y*y
+            assert x == 9*y*(u-4*y)**2 >= 0
+            for z in range(y+1):
+                a = 1024*z*z + 144*y*y - 768*y*z
+                assert a == (32*z-12*y)**2 >= 0
+                squares += 1
+
+    def rate(b):
+        return 12*531*(2*b+1), 262*(2*b+1)+439
+
+    for p in range(100001):
+        q = 131*p//3186+1
+        a, b = rate(110*p+1)
+        assert p*b < q*a
+        cutoffs += 1
+    a, b = rate(65536)
+    assert 25*a-608*b == 257380
+    print(f"kiskadee: {squares} squares, {tangents} tangents, {cutoffs} strict ratios")
+
+
 def jacana():
     from itertools import combinations_with_replacement, product
 
@@ -8348,6 +8375,7 @@ if __name__ == "__main__":
     hoatzin()
     hornbill()
     jacana()
+    kiskadee()
     linnet()
     kestrel()
     sora()

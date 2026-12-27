@@ -18,13 +18,25 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-新的[显式下界族](Ternary/HoatzinBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+120/1037$**，不需要限制重窗口数量。
+新的[显式下界族](Ternary/KiskadeeBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge3186/131$**，不需要限制重窗口数量。
 
 若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 联合补偿后的无条件下界（[附录 FE](paper/kiskadee.tex)）
+
+所有维数的精确双覆盖都满足[一族显式有限不等式](Ternary/KiskadeeBound.lean)，从而
+
+$$
+\liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge \frac{3186}{131}=24+\frac{42}{131}.
+$$
+
+[新的局部估计](Ternary/KiskadeeField.lean)是 $531S\le(262u+366)M+876X$。关键在于消去重窗口的二阶矩后，左侧还保留了正的重窗口项，无须先用总亏损估计重窗口的数量。[局部到全局的转换](Ternary/KiskadeeBridge.lean)对任意一组满足条件的系数都适用。
+
+Lean 验证的是有理数量词形式：若 $131p<3186q$，则存在显式门槛 $D$，使任意 $d\ge D$ 的覆盖都满足 $p2^d\le qd\,m$。取参数 $65536$ 可得系数 $24.32$。维数门槛很大，结论仍是 $2^d/d$ 量级，原猜想未解决。
 
 ## 同一预算支付双向开启和两类交叉（[附录 FD](paper/jacana.tex)）
 
@@ -1444,7 +1456,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10946 个声明的公理依赖。9481 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10980 个声明的公理依赖。9515 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1471,6 +1483,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FE](paper/kiskadee.tex) improves the unrestricted coefficient to **$3186/131$** with [explicit rational thresholds](Ternary/KiskadeeBound.lean). The [conversion](Ternary/KiskadeeBridge.lean) accepts any local estimate of the specified form.
 
 [Appendix FD](paper/jacana.tex) uses [even transverse pages](Ternary/JacanaFork.lean) to put openings and two kinds of crossing under a [single budget](Ternary/JacanaSum.lean).
 
