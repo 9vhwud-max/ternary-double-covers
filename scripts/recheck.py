@@ -1209,6 +1209,81 @@ def _shared_triples(words, mass):
     return totals
 
 
+def hornbill():
+    from itertools import product, combinations_with_replacement, permutations
+    from collections import defaultdict
+
+    I = range(3)
+    pts = list(product(I, repeat=3))
+    allowed = {w: [p for p in pts if all(x != y for x, y in zip(w, p))]
+               for w in pts}
+    sig = {w: sum(1 << pts.index(p) for p in s) for w, s in allowed.items()}
+    buckets = [defaultdict(list) for _ in range(5)]
+    for t in range(5):
+        for half in combinations_with_replacement(pts, t):
+            mask = 0
+            for w in half:
+                mask ^= sig[w]
+            buckets[t][mask].append(half)
+    # Every ordered list modulo reordering has a unique sorted middle cut.
+    lists = []
+    for t in range(9):
+        a, b = t//2, t-t//2
+        for mask, group in buckets[a].items():
+            for first in group:
+                for last in buckets[b].get(mask, ()):
+                    if not first or first[-1] <= last[0]:
+                        lists.append(first+last)
+    rows = {(x, i): [p for p in pts if all(p[j] == x[j] for j in I if j != i)]
+            for x in pts for i in I}
+    orders = list(permutations(I))
+    tested = positive = both = forked = parity = 0
+    for words in lists:
+        n = dict.fromkeys(pts, 0)
+        for w in words:
+            for p in allowed[w]:
+                n[p] += 1
+        assert not any(v % 2 for v in n.values())
+        e = {key: sum(n[p] for p in r)//2 for key, r in rows.items()}
+        sizes = {(k, t): sum(n[p] for p in pts if p[k] == t)//2
+                 for k, t in product(I, repeat=2)}
+        lhs = opened = paid = large = fork = diagonal = central = 0
+        for p in pts:
+            d = sum(e[p, i] == 3 for i in I)
+            r = sum(e[p, i] == 2 and not n[p] for i in I)
+            g = b = 0
+            o = [0, 0, 0]
+            for i, j, k in orders:
+                if e[p, i] == e[p, j] == 3 and sizes[k, p[k]] > 8:
+                    g += 1
+                    b += int(sizes[k, p[k]] > 10)
+                if not e[p, j] and all(e[q, j] == 3 for q in rows[p, k] if q != p):
+                    o[j] += 1
+                if d == 3 and sizes[j, p[j]] <= 8 and sizes[i, p[i]] <= 8:
+                    gaps = [next(q[k] for q in rows[p, k] if e[q, t] == 2)
+                            for t in (i, j)]
+                    if gaps[0] == gaps[1]:
+                        central += 1
+                        pair = sorted(sizes[k, q[k]] for q in rows[p, k]
+                                      if q[k] != gaps[0])
+                        assert pair != [8, 10]
+                        parity += int(pair == [8, 12])
+            lhs += d**3
+            opened += r*sum(o)
+            fork += sum(t*t for t in o)
+            large += d*b
+            paid += d*g
+            diagonal += d**2
+        assert central+4*fork <= 4*opened+paid+large
+        assert lhs+8*fork <= 8*opened+4*paid+2*large+4*diagonal
+        forked += int(fork > 0)
+        tested += 1
+        positive += int(central > 0)
+        both += int(opened > 0 and paid > 0)
+    assert tested and positive and both and forked
+    print(f"hornbill: {tested} even multisets, {positive} with matches, {forked} with openings, {parity} area-8/12 matches")
+
+
 def hoatzin():
     from itertools import product
 
@@ -8184,6 +8259,7 @@ if __name__ == "__main__":
     flamingo()
     gallinule()
     hoatzin()
+    hornbill()
     linnet()
     kestrel()
     sora()

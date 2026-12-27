@@ -228,10 +228,12 @@ import Ternary.EiderActual
 import Ternary.FlamingoCubic
 import Ternary.GallinulePrice
 import Ternary.HoatzinBound
+import Ternary.HornbillBill
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Hornbill.cubic_rebate`: a parity test and an opening rebate in the cubic count.
 * `Ternary.Hoatzin.eventual`: every rational below 25008/1037 is an eventual lower bound on d times the list size divided by 2^d.
 * `Ternary.Gallinule.price`: use a joint plane bound and the fork moment to eliminate both mixed costs.
 * `Ternary.Flamingo.cubic`: a cubic transfer via two successive line counts.

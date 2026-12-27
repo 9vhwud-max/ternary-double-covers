@@ -1,0 +1,113 @@
+\clearpage
+\section{A parity test and a rebate for matched lines}\label{app:hornbill}
+
+Use the notation of Appendices~\ref{app:flamingo}
+and~\ref{app:gallinule}. Set
+\[
+ g^+_{ij}=g_{ij}\mathbf1_{s_{ij}>10},\qquad
+ G^+=\sum_{i,j}g^+_{ij},\qquad
+ o_j=\sum_k O_{jk},\qquad U=\sum_{\text{points}}\sum_j o_j^2.
+\]
+As for $g_{ij}$, take $g^+_{ii}=0$.
+The difference $G-G^+$ counts ordered full crossings on
+planes of area ten. The moment $U$ counts pairs of directions
+opening the same line, including repeated directions.
+
+\begin{theorem}\label{th:hornbill}
+On every clean letter grid of an exact double cover,
+\begin{equation}\label{eq:hornbill}
+ \boxed{\quad D_3+8U\le
+     8\sum RO+4\sum DG+2\sum DG^++4D_2.\quad}
+\end{equation}
+\end{theorem}
+
+Relative to~\eqref{eq:flamingo}, the saving on the right is
+$8U+2\sum D(G-G^+)$. Neither term is a pointwise
+improvement of the two-colour inequality. They arise in
+different line counts in its proof.
+
+\paragraph{Parity on the third page.}
+At a matched triple use the three $i,j$ pages transverse
+to the $k$-line at $(x,y)$. On the gap page $c$ the row
+and column at $(x,y)$ both sum to two and $P(x,y)=1$.
+Permuting the two remaining rows and columns separately,
+we have the array
+\[
+             \begin{pmatrix}
+              1&0&1\\
+              0&w&w\\
+              1&w&b
+             \end{pmatrix}.
+\]
+Indeed the two entries on either side of a zero on its line
+must agree. Then $b\le1+w$. Write $m$ for the number of
+omission words meeting this page. Nonnegativity of the
+common omission count at the bottom right gives
+$m+2b\ge2(1+w+b)$. Since $2m=3+3w+b\le4+4w$,
+we have $m=2+2w$ and $v_{xy}(c)=m-2=2w$.
+
+At either of the other letters $s,t$, both line sums are
+three. The area is $8+2v_{xy}$ there. If the area at $s$
+is eight then $v_{xy}(s)=0$. By the triangle inequalities
+for the three common omission counts,
+$v_{xy}(t)=v_{xy}(c)=2w$. Thus
+\[
+             s_{ij}(s)=8\quad\Longrightarrow\quad
+             s_{ij}(t)=8+4w .
+\]
+In particular the areas cannot be eight and ten. A matched
+$k$-line has at most two matches. If one of the two areas
+exceeds eight then $\sum_{k\text{-line}}d_k(g_{ij}+g^+_{ij})$
+pays for both: either both areas exceed eight or one is at
+least twelve.
+
+\paragraph{A restriction on the target.}
+If both areas equal eight, use the pivot in the proof of
+Appendix~\ref{app:flamingo}. Suppose it leads to a target
+$r_i O_{jk}=1$ by changing the $i$-letter. At the pivot
+$e_j=2$. Therefore $O_{ji}=0$ at the target: opening there
+in direction $i$ would force $e_j=3$ back at the pivot.
+The uniqueness argument still applies, because the pivots
+used here form a subset of the previous ones.
+
+Now $O_{ji}\le r_i$ everywhere. Consequently for each
+ordered triple of distinct axes, the payment in the two
+line counts can be replaced by
+\[
+      d_k(g_{ij}+g^+_{ij})
+        +2(r_i-O_{ji})O_{jk}+2(r_j-O_{ij})O_{ik}.
+\]
+Sum over the grid and over ordered triples. We may allow
+repeated directions on the right because the summands are
+nonnegative. For each point,
+\[
+         \sum_{i,j,k}(r_i-O_{ji})O_{jk}
+            =RO-\sum_j o_j^2 .
+\]
+The same holds with $i,j$ exchanged. Hence the matched
+count $C$ of Appendix~\ref{app:flamingo} satisfies
+\[
+          \sum C+4U\le4\sum RO+\sum D(G+G^+).
+\]
+Applying $D^3\le2C+2DG+4D^2$ gives~\eqref{eq:hornbill}.
+
+\paragraph{A sharp distinction.}
+The pair of areas eight and twelve really occurs. For
+example take the seven omission words
+\[
+      001,\ 001,\ 020,\ 100,\ 110,\ 221,\ 222 .
+\]
+The three pages of $P$ in last-letter order are
+\[
+ \begin{pmatrix}1&1&0\\1&2&1\\0&1&1\end{pmatrix},\quad
+ \begin{pmatrix}1&1&1\\1&1&0\\1&1&1\end{pmatrix},\quad
+ \begin{pmatrix}1&1&1\\1&2&1\\1&2&2\end{pmatrix}.
+\]
+The line through the upper left entries has gap letter zero
+in both transverse directions. The corresponding omission
+counts are $2,0,2$. Separately from the proof, we checked
+all $123679$ even multisets of at most eight omission words
+on three axes. Of these, $4941$ have matches and $45333$
+have openings. Counting ordered matches with multiplicity
+gave $5184$ with areas eight and twelve and none with
+areas eight and ten.
