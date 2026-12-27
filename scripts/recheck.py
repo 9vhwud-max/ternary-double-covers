@@ -1242,6 +1242,66 @@ def blackcap_sets():
     return sets
 
 
+def lyrebird():
+    """Check odd charges and common-star budgets, including arbitrarily branched targets."""
+    from itertools import product, combinations
+    from math import prod
+    def tree(d):
+        L = [(), ()]
+        for _ in range(d):
+            b = L[0]
+            L = [(4,) + b, (5,) + b] + [(3,) + r for r in L[1:]]
+        return L
+    def six(d):
+        return [(i,) * d for i in (3, 4, 5) for _ in (0, 1)]
+    def vol(b, w):
+        return prod((1 + int(v >= 3)) if x == 3 else int((v % 3 == x) == (v < 3))
+                    for x, v in zip(w, b))
+    def toll(L, w, i):
+        return sum(vol(b, w) // 2 for b in L if b[i] >= 3)
+    def check(L):
+        d = len(L[0])
+        I = set(range(d))
+        active = {S: set() for k in range(d+1) for S in combinations(range(d), k)}
+        for w in product(range(4), repeat=d):
+            vals = [vol(b, w) for b in L]
+            assert sum(vals) % 2 == 0
+            if any(v % 2 for v in vals):
+                continue
+            hot = set()
+            for i, x in enumerate(w):
+                if x != 3:
+                    continue
+                if not toll(L, w, i) % 2:
+                    continue
+                hot.add(i)
+                for a in range(3, 6):
+                    assert sum(v // 2 for v, b in zip(vals, L) if b[i] == a) % 2
+            assert len(hot) % 2 == (sum(vals) // 2) % 2
+            for S, labels in active.items():
+                if all(w[j] == 3 for j in S):
+                    labels.update(hot.difference(S))
+        for S, labels in active.items():
+            rows = [b for b in L if all(b[i] < 3 for i in S)]
+            if rows or labels:
+                assert len(labels) + 2 <= len(rows)
+            if len(labels) + 2 == len(rows):
+                for t in I.difference(S):
+                    col = {b[t] for b in rows}
+                    assert min(col) >= 3 or len(col) == 1
+        return active
+    for d in range(7):
+        assert len(check(tree(d))[()]) == d
+        assert not check(six(d))[()]
+    E = [(1, 2) + b for b in tree(3)]
+    assert check(E)[(0, 1)] == {2, 3, 4}
+    check(E + [b + (1, 0) for b in tree(3)])
+    w = (3, 2, 2, 2, 2, 2)
+    r = len(tree(6)), toll(tree(6), w, 0), toll(six(6), w, 0)
+    assert r == (8, 3, 4)
+    print("GD: signal budgets and saturation, dimensions 0--6;", r)
+
+
 def kea():
     """All balanced five-entry multisets on three coordinates by a 3+2 XOR join."""
     from itertools import product, combinations_with_replacement
@@ -9428,6 +9488,7 @@ if __name__ == "__main__":
     icterine()
     jay()
     kea()
+    lyrebird()
     linnet()
     kestrel()
     sora()

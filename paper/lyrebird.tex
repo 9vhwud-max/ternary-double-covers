@@ -1,0 +1,103 @@
+\clearpage
+\section{A common rank budget for odd contributions}\label{app:lyrebird}
+
+The obstruction at the end of Appendix~\ref{app:kea} concerns
+presence of colours. Multiplicities modulo two distinguish the
+directions which can actually account for a lost test.
+
+Let $A$ be an even list, with unrestricted point multiplicities.
+Write $v_w(b)=|w\cap b|$ for the trace volume. Say $i$ is
+\emph{hot} at $w$ if $i$ is starred there, every ordinary
+trace volume is even, and
+\begin{equation}\label{eq:lyrebird}
+            \sum_{b\in A:\ |b_i|=2} v_w(b)/2
+                 \equiv 1\pmod 2 .
+\end{equation}
+In the sum each halving is exact, even without the assumption
+about the other traces. For a coordinate set $S$, let $A[S]$
+be the sublist of occurrences singleton on every member of $S$.
+Let $P(S)$ consist of $i\notin S$ hot at some window with
+all of $S$ starred. The window may depend on $i$.
+
+\begin{theorem}\label{th:lyrebird}
+If either $A[S]$ or $P(S)$ is nonempty, then
+\[
+                  |P(S)|+2\le |A[S]|.
+\]
+At equality, in every column outside $S$ in which some member
+of $A[S]$ has a singleton, all members of $A[S]$ have the very
+same side. The bound for $S=\varnothing$ is sharp in every
+dimension.
+\end{theorem}
+
+In particular the number of distinct sources of losses at
+windows with an additional star on a fixed mixed coordinate $j$
+is at most $s_j-2$. At equality any other singleton class
+intersecting the class at $j$ contains that whole class.
+The previous six-entry example, with every coordinate
+tricoloured, has no hot coordinate at all.
+
+\paragraph{Why losses are counted.}
+Suppose a test passes at a star in direction $i$ but fails on
+passing to the free child of that cut. Ordinary and mask marks
+descend exactly. Hence neither list had a mark, meaning that
+every trace volume was even. The second bit of the ordinary
+total was one and the second bit in the free child is zero.
+The difference in their totals is precisely twice the sum
+in \eqref{eq:lyrebird}. Thus $i$ is hot.
+
+Conversely, at a hot window each of the three pair colours
+on $i$ contributes oddly to \eqref{eq:lyrebird}. To see this,
+fix one of the three letters on $i$. The resulting total is
+even by evenness of $A$. Every surviving singleton contributes
+evenly, so the two surviving pair colours have the same parity
+of projected volume. The three parities agree and their sum
+is odd. In particular this direction is tricoloured. This does
+not claim that every hot window fails in the free child.
+
+\paragraph{The rank argument.}
+First take $S=\varnothing$, and write $q(A)$ for the number
+of directions hot somewhere. If the incidence columns on $A$
+are linked in the sense of Section~\ref{sec:dawndim}, then
+\[
+       q(A)\le w,\qquad w+b_3+2\le |A|
+\]
+for a nonempty list, by the binary rank argument there. Here
+$w$ counts nonconstant side columns and $b_3$ counts the ones
+spanning three dimensions over the binary field.
+
+Otherwise the list splits into two nonempty even sublists.
+Indeed a separating colouring preserves every relation upon
+restriction, including the full parity relation. At any hot
+window both parts still have no marks, and one part has odd
+sum in \eqref{eq:lyrebird}. Thus $q$ is subadditive under this
+split, whether or not the two parts overlap at physical points.
+Induction gives $q(A)+4\le |A|$ in the split case.
+Equality in the theorem therefore requires linkage, $q(A)=w$
+and $b_3=0$. Every nonconstant column is then tricoloured. The
+three pair indicators together with any singleton span three
+dimensions, so a singleton can occur only in a constant column.
+
+\paragraph{Several prescribed stars.}
+Project along $S$ by consecutive free cuts. The resulting even
+list has one entry per occurrence of $A[S]$, including repeats.
+A hot direction outside $S$ remains hot at the projected window.
+For a single deletion $j\in S$, marks still vanish. Any discarded
+entry in \eqref{eq:lyrebird} has pairs on both $i$ and $j$, so
+its trace volume is divisible by four. The other terms are
+unchanged. Iterating this argument projects all witnesses
+to one and the same list. Applying the empty-set estimate and
+its equality case there proves the theorem.
+
+\paragraph{Sharpness.}
+Start with two copies of the point in dimension zero. At each
+step choose an occurrence $b$, add a new first coordinate and
+give every other entry the pair omitting zero. Replace $b$ by
+two occurrences with the pairs omitting one and two. The new
+zero section consists of two copies of $b$, while the other
+two sections reproduce the old list. All earlier hot directions
+persist in the letter-one section. Over any point of $b$ a
+star in the new coordinate gives no marks and an odd half-total:
+the old point total was even and the replacement adds one to
+the projected count. In dimension $d$ this gives $d+2$ entries
+with all $d$ coordinates hot somewhere.

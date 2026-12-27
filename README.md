@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意盒数下的共同星号上界（[附录 GD](paper/lyrebird.tex)）
+
+只看三种颜色是否出现，六个盒子就能让任意多坐标同时三色。改为看[切片丢失一次检测时必须出现的奇数贡献](Ternary/LyrebirdDrop.lean)，可以对任意盒数得到统一上界。
+
+取任意一组坐标 $S$，令 $m_S$ 为在 $S$ 上全部取单元素侧的普通盒出现次数。只看 $S$ 中所有坐标都为星号的窗口。在这些窗口上，**能产生丢失的不同源坐标**（不在 $S$ 内）至多有 $m_S-2$ 个（$m_S>0$ 时）；不同源允许用不同的窗口。取等时，这批盒子在其余任一坐标上只要出现单元素侧，整列便完全相同。[证明](Ternary/LyrebirdJoint.lean)只要求普通盒族逐点偶覆盖，不限制最大重数。
+
+上界对奇数贡献是[逐维可达](Ternary/LyrebirdSharp.lean)的。这里限制了可能产生亏损的方向数，并未断言这些贡献一定造成无法补偿的亏损。
+
 ## 五个单元素侧也不够（[附录 GC](paper/kea.tex)）
 
 进一步把附录 GA 的门槛从 5 提到 **6**。若普通盒非空而总数不超过 $2^d$，则附录 GB 的[同一组富坐标中至少有一个坐标](Ternary/KeaCollapse.lean)有六个或更多的普通单元素侧。这个结果不要求有向图稀疏，也不限制维数或掩码。
@@ -1652,7 +1660,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11886 个声明的公理依赖。10216 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，294 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，709 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11937 个声明的公理依赖。10256 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，295 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，719 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1679,6 +1687,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GD](paper/lyrebird.tex) gives a [joint rank bound](Ternary/LyrebirdJoint.lean) for the directions contributing oddly with an arbitrary set of prescribed stars. It holds at all list sizes, including six, and is [sharp in every dimension](Ternary/LyrebirdSharp.lean).
 
 [Appendix GC](paper/kea.tex) excludes the five-singleton cap in every dimension. On an even list of five boxes, [three tricoloured axes force all remaining sides to be constant](Ternary/KeaFive.lean). [A common rich set](Ternary/KeaCollapse.lean) must have a coordinate with at least six singleton occurrences.
 
