@@ -26,6 +26,16 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 重复方向的费用与空格的精确损失（[附录 FV](paper/dunnock.tex)）
+
+将附录 FU 的三轴估计放回实际覆盖。对有 $u$ 个干净方向的切片，[重复方向的总误差](Ternary/DunnockDiagonal.lean)至多为 $1545378u^2\sum P$，而不是按所有空格收费。对一个 $P=0$ 的点，记 $R$ 为线和等于 2 的方向数，$F_k$ 为第 $k$ 个方向上的开口数，$e_k$ 表示该线和为零。[所有有序三元组的净损失](Ternary/DunnockNet.lean)恰为
+
+$$
+3750 R(7R-2u)^2+7350\sum_k(13F_k-5e_kR)^2.
+$$
+
+若 $R>0$ 且存在零线，只要 $91\nmid u$，就[至少损失 7350](Ternary/DunnockStrict.lean)。这是实际覆盖的必要约束，不是说 $u=91$ 时一定能构造出取等覆盖。
+
 ## 无局部盒数上限的三轴联合不等式（[附录 FU](paper/cassowary.tex)）
 
 把每格的半重数记作 $P$，$V=\sum P$。保留空格上两条横线的联合开口，并把三个方向的分数相加，[Lean 证明](Ternary/CassowaryGrid.lean)所有来自同一份盒子列表的三轴网格都满足 $\mathcal E\ge57V$。局部至多八盒时加强到 $77V$，而且一个五盒例子恰好取等：$V=20$，$\mathcal E=1540$。
@@ -1594,7 +1604,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11549 个声明的公理依赖。9959 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，272 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，661 个仅用 `propext`，4 个仅用 `Quot.sound`，522 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11581 个声明的公理依赖。9989 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，272 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，662 个仅用 `propext`，4 个仅用 `Quot.sound`，523 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1621,6 +1631,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FV](paper/dunnock.tex) sums over [all ordered triples](Ternary/DunnockDiagonal.lean) in a clean field and obtains an [exact loss](Ternary/DunnockNet.lean) at each vacancy with a [modulus-91 obstruction](Ternary/DunnockStrict.lean).
 
 [Appendix FU](paper/cassowary.tex) proves an [uncapped three-axis energy inequality](Ternary/CassowaryGrid.lean) and a sharp stronger bound up to eight words. Its [kernel test](Ternary/CassowaryPass.lean) uses three simultaneous relabellings.
 

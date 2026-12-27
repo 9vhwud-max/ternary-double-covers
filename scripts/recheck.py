@@ -1242,6 +1242,39 @@ def blackcap_sets():
     return sets
 
 
+def dunnock():
+    from itertools import product
+    for u in range(1,184):
+        for r in range(1,u+1):
+            for f in {0, r, 5*r//13, 5*r//13+1}:
+                q = 3750*r*(7*r-2*u)**2+7350*(13*f-5*r)**2
+                if q<7350:
+                    a = 2*r+4*f-u
+                    assert (u,r,f)==(91*a,26*a,10*a) and q==0
+    for axes in product(range(3), repeat=4):
+        # 0 silent, 1 rim, 2 other. A breach can only select a rim.
+        u,r = len(axes),axes.count(1)
+        flags = [int(a==1) for a in axes]
+        for mask in range(1<<u):
+            net = 0
+            loss = 3750*r*(7*r-2*u)**2
+            for k in range(u):
+                e = axes[k]==0
+                F = [f*e*((mask>>((i+k)%u))&1) for i,f in enumerate(flags)]
+                loss += 7350*(13*sum(F)-5*e*r)**2
+                for i,j in product(range(u),repeat=2):
+                    a,b = flags[i],flags[j]
+                    x,y = F[i],F[j]
+                    net += (105000*a*b+477750*(x*b+y*a)
+                            -183750*a*b*(flags[k]+e)-7500*(a+b)-1242150*x*y)
+            assert net==-loss
+    def exposure(u,r,f):
+        return 3750*r*(7*r-2*u)**2+7350*(13*f-5*r)**2
+    values = exposure(7,2,1),exposure(90,26,10),exposure(91,26,10)
+    assert values==(66150,390000,0) and 3*(324926+190200)==1545378
+    print("FV: simultaneous vacancy identity and one-direction exposures", values)
+
+
 def cassowary():
     from itertools import combinations_with_replacement
     def score(A,B,C):
@@ -9147,6 +9180,7 @@ if __name__ == "__main__":
     anhinga()
     blackcap()
     cassowary()
+    dunnock()
     linnet()
     kestrel()
     sora()

@@ -247,10 +247,12 @@ import Ternary.ZapataSpent
 import Ternary.AnhingaBound
 import Ternary.BlackcapHigh
 import Ternary.CassowaryGrid
+import Ternary.DunnockStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Dunnock.strict_vacancy`: the field correction for repeated directions and the obstruction modulo 91.
 * `Ternary.Cassowary.grid`: a common-realization price inequality on every three-axis grid, with no local mass cap.
 * `Ternary.Blackcap.high`: a common-parity lower bound for three pages of total omission count at least nine.
 * `Ternary.Anhinga.eventual`: unrestricted liminf at least 126856/5191 via the farthest marked pair.

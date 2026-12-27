@@ -1,0 +1,94 @@
+\clearpage
+\section{The exact loss at a vacancy}\label{app:dunnock}
+
+We transfer the three-axis estimate to any clean field.
+Let $J$ be its list of distinct directions, $u=|J|$.
+Write $\langle\cdot\rangle$ for the field sum, invariant
+up to the factor three under summation over the three
+letters of any direction in $J$. As before, $p=N/2$ and
+$E_i$ is the sum of $p$ over the line in direction $i$.
+For each ordered triple $i,j,k$ let $b_{ijk}$ denote the
+price of Appendix~\ref{app:cassowary} with $k$ distinguished
+and with shift $b_0=2000000$ included. This notation applies
+even if directions coincide: take the transverse sums in
+order $j,i$, the mass to be half the sum of $E_j$ on the
+$i$-line rounded down, and the tie indicator from the two
+other letters on the $k$-line. For an opening use the same
+line test for each transverse direction separately.
+
+Put $B=\sum_{i,j,k\in J} b_{ijk}$. At a vacancy $p=0$
+write $r_i=[E_i=2]$, $e_k=[E_k=0]$, $R=\sum_i r_i$.
+Let $F_k$ count directions $i$ with $r_ie_k=1$ for which
+two positions of the $i$-line have $E_k=3$. Define
+\[
+ \Delta=3750R(7R-2u)^2+
+          7350\sum_{k\in J}(13F_k-5e_k R)^2
+\]
+at vacancies and put $\Delta=0$ elsewhere.
+
+\begin{theorem}\label{th:dunnock}
+At every vacancy $B+\Delta=u^3 b_0$.
+If $R>0$, some $e_k=1$, and $91\nmid u$, then
+$B\le u^3 b_0-7350$. In the whole field,
+\begin{equation}\label{eq:dunnock}
+  u^3\langle b_0+19p\rangle
+     \le \langle B\rangle+1545378 u^2\langle p\rangle .
+\end{equation}
+Thus on replacing $B$ by $u^3 b_0$ at vacancies, one may
+add $\langle\Delta\rangle$ to the left of \eqref{eq:dunnock}.
+\end{theorem}
+
+\begin{proof}
+A line through a vacancy has even sum: an odd sum would
+give a live direction at an unmarked point. In particular
+there is no $311450$ deduction at that point. Fix $k$ and
+sum \eqref{eq:cassowary-open} over the ordered pairs $(i,j)$.
+The result is
+\[
+ 3750\big(28R^2-49r_k R^2-4uR\big)
+      -7350(13F_k-5e_kR)^2 ,
+\]
+since $e_kF_k=F_k$. Summing over $k$ gives $-\Delta$.
+If $\Delta<7350$ and $e_k=1$, then $13F_k=5R$.
+For $R>0$ this implies $R\ge13$, so $7R=2u$ as well.
+The three counts $(u,R,F_k)$ must be an integer multiple
+of $(91,26,10)$. This is a necessary condition only.
+
+For three distinct directions, the sum of the three cyclic
+bids over a ternary section equals the shifted three-axis
+energy. Indeed changing one letter in the section commutes
+with evaluating the actual count at the new point. Under
+cyclic rotation of the coordinates the other two bids
+therefore give exactly the other two terms of that energy.
+Apply Theorem~\ref{th:cassowary} and sum over the field.
+Each resampling contributes a factor of three to both sides.
+After cancellation,
+\[
+  3\langle b_0+19p\rangle\le
+    \langle b_{ijk}+b_{jki}+b_{kij}\rangle .
+\]
+
+To extend this inequality to triples with coincidences, let
+$\rho_i=[p=0][E_i=2]$. A single bid, on any triple, satisfies
+\[
+ b_0+19p\le b_{ijk}+324926p+190200(\rho_i+\rho_j).
+\]
+For $p=1$ the correction to $149496p$ is bounded below by
+$-474403$: for even $E_k$ use $-116098-(396626-38321)$;
+for odd $E_k$ the extra filter is nonnegative and the bound
+is $-116098-206323$. For $p\ge2$ the lower bound is
+$-116098-3\cdot258940=-892918$ for even $E_k$ and
+$-116098-206323$ for odd $E_k$. The claim for $p=0$ follows
+from \eqref{eq:cassowary-open} using $fg\le rs$ and
+$2rs\le r+s$.
+
+The single-line rim estimate gives
+$2\langle\rho_i\rangle\le\langle[p=1]\rangle\le\langle p\rangle$.
+Thus a triple with a repeated direction costs at most
+$3(324926+190200)\langle p\rangle$ for the cyclic inequality.
+The sum of $[i=j]+[j=k]+[k=i]$ is $3u^2$, allowing a triple
+with all directions equal to be charged more than once.
+Add the inequalities and divide by three, using invariance
+of the sum under cyclic permutation of the indices.
+This proves \eqref{eq:dunnock}.
+\end{proof}
