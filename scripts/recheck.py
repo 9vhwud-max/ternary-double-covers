@@ -1209,6 +1209,93 @@ def _shared_triples(words, mass):
     return totals
 
 
+def jacana():
+    from itertools import combinations_with_replacement, product
+
+    I = range(3)
+    pts = list(product(I, repeat=2))
+    covers = [[i for i, (x, y) in enumerate(pts) if x != a and y != b]
+              for a, b in pts]
+    bits = [sum(1 << i for i in hit) for hit in covers]
+    tested = even = 0
+    sharp = set()
+    for m in range(13):
+        for words in combinations_with_replacement(range(9), m):
+            tested += 1
+            odd = 0
+            for w in words:
+                odd ^= bits[w]
+            if odd:
+                continue
+            even += 1
+            p = [0]*9
+            for w in words:
+                for i in covers[w]:
+                    p[i] += 1
+            p = [v//2 for v in p]
+            row = [sum(p[3*i:3*i+3]) for i in I]
+            col = [sum(p[j::3]) for j in I]
+            c = z = 0
+            for i, (a, b) in enumerate(pts):
+                c += row[a] == col[b] == 3
+                if p[i] >= 2:
+                    x, y = 1-row[a]%2, 1-col[b]%2
+                    z += x+y+2*x*y
+            g = c if sum(p) > 8 else 0
+            assert g*(1+(m >= 6)) <= z
+            if m >= 6:
+                assert g <= 1
+            if g and g*(1+(m >= 6)) == z:
+                sharp.add(min(m, 6))
+    assert sharp == {5, 6}
+    print(f"jacana: {tested} planar multisets, {even} even, both crossings sharp")
+
+    A = range(3)
+    points = list(product(A, repeat=3))
+    panels = [[tuple(i if j == k else p[j] for j in A) for i in A]
+              for p in points for k in A]
+    masks = {w: [int(all(x != y for x, y in zip(p, w))) for p in points]
+             for w in points}
+    rows = {(p, k): line for (p, k), line in zip(product(points, A), panels)}
+    trials = kept = exact = multi = 0
+    # Normalize an empty third-direction line at the transverse origin.
+    for signs in product((1, 2), repeat=6):
+        first = [(0, signs[z], z) for z in A] + [(signs[z+3], 0, z) for z in A]
+        initial = [sum(t) for t in zip(*(masks[w] for w in first))]
+        for extra in product(range(6), repeat=3):
+            trials += 1
+            n = {p: t + sum(extra)-extra[p[2]] if p[0] and p[1] else t
+                 for p, t in zip(points, initial)}
+            if any(t % 2 for t in n.values()):
+                continue
+            kept += 1
+            sums = {key: sum(n[q] for q in line) for key, line in rows.items()}
+            count = fee = 0
+            orientations = set()
+            for p in points:
+                if n[p] >= 4:
+                    s, t = (int(sums[p, k] % 4 == 0) for k in (0, 1))
+                    fee += s+t+2*s*t
+                if n[p]:
+                    continue
+                for k in A:
+                    if sums[p, k] == 0 and all(
+                            n[r] == 2 for i in A if i != k
+                            for q in rows[p, i] if q != p for r in rows[q, k]):
+                        count += 1
+                        orientations.add(k)
+            assert orientations == {2} and count in (3, 6)
+            for k in A:
+                page = [p for p in points if p[2] == k]
+                assert sum(n[p] for p in page) <= 16 or not any(
+                    sums[p, 0] == sums[p, 1] == 6 for p in page)
+            assert 4*count <= 3*fee
+            exact += int(4*count == 3*fee)
+            multi += int(count == 6)
+    assert trials == 13824 and exact and multi
+    print(f"jacana: {trials} normalized tables, {kept} even, {exact} sharp, {multi} repeated")
+
+
 def hornbill():
     from itertools import product, combinations_with_replacement, permutations
     from collections import defaultdict
@@ -8260,6 +8347,7 @@ if __name__ == "__main__":
     gallinule()
     hoatzin()
     hornbill()
+    jacana()
     linnet()
     kestrel()
     sora()

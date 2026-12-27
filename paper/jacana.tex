@@ -1,0 +1,114 @@
+\clearpage
+\section{A shared budget for openings and crossings}\label{app:jacana}
+
+We relate the three costs $U,\sum G,\sum G^+$ of
+Appendix~\ref{app:hornbill}. On three axes the line
+that can be opened twice and the two directions defining a
+crossing have to be chosen in a specific order. In this
+order it is possible to pay for both out of just the two
+transverse parities.
+
+\begin{theorem}\label{th:jacana}
+On every clean letter grid,
+\begin{equation}\label{eq:jacana}
+ \boxed{\quad 4U+3u\sum(G+G^+)
+       \le 6u^2J_1+6uJ_2+4\sum O .\quad}
+\end{equation}
+Here $J_1,J_2$ count the first two moments of the number of
+non-live directions at heavy points. In particular
+$\sum O\le uR_1$.
+\end{theorem}
+
+\paragraph{The price on one page.}
+Set $b_i=\mathbf1_{e_i\ {\rm even}}$. On an $i,j$ page use
+the charge
+\[
+       H\bigl(b_i+b_j+2b_i b_j\bigr),\qquad H=\mathbf1_{P\ge2},
+\]
+and write $Q$ for its sum on the page. Put $g=\sum g_{ij}$
+and $g^+=\sum g^+_{ij}$ there, for this one ordered pair.
+We first show that $g+g^+\le Q$. It suffices to consider a
+page with $m\ge5$ words and a full crossing.
+
+At $m=5$ the area is ten and there is a heavy entry. Each
+of its two lines has sum at least four. If a column through
+it had sum five, the other two columns would have sums
+three and two. This contradicts the even-column bound of
+Appendix~\ref{app:gallinule}. The same argument applies to
+rows, so the heavy entry pays four. There are at most four
+crossings as its row and column are not full.
+
+At $m\ge6$ there cannot be two full rows. Otherwise the
+remaining row has a one on the full column and each other
+entry is at most two by its column inequality. The total
+would be at most $3+3+5=11$. Likewise there is at most
+one full column. Thus $g+g^+=2$, paid by the heavy entry
+on an even column and the heavy entry on an even row
+from Appendix~\ref{app:gallinule}, whether or not they
+coincide. Examples with equality at $m=5,6$ are
+\[
+       \begin{pmatrix}1&1&1\\1&1&1\\1&1&2\end{pmatrix},
+       \qquad
+       \begin{pmatrix}1&1&1\\1&2&2\\1&2&1\end{pmatrix}.
+\]
+
+\paragraph{Three pages using the same words.}
+Take distinct $i,j,k$ and let $F$ count the $k$-lines
+openable in both $i$ and $j$, once per line.
+Write $Q_t,g_t,g_t^+$ for the scores on the page at
+$k$-letter $t$. We claim
+\begin{equation}\label{eq:jacana-stack}
+           4F+\sum_t(g_t+g_t^+)\le \sum_t Q_t .
+\end{equation}
+If $F=0$ this is the page bound. Otherwise the fork gives
+a corner at the same $(x,y)$ on every page. All crossing
+charges vanish by Appendix~\ref{app:gallinule}. It remains
+to pay $4F$.
+
+Here is the extra parity constraint. Some page has
+\emph{all} row sums even. Indeed, fix a row other than
+$x$. Its three sums across the pages add to the even
+area of a transverse section. At least one sum is even.
+On that page row $x$ sums to two, and the entire area is
+even, so the remaining row sum is even too. Similarly
+some page has all column sums even. These two pages may
+coincide.
+
+Each selected page contains a heavy entry. Without one, its
+three even parallel sums would be at most two each, but a
+corner requires area at least eight. At mass four a heavy
+entry lies on two lines of sum four and pays four by itself.
+At mass at least five there are at least two heavy entries
+by Appendix~\ref{app:eider}, since the corner is vacant.
+They pay at least two in the selected direction. Taking
+the two directions together pays four even when the pages
+are the same: one payment uses only $Hb_i$, the other only
+$Hb_j$.
+
+If there are two distinct forks, the remaining row and
+column meet in a two with both sums four on every page,
+as in Appendix~\ref{app:eider}. These three entries pay
+twelve. There are at most three forks, one per transverse
+row. This proves~\eqref{eq:jacana-stack} in all cases.
+
+\paragraph{Summation.}
+Multiply~\eqref{eq:jacana-stack} by three to count the three
+points of each fork. For fixed ordered directions the
+left side then counts
+$4O_{ki}O_{kj}+3(g_{ij}+g^+_{ij})$ over points.
+The right side counts three times the transverse charge.
+If any two directions coincide, the page bound still pays
+the crossing terms (zero if $i=j$), and the opening product
+is zero except possibly when $i=j$, costing at most $4O_{ki}$.
+Summing over the ordered triples gives~\eqref{eq:jacana}.
+In particular no independence of the parallel sections was
+used. The argument applies to any of the invariant fields
+of Appendix~\ref{app:flamingo}.
+
+The independent checks use the two finite domains from
+Appendices~\ref{app:gallinule} and~\ref{app:eider}. Both page
+prices attain equality among the $19040$ even planar lists.
+Of the $3456$ even tables with a specified fork, $84$ attain
+equality for the transverse charge, including the possibility
+of any additional forks. The theorem itself does not require
+a bound on the number of words.

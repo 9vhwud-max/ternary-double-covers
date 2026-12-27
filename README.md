@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一预算支付双向开启和两类交叉（[附录 FD](paper/jacana.tex)）
+
+空线能沿两个横向开启时，三张平面中必有一张所有行和为偶数，也必有一张所有列和为偶数。即使两张重合，两个方向的计数仍可相加。[这个奇偶性约束](Ternary/JacanaFork.lean)与[满线交叉的平面估计](Ternary/JacanaCross.lean)可共用同一批重窗口。
+
+[Lean 中的联合不等式](Ternary/JacanaSum.lean)为
+
+$$
+4U+3u\sum(G+G^+)\le 6u^2J_1+6uJ_2+4\sum O.
+$$
+
+$J_1,J_2$ 是重窗口非活跃方向数的一阶、二阶矩，最后一项处理两个开启方向相同的情况。仍不限制标记重数。
+
 ## 匹配线的奇偶性与重复计费（[附录 FC](paper/hornbill.tex)）
 
 [共同遗漏数的奇偶性](Ternary/HornbillPages.lean)排除了两张满线平面面积分别为 $8,10$ 的匹配；$8,12$ 则确实可行，文中给出七个词的例子。[第二次沿线计数](Ternary/HornbillSecond.lean)还排除了能沿回程方向开启的目标。
@@ -1432,7 +1444,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10915 个声明的公理依赖。9450 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10946 个声明的公理依赖。9481 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1459,6 +1471,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FD](paper/jacana.tex) uses [even transverse pages](Ternary/JacanaFork.lean) to put openings and two kinds of crossing under a [single budget](Ternary/JacanaSum.lean).
 
 [Appendix FC](paper/hornbill.tex) sharpens the [cubic estimate](Ternary/HornbillBill.lean) using [parity on the gap page](Ternary/HornbillPages.lean) and an excluded return direction.
 
