@@ -26,6 +26,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 只数中间一段的盒子（[附录 FG](paper/merganser.tex)）
+
+固定 $c$ 和目标比值 $p/q<3186/131$。存在只依赖于这些参数的 $D,K$，使 $d\ge D$、$h^4\ge Kd^3$ 时，每个大小不超过 $c2^d$ 的精确双覆盖 $L$ 都满足
+
+$$
+qd \cdot |\{B\in L: |2k(B)-d|\le h\}|\ge p2^d.
+$$
+
+这里 $k(B)$ 是盒子 $B$ 的双元素侧数，按出现次数计数。[这条下界](Ternary/MerganserStrip.lean)不需要计算区间外的盒子。证明分别在全部窗口与单个盒子的标记窗口上计算[四阶矩](Ternary/MerganserMoments.lean)，再[同时删除异常窗口](Ternary/MerganserBand.lean)。结论是中间一段内的数量下界，不是所有盒子都集中在这里。
 ## 删除盒子后仍有效的下界（[附录 FF](paper/loon.tex)）
 
 把精确双覆盖的出现项任意分成保留部分 $R$ 和删除部分 $E$。令 $U$ 为至少与一个被删盒子恰交于一点的窗口集合，重叠只算一次。[删除定理](Ternary/LoonDeletion.lean)给出
@@ -1467,7 +1476,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11013 个声明的公理依赖。9546 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，638 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11034 个声明的公理依赖。9564 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，255 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，639 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1494,6 +1503,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FG](paper/merganser.tex) recovers this coefficient [inside a strip](Ternary/MerganserStrip.lean) of pair ranks of width $O(d^{3/4})$ for covers of size $O(2^d)$, with constants depending on the target ratio.
 
 [Appendix FF](paper/loon.tex) shows that the same coefficient holds [after deleting boxes](Ternary/LoonDeletion.lean) whose mark union is $o(4^d/d)$, without imposing any multiplicity condition on the remainder.
 

@@ -1209,6 +1209,44 @@ def _shared_triples(words, mass):
     return totals
 
 
+def merganser():
+    from itertools import product
+    from math import comb
+    for d in range(50):
+        assert sum(comb(d,s)*3**(d-s)*(4*s-d)**4 for s in range(d+1)) == (27*d*d-6*d)*4**d
+        assert sum(comb(d,s)*(2*s-d)**4 for s in range(d+1)) == (3*d*d-2*d)*2**d
+    checked = 0
+    sample = None
+    for d in range(1,6):
+        # 0,1,2 are singleton sides; 3+j is the pair missing j.
+        examples = [tuple(product(range(3,6), *[(0,3)]*(d-1)))]
+        if d == 3:
+            examples.append(((4,2,5),(0,0,1),(3,5,4)))
+        for boxes in examples:
+            k = [sum(i >= 3 for i in b) for b in boxes]
+            def marked(v, b):
+                return all((x < 3 and x != a-3) if a >= 3 else (x == 3 or a == x)
+                           for x,a in zip(v,b))
+            rows = [(v.count(3), [i for i,b in enumerate(boxes) if marked(v,b)])
+                    for v in product(range(4), repeat=d)]
+            loss = sum((d-k[i]-2*s)**4 for s,hits in rows for i in hits)
+            assert loss == 2**d*sum(3*(d-a)**2-2*(d-a) for a in k)
+            if len(boxes) == 3 and d == 3:
+                sample = (645*1024,65*32,loss,*(sum(abs(2*a-d)<=t for a in k) for t in (1,3)))
+            for h in range(3*d+1):
+                erased = 0
+                for s,hits in rows:
+                    bad = abs(4*s-d)>h or any(abs(2*k[i]-d)>h for i in hits)
+                    assert h**4*bad <= 27*((4*s-d)**4+2*sum((d-k[i]-2*s)**4 for i in hits))
+                    if not bad:
+                        assert hits == [i for i in hits if abs(2*k[i]-d)<=h]
+                    erased += bad
+                    checked += 1
+                assert h**4*erased <= d*d*(729*4**d+162*2**d*len(boxes))
+    assert sample == (660480,2080,176,1,3)
+    print("FG: 50 paired moment identities;", checked, "window and threshold checks", sample)
+
+
 def loon():
     from itertools import product
     def check(d):
@@ -8418,6 +8456,7 @@ if __name__ == "__main__":
     jacana()
     kiskadee()
     loon()
+    merganser()
     linnet()
     kestrel()
     sora()
