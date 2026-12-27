@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9932
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9959
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1561,8 +1561,58 @@ jobs:
           grep -Fxq "'Ternary.Blackcap.page_33' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Blackcap.page_34' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Blackcap.tray_more' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 11472
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11472
+          grep -Fxq "'Ternary.Cassowary.core_224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.fringe_224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_233' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_044' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.tight_example' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.groups_page' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.in_groups' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.represents.permute' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_122' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_123' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_124' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_125' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.swap_other' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.change_balance' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.aperture_small' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_133' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_134' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_222' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_223' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_022' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_023' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_024' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_025' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_026' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_033' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_034' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_035' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_111' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_112' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_113' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_114' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_115' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_116' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_000' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_001' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_002' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_003' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_004' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_005' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_006' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_007' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_008' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_011' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_012' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_013' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_014' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_015' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_016' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Cassowary.cube_017' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 11549
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11549
 
   independent-checks:
     runs-on: ubuntu-latest

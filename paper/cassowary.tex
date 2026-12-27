@@ -1,0 +1,96 @@
+\clearpage
+\section{An energy inequality for all realized grids}\label{app:cassowary}
+
+Let $P(x,y,z)$ be half of the number of occurrences of
+omission words avoiding the three given letters. We assume
+that $P$ is integral. Each occurrence contributes to eight
+cells, so $V=\sum P=4n$ for a list of length $n$. Neither the
+words nor the values of $P$ need be distinct.
+
+Use the cell price of Appendix~\ref{app:blackcap}, first
+with the third axis distinguished. Thus $i,j$ are the two
+in-page line sums and $m$ is half the page sum. Let $k$ be
+the line sum along the distinguished axis. Then $h=k\bmod2$:
+if the three raw sheet entries are $A,B,C$, the three
+parallel entries of $P$ are
+$(B+C)/2,(C+A)/2,(A+B)/2$, so $k=A+B+C$.
+The tie indicator is one precisely when the other two entries
+of $P$ on the distinguished line agree.
+
+\paragraph{Keep the openings.}
+At $p=0$, replace \eqref{eq:blackcap-cheap} by the following
+expression. Let $r=[i=2],s=[j=2],t=[k=2],e=[k=0]$.
+Let $f$ be $re$ times the indicator that the $i$-line
+contains exactly two positions whose distinguished line
+sum is three. Define $g$ with $s$ and the $j$-line instead.
+Set
+\begin{equation}\label{eq:cassowary-open}
+\begin{aligned}
+ V_0={}&3750\big(28rs-49rst-2(r+s)\big)\\
+       &+7350\big(65(fs+gr)-169fg-25ers\big).
+\end{aligned}
+\end{equation}
+There is no change at positive cells. Sum these signed prices
+over all $27$ positions and over three cyclic choices of
+distinguished axis to obtain $\mathcal E(P)$. The two
+transverse axes are interchangeable. The joint terms in
+\eqref{eq:cassowary-open} retain information lost by pricing
+two openings independently.
+
+\begin{theorem}\label{th:cassowary}
+Every realized grid satisfies
+\[
+             \mathcal E(P)\ge 57V.
+\]
+For $n\le8$ the stronger estimate $\mathcal E(P)\ge77V$
+holds, with equality on a nonempty grid.
+\end{theorem}
+
+\begin{proof}
+If $fg=1$, both transverse lines in the common parity
+matrix have sum two: the centre has $k=0$ and the two
+neighbours have $k=3$. Thus $fg\le c_*$. Using $f\le r$,
+$g\le s$, $t+e\le1$ and $fs+gr\ge 2fg$ shows that
+\eqref{eq:cassowary-open} dominates \eqref{eq:blackcap-cheap}.
+For $n\ge9$ the bound of Appendix~\ref{app:blackcap} gives
+$76n$ per orientation. This is $19V$; adding proves the claim.
+
+For $n\le8$, split by the omitted letter of the third axis
+and relabel that alphabet so that $a\le b\le c$. This leaves
+the energy unchanged. Use the same packed lists and common
+parity key as in Appendix~\ref{app:blackcap}. For a triple
+of sheets sort rows and columns by the corresponding sums
+in $32^2 A+32B+C$. This orders the first sheet and then
+the first two sheets lexicographically. Hence tests failing
+one of the two earlier order conditions can be skipped.
+These independent relabellings preserve line sums, ties and
+opening counts. For every remaining triple construct $P$
+from all three sheets and test
+\[
+       81\cdot2000000+77 V\le\text{sum of shifted prices}.
+\]
+The kernel checks the $41$ nondecreasing length triples and
+the proof of completeness of the enumeration. It does not
+import a list of alleged isomorphism classes. A second
+implementation counts $123679$ labelled multisets before
+symmetry reduction and performs $1373$ tests after sorting
+(with ties). As a diagnostic its minima for the unshifted
+energy are
+\[
+ \begin{array}{c|rrrrrrrr}
+  n&0&2&3&4&5&6&7&8\\\hline
+  \min\mathcal E&0&696&1020&1356&1540&2025&2374&2838 .
+ \end{array}
+\]
+One occurrence alone cannot give integral half counts.
+The list with three copies of $(0,0,2)$ and one copy each
+of $(1,0,2),(2,0,2)$ has $V=20$ and $\mathcal E=1540$;
+the equality case is also verified directly in Lean.
+\end{proof}
+
+This inequality concerns a common three-axis realization.
+The bound does not assume the grid extends to a double cover.
+Conversely, the three-axis grids of a clean field have
+exactly this kind of realization. Passing from distinct axes
+to all ordered triples in such a field requires controlling
+the diagonal terms.

@@ -1242,6 +1242,64 @@ def blackcap_sets():
     return sets
 
 
+def cassowary():
+    from itertools import combinations_with_replacement
+    def score(A,B,C):
+        pages = [tuple((i+j)//2 for i,j in zip(a,b)) for a,b in ((B,C),(C,A),(A,B))]
+        p = [x for page in pages for x in page]
+        edges = [[sum(p[n-n//d%3*d+t*d] for t in range(3))
+                  for n in range(27)] for d in (1,3,9)]
+        val = 0
+        for k,d in enumerate((1,3,9)):
+            i,j = (k+1)%3,(k+2)%3
+            for n in range(27):
+                def line(h):
+                    return [n-n//h%3*h+t*h for t in range(3)]
+                b = edges[k][n]
+                e,f = edges[i][n],edges[j][n]
+                m = sum(edges[i][t] for t in line(3**j))//2
+                r,s = e==2,f==2
+                def op(h):
+                    return b==0 and sum(edges[k][t]==3 for t in line(3**h))==2
+                x,y = r and op(i),s and op(j)
+                vacant = (3750*(28*r*s-49*r*s*(b==2)-2*(r+s))
+                          +7350*(65*(x*s+y*r)-169*x*y-25*(b==0)*r*s))
+                t,u = [p[t] for t in line(d) if t!=n]
+                val += blackcap_price(p[n],e,f,b%2,m,t==u,vacant)
+        return val
+    def ordered(T):
+        def key(k): return tuple(k(S) for S in T)
+        a = [key(lambda s:sum(s[j::3])) for j in range(3)]
+        b = [key(lambda s:sum(s[j:j+3])) for j in (0,3,6)]
+        return sorted(a)==a and sorted(b)==b
+    sets = blackcap_sets()
+    minimum,all_lists,checked = {},0,0
+    for a,b,c in combinations_with_replacement(range(9),3):
+        n = a+b+c
+        if n>8:
+            continue
+        for (k,g),U in sets.items():
+            if k!=a:
+                continue
+            V,W = sets.get((b,g),()),sets.get((c,g),())
+            all_lists += len(U)*len(V)*len(W)*(1 if a==c else 3 if a==b or b==c else 6)
+            for A in U:
+                if not ordered((A,)):
+                    continue
+                for B in V:
+                    if not ordered((A,B)):
+                        continue
+                    for C in W:
+                        if ordered((A,B,C)):
+                            v = score(A,B,C)
+                            assert v>=308*n
+                            minimum[n] = min(v, minimum.get(n,v))
+                            checked += 1
+    assert all_lists==123679 and checked==1373
+    assert minimum=={0:0,2:696,3:1020,4:1356,5:1540,6:2025,7:2374,8:2838}
+    print("FU:",all_lists,"labelled lists;",checked,"sorted tests;",minimum)
+
+
 def blackcap():
     from itertools import product
     sets = blackcap_sets()
@@ -9088,6 +9146,7 @@ if __name__ == "__main__":
     zapata()
     anhinga()
     blackcap()
+    cassowary()
     linnet()
     kestrel()
     sora()
