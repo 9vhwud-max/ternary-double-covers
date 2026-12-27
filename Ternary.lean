@@ -249,10 +249,12 @@ import Ternary.BlackcapHigh
 import Ternary.CassowaryGrid
 import Ternary.DunnockStrict
 import Ternary.EuphoniaBound
+import Ternary.FlycatcherSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Flycatcher.templates`: a pairwise test for the exact mixed threshold with one bonus per even group.
 * `Ternary.Euphonia.eventual`: the lower limit of d f(d) / 2^d is at least 3737400 / 149477.
 * `Ternary.Dunnock.strict_vacancy`: the field correction for repeated directions and the obstruction modulo 91.
 * `Ternary.Cassowary.grid`: a common-realization price inequality on every three-axis grid, with no local mass cap.

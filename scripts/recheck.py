@@ -1242,6 +1242,48 @@ def blackcap_sets():
     return sets
 
 
+def flycatcher():
+    """Independent suffix checks and a sharp labelled mixed partition."""
+    from itertools import product
+    # Slot 6 is the free (three-way) slot; 0,1,2 are singletons.
+    def order(e, f):
+        def induced(t):
+            return {t[i:] for i in range(len(t)) if 6 in t[:i] and t[i] == 6}
+        return all(len(x) != len(y) or x == y for x in induced(e) for y in induced(f))
+    def early(e, f):
+        common = [i for i in range(len(e))
+                  if e[i] == f[i] == 6 and 6 in e[:i] and 6 in f[:i]]
+        if not common:
+            return True
+        i = min(common)
+        return e[i+1:] == f[i+1:]
+    n = bad = 0
+    for e in product(range(7), repeat=3):
+        for f in product(range(7), repeat=3):
+            n += 1
+            flag = order(e, f)
+            assert flag == early(e, f)
+            bad += not flag
+    assert (n, bad) == (117649, 42)
+    left = (6, 6, 0, 1, 6, 6)
+    right = (1, 2, 6, 6, 6, 6)
+    assert order(left, right) and not order(left, right[:-1] + (0,))
+    sides = [(i,) for i in range(3)] + [tuple(t for t in range(3) if i != t)
+                                        for i in range(3)]
+    tiles = ((6, 0, 0), (0, 6, 3), (3, 3, 6))
+    masks = ((0, 3, 0), (3, 0, 3))
+    assert all(order(e, f) for e in tiles for f in tiles)
+    groups = [[tuple(k if v == 6 else v for v in e) for k in range(3, 6)] for e in tiles]
+    for x in product(range(3), repeat=3):
+        def hits(b):
+            return all(u in sides[v] for u, v in zip(x, b))
+        cover = [sum(map(hits, g)) for g in groups]
+        assert all(c in (0, 2) for c in cover)
+        assert sum(cover) + 2*sum(map(hits, masks)) == 2
+    assert sum(map(len, groups)) + len(masks) == 8 + len(groups)
+    print("FX: 117649 template pairs, 42 rejected; 27 points; 9 + 2 = 8 + 3")
+
+
 def euphonia():
     from fractions import Fraction
     for u in range(65):
@@ -9213,6 +9255,7 @@ if __name__ == "__main__":
     cassowary()
     dunnock()
     euphonia()
+    flycatcher()
     linnet()
     kestrel()
     sora()

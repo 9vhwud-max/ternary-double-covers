@@ -1,0 +1,141 @@
+\clearpage
+\section{Merging the exceptions of overlapping heads}\label{app:flycatcher}
+
+We return to the exact threshold. A mixed cover has ordinary
+occurrences of weight one and masks of weight two, with total
+weight two at each point. Both kinds cost one. Divide the ordinary
+occurrences into groups $C$ that are individually even at every
+point. In a mixed cover each group thus has multiplicities zero
+and two. Let $n$ denote the total cost and $b$ the number of
+nonempty groups.
+
+A template has one slot per coordinate. A free slot, denoted
+$A$, requires a pair side, with no restriction on its omitted
+letter. Any other slot prescribes a specific proper side, which
+may itself be a pair. The free slots form the head.
+
+\begin{theorem}\label{th:flycatcher}
+Assign a template to each ordinary group, fitting every occurrence
+in that group. Suppose the following test succeeds in one common
+coordinate order, for each pair of templates:
+\begin{quote}
+Read from left to right. If both templates have already passed a
+free slot, and the current slot is free in both, their suffixes
+strictly after this slot must coincide.
+\end{quote}
+Then, with no restriction on the masks,
+\[
+                         n\ \ge\ 2^d+b.
+\]
+\end{theorem}
+
+For example the pair
+\[
+          A\,A\,s_0\,s_1\,A\,A,\qquad
+          s_1\,s_2\,A\,A\,A\,A,\qquad s_i=\{i\},
+\]
+passes. Replacing the last slot of the second template by $s_0$
+makes the test fail at the fifth slot in this order. Failure
+does not imply a violation of the bound. The earlier free slots
+need not have been at the same position. In particular, pairwise
+disjoint heads of any sizes pass. The test also permits a common
+final segment of free slots after disjoint initial heads.
+
+\paragraph{What is charged.}
+Use the four cuts and $h_C,m_B$ of Appendix~\ref{app:greylag}.
+Each cut retains the boxes marked on that coordinate, then
+deletes it. At every node keep the groups separate, even if
+their projections overlap. They remain even by
+\eqref{eq:greylag-carry}. For a remaining window a test passes
+if some mask or ordinary occurrence marks it, or some $h_C$ is
+one. At the root all tests pass: sum the mixed equation over
+the window, divide by two and use that its size is odd.
+
+A \emph{sheet} is a product of permitted sets of cuts. At a fixed
+slot they are the two cuts marking its prescribed side. At a
+free slot all three letter cuts are permitted, but not the star.
+Thus every mark of a box fitting a template belongs to the
+corresponding sheet. Allow a list $R$ of sheets on which the
+tests need not pass. Each costs just one, not its volume.
+
+At a node in dimension $r$ with cost $q$ and $a$ nonempty
+groups we aim to prove
+\begin{equation}\label{eq:flycatcher-ledger}
+                   2^r+a\le q+|R|.
+\end{equation}
+The following rules suffice at every positive-dimensional node.
+\begin{enumerate}
+\item All incoming sheets free at the current slot have the
+same remaining suffix. They can therefore be merged to one
+before projecting $R$ to the children.
+\item At the star child one may issue fresh sheets to cover
+any lost tests. If $a_u$ counts the nonempty groups at child
+$u$, their number is at most $\sum_u a_u-2a$.
+\end{enumerate}
+Indeed the incoming sheets have at most $2|R|+1$ copies over
+the children. All letter cuts preserve the tests. Marks descend
+exactly at all four cuts. With $R_u$ including fresh sheets,
+induction gives
+\[
+   4\cdot 2^{r-1}+\sum_u a_u
+   \le 2q+\sum_u |R_u|
+   \le 2q+2|R|+1+\sum_u a_u-2a .
+\]
+Cancel and use integrality. In dimension zero each nonempty
+group costs at least two. With none, one needs a mask or an
+exception. This proves~\eqref{eq:flycatcher-ledger}.
+
+\paragraph{A test without fixed templates.}
+At a star cut, a lost test at a suffix word $w$ requires a group
+$C$ with odd carry $P_C(w)$ and no mark from any projected
+singleton. By the argument of Appendix~\ref{app:hoopoe}, each
+of the three pair colours in \emph{this same group} has a tail
+mark at $w$. Explicitly, at letter $i$ the sum of the contributions
+of the other two colours is even. All three colour parities agree,
+and their sum is odd. Define the joint set of a group to be
+\[
+       J_C=\bigcap_{i=0}^2\;
+            \bigcup_{\substack{B\in C\\ B_1=\A\setminus\{i\}}}
+                          \{w:m_{B'}(w)=1\},
+\]
+where $B'$ denotes the tail. If $J_C$ is nonempty, the group
+reaches all three letter children. Hence it funds one fresh
+sheet, or two if it also has a singleton on the cut coordinate.
+Every other nonempty group reaches at least two children.
+
+Consequently one can use the two rules above with these allowances
+for covering the joint sets. There is also a sufficient test on
+the original groups alone. At each step delete the earlier slots
+without discarding \emph{any} occurrences. For each nonempty
+joint set choose one containing sheet. If at every subsequent
+slot all the previously chosen sheets free there have identical
+suffixes from then on, the bound follows. In fact the joint set
+after any sequence of cuts can only shrink compared with this
+unfiltered projection. Issue the sheet only when the actual
+joint set is nonempty. For a single colour it suffices that
+all its tails fit one template: the other two colours and the
+singleton tails need not fit it.
+
+\begin{proof}[Proof of Theorem~\ref{th:flycatcher}]
+A fixed slot gives an empty joint set. At a free slot use the
+remaining template as the sheet. A sheet incoming at a later
+slot then comes from a template that has already passed a free
+slot. The pairwise test is precisely what is needed to merge all
+incoming sheets free at the new slot. Apply the preceding test
+with no initial exceptions.
+\end{proof}
+
+\paragraph{Sharpness.}
+Partition the letters into $s=\{0\}$ and $p=\{1,2\}$.
+Use three groups of templates
+\[
+                 A\,s\,s,\qquad s\,A\,p,\qquad p\,p\,A.
+\]
+Each group has one occurrence of each omission at its free
+slot. Add masks $s\,p\,s$ and $p\,s\,p$. The three groups cover
+three disjoint pairs of cells of the binary product partition
+twice; the masks account for its last two cells. The cost is
+$9+2=2^3+3$. The example, both six-slot tests and the correctness
+of the pairwise checker are verified in Lean. An independent
+audit compares the test with the direct suffix criterion on all
+$7^6$ ordered pairs of three-slot templates; exactly $42$ fail.

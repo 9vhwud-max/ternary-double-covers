@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10014
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10051
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1614,8 +1614,25 @@ jobs:
           grep -Fxq "'Ternary.Dunnock.aperture_cap' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Dunnock.silent_key' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Euphonia.off_small' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 11607
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11607
+          grep -Fxq "'Ternary.Flycatcher.agree_self' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.agree_flip' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.agree_early' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.same_iff' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.leading_parity' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.child_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.no_variation' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.advance_ok' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.strip_ok' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.sample_mixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.sample_fits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.admits_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.one_shield' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.crop_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.static_track' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.flatten_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flycatcher.nothing_extra' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 11661
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11661
 
   independent-checks:
     runs-on: ubuntu-latest

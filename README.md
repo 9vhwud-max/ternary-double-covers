@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 头部轴集不同的混合覆盖（[附录 FX](paper/flycatcher.tex)）
+
+若普通盒能分成 $b$ 个非空偶数组，每一组在自己的头部轴上全用双元素侧，在其他轴上固定各自的侧，便可作如下[两两检查](Ternary/FlycatcherCheck.lean)。从左到右读坐标；若两组此前各自都出现过头部轴，当前轴又是共同头部轴，则其后两组的模板须完全相同。这里模板只记头部位置和固定侧，不记头部省略的颜色。
+
+通过检查时，任意维数、任意掩码盒都有 $n\ge 2^d+b$，其中 $n$ 是普通盒和掩码盒的总数。头部可以交叉，也可以互不包含。证明把[未通过的窗口](Ternary/FlycatcherBudget.lean)按直积区域计费，合并相同的区域后再切片。更一般的[三色共同支撑判据](Ternary/FlycatcherStatic.lean)不要求普通组满足模板假设。[三维等号例](Ternary/FlycatcherSharp.lean)有 9 个普通盒、2 个掩码盒，恰好达到 $8+3=11$。检查失败只表示这条充分条件不能直接用。
+
 ## 无条件渐近系数超过 25（[附录 FW](paper/euphonia.tex)）
 
 对原问题的任意精确双覆盖，[新的 Lean 定理](Ternary/EuphoniaBound.lean)给出
@@ -1614,7 +1620,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11607 个声明的公理依赖。10014 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，272 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，663 个仅用 `propext`，4 个仅用 `Quot.sound`，523 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11661 个声明的公理依赖。10051 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，276 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，672 个仅用 `propext`，4 个仅用 `Quot.sound`，527 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1641,6 +1647,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FX](paper/flycatcher.tex) proves a [three-colour criterion](Ternary/FlycatcherTrack.lean) for the exact mixed bound with one extra unit per nonempty even group. The [pairwise test](Ternary/FlycatcherCheck.lean) permits incomparable and overlapping all-pair heads; the masks are unrestricted.
 
 [Appendix FW](paper/euphonia.tex) proves an [unconditional asymptotic coefficient](Ternary/EuphoniaBound.lean) of at least $3737400/149477>25.003$ for $d f(d)/2^d$, with a [stability estimate](Ternary/EuphoniaField.lean) before passing from clean fields to the full cover.
 
