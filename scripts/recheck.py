@@ -1242,6 +1242,45 @@ def blackcap_sets():
     return sets
 
 
+def mynah():
+    """Join all triples of pair words in four axes, without row labels."""
+    from itertools import product, combinations_with_replacement
+    rows = list(product(range(3), repeat=4))
+    bits = [sum(1 << k for k, w in enumerate(rows) if all(x != y for x, y in zip(r, w)))
+            for r in rows]
+    three = {}
+    for a, b, c in combinations_with_replacement(range(81), 3):
+        three.setdefault(bits[a] ^ bits[b] ^ bits[c], []).append((a, b, c))
+    hist = [0]*5
+    top = [0]*5
+    for T in three.values():
+        for p in T:
+            for q in T:
+                if p[2] > q[0]:
+                    continue
+                L = p + q
+                active = []
+                for j in range(4):
+                    # With pairs only, heat is witnessed at a one-star test.
+                    U = [r for r in L if rows[r][j] == 0]
+                    if not U:
+                        continue
+                    xor = 0
+                    for r in U:
+                        xor ^= bits[r]
+                    if xor:
+                        active.append([sum(rows[r][j] == v for r in L) for v in range(3)])
+                k = len(active)
+                hist[k] += 1
+                score = sum(min(C) for C in active)
+                top[k] = max(score, top[k])
+                assert score <= (5 if k == 4 else 6)
+                if k == 4 and [2]*3 in active:
+                    assert sorted(sorted(C) for C in active) == [[1, 1, 4]]*3+[[2]*3]
+    assert hist == [91881, 1404, 43254, 9180, 4536] and top == [0, 2, 2, 6, 5]
+    print("GF: balanced multisets by number of hot axes", hist, "price maxima", top)
+
+
 def motmot():
     """Exercise actual exits on exact covers and compare the two price totals."""
     from itertools import product
@@ -9550,6 +9589,7 @@ if __name__ == "__main__":
     kea()
     lyrebird()
     motmot()
+    mynah()
     linnet()
     kestrel()
     sora()

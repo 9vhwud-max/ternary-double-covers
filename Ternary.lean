@@ -257,10 +257,12 @@ import Ternary.JayReserve
 import Ternary.KeaLimit
 import Ternary.LyrebirdSharp
 import Ternary.MotmotShare
+import Ternary.MynahFork
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Mynah.strong_account`: sharpen the six-entry price and transfer it to a common set.
 * `Ternary.Motmot.account`: transfer simultaneous limits on indegree and outgoing repair prices.
 * `Ternary.Lyrebird.joint_bound`: a sharp bound for simultaneous odd witnesses with any prescribed star set.
 * `Ternary.Kea.six_in_reserve`: a rich coordinate with at least six singleton occurrences in the common reserve.

@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四个活跃源反而比三个便宜（[附录 GF](paper/mynah.tex)）
+
+在六个单元素侧普通盒的目标上，实际奇数贡献的来源至多四个。三个源可以合计收费 6；若有四个，合计[至多收费 5](Ternary/MynahPrice.lean)。因为一列若为 $(2,2,2)$，其余三列就都得是 $(4,1,1)$ 的排列。[三源](Ternary/MynahCoil.lean)和[四源](Ternary/MynahFork.lean)都有局部取等的例子。
+
+因此附录 GE 的六盒容量从 8 降至 6。在所有富轴各有至多 6 个单元素侧、不同富轴不共用这样的盒子时，必要集合中至少[三分之一](Ternary/MynahShare.lean)的坐标恰有 6 个。这里的取等例子并不是原猜想的反例。
+
 ## 把实际丢失与修复费用放在同一张图上（[附录 GE](paper/motmot.tex)）
 
 假如有普通盒非空、费用不超过 $2^d$ 的混合覆盖，[在原坐标中必有同一个至少四点的富轴集合和一张有向子图](Ternary/MotmotExtract.lean)。目标 $j$ 的入度至多为 $s_j-2$。边 $i\to j$ 的价格是目标单元素侧盒中，源轴上三种双元素侧的最少出现次数。每个源在 $s_i\le8$ 时至少要有 3 单位出价；若它与集合中其他坐标不共用单元素侧盒，不论大小都至少要有 4 单位。
@@ -1666,7 +1672,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11979 个声明的公理依赖。10294 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，296 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，722 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12022 个声明的公理依赖。10327 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，298 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，730 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1693,6 +1699,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GF](paper/mynah.tex) cuts the six-occurrence capacity from eight to six. [Four active inputs](Ternary/MynahHeavy.lean) have total price at most five. Both local limits are attained. The [necessary fraction](Ternary/MynahShare.lean) in the separate case increases to one third.
 
 [Appendix GE](paper/motmot.tex) forces a [common weighted subgraph](Ternary/MotmotExtract.lean) in the original coordinates. The [projection budget](Ternary/MotmotShare.lean) includes the deficit, all three letter excesses and the cost of separation.
 

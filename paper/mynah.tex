@@ -1,0 +1,86 @@
+\clearpage
+\section{Four inputs can cost less than three}\label{app:mynah}
+
+We refine the price $c_{ij}$ of Appendix~\ref{app:motmot} on
+a target with six singleton occurrences. An input here is a
+coordinate hot at a window where the target is starred. It need
+not realize an actual loss.
+
+\begin{theorem}\label{th:mynah}
+On an even list, take a target $j$ with $s_j=6$ and any set
+of distinct inputs. The sum of their prices is at most six.
+If there are four inputs, it is at most five. Indeed, in that
+case if one input has colour counts $(2,2,2)$ on the singleton
+class at $j$, each of the others has counts $(4,1,1)$ up to
+permutation. Both price bounds are sharp for hot inputs.
+\end{theorem}
+
+\paragraph{Two-colour sections.}
+Take the free child at $j$, an even list of six entries. All
+inputs remain hot somewhere. There are at most four by
+Appendix~\ref{app:lyrebird}. With at most three the result
+follows from the individual bound of two. Otherwise the rank
+budget is tight, so each of the four tricoloured columns
+consists entirely of pairs. Indeed a column with a singleton
+would have been flat.
+
+Choose any column of price two among these, calling it $i$.
+Group its entries by pair colour, deleting $i$ to give three
+lists $B_0,B_1,B_2$ of two entries each. Each list has two
+different entries, since it contributes oddly to the hot test
+at $i$. Each concatenation of two different groups is even:
+this is a letter section at $i$.
+
+In fact all six projections are distinct. If two groups share
+one projection, cancel those two equal indicators in their
+even concatenation. The remaining indicators agree, hence so
+do their boxes, since all sides are nonempty. Thus deleting
+one of the groups retains all side values in every other
+column. The remaining four entries would be even with three
+tricoloured columns, which is impossible by
+Appendix~\ref{app:icterine}.
+
+On four distinct even entries any pair-only column is constant
+or tricoloured. If it had exactly two colours, a letter section
+could isolate either one. Each nonempty section of this kind
+would have at least three entries: a singleton is not even and
+two even entries must coincide. Deleting the common side within
+a colour preserves distinctness. The two sections cannot fit.
+
+\paragraph{Forcing a fourfold colour.}
+Inspect the remaining three input columns on each of the
+three two-group sections. In each section at least one of
+these columns is constant, since they cannot all be tricoloured.
+No one column is constant on two sections: the shared group
+would force a common constant throughout. Thus every column
+is constant on one section, giving four occurrences of the
+same pair colour. As all three colours occur, the counts are
+$(4,1,1)$, proving the theorem's upper bounds.
+
+\paragraph{Sharpness.}
+The following omission lists have respectively three and four
+hot columns, with total prices six and five:
+\[
+ \begin{array}{c|llllll}
+  3&200&112&120&002&021&211\\
+  4&0100&0200&1010&1020&2001&2002
+ \end{array}
+\]
+Both are even. For example the hot windows in the second row
+can be taken as $*111$, $1*11$, $01*1$, $011*$, in order.
+To obtain the target of the theorem, prepend one fixed
+singleton to all entries, and a star to every witness. Neither
+the trace volumes nor the pair contributions on the old
+coordinates change. Sharpness is local and does not require
+a deficient mixed cover.
+
+\paragraph{Return to the original list.}
+In both total bounds of Appendix~\ref{app:motmot} replace
+$C_j$ at $s_j=6$ by six, keeping its other values. Indeed the
+drawn edges are inputs, and this modified capacity is still
+nondecreasing in $s_j$. Thus the transfer by the frame
+inequality is unchanged. At the cap of six, both right-hand
+sides $5h$ in the last paragraph of that appendix become $3h$.
+In particular, for separated rich axes with this cap, at
+least one third of the common set $R$, hence at least two
+of its axes, must have six singleton occurrences.
