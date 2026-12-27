@@ -1,0 +1,92 @@
+\clearpage
+\section{Two isolated cliques and a local change of partners}
+\label{app:goldcrest}
+
+No templates need be given for the following graph criterion.
+In a mixed cover use the intersection graph on the ordinary
+occurrences alone. Write $n$ for the cost including all masks.
+
+\begin{theorem}\label{th:goldcrest}
+If the ordinary graph consists of $b=1$ or $2$ nonempty
+connected components, each complete, then $n\ge 2^d+b$.
+More generally, if there is an ordinary occurrence and
+$n\le 2^d$, then at least one of the following holds:
+\begin{enumerate}
+\item Three ordinary boxes are pairwise disjoint.
+\item There are adjacent points $x,y$ of the ternary cube,
+a common ordinary box $C$, and disjoint ordinary boxes
+$B,D$ such that $x\in B\cap C$ and $y\in C\cap D$.
+\end{enumerate}
+Here adjacent means differing in just one coordinate.
+\end{theorem}
+
+The second alternative concerns actual points, not odd tests
+or projections. It does not say that an arbitrarily prescribed
+pair of disjoint boxes has adjacent points.
+
+\paragraph{Recognizing a template.}
+Let a list have multiplicities zero and two. Its occurrences
+pairwise intersect if and only if they fit one template of
+Appendix~\ref{app:flycatcher}. Sufficiency holds even without
+the multiplicity assumption: any two pairs meet.
+
+For necessity, consider an axis where box $B$ has singleton
+side $\{a\}$. Every box contains $a$ on this axis. If some
+$C$ also contains a different letter $v$, take $x\in B\cap C$
+and change its $a$ to $v$, obtaining $y$. Every occurrence
+covering $y$ also covers $x$, and $B$ covers only the latter
+of the two. But the two counts must both be two. Thus all
+sides on this axis are the same singleton. Where there is
+no singleton, use a free slot. In the formal proof, earlier
+axes are deleted by taking a letter section retaining both
+of the compared occurrences. This retains the clique property
+as well as the bound on multiplicities.
+
+\paragraph{A common order for two templates.}
+Place all positions free in both templates last. Common free
+slots then have identical suffixes, even without checking
+whether a free slot was encountered before. Formally we sort
+the tail by induction, then move the first slot to the end if
+free in both. Appending a common slot preserves the suffix test.
+The operations on boxes and templates have corresponding pullbacks
+on points and on windows, preserving the incidence and trace
+equations. This also explains how the failed six-slot example
+of Appendix~\ref{app:flycatcher} can be repaired: interchange
+the last two slots.
+
+For two isolated cliques the ordinary list on each is even:
+at any covered point both ordinary occurrences must belong to
+the same component. Apply Theorem~\ref{th:flycatcher} after
+recognition and ordering. The one-component case can use an
+empty second list. For equality at $b=2$, start with the sharp
+example there. Keep the first two groups and replace the last
+group by the two masks $p\,p\,s$ and $p\,p\,p$. We have six
+ordinary occurrences and four masks, of total cost $2^3+2$.
+
+\paragraph{Finding an adjacent pair.}
+Suppose the graph has an induced path $B,C,D$ of length two,
+so $B$ and $D$ are disjoint. Pick an axis on which their
+sides are disjoint. After reversing the path if necessary,
+$B$ has a singleton there. Choose $x\in B\cap C$ and
+$t\in C\cap D$, and change the chosen coordinate of $x$
+to the corresponding letter of $t$, obtaining $y$.
+Thus $y\in C$ but $y\notin B$. Any box covering $y$ and
+meeting $B$ also covers $x$, by the singleton condition.
+If every ordinary occurrence at $y$ met $B$, the multiplicity
+at $x$ would exceed that at $y$, which is impossible.
+So some ordinary $D'$ covering $y$ is disjoint from $B$.
+This gives the second alternative, possibly with $D'\ne D$.
+
+Finally, without such a path, intersection is transitive on the
+list. The neighbours of one occurrence, including itself, form
+a clique with no edges to the rest. If the rest is not a clique,
+two of its disjoint members together with the first occurrence
+give the first alternative. Otherwise the bound for one or two
+cliques contradicts $n\le 2^d$. This proves the theorem.
+
+As a separate check, enumeration of the $91353$ multisets of
+two to four ordinary boxes in dimension two gives $624$ lists
+with multiplicities zero and two. Of these, $57$ are cliques
+and $207$ have an induced path of length two. In every one of
+the latter lists the adjacent-point alternative occurs. The
+proof in arbitrary dimension uses none of these counts.

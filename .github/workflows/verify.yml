@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10051
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10085
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1631,8 +1631,24 @@ jobs:
           grep -Fxq "'Ternary.Flycatcher.static_track' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Flycatcher.flatten_count' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Flycatcher.nothing_extra' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 11661
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11661
+          grep -Fxq "'Ternary.Goldcrest.joined' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.distinct_letters' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.meet_template' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.sharp_mixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.meet_swap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.meet_self' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.tally_head' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.last_tag' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.put_agree' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.arrange' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.split_sides' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.tally_move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.mixed_move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.even_move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.tail_form' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Goldcrest.flag_move' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 11711
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11711
 
   independent-checks:
     runs-on: ubuntu-latest

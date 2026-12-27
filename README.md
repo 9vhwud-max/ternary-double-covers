@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个完全子图与相邻点换盒（[附录 FY](paper/goldcrest.tex)）
+
+不用事先给出模板或坐标顺序。普通盒交图若恰有两个连通分量、每个分量中任意两盒相交，[Lean 证明](Ternary/GoldcrestClique.lean)含掩码在内的总数至少是 $2^d+2$。三维用 6 个普通盒和 4 个掩码盒取等。关键是只要一个分量中有一个单元素侧，同一坐标上[其他盒都必须取这个单元素侧](Ternary/GoldcrestFixed.lean)。
+
+[进一步的必要条件](Ternary/GoldcrestBarrier.lean)：若普通盒非空且总数不超过 $2^d$，要么有三个两两不相交的普通盒，要么有只差一个坐标的两点，覆盖它们的两个盒子中有一个不变，另外两个互不相交。这里只保证这个二选一结论，还不能排除两种情形。
+
 ## 头部轴集不同的混合覆盖（[附录 FX](paper/flycatcher.tex)）
 
 若普通盒能分成 $b$ 个非空偶数组，每一组在自己的头部轴上全用双元素侧，在其他轴上固定各自的侧，便可作如下[两两检查](Ternary/FlycatcherCheck.lean)。从左到右读坐标；若两组此前各自都出现过头部轴，当前轴又是共同头部轴，则其后两组的模板须完全相同。这里模板只记头部位置和固定侧，不记头部省略的颜色。
@@ -1620,7 +1626,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11661 个声明的公理依赖。10051 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，276 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，672 个仅用 `propext`，4 个仅用 `Quot.sound`，527 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11711 个声明的公理依赖。10085 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，284 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，676 个仅用 `propext`，4 个仅用 `Quot.sound`，529 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1647,6 +1653,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FY](paper/goldcrest.tex) proves the sharp mixed bound for [two isolated cliques](Ternary/GoldcrestClique.lean) without prescribed templates. [Every nonempty ordinary list at or below the threshold](Ternary/GoldcrestBarrier.lean) forces either three pairwise disjoint boxes or a change of disjoint partners on two adjacent physical points.
 
 [Appendix FX](paper/flycatcher.tex) proves a [three-colour criterion](Ternary/FlycatcherTrack.lean) for the exact mixed bound with one extra unit per nonempty even group. The [pairwise test](Ternary/FlycatcherCheck.lean) permits incomparable and overlapping all-pair heads; the masks are unrestricted.
 

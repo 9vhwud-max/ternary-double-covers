@@ -1242,6 +1242,49 @@ def blackcap_sets():
     return sets
 
 
+def goldcrest():
+    """Enumerate actual two-dimensional lists, allowing repetitions."""
+    from itertools import product, combinations_with_replacement as tuples
+    sides = [(i,) for i in range(3)] + [tuple(t for t in range(3) if t != i)
+                                        for i in range(3)]
+    boxes = tuple(product(range(6), repeat=2))
+    rect = {b: sum(1 << (3*r+c) for r, c in product(sides[b[0]], sides[b[1]]))
+            for b in boxes}
+    def near(x, y):
+        return any((x >> (3*r+c)) & 1 and
+                   ((y & (7 << (3*r))) or (y & (73 << c)))
+                   for r in range(3) for c in range(3))
+    count = even = clique = paths = 0
+    for n in (2, 3, 4):
+        for w in tuples(boxes, n):
+            count += 1
+            one = two = 0
+            for b in w:
+                hits = rect[b]
+                if hits & two:
+                    break
+                two |= one & hits
+                one ^= hits
+            else:
+                if one:
+                    continue
+                even += 1
+                one_form = all(len({b[i] if b[i]<3 else 6 for b in w}) == 1
+                               for i in range(2))
+                family = [rect[b] for b in w]
+                complete = all(x & y for x in family for y in family)
+                assert complete == one_form
+                clique += complete
+                triples = [(x & y, y & z) for x, y, z in product(family, repeat=3)
+                           if x & y and y & z and not x & z]
+                if triples:
+                    paths += 1
+                    assert any(near(x, y) for x, y in triples)
+    assert (count, even, clique, paths) == (91353, 624, 57, 207)
+    print("FY: ordered by box index; lists, partial doubles, cliques, paths",
+          (count, even, clique, paths))
+
+
 def flycatcher():
     """Independent suffix checks and a sharp labelled mixed partition."""
     from itertools import product
@@ -9256,6 +9299,7 @@ if __name__ == "__main__":
     dunnock()
     euphonia()
     flycatcher()
+    goldcrest()
     linnet()
     kestrel()
     sora()
