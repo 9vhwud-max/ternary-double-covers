@@ -1,0 +1,91 @@
+\clearpage
+\section{Moving the payment off an unbalanced two}\label{app:zapata}
+
+A line with half-counts $1,2,3$ was charged twice in
+Appendix~\ref{app:yelkouan}. We can remove the charge at the
+two. This matters because the exceptional term in the first
+moment bound then drops from $5uI$ to $uI$, and we can use
+a stronger second moment bound as well.
+
+Keep $I,Y$ from that appendix. On a heavy point call a
+direction payable if the line sum is even and the line
+contains a one, subject to this extra rule: at $P=2$ only a
+line of sum four can be payable. Thus it must have entries
+$1,1,2$. Write $k$ for the number payable and
+$B_j=\sum_{P\ge2} k^j$. These are counts on the same
+clean grid as before.
+
+\begin{theorem}\label{th:zapata}
+Both \eqref{eq:yelkouan-two} and \eqref{eq:yelkouan-three}
+hold with $K_1,K_2$ replaced by $B_1,B_2$. In addition,
+\begin{align}
+ 4B_1&\le3J_1+3Y+uI, \label{eq:zapata-first}\\
+ 16B_2&\le9J_2+21uY+7u^2I, \label{eq:zapata-second}\\
+ 2R_1+A+2B_1&\le u(L+I). \label{eq:zapata-light}
+\end{align}
+Here $L$ counts light points and $A$ counts their live
+directions with multiplicity, as in Appendix~\ref{app:hoatzin}.
+\end{theorem}
+
+\paragraph{Planar payments.}
+In the presence of a corner or a full crossing every line
+containing a heavy entry meets a one. We can therefore first
+work with just the even-sum condition and the new rule.
+On a page of mass at most five the new rule makes no change,
+because a line through a two has sum at least four and at most
+five. On any page with a corner or a full crossing, if a charge
+is lost in an even column, that column contains a one and has
+sum at least six. It therefore contains an entry at least
+three, still payable. The same holds for rows.
+
+At mass at least six a full crossing is unique. There is
+at least one payable entry in each orientation by the previous
+paragraph and the even-column argument of
+Appendix~\ref{app:gallinule}. Thus the joint transverse price
+of Appendix~\ref{app:jacana} still covers both crossing debits.
+This also suffices for the two-axis estimate with $r\ge2$.
+When there is a corner instead, there is at most one corner
+at this mass and no full crossing. One payable incidence
+suffices; if there is none, there was none before the change,
+and the four heavy entries from the proof of
+\eqref{eq:gallinule-local} still pay for the corner.
+This proves the planar claims.
+
+\paragraph{A fork.}
+On a page with a corner and all columns even, suppose that
+there is an entry of size at least three. Its row must contain
+another heavy entry by the triangle inequality. These two
+different columns each retain a payable entry. If no entry
+is as large as three, there is no change on that page:
+each line through a heavy entry contains a one, so has sum
+at most five. As in Appendix~\ref{app:jacana}, the page
+therefore either pays four by itself or has two payable
+column incidences. Transpose for the other orientation and
+use the pages supplied by parity. Two distinct forks force
+mass four on every page, where the old argument is unchanged.
+The sum over ordered directions now gives the two claimed
+replacements, with the same terms for repeated directions.
+
+\paragraph{Bounds on the new moments.}
+At $P=2$ every payable direction is balanced. With $b$ the
+number of idle directions and $y=(2t-u)_+$, the pointwise
+inequality from Appendix~\ref{app:xantus} gives
+$4k\le3b+3y$. At $P\ge3$ use $k\le b\le u$ to obtain in
+either case
+\[
+                4k\le3b+3y+u(P-2)_+ .
+\]
+Multiply the difference $4k-3b$ by $4k+3b\le7u$.
+The two moment bounds follow by summation.
+
+Finally charge on each line twice the number of rims,
+the number of live light points and twice the number of
+payable incidences. Odd lines and lines without ones require
+no new payment. On an even line containing a one the other
+entries are consecutive, by parity and the triangle inequality.
+For $0,1,1$ the two ones pay for the rim; for $1,1,2$ they
+pay for the two. For $1,2,3$ the one and the excess unit at
+the three pay for the three alone. For $1,q,q+1$ with $q\ge3$
+the light point and the excesses provide at least four units.
+This proves~\eqref{eq:zapata-light}. The example of
+Appendix~\ref{app:yelkouan} now has $(B_1,B_2)=(4,8)$.

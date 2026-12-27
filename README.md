@@ -26,7 +26,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 只向经过轻点的偶线计费（[附录 FQ](paper/yelkouan.tex)）
+## 把不均分的四标记点从账单中删除（[附录 FR](paper/zapata.tex)）
+
+在附录 FQ 的基础上，四标记点只在半重数为 $(1,1,2)$ 的线上付费。即使删掉 $(1,2,3)$ 中那个 2 的费用，[交叉和双开口的两项估计](Ternary/ZapataSum.lean)仍成立。记新的一、二阶矩为 $B_1,B_2$，$I=\sum(P-2)_+$，$Y=\sum(2t-u)_+$，则有
+
+$$
+4B_1\le3J_1+3Y+uI,\qquad 16B_2\le9J_2+21uY+7u^2I.
+$$
+
+此外，[每条线上的共同计数](Ternary/ZapataSpent.lean)给出 $2R_1+A+2B_1\le u(L+I)$。前例中的两个矩从 $(8,12)$ 进一步降到 $(4,8)$。## 只向经过轻点的偶线计费（[附录 FQ](paper/yelkouan.tex)）
 
 在干净网格中只保留经过至少一个 $N=2$ 位置的非活跃线，以 $K_1,K_2$ 表示重位置上剩余方向数的一、二阶矩。[双轴交叉](Ternary/YelkouanBudget.lean)与[三轴联合计数](Ternary/YelkouanSum.lean)中的原矩 $J_1,J_2$ 都可换成 $K_1,K_2$。借助附录 FP 的四标记条件，得到
 
@@ -1564,7 +1572,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11286 个声明的公理依赖。9793 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，262 个仅用 `propext` 和 `Quot.sound`，61 个仅用 `propext` 和 `Classical.choice`，650 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11338 个声明的公理依赖。9841 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，264 个仅用 `propext` 和 `Quot.sound`，61 个仅用 `propext` 和 `Classical.choice`，652 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1591,6 +1599,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FR](paper/zapata.tex) [drops unbalanced payments at four marks](Ternary/ZapataSum.lean), bounds [both new moments](Ternary/ZapataTotals.lean) and shares a [line budget](Ternary/ZapataSpent.lean) with the rim count.
 
 [Appendix FQ](paper/yelkouan.tex) excludes idle lines not touching a light point from the [two-axis price](Ternary/YelkouanBudget.lean) and [three-axis price](Ternary/YelkouanSum.lean). It [bounds the reduced first moment](Ternary/YelkouanCost.lean).
 
