@@ -256,10 +256,12 @@ import Ternary.IcterineExample
 import Ternary.JayReserve
 import Ternary.KeaLimit
 import Ternary.LyrebirdSharp
+import Ternary.MotmotShare
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Motmot.account`: transfer simultaneous limits on indegree and outgoing repair prices.
 * `Ternary.Lyrebird.joint_bound`: a sharp bound for simultaneous odd witnesses with any prescribed star set.
 * `Ternary.Kea.six_in_reserve`: a rich coordinate with at least six singleton occurrences in the common reserve.
 * `Ternary.Jay.reserve`: nonpoint surplus and simultaneous prices for shared sponsor lists.

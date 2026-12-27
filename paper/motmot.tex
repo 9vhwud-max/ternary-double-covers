@@ -1,0 +1,106 @@
+\clearpage
+\section{A common account for all deficient cuts}\label{app:motmot}
+
+The preceding rank bound counts sources; the simultaneous
+repairs of Appendix~\ref{app:jay} give prices. They can
+be applied to the \emph{same} edges. For an ordinary list $A$
+write
+\[
+     c_{ij}=\min_v p_{ji}(v), \qquad
+     C_j=(s_j-2)_+\lfloor s_j/3\rfloor ,
+\]
+using the notation of Appendix~\ref{app:hawfinch}. Thus the
+target $j$ supplies singleton sides and the source $i$ supplies
+the pair colour. In a set $R$ of coordinates let $a_i$ indicate
+separation in $R$ as in Appendix~\ref{app:jay}. Set $b_i=4$
+if $a_i=1$, otherwise $b_i=3$ if $s_i\le8$ and $b_i=0$ if not.
+
+\begin{theorem}\label{th:motmot}
+Suppose a mixed cover with nonempty ordinary list has cost
+at most $2^d$. In its original coordinates there is a set $R$
+of at least four rich axes and a directed subgraph $E$ of the
+three-colour arrows on $R$ satisfying
+\[
+ \deg^-_E(j)+2\le s_j,\qquad
+ b_i\le\sum_{j:\,ij\in E}c_{ij},\qquad
+ \sum_{i\in R} b_i\le\sum_{j\in R} C_j .
+\]
+\end{theorem}
+
+\paragraph{Choosing the projection.}
+Use a frame as in Appendix~\ref{app:hawfinch}. Retain a
+projected even list $L$ with some mask list $U$ passing all
+filling tests but failing $K\ge [L\ne\varnothing]$, where
+$K=|L|+|U|-2^m$ in dimension $m$. The original lists qualify.
+Minimize $m$; dimension zero is impossible. Thus after any one
+cut of $L$ the bound applies with \emph{any} mask list passing
+all tests, by composition of frames. By the three-coordinate
+theorem there are at least four mixed coordinates. Denote
+their set by $T$ and put $\delta=-K\ge0$.
+
+Every coordinate is tricoloured. Indeed otherwise all four
+children would inherit the tests and summing their bounds
+would suffice, since at least two ordinary children are
+nonempty and the four surpluses sum to $2K$. Hence each
+letter surplus $K_{iv}$ is at least one. If $D_i$ is minus
+the free surplus and $e_i=\sum_v(K_{iv}-1)$, the same sum
+identity gives
+\begin{equation}\label{eq:motmot}
+                   D_i=3+2\delta+e_i .
+\end{equation}
+Projecting any one whole pair colour as masks repairs all
+tests in the free child. Thus if $i\in T$, every pair colour
+occurs at least $D_i+1$ times. In particular every member
+of $T$ is rich.
+
+\paragraph{Charging only actual exits.}
+Use the notation $s_i,c_{ij},C_i,a_i$ temporarily on $L,T$.
+Draw $ij$ inside $T$ if the free child at $i$ fails a test
+with a star at $j$. Any residual star of a failed test is a
+mixed coordinate, by the three-colour witness. Every edge
+therefore gives a hot source with the target starred, by
+Appendix~\ref{app:lyrebird}. Thus indegree is at most $s_j-2$.
+Each price is at most $\lfloor s_j/3\rfloor$ by disjointness,
+so the incoming total at $j$ is at most $C_j$.
+
+For each edge from $i$ buy the $c_{ij}$ occurrences defining
+its minimum and delete coordinate $i$ to get masks. This
+suffices for all failed nonpoint tests: pick any residual star
+$j$ and use the witness of the bought colour. When $s_i\le8$
+the nonpoint bound gives repaired free surplus at least zero,
+and for a separate source it is at least one by
+Theorem~\ref{th:jay}. Consequently
+\[
+ \sum_{i\in T:\ s_i\le8\ \mathrm{or}\ a_i=1}
+       (3+2\delta+e_i+a_i)
+ \ \le\ \sum_{ij\ \mathrm{drawn}}c_{ij}
+ \ \le\ \sum_{j\in T}C_j .
+\]
+This includes the corresponding row bounds, with no charge
+assumed at the remaining sources.
+
+\paragraph{Transfer.}
+Take $R$ to be the image of $T$ and transport exactly the
+drawn edges. They still have three-colour witnesses. Counts
+$s_j$ and prices $c_{ij}$ cannot decrease, by the frame
+inequality for each colour count. Separation in $R$ implies
+separation in $T$. Hence each original $b_i$ is bounded by
+the corresponding projected demand. This proves the theorem.
+We do not assume a failing test lifts to a failing test.
+
+\paragraph{At the cap of six.}
+Write $\ell(s)=(3-(s-2)_+\lfloor s/3\rfloor)_+$ and
+$h=\#\{i:s_i=6\}$ on the set in use. For $s\le6$ the capacity
+plus $\ell(s)$ equals $3+5[s=6]$. If every $s_i\le6$ on $T$,
+we obtain
+\[
+  2\delta |T|+\sum_{i\in T}\big(e_i+a_i+\ell(s_i)\big)
+       \le 5h .
+\]
+On $R$ with the same cap the theorem gives
+$\sum_{i\in R}(a_i+\ell(s_i))\le5h$ using original counts.
+For example, if every rich coordinate is separate among the
+rich coordinates and has at most six singleton occurrences,
+at least one fifth of $R$ must have exactly six. The deficit
+and letter terms in the projected estimate concern the chosen
+even lists, not necessarily the original mixed cover.

@@ -1242,6 +1242,66 @@ def blackcap_sets():
     return sets
 
 
+def motmot():
+    """Exercise actual exits on exact covers and compare the two price totals."""
+    from itertools import product
+    from math import prod
+    def cut(B, i, c):
+        return [b[:i]+b[i+1:] for b in B if
+                (b[i] < 3 if c == 3 else (b[i] % 3 == c) == (b[i] < 3))]
+    def vol(b, w):
+        return prod(1+(v >= 3) if x == 3 else int((x == v % 3) == (v < 3))
+                    for v, x in zip(b, w))
+    def paid(L, U, w):
+        A = [vol(b, w) for b in L]
+        return 1 in A or sum(A) % 4 == 2 or any(vol(b, w) == 1 for b in U)
+    def rows(L, U):
+        d = len(L[0])
+        V = range(d)
+        tests = list(product(range(4), repeat=d-1))
+        assert all(paid(L, U, w) for w in product(range(4), repeat=d))
+        incoming = [0]*d
+        cost = 0
+        cap = 0
+        for i in V:
+            A, M = cut(L, i, 3), cut(U, i, 3)
+            price = lambda v: len(cut(L, i, v))+len(cut(U, i, v))-2**(d-1)
+            D = -price(3)
+            assert D == sum(map(price, range(3))) - 2*(len(L)+len(U)-2**d)
+            s = len(A)
+            cap += max(0, s-2)*(s//3)
+            T = set()
+            for w in tests:
+                if not paid(A, M, w):
+                    T.update(k+(k >= i) for k, x in enumerate(w) if x == 3)
+            B = []
+            for j in T:
+                incoming[j] += 1
+                C = min(([b[:i]+b[i+1:] for b in L if b[j] < 3 and b[i] == v]
+                         for v in (3, 4, 5)), key=len)
+                assert C
+                B += C
+            cost += len(B)
+            assert all(paid(A, M+B, w) for w in tests if 3 in w)
+            if A:
+                assert D+int(all(min(b, default=3) >= 3 for b in A)) <= len(B)
+        for j in V:
+            if incoming[j]:
+                assert incoming[j]+2 <= len(cut(L, j, 3))
+        assert cost <= cap
+        return cost
+    L = [(3, 3, 3), (4, 4, 3), (4, 5, 3), (5, 3, 4), (5, 3, 5)]
+    U = [(0, 0, 0), (3, 0, 0), (1, 0, 3), (2, 3, 0)]
+    assert not rows(L, U)
+    A, M = [(1,)+b for b in L], [(1,)+b for b in U]
+    M += [(4,)+b for b in product((0, 3), repeat=3)]
+    assert rows(A, M) == 3
+    r = (len(cut(U, 0, 3)), max(0, 8-len(L)-len(U)),
+         max(0, 4-len(cut(U+L, 0, 3))), [max(0, 3-(i-2)*(i//3)) for i in range(7)])
+    assert r == (3, 0, 1, [3, 3, 3, 2, 1, 0, 0])
+    print("GE: three actual exits; cost identity and scarcity", r)
+
+
 def lyrebird():
     """Check odd charges and common-star budgets, including arbitrarily branched targets."""
     from itertools import product, combinations
@@ -9489,6 +9549,7 @@ if __name__ == "__main__":
     jay()
     kea()
     lyrebird()
+    motmot()
     linnet()
     kestrel()
     sora()

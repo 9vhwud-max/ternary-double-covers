@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10256
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10294
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1702,8 +1702,12 @@ jobs:
           grep -Fxq "'Ternary.Lyrebird.view_vol' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Lyrebird.view_axis' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Lyrebird.still_hot' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 11937
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11937
+          grep -Fxq "'Ternary.Motmot.flow_iff' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motmot.move_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motmot.count_map' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Motmot.scale_list' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 11979
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 11979
 
   independent-checks:
     runs-on: ubuntu-latest

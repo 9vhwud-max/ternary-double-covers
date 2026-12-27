@@ -1,0 +1,61 @@
+import Ternary.MotmotScarce
+
+/-! Pay the full gap and all letter excesses from that budget. -/
+namespace Ternary.Motmot
+open Lower Chart
+set_option maxHeartbeats 2400000
+set_option maxRecDepth 4096
+
+open Active DawnMix HaloAxis HaloLiftAxis SupportCode
+open Active.Refine Active.Refine.Foot.Offset.Carrier
+open KiteCore KiteFace Quartz Greylag Hoopoe Jackdaw Hawfinch Icterine Jay Kea Lyrebird
+open scoped Classical
+variable {d : Nat} {A M : List (Box d)} {L U : List (Box (d+1))}
+  {i : Fin (d+1)} {j k : Fin d}
+
+
+theorem tight_budget (g : Minimal L U) {T : List (Fin (d+1))} (a : Axes L T)
+    (s : ∀ i∈T, singlesAt L i≤6) :
+    2*gap L U*T.length + total T (extra L U) + total T (premium L) +
+      total T (fun i => scarce (singlesAt L i)) ≤
+      5*total T (fun i => sixPay (singlesAt L i)) := by
+  have hi : total T (fun _ => 3) + total T (fun _ => 2*gap L U) +
+      total T (extra L U) + total T (premium L) ≤ total T (demand L U) := by
+    rw [←total_plus,←total_plus,←total_plus]
+    apply total_le
+    intro i m
+    have h : Separate L (Solo L) i ∨ singlesAt L i≤8 := Or.inr (Nat.le_trans (s i m) (by decide))
+    unfold demand
+    rw [ite_eq_left h,g.ledger]
+    omega
+  rw [total_const,total_const] at hi
+  have lo : total T (capacity L) + total T (fun i => scarce (singlesAt L i)) ≤
+      total T (fun _ => 3) + 5*total T (fun i => sixPay (singlesAt L i)) := by
+    rw [←total_plus,←scale_list,←total_plus]
+    apply total_le
+    intro i m
+    exact Nat.le_of_eq (six_line _ (s i m))
+  rw [total_const] at lo
+  have := global g a
+  omega
+
+theorem source_share (h : Mixed A M) (hp : A≠[]) (hn : A.length+M.length≤2^d)
+    (s : ∀ i, Rich A i → singlesAt A i≤6)
+    (q : ∀ i, Rich A i → Separate A (Rich A) i) :
+    ∃ R : List (Fin d), R.Nodup ∧ 4≤R.length ∧ (∀ i∈R, Rich A i) ∧
+      R.length + total R (fun i => scarce (singlesAt A i)) ≤
+        5*total R (fun i => sixPay (singlesAt A i)) := by
+  obtain ⟨R,E,g⟩ := account h hp hn
+  refine ⟨R,g.once,g.four,g.rich,?_⟩
+  have e := scarcity g (fun i m => s i (g.rich i m))
+  have w : total R (fun _ => 1) ≤ total R (bonusAt A R) := by
+    apply total_le
+    intro i m
+    have t : Separate A (fun x => x∈R) i := by
+      intro b hb u j hj
+      exact q _ (g.rich _ m) _ hb u _ (g.rich _ hj)
+    simp [bonusAt,t]
+  rw [total_const,Nat.one_mul] at w
+  omega
+
+end Ternary.Motmot
