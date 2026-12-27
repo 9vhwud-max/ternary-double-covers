@@ -1209,6 +1209,65 @@ def _shared_triples(words, mass):
     return totals
 
 
+def upland():
+    from itertools import product
+    # A partial five-axis grid, NOT a double cover. The section
+    # theorem only needs the parity tests and the odd-line bound.
+    codes = "0000:03 0022:13 0100:12 0122:02 0211:01 1010:13 1021:03 1110:02 1121:12 1202:01 2001:13 2012:03 2101:02 2112:12 2220:01".split()
+    M = [(tuple(set(range(3))-{int(i)} for i in w[:4])+
+          (set(map(int,w[5:])),)) for w in codes]
+    V = list(product(range(4),repeat=5))
+    N = {v:sum(all(a in S for a,S in zip(v,B)) for B in M) for v in V}
+    def row(v,i):
+        return [v[:i]+(u,)+v[i+1:] for u in range(4)]
+    G = {v:{i for i in range(5) if sum(N[w] for w in row(v,i))%4==2} for v in V}
+    A = set(range(5))
+    def pieces(B):
+        S = {v for v in V if G[v]&B}
+        while S:
+            stack = [S.pop()]
+            P = set(stack)
+            while stack:
+                v = stack.pop()
+                for i in G[v]&B:
+                    W = set(row(v,i))&S
+                    stack.extend(W)
+                    P.update(W)
+                    S -= W
+            yield P
+    def gap(P):
+        return sum(1-N[v] for v in P)
+    subsets = [{j for j in A if z>>j&1} for z in range(32)]
+    for B in subsets[:-1]:
+        for P in pieces(B):
+            assert gap(P)<=0
+    profiles = []
+    for P in pieces(A):
+        if gap(P)<=0:
+            continue
+        stats = []
+        for B in subsets[:-1]:
+            R = {v for v in P if not G[v]&B}
+            assert gap(R)>=gap(P)
+            if B:
+                assert any(G[w]&B for v in R for i in G[v] for w in row(v,i))
+        for i in range(5):
+            R = {v for v in P if G[v]=={i}}
+            blocked = [v for v in R if not N[v] and len(R.intersection(row(v,i)))==1]
+            for v in blocked:
+                contacts = [G[w]-{i} for w in row(v,i) if w!=v]
+                assert all(contacts) and not set.intersection(*contacts)
+            assert len(blocked)>=gap(P)
+            stats.append(len(blocked))
+        profiles.append((len(P),gap(P),tuple(stats)))
+    sample = (len(M),sum(bool(G[v]) for v in V),sum(N[v] for v in V if G[v]),
+              sum(len(G[v])==1 and not N[v] for v in V),sum(map(len,G.values())))
+    assert sum(gap(P) for P in pieces(A))==12
+    assert sample==(15,492,480,252,1008)
+    assert sorted(profiles)==[(408,24,(48,36,48,48,36))]
+    print("FN:",sorted(profiles),sample)
+
+
 def teal():
     from itertools import product
     # Iterate over labelled sublists, not just different box types.
@@ -8687,6 +8746,7 @@ if __name__ == "__main__":
     redpoll()
     sanderling()
     teal()
+    upland()
     linnet()
     kestrel()
     sora()

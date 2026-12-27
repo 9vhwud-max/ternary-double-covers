@@ -26,7 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 先选一批盒子，再任意选择检验（[附录 FM](paper/teal.tex)）
+## 同一切片上所有方向子集的必要条件（[附录 FN](paper/upland.tex)）
+
+若 $m<2^d$，则能找到至少五个方向组成的集合 $A$，以及同一外部取值下由奇线连通的窗口集合 $P$。令 $\Delta(P)=|P|-\sum_{v\in P}N(v)>0$。新条件不限制强连通分量大小：
+
+- 对每个真子集 $B\subsetneq A$，只保留 $B$ 中各方向的投影奇偶位全部为零的窗口，所得集合的[亏损仍至少为 $\Delta(P)$](Ternary/UplandReturn.lean)。
+- 对每个 $i\in A$，在同一个 $P$ 内都至少有 $\Delta(P)$ 个洞，满足 $i$ 是 $A$ 中唯一奇方向，而沿 $i$ 走向另外三个位置时，每处都有 $A$ 内的其他方向变奇。
+
+因此若每个候选 $A$ 的每个切片都能找到一个没有这种洞的方向，[原下界就成立](Ternary/UplandEscape.lean)。这仍是充分条件，尚未证明它必然满足。## 先选一批盒子，再任意选择检验（[附录 FM](paper/teal.tex)）
 
 若 $d|L|\le C2^d$，固定 $p/q<3186/131$，则在充分高维时有**同一份**子列表 $X$，满足 $qd|X|\ge p2^d$。对它的任意子列表 $E$，令 $U(E)$ 是标记窗口的并集，$U(E)^+$ 再加上一步变为星号的窗口。存在只依赖目标比值的 $H$，令 $K=HC$，则
 
@@ -1533,7 +1540,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11170 个声明的公理依赖。9687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，258 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，516 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11203 个声明的公理依赖。9718 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，259 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1560,6 +1567,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FN](paper/upland.tex) obtains [simultaneous deficits](Ternary/UplandReturn.lean) for every proper cut on a single connected slice. The [escape test](Ternary/UplandEscape.lean) does not bound the size of a component.
 
 [Appendix FM](paper/teal.tex) extracts a [single expanding sublist](Ternary/TealExpand.lean). The [tail estimate](Ternary/TealTails.lean) works for any Lipschitz tests chosen after that sublist.
 

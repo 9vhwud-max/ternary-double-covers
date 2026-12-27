@@ -239,10 +239,12 @@ import Ternary.ParulaDeletion
 import Ternary.RedpollRoot
 import Ternary.SanderlingRadius
 import Ternary.TealTails
+import Ternary.UplandEscape
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Upland.escape_test`: all proper cuts on one connected slice and an escape test.
 * `Ternary.Teal.uniform_core`: a common expanding sublist and a uniform tail estimate.
 * `Ternary.Sanderling.root_radius`: simultaneous concentration for whole families of Lipschitz tests.
 * `Ternary.Redpoll.root_scale`: keep the leading coefficient in a square-root strip, with a fixed cap, on the scale of bounded d times normalized cost.

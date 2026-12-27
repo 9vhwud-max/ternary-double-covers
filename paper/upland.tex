@@ -1,0 +1,92 @@
+\clearpage
+\section{All cuts on one connected slice}\label{app:upland}
+
+Return to the fields $G_i$ of Appendix~\ref{app:active}.
+We now study all odd lines in a chosen set of directions,
+not just productive lines of minimum rank. No bound on
+component size is assumed. The same connected region will
+witness a deficit for every proper cut of its directions.
+
+For a set of directions $A$ put $S_A(x)=\{i\in A:G_i(x)=1\}$.
+Say $P$ is closed for $A$ if, whenever $x\in P$ and
+$i\in S_A(x)$, the entire $i$-line belongs to $P$.
+Write $\Delta(P)=|P|-\sum_{x\in P}N(x)$.
+For $i\in A$ call $x$ a \emph{blocked hole relative to $A,i$}
+if $N(x)=0$, $S_A(x)=\{i\}$, and at every other position of
+the $i$-line there is an odd direction in $A$ other than $i$.
+This is a field test, not the payment test in
+Theorem~\ref{th:adapt-block}.
+
+\begin{theorem}\label{th:upland}
+If $m<2^d$, there exist a set $A$ of at least five directions
+and a set $P$ of windows, closed for $A$, with these properties:
+\begin{enumerate}
+\item $\Delta(P)>0$, and $S_A(x)\ne\varnothing$ throughout $P$.
+The windows are connected by odd lines of $A$ in $P$.
+In particular they have a common word outside $A$.
+\item For \emph{each} proper subset $B\subsetneq A$, put
+$R_B=\{x\in P:S_B(x)=\varnothing\}$. Then
+\begin{equation}\label{eq:upland}
+                    \boxed{\Delta(R_B)\ge\Delta(P).}
+\end{equation}
+If $B$ is nonempty, some odd line in a direction of $A\setminus B$
+runs from $R_B$ to $P\setminus R_B$. Thus the arrows witnessed
+inside $P$ make $A$ strongly connected.
+\item For every $i\in A$, at least $\Delta(P)$ distinct
+windows of $P$ are blocked holes relative to $A,i$.
+At such a hole at least two distinct rivals in $A$ turn odd on
+the line. No single one accounts for all three exits.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Call $(A,P)$ admissible if $P$ is closed for $A$, every
+$S_A(x)$ on $P$ is nonempty and $\Delta(P)>0$.
+Initially take all directions and all windows with a nonempty
+odd set. This is closed since $G_i$ is constant along $i$.
+The full deficit is $4^d-2^dm>0$ and each omitted window
+has $N\ge2$ by the carry identity.
+
+Minimize $|A|$ and then $|P|$ among admissible pairs.
+If $|A|\le4$, Lemma~\ref{lem:exterior}, applied with
+$s=3$ and weight $\ind_P$, gives at most as many holes as
+positive windows in $P$. This contradicts the deficit because
+each positive value of $N$ is at least two. In fact some
+component contains at least five members of $A$ by the same
+argument. Any invariant partition of $P$ into two nonempty
+parts would leave one part with positive deficit, contrary
+to the second minimization. This proves connectivity.
+
+For $B\subsetneq A$ and any set $Q$ closed for $B$,
+the part of $Q$ where $S_B$ is nonempty is itself closed for
+$B$, so it has nonpositive deficit by the first minimization.
+Take $Q=P$ and subtract to get~\eqref{eq:upland}.
+If $B\ne\varnothing$ and the asserted crossing fails,
+$R_B$ is closed for $A\setminus B$. This gives a smaller
+admissible set of directions, a contradiction. A crossing
+activates some member of $B$ on an odd line from the other side.
+Every proper nonempty cut therefore has an incoming arrow;
+take the complement of the directions reachable from any one
+axis to see strong connectivity.
+
+Fix $i\in A$ and take $B=A\setminus\{i\}$. Every window of
+$R_B$ has $i$ as its sole odd direction in $A$. An $i$-line
+meeting $R_B$ has at most one hole by oddness. If it meets
+$R_B$ at $t\ge2$ positions, the sum of $N$ at them is at least
+$2(t-1)\ge t$. Thus the only positive contributions to
+$\Delta(R_B)$ come from lines meeting $R_B$ at a single hole,
+precisely the blocked holes. Each contributes one.
+For $j\ne i$, the four values of $G_j$ on this line have
+even sum. A rival vanishing at the hole can be odd at only
+two exits if it appears at all. This proves the last assertion.
+\end{proof}
+
+\paragraph{An escape test.}
+For each subset $A$ of size at least five inside any one
+strongly connected component and for each fixed exterior word,
+it suffices to find one direction $i\in A$ with no blocked
+hole on that slice relative to $A,i$. Then $m\ge2^d$ by the
+theorem. No common choice of $i$ across different slices is
+necessary. The theorem does not say that the test always succeeds.
+In particular, local deficits in the mixed example of
+Appendix~\ref{app:mixed} are not excluded by this approach.
