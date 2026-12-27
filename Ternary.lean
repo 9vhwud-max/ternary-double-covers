@@ -254,10 +254,12 @@ import Ternary.GoldcrestExample
 import Ternary.HawfinchTier
 import Ternary.IcterineExample
 import Ternary.JayReserve
+import Ternary.KeaLimit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kea.six_in_reserve`: a rich coordinate with at least six singleton occurrences in the common reserve.
 * `Ternary.Jay.reserve`: nonpoint surplus and simultaneous prices for shared sponsor lists.
 * `Ternary.Icterine.barrier`: five singleton occurrences on one rich coordinate and a separated 2 by 4 subgraph.
 * `Ternary.Hawfinch.network`: a unique exit in a necessary set of rich directions costs nine singletons.

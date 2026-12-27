@@ -1242,6 +1242,36 @@ def blackcap_sets():
     return sets
 
 
+def kea():
+    """All balanced five-entry multisets on three coordinates by a 3+2 XOR join."""
+    from itertools import product, combinations_with_replacement
+    pts = list(product(range(3), repeat=3))
+    R = list(product(range(6), repeat=3))
+    def covers(r, x):
+        return all((v == a % 3) == (a < 3) for a, v in zip(r, x))
+    bits = [sum(1 << i for i, x in enumerate(pts) if covers(r, x)) for r in R]
+    two = {}
+    for i, j in combinations_with_replacement(range(216), 2):
+        two.setdefault(bits[i] ^ bits[j], []).append((i, j))
+    hist = [0, 0, 0, 0]
+    for i, j, k in combinations_with_replacement(range(216), 3):
+        for l, m in two.get(bits[i] ^ bits[j] ^ bits[k], ()):
+            if k > l:
+                continue
+            L = (R[i], R[j], R[k], R[l], R[m])
+            cols = [set(v) for v in zip(*L)]
+            n = sum({3, 4, 5} <= c for c in cols)
+            hist[n] += 1
+            if n == 3:
+                assert all(c == {3, 4, 5} for c in cols)
+    assert hist == [81648, 32562, 2268, 162]
+    A = [(3, 3, 3), (4, 4, 3), (4, 5, 3), (5, 3, 4), (5, 3, 5)]
+    M = [(0, 0, 0), (3, 0, 0), (1, 0, 3), (2, 3, 0)]
+    for x in pts:
+        assert sum(covers(r, x) for r in A) + 2 * sum(covers(r, x) for r in M) == 2
+    print("GC: balanced five-row histogram", hist, "branches: (5, 4, 1, 3, 3)")
+
+
 def jay():
     """Check credit transfers and the sidewise support inclusion of each sponsor."""
     from itertools import product
@@ -9397,6 +9427,7 @@ if __name__ == "__main__":
     hawfinch()
     icterine()
     jay()
+    kea()
     linnet()
     kestrel()
     sora()

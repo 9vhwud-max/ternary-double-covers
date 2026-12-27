@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五个单元素侧也不够（[附录 GC](paper/kea.tex)）
+
+进一步把附录 GA 的门槛从 5 提到 **6**。若普通盒非空而总数不超过 $2^d$，则附录 GB 的[同一组富坐标中至少有一个坐标](Ternary/KeaCollapse.lean)有六个或更多的普通单元素侧。这个结果不要求有向图稀疏，也不限制维数或掩码。
+
+在至多五个普通盒的偶列表中，[三个三色坐标就用尽了全部变化](Ternary/KeaFive.lean)：这三个坐标全取双元素侧，其余每个坐标上的侧都相同。若各富坐标的单元素侧数都不超过 5，入度和出度便都必须是 3。此时同一个普通盒上同时取单元素侧的两个组内坐标，可以让前驱[合并一次修复](Ternary/KeaDiscount.lean)；不出现这种重叠又会迫使修复费用至少为 4。两种可能都矛盾。
+
 ## 非点窗口就能迫使严格盈余（[附录 GB](paper/jay.tex)）
 
 对任意非空偶普通盒族，只要每一侧都取两个元素，**删去全部点窗口的检查**，只对带星号的窗口要求通过填充测试，仍有[普通盒与掩码盒总数至少 $2^d+1$](Ternary/JayStep.lean)。不要求普通盒在物理点上最多覆盖两次。这个界在一维取等。
@@ -1646,7 +1652,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11829 个声明的公理依赖。10177 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，293 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，692 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11886 个声明的公理依赖。10216 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，294 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，709 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1673,6 +1679,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GC](paper/kea.tex) excludes the five-singleton cap in every dimension. On an even list of five boxes, [three tricoloured axes force all remaining sides to be constant](Ternary/KeaFive.lean). [A common rich set](Ternary/KeaCollapse.lean) must have a coordinate with at least six singleton occurrences.
 
 [Appendix GB](paper/jay.tex) obtains [strict surplus using only nonpoint tests](Ternary/JayStep.lean) on every nonempty even all-pair list. [Shared repairs](Ternary/JayReserve.lean) need at least four masks at every separate source of a common rich set, with no cap on singleton counts.
 

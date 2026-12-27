@@ -1,0 +1,110 @@
+\clearpage
+\section{Saturation with five singleton occurrences}\label{app:kea}
+
+We improve the necessary count of Appendix~\ref{app:icterine}
+by one, inside the common set of Appendix~\ref{app:jay}.
+
+\begin{theorem}\label{th:kea}
+In a mixed cover with nonempty ordinary list and cost at most
+$2^d$, the set $R$ of Theorem~\ref{th:jay-reserve} must contain
+an $i$ with $s_i\ge6$. In particular, if $s_i\le5$ on every
+rich axis then the cost is strictly greater than $2^d$.
+\end{theorem}
+
+\paragraph{Small even lists.}
+Call a column flat if all its sides are identical. Recall that
+a tricoloured column contains all three pair sides, possibly
+along with singletons. We need the following facts for an
+even list of arbitrary proper boxes.
+\begin{enumerate}
+\item With at most three entries at most one column is nonflat.
+\item With at most four entries and two tricoloured columns,
+both consist entirely of pairs, and all others are flat.
+\item With at most five entries and three tricoloured columns,
+all three consist entirely of pairs, and all others are flat.
+\end{enumerate}
+
+For the first fact two entries are immediate by evenness. For
+three, on a column of interest write $a,b,c$ for the three
+side indicators. At every point of the remaining coordinates
+let $P,Q,S$ be the corresponding projected box indicators.
+Then
+\[
+                 aP+bQ+cS=0\pmod2
+\]
+as functions on the column. If two side indicators agree,
+so does the third: evaluate at a point of the third projected
+box and use nonempty sides. Hence at a nonflat column the
+three indicators are distinct. At every remaining point, one
+or two nonzero coefficients are impossible. Thus the projected
+boxes agree, as required.
+
+For the other facts pick any tricoloured column. Among at
+most five occurrences, some letter $v$ has at most one
+occurrence of either its singleton or its complementary pair,
+combined. The pair must occur, exactly once, and the singleton
+does not occur. Take the two letter sections at the letters
+different from $v$, deleting the column. They are even, each
+has at least two entries, and their sizes sum to one more
+than the original size. They include every original projection
+and have a shared entry from the unique pair omitting $v$.
+
+If the smaller section has size two, its entries are identical
+to that shared entry. All remaining variation is therefore
+visible in the larger section. This proves the four-entry
+claim by the first fact: a tricoloured column in a list of
+three has only pairs. It also proves the five-entry claim in
+this case by the four-entry claim. Otherwise both sections
+have size three. To see two further tricoloured columns they
+must vary on different columns, one each. At each of those
+columns the constant section adds no new side, by the shared
+entry. Thus the varying section has all three pair sides.
+This proves the last claim as well.
+
+The count of three is sharp. Writing pairs by omitted letters,
+the five ordinary boxes
+\[
+            000,\quad 110,\quad 120,\quad 201,\quad 202
+\]
+give three tricoloured columns. With $s_i=\{i\}$ and
+$p_i=\{0,1,2\}\setminus\{i\}$ just in this example, four masks
+$s_0s_0s_0$, $p_0s_0s_0$, $s_1s_0p_0$ and $s_2p_0s_0$
+complete the mixed cover.
+
+\paragraph{An arrow into a saturated column.}
+Let $S_j$ be the set of ordinary occurrences singleton at
+$j$. If $|S_j|\le5$, the incoming arrows give tricoloured
+columns on the even list projected from $S_j$ by deleting
+$j$. There are at most three such arrows. If there are three,
+then for every other $k$,
+\begin{equation}\label{eq:kea}
+          S_j\cap S_k\ne\varnothing
+            \quad\Longrightarrow\quad S_j\subseteq S_k.
+\end{equation}
+Indeed a column having a singleton cannot be any of the three
+tricoloured columns, so it is flat.
+
+\begin{proof}[Proof of Theorem~\ref{th:kea}]
+Suppose $s_i\le5$ throughout $R$. Count only arrows within
+$R$. At every source one sponsor per target suffices: as in
+Appendix~\ref{app:icterine}, choose a pair colour with at most
+one occurrence in that target's singleton class. The price of
+at least three in Theorem~\ref{th:jay-reserve} gives outdegree
+at least three. Indegree is at most three, so both degrees
+equal three everywhere. The price of four now rules out any
+separate source.
+
+Pick $j\in R$. Some other $k\in R$ has $S_j\cap S_k$ nonempty.
+Take an incoming arrow $x\leadsto j$. By \eqref{eq:kea} it
+also gives $x\leadsto k$. Buy the offers for the targets of
+$x$ other than $j$. Use for $j$ the same colour as for $k$.
+Every occurrence needing a sponsor for $j$ is already one
+of the occurrences purchased for $k$. Thus two sponsors suffice
+for $x$, a contradiction.
+\end{proof}
+
+The argument uses actual occurrence containment, not just
+equality of two degrees. For lists of size six the unrestricted
+column bound fails: take two copies of each of three constant
+words in pair colours. The list is even and has every column
+tricoloured in arbitrary dimension.
