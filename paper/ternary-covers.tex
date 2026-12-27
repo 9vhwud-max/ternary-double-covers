@@ -500,6 +500,9 @@ local alternative on adjacent physical points.
 Appendix~\ref{app:hawfinch} finds a common projected obstruction.
 A rich direction with just one exit in it needs at least nine
 singleton occurrences and a simultaneous return.
+Appendix~\ref{app:icterine} combines the incoming and outgoing
+arrows to force five singleton occurrences at a rich coordinate
+and a complete bipartite subgraph of disjoint pairs.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1008,5 +1011,9 @@ different directions through the same window.
 \input{flycatcher.tex}
 \input{goldcrest.tex}
 \input{hawfinch.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{G\Alph{section}}
+\renewcommand{\theHsection}{extG.\arabic{section}}
+\input{icterine.tex}
 \input{verification.tex}
 \end{document}

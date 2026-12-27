@@ -1,0 +1,101 @@
+\clearpage
+\section{Five singleton occurrences on a rich axis}\label{app:icterine}
+
+Continue with the three-colour arrows of Appendix~\ref{app:hawfinch}.
+All statements count occurrences, not distinct boxes.
+
+\begin{theorem}\label{th:icterine}
+Suppose a mixed cover has ordinary list $A\ne\varnothing$ and
+mask list $M$, with $|A|+|M|\le 2^d$. Then some rich direction
+$i$ has at least five singleton occurrences. In particular the
+disjointness graph of $A$ contains $K_{2,4}$: on one side two
+occurrences have the same singleton at $i$, on the other four
+have its complement. No disjointness within a side is asserted.
+\end{theorem}
+
+The proof gives $|A|+|M|\ge 2^d+[A\ne\varnothing]$ for even
+filled lists when $s_i\le4$ on the rich directions. It does not
+bound the number of directions or the sizes of the components
+in the arrow graph.
+
+\paragraph{An incoming bound from parity.}
+Consider an even list $B$ of at most four occurrences. Say an
+axis is tricoloured if all three pair sides occur. There are
+at most two such axes.
+
+Indeed, on a tricoloured axis $a$ the sum of the sizes of the
+three letter sections is at most eight, so one has size at most
+two. Two distinct pair sides hit that letter. After deletion of
+$a$ the two surviving boxes are identical: their indicators
+agree by evenness, and equality of nonempty products gives
+equality in every coordinate. We have found two occurrences
+differing on $a$ alone.
+
+If $a,b,c$ were three tricoloured axes, take such pairs for
+$a$ and $b$. At $c$ each pair gives a collision. Four entries
+with three different pair sides at $c$ admit at most one
+unordered pair of equal entries in that column, counting row
+positions. But the first pair agrees at $b$ and the second does
+not. This is impossible. The bound two is attained: writing
+pair sides by omitted letters, take
+\[
+              01,\quad 02,\quad 10,\quad 20 .
+\]
+These four ordinary boxes together with the mask consisting
+of the point $(0,0)$ form a mixed cover of cost $2^2+1$.
+
+Apply the result to $B=A_{*j}$, the projections of the
+occurrences singleton at $j$. This is an even list by summing
+the point equations modulo two along $j$. Each arrow into $j$
+gives a tricoloured axis in $B$. Hence
+\begin{equation}\label{eq:icterine}
+                 s_j\le4\quad\Longrightarrow\quad
+                 \deg^-(j)\le2 .
+\end{equation}
+
+\paragraph{Paying outgoing arrows.}
+Cut at $i$, and put $B=A_{*i}$, $N=M_{*i}$. Suppose that all
+targets $j$ of $i$ have $s_j\le5$. For each target choose a
+pair colour $v$ at $i$ with $p_{ji}(v)\le1$, possible since
+$\sum_v p_{ji}(v)\le s_j$. Add to $N$ as masks the projections
+deleting $i$ of precisely those $p_{ji}(v)$ occurrences.
+
+The new free child passes every nonpoint test. For a lost test
+with a star at $j$, the witness argument of
+Appendix~\ref{app:hoopoe} gives for each pair colour at $i$
+an occurrence whose projection marks this test. It has a
+singleton at $j$, so $j$ is a target and its chosen colour
+supplies a purchased mask. The purchase is made once per
+target, not per test.
+
+If $s_i\le8$, this costs at most
+\begin{equation}\label{eq:icterine-pay}
+    |B|+|N|-2^{d-1}\ \ge\
+            [B\ne\varnothing]-1-\deg^+(i).
+\end{equation}
+Indeed the nonpoint bound of Appendix~\ref{app:hawfinch}
+applies to the augmented list. Its projected obstruction would
+have at least three of each pair colour on a mixed axis, hence
+at least nine ordinary occurrences. The projection cannot
+increase their number.
+
+\paragraph{Induction on dimension.}
+The cap on rich axes is inherited by all four children,
+since richness lifts and projection cannot increase a side
+count. Dimension zero is immediate. If a mixed axis has a
+pair colour of cost at most three, use the low-price cut of
+Appendix~\ref{app:hoopoe}: add that entire colour to the free
+child, or an absent colour when available. When there are no
+mixed axes the all-pair bound applies.
+
+Otherwise all mixed axes are rich. Every target is mixed,
+so by \eqref{eq:icterine} and double counting on the mixed
+axes some mixed $i$ has outdegree at most two. Its three
+letter children are nonempty in ordinary occurrences and
+have surplus at least one each by induction. The free child
+has surplus at least $-2$ by \eqref{eq:icterine-pay}. The sum
+of these four surpluses is twice the parent surplus; it is
+at least one. Integrality proves the strict bound.
+Finally, among five singleton occurrences some letter repeats,
+and richness provides four occurrences of its complement.
+This proves Theorem~\ref{th:icterine}.

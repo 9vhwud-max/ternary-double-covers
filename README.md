@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 富坐标上的单元素侧不能都少于五个（[附录 GA](paper/icterine.tex)）
+
+不限制箭头图的分量大小。只要每个富坐标上的单元素侧至多有 4 个，普通盒非空的混合覆盖就有[严格下界](Ternary/IcterineBarrier.lean) $|A|+|M|\ge 2^d+1$。这里的富坐标要求普通盒里至少有一个单元素侧，且三种双元素侧各至少 4 个。
+
+关键是[四盒的偶性](Ternary/IcterineCollision.lean)限制了入度：一个这样的目标至多接收两条箭头。由平均可找出至多两个出口的源，在星号切片中[每个出口补一个掩码就够了](Ternary/IcterineBuy.lean)。因此总数不超过 $2^d$ 时，必有一个富坐标至少有 5 个单元素侧；其中至少两个同色，它们与另一组至少四个普通盒形成 $K_{2,4}$，跨组的每一对都不相交。按出现次数计数，不要求组内也不相交。
+
 ## 唯一出口要有九个单元素侧（[附录 FZ](paper/hawfinch.tex)）
 
 这里按[三色共同见证](paper/hoopoe.tex)定义箭头。若普通盒非空、普通盒与掩码盒的总数不超过 $2^d$，则有[同一组至少四个富坐标](Ternary/HawfinchTraffic.lean)，其中每个坐标至少有一个组内出口。
@@ -1634,7 +1640,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11752 个声明的公理依赖。10117 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，286 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，683 个仅用 `propext`，4 个仅用 `Quot.sound`，529 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11791 个声明的公理依赖。10149 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，289 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，686 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1661,6 +1667,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GA](paper/icterine.tex) proves the strict bound when every rich direction has at most four singleton occurrences. [Two incoming arrows](Ternary/IcterineColumn.lean) are the most a four-singleton target can receive. A nonempty ordinary list at or below the threshold requires [a separated 2 by 4 subgraph](Ternary/IcterineBarrier.lean).
 
 [Appendix FZ](paper/hawfinch.tex) forces [at least four rich coordinates](Ternary/HawfinchTraffic.lean) on one projected obstruction. A sole exit requires [nine singleton occurrences](Ternary/HawfinchSource.lean) on its source. The [ordering test](Ternary/HawfinchTier.lean) allows directed cycles of unbounded length.
 

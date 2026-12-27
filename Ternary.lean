@@ -252,10 +252,12 @@ import Ternary.EuphoniaBound
 import Ternary.FlycatcherSharp
 import Ternary.GoldcrestExample
 import Ternary.HawfinchTier
+import Ternary.IcterineExample
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Icterine.barrier`: five singleton occurrences on one rich coordinate and a separated 2 by 4 subgraph.
 * `Ternary.Hawfinch.network`: a unique exit in a necessary set of rich directions costs nine singletons.
 * `Ternary.Goldcrest.obstruction`: three disjoint occurrences or a change of disjoint partners at adjacent points.
 * `Ternary.Flycatcher.templates`: a pairwise test for the exact mixed threshold with one bonus per even group.

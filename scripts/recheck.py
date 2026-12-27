@@ -1242,6 +1242,41 @@ def blackcap_sets():
     return sets
 
 
+def icterine():
+    """All nonempty balanced ternary lists of size <= 4 on three axes, up to order."""
+    from itertools import product, combinations_with_replacement
+    from collections import defaultdict
+    pts = list(product(range(3), repeat=3))
+    rows = list(product(range(6), repeat=3))
+    def covers(r, x):
+        return all((v == a % 3) == (a < 3) for a, v in zip(r, x))
+    bits = [sum(1 << k for k, x in enumerate(pts) if covers(r, x)) for r in rows]
+    # An ordered length-four list splits in one prescribed place.
+    bin2 = defaultdict(list)
+    for i, j in combinations_with_replacement(range(len(rows)), 2):
+        bin2[bits[i] ^ bits[j]].append((i, j))
+    assert len(set(bits)) == len(rows) and min(bits) > 0
+    freq = [0, 0, 0]
+    for b, group in bin2.items():
+        tails = list(group) + [(k,) for k, m in enumerate(bits) if m == b]
+        for i, j in group:
+            for t in tails:
+                if t[0] < j:
+                    continue
+                z = [rows[k] for k in (i, j, *t)]
+                tri = [a for a in range(3) if {3, 4, 5} <= {r[a] for r in z}]
+                assert len(tri) <= 2
+                for a in tri:
+                    assert any(sum(x != y for x, y in zip(r, s)) == 1 and r[a] != s[a]
+                               for r in z for s in z)
+                freq[len(tri)] += 1
+    assert len(bin2[0]) == len(rows) and freq == [25542, 1080, 162]
+    A = [(3, 4), (3, 5), (4, 3), (5, 3)]
+    assert all(sum(covers(r, x) for r in A) + 2 * (x == (0, 0)) == 2
+               for x in product(range(3), repeat=2))
+    print("GA: 216 twins; three/four-row histogram:", freq, "diamond: (4, 2, 1, 2, 1)")
+
+
 def hawfinch():
     """Cross prices and all cuts in a five-vertex directed cycle."""
     from itertools import product
@@ -9334,6 +9369,7 @@ if __name__ == "__main__":
     flycatcher()
     goldcrest()
     hawfinch()
+    icterine()
     linnet()
     kestrel()
     sora()
