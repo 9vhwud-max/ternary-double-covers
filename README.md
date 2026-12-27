@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意标记重数下的三次计数（[附录 EZ](paper/flamingo.tex)）
+
+固定同一组干净轴和全部外部符号。令 $P=N/2$。在网格的每个点，$D$ 数整条线上 $P$ 都为一的方向；$R$ 数从当前空点出发、另外两处 $P$ 都为一的方向。$G$ 数两个这样的全一方向相交、但所在平面的 $P$ 之和超过八的有序轴对。$O$ 数空线能被另一个方向的两种改动都打开为全一线的有序轴对。
+
+[任意维网格上的定理](Ternary/FlamingoCubic.lean)为
+
+$$
+\sum D^3\le 8\sum RO+6\sum DG+4\sum D^2.
+$$
+
+关键是[沿两个不同的方向依次计数](Ternary/FlamingoTransfer.lean)：两个截面上的共同遗漏数同时为零，就能排除第三个截面的隐藏补全。随后每条线上至多一个中间点能使用同一目标。这样不必因为三轴区域内某处有重窗口就把整个区域都计为例外。这一步尚未消除右端的两种费用。
+
 ## 三个方向共用的精确开线费用（[附录 EY](paper/eider.tex)）
 
 在任意三个干净轴上固定外部符号。若一条空线在两个横向坐标中，分别把该坐标改成任一其他字母都得到整条恰有两个标记的平行线，就把这条空线计入 $R$，三个方向合计。对标记数 $N(x)\ge4$ 的重窗口，令 $s(x)$ 为这三个方向中非活跃方向数。
@@ -1371,7 +1383,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10715 个声明的公理依赖。9270 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，246 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，625 个仅用 `propext`，3 个仅用 `Quot.sound`，513 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10777 个声明的公理依赖。9316 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，251 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，636 个仅用 `propext`，3 个仅用 `Quot.sound`，513 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1398,6 +1410,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix EZ](paper/flamingo.tex) gives a [cubic count on each clean grid](Ternary/FlamingoCubic.lean), using two successive line counts to localize the charge for a heavy point.
 
 [Appendix EY](paper/eider.tex) gives a [joint price for opening empty lines](Ternary/EiderActual.lean) on any three clean axes. The price is [sharp in the even grid model](Ternary/EiderEquality.lean), with no multiplicity cap.
 

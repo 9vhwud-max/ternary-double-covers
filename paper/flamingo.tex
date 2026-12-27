@@ -1,0 +1,134 @@
+\clearpage
+\section{A cubic count on uncapped grids}\label{app:flamingo}
+
+Fix $u$ clean axes of a panel of an exact double cover.
+Restrict to letters on these axes and fix the exterior symbols.
+We give a way of finding openings on this grid without paying
+for all the triples that have a heavy point somewhere. A pair
+of intersecting lines is charged only in its own plane.
+
+As in Appendix~\ref{app:eider}, $P=N/2$ and $e_i$ is its
+line sum in direction $i$. Write $s_{ij}$ for the sum of $P$
+in the $i,j$ plane. All three quantities are evaluated at the
+current point. Use the indicators
+\[
+ d_i=\mathbf1_{e_i=3},\qquad r_i=\mathbf1_{P=0,\ e_i=2},
+ \qquad g_{ij}=\mathbf1_{i\ne j,\ e_i=e_j=3,\ s_{ij}>8}.
+\]
+Take $g_{ii}=0$ without testing the plane.
+A line with $e_i=3$ has three ones, since at each position
+$2P\le e_i$. A line counted by $r_i$ has two ones and a zero.
+Let $O_{jk}$ indicate that the $j$-line is openable in
+direction $k$ as in Appendix~\ref{app:eider}; $O_{jj}=0$.
+Set
+\[
+   D=\sum_i d_i,\qquad R=\sum_i r_i,\qquad
+   G=\sum_{i,j}g_{ij},\qquad O=\sum_{j,k}O_{jk}.
+\]
+Both pair counts are ordered. Here $R$ counts partial
+directions at one vacant point, not whole forks.
+
+\begin{theorem}\label{th:flamingo}
+On every such grid one has
+\begin{equation}\label{eq:flamingo}
+   \boxed{\qquad
+   \sum D^3 \ \le\ 8\sum RO+6\sum DG+4\sum D^2 .
+   \qquad}
+\end{equation}
+All four sums are over points of the same grid. No upper
+bound on $N$ is assumed.
+\end{theorem}
+
+\paragraph{Two colours on a plane.}
+Call $(i,k)$ a good pair at a point if the axes are distinct,
+$d_i=d_k=1$ and $s_{ik}\le8$. This plane is necessarily light
+or vacant at every position. Indeed, the two parallel lines
+other than the given full line meet the transverse full line
+and each have sum at least two. Their sums together are at
+most five. Hence every parallel line has sum at most three,
+so no entry exceeds one. The area is even and at least seven,
+so it is eight.
+
+Colour $i$ at centre $k$ by the $k$-letter of the unique hole
+in this plane. Only the two letters other than the current
+one are possible. For distinct $i,j,k$ call the triple matched
+if both $(i,k)$ and $(j,k)$ are good and these colours agree.
+Let $C$ count ordered matched triples at the current point.
+We will prove
+\begin{equation}\label{eq:flamingo-transfer}
+                \sum C\le4\sum RO+2\sum DG .
+\end{equation}
+
+\paragraph{The first line count.}
+Keep $i,j,k$ fixed and suppose the triple is matched. On the
+$k$-line let $c$ be the common colour, and $z,t$ the other two
+letters. At $c$ the $i,j$ line sums are both two; at $z,t$
+they are both three. In particular there are at most two
+matched positions on this $k$-line. If the $i,j$ plane at
+either $z$ or $t$ has area greater than eight, charge both
+matches to one unit of $d_k g_{ij}$ there.
+
+Otherwise both planes have area eight. Not only are these two
+planes free of heavy points, but the \emph{third} one is too.
+In fact, writing $x,y$ for the fixed $i,j$ letters, the common
+omission count $v_{xy}$ from Appendix~\ref{app:eider} is
+$4+2-3-3=0$ at both $z$ and $t$. It must also vanish at $c$.
+Thus the plane at $c$ has $m=2+2-2=2$ words. This is where
+three separately feasible layers would not suffice.
+
+The entire three-axis grid now satisfies the hypotheses of
+the rigidity argument in Appendix~\ref{app:auk}. The two
+eight-point planes agree. At $c$ there is an empty row and
+an empty column, and one of them is full at \emph{both}
+$z$ and $t$. For instance, if the empty row opens, the
+point at $c$ can be moved along $i$ to a point with
+$r_i O_{jk}=1$. We call the point before this move a pivot
+in orientation $(i,j,k)$. For the other choice exchange
+$i,j$. The first count charges at most two matches per pivot.
+
+\paragraph{The second line count.}
+It suffices to use the following properties of the pivot:
+$P=1$, there is a target $r_i O_{jk}=1$ on its $i$-line,
+and at either other $k$-letter the $j$-line has sum three
+and the $i,j$ plane has area at most eight. There is at
+most one such pivot on an $i$-line. Otherwise the two
+pivots and a target are three distinct points, since the
+target is vacant. At another $k$-letter the three $j$-line
+sums would all be three, giving area nine. This contradicts
+the bound at a pivot.
+
+Consequently for fixed distinct $i,j,k$ the matched count
+is bounded by the sum over the grid of
+\[
+           2\left(d_k g_{ij}+r_i O_{jk}+r_j O_{ik}\right).
+\]
+Summing over the ordered triples, then dropping distinctness
+on the right, proves~\eqref{eq:flamingo-transfer}.
+
+\paragraph{Counting the matches.}
+For each centre $k$, let $a,b$ be the two colour counts
+of its good neighbours, and let $c=d_k+\sum_i g_{ik}$. Then
+$a+b+c=Dd_k$, whence
+\[
+           d_k D^2\le2(a^2+b^2)+2Dc .
+\]
+The sum of $a^2+b^2$ over the centres counts $C$ and also
+the repeated-neighbour terms. The latter number is at most
+$D^2$. As $\sum_k c=D+G$, this gives the pointwise bound
+\[
+            D^3\le2C+2DG+4D^2.
+\]
+Integrate and apply~\eqref{eq:flamingo-transfer}.
+
+\paragraph{Scope and check.}
+In Lean the summation operator need only be linear with
+natural-number weights, supported on clean letter points,
+and invariant under resampling an axis (the unnormalized
+sum over its three letters multiplies the integral by three).
+The ordinary grid sum has these properties. Separately,
+we checked every even multiset of at most six ternary
+omission words of length three by joining sorted halves with
+equal incidence parity. Of the $8362$ multisets, $567$ have
+matches, and $1701$ have both positive $\sum RO$ and positive
+$\sum DG$. Neither the enumeration nor an assumption of
+independence of the two costs enters the proof.

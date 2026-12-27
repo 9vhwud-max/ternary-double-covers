@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9270
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 9316
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1466,8 +1466,24 @@ jobs:
           grep -Fxq "'Ternary.Eider.Frame.bound' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Eider.big_eq' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Eider.area_scale' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 10715
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10715
+          grep -Fxq "'Ternary.Flamingo.Field.eqSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.Field.right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.line_scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.children' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.child_same' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.at_letter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.steady' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.slab_symm' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.size_step' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.vert_slab' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.horiz_slab' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.slab_leaf' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.arm_bound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.rim_bound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.open_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Flamingo.flipped' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 10777
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 10777
 
   independent-checks:
     runs-on: ubuntu-latest
