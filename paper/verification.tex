@@ -1330,6 +1330,14 @@ The key steps are \texttt{escape}, \texttt{request},
 \texttt{flat\_bill} and \texttt{tilt\_bill} for the two
 prices and \texttt{deletion} for the final transfer.
 
+Appendix~\ref{app:redpoll} is in \texttt{Ternary.Redpoll}.
+The shadow calculation is \texttt{guarded},
+\texttt{both\_moments} and \texttt{veil\_size}. See
+\texttt{strip} for the rank count. The joint estimate
+uses \texttt{cloak}, \texttt{peak\_price} and
+\texttt{gaussian}, with a uniform nonvacuous choice of
+width in \texttt{root\_scale}.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

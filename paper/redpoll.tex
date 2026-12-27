@@ -1,0 +1,108 @@
+\clearpage
+\section{The square-root scale with a multiplicity cutoff}\label{app:redpoll}
+
+The width in Appendix~\ref{app:merganser} includes a
+$d^{1/4}$ loss from paying for each exceptional window
+$d$ times. We remove this loss when the normalized cost
+$dm/2^d$ stays bounded. The scale is that of the standard
+deviation in each of the two moment estimates.
+
+\begin{theorem}\label{th:redpoll}
+Fix integers $p,q,c\ge0$ with $131p<3186q$. There are
+constants $D,K,T$ such that for $d\ge D$ every exact
+double cover $L$ with $dm\le c2^d$ satisfies
+\[
+           p2^d\le qd\,|L_{3h+4}|\qquad (h^4\ge Kd^2),
+\]
+using the rank filter of Appendix~\ref{app:merganser}.
+Furthermore, one can choose $h=O(\sqrt d)$ independently
+of the cover such that
+\begin{equation}\label{eq:redpoll}
+          \boxed{\displaystyle
+              p4^d\le qd\sum_{v\in G} N(v),}
+\end{equation}
+where $G$ is the set of windows satisfying all three tests
+\[
+ \begin{gathered}
+    N(v)\le T,\qquad |4s(v)-d|\le 3h+4,\\
+    |2k(B)-d|\le3h+4\quad\text{for every }B\in\cM(v).
+ \end{gathered}
+\]
+\end{theorem}
+
+The size hypothesis here is stronger than $m\le 2^d$;
+the square-root result need not apply to every hypothetical
+counterexample. The statement is about counts inside an
+interval, not convergence to a normal distribution.
+
+\paragraph{Different costs for the two tails.}
+Write $W=4^d$, $M=2^dm$. Define
+\[
+\begin{aligned}
+  a(v)&=|d-4s(v)|,\qquad
+  b_B(v)=|d-k(B)-2s(v)|,\\
+  A_h(v)&=\ind_{\{a(v)>h\}},\qquad
+  E_h(v)=\ind_{\{\sum_{B\in\cM(v)}b_B(v)^4>h^4\}} .
+\end{aligned}
+\]
+For a nonnegative integer weight $e$, let
+\[
+        Pe(v)=\sum_{i=1}^d\sum_{z\in\Omega}e(v[i\gets z]),
+        \qquad \Omega=\A\cup\{*\}.
+\]
+We use $\sum Pe\le5d\sum e$ from the weighted argument;
+the exact factor for unit weights would be $4d$.
+
+Let $U=U_{3h+4}$ denote the erased windows of
+Appendix~\ref{app:merganser}, without the multiplicity test.
+We claim that the following weight dominates the indicator
+of the one-step upper shadow $U^+$:
+\[
+                   Z=A_h+E_h+PE_h .
+\]
+Indeed, for $v\in U$ with $a(v)>h+4$, replacing a single
+symbol by a star can decrease $a$ by at most four. Thus
+$A_h$ is one at $v$ and all its star parents. Otherwise
+there must be an exceptional mark. Since
+$|2k(B)-d|\le a(v)+2b_B(v)$, it has $b_B(v)>h$.
+Now $E_h(v)=1$ and $PE_h$ is positive at every star parent.
+By the two fourth moments,
+\begin{equation}\label{eq:redpoll-shadow}
+ h^4\sum Z\le 27d^2 W+3(1+5d)d^2 M
+                 \le (27+18c)d^2 W.
+\end{equation}
+Crucially, the factor $1+5d$ occurs only on the term
+involving $M$, where it is absorbed by $dM\le c W$.
+
+Apply the rational version of Theorem~\ref{th:parula}
+at $(132p+1,132q)$ and retain $L_{3h+4}$.
+If $H$ is its error coefficient, taking
+$K=(H+1)(27+18c)$ gives $H\sum Z\le W$, proving
+the first assertion.
+
+\paragraph{Removing the peaks too.}
+Put $e(v)=\ind_{\{N(v)>T\}}$. With the additional erasure
+of all such windows a shadow majorant is $Z'=Z+e+Pe$.
+Use the actual marks on $G$ and the empty register elsewhere.
+Write $Y=\sum_{v\in G}N(v)$. Twice the rank sum over the
+retained incidences is at most $(d+3h+4)Y$, so
+\eqref{eq:parula-flat} gives
+\[
+       12A W\le \big((B+1)d+B(3h+4)+C\big)Y+H^+\sum Z'.
+\]
+Set $x=263p+2$, $y=263q$, $b=110x+1$, so that
+$x(B+1)+1\le y(12A)$. If $2xC\le d$ and
+$2xB(3h+4)\le d$, this implies
+\[
+        xW\le ydY+j\sum Z',\qquad j=xH^+ .
+\]
+Enlarge $K$ to at least $(j+1)(27+18c)$, so $j\sum Z\le W$.
+Take $T=6jc+1$; since $T\sum e\le M$, we have
+$j\sum(e+Pe)\le6jdM/T\le W$.
+Cancelling $2W$ proves~\eqref{eq:redpoll}.
+
+Finally the width conditions are compatible. Write $R=2xB$.
+Choose $a$ with $a^2\le(K+1)d<(a+1)^2$ and take $h=a+1$.
+Then $Kd^2\le h^4$ and $h^2\le4(K+1)d$ for $d\ge1$.
+Also $R(3h+4)\le d$ for $d\ge1+196R^2(K+1)$ by squaring.
+This integer construction is included in the formal statement.

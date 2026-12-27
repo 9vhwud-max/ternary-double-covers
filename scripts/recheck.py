@@ -1209,6 +1209,42 @@ def _shared_triples(words, mass):
     return totals
 
 
+def redpoll():
+    from itertools import product
+    checked = 0
+    sample = None
+    for d in range(1,6):
+        # Singletons 0..2; pairs encoded by omitted letter plus three.
+        examples = [list(product(range(3,6),*[(0,3)]*(d-1)))]
+        if d == 4:
+            examples.append([(4,0,0,5),(0,0,0,0),(5,4,0,0)])
+        V = list(product(range(4),repeat=d))
+        axis = lambda v,i,x:v[:i]+(x,)+v[i+1:]
+        for X in examples:
+            def mark(v,b):
+                return all((x in (y,3)) if y<3 else (x!=3 and x!=y-3) for x,y in zip(v,b))
+            ranks = {v:[sum(y>=3 for y in b) for b in X if mark(v,b)] for v in V}
+            for h in range(1,3*d+1):
+                ambient = {v for v in V if abs(4*v.count(3)-d)>h}
+                err = {v for v in V if sum((d-k-2*v.count(3))**4 for k in ranks[v])>h**4}
+                cost = {v:int(v in ambient)+int(v in err)+sum(axis(v,i,x) in err
+                        for i in range(d) for x in range(4)) for v in V}
+                assert h**4*sum(cost.values())<=27*d*d*4**d+(1+5*d)*3*d*d*2**d*len(X)
+                for v in V:
+                    if abs(4*v.count(3)-d)>3*h+4 or any(abs(2*k-d)>3*h+4 for k in ranks[v]):
+                        assert cost[v] and all(cost[axis(v,i,3)] for i in range(d))
+                    checked += 1
+                if d==4 and len(X)==3 and h==1:
+                    sample = len(ambient),len(err),sum(cost.values()),sum(len(ranks[v])>1 for v in V),sum(abs(2*sum(a>=3 for a in b)-d)<=1 for b in X)
+    for j in range(25):
+        from math import isqrt
+        for n in range(1,401):
+            w = isqrt((j+1)*n)+1
+            assert j*n*n<=w**4 and w*w<=4*(j+1)*n
+    assert sample == (148,24,556,6,2)
+    print("FK:",checked,"shadow checks, 10000 square root choices;",sample)
+
+
 def parula():
     from itertools import product
     windows = list(product(range(4),repeat=2))
@@ -8549,6 +8585,7 @@ if __name__ == "__main__":
     nightingale()
     oystercatcher()
     parula()
+    redpoll()
     linnet()
     kestrel()
     sora()

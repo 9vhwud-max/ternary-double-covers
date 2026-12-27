@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 平方根尺度的联合限制（[附录 FK](paper/redpoll.tex)）
+
+假设 $dm\le c2^d$，固定 $p/q<3186/131$。现在可以把附录 FG 的 $O(d^{3/4})$ 缩小到 $O(\sqrt d)$。存在仅取决于固定参数的 $C,T$，使充分大的维数下：
+
+1. [只数双元素侧数满足 $|2k(B)-d|\le C\sqrt d$ 的盒子](Ternary/RedpollWidth.lean)，仍至少有 $(p/q)2^d/d$ 个。
+2. [同时要求](Ternary/RedpollRoot.lean)窗口的标记数 $N(v)\le T$、星号数满足 $|4s(v)-d|\le C\sqrt d$，而且**每个**标记盒子都满足第一条的限制，仅这些窗口的标记总数仍至少为 $(p/q)4^d/d$。
+
+关键是把星号数偏离与单盒的异常标记分开。[前者的一步上影](Ternary/RedpollLayers.lean)只多跨一层，不需要按维数放大。这里的假设比 $m\le 2^d$ 强，不能把平方根结论直接用于任意假想反例。
 ## 删除费用改为一步上影（[附录 FJ](paper/parula.tex)）
 
 对窗口集合 $U$，把原集合以及从其中某个窗口任选一位改为星号所得的窗口合在一起，记作 $U^+$。只改一次，重复只算一次。
@@ -1507,7 +1515,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11085 个声明的公理依赖。9610 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，256 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，642 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11108 个声明的公理依赖。9632 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，256 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，643 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1534,6 +1542,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FK](paper/redpoll.tex) narrows the [rank interval](Ternary/RedpollWidth.lean) to $O(\sqrt d)$ for bounded $dm/2^d$; even the [joint restriction](Ternary/RedpollRoot.lean) to light windows and typical marks preserves the coefficient.
 
 [Appendix FJ](paper/parula.tex) uses a [single star replacement](Ternary/ParulaVertical.lean) to charge an upper shadow instead of multiplying the erased count by the dimension. The [deletion theorem](Ternary/ParulaDeletion.lean) needs only a shadow of size $o(4^d)$.
 
