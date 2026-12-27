@@ -1,0 +1,86 @@
+\clearpage
+\section{Variation forced by joint support}\label{app:xantus}
+
+Here is a way to read the distance obstruction without knowing
+the individual marks. Use an exact double cover and the clean
+directions $J$ of a panel, $u=|J|$.
+At a marked window $v$ let $p=P(v)=N(v)/2$. For $i\in J$
+let $b_i,c_i$ be the half-counts $P$ at the two other
+\emph{letters} on its line. Put
+\[
+ g_i=|b_i-c_i|,\quad V=\sum_{i\in J}g_i^2,\quad
+ F=\#\{i:g_i>0\},\quad Y=(2t-u)_+ ,
+\]
+where $t$ is the diameter from Appendix~\ref{app:vireo}.
+Use $V=F=0$ at unmarked windows when testing the events below;
+values there do not matter.
+
+\begin{theorem}\label{th:xantus}
+At every marked window,
+\begin{equation}\label{eq:xantus-variation}
+   up\le 2V+p(2p-1)Y,\qquad
+   u\le 2pF+(2p-1)Y .
+\end{equation}
+For $p=2$ let $a$ count the live directions and let
+$\beta=u-F$. Then
+\begin{equation}\label{eq:xantus-four}
+            3a+4\beta\le 6t,\qquad
+            4\beta\le 3(u-a)+3Y .
+\end{equation}
+With the weighted sums of Appendix~\ref{app:vireo}, each of
+the following events $E$ has $2^k[\mathbf1_E]\le[N]$
+for integers $k\ge1$:
+\begin{enumerate}
+\item $(up-2V)_+^2>8uk\,p^2(2p-1)^2$;
+\item $1\le p\le r$ and $4rF\le u$, provided $128r^2 k<u$.
+\end{enumerate}
+\end{theorem}
+
+Thus at bounded positive multiplicity an exceptional set of
+exponentially small weight relative to the mark mass suffices
+to leave a linear number of directions with unequal neighbours.
+The panel width here is the number of clean axes, not the ambient
+dimension.
+
+\paragraph{Counting all pairs at once.}
+On a clean line every occurrence meeting the line marks a pair
+of letters. The three multiplicities are $2p,2b_i,2c_i$.
+Consequently the $2p$ occurrences at the first letter split into
+groups of sizes $p+b_i-c_i$ and $p+c_i-b_i$ according to their
+other letter. The number of separated unordered pairs is
+$p^2-g_i^2$, including when one of the groups is empty.
+Double counting gives the exact identity and estimate
+\[
+ up^2-V=\sum_{\{B,C\}\text{ marked at }v} t_{BC}
+     \le \binom{2p}{2}\,t .
+\]
+No single pair needs to be extremal in every direction.
+Use $2t\le u+Y$ to obtain the first inequality
+of~\eqref{eq:xantus-variation}; the second follows since
+$V\le p^2F$.
+
+The parity of $p+g_i$ is the parity of $p+b_i+c_i$.
+At four marks, $g_i=1$ on the live directions, $g_i=0$ on
+the $\beta$ balanced directions, and $g_i=2$ on the rest.
+The three kinds split the marks $1:3$, $2:2$ and $0:4$.
+This proves~\eqref{eq:xantus-four}. At two marks,
+the number of live directions is at most $t$.
+
+\paragraph{Tails.}
+The first event implies $Y^2>8uk$ immediately.
+On the second event~\eqref{eq:xantus-variation} gives
+$u\le 4rY$, whence $Y^2>8uk$ again. Apply
+\eqref{eq:vireo-tail} in each case.
+
+\paragraph{Sharp local example.}
+Consider the seven omission words
+\[
+             111,\ 122,\ 212,\ 221,\ 100,\ 010,\ 001.
+\]
+Their list is even at every ternary point. At $000$ the first
+four words are marked; any two of them are at distance two.
+The two other positions on each line both have half-count one.
+Thus $u=3$, $p=2$, $a=0$, $\beta=3$, $t=2$, $V=F=0$ and $Y=1$.
+All four inequalities in~\eqref{eq:xantus-variation}
+and~\eqref{eq:xantus-four} are equalities. This is an even
+grid, not a proposed double cover.

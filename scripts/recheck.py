@@ -1209,6 +1209,53 @@ def _shared_triples(words, mass):
     return totals
 
 
+def xantus():
+    from itertools import product, combinations
+    from random import Random
+    V = list(product(range(3),repeat=3))
+    def check(R):
+        S = {v:[b for b in R if all(a!=z for a,z in zip(v,b))] for v in V}
+        P = {v:len(X)//2 for v,X in S.items()}
+        assert all(2*P[v]==len(S[v]) for v in V)
+        report = []
+        for v,p in P.items():
+            X = S[v]
+            ds = [sum(a!=b for a,b in zip(x,y)) for x,y in combinations(X,2)]
+            t = max(ds,default=0)
+            w = max(0,2*t-3)
+            g = []
+            a = 0
+            for j,x in enumerate(v):
+                b,c = (P[v[:j]+(z,)+v[j+1:]] for z in range(3) if z!=x)
+                a += (p+b+c)%2
+                g.append(abs(b-c))
+            energy = sum(y*y for y in g)
+            shifts = sum(y>0 for y in g)
+            assert sum(ds)+energy==3*p*p
+            assert sum(ds)<=t*p*(2*p-1)
+            assert 3*p<=2*energy+p*(2*p-1)*w
+            if p:
+                assert 3<=2*p*shifts+(2*p-1)*w
+            if p==2:
+                assert 3*a+4*g.count(0)<=6*t
+            report.append((len(X),2*sum(ds),g.count(0),t,energy,w,shifts,max(0,3*p-2*energy)))
+        return report
+    base = [(1,1,1),(1,2,2),(2,1,2),(2,2,1),(1,0,0),(0,1,0),(0,0,1)]
+    sample = check(base)[0]
+    assert sample==(4,24,3,2,0,1,0,6)
+    rng = Random(154)
+    for _ in range(384):
+        R = base[:] if rng.randrange(2) else []
+        for j in range(rng.randrange(1,9)):
+            if rng.randrange(2):
+                R.extend([rng.choice(V)]*2)
+            else:
+                x,i = rng.choice(V),rng.randrange(3)
+                R.extend(x[:i]+(z,)+x[i+1:] for z in range(3))
+        check(R)
+    print("FP:",385*27,"positions in even grids;",sample)
+
+
 def vireo():
     from itertools import product, combinations_with_replacement
     from math import isqrt
@@ -8793,6 +8840,7 @@ if __name__ == "__main__":
     teal()
     upland()
     vireo()
+    xantus()
     linnet()
     kestrel()
     sora()
