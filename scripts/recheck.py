@@ -1242,6 +1242,56 @@ def blackcap_sets():
     return sets
 
 
+def noddy():
+    """Check the eighth-unit table and replay a dense six-entry configuration."""
+    from itertools import product
+    from math import prod
+    stake = (0, 0, 0, 0, 1, 3, 6)
+    def price(s, k):
+        return 0 if k == 0 else 7 if k == 2 else (8, 8, 8, 8, 6, 4, 2)[s]
+    checks = 0
+    for s in range(7):
+        for k in range(s//3 + 1):
+            for t in product(range(s-k+1), repeat=3):
+                if sum(t) <= 2*s:
+                    assert sum(stake[x] for x in t)+8*k <= 2*stake[s]+price(s, k)
+                    checks += 1
+    def insert(w, i, v):
+        return w[:i]+(v,)+w[i:]
+    def vol(r, w):
+        return prod((1+(u >= 3) if v == 3 else int((u % 3 == v) == (u < 3)))
+                    for u, v in zip(r, w))
+    coil = [tuple(3+int(c) for c in r) for r in '200 112 120 002 021 211'.split()]
+    I = range(4)
+    L = [insert(r, i, 0) for i in I for r in coil]
+    def count(A, j):
+        return sum(b[j] < 3 for b in A)
+    def fund(A):
+        return sum(stake[count(A, j)] for j in range(len(A[0])))
+    def cost(i, j):
+        return min(sum(b[i] == v and b[j] < 3 for b in L) for v in (3, 4, 5))
+    def section(i, v):
+        return [b[:i]+b[i+1:] for b in L if (b[i] < 3) == (b[i] % 3 == v)]
+    T = [set() for i in I]
+    for w in product(range(4), repeat=4):
+        z = [vol(r, w) for r in L]
+        assert sum(z) % 2 == 0
+        if 1 in z:
+            continue
+        for i in I:
+            if w[i] == 3 and sum(t//2 for t, b in zip(z, L) if b[i] >= 3) % 2:
+                T[i].update(j for j in I if i != j and w[j] == 3)
+    for i in I:
+        assert T[i] == set(I)-{i}
+        w = sum(cost(i, j) for j in T[i])
+        f = sum(fund(section(i, v)) for v in range(3))
+        p = sum(price(count(L, j), cost(i, j)) for j in T[i])
+        assert (w, f, p, fund(L)) == (6, 9, 21, 24)
+        assert f+8*w+2*stake[6] == 2*fund(L)+p
+    assert fund([insert(b, 0, 0) for b in coil]) == 6
+    print("GG: table rows", checks, "all four sources", (w, f, p, fund(L)))
+
+
 def mynah():
     """Join all triples of pair words in four axes, without row labels."""
     from itertools import product, combinations_with_replacement
@@ -9590,6 +9640,7 @@ if __name__ == "__main__":
     lyrebird()
     motmot()
     mynah()
+    noddy()
     linnet()
     kestrel()
     sora()

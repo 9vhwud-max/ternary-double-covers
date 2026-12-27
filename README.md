@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 不共享时彻底排除六盒情形（[附录 GG](paper/noddy.tex)）
+
+若普通盒非空，每个富坐标有至多 6 个普通盒在该轴取单元素侧，并且没有普通盒在两个富坐标上同时取单元素侧，则混合覆盖必有[严格下界](Ternary/NoddyClose.lean)
+
+$$
+|A|+|M|\ge 2^d+1 .
+$$
+
+**不限制**富坐标个数、箭头图分量大小、非富坐标上的单元素侧次数，也不限制普通盒总数。在必要的投影上，掩码不必互不相交。
+
+[只检查非点窗口](Ternary/NoddyInduct.lean)时可以删掉所有全双元素侧掩码。按单元素侧出现次数 $0,\ldots,6$ 分别计 $0,0,0,0,1,3,6$ 个八分之一单位，切片时费用和势能的变化一起算。再用[奇数星号窗口上的交叠估计](Ternary/NoddyTangent.lean)，两条不等式中未知的全双元素侧掩码数恰好相消。这一步尚不能直接用于共享同一单元素侧盒的富轴。
+
 ## 四个活跃源反而比三个便宜（[附录 GF](paper/mynah.tex)）
 
 在六个单元素侧普通盒的目标上，实际奇数贡献的来源至多四个。三个源可以合计收费 6；若有四个，合计[至多收费 5](Ternary/MynahPrice.lean)。因为一列若为 $(2,2,2)$，其余三列就都得是 $(4,1,1)$ 的排列。[三源](Ternary/MynahCoil.lean)和[四源](Ternary/MynahFork.lean)都有局部取等的例子。
@@ -1672,7 +1684,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12022 个声明的公理依赖。10327 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，298 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，730 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12077 个声明的公理依赖。10376 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，299 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，732 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1699,6 +1711,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GG](paper/noddy.tex) proves the [strict bound at six](Ternary/NoddyClose.lean) for disjoint singleton classes on the rich axes. A [nonpoint estimate](Ternary/NoddyInduct.lean) and an odd-window bound cancel the unrestricted number of all-pair masks after projection.
 
 [Appendix GF](paper/mynah.tex) cuts the six-occurrence capacity from eight to six. [Four active inputs](Ternary/MynahHeavy.lean) have total price at most five. Both local limits are attained. The [necessary fraction](Ternary/MynahShare.lean) in the separate case increases to one third.
 

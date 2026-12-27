@@ -258,10 +258,12 @@ import Ternary.KeaLimit
 import Ternary.LyrebirdSharp
 import Ternary.MotmotShare
 import Ternary.MynahFork
+import Ternary.NoddyClose
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Noddy.six_separate`: combine nonpoint potentials and odd-neighbour pressure to eliminate separate sixes.
 * `Ternary.Mynah.strong_account`: sharpen the six-entry price and transfer it to a common set.
 * `Ternary.Motmot.account`: transfer simultaneous limits on indegree and outgoing repair prices.
 * `Ternary.Lyrebird.joint_bound`: a sharp bound for simultaneous odd witnesses with any prescribed star set.

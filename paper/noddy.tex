@@ -1,0 +1,165 @@
+\clearpage
+\section{Cancellation of point-only masks at six}\label{app:noddy}
+
+\begin{theorem}\label{th:noddy}
+Consider a mixed cover with at least one ordinary occurrence.
+Suppose $s_j\le6$ at every rich coordinate, and no ordinary
+occurrence is singleton at two rich coordinates. Then
+\[
+                         |A|+|M|\ge2^d+1 .
+\]
+\end{theorem}
+
+The restrictions are on rich coordinates only. There is no
+bound on their number. The price estimate of
+Appendix~\ref{app:mynah} alone did not exclude a common set
+with six singleton occurrences at every coordinate. We change
+the quantity estimated by induction and combine it with
+a second estimate of the opposite sign.
+
+\paragraph{The two estimates.}
+For now let $A$ be an even list, $M$ arbitrary masks,
+$s_j\le6$ on \emph{all} axes, and assume that each ordinary
+occurrence has at most one singleton side. Put $N=2^d$,
+$K=|A|+|M|-N$, let $z$ count all-pair masks, and let $R$
+count ordinary occurrences having a singleton side. Define
+\[
+\begin{array}{c|rrrrrrr}
+ s&0&1&2&3&4&5&6\\ \hline
+ f(s)&0&0&0&0&1&3&6
+\end{array}
+\qquad F=\sum_j f(s_j).
+\]
+Then $F\le\sum_j s_j=R$. Give $A$ a credit $b$ as follows,
+testing in order:
+\begin{enumerate}
+\item $0$ if empty;
+\item $16$ if all sides are pairs;
+\item $9$ if each axis has a pair occurrence;
+\item $8$ otherwise.
+\end{enumerate}
+For a filled pair of lists we will prove
+\begin{align}
+                8(K-z)+F&\ge b-8, \label{eq:noddy-first}\\
+                8(K+z)&\ge 8+R . \label{eq:noddy-second}
+\end{align}
+Adding gives $16K+F\ge b+R$, proving the strict bound for
+a nonempty ordinary list. No bound on $z$ is used.
+
+\paragraph{Net prices, in eighths.}
+For \eqref{eq:noddy-first} we will show $8K+F\ge b-8$ under
+only the tests on windows with a star. All-pair masks can
+then be deleted first, since none marks such a window.
+At a cut on a mixed axis $i$, write $k_{ij}=c_{ij}$ as in
+Appendix~\ref{app:motmot} if $i\ne j$ is hot somewhere with
+$j$ starred, and zero otherwise. Write $w_i=\sum_j k_{ij}$.
+Set $p(s,0)=0$, and use
+\[
+\begin{array}{c|rrrr}
+s&3&4&5&6\\ \hline
+ p(s,1)&8&6&4&2\\
+ p(s,2)&-&-&-&7
+\end{array}
+\qquad P_i=\sum_j p(s_j,k_{ij}).
+\]
+The entries displayed cover all positive prices.
+
+For a target $j\ne i$ the three letter counts $u,v,w$ of its
+singleton sides obey, with $s=s_j$ and $k=k_{ij}$,
+\[
+  3k\le s,\qquad \max(u,v,w)+k\le s,\qquad u+v+w\le2s .
+\]
+Indeed the occurrences omitting the cut letter are lost, and
+each occurrence survives at most twice. For these integers,
+\[
+             f(u)+f(v)+f(w)+8k\le2f(s)+p(s,k).
+\]
+This last table inequality is a finite kernel check. The
+independent audit enumerates all 1200 feasible ordered tuples
+$(s,k,u,v,w)$. Summing gives, for the letter potentials $F_v$,
+\begin{equation}\label{eq:noddy-net}
+         \sum_v F_v+8w_i+2f(s_i)\le 2F+P_i .
+\end{equation}
+
+At a mixed target of size at most five the input count is
+at most $s_j-2$ by Appendix~\ref{app:lyrebird}. Thus the
+incoming net price is at most $0,8,12,12$ for sizes two
+through five respectively. At size six use $2p(6,k)\le7k$
+and Theorem~\ref{th:mynah}: the incoming net price is at
+most 21. Each bound is at most $10+2f(s_j)$. Only mixed
+targets are charged. If there are any mixed axes, averaging
+over them gives a mixed $i$ such that
+\[
+                              P_i\le10+2f(s_i).
+\]
+These price calculations did not require disjoint singleton
+classes.
+
+\paragraph{The credit on this cut.}
+Let $b_v$ denote letter credits. We claim
+\begin{equation}\label{eq:noddy-credit}
+                 2b+P_i\le \sum_v b_v+2f(s_i)+1.
+\end{equation}
+An occurrence singleton at $i$ gives one letter child an
+all-pair occurrence, hence credit at least nine. If there
+is no pair at $i$, then $b=8$, $P_i=0$, and that child is
+entirely all-pair, giving 16. Otherwise at least two letters
+are occupied, giving at least $9+8=17$ in total, sufficient
+when the cut is not tricoloured since $P_i=0$ and $b\le9$.
+
+For a tricoloured cut all letters are occupied, giving at
+least $9+8+8=25$. One target costs at most eight, so this
+suffices for at most one target. With two different targets,
+each has all three pair colours at the source. Thus both
+singleton classes remain nonempty at every letter. By
+disjointness, no remaining axis can be singleton on the whole
+letter child: each occurrence has at most one singleton.
+The three credits therefore sum to at least 27, proving
+\eqref{eq:noddy-credit} by the choice of $i$.
+
+\paragraph{Induction without point tests.}
+When no mixed axis is present, including in dimension zero,
+the assertion follows from Theorem~\ref{th:jay}. Otherwise
+use the cut just chosen. Letter children inherit all the
+hypotheses. The free child has a nonempty all-pair ordinary
+list. For each target buy the projections of its least
+pair colour at $i$, for a total cost $w_i$. Every lost
+nonpoint test is repaired: any residual star is a target,
+and the bought colour supplies a mark. This uses only a
+parent test with a star. Theorem~\ref{th:jay} therefore gives
+$K_*\ge1-w_i$ for the original free surplus. Combining
+$2K=\sum_v K_v+K_*$ with induction gives
+\[
+                  16K\ge \sum_v b_v-16-\sum_v F_v-8w_i .
+\]
+Equations~\eqref{eq:noddy-net} and~\eqref{eq:noddy-credit}
+now give $16K+2F\ge2b-16-1$. Round up to the next even
+integer. This proves \eqref{eq:noddy-first}.
+
+\paragraph{The estimate with the opposite sign.}
+This step needs no disjointness of singleton classes. Keep
+the notation $C,P,E_o$ of Appendix~\ref{app:tide} for the
+even-window bill, odd-neighbour pressure and weighted common
+marks. Use $4r\le4+2^r$ instead of $8r\le16+2^r$ in the
+edge estimate there. In particular the local inequality on
+a marked neighbour is now $8p(y)\le4n(y)+
+2\sum_{b<c}2^{r(b,c)}$, with the sum over marked pairs.
+Thus
+\[
+ \begin{split}
+ 2N(N+1)&\le N(2|A|-R)+2C+2N(|M|+z),\\
+ 3C&\le P,\qquad 8P\le4NR+2E_o .
+ \end{split}
+\]
+The directed charge of Appendix~\ref{app:tide} gives
+$2E_o+NR\le6NR$ because every singleton frequency is at
+most six. Substitution gives \eqref{eq:noddy-second}.
+
+\paragraph{Removing the hypotheses on non-rich axes.}
+If Theorem~\ref{th:noddy} fails, take the deficient projection
+of Appendix~\ref{app:motmot}. Every mixed axis there is rich
+and lifts to an original rich axis. Counts cannot have increased,
+and a simultaneous singleton on two projected axes would lift
+to one on the corresponding original axes. The preceding
+argument therefore applies to that projection, contradicting
+its deficiency.
