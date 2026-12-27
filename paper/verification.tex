@@ -1338,6 +1338,14 @@ uses \texttt{cloak}, \texttt{peak\_price} and
 \texttt{gaussian}, with a uniform nonvacuous choice of
 width in \texttt{root\_scale}.
 
+Appendix~\ref{app:sanderling} is in \texttt{Ternary.Sanderling}.
+The weighted products in \texttt{tensor} and \texttt{moments}
+give the integer tail bound \texttt{concentration}.
+The two kinds of windows are handled by \texttt{ambient}
+and \texttt{conditional}. See \texttt{protect}, \texttt{budget}
+and \texttt{simultaneous} for the common filter, and
+\texttt{root\_radius} for the final width.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

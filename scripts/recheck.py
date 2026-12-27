@@ -1209,6 +1209,60 @@ def _shared_triples(words, mass):
     return totals
 
 
+def sanderling():
+    from itertools import product
+    from math import isqrt
+    # Scalar moments, including a nonlinear Lipschitz statistic.
+    checked = 0
+    for d in range(1,7):
+        V = list(product(range(4),repeat=d))
+        B = [v for v in V if all(v[i] in (i%3,3) for i in range(d))]
+        for T in V,B:
+            for F in (lambda v:v.count(3),lambda v:max(v.count(3),v.count(0)),
+                      lambda v:len(set(v)),lambda v:min(v.count(2),v.count(3))):
+                values = [F(v) for v in T]
+                n = len(T)
+                tot = sum(values)
+                for a,k in product(range(1,5),repeat=2):
+                    u = sum((a+1)**t*a**(d-t) for t in values)
+                    l = sum((a+1)**(d-t)*a**t for t in values)
+                    assert (2*a*a)**d*u*l<=(2*a*a+1)**d*(a*(a+1))**d*n*n
+                    if d<=a*a*k:
+                        assert 2**k*sum(abs(n*t-tot)>n*2*a*(k+1) for t in values)<=n
+                    checked += 1
+    for d in range(1,201):
+        for k in range(1,d+1):
+            a = 1+isqrt(d//k)
+            assert d<=a*a*k and (4*a*(k+1)+1)**2<=324*d*k
+    V = list(product(range(4),repeat=4))
+    X = [(4,0,0,5),(0,0,0,0),(5,4,0,0)]
+    def mark(v,b):
+        return all((x in (y,3)) if y<3 else (x!=3 and x!=y-3) for x,y in zip(v,b))
+    maps = [lambda v:max(v.count(3),v.count(0)),lambda v:v.count(1)]
+    footprint = [[v for v in V if mark(v,b)] for b in X]
+    def check(h,i,f):
+        T = footprint[i]
+        return abs(16*sum(map(f,V))-256*sum(map(f,T)))<=h*256*16
+    def tail(h,T,f):
+        return [v for v in T if abs(len(T)*f(v)-sum(map(f,T)))>h*len(T)]
+    keep = [i for i in range(3) if all(check(1,i,f) for f in maps)]
+    sample = (sum(map(maps[0],V)),len(tail(1,V,maps[0])),
+              sum(len(tail(1,T,f)) for f in maps for T in footprint),
+              len(keep),len({v for i,T in enumerate(footprint) if i not in keep for v in T}))
+    for t in range(3):
+        bad = set()
+        for i,T in enumerate(footprint):
+            if not all(check(2*t+1,i,f) for f in maps):
+                bad.update(T)
+        def shadow(S):
+            return set(S)|{v[:i]+(3,)+v[i+1:] for v in S for i in range(4)}
+        A = set().union(*(tail(t,V,f) for f in maps))
+        E = set().union(*(tail(t,T,f) for f in maps for T in footprint))
+        assert shadow(bad)<=A|shadow(E)
+    assert sample == (396,42,8,2,16)
+    print("FL:",checked,"product moment checks; 20100 radius choices;",sample)
+
+
 def redpoll():
     from itertools import product
     checked = 0
@@ -8586,6 +8640,7 @@ if __name__ == "__main__":
     oystercatcher()
     parula()
     redpoll()
+    sanderling()
     linnet()
     kestrel()
     sora()

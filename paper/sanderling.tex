@@ -1,0 +1,117 @@
+\clearpage
+\section{Simultaneous Lipschitz tests on actual boxes}\label{app:sanderling}
+
+For a window statistic $f$ let $\bar f$ be its mean over
+$\Omega^d$ and $\bar f_B$ its mean over the $2^d$ windows
+marked by $B$. Use natural-number-valued statistics with
+$|f(x)-f(y)|\le1$ whenever $x,y$ differ in one coordinate.
+The test need not be a sum of coordinate functions. For example
+one can take a minimum distance to a prescribed set of windows,
+or the maximum of a family of symbol counts.
+
+\begin{theorem}\label{th:sanderling}
+Fix $131p<3186q$. There are constants $D,H$ with the following
+property. Let $L$ be an exact double cover of size $m$ in
+dimension $d\ge D$. Let $\mathcal F$ be a list of $s$ such tests.
+If $C,k$ are integers with
+\[
+       (1+5d)m\le C2^d,\qquad 1\le k\le d,\qquad
+       Hs(1+C)\le 2^k,
+\]
+then for some $w$ with $w^2\le324dk$,
+\begin{equation}\label{eq:sanderling}
+  \boxed{\quad p2^d\le qd\,
+       \#\{B\in L:\ |\bar f_B-\bar f|\le w
+                        \text{ for every }f\in\mathcal F\}.\quad}
+\end{equation}
+The tests may be chosen after inspecting the cover. The same
+occurrences must pass all the tests.
+\end{theorem}
+
+In particular, for $m\le c2^d$ and polynomially many tests the
+width is $O(\sqrt{d\log d})$, since one can take $C=(1+5d)c$
+and $k=O(\log d)$ with the required inequality. For bounded
+$dm/2^d$ and a fixed number of tests, $k$ can be fixed.
+For the star count the two means are $d/4$ and
+$(d-k(B))/2$, with $k(B)$ the number of pair sides.
+Thus the first conclusion improves the $d^{3/4}$ width of
+Appendix~\ref{app:merganser} without the extra size hypothesis
+of Appendix~\ref{app:redpoll}. These are statements about
+how many occurrences are retained, not a claim that every box
+has typical statistics.
+
+\paragraph{An integer product inequality.}
+Here is our version of bounded differences. Let $U$ be a product
+of nonnegative integer weights on $\Omega^d$ with positive sum
+$S$. Write $[F]=\sum_x U(x)F(x)$. Suppose that for $P,Q\ge0$,
+\[
+ P(x)Q(x)\le B,\qquad
+ aP(x)\le(a+1)P(y),\qquad aQ(x)\le(a+1)Q(y)
+\]
+where the last two inequalities hold for every ordered pair
+of neighbours. Then
+\begin{equation}\label{eq:sanderling-tensor}
+         (2a^2)^d[P][Q]\le(2a^2+1)^d B S^2 .
+\end{equation}
+For the one-coordinate step take two pairs $(x,u),(y,v)$
+with products at most $R$ and the same ratio conditions.
+Then
+\[
+                 a^2(xv+yu)\le (2a^2+1)R .
+\]
+Indeed $xv+yu=xu+yv+(x-y)(v-u)$. If $x\ge y$ and $v\ge u$,
+then $a^2(x-y)(v-u)\le yu\le R$. The other positive case
+follows by reversal. Sum over pairs of symbols with their
+product weights. For the induction use for $x,u$ the two
+tail sums at a fixed first symbol, scaling the first sum by
+$(2a^2)^{d-1}$. They satisfy the same ratio conditions, and
+their product has the uniform inductive upper bound. This proves
+\eqref{eq:sanderling-tensor}.
+
+\paragraph{Centring at the mean.}
+Suppose $a\ge1$ and $d\le a^2 k$. Put $r=(a+1)/a$,
+$w_0=2a(k+1)$ and $\mu=[f]/S$. We claim
+\[
+         2^k[\,\ind_{\{|f-\mu|>w_0\}}\,]\le S.
+\]
+For $0\le f\le b$ use $P=(a+1)^f a^{b-f}$ and
+$Q=(a+1)^{b-f}a^f$; their product is $B=(a(a+1))^b$.
+The elementary bounds $r^a\ge2$ and
+$(1+1/(2a^2))^{a^2}\le2$ follow from Bernoulli's inequality,
+applied to the reciprocal for the second bound. In particular
+$[P][Q]\le 2^k B S^2$. For $j=2k+1$, pointwise
+\[
+ 2^j B |f(x)-f(y)|\le
+ 2^j B aj + a\big(P(x)Q(y)+Q(x)P(y)\big).
+\]
+For a difference $aj+u$ with $u\ge0$ use $r^{aj+u}\ge2^j u/a$.
+Average in $y$ and use $|f(x)-\mu|\le\mathbb E_y|f(x)-f(y)|$.
+On the tail the left side exceeds $2^j B(aj+a)$.
+Sum there in $x$, bound the products by their unrestricted
+sums and use the estimate for $[P][Q]$. This gives the claim.
+In Lean the argument is over natural numbers with all
+denominators cleared.
+
+\paragraph{The charge for a family.}
+Delete all occurrences failing at least one test at width
+$2w_0+1$, and let $U_0$ be the union of their marked windows.
+For a test $f$ use the ambient tail $|f(x)-\bar f|>w_0$;
+also count a marked incidence $(x,B)$ if
+$|f(x)-\bar f_B|>w_0$. Let $A(x)$ count ambient tails and
+$E(x)$ count exceptional incidences over the list of tests.
+For a deleted $B$ marking $x$, either $E(x)>0$ or $x$ and
+every one-step star parent all belong to the same ambient
+tail: at $x$ the deviation exceeds $w_0+1$. Consequently a
+majorant of $U_0^+$ is $Z=A+E+PE$ with the neighbourhood
+operator of Appendix~\ref{app:redpoll}. The two applications
+of the tail bound, on the whole cube and on the marked cube
+of each occurrence, give
+\[
+  2^k\sum Z\le s\big(4^d+(1+5d)2^dm\big).
+\]
+Apply the shadow theorem of Appendix~\ref{app:parula}
+at $(132p+1,132q)$, taking its constants $D,H$.
+Then $H\sum Z\le4^d$, giving \eqref{eq:sanderling}
+at $w=4a(k+1)+1$. Finally take
+$a=\lfloor\sqrt{\lfloor d/k\rfloor}\rfloor+1$.
+One has $d\le a^2 k\le4d$ and $w\le9ak$, as required.

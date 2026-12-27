@@ -26,7 +26,17 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 平方根尺度的联合限制（[附录 FK](paper/redpoll.tex)）
+## 同一批盒子通过整组检验（[附录 FL](paper/sanderling.tex)）
+
+给窗口指定任意一组非负整数值函数，每个函数在任意一位改变时变化至多 1。对函数 $f$，分别计算全部窗口上的均值 $\bar f$，以及盒子 $B$ 标记的 $2^d$ 个窗口上的均值 $\bar f_B$。允许先看覆盖再选函数，也不要求函数按坐标相加。
+
+对 $m\le c2^d$、任意固定的 $p/q<3186/131$，即使同时检验多项式多个函数，也能在充分高维时找到[至少 $(p/q)2^d/d$ 个盒子](Ternary/SanderlingRadius.lean)，使每个盒子对每个函数都满足
+
+$$
+|\bar f_B-\bar f|\le O(\sqrt{d\log d}).
+$$
+
+若 $dm/2^d$ 有界且检验数固定，宽度可缩小为 $O(\sqrt d)$。取 $f$ 为星号数就把附录 FG 的 $O(d^{3/4})$ 缩小到 $O(\sqrt{d\log d})$，不必增添附录 FK 的盒数假设。[有界差分估计](Ternary/SanderlingConcentration.lean)和[一步上影的联合计费](Ternary/SanderlingRadius.lean)均用自然数在 Lean 中证明。## 平方根尺度的联合限制（[附录 FK](paper/redpoll.tex)）
 
 假设 $dm\le c2^d$，固定 $p/q<3186/131$。现在可以把附录 FG 的 $O(d^{3/4})$ 缩小到 $O(\sqrt d)$。存在仅取决于固定参数的 $C,T$，使充分大的维数下：
 
@@ -1515,7 +1525,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11108 个声明的公理依赖。9632 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，256 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，643 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11157 个声明的公理依赖。9675 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，257 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，516 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1542,6 +1552,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FL](paper/sanderling.tex) proves an [integer concentration inequality](Ternary/SanderlingConcentration.lean) and retains the leading coefficient under [simultaneous Lipschitz tests](Ternary/SanderlingRadius.lean). For $m=O(2^d)$ and polynomially many tests, the width is $O(\sqrt{d\log d})$.
 
 [Appendix FK](paper/redpoll.tex) narrows the [rank interval](Ternary/RedpollWidth.lean) to $O(\sqrt d)$ for bounded $dm/2^d$; even the [joint restriction](Ternary/RedpollRoot.lean) to light windows and typical marks preserves the coefficient.
 
