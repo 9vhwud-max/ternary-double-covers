@@ -26,6 +26,24 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一平面内的联合补偿（[附录 FA](paper/gallinule.tex)）
+
+沿用附录 EZ 的 $D,R,G,O$，记 $a$ 为活跃方向数，$u$ 为干净轴数，$T$ 为重点数，$J_s=\sum_{P\ge2}(u-a)^s$，$X=\sum_{P=1}(2a-u)_+$，$D_s=\sum D^s,\ R_s=\sum R^s$。
+
+在同一个平面上，若空角点与重点共存，而每个重点所在的行列均为奇数和，那么[重点必然填满对面的四个位置](Ternary/GallinulePlane.lean)。与全一行列相交的费用一起计数，得到[对任意整数 $r\ge2$ 成立的联合界](Ternary/GallinuleJoint.lean)：
+
+$$
+4R_2+(r+1)\sum G\le D_2+4ruJ_1+u^2T+4R_1.
+$$
+
+取 $r=23$，结合[同一方向的开线二阶矩](Ternary/GallinuleMoment.lean)，即可[同时消去附录 EZ 的两种混合费用](Ternary/GallinulePrice.lean)：
+
+$$
+16D_3\le(2u+64)D_2+(u^2+264u)R_1+184u^2J_1+66u^3T+192uJ_2+48u^2X.
+$$
+
+无须假设单点标记数有上限。结果约束的是同一组干净轴上的网格，尚不是原猜想。
+
 ## 任意标记重数下的三次计数（[附录 EZ](paper/flamingo.tex)）
 
 固定同一组干净轴和全部外部符号。令 $P=N/2$。在网格的每个点，$D$ 数整条线上 $P$ 都为一的方向；$R$ 数从当前空点出发、另外两处 $P$ 都为一的方向。$G$ 数两个这样的全一方向相交、但所在平面的 $P$ 之和超过八的有序轴对。$O$ 数空线能被另一个方向的两种改动都打开为全一线的有序轴对。
@@ -1383,7 +1401,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10777 个声明的公理依赖。9316 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，251 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，636 个仅用 `propext`，3 个仅用 `Quot.sound`，513 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10836 个声明的公理依赖。9373 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，252 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，636 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1410,6 +1428,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FA](paper/gallinule.tex) eliminates both mixed costs from the [cubic count](Ternary/GallinulePrice.lean) by [jointly pricing corners and full crossings](Ternary/GallinuleJoint.lean).
 
 [Appendix EZ](paper/flamingo.tex) gives a [cubic count on each clean grid](Ternary/FlamingoCubic.lean), using two successive line counts to localize the charge for a heavy point.
 

@@ -428,6 +428,9 @@ at each heavy point.
 Appendix~\ref{app:flamingo} counts intersections of three
 full light lines using only openings and exceptional pairs
 of axes in the same grid.
+Appendix~\ref{app:gallinule} eliminates both mixed moments
+in this cubic count by charging corners and full crossings
+together on the same plane.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -907,5 +910,9 @@ different directions through the same window.
 \input{dotterel.tex}
 \input{eider.tex}
 \input{flamingo.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{F\Alph{section}}
+\renewcommand{\theHsection}{extF.\arabic{section}}
+\input{gallinule.tex}
 \input{verification.tex}
 \end{document}

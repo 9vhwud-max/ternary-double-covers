@@ -1,0 +1,126 @@
+\clearpage
+\section{Pricing the two mixed moments}\label{app:gallinule}
+
+Keep the grid and notation of Appendix~\ref{app:flamingo}.
+At each point let $a$ be the number of live directions, that is,
+the number of odd $e_i$. Write $H=\mathbf1_{P\ge2}$,
+$T=\sum H$, and set
+\[
+ J_1=\sum H(u-a),\quad J_2=\sum H(u-a)^2,\quad
+ X=\sum\mathbf1_{P=1}(2a-u)_+ .
+\]
+Write $D_s=\sum D^s$, $R_s=\sum R^s$ for $s=1,2,3$.
+All sums count the same grid with its original multiplicities;
+in particular $T$ counts heavy points, not the boxes at them.
+
+\begin{theorem}\label{th:gallinule}
+On every such grid, for every integer $r\ge2$,
+\begin{equation}\label{eq:gallinule-plane}
+ 4R_2+(r+1)\sum G\ \le\ D_2+4ruJ_1+u^2T+4R_1.
+\end{equation}
+In particular both mixed moments in~\eqref{eq:flamingo}
+can be eliminated:
+\begin{equation}\label{eq:gallinule-price}
+ \boxed{\begin{aligned}
+ 16D_3\ \le\ &(2u+64)D_2+(u^2+264u)R_1\\
+             &+184u^2J_1+66u^3T+192uJ_2+48u^2X .
+ \end{aligned}}
+\end{equation}
+There is no restriction on the size of a heavy multiplicity.
+\end{theorem}
+
+\paragraph{A single plane.}
+Write $p$ for the $3$ by $3$ array of $P$, and $m$ for the
+number of words on the plane, so $\sum p=2m$. A line sum is
+at most $m$ and at least twice any entry of the line.
+A full line has sum three. A corner is a zero where the
+row and column have sum two. Let $h$ count corners, $c$
+intersections of a full row and a full column, and
+$g=c\mathbf1_{m\ge5}$. Let $t$ count heavy entries. Let $z$
+count incidences of a heavy entry with an even-sum row or column,
+counting both if applicable. We claim
+\begin{equation}\label{eq:gallinule-local}
+                4h+(r+1)g\ \le\ c+2rz+t .
+\end{equation}
+
+First suppose $m\ge5$ and $c>0$. A full row and column meet
+all columns and rows in ones. Of the other two columns exactly
+one has even sum. It cannot have sum two. Indeed the third
+column would have sum $2m-5\le m$, forcing $m=5$. The even
+column would contain a zero, and the row through that zero
+would have sum two by the line inequalities and the one on
+the full column. But every row has sum at most $1+1+2=4$,
+making the total at most $3+2+4<10$. Thus the even column
+contains a heavy point. By symmetry the same holds for the
+even row. A heavy entry excludes its row and column from the
+full lines, so $c\le4\le2z$. In this case $h=0$.
+
+A corner forces $m\ge4$ by the nonnegative joint omission
+count there. Two corners have different rows and columns.
+The result on two corners in Appendix~\ref{app:eider} gives
+a two at the opposite intersection, with row and column
+sums four. Hence $m=4$ and no third corner is possible.
+At $m=4$ any heavy entry is on two even lines, enough to
+pay $4h$. If there is no heavy entry, a corner is the only
+zero and $c=4$.
+
+It remains to pay one corner when $m\ge5$ and $c=0$.
+If $z>0$, the term $2rz$ suffices. Otherwise there must
+still be a heavy entry, since the total exceeds nine.
+It lies off the row and column of the corner. Its column
+has a one on the corner row. The two other entries differ
+by at most one by the line inequalities, and they have the
+same parity since the column is odd. They are therefore
+equal and both heavy. Repeat in each of their rows:
+all four entries in the opposite square are heavy, so $t\ge4$.
+This proves~\eqref{eq:gallinule-local}.
+
+For example the following arrays have nonnegative integral
+omission counts and certify, respectively, the light payment,
+the slope $g\le2z$, and the need for the coefficient one of
+$t$ when $z=0$:
+\[
+\begin{pmatrix}0&1&1\\1&1&1\\1&1&1\end{pmatrix},\qquad
+\begin{pmatrix}2&1&1\\1&1&1\\1&1&1\end{pmatrix},\qquad
+\begin{pmatrix}0&1&1\\1&2&2\\1&2&2\end{pmatrix}.
+\]
+Sum~\eqref{eq:gallinule-local} over ordered distinct directions
+and all parallel planes. The two orientations together cost
+at most $4ruJ_1$ for even lines. The diagonal of $4R_2$ costs
+$4R_1$ separately. This gives~\eqref{eq:gallinule-plane}.
+
+\paragraph{The second moment of the openings.}
+Let $o_j=\sum_k O_{jk}$ and $U=\sum\sum_j o_j^2$.
+Summing the three-direction price of
+Appendix~\ref{app:eider} gives
+\[
+                 4U\le u^3T+3uJ_2+4uR_1 .
+\]
+Indeed the three cyclic choices of the empty line have equal
+totals over ordered triples. The factor three for its three
+positions cancels this multiplicity. Each of the three products
+of non-live indicators in the toll contributes at most $uJ_2$.
+Equal opening directions contribute $\sum O\le uR_1$ to $U$,
+since $O_{jk}\le r_k$. An opening direction cannot be the empty
+direction itself.
+
+At a point, $r_j o_j=0$, so
+$8R o_j+r_jR^2\le16o_j^2+R^2$ by a square.
+Sum over $j$ and use $R(4R-u)^2\ge0$ to get
+\[
+              128\sum RO\le256U+8uR_2+u^2R_1 .
+\]
+Also $D\le a$ and $D=0$ off the light points. Thus
+$2\sum DG\le u\sum G+u^2X$ since $G\le u^2$.
+Multiply~\eqref{eq:flamingo} by sixteen and insert these two
+bounds. The combination $8uR_2+48u\sum G$ is exactly $2u$
+times the left side of~\eqref{eq:gallinule-plane} at $r=23$.
+Substitution proves~\eqref{eq:gallinule-price}.
+
+\paragraph{Checks.}
+In Lean, summation on an arbitrary resampling-invariant field
+works even at widths zero, one and two. Independently, of the
+$293930$ multisets of at most twelve planar words, $19040$ are
+even. The separate audit checks the intercept and slope in
+\eqref{eq:gallinule-local} on all of them. Enumeration is not
+a premise of the theorem.

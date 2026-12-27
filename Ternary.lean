@@ -226,10 +226,12 @@ import Ternary.CormorantSharp
 import Ternary.DotterelTail
 import Ternary.EiderActual
 import Ternary.FlamingoCubic
+import Ternary.GallinulePrice
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Gallinule.price`: use a joint plane bound and the fork moment to eliminate both mixed costs.
 * `Ternary.Flamingo.cubic`: a cubic transfer via two successive line counts.
 * `Ternary.Eider.sharp_price`: a sharp price for simultaneous openings in three directions.
 * `Ternary.Dotterel.tradeoff`: a tail inequality for every fixed mark threshold.

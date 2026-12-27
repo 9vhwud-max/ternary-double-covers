@@ -1209,6 +1209,53 @@ def _shared_triples(words, mass):
     return totals
 
 
+def gallinule():
+    from itertools import combinations_with_replacement, product
+
+    I = range(3)
+    pts = list(product(I, repeat=2))
+    covers = [[i for i, (x, y) in enumerate(pts) if x != a and y != b]
+              for a, b in pts]
+    bits = [sum(1 << i for i in hit) for hit in covers]
+    tested = even = 0
+    sharp = set()
+    for m in range(13):
+        for words in combinations_with_replacement(range(9), m):
+            tested += 1
+            odd = 0
+            for w in words:
+                odd ^= bits[w]
+            if odd:
+                continue
+            even += 1
+            p = [0]*9
+            for w in words:
+                for i in covers[w]:
+                    p[i] += 1
+            p = [v//2 for v in p]
+            row = [sum(p[3*i:3*i+3]) for i in I]
+            col = [sum(p[j::3]) for j in I]
+            h = c = t = z = 0
+            for i, (a, b) in enumerate(pts):
+                h += not p[i] and row[a] == col[b] == 2
+                c += row[a] == col[b] == 3
+                if p[i] >= 2:
+                    t += 1
+                    z += (1-row[a]%2)+(1-col[b]%2)
+            g = c if sum(p) > 8 else 0
+            assert h <= 2 and g <= 2*z and not (h and g)
+            # Check the intercept and slope at r=2, hence all r >= 2.
+            assert 4*h+3*g <= c+4*z+t
+            if h and t == 0 and c == 4*h:
+                sharp.add("light")
+            if g and g == 2*z:
+                sharp.add("slope")
+            if h and z == 0 and 4*h == t:
+                sharp.add("square")
+    assert sharp == {"light", "slope", "square"}
+    print(f"gallinule: {tested} plane multisets, {even} even, {len(sharp)} tight tests")
+
+
 def flamingo():
     from itertools import product, combinations_with_replacement, permutations
     from collections import defaultdict
@@ -8102,6 +8149,7 @@ if __name__ == "__main__":
     dotterel()
     eider()
     flamingo()
+    gallinule()
     linnet()
     kestrel()
     sora()
