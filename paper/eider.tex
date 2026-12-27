@@ -1,0 +1,118 @@
+\clearpage
+\section{A sharp price for simultaneous openings}\label{app:eider}
+
+We strengthen the first part of Theorem~\ref{th:auk}. A
+second opening of an empty line forces a heavy point. Which
+heavy points can pay for it, and how often can the same
+point be charged if we count all three orientations?
+
+Fix three distinct clean axes and fix the exterior symbols.
+Use letters on the three axes. The proof works more generally
+for any list of all-pair words on three axes with even
+multiplicity at every point. Write $N$ for the multiplicity,
+$P=N/2$ and $e_i$ for the sum of $P$ along the line in
+direction $i$. In the clean panel these are the mark count,
+half the mark count and the edge count of the corresponding
+star parent: every edge has two endpoints and the parent
+has no marks. Thus $e_i$ is odd exactly on live lines.
+
+Call a line \emph{openable in direction $i$} if the line
+is empty and changing its $i$-letter to \emph{either} of the
+other letters gives a parallel line with $P=1$ throughout.
+Here $i$ is transverse to the line. A \emph{fork} is a line
+openable in both transverse directions. Count the line once,
+not its possible opening moves. Let $R$ count forks in all
+three orientations combined. For each heavy point $x$, let
+$s(x)$ count the even $e_i$ at $x$, among these three axes.
+
+\begin{theorem}\label{th:eider}
+Without any upper bound on multiplicity,
+\[
+  \boxed{\qquad 4R \le
+        \sum_{x:\,P(x)\ge2}\left(1+\binom{s(x)}2\right).\qquad}
+\]
+The factor four is best possible. If $O_{ji}(x)$ is the
+indicator that the $j$-line at $x$ is openable in direction
+$i$, the left side multiplied by three is
+\[
+   4\sum_x\left(O_{12}O_{13}+O_{23}O_{21}+O_{31}O_{32}\right)(x).
+\]
+The inequality in this latter normalization is the one used
+in Lean on the actual windows of a double cover.
+\end{theorem}
+
+\paragraph{Planar accounting.}
+On a two-axis plane retain the $m$ occurrences meeting the
+fixed exterior letters. Let $p$ be the array of $P$ on the
+plane and let $r_a,c_b$ be its row and column sums. Each
+occurrence contributes four incidences and two on each line
+it meets. Consequently
+\[
+ \sum p=2m,\qquad 2p_{ab}\le r_a,c_b\le m,\qquad
+ v_{ab}=m+2p_{ab}-r_a-c_b ,
+\]
+where $v_{ab}$ counts words omitting $a,b$. In particular
+$v_{ab}\ge0$. Across the three parallel planes each of the
+original occurrences omitting $a,b$ contributes to exactly
+two of the counts. Hence for every $t$,
+\[
+                    2v_{ab}(t)\le\sum_z v_{ab}(z).
+\]
+All these identities hold even on planes with heavy points.
+
+\paragraph{One fork.}
+Suppose a third-direction line at transverse position
+$(a,b)$ is a fork. On every third-letter plane $p_{ab}=0$,
+and the other four entries in its row and column are one.
+So $m=4+v_{ab}\ge4$. Some point of the grid is heavy:
+otherwise the three planes have at least $24$ occupied
+positions together, while fixing the first letter to $a$
+gives only six, and each other first-letter section contains
+at most eight by even area.
+
+If any plane has $m\ge5$, so does a second one by the
+inequality for $v_{ab}$. Each such plane has at least two
+heavy points. Indeed, with at most one, the zero at $(a,b)$
+and $2p_{ij}\le m$ would give $2m\le7+m/2$, a contradiction.
+Four heavy points pay the price, regardless of their parities.
+
+It remains to consider $m=4$ on all three planes. Each heavy
+point then has $P=2$, and both transverse line sums there
+are four. Thus two heavy points suffice. If there is just
+one, the third line sum there is at least $2P=4$ and at most
+$2+1+1=4$. It too is even, so that point pays four.
+
+\paragraph{Joint use of the price.}
+A fork in the third direction rules out any empty line in
+the first or second direction. For example, every first-axis
+line at second letter $b$ has two ones, and at any other
+second letter has a one at first letter $a$. In particular
+we need not pay the price independently in three orientations.
+
+Two different third-axis forks must differ in both transverse
+letters. There are at most three of them. In each plane two
+rows now have sum two and the remaining row has sum at most
+$m$, so $2m\le4+m$ and $m=4$. The remaining row has sum
+four and has a one at each of the two fork columns.
+Its last entry is therefore two, in the \emph{same} position
+on every plane. These three heavy points have line sums
+$4,4,6$ and together pay twelve, as required.
+
+\paragraph{Equality.}
+Use the six omission words
+\[
+              000,\ 001,\ 012,\ 120,\ 121,\ 222 .
+\]
+The line at $(0,2)$ in the third direction is a fork. The
+only heavy point is $(2,1,2)$; it has $P=2$ and three even
+line sums. Thus $R=1$ and the total price is four. This is
+sharpness in the even grid model. It is not a claim of
+equality for a full double cover.
+
+As a separate check, normalize one fork to the third-axis
+line at $(0,0)$. Test both choices of the free nonzero label
+in each of six slots, and from zero to five copies of each
+word $00t$. Of $13\,824$ tables, $3456$ have even multiplicity
+everywhere; $12$ attain equality and $4$ have repeated openings
+at distinct transverse positions. The check is finite, whereas
+the proof imposes no bound on the three copy counts.

@@ -1209,6 +1209,51 @@ def _shared_triples(words, mass):
     return totals
 
 
+def eider():
+    from itertools import product
+
+    A = range(3)
+    points = list(product(A, repeat=3))
+    panels = [[tuple(i if j == k else p[j] for j in A) for i in A]
+              for p in points for k in A]
+    masks = {w: [int(all(x != y for x, y in zip(p, w))) for p in points]
+             for w in points}
+    rows = {(p, k): line for (p, k), line in zip(product(points, A), panels)}
+    trials = kept = exact = multi = 0
+    # Normalize an empty third-direction line at the transverse origin.
+    for signs in product((1, 2), repeat=6):
+        first = [(0, signs[z], z) for z in A] + [(signs[z+3], 0, z) for z in A]
+        initial = [sum(t) for t in zip(*(masks[w] for w in first))]
+        for extra in product(range(6), repeat=3):
+            trials += 1
+            n = {p: t + sum(extra)-extra[p[2]] if p[0] and p[1] else t
+                 for p, t in zip(points, initial)}
+            if any(t % 2 for t in n.values()):
+                continue
+            kept += 1
+            sums = {key: sum(n[q] for q in line) for key, line in rows.items()}
+            count = fee = 0
+            orientations = set()
+            for p in points:
+                if n[p] >= 4:
+                    s = sum(sums[p, k] % 4 == 0 for k in A)
+                    fee += 1 + s*(s-1)//2
+                if n[p]:
+                    continue
+                for k in A:
+                    if sums[p, k] == 0 and all(
+                            n[r] == 2 for i in A if i != k
+                            for q in rows[p, i] if q != p for r in rows[q, k]):
+                        count += 1
+                        orientations.add(k)
+            assert orientations == {2} and count in (3, 6)
+            assert 4*count <= 3*fee
+            exact += int(4*count == 3*fee)
+            multi += int(count == 6)
+    assert trials == 13824 and exact and multi
+    print(f"eider: {trials} normalized tables, {kept} even, {exact} sharp, {multi} repeated")
+
+
 def dotterel():
     from collections import defaultdict
     from itertools import product
@@ -7990,6 +8035,7 @@ if __name__ == "__main__":
     brant()
     cormorant()
     dotterel()
+    eider()
     linnet()
     kestrel()
     sora()

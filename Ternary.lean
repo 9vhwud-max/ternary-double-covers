@@ -224,10 +224,12 @@ import Ternary.AukQuartet
 import Ternary.BrantBound
 import Ternary.CormorantSharp
 import Ternary.DotterelTail
+import Ternary.EiderActual
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Eider.sharp_price`: a sharp price for simultaneous openings in three directions.
 * `Ternary.Dotterel.tradeoff`: a tail inequality for every fixed mark threshold.
 * `Ternary.Cormorant.clean_force`: exponential multiplicity forced by a complete grid of omissions.
 * `Ternary.Brant.balance`: a sixth-power inequality and a polynomial gain when heavy windows are sparse.
