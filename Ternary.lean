@@ -235,10 +235,12 @@ import Ternary.LoonDeletion
 import Ternary.MerganserStrip
 import Ternary.NightingaleLow
 import Ternary.OystercatcherResidual
+import Ternary.ParulaDeletion
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Parula.deletion`: pay for erased windows via their one-step upper shadow without a dimension factor.
 * `Ternary.Oystercatcher.residual`: discard all occurrences with listed signatures as well as both rank tails; the full asymptotic price survives below the dictionary threshold.
 * `Ternary.Nightingale.cut`: preserve the asymptotic price even with heavy and off-rank windows omitted if d times normalized cost stays bounded.
 * `Ternary.Merganser.strip`: retain the asymptotic price in a sublinear interval of pair ranks.

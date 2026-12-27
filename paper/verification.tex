@@ -1323,6 +1323,13 @@ See \texttt{signatures} for the explicit rate,
 \texttt{small\_union} for the deleted mass and
 \texttt{residual} for the bound on the retained list.
 
+Appendix~\ref{app:parula} is in \texttt{Ternary.Parula}.
+The key steps are \texttt{escape}, \texttt{request},
+\texttt{accepted} and \texttt{bound\_fee}. See
+\texttt{paid} for the sampled estimate,
+\texttt{flat\_bill} and \texttt{tilt\_bill} for the two
+prices and \texttt{deletion} for the final transfer.
+
 \paragraph{Boundary of formal verification.}
 The proof of \texttt{four\_cut} supplies the input to the older
 conditional lemmas. It derives support constraints directly from

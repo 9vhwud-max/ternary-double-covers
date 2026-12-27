@@ -1209,6 +1209,37 @@ def _shared_triples(words, mass):
     return totals
 
 
+def parula():
+    from itertools import product
+    windows = list(product(range(4),repeat=2))
+    def close(U):
+        return U | {v[:i]+(3,)+v[i+1:] for v in U for i in range(2)}
+    def project(U,S):
+        return {v for v in windows if any(all(x==y or i in S for i,(x,y) in enumerate(zip(v,w)))
+                                        for w in U)}
+    # Cache all four panels through each window as bit masks.
+    panels = {(i,frozenset(S)):sum(1<<j for j,v in enumerate(windows)
+              if v in project({windows[i]},S)) for i in range(16)
+              for S in [(),(0,),(1,),(0,1)]}
+    checked = 0
+    for mask in range(2**16):
+        U = {v for i,v in enumerate(windows) if mask>>i&1}
+        Z = sum(1<<windows.index(v) for v in close(U))
+        for i, v in enumerate(windows):
+            for j,x in enumerate(v):
+                if x==3:
+                    for S in (frozenset([j]),frozenset([0,1])):
+                        if mask & panels[i,S]:
+                            assert Z & panels[i,S-{j}]
+                            checked += 1
+    hits = [(i,v) for v in windows for i in range(3)
+            if v[0] not in (i,3) and v[1] in (0,3)]
+    U = {v for i,v in hits}
+    probe = len(hits),len(U),len(close(U)),12*(2*9**2+1),12*(2*9**2+1+2*9**5)
+    assert probe == (12,6,8,1956,1419132)
+    print("FJ: 65536 upper shadows,",checked, "suppression checks;",probe)
+
+
 def oystercatcher():
     from itertools import product,combinations
     k,x,y,u,v,n = 10**9,5983732349,6016267651,5983795561,5990541351,256
@@ -8517,6 +8548,7 @@ if __name__ == "__main__":
     merganser()
     nightingale()
     oystercatcher()
+    parula()
     linnet()
     kestrel()
     sora()

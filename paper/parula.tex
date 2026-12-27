@@ -1,0 +1,108 @@
+\clearpage
+\section{Charging just a one-step upper shadow}\label{app:parula}
+
+In Appendix~\ref{app:loon} the price of erasing a window
+has a factor $d$. This factor comes from a particular
+loss in sampling: the panel may use the requested axis to
+reach the erased window. We can remove the factor if
+we count the possible star parents directly.
+
+For a set $U$ of windows put
+\[
+ U^+=U\cup\{v[i\gets *]:v\in U,\ 1\le i\le d\}.
+\]
+Take only one step, not the transitive closure. With the
+notation of Appendix~\ref{app:loon}, put $H^+=12A(2D_r+1)$.
+
+\begin{theorem}\label{th:parula}
+Suppose that the marks of a double cover $L$ and a
+retained list $R$ coincide off $U$. For $b\ge1$, $d\ge4$,
+\begin{equation}\label{eq:parula}
+     12A\,4^d\le ((B+1)d+K_b)\,2^d|R|+81H^+|U^+|.
+\end{equation}
+In particular, for each $p,q\ge0$ integral with $131p<3186q$
+there are $D,H$ independent of the dimension such that
+\[
+          p4^d\le qd\,2^d|R|+H|U^+|\qquad(d\ge D).
+\]
+Consequently the full asymptotic coefficient $3186/131$
+survives whenever $|U^+|=o(4^d)$.
+\end{theorem}
+
+Since $|U^+|\le(d+1)|U|$, this recovers the previous
+asymptotic criterion. For an upward closed set of windows
+we require only $|U|=o(4^d)$, a weaker hypothesis.
+In the proof we may use a weight $Z$ dominating the
+indicator of $U^+$; write $[Z]$ for its weighted sum.
+
+\paragraph{Keeping the charge on the request side.}
+Use the register $V$ of Appendix~\ref{app:loon}, which
+dominates the original mark counts and projected ranks
+off $U$. Write $m,k,k_I$ for its mass, rank and restricted
+rank. Put $D=m+2Z$ in this paragraph only. Let
+$e_J(v)$ indicate that varying the axes of $J$ at $v$
+can reach a position where $D>0$. Thus
+\[
+                [e_J]\le5^{|J|}[D].
+\]
+This bound uses $0<Q\le P\le2Q$ as before. We accept
+a panel on $I$ if it does not meet $U$. Let $Y'_I$
+be the doubled clean live count on accepted panels, and
+zero on all other panels. Then
+\[
+                  A[Y'_I]\le B[k_I]+F[m].
+\]
+
+At an empty parent $v$ let $i$ be its chosen request.
+For $i\in I$ charge a failure if $e_{I\setminus\{i\}}(v)=1$.
+This single test now covers both failures:
+\begin{enumerate}
+\item If $i$ is not clean, a window with a mark and a
+star at $i$ can be reached by varying only $I\setminus\{i\}$.
+There $D>0$, whether or not the mark has been retained.
+\item If the panel meets $U$ at $w$, replace the $i$th
+symbol of $w$ by a star. The result is in $U^+$ and
+agrees with the parent off $I\setminus\{i\}$. This uses
+the fact that the requesting parent has a star at $i$.
+\end{enumerate}
+In all other cases the three children pay through $Y'_I$,
+because acceptance is constant on the whole panel.
+Let $T'_I$ count the new failed requests and $O_I$ the
+chosen requests along $I$. The same parent transfer
+as in Appendix~\ref{app:plover} gives
+\[
+  6AQ[O_I]\le BP[k_I]+FP[m]+6AQ[T'_I].
+\]
+
+\paragraph{Using suppression on both failures.}
+Sample the axes independently at rate $\theta=r/(r+d)$.
+The new failure test at $i$ is independent of the inclusion
+of $i$, is increasing in the other sampled axes, and there
+is at most one chosen request per parent. Hence
+\[
+ \mathbb E[T'_I]_{\rm wt}
+      \le\theta\,\mathbb E[e_I]_{\rm wt}
+      \le\theta\left(\frac{5r+d}{r+d}\right)^d[m+2Z].
+\]
+Here the subscript means that the sum over windows uses the
+same weights as the brackets. In particular there is no error
+term without the factor $\theta$.
+With $o=6AQ$ the averaged result becomes
+\begin{align*}
+ 2or(P+3Q)^d
+   &\le 2BPr[k]+(2FP(r+d)+or(2D_r+1))[m]\\
+   &\quad+2or(2D_r+1)[Z].
+\end{align*}
+Indeed $2\le m+2Z+2O$ pointwise, where $O$ counts
+the chosen requests before sampling, and the expansion
+factor is at most $D_r=9^{2r}$.
+
+For unit weights and $d\ge1$ this gives
+\begin{equation}\label{eq:parula-flat}
+ 12A\,4^d\le 2B\sum_v k(v)+(d+C)\sum_v m(v)+H^+\sum_v Z(v).
+\end{equation}
+With $P=d+4$, $Q=d$, take the marks of $R$ for $V$ and
+the indicator of $U^+$ for $Z$. Applying the same rank
+and mass bounds as in Appendix~\ref{app:loon} proves
+\eqref{eq:parula}. Finally take $b=110p+1$,
+$D=4+pK_b$ and $H=81pH^+$, exactly as in that appendix.
