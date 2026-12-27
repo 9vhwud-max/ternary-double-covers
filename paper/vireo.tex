@@ -1,0 +1,104 @@
+\clearpage
+\section{The farthest two marks on a panel}\label{app:vireo}
+
+The comparison of Appendix~\ref{app:plover} was used at windows
+with exactly two marks. We now allow an arbitrary number and take
+the \emph{maximum} distance, not the mean over pairs. The upper
+tail is exponential in the square of the normalized gap.
+
+Use the panel, $J,u,A,G,H,T,S_B,K_B$ of that appendix. Write
+$[f]$ for the weighted sum on the panel and $[f]_B=[M_B f]$.
+It suffices that all boxes marking somewhere on the panel have
+pairs on $J$. Neither double coverage nor evenness of $N$ is
+required. At a window $v$ put
+\[
+ t(v)=\max_{B,C:\ M_B(v)=M_C(v)=1}
+   \#\{j\in J:B_j\ne C_j\},
+\]
+taking zero at an empty window. All counts allow repeated boxes.
+
+\begin{theorem}\label{th:vireo}
+Let $a,z\ge1$ be integers. Suppose that $f$ is a nonnegative
+integer score supported on marked windows and there satisfies
+\[
+                    A^u f^2\le z^2 G^{u-t}H^t .
+\]
+Then $[f]\le z[N]$. In particular
+\begin{align}
+  [((2a+1)t-(a+1)u)_+] &\le a(2a+5)[N],
+                                      \label{eq:vireo-linear}\\
+  2^k[\mathbf1_{\{(2t-u)_+^2>8uk\}}]&\le[N]
+               \qquad(k\in\mathbb Z,\ k\ge1).
+                                      \label{eq:vireo-tail}
+\end{align}
+\end{theorem}
+
+\paragraph{One charge at each window.}
+At each window with $f>0$, assign the entire score to one
+occurrence $B$ attaining the maximum with some partner $C$.
+Write $h$ for the part assigned to a fixed $B$, and $D$ for
+the indicator of its support. On the marks of $B$,
+\[
+    A^u h^2 \ \le\
+       z^2 \sum_C G^{u-t_{BC}}H^{t_{BC}} M_C ,
+\]
+where $t_{BC}$ is the distance on $J$.
+By positivity of $K_B$ and~\eqref{eq:plover-link},
+\[
+                A^u K_B h^2\le z^2 H^u T N.
+\]
+The point of retaining $D$ is the symmetric estimate
+\[
+            [(S_Bh)^2]_B=[hK_Bh]_B\le[D K_B h^2]_B .
+\]
+Indeed $2h(v)h(w)\le D(v)h(w)^2+h(v)^2D(w)$,
+and $K_B$ is reversible. Compare $S_Bh$ to the constant
+$z(a+1)^u$ by the square inequality. Since
+$[S_Bh]_B=(a+1)^u[h]_B$, we get
+\[
+  2zH^u[h]_B\le z^2H^u[1]_B+[(S_Bh)^2]_B .
+\]
+Multiplying by $A^u$ and cancelling gives
+\[
+               2A^u[h]\le zA^u[M_B]+z[D\,T N].
+\]
+The indicators $D$ are disjoint. Sum over occurrences and use
+$[TN]=A^u[N]$. This proves the score estimate, with no factor
+depending on the number of possible partners.
+The tangent inequality of Appendix~\ref{app:plover} gives
+\eqref{eq:vireo-linear}.
+
+\paragraph{One parameter for a whole tail.}
+Let $w=\lfloor\sqrt{8uk}\rfloor+1$. If $w>u$ the tail is empty.
+Otherwise $8k<w$ and we may write
+\[
+     w=4k(a+1)+l,\qquad a\ge1,\qquad 0\le l<4k.
+\]
+We claim $u+2a(2k(a+2)+1)\le(2a+1)w$. Indeed $8ku<w^2$ and
+\[
+\begin{aligned}
+ &8k\big((2a+1)w-2a(2k(a+2)+1)\big)-w^2\\
+ &\hspace{15mm}=16ak(ak-1)+16k^2+l(8ak-l)\ge0 .
+\end{aligned}
+\]
+On the event, $2t\ge u+w$. Thus, putting $s=u-t$,
+\[
+        (2a+1)t-(a+1)u=a(t-s)-s\ge a(2k(a+2)+1).
+\]
+In particular $s\le t$. The packet estimate of
+Appendix~\ref{app:plover} leaves at least $2k(a+2)$ unused
+differing axes: pair the $s$ equal axes with $s$ differing
+axes and use at most $\lceil s/a\rceil$ further differing
+axes for the packets. Each group of $a+2$ unused axes
+contributes a factor at least two, since
+\[
+                  H^{a+2}=(A+a)^{a+2}\ge 2 A^{a+2}.
+\]
+Hence $4^k A^u\le G^s H^t$ throughout the event. Apply the
+score estimate with $z=1$ and $f$ equal to $2^k$ on the event
+and zero elsewhere.
+
+The right side counts marks, whereas the left side of
+\eqref{eq:vireo-tail} counts windows. This bounds the cost of
+selecting the most separated pair even at a heavy point; it
+does not bound the total number of pairs meeting there.

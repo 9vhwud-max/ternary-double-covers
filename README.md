@@ -26,7 +26,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 同一切片上所有方向子集的必要条件（[附录 FN](paper/upland.tex)）
+## 同一窗口中最远盒对的尾界（[附录 FO](paper/vireo.tex)）
+
+在一个面板上取 $u$ 个方向，要求在该面板留下标记的盒子在这些方向上都取双元素侧。令 $t(v)$ 为窗口 $v$ 上**所有**标记盒对中，取不同双元素侧的方向数的最大值，空窗口取零。记 $[\,\cdot\,]$ 为面板的加权求和，$N$ 为标记数。对每个整数 $k\ge1$ 都有
+
+$$
+2^k[\mathbf1_{\{(2t-u)_+^2>8uk\}}]\le[N].
+$$
+
+[证明](Ternary/VireoAssign.lean)让每个窗口只付一次费用，不必预设重数上界，也不要求 $N$ 为偶数。[尾界](Ternary/VireoTail.lean)控制的是出现远距盒对的窗口，不是这些盒对的总数。## 同一切片上所有方向子集的必要条件（[附录 FN](paper/upland.tex)）
 
 若 $m<2^d$，则能找到至少五个方向组成的集合 $A$，以及同一外部取值下由奇线连通的窗口集合 $P$。令 $\Delta(P)=|P|-\sum_{v\in P}N(v)>0$。新条件不限制强连通分量大小：
 
@@ -1540,7 +1548,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11203 个声明的公理依赖。9718 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，259 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11227 个声明的公理依赖。9739 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，260 个仅用 `propext` 和 `Quot.sound`，60 个仅用 `propext` 和 `Classical.choice`，648 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1567,6 +1575,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FO](paper/vireo.tex) takes the [maximum over all co-marking pairs](Ternary/VireoDiameter.lean). A [quadratic tail bound](Ternary/VireoTail.lean) holds without any mark cap.
 
 [Appendix FN](paper/upland.tex) obtains [simultaneous deficits](Ternary/UplandReturn.lean) for every proper cut on a single connected slice. The [escape test](Ternary/UplandEscape.lean) does not bound the size of a component.
 

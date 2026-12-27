@@ -1209,6 +1209,51 @@ def _shared_triples(words, mass):
     return totals
 
 
+def vireo():
+    from itertools import product, combinations_with_replacement
+    from math import isqrt
+    from random import Random
+    rng = Random(153)
+    checks = hits = 0
+    def diam(S):
+        return max((sum(i!=j for i,j in zip(b,e)) for b in S for e in S),default=0)
+    for u in range(1,6):
+        V = list(product(range(3),repeat=u))
+        def marks(R,v):
+            return [b for b in R if all(x!=y for x,y in zip(v,b))]
+        if u<=2:
+            lists = (R for n in range(6) for R in combinations_with_replacement(V,n))
+        else:
+            lists = [rng.choices(V,k=rng.randrange(1,21)) for _ in range(80)]
+        for R in lists:
+            S = [marks(R,v) for v in V]
+            mass = len(R)*2**u
+            assert sum(map(len,S))==mass
+            D = [diam(s) for s in S if s]
+            for a in (1,2,4,8):
+                A,H,G = a*a+a+1,(a+1)**2,a*a+1
+                z = 1387
+                assert sum(isqrt(z*z*G**(u-t)*H**t//A**u) for t in D)<=z*mass
+                assert sum(max(0,(2*a+1)*t-(a+1)*u) for t in D)<=a*(2*a+5)*mass
+                checks += 1
+    for u in range(1,501):
+        for k in range(1,(u+7)//8):
+            w = isqrt(8*u*k)+1
+            a = w//(4*k)-1
+            t = (u+w+1)//2
+            assert 1<=a and (a+1)*u+a*((a+2)*2*k+1)<=(2*a+1)*t
+            A,H,G = a*a+a+1,(a+1)**2,a*a+1
+            assert A**u*4**k<=G**(u-t)*H**t
+            hits += 1
+    R = [(1,)*10]*2+[(2,)*10]*2
+    V0,V1 = marks(R,(0,)*10),marks(R,(1,)+(0,)*9)
+    t = diam(V0)
+    sample = (len(V0),t,max(0,5*t-30),int(80<(2*t-10)**2),
+              int(160<(2*t-10)**2),len(V1),diam(V1))
+    assert sample==(4,10,20,1,0,2,0)
+    print("FO:",checks,"weighted scores;",hits,"nonempty cutoffs;",sample)
+
+
 def upland():
     from itertools import product
     # A partial five-axis grid, NOT a double cover. The section
@@ -8747,6 +8792,7 @@ if __name__ == "__main__":
     sanderling()
     teal()
     upland()
+    vireo()
     linnet()
     kestrel()
     sora()

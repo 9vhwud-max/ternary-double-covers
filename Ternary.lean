@@ -240,10 +240,12 @@ import Ternary.RedpollRoot
 import Ternary.SanderlingRadius
 import Ternary.TealTails
 import Ternary.UplandEscape
+import Ternary.VireoTail
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Vireo.panel_tail`: a tail bound for the maximum distance among all co-marking pairs.
 * `Ternary.Upland.escape_test`: all proper cuts on one connected slice and an escape test.
 * `Ternary.Teal.uniform_core`: a common expanding sublist and a uniform tail estimate.
 * `Ternary.Sanderling.root_radius`: simultaneous concentration for whole families of Lipschitz tests.
