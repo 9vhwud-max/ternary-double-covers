@@ -1209,6 +1209,30 @@ def _shared_triples(words, mass):
     return totals
 
 
+def anhinga():
+    from fractions import Fraction
+    for u in range(25):
+        for r in range(u+1):
+            for y in range(u+1):
+                assert (5*y-2*r)**2 == 25*y*y+4*r*r-20*r*y
+                assert (2*y-u)**2*(90*y+75*u) == 360*y**3+75*u**3-60*u*y*y-210*u*u*y
+                assert 2880*r*(u-r)*y <= 3600*(u-r)*y*y+240*u*r*r+49*u*u*r
+                for b in (1,19,327680):
+                    assert 2*(2*b+1)*max(2*y-u,0) <= 2*u+4*max((2*b+1)*y-(b+1)*u,0)
+    def price(b):
+        return 31714*(2*b+1),15573*(2*b+1)+72074
+    A,B = price(327680)
+    gap = 16*12*A-391*B
+    assert (A,B,gap)==(20784118754,10206008927,1310311)
+    rate = Fraction(12*31714,15573)
+    assert rate==Fraction(126856,5191)>Fraction(12*A,B)>Fraction(391,16)>Fraction(3186,131)
+    for q in range(1,15001):
+        p = (126856*q-1)//5191
+        a,b = price(12013*p+1)
+        assert 12*q*a > p*b
+    print("FS: diameter conversion, 15000 prices;",rate,(A,B,gap))
+
+
 def zapata():
     from itertools import product
     from random import Random
@@ -8987,6 +9011,7 @@ if __name__ == "__main__":
     xantus()
     yelkouan()
     zapata()
+    anhinga()
     linnet()
     kestrel()
     sora()

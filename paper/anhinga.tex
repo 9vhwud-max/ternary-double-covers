@@ -1,0 +1,146 @@
+\clearpage
+\section{A bound using every marked pair}\label{app:anhinga}
+
+At a point with four marks, the same pair need not be
+responsible for two different balanced directions. Taking
+a diameter rather than choosing a fixed pair allows us to
+use all those directions at once. We pay for this maximum
+only once per point, independently of the multiplicity.
+
+\begin{theorem}\label{th:anhinga}
+For the original problem of exact double covers,
+\begin{equation}\label{eq:anhinga}
+ \boxed{\displaystyle
+ \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+     \ \ge\ \frac{126856}{5191}=24+\frac{2272}{5191}.}
+\end{equation}
+For any integer $b\ge1$ put
+\[
+\begin{gathered}
+ A_b=31714(2b+1),\qquad B_b=15573(2b+1)+72073,\\
+ F_b=30720(2b+1)+288292b(2b+5),\qquad r_b=6F_b,\\
+ K_b=4(B_b+1)+2r_b+18A_b(2\cdot9^{2r_b}+1).
+\end{gathered}
+\]
+In every dimension, any such cover with $m$ boxes satisfies
+\begin{equation}\label{eq:anhinga-finite}
+      12A_b\,2^d\le\bigl((B_b+1)d+K_b\bigr)m .
+\end{equation}
+In particular $391\cdot2^d\le16dm$ for $d\ge391K_{327680}$.
+\end{theorem}
+
+This improves the constant of Appendix~\ref{app:kiskadee}.
+There is no structural assumption on the cover. The explicit
+threshold is very large and the order is still $2^d/d$.
+
+\paragraph{Balancing two payments.}
+Use the notation of Appendices~\ref{app:kiskadee}
+and~\ref{app:zapata}. First change the square in the
+estimate of the mixed term. Since $r_j o_j=0$ and
+$r_j\in\{0,1\}$,
+\[
+       20R o_j+4r_j R^2\le25o_j^2+4R^2
+\]
+by $(5o_j-2R)^2\ge0$ when $r_j=0$.
+Sum over $j$, multiply by $144$, and use
+$R(24R-7u)^2\ge0$. Summing over points yields
+\[
+      2880\sum RO\le3600U+240uR_2+49u^2R_1 .
+\]
+Multiply~\eqref{eq:hornbill} by $360$ and use this inequality
+and the two estimates for $\sum DG,\sum DG^+$ from
+Appendix~\ref{app:kiskadee}. The terms requiring payment are
+\[
+             720U+240uR_2+720u\sum G+360u\sum G^+.
+\]
+Use $60u$ times the two-axis estimate at $r=2$ and $180$
+times the three-axis estimate in Theorem~\ref{th:zapata}.
+They pay exactly these terms with $180u\sum G^+$ left over.
+Thus
+\begin{equation}\label{eq:anhinga-pool}
+\begin{aligned}
+ 360D_3\le{}&(60u+1440)D_2+(49u^2+960u)R_1\\
+            &+1560u^2B_1+60u^3T+1080uB_2+1080u^2X .
+\end{aligned}
+\end{equation}
+
+\paragraph{Using the light and heavy budgets.}
+On light points use $(2D-u)^2(90D+75u)\ge0$, giving
+\[
+        60uD_2+210u^2D_1\le360D_3+75u^3L .
+\]
+Combine with~\eqref{eq:anhinga-pool} and multiply by four.
+As in Appendix~\ref{app:kiskadee}, we have
+$uL+X\le2D_1+V+W$, $D_2\le u^2L$ and $2R_1\le uL$.
+For the leading rim term we now use~\eqref{eq:zapata-light}
+in the form $4R_1+4B_1+X\le uL+W+2uI$. This gives
+\[
+\begin{aligned}
+ 71u^3L\le{}&7680u^2L+6044u^2B_1+240u^3T+4320uB_2\\
+            &+3851u^2X+469u^2W+420u^2V+98u^3I .
+\end{aligned}
+\]
+By Appendix~\ref{app:xantus}, $X\le Y$, where
+$Y=\sum (2t-u)_+$ uses the maximum distance $t$ at each
+point. Replace the two moments using
+\eqref{eq:zapata-first} and~\eqref{eq:zapata-second}:
+\[
+\begin{aligned}
+ 71u^3L\le{}&7680u^2L+4533u^2J_1+240u^3T+2430uJ_2\\
+            &+14054u^2Y+469u^2W+420u^2V+3499u^3I .
+\end{aligned}
+\]
+Apply $4J_2+5uV\le4u^2T+2V+uW$ from
+\eqref{eq:hoatzin-funds} and use $V=uT-J_1$ on terms
+in $u^2V$, $V\le uT$ on the lower-order term. Multiply by
+two, add $284u^3T$ to both sides and cancel $u^2$ for $u>0$:
+\[
+\begin{aligned}
+ 142u(L+2T)\le{}&14301J_1+389uT+2153W+28108Y\\
+               &+6998uI+15360L+2430T.
+\end{aligned}
+\]
+The other half of~\eqref{eq:hoatzin-funds} gives
+$uT\le4J_1+2T+2W$. Since $M=2L+4T+2I$, we obtain
+\begin{equation}\label{eq:anhinga-loss}
+\begin{aligned}
+ 142u(L+2T)\le{}&15857J_1+2931W+28108Y\\
+               &+6998uI+7680M .
+\end{aligned}
+\end{equation}
+This also holds at $u=0$.
+Multiply $S=u(L+2T)+X-W-2J_1$ by $15857$ and use
+two copies of~\eqref{eq:anhinga-loss}. With
+$13996\le15573$, $5862\le15857$ and $X\le Y$ the result is
+\begin{equation}\label{eq:anhinga-grid}
+       \boxed{31714S\le (15573u+30720)M+144146Y.}
+\end{equation}
+
+\paragraph{Transfer with the maximum distance.}
+Consider a general certificate $AS\le (Bu+E)M+2CY$
+on every invariant clean field. On the weighted panels of
+Appendix~\ref{app:kiskadee}, the corresponding sums satisfy
+\[
+           2(2b+1)Y\le uM+4b(2b+5)M .
+\]
+Indeed, where $2t>u$ there are at least two marks and
+\[
+ 2(2b+1)(2t-u)=2u+4\big((2b+1)t-(b+1)u\big).
+\]
+Now apply the positive-part estimate of
+Appendix~\ref{app:vireo}. The integrands vanish where
+there are no marks, so the same averaging over the clean
+directions as before applies. The rate parameters become
+\[
+ A'=A(2b+1),\quad B'=B(2b+1)+C,\quad
+ F'=E(2b+1)+4Cb(2b+5).
+\]
+By Appendix~\ref{app:zosterops}, these give
+\eqref{eq:anhinga-finite} for $(A,B,C,E)=(31714,15573,72073,30720)$.
+For $b=327680$ the difference
+$16\cdot12A_b-391(B_b+1)$ is $1310311$.
+For integers $p,q\ge0$ with $5191p<126856q$ take
+$b=12013p+1$. Multiplying $5191p+1\le126856q$ by
+$3(2b+1)>72074p$ gives $p(B_b+1)<12qA_b$.
+Thus $p2^d\le qdm$ for $d\ge pK_b$. This is the
+rational statement of~\eqref{eq:anhinga} verified in Lean.

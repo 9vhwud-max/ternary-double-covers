@@ -244,10 +244,12 @@ import Ternary.VireoTail
 import Ternary.XantusSample
 import Ternary.YelkouanCost
 import Ternary.ZapataSpent
+import Ternary.AnhingaBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Anhinga.eventual`: unrestricted liminf at least 126856/5191 via the farthest marked pair.
 * `Ternary.Zapata.shared`: eliminate unbalanced four-mark fees from the joint count.
 * `Ternary.Yelkouan.reduced_moment`: price the reduced idle count by the diameter and the mass above four marks.
 * `Ternary.Xantus.tail_shifts`: unequal neighbours outside an exponentially small weighted exception.
