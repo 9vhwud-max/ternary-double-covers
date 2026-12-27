@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同时删除一族签名和两端盒子（[附录 FI](paper/oystercatcher.tex)）
+
+任选 $s$ 个坐标，在每个坐标任选一个字母或星号。某个侧是否和该符号恰交于一点，给出一个二进制位。全部选星号时，签名就记录所选坐标中哪些是单元素侧。
+
+若任意盒子列表 $E$ 只用了 $r$ 种签名，$U(E)$ 是被它们标记的窗口并集，则有[无覆盖假设的估计](Ternary/OystercatcherTables.lean)：
+
+$$
+(1.2401)^s\left(\frac{|U(E)|}{4^d}\right)^{514}
+\le r\left(\frac{|E|}{2^d}\right)^{256}.
+$$
+
+固定 $c$ 和 $p/q<3186/131$。对 $m\le c2^d$ 的精确双覆盖，当 $d$ 充分大且 $r d^{514}=o(1.2401^s)$ 时，任意删除这 $r$ 种签名的全部出现项，再去掉 $|2k(B)-d|>C d^{3/4}$ 的盒子，仍至少剩下 $(p/q)2^d/d$ 个。这里 $C$ 只依赖于固定参数。[Lean 定理](Ternary/OystercatcherResidual.lean)给出有限阈值。
 ## 只计有限重数的窗口（[附录 FH](paper/nightingale.tex)）
 
 令 $N(v)$ 为和窗口 $v$ 恰交于一点的盒子数。固定 $c$ 及 $p/q<3186/131$，则有与维数无关的常数 $K,T$。在充分大的维数：
@@ -1484,7 +1496,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11050 个声明的公理依赖。9578 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，255 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，641 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11067 个声明的公理依赖。9592 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，256 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，642 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1511,6 +1523,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FI](paper/oystercatcher.tex) gives a [uniform shadow bound](Ternary/OystercatcherTables.lean) for arbitrary sublists. The asymptotic price [survives deletion](Ternary/OystercatcherResidual.lean) of both rank tails and all boxes with signatures in a sufficiently small dictionary.
 
 [Appendix FH](paper/nightingale.tex) proves the coefficient with a [fixed cap on mark counts](Ternary/NightingaleSharp.lean). For bounded $dm/2^d$, [windows above a fixed threshold can be omitted](Ternary/NightingaleLow.lean).
 

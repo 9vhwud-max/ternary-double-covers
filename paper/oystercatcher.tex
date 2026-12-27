@@ -1,0 +1,116 @@
+\clearpage
+\section{Deleting a dictionary of signatures}\label{app:oystercatcher}
+
+In Appendix~\ref{app:diversity} a binary test chooses a
+distinguished symbol on each of $s$ queried coordinates.
+A bit records whether that symbol belongs to the side's
+two-element edge of marks. The number of distinct signatures
+had to be exponentially large for $m\le2^d$. That result
+did not rule out almost all occurrences having just a few
+signatures, with the other signatures occurring once each.
+We now bound the number of occurrences left over, even after
+removing both tails of the rank distribution.
+
+\begin{theorem}\label{th:oystercatcher}
+Fix a query. Let $E$ be any list of boxes with at most
+$r$ signatures, and $\mathcal U(E)$ the union of their
+sets of marked windows. Then
+\begin{equation}\label{eq:oystercatcher}
+ \boxed{\displaystyle
+ \left(\frac{12401}{10000}\right)^s
+ \left(\frac{|\mathcal U(E)|}{4^d}\right)^{514}
+ \le r\left(\frac{|E|}{2^d}\right)^{256}.}
+\end{equation}
+No covering or parity assumption is needed here.
+
+Now fix $p,q,c\ge0$ integral with $131p<3186q$.
+There are constants $D,K,H$ such that whenever
+$d\ge D$, $h^4\ge Kd^3$ and $L=R\cup E$ is an exact
+double cover with $|L|\le c2^d$,
+\[
+  10000^s\, c^{256} r (Hd)^{514}\le12401^s
+   \quad\Longrightarrow\quad
+     p2^d\le qd\,|R_h|.
+\]
+Here the union denotes concatenation up to a reordering
+and $R_h$ keeps $|2k(B)-d|\le h$ as before.
+\end{theorem}
+
+In particular if $s/\log d\to\infty$, one may discard
+\emph{every} occurrence from any $\lfloor 1.24^s\rfloor$
+signature classes of the query, since $1.24<1.2401$.
+The estimate holds for every choice of the query and
+dictionary on the given cover. It is not a claim about the
+union of the discarded lists for many different queries.
+Choosing stars throughout tests the singleton supports.
+
+\paragraph{A dual weight.}
+Use the fine and coarse kernels of
+Appendix~\ref{app:diversity}. Keep only the original
+edge products, not their flips. Let $F$ be the sum of the
+fine products over $E$ and $G$ the sum of the coarse products
+over one representative of each signature of $E$.
+Write $m_0=12k$ for the common mass per coordinate. Then
+$\sum F=m_0^d|E|$ and $\sum G\le m_0^d r$.
+Let $U$ be the indicator of $\mathcal U(E)$.
+
+Use the previous test weight $W$ with values $u,v$ on
+the distinguished symbol and the other three symbols
+respectively. On ignored coordinates use one.
+Let $D=((6k)^n3k)^{d-s}$. At $U=1$ there is an actual
+mark and a representative with the same signature.
+Thus $D(UW)^{n+1}\le F^nG$ pointwise. By H\"older,
+\begin{equation}\label{eq:oystercatcher-weight}
+ D\left(\sum UW\right)^{n+1}
+      \le m_0^{d(n+1)} |E|^n r .
+\end{equation}
+Replacing $W$ by its minimum would lose too much on an
+arbitrary subset. Instead use the dual product $V$, swapping
+$u,v$ on the queried coordinates. We have $WV=(uv)^s$ and
+$\sum V=(v+3u)^s4^{d-s}$. Cauchy gives
+\[
+       (uv)^s\left(\sum U\right)^2
+           \le\left(\sum UW\right)\left(\sum V\right).
+\]
+Raise this inequality to $n+1$ and use
+\eqref{eq:oystercatcher-weight}. On each ignored coordinate
+the identity
+\[
+        (12k)^{n+1}2^n\,4^{n+1}=(6k)^n(3k)16^{n+1}
+\]
+cancels the cost. On queried coordinates it suffices to have
+\[
+       a(12k)^{n+1}2^n(v+3u)^{n+1}\le b(16uv)^{n+1}.
+\]
+The resulting estimate has base $a/b$ and exponent $2(n+1)$
+on the fraction of windows. For~\eqref{eq:oystercatcher}
+take
+\[
+\begin{gathered}
+ n=256,\quad (a,b)=(12401,10000),\quad k=10^9,\\
+ (x,y)=(5983732349,6016267651),\qquad
+ (u,v)=(5983795561,5990541351).
+\end{gathered}
+\]
+The three original local inequalities and the new dual
+inequality are checked by integer arithmetic. In Lean the
+argument allows any list of representatives and any indicator
+supported on the marked union.
+
+\paragraph{Two deletions at once.}
+Take $p'=263p+2$ and $q'=263q$. Since $2\cdot131<263$,
+we still have $131p'<3186q'$. In the rational estimate of
+Appendix~\ref{app:loon}, write $H_0$ for the coefficient of
+$d$ times the erased count. Keep only $R_h$, charging at
+most $|\mathcal U(E)|+|U_h(R)|$ windows, with $U_h(R)$ as
+in~\eqref{eq:merganser-tail}. Take
+\[
+        H=H_0+1,\qquad K=H(729+162c).
+\]
+The dictionary hypothesis and~\eqref{eq:oystercatcher}
+ensure $Hd|\mathcal U(E)|\le4^d$. The rank hypothesis
+gives $H_0d|U_h(R)|\le4^d$. We conclude
+\[
+         (263p+2)4^d\le 263qd\,2^d |R_h|+2\cdot4^d ,
+\]
+as required.

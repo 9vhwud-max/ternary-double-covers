@@ -1209,6 +1209,35 @@ def _shared_triples(words, mass):
     return totals
 
 
+def oystercatcher():
+    from itertools import product,combinations
+    k,x,y,u,v,n = 10**9,5983732349,6016267651,5983795561,5990541351,256
+    assert x+y == 12*k
+    assert u**(n+1) <= x**n*(6*k)
+    assert v**(n+1) <= min(y**n*(2*k),(6*k)**n*(4*k))
+    assert 12401*(12*k)**(n+1)*2**n*(v+3*u)**(n+1) <= 10000*(16*u*v)**(n+1)
+    edges = list(combinations(range(4),2))
+    pairs = list(product(edges,repeat=2))
+    grids = [set(product(*b)) for b in pairs]
+    choices = [(0,None),(0,1),(3,3)]
+    def sig(b,p):
+        return tuple(q in edge for q,edge in zip(p,b) if q is not None)
+    tested = 0
+    for r in (1,2,3):
+        for subset in combinations(range(len(pairs)),r):
+            t = len(set.union(*(grids[i] for i in subset)))
+            for p in choices:
+                s = sum(j is not None for j in p)
+                m = len({sig(pairs[i],p) for i in subset})
+                assert 12401**s*4**n*t**514 <= 10000**s*r**n*m*16**514
+                tested += 1
+    sample = [((0,2),(2,3),(0,1)), ((0,3),(0,3),(1,3)), ((1,2),(0,1),(0,2))]
+    t = len(set.union(*(set(product(*b)) for b in sample)))
+    probe = (2,sum(not sig(b,(3,1,None))[0] for b in sample),t,u,v)
+    assert probe == (2,2,23,5983795561,5990541351)
+    print("FI: reverse certificate checked;", tested, "union tests;", probe)
+
+
 def nightingale():
     from itertools import product
     cases = 0
@@ -8487,6 +8516,7 @@ if __name__ == "__main__":
     loon()
     merganser()
     nightingale()
+    oystercatcher()
     linnet()
     kestrel()
     sora()
