@@ -1209,6 +1209,51 @@ def _shared_triples(words, mass):
     return totals
 
 
+def teal():
+    from itertools import product
+    # Iterate over labelled sublists, not just different box types.
+    X = [(4,0,0,5),(0,0,0,0),(5,4,0,0),(3,3,5,4),(0,0,0,0)]
+    V = list(product(range(4),repeat=4))
+    def mark(v,b):
+        return all((x in (y,3)) if y<3 else (x!=3 and x!=y-3) for x,y in zip(v,b))
+    F = [{v for v in V if mark(v,b)} for b in X]
+    def touched(S):
+        return set().union(*(F[i] for i in S))
+    def shadow(S):
+        U = touched(S)
+        return U|{v[:i]+(3,)+v[i+1:] for v in U for i in range(4)}
+    def subs(S):
+        return [frozenset(i for i,z in zip(S,mask) if z)
+                for mask in product(range(2),repeat=len(S))]
+    tests = 0
+    J = frozenset(range(len(X)))
+    for W in subs(J):
+        groups = subs(W)
+        area = {E:len(shadow(E)) for E in groups}
+        for K in range(13):
+            # Allow every sequence of strict removals, verifying
+            # the budget at every reachable intermediate state.
+            reachable = {W}
+            for R in sorted(groups,key=len,reverse=True):
+                if R not in reachable:
+                    continue
+                assert K*area[W-R]+64*len(R)<=64*len(W)
+                options = [E for E in groups if E<=R and 64*len(E)>K*area[E]]
+                reachable.update(R-E for E in options)
+                if not options:
+                    for E in subs(R):
+                        assert 64*len(E)<=K*area[E]
+                        assert 16*len(E)<=6*K*len(touched(E))
+                tests += 1
+    def fail(k):
+        return {i for i in J if sum(v.count(k) for v in F[i])!=16}
+    E = fail(3)
+    sample = (len(J),len(E),len(touched(E)),len(touched(E&fail(3))),
+              len(E|fail(1)),len(touched(J)))
+    assert sample==(5,3,32,32,5,55)
+    print("FM:",tests,"reachable peeling states;",sample)
+
+
 def sanderling():
     from itertools import product
     from math import isqrt
@@ -8641,6 +8686,7 @@ if __name__ == "__main__":
     parula()
     redpoll()
     sanderling()
+    teal()
     linnet()
     kestrel()
     sora()

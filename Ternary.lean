@@ -238,10 +238,12 @@ import Ternary.OystercatcherResidual
 import Ternary.ParulaDeletion
 import Ternary.RedpollRoot
 import Ternary.SanderlingRadius
+import Ternary.TealTails
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Teal.uniform_core`: a common expanding sublist and a uniform tail estimate.
 * `Ternary.Sanderling.root_radius`: simultaneous concentration for whole families of Lipschitz tests.
 * `Ternary.Redpoll.root_scale`: keep the leading coefficient in a square-root strip, with a fixed cap, on the scale of bounded d times normalized cost.
 * `Ternary.Parula.deletion`: pay for erased windows via their one-step upper shadow without a dimension factor.

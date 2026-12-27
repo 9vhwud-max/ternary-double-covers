@@ -26,7 +26,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 同一批盒子通过整组检验（[附录 FL](paper/sanderling.tex)）
+## 先选一批盒子，再任意选择检验（[附录 FM](paper/teal.tex)）
+
+若 $d|L|\le C2^d$，固定 $p/q<3186/131$，则在充分高维时有**同一份**子列表 $X$，满足 $qd|X|\ge p2^d$。对它的任意子列表 $E$，令 $U(E)$ 是标记窗口的并集，$U(E)^+$ 再加上一步变为星号的窗口。存在只依赖目标比值的 $H$，令 $K=HC$，则
+
+$$
+d2^d|E|\le K|U(E)^+|,\qquad 2^d|E|\le6K|U(E)|.
+$$
+
+这条[对所有子列表的估计](Ternary/TealExpand.lean)允许在看到 $X$ 之后再选检验。对 $1\le k\le d$ 和任意 $s$ 个附录 FL 的检验，若 $12Ks\le2^k$，则在 $X$ 中至少有一项均值偏差超过 $18\sqrt{dk}$ 的盒子数[不超过 $2Ks2^d/(2^k d)$](Ternary/TealTails.lean)。每次检验允许不同的例外盒子。## 同一批盒子通过整组检验（[附录 FL](paper/sanderling.tex)）
 
 给窗口指定任意一组非负整数值函数，每个函数在任意一位改变时变化至多 1。对函数 $f$，分别计算全部窗口上的均值 $\bar f$，以及盒子 $B$ 标记的 $2^d$ 个窗口上的均值 $\bar f_B$。允许先看覆盖再选函数，也不要求函数按坐标相加。
 
@@ -1525,7 +1533,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11157 个声明的公理依赖。9675 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，257 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，516 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11170 个声明的公理依赖。9687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，258 个仅用 `propext` 和 `Quot.sound`，59 个仅用 `propext` 和 `Classical.choice`，647 个仅用 `propext`，3 个仅用 `Quot.sound`，516 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1552,6 +1560,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FM](paper/teal.tex) extracts a [single expanding sublist](Ternary/TealExpand.lean). The [tail estimate](Ternary/TealTails.lean) works for any Lipschitz tests chosen after that sublist.
 
 [Appendix FL](paper/sanderling.tex) proves an [integer concentration inequality](Ternary/SanderlingConcentration.lean) and retains the leading coefficient under [simultaneous Lipschitz tests](Ternary/SanderlingRadius.lean). For $m=O(2^d)$ and polynomially many tests, the width is $O(\sqrt{d\log d})$.
 

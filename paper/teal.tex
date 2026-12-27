@@ -1,0 +1,86 @@
+\clearpage
+\section{A sublist with hereditary expansion}\label{app:teal}
+
+The sublist in Appendix~\ref{app:sanderling} may depend on
+the family of tests. We can instead fix a single sublist
+\emph{before} specifying any tests. Every group in the sublist
+has a large one-step upper shadow. The whole sublist then
+satisfies a tail bound, not a requirement that every occurrence
+pass every possible test.
+
+\begin{theorem}\label{th:teal}
+Fix $131p<3186q$. There are constants $D,H$ with the following
+property. Write $T=2^d$, and suppose an exact double cover $L$
+in dimension $d\ge D$ has $d|L|\le CT$ for a positive integer $C$.
+There exists a sublist $X$ of $L$ with $pT\le qd|X|$ such that,
+putting $K=HC$, for \emph{every} sublist $E$ of $X$ we have
+\begin{equation}\label{eq:teal}
+ \boxed{\quad dT|E|\le K|\mathcal U(E)^+|,\qquad
+              T|E|\le6K|\mathcal U(E)| .\quad}
+\end{equation}
+Here $\mathcal U(E)$ is the union of the marked windows of $E$,
+and $+$ adds all one-step star parents as in
+Appendix~\ref{app:parula}. Sublists keep occurrence identities,
+so $E$ may use only some copies of a repeated box.
+
+Moreover, for each $1\le k\le d$ there is an integer
+$w$ with $w^2\le324dk$ such that for every family
+$\mathcal F$ of $s$ tests as in Appendix~\ref{app:sanderling},
+\begin{equation}\label{eq:teal-tail}
+ 12Ks\le2^k\quad\Longrightarrow\quad
+ 2^k d\,\#\{B\in X:\ \exists f\in\mathcal F,\
+       |\bar f_B-\bar f|>w\}\ \le\ 2Ks T .
+\end{equation}
+\end{theorem}
+
+For bounded $C$, every group in $X$ thus covers a constant
+fraction of its total mark count in distinct windows.
+For a single test at $p>0$, the fraction of exceptions in $X$
+is at most $(2qK/p)2^{-k}$ once $2^k\ge12K$. This applies to
+each test chosen after seeing $X$; it does not bound the union
+of exceptions over an unlimited collection. Neither the
+sublist nor its sublists are asserted to be covers.
+
+\paragraph{Removing whole groups.}
+Use the constants $D,H$ of Appendix~\ref{app:parula} at
+$(132p+1,132q)$, increasing $D$ to at least one. From the
+current list, remove any group $E$ violating the first
+inequality of~\eqref{eq:teal}. Each such group is nonempty,
+so eventually we reach a sublist $X$ with no violation.
+Let $U$ be the union of windows marked by all the removed
+groups. Since a one-step shadow commutes with unions,
+\[
+   HC|U^+|+dT|X|\le dT|L|\le C4^d.
+\]
+Off $U$ the original list and $X$ have identical marks.
+Consequently the shadow price gives
+\[
+ (132p+1)4^d\le 132qdT|X|+H|U^+|
+             \le 132qdT|X|+4^d,
+\]
+giving the size bound. The second inequality of~\eqref{eq:teal}
+follows from $|\mathcal U(E)^+|\le (1+5d)|\mathcal U(E)|$
+by the same neighbourhood bound used previously. The direct
+bound with $1+d$ would also suffice.
+
+In Lean the peeling argument works with arbitrary natural-valued
+majorants of each upper shadow. It preserves the order of all
+retained occurrences. The combined charge is the sum of the
+majorants, so no disjointness of the removed footprints is used.
+
+\paragraph{Charging only failures.}
+Take $a$ as in the radius estimate of
+Appendix~\ref{app:sanderling}, so that $d\le a^2k$ and
+$w=4a(k+1)+1$ has $w^2\le324dk$. Let $E$ consist of the
+$r$ failures in $X$. Apply the family charge in that appendix
+to $E$ alone: it required no covering hypothesis. Since every
+occurrence in $E$ fails a test, the erased union for this list
+is exactly $\mathcal U(E)$. Thus
+\[
+ 2^k dT r\le K\,2^k|\mathcal U(E)^+|
+       \le Ks\bigl(T^2+(1+5d)Tr\bigr).
+\]
+After cancellation the second term on the right is at most
+half the left side when $12Ks\le2^k$. This proves
+\eqref{eq:teal-tail} without any prior choice of the tests
+during the peeling procedure.

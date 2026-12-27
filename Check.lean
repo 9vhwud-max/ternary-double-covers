@@ -11294,3 +11294,16 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Sanderling.smooth_face
 #print axioms Ternary.Sanderling.smooth_row
 #print axioms Ternary.Sanderling.tensor
+#print axioms Ternary.Teal.afford
+#print axioms Ternary.Teal.expanding
+#print axioms Ternary.Teal.bare
+#print axioms Ternary.Teal.split_off
+#print axioms Ternary.Teal.join_shadows
+#print axioms Ternary.Teal.join_erasures
+#print axioms Ternary.Teal.peel
+#print axioms Ternary.Teal.disjoint
+#print axioms Ternary.Teal.all_erased
+#print axioms Ternary.Teal.failure_cost
+#print axioms Ternary.Teal.absorb
+#print axioms Ternary.Teal.tails
+#print axioms Ternary.Teal.uniform_core
