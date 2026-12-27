@@ -242,10 +242,12 @@ import Ternary.TealTails
 import Ternary.UplandEscape
 import Ternary.VireoTail
 import Ternary.XantusSample
+import Ternary.YelkouanCost
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Yelkouan.reduced_moment`: price the reduced idle count by the diameter and the mass above four marks.
 * `Ternary.Xantus.tail_shifts`: unequal neighbours outside an exponentially small weighted exception.
 * `Ternary.Vireo.panel_tail`: a tail bound for the maximum distance among all co-marking pairs.
 * `Ternary.Upland.escape_test`: all proper cuts on one connected slice and an escape test.

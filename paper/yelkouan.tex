@@ -1,0 +1,64 @@
+\clearpage
+\section{Charging only lines that meet a light point}\label{app:yelkouan}
+
+The heavy idle moments of Appendices~\ref{app:gallinule}
+and~\ref{app:jacana} charge an even line at a heavy point
+whether or not the line can participate in the argument.
+We can require it to pass through a light point.
+
+Work on the same clean grid, using $P=N/2$. With $b_i$ the
+indicator of an even $e_i$, put
+\[
+ c_i=b_i\mathbf1_{\{\text{some entry on this line has }P=1\}},
+ \qquad K_j=\sum_{P\ge2}\left(\sum_i c_i\right)^j .
+\]
+Thus $K_j\le J_j$ for $j=1,2$. Write
+$I=\sum (P-2)_+$ and $Y=\sum (2t-u)_+$ with $t$ as in
+Appendix~\ref{app:vireo}. In particular $M=2L+4T+2I$.
+
+\begin{theorem}\label{th:yelkouan}
+For every integer $r\ge2$ one has
+\begin{align}
+ 4R_2+(r+1)\sum G &\le D_2+4ruK_1+u^2T+4R_1,\label{eq:yelkouan-two}\\
+ 4U+3u\sum(G+G^+)&\le6u^2 K_1+6u K_2+4\sum O,\label{eq:yelkouan-three}\\
+ 4K_1&\le3J_1+3Y+5uI .\label{eq:yelkouan}
+\end{align}
+\end{theorem}
+
+\paragraph{The restriction costs nothing in the first two estimates.}
+In a plane with a full crossing, each row and column contains
+a one, since it meets a full column or row. If the plane has
+a corner instead, the row and column through that corner
+have entries $0,1,1$ in some order. Any heavy point lies off
+both. Hence its row and column each contain a one.
+In either case the two transverse prices at every heavy point
+are unchanged. If there is neither a corner nor a crossing,
+the planar left side is zero. This proves the single-plane
+comparison needed in~\eqref{eq:yelkouan-two}.
+
+In~\eqref{eq:jacana-stack}, a fork forces a corner on all
+three pages. Thus the entire payment is unchanged whenever
+there is a fork. When there is none the crossing estimate
+can be applied page by page, with zero required on pages
+without crossings. Summation as before, keeping the same
+diagonal corrections, proves~\eqref{eq:yelkouan-three}.
+
+\paragraph{A line with a third heavy unit.}
+At $P=2$ either an eligible direction is balanced in the sense
+of Appendix~\ref{app:xantus}, or it has sibling half-counts
+one and three. Indeed one of them is one, their difference
+is at most two, and the line sum is even. In the second case
+charge an exception to the entry three on this line. For
+each direction the number of exceptions is at most $I$:
+a line containing a one and a two with sum at least six
+contains just one two and has at least one unit of excess.
+Thus the four-mark contribution to $4K_1$ is bounded by
+three times its old idle count plus $3Y+4uI$,
+by~\eqref{eq:xantus-four}. At $P\ge3$ simply use
+$c_i\le b_i$; the fourth copy of the idle count costs at
+most $uI$. This proves~\eqref{eq:yelkouan}.
+
+For instance on the even grid of omission words
+$100,200,110,210,020,100,100$ the old moments are $(16,36)$
+and the restricted moments are $(8,12)$. Four line exceptions
+occur and $I=2$. No upper bound on the multiplicity was used.

@@ -1209,6 +1209,75 @@ def _shared_triples(words, mass):
     return totals
 
 
+def yelkouan():
+    from itertools import product
+    from random import Random
+    V = list(product(range(3),repeat=3))
+    def check(R):
+        mark = {x:[b for b in R if all(v!=w for v,w in zip(x,b))] for x in V}
+        P = {x:len(m)//2 for x,m in mark.items()}
+        assert all(2*P[x]==len(mark[x]) for x in V)
+        J = range(3)
+        def line(x,i):
+            return [x[:i]+(a,)+x[i+1:] for a in J]
+        e = {(x,i):sum(P[y] for y in line(x,i)) for x in V for i in J}
+        U = G = L = H = W = R1 = R2 = D2 = A = B = K = F = Y = C = I = 0
+        for x,p in P.items():
+            islit = [any(P[y]==1 for y in line(x,i)) for i in J]
+            ds = sum(e[x,i]==3 for i in J)
+            D2 += ds**2
+            if p==0:
+                r = sum(e[x,i]==2 for i in J)
+                R1 += r
+                R2 += r*r
+            if p>=2:
+                b = sum(e[x,i]%2==0 for i in J)
+                k = sum(islit[i] and e[x,i]%2==0 for i in J)
+                A += b
+                B += b*b
+                K += k
+                F += k*k
+                I += p-2
+                H += 1
+                C += sum(p==2 and islit[i] and e[x,i]>=6 for i in J)
+            t = max((sum(a!=b for a,b in zip(v,w)) for v in mark[x] for w in mark[x]),default=0)
+            Y += max(2*t-3,0)
+            for i in J:
+                o = 0
+                for j in J:
+                    if i==j:
+                        continue
+                    if e[x,i]==0 and all(y==x or e[y,i]==3 for y in line(x,j)):
+                        o += 1
+                    if e[x,i]==e[x,j]==3:
+                        s = sum(e[y,i] for y in line(x,j))
+                        G += (s>8)
+                        L += (s>10)
+                W += o
+                U += o*o
+        assert 4*U+9*(G+L)<=54*K+18*F+4*W
+        assert 4*R2+3*G<=D2+24*K+9*H+4*R1
+        assert C<=3*I and 4*K<=3*A+3*Y+15*I
+        return A,B,K,F,C,I
+    rng = Random(155)
+    words = [(1,0,0),(2,0,0),(1,1,0),(2,1,0),(0,2,0)]
+    sample = check(words+[words[0]]*2)
+    assert sample==(16,36,8,12,4,2)
+    fork = [(0,0,0),(0,0,1),(0,1,2),(1,2,0),(1,2,1),(2,2,2)]
+    for base in (words,fork):
+        check(base)
+        for _ in range(160):
+            Z = base[:]
+            for _ in range(rng.randrange(1,7)):
+                x,i = rng.choice(V),rng.randrange(3)
+                if rng.randrange(2):
+                    Z.extend([x,x])
+                else:
+                    Z.extend(x[:i]+(a,)+x[i+1:] for a in range(3))
+            check(Z)
+    print("FQ: 323 even grids;",sample)
+
+
 def xantus():
     from itertools import product, combinations
     from random import Random
@@ -8841,6 +8910,7 @@ if __name__ == "__main__":
     upland()
     vireo()
     xantus()
+    yelkouan()
     linnet()
     kestrel()
     sora()

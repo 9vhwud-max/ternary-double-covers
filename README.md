@@ -26,7 +26,15 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
-## 从实际盒对推出邻点差异（[附录 FP](paper/xantus.tex)）
+## 只向经过轻点的偶线计费（[附录 FQ](paper/yelkouan.tex)）
+
+在干净网格中只保留经过至少一个 $N=2$ 位置的非活跃线，以 $K_1,K_2$ 表示重位置上剩余方向数的一、二阶矩。[双轴交叉](Ternary/YelkouanBudget.lean)与[三轴联合计数](Ternary/YelkouanSum.lean)中的原矩 $J_1,J_2$ 都可换成 $K_1,K_2$。借助附录 FP 的四标记条件，得到
+
+$$
+4K_1\le3J_1+3\sum_v(2t(v)-u)_++5u\sum_v(N(v)/2-2)_+ .
+$$
+
+[额外费用](Ternary/YelkouanCost.lean)必须来自远距盒对或重数至少六的位置。例子中旧矩 $(16,36)$ 降至 $(8,12)$。## 从实际盒对推出邻点差异（[附录 FP](paper/xantus.tex)）
 
 在 $u$ 个干净方向上，令 $p=N/2>0$，$g_i$ 是同一条线另两个字母位置的半重数之差的绝对值，$F$ 是 $g_i>0$ 的方向数。以 $t$ 表示附录 FO 的最大盒对距离，则
 
@@ -1556,7 +1564,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11257 个声明的公理依赖。9766 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，260 个仅用 `propext` 和 `Quot.sound`，61 个仅用 `propext` 和 `Classical.choice`，650 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11286 个声明的公理依赖。9793 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，262 个仅用 `propext` 和 `Quot.sound`，61 个仅用 `propext` 和 `Classical.choice`，650 个仅用 `propext`，3 个仅用 `Quot.sound`，517 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1583,6 +1591,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FQ](paper/yelkouan.tex) excludes idle lines not touching a light point from the [two-axis price](Ternary/YelkouanBudget.lean) and [three-axis price](Ternary/YelkouanSum.lean). It [bounds the reduced first moment](Ternary/YelkouanCost.lean).
 
 [Appendix FP](paper/xantus.tex) turns [all pair distances](Ternary/XantusGap.lean) into [unequal neighbour counts](Ternary/XantusSample.lean). It includes a sharp four-mark example.
 
