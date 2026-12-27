@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 非点窗口就能迫使严格盈余（[附录 GB](paper/jay.tex)）
+
+对任意非空偶普通盒族，只要每一侧都取两个元素，**删去全部点窗口的检查**，只对带星号的窗口要求通过填充测试，仍有[普通盒与掩码盒总数至少 $2^d+1$](Ternary/JayStep.lean)。不要求普通盒在物理点上最多覆盖两次。这个界在一维取等。
+
+用于一般混合覆盖：在同一组至少四个富坐标上，如果源坐标与组内任何其他坐标都没有共同的单元素侧盒，那么[所有出口合用的修复清单](Ternary/JayReserve.lean)仍然至少要有 4 个掩码。这个结论以普通盒非空、总数不超过 $2^d$ 为前提。修复时每个目标可选不同的颜色，在源和目标以外必须逐轴匹配，目标的单元素侧允许换色。这个价格不要求单元素侧数有上界，也不要求修复按目标分别收费。
+
 ## 富坐标上的单元素侧不能都少于五个（[附录 GA](paper/icterine.tex)）
 
 不限制箭头图的分量大小。只要每个富坐标上的单元素侧至多有 4 个，普通盒非空的混合覆盖就有[严格下界](Ternary/IcterineBarrier.lean) $|A|+|M|\ge 2^d+1$。这里的富坐标要求普通盒里至少有一个单元素侧，且三种双元素侧各至少 4 个。
@@ -1640,7 +1646,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11791 个声明的公理依赖。10149 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，289 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，686 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11829 个声明的公理依赖。10177 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，293 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，692 个仅用 `propext`，4 个仅用 `Quot.sound`，530 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1667,6 +1673,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GB](paper/jay.tex) obtains [strict surplus using only nonpoint tests](Ternary/JayStep.lean) on every nonempty even all-pair list. [Shared repairs](Ternary/JayReserve.lean) need at least four masks at every separate source of a common rich set, with no cap on singleton counts.
 
 [Appendix GA](paper/icterine.tex) proves the strict bound when every rich direction has at most four singleton occurrences. [Two incoming arrows](Ternary/IcterineColumn.lean) are the most a four-singleton target can receive. A nonempty ordinary list at or below the threshold requires [a separated 2 by 4 subgraph](Ternary/IcterineBarrier.lean).
 

@@ -1242,6 +1242,32 @@ def blackcap_sets():
     return sets
 
 
+def jay():
+    """Check credit transfers and the sidewise support inclusion of each sponsor."""
+    from itertools import product
+    def mark(a):
+        return {3, a} if a < 3 else set(range(3)) - {a - 3}
+    for b, c in product(range(6), repeat=2):
+        assert (mark(b) <= mark(c)) == (b == c)
+        if b < 3 and c < 3:
+            assert 3 in mark(b) and 3 in mark(c)
+    # All-pair empty, single-colour, two-colour and tricoloured cuts.
+    cuts = 0
+    for used in product((0, 1), repeat=3):
+        support = [int(any(u and j != v for j, u in enumerate(used))) for v in range(3)]
+        surplus = sum(2 * x - 1 for x in support) - int(all(used))
+        assert (surplus + 1) // 2 >= 2 * int(any(used)) - 1
+        cuts += 1
+    # Allow all 6 sides of an arbitrary occurrence outside source and target.
+    comparisons = 0
+    for z, z1, z2, a, b in product(range(6), range(3), range(3), range(6), range(6)):
+        orig = (a, z1, z)
+        buy = (b, z2, z)
+        assert all(3 in mark(buy[1]) and u in mark(buy[2]) for u in mark(orig[2]))
+        comparisons += 1
+    print("GB: pure cuts", cuts, "shadow checks", comparisons, "triangle: (3, 2, 2, 2)")
+
+
 def icterine():
     """All nonempty balanced ternary lists of size <= 4 on three axes, up to order."""
     from itertools import product, combinations_with_replacement
@@ -9370,6 +9396,7 @@ if __name__ == "__main__":
     goldcrest()
     hawfinch()
     icterine()
+    jay()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,128 @@
+\clearpage
+\section{Nonpoint surplus and shared repairs}\label{app:jay}
+
+The point allowance used in Appendix~\ref{app:icterine} can
+be removed for nonempty all-pair lists. Here a point test is
+one with no stars. The test at $x$ asks for an ordinary mark,
+a mask mark, or an odd second bit of the ordinary volume.
+This is a filling test, not an equation of multiplicities.
+
+\begin{theorem}\label{th:jay}
+Let $A$ be any even list of all-pair boxes, and $M$ any mask
+list. If the filling test passes on every window with at least
+one star, then
+\[
+             |A|+|M|-2^d\ \ge\ 2[A\ne\varnothing]-1 .
+\]
+In particular, if $A$ is nonempty, the surplus is strictly
+positive even without imposing a single point test.
+\end{theorem}
+
+\begin{proof}
+In dimension zero, a nonempty even list has length at least
+two. In positive dimension cut any coordinate. Write $K$ for
+the surplus, and $a=[A\ne\varnothing]$. All three letter
+children inherit the hypothesis. The free child has no ordinary
+boxes and still passes all nonpoint tests: a lost nonpoint test
+would require an arrow to one of its stars, and there is no
+singleton. If the cut is not tricoloured it even passes all
+point tests, by the missing-colour argument.
+
+Let $H$ count the nonempty ordinary letter children, and
+let $e$ indicate a tricoloured cut. The empty-ordinary case
+of Appendix~\ref{app:hoopoe} gives $K_*\ge-e$. Adding the
+three induction estimates gives
+\[
+              2K\ge 2H-3-e.
+\]
+When $e=0$, $H\ge2a$ and rounding up suffices. When $e=1$,
+all three letter children are nonempty, giving $2K\ge2$.
+The three pair sides of one coordinate with no masks give
+equality in the nonempty case.
+\end{proof}
+
+\paragraph{A simultaneous repair test.}
+Fix a set $R$ of coordinates. A source $i\in R$ is separate in
+$R$ if no ordinary occurrence is singleton both at $i$ and at
+another coordinate of $R$. A sponsor list $D$ for $i$ consists
+of arbitrary proper boxes in the original dimension. It must
+pass this check for each $j\in R$ with $i\leadsto j$:
+\begin{itemize}
+\item Choose one pair colour $v$ at $i$; the choice may depend
+on $j$.
+\item For every ordinary occurrence $b$ of colour $v$ at $i$
+and singleton at $j$, some $c\in D$ is singleton at $j$ and
+agrees with $b$ off $\{i,j\}$. At $j$ its letter need not be
+the same. There is no constraint on its side at $i$.
+\end{itemize}
+A sponsor may serve arbitrarily many occurrences and targets.
+The lower bounds below concern this explicit test, not the
+minimum cost of an arbitrary completion.
+
+\begin{theorem}\label{th:jay-reserve}
+Suppose a mixed cover with nonempty ordinary list has cost
+at most $2^d$. There is one set $R$ of at least four rich
+coordinates with these properties:
+\begin{enumerate}
+\item Every sponsor list at $i\in R$ has at least three entries
+if $s_i\le8$, and at least four if $i$ is separate in $R$.
+The second assertion has no bound on $s_i$.
+\item At least three distinct members of $R$ receive arrows
+from $R$. Each such target has at least three singleton
+occurrences.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+First consider one even filled list, taking $R$ to be all
+mixed coordinates. Delete $i$ from each sponsor and add the
+results as masks to the free child. Every nonpoint test now
+passes. Indeed a star at $j$ on a lost test gives an ordinary
+witness of the chosen colour. The associated sponsor marks
+the test because the side at $i$ is deleted, the overlap at
+$j$ is one for any singleton letter, and all other sides
+agree. The same proof applies simultaneously to all tests.
+
+Suppose the three letter children of a rich cut each have
+surplus at least one. To force strict parent surplus it
+suffices that $K_*\ge-2$. With $s_i\le8$ the small-list
+nonpoint bound used in Appendix~\ref{app:icterine} gives
+$K_*\ge-|D|$. If $i$ is separate, the free ordinary list
+is nonempty and all-pair, so Theorem~\ref{th:jay} gives
+$K_*\ge1-|D|$. Thus a failure of strict surplus needs the
+stated prices.
+
+For clarity, these tests can be forced on the same projection.
+Assume no projection obtained by retaining occurrences and
+deleting coordinates has the following properties together:
+it is even, it has at least four mixed coordinates, all mixed
+coordinates are rich and meet the prices, and it contains a
+network as in Theorem~\ref{th:hawfinch}. Prove the strict bound
+with the usual empty-list convention by induction. The absence
+hypothesis passes to children. A light mixed axis works as in
+Appendix~\ref{app:icterine}. Otherwise every mixed axis is rich,
+and any failure gives the prices by the preceding paragraph.
+The three-coordinate result excludes at most three mixed axes.
+The network follows by the even filled version of the argument
+of Appendix~\ref{app:hawfinch}. Thus the current list itself is
+a forbidden projection. Dimension zero is immediate.
+
+Take the surviving mixed coordinates of this projection as
+$R$ in the original list. Richness lifts, side counts can only
+increase, and separation in the original set implies separation
+in the projection. Any proposed sponsor list projects with its
+length unchanged: all necessary witnesses lift, and agreement
+away from two coordinates persists. This transfers both prices.
+
+Finally take any target $i$ in the projected network. Its two
+distinct companions $j,k$ in \eqref{eq:hawfinch} are also
+targets: $i\leadsto j$ and either $i\leadsto k$ or
+$j\leadsto k$. All three targets lift to $R$.
+\end{proof}
+
+Consequently if every rich source is separate among the rich
+coordinates and every rich target of a rich source admits
+three sponsors for its own exits to rich coordinates, the cost
+is strictly greater than $2^d$. In this last assertion a list
+of fewer than three sponsors is allowed as well, and the
+ordinary list is still assumed nonempty.

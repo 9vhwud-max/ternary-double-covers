@@ -253,10 +253,12 @@ import Ternary.FlycatcherSharp
 import Ternary.GoldcrestExample
 import Ternary.HawfinchTier
 import Ternary.IcterineExample
+import Ternary.JayReserve
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Jay.reserve`: nonpoint surplus and simultaneous prices for shared sponsor lists.
 * `Ternary.Icterine.barrier`: five singleton occurrences on one rich coordinate and a separated 2 by 4 subgraph.
 * `Ternary.Hawfinch.network`: a unique exit in a necessary set of rich directions costs nine singletons.
 * `Ternary.Goldcrest.obstruction`: three disjoint occurrences or a change of disjoint partners at adjacent points.
