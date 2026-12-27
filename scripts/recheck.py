@@ -1242,6 +1242,39 @@ def blackcap_sets():
     return sets
 
 
+def hawfinch():
+    """Cross prices and all cuts in a five-vertex directed cycle."""
+    from itertools import product
+    def tickets(rows, i, j):
+        return tuple(sum(r[i] < 3 and r[j] == v + 3 for r in rows) for v in range(3))
+    # Each entry of a singleton class really sees only one pair colour.
+    for s, p in product(range(6), repeat=2):
+        t = tickets([(s, p)], 0, 1)
+        assert sum(t) <= (s < 3)
+    sample = [(v, 0, 0) for v in range(3, 6)] + [(0, v, 3) for v in range(3, 6)]
+    sample += [(3, 3, v) for v in range(3, 6)]
+    assert (sum(x[0] < 3 for x in sample), *tickets(sample, 0, 1)) == (3, 1, 1, 1)
+    # The rank lemma concerns the arrow pattern, not its realizability.
+    checked = 0
+    for n in range(2, 10):
+        for t in product((False, True), repeat=n):
+            if not any(t):
+                continue
+            r = [i for i in range(n) if t[i]]
+            edge = lambda a, b: (a + 1) % n == b
+            def candidate(i, j, k):
+                return j != k and i != k and edge(i, j) and (
+                    edge(i, k) or (edge(j, i) and edge(j, k)))
+            assert all(not candidate(i, j, k) for i, j, k in product(r, repeat=3))
+            checked += 1
+    assert checked == 1012
+    for live, reach, limit in ((0, 3, 2), (1, 4, 3)):
+        for q in range(7):
+            assert (2 + 3 + (q+1) <= reach + 4 + 1) == (q <= limit)
+            assert reach == 3 + live
+    print("FZ: cross tickets, 1012 nonempty cycle subsets, two protected prices")
+
+
 def goldcrest():
     """Enumerate actual two-dimensional lists, allowing repetitions."""
     from itertools import product, combinations_with_replacement as tuples
@@ -9300,6 +9333,7 @@ if __name__ == "__main__":
     euphonia()
     flycatcher()
     goldcrest()
+    hawfinch()
     linnet()
     kestrel()
     sora()

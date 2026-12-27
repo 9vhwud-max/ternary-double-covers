@@ -1,0 +1,141 @@
+\clearpage
+\section{The price of a unique exit}\label{app:hawfinch}
+
+Use the three-colour arrows of Appendix~\ref{app:hoopoe}, not
+the graph of odd projections. Recall that $i\leadsto j$ if for
+each pair colour (omitted letter) at $i$ some ordinary
+occurrence has that colour and a singleton at $j$. A mixed axis
+has a singleton occurrence. It is rich if it also has at least
+four occurrences of each pair colour. Let $s_i$ count singleton
+occurrences at $i$ and let $p_{ij}(v)$ count those of them
+omitting $v$ at $j$. Write $j\leadsto\{i,k\}$ when for every
+pair colour at $j$ one occurrence has both indicated singleton
+sides. It is not enough to have separate witnesses.
+
+\begin{theorem}\label{th:hawfinch}
+If a mixed cover with nonempty ordinary list has cost at most
+$2^d$, there is a set $R$ of at least four rich axes with the
+following property. For every $i\in R$, there are distinct
+$j,k\in R\setminus\{i\}$ such that $i\leadsto j$ and
+\begin{equation}\label{eq:hawfinch}
+  i\leadsto k \quad\text{or}\quad
+   \left(j\leadsto\{i,k\}\ \text{ and }\
+     p_{ij}(v)\ge3\text{ for all }v\right).
+\end{equation}
+In particular, if $i$ has a single target in $R$, then
+$s_i\ge9$ and its target has at least two targets in $R$.
+\end{theorem}
+
+All counts concern occurrences in the original list. We will
+obtain them from one list of surviving projections, not a
+different projection for each $i$.
+
+\paragraph{Two ordering tests.}
+Repeatedly delete a rich vertex $i$ if the remaining set has
+no possible pair $j,k$ for it as in the theorem. If this removes
+all rich vertices, the cost is strictly greater than $2^d$.
+Indeed the first deletion from $R$ would be impossible.
+Equivalently, assigning earlier deletions larger labels, it
+suffices that every candidate pair contain a vertex with a
+larger label than the source.
+
+Separately, suppose the rich axes have ranks with the property
+that every arrow among them goes to an equal or lower rank
+and every axis has at most one target of the same rank.
+Then the strict bound holds, with no restriction on the number
+of axes at any rank. Take a minimum-rank $i$ in $R$. Its target
+$j$ in the theorem has the same rank, so the first option in
+\eqref{eq:hawfinch} is impossible. But the other option gives
+$j$ two same-rank targets $i,k$. This permits, for example,
+tiers consisting of directed cycles of arbitrary lengths
+with arbitrary additional arrows to lower tiers.
+
+\paragraph{Frames and the projected obstruction.}
+For a list $A$, a frame consists of a shorter list $B$ of
+projections, an injection $f$ of its axes into the original axes,
+and a box map $r$ that reads precisely these axes. Require that
+each member of $B$ have a preimage in $A$, and that
+$\sum_{b\in B}g(b)\le\sum_{a\in A}g(r(a))$ for every nonnegative
+integer price $g$. This last requirement handles repeated boxes.
+The identity and each of the four cuts are frames, and frames
+compose.
+
+We seek an even list $B$ in a frame satisfying the following:
+\begin{enumerate}
+\item At least four of its axes are mixed. Every axis has all
+three pair colours. Every mixed axis has at least three
+occurrences of each pair colour.
+\item Each mixed axis $i$ has two targets, or it has a target
+$j$ of the following type. Keep just the singleton occurrences
+at $i$ and delete $i$. In this list $B_*$, axis $j$ has a
+target $k$, and each pair colour at $j$ occurs at least three
+times, or at least four times if $j$ is mixed in $B_*$.
+\end{enumerate}
+Call this a knot. When we specify eligible original axes we
+require that the mixed axes of $B$ map to eligible axes.
+Consequently absence of a knot with mixed axes eligible is
+inherited by every cut, since being mixed lifts through the cut.
+The same is true when just rich axes are eligible.
+
+\paragraph{The induction.}
+Use the weak filling test of Appendix~\ref{app:hoopoe}, with
+no condition on mask intersections and only evenness of the
+ordinary list. Write $q$ for cost, $a$ for the indicator of
+a nonempty ordinary list and $m$ for dimension. With no knot
+on eligible mixed axes we prove $q+r\ge2^m+a$ simultaneously for:
+\begin{itemize}
+\item $r=0,1$, requiring all tests or just the nonpoint tests,
+respectively;
+\item $r=2$, allowing points and one-star tests in one specified
+direction $i$ to be omitted, provided $i$ does not have the
+type required of $j$ in $B_*$ in item 2 (now tested on the
+current list).
+\end{itemize}
+The zero-dimensional assertion follows directly. Recall that if
+the letter children take allowance $e$ and the star child takes
+$w$, the sufficient condition is
+\[
+           2a+3e+w\le H+2r+1,
+\]
+where $H$ counts the nonempty ordinary children.
+
+For $r=2$ cut the specified direction itself, with $e=1$.
+If it has no target, $w=1$ works by the lost-test argument.
+Otherwise it is tricoloured. For any colour of population $c$
+one may add those $c$ projections as masks on the star child:
+they repair every new failure, since all three colours are
+needed at any loss. Only the old point exemption remains.
+Thus $w=c+1$ works. In the absence of the specified type
+we may take $c\le2$ if $H=3$, or $c\le3$ if $H=4$.
+These are exactly the two sufficient prices.
+
+For $r=e\le1$, if the list has at most three mixed axes use the
+three-axis argument of Appendix~\ref{app:jackdaw} at a single
+rank, including its point allowance. Otherwise, any axis missing
+a colour admits $w=0$. Any mixed tricoloured axis with a colour
+of population at most two admits $w=2$ by adding masks as above,
+now without any old exemption on the star child. We can thus
+assume item 1. Since the identity is a frame, some mixed $i$
+fails item 2. If it has no target take $w=1$. If it has just
+one, $j$, losses are confined to points and one-star tests in
+direction $j$. This $j$ lacks the specified type on $B_*$,
+so use the second induction assertion with $w=2$. In either
+case $H=4$ suffices.
+
+\paragraph{Returning to the rich axes.}
+For the full test one may require only absence of knots with
+rich axes eligible. Induct separately on dimension. If every
+mixed axis is rich the preceding result applies. Otherwise
+cut a mixed axis with a colour of population at most three.
+Use $e=0$; in the tricoloured case $w=3$ suffices with $H=4$,
+and otherwise $w=0$ suffices. The absence assumption descends
+to all children, including when adding projections as masks.
+
+A mixed cover passes the full test. Hence under the hypothesis
+of the theorem some knot exists with rich axes eligible. Take
+$R$ to be the images of its mixed axes. Arrows lift through the
+frame. In the second case of item 2 the arrow from $j$ to $k$
+on $B_*$ lifts to simultaneous singleton witnesses at $i,k$.
+The frame price for each $p_{ij}(v)$ lifts the three lower
+bounds as well. Finally the three classes counted in these
+prices are disjoint, proving the assertion about $s_i$.

@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 唯一出口要有九个单元素侧（[附录 FZ](paper/hawfinch.tex)）
+
+这里按[三色共同见证](paper/hoopoe.tex)定义箭头。若普通盒非空、普通盒与掩码盒的总数不超过 $2^d$，则有[同一组至少四个富坐标](Ternary/HawfinchTraffic.lean)，其中每个坐标至少有一个组内出口。
+
+若 $i$ 的唯一出口是 $j$，则至少 **9 个**普通盒在 $i$ 取单元素侧，在 $j$ 上的三种双元素侧各至少出现 3 次。还有第三个组内坐标 $k$，使得对 $j$ 的每种颜色都能选出一个盒子，在 $i,k$ 同时取单元素侧。这比单独要求两条反向关系更强。
+
+[分层判据](Ternary/HawfinchTier.lean)允许每层任意大，只要求箭头不升层、每个坐标在同层最多有一个出口。因此，即使有任意长的有向环也可能得到严格下界。这里的图不是奇偶投影图，未要求后者分量有多大。
+
 ## 两个完全子图与相邻点换盒（[附录 FY](paper/goldcrest.tex)）
 
 不用事先给出模板或坐标顺序。普通盒交图若恰有两个连通分量、每个分量中任意两盒相交，[Lean 证明](Ternary/GoldcrestClique.lean)含掩码在内的总数至少是 $2^d+2$。三维用 6 个普通盒和 4 个掩码盒取等。关键是只要一个分量中有一个单元素侧，同一坐标上[其他盒都必须取这个单元素侧](Ternary/GoldcrestFixed.lean)。
@@ -1626,7 +1634,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11711 个声明的公理依赖。10085 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，284 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，676 个仅用 `propext`，4 个仅用 `Quot.sound`，529 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11752 个声明的公理依赖。10117 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，286 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，683 个仅用 `propext`，4 个仅用 `Quot.sound`，529 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1653,6 +1661,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FZ](paper/hawfinch.tex) forces [at least four rich coordinates](Ternary/HawfinchTraffic.lean) on one projected obstruction. A sole exit requires [nine singleton occurrences](Ternary/HawfinchSource.lean) on its source. The [ordering test](Ternary/HawfinchTier.lean) allows directed cycles of unbounded length.
 
 [Appendix FY](paper/goldcrest.tex) proves the sharp mixed bound for [two isolated cliques](Ternary/GoldcrestClique.lean) without prescribed templates. [Every nonempty ordinary list at or below the threshold](Ternary/GoldcrestBarrier.lean) forces either three pairwise disjoint boxes or a change of disjoint partners on two adjacent physical points.
 
