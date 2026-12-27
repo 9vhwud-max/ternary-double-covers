@@ -1242,6 +1242,37 @@ def blackcap_sets():
     return sets
 
 
+def euphonia():
+    from fractions import Fraction
+    for u in range(65):
+        for a in range(u+1):
+            d = u-a
+            assert 4*u*u*a-4*u*a*a-u**3==-u*(2*a-u)**2
+            assert 60*u*u*d-60*u*d*d-100*a*d*d-9*u*u*a==-a*(10*d-3*u)**2
+            # Expanded cost, after the cancellation of all gauge terms.
+            assert ((17441*a*u*u+121900*a*d*d+97916*u*u*d)
+                    -(6470*u**3+91446*u*d*d+164586*u*a*d)
+                    ==1219*a*(10*d-3*u)**2)
+            for t in range(u+1):
+                y = max(2*t-u,0)
+                if a<=t:
+                    assert 2*a-u<=y
+                if 3*a<=6*t:
+                    z = min(d,(6*t-3*a)//4)
+                    assert 4*z-3*d<=3*y
+    A,B,C = 311450,149496-19,3*258940
+    assert Fraction(12*A,B)==Fraction(3737400,149477)>Fraction(25003,1000)
+    def margin(b,p,q):
+        return q*12*A*(2*b+1)-p*(B*(2*b+1)+C+1)
+    b = 20443
+    result = A*(2*b+1), B*(2*b+1)+C+1, margin(b,25,1)
+    assert result==(12734256150,6112442920,800) and margin(b-1,25,1)<0
+    for q in range(1,10001):
+        p = (q*12*A-1)//B
+        assert margin((C+1)*p+1,p,q)>0
+    print("FW: light and heavy squares; 10000 rational thresholds;",result)
+
+
 def dunnock():
     from itertools import product
     for u in range(1,184):
@@ -9181,6 +9212,7 @@ if __name__ == "__main__":
     blackcap()
     cassowary()
     dunnock()
+    euphonia()
     linnet()
     kestrel()
     sora()

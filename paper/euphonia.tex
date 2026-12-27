@@ -1,0 +1,127 @@
+\clearpage
+\section{An unrestricted coefficient above twenty-five}\label{app:euphonia}
+
+\begin{theorem}\label{th:euphonia}
+For the minimum number $f(d)$ of proper boxes in an
+exact double cover of the ternary cube,
+\begin{equation}\label{eq:euphonia}
+ \boxed{\displaystyle
+ \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+     \ \ge\ \frac{3737400}{149477}
+     =25+\frac{475}{149477}.}
+\end{equation}
+For an integer $b\ge1$, put
+\[
+\begin{gathered}
+ A_b=311450(2b+1),\quad B_b=149477(2b+1)+776820,\\
+ F_b=1545378(2b+1)+3107280 b(2b+5),\quad r_b=6F_b,\\
+ K_b=4(B_b+1)+2r_b+18A_b(2\cdot9^{2r_b}+1).
+\end{gathered}
+\]
+In every dimension,
+\begin{equation}\label{eq:euphonia-finite}
+      12 A_b\,2^d\le\bigl((B_b+1)d+K_b\bigr) f(d).
+\end{equation}
+For instance, $25\cdot 2^d\le d f(d)$ once $32d\ge K_{20443}$.
+\end{theorem}
+
+The new ingredient is a simultaneous estimate for positive
+and vacant points. It uses the same three directions for
+the page filters, for line parity, and for detecting
+vacancies with two openings. The filters themselves do not
+depend on the distinguished direction. This permits us to
+apply the diameter bounds \emph{before} summing over the
+two transverse directions.
+
+\paragraph{Accounting on a clean field.}
+Use the notation of Appendix~\ref{app:dunnock}.
+At a fixed point let $\ell_i=E_i\bmod2$, $A=\sum_i\ell_i$,
+$D=u-A$, and $y=(2t-u)_+$ where $t$ is the greatest
+distance along the field between two marks at that point,
+or zero if there is no such pair. Define the nonnegative
+quantity
+\[
+ Q=
+ \begin{cases}
+  \Delta &p=0,\\
+  35803u(2A-u)^2 &p=1,\\
+  1219A(10D-3u)^2 &p\ge2 .
+ \end{cases}
+\]
+For the sum $B$ of the shifted bids on all ordered triples,
+we claim
+\begin{equation}\label{eq:euphonia-point}
+ B+311450u^2 A+Q
+      \le u^3(b_0+149496p)+776820u^2 y .
+\end{equation}
+
+At a vacancy, $A=0$ and the identity of
+Theorem~\ref{th:dunnock} suffices. For $p=1$ the sum of
+$w(2\ell_k-1)$ over $k$ with $i,j$ fixed is
+$w(2A-u)\le396626y$, since $A\le t$ by
+Appendix~\ref{app:xantus}. For $p=2$, let $\beta$ be the
+number of directions with the two other entries equal.
+The corresponding sum for the heavy filter is
+$w'(4\beta-3D)\le 3\cdot258940y$, by the four-mark
+estimate of that appendix. For $p>2$ this filter is absent.
+
+The remaining terms of the price can be summed directly.
+For clarity, put $L=\ell_i+\ell_j$, $H=\ell_k$,
+$U=2-L$ and $d_3=[E_i=3]+[E_j=3]$. In the following
+display the sum is over all $u^3$ ordered triples:
+\[
+\begin{aligned}
+ \sum (L-2H)&=\sum(2[L=2]-HL)=0,\\
+ \sum (U-2(1-H))&=\sum(2[U=2]-(1-H)U)=0,\\
+ \sum d_3(L-1-H)&=0 .
+\end{aligned}
+\]
+For the last identity use $[E_i=3]\ell_i=[E_i=3]$.
+The remaining light and heavy expressions, respectively, are
+\[
+\begin{aligned}
+ \sum (4H-4[L=2]-1)
+   &=4u^2A-4u A^2-u^3=-u(2A-u)^2,\\
+ \sum \big(60(1-H-[U=2])-100H[U=2]-9H\big)
+   &=60u^2D-60uD^2-100AD^2-9u^2 A\\
+   &=-A(10D-3u)^2 .
+\end{aligned}
+\]
+With their respective multipliers $35803$ and $1219$
+these give exactly the two positive-point cases of $Q$.
+This proves \eqref{eq:euphonia-point}.
+
+\paragraph{Cancellation and transfer.}
+Write $S=2\langle A\rangle$, $M=2\langle p\rangle$ and
+$Y=\langle y\rangle$. Average \eqref{eq:euphonia-point} over
+the field and use \eqref{eq:dunnock} on the same $B$. The
+constant shifts cancel. In particular $149496-19=149477$,
+and we obtain the stronger local estimate
+\begin{equation}\label{eq:euphonia-stable}
+\begin{aligned}
+ 311450u^2S+2\langle Q\rangle
+  \le u^2\big(149477uM+1553640Y+1545378M\big).
+\end{aligned}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:euphonia}]
+Discard $\langle Q\rangle$ in \eqref{eq:euphonia-stable}
+and cancel $u^2$ when $u>0$. For $u=0$ we have $S=0$.
+This is the local estimate of Appendix~\ref{app:anhinga}
+with parameters
+\[
+ (A,B,C,E)=(311450,149477,776820,1545378).
+\]
+The transfer there proves \eqref{eq:euphonia-finite}.
+For $b=20443$ one has
+$12 A_b-25(B_b+1)=800$, giving the displayed threshold.
+More generally, for any nonnegative integers $p',q'$ with
+$p'\cdot149477<q'\cdot3737400$, the rational form of that
+transfer gives $p'2^d\le q'd f(d)$ for all sufficiently
+large $d$. This is \eqref{eq:euphonia}.
+\end{proof}
+
+The finite thresholds from this transfer are very large.
+The result improves the coefficient, not the order:
+a factor proportional to $d$ is still missing from the
+conjectured $2^d$ lower bound.

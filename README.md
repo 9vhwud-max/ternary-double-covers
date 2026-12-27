@@ -18,13 +18,23 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-新的[显式下界族](Ternary/AnhingaBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge126856/5191$**，不需要限制重窗口数量。
+新的[显式下界族](Ternary/EuphoniaBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge3737400/149477$**，不需要限制重窗口数量。
 
 若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无条件渐近系数超过 25（[附录 FW](paper/euphonia.tex)）
+
+对原问题的任意精确双覆盖，[新的 Lean 定理](Ternary/EuphoniaBound.lean)给出
+
+$$
+\liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{3737400}{149477}=25+\frac{475}{149477}.
+$$
+
+将三轴联合能量按第三个方向先求和，空格、双标记格和更多标记的格分别留下不同的[平方损失](Ternary/EuphoniaSquare.lean)。[局部估计](Ternary/EuphoniaField.lean)保留了这些损失；用附录 FS 的转移即得结论。取 $b=20443$ 时，$32d\ge K_b$ 就能推出 $25\cdot2^d\le d f(d)$。阈值很大，此处提高的是系数，还没有证明所有维数都满足 $f(d)\ge2^d$。
 
 ## 重复方向的费用与空格的精确损失（[附录 FV](paper/dunnock.tex)）
 
@@ -1604,7 +1614,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11581 个声明的公理依赖。9989 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，272 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，662 个仅用 `propext`，4 个仅用 `Quot.sound`，523 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11607 个声明的公理依赖。10014 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，272 个仅用 `propext` 和 `Quot.sound`，131 个仅用 `propext` 和 `Classical.choice`，663 个仅用 `propext`，4 个仅用 `Quot.sound`，523 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1631,6 +1641,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FW](paper/euphonia.tex) proves an [unconditional asymptotic coefficient](Ternary/EuphoniaBound.lean) of at least $3737400/149477>25.003$ for $d f(d)/2^d$, with a [stability estimate](Ternary/EuphoniaField.lean) before passing from clean fields to the full cover.
 
 [Appendix FV](paper/dunnock.tex) sums over [all ordered triples](Ternary/DunnockDiagonal.lean) in a clean field and obtains an [exact loss](Ternary/DunnockNet.lean) at each vacancy with a [modulus-91 obstruction](Ternary/DunnockStrict.lean).
 

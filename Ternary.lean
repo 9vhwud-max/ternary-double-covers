@@ -248,10 +248,12 @@ import Ternary.AnhingaBound
 import Ternary.BlackcapHigh
 import Ternary.CassowaryGrid
 import Ternary.DunnockStrict
+import Ternary.EuphoniaBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Euphonia.eventual`: the lower limit of d f(d) / 2^d is at least 3737400 / 149477.
 * `Ternary.Dunnock.strict_vacancy`: the field correction for repeated directions and the obstruction modulo 91.
 * `Ternary.Cassowary.grid`: a common-realization price inequality on every three-axis grid, with no local mass cap.
 * `Ternary.Blackcap.high`: a common-parity lower bound for three pages of total omission count at least nine.
