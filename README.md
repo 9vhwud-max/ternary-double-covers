@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 只计有限重数的窗口（[附录 FH](paper/nightingale.tex)）
+
+令 $N(v)$ 为和窗口 $v$ 恰交于一点的盒子数。固定 $c$ 及 $p/q<3186/131$，则有与维数无关的常数 $K,T$。在充分大的维数：
+
+- 若 $m\le c2^d$，则[逐窗截断](Ternary/NightingaleSharp.lean)后仍有 $qd\sum_v\min(K,N(v))\ge p4^d$；
+- 若 $dm\le c2^d$，则可以[完全不计超过门槛的窗口](Ternary/NightingaleLow.lean)，仍有 $qd\sum_{N(v)\le T}N(v)\ge p4^d$。
+
+两种估计都能同时排除星号数异常、或有任何一个标记盒子双元素侧数异常的窗口。证明中让[超过上限的窗口自己支付删除费用](Ternary/NightingaleCharge.lean)。这和附录 EX 强制出现高重数窗口并不矛盾：这里的门槛可以依赖目标比值。
 ## 只数中间一段的盒子（[附录 FG](paper/merganser.tex)）
 
 固定 $c$ 和目标比值 $p/q<3186/131$。存在只依赖于这些参数的 $D,K$，使 $d\ge D$、$h^4\ge Kd^3$ 时，每个大小不超过 $c2^d$ 的精确双覆盖 $L$ 都满足
@@ -1476,7 +1484,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11034 个声明的公理依赖。9564 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，255 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，639 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11050 个声明的公理依赖。9578 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，255 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，641 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1503,6 +1511,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FH](paper/nightingale.tex) proves the coefficient with a [fixed cap on mark counts](Ternary/NightingaleSharp.lean). For bounded $dm/2^d$, [windows above a fixed threshold can be omitted](Ternary/NightingaleLow.lean).
 
 [Appendix FG](paper/merganser.tex) recovers this coefficient [inside a strip](Ternary/MerganserStrip.lean) of pair ranks of width $O(d^{3/4})$ for covers of size $O(2^d)$, with constants depending on the target ratio.
 

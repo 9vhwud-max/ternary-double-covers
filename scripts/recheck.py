@@ -1209,6 +1209,35 @@ def _shared_triples(words, mass):
     return totals
 
 
+def nightingale():
+    from itertools import product
+    cases = 0
+    for n in range(17):
+        for k,t,erased in product(range(13), range(13), range(2)):
+            cap = 0 if erased else min(k,n)
+            excess = int(not erased and n > k)
+            keep = 0 if erased or excess else n
+            light = n if not erased and n <= t else 0
+            assert keep+k*excess == cap
+            assert t*cap <= t*light+k*n
+            cases += 1
+    for j,r in product(range(9),repeat=2):
+        s = r+1
+        d = s+j*(2*s)**4
+        for n in (d,d+1,d+s,2*d,5*d+7):
+            w = n//s
+            assert j*n**3 <= w**4 and r*w <= n
+    xs = list(product(range(3), repeat=2))
+    windows = list(product(range(4), repeat=2))
+    hits = [[(i,j) for i,j in xs if x in (i,3) and y != 3 and j != y] for x,y in windows]
+    assert all(len(h)==2 for h,v in zip(hits,windows) if 3 not in v)
+    sizes = list(map(len,hits))
+    probe = (sum(sizes),sum(min(4,z) for z in sizes),sum(z>4 for z in sizes),
+             sum(z for z in sizes if z<=4),sum(1 for h in hits if len(h)<=4 for b in h))
+    assert probe == (36,30,3,18,18)
+    print("FH: clipping and deletion", cases, "states; 405 width checks;",probe)
+
+
 def merganser():
     from itertools import product
     from math import comb
@@ -8457,6 +8486,7 @@ if __name__ == "__main__":
     kiskadee()
     loon()
     merganser()
+    nightingale()
     linnet()
     kestrel()
     sora()

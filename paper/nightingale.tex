@@ -1,0 +1,91 @@
+\clearpage
+\section{Clipping mark counts without losing the coefficient}\label{app:nightingale}
+
+The total number of marks is $2^d m$, but some of those
+marks can occupy the same windows. Could the leading
+coefficient come only from very large multiplicities?
+Let $N(v)=|\cM(v)|$, so a box contributes one mark if
+its trace has one point. We give two answers, depending
+on the scale of the list size $m$.
+
+\begin{theorem}\label{th:nightingale}
+Fix integers $p,q,c\ge0$ with $131p<3186q$.
+There are constants $D,K,T$ such that every exact double
+cover in dimension $d\ge D$ satisfies
+\begin{align}
+ m\le c2^d &\quad\Longrightarrow\quad
+    p4^d\le qd \sum_v\min\{K,N(v)\},\label{eq:nightingale-cap}\\
+ dm\le c2^d &\quad\Longrightarrow\quad
+    p4^d\le qd\sum_{v:N(v)\le T} N(v).\label{eq:nightingale-light}
+\end{align}
+Both sums may be further restricted to windows for which
+\begin{equation}\label{eq:nightingale-band}
+ |4s(v)-d|\le h,\qquad |2k(B)-d|\le h
+                   \quad\text{for every }B\in\cM(v),
+\end{equation}
+where $Jd^3\le h^4$ and $Rh\le d$ for suitable constants
+$J,R$. All these constants are independent of $d$.
+\end{theorem}
+
+In particular, on the scale $dm=O(2^d)$, windows of
+bounded multiplicity already supply the lower bound.
+This is compatible with the forced tail of
+Appendix~\ref{app:dotterel}: the threshold $T$ here may
+grow as the target ratio increases. We do not obtain the
+limiting coefficient with one fixed threshold.
+
+\paragraph{Paying for high counts.}
+First let $U$ be any exceptional set, requiring only
+$2k(B)\le d+h$ at every mark off $U$. Use the notation
+$A,B,F,r,H,C$ of Appendix~\ref{app:loon}.
+Write $E=\{v\notin U:N(v)>K\}$ and let
+\[
+ X=\sum_{v\notin U\cup E} N(v),\qquad
+ Z=\sum_{v\notin U}\min\{K,N(v)\}=X+K|E|.
+\]
+In~\eqref{eq:loon-flat} erase $U\cup E$ and retain the
+original mark list everywhere else. Twice the sum of the
+retained ranks is at most $(d+h)X$. Therefore, for $d\ge1$,
+\begin{align*}
+ 12A\,4^d
+   &\le \big((B+1)d+Bh+C\big)X+Hd(|U|+|E|)\\
+   &\le \big((B+1)d+Bh+C\big)Z+Hd|U| \qquad(K\ge H).
+\end{align*}
+The second inequality uses the clipped mass $K|E|$ to pay
+for these erasures. None of the marks on $E$ has already
+been counted in $X$.
+
+\paragraph{The threshold.}
+Set $x=132p+1$, $y=132q$ so that $131x<3186y$.
+Choose $b=110x+1$ for the price parameters, giving
+$x(B+1)+1\le y(12A)$. Take $K=H$ and impose
+$2xC\le d$, $2xBh\le d$. Then
+\[
+ x\big((B+1)d+Bh+C\big)\le y(12A)d,\qquad
+ x4^d\le ydZ+xHd|U|.
+\]
+Use $U=U_h$ of Appendix~\ref{app:merganser}, which leaves
+exactly the windows in~\eqref{eq:nightingale-band}. By
+\eqref{eq:merganser-tail}, $xHd|U|\le4^d$ if $m\le c2^d$
+and $h^4\ge(xH+1)(729+162c)d^3$. This proves
+\eqref{eq:nightingale-cap} in its restricted version.
+
+\paragraph{Discarding high counts completely.}
+Apply the restricted first result with ratio $x/y$ instead
+of $p/q$; denote the resulting cap by $K'$ and the resulting
+clipped sum by $Z'$. Let $T=yK'c+1$ and write
+$Y=\sum_{v\notin U,\,N(v)\le T}N(v)$. Pointwise comparison
+and the total mark count give
+\[
+       T Z'\le T Y+K'\,2^d m .
+\]
+If $dm\le c2^d$, then $m\le c2^d$ and thus
+\[
+      Tx4^d\le ydT Z'\le ydT Y+yK'c\,4^d\le ydT Y+T4^d .
+\]
+This proves~\eqref{eq:nightingale-light} with the same
+restrictions. Enlarge $D,J,R$ to serve both arguments.
+The interval of widths is nonempty for large $d$:
+for $S=R+1$ and $d\ge S+J(2S)^4$ take $h=\lfloor d/S\rfloor$,
+so $d\le2Sh$ and $Rh\le d$. One may instead use the smallest
+integer satisfying the lower bound on $h^4$.

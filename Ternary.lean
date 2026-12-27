@@ -233,10 +233,12 @@ import Ternary.JacanaSum
 import Ternary.KiskadeeBound
 import Ternary.LoonDeletion
 import Ternary.MerganserStrip
+import Ternary.NightingaleLow
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Nightingale.cut`: preserve the asymptotic price even with heavy and off-rank windows omitted if d times normalized cost stays bounded.
 * `Ternary.Merganser.strip`: retain the asymptotic price in a sublinear interval of pair ranks.
 * `Ternary.Loon.deletion`: deletion bound by distinct touched windows.
 * `Ternary.Kiskadee.eventual`: every rational below 3186/131 is eventually a lower bound on d times the number of boxes divided by 2^d.
