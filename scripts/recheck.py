@@ -1209,6 +1209,47 @@ def _shared_triples(words, mass):
     return totals
 
 
+def loon():
+    from itertools import product
+    def check(d):
+        a = range(3)
+        boxes = list(product(a, *[(0, 3)]*(d-1)))
+        windows = list(product(range(4), repeat=d))
+
+        def hit(b, iy, x):
+            return (x != 3 and x != b % 3) if not iy or b == 3 else (x == b or x == 3)
+
+        marks = [{j for j, v in enumerate(windows)
+                  if all(hit(s, i, v[i]) for i, s in enumerate(b))}
+                 for b in boxes]
+        assert all(len(m) == 2**d for m in marks)
+        assert all(sum(j in m for m in marks) == 2
+                   for j, v in enumerate(windows) if 3 not in v)
+        if d == 2:
+            e = set.union(*marks[::2])
+            r = set.union(*marks[1::2])
+            assert (sum(map(len, marks[::2])), len(e), len(r),
+                    2*sum(map(len, marks[1::2])), len(e|r)) == (12, 6, 6, 24, 12)
+        cases = 0
+        for mask in range(1 << len(boxes)):
+            u = set().union(*(m for i, m in enumerate(marks) if mask >> i & 1))
+            for j in u:
+                assert any(j in m and mask >> i & 1 for i, m in enumerate(marks))
+            for i in range(1 << d):
+                key = lambda v: tuple(x for t, x in enumerate(v) if not (i >> t & 1))
+                panels = {key(windows[j]) for j in u}
+                assert len(panels) * 4**i.bit_count() <= 5**i.bit_count() * len(u)
+                assert all(key(v) in panels or all(not (mask >> t & 1) or j not in m
+                           for t, m in enumerate(marks)) for j, v in enumerate(windows))
+                cases += 1
+        return cases
+
+    for n in range(1000):
+        assert n*5**n <= 11**n
+    cases = sum(check(d) for d in (1, 2, 3))
+    print(f"loon: {cases} erasure-panel combinations, 1000 length prices")
+
+
 def kiskadee():
     squares = tangents = cutoffs = 0
     for u in range(257):
@@ -8376,6 +8417,7 @@ if __name__ == "__main__":
     hornbill()
     jacana()
     kiskadee()
+    loon()
     linnet()
     kestrel()
     sora()

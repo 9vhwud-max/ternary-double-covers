@@ -26,6 +26,17 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 删除盒子后仍有效的下界（[附录 FF](paper/loon.tex)）
+
+把精确双覆盖的出现项任意分成保留部分 $R$ 和删除部分 $E$。令 $U$ 为至少与一个被删盒子恰交于一点的窗口集合，重叠只算一次。[删除定理](Ternary/LoonDeletion.lean)给出
+
+$$
+|U|=o(4^d/d) \quad\Longrightarrow\quad
+\liminf_{d\to\infty}\frac{d|R|}{2^d}\ge\frac{3186}{131}.
+$$
+
+不限制被删盒子的数量，也不要求剩下的盒子仍覆盖所有点或保持偶重。关键是把[遇到被删窗口的切片](Ternary/LoonSampling.lean)与不满足清洁条件的请求分开计费。论文还给出了[任意窗口删除的有限不等式](Ternary/LoonExposure.lean)。这不是任意子列表都能保留下界的结论。
+
 ## 联合补偿后的无条件下界（[附录 FE](paper/kiskadee.tex)）
 
 所有维数的精确双覆盖都满足[一族显式有限不等式](Ternary/KiskadeeBound.lean)，从而
@@ -1456,7 +1467,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10980 个声明的公理依赖。9515 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 11013 个声明的公理依赖。9546 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，253 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，638 个仅用 `propext`，3 个仅用 `Quot.sound`，515 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1483,6 +1494,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FF](paper/loon.tex) shows that the same coefficient holds [after deleting boxes](Ternary/LoonDeletion.lean) whose mark union is $o(4^d/d)$, without imposing any multiplicity condition on the remainder.
 
 [Appendix FE](paper/kiskadee.tex) improves the unrestricted coefficient to **$3186/131$** with [explicit rational thresholds](Ternary/KiskadeeBound.lean). The [conversion](Ternary/KiskadeeBridge.lean) accepts any local estimate of the specified form.
 

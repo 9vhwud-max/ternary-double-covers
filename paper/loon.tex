@@ -1,0 +1,150 @@
+\clearpage
+\section{Deleting boxes by the union of their marks}\label{app:loon}
+
+A large number of marks can be concentrated on very few
+windows. Does the leading coefficient of
+Appendix~\ref{app:kiskadee} require counting all these
+occurrences? The answer is no. We can remove boxes and
+charge the number of affected windows, not the number of
+marks lost. The remainder need not be a cover, or even
+have even multiplicity.
+
+For a list $E$ let
+\[
+ \mathcal U(E)=\{v:\text{some }B\in E\text{ meets }v\text{ in one point}\}.
+\]
+Use the constants $A=A_b,B=B_b,F=F_b,r=r_b,K_b$ of
+Theorem~\ref{th:kiskadee} and put
+\[
+ D_r=9^{2r},\qquad J_r=9^{5r},\qquad
+ H=12A(2D_r+1+2J_r),\qquad C=r+6A(2D_r+1).
+\]
+
+\begin{theorem}\label{th:loon}
+Let $L$ cover every ternary point exactly twice. Split the
+occurrences in any way into a retained list $R$ and a deleted
+list $E$. For $d\ge4$ and $b\ge1$,
+\begin{equation}\label{eq:loon}
+ 12A\,4^d\le ((B+1)d+K_b)\,2^d |R|+81Hd\,|\mathcal U(E)|.
+\end{equation}
+In particular, along any sequence with $d\to\infty$,
+\[
+ \boxed{\quad |\mathcal U(E)|=o(4^d/d)
+       \quad\Longrightarrow\quad
+       \liminf\frac{d|R|}{2^d}\ge\frac{3186}{131}.\quad}
+\]
+There is no upper bound on $|E|$ or $|L|$ in the hypothesis.
+\end{theorem}
+
+Indeed for $131p<3186q$ take $b=110p+1$.
+For $d\ge 4+pK_b$ the integer version is
+\[
+              p4^d\le qd\,2^d |R|+81pHd\,|\mathcal U(E)|.
+\]
+Divide by $q4^d$ and use the fixed $H$ for this ratio before
+letting the ratio approach $3186/131$.
+
+\subsection{A price for arbitrary erased windows}
+
+We prove a version in which we may discard positions
+rather than boxes. Let $u$ indicate a set of windows.
+At each window $v$ give a list $V(v)$ of boxes and put
+\[
+ m(v)=|V(v)|,\quad k(v)=\sum_{D\in V(v)}k(D),\quad
+ k_I(v)=\sum_{D\in V(v)}k_I(D)
+\]
+with $k(D)$ the number of pair sides and $k_I(D)$ the number
+on the sampled axes $I$. At $u(v)=0$, require $m(v)$ and
+every $k_I(v)$ to dominate the corresponding sums for the
+marks of $L$ at $v$. At $u(v)=1$ there are no requirements,
+so $V(v)$ can be empty. With unit weights and $d\ge1$ we get
+\begin{equation}\label{eq:loon-flat}
+       12A\,4^d\le 2B\sum_v k(v)+(d+C)\sum_v m(v)+Hd\sum_v u(v).
+\end{equation}
+In particular, off the erased set we can count the actual
+marks. We do not need an evenness or a consistency condition
+on the replacement lists. The clean-grid results are always
+applied to $L$ itself.
+
+\paragraph{Two kinds of failure.}
+Keep $0<Q\le P\le 2Q$ and the weights of
+Appendix~\ref{app:plover}; write $[f]$ for their sum against $f$.
+Fix a sample $I$ and let $e_I$ indicate that the panel meets
+the erased set. Then
+\[
+                   [e_I]\le 5^{|I|}[u].
+\]
+The empty sample gives $e_\varnothing=u$. On adding an axis,
+bound the indicator by the sum over the four replacements.
+This costs at most $(P+3Q)/Q$ in the weighted sum.
+
+Write $Y_I$ for the doubled live count in clean directions
+in the original panel. On panels not meeting an erasure,
+the panel estimate of Appendix~\ref{app:kiskadee} applies
+with the new upper bounds. On all other panels use
+$Y_I\le2|I|$. Hence
+\[
+ A[Y_I]\le B[k_I]+F[m]+2A|I|[e_I].
+\]
+The chosen requests and the test of cleanliness did not change.
+Write $O_I$ for the number of requests at the parent on
+axes in $I$, $T_I$ for the corresponding failed requests as
+in Appendix~\ref{app:plover}, and $o=6AQ$. The parent inequality
+and $j5^j\le11^j$ give
+\[
+      o[O_I]\le BP[k_I]+FP[m]+o[T_I]+o\,11^{|I|}[u].
+\]
+Here $2AP\le o$. This last error, unlike $T_I$, may use
+the chosen axis itself in reaching an erased position.
+We do not give it the discount for suppressing an axis.
+
+For $T_I$ the old discount remains valid. The indicator that
+a window has any mark in $L$ is bounded by $m+2u$.
+Thus with $\theta=r/(d+r)$ and independent inclusion of
+each axis, the same argument as for~\eqref{eq:plover-pool} gives
+\[
+ \mathbb E\big[[T_I]\big]\le
+ \theta\left(\frac{d+5r}{d+r}\right)^d[m+2u].
+\]
+More explicitly, a failed request at $i$ needs a mark reachable
+by resampling $I\setminus\{i\}$, independently of the inclusion
+of $i$. The parent chooses at most one axis. Enlarging that
+sample to $I$ and using the four replacements proves the claim.
+If $O$ counts all chosen requests, then $2\le m+2u+2O$
+pointwise, including at erased positions.
+
+\paragraph{Averaging.}
+The two ratios with $5r$ and $11r$ in the numerator, raised
+to $d$, are bounded by $D_r$ and $J_r$, by increasing the
+denominator in steps of two. Use $\mathbb E[k_I]=\theta k$
+and $\mathbb E[O_I]=\theta O$. We obtain
+\begin{align*}
+ 2or(P+3Q)^d
+  &\le 2BPr[k]+\big(2FP(r+d)+or(2D_r+1)\big)[m]\\
+  &\quad+2o\big(r(2D_r+1)+(r+d)J_r\big)[u].
+\end{align*}
+Since $r+d\le2rd$, the last coefficient is at most $QrdH$.
+With $P=Q=1$, divide by $r$ and use $2F\le r$ to
+get~\eqref{eq:loon-flat}.
+
+\paragraph{Returning to boxes.}
+For the theorem use $V(v)$ equal to the marks of $R$
+and erase $\mathcal U(E)$. For $P=d+4,Q=d$ write
+$Z=(2(d+1))^d$. The two rank bounds in
+Appendix~\ref{app:plover} give $[m]\le3Z|R|$ and
+$2[k]\le dZ|R|$. Also
+\[
+    2^d[u]\le 2^d(d+4)^d|\mathcal U(E)|
+                     \le81 Z|\mathcal U(E)|
+\]
+by the same two-step estimate. Multiply the averaged bound by
+$2^d/(drZ)$, using $(P+3Q)^d=2^d Z$. The error becomes
+at most $81Hd|\mathcal U(E)|$. The remaining terms are those
+in~\eqref{eq:kiskadee-finite} multiplied by $2^d$ with
+$|R|$ in place of the original length: use
+$(d+4)(r+d)\le d(d+2r+4)$ and $6F=r$.
+This proves~\eqref{eq:loon}.
+
+The error can be much larger than the original price for a
+poor choice of $E$. In particular the result does not justify
+discarding a list merely because it is small relative to $2^d$.

@@ -231,10 +231,12 @@ import Ternary.HoatzinBound
 import Ternary.HornbillBill
 import Ternary.JacanaSum
 import Ternary.KiskadeeBound
+import Ternary.LoonDeletion
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Loon.deletion`: deletion bound by distinct touched windows.
 * `Ternary.Kiskadee.eventual`: every rational below 3186/131 is eventually a lower bound on d times the number of boxes divided by 2^d.
 * `Ternary.Jacana.same_budget`: one transverse price for the opening moment and both kinds of crossing.
 * `Ternary.Hornbill.cubic_rebate`: a parity test and an opening rebate in the cubic count.
