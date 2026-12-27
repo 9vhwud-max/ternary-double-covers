@@ -18,13 +18,32 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-新的[显式下界族](Ternary/ZosteropsBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+16/1235$**，不需要限制重窗口数量。
+新的[显式下界族](Ternary/HoatzinBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge24+120/1037$**，不需要限制重窗口数量。
 
 若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 不限维数与重窗口数的下界（[附录 FB](paper/hoatzin.tex)）
+
+三元立方体精确双覆盖的最少盒数满足
+
+$$
+\liminf_{d\to\infty}\frac{d f(d)}{2^d}
+\ \ge\ \frac{25008}{1037}=24+\frac{120}{1037}.
+$$
+
+[Lean 的量词形式](Ternary/HoatzinBound.lean)：给定 $1037p<25008q$，存在显式门槛 $D$，使任意 $d\ge D$ 以及任意这样的盒子列表都满足 $p2^d\le qd\,m$。例如系数 $24.11$ 取参数 $4096$ 即可。门槛非常大，不能用它代替低维的有限判定。
+
+改进来自[同时保留重窗口活跃度的一阶、二阶矩](Ternary/HoatzinFunds.lean)。设 $M$ 为网格上的标记总数，$S$ 为活跃方向总数的两倍，$X$ 为轻窗口超过半数活跃的总正偏差（以两倍计），$u$ 为干净轴数。[不限制标记重数的局部不等式](Ternary/HoatzinField.lean)是
+
+$$
+2084 S\le(1037u+794)M+2426X.
+$$
+
+再用[距离估计控制正偏差](Ternary/HoatzinOver.lean)。这是无条件渐近系数的改进，仍未证明 $f(d)\ge2^d$。
 
 ## 同一平面内的联合补偿（[附录 FA](paper/gallinule.tex)）
 
@@ -1401,7 +1420,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10836 个声明的公理依赖。9373 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，252 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，636 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 10892 个声明的公理依赖。9428 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，252 个仅用 `propext` 和 `Quot.sound`，58 个仅用 `propext` 和 `Classical.choice`，637 个仅用 `propext`，3 个仅用 `Quot.sound`，514 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1428,6 +1447,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix FB](paper/hoatzin.tex) proves the unconditional bound **$\liminf d f(d)/2^d\ge 24+120/1037$**. The [finite inequalities and rational thresholds](Ternary/HoatzinBound.lean) follow from a [clean-grid estimate](Ternary/HoatzinField.lean) that retains the heavy second moment.
 
 [Appendix FA](paper/gallinule.tex) eliminates both mixed costs from the [cubic count](Ternary/GallinulePrice.lean) by [jointly pricing corners and full crossings](Ternary/GallinuleJoint.lean).
 

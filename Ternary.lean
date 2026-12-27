@@ -227,10 +227,12 @@ import Ternary.DotterelTail
 import Ternary.EiderActual
 import Ternary.FlamingoCubic
 import Ternary.GallinulePrice
+import Ternary.HoatzinBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Hoatzin.eventual`: every rational below 25008/1037 is an eventual lower bound on d times the list size divided by 2^d.
 * `Ternary.Gallinule.price`: use a joint plane bound and the fork moment to eliminate both mixed costs.
 * `Ternary.Flamingo.cubic`: a cubic transfer via two successive line counts.
 * `Ternary.Eider.sharp_price`: a sharp price for simultaneous openings in three directions.

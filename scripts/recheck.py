@@ -1209,6 +1209,39 @@ def _shared_triples(words, mass):
     return totals
 
 
+def hoatzin():
+    from itertools import product
+
+    lines = tangents = cutoffs = 0
+    for p in product(range(33), repeat=3):
+        e = sum(p)
+        if 2*max(p) > e:
+            continue
+        lines += 1
+        light = p.count(1)
+        heavy = sum(x >= 2 for x in p)
+        rims = p.count(0) if e == 2 else 0
+        assert 2*rims + light*(e % 2) <= light
+        assert 2*light*(e % 2) <= 6*(e == 3) + heavy*(e % 2)
+    for u in range(257):
+        for y in range(u+1):
+            t = 32*y**3 + 7*u**3 - 4*u*y*y - 20*u*u*y
+            assert t == (2*y-u)**2*(8*y+7*u) >= 0
+            tangents += 1
+
+    def rate(b):
+        return 12*2084*(2*b+1), 1037*(2*b+1)+1214
+
+    for p in range(100001):
+        q = 1037*p//25008 + 1
+        a, b = rate(607*p+1)
+        assert p*b < q*a
+        cutoffs += 1
+    a, b = rate(4096)
+    assert 100*a - 2411*b == 1931495
+    print(f"hoatzin: {lines} lines, {tangents} tangents, {cutoffs} strict ratios")
+
+
 def gallinule():
     from itertools import combinations_with_replacement, product
 
@@ -8150,6 +8183,7 @@ if __name__ == "__main__":
     eider()
     flamingo()
     gallinule()
+    hoatzin()
     linnet()
     kestrel()
     sora()

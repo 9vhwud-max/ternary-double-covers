@@ -1,0 +1,164 @@
+\clearpage
+\section{An unrestricted improvement via cubic counting}\label{app:hoatzin}
+
+The second moment of the opening count can now be used in the
+unrestricted problem. The main point is to retain a second
+moment of the heavy directions as well. It is supplied by the
+same three-point comparison as the first moment.
+
+\begin{theorem}\label{th:hoatzin}
+For exact double covers by proper boxes on the ternary cube,
+\begin{equation}\label{eq:hoatzin-rate}
+   \boxed{\displaystyle \liminf_{d\to\infty}\frac{d f(d)}{2^d}
+      \ \ge\ \frac{25008}{1037}=24+\frac{120}{1037}.}
+\end{equation}
+More precisely, let $b$ be a positive integer, and put
+\[
+\begin{gathered}
+ A_b=2084(2b+1),\qquad B_b=1037(2b+1)+1213,\\
+ F_b=794(2b+1)+3639b(2b+5),\qquad r_b=6F_b,\\
+ K_b=4(B_b+1)+2r_b+18A_b(2\cdot9^{2r_b}+1).
+\end{gathered}
+\]
+For every dimension $d$ and every such list of $m$ boxes,
+\begin{equation}\label{eq:hoatzin-finite}
+       12 A_b\,2^d\ \le\ ((B_b+1)d+K_b)m .
+\end{equation}
+For instance $2411\cdot 2^d\le100d m$ for $d\ge2411 K_{4096}$.
+\end{theorem}
+
+This improves the excess above $24$ in Appendix~\ref{app:zosterops}
+by a factor greater than eight. The finite threshold is large.
+No assumptions are made on multiplicities of marks, the
+projection graph, or the number or location of pair sides.
+There is still a factor of order $d$ to the original conjecture.
+
+\subsection{First and second moments on a clean grid}
+
+Use $u$ clean directions and the notation of
+Appendix~\ref{app:gallinule}; in particular $a$ is the number
+of live directions at the current point. Let $M=\sum N$ on the
+grid and $S=2\sum a$. Write $L$ for the number of light points.
+We will prove
+\begin{equation}\label{eq:hoatzin-grid}
+            2084S\ \le\ (1037u+794)M+2426X .
+\end{equation}
+Here $X=\sum_{P=1}(2a-u)_+$, with $P=N/2$ as before.
+Define
+\[
+ A=\sum_{P=1}a,\quad W=\sum_{P=1}(u-2a)_+,\qquad
+ V=\sum_{P\ge2}a,\quad V_2=\sum_{P\ge2}a^2 .
+\]
+Since no live direction passes through a zero,
+\begin{equation}\label{eq:hoatzin-id}
+\begin{gathered}
+  S=2A+2V,\qquad 2A+W=uL+X,\qquad 2L+4T\le M,\\
+  J_1+V=uT,\qquad J_2+2uV=u^2T+V_2 .
+\end{gathered}
+\end{equation}
+
+\paragraph{Two line estimates.}
+An empty position counted by $R$ uses both other positions of
+its line. These are light and non-live in that direction.
+An odd line with two light positions has a third light
+position, by the triangle inequalities and parity. Hence every
+odd line other than a line of three ones has at least two
+heavy positions. Summing these two comparisons respectively
+yields
+\[
+                  2R_1+A\le uL,\qquad 2A\le2D_1+V .
+\]
+
+\paragraph{Keep the weighted comparison.}
+Recall the live-line inequality of Appendix~\ref{app:skua}.
+At a point put $p=4aH$ and
+$q=(3u+2)H+2\mathbf1_{P=1}(u-2a)_+$.
+On each live line the sum of $p$ is at most the sum of $q$.
+Summation over directions gives $\sum ap\le\sum aq$.
+It also gives the unweighted comparison: pointwise
+\[
+ (3u+2)p+4a q\le4a p+(3u+2)q
+\]
+since when $4a>3u+2$ the light deficit vanishes.
+Use $2a\le u$ on positive light deficits in the weighted
+inequality. We get both
+\begin{equation}\label{eq:hoatzin-funds}
+       4V\le(3u+2)T+2W,\qquad
+       4V_2\le(3u+2)V+uW .
+\end{equation}
+In particular
+\[
+      uT\le4J_1+2T+2W,\qquad
+      4J_2+5uV\le4u^2T+2V+uW.
+\]
+
+\subsection{Elimination}
+
+The cubic tangent at $u/2$ gives
+\[
+              4uD_2+20u^2D_1\le32D_3+7u^3L .
+\]
+Indeed $D$ is supported on the light points; there the difference
+is $(2D-u)^2(8D+7u)$. Take four times
+\eqref{eq:gallinule-price} and use twice this tangent.
+Use $2D_1+V+W\ge uL+X$ and $4R_1+X\le uL+W$, as well as
+$D_2\le u^2L$ and $2R_1\le uL$. This leaves
+\[
+\begin{aligned}
+ 5u^3L\le {}&784u^2L+736u^2J_1+264u^3T+768uJ_2\\
+            &+171u^2X+21u^2W+20u^2V .
+\end{aligned}
+\]
+The bound for $J_2$ and $V=uT-J_1$ change the right side to at most
+\[
+     784u^2L+1676u^2J_1+92u^3T+384uV+171u^2X+213u^2W .
+\]
+Use $V\le uT$ on $384uV$ and the bound for $uT$ on $92u^3T$.
+Since $784L+568T\le392M$, cancellation gives
+\begin{equation}\label{eq:hoatzin-forced}
+         5uL\le2044J_1+397W+171X+392M .
+\end{equation}
+At $u=0$ this holds directly. Thus, when the width is large
+compared with $M/L$, the heavy non-live directions and the
+two light deviations cannot all be small.
+
+Double~\eqref{eq:hoatzin-forced} and add the bound for $20uT$,
+using $40T\le10M$:
+\[
+            10uL+20uT\le4168J_1+834W+342X+794M .
+\]
+Now $S=uL+2uT+X-W-2J_1$. Multiply by $2084$, applying the
+last display to ten copies of $uL+2uT$ and
+$2L+4T\le M$ to the rest. This proves~\eqref{eq:hoatzin-grid}.
+
+\subsection{Passing to all dimensions}
+
+All three point scores in~\eqref{eq:hoatzin-grid} vanish when a
+clean direction is starred. Consequently the weighted-panel
+identity of Appendix~\ref{app:skua} transfers the same inequality
+to each panel with the same $u$. Indeed one may sum it first
+over every letter resampling on the clean directions. For star and
+letter weights $P_0,Q_0$ with $Q_0>0$, multiplication by $Q_0^u$
+then gives the desired inequality times $(P_0+3Q_0)^u$.
+
+On a light point, the distance comparison of
+Appendix~\ref{app:plover} bounds $(2b+1)(2a-u)_+$ by $u$ plus
+the point's profit times $N$. Off the light set the excess is
+zero. Summing, using $2L\le M$ and the distance budget, gives
+\[
+               2(2b+1)X\le uM+3b(2b+5)M
+\]
+with all sums now on the weighted panel.
+Hence $A_b S\le B_b uM+F_b M$ by~\eqref{eq:hoatzin-grid}.
+The pair-rank bill bounds $uM$ from above. Summing the panels
+therefore gives the price certificate of
+Appendix~\ref{app:zosterops} with the new $A_b,B_b,F_b$.
+Its uniform conversion proves~\eqref{eq:hoatzin-finite}.
+
+For any nonnegative integers $p,q$ with $1037p<25008q$, take
+$b=607p+1$. Then $p(B_b+1)<12qA_b$ by multiplying
+$1037p+1\le25008q$ by $2b+1$. Thus for $d\ge pK_b$ we have
+$p2^d\le qd m$. This is the rational form of
+\eqref{eq:hoatzin-rate} verified in Lean. The separate numerical
+audit checks the line comparisons, the tangent, and the rational
+arithmetic on finite ranges. It is not used by the proof.
