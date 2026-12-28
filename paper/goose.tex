@@ -1,0 +1,137 @@
+\clearpage
+\section{Eleven edges rule out two minima}\label{app:goose}
+
+\begin{theorem}\label{th:goose}
+A six-dimensional exact double cover of size $78$ with
+$(x_0,x_1,x_2)=(0,3,11)$ has exactly one minimum plane.
+Its full rank vector must be either
+\[
+ (0,3,11,20,26,10,8)\quad\text{or}\quad(0,3,11,22,21,14,7).
+\]
+At least four of its remaining planes are high in the sense
+of Appendix~\ref{app:scoter}.
+\end{theorem}
+
+\begin{proof}
+Use the notation of Appendix~\ref{app:lapland}. Write $h_i$ and
+$h_{ik}$ for the number of rank-three occurrences containing
+the specified axis or axes. Write $T=x_3$.
+With the first three counts fixed, size and volume give
+$T+2x_6+2K=610$. Since $K\ge286$ and $x_6\ge7$, we have $T\le24$.
+
+\paragraph{Two small budgets.}
+The three lines are parallel. Each of the five other axes
+chooses a neighbour. A reciprocal choice costs four edges and
+a nonreciprocal choice three, by the point-free line argument.
+There must be at least one nonreciprocal choice by parity.
+Eleven edges allow precisely one, so there are two disjoint
+edges of weight four and one edge of weight three, without
+any unused edge. In particular
+\[
+                   e_i\in\{0,3,4,7\}.
+\]
+Every axis off the lines has degree at least three. For such an
+axis all three child planes have zero points. If their low
+counts are $(0,B,C)$, then $2B+C\ge14$ by
+$B\ge3$, $14B+6C\ge90$ and oddness of $B$. Summing gives
+\[
+            25\le3e_i+2h_i.                                      \tag{1}
+\]
+Indeed the summed line and pair counts are $3+2e_i$ and
+$11-e_i+2h_i$. On the line axis, if $e_i=0$, each child
+has at most three points and no lines. For counts $(A,0,C)$
+the inequalities $15A+6C\ge90$ and $A+4C\equiv6\pmod8$
+force $C\ge11$. Thus $11+2h_i\ge33$, or $h_i\ge11$.
+
+\paragraph{The line axis cannot be a centre.}
+Suppose two minima exist. They cross as in
+Appendix~\ref{app:lapland}. The line direction is $c,i$ or $j$.
+First, whenever $p_{sc}=0$, every pair box on $s$ misses the
+marked letter, since otherwise its projection must use $c$.
+Both other letters therefore see at least $e_s$ lines apiece.
+The minimum already has three lines and the total for the
+three planes is $3-\ell_s+2e_s$. So $\ell_s=0$ and the two
+other planes each have $e_s$ lines and zero points. In particular
+$e_s$ is odd. But $e_s\le p_{sj}+2\le6$, so
+\[
+                    p_{sc}=0\ \Longrightarrow\ e_s=p_{sj}=3.
+\]
+The analogous implication holds at $t$.
+
+Suppose all lines are on $c$. Then $p_{sc}\le3$ because the
+line axis makes no choice. If $p_{sc}=3$, the bound
+$p_{sc}+p_{ti}\le5$ forces $p_{ti}=0$, hence $p_{tj}=3$,
+a second edge of weight three. Thus $p_{sc}=0$, $p_{sj}=3$.
+If $i=c$ the same argument would force $p_{tj}=3$, impossible.
+If $i\ne c$ label the rear axes so that $i=a$. The lift of
+the three lines of the other plane requires $p_{ta}\ge3$,
+so $p_{ta}=4$. Now $p_{tj}=p_{ab}=0$ since the edge of
+weight three is used and the edges of weight four are disjoint.
+Also $e_c=0$. The front count of Appendix~\ref{app:lapland}
+and lifting the four $ab$ projections give
+\[
+           T\ge h_{stj}+h_{sab}+h_c\ge12+4+11=27 .
+\]
+Here the first two terms are exact supports missing $c$.
+This contradiction applies to either centre by symmetry.
+
+\paragraph{Lines on the remaining front axis.}
+It follows that $\ell_j=3$. Both $p_{sc},p_{ti}$ are at least
+three and their sum at least seven. Moreover $p_{sj}=0$:
+the line axis makes no choice, and $s$ cannot choose it
+if it already chooses $c$; if $sc$ is the edge of weight three
+there is no second such edge. Similarly $p_{tj}=0$. The
+degree bound of Appendix~\ref{app:lapland} thus yields
+$e_s,e_t\le4$, so these axes have no further incident edges.
+We also have $h_{stj}\ge15$.
+
+Let $b$ be a rear axis that is an $A$ position in both planes.
+Then $e_b\le4$ since the edges $sc,ti$ use at least seven boxes
+missing $b$. Put $R_b=h_{sb}+h_{tb}+h_{jb}$.
+The sum of the point--line prices over nine sections cut on
+$p,q$ is
+\[
+         6+4(\ell_p+\ell_q+e_p+e_q+p_{pq}+2h_{pq}).
+\]
+It is at least $58$ for $sb,tb$ by Appendix~\ref{app:sunbird}
+and at least $54$ for $jb$. Thus
+\[
+           h_{sb},h_{tb}\ge3,\qquad 2e_j+2h_{jb}\ge5.              \tag{2}
+\]
+
+\emph{Equal centres.} Here $e_c\ge7$ and
+$e_s+e_t\ge7$. Both $a,b$ are off the lines, so
+$\sum e_i=22$ forces $e_j=0$. Applying (2) twice gives
+$R_a,R_b\ge9$, while (1) gives $h_c\ge2$. Therefore
+\[
+            48\ge2T\ge2h_{stj}+R_b+h_c+R_a\ge50 .
+\]
+The middle inequality holds on each triple: except for $stj$,
+there are at most two incidences from the front to $a,b$,
+and at most one if $c$ is present.
+
+\emph{Different centres.} Write $i=a$. At least one of
+$p_{ab},p_{cb}$ vanishes since their sum is at most four.
+Then the associated four projected pairs all lift to triples,
+so $h_{sb}+h_{tb}\ge7$. Since $e_a+e_c+e_j\le12$, we have
+\[
+                         h_{jb}+h_a+h_c\ge12.
+\]
+Indeed if $e_j=0$, (2) gives $h_{jb}\ge3$ and one of $e_a,e_c$
+is at most four while the other is at most seven. If $e_j>0$
+then $e_j\ge3$ and adding the two instances of (1) gives
+$2(h_a+h_c)\ge23$. This time
+\[
+            48\ge2T\ge2h_{stj}+R_b+h_c+h_a\ge49 .
+\]
+A triple different from $stj$ containing $b$ pays only for
+its other two positions; a triple missing $b$ pays at most
+for $a,c$. This proves the middle inequality without assuming
+that distinct projections come from distinct parent occurrences.
+
+\paragraph{Consequences.}
+Parallel minima have already been excluded. Hence there is
+only one minimum, so $W=755$ and $K=287$.
+Using $7\le x_6\le763-W$ now gives the two lists.
+Appendix~\ref{app:scoter} supplies the high plane count.
+\end{proof}

@@ -1,0 +1,57 @@
+\clearpage
+\section{Two exterior singleton sides}\label{app:lapland}
+
+At size $78$, take two minimum planes $s=u$ and $t=v$.
+They cross in type $J$; write $j$ for the remaining front
+axis and $c,i$ for the two rear centres. They need not be distinct.
+Write $\ell_p$ for the number of lines in direction $p$,
+$p_{pq}$ for the number of rank-two occurrences supported on
+$p,q$, and $e_p$ for their degree at $p$. Write $h_{stj}$ for
+the number supported on precisely those three axes.
+
+\begin{theorem}\label{th:lapland}
+At most two parent occurrences missing both planes have a
+singleton on $j$. One has
+\begin{align*}
+ x_0+x_1+p_{sc}+p_{ti}&\le8+\ell_j,\\
+ e_s&\le p_{sc}+p_{sj}+2,\qquad
+ e_t\le p_{ti}+p_{tj}+2,\\
+ p_{sj}+p_{tj}+h_{stj}&\ge15,\\
+ x_0+x_1&\le2+\ell_j+\ell_c+\ell_i .
+\end{align*}
+If $x_0=0,x_1=3$, all three lines are parallel to $j$, $c$ or $i$.
+\end{theorem}
+
+\begin{proof}
+The common row of size $21$ misses the hole
+(Appendix~\ref{app:sunbird}). In each of its three cells there
+are six occurrences of rear rank zero. Each such box covers
+two $j$ letters, so they come from exactly nine occurrences.
+Six further occurrences on this row are paired on $j$ and on all
+three rear axes, by the row count. Hence at most $21-9-6=6$
+on the common row are single on $j$.
+
+Each plane has $3+4+4+6=17$ occurrences single on $j$, so
+their union uses at least $28$. Since $j$ is unmarked, its
+three section sizes sum to at least $126$ and at least $48$
+parent boxes are paired there. Thus at most $78-48-28=2$
+singletons on $j$ are exterior to the two planes.
+
+Charge all points, all lines except those on $j$, and all
+boxes on the pairs $sc$ and $ti$. All have a singleton on $j$.
+If visible in either plane they have rear rank one: a point
+or line with rear rank zero cannot give a front pair. Each
+plane supplies only three such occurrences. Adding the two
+exterior places gives the first inequality.
+
+A rank-two box paired on $s$ can meet the first plane only
+by projecting to the centre line $c$. In the other plane
+a paired $s$ at this rank requires a paired $j$. This gives
+the degree bounds. The two sets of twelve front-only
+occurrences share nine, and each member is supported on
+$sj,tj$ or $stj$. This proves the third bound.
+Finally $\ell_c+p_{sc}\ge3$ and $\ell_i+p_{ti}\ge3$ by lifting
+the projected centre lines. Substitution gives the last
+inequality. With three lines and no points the lines are
+parallel, and at least one has a direction in $\{j,c,i\}$.
+\end{proof}

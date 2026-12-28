@@ -1,0 +1,111 @@
+\clearpage
+\section{The compulsory two--four charge}\label{app:bellminer}
+
+\begin{theorem}\label{th:bellminer}
+In a six-dimensional exact double cover of size $78$,
+$x_0=0$ and $x_1=3$ imply $x_2\ge17$.
+\end{theorem}
+
+We continue with $d$ even, $d\ge6$, no points and three lines.
+Assume $c=x_2$ is odd and $c\ge2d+3$.
+For $B=10(d+2)c+24x_3-20(d-1)(2d+1)$ we strengthen
+\eqref{eq:bushlark-one} and \eqref{eq:bushlark-two} to
+\begin{align*}
+    p+q\ge12 &\quad\Longrightarrow\quad B\ge192,\\
+    p+q,r+q\ge12,\quad p+r+q\ge15
+           &\quad\Longrightarrow\quad B\ge244.
+\end{align*}
+Here $p,r$ are the counts of two edges in a triple of
+multiplicity $q$. The proof needs the actual cells of the
+cover, not merely these three numbers.
+
+\subsection{Finding a second source of loss}
+
+Recall the edge accounts $U_{ij}$, their sum $U$ and the
+numbers of choices $K_{ij}$ from Appendix~\ref{app:wagtail}.
+Suppose $U<8$. We claim that an edge of size two must join
+two blanks. Indeed, for every other kind of edge we have
+\[
+   p_{ij}+2[K_{ij}=1]
+       \le 2K_{ij}+2\lfloor U_{ij}/2\rfloor .
+\]
+For sizes one and two use the central demand of six and
+$K_{ij}=0$. At size three use $K_{ij}\le1$ and the odd
+term in \eqref{eq:bushlark-room}. At size at least four,
+$U_{ij}\ge4p_{ij}-8-4K_{ij}$ suffices. If this inequality
+held everywhere, summing and using at least one unreturned
+choice would give
+\[
+       c+2\le 2(d-1)+2\lfloor U/2\rfloor\le 2d+4,
+\]
+a contradiction. The two blanks joined by a size-two edge
+must each choose an edge of size at least three. These are
+distinct edges. Unless one of them has size four, each costs
+at least four units by \eqref{eq:bushlark-room}, again
+impossible. Thus some triple has adjacent edges of sizes two
+and four.
+
+\subsection{Tightening a payment without losing demand}
+
+For the gap $ik$ and intermediate direction $j$, let $P$
+denote the old offer before capping, $h_j$ the actual number
+of retained odd cells, and $\delta_j$ the indicator that $j$
+is central. Replace the offer by
+\[
+                \min\{8,P,\max(4,h_j-\delta_j)\}.
+\]
+Before capping at eight the new offer still covers
+$h_j-\delta_j$ on central gaps and on blank gaps with no
+active loose projection. For a blank gap with such a
+projection the proof in Appendix~\ref{app:wagtail} uses
+four on that projection and either four on one common target
+or two on each of two different targets. All these payments
+are retained. The final cap of eight is harmless as before.
+
+Write $A'_T$ for the resulting payment summed over the three
+pairs of $T$, once per pair. The loss
+$L_T=10R_T+24q_T-10A'_T$ is nonnegative and
+\[
+                   B\ge10U+\sum_T L_T .
+\]
+On a triple with adjacent edges of sizes two and four we
+have $R_T\ge6$. Only the opposite gap can be paid. If
+present, \eqref{eq:wagtail-mass} gives
+$3(h_j-\delta_j)\le12+4q_T$, so even after retaining the
+floor of four, $A'_T\le4+2q_T$. Consequently $L_T\ge20$.
+
+Separate the triples at reserve six. If $U\ge8$ the edge
+budget alone suffices. If not, use $U\ge d\ge6$ from
+Appendix~\ref{app:bushlark} and the compulsory triple above.
+In both cases
+\[
+                10U+\sum_{R_T\ge6}L_T\ge80 .
+\]
+Thus at any triple with $R_T<6$ we may replace $10U$ by
+$80$ in its individual lower bound for $B$. The separation
+is essential: it prevents charging the same triple twice.
+
+\subsection{Comparing the budgets}
+
+For the first claim, $p\ge5$ already gives $B\ge204$.
+For $p\le4$ we have $q\ge8$. If $R_T\ge6$ then
+$B\ge60+60+24\cdot8-120=192$; if $R_T<6$ the preceding
+separation gives $B\ge80+112=192$.
+
+For the joint claim, the table in Appendix~\ref{app:bushlark}
+already gives $244$ except for $q=9,10$. For $q\le7$ the
+same direct bounds there suffice: $p,r\ge5$ and the
+expression is smallest at $p=r=12-q$ after using
+$U\ge4p-12$ and $2\lfloor p/2\rfloor\ge p-1$
+(and likewise for the reserve of $r$).
+For $q=9,10$, $A'_T\le8$ and $R_T\ge4$. At $R_T\ge6$ we
+get $60+60+24\cdot9-80=256$, and otherwise we get
+$80+40+24\cdot9-80=256$.
+
+\begin{proof}[Proof of Theorem~\ref{th:bellminer}]
+It suffices to exclude the two rank lists of
+Theorem~\ref{th:bushlark}. With one minimum the new bound
+requires $80c+24x_3\ge1492$, but the list gives $1488$.
+With two minima the corresponding comparison is
+$1544>1536$. As $c$ is odd, the result follows.
+\end{proof}

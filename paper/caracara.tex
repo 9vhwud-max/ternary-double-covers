@@ -1,0 +1,101 @@
+\clearpage
+\section{Three lines require seventy-nine boxes}\label{app:caracara}
+
+\begin{theorem}\label{th:caracara}
+Every six-dimensional exact double cover without point boxes
+and with exactly three line boxes has at least $79$ boxes.
+\end{theorem}
+
+We prove a rank-two \emph{upper} bound incompatible with the
+lower bound in Theorem~\ref{th:bellminer}. Let
+$(A,B,C,T)=(x_0,x_1,x_2,x_3)$ and
+$(\ell_i,e_i,h_i)$ be the numbers in ranks one through three
+using axis $i$ as a pair. Let $p_{ij}$ count boxes on the
+exact pair support $\{i,j\}$, and $h_{ij}$ the rank-three
+boxes paired on both axes.
+
+\subsection{Three rear degrees and their bridges}
+
+The following cuts do not assume a particular total size.
+Use the prices $(3,2)$ and $(6,4,3)$ on the three sections of
+$i$ (Appendix~\ref{app:petrel}) and the point--line price on
+the nine sections of $i,j$. They give
+\begin{align*}
+ 18&\le3A+2B+4(\ell_i+e_i),\\
+ 108&\le6A+4B+3C+8\ell_i+5e_i+6h_i,\\
+ 54&\le3A+2B+4(\ell_i+\ell_j+e_i+e_j+p_{ij}+2h_{ij}).
+\end{align*}
+Indeed the three sections have aggregate low ranks
+$A+2\ell_i,B-\ell_i+2e_i,C-e_i+2h_i$; the nine-section
+calculation is as in Appendix~\ref{app:thornbill}.
+
+Take a minimum plane on $s$, with J positions $t,j$ and
+rear axes $a,b,c$. Let $L,E,H$ sum $\ell_i,e_i,h_i$ over
+the rear axes, and let $P,Y$ sum $p_{si},h_{si}$ there.
+Write $p=p_{tj}$, $r=p_{sj}$, and $q$ for the rank-three
+count on $\{s,t,j\}$. Then
+\begin{align*}
+  L+\ell_s&\le B,& P&\le e_s,\\
+  E+e_s+2p&\le2C,& E+2p+2r&\le2C,\\
+  2H+Y+6q&\le6T .
+\end{align*}
+These are counts on actual boxes. For example, a triple on
+the front axes spends all six units in $6q$. Any other
+triple has at most three rear flags, and if it meets $s$
+as a pair it has at most two rear flags, each costing three
+including the bridge. The two edge bounds are alternatives,
+not additive charges.
+
+\subsection{Opposite bounds}
+
+Now take size $78$. The known size, volume and total pair-side
+identities give, with $g=x_6\ge7$,
+\[
+       49A+34B+20C+8T+16g+16W=12690 .
+\]
+If there are two minimum planes, they have a J crossing.
+Thus $p+q,r+q\ge12$. Summing the second cut over the rear
+and using the two-plane edge bound gives
+\[
+ 324\le18A+20B+19C-10(p+r)+18(T-q),
+ \qquad 564\le18A+20B+19C+20T .
+\]
+Eliminate $T$ using $W\ge754$ to get the general restriction
+\begin{equation}\label{eq:caracara}
+                      209A+130B+62C\le1442 .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:caracara}]
+By the unconditional lower bound it suffices to exclude size
+$78$. Set $A=0,B=3$. Then $C$ is odd, and by the preceding
+appendix $C\ge17$. With two minimum planes this violates
+\eqref{eq:caracara}.
+
+With just one minimum plane we have $W=755$ and $5C+2T\le99$.
+The first cut gives $\ell_s+e_s\ge3$. The second, summed over
+the rear, now yields
+\[
+  324\le36+9C+8L+5E+6H
+        \le60+19C-8\ell_s-5e_s-10p+18(T-q)-3Y.
+\]
+Using $p+q\ge12$ gives $399\le19C+18T-8q$, hence
+$C=17$ and $T\le7$.
+
+If $p\ge5$, Appendix~\ref{app:bushlark} gives
+$U\ge4p+4(p\bmod2)-12$ and $R\ge2\lfloor p/2\rfloor$.
+Retain $p$ in that calculation: $10U+10R\ge50p-120$.
+With $q\ge12-p$ and payment at most twelve we obtain
+\[
+           1348+26p\le80C+24T\le1528.
+\]
+Thus $p\le6$ in any case and $q\ge6$. Substitution in the
+rear inequality leaves at most two units to spare:
+$\ell_s=0$, $e_s=3$, $Y=0$, and $E\le19$.
+But the three nine-section cuts joining $s$ to the rear require
+\[
+            36\le 3\ell_s+L+3e_s+E+P+2Y
+               \le 3+9+19+3=34 .
+\]
+This excludes the last case, without assuming any upper bound
+on $C$ at the outset.
+\end{proof}

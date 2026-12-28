@@ -1,0 +1,115 @@
+\clearpage
+\section{Odd edge counts and crossing payments}\label{app:bushlark}
+
+\begin{theorem}\label{th:bushlark}
+In a six-dimensional exact double cover of size $78$, if
+$x_0=0$ and $x_1=3$ then $x_2\ge15$. At $x_2=15$ the only
+possible rank vectors are
+\[
+\begin{array}{c|r|c}
+\text{minimum planes}&W&(x_0,\ldots,x_6)\\\hline
+ 1&755&(0,3,15,12,29,12,7)\\
+ 2&754&(0,3,15,14,26,13,7).
+\end{array}
+\]
+\end{theorem}
+
+\subsection{The parity contribution away from the minimum}
+
+Keep the notation of Appendices~\ref{app:wagtail}
+and~\ref{app:wattlebird}. Suppose throughout that $d\ge6$ is
+even, $(x_0,x_1)=(0,3)$ and $c=x_2$ is odd.
+We first prove $U\ge d$ \emph{without} assuming $c=2d-1$.
+For an edge of multiplicity $p$ with $K$ choices and
+direct demand $D$, the reserve bound gives
+\begin{equation}\label{eq:bushlark-room}
+             U_{ij}\ge 4p+(d-2)(p\bmod 2)-D-4K .
+\end{equation}
+An odd edge costs at least $d-4$: for $p=1$ it is central,
+and for $p=3$ one has $K\le1$. Every edge chosen in just
+one direction costs at least four.
+
+There is an unreturned choice $i\to j$ since $d-1$ is odd.
+If its edge has even multiplicity, add an odd edge, which
+must exist as the edge counts sum to $c$. For odd
+multiplicity at least five, \eqref{eq:bushlark-room}
+alone suffices. This leaves $p=3$. The edge already costs
+$d-2$. If $j$ is central the smaller demand saves two.
+Otherwise $j$ chooses a third vertex. Its edge either
+has size four, giving a discount of two on the first edge,
+or costs at least four more by \eqref{eq:bushlark-room}.
+This proves the assertion. We can therefore add $10d$ to
+the left of the general bound in Appendix~\ref{app:wattlebird}
+when the $10U$ term is omitted.
+
+\subsection{One and two large projections}
+
+Put $B=10(d+2)c+24t-20(d-1)(2d+1)$, with $t=x_3$.
+For a triple $T$ write $q=q_T$, $R=R_T$,
+$p=p_{jk}$ and $r=p_{ik}$.
+In addition to the bounds using $\delta_T$ we may use
+\[
+                 B\ge10U+10R+24q-10A_T,
+\]
+since the corresponding loss on every other triple is
+nonnegative. We claim
+\begin{align}
+  p+q\ge12 &\quad\Longrightarrow\quad B\ge172,\label{eq:bushlark-one}\\
+  p+q,r+q\ge12,\quad p+r+q\ge15
+           &\quad\Longrightarrow\quad B\ge236.\label{eq:bushlark-two}
+\end{align}
+In the first case, for $p\le4$ add the $112$ units in
+Appendix~\ref{app:wattlebird} to $10U\ge60$.
+For $p\ge5$ use
+\[
+ U\ge4p+4(p\bmod2)-12,\qquad R\ge2\lfloor p/2\rfloor.
+\]
+Indeed, if the unreturned choice is on this edge, $K=1$;
+otherwise add its four units. With $A_T\le12$ this gives
+$B\ge204$, by separating $p=5$ from $p\ge6$.
+
+For the second claim, whenever $q\le11$, both arms are
+positive. There is at most one gap, so $A_T\le8$. The
+following are sufficient bounds:
+\[
+\begin{array}{c|r|r|r}
+ q&\text{lower bound on }R&\text{upper bound on }A_T&
+        \text{lower bound on }B\\\hline
+ 8&8&8&252\\
+ 9,10&4&8&236\\
+ 11&0&8&244\\
+ 12&2&12&248\\
+ \ge13&0&12&252
+\end{array}
+\]
+At $q=12$ at least one arm has size at least two.
+At $q=9,10$ both do; in case of a discount the edge of
+size four itself contributes four. Finally, for $q\le7$
+both arms have size at least five. Use the above lower
+bound on $U$ and
+$R\ge2\lfloor p/2\rfloor+2\lfloor r/2\rfloor$.
+These give \eqref{eq:bushlark-two} also in that range.
+
+\subsection{Application to minimum planes}
+
+\begin{proof}[Proof of Theorem~\ref{th:bushlark}]
+Write $K=W-468$ and $g=x_6$. There is a minimum plane
+and $K\in\{286,287\}$. With two minimum planes we have
+the J crossing of Appendix~\ref{app:bluejay}. Their
+two sets of twelve occurrences share exactly nine by
+Appendix~\ref{app:lapland}. Thus $p+q,r+q\ge12$ and
+$p+r+q\ge15$. With just one plane we still have $p+q\ge12$.
+It follows that $80c+24t$ is at least $1472$ with one plane
+and $1536$ with two.
+
+By volume, size and the total number of two-letter sides,
+\[
+              20c+8t+16g=5100-16K,\qquad g\ge7.
+\]
+The preceding appendix gives $c\ge13$ and volume forces $c$
+odd. At $c=13$ a single minimum gives $K=287$ and $t\le17$,
+hence $80c+24t\le1448$. Two minima give $t\le19$, hence
+$80c+24t\le1496$. Both fail. For $c=15$ the same comparisons
+give $g=7$ and force $t=12$ or $14$ as in the table.
+The remaining ranks follow from size and volume.
+\end{proof}

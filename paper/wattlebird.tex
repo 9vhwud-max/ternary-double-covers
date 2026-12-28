@@ -1,0 +1,99 @@
+\clearpage
+\section{Capping the demand of a triple support}\label{app:wattlebird}
+
+The two lists in Appendix~\ref{app:goose} fail for the same
+reason. A minimum plane forces twelve boxes on a single
+projected pair support. A global rank bound counts the
+corresponding rank-three lifts, but once that support meets
+all the local demand, further lifts cannot be spent there.
+
+\begin{theorem}\label{th:wattlebird}
+For a six-dimensional exact double cover of size $78$,
+\[
+           (x_0,x_1)=(0,3)\quad\Longrightarrow\quad x_2\ge13 .
+\]
+More generally, in dimension six with $(x_0,x_1,x_2)=(0,3,11)$,
+the existence of a $41$-box plane forces $x_3\ge26$,
+without a hypothesis on total size.
+\end{theorem}
+
+\subsection{An inequality in arbitrary dimension}
+Use the notation of Appendix~\ref{app:wagtail}, in particular
+$c=x_2$, $t=x_3$, the pair counts $p_{ij}$, and the unused
+amount $U$. For an unordered triple $T=\{i,j,k\}$, let $q_T$
+be its multiplicity in rank three. Let $R_T$ be the sum over
+its three edges of their reserves for this third axis: an
+edge of size $p$ reserves $2\lfloor p/2\rfloor$, less two
+if $p=3$ and an adjacent edge in $T$ has size four.
+Write $e_T=1$ for a loose five-occurrence support with
+three active projections and $e_T=0$ otherwise. Define
+\[
+     \delta_T=\max\{0,\,24q_T+10R_T-120,\,4q_T-20e_T\}.
+\]
+For $d\ge4$ and $(x_0,x_1)=(0,3)$ we claim
+\begin{equation}\label{eq:wattlebird}
+ 20(d-1)(2d+1)+10U+\sum_T\delta_T
+       \ \le\ 10(d+2)c+24t .
+\end{equation}
+In particular, for even $d$ at $c=2d-1$, $U\ge d$ gives
+\begin{equation}\label{eq:wattlebird-even}
+        20d(d-2)+\sum_T\delta_T\ \le\ 24t .
+\end{equation}
+
+To prove this, cap each contribution towards a missing pair at
+eight. No demand exceeds eight, so if any term decreases, that
+term alone still meets the demand. Let $A_T$ be the sum of
+the capped payments from $T$ to the three pairs, each counted
+once. We show $A_T\le12$.
+\begin{itemize}
+\item With no positive edges, the loose rule offers at most
+four per pair. With two or more positive edges there is at
+most one missing pair and the cap gives eight.
+\item With one positive edge $ij$, consider payment to $ik$.
+In each of the three columns of the strip from
+Appendix~\ref{app:wagtail}, an even column total permits
+at most two odd entries. In the only possible exceptional
+column there are at most three, and the rule deducts one.
+Discarding entries cannot increase the count. Thus this
+payment is at most six, and so is the payment to $jk$.
+\end{itemize}
+The previous joint price also gives
+$A_T\le R_T+2q_T+2e_T$. Thus
+\[
+            10A_T+\delta_T\le10R_T+24q_T
+\]
+since $5e_T\le q_T$. Total demand is
+$8\binom{d-1}{2}+6(d-1)$. Add the $4(d-1)$ units for
+the chosen targets and apply the account identity defining
+$U$. This gives \eqref{eq:wattlebird}. Lean sums over all
+six orders, counting each edge reserve and each payment twice
+in the local comparison.
+
+\subsection{A single large projection}
+
+Suppose $p=p_{jk}\le4$ and $p+q_T\ge12$.
+If $p\le2$, then $\delta_T\ge120$.
+If $p=3$, then $R_T\ge2$ even when a discount applies,
+because the edge of size four contributes four.
+Thus $\delta_T\ge116$. For $p=4$ the bound is
+$24\cdot8+10\cdot4-120=112$.
+In particular, at even $d$ and $c=2d-1$, the existence of
+just one such triple gives
+\[
+               6t\ge 5d(d-2)+28 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:wattlebird}]
+Let $d=6$, $c=11$. In a minimum plane on axis $i$ take the
+two J axes $j,k$. Each of the twelve occurrences with
+projected support $\{j,k\}$ comes from an actual box on
+$\{j,k\}$ or $\{i,j,k\}$. Thus $p+q_T\ge12$. By the
+edge restriction in Appendix~\ref{app:goose}, $p\le4$.
+We obtain $6t\ge148$, hence $t\ge25$. The volume identity
+$6+44+8t\equiv2\cdot3^6\pmod {16}$ makes $t$ even.
+
+At size $78$ a minimum plane exists. But both lists in
+Appendix~\ref{app:goose} have $t\le22$. This excludes $c=11$.
+The five target choices cost at least ten rank-two occurrences,
+and volume modulo eight makes $c$ odd. This proves the claim.
+\end{proof}

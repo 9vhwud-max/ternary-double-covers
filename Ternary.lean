@@ -319,10 +319,24 @@ import Ternary.KingbirdCentre
 import Ternary.JuniperCentre
 import Ternary.BluejayCross
 import Ternary.SunbirdIntersection
+import Ternary.ScoterNine
+import Ternary.LaplandSpokes
+import Ternary.GooseLists
+import Ternary.WattlebirdExclude
+import Ternary.BushlarkFifteen
+import Ternary.BellminerSeventeen
+import Ternary.CaracaraExclude
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Caracara.lower`: at least 79 in dimension six with no points and three lines.
+* `Ternary.Bellminer.edge17`: combine the two-four rebate with low reserves and force seventeen edges.
+* `Ternary.Bushlark.edge_floor`: uniform crossing prices 172 and 236; at least 15 rank-two boxes.
+* `Ternary.Wattlebird.general`: cap each missing pair and eliminate the last two profiles at 0,3,11.
+* `Ternary.Goose.two_lists`: two remaining lists at 0,3,11, both with one minimum.
+* `Ternary.Lapland.spare_two`: at most two exterior singletons on the remaining front axis.
+* `Ternary.Scoter.concentration`: nine candidate rank lists for every high plane.
 * `Ternary.Sunbird.all_crossings`: force all transverse minimum intersections to have size 21.
 * `Ternary.Bluejay.only_J`: exclude side crossings at size 78.
 * `Ternary.Juniper.no_centre`: exclude the central crossing at size 78.

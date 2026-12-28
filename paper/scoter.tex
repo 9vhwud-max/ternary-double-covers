@@ -1,0 +1,85 @@
+\clearpage
+\section{Nine possible high sections}\label{app:scoter}
+
+For a cover $B$ put $K(B)=\sum_k k x_k(B)$, counting pair sides.
+Call a plane \emph{high} if it has size $42$ and $K\ge130$.
+Its excess is $K-129$; set the excess to zero on all other planes.
+
+\begin{theorem}\label{th:scoter}
+Let $L$ be a six-dimensional exact double cover of size $78$.
+Write $W=468+K(L)$, let $H$ count its minimum planes and $X$
+sum the excesses of its eighteen planes. Then
+\[
+\begin{array}{cc|cc}
+ W&H& X\text{ at least}&\#\text{ high planes at least}\\\hline
+754&2&4&2\\
+755&2&9&3\\
+755&1&11&4
+\end{array}
+\]
+Every high plane has one of the following nine rank vectors,
+in increasing rank order. The table does not assert existence.
+\[
+\begin{array}{c|rrrrrr}
+ K&a&b&c&t&e&f\\\hline
+132&0&3&8&16&10&5\\
+131&0&3&8&18&7&6\\
+131&0&3&10&13&11&5\\
+130&0&3&8&20&4&7\\
+130&0&3&10&15&8&6\\
+130&0&3&12&10&12&5\\
+130&0&5&7&14&11&5\\
+130&2&0&11&13&11&5\\
+130&2&2&6&17&10&5
+\end{array}
+\]
+Consequently, excluding these nine lists for exact double covers
+in dimension five would imply $f(6)\ge79$.
+\end{theorem}
+
+\begin{proof}
+For now let $a,b,c,t,\ldots,g$ be the ranks of $L$.
+Sum $K(B)$ over the eighteen planes to obtain $\Phi$. Each rank
+$k$ occurrence contributes $k$ on $6-k$ axes and twice $k-1$
+on the remaining $k$ axes. Thus
+\[
+ \Phi=\sum_k k(k+4)x_k,\qquad
+ 4\Phi+32\cdot78+8g=36K(L)+1458+31a+14b+4c .
+\]
+This is an equality of counts, by comparison at the seven ranks.
+Using the star price and $3a+2b\ge6$ gives
+\[
+ 48(W+g)=432\cdot78+3\cdot1458
+ -(135a+94b+60c+24t)-4(3a+2b)\le48\cdot763 .
+\]
+Two thirds of $18a+14b+6c\ge108$ plus seven thirds of the
+point--line price give $19a+14b+4c\ge86$.
+It follows that $\Phi\ge11W-5976$.
+
+Now $a,b,c,t,e,f$ refer to one plane $B$, of size $m$.
+The price $41a+34b+20c+8t\ge390$ and volume $486$ imply
+$2K(B)+a\le6m+12$. In particular the excess $X_B$ is at
+most three. For $m=41$ we have $K(B)=125$ from the minimum
+rank list. Considering $m=41$, $m=42$ and $m\ge43$ separately yields
+\[
+ K(B)+123\le6m+2[m=41]+X_B .
+\]
+Summing gives $\Phi+2214\le6W+2H+X$, hence
+$X+2H\ge5W-3762$. The three remaining $(W,H)$ possibilities
+give the stated lower bounds.
+
+For a high plane we have $f\ge5$ since $m+f\ge47$.
+The two equations for size and volume give
+\[
+ 8(K(B)+f)+17a+10b+4c=1158,\qquad 17a+10b+4c\le78 .
+\]
+Use $a+2b+4c\equiv6\pmod8$ together with
+\[
+ 3a+2b\ge6,\qquad15a+14b+6c\ge90,\qquad6a+4b+3c\ge36 .
+\]
+They leave $(0,3,c)$ with $c=8,10,12$, and
+$(0,5,7),(2,0,11),(2,2,6)$. For each triple the inequality
+on $8f$ bounds $f$ from above; then size and volume determine
+$t,e$. This gives exactly the displayed arithmetic list.
+The last implication uses the unconditional lower bound $78$.
+\end{proof}

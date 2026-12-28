@@ -1296,6 +1296,231 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def caracara():
+    from itertools import product
+    for s,t,j,a,b,c in product((0,1),repeat=6):
+        k=s+t+j+a+b+c
+        h=a+b+c
+        if k==2:
+            assert h+s+2*t*j<=2
+            assert h+2*(t+s)*j<=2
+            assert s*h<=s
+        if k==3:
+            assert (2+s)*h+6*s*t*j<=6
+    assert 130*3+62*17>1442
+    # No search over boxes. Bound every scalar in the single-plane
+    # comparison using volume and the twelve projected occurrences.
+    pool=set()
+    for c in range(17,25,2):
+        for t in range(26):
+            if 5*c+2*t>99: continue
+            for q in range(t+1):
+                for p in range(max(0,12-q),c+1):
+                    if p>=5 and 1348+26*p>80*c+24*t: continue
+                    for line in range(4):
+                        for ed in range(max(0,3-line),2*c-2*p+1):
+                            ER=2*c-2*p-ed
+                            HR=3*(t-q)
+                            for bridges in range(2*HR+1):
+                                if 36+9*c+8*(3-line)+5*ER+6*(HR-(bridges+1)//2)<324:continue
+                                bill=3*line+3-line+3*ed+ER+ed+2*bridges
+                                pool.add((c,t,p,q,line,ed,ER,bridges,bill))
+    assert pool=={(17,7,6,6,0,3,19,0,34)}
+    print("Appendix IV: no points and three lines require >=79 in dimension six; 17>15, 36>34")
+
+
+def bellminer():
+    from itertools import product
+    for d in range(6,24,2):
+        for p,k,star in product(range(30),range(3),range(2)):
+            if (k and p<3) or 2*k>p or (not star and p==1): continue
+            D=(8-2*star) if p else 0
+            U=4*p+(d-2)*(p%2)-D-4*k
+            if not star and p==2:continue
+            assert p+2*(k==1)<=2*k+2*(U//2)
+    for q in range(30):
+        for base in (0,1):
+            n=(12+4*q+3*base)//3
+            assert max(4,n-base)<=4+2*q
+        assert 60+24*q-10*(4+2*q)>=20
+    def rate(p,r,z):
+        return 2*(p//2)-2*(p==3 and (r==4 or z==4))
+    for p,r,z,q in product(range(16),repeat=4):
+        if p+q<12:continue
+        R=rate(p,r,z)+rate(r,p,z)+rate(z,p,r)
+        U=max(6,4*p+4*(p%2)-12,4*r+4*(r%2)-12)
+        A=(12,12,8,0)[int(p>0)+int(r>0)+int(z>0)]
+        B=10*max(U,8 if R<6 else 0)+10*R+24*q-10*A
+        assert B>=192
+        if r+q>=12 and p+r+q>=15: assert B>=244
+    assert (80*15+24*12,80*15+24*14)==(1488,1536)
+    print("Appendix IU: 1492>1488 and 1544>1536. At least seventeen edges at size 78 with 0,3")
+
+
+def bushlark():
+    from itertools import product
+    def g(a,b,c):
+        return 2*(a//2)-2*(a==3 and (b==4 or c==4))
+    # The maximum residue on a support is not needed: 236
+    # is the minimum lower bound after the two projection tests.
+    low=10**9
+    for p,r,z,q in product(range(16),repeat=4):
+        if min(p+q,r+q)<12 or p+r+q<15: continue
+        U=max(6,4*p+4*(p%2)-12,4*r+4*(r%2)-12)
+        R=g(p,r,z)+g(r,p,z)+g(z,p,r)
+        cap=8 if p*r else 12
+        low=min(low,10*U+10*R+24*q-10*cap)
+    assert low==236
+    assert min(10*(4*p+4*(p%2)-12)+20*(p//2)+24*max(0,12-p)-120
+               for p in range(5,30))==204
+    lists=[]
+    for c,t,g6,K in product((13,15),range(79),range(7,23),(286,287)):
+        f=K-303+2*c+t-2*g6
+        e=75-c-t-f-g6
+        if min(e,f)<0 or 6+4*c+8*t+16*e+32*f+64*g6!=1458:continue
+        if 80*c+24*t >= (1472 if K==287 else 1536):
+            lists.append((c,t,e,f,g6,K))
+    assert lists==[(15,12,29,12,7,287),(15,14,26,13,7,286)]
+    print("Appendix IT: front prices 172 and 236; size 78 with 0,3 forces >=15 rank-two boxes")
+
+
+def wattlebird():
+    from itertools import product
+    # Pay once per missing pair. For a strip at most two odd cells
+    # survive per nonexceptional column; one bonus is deducted.
+    for tag in (-1,0,1,2):
+        for col in product(range(4),repeat=3):
+            if all(t==tag or n<=2 for t,n in enumerate(col)):
+                assert sum(col)-(tag>=0)<=6
+    for edges in range(4):
+        cap=(4,6,8,0)[edges]
+        assert cap*(3-edges)<=12
+    def refund(P,q):
+        R=sum(2*(p//2)-2*(p==3 and 4 in P) for p in P)
+        e=int(q==5 and not any(P))
+        A=min((12,12,8,0)[sum(p>0 for p in P)],R+2*q+2*e)
+        v=max(0,24*q+10*R-120,4*q-20*e)
+        assert 10*A+v<=10*R+24*q
+        return v
+    for P in product(range(9),repeat=3):
+        for q in range(17):
+            r=refund(P,q)
+            if P[0]<=4 and P[0]+q>=12:
+                assert r>=112
+    for d in range(4,100,2):
+        assert 20*(d-1)*(2*d+1)+10*d-10*(d+2)*(2*d-1)==20*d*(d-2)
+    assert min(t for t in range(79) if 6*t>=148 and
+               (6+44+8*t-1458)%16==0)==26
+    assert all(t<26 for t in (20,22))
+    print("Appendix IS: projected refund >=112, 26>22, size 78 with 0,3 forces >=13 rank-two boxes")
+
+
+def goose():
+    from itertools import combinations,product
+    from collections import Counter
+    # Vertices 0,1,2,3,4,5 = s,t,j,a,b,c. All possible reciprocal pairs.
+    def match(q):
+        if not q:
+            yield []
+            return
+        for j in q[1:]:
+            for v in match([x for x in q if x not in (q[0],j)]):
+                yield [(q[0],j)]+v
+    def lo(x): return max(0,(x+1)//2)
+    hits=Counter()
+    for centre in (3,5):
+        for root in (2,5):
+            for tail in set(range(6))-{root}:
+                for M in match(sorted(set(range(6))-{root,tail})):
+                    for end in set(range(6))-{tail}:
+                        p=Counter({frozenset(e):4 for e in M})
+                        p[frozenset([tail,end])]=3
+                        E=lambda i,j:p[frozenset([i,j])]
+                        d=[sum(E(i,j) for j in range(6)) for i in range(6)]
+                        assert sum(d)==22 and set(d)<={0,3,4,7}
+                        if any(E(z,c)+3*(c==root)<3 for z,c in [(0,5),(1,centre)]): continue
+                        if 3+E(0,5)+E(1,centre)>8+3*(root==2): continue
+                        if any(d[z]>E(z,c)+E(z,2)+2 or (not E(z,c) and d[z]%2==0)
+                               for z,c in [(0,5),(1,centre)]): continue
+                        hits[root,centre]+=1
+                        t=15-E(0,2)-E(1,2)
+                        if root==5:
+                            assert d[5]==0 and t+4-E(3,4)+11>=27
+                            continue
+                        assert t==15 and E(0,5)+E(1,centre)>=7
+                        def front(b):
+                            return (sum(lo(13-d[x]-d[b]-E(x,b)) for x in (0,1))+
+                                    lo(12-3-d[2]-d[b]-E(2,b)))
+                        w=lambda i:lo(25-3*d[i])
+                        if centre==5:
+                            assert 2*t+front(3)+front(4)+w(5)>=50
+                        else:
+                            star=max(lo(13-d[0]-d[4]),4-E(3,4))
+                            star+=max(lo(13-d[1]-d[4]),4-E(5,4))
+                            assert 2*t+star+lo(5-2*d[2])+w(3)+w(5)>=49
+    for S,T,J,A,B,C in product(range(2),repeat=6):
+        if S+T+J+A+B+C!=3: continue
+        z=2*S*T*J+B*(S+T+J)+C
+        assert z+A<=2 and z+A*(S+T+J)<=2
+    assert hits[5,3] and hits[2,3] and hits[2,5]
+    assert 78==sum([0,3,11,20,26,10,8])==sum([0,3,11,22,21,14,7])
+    print("Appendix IR: two marks excluded with 0,3,11. Triple bills 27>24, 50>48, 49>48")
+
+
+def lapland():
+    from itertools import product
+    n=0
+    for S,T,J,U,V,C,I in product(range(2),repeat=7):
+        for r in range(4):
+            if max(C,I)>r: continue
+            if r==0 and ((U and not T*J) or (V and not S*J)): continue
+            n+=1
+            k=S+T+J+r
+            q=int(J+U+V==0)
+            assert (k<=1)+(k==2)*(S*C+T*I) <= (k==1)*J+(U+V)*(r==1)+q
+            assert (U+V)*(r==0) <= (k==2)*(S+T)*J+(k==3)*S*T*J+U*V*(r==0)
+            assert (U+V)*(1-J)+U*V*((r==0)+J*(r==3))+q+J<=1+U*V
+    assert 2*21-3*12==6 and 78-48-(2*17-6)==2
+    assert 2*12-9==15
+    print(f"Appendix IQ: {n}/512 admissible tests; exterior at most 2, front at least 15")
+
+
+def scoter():
+    for k in range(7):
+        assert (6-k)*k+2*k*(k-1)==k*(k+4)
+        assert 4*k*(k+4)+32+8*(k==6)==36*k+2**k+[31,14,4,0,0,0,0][k]
+        assert 48*(6+k+(k==6))+[147,102,60,24,0,0,0][k]==432+3*2**k
+    assert 432*78+3*1458-1422-24==48*763
+    for w,marks,x in [(754,2,4),(755,2,9),(755,1,11)]:
+        lower=(36*(w-468)+1458+86-32*78-8*(763-w))//4
+        assert lower==11*w-5976 and lower+2214-6*w-2*marks==x
+    rows=[]
+    for a in range(0,43,2):
+        for b in range(43-a):
+            for c in range(43-a-b):
+                if 3*a+2*b<6 or 15*a+14*b+6*c<90 or 6*a+4*b+3*c<36: continue
+                for f in range(5,43-a-b-c):
+                    n=42-a-b-c-f
+                    v=486-a-2*b-4*c-32*f
+                    e,rem=divmod(v-8*n,8)
+                    if rem or e<0 or e>n: continue
+                    t=n-e
+                    K=b+2*c+3*t+4*e+5*f
+                    assert 8*(K+f)+17*a+10*b+4*c==1158
+                    if K>=130: rows.append([a,b,c,t,e,f])
+    assert sorted(rows)==sorted([
+        [0,3,8,16,10,5],
+        [0,3,8,18,7,6],
+        [0,3,10,13,11,5],
+        [0,3,8,20,4,7],
+        [0,3,10,15,8,6],
+        [0,3,12,10,12,5],
+        [0,5,7,14,11,5],
+        [2,0,11,13,11,5],
+        [2,2,6,17,10,5]])
+    print("Appendix IP: excess floors 4, 9, 11; nine necessary 42-box rank lists")
+
+
 def sunbird():
     from itertools import product
     def P(k): return 3*(k==0)+2*(k==1)
@@ -11595,6 +11820,13 @@ if __name__ == "__main__":
     juniper()
     bluejay()
     sunbird()
+    scoter()
+    lapland()
+    goose()
+    wattlebird()
+    bushlark()
+    bellminer()
+    caracara()
     linnet()
     kestrel()
     sora()

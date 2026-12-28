@@ -26,6 +26,48 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维：无点盒且有 3 条线时至少需要 79 个盒子（[附录 IV](paper/caracara.tex)）
+
+**不再限制二阶以上的任何计数。** 若只有 78 个盒子，附录 IU 要求二阶盒至少 17 个，而把三个后轴的需求与前轴同时计费，得到[至多 15 个](Ternary/CaracaraExclude.lean)。两个界矛盾。
+
+[两个最小切片的联合上界](Ternary/CaracaraTwins.lean)对任意前三阶都适用：$209x_0+130x_1+62x_2\le1442$。只有一个最小切片时，最后的临界情形要求三个交叉切片的费用至少为 36，但实际最多只有 34。这一结论没有排除其他点、线计数的 78 盒覆盖。
+
+## 六维 78 盒：两张 15 盒秩表都不可能（[附录 IU](paper/bellminer.tex)）
+
+**无点盒、恰有 3 条线时，二阶盒至少要有 17 个。** 对偶数 $d\ge6$，若二阶盒数量为奇数且至少为 $2d+3$，[新的联合不等式](Ternary/BellminerDouble.lean)将单个大投影和两个相交大投影的附加费用分别提高到 192 和 244。六维代入后所需总费用分别为 1492、1544，而两个候选仅提供 1488、1536。
+
+若旧计数中的未用金额小于 8，就[必有两条相邻边的重数分别为 2 和 4](Ternary/BellminerLight.lean)。这会强制至少 20 个单位的额外损失。[按三边预留总额分组](Ternary/BellminerSplit.lean)后，只有总额低于 6 的支撑才额外收费，避免与大投影重复计算。这还没有排除二阶盒更多的情形。
+
+## 六维 78 盒：将二阶盒数下界从 13 提高到 15（[附录 IT](paper/bushlark.tex)）
+
+**无点盒、恰有 3 条线时，13 个二阶盒也不可能。** 若恰有 15 个，[只剩两种秩分布](Ternary/BushlarkFifteen.lean)：一个最小切片时为 $(0,3,15,12,29,12,7)$，两个时为 $(0,3,15,14,26,13,7)$。
+
+[偶维奇偶补偿](Ternary/BushlarkParity.lean)不再要求 $x_2=2d-1$，对偶数 $d\ge6$ 的任意奇数 $x_2$ 都成立。进一步去除大投影中 $p\le4$ 的假设；[两个相交的大投影](Ternary/BushlarkDual.lean)将必要费用从 172 提高到 236。这里的 15 是条件下界，并非存在性结论。
+
+## 六维 78 盒：排除前三阶为 (0,3,11) 的全部情形（[附录 IS](paper/wattlebird.tex)）
+
+**没有点盒、恰有 3 条线时，六维 78 盒覆盖必须有至少 13 个二阶盒。** [附录 IR](paper/goose.tex) 中最后两个候选也都被排除。若前三阶为 $(0,3,11)$，一个 41 盒切片就[强制至少 26 个三阶盒](Ternary/WattlebirdLift.lean)，而两个候选分别只有 20、22 个。
+
+[任意维数的新不等式](Ternary/WattlebirdGeneral.lean)利用同一三轴支撑可支付的需求有限：把单个投影的付款截到 8 后仍满足全部需求，三个投影合计最多 12。若 $d$ 为偶数、前三阶为 $(0,3,2d-1)$，而一个二阶支撑的计数 $p\le 4$ 与一个包含它的三阶支撑的计数 $q$ 满足 $p+q\ge12$，则[右侧增加 28](Ternary/WattlebirdFront.lean)：$6x_3\ge5d(d-2)+28$。这不排除其他前三阶的 78 盒覆盖。
+
+## 六维 78 盒：排除前三阶为 (0,3,11) 的全部双切片情形（[附录 IR](paper/goose.tex)）
+
+**若没有点盒、恰有 3 条线和 11 个二阶盒，则 18 个切片中恰有一个 41 盒切片。** [七阶计数只剩](Ternary/GooseLists.lean) $(0,3,11,20,26,10,8)$ 或 $(0,3,11,22,21,14,7)$，并且至少四个 42 盒切片要有不少于 130 个双元素侧。
+
+若有两个最小切片，[奇偶性与外部两个位置的限制](Ternary/GooseForced.lean)先迫使三条线沿共同 J 轴。三阶盒至多 24 个，每个至多承担两个计数单位；[同中心](Ternary/GooseEqual.lean)却需要至少 50 个单位，[异中心](Ternary/GooseDistinct.lean)至少需要 49 个。这只排除了上述前三阶下的双切片，不是对全部六维 78 盒的排除。
+
+## 两个交叉切片之外只剩两个位置（[附录 IQ](paper/lapland.tex)）
+
+六维 78 盒中，两个 41 盒切片的交集有 21 盒，其中 9 个只在前部有双元素侧，另有 6 个在共同的 J 轴及三个后轴上都是双元素侧。每个切片都有 17 个盒子在共同 J 轴上取单元素侧，两个切片合计至少占 28 个，而这一类盒子总共至多 30 个。
+
+[仅剩的两个名额](Ternary/LaplandSpare.lean)同时限制点、线和两条中心边。[若无点且恰有三条线](Ternary/LaplandSpokes.lean)，它们必须平行于共同 J 轴或某个切片的中心轴。此结论不要求两个中心相同，也不要求预先给出二阶盒数。
+
+## 归约到五维 42 盒的九种秩分布（[附录 IP](paper/scoter.tex)）
+
+**若六维恰有 78 盒，至少两个五维切片必须恰有 42 盒且双元素侧总数达到 130。** 若只有一个 41 盒切片，这样的 42 盒切片至少有四个。
+
+[对全部 18 片一起计数](Ternary/ScoterEnergy.lean)，每个秩为 $k$ 的母盒贡献 $k(k+4)$。把双元素侧超过 129 的部分只在 42 盒片上计费，三种剩余情形的[总费用下限](Ternary/ScoterNeed.lean)分别为 4、9、11，单片至多 3。每个收费切片的[秩分布限于九行](Ternary/ScoterNine.lean)。这是必要条件，不是可实现性结论；[排除这些五维切片就足以推出六维至少 79 盒](Ternary/ScoterReduction.lean)。
+
 ## 两个最小切片的交集必为四维最优覆盖（[附录 IO](paper/sunbird.tex)）
 
 **若六维 78 盒覆盖有两个不同方向的 41 盒切片，它们的交集恰有 21 盒。** 两个切片的洞都不能落在交线上。这里没有预设中心重合。
@@ -2059,7 +2101,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13899 个声明的公理依赖。11902 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，376 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，897 个仅用 `propext`，9 个仅用 `Quot.sound`，568 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14070 个声明的公理依赖。12066 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，10 个仅用 `Quot.sound`，570 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2086,6 +2128,20 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix IV](paper/caracara.tex) combines [a reverse bound on rank two](Ternary/CaracaraAlone.lean) with the preceding floor: [every six-dimensional double cover with no points and three lines needs at least 79 boxes](Ternary/CaracaraExclude.lean).
+
+[Appendix IU](paper/bellminer.tex) combines [a two-four incidence price](Ternary/BellminerCharge.lean) with [a disjoint budget](Ternary/BellminerSplit.lean) to [rule out both fifteen-edge lists](Ternary/BellminerSeventeen.lean).
+
+[Appendix IT](paper/bushlark.tex) gives [a parity bonus for all odd edge counts](Ternary/BushlarkParity.lean) and [raises the six-dimensional floor with no points and three lines to fifteen rank-two boxes at size 78](Ternary/BushlarkFifteen.lean).
+
+[Appendix IS](paper/wattlebird.tex) [caps payments from concentrated triples in any dimension](Ternary/WattlebirdGeneral.lean) and [rules out both lists](Ternary/WattlebirdExclude.lean): with three lines and no points, size 78 requires at least thirteen rank-two boxes.
+
+[Appendix IR](paper/goose.tex) [excludes all two-plane cases with no points, three lines and eleven rank-two boxes](Ternary/GooseLists.lean), leaving only two rank lists in that stratum.
+
+[Appendix IQ](paper/lapland.tex) leaves [at most two exterior singleton sides](Ternary/LaplandSpare.lean) on the remaining front axis and [restricts the three-line case](Ternary/LaplandSpokes.lean).
+
+[Appendix IP](paper/scoter.tex) forces [at least two sections of size 42 with 130 or more pair sides](Ternary/ScoterNeed.lean), each with [one of nine rank lists](Ternary/ScoterNine.lean).
 
 [Appendix IO](paper/sunbird.tex) proves that [every crossing has size 21](Ternary/SunbirdIntersection.lean), via incompatible bounds of 38 and 37 on the same supports.
 
