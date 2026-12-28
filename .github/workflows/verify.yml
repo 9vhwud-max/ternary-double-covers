@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11064
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11109
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1939,8 +1939,18 @@ jobs:
           grep -Fxq "'Ternary.Bowerbird.shift_changes' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Bowerbird.shift_pin' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Bowerbird.single_fixed' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12982
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12982
+          grep -Fxq "'Ternary.Fulvetta.expand' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.avoid_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.pair_zero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.origin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.project' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.transport_swing' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.transport_edge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.pair_eq' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.varies_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fulvetta.samples' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 13037
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 13037
 
   independent-checks:
     runs-on: ubuntu-latest

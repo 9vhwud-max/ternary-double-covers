@@ -1242,6 +1242,35 @@ def blackcap_sets():
     return sets
 
 
+def fulvetta():
+    from itertools import product,permutations
+    def facts(rows):
+        d=len(rows[0])
+        assert all(sum(all(v!=w for v,w in zip(x,a)) for a in rows) in (0,2)
+                   for x in product('012',repeat=d))
+        active=sum(len(set(column))>1 for column in zip(*rows))
+        broad=sum(all(len({a[j] for a in rows if a[i]==v})>=2 for v in '012')
+                  for i,j in permutations(range(d),2))
+        return len(rows),active,broad
+    a=facts('200 112 120 002 021 211'.split())
+    b=facts(['%d%d%d%d'%(x,y,(x+y)%3,(x-y)%3) for x,y in product(range(3),repeat=2)])
+    assert (a,b)==((6,3,6),(9,4,12))
+    # Three scalar operations after suppressing constant columns.
+    S=[set() for _ in range(33)]
+    for r in range(1,len(S)):
+        if r==1:S[r].add((3,0))
+        if r==4:S[r].add((9,12))
+        if r>=3:S[r].add((2*r,r*(r-1)))
+        for j in range(1,r):
+            S[r].update((m+n-2,u+v) for m,u in S[j] for n,v in S[r-j])
+        for n,e in S[r]:
+            k=n-r
+            assert k>=2 and (k!=2 or e==0)
+            assert e<=min(k*(k-1),r*(r-1))
+            assert n<=2*r or (r,n) in ((1,3),(4,9))
+    print('HB: two sharp profiles',a,b,'; numerical join profiles through rank 32',sum(map(len,S)))
+
+
 def bowerbird():
     from itertools import combinations_with_replacement as comb
     # Four targets; repeat each nonempty fan if needed. Test the
@@ -10567,6 +10596,7 @@ if __name__ == "__main__":
     babbler()
     bustard()
     bowerbird()
+    fulvetta()
     linnet()
     kestrel()
     sora()

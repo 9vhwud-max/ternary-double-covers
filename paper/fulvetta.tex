@@ -1,0 +1,98 @@
+\clearpage
+\section{Two falling squares for the same panel}\label{app:fulvetta}
+
+The estimate of Appendix~\ref{app:raven} used the number
+of pair positions, including those that never change.
+For star prices it is important to separate variation
+from width. In fact a panel near its minimum possible
+order has few available arcs even when it varies on
+many coordinates.
+
+\begin{theorem}\label{th:fulvetta}
+In a nonempty panel with point multiplicities zero or
+two, let $n$ be the number of occurrences, $\ell$ the
+number of columns that are not constant, and $e$ the
+number of ordered arcs of Appendix~\ref{app:curassow}.
+Then $\ell+2\le n$, and $n\le 2\ell$ except for the
+three possible pairs
+\[
+                 (\ell,n)=(0,2),\ (1,3),\ (4,9).
+\]
+Writing $q=n-\ell$, we have
+\[
+       e\le\min\{\ell(\ell-1),q(q-1)\},\qquad
+       q=2\ \Longrightarrow\ e=0.
+\]
+In particular $e\le \lfloor n/2\rfloor(\lfloor n/2\rfloor-1)$.
+At order six, any positive arc count requires precisely
+three varying columns and is at most six.
+\end{theorem}
+
+\paragraph{From sides to words.}
+Replace a common singleton with letter $v$ by the common
+pair omitting $v$. In the new trial at this position
+the letter $v$ kills all boxes; either other letter
+behaves as the old $v$. Thus point multiplicities remain
+zero or two. In the resulting omission words count a
+column if two rows differ there, and an ordered pair of
+distinct columns if every pair of prescribed letters
+can be simultaneously avoided by one row.
+
+The former count equals $\ell$. The latter equals $e$:
+the avoidance condition forces both columns to vary,
+so both were pair columns originally. Now apply the
+full-square equivalence of Appendix~\ref{app:bustard}
+in both directions. In particular $e\le\ell(\ell-1)$
+by counting off the diagonal.
+
+\paragraph{The second square.}
+Use the dissection of Appendix~\ref{app:tilia} on the
+actual words. Erasing a constant column changes neither
+count. In a split the coordinates are divided into $J,K$
+and the rows into $A,B$ with $A$ fixed on $K$ and $B$
+fixed on $J$. Writing $x\in A$, $y\in B$ for the two
+anchors, the child on $J$ has rows $A$ with $y$ adjoined.
+It therefore has the very same one- and two-column
+projections on $J$ as the parent. The reverse assertion
+holds on $K$. And no edge crosses between them: on one
+column in each part prescribe the fixed letter of $B$
+and that of $A$, respectively. No word avoids both.
+Consequently the child values satisfy
+\[
+             n=n_1+n_2-2,\qquad
+             \ell=\ell_1+\ell_2,\qquad e=e_1+e_2 .
+\]
+In particular $h=n-\ell-2$ is additive.
+
+The terminal point and triangle have $h=e=0$. In a live
+complete block with at least two coordinates, use
+Appendix~\ref{app:junco}. In the normal case $n=2\ell$
+with $\ell\ge3$, and in the exceptional case
+$(\ell,n)=(4,9)$. In both cases $h\ge1$ and
+$e\le(h+2)(h+1)$. Define $g(0)=0$ and
+$g(h)=(h+2)(h+1)$ for positive integers. For $a,b>0$,
+\[
+                   g(a+b)-g(a)-g(b)=2ab-2\ge0 .
+\]
+This proves $h\ge0$ and $e\le g(h)$ under all joins.
+Taking the smaller square proves the half-order bound.
+
+For the upper bound on $n$, first remove constant
+columns, leaving exactly $\ell$ live ones. In the
+decomposition on $r$ coordinates the order is at most
+$2r$ except for the three pairs in the theorem: this is
+immediate at the leaves, an idle coordinate adds two
+units of capacity, and a join of two positive-dimensional
+children removes two occurrences while each child can
+exceed twice its dimension by at most one.
+
+\paragraph{Sharp tests.}
+The six words of Appendix~\ref{app:raven} have
+$(n,\ell,e)=(6,3,6)$, attaining both squares. The nine
+words $(x,y,x+y,x-y)$ over the ternary field give
+$(9,4,12)$, showing that the last order exception is
+necessary. The Lean checks use the actual boxes in
+both instances. The separate script also closes the
+numerical leaf profiles under joins through 32 varying
+columns, without assuming that every numerical profile
+is physically realizable.
