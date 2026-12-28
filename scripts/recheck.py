@@ -1242,6 +1242,24 @@ def blackcap_sets():
     return sets
 
 
+def blackbird():
+    # Multiplicities on a fixed rear letter are 2 modulo 4.
+    from itertools import product
+    margins = [p for p in product(range(7),repeat=3)
+               if sum(p)==6 and all((18-t)%4==0 for t in p)]
+    assert margins==[(2,2,2)]
+    lines = [p for p in product(range(3),repeat=3)
+             if sum(p)==2 and all((6-t)%2==0 for t in p)]
+    assert len(lines)==3 and all(2 in p for p in lines)
+    cells = list(product(range(3),repeat=2))
+    squares = [{p for p in cells if all(x!=y for x,y in zip(p,b))} for b in cells]
+    assert min(len(x&y) for x in squares for y in squares)==1
+    point_rows = [(a,b,c,d) for a,b,c,d in product(range(13),[0,3],[0,4],range(7))
+                  if (b,c) in ((0,0),(3,4)) and a+2*b+4*c+8*d==54 and a+2*b==6]
+    assert point_rows==[(0,3,4,4),(6,0,0,6)] and 8*2==4*4
+    print("Appendix HH: solid margins, line profiles, and points per rear word",margins,len(lines),4)
+
+
 def grouse():
     pattern = {4:3, 3:4, 7:4, 24:12, 15:6, 23:6, 31:6}
     y = [sum(n for x,n in pattern.items() if x.bit_count()==k) for k in range(6)]
@@ -10761,6 +10779,7 @@ if __name__ == "__main__":
     chough()
     chickadee()
     grouse()
+    blackbird()
     linnet()
     kestrel()
     sora()

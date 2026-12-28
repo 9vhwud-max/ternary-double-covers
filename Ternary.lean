@@ -285,10 +285,12 @@ import Ternary.CurrawongSix
 import Ternary.ChoughOrientation
 import Ternary.ChickadeeAlone
 import Ternary.GrouseFull
+import Ternary.BlackbirdDiagonal
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Blackbird.diagonal`: determine the rear words of all twelve point occurrences in a minimum plane.
 * `Ternary.Grouse.no_full`: exclude every full direction in dimension six at size 78.
 * `Ternary.Chickadee.alone`: exclude transverse marks on a full direction at size 78.
 * `Ternary.Chough.orientation`: the doubled direction of a size-78 six-cube can only see other minimum sections in the J positions.

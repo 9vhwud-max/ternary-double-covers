@@ -1,0 +1,54 @@
+\clearpage
+\section{A repeated diagonal inside a minimum plane}\label{app:blackbird}
+
+The support table of Appendix~\ref{app:thorn} says where
+the pair sides occur. The following conclusion concerns actual
+letters on the other sides, and does not require size $78$.
+
+\begin{theorem}\label{th:blackbird}
+Let a letter plane of a six-dimensional double cover have size
+$41$. Take its two $J$ coordinates $t,j$ as the front of the
+plane, and call the other three coordinates $a,b,c$ in any
+order. The twelve projected boxes with support $\{t,j\}$
+use exactly three words on $a,b,c$, each occurring four times.
+These three words are a transversal: the letters in each column
+are all distinct.
+\end{theorem}
+
+\begin{proof}
+A parent paired on the cut axis still contributes just once
+to this plane. Call $a,b,c$ the rear, and refer to a box with
+rear rank zero as a point, irrespective of its two front sides.
+The table makes both front sides of every point pairs.
+
+\paragraph{Marginal saturation.}
+Over a fixed front cell let $n_k$ count rear-rank $k$
+occurrences. By simultaneous pinning of the two small ranks
+in Appendix~\ref{app:kestrel}, $(n_1,n_2)$ is either $(0,0)$
+or $(3,4)$. The pinning uses just the one minimum plane.
+The sum of $n_1$ over the nine cells is three, so there is
+one cell of the latter kind, called the hole. The equation
+$n_0+2n_1+4n_2+8n_3=54$ implies $n_0+2n_1\ge6$.
+Its sum is $4\cdot12+2\cdot3=54$, so equality holds at every
+cell. Thus no point reaches the hole; at every other cell there
+are six points and only fully paired rear boxes besides them.
+
+\paragraph{Line parity.}
+In such a nonhole cell, fix any letter of $a$. The double area
+is $18$, and a fully paired rear box contributes either zero
+or four. The number of points at this letter is therefore at
+least two. The three counts sum to six, so each is two.
+Fixing also a letter of $b$ leaves double length six.
+Every fully paired box contributes either zero or two.
+Thus the two points with the prescribed $a$ letter have
+the same $b$ letter. They have the same $c$ letter as well.
+
+\paragraph{Transport.}
+Any two of the twelve projected boxes share a front cell,
+since two two-element subsets of three letters intersect on
+each axis. Thus agreement on $a$ implies agreement on both
+$b$ and $c$ even for boxes initially seen in different cells.
+There are $8\cdot2=16$ incidences per $a$ letter, and each
+box contributes four. Hence there are four occurrences per
+word. The same count on both other axes proves transversality.
+\end{proof}
