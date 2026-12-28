@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三个模板不再要求统一顺序（[附录 GH](paper/oilbird.tex)）
+
+把普通盒分成逐点偶覆盖的组。若每组符合三个模板之一，则对任意维数、任意掩码、任意非空组数 $b$，[总成本至少是](Ternary/OilbirdCover.lean) $2^d+b$。特别地，普通盒相交图恰有三个分量且各为团时，至少要 $2^d+3$ 个盒子。
+
+[新方法](Ternary/OilbirdGame.lean)允许在不同分支选择不同的下一刀。三个标签中取两个状态相同的，若自由坐标集合不同，就切一个恰好只在其中一个模板上自由的坐标。若两集合相同，则先切共同固定的位置，直到两个标签可以合并。附录 FX 的固定顺序判据对 `AAAA, AAss, ssAA` 的所有排列都失效，新证明仍然适用。这三个模板确实出现在[四维等号例子](Ternary/OilbirdActual.lean)中：14 个普通盒加 5 个掩码，恰好等于 $2^4+3$。
+
+因此，只要普通盒非空而总成本不超过 $2^d$，就必有[四个两两不交的普通盒，或相邻点上的换盒结构](Ternary/OilbirdFour.lean)。另有[三维反例](Ternary/OilbirdWarm.lean)说明为什么不能把三个标签一开始都当成已发出的例外；它不是原猜想的反例。
+
 ## 不共享时彻底排除六盒情形（[附录 GG](paper/noddy.tex)）
 
 若普通盒非空，每个富坐标有至多 6 个普通盒在该轴取单元素侧，并且没有普通盒在两个富坐标上同时取单元素侧，则混合覆盖必有[严格下界](Ternary/NoddyClose.lean)
@@ -1684,7 +1692,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12077 个声明的公理依赖。10376 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，299 个仅用 `propext` 和 `Quot.sound`，133 个仅用 `propext` 和 `Classical.choice`，732 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12123 个声明的公理依赖。10399 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，304 个仅用 `propext` 和 `Quot.sound`，139 个仅用 `propext` 和 `Classical.choice`，744 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1711,6 +1719,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GH](paper/oilbird.tex) proves the [additive bound for three arbitrary templates](Ternary/OilbirdCover.lean) by adapting the coordinate order after the cut. A nonempty deficient cover needs [four disjoint ordinary occurrences or an adjacent change of partners](Ternary/OilbirdFour.lean).
 
 [Appendix GG](paper/noddy.tex) proves the [strict bound at six](Ternary/NoddyClose.lean) for disjoint singleton classes on the rich axes. A [nonpoint estimate](Ternary/NoddyInduct.lean) and an odd-window bound cancel the unrestricted number of all-pair masks after projection.
 

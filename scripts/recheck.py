@@ -1242,6 +1242,66 @@ def blackcap_sets():
     return sets
 
 
+def oilbird():
+    """Check the adaptive strategy, six fixed-order failures, and the all-warm barrier."""
+    from itertools import product, combinations
+    from functools import lru_cache
+    @lru_cache(None)
+    def visit(cols, state, forced=None):
+        if not cols:
+            return True
+        i, j = forced or next((i, j) for i, j in combinations(range(3), 2)
+                    if (state >> i) % 2 == (state >> j) % 2)
+        pair = (1 << i) | (1 << j)
+        cuts = [k for k, v in enumerate(cols) if (v & pair).bit_count() == 1]
+        keep = (i, j) if not cuts else None
+        if not cuts:
+            cuts = [k for k, v in enumerate(cols) if v & pair == 0]
+        if not cuts:
+            # This pair is now identical (all slots free). First spend
+            # fixed slots of the remaining label, then common free slots.
+            return all((v & pair) == pair for v in cols)
+        k = cuts[0]
+        v = cols[k]
+        rest = cols[:k]+cols[k+1:]
+        return ((state & v).bit_count() <= 1 and visit(rest, state, keep)
+                and visit(rest, state ^ v, keep))
+    good = sum(visit(cols, state) for cols in product(range(8), repeat=4)
+               for state in range(7))
+    assert good == 28672
+    def static(X, Y):
+        return all(not (X[k] and Y[k] and any(X[:k]) and any(Y[:k]))
+                   or X[k+1:] == Y[k+1:] for k in range(4))
+    for F in combinations(range(4), 2):
+        e = [1]*4
+        f = [int(i in F) for i in range(4)]
+        g = [1-i for i in f]
+        assert not (static(e, f) and static(e, g))
+    words = set(product(range(4), repeat=3))
+    palette = [set(product(*[({0, 3} if t == i else {0, 1, 2}) for t in range(3)]))
+               for i in range(3)]
+    inks = [set(product({i, 3}, repeat=3)) for i in range(3)]
+    inks.append(set(product({1, 2}, repeat=3)))
+    family = palette+inks
+    assert (len(family) == 7 and set.union(*family) == words and
+            all(set.union(*(family[:i]+family[i+1:])) != words for i in range(7)))
+    points = list(product('012', repeat=4))
+    def region(word):
+        return {x for x in points if all(dict(s=t=='0', u=t=='1').get(s,t!=s)
+                for t,s in zip(x,word))}
+    half = ['01','02','10','20']
+    ords = [[r+'01' for r in half[1:]]+['01'+r for r in half[1:]],
+            [r+'ss' for r in half], ['ss'+r for r in half]]
+    boxes = [[region(b) for b in group] for group in ords]
+    masks = [region(b) for b in 'ssss s0s0 s00u 0us0 0u0u'.split()]
+    for p in points:
+        v = [sum(p in b for b in g) for g in boxes]
+        assert set(v) <= {0,2} and sum(v)+2*sum(p in b for b in masks) == 2
+    assert all(x & y for g in boxes for x,y in combinations(g,2))
+    assert sum(map(len,boxes))+len(masks) == 2**4+3
+    print('GH: 14+5; three-label games:', good, 'static failures: 6; all-warm cover: 7/8')
+
+
 def noddy():
     """Check the eighth-unit table and replay a dense six-entry configuration."""
     from itertools import product
@@ -9641,6 +9701,7 @@ if __name__ == "__main__":
     motmot()
     mynah()
     noddy()
+    oilbird()
     linnet()
     kestrel()
     sora()

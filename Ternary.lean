@@ -259,10 +259,12 @@ import Ternary.LyrebirdSharp
 import Ternary.MotmotShare
 import Ternary.MynahFork
 import Ternary.NoddyClose
+import Ternary.OilbirdSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Oilbird.three_templates`: adapt the next coordinate after the star branch; give separate credits to all nonempty groups.
 * `Ternary.Noddy.six_separate`: combine nonpoint potentials and odd-neighbour pressure to eliminate separate sixes.
 * `Ternary.Mynah.strong_account`: sharpen the six-entry price and transfer it to a common set.
 * `Ternary.Motmot.account`: transfer simultaneous limits on indegree and outgoing repair prices.

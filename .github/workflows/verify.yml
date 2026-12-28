@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10376
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10399
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1722,8 +1722,31 @@ jobs:
           grep -Fxq "'Ternary.Noddy.table_zero' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Noddy.table_one' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Noddy.table_two' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12077
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12077
+          grep -Fxq "'Ternary.Oilbird.actual' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.components' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.stay' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.compose' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.under' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.switch' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.rear' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.reorder' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.carry_fill' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.no_static' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.weaker' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.carry_groups' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.carry_cost' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.elevated' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.expose' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.fix_front' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.heads' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.fitting' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.drop_cold' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.cool' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.triple_move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Oilbird.complete_inks' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12123
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12123
 
   independent-checks:
     runs-on: ubuntu-latest

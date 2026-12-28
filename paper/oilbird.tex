@@ -1,0 +1,132 @@
+\clearpage
+\section{Adaptive cuts for three templates}\label{app:oilbird}
+
+The two-template argument of Appendix~\ref{app:goldcrest}
+chooses a common order at the outset. With a third template,
+the order used below depends on the branch taken. In particular
+it may be necessary to move a coordinate \emph{after} some
+exceptions have been issued.
+
+\begin{theorem}\label{th:oilbird}
+In a mixed cover, divide the ordinary list into individually
+even groups. Suppose that each group fits one of three
+templates of Appendix~\ref{app:flycatcher}. For $b$ nonempty
+groups the cost satisfies
+\[
+                       |A|+|M|\ge 2^d+b .
+\]
+There is no restriction on the three templates, or on how
+often they are used. In particular the additive bound holds
+for three isolated cliques in the ordinary intersection graph.
+\end{theorem}
+
+\paragraph{Accounting for each label.}
+Use the groups and sheet exceptions of
+Appendix~\ref{app:flycatcher}. Recall that a sheet admits two
+cuts on a fixed side and all three letters, but not the star,
+on a free slot. A group fits if all its boxes use the prescribed
+sides in fixed slots and pairs in free slots.
+
+Give each of the three labels one of two states. A cold label
+is available for groups; a warm label is available for sheets.
+Each nonempty group must fit a cold label and each sheet must
+equal a warm label. There is no requirement that a label be
+used. Write $a$ for the number of nonempty groups now present,
+$q$ for the remaining cost and $R$ for the list of sheets.
+As before, require every window outside the sheets to pass
+a test: a mask or ordinary mark, or a nonzero second bit of
+the trace total in some group. We seek
+\begin{equation}\label{eq:oilbird}
+                         2^r+a\le q+|R|
+\end{equation}
+in the remaining $r$ coordinates.
+
+Choose a coordinate where at most one warm label is free.
+On a letter keep all the states. On a star toggle the state
+of every label free there, leaving fixed labels alone.
+Indeed a group using a free slot disappears on a star and can
+issue its remaining template as an exception: a tail mark
+witnesses membership of the lost test in that sheet. Groups
+using fixed slots cannot incur a loss. A previously warm
+label free on this coordinate has no surviving sheet on the
+star branch, so it may safely become cold.
+
+Merge duplicate sheets before making this cut. The old sheets
+give at most $2|R|+1$ copies across the children. New sheets
+cost at most $\sum_u a_u-2a$ by the three-colour argument of
+Appendix~\ref{app:flycatcher}. Thus summing the four child
+bounds gives
+\[
+                 2(2^r+a)\le 2(q+|R|)+1,
+\]
+which proves~\eqref{eq:oilbird} by integrality. At $r=0$
+each nonempty group has at least two occurrences, and in
+the absence of any group one needs a mask or a sheet.
+Reordering at a node moves every box and every sheet together;
+the tests pull back by the inverse coordinate permutation.
+
+\paragraph{Choosing the cut.}
+We prove the estimate whenever at least one label is cold.
+Select two labels in the same state, possible among three.
+If their sets of free coordinates differ, cut a coordinate
+free in exactly one of them. There is at most one warm free
+label: if the chosen pair is warm then the third label is
+cold. The letter children still have a cold label. On a star
+the chosen pair now have opposite states, so again a label
+is cold. Induction applies in every child.
+
+If the two free sets coincide, keep that pair together, even
+if all three labels should become warm. Process coordinates
+fixed in both of the chosen templates. They stay in the same
+state and their remaining free sets still agree. When these
+fixed slots are exhausted the two remaining templates are
+identical. This leaves at most two distinct templates. Place
+their common free coordinates last. Now the static ordering
+test of Appendix~\ref{app:flycatcher} works even with both
+templates already available as exceptions, since their suffixes
+agree whenever they are both free. This proves the auxiliary
+case. At the root take all labels cold with $R$ empty; the
+mixed equation supplies the tests.
+
+\paragraph{Physical obstruction.}
+For three isolated cliques the individual multiplicities are
+zero or two, and each clique fits a template by
+Appendix~\ref{app:goldcrest}.
+More generally, if the ordinary list is nonempty and cost
+is at most $2^d$, then either four ordinary occurrences are
+pairwise disjoint or the adjacent-point alternative in
+Theorem~\ref{th:goldcrest} holds. Indeed, without an induced
+three-vertex path the intersection relation is transitive.
+Removing the neighbours of one occurrence together with itself
+leaves at most two cliques if there are no four disjoint
+occurrences. The theorem gives a contradiction. An induced
+path gives the adjacent points as before.
+
+\paragraph{Two checks on the method.}
+Write $A$ for a free slot, $s$ for a fixed singleton. For
+$AAAA,AAss,ssAA$ the old pairwise test fails in every common
+order. At the second free slot of whichever short head finishes
+first, its suffix differs from that of the long head. There is an actual sharp example with
+exactly these heads. Write pair sides by omission and let
+$s=\{0\}$, $t=\{1\}$. The three ordinary cliques are
+\[
+\begin{array}{c|llllll}
+ AAAA&0201&1001&2001&0102&0110&0120\\
+ AAss&01ss&02ss&10ss&20ss\\
+ ssAA&ss01&ss02&ss10&ss20
+\end{array}
+\]
+and the masks are $ssss,s0s0,s00t,0ts0,0t0t$. The groups
+are pairwise separated. Direct verification of the 81 point
+equations gives equality $14+5=2^4+3$.
+
+One cannot start with three \emph{arbitrary warm} labels.
+In dimension three take $s=\{0\}$ and the sheets $sAA,AsA,AAs$.
+Use no ordinary groups and just four masks: the three constant
+singleton words and the word with every side $\{1,2\}$.
+At least two stars guarantee a mark from a constant singleton
+word. Exactly one star puts the window in the corresponding
+sheet. With no stars a zero gives sheet membership; otherwise
+the last mask marks. Hence all tests pass, yet $4+3<8$ in
+\eqref{eq:oilbird}. This is a failure of the auxiliary inequality
+with three initial debts, not a counterexample to the conjecture.
