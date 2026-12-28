@@ -1,0 +1,104 @@
+\clearpage
+\section{A three-coordinate test for panels}\label{app:curassow}
+
+We localize the discarded half-units of
+Appendix~\ref{app:railbird} using only the original side
+tables. In a panel $C$ write $i\to j$ if, for \emph{each}
+letter $v$, the occurrences omitting $v$ on $i$ use at
+least two distinct sides on $j$. Put
+\[
+  H(C)=\{j:\ \exists\,i<j<k\text{ with }i\to j
+                              \text{ and } i\to k\}.
+\]
+The two tests on $j$ and $k$ use the same source $i$.
+The witnesses to variation need not be the same boxes.
+
+\begin{theorem}\label{th:curassow}
+For every nonempty partial-double panel $C$ in any order
+one has $J(b_C)=|C|-1$. A half-unit can be discarded at
+position $j$ after a prefix of any cuts only if $j\in H(C)$.
+
+In particular, suppose the ordinary list of a mixed cover
+is divided into $b$ nonempty even panels $C$. If the sets
+$H(C)$ are pairwise disjoint in some order then
+$K\ge 2^d+b$. This holds in particular for an arbitrary
+number of clique components meeting the test.
+\end{theorem}
+
+The test needs no enumeration of windows. It permits overlap
+of the varying columns and even of the interacting pairs.
+For instance a common first or last coordinate cannot by
+itself violate the condition. A violation requires two
+groups with a common \emph{middle} position.
+
+\paragraph{Low bits.}
+The low bit $g$ of the trace total of any list restricts to
+the low bit of its cut list, since the extra term at a star
+is even. Its sum along a four-cut line is even, since before
+reduction the star total is the sum of the three letter totals.
+Thus $g(w)\le J(g)$ at every window: a one gives at least two
+nonzero children, and induction applies. For panels, including
+their projected rows, $J(g)\le1$ by the preceding appendix.
+Consequently a nonzero low bit on a panel saves exactly one.
+
+\paragraph{Exactness on the high bit.}
+For a partial double in dimension zero the claim is immediate.
+A fixed singleton column doubles the sum of the child savings
+and repeats the same projection twice. At a pair column with
+no variation, the two nonempty children repeat the projection,
+and the star is zero. Suppose the pair column varies. Two
+occurrences with distinct omissions have a common tail mark:
+at a pair slot take a common letter, and at a singleton take
+the star. At each of the three leading letters at least one
+of the two marks survives. On a partial-double panel such a
+mark forces the second bit to be one, by
+Appendix~\ref{app:rosefinch}. The three even trace totals
+are therefore all two modulo four, so the star has second
+bit one as well. Its signal is the nonzero low bit of the
+row and saves exactly one. The three letter children have
+total length $2|C|$; by induction they save $2|C|-3$
+in all. Including the star gives $2|C|-2$. In each case no
+half-unit is lost at the current node.
+
+\paragraph{Two open positions.}
+Call a position open for a Boolean signal if no one side has
+its two marked cuts containing the projection of the support
+there. Suppose a panel low bit discards a half-unit. Its
+child savings are all zero or one and their sum is at most
+three. A sum of one is impossible: the parent would have
+saving zero despite a nonzero child. Hence three children
+are nonzero, and the current position is open.
+
+A strictly later position must also be open. Otherwise all
+children are supported in the same mark rectangle $R$:
+choose a containing side independently at each later
+position. For $r$ positions left, $|R|=2^r$, while a child
+of saving one has mass at least $2^r$. Thus each nonzero
+child is exactly the indicator of $R$. At any point of $R$
+the line sum would be three, a contradiction. Both open
+positions in a restriction are open in the unrestricted
+signal.
+
+\paragraph{Returning to the side table.}
+Follow a prefix up to a discarded half-unit. Letters and
+stars at fixed singleton slots simply give partial-double
+subpanels, or zero. By exactness the path must have taken
+a star at some pair slot $i$ before position $j$. Take the
+first such slot. The signal there becomes the low bit of
+the projected row. The preceding argument gives open
+positions $j,k$ in this low bit with $j<k$.
+
+At every one of this low bit there is a tail mark in each
+omission class at $i$, by the three-colour witness of
+Appendix~\ref{app:flycatcher}. If one class used a fixed
+side at $j$, all those windows would mark that side there,
+contrary to openness. The same holds for $k$. Passing
+back through the earlier restrictions only adds occurrences;
+thus $i\to j$ and $i\to k$ in $C$ itself.
+
+With disjoint middle sets we now have at most one half-unit
+at every node, so Theorem~\ref{th:railbird} finishes the proof.
+For the graph statement distinct ordinary components have
+disjoint supports and each clique gives a panel by
+Appendix~\ref{app:bluethroat}. The independent audit checks
+3319 half-units over 126 orders on three all-pair examples.

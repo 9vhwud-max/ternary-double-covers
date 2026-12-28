@@ -1242,6 +1242,44 @@ def blackcap_sets():
     return sets
 
 
+def curassow():
+    from itertools import permutations
+    a='1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()
+    b='200 112 120 002 021 211'.split()
+    j=[s+b[0] for s in a[1:]]+[a[0]+s for s in b[1:]]
+    count=0
+    def broad(words,i,j):
+        return all(len({s[j] for s in words if s[i]==x})>=2 for x in '012')
+    def check(words):
+        nonlocal count
+        d=len(words[0])
+        arcs={(i,j) for i in range(d) for j in range(d) if broad(words,i,j)}
+        def visit(B,pos,star):
+            nonlocal count
+            if not B:
+                return 0
+            if pos==d:
+                return (len(B)%2 if star is not None else len(B)//2)
+            n=sum(visit([s for s in B if s[pos]!=c],pos+1,star) for c in '012')
+            if star is None:
+                n+=visit(B,pos+1,pos)
+                assert n%2==0
+            if n%2:
+                assert n==3 and (star,pos) in arcs
+                assert any((star,k) in arcs for k in range(pos+1,d))
+                count+=1
+            return n//2
+        assert visit(words,0,None)==len(words)-1
+    orders=0
+    for w in [a,b,j]:
+        for ix,o in enumerate(permutations(range(len(w[0])))):
+            if len(w)==13 and ix%53:
+                continue
+            check([''.join(s[i] for i in o) for s in w])
+            orders+=1
+    print('GR: checked orders',orders,'discarded half-units',count)
+
+
 def railbird():
     from itertools import product
     # All Boolean inputs on the four cuts, then a 2D mark against an XOR of two marks.
@@ -10120,6 +10158,7 @@ if __name__ == "__main__":
     wheatear()
     bluethroat()
     railbird()
+    curassow()
     linnet()
     kestrel()
     sora()

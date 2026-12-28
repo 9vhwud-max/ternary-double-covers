@@ -269,10 +269,12 @@ import Ternary.WaxwingRecover
 import Ternary.WheatearDeficit
 import Ternary.BluethroatExact
 import Ternary.RailbirdTest
+import Ternary.CurassowSparse
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Curassow.locate`: prove exact savings on panels and locate every lost half-unit between two witnesses.
 * `Ternary.Railbird.collision`: track simultaneous half-unit losses and prove a whole-unit saving gap for each panel and each short partial double.
 * `Ternary.Bluethroat.component`: prove the residue-corrected bound for arbitrary cliques and small components and determine the only positive overrun through thirteen.
 * `Ternary.Wheatear.rigidity`: prove a quantitative non-panel gap at thirteen and count the genuinely over-budget components.
