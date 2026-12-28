@@ -1,0 +1,82 @@
+\clearpage
+\section{No full direction at order 78}\label{app:grouse}
+
+\begin{theorem}\label{th:grouse}
+In a six-dimensional exact double cover with $78$ boxes no
+direction has three sections of size $41$. Equivalently, each
+direction $i$ satisfies $D_i\ge124$.
+\end{theorem}
+
+\begin{proof}
+Assume $s$ is full. By Appendix~\ref{app:chickadee} the other
+five directions have $D_i\ge126$. Using
+Appendix~\ref{app:curlew} for the upper bound gives
+\[
+   753\le W\le755,\qquad 627+D_i\le W\quad (i\ne s).
+\]
+Write $p,q,r,l,g$ for the numbers of parents paired on $s$
+of ranks $2,3,4,5,6$, respectively. A parent paired on $s$
+appears in exactly two of the three planes, with rank lowered
+by one. There are no rank-zero projections; in particular all
+rank-one parents are singleton at $s$. The rank vector of each
+plane is $(0,3,16,4,12,6)$. Thus
+\[
+ p+q+r+l+g=123-78=45,\qquad
+ x_1+2p=9,\quad (x_2-p)+2q=48.
+\]
+Since $x_1\ge3$, we have $p\le3$; also $q\le24$.
+The sum of projected ranks gives
+$375=W-6\cdot78-45+p+2q+3r+4l+5g$, or
+\begin{equation}\label{eq:grouse}
+             W+g=708+3p+2q+r .
+\end{equation}
+
+\paragraph{A shared rank-four parent.}
+If $r\ge5$, any two planes share a rank-four parent
+paired at $s$. In fact there are just $12-2r$ singleton
+parents of rank three and the two planes need eight rank-three
+projections. Without sharing they could supply at most
+$12-2r+r<8$. Each such shared parent specifies the $J$ pair in
+both planes: it is exactly the complement of the projected
+rank-three support. This would align the $J$ pairs of all three
+planes, contrary to Appendix~\ref{app:chickadee}. So $r\le4$.
+
+\paragraph{A common omission.}
+Choose $i\ne s$ outside the $J$ pairs of the first two planes;
+there are only four positions to avoid among five. A rank-five
+parent missing $i$ would be paired at $s$ and hence meet one
+of these two planes. But every rank-four projection includes
+all three non-$J$ positions. Thus $N_i=0$. The one-axis
+inequality now implies $W+2g\ge627+141=768$, whence $g\ge7$
+and $W+g\ge761$. By~\eqref{eq:grouse},
+\[
+  1\le p,\qquad 20\le q,\qquad W\le714+2q .
+\]
+
+\paragraph{A rank-two parent pins the last column.}
+Take one of the $p$ parents and call its other pair coordinate
+$k$. In each plane it meets, $k$ must be the centre, since its
+projection has rank one. Every one of the $q$ parents meets
+this same parent at some letter of $s$: two pairs of letters
+always intersect. The rank-two projections in that plane avoid
+the centre. Hence all $q$ parents are singleton at $k$.
+
+Consequently any rank-two projection containing $k$ comes
+from the $48-2q\le8$ rank-two parents singleton on $s$.
+In particular $k$ cannot be a $J$ position even in the third
+plane, as that would require twelve such projections.
+At $k$ each plane therefore contains at least $25$ pairs
+($25$ for the centre and $26$ for an $A$ position).
+The first appearance of each pair comes from the $D_k-78$
+pairs in the parent list. Second appearances require a pair
+also at $s$, and all $q$ parents are excluded. Thus
+\[
+    75\le (D_k-78)+(45-q),\qquad
+    735+q\le W\le\min\{755,714+2q\}.
+\]
+This would require both $q\le20$ and $q\ge21$.
+\end{proof}
+
+The result concerns all full directions, not only the case of
+two intersecting marked directions. It does not exclude size
+$78$ when all directions have at most two marks.

@@ -1242,6 +1242,38 @@ def blackcap_sets():
     return sets
 
 
+def grouse():
+    pattern = {4:3, 3:4, 7:4, 24:12, 15:6, 23:6, 31:6}
+    y = [sum(n for x,n in pattern.items() if x.bit_count()==k) for k in range(6)]
+    assert y==[0,3,16,4,12,6]
+    for x in pattern:
+        k=x.bit_count()
+        if k==1: assert x==4
+        if k==2: assert not x&4
+        if k>=3: assert x&7==7
+        if k==3: assert x==7
+    assert [sum(n for x,n in pattern.items() if x>>k&1)
+            for k in range(5)]==[26,26,25,24,24]
+    possible = []
+    for p in range(4):
+        for q in range(25):
+            for r in range(5):
+                for g in range(10):
+                    l = 45-p-q-r-g
+                    if not 0<=l<=18: continue
+                    v = [0,0,p,q,r,l,g]
+                    x = [3*y[k]-2*v[k+1]+v[k] for k in range(6)]+[g]
+                    assert sum(x)==78 and sum(n*2**k for k,n in enumerate(x))==1458
+                    w = sum((6+k)*n for k,n in enumerate(x))
+                    assert w+g==708+3*p+2*q+r
+                    if 753<=w<=755 and w+2*g>=768:
+                        possible.append((p,q,r,g,w))
+                        assert p>=1 and q>=20 and x[2]-p<=8
+                        assert w<735+q
+    assert possible
+    print("Appendix HG: numerical accounts before and after the pinned column",len(possible),0)
+
+
 def chickadee():
     # r = rear weight, q = J weight, e = pair flag at the full direction
     pattern = {4:3, 3:4, 7:4, 24:12, 15:6, 23:6, 31:6}
@@ -10728,6 +10760,7 @@ if __name__ == "__main__":
     currawong()
     chough()
     chickadee()
+    grouse()
     linnet()
     kestrel()
     sora()
