@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10870
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10913
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1893,8 +1893,16 @@ jobs:
           grep -Fxq "'Ternary.Nunbird.stamp_len' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Nunbird.plus_atoms' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Nunbird.low_append' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12742
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12742
+          grep -Fxq "'Ternary.Nighthawk.start_good' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.returns' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.read_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.all_entries' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.undo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.positions' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.ordered_panels' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nighthawk.ordered_cost' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12793
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12793
 
   independent-checks:
     runs-on: ubuntu-latest

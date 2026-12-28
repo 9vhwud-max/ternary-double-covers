@@ -274,10 +274,12 @@ import Ternary.DrongoFormula
 import Ternary.FruitcrowEquality
 import Ternary.NeneSharp
 import Ternary.NunbirdPrice
+import Ternary.NighthawkTight
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Nighthawk.all_pairs`: introduce an executable clipped debt valid for all panel covers, eliminate the first-star restriction and force 60 ordered incidences in the five-dimensional deficit case.
 * `Ternary.Nunbird.price`: extend the three-coordinate price floor to mixtures of low panels, high partial doubles and arbitrary mask marks.
 * `Ternary.Nene.sharp`: separate one pair star from two stars by a full-line argument, even with arbitrary masks.
 * `Ternary.Fruitcrow.equality`: prove the minimum seven in the three-coordinate low-bit model, its unique pattern counts and forced overlap.

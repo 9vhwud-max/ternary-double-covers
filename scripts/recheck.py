@@ -1242,6 +1242,80 @@ def blackcap_sets():
     return sets
 
 
+def nighthawk():
+    from itertools import permutations,product
+    from math import prod
+    rows=["B0AAA B1AAA B2AAA","C0BBB C1BBB C2BBB","A0CCC A1CCC A2CCC","A0A20 A1A12 A2A10 A0A02 A2A01 A1A21","B02B0 B11B2 B21B0 B00B2 B20B1 B12B1","C020C C112C C210C C002C C201C C121C","A0012 A1012 A2012"]
+    masks=["1B C1",
+           "B2 0C C2",
+           "0B B1",
+           "0B C1",
+           "1A C0",
+           "",
+           "B2 0C C2",
+           "B2 0C C2",
+           "2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "2A A0",
+           "1A A0",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "A2 1C C2",
+           "2C A2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "0C B2"]
+    groups=[s.split() for s in rows]
+    fillers=[u+''.join(xx) for rec,xx in zip(masks,product('ABC',repeat=3)) for u in rec.split()]
+    def match(c,x):
+        if x=='*':
+            return 2 if c.isdigit() else 1
+        return int(c!=x) if c.isdigit() else int('ABC'[int(x)]==c)
+    def trace(s,w):
+        return prod(map(match,s,w))
+    cuts='012*'
+    signals={w:[sum(trace(s,w) for s in group)//2%2 for group in groups]
+             for w in product(cuts,repeat=5)}
+    critical=0
+    for order in permutations(range(5)):
+        def path(w):
+            return tuple(w[order.index(i)] for i in range(5))
+        def descent(P):
+            nonlocal critical
+            if len(P)==5:
+                return signals[path(P)],0,0
+            a=[descent(P+(c,)) for c in cuts]
+            sums=list(map(sum,zip(*(row[0] for row in a))))
+            lost=sum(x%2 for x in sums)
+            v=[x//2 for x in sums]
+            spill=(lost+sum(t[1] for t in a))//2
+            if len(P)==2:
+                avail=sum(v)+sum(all(match(s[order[i]],x)==1 for i,x in enumerate(P)) for s in fillers)
+                debit=0 if P.count('*')<=1 else min(1,spill)
+                assert avail+debit>=8
+                critical+=int(avail==7)
+            elif len(P)<2:
+                debit=(lost+sum(t[2] for t in a))//2
+                if '*' not in P:
+                    assert not lost
+            else:
+                debit=spill
+            assert debit<=spill
+            return v,spill,debit
+        values,d0,d1=descent(())
+        assert values==[len(g)-1 for g in groups] and sum(values)+len(fillers)+d1>=32
+    assert critical==12
+    print('GW: verified 1920 leaves over 120 orders on GU; seven-unit leaves',critical)
+
+
 def nunbird():
     from itertools import combinations, product
     table=[]
@@ -10373,6 +10447,7 @@ if __name__ == "__main__":
     fruitcrow()
     nene()
     nunbird()
+    nighthawk()
     linnet()
     kestrel()
     sora()

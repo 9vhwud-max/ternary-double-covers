@@ -1,0 +1,105 @@
+\clearpage
+\section{Clipping the last three levels}\label{app:nighthawk}
+
+The hypothesis that the first column consists of pairs
+in Appendix~\ref{app:nene} can now be dropped. We also
+obtain a correction in every dimension $d\ge3$. Recall
+that $K$ counts ordinary occurrences and masks, each at
+unit cost.
+
+\begin{theorem}\label{th:nighthawk}
+In a mixed cover let the ordinary occurrences be divided
+into $b$ nonempty even panels. In any coordinate order
+compute the pooling correction of Appendix~\ref{app:railbird},
+but make the following changes wherever three positions
+remain:
+\begin{itemize}
+\item if at most one star has occurred, set the correction
+to zero;
+\item otherwise replace it by its minimum with one.
+\end{itemize}
+Write $D'$ for the result at the root. Then
+\[
+                   K+D'\ge 2^d+b,\qquad D'\le D.
+\]
+In four dimensions $K\ge16+b$. In five dimensions, if
+$K<32+b$, every ordered pair $i\ne j$ must satisfy
+$i\to j$ in at least three of the panels, in the notation
+of Appendix~\ref{app:curassow}.
+\end{theorem}
+
+\paragraph{Tracking the type of a signal.}
+At any prefix each ordinary signal admits a high
+representation by a partial-double panel or a low
+representation by a panel. Initially all representations
+are high. A letter restriction preserves either type.
+A star in a high representation preserves the high type
+on a fixed column and yields a low bit on a pair column.
+The star of a low bit is again low, possibly identically
+zero. This also handles empty lists. At each node the
+signals and surviving masks cover the remaining windows
+by union. This is true at the root by the mixed equation,
+and restriction preserves it.
+
+A signal with both representations is counted as high.
+Call a node clean if the signals with no high representation
+have mutually disjoint point supports. Letter cuts
+preserve cleanliness: a signal with only a low representation
+after the cut could not have had a high representation
+before it.
+
+\paragraph{The first star.}
+Before any star, the signals are high and their point
+supports are pairwise disjoint by the physical equation.
+Take a star. A new low-only contribution of one at a
+suffix point must have come from a pair column in a high
+representation. By the full-line argument it required
+six incidences, so it was present at \emph{each} of
+the three original letter points. Thus the new node is
+clean. The high signals still present may now overlap one
+another, but this does not matter for the eight-unit bound
+of Appendix~\ref{app:nunbird}.
+
+\paragraph{Combining the prices.}
+At a node write $P$ for the sum of private prices together
+with the number of surviving masks, and $e$ for the number
+of private half-units discarded there. The four children
+have total price $2P+e$. When three positions remain,
+$P\ge7$, and $P\ge8$ at clean nodes. The old bound
+$P+D\ge8$ holds even with union coverage: start at a
+point with total at least one and use the same four-child
+recursion upwards. Thus $P+D'\ge8$ at the truncation.
+A node above it uses
+\[
+                 D'=\left\lfloor
+                     (e+\textstyle\sum_x D'_x)/2
+                     \right\rfloor .
+\]
+Summing the four inequalities and using integrality
+proves the result. At the root $P=K-b$. Monotonicity
+gives $D'\le D$. On the three-star branch in
+Appendix~\ref{app:drongo}, $P=7,D=2,D'=1$.
+The audit of Appendix~\ref{app:nene}'s example checks
+1920 prefixes over all 120 orders. Exactly twelve of
+these ordered prefixes have price seven with three
+coordinates left.
+
+\paragraph{The first two dimensions above the truncation.}
+Initial high signals have no discarded half-units.
+In four dimensions, after any first cut the three-position
+price is at least eight, proving the claim. In five
+dimensions write $h$ for the number of half-units
+discarded at the first-star child. Each of the three
+letter children has price at least sixteen. At the
+first-star child, its three letter children cost at
+least eight each and its star child costs at least seven.
+Consequently
+\[
+                         4(K-b)+h\ge 127.
+\]
+If $K-b\le31$ then $h\ge3$. Each of those panels
+must have the first position pointing to the second by
+Appendix~\ref{app:curassow}. Reordering preserves the
+cost, exact multiplicities and the individual panel
+conditions. Bringing any distinct $i,j$ to the front
+gives the asserted twenty simultaneous requirements.

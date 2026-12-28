@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 末三轴截断与五维的 60 次必要关联（[附录 GW](paper/nighthawk.tex)）
+
+已经[去掉附录 GU 的首轴双元素侧限制](Ternary/NighthawkAccount.lean)。在至少三维的混合覆盖里，普通盒分成偶固定模板组时，递归到剩三轴可把附录 GQ 的进位上界截断：若前面至多一个星号，直接改成零；否则最多保留一。这个改动不会削弱原来的估计，在附录 GS 的实际分支上把二降为一。
+
+若有 $b$ 个非空组，四维总费用至少为 $16+b$。五维若总费用低于 $32+b$，则[每一对有序不同坐标都至少有三组满足附录 GR 的三色变化条件](Ternary/NighthawkEvery.lean)，合计至少 60 次。
+
 ## 三轴上的高低位混合定价（[附录 GV](paper/nunbird.tex)）
 
 允许任意多个零或二重模板组的高位信号、任意模板组的低位信号以及掩码，共同以普通并集覆盖 64 个窗口。按各自的递归值收费，仍然至少要七个单位。**只需低位信号彼此在点上不相交**，便[至少需要八个单位](Ternary/NunbirdPrice.lean)，不要求高位信号有任何相互兼容性。
@@ -1781,7 +1787,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12742 个声明的公理依赖。10870 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，347 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，822 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12793 个声明的公理依赖。10913 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，348 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，829 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1808,6 +1814,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GW](paper/nighthawk.tex) [clips the rounding correction](Ternary/NighthawkAccount.lean) in all dimensions, removes the pair-only assumption on the first star, and requires [three broad groups per ordered pair](Ternary/NighthawkEvery.lean) for a five-dimensional shortfall.
 
 [Appendix GV](paper/nunbird.tex) admits arbitrary extra high bits of partial-double panels at three remaining positions. Even with masks, [disjointness of the low bits alone](Ternary/NunbirdPrice.lean) forces the private sum back up to eight.
 
