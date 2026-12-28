@@ -1,0 +1,62 @@
+\clearpage
+\section{Nested tickets after the mixed coordinates disappear}\label{app:silvereye}
+
+We return to the sources and rectangular tickets of
+Appendix~\ref{app:kittiwake}. A ticket is a product of subsets
+of the four probes; here each side has size at most two or is
+the set of the three letters. Call a side of the latter kind
+\emph{wide}. Tickets form a stack if, reading from the top
+down, their sets of wide coordinates decrease by inclusion.
+The binary sides need not agree.
+
+\begin{theorem}\label{th:silvereye}
+Let $A$ be an even list of all-pair boxes, possibly empty,
+and $M$ an arbitrary mask list. If all filling tests outside
+a stack of $l$ tickets pass, then
+\[
+              2^d+[A\ne\varnothing]\le |A|+|M|+l.
+\]
+\end{theorem}
+
+There is no bound on $l$. Without nesting, even three tickets
+can violate this estimate by Appendix~\ref{app:oilbird}.
+
+\paragraph{Terminal induction.}
+First merge duplicate tickets at the top if both have all
+sides wide. Repeat until this no longer applies. If there
+are two or more tickets, the second now has a binary side.
+Use that coordinate: only the top can be wide there. With
+fewer tickets take any coordinate. Thus at most $2l+1$
+old copies pass to the four children. Restricting each ticket
+to the branches it admits, and then dropping the coordinate,
+preserves the stack order.
+
+If any test is lost at the star, the three pair colours are
+present by Appendix~\ref{app:kittiwake}. The three letter
+children are active and the lost test is a point, since no
+transverse position has a singleton. Issue one all-wide
+ticket at the top of the star stack. If some colour is
+missing, issue nothing. In either case the number issued
+is bounded by the sum of the four child activities minus
+twice the parent activity. Apply induction, sum, and round
+down the single spare half-unit as in
+\eqref{eq:kittiwake-account}. Dimension zero needs only
+the one test or one ticket.
+
+\paragraph{Keeping the stack before termination.}
+At an intermediate node let $S$ be the \emph{current}
+coordinates having an ordinary singleton. Below the top,
+require every ticket to be binary throughout $S$. If the
+top is wide anywhere in $S$, cut at such a coordinate;
+otherwise use any member of $S$. The star now retains only
+tickets binary on $S$. In a tricoloured cut the four children
+are active, not just three. Hence we can issue three tickets
+if none was wide on the cut, or two if one was. In either
+case put only binary sides on $S$ except possibly on the
+new top, and use all three letters off $S$. This covers the
+required probes off $S$ because sources cannot have transverse
+stars there. All new tickets are above every retained ticket
+in the stack order. When the new mixed set shrinks, the
+condition below the top only gets easier. At termination
+some earlier tickets may still admit stars; that is why the
+theorem is needed.

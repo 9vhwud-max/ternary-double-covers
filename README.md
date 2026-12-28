@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：同一组富轴上的七个不同源投影（[附录 KF](paper/hamerkop.tex)）
+
+违反严格混合下界的列表必须有[同一个非空富轴集合 S](Ternary/HamerkopStall.lean)：对其中每个方向，源窗口在 S 上的投影都无法被三个二符号矩形覆盖，因而至少有 **7 个不同投影**。附录中的原门槛是两个矩形、5 个投影。这里不限制普通标签数。
+
+还有一个同时成立的约束：任取非空子集 G，至少一个属于 G 的方向，不能用「一个二符号矩形 + 一个仅在 G 内允许三个字母的矩形」覆盖其在 S 上的源投影。证明通过[自适应选轴](Ternary/HamerkopChoose.lean)保留下一步能支付宽侧的方向，再用附录 KE 结算。
+
+## 任意维：任意多张嵌套例外表的结算（[附录 KE](paper/silvereye.tex)）
+
+每张表的每个坐标可以放至多两个符号，或三个字母（宽侧）。只要求[各表的宽侧集合按包含关系嵌套](Ternary/SilvereyePure.lean)，二符号侧不必相同。若剩余普通盒全是双元素侧，允许任意多张这种表，遗漏的测试每张表只扣一个单位。
+
+[切片过程中](Ternary/SilvereyeIssue.lean)只追踪当前仍有普通单元素侧的坐标。只有栈顶能在这些坐标上有宽侧，优先从那里切，星号分支就会去掉栈顶。这解决了坐标在切片后变成纯轴、旧例外表却仍允许星号的结算问题。
+
 ## 任意维：盈余为一的标签数空档扩大到五类（[附录 KD](paper/hillmyna.tex)）
 
 [实际使用 2–5 种普通标签时，总成本至少为 `2^d+2`](Ternary/HillmynaGap.lean)。因此在 `n=2^d+1` 且普通盒非空时，标签数只能是 **1 或至少 6**。前一种情形有至多 `max(3,2d)` 个普通盒；维数至少 2 时取等要求所有普通侧都是双元素侧。
@@ -2293,7 +2305,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14847 个声明的公理依赖。12736 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，415 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，951 个仅用 `propext`，11 个仅用 `Quot.sound`，580 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14893 个声明的公理依赖。12781 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，415 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，952 个仅用 `propext`，11 个仅用 `Quot.sound`，580 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2320,6 +2332,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KF](paper/hamerkop.tex) forces [seven source projections on one common rich set](Ternary/HamerkopStall.lean).
+
+[Appendix KE](paper/silvereye.tex) settles [unbounded stacks of nested tickets at pure nodes](Ternary/SilvereyePure.lean).
 
 [Appendix KD](paper/hillmyna.tex) proves a [two-unit surplus for two through five ordinary labels](Ternary/HillmynaGap.lean).
 

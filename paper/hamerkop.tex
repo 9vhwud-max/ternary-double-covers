@@ -1,0 +1,59 @@
+\clearpage
+\section{A common obstruction to three binary repairs}\label{app:hamerkop}
+
+Use the rich coordinates and the source sets $E_i$ of
+Appendix~\ref{app:kittiwake}. A rich coordinate has an ordinary
+singleton and at least four occurrences of each pair colour.
+A source at $i$ is an unmarked window, starred at $i$, at
+which the line sum of ordinary mark counts along $i$ is
+two modulo four. Project source words onto the indicated
+set of coordinates, retaining their symbols.
+
+\begin{theorem}\label{th:hamerkop}
+In an even filled list with $|A|+|M|<2^d+[A\ne\varnothing]$
+there exists a nonempty set $S$ of rich coordinates with
+both properties below.
+\begin{enumerate}
+\item For each $i\in S$ the projection of $E_i$ onto $S$ is
+not covered by three binary rectangles. In particular it has
+at least seven distinct words.
+\item For every nonempty $G\subseteq S$ there is an $i\in G$
+for which the same projection is not covered by one binary
+rectangle and one ticket whose wide sides are confined to $G$.
+\end{enumerate}
+A binary side allows at most two symbols, and a wide side
+allows the three letters but no star. This applies to mixed
+covers and, in particular, to double covers of size at most $2^d$.
+\end{theorem}
+
+We prove the contrapositive. On every nonempty subset of rich
+coordinates suppose that either some direction has a three-rectangle
+cover or a nonempty set $G$ works for every member of $G$ in
+the two-ticket test. Call the latter set a team. The condition
+is inherited under taking cuts: each child source lifts to a
+parent source by Appendix~\ref{app:kittiwake}, also when
+additional masks are supplied. First strip nonrich mixed
+coordinates as there, paying at most three extra masks for
+the star when tricoloured, and none otherwise. We now have
+the condition on all subsets of the mixed coordinates.
+
+\paragraph{Adaptive choice.}
+Maintain the stack of Appendix~\ref{app:silvereye}.
+Write $S$ for the current mixed coordinates. If the top has
+wide sides in $S$, require them all to belong to one current
+team. Choose one such side. The top does not pass to the
+star there. Issue the team's two tickets, putting the
+potentially wide one above the binary one. If no ticket is
+wide on $S$, take a three-rectangle cut if available, and
+otherwise take any member of a team and use its two tickets.
+Issue nothing when a colour is absent. In each case use the
+three letters off $S$ for every new ticket.
+
+The charges fit by Appendix~\ref{app:silvereye}. In the
+letter children the old team still works on its remaining
+members, by lifting sources. In the star child either no
+wide side remains on the new mixed set, or its top uses only
+members of the projected team. When $S$ is empty the stack
+estimate closes the induction. Starting with no tickets
+proves the bound. Finally any pair of projected words fits
+one binary rectangle, so six words would fit three.

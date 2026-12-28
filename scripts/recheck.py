@@ -1296,6 +1296,64 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def hamerkop():
+    from itertools import combinations,product
+    bits=[sum(1<<j for j in s) for s in combinations(range(4),2)]
+    def rect(u,v):
+        return sum(1<<(4*i+j) for i in range(4) for j in range(4) if u>>i&1 and v>>j&1)
+    binary=[rect(*t) for t in product(bits,repeat=2)]
+    hot=[rect(*t) for t in product(bits+[7],repeat=2)]
+    def down(ds):
+        good=bytearray(65536)
+        for m in ds:
+            good[m]=1
+        for i in range(16):
+            for m in range(65536):
+                if good[m]:
+                    good[m&~(1<<i)]=1
+        return good
+    three=down(a|b|c for a,b,c in product(binary,repeat=3))
+    two=down(a|b for a,b in product(binary,repeat=2))
+    duo=down(a|b for a,b in product(hot,binary))
+    n=[sum(two),sum(three),sum(duo),sum(b and not a for a,b in zip(three,duo))]
+    m=min(i.bit_count() for i,b in enumerate(three) if not b)
+    assert n==[13179,57519,28997,181] and m==10
+    print("Appendix KF: formal 4-by-4 source shapes",n,"first failure",m)
+
+
+def silvereye():
+    from itertools import product
+    # rows newest first, each integer is a mask of three-letter slots
+    n=0; k=0
+    for d in range(1,5):
+        full=(1<<d)-1
+        for b in range(6):
+            for t in product(range(b+1),repeat=d):
+                ls=[sum(1<<j for j in range(d) if t[j]>i) for i in range(b)]
+                while len(ls)>=2 and ls[1]==full:
+                    del ls[0]
+                assert min(sum((x>>j)&1 for x in ls) for j in range(d))<=1
+                n+=1
+                for s in range(1,full+1):
+                    if any(s&x for x in ls[1:]):
+                        continue
+                    h=(ls[0]&s) if ls else 0
+                    for j in range(d):
+                        if not (h or s)&(1<<j):
+                            continue
+                        r=sum((x>>j)&1 for x in ls)
+                        tail=[x for x in ls if not (x>>j)&1]
+                        assert all(x&s==0 for x in tail)
+                        new=[full^s]*(3-r)+tail
+                        assert all(y&~x==0 for x,y in zip(new,new[1:]))
+                        for y in range(1<<d):
+                            z=[(full^s)|(y&s),full^s]+tail
+                            assert all(v&~u==0 for u,v in zip(z,z[1:]))
+                        k+=1
+    assert (n,k)==(2828,11118)
+    print("Appendix KE:",n,"terminal states and",k,"active cuts")
+
+
 def hillmyna():
     from itertools import product
     minima=[99]*4
@@ -12707,6 +12765,8 @@ if __name__ == "__main__":
     turnicid()
     petronia()
     hillmyna()
+    silvereye()
+    hamerkop()
     linnet()
     kestrel()
     sora()

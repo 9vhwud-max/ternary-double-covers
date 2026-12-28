@@ -360,10 +360,14 @@ import Ternary.PomarineRate
 import Ternary.TurnicidStrict
 import Ternary.PetroniaPivot
 import Ternary.HillmynaGap
+import Ternary.SilvereyeIssue
+import Ternary.HamerkopStall
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Hamerkop.necessary`: seven projected sources per direction on one common rich set.
+* `Ternary.Silvereye.pure_price`: price for an unbounded nested stack of rectangular exceptions.
 * `Ternary.Hillmyna.two_units`: two units of surplus for two through five ordinary labels.
 * `Ternary.Petronia.pivot`: a defect pivot with forced suffix compression.
 * `Ternary.Turnicid.five_unassigned`: strictness for five templates chosen per occurrence.
