@@ -1242,6 +1242,26 @@ def blackcap_sets():
     return sets
 
 
+def puffin():
+    from itertools import product, combinations_with_replacement
+    grid=list(product(range(3),repeat=2))
+    def meets(a,b):
+        return a[0]!=b[0] and a[1]!=b[1]
+    trials=0
+    for k,o in ((1,2),(2,1)):
+        for d,e in grid:
+            if d==e: continue
+            y=3-d-e
+            possibilities=[s for s in grid if meets(s,(k,d)) and not meets(s,(o,e))]
+            good=[(s,t) for s,t in combinations_with_replacement(possibilities,2)
+                  if s[0]!=t[0] and s[1]!=t[1]]
+            assert good==[((0,e),(o,y))]
+            assert {s for s in grid if not meets(s,(k,d)) and not meets(s,(o,e))}=={(o,d),(k,e)}
+            trials+=1
+    assert trials==12
+    print("Appendix HQ: four forced square positions, two residual positions; 12 labellings")
+
+
 def starling():
     from itertools import product
     assert (16-3)//7==1
@@ -10963,6 +10983,7 @@ if __name__ == "__main__":
     towhee()
     chiffchaff()
     starling()
+    puffin()
     linnet()
     kestrel()
     sora()

@@ -13651,3 +13651,12 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Starling.jointly_below
 #print axioms Ternary.Starling.three_high
 #print axioms Ternary.Starling.single_use
+#print axioms Ternary.Puffin.across_tile
+#print axioms Ternary.Puffin.toward_tile
+#print axioms Ternary.Puffin.forced_frame
+#print axioms Ternary.Puffin.half_frame
+#print axioms Ternary.Puffin.pure
+#print axioms Ternary.Puffin.other_tiles
+#print axioms Ternary.Puffin.forced_cell
+#print axioms Ternary.Puffin.third_notch
+#print axioms Ternary.Puffin.some_strip

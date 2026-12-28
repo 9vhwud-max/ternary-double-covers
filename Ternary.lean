@@ -294,10 +294,12 @@ import Ternary.TinamouMinima
 import Ternary.TowheeSite
 import Ternary.ChiffchaffVisible
 import Ternary.StarlingFour
+import Ternary.PuffinOthers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Puffin.other_tiles`: constrain all extra rear-full squares by two distinct collisions.
 * `Ternary.Starling.all_directions`: at most four rank-five boxes missing any single direction in the three-mark band.
 * `Ternary.Chiffchaff.visible`: show that no rank-five parent can avoid all three marked planes at size 78.
 * `Ternary.Towhee.double_site`: eight full masks and two forced collisions in the 78-box common-front case.

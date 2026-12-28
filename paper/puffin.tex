@@ -1,0 +1,48 @@
+\clearpage
+\section{Four forced squares and two remaining positions}\label{app:puffin}
+
+\begin{theorem}\label{th:puffin}
+Continue in the size-$78$ case of Appendix~\ref{app:chiffchaff}.
+In the plane $s=\alpha$ index the rows of $t$ by $v,k,o$ and
+the columns of $j$ by $\delta,\varepsilon,y$. Choose the
+labels so that $(k,\delta)$ is the collision of colour $A$
+and $(o,\varepsilon)$ that of $B$.
+
+Consider occurrences paired on $t,j$ and all three rear axes,
+without imposing a pair on $s$. Describe their squares in this
+plane by the omitted row and column. The four rank-six
+occurrences of the repeated colours have the following
+\emph{forced} positions:
+\[
+\begin{array}{c|cc}
+ &\text{omits }v &\text{meets }v\\\hline
+ A&(v,\varepsilon)&(o,y)\\
+ B&(v,\delta)&(k,y)
+\end{array}
+\]
+Every other such square has omissions $(o,\delta)$ or
+$(k,\varepsilon)$. In particular it meets $t=v$ and $j=y$.
+This is a statement about positions, not a bound of two on
+the number of additional squares.
+\end{theorem}
+
+\begin{proof}
+The two rank-six parents of colour $A$ both contain
+$(k,\delta)$, and neither can contain $(o,\varepsilon)$.
+Indeed the two occurrences of $B$ already account for all
+fully paired rear entries there.
+
+By Appendix~\ref{app:chiffchaff} some $A$ parent reaches row
+$o$. It then misses column $\varepsilon$ and has rows $k,o$.
+Some $A$ parent reaches column $\varepsilon$. This one must
+miss row $o$ and has columns $\delta,\varepsilon$.
+These are different parents and exhaust the two occurrences.
+Interchanging the collisions gives the second line.
+
+At a collision, every occurrence paired on the three rear
+axes is one of its two rank-six witnesses, by equality of
+the sublist and total counts. Thus any additional square
+avoids both collisions. Its row pair meets $k$ or $o$, but
+cannot meet both, as its column pair cannot miss both collision
+columns. This gives precisely the two possibilities stated.
+\end{proof}
