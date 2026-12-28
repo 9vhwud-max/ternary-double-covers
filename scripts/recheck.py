@@ -1242,6 +1242,35 @@ def blackcap_sets():
     return sets
 
 
+def killdeer():
+    # Only the s pair is guaranteed to meet a marked plane.
+    for s in range(2):
+        for q in range(3):
+            for r in range(4):
+                if s and r<3 and q!=(2 if not r else 0): continue
+                p=s+q
+                y=(p==2 and r<3)
+                assert 3+p+(p==0)==4+2*(p==3 and r==0)+y+(p+r==5)+2*(p+r==6)
+    for g in range(79):
+        for w in range(752,798):
+            if w+6*g>=797: assert 797-w-2*g<=29
+    assert 2*(156-124)<2*21+10+10+4
+    for z in range(19):
+        for m in range(16):
+            if 33+7+m<=2*z+15-m:
+                assert 13+m<=z and m<=5
+                if z==18: assert 2*m<3*(6-2)
+    # Coincident triple at (0,0,0); other hole at (1,1,1).
+    for t in range(3):
+        for j in range(3):
+            if all((t!=i)+(j!=i)==1 for i in range(2)):
+                assert t!=2 and j!=2
+    assert 12+12-6==18
+    z=3*((4+4+3)//2)
+    assert z==15 and 2*z-24==6<12
+    print("Appendix HJ: triple needs 18, allowed 17; aligned",z,"outside",2*z-24)
+
+
 def guillemot():
     # At least one front pair lies on one of the two doubled axes if p>=2.
     for p in range(4):
@@ -10801,6 +10830,7 @@ if __name__ == "__main__":
     grouse()
     blackbird()
     guillemot()
+    killdeer()
     linnet()
     kestrel()
     sora()

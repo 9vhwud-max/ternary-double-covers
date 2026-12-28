@@ -1,0 +1,132 @@
+\clearpage
+\section{A forced alignment of parallel holes}\label{app:killdeer}
+
+Consider the remaining four-minimum pattern at size $78$ in
+dimension six. By Appendices~\ref{app:violet}, \ref{app:chough}
+and~\ref{app:guillemot} its marked letters must have the form
+$s=u,u'$, $t=v$, $j=w$. In all four planes the two other
+front axes are the $J$ pair. The rear set is the same in all
+four, though its roles may change. Denote the last $s$ letter
+by $\alpha$. Retain $H,R,p,r,N,Z$ from Appendix~\ref{app:guillemot}.
+Call a box low if $r=1$ or $2$.
+
+\begin{theorem}\label{th:killdeer}
+In this pattern the two parallel holes have the same transverse
+position $(l,z)$, with $l\ne v$ and $z\ne w$. There are at most
+fifteen cores. The seven low occurrences in the plane $t=v$
+are disjoint from the seven in $j=w$, even over $s=\alpha$.
+\end{theorem}
+
+\begin{proof}
+Each low entry in a selected plane is singleton on both
+transverse axes, at that plane's unique hole. Each rear point
+($r=0$) is paired on both transverse axes. We use both facts
+about actual occurrences, not just the counts in the planes.
+
+\paragraph{A bill with an exception.}
+Only $s$ is doubled now. Count as $Y$ the boxes with $p=2$
+and $r<3$. Their $s$ side must be singleton: otherwise one
+selected plane on $s$ forces either two further pairs or none.
+Consequently both $t,j$ sides are paired, and such a box misses
+$t=v$ by its two transverse flags. Both rank-five and rank-six
+boxes still have $r=3$. With $f=x_5,g=x_6$ the front identity
+becomes
+\[
+ D_H+N=312+2Z+Y+f+2g .
+\]
+Here $D_H\ge374$, $W\ge752$ and $D_R+6g\ge423$ as before.
+Hence $W+2g\ge768$ by splitting at $g=8$, and $f+2g\le29$.
+It follows that
+\begin{equation}\label{eq:killdeer-demand}
+             33+N\le 2Z+Y.
+\end{equation}
+
+Suppose a selected $s$ hole is also on $t=v$.
+Let $M$ count the entries of $N$ outside $t=v$. The seven
+low occurrences at the common hole have $p=0$, so $N\ge7+M$.
+The $t$ minimum uses seventeen singleton $s$ sides by its
+support table. The entire list has at most $156-124=32$ such
+sides. Hence $Y+M\le15$. Using $Z\le18$ from the common
+diagonal argument gives
+\begin{equation}\label{eq:killdeer-spare}
+               13+M\le Z,\qquad M\le5 .
+\end{equation}
+In particular another selected $s$ hole cannot be shared with
+$j=w$ at a different $t$ letter: it would use seven members
+of $M$. At the same $t$ letter it must be the same hole by
+uniqueness on $t=v$.
+
+\paragraph{A reverse count forbids equality.}
+Still assuming a shared $s,t$ hole, suppose $Z=18$.
+There are six cores at each of the three diagonal rear words.
+Fix such a word and look back at the front three-cube. Its number
+of fully paired boxes must be six by volume. The rank-three
+price used in Appendix~\ref{app:kestrel} forces the remaining
+entries to be six points. In each $t$ plane at most four
+fully paired boxes can occur by double area $18$; their incidence
+sum is twelve, so every plane has four. At most two points can
+lie on $t=v$. The three words thus require at least twelve
+incidences of $M$. One parent can meet at most two words since
+on the first rear coordinate all three letters differ. This
+contradicts $2M\le10$, proving $Z\le17$ in this case.
+
+\paragraph{Why a shared hole would have to be triple.}
+For the three minima on $s,s,t$, suppose their three low lists
+are pairwise disjoint. All 21 entries are singleton on $j$.
+Count twice the singleton sides on $j$. In addition to $42$
+from these low entries, charge one for each $r=3$ entry singleton
+on $j$ in either selected $s$ plane (ten each). Also charge
+one for each $r=3$ entry singleton on $j,s$ in the selected
+$t$ plane (four). A box charged in both $s$ planes cannot
+receive the latter charge. Thus
+\[
+                  2\cdot32\ge42+10+10+4=66,
+\]
+a contradiction. Either the two parallel holes agree in their
+transverse position or one of them is shared with $t=v$.
+Interchanging $t,j$ gives the other alternative. If the parallel
+holes do not agree, \eqref{eq:killdeer-spare} therefore forces
+a triple hole.
+
+\paragraph{A triple hole costs eighteen cores.}
+Let the holes be $(u,v,w)$ and $(u',l,z)$, where $l\ne v$
+and $z\ne w$ by uniqueness. In a selected plane each of the
+two lines through the hole contains twelve rear-point
+incidences: six at each nonhole cell. Each point parent
+meeting the line contributes two. Since none meets the hole,
+the two lists of six are disjoint and exhaust all twelve.
+Thus every rear point in $s=u$ meets exactly one of $t=v$
+and $j=w$. In $s=u'$ every rear point also meets at least
+one of these marked letters, since otherwise its two pairs
+contain $(l,z)$. In either case the transverse minimum forces
+a pair on $s$. All these parents are therefore cores.
+
+Each parent common to the two lists of twelve reaches exactly
+one line at each of the two holes. Its $t$ pair has to meet
+$\{v,l\}$ and its $j$ pair has to meet $\{w,z\}$. It follows
+that it meets each set once and contains the remaining letter
+in each column. All common parents thus meet a single cell
+of $s=u$, which has at most six rear points. Hence
+$Z\ge12+12-6=18$, contradicting the reverse count. This proves
+the alignment. Neither common transverse letter can be selected,
+by uniqueness in each transverse minimum.
+
+\paragraph{Capacity after alignment.}
+Fix a diagonal word. In each $t$ plane the cores at that word
+use four of the eighteen slots per parent, so at most four
+parents occur. At $t=l$ the two holes remove four slots, leaving
+at most three parents. Every core meets two planes. Thus the
+word accounts for at most $\lfloor(4+4+3)/2\rfloor=5$ cores,
+and $Z\le15$.
+
+As before, avoiding both transverse marked letters would hit
+the parallel hole. Hence both selected $s$ planes still have
+twelve cores each, leaving at most $2Z-24\le6$ at $s=\alpha$.
+Every rear point in $t=v$ or $j=w$ is a core as well: it is
+paired on $s$ and thus meets a selected $s$ plane. If their
+low lists intersect, the intersection must be a common hole
+over $s=\alpha$. The line $s=\alpha$ in either transverse
+minimum then requires six cores. These two lists are disjoint,
+since their intersection would reach the hole. This would use
+twelve cores on $s=\alpha$, which is impossible.
+\end{proof}
