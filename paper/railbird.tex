@@ -1,0 +1,124 @@
+\clearpage
+\section{Pooling half-units across different groups}\label{app:railbird}
+
+A thirteen-box panel can exceed its linear parity budget.
+Nevertheless, by itself it can save at most twelve masks in
+the following integer test. We will track what happens when
+several groups use that test together.
+
+\paragraph{Saving instead of cost.}
+Fix a coordinate order. For a signal $f$ on the windows, put
+\[
+ J_0(f)=f(())\bmod2,\qquad
+ J_{s+1}(f)=\left\lfloor\frac{\sum_u J_s(f_u)}2\right\rfloor,\qquad
+ \rho(f)=\Big(\sum_u J_s(f_u)\Big)\bmod2 ,
+\]
+where the last definition is for a nonterminal node. Here $u$
+runs through the four cuts and $f_u$ fixes the first coordinate
+to $u$. We suppress the dimension on $J$. On Boolean signals
+this is the floor version of Appendix~\ref{app:pratincole}:
+it counts potential savings, not the price of exceptions.
+
+Take a list of individually even groups $C$ of ordinary
+occurrences in a mixed cover. Let $b$ count the nonempty groups,
+$K$ be the total cost, and $f_C=b_C$ be the window signal from
+Appendix~\ref{app:rosefinch}. Throughout the tree keep the actual
+restrictions of these signals, including on the star branches.
+At each node let $h=\sum_C\rho(f_C)$ using the current signals.
+Define the integer $D$ by
+\[
+               D_0=0,\qquad
+        D_{s+1}=\left\lfloor\frac{h+\sum_u D_s(u)}2\right\rfloor .
+\]
+In particular a half-unit discarded in isolation need not
+contribute anything at the root.
+
+\begin{theorem}\label{th:railbird}
+If every group is a panel or has at most thirteen occurrences,
+then, in every coordinate order,
+\[
+                         K+D\ge 2^d+b .
+\]
+The same bound holds with the actual components if each is
+complete or has at most thirteen occurrences. In either version,
+if some order has $h\le1$ at every node, then $K\ge 2^d+b$.
+There is no bound on the number of templates.
+\end{theorem}
+
+\paragraph{Mask completion.}
+Write $F$ for the exclusive-or of all the signals. This is the
+second bit of the whole ordinary list, since each group has
+even trace total. Every zero of $F$ needs a mask mark. If $m$
+masks suffice, then $2^d\le J(F)+m$. Indeed in dimension zero
+this is immediate. The four child mask counts sum to $2m$
+because a mask survives two cuts. Sum the child inequalities,
+divide by two and round down. Also $2^dJ(f)\le\sum_w f(w)$
+for any nonnegative integral signal, directly by induction.
+
+\paragraph{A private integer bound.}
+We claim that $J(f_C)\le |C|-1$ for each nonempty group
+covered by the theorem. For nonpanels it follows from the
+strict mass bound $\beta(C)<2^d|C|$ of
+Appendix~\ref{app:wheatear}. For panels we prove it for
+\emph{any even list}, without a multiplicity cap.
+
+First the low bit of the trace total of any panel saves at
+most one. At a common singleton slot the star and its letter
+give identical copies of the row, and the two other branches
+are zero. At a pair slot the star is zero and there are at
+most three branches of saving one. This proves the low-bit
+claim by induction, including for sublists.
+
+Now consider the second bit. A nonempty even list in dimension
+zero has at least two entries. At a common singleton use the
+same two copies as before. At a pair slot the star gives
+precisely the low bit of the projected row. The three letter
+lists are even panels of total length $2|C|$, and at least
+two are nonempty. If the star saves anything then all three
+are nonempty, by the three-colour witness: an odd projected
+total at some tail window forces odd totals in all three
+omission classes, since the letter totals are even. Thus
+the sum of the four savings is at most $2|C|-2$ either way.
+
+\paragraph{Combining the groups.}
+At any node of the tree one has
+\[
+              J(F)\le\sum_C J(f_C)+D .
+\]
+At a leaf use the sum of the individual bits. For the step,
+sum over the four children. The individual child sums are
+$2J(f_C)+\rho(f_C)$, so dividing by two and rounding down
+gives exactly the stated recursion. This step does not
+require the restricted signals to be second bits of smaller
+partial doubles. Combine with the two preceding paragraphs.
+For components use Appendix~\ref{app:bluethroat}.
+If $h\le1$ throughout, the recursion gives zero at every node.
+
+There is a real interaction even for disjoint signals. Require
+the first two cuts to be distinct letters. For the third take
+the star and zero in one signal, and letters one and two in
+the other. Each signal saves one and has a discarded half-unit
+at the root; the exclusive-or saves three, attaining the
+bound with $D=1$.
+
+\paragraph{A change of order on actual boxes.}
+Let $f$ be an arbitrary Boolean signal in dimension $d$. Add
+$k$ coordinates on which it is constant. Putting them first
+gives $2^k J(f)$, since each cut repeats the same signal four
+times. Putting them last with $k\ge d$ gives
+$2^{k-d}\sum_w f(w)$. Indeed at the end of the original
+coordinates each value has been multiplied by $2^k$.
+At the preceding $d$ divisions no nonzero remainder is possible.
+
+For the seven-dimensional example of Appendix~\ref{app:tilia},
+take the product with the sevenfold partition into
+$\{0\}$ and $\{1,2\}$ in new coordinates. The resulting
+fourteen-dimensional list is a partial double with
+$13\cdot128=1664$ occurrences. The partition contributes
+exactly one hit per point and an odd total on every window,
+so the second bit is unchanged as a function of the old
+coordinates. Putting the partition last gives saving 1696,
+whereas putting it first gives at most $128\cdot12=1536$.
+Thus a single fixed order can allow a spurious saving even
+on an actual list. We do not yet know that every deficient
+candidate admits an order with sufficiently little pooling.

@@ -1242,6 +1242,60 @@ def blackcap_sets():
     return sets
 
 
+def railbird():
+    from itertools import product
+    # All Boolean inputs on the four cuts, then a 2D mark against an XOR of two marks.
+    def tree(row, mult=1):
+        a=[(x&1)*mult for x in row]
+        levels=[]
+        while len(a)>1:
+            v=[sum(a[i:i+4]) for i in range(0,len(a),4)]
+            levels.append([x%2 for x in v])
+            a=[x//2 for x in v]
+        return a[0], levels
+    def pooled(t,u):
+        s=[0]*(4*len(t[0]))
+        for a,b in zip(t,u):
+            s=[(x+y+sum(s[4*i:4*i+4]))//2 for i,(x,y) in enumerate(zip(a,b))]
+        return s[0]
+    def checkpair(a,b):
+        v,t=tree(a)
+        w,u=tree(b)
+        q=pooled(t,u)
+        z=tree([x^y for x,y in zip(a,b)])[0]
+        assert z<=v+w+q
+        return v,w,t[-1][0]+u[-1][0],q,z
+    rows=list(product(range(2), repeat=4))
+    for a in rows:
+        for b in rows:
+            checkpair(a,b)
+    marks=[x for x in rows if sum(x)==2]
+    grid=[[x*y for x in a for y in b] for a in marks for b in marks]
+    sample=list({tuple(x^y for x,y in zip(a,b)) for a in grid for b in grid})
+    for a in sample:
+        for b in grid:
+            checkpair(a,b)
+    strips=[[int(x!=y and 3 not in (x,y) and ((z in (3,0))==e))
+             for x,y,z in product(range(4),repeat=3)] for e in (False,True)]
+    assert checkpair(*strips)==(1,1,2,1,3)
+    # Check a concrete 9+6 join independently on points and on windows.
+    a='1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()
+    b='200 112 120 002 021 211'.split()
+    words=[s+b[0] for s in a[1:]]+[a[0]+s for s in b[1:]]
+    row=[]
+    for w in product('012*',repeat=7):
+        k=w.count('*')
+        if k>=2:
+            row.append(0)
+            continue
+        v=sum(all(x!=y for x,y in zip(s,w)) for s in words)<<k
+        assert v%2==0 and (k or v in (0,2))
+        row.append(v//2%2)
+    j=tree(row)[0]
+    assert (j,128*j,tree(row,128)[0])==(12,1536,1696)
+    print('GQ: paired profiles',256+len(grid)*len(sample),'and cylinder prices',128*j,sum(row))
+
+
 def bluethroat():
     # All small atom sums without invoking the proof's level test.
     from fractions import Fraction
@@ -10065,6 +10119,7 @@ if __name__ == "__main__":
     waxwing()
     wheatear()
     bluethroat()
+    railbird()
     linnet()
     kestrel()
     sora()

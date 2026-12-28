@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10699
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10728
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1823,8 +1823,26 @@ jobs:
           grep -Fxq "'Ternary.Bluethroat.fitted' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Bluethroat.keep_axis' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Bluethroat.keep_panel' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12501
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12501
+          grep -Fxq "'Ternary.Railbird.cell_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.partition' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.odd_partition' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.high_odd' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.free' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.late_cut' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.length_product' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.total_product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.point_product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.trace_product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Railbird.cut_def' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Railbird.blank' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.blocks' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Railbird.after_value' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Railbird.before_value' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Railbird.hits_product' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.vol_product' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Railbird.test' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12548
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12548
 
   independent-checks:
     runs-on: ubuntu-latest

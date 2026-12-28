@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 一组一份整数余量与共同进位（[附录 GQ](paper/railbird.tex)）
+
+用四种切片递归计算能少用多少掩码：叶子取奇偶位，每层将四个子值的和除以二**向下**取整。即便原始奇窗口数超支，任意大小的非空固定模板组，以及任意至多 13 盒的非空零或二重组，各自[最多节省组大小减一](Ternary/RailbirdPersonal.lean)。
+
+令 $b$ 为组数、$K$ 为总费用。各组在同一前缀处被舍弃的半个单位可以合并。设 $D$ 为依照附录递归计算的进位上界，则[每个坐标顺序都必须满足 $K+D\ge2^d+b$](Ternary/RailbirdCollision.lean)。若存在一个顺序使每个前缀至多一组被舍去半个单位，就得到 $K\ge2^d+b$，不要求各组有相同模板。
+
+顺序的作用并非形式上的：对[同一个 14 维、1664 盒的部分二重覆盖](Ternary/RailbirdCylinder.lean)，交换两个坐标块，整体节省值从 1696 下降至不超过 1536。它不覆盖所有点，并不是反例。
+
 ## 不限大小的团与十三盒超支的精确值（[附录 GP](paper/bluethroat.tex)）
 
 在混合覆盖中，若普通盒交图的每个连通分量要么是**任意大小的团**，要么至多 13 盒，则普通盒数 $a$、掩码数 $m$、普通分量数 $b$ 满足 [**$8a+7m\ge7\cdot2^d+9b$**](Ternary/BluethroatGraph.lean)。还可根据各分量大小模 7 的余数加强。不限制分量个数；尚未涵盖 14 盒以上的非完全分量。
@@ -1743,7 +1751,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12501 个声明的公理依赖。10699 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，321 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，785 个仅用 `propext`，4 个仅用 `Quot.sound`，549 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12548 个声明的公理依赖。10728 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，327 个仅用 `propext` 和 `Quot.sound`，144 个仅用 `propext` 和 `Classical.choice`，791 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1770,6 +1778,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GQ](paper/railbird.tex) gives an [integral test for pooling half-units](Ternary/RailbirdCollision.lean) from any number of groups. [Switching the order of the two blocks](Ternary/RailbirdCylinder.lean) can change the saving by at least 160 on the same partial double.
 
 [Appendix GP](paper/bluethroat.tex) gives a [seven-eighths bound with a component credit](Ternary/BluethroatGraph.lean) for arbitrary cliques together with arbitrary components through thirteen. The [thirteen-box excess, if positive, is exactly one quarter](Ternary/BluethroatExact.lean).
 
