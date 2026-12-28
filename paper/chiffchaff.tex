@@ -1,0 +1,51 @@
+\clearpage
+\section{Every rank-five parent is visible}\label{app:chiffchaff}
+
+\begin{theorem}\label{th:chiffchaff}
+Under the common-front hypotheses of Appendix~\ref{app:towhee}
+at size $78$, exactly two colours of rank-six parents occur twice.
+These two colours together contribute exactly two occurrences
+to every one of the six unselected front cells.
+Each of these colours meets every letter of each front axis.
+The two forced collisions have distinct $j$ coordinates.
+Every rank-five parent meets a selected plane.
+\end{theorem}
+
+\begin{proof}
+Use the notation of Appendix~\ref{app:towhee}.
+There are eight full parents, six used colours, and at most
+two occurrences of each colour. Thus exactly two colours repeat;
+call them $A,B$. Both copies of each reach $s=\alpha$, and
+each of the two selected $s$ planes sees one of each.
+
+\paragraph{All six cells.}
+In $s=\alpha$ count the incidences of $A,B$ on the three rows
+of fixed $t$. Their total is eight. The row $t=v$ sees at most
+one of each colour, and each other row sees at most three
+in total. Since $8=2+3+3$, all bounds are attained. For either
+repeated colour, the three row counts are $1,2,1$ in some order,
+with the double in a row outside $v$. Each outside row therefore
+has six incidences with individual cells, at most two per cell.
+Thus in every outside cell there are exactly two contributions
+from $A,B$ together. In the row with two $A$ parents, the
+single $B$ parent contributes at most one per cell, so $A$
+reaches all three $j$ letters. The same holds for $B$.
+
+\paragraph{The other set of lines.}
+On any column of fixed $j$, still in $s=\alpha$, the two-colour
+bound per cell gives at most three parents, by summing over $t$.
+Thus a cell with two $A$ occurrences and a cell with two $B$
+occurrences cannot be in the same column.
+In each outside row the two occurrences of the doubled colour
+share a $j$ letter, so there are two such cells in different
+rows and columns. Each has just two fully paired rear entries,
+already supplied by the rank-six parents.
+
+\paragraph{Visibility.}
+A rank-five parent missing both selected $s$ letters is
+singleton at $\alpha$ and paired everywhere else. If it
+misses $t=v$ as well, it contains both outside $t$ letters
+and at least one of the two collision columns. It would then
+contribute another fully paired rear entry in a collision cell,
+a contradiction.
+\end{proof}

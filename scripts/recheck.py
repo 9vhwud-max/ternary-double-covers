@@ -1242,6 +1242,30 @@ def blackcap_sets():
     return sets
 
 
+def chiffchaff():
+    from itertools import product, combinations_with_replacement
+    letters=range(3)
+    masks=list(product(letters,repeat=2))
+    def coverage(pair):
+        return [sum(i!=u and j!=v for i,j in pair) for u,v in masks]
+    candidates=[]
+    for pair in combinations_with_replacement(masks,2):
+        if sum(i!=0 for i,j in pair)>1: continue
+        candidates.append((pair,coverage(pair)))
+    count=0
+    for (a,x),(b,y) in product(candidates,repeat=2):
+        if max(i+j for i,j in zip(x,y))>2: continue
+        assert all(i+j==2 for i,j in zip(x[3:],y[3:]))
+        assert all(len({u[k] for u in pair})==2 for k in range(2) for pair in (a,b))
+        ca=x.index(2)
+        cb=y.index(2)
+        assert ca//3!=cb//3 and ca%3!=cb%3
+        assert all(ca%3!=q or cb%3!=q for q in letters)
+        count+=1
+    assert count==12
+    print("Appendix HO: 12 ordered pairs of repeated-colour footprints; all separate")
+
+
 def towhee():
     from itertools import product
     cells=[(p,q,h) for p,q,h in product(range(7),repeat=3)
@@ -10920,6 +10944,7 @@ if __name__ == "__main__":
     mockingbird()
     tinamou()
     towhee()
+    chiffchaff()
     linnet()
     kestrel()
     sora()

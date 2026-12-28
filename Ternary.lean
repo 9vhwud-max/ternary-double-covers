@@ -292,10 +292,12 @@ import Ternary.GoldfinchWidth
 import Ternary.MockingbirdAlignment
 import Ternary.TinamouMinima
 import Ternary.TowheeSite
+import Ternary.ChiffchaffVisible
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Chiffchaff.visible`: show that no rank-five parent can avoid all three marked planes at size 78.
 * `Ternary.Towhee.double_site`: eight full masks and two forced collisions in the 78-box common-front case.
 * `Ternary.Tinamou.two_minima`: prove that either J cut of a 41-box minimum has sizes 21, 21, 23.
 * `Ternary.Mockingbird.aligned_cost`: exclude a shared hole with only one transverse mark at size 78.
