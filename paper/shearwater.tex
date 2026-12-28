@@ -1,0 +1,112 @@
+\clearpage
+\section{The parity budget through twelve}\label{app:shearwater}
+
+\begin{theorem}\label{th:shearwater}
+If $L$ is any list of $n\le12$ ordinary boxes covering each
+point zero or two times, and $N=2^d$, then
+\[
+                     \beta(L)\le nN.
+\]
+Equality requires that every column consist of pairs or be a
+fixed singleton. Thus Theorem~\ref{th:rosefinch} holds with
+twelve in place of nine, for any number of groups or connected
+components.
+\end{theorem}
+
+No masks completing $L$ are assumed in the parity assertion.
+This extends the small all-pair comparison of
+Appendix~\ref{app:tilia} to arbitrary sides. It reaches
+the last possible size: the seven-dimensional thirteen-box
+partial double of that appendix has
+$\beta=1696>1664=13\cdot128$. It violates the parity budget,
+not the conjecture.
+
+\paragraph{A reduction for partial doubles.}
+Call a zero-or-two list of size at most twelve heavy if
+$\beta(L)\ge nN$. It cannot admit lists $B,P$ satisfying
+\[
+       \operatorname{tally}(L)=\operatorname{tally}(B)
+                   +2\operatorname{tally}(P),
+                \qquad |B|+|P|<n .
+\]
+Indeed $\beta(L)\le\beta(B)+N|P|$, since any extra odd
+window must have a mark from $P$. The list $B$ is even
+and $|B|\le11$. The table of Theorem~\ref{th:novarate}
+gives $\beta(B)<N(|B|+1)$, a contradiction.
+
+At any coordinate let $f$ be the number of singleton
+occurrences and $q_v$ their counts by letter. The list of
+their projections is even, so $f\ne1$. If $f=2$ the two
+projected indicators agree, so two different singleton
+letters can be combined into a pair, and two equal letters
+can be replaced by a mask. Both reductions are forbidden.
+
+If $f=3$ then $q_v=1$ for all $v$. Otherwise let $a,b,c$
+be the three projected indicators, with the first two having
+the same original letter $x$, and the third letter $y$.
+At each tail point $a+b+c$ is even, so $a+b=c+2ab$.
+Replace these three occurrences by a mask on their first
+two boxes' intersection if nonempty, and by one ordinary
+box using the third projection and the pair $\{x,y\}$ if
+$x\ne y$. If $x=y$ use a second mask instead. As in
+Appendix~\ref{app:opal} the intersection is either empty
+or a proper box. This also contradicts heaviness.
+
+\paragraph{Two different prices on a single cut.}
+Induct on the dimension, using Appendix~\ref{app:rosefinch}
+for sizes at most nine, which includes the zero-dimensional
+case. Suppose $10\le n\le12$ and $L$ is heavy in dimension
+$d+1$. Write $T=2^d$. We show that any coordinate having
+a singleton is a fixed singleton column.
+
+Choose such a coordinate. Let $m_v$ be the three fixed-letter
+lengths, $p_v$ the counts of pairs omitting each letter, and
+$k=\min_v p_v$. We have
+\[
+ \begin{gathered}
+ 3\le f,\quad 3k+f\le n,\quad f+\sum_v m_v=2n,\quad
+ p_v+m_v+f=n+q_v,\\
+ m_v\ne1,\quad 2k\le m_v\le n-k,\qquad
+ f=3\ \Longrightarrow\ 2k+1\le m_v\le n-k-2 .
+ \end{gathered}
+\]
+The sharpened interval follows from the three distinct
+singleton letters. The letter children are partial doubles.
+The free child need only be even. This distinction permits
+a stronger letter price without assuming an unproved
+inductive property on the free child.
+
+Write $a(t)=B_t$ from Theorem~\ref{th:novarate}, and
+$c(t)=\min(a(t),16t)$. The letter bills satisfy
+$16\beta(L_v)\le Tc(m_v)$ by induction and the old bound.
+For the free bill $F$ use the covered-window bound of
+Appendix~\ref{app:nova}: $F\le\Omega(L_*)+Tk$.
+Consequently
+\[
+       32n\le 16\beta(L)/T
+       \le a(f)+16k+\sum_v c(m_v).
+\]
+The only reductions of the old table are $161,185,207$
+to $160,176,192$ at $10,11,12$. Those entries may be used
+even if $m_v=n$, since the dimension drops.
+
+The integer check leaves only $f=n$ and some $m_v=n$.
+To reproduce it, enumerate the ordered triples
+$0\le m_0,m_1,m_2\le n$ excluding length one, put
+$f=2n-\sum_v m_v$ and retain $3\le f\le n$. Take the
+largest allowed $k$ from the displayed intervals and
+$3k+f\le n$. The independent audit also enumerates the
+smaller $k$ and checks respectively 645, 969 and 1390
+rows. At each size just the three permutations of
+$(m_0,m_1,m_2)=(n,0,0)$ survive. Thus all occurrences
+have the same singleton at the chosen coordinate.
+
+\paragraph{Closing the induction.}
+If no singleton occurs, use the all-pair comparison of
+Appendix~\ref{app:tilia}. Otherwise take the fixed singleton
+just proved. The free bill is at most half the whole bill
+in this case. Indeed only the fixed letter and the star can
+contribute, and they give the same test. The letter lengths
+sum to $n$, so $\beta(L)\le2Tn$. We have also proved the
+panel condition whenever $L$ is heavy. The signed test of the
+preceding appendix now applies to the entire mixed cover.

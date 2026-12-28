@@ -263,10 +263,12 @@ import Ternary.OilbirdSharp
 import Ternary.PratincoleEscape
 import Ternary.RollerSharp
 import Ternary.RosefinchZero
+import Ternary.ShearwaterBoundary
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Shearwater.twelve`: prove the parity bound for arbitrary zero-or-two lists through twelve and apply it to every component.
 * `Ternary.Rosefinch.strict`: require templates only at the parity boundary, covering any number of nine-entry components.
 * `Ternary.Roller.strict_five`: pay for exceptional branches and retain strictness even at five arbitrary labels.
 * `Ternary.Pratincole.obstruction`: force a common expensive coordinate by assigning arbitrary suffix sets to stars.

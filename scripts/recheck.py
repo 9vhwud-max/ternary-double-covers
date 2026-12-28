@@ -1242,6 +1242,58 @@ def blackcap_sets():
     return sets
 
 
+def shearwater():
+    from itertools import product
+    a = [0,8,16,32,48,64,84,100,122,144,161,185,207]
+    c = [min(16*i,b) for i,b in enumerate(a)]
+    checked = []
+    tight = []
+    for n in (10,11,12):
+        calls = full = 0
+        for x,y,z in product(range(n+1),repeat=3):
+            m = (x,y,z)
+            f = 2*n - sum(m)
+            if 1 in m or not 3<=f<=n:
+                continue
+            for k in range((n-f)//3+1):
+                if f==3 and (min(m)<2*k+1 or max(m)+k+2>n):
+                    continue
+                if min(m)<2*k or max(m)+k>n:
+                    continue
+                calls += 1
+                t = a[f]+16*k+sum(c[j] for j in m)
+                if t>=32*n:
+                    assert f==n and n in m
+                    full += 1
+        checked.append(calls)
+        tight.append(full)
+    assert tight==[3,3,3]
+    # Independent check of the local letter identities used to merge.
+    for x,y in product(range(3),repeat=2):
+        for l in range(3):
+            for b,c,d in product((0,1),repeat=3):
+                if (b+c+d)%2:
+                    continue
+                old=(b+c)*(x==l)+d*(y==l)
+                side=2*(x==l) if x==y else (l in (x,y))
+                assert old==side*d+2*b*c*(x==l)
+    aff='1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()
+    twist='200 112 120 002 021 211'.split()
+    combined=[x+twist[0] for x in aff[1:]]+[aff[0]+y for y in twist[1:]]
+    def hits(w):
+        return sum(all(b!=t for b,t in zip(B,w)) for B in combined)
+    price=0
+    for w in product('012',repeat=7):
+        m=hits(w)
+        assert m in (0,2)
+        price+=m//2
+    for i in range(7):
+        for w in product('012',repeat=6):
+            price+=sum(hits(w[:i]+(t,)+w[i:]) for t in '012')//2%2
+    assert len(combined)==13 and price==1696
+    print('GL: row checks',checked,'full-column exceptions',tight,'13-box mass 1696 vs 1664')
+
+
 def rosefinch():
     from itertools import product
     from math import prod
@@ -9829,6 +9881,7 @@ if __name__ == "__main__":
     pratincole()
     roller()
     rosefinch()
+    shearwater()
     linnet()
     kestrel()
     sora()

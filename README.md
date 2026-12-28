@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意多个十二盒分量，奇窗口计数的最后一个安全规模（[附录 GL](paper/shearwater.tex)）
+
+把普通盒任意分成逐点偶覆盖的组。每组至多 **12** 个盒子、普通盒非空，就有[总费用严格大于 $2^d$](Ternary/ShearwaterEscape.lean)。所以反例的普通盒相交图必须有至少一个连通分量达到 **13** 个盒子。这里没有分量个数、模板个数或维数的限制。
+
+对本身未必能补全、但每点恰好覆盖零次或两次的任意 $n$ 盒族，若 $n\le12$，则[奇窗口数至多为 $n2^d$](Ternary/ShearwaterTwelve.lean)。取等时，每列要么全取双元素侧，要么全取相同的单元素侧。关键是三个固定字母切片保留原来的重数上限，只有自由切片需要用较松的偶重数估计。附录 CK 的七维 13 盒例子给出 $1696>13\cdot128=1664$，说明不能靠直接延长这个奇窗口上界来处理下一阶。这不是原猜想的反例。
+
 ## 普通盒交图的每个连通分量至多九盒（[附录 GK](paper/rosefinch.tex)）
 
 允许任意多个分量，不要求它们是团。若每个分量至多有九个普通盒，只要普通盒非空，[总费用必严格大于](Ternary/RosefinchEscape.lean) $2^d$。更一般地，可以用任意多个逐点偶覆盖组代替连通分量，只要各组的奇窗口数不超过组内盒数乘 $2^d$，且**只有取等的组**需要符合模板。
@@ -1712,7 +1718,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12335 个声明的公理依赖。10559 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，317 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，777 个仅用 `propext`，4 个仅用 `Quot.sound`，535 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12361 个声明的公理依赖。10582 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，317 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，777 个仅用 `propext`，4 个仅用 `Quot.sound`，538 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1739,6 +1745,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GL](paper/shearwater.tex) proves the [parity budget through twelve occurrences](Ternary/ShearwaterTwelve.lean) for arbitrary partial doubles, and hence a [strict bound for components through twelve](Ternary/ShearwaterEscape.lean). A seven-dimensional list of size thirteen exceeds the parity budget.
 
 [Appendix GK](paper/rosefinch.tex) gives a [strict bound for arbitrary numbers of components of order at most nine](Ternary/RosefinchEscape.lean). Its [signed coefficient test](Ternary/RosefinchTile.lean) rules out a tiling by parity sets at the exact budget.
 
