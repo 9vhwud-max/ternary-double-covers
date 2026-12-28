@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个未标记行都必须出现掩码重合（[附录 HN](paper/towhee.tex)）
+
+两个平行最小切片和一个横向最小切片若共用同一组三个前轴，且各片另两个前轴都是 J 轴，那么[全六轴双元素盒数至多为 8](Ternary/TowheeEight.lean)，不要求覆盖有 78 盒。
+
+在六维 78 盒的 $2+1$ 情形，这个数又至少为 8，故必须取等。在平行方向剩下的字母上，横向两个未标记字母**各自都强迫一个格子恰有两个后部全双盒**，并且[它们来自两个后部掩码相同的六阶盒](Ternary/TowheeSite.lean)。关键在于[任意两种不同颜色在一行合计至多出现三次](Ternary/TowheeCharge.lean)。这没有排除所有 $2+1$ 型。
+
 ## 最小切片的 J 轴必有两个四维最优截面（[附录 HM](paper/tinamou.tex)）
 
 在任意六维精确二重覆盖中，若一个字母切片有 41 盒，沿它的任一 J 轴再切，[三片大小必为 21、21、23](Ternary/TinamouMinima.lean)。即使过孔的那一片，也[恰有 6 个四个方向全是双元素侧的盒子](Ternary/TinamouRows.lean)。不需要假设六维有 78 盒。
@@ -1891,7 +1897,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13425 个声明的公理依赖。11467 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，369 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，875 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13460 个声明的公理依赖。11500 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，370 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，876 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1918,6 +1924,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HN](paper/towhee.tex) bounds the number of [full masks by eight](Ternary/TowheeEight.lean) for a common J front and forces [two cells with duplicate rear masks](Ternary/TowheeSite.lean) in the 78-box case.
 
 [Appendix HM](paper/tinamou.tex) proves that either J cut of a minimum plane gives [sizes 21, 21, 23](Ternary/TinamouMinima.lean), with [six full pairs per row](Ternary/TinamouRows.lean).
 

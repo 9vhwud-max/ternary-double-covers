@@ -1,0 +1,60 @@
+\clearpage
+\section{Two forced collisions of rear masks}\label{app:towhee}
+
+\begin{theorem}\label{th:towhee}
+Let two minimum planes on $s$ and one on $t$ have the common
+front $s,t,j$ as in Appendix~\ref{app:mockingbird}: in each,
+the other two front axes are its $J$ axes. Then $g=x_6\le8$,
+without a size assumption. If $m=78$ then $g=8$. Writing
+$\alpha$ for the unselected letter on $s$ and $v$ for the
+marked letter on $t$, for \emph{each} $k\ne v$ some cell
+$(\alpha,k,w)$ has just two fully paired rear occurrences.
+Both come from rank-six parents with the same rear mask.
+\end{theorem}
+
+\begin{proof}
+Colour each rank-six parent by its two omissions on $a,b$
+as in Appendix~\ref{app:tinamou}. Every such parent reaches
+a selected plane on $s$. The two parallel planes have the
+same diagonal by transport through $t=v$
+(Appendix~\ref{app:guillemot}). Hence the same six colours
+suffice for all parents, and the third rear omission is a
+function of the colour even across planes.
+Each colour is used at most once per selected plane: incidence
+in the three rows is at most three and each occurrence uses
+two rows.
+
+\paragraph{Capacity of two colours together.}
+At any front cell, not necessarily in a selected plane,
+let $p,q$ count rank-six parents in two distinct colours.
+Write $H$ for the number of fully paired rear occurrences.
+By the overlap price,
+\[
+ p+q\le H,\qquad H+7p\le16,\qquad H+7q\le16 .
+\]
+It follows that $p+q\le2$: if one reaches two then $H=2$
+and there is no room for the other. On any line of three
+cells parallel to $j$, each rank-six parent uses two cells.
+The two colours together therefore have at most three
+occurrences on this line.
+
+\paragraph{Where repetitions go.}
+A colour occurs at most twice in total, since each occurrence
+reaches a selected $s$ plane. If repeated, both parents reach
+$s=\alpha$: they have four incidences on $s$, at most two
+of which are on selected planes. In $s=\alpha$ the two parents
+have four row incidences, so both appear in some row $t=k$.
+Call this a collision. The row $k=v$ admits none by the
+transverse minimum. Each other row admits at most one colliding
+colour by the two-colour capacity. Hence
+\[
+ g\le\#\{\text{used colours}\}+\#\{\text{collisions}\}
+   \le6+2=8 .
+\]
+
+For $m=78$, Appendix~\ref{app:mockingbird} gives $g\ge8$.
+Consequently every available colour is used and each of the
+two outside rows has a collision. In that row the two parents
+have a common letter $w$ on $j$. Their colour contributes at
+least two in that cell; the overlap price gives $H=2$.
+\end{proof}

@@ -1242,6 +1242,25 @@ def blackcap_sets():
     return sets
 
 
+def towhee():
+    from itertools import product
+    cells=[(p,q,h) for p,q,h in product(range(7),repeat=3)
+           if p+q<=h and h+7*max(p,q)<=16]
+    assert max(p+q for p,q,h in cells)==2
+    assert {h for p,q,h in cells if p==2}=={2}
+    rows=[(x,y,z) for x,y,z in product(range(3),repeat=3)
+          if x<=1 and x+y+z==4]
+    assert all(max(y,z)==2 for x,y,z in rows)
+    pairs=[(u,v) for u,v in product(rows,repeat=2)
+           if all(i+j<=3 for i,j in zip(u,v))]
+    assert len(pairs)==2
+    assert all(all(i+j==3 for i,j in zip(u[1:],v[1:])) for u,v in pairs)
+    assert not any((u,v) in pairs and (v,w) in pairs and (u,w) in pairs
+                   for u,v,w in product(rows,repeat=3))
+    assert 6+2==8
+    print("Appendix HN: at most eight full masks; two forced collision rows")
+
+
 def tinamou():
     from itertools import product
     triples=list(product(range(3),repeat=3))
@@ -10900,6 +10919,7 @@ if __name__ == "__main__":
     goldfinch()
     mockingbird()
     tinamou()
+    towhee()
     linnet()
     kestrel()
     sora()
