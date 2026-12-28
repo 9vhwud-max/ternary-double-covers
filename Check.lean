@@ -13890,3 +13890,13 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Batara.equality
 #print axioms Ternary.Batara.cut_0t_dt_18
 #print axioms Ternary.Batara.cut_0t_S_20
+#print axioms Ternary.Megapode.swap_hub
+#print axioms Ternary.Megapode.hub_aligned
+#print axioms Ternary.Megapode.square_four
+#print axioms Ternary.Megapode.row_four
+#print axioms Ternary.Megapode.strip_four
+#print axioms Ternary.Megapode.strip_exists
+#print axioms Ternary.Megapode.strip_info
+#print axioms Ternary.Megapode.row_split
+#print axioms Ternary.Megapode.linked_flags
+#print axioms Ternary.Megapode.hub_main

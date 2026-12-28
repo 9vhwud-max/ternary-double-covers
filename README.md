@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 中心相交的两个最小切片必须共享全部四个剩余标签（[附录 IF](paper/megapode.tex)）
+
+不限制六维母覆盖的大小。若 41 盒切片 $s=u$ 的中心轴 $c$ 上也有一个 41 盒切片，原来的反向标签定理只确定第二片以 $s$ 为中心。现在证明[两片的 J 对和 A 对必须分别一致](Ternary/MegapodeAlign.lean)。
+
+固定任意后轴字母，六个全双方块恰留下四个。逐行数十二个关联，扣掉方块的八次贡献，两种条带[也各恰留下四个](Ternary/MegapodeFour.lean)。因此交面上每条 J 轴都有四个盒子只在该轴取单元素侧，不能属于另一片总是同步取双元素侧的 A 对。
+
 ## 六维 78 盒：彻底排除两个平行最小切片（[附录 IE](paper/batara.tex)）
 
 **在任意六维 78 盒的精确二重覆盖中，[每轴至多有一个 41 盒切片，三个切片大小之和至少为 125](Ternary/BataraUnique.lean)。** 不要求有横向最小切片，也不预设两片的中心相同。
@@ -1995,7 +2001,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13753 个声明的公理依赖。11770 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，373 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，892 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13763 个声明的公理依赖。11778 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，374 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，893 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2022,6 +2028,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix IF](paper/megapode.tex) recovers [all four remaining labels](Ternary/MegapodeAlign.lean) when two minima cross through a centre, without a size assumption.
 
 **[Appendix IE](paper/batara.tex) proves that a six-dimensional cover of size 78 has [at most one size-41 plane on each axis](Ternary/BataraUnique.lean).**
 

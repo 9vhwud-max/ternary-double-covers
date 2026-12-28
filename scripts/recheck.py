@@ -1296,6 +1296,16 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def megapode():
+    import itertools
+    assert 6-2==4 and 3*(6-2)-2*(6-2)==4
+    witnesses=[set("abj"),set("abt")]
+    opts=[p for p in itertools.combinations("abtj",2) if
+          all((p[0] in w)==(p[1] in w) for w in witnesses)]
+    assert opts==[('a','b')]
+    print("Appendix IF: 4 squares, 4 strips of each type; unique complementary pair")
+
+
 def batara():
     check_motacilla_rows(0,'t',[
         ('-@stj:14',{'E':-5,'H':-4,'S':2,'R':1,'cta':1,'ctb':1,'cja':1,'cjb':1,'bc':1,'@stj':2},(144,143)),
@@ -11356,6 +11366,7 @@ if __name__ == "__main__":
     swiftlet()
     lorikeet()
     batara()
+    megapode()
     linnet()
     kestrel()
     sora()

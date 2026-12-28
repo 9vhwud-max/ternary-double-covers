@@ -309,10 +309,12 @@ import Ternary.MotacillaCompare
 import Ternary.SwiftletCommon
 import Ternary.LorikeetAxis
 import Ternary.BataraUnique
+import Ternary.MegapodeAlign
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Megapode.hub_aligned`: central crossings recover all four free labels.
 * `Ternary.Batara.no_double_mark`: at most one minimum plane on every axis.
 * `Ternary.Lorikeet.alongJ`: only the J orientation can remain.
 * `Ternary.Swiftlet.coincident`: no shifted-centre orientation remains.
