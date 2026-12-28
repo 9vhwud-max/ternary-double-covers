@@ -356,10 +356,14 @@ import Ternary.CootThree
 import Ternary.SungrebeReserve
 import Ternary.SparrowhawkRival
 import Ternary.RobinchatSeparate
+import Ternary.PomarineRate
+import Ternary.TurnicidStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Turnicid.five_unassigned`: strictness for five templates chosen per occurrence.
+* `Ternary.Pomarine.two_extra`: two through four distinct labels cost two extra units.
 * `Ternary.Robinchat.four_unassigned`: strictness with four templates per family, assigned individually.
 * `Ternary.Sparrowhawk.rival`: even classes and a forced rival at a maximal singleton set.
 * `Ternary.Sungrebe.one_sheet`: three ordinary templates and one sheet need no extra rounding loss.

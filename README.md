@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：五种标签，不要求各自偶覆盖（[附录 KB](paper/turnicid.tex)）
+
+每个普通盒只需分别匹配给定五个模板之一。只要普通盒非空，就有[总成本严格大于 `2^d`](Ternary/TurnicidStrict.lean)。这去掉了附录 GJ 对五个模板的独立偶覆盖要求。因此违反严格混合下界至少需要 **6 种普通标签**，即使交图有不完全分量也一样。
+
+星号分支最多要收到三张例外表，单靠存活次数不足以支付。关键在于两张以上的费用迫使**每个字母切片都至少有两种标签**，由附录 KA 分别多收一单位。再与[已有例外表时的递推](Ternary/TurnicidSheets.lean)合用，三张表的情形仍有严格盈余。
+
+## 任意维：只多一个盒子时，标签数出现空档（[附录 KA](paper/pomarine.tex)）
+
+普通盒用到 2、3 或 4 种标签的混合覆盖，费用[至少为 `2^d + 2`](Ternary/PomarineGain.lean)。所以费用恰为 `2^d + 1` 时，如果有普通盒，标签数只能是 1 或至少 5。四模板范围内，此时[普通盒数不超过 `max(3,2d)`](Ternary/PomarineRate.lean)；维数至少为 2 时取等要求所有普通盒都是全双元素侧。
+
+关键是先看字母切片再决定补偿。如果任一字母切片的普通盒匹配同一模板，那么[只需这一张表](Ternary/PomarineOffer.lean)就能保护所有三色共同标记。因此真正需要两张表时，三个字母切片都必须有额外盈余。
+
 ## 任意维：四模板不必各自偶覆盖（[附录 JZ](paper/robinchat.tex)）
 
 这是与附录 GJ 不同的情形。现在只要求**每个普通盒分别匹配四个模板之一**，不要求模板内部偶覆盖，也不要求能重分成这样的组。只要有普通盒，就有 [总费用至少 `2^d + 1`](Ternary/RobinchatUnassigned.lean)。因此严格界的反例至少需要 5 种标签。
@@ -2269,7 +2281,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14782 个声明的公理依赖。12687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，409 个仅用 `propext` 和 `Quot.sound`，151 个仅用 `propext` 和 `Classical.choice`，945 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14821 个声明的公理依赖。12718 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，414 个仅用 `propext` 和 `Quot.sound`，153 个仅用 `propext` 和 `Classical.choice`，946 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2296,6 +2308,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KB](paper/turnicid.tex) proves [strictness for five individually assigned templates](Ternary/TurnicidStrict.lean).
+
+[Appendix KA](paper/pomarine.tex) proves [a two-unit surplus for two to four labels](Ternary/PomarineGain.lean) and a [sharp one-unit rate](Ternary/PomarineRate.lean).
 
 [Appendix JZ](paper/robinchat.tex) proves [strictness for four templates assigned per box](Ternary/RobinchatUnassigned.lean) and [separates this from the grouped hypothesis](Ternary/RobinchatSeparate.lean).
 

@@ -1,0 +1,59 @@
+\clearpage
+\section{A gap in the number of labels at surplus one}\label{app:pomarine}
+
+\begin{theorem}\label{th:pomarine}
+In any dimension a mixed cover using at least two and at
+most four ordinary labels has $n\ge2^d+2$. Thus at surplus
+one a nonempty ordinary family has either one label or at
+least five. In the four-template regime the number of
+ordinary boxes at surplus one is at most $\max(3,2d)$, and
+for $d\ge2$ equality requires every ordinary side to be a pair.
+\end{theorem}
+
+Here labels are canonical as in Appendix~\ref{app:sparrowhawk}.
+We continue to require evenness only for the combined list.
+Write $N=2^j$ at a node with $j$ positions. Suppose the
+ordinary list uses at least two labels and every test is
+filled, with no incoming sheets. We prove $n\ge N+2$
+by induction. Such a list does not exist in dimension zero.
+When the pattern determines the label, the decomposition in
+Appendix~\ref{app:sparrowhawk} gives at least two nonempty
+groups, so the grouped four-template bound applies.
+
+\paragraph{Choosing the bill after seeing the letters.}
+Otherwise cut at an actual conflict as in
+Appendix~\ref{app:robinchat}. Write $a_u$ for the four
+activity indicators. The two distinct singleton letters
+and the star give $\sum a_u\ge3$. Issue no sheets when
+there is no simultaneous three-colour mark. If there is
+one, all four children are active.
+
+In this latter case, if the ordinary list in \emph{any}
+letter child fits a single template, issue just that sheet
+to the star. Indeed, at each triple there is a witness whose
+pair contains the specified letter. Its projected box fits
+the template and marks the test. This works even if the
+witness changes from test to test. Otherwise issue the
+tails of all the lost templates, as before. Thus a bill of
+$f\ge2$ sheets implies that \emph{each} letter child uses
+at least two labels.
+
+\paragraph{The four costs.}
+There are at most two fresh sheets. If $f=0$, the four costs
+sum to at least $2N+3$ by Appendix~\ref{app:robinchat}.
+If $f=1$, there are four active children and the star pays
+for the one sheet with no rounding loss. Again $2n\ge2N+3$.
+For $f=2$, apply induction to the three letters, which have
+at most three templates each. The star has two ordinary
+slots and two sheets; allow one unit of loss. We obtain
+\[
+             2n\ge 2N+3\cdot2+1-2-1=2N+4.
+\]
+In all cases integrality yields the claimed bound.
+
+At surplus one, put all singleton coordinates of the unique
+label first. This is a staircase order, so the first-surplus
+bound and its equality clause in Appendix~\ref{app:tattler}
+apply. Undoing the permutation preserves the all-pair property.
+The surplus bound for two labels is attained by the two-clique
+example in Appendix~\ref{app:goldcrest}.

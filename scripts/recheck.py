@@ -1296,6 +1296,50 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def turnicid():
+    from itertools import product
+    opts=[(0,1,2)]+[(i,j) for i in range(4) for j in range(i+1,4)]
+    n=0
+    for h in range(2,6):
+        for l in range(1,6-h):
+            for row in product(opts,repeat=h+l):
+                s,q=row[:h],row[h:]
+                if len({t for t in s if 3 in t})<2:
+                    continue
+                r=q.count(opts[0])
+                c=[sum(i in t for t in s) for i in range(4)]
+                for f in range(h-c[3]+1):
+                    a=[sum(i in t for t in q)+(i==3)*f for i in range(4)]
+                    assert f<=2 and c[3]+a[3]<=5-r and a[3]<=3-r
+                    g=[int(j>=2) for j in a[:3]]
+                    assert max(c[i]+a[i] for i in range(3))<=4
+                    assert r+sum(g)+(0 if r>=2 else a[3])<=2*l+1
+                    n+=1
+    gains=[]
+    for f in range(4):
+        gains.append((3 if f==0 else 4)+3*int(f>=2)-2*f)
+    assert n==29820 and gains==[3,2,3,1]
+    print("Appendix KB:",n,"incoming-sheet bills and doubled gains",gains)
+
+
+def pomarine():
+    from itertools import product
+    seen=0
+    for v in range(3):
+        for cols in product(range(8),repeat=3):
+            common=cols[0]&cols[1]&cols[2]
+            assert common & ~(cols[(v+1)%3]|cols[(v+2)%3])==0
+            seen+=1
+    bounds=[]
+    for f in range(3):
+        h=3 if not f else 4
+        bonus=3*int(f>=2)
+        loss=max(0,f-1)
+        bounds.append(h+bonus-f-loss)
+    assert bounds==[3,3,4] and seen==1536
+    print("Appendix KA:",seen,"letter observations; doubled gains",bounds)
+
+
 def robinchat():
     from itertools import product
     opts=[(0,1,2)]+[(i,j) for i in range(4) for j in range(i+1,4)]
@@ -12594,6 +12638,8 @@ if __name__ == "__main__":
     sungrebe()
     sparrowhawk()
     robinchat()
+    pomarine()
+    turnicid()
     linnet()
     kestrel()
     sora()
