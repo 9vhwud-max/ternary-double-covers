@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除整个 $2+1$ 型（[附录 HU](paper/puffbird.tex)）
+
+**若六维 78 盒覆盖在同一轴上有两个 41 盒切片，其他五轴就都不能有 41 盒切片。** 因而这种情形下切片大小总和至少为 754，双元素侧至少有 286 个。目前只剩下 $2$、$1+1+1$、$1+1$、$1$ 四种最小切片分布；这还不是 $f(6)\ge79$。
+
+证明把两个碰撞格的 76 单位低阶体积、横向切片的空格限制和第三列的换向费用放回同一份覆盖。Lean 核对[全部 118 种允许的单盒参数](Ternary/PuffbirdTable.lean)，再对实际盒列表求和：左端至少 506328，右端至多 506304。[排除定理](Ternary/PuffbirdIsolated.lean)不需要外部求解器、Python 输出或另加共同前轴的假设。
+
 ## 同时避开横向标记与第三列（[附录 HT](paper/seriema.tex)）
 
 在六维 78 盒的 $2+1$ 型中，设两个碰撞格不在的那一列为 $y$。两种重复颜色[各有一个四阶盒既避开横向标记又避开 $y$](Ternary/SeriemaBoth.lean)。这里允许双元素侧从横轴换到列轴：若附录 HS 的盒子落在 $y$ 上，改取另一碰撞行中同色的掩码。它既不能在该格重复同色，也不能延伸到异色碰撞格。新旧两次计数可以重用同一盒子，不能相加成四个不同盒子。
@@ -1927,7 +1933,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13571 个声明的公理依赖。11606 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，880 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13603 个声明的公理依赖。11637 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，881 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1954,6 +1960,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HU](paper/puffbird.tex) excludes [every $2+1$ pattern](Ternary/PuffbirdIsolated.lean) at size $78$ by a [118-row certificate](Ternary/PuffbirdTable.lean).
 
 [Appendix HT](paper/seriema.tex) permits [switching the direction](Ternary/SeriemaSwitch.lean) of these two payments to [avoid the spare column too](Ternary/SeriemaBoth.lean).
 

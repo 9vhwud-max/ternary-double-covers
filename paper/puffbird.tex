@@ -1,0 +1,130 @@
+\clearpage
+\section{Excluding the entire two-plus-one pattern}\label{app:puffbird}
+
+\begin{theorem}\label{th:puffbird}
+In a six-dimensional exact double cover of size $78$,
+if two minimum planes are perpendicular to the same axis,
+no other axis carries a minimum. In this case $W\ge754$
+and there are at least $286$ pair sides.
+\end{theorem}
+
+\begin{proof}
+Suppose otherwise. By Appendix~\ref{app:goldfinch} we have
+exactly three minima. By Appendix~\ref{app:chough} they have
+the common front used in Appendices~\ref{app:mockingbird}--%
+\ref{app:seriema}: two selected letters on $s$ with remaining
+letter $\alpha$, and the letter $v$ on $t$. The third axis $j$
+and all rear axes are unmarked. Take the two collisions of
+Appendix~\ref{app:puffin} and let $y$ be the remaining column
+on $j$.
+
+\paragraph{The six flags.}
+On one parent use $S,T,J$ for the pair flags on $s,t,j$,
+and $A,V,Y$ for the indicators of hitting $\alpha,v,y$
+respectively. Put
+\[
+ Z=1+S-A,\qquad B=1+T-V,\qquad Q=1+J-Y,\qquad
+ k=S+T+J+r,
+\]
+where $r\in\{0,1,2,3\}$ counts rear pairs. Thus $Z$ counts
+selected letters, $B$ outside rows and $Q$ collision columns.
+Use the following restrictions only.
+\begin{itemize}
+\item When $Z>0$, $r=0$ requires $T=J=1$ and
+$r\in\{1,2\}$ requires $T=J=V=0$.
+\item When $V=1$, $r=0$ requires $S=J=1$ and
+$r\in\{1,2\}$ requires $S=J=Z=0$.
+\end{itemize}
+These follow from the support table of a minimum and the
+exclusion of a shared hole in Appendix~\ref{app:mockingbird}.
+
+\paragraph{Three charges from the collisions.}
+Write $E$ for the indicator of $r=3$, $S=A=0$, $T=1$,
+$V=J=0$. Write $M$ for the indicator of $r=3$, $S=A=0$,
+$T+J=1$, $V=Y=0$. By Appendices~\ref{app:cacique}
+and~\ref{app:seriema}, both sums are at least two. An entry
+may pay \emph{both}; the certificate allows this.
+
+Set $D=A\min(B,Q)2^r[r<3]$. The two collision cells have
+distinct rows and distinct columns, so each parent meets
+at most $A\min(B,Q)$ of them. In either cell exactly two
+fully paired rear entries are present, leaving $54-16=38$
+units of volume from the other ranks. Thus $\sum D\ge76$.
+
+\paragraph{One-box certificate.}
+Let $P=(3,2,0,\ldots)$ and $F=(33,22,12,0,\ldots)$ be
+indexed from zero. The following prices are indexed by $r$:
+\[
+\begin{array}{c|rrrr}
+ r&0&1&2&3\\\hline
+ U_s&2016&2340&2268&2016\\
+ U_t&288&2244&2304&576+1728[S=J=0]\\
+ L_s&432&288&252&288\\
+ L_t&576&288&504&576\\
+ H&144&0&0&288\\
+ I&432&0&0&288
+\end{array}
+\]
+For each admissible row one has
+\begin{align*}
+ &576r+42F(k)+1728(A+J+E)+576Y\\
+ &\quad+210B P(k-T)+80Q P(k-J)+288M+144D\\
+ &\quad+ZU_s+VU_t+ZVYI\\
+ &\le 5760+1728\big([k=6]+[k=5,T=0]\big)\\
+ &\qquad+ZY L_s+VY L_t+ZV H .
+\end{align*}
+This can be checked by taking the six flags independently
+in $\{0,1\}$ and $r$ in the four listed ranks, skipping the
+two forbidden kinds above. Among the $256$ tuples, $118$
+are admissible and $70$ give equality. The Lean proof checks
+the inequality directly, not a solver verdict.
+
+\paragraph{Summing over the actual cover.}
+The unmarked directions give $\sum r\ge144$ and $\sum J\ge48$:
+each has at least $3\cdot42-78=48$ pairs.
+Both $\sum A$ and $\sum Y$ are at least $42$.
+The six-dimensional low-rank price gives $\sum F(k)\ge198$.
+Cutting the two letters other than $v$ on $t$ and applying
+$3x_0+2x_1\ge6$ in each child gives $\sum B P(k-T)\ge12$;
+similarly $\sum Q P(k-J)\ge12$.
+The two indicator sums on the right are eight and at most
+four, respectively, by Appendices~\ref{app:towhee}
+and~\ref{app:starling}.
+
+The support table on a single selected plane gives $84636$
+for $U_s$, and on the transverse plane it gives $38988$
+for $U_t$. In the latter, four of the $22$ high occurrences
+have $S=J=0$. Thus $\sum ZU_s=2\cdot84636$ and
+$\sum VU_t=38988$.
+
+For clarity, to sum a charge along a three-cell line inside
+a minimum, halve the rank-zero price, leave the other prices
+unchanged, sum over cells, and subtract six times the
+rank-three price. Indeed rank zero uses two cells and ranks
+one and two use one; precisely six rank-three entries use
+two, by Appendix~\ref{app:tinamou}.
+
+For the column $y$, the halved prices for $L_s,L_t$ give
+$3024,5184$ per cell respectively, both on the rear count vector
+$(6,0,0,6)$ and on $(0,3,4,4)$ at a hole. Hence
+\[
+ \sum ZY L_s=2(3\cdot3024-6\cdot288)=2\cdot7344,\qquad
+ \sum VY L_t=3\cdot5184-6\cdot576=12096 .
+\]
+On either intersection of the transverse and parallel
+minima every cell has counts $(6,0,0,6)$.
+The halved $H$ price is $2160$ per cell, while $I$ at the
+single column $y$ is $4320$. Thus
+$\sum ZVH=2(3\cdot2160-6\cdot288)=2\cdot4752$ and
+$\sum ZVYI=2\cdot4320$.
+
+The left side is therefore at least $506328$ and the right
+side at most $506304$, a contradiction.
+If an axis is doubled, the only minima are its own two, so
+$W\ge2\cdot41+16\cdot42=754$. Subtracting $6\cdot78$
+gives the assertion about pair sides.
+\end{proof}
+
+Since $W\le755$, some minimum exists. The remaining patterns
+at size $78$ are $2$, $1+1+1$, $1+1$ and $1$; the argument
+does not exclude these.

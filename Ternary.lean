@@ -298,10 +298,12 @@ import Ternary.PuffinOthers
 import Ternary.CockatooVacancy
 import Ternary.CaciqueTwo
 import Ternary.SeriemaBoth
+import Ternary.PuffbirdIsolated
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Puffbird.doubled_cost`: exclude a minimum transverse to any doubled direction at size 78.
 * `Ternary.Seriema.twice_paid`: switch complementary pairs so as to avoid both the marked row and the spare column.
 * `Ternary.Cacique.two_escapes`: force two rank-four complements off the transverse mark.
 * `Ternary.Cockatoo.one_vacancy`: locate the unique gap left by the square and its two complements.

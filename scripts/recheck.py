@@ -1242,6 +1242,49 @@ def blackcap_sets():
     return sets
 
 
+def puffbird():
+    from itertools import product
+    def pointline(i):
+        return [3,2,0,0,0,0,0][i]
+    good=tight=0
+    for s,a,t,v,j,y in product([0,1],repeat=6):
+        Z,B,Q=1+s-a,1+t-v,1+j-y
+        for r in range(4):
+            K=s+t+j+r
+            if r==0 and ((Z and t*j==0) or (v and s*j==0)): continue
+            if 0<r<3 and ((Z and t+j+v) or (v and s+j+Z)): continue
+            H=int(r==3)
+            E=H*(1-s)*(1-a)*t*(1-v)*(1-j)
+            M=E*(1-y)+H*(1-s)*(1-a)*(1-t)*(1-v)*j*(1-y)
+            D=a*min(B,Q)*(1-H)*2**r
+            N=int(K==5 and t==0)
+            X=576*r+42*[33,22,12,0,0,0,0][K]+1728*(a+j+E)+576*y
+            X+=210*B*pointline(K-t)+80*Q*pointline(K-j)+288*M+144*D
+            X+=Z*[2016,2340,2268,2016][r]
+            X+=v*[288,2244,2304,2304 if s+j==0 else 576][r]
+            X+=Z*v*y*[432,0,0,288][r]
+            Y=5760+1728*(int(K==6)+N)+Z*y*[432,288,252,288][r]
+            Y+=v*y*[576,288,504,576][r]+Z*v*[144,0,0,288][r]
+            assert X<=Y
+            good+=1
+            tight+=int(X==Y)
+    assert (good,tight)==(118,70)
+    S=12*2016+3*2340+4*2268+22*2016
+    T=12*288+3*2244+4*2304+4*2304+18*576
+    assert (S,T)==(84636,38988)
+    for h in [0,1]:
+        x=[6-6*h,3*h,4*h,6-2*h]
+        assert sum(a*b for a,b in zip(x,[216,288,252,288]))==3024
+        assert sum(a*b for a,b in zip(x,[288,288,504,576]))==5184
+    yS,yT,meet=3*3024-6*288,3*5184-6*576,3*2160-6*288
+    assert (yS,yT,meet)==(7344,12096,4752)
+    lower=576*144+42*198+1728*(42+48+2)+576*42+210*12+80*12
+    lower+=288*2+144*(2*(54-2*8))+2*S+T+2*4320
+    upper=5760*78+1728*(8+4)+2*yS+yT+2*meet
+    assert (lower,upper,lower-upper)==(506328,506304,24)
+    print("Appendix HU: 118 admissible rows, 70 tight, 506328 > 506304; no 2+1")
+
+
 def seriema():
     from itertools import product
     n=0
@@ -11037,6 +11080,7 @@ if __name__ == "__main__":
     cockatoo()
     cacique()
     seriema()
+    puffbird()
     linnet()
     kestrel()
     sora()
