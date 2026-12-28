@@ -1242,6 +1242,22 @@ def blackcap_sets():
     return sets
 
 
+def tinamou():
+    from itertools import product
+    triples=list(product(range(3),repeat=3))
+    diag=[(i,i,i) for i in range(3)]
+    masks=[v for v in triples if all(any(a==b for a,b in zip(v,w)) for w in diag)]
+    assert len(masks)==len({v[:2] for v in masks})==6
+    for v in masks:
+        assert all(sum(a==b for a,b in zip(v,w))==1 for w in diag)
+    for v,w in product(triples,repeat=2):
+        overlap=sum(all(d!=a and d!=b for a,b,d in zip(v,w,z)) for z in triples)
+        assert overlap>=1+7*(v==w)
+    assert all((16-h)//7==1 for h in (4,6))
+    assert [(54+4*h-2*6)//2 for h in (0,0,1)]==[21,21,23]
+    print("Appendix HM: six colours; 729 overlap tests; row sizes 21 21 23")
+
+
 def mockingbird():
     rows=[]
     for y in range(2):
@@ -10883,6 +10899,7 @@ if __name__ == "__main__":
     killdeer()
     goldfinch()
     mockingbird()
+    tinamou()
     linnet()
     kestrel()
     sora()

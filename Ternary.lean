@@ -290,10 +290,12 @@ import Ternary.GuillemotWidth
 import Ternary.KilldeerSeparate
 import Ternary.GoldfinchWidth
 import Ternary.MockingbirdAlignment
+import Ternary.TinamouMinima
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Tinamou.two_minima`: prove that either J cut of a 41-box minimum has sizes 21, 21, 23.
 * `Ternary.Mockingbird.aligned_cost`: exclude a shared hole with only one transverse mark at size 78.
 * `Ternary.Goldfinch.floor753`: exclude the four-minimum pattern and force at least 285 pair sides at size 78.
 * `Ternary.Killdeer.separate`: force aligned parallel holes and disjoint transverse lists in the four-minimum pattern.

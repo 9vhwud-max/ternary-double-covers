@@ -1,0 +1,58 @@
+\clearpage
+\section{Two four-dimensional minima on each J axis}\label{app:tinamou}
+
+\begin{theorem}\label{th:tinamou}
+In any six-dimensional double cover let $s=u$ be a minimum
+plane. Cut it along either of its two $J$ axes, say $t$.
+The three section sizes are $21,21,23$ in some order.
+Every section contains exactly six boxes paired on all four
+remaining axes, including the section through the hole.
+\end{theorem}
+
+\begin{proof}
+Write $j$ for the other $J$ axis and $a,b,c$ for the rear.
+In a fixed row $t=v$ call an occurrence paired on $j,a,b,c$
+a mask. Its colour is the ordered pair of letters omitted
+at $a,b$. We count actual occurrences, even if their parents
+differ only on a cut axis.
+
+\paragraph{Exact avoidance.}
+Each mask reaches a nonhole cell on its row. At that cell
+the three diagonal words of Appendix~\ref{app:blackbird} each
+have both copies already supplied by points. Thus the mask
+misses every diagonal word. Among the twelve point occurrences
+of the entire plane, the omitted letter on each rear axis
+accounts for four. Since $4+4+4=12$, every point is missed
+on \emph{exactly} one rear axis. In particular, for each
+first omission at least one second omission is forbidden:
+take the two letters of a single point. Also the colour
+determines the third omission. A point missed on the third
+axis is not missed on either of the first two, and so specifies
+the third omission for every mask of that colour.
+
+\paragraph{An overlap price.}
+Test any cell against a fixed fully paired rear box. Let $H$
+be the number of fully paired rear entries in the cell
+and $M$ the number in a sublist equal to the test box on
+all three rear axes. Every such full entry intersects the
+test box, and those in the sublist contribute eight each.
+The eight test points each have multiplicity two. Hence
+\[
+                              H+7M\le16.
+\]
+Here $H=6$ away from the hole and $H=4$ at it by volume.
+Thus $M\le1$. A mask uses two cells of the row, so two masks
+of one colour would require four incidences in just three
+cells. Consequently each row has at most $3\cdot2=6$ masks.
+But the support table gives $6+2\cdot6=18$ over the rows.
+Every row therefore uses all six colours, two per first omission.
+
+\paragraph{Row size.}
+In a cell of rear counts $n_0,\ldots,n_3$ the quantity
+$n_0+2(n_1+n_2+n_3)$ is $18$ off the hole and $22$ at it.
+Summing over a row with $h$ holes gives $54+4h$. Every
+occurrence contributes two, except that each of the six
+masks contributes four: points are paired on $j$, and the
+two intermediate ranks are singleton on $j$. Thus the size is
+$(54+4h-12)/2=21+2h$. Exactly one row has the hole.
+\end{proof}
