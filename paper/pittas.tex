@@ -1,0 +1,51 @@
+\clearpage
+\section{A simultaneous choice of high lines}\label{app:pittas}
+
+Let $p$ be a nonnegative integer array on four coordinates
+with entries indexed by three letters and a star. At any zero
+with at least one star assume some star can be replaced by
+any letter to give price at least two. In any square with
+one coordinate fixed to a star and another fixed to a star or
+a letter, assume even line sums and total divisible by four.
+Suppose also that each of the four single-star prisms has
+total at most 48.
+
+\begin{theorem}\label{th:pittas}
+If the four-star entry is positive, or if the last
+direction gives three high neighbours there, these
+hypotheses are incompatible.
+\end{theorem}
+
+\begin{proof}
+If the four-star entry is zero, use the last direction
+$D$ given in the statement. For each panel with stars at $i,j$, split the
+zeros in its ternary interior as follows. Credit a zero
+to $i$ if replacing $j$ by each letter gives a high cell.
+Otherwise credit it to $j$. The rule ensures this choice
+also gives three high cells in the latter case. Break ties
+using the order of the two axes. No choice is made for
+positive entries.
+
+Fix the panel and the part credited to $i$. Its positions
+give distinct high cells in the interior of each of the
+three parallel planes retaining $i$ with a letter at $j$.
+This supplies their common transverse count. Conversely,
+fix a letter on either of the two free axes of the panel.
+The same split now assigns all zeros on the resulting
+boundary line to inward high lines of the incident planes
+in that letter layer. In particular, if positions assigned
+from two different boundary lines intersect inside a plane,
+the union bound of Appendix~\ref{app:leafbird} applies to
+the very same cells. A zero centre in the layer has a
+high direction by the zero rule at three stars.
+
+The prism bound divided by four supplies the parallel-plane
+budget $12-D_{\rm panel}$. The four centre parities follow
+from the panel lines through the corner. Thus all the
+hypotheses of Appendix~\ref{app:antwren} hold, giving a
+contradiction.
+\end{proof}
+
+The choice of order in the first sentence is justified
+for word prices below by permutation invariance. The
+formal array lemma takes the distinguished direction last.

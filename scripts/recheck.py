@@ -1296,6 +1296,128 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def bluebill_data():
+    g=[[12380,12380,12097,12097,10159,7187,986,0,0,0],[5534,5534,3815,4874,2285,1765,1765,0,1765,0],[11547,10794,10794,10794,8798,4452,0,0,0,0],[13465,13465,11876,12371,10507,1790,1149,0,0,0]]
+    t=[[0,0,0,0,388,1069,2619,2811,2811,2419],[0,0,364,12,624,633,633,1075,633,986],[0,100,100,100,554,1565,2643,2538,2259,2259],[0,0,384,219,668,2838,3051,3285,3285,2693]]
+    tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
+    return g,t,tax
+
+def sandhill():
+    from itertools import permutations
+    n=0
+    for order in permutations(range(4)):
+        for i,j in permutations(order,2):
+            k,l=[a for a in order if a not in (i,j)]
+            assert sorted((k,l,j,i))==list(range(4))
+            n+=1
+    assert n==288
+    assert max(v for v in range(9) if 8*v<=48)==6
+    assert min(v for v in range(9) if 8*v>48)==7
+    print("Appendix LD: face orders and forced single-star price",n,7)
+
+
+def pittas():
+    from itertools import product
+    n=0
+    for x in product([0,1,2],repeat=7):
+        a,b=min(x[1:4])>=2,min(x[4:7])>=2
+        if not x[0] and not a and not b:
+            continue
+        left=not x[0] and a
+        right=not x[0] and not a
+        assert left+right+(x[0]!=0)==1
+        assert (not left or a) and (not right or b)
+        n+=1
+    print("Appendix LC: valid two-star neighbourhoods",n)
+
+
+def antwren():
+    from itertools import permutations
+    for r,s,t,f,g in [(3,3,3,2,2),(0,1,2,0,1)]:
+        a,b,c,d=[],[],[],[]
+        for i,j in permutations(range(4),2):
+            a.append((i,j,t if j==3 else s if i==3 else r))
+            c.append((i,j,g if 3 in (i,j) else f))
+        for i,j in permutations(range(4),2):
+            k,l=sorted(set(range(4))-{i,j})
+            b.append((i,j,(t if i<j else s) if max(i,j)==3 else r))
+            d.append((k,l,f if max(i,j)==3 else g) if i<j else (l,k,f if max(i,j)==3 else g))
+        assert sorted(a)==sorted(b) and sorted(c)==sorted(d)
+    assert 4*43203-6*28800==12 and 4*900==6*600
+    print("Appendix LB: schedules and gap",2,12)
+
+
+def stonechat():
+    from itertools import product
+    t=0
+    for c in product(range(6),repeat=3):
+        for z in range(1,8):
+            if (sum(c)+z)%2==0:
+                assert 43203<=3*14001+300*sum(r%2 for r in c)+900*z
+                t+=1
+    for x in range(16):
+        a=[[4*i+j==x for j in range(4)] for i in range(4)]
+        def pay(q):
+            return sum(sum(r)+r[3] for r in q[:3])
+        assert pay(a)+pay(list(zip(*a)))+2*a[3][3]==2
+    print("Appendix LA: centre and line accounting",t,16)
+
+
+def leafbird():
+    from itertools import product
+    n=0
+    for w in product(range(8),repeat=4):
+        if sum(w)%2:
+            continue
+        assert sum(w)>=2*(sum(v>=2 for v in w[:3])+int(w[3]>0))
+        n+=1
+    for u,v in product(range(8),repeat=2):
+        marks=sum(bool((u>>i)&1 or (v>>j)&1) for i,j in product(range(3),repeat=2))
+        a,b=u.bit_count(),v.bit_count()
+        assert marks==3*(a+b)-a*b
+    print("Appendix KZ: even rows and crossed supports",n,64)
+
+
+def koel():
+    from itertools import product
+    g,t,l=bluebill_data()
+    def low(o,x,y):
+        w=max(x[2]+y[3],x[3]+y[2])
+        h=3*(x[0]+y[1])-x[0]*y[1]
+        return min(g[o][k]+(1200+t[o][k])*((w+max(h,k)+1)//2) for k in range(10))
+    n=0
+    gaps=[10**9]*3
+    for c in range(4):
+        rows=[(a,b,3-a-b,(4-a-b+c)//2) for a in range(4) for b in range(4-a-c%2)]
+        for i in (range(3) if not c else [3]):
+            choices=[rows if j!=i else [(0,0,3,3)] for j in range(3)]
+            for X,Y,Z in product(*choices):
+                n+=1
+                s=300*(2*(X[3]+Y[3]+Z[3])+3*c)
+                for j,(o,f,m) in enumerate([((3,3,3),(2,2,2),14000+300*(c%2)),((0,0,1),(0,0,1),14400),((2,2,2),(1,1,1),14400)]):
+                    if j==2 and c<2:
+                        continue
+                    p=low(o[0],Y,Z)+low(o[1],Z,X)+low(o[2],X,Y)
+                    gaps[j]=min(gaps[j],s+p-sum(l[u][r[2]] for u,r in zip(f,(X,Y,Z)))-m)
+    assert n==1732 and gaps==[11,8,12]
+    print("Appendix KY: layer signatures and gaps",n,gaps)
+
+
+def bluebill():
+    from itertools import product
+    g,t,tax=bluebill_data()
+    low=[10**9]*3
+    for a in product((0,1),repeat=9):
+        rows=[a[i::3] for i in range(3)]+[a[i:i+3] for i in (0,3,6)]
+        for o,p,f,e in ((3,3,2,1),(0,0,1,1),(2,1,0,0)):
+            for k in range(10-sum(a)):
+                j=9-sum(a)-k
+                gap=sum(tax[f][sum(u)] for u in rows)-3*(g[o][k]+g[p][j])-(12-e)*(t[o][k]+t[p][j])
+                low[f]=min(low[f],gap)
+    assert low==[12,11,10]
+    print("Appendix KX: panel gaps",low)
+
+
 def barkingowl():
     from itertools import product
     n=0
@@ -13049,6 +13171,13 @@ if __name__ == "__main__":
     goawaybird()
     fishowl()
     barkingowl()
+    bluebill()
+    koel()
+    leafbird()
+    stonechat()
+    antwren()
+    pittas()
+    sandhill()
     linnet()
     kestrel()
     sora()

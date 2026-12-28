@@ -379,10 +379,24 @@ import Ternary.FernbirdHigh
 import Ternary.GoawaybirdFirst
 import Ternary.FishowlExit
 import Ternary.BarkingowlMain
+import Ternary.BluebillPanel
+import Ternary.KoelReceipt
+import Ternary.LeafbirdBalance
+import Ternary.StonechatGroup
+import Ternary.AntwrenLedger
+import Ternary.PittasRegister
+import Ternary.SandhillSeven
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sandhill.seventh`: a single-star price of at least seven on four axes, with no unstarred splitting.
+* `Ternary.Pittas.impossible`: simultaneous high lines for all six panels and twelve layers.
+* `Ternary.Antwren.pointed`: the matching of six panels with twelve layers.
+* `Ternary.Stonechat.special`: two upper and lower aggregations.
+* `Ternary.Leafbird.balance`: count intersecting high lines and transverse costs in one layer.
+* `Ternary.Koel.receipt`: prove all letter-layer charges by finite signatures.
+* `Ternary.Bluebill.panel_price`: amortize plane tickets against both orientations of one binary panel.
 * `Ternary.Barkingowl.ordered`: allow a terminal rank of four rich axes below any number of triples.
 * `Ternary.Fishowl.exit_price`: prove the two-unit allowance on a closed four-set with a ranked remainder.
 * `Ternary.Goawaybird.burst`: force three strict replacements for every deficient assignment on a closed set.

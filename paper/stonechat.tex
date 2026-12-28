@@ -1,0 +1,52 @@
+\clearpage
+\section{Two ways to add the ticket charges}\label{app:stonechat}
+
+Call the sum of tickets and line payments less the line taxes
+the net charge. We will regroup these terms in two ways in a
+four-coordinate array with star or letter entries. Write $z$
+for the price at four stars.
+
+\begin{lemma}\label{th:stonechat}
+Fix a two-star panel, a four by four square with two free
+coordinates. Assume even line sums and total $4D$. Split the
+zeros of its ternary interior into parts of sizes $k,j$.
+There are two triples of parallel planes obtained by replacing
+one of the two stars by a letter. Assume that in each triple
+the sum of the three $r$ values is at most $12-D$.
+Use ticket parameters $(o,k)$ and $(p,j)$ for the respective
+triples. Count the three letter rows and three letter columns
+of the panel with tax type $f$. The net charge is at most
+\[
+                         28800-600z
+\]
+for the type tuples $(o,p,f,e)$ of Appendix~\ref{app:bluebill}
+provided $D\ge e$.
+\end{lemma}
+
+\begin{proof}
+The six line payments total $300(8D-2z)$. Indeed, adding
+their four-entry sums counts the ternary interior twice,
+each one-star boundary of the square once and the corner
+not at all. The extra centre payments count each such
+boundary entry once more. By the common support estimate,
+the six taxes cover the constant and slope corrections
+$g,t$ of all six tickets. Their remaining parts total at
+most $1200(24-2D)$.
+\end{proof}
+
+For the other grouping, fix a coordinate and take its
+three letter layers, satisfying Appendix~\ref{app:leafbird}.
+Suppose their centre prices add with $z$ to an even number.
+In each of the following cases the net charge is at least
+\[
+                          43203-900z:
+\]
+\begin{itemize}
+\item use types $333,222$ if $z>0$;
+\item use types $001,001$ without any extra condition;
+\item use types $222,111$ if all three centres are high.
+\end{itemize}
+The last two bounds follow from $3\cdot14401=43203$.
+For the first, if $z=1$, an odd centre contributes the
+extra $300$ needed beyond $3\cdot14001$. For $z\ge2$
+the bound follows even without this contribution.

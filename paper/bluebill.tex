@@ -1,0 +1,62 @@
+\clearpage
+\section{A transverse charge shared across three layers}\label{app:bluebill}
+
+We give an integer certificate aimed at improving the price
+six from Appendix~\ref{app:trogon}. Here are its weights,
+in units of $1/300$. A plane ticket of type $o$ with $k$
+transverse obligations and price $r$ is
+\[
+        B_o(k,r)=g_o(k)+(1200+t_o(k))r.
+\]
+The tax $\ell_f(n)$ uses the number $n$ of positive entries
+on a line of three. The data below are fixed integers, not
+parameters to be optimized in the proof.
+{\small\setlength{\arraycolsep}{3pt}
+\[
+\begin{array}{c|rrrrrrrrrr}
+ k&0&1&2&3&4&5&6&7&8&9\\ \hline
+g_0&12380&12380&12097&12097&10159&7187&986&0&0&0\\
+g_1&5534&5534&3815&4874&2285&1765&1765&0&1765&0\\
+g_2&11547&10794&10794&10794&8798&4452&0&0&0&0\\
+g_3&13465&13465&11876&12371&10507&1790&1149&0&0&0\\
+t_0&0&0&0&0&388&1069&2619&2811&2811&2419\\
+t_1&0&0&364&12&624&633&633&1075&633&986\\
+t_2&0&100&100&100&554&1565&2643&2538&2259&2259\\
+t_3&0&0&384&219&668&2838&3051&3285&3285&2693\\
+\end{array}
+\]}
+\[
+\begin{array}{c|rrrr}
+ n&0&1&2&3\\ \hline
+\ell_0&7749&8278&8543&8543\\
+\ell_1&11346&12508&12476&12383\\
+\ell_2&12758&13358&13523&13468\\
+\end{array}
+\]
+\begin{lemma}\label{th:bluebill}
+Let a ternary square have $k+j$ zeros. For the six rows
+and columns of this same square,
+\[
+ \sum_{\rm lines}\ell_f(n)
+ \ge 3(g_o(k)+g_p(j))+(12-e)(t_o(k)+t_p(j))
+\]
+for $(o,p,f,e)=(3,3,2,1),(0,0,1,1),(2,1,0,0)$.
+\end{lemma}
+
+\begin{proof}
+Tabulate a lower bound on the left for each total number
+of positive cells by checking the $2^9$ binary supports.
+Then check each split $k+j$ of the complementary count.
+Both finite steps are proved in Lean. The common support
+is important: the row counts and column counts cannot be
+chosen independently.
+\end{proof}
+
+For later use let
+\[
+ b_o(w,h)=\min_{0\le k\le9}
+ B_o\left(k,\left\lceil (w+\max(h,k))/2\right\rceil\right).
+\]
+Only $0\le w\le6$, $0\le h\le9$ are needed. A tabulation
+of $b$ is used in Lean, checking the needed lower-bound
+direction against every $k$.

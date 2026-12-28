@@ -28,6 +28,34 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四轴单星价格从六提高到七（[附录 LD](paper/sandhill.tex)）
+
+在附录 KQ 的原条件下，只对已有星号的部分赋值要求四个子价格之和等于母价格的两倍；全赋值出现带星零价时，某个星号的三种替换都要至少为二。[Lean 定理 `Sandhill.seventh`](Ternary/SandhillSeven.lean) 证明必有单星价格至少为 7。用于平移量为 8 的盈余时，这把容许的亏损从 2 降到了 1。结论本身不是任意维的原猜想。
+
+## 同一个零格只作一次选择（[附录 LC](paper/pittas.tex)）
+
+从实际四轴数组出发，双星零格只选择一次补全方向。这一次选择同时提供三个平行面的高格数和另两个字母层的高线。[Lean 逐层核对了全部 12 层的坐标顺序](Ternary/PittasLayers.lean)，所以前述相差 12 的两种估计确实作用于同一批格子，不需额外的兼容性假设。
+
+## 六张面板与十二层相差 12（[附录 LB](paper/antwren.tex)）
+
+双星面板的一个零格只能分配一次，三个平行层共用同一份分配。若四星价格为零，把提供三个高邻点的方向排在最后，否则统一使用一种票价。[逐项对齐两种求和](Ternary/AntwrenLedger.lean)后，四星价格项抵消，下界严格超过上界 12。
+
+## 两种分组中的奇偶余量（[附录 LA](paper/stonechat.tex)）
+
+记四星价格为 $z$。对同一笔票价、线价与税，按双星面板分组时，每组至多 $28800-600z$；按固定坐标的三层分组时，三种适用的类型都至少给出 $43203-900z$。特别地，$z=1$ 时[三个中心中至少有一个奇价](Ternary/StonechatGroup.lean)，恰好补上 300。
+
+## 字母层中共用实际高格的计数（[附录 KZ](paper/leafbird.tex)）
+
+一张平面上分配到的高行、高列可能相交；横向还要支持平行层共同使用的高线。[同一个高格数同时控制这两类要求](Ternary/LeafbirdBudget.lean)。再用四格行、列的偶价性，就能把附录 KY 的全部不等式用于实际字母层。
+
+## 三条边界线的 1732 种约化类型（[附录 KY](paper/koel.tex)）
+
+每条线只记录两个方向分到的零格数、正格数和半线价。按中心价格的奇偶性以及是否至少为二进行约化。[Lean 验证](Ternary/KoelReceipt.lean)了全部 1732 种类型和任意非负整数价格到这些类型的归约。三个平面的取向必须一致。
+
+## 同一面板在三个平行层间的共同费用（[附录 KX](paper/bluebill.tex)）
+
+给出新的四类平面票价和三类行列费用。对每张三元面板的 $2^9$ 种正支撑、以及零格在两个方向间的全部分配，[六条行列的费用同时支付两个方向的横向需求](Ternary/BluebillPanel.lean)。系数是明列的整数，Lean 对照每个有限参数进行验证，不依赖优化器的正确性。
+
 ## 任意维：一个底层四轴块加任意多个上层三轴块（[附录 KW](paper/barkingowl.tex)）
 
 只对富轴排名。三色箭头指向同层或更低层，底层至多四轴，其他每层至多三轴，层数不限。此时普通盒和掩码盒合计[至少有 $2^d+[A\ne\varnothing]$ 个](Ternary/BarkingowlMain.lean)，故精确双覆盖严格超过 $2^d$。允许跨层指向同一底层坐标，不要求盒族分块独立。这里是三色箭头图，不是奇偶投影图。
@@ -2391,7 +2419,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15205 个声明的公理依赖。13022 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，448 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，978 个仅用 `propext`，11 个仅用 `Quot.sound`，592 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15284 个声明的公理依赖。13080 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，448 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，986 个仅用 `propext`，11 个仅用 `Quot.sound`，605 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2418,6 +2446,20 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix LD](paper/sandhill.tex) proves [a price of at least seven on a single star](Ternary/SandhillSeven.lean) with splitting only on starred paths.
+
+[Appendix LC](paper/pittas.tex) derives [the six simultaneous assignments from the zero rule](Ternary/PittasRegister.lean).
+
+[Appendix LB](paper/antwren.tex) cancels [all six panels against the twelve layers](Ternary/AntwrenLedger.lean).
+
+[Appendix LA](paper/stonechat.tex) bounds [charges of the parallel layers using centre parity](Ternary/StonechatGroup.lean).
+
+[Appendix KZ](paper/leafbird.tex) charges [real high lines and their intersections](Ternary/LeafbirdBalance.lean).
+
+[Appendix KY](paper/koel.tex) proves [the joint layer inequality by 1732 signatures](Ternary/KoelReceipt.lean).
+
+[Appendix KX](paper/bluebill.tex) certifies [a shared 3-by-3 panel charge](Ternary/BluebillPanel.lean).
 
 [Appendix KW](paper/barkingowl.tex) proves [strictness for one terminal four and arbitrarily many upper triples](Ternary/BarkingowlMain.lean).
 

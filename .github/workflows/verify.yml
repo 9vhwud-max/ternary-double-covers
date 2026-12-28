@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13022
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13080
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2204,8 +2204,29 @@ jobs:
           grep -Fxq "'Ternary.Trogon.raise_all' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Trogon.back' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Trogon.fourth' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 15205
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15205
+          grep -Fxq "'Ternary.Bluebill.binary_table' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bluebill.floor_panel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bluebill.check_price' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bluebill.ticket_le' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.forced_le' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.zero_a' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.zero_b' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.zero_c' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.one' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.two' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Koel.three' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Leafbird.turn_back' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Leafbird.lit_bound' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Pittas.properA' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.properB' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.properC' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.properD' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.shared' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.other_shared' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pittas.reversed' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stonechat.scan_due' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 15284
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15284
 
   independent-checks:
     runs-on: ubuntu-latest

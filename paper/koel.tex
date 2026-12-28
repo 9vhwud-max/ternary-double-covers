@@ -1,0 +1,50 @@
+\clearpage
+\section{Reducing the three boundary lines of a letter layer}\label{app:koel}
+
+Here is the other finite part of the certificate. Use three
+cyclically ordered records $X,Y,Z$ with nonnegative integer
+fields $(a,b,n,d)$ and a common centre price $c$. Require
+\[
+ a+b+n=3,\qquad 2d\ge n+c,\qquad c\text{ odd }\Rightarrow n>0.
+\]
+If $c=0$, at least one record must have $n=3$, $d\ge3$.
+For consecutive records $X,Y$ define
+\[
+ w=\max(n_X+d_Y,d_X+n_Y),\qquad
+ h=3(a_X+b_Y)-a_X b_Y.
+\]
+The plane $C$ corresponding to $X,Y$ has ticket parameters
+$k_C\le9,r_C$ satisfying $2r_C\ge w+\max(h,k_C)$. Likewise
+$A$ uses $Y,Z$ and $B$ uses $Z,X$.
+
+\begin{lemma}\label{th:koel}
+Add the three plane tickets and $300(2d+c)$ for each record,
+then subtract the three line taxes in Appendix~\ref{app:bluebill}.
+The following are lower bounds for the result; type strings
+are in $A,B,C$ and $X,Y,Z$ order, respectively.
+\[
+\begin{array}{cccl}
+\text{planes}&\text{lines}&\text{condition}&\text{bound}\\ \hline
+333&222&\text{any}&14001+300(c\bmod 2)\\
+001&001&\text{any}&14401\\
+222&111&c\ge2&14401
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Reduce $c$ to $0,1,2,3$ according to its parity and whether
+it is at least two. Reduce $d$ to $\lceil(n+c)/2\rceil$ with
+the new centre, except that one designated record with
+$n=3$ keeps $d=3$ when $c=0$. This can only decrease $w$
+and the line payments; the taxes are unchanged. The reduced
+$w$ is at most six. The union expression $h$ is at most nine.
+Use the tabulated lower bound $b_o(w,h)$ for each ticket.
+
+There are ten nonnegative triples $(a,b,n)$ summing to
+three, six when $n>0$. For $c=0$ the designated record is
+fixed once its position is chosen. Thus the table check
+uses $3\cdot10^2+6^3+10^3+6^3=1732$ signatures in all.
+The finite statements and the reduction from arbitrary prices
+are both kernel checked.
+\end{proof}

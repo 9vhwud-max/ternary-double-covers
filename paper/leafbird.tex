@@ -1,0 +1,50 @@
+\clearpage
+\section{Charging actual high cells in a letter layer}\label{app:leafbird}
+
+Consider a four-coordinate array, fixing a letter in one
+coordinate. Call the remaining three axes $A,B,C$ and write
+$c$ for the price at the three stars in this layer. Its
+three boundary lines $X,Y,Z$ vary $A,B,C$, respectively.
+Its three planes fix one of $A,B,C$ to a star. Assume
+each plane has even row and column sums and total $4r$
+for an integer $r$ (depending on the plane). The entries
+are nonnegative integers, and an entry at least two is high.
+
+On each boundary line, assign each zero among its three
+letter entries to one of its two incident planes, so that
+the corresponding inward line of three letter cells in
+that plane is entirely high. If $c=0$, require some boundary
+line to have all three letter entries high. Each plane also
+has a transverse count $k$ no larger than the number of
+high cells in its ternary interior.
+
+\begin{theorem}\label{th:leafbird}
+The ticket and tax inequalities of Appendix~\ref{app:koel}
+hold with these $r,k$, the actual positive letter counts $n$
+and half line sums $d$ including the centre.
+\end{theorem}
+
+\begin{proof}
+For $X$, let $a$ count assignments to plane $C$ and $b$
+assignments to plane $B$. Rotate this convention cyclically.
+The record hypotheses follow from the row sums: a line
+with odd centre must have a positive letter entry.
+
+In plane $C$ let $H$ be the number of high cells in the
+ternary interior. The $a_X$ full high rows and $b_Y$ full
+high columns give
+\[
+                 H\ge3(a_X+b_Y)-a_X b_Y .
+\]
+A letter row costs at least twice the number of its high
+interior entries, plus two if its boundary entry is positive:
+the price including the boundary is even. The fourth row
+costs $2d_Y$. Summing and also using columns gives
+\[
+           2r_C\ge H+\max(n_X+d_Y,d_X+n_Y).
+\]
+Now $H\ge k_C$ as well. This proves both required estimates
+with a single count of the overlapping cells, and the other
+planes follow in exactly the same way. Apply the preceding
+lemma.
+\end{proof}

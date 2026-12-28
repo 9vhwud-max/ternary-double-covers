@@ -1,0 +1,46 @@
+\clearpage
+\section{A single star of price at least seven}\label{app:sandhill}
+
+We strengthen Appendix~\ref{app:trogon} without any new
+hypotheses. In particular, we still allow arbitrary prices
+at unstarred assignments subject only to the stated rules.
+
+\begin{theorem}\label{th:sandhill}
+Give each partial assignment on four axes an order-independent
+nonnegative integer price $p$. Whenever the assignment
+contains a star, require:
+\begin{enumerate}
+\item the four prices obtained by prescribing any one free
+axis sum to twice the price of the assignment;
+\item if all axes are prescribed and the price is zero,
+some star can be replaced by any letter to give price
+at least two.
+\end{enumerate}
+Then
+\[
+                         \max_i p(i=*)\ge 7 .
+\]
+\end{theorem}
+
+\begin{proof}
+Suppose all four prices are at most six. Order the
+coordinates with a high direction last if the four-star
+price vanishes; this is possible by the second rule.
+Take the array of prices of full assignments in that
+order. Its zero rule is unchanged because permuting
+the entries of a word does not change its price.
+
+Fix $i=*$ and $j=u$ with $u$ a letter or a star. In this
+square even line sums follow by splitting once. Summing
+in both remaining coordinates gives total
+$4p(i=*,j=u)$. Hence the four rates $r$ of the parallel
+squares obtained by varying $u$ sum to $2p(i=*)\le12$.
+This verifies the prism bounds and all the divisibility
+conditions of Appendix~\ref{app:pittas}. The resulting
+contradiction proves the theorem.
+\end{proof}
+
+This is a local price theorem, not an assertion about
+arbitrary covers without a link to these four-axis prices.
+The unit gained matters when the price is a shifted
+surplus: a shift of eight now permits a loss of only one.
