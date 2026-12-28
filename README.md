@@ -26,6 +26,16 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四个位置的两项中间费用降低（[附录 JX](paper/sungrebe.tex)）
+
+与[附录 GJ](paper/roller.tex) 相比，**三个普通模板加一张例外表**不再需要额外的 1 单位费用；**四张例外表的前两张有相同的单元素坐标集合**时，即使颜色不同，额外费用也从 3 降为 2。[两条 Lean 结论](Ternary/SungrebeReserve.lean) 均适用于任意维数。
+
+关键是根据[单元素位置是否相同](Ternary/SungrebeClash.lean)选择切片。如果出现颜色冲突，任何字母分支都不能保留全部例外表。[星号分支](Ternary/SungrebeTwin.lean)能保留两张表的共同位置，因而可以用较低费用。这是局部估计的改进，不是此前四模板根节点下界的提高。
+
+## 三个位置的实际例外表计价（[附录 JW](paper/coot.tex)）
+
+这里把[附录 GH](paper/oilbird.tex) 的三模板结论改写成后续可直接调用的[局部不等式](Ternary/CootThree.lean)，不把已有的根节点结论当成新纪录。保留实际收到的例外表；对新开出的表，同时用[存活组数和消失的模板数](Ternary/CootBill.lean)给出上界。即使模板中有指定的双元素侧，也可以直接使用这个版本。
+
 ## 任意维：三色奇数见证必须共用整条线（[附录 JV](paper/rockjumper.tex)）
 
 对任意自由坐标及其余坐标的任意顺序，违反严格混合下界都要求[同一条实际触发线](Ternary/RockjumperScar.lean)：星号处普通盒和掩码均无标记，整条线的普通标记数之和模 4 为 2，[三个颜色的见证数全是奇数](Ternary/RockjumperOdd.lean)。至少两个颜色的**全部**见证盒都须在后续坐标中有单元素侧。
@@ -2247,7 +2257,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14677 个声明的公理依赖。12614 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，400 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，926 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14737 个声明的公理依赖。12657 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，404 个仅用 `propext` 和 `Quot.sound`，150 个仅用 `propext` 和 `Classical.choice`，936 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2274,6 +2284,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JX](paper/sungrebe.tex) sharpens [two intermediate charges](Ternary/SungrebeReserve.lean) with four slots.
+
+[Appendix JW](paper/coot.tex) gives the [three-slot subroutine](Ternary/CootThree.lean) for actual outstanding sheets.
 
 [Appendix JV](paper/rockjumper.tex) forces a [single source](Ternary/RockjumperScar.lean) with [odd counts in all three colours](Ternary/RockjumperOdd.lean).
 

@@ -1296,6 +1296,71 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def sungrebe():
+    from itertools import product
+    free=(0,1,2)
+    opts=[free]+[(i,j) for i in range(4) for j in range(i+1,4)]
+    checks=[0]*5
+    def bill(h,l):
+        if l==4: return 4
+        return int(l==3 or (l==2 and h==2))
+    for l in range(5):
+        h=4-l
+        for row in product(opts,repeat=4):
+            s=row[:h]
+            q=row[h:]
+            r=q.count(free)
+            frozen=[t for t in q if 3 in t]
+            clash=len(set(frozen))>=2
+            high=[sum(i in a for a in s) for i in range(4)]
+            for fresh in range(h-high[3]+1):
+                lo=[sum(i in a for a in q)+(i==3)*fresh for i in range(4)]
+                due=[bill(i,j) for i,j in zip(high,lo)]
+                assert all(i+j<=4 for i,j in zip(high,lo))
+                assert sum(lo)==2*l+r+fresh
+                if l<=1 and high[3]:
+                    assert r+sum(due)<=1
+                    checks[0]+=1
+                if 2<=l<=3:
+                    if 0<len(frozen)<l:
+                        assert r+sum(due)<=3
+                        checks[1]+=1
+                    if len(frozen)==l and clash:
+                        assert r+sum(due[:3])+min(2,due[3])<=3
+                        checks[2]+=1
+                if l==4 and frozen:
+                    assert r+sum(due)<=9
+                    checks[3]+=1
+                    if clash:
+                        assert r+sum(due)<=5
+                        checks[4]+=1
+    assert checks==[11334,5292,894,2145,1038]
+    print("Appendix JX:",checks,"four-slot checks by pivot rule")
+
+
+def coot():
+    from itertools import product
+    f=(0,1,2)
+    fixed=[(i,j) for i in range(4) for j in range(i+1,4)]
+    checks=top=0
+    for l in range(4):
+        for rows in product([f]+fixed,repeat=l):
+            if l>1 and not any(3 in a for a in rows):
+                continue
+            r=rows.count(f)
+            for h in range(4-l):
+                for fresh in range(h+1):
+                    c=[sum(i in a for a in rows)+(i==3)*fresh for i in range(4)]
+                    assert sum(c)==2*l+r+fresh
+                    assert c[3]+r<=h+l
+                    extra=r+sum(max(0,x-2) for x in c)
+                    assert extra<=1+2*max(0,l-2)
+                    top=max(top,extra)
+                    checks+=1
+    assert (checks,top)==(430,3)
+    print("Appendix JW:",checks,"sheet bills; largest rounding term",top)
+
+
 def rockjumper():
     from itertools import product
     n=0
@@ -12473,6 +12538,8 @@ if __name__ == "__main__":
     dovekie()
     shoveler()
     rockjumper()
+    coot()
+    sungrebe()
     linnet()
     kestrel()
     sora()

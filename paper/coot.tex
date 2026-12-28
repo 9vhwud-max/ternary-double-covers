@@ -1,0 +1,77 @@
+\clearpage
+\section{The three-slot calculation with actual sheets}\label{app:coot}
+
+We will strengthen two intermediate bounds of
+Appendix~\ref{app:roller} and then allow several templates
+inside a \emph{single} even group. To make the second step
+possible we work with the actual list of exceptions rather
+than a list of permissions. We include the following version
+of the three-slot calculation for clarity. The root conclusion
+for three individually assigned templates is already in
+Appendix~\ref{app:oilbird}.
+
+\paragraph{Two lists of slots.}
+Use the tests of Appendix~\ref{app:flycatcher}. We keep a list
+of $h$ templates for the current nonempty ordinary groups and
+a separate list of $l$ sheets. Any test outside the union of
+the sheets must pass. Write $q$ for the current cost of
+ordinary occurrences and masks together and $a$ for the number
+of nonempty groups. We prove in remaining dimension $j$ that
+\begin{equation}\label{eq:coot}
+   h+l\le3\quad\Longrightarrow\quad
+   2^j+a\le q+l+e(l),\qquad e(l)=\max(0,l-2).
+\end{equation}
+No disjointness assumption is needed in this induction. The
+zero-dimensional assertion already holds without $e(l)$:
+each nonempty even group costs at least two, and in the absence
+of such groups a mask or a sheet is necessary.
+
+For $j>0$, if some incoming sheet has a fixed singleton slot,
+put such a coordinate first. Permute every list with it. Otherwise
+all the incoming sheets are contained in the point sheet (all
+slots free); replace them by just this sheet if $l>0$. This can
+only decrease the right side of \eqref{eq:coot}. Thus we may
+assume $l\le1$ or that a singleton comes first in at least one sheet.
+This choice concerns the \emph{incoming sheets}, not the templates.
+
+\paragraph{How many new sheets?}
+In each child retain the tails of the templates admitting its
+cut. These suffice since every retained occurrence comes from
+such a template. At the star let $F$ denote the list of newly
+issued sheets. By the three-colour argument of
+Appendix~\ref{app:flycatcher} we can require both
+\[
+      2a+|F|\le\sum_u a_u,\qquad h_*+|F|\le h.
+\]
+Indeed a lost test has witnesses in all three pair colours
+within one group. Its template has a free first slot, so the
+tail covers the lost test, and three letter children remain
+nonempty in that group. The usual bill gives the first
+inequality. If it is longer than the list of tails of all
+templates with free first slot, use that whole list instead.
+None of these templates survives at the star.
+
+\paragraph{Absorbing the rounding loss.}
+Let $r$ be the number of incoming sheets free in the first slot.
+Write $l_u$ for the child sheet counts, including $F$ at the star.
+Then
+\[
+ \sum_u l_u=2l+r+|F|,\qquad
+ h_u+l_u\le h+l,\qquad l_*+r\le h+l .
+\]
+In particular $e(l_*)$ can be nonzero only if $r=0$.
+We have $r\le1+e(l)$ by the choice of coordinate.
+Of the three letters at most one can retain all three sheets:
+when $l=3$ the fixed singleton admits only one letter.
+Thus
+\[
+ r+e(l_*)\le1+e(l),\qquad
+ \sum_{u\ne *}e(l_u)\le e(l).
+\]
+Sum \eqref{eq:coot} on the four children. Since their costs
+total $2q$, this gives
+\[
+  4\cdot2^{j-1}+2a+|F|\le 2q+2l+|F|+1+2e(l).
+\]
+Cancel $|F|$ and divide by two, discarding the remaining half.
+This proves the induction. At $l=0$ this recovers the earlier three-template bound.

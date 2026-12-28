@@ -1,0 +1,104 @@
+\clearpage
+\section{Two improved entries in the four-slot calculation}\label{app:sungrebe}
+
+\begin{theorem}\label{th:sungrebe}
+Consider the filling tests of Appendix~\ref{app:coot} in
+arbitrary dimension $j$.
+\begin{enumerate}
+\item With at most three ordinary templates and one incoming
+sheet, $2^j+a\le q+1$.
+\item With no ordinary occurrences and four incoming sheets,
+if the first two sheets fix singletons at exactly the same
+positions, $2^j\le q+6$.
+\end{enumerate}
+\end{theorem}
+
+These reduce the allowances for the corresponding configurations
+of Appendix~\ref{app:roller} from one to zero and from three to
+two. The root result with four individually assigned templates
+is unchanged. Here the charges are for actual sheets, and
+fixed pairs need not be enlarged in advance.
+
+\paragraph{Prices.}
+Keep $h,l,q,a,j$ and both bounds on $|F|$ from
+Appendix~\ref{app:coot}. We prove
+\[
+       h+l\le4\quad\Longrightarrow\quad 2^j+a\le q+l+x
+\]
+for the following allowances $x$. At $h+l\le3$ use
+\eqref{eq:coot}; at $h+l=4$ use
+\[
+\begin{array}{c|rrrrr}
+  l&0&1&2&3&4\\ \hline
+  x&0&0&1&1&4
+\end{array}
+\]
+with one discount. A sheet's \emph{pattern} is the set of
+coordinates where it fixes a singleton. At $l=4$, if the first
+two sheets have equal patterns, we may take $x=2$. The pattern
+does not include the singleton letters or distinguish between
+a fixed pair and a free slot.
+
+In dimension zero no allowance is necessary. At a positive
+dimension choose a coordinate. As before, it suffices to show
+\begin{equation}\label{eq:sungrebe}
+                   r+\sum_u x_u\le 2x+1,
+\end{equation}
+where $r$ counts the incoming sheets free at that coordinate
+and $x_u$ are valid child allowances. Write $s$ for the number
+of incoming sheets fixing a singleton there and $t=l-s$.
+Then $r\le t$ and $h_*+l_*\le h+l-t$.
+A \emph{conflict} means that two sheets fix different singletons
+at the chosen coordinate. No letter then retains every sheet.
+At any coordinate fixing even one singleton, at most one letter
+retains every sheet.
+
+\paragraph{Four sheets.}
+Here there are no ordinary templates or new sheets. A child
+with $z$ sheets can be charged $p(z)$, where
+\[
+              (p(0),p(1),p(2),p(3),p(4))=(0,0,0,1,4).
+\]
+If no sheet has a singleton, merge into the point sheet.
+Otherwise choose a coordinate with $s\ge1$. For $s=4$ the
+letter counts sum to four, so by $p(z)\le z$ all charges
+together are at most eight. For $1\le s\le3$ the three letter
+charges sum to at most six, and $r+p(s)\le3$. This proves
+\eqref{eq:sungrebe} with $x=4$.
+
+For the discount, if the first two sheets agree also in all
+singleton letters, replace the pair by a single sheet, freeing
+all its pair positions. The three-sheet bound suffices.
+Otherwise choose a conflict. For $s=4$, each letter count is
+at most three and they sum to four, so the letter charges sum
+to at most one. For $s=2,3$ each letter charge is at most one
+and $r+p(s)\le2$. Thus $x=2$ suffices in both cases. The
+discount proof uses only the ordinary four-sheet price in the
+children.
+
+\paragraph{Two or three sheets with four slots in use.}
+If two patterns differ, choose a coordinate belonging to
+some but not all of them. Then $1\le t\le2$. The star charge
+is at most $2-t$. At most one letter retains every sheet.
+That letter has charge at most one, and the others have at
+most three slots and at most two sheets, hence charge zero.
+The left side of \eqref{eq:sungrebe} is at most three.
+
+If the patterns coincide and all singleton letters agree,
+merge all sheets into one as above. Otherwise choose a
+conflict. Every sheet fixes a singleton there, so $r=0$,
+and every letter has charge zero. In the star child all
+incoming sheets remain, still with identical patterns. Keep
+these sheets first and append the new ones. Even if the star
+receives four sheets it now costs at most two.
+
+\paragraph{At most one sheet.}
+If no ordinary template has any singleton slot, one all-free
+template suffices and the three-slot result applies. Otherwise
+choose a singleton in an ordinary template. Its slot survives
+at the star, so the star has at most three sheets and costs
+at most one. If $r=1$, the star has at most three slots,
+including that ordinary template, so it costs zero. The
+letters always have at most one sheet and cost zero. This
+proves \eqref{eq:sungrebe} with $x=0$ and completes both
+estimates.

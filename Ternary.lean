@@ -352,10 +352,14 @@ import Ternary.TattlerMaximum
 import Ternary.DovekieMain
 import Ternary.ShovelerFailure
 import Ternary.RockjumperOdd
+import Ternary.CootThree
+import Ternary.SungrebeReserve
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sungrebe.one_sheet`: three ordinary templates and one sheet need no extra rounding loss.
+* `Ternary.Coot.allowance`: a local three-slot rule charging actual sheets.
 * `Ternary.Rockjumper.scar`: simultaneous odd witnesses on one actual line.
 * `Ternary.Shoveler.necessary`: a common probe and suffix for three actual witnesses.
 * `Ternary.Dovekie.unrestricted`: one unrestricted coordinate outside the nested part.
