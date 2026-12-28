@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个平行最小切片只需考虑六个整数系统（[附录 IB](paper/motacilla.tex)）
+
+六维 78 盒中若同轴有两个 41 盒切片，记切轴为 $s$，共同的 J 对为 $t,j$。其余三轴上，两个中心要么都是 $c$，要么分别是 $c,a$。再利用切片和轴的交换对称性，三条一阶线的公共方向各只剩[三种选择](Ternary/MotacillaCases.lean)。
+
+保留二、三阶盒在六轴上的完整支撑，而不只保留边际次数。凡在 $s$ 上取双元素侧的盒必与至少一个最小切片相交。这把 35 种支撑压到同中心时 23 种、异中心时 25 种。Lean [在同一实际盒族上逐盒比较费用](Ternary/MotacillaCompare.lean)，不假定两个切片可以独立补全。
+
 ## 低秩盒构成的边和三元组必须满足联合度数约束（[附录 IA](paper/thornbill.tex)）
 
 把 11 个秩二盒和 22 个秩三盒分别看成边和三元组，重复出现的照计。对任意两轴，[九个截面的点线价格可以写成只涉及一阶度数和二阶共度数的不等式](Ternary/ThornbillCross.lean)。每条后轴还满足[三条更强的整数约束](Ternary/ThornbillRear.lean)，其中两条来自整除取整。
@@ -1969,7 +1975,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13689 个声明的公理依赖。11714 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，372 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13727 个声明的公理依赖。11744 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，373 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，892 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1996,6 +2002,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix IB](paper/motacilla.tex) reduces two parallel minima to [six orientations](Ternary/MotacillaCases.lean) on [23 or 25 allowed supports](Ternary/MotacillaFlags.lean).
 
 [Appendix IA](paper/thornbill.tex) gives [degree](Ternary/ThornbillRear.lean) and [codegree](Ternary/ThornbillCross.lean) inequalities for eleven edges and twenty-two triples.
 

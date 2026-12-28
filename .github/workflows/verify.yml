@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11714
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11744
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1996,8 +1996,16 @@ jobs:
           grep -Fxq "'Ternary.Kinglet.check_K' depends on axioms: [Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Mesite.high_table' depends on axioms: [Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Thornbill.line_eq' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 13689
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 13689
+          grep -Fxq "'Ternary.Motacilla.Field.band' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Oriented.line' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Field.order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Field.sep' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Field.flag_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.rear_cycle' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Field.mul' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Motacilla.Field.first_pair' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 13727
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 13727
 
   independent-checks:
     runs-on: ubuntu-latest

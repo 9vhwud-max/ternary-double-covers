@@ -305,10 +305,12 @@ import Ternary.GroundjayAligned
 import Ternary.KingletDepth
 import Ternary.MesiteLow
 import Ternary.ThornbillLines
+import Ternary.MotacillaCompare
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Motacilla.six_cases`: two centres and six low-rank systems.
 * `Ternary.Thornbill.cross12`: 63 low-degree prices and two rear roundings
 * `Ternary.Mesite.low82`: doubled degree at least 20; weighted low degree at least 82
 * `Ternary.Kinglet.ranks78`: 65 rows; rank counts 0 3 11 22 23 11 8

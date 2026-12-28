@@ -1242,6 +1242,28 @@ def blackcap_sets():
     return sets
 
 
+def motacilla():
+    import itertools
+    def allowed(s,t,j,a,b,c):
+        return (not s or (not a and not b and
+                ((c and not t and not j) or (not c and t and j)))
+                or (a and b and ((not t and not j) or c)))
+    for shift in (0,1):
+        ok=set()
+        for row in itertools.product(range(2),repeat=6):
+            s,t,j,a,b,c=row
+            if sum(row) not in (2,3): continue
+            if allowed(*row) or (shift and allowed(s,t,j,b,c,a)):
+                ok.add(''.join(x for x,y in zip('stjabc',row) if y))
+        assert {w for w in ok if 's' in w}==({'sc','stj','sab'} |
+                ({'sa','sbc'} if shift else set()))
+        assert len(ok)==23+2*shift
+        reps='tbc' if shift else 'tac'
+        flip={'j':'t','a':'c'} if shift else {'j':'t','b':'a'}
+        assert set(flip.get(i,i) for i in 'tjabc')==set(reps)
+    print("Appendix IB: six orientations, 23 or 25 low supports")
+
+
 def thornbill():
     import itertools
     P=[3,2,0,0,0,0,0]
@@ -11231,6 +11253,7 @@ if __name__ == "__main__":
     kinglet()
     mesite()
     thornbill()
+    motacilla()
     linnet()
     kestrel()
     sora()

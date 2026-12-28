@@ -1,0 +1,76 @@
+\clearpage
+\section{Six integer systems at a doubled axis}\label{app:motacilla}
+
+Continue to suppose that two of the three planes on $s$ have
+size $41$ in a six-dimensional cover of size $78$. For a box,
+write its support as the set of axes on which it has a pair.
+Let $[w]$ count the occurrences with support \emph{exactly}
+$w$; thus $[ij]=e_{ij}$ but $[ijk]$ is not a codegree.
+
+\begin{theorem}\label{th:motacilla}
+After a permutation of axes and possibly an exchange of the
+two planes, one of the following six systems has a nonnegative
+integer solution. Write $\lambda$ for the common direction of
+the three rank-one occurrences.
+\[
+\begin{array}{ccll}
+\delta&\text{centres}&\lambda&\text{allowed supports containing }s
+        \text{ at ranks }2,3\\ \hline
+0&c,c&t,a,c&sc,\ stj,\ sab\\
+1&c,a&t,b,c&sc,\ stj,\ sab,\ sa,\ sbc .
+\end{array}
+\]
+All ten edges and ten triples on $\{t,j,a,b,c\}$ are
+retained, giving $23$ or $25$ variables, not necessarily
+positive. Impose the inequalities of Theorem~\ref{th:thornbill}
+with $b_i=3\ell_i$ and $\ell_i=\ind_{i=\lambda}$. In addition,
+with $k_i=e_i+h_i$,
+\begin{align*}
+ E&:=\sum_{|w|=2}[w]=11,& H&:=\sum_{|w|=3}[w]=22,\\
+ 3&\le e_s\le6,& k_s&\ge20,\\
+ F&:=2k_s+k_t+k_j\ge82-3\ell_t,&
+ J&:=[tj]+2[stj]\ge24.
+\end{align*}
+For $\delta=0$ impose $R:=[ab]+2[sab]\ge8$. For
+$\delta=1$ impose
+\[
+ [ab]+[sab]\ge4,\qquad [bc]+[sbc]\ge4,\qquad
+ [si]\ge3-3\ell_i\quad(i=a,c).
+\]
+\end{theorem}
+
+\begin{proof}
+By alignment the two planes have the same unordered J pair
+$\{t,j\}$. The centre of the first is $c$, leaving $\{a,b\}$
+as its other pair. If the second centre differs, call it $a$.
+We can always exchange $t,j$. With a common centre we can
+also exchange $a,b$; with different centres we can exchange
+$a,c$ by reversing the planes. Since $\lambda\ne s$, this
+gives exactly the indicated list of representatives.
+
+An occurrence paired on $s$ must meet at least one of the two
+planes. Its projection must therefore use a support allowed
+in one of their two frames. For projected ranks one and two
+this gives exactly the displayed restrictions. A projected
+$tj$ is required twelve times in each plane. A single occurrence
+contributes at most one copy if it is single on $s$, at most
+two otherwise. This gives $J$, and similarly $R$ for two
+coincident rear pairs. For distinct rear pairs apply the
+four-copy requirement separately to each, and use the three
+centre lines in each plane, at most $3\ell_i$ of which can
+come from rank one. The rank totals and remaining constraints
+follow from Appendices~\ref{app:kinglet}--\ref{app:thornbill}.
+In particular the only rank-one contribution to the weighted
+front count is $3\ell_t$.
+\end{proof}
+
+\paragraph{How to check a linear combination.}
+Regard each left side as a sum of nonnegative prices over the
+\emph{same} list of occurrences. A weighted sum of lower-bound
+prices is at most a weighted sum of upper-bound prices if this
+holds separately on every allowed support. Outside ranks two
+and three all prices here vanish. The formal comparison uses
+six binary flags, checking the implication from admissibility
+on all $64$ words. The systems are necessary conditions only:
+there is no assumption that an integer solution lifts to a
+cover.
