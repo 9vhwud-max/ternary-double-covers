@@ -1,0 +1,98 @@
+\clearpage
+\section{One completely unrestricted coordinate}\label{app:dovekie}
+
+\begin{theorem}\label{th:dovekie}
+Suppose the sets of pair coordinates of the ordinary boxes
+become nested after deleting one fixed coordinate. Then a
+mixed cover on $d+1$ axes satisfies
+\[
+                    n\ge 2^{d+1}+[A\ne\varnothing].
+\]
+No constraint is placed on that coordinate, even among
+occurrences with identical remaining sides. All masks are
+unrestricted as well. In particular the bound is strict
+for a double cover with this property.
+\end{theorem}
+
+Write the exceptional coordinate first. Order the remaining
+coordinates so that the pair sets there are suffixes,
+as in Appendix~\ref{app:greylag}. We call these $d$
+coordinates the head, and write a window as $(y,w)$ with
+$y\in\{0,1,2,*\}$. Work with an arbitrary even ordinary list
+$A$ and a mask list $M$. At a test window require
+\begin{equation}\label{eq:dovekie}
+                H_A>0\quad\text{or}\quad h_A+H_M\ge1 .
+\end{equation}
+For a set $T$ of exceptional probes, omit tests with
+$y\in T$ and $w$ a point. Let $t=|T|$ and $K=n-2^{d+1}$.
+Let $S$ consist of the probes marked by the exceptional
+side of some occurrence with all-pair head, and $s=|S|$.
+We prove simultaneously
+\begin{align*}
+ t=0 &\implies K\ge [A\ne\varnothing],&
+ t\le1 &\implies K\ge0,\\
+ t\le2 &\implies K\ge-1,&
+ & K\ge s-2 .
+\end{align*}
+The full-test estimate gives the theorem.
+
+\paragraph{Pure heads and the base case.}
+If every head is all-pair, cut the exceptional slot at
+each probe $y$. All tests with a nonpoint head pass to
+that child: every head has even intersection with such
+a window, so the carry is even. Use the signed comparison
+of Appendix~\ref{app:bulbul} with $k=a=1$, $R$ the whole
+child list and $D$ empty. The residual contribution at a
+marked window is at least one since the ordinary mark
+count is even. Thus the child cost is at least
+$2^d-1$ if $y\notin S$ and at least $2^d+1$ otherwise:
+in the latter case the allowance vanishes and a mark
+gives a price of at least one. Sum and divide by two to
+obtain $K\ge s-2$.
+
+This applies also at $d=0$. For the full test there, use
+the same comparison without an allowance on the original
+one-coordinate list. For the middle two estimates, a
+nonempty even list costs at least two. Otherwise the masks
+must mark at least $4-t$ probes, so $2n\ge4-t$.
+
+\paragraph{Cut one head axis.}
+For $d>0$ cut the first head axis. The three letter
+children inherit $T$. For the star child use the exception
+set $S_0\cap S_1\cap S_2$ of size $r$, where $S_i$ is the
+set defined above for letter child $i$. Indeed the parent
+test always applies at the star. As in
+Appendix~\ref{app:bulbul}, a lost test requires a marked
+tail in every pair colour. Each such witness has an
+all-pair remaining head by the ordering. Thus the remaining
+head window is a point, and every letter child sees a
+witness marking $y$. Furthermore,
+\[
+             \sum_{i=0}^2 s_i\ge 2s+r,\qquad
+             2K=K_*+\sum_{i=0}^2 K_i .
+\]
+The first inequality holds probe by probe: a pure head
+survives two letters, and a common probe occurs three times.
+
+\paragraph{Closing the induction.}
+For $t=0$ and $r=0$ use all four full-test bounds; any
+ordinary occurrence survives twice. If $r>0$ all three
+letters are active and $K_*\ge-2$, so $2K\ge1$.
+For $t\le1$ and $r\le2$ the letters cost at least zero in
+surplus and the star at least $-1$. If $r\ge3$ the letters
+each give at least one and the star at least $-2$.
+For $t\le2$ and $r\le1$ the letters give at least $-1$
+each and the star at least zero. If $r\ge2$ the letters
+give at least zero and the star at least $-2$. Rounding
+proves the first three bounds.
+
+Finally, if the star has no ordinary occurrence then every
+head is all-pair, the case treated above. Otherwise the
+four inductive bounds at the star for $r=0,1,2$ and $r\ge3$
+give $K_*\ge1-r$. Consequently
+\[
+                    2K\ge 2s+r-6+1-r=2s-5 .
+\]
+Integrality gives the last bound. This argument uses just
+four exceptional probes; it does not assume that different
+probes have disjoint witnesses.

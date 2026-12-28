@@ -1,0 +1,76 @@
+\clearpage
+\section{Shared tricolour probes instead of nesting}\label{app:shoveler}
+
+Retain the unrestricted coordinate of
+Appendix~\ref{app:dovekie}, but do not require a chain on
+the other $d$ coordinates. Use any order on those coordinates.
+
+\begin{theorem}\label{th:shoveler}
+Suppose a mixed cover on $d+1$ axes satisfies
+$n<2^{d+1}+[A\ne\varnothing]$. Then, for every choice of
+the unrestricted coordinate and every order on the others,
+there are a position $j$ in the order and three ordinary
+occurrences with the following properties:
+\begin{enumerate}
+\item At $j$ they use the three different pair colours.
+\item They admit a common mark on the product of the
+unrestricted coordinate and all positions after $j$.
+\item At least two of them have a singleton after $j$,
+not counting the unrestricted coordinate.
+\end{enumerate}
+In particular, ruling out these triples for just one
+choice and order proves the strict bound for nonempty
+ordinary lists. There is no condition on masks.
+\end{theorem}
+
+For a common mark it suffices to check the intersection of
+the three two-symbol sets at each indicated coordinate
+separately. The test can thus be made on triples, without
+enumerating a grid of windows. At a position with only two
+pair colours there is no test, regardless of the tails.
+Even when all colours occur, if, for instance, their
+unrestricted sides always omit the corresponding three
+letters, no common probe exists.
+
+\paragraph{The local test.}
+For each exterior probe $y$ and suffix window $w$, consider
+the three classes of witnesses marking $(y,w)$ after the
+current pair coordinate is dropped. If all three classes
+are nonempty, at least two classes consist exclusively of
+occurrences with all-pair suffix. This condition is
+equivalent to the absence of the stated triple at this
+position: otherwise select a nonpure occurrence in each
+of two classes, and any witness in the third.
+
+We prove the four bounds of Appendix~\ref{app:dovekie}
+under the local tests at every position, ignoring positions
+preceding the one being tested. Allow a budget $r$ of
+positions to scan, with all head columns after the budget
+already entirely pair-sided. Induct on $r$. At zero use the
+pure-head result; when no head columns remain use the base
+case there.
+
+\paragraph{A column with singletons.}
+Cut that first head column. Each child inherits the remaining
+tests by taking a sublist; ignoring the prefix is important
+here. A lost test on the star again needs all three classes
+at \emph{the same} $(y,w)$. The two pure classes force $w$
+to be a point. Moreover, for each letter we can choose a
+pure class not omitting it. Hence $y$ belongs to the three
+letter sets simultaneously. This is exactly the exception
+rule used in the four bounds. The estimate for the sum of
+the three set sizes needs only the definition of a pure
+head. Since the star has an ordinary occurrence, the same
+rounding argument applies.
+
+\paragraph{A column without singletons.}
+One cannot conclude that all heads are pure. Instead move this
+column to the end of the head, without cutting it, and decrease
+$r$ by one. More generally, appending a pair to every occurrence,
+with different pairs allowed, preserves all preceding tests:
+an extended common mark implies a common mark before extension,
+and extending by a pair preserves a pure suffix. The cyclic
+shift preserves cost, parity, marks, the number of head stars
+and hence eligibility. Every old pure head is still pure.
+This transfers all four bounds back to the original lists.
+Using $r=d$ and the full test proves the theorem.

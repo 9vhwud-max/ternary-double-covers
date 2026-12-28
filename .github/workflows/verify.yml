@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12545
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12614
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2058,8 +2058,34 @@ jobs:
           grep -Fxq "'Ternary.Tattler.pure_stem' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Tattler.stem_pure' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Tattler.stem_panel' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 14582
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 14582
+          grep -Fxq "'Ternary.Dovekie.single_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.take_member' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.take_order' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.empty_star' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.crop_wide' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.exchange' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.swap_even' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dovekie.swap_test' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.field_add' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.head_cut' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.push_roll' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.commute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.distinct_tip' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.tip_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.tip_mem' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.tip_wide' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.no_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rockjumper.units_add' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.grow_skip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.finish' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Shoveler.sn_pair' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.grow_empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.fits_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.inherit_fit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.sn_stars' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoveler.joint_sub' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 14677
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 14677
 
   independent-checks:
     runs-on: ubuntu-latest

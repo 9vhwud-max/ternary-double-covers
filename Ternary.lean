@@ -349,10 +349,16 @@ import Ternary.RockfowlCost
 import Ternary.GreenshankSeparate
 import Ternary.BulbulSharp
 import Ternary.TattlerMaximum
+import Ternary.DovekieMain
+import Ternary.ShovelerFailure
+import Ternary.RockjumperOdd
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Rockjumper.scar`: simultaneous odd witnesses on one actual line.
+* `Ternary.Shoveler.necessary`: a common probe and suffix for three actual witnesses.
+* `Ternary.Dovekie.unrestricted`: one unrestricted coordinate outside the nested part.
 * `Ternary.Tattler.maximum`: gives the sharp first-surplus ordinary count in the one-exceptional-colour class.
 * `Ternary.Bulbul.compressed`: prices arbitrary mark rearrangements with one exceptional pair colour.
 * `Ternary.Greenshank.peaks`: sums the peak half-multiplicities of independent all-pair groups even without point tests.

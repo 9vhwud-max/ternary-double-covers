@@ -26,6 +26,24 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：三色奇数见证必须共用整条线（[附录 JV](paper/rockjumper.tex)）
+
+对任意自由坐标及其余坐标的任意顺序，违反严格混合下界都要求[同一条实际触发线](Ternary/RockjumperScar.lean)：星号处普通盒和掩码均无标记，整条线的普通标记数之和模 4 为 2，[三个颜色的见证数全是奇数](Ternary/RockjumperOdd.lean)。至少两个颜色的**全部**见证盒都须在后续坐标中有单元素侧。
+
+这里的共同探针也包含了已经切过的所有坐标，不能在不同窗口拼出三色。证明[允许先把纯双元素列移到末尾](Ternary/RockjumperPass.lean)，连同掩码一起核对标记和奇偶性。这是反例的必要条件，并未证明这种触发线不存在。
+
+## 任意维：不必嵌套，只检查能同时标记的三盒（[附录 JU](paper/shoveler.tex)）
+
+任留一个自由坐标，给其余坐标排序。若非空普通盒的混合覆盖费用不超过下界，则[必有三个实际普通盒](Ternary/ShovelerFailure.lean)：在某个位置分别用三种双元素侧，在自由坐标及此位置之后有共同标记，且至少两个盒在后面有单元素侧。这个结论对每种选择和顺序都成立。
+
+只须找到一种顺序排除这样的三盒，就能[证明严格盈余](Ternary/ShovelerMain.lean)。与附录 JT 不同，未出现全部三色的位置不再限制后缀；即使三色齐全，也必须检查它们是否真的有共同标记。
+
+## 任意维：允许一个完全自由的坐标（[附录 JT](paper/dovekie.tex)）
+
+只要删去一个固定坐标后，普通盒的双元素坐标集按包含关系排成一条链，就有[总费用至少为 $2^{d+1}+[A\ne\varnothing]$](Ternary/DovekieMain.lean)（总维数为 $d+1$）。被删坐标上的侧可逐盒任取，掩码也不受限制。
+
+证明同时跟踪[四个探针的交集](Ternary/DovekieLights.lean)和[可以豁免哪些点测试](Ternary/DovekieExceptions.lean)，不要求不同探针的见证盒互不相同。这并未覆盖删除任何一个坐标后仍有不可比较双元素坐标集的所有情形。
+
 ## 任意维：第一档盈余时普通盒的精确最大数（[附录 JS](paper/tattler.tex)）
 
 在附录 JR 的例外色条件下，若总费用至多 $2^d+1$，则[普通盒必须共用一个固定前缀，其余每个方向都是双元素侧](Ternary/TattlerPanel.lean)。不是单个这种面板时，盈余至少为 2。
@@ -2229,7 +2247,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14582 个声明的公理依赖。12545 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，390 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，912 个仅用 `propext`，11 个仅用 `Quot.sound`，577 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14677 个声明的公理依赖。12614 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，400 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，926 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2256,6 +2274,12 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JV](paper/rockjumper.tex) forces a [single source](Ternary/RockjumperScar.lean) with [odd counts in all three colours](Ternary/RockjumperOdd.lean).
+
+[Appendix JU](paper/shoveler.tex) replaces the chain by a [test on simultaneous tricolour witnesses](Ternary/ShovelerFailure.lean).
+
+[Appendix JT](paper/dovekie.tex) permits [one unrestricted coordinate](Ternary/DovekieMain.lean) outside the nested order.
 
 [Appendix JS](paper/tattler.tex) proves [first-surplus rigidity](Ternary/TattlerPanel.lean) and the [sharp ordinary count](Ternary/TattlerMaximum.lean) in every dimension under that colour condition.
 

@@ -1,0 +1,82 @@
+\clearpage
+\section{Odd witnesses across the entire remaining window}\label{app:rockjumper}
+
+We can insist that the witnesses of Appendix~\ref{app:shoveler}
+also agree on the probes of the preceding positions. Furthermore,
+we can test the parity of the whole line, exclude every mask
+mark there at the star, and impose the singleton requirement
+on \emph{all} witnesses in two colours.
+
+\begin{theorem}\label{th:rockjumper}
+In any mixed cover on $d+1$ axes with
+$n<2^{d+1}+[A\ne\varnothing]$, choose any unrestricted
+coordinate and any ordering of the other $d$. There is a
+position $j$ and a single choice of probes on \emph{all}
+other coordinates such that:
+\begin{enumerate}
+\item At the star on this line no ordinary or mask mark
+occurs. The sum of the four ordinary mark counts is
+$2\bmod4$.
+\item For each pair colour $i$ at $j$, the number of
+ordinary occurrences of that colour marking the chosen
+probes off $j$ is odd.
+\item For at least two colours, \emph{every} such occurrence
+has a singleton strictly after $j$ in the ordering.
+\end{enumerate}
+\end{theorem}
+
+A singleton at the unrestricted coordinate does not count.
+The odd counts here are numbers of occurrences; they need not
+be one. We use the following equivalent way to find the lines.
+Cut the preceding positions at their chosen probes, keeping
+both lists with multiplicity. Call a star a trigger if it is
+unmarked in both lists and the projected pair field in
+\eqref{eq:greylag-carry} is odd. The cuts on preceding positions
+simply select the occurrences marking those probes. Thus the
+mark counts along the line and the witness counts are unchanged.
+
+Write $m_i$ for the witness counts and $m$ for their sum.
+An occurrence with a singleton at $j$ marking the remaining
+probes would mark the star, so none exists. The four mark
+counts sum to $2m$, and letter $i$ has $m-m_i$ marks. The
+field has parity $m\bmod2$. Since ordinary lists remain even,
+a trigger has the asserted residue and all three $m_i$ odd.
+
+\paragraph{A sufficient guard.}
+At each step, for every preceding probe sequence, require the
+following only at triggers: the remaining head window $w$
+is a point and $y$ belongs to the three letter sets of
+Appendix~\ref{app:dovekie}. This passes the star-child tests
+with their indicated exceptions. Indeed at a marked star
+there is nothing to show, and at an unmarked star with even
+field the second bit passes unchanged. We verify the four
+bounds by the same scan induction as before. A column with
+a singleton can be cut immediately, since its four children
+inherit the guard.
+
+\paragraph{Interchanging cuts.}
+For a column without a singleton the cyclic shift needs a
+new justification: one cannot just drop it, because mark
+counts matter. Put it last instead. For each probe $u$,
+cutting that last column recovers the old $u$-child, including
+the masks. This operation commutes with any intervening cuts
+since the retention indicators multiply. A trigger in the
+shifted list with final probe $u$ therefore projects to a
+trigger in that child: the mark counts agree and so does the
+pair field modulo two. For the latter, a contribution is the
+pair indicator times a suffix volume, whose parity is multiplied
+by the final mark. The probe $u$ cannot be a star, since then
+no ordinary occurrence would survive and the field would be
+even. Thus a point suffix remains a point on restoration.
+The three pure witnesses also lift, since the restored
+ordinary side is a pair. This proves preservation of the
+guard. At the end of the scan, purity lifts as well:
+each ordinary occurrence survives at some last probe.
+This completes the induction.
+
+A violation therefore requires failure of the guard at a
+trigger. If $w$ has a star, every witness has a singleton
+there. Otherwise some letter $v$ has no pure witness at $y$.
+Both colours other than $v$ survive at that letter, so neither
+can have any witness with pure suffix. This proves all three
+requirements at the same line.

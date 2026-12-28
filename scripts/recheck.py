@@ -1296,6 +1296,59 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def rockjumper():
+    from itertools import product
+    n=0
+    for v in product(range(10),repeat=3):
+        m=sum(v)
+        a=[m-i for i in v]
+        assert sum(a)==2*m
+        if m%2 and all(i%2==0 for i in a):
+            assert all(i%2==1 for i in v)
+            assert sum(a)%4==2
+            n+=1
+    assert n==125
+    print("Appendix JV:",n,"odd-field rows through nine witnesses per colour")
+
+
+def shoveler():
+    from itertools import product,combinations
+    sides=list(map(set,combinations(range(4),2)))
+    triples=list(product(sides,repeat=3))
+    q=sum(bool(a&b&c) for a,b,c in triples)
+    assert len(triples)==216 and q==102
+    n=0
+    # 1=pure, 2=nonpure, 3=both. 0 is an empty class.
+    for C in product(range(4),repeat=3):
+        test=not all(C) or sum(c==1 for c in C)>=2
+        bad=any(sum(t)>=2 for t in product(*[[i for i in (0,1) if c>>i&1] for c in C]))
+        assert test!=bad
+        n+=bad
+    print("Appendix JU:",q,"of 216 side triples share a probe;",n,"bad visibility profiles")
+
+
+def dovekie():
+    from itertools import product
+    def lo(t,a,s):
+        return max(s-2, a if t==0 else 0 if t==1 else -1 if t==2 else -2)
+    n=0
+    for s0,s1,s2 in product(range(5),repeat=3):
+        x=[s0,s1,s2]
+        for r in range(min(x)+1):
+            for s in range(min(4,(sum(x)-r)//2)+1):
+                for star in [0,1]:
+                    for t in range(5):
+                        v=sum(lo(t,int(i>0),i) for i in x)+lo(r,star,0)
+                        # If r=0 the four full costs also pay twice the activity.
+                        if t==0 and r==0 and (any(x) or star):
+                            v=max(v,2)
+                        if star==0:
+                            v=max(v,2*(s-2))
+                        assert (v+1)//2>=lo(t,int(star or any(x)),s)
+                        n+=1
+    print("Appendix JT:",n,"probe-count cases for the exceptional coordinate")
+
+
 def tattler():
     from itertools import combinations
     # Distinct leading mark pairs and the singleton activity test.
@@ -12417,6 +12470,9 @@ if __name__ == "__main__":
     greenshank()
     bulbul()
     tattler()
+    dovekie()
+    shoveler()
+    rockjumper()
     linnet()
     kestrel()
     sora()
