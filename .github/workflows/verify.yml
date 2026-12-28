@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11018
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11064
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1931,8 +1931,16 @@ jobs:
           grep -Fxq "'Ternary.Bustard.reflect' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Bustard.order_visible' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Bustard.side_hits' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12928
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12928
+          grep -Fxq "'Ternary.Bowerbird.meet_pairs' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.rest' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.endpoints' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.near_five' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.fan_nonempty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.shift_changes' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.shift_pin' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bowerbird.single_fixed' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12982
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12982
 
   independent-checks:
     runs-on: ubuntu-latest

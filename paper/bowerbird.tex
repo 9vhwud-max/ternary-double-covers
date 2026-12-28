@@ -1,0 +1,103 @@
+\clearpage
+\section{Paying for a single star in five dimensions}\label{app:bowerbird}
+
+A pulse after a star needs \emph{two} destinations in
+the same panel. Retaining the second destination, even
+when we are only pricing the first, leads to a packing
+constraint between the actual supports of different panels.
+
+\begin{theorem}\label{th:bowerbird}
+In any physical five-dimensional mixed cover with the
+ordinary boxes partitioned into $b$ nonempty even panels,
+put $P=K-b$. For every coordinate $i$, let $P_i$ be the
+sum of private prices after starring $i$, including
+surviving masks. Then
+\[
+                          P+2P_i\ge64.
+\]
+More precisely $P_i\ge16$ if $P\le33$, and
+$P+15P_i\ge252$ if $P_i\le14$.
+\end{theorem}
+
+\paragraph{Prices on the original table.}
+Replace each mask by a new panel of two identical boxes.
+The joint family still covers twice and the total price
+is unchanged. A nonempty panel of size $n$ costs $n-1$,
+and after a star on $i$ it contributes
+\[
+ \begin{cases}
+   n-1 & \text{on a singleton column},\\
+   1   & \text{on a varying pair column},\\
+   0   & \text{on a constant pair column}.
+ \end{cases}
+\]
+This follows from Appendix~\ref{app:curassow}. Empty
+panels at any stage contribute zero. Thus $P_i$ does not
+depend on the subsequent order. Each letter section is
+again a physical instance of the same kind, and
+\[
+                 2P=P_i+\sum_{v=0}^2 P_{i=v}.
+\]
+These observations hold in all dimensions. For instance,
+in six dimensions $P\le63$ implies $P_i\le30$ for every
+$i$ by Appendix~\ref{app:raven}.
+
+\paragraph{Counting only effective destinations.}
+Fix $i$. For each panel $C$ put
+$T_C=\{j:i\to j\text{ in }C\}$. Retain only panels with
+$|T_C|\ge2$, called fans here. Let $F$ count fans and
+$w_j$ count fans with $j\in T_C$. Each fan has at least
+six boxes, so
+\[
+                         P_i+4F\le P .
+\]
+In five dimensions, for every $j\ne i$,
+\[
+     2P_i+w_j\ge31,\qquad
+     P\le33\quad\Longrightarrow\quad 2P_i+w_j\ge32 .
+\]
+Indeed at the next cut on $j$ the three letter children
+cost at least eight each, and the star child costs at
+least seven, or eight by Appendix~\ref{app:babbler} near
+the minimum. Every discarded half-unit requires not just
+$i\to j$ but $i\to k$ for some later $k$ in the very same
+panel by Appendix~\ref{app:curassow}. Thus the four
+children together cost at most $2P_i+w_j$.
+
+\paragraph{Contact.}
+Two different fans cannot together reach all four targets.
+Otherwise every fixed singleton of either panel is on a
+destination of the other, and each has at most two such
+singleton positions. Choose one box in the first panel
+meeting all the fixed singleton letters of the second.
+For two letters this is the triangle conclusion of
+Appendix~\ref{app:bustard}; for one, use the full
+source--destination square. Make the reverse choice
+independently. Everywhere else the two sides are pairs
+and meet automatically. The two boxes therefore intersect,
+contradicting the disjointness of the physical supports.
+A repeated nonempty panel is excluded for the same reason.
+
+\paragraph{Two separate demands.}
+Suppose $w_j\ge w\ge2$ on all four targets. No single fan
+can reach all four either, as it would have to coexist
+with another fan. Take any fan and two of its destinations.
+Call the remaining targets $r,s$. The fan cannot reach $r$,
+since adding a fan reaching $s$ would span all four.
+Likewise it cannot reach $s$. And no fan can reach both
+$r$ and $s$. Counting these two disjoint demands separately
+from the original fan gives
+\[
+                       F\ge2w+1 .
+\]
+The independent audit checks this implication on multisets
+of size through eight; the proof has no size cutoff.
+
+If $P\le33$ and $P_i\le15$, use $w=32-2P_i$ to obtain
+$P\ge P_i+4(2w+1)\ge35$. If $P_i\le14$ without a
+restriction on $P$, use $w=31-2P_i$ instead to get
+$P\ge252-15P_i$. In particular $P+2P_i\ge70$ in the
+latter range. The two remaining cases, $P_i=15$ and
+$P_i\ge16$, now follow from $P\ge34$ and $P\ge32$,
+respectively. The binary split in each coordinate gives
+$P=32$, $P_i=16$, so the combined bound is sharp.

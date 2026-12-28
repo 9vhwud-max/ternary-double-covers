@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维单星短缺的补偿（[附录 HA](paper/bowerbird.tex)）
+
+普通盒分成 $b$ 个非空偶固定模板组时，记总费用减去组数为 $P=K-b$，在任一坐标 $i$ 取星号后的私人费用之和为 $P_i$（含保留的掩码）。每个实际五维切片都满足 [$P+2P_i\ge64$](Ternary/BowerbirdRepair.lean)，标准二分取等。若 $P_i\le14$，更有 $P+15P_i\ge252$。
+
+关键是同一个组必须有两个不同的目标坐标才能产生进位。若两组目标并起来覆盖其他四轴，利用附录 GZ 的三角形结论，可以在两组中[各选一个实际相交的盒子](Ternary/BowerbirdContact.lean)，这与两个组各自具有零或二重覆盖矛盾。
+
 ## 缺角至多五盒，两个目标轴必填满九格（[附录 GZ](paper/bustard.tex)）
 
 任意维的零或二重固定模板组中，选三个双元素侧坐标。若前两轴的九格投影缺一格，则固定其余坐标、留下这三轴时，[至多五个盒子出现](Ternary/BustardStrips.lean)，并且可以取等。
@@ -1805,7 +1811,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12928 个声明的公理依赖。11018 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，356 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，847 个仅用 `propext`，5 个仅用 `Quot.sound`，556 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12982 个声明的公理依赖。11064 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，362 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，849 个仅用 `propext`，5 个仅用 `Quot.sound`，556 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1832,6 +1838,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HA](paper/bowerbird.tex) proves a [five-dimensional single-star inequality](Ternary/BowerbirdRepair.lean) by forcing [actual contact](Ternary/BowerbirdContact.lean) between two panels whose destinations span the other four coordinates.
 
 [Appendix GZ](paper/bustard.tex) proves a [sharp five-occurrence bound](Ternary/BustardStrips.lean) at a missing corner and gives a [local proof of clique closure](Ternary/BustardClusters.lean) directly for arbitrary panels.
 

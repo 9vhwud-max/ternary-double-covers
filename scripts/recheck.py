@@ -1242,6 +1242,29 @@ def blackcap_sets():
     return sets
 
 
+def bowerbird():
+    from itertools import combinations_with_replacement as comb
+    # Four targets; repeat each nonempty fan if needed. Test the
+    # multiset implication only (actual compatibility is stronger).
+    fans=[u for u in range(16) if u.bit_count()>=2]
+    seen=0
+    for n in range(2,9):
+        for s in comb(fans,n):
+            if any(a|b==15 for i,a in enumerate(s) for b in s[:i]):continue
+            w=min(sum((a>>j)&1 for a in s) for j in range(4))
+            if w>=2:
+                seen+=1
+                assert n>=2*w+1
+                assert all(a.bit_count()==2 for a in s)
+    for p in range(16):
+        w=31-2*p
+        if p<=14:
+            assert p+4*(2*w+1)==252-15*p and p+4*(2*w+1)+2*p>=64
+        assert p+4*(2*(w+1)+1)>33
+    assert seen
+    print('HA: dense fan multisets of size at most eight',seen,'; deep-loss prices checked')
+
+
 def bustard():
     from itertools import product
     words='200 010 020 101 102'.split()
@@ -10543,6 +10566,7 @@ if __name__ == "__main__":
     raven()
     babbler()
     bustard()
+    bowerbird()
     linnet()
     kestrel()
     sora()

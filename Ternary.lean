@@ -278,10 +278,12 @@ import Ternary.NighthawkTight
 import Ternary.RavenSharp
 import Ternary.BabblerSample
 import Ternary.BustardSharp
+import Ternary.BowerbirdRepair
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bowerbird.mixed_repair`: charge twice every five-axis single-star deficit to the physical price of the same section.
 * `Ternary.Bustard.triangle`: a missing corner permits only five projected occurrences and the destinations of one trigger must fill a square.
 * `Ternary.Babbler.joint`: force one common trigger, nineteen units on the tag branch and thirty-four at the five-dimensional root if a double star costs seven.
 * `Ternary.Raven.through_five`: combine an all-rank bound on directed arcs with the sixty required incidences to obtain the additive panel theorem through dimension five.

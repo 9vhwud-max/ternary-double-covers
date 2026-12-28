@@ -584,6 +584,9 @@ of surplus above the five-dimensional panel bound.
 Appendix~\ref{app:bustard} bounds the number of
 occurrences above a missing corner by five and obtains
 clique closure directly on the side tables.
+Appendix~\ref{app:bowerbird} forces a surcharge for
+every shortfall in a single-star branch of a physical
+five-coordinate section.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1121,5 +1124,9 @@ different directions through the same window.
 \input{raven.tex}
 \input{babbler.tex}
 \input{bustard.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{H\Alph{section}}
+\renewcommand{\theHsection}{extH.\arabic{section}}
+\input{bowerbird.tex}
 \input{verification.tex}
 \end{document}
