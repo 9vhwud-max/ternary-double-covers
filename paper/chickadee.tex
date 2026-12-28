@@ -1,0 +1,65 @@
+\clearpage
+\section{A full direction must stand alone}\label{app:chickadee}
+
+Keep $m=78$ in dimension six, with no decomposition
+hypothesis. Call a direction full when all three of its planes
+have size $41$.
+
+\begin{theorem}
+A full direction $s$ has no transverse marks.
+Even without assuming any transverse mark, the three
+planes of $s$ cannot all have the same unordered $J$ pair.
+\end{theorem}
+
+\noindent
+It suffices to prove the second statement: a transverse
+mark would force a common pair by Appendix~\ref{app:chough}.
+Suppose this pair is $\{t,j\}$. Write $R$ for the other
+three directions apart from $s,t,j$; the centre and the
+two $A$ positions may move freely in $R$.
+Set $B=\sum_{i\in R}D_i$, $H=D_t+D_j$, $g=x_6$.
+Then $D_s=123$, $B\ge378$ and $H\ge250$, by the absence
+of marks on $R$ and the five-mark bound.
+
+For a parent box let $e$ be the pair flag at $s$, $q$
+the number of pairs on $\{t,j\}$ and $r$ the number on $R$.
+Every box reaches a plane of $s$, so the seven supports give
+\[
+  r=0\Rightarrow q=2,\qquad
+  r\in\{1,2\}\Rightarrow q=0 .
+\]
+In particular rank five requires $r=3$. There is no rank-five
+box missing a pair on any axis in $R$, and the single-axis
+inequality of Appendix~\ref{app:chough} gives $B+6g\ge423$.
+
+\paragraph{Exact surcharge.}
+Put $U=(6-r)[q=0]$, $Z=\sum(1-e)U$, summed over parent
+occurrences. Each minimum plane has sums of $r,q,U$ equal to
+$77,48,43$, respectively. In particular
+$2(r+3q)+U$ sums to $485$. On the above supports one has
+\[
+ (1+e)(2r+6q+U)
+   =2r+6q+6[e+q+r=6]+12e+(1-e)U .
+\]
+Summing over the original list and using $D_i=m+$ the
+number of pairs at $i$ yields
+\[
+  2B+6H+6g+12D_s+Z = 3\cdot485+30\cdot78=3795 .
+\]
+No alignment of the other three positions is used.
+
+\paragraph{What the surcharge must pay.}
+There are no rank-zero boxes; rank one forces $e=q=0$,
+$r=1$. Thus $3x_0+2x_1\ge6$ gives $Z\ge15$.
+If neither $t$ nor $j$ is marked then $H\ge252$.
+Otherwise let $t$ be marked, interchanging the names
+if needed. In its marked plane the $J$ pair is $\{j,s\}$.
+Its three occurrences with $r=1$ and four with $r=2$
+are singleton at $s,j$, and the original $s$ planes force
+them to be singleton at $t$ too. This one plane therefore
+gives $Z\ge3\cdot5+4\cdot4=31$.
+In both cases $6H+Z\ge1527$, whence
+\[
+  3795\ge378+423+12\cdot123+1527=3804,
+\]
+a contradiction.

@@ -283,10 +283,12 @@ import Ternary.FulvettaSharp
 import Ternary.ShoebillRecords
 import Ternary.CurrawongSix
 import Ternary.ChoughOrientation
+import Ternary.ChickadeeAlone
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Chickadee.alone`: exclude transverse marks on a full direction at size 78.
 * `Ternary.Chough.orientation`: the doubled direction of a size-78 six-cube can only see other minimum sections in the J positions.
 * `Ternary.Currawong.through_six`: prove the extra unit per panel in dimension six by lifting a one-star bound to every ordered pair.
 * `Ternary.Shoebill.layers`: price arbitrary signal unions recursively and sum the exact private values on every multiple-star layer.

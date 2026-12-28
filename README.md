@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维 78 盒：满轴不可能有横向标记（[附录 HF](paper/chickadee.tex)）
+
+若某轴的三个切片都有 41 盒，称它为满轴。即使其余三个位置的角色随切片改变，[三片也不能共用同一对 J 位置](Ternary/ChickadeeAlone.lean)。因此在 78 盒假设下，满轴之外的所有切片都至少有 42 盒。
+
+证明保留单元素侧上的真实费用：[精确等式](Ternary/ChickadeeBalance.lean)给出 3795 的总额，而最低需求是 3804，至少差 9。还需处理满轴三片的 J 位置不全相同的情形。
+
 ## 六维 78 盒：重复最小方向只允许 J 型交叉（[附录 HE](paper/chough.tex)）
 
 这里回到**不带分组假设**的原始精确二重覆盖。假设六维有 78 个盒子，同一轴上至少两个字母切片都达到五维最小值 41。那么其他有最小切片的轴[只能在 J 位置](Ternary/ChoughOrientation.lean)，并且所有这些切片共用同一对 J 位置。
@@ -1843,7 +1849,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13195 个声明的公理依赖。11246 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，366 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，869 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13218 个声明的公理依赖。11267 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，367 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，870 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1870,6 +1876,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HF](paper/chickadee.tex) uses an [exact surcharge](Ternary/ChickadeeBalance.lean) to [exclude a common J pair](Ternary/ChickadeeAlone.lean) on a full direction at size 78. This also excludes any transverse mark in that case.
 
 [Appendix HE](paper/chough.tex) gives a [two-axis bound](Ternary/ChoughQuota.lean) for arbitrary six-dimensional covers. At size 78 only the [J positions](Ternary/ChoughOrientation.lean) can carry marks across a doubled direction.
 

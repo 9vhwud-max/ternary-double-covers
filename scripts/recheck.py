@@ -1242,6 +1242,31 @@ def blackcap_sets():
     return sets
 
 
+def chickadee():
+    # r = rear weight, q = J weight, e = pair flag at the full direction
+    pattern = {4:3, 3:4, 7:4, 24:12, 15:6, 23:6, 31:6}
+    sums = [0,0,0]
+    for x,n in pattern.items():
+        r,q = (x&7).bit_count(),(x>>3).bit_count()
+        u = (6-r)*(q==0)
+        sums = [a+n*b for a,b in zip(sums,(r,q,u))]
+    assert sums == [77,48,43]
+    for x in range(64):
+        r,q,e = (x&7).bit_count(),((x>>3)&3).bit_count(),x>>5
+        if (r==0 and q!=2) or (r in (1,2) and q!=0):
+            continue
+        u = (6-r)*(q==0)
+        assert (1+e)*(2*r+6*q+u)==2*r+6*q+6*(e+q+r==6)+12*e+(1-e)*u
+        if x.bit_count()==5:
+            assert r==3
+        if x.bit_count()<=1:
+            assert x.bit_count()==1 and (1-e)*u==5
+    fixed = 3*(2*77+6*48+43)+30*78
+    need = 378+423+12*123+min(6*252+15,6*250+3*5+4*4)
+    assert (fixed,need,need-fixed)==(3795,3804,9)
+    print("Appendix HF: aligned full direction, available and required",fixed,need)
+
+
 def chough():
     # Check the identity coefficient by coefficient on ranks 0..6.
     for k in range(7):
@@ -10702,6 +10727,7 @@ if __name__ == "__main__":
     shoebill()
     currawong()
     chough()
+    chickadee()
     linnet()
     kestrel()
     sora()
