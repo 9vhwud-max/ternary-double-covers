@@ -1,0 +1,54 @@
+\clearpage
+\section{The low ranks must supply eighty-two incidences}\label{app:mesite}
+
+Use the doubled direction $s$ and common $J$ axes $t,j$ of
+Appendix~\ref{app:kinglet}. Keep $m=78$ and let $p_i(k)$
+count rank-$k$ occurrences paired on axis $i$.
+Write $L_i$ for the sum of $p_i(k)$ over $1\le k\le3$ and
+$H_i$ for the sum over $4\le k\le6$.
+
+\begin{theorem}\label{th:mesite}
+Put $P=p_s(2)$ and $Q=p_s(3)$. Then
+\[
+ 3\le P\le6,\quad P+Q\ge20,\qquad
+ 2(P+Q)+L_t+L_j\ge82 .
+\]
+These inequalities use the first three ranks only.
+\end{theorem}
+
+\begin{proof}
+There are no points. A line paired at $s$ would give a
+point on at least one selected plane, so $p_s(1)=0$.
+The three projections along $s$ have at least nine lines
+in total and the three original lines contribute just three.
+This gives $P\ge3$. Every pair side at $s$ meets a selected
+letter. The two minima together have six lines and eight
+rank-three entries, so $P\le6$ and $p_s(4)\le8$.
+The one-axis bound of Appendix~\ref{app:chough} gives
+$124+11-p_s(5)+16\ge141$, so $p_s(5)\le10$.
+Of the $46$ pairs at $s$, at most $8+10+8=26$ are at
+the three highest ranks. Hence $P+Q\ge20$.
+
+Now charge $H_t+H_j+2H_s$ to the high ranks, and
+\emph{also} charge for the $24$ rank-four occurrences in
+the two minimum projections. Per parent the capacities are
+\[
+\begin{array}{c|rrrr}
+  &4&5\text{ singleton at }s&5\text{ paired at }s&6\\\hline
+ \text{capacity}&2&2&5&4 .
+\end{array}
+\]
+Indeed, a rank-four parent paired at $s$ projects at a
+minimum to the rear triple, so neither $J$ flag is set.
+A rank-four singleton at $s$ hitting a minimum must have
+exactly one $J$ flag. A rank-five parent paired at $s$
+projects to rank four and likewise has exactly one $J$ flag,
+but can pay for projections twice. The remaining bounds
+are immediate.
+
+Since at most ten rank-five occurrences are paired at $s$,
+\[
+ H_t+H_j+2H_s+24\le2\cdot23+2\cdot11+3\cdot10+4\cdot8=130 .
+\]
+Subtract $106$ from $48+48+2\cdot46=188$ to conclude.
+\end{proof}

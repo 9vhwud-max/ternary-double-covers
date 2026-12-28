@@ -13807,3 +13807,12 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Kinglet.sum_K
 #print axioms Ternary.Kinglet.twice_plane
 #print axioms Ternary.Kinglet.check_K
+#print axioms Ternary.Mesite.high_row
+#print axioms Ternary.Mesite.high_cut
+#print axioms Ternary.Mesite.axis_split
+#print axioms Ternary.Mesite.minimum20
+#print axioms Ternary.Mesite.axis_degrees
+#print axioms Ternary.Mesite.projection24
+#print axioms Ternary.Mesite.capacity106
+#print axioms Ternary.Mesite.low82
+#print axioms Ternary.Mesite.high_table

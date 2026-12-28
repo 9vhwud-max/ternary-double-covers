@@ -1242,6 +1242,24 @@ def blackcap_sets():
     return sets
 
 
+def mesite():
+    import itertools
+    n=0
+    for p,y,t,j in itertools.product(range(2),repeat=4):
+        for r in range(4):
+            z=1+p-y
+            if z and ((not r and t+j!=2) or (r in (1,2) and t+j)): continue
+            k=p+t+j+r
+            bill=(t+j+2*p)*(k>=4)+z*(k-p==4)
+            cap=2*(k==4)+(2+3*p)*(k==5)+4*(k==6)
+            assert bill<=cap
+            n+=1
+    assert n==37
+    assert 46-8-10-8==20
+    assert 188-(2*23+2*11+3*10+4*8-24)==82
+    print("Appendix HZ: doubled degree at least 20; weighted low degree at least 82")
+
+
 def kinglet():
     import itertools
     P=[3,2,0,0,0,0,0]
@@ -11192,6 +11210,7 @@ if __name__ == "__main__":
     palmchat()
     groundjay()
     kinglet()
+    mesite()
     linnet()
     kestrel()
     sora()

@@ -303,10 +303,12 @@ import Ternary.BellbirdBridge
 import Ternary.PalmchatDichotomy
 import Ternary.GroundjayAligned
 import Ternary.KingletDepth
+import Ternary.MesiteLow
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Mesite.low82`: doubled degree at least 20; weighted low degree at least 82
 * `Ternary.Kinglet.ranks78`: 65 rows; rank counts 0 3 11 22 23 11 8
 * `Ternary.Groundjay.aligned`: 64 rows; the two J pairs agree
 * `Ternary.Palmchat.dichotomy`: 63 and 62 rows; alignment or total interchange

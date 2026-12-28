@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三条前轴至少要从低秩盒中得到 82 次加权关联（[附录 HZ](paper/mesite.tex)）
+
+设 $s$ 是双标记轴，$t,j$ 是共用 J 轴；$L_i$ 统计前三个正秩中在 $i$ 上有双元素侧的盒数。六维 78 盒时，[必须有 $L_s\ge20$ 且 $2L_s+L_t+L_j\ge82$](Ternary/MesiteLow.lean)。
+
+把两个最小切片需要的 24 个秩四投影和三条前轴的高秩费用一起计算，[每个秩四父盒最多只能贡献 2](Ternary/MesiteCosts.lean)。这样可以不枚举高秩盒，直接约束由 3 条线、11 个秩二盒和 22 个秩三盒组成的低秩部分。
+
 ## 双标记方向迫使唯一秩分布（[附录 HY](paper/kinglet.tex)）
 
 在六维 78 盒假设下，若某个方向有两个 41 盒切片，则[七个秩的数量只能是 $(0,3,11,22,23,11,8)$](Ternary/KingletRanks.lean)，[其余 16 个切片全部恰有 42 盒](Ternary/KingletDepth.lean)。
@@ -1957,7 +1963,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13670 个声明的公理依赖。11697 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，6 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13679 个声明的公理依赖。11705 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1984,6 +1990,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HZ](paper/mesite.tex) forces [82 weighted low-rank incidences](Ternary/MesiteLow.lean) by charging for the same 24 rank-four projections as the high-axis count.
 
 [Appendix HY](paper/kinglet.tex) forces the [unique rank vector](Ternary/KingletRanks.lean) and [all exterior plane sizes](Ternary/KingletDepth.lean) for a doubled direction.
 
