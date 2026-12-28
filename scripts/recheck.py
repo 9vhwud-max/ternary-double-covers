@@ -1242,6 +1242,40 @@ def blackcap_sets():
     return sets
 
 
+def chough():
+    # Check the identity coefficient by coefficient on ranks 0..6.
+    for k in range(7):
+        assert (8*(6+k+(k==5)+4*(k==6)) + [17,10,4,0,0,0,0][k]
+                == 64+2**k)
+    # The seven supports (A,A,C,J,J) give the same two tests.
+    pattern = {4:3, 3:4, 7:4, 24:12, 15:6, 23:6, 31:6}
+    for i in range(3):
+        assert all(x>>i & 1 for x in pattern if x.bit_count()>=3)
+        assert sum(n for x,n in pattern.items() if x.bit_count()==4 and x>>i & 1)==12
+    # Exhaust the 64 pair flags, allowing a singleton on s without
+    # a compatibility condition.
+    for x in range(64):
+        s,t,j = [(x>>i)&1 for i in range(3)]
+        if s and t!=j:
+            continue
+        k=x.bit_count()
+        left = (not s and k in (1,4,5)) + (s+t+j)*(k==2)
+        left += (not s and not j and k-t==2)+(not s and not t and k-j==2)
+        assert left <= 1-s+(k==2)
+    rows=[]
+    for s in range(123,126):
+        f=137-s
+        e=3*s-355
+        t=78-3-11-e-f-8
+        assert 6+4*11+8*t+16*e+32*f+64*8==1458
+        need=3+e+(125-s)+33
+        cap=156-s+11+(6 if s==123 else 8)
+        assert need>cap
+        rows.append((need,cap))
+    assert rows==[(52,50),(54,51),(56,50)]
+    print("Appendix HE: the two-axis account; required versus available",rows)
+
+
 def currawong():
     from math import comb
     yes=[]
@@ -10667,6 +10701,7 @@ if __name__ == "__main__":
     fulvetta()
     shoebill()
     currawong()
+    chough()
     linnet()
     kestrel()
     sora()

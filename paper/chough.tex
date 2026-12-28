@@ -1,0 +1,126 @@
+\clearpage
+\section{The only possible crossing at a doubled direction}\label{app:chough}
+
+We return to the original exact double cover, without a
+decomposition assumption. Recall the notation of
+Appendix~\ref{app:violet}: a six-dimensional direction is marked
+if one of its three sections has size $41$. Say it is doubled
+if at least two do. These are counts of letter sections.
+
+\begin{theorem}\label{th:chough}
+In a six-dimensional cover of size $78$, consider any doubled
+direction $s$. In every minimum section on $s$, every other
+marked direction must have label $J$. Moreover, if there is such
+a direction, the same unordered pair of $J$ positions works in
+all the minimum sections on $s$.
+\end{theorem}
+
+Thus neither a centre nor an $A$ position can be marked across
+a doubled direction. The conclusion is conditional on size $78$;
+in particular it is not an existence claim at that size.
+
+\paragraph{A bound for any two directions.}
+Write $m$ for size, $(a,b,c,t,e,f,g)$ for the rank counts,
+$D_i$ for the sum of section sizes on direction $i$, $W=\sum_i D_i$,
+and $N_i$ for the number of rank-five occurrences singleton on $i$.
+For distinct $i,j$ let $F_{ij}$ count rank-five occurrences
+paired on both. A rank-five box has just one singleton, so
+$F_{ij}=f-N_i-N_j$. We claim that
+\begin{equation}\label{eq:chough-width}
+  2\left(\sum_{k\ne i,j}D_k+F_{ij}\right)+a+218\le16m .
+\end{equation}
+Indeed, from volume and $W=\sum_k(6+k)x_k$,
+\[
+  8(W+f+4g)+17a+10b+4c=64m+1458 .
+\]
+Using $3a+2b\ge6$ and $18a+14b+6c\ge108$ from
+Appendix~\ref{app:avocet} gives
+$2(W+f+4g)+a\le16m+346$.
+If $W+f+4g=8m+173$, then $a=0$, $b=3$ and $c=11$.
+On each axis separately, summing the five-dimensional price
+$m'+x'_5\ge47$ of Appendix~\ref{app:canary} gives
+\[
+                D_i+N_i+2g\ge141 .
+\]
+Subtracting twice the two axis bounds proves
+\eqref{eq:chough-width}. In particular, at size $78$,
+$F_{ij}\ge12$ forces a mark outside $\{i,j\}$: otherwise the
+four other widths sum to at least $504$.
+
+\paragraph{Reading twelve occurrences in reverse.}
+Take a doubled $s$ and another marked axis $i$ of type $A$ or $C$
+in one minimum section on $s$. The label is consistent in both
+orders by Appendix~\ref{app:violet}. In either type, among the
+seven supports of Appendix~\ref{app:thorn}, every occurrence of
+rank at least three is paired on the labelled direction.
+Therefore any parent box paired on $s$ of rank at least four
+is paired on $i$: it hits at least one of the two chosen letters
+of $s$. In particular $N_i=0$.
+
+Read a minimum section on $i$ instead. It has twelve rank-four
+occurrences paired on $s$. By the preceding implication all
+twelve must be paired on $i$ in the parent, so $F_{si}\ge12$.
+The mark now required outside $\{s,i\}$ rules out $C$ immediately
+by the label rules of Appendix~\ref{app:violet}. For $A$, it
+forces the partner, say $j$, to be marked. The same argument
+gives $N_j=0$. All three remaining directions are unmarked.
+
+\paragraph{The three residual rows.}
+Let $S=D_s,T=D_i,J=D_j$ and let $R$ be the sum of the remaining
+three widths. Then $R\ge378$ and $T+J\ge249$, since there are at
+most five minima by Appendix~\ref{app:kestrel} and at least two
+are on $s$. Put $N=N_s$. We have
+\[
+\begin{gathered}
+  f\ge N+12,\quad S+N+2g\ge141,\quad
+  T+2g\ge141,\quad J+2g\ge141,\\
+  S+T+J+R+f+4g\le797.
+\end{gathered}
+\]
+Using $T+J\ge249$ gives $2g\le17$, and using the two
+individual bounds instead gives $2g\ge16$. Thus $g=8$,
+$T=J=125$, $S+N=125$, $R=378$ and $f=N+12$. The account reaches
+$797$, so $(a,b,c)=(0,3,11)$. Size and volume give $e=3S-355$.
+Since $123\le S\le125$, only three rows remain.
+
+\paragraph{Charging the singletons at $s$.}
+Let $p_k$ count rank-two boxes paired on $k$.
+On each marked direction $k$, $p_k\ge3$. In fact the three
+rank-one boxes are parallel. If their direction is $k$, the three
+lines in a minimum section there must come from rank two.
+Otherwise the three sections have no points and at least three
+lines each, giving $3+2p_k\ge9$.
+
+Let $B$ count rank-four boxes paired on $s$. Each hits a
+selected letter, and each such section has four rank-three
+occurrences. Hence $B\le8$; if $S=123$, all three sections
+are minima and $2B\le12$. There are no rank-one boxes paired on
+$s$, since these would give points. Put $M=156-S$, the number of
+occurrences singleton on $s$. We claim
+\[
+  3+(e-B)+N+p_s+p_i+p_j+12+12\le M+c .
+\]
+The first three terms use singletons on $s$ of ranks one,
+four and five. For each of $i,j$ take the twelve rank-two
+occurrences on the rear three axes in a minimum section.
+A parent providing one of these is singleton on $s$ and on the
+other partner. If its rank is three it cannot provide both;
+charge it once to $M$. If its rank is two, it can be used
+at most twice minus its number of pair sides on $i,j$.
+This leaves room for its charges in $p_i+p_j$ within $M+c$.
+Finally a rank-two box paired on $s$ has equal pair flags on
+$i,j$ by the $A$ table, hence neither one is paired. Charge it
+only to $p_s$ from $c$. This accounts for every term.
+
+The last inequality needs $3+e+N+33\le M+11+B$, but the best
+available bounds are
+\[
+\begin{array}{c|rrr|rr}
+ S&e&N&B\le&\text{required}&\text{available at most}\\ \hline
+ 123&14&2&6&52&50\\
+ 124&17&1&8&54&51\\
+ 125&20&0&8&56&50
+\end{array}
+\]
+This excludes $A$. If there is a crossing, reversing its $J$
+label fixes the partner on all minimum sections of $s$, as claimed.
