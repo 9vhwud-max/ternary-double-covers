@@ -1242,6 +1242,74 @@ def blackcap_sets():
     return sets
 
 
+def check_motacilla_rows(shift,line,rows):
+    from itertools import combinations
+    words=[''.join(w) for k in (2,3) for w in combinations('stjabc',k)]
+    allowed={'sc','stj','sab'} | ({'sa','sbc'} if shift else set())
+    words=[w for w in words if 's' not in w or w in allowed]
+    assert len(words)==23+2*shift
+    def price(code,w):
+        e=int(len(w)==2)
+        if code in ('E','H'): return e if code=='E' else 1-e
+        if code=='P': return e*('s' in w)
+        if code=='S': return int('s' in w)
+        if code=='F': return 2*('s' in w)+('t' in w)+('j' in w)
+        if code=='J': return (w=='tj')+2*(w=='stj')
+        if code=='R': return (w=='ab')+2*(w=='sab')
+        if code=='@stj': return int(w=='stj')
+        if code=='rtc': return int(not e and 't' in w and 'c' in w)
+        if code=='ec': return int(w in ('ab','sab'))
+        if code=='ea': return int(w in ('bc','sbc'))
+        if code[0]=='p': return int(w=='s'+code[1])
+        if code[0]=='c':
+            i,j=code[1:]
+            return e*((i in w)+(j in w))+(2-e)*(i in w and j in w)
+        i=code[1]
+        return int(i in w)*dict(n=e,l=6+5*e,h=3+e,a=1+e,b=2+e,k=1,d=1)[code[0]]
+    lower={'P':3,'S':20,'F':82-3*(line in 'tj'),'J':24}
+    if shift:
+        lower.update(ec=4,ea=4,pc=3-3*(line=='c'),pa=3-3*(line=='a'))
+    else: lower.update(R=8)
+    upper={'E':11,'H':22,'P':6}
+    for i in 'tjabc':
+        q=int(line==i)
+        lower['n'+i]=3-3*q
+        lower['l'+i]=81-24*q
+        if i in 'abc':
+            for r,v,m in [('h',33,12),('a',14,4),('b',24,8)]:
+                lower[r+i]=v-m*q
+        else:
+            for j in 'abc': lower['c'+i+j]=12-3*q-3*(line==j)
+    assert rows[-1][0]=='end'
+    for goal,weights,totals in rows:
+        lo,hi=lower.copy(),upper.copy()
+        if goal!='end':
+            key,v=goal.lstrip('-').split(':')
+            if goal.startswith('-'): lo[key]=int(v)+1
+            else: hi[key]=int(v)-1
+        assert all(sum(v*price(code,w) for code,v in weights.items())<=0 for w in words)
+        a=sum(v*lo[code] for code,v in weights.items() if v>0)
+        b=sum(-v*hi[code] for code,v in weights.items() if v<0)
+        assert a>b and (a,b)==totals
+        if goal!='end':
+            (upper if goal.startswith('-') else lower)[key]=int(v)
+        else: assert goal==rows[-1][0]
+
+
+def swiftlet():
+    check_motacilla_rows(1,'t',[
+        ('end',{'E':-10,'H':-4,'J':2,'pc':8,'ec':4,'pa':8,'ea':4,'cta':1,'ctb':1,'ctc':1,'nj':2,'cja':1,'cjb':1,'cjc':1,'nb':2},(203,198)),
+    ])
+    check_motacilla_rows(1,'b',[
+        ('end',{'E':-144,'H':-116,'F':24,'J':10,'pc':30,'ec':44,'pa':30,'ea':44,'cta':11,'ctb':21,'ctc':11,'nj':8,'cja':11,'cjb':13,'cjc':11,'la':4,'lc':4},(4246,4136)),
+    ])
+    check_motacilla_rows(1,'c',[
+        ('na:5',{'E':-72,'H':-72,'P':3,'F':18,'ec':12,'ea':24,'cta':3,'ctb':9,'ctc':6,'cja':3,'cjb':9,'cjc':6,'la':4,'bc':6,'na':-17},(2445,2444)),
+        ('end',{'E':-608,'H':-568,'P':70,'F':142,'ec':164,'ea':164,'cta':37,'ctb':101,'ctc':37,'cja':63,'cjb':23,'cjc':63,'ba':42,'lb':6,'lc':14,'na':28},(19186,19184)),
+    ])
+    print("Appendix IC: 4 exact price certificates on 3 orientations")
+
+
 def motacilla():
     import itertools
     def allowed(s,t,j,a,b,c):
@@ -11254,6 +11322,7 @@ if __name__ == "__main__":
     mesite()
     thornbill()
     motacilla()
+    swiftlet()
     linnet()
     kestrel()
     sora()

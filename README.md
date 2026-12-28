@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个平行最小切片不能取不同的中心（[附录 IC](paper/swiftlet.tex)）
+
+对附录 IB 的异中心情形，公共线方向为 $t$ 或 $b$ 时分别直接得到 $203>198$、$4246>4136$ 的矛盾。沿 $c$ 时，先由 $2445>2444$ 迫使轴 $a$ 的二阶度数至少为 5，再得 $19186>19184$。
+
+[三个异中心方向全部排除](Ternary/SwiftletCommon.lean)。四张证书均由 Lean 在二进制支撑上逐项验证，再对实际盒族求和；无需信任浮点解或外部求解器。
+
 ## 两个平行最小切片只需考虑六个整数系统（[附录 IB](paper/motacilla.tex)）
 
 六维 78 盒中若同轴有两个 41 盒切片，记切轴为 $s$，共同的 J 对为 $t,j$。其余三轴上，两个中心要么都是 $c$，要么分别是 $c,a$。再利用切片和轴的交换对称性，三条一阶线的公共方向各只剩[三种选择](Ternary/MotacillaCases.lean)。
@@ -1975,7 +1981,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13727 个声明的公理依赖。11744 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，373 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，892 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13732 个声明的公理依赖。11749 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，373 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，892 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2002,6 +2008,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix IC](paper/swiftlet.tex) rules out [all three orientations with different centres](Ternary/SwiftletCommon.lean) by four integer certificates.
 
 [Appendix IB](paper/motacilla.tex) reduces two parallel minima to [six orientations](Ternary/MotacillaCases.lean) on [23 or 25 allowed supports](Ternary/MotacillaFlags.lean).
 

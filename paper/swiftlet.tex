@@ -1,0 +1,79 @@
+\clearpage
+\section{Excluding different centres}\label{app:swiftlet}
+
+\begin{theorem}\label{th:swiftlet}
+None of the three systems with $\delta=1$ in
+Theorem~\ref{th:motacilla} has a nonnegative integer solution.
+Consequently a doubled axis has a representation with a
+common centre.
+\end{theorem}
+
+\begin{proof}
+We give all the multipliers for checking this claim. Along
+with the notation of Appendix~\ref{app:motacilla} use
+\begin{align*}
+ C_{ij}&=e_i+e_j+e_{ij}+2h_{ij},&
+ L_i&=11e_i+6h_i,\\
+ Q_i&=4e_i+3h_i,& A_i&=2e_i+h_i,\\
+ B_i&=3e_i+2h_i,& p_i&=[si],\\
+ Z_c&=[ab]+[sab],& Z_a&=[bc]+[sbc].
+\end{align*}
+Each display gives a valid price inequality on every allowed
+support. The numbers in parentheses give, respectively, a
+lower bound for its left side and an upper bound for its
+right side. A display headed by a bound establishes that
+bound by assuming its integer negation. Only established
+bounds are used in subsequent displays of the same case.
+
+\paragraph{Lines along $t$.}
+\smallskip\noindent\emph{Contradiction.}
+\[
+\begin{aligned}
+&2J+8p_c+4Z_c+8p_a+4Z_a\\
+&{}+C_{ta}+C_{tb}+C_{tc}+2e_{j}+C_{ja}\\
+&{}+C_{jb}+C_{jc}+2e_{b}\le 10E+4H\qquad (203>198).
+\end{aligned}
+\]
+
+For example, a triple $stj$ contributes $4$ on both sides
+of this inequality. An edge $sc$ contributes $8$ from $p_c$
+and $2$ from the two terms $C_{ic}$, again giving equality.
+Checking the remaining words is identical. The right side
+totals $10\cdot11+4\cdot22=198$ whereas the two centre
+lines alone contribute at least $48$ to the left side.
+
+\paragraph{Lines along $b$.}
+\smallskip\noindent\emph{Contradiction.}
+\[
+\begin{aligned}
+&24F+10J+30p_c+44Z_c+30p_a\\
+&{}+44Z_a+11C_{ta}+21C_{tb}+11C_{tc}+8e_{j}\\
+&{}+11C_{ja}+13C_{jb}+11C_{jc}+4L_{a}+4L_{c}\\
+&\le 144E+116H\qquad (4246>4136).
+\end{aligned}
+\]
+
+\paragraph{Lines along $c$.}
+First use $e_a\le4$ to obtain the first contradiction below.
+The second uses the resulting $e_a\ge5$.
+\smallskip\noindent\emph{$e_{a}\ge5$.}
+\[
+\begin{aligned}
+&3e_s+18F+12Z_c+24Z_a+3C_{ta}\\
+&{}+9C_{tb}+6C_{tc}+3C_{ja}+9C_{jb}+6C_{jc}\\
+&{}+4L_{a}+6B_{c}\le 72E+72H+17e_{a}\qquad (2445>2444).
+\end{aligned}
+\]
+\smallskip\noindent\emph{Contradiction.}
+\[
+\begin{aligned}
+&70e_s+142F+164Z_c+164Z_a+37C_{ta}\\
+&{}+101C_{tb}+37C_{tc}+63C_{ja}+23C_{jb}+63C_{jc}\\
+&{}+42B_{a}+6L_{b}+14L_{c}+28e_{a}\le 608E+568H\qquad (19186>19184).
+\end{aligned}
+\]
+\end{proof}
+
+These comparisons can be checked without solving any linear
+program. In the formal proof each display is first evaluated
+on binary flags and then summed on the original list of boxes.

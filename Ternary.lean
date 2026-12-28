@@ -306,10 +306,12 @@ import Ternary.KingletDepth
 import Ternary.MesiteLow
 import Ternary.ThornbillLines
 import Ternary.MotacillaCompare
+import Ternary.SwiftletCommon
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Swiftlet.coincident`: no shifted-centre orientation remains.
 * `Ternary.Motacilla.six_cases`: two centres and six low-rank systems.
 * `Ternary.Thornbill.cross12`: 63 low-degree prices and two rear roundings
 * `Ternary.Mesite.low82`: doubled degree at least 20; weighted low degree at least 82

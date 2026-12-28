@@ -13864,3 +13864,8 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Motacilla.Oriented.low24
 #print axioms Ternary.Motacilla.Oriented.centre1
 #print axioms Ternary.Motacilla.Oriented.centre2
+#print axioms Ternary.Swiftlet.cut_1c_na_5
+#print axioms Ternary.Swiftlet.reject_1c
+#print axioms Ternary.Swiftlet.coincident
+#print axioms Ternary.Swiftlet.reject_1t
+#print axioms Ternary.Swiftlet.reject_1b
