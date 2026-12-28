@@ -1296,6 +1296,20 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def lorikeet():
+    check_motacilla_rows(0,'a',[
+        ('end',{'E':-345,'H':-320,'F':80,'R':24,'nt':28,'cta':27,'ctb':25,'nj':28,'cja':27,'cjb':25,'aa':52,'lb':10,'hc':20,'bc':35},(10836,10835)),
+    ])
+    check_motacilla_rows(0,'c',[
+        ('ac:11',{'E':-49,'H':-52,'F':13,'R':7,'cta':5,'ctb':5,'cja':5,'cjb':5,'la':1,'lb':1,'lc':23,'ac':-115},(2835,2833)),
+        ('-ab:14',{'E':-270,'H':-224,'P':24,'F':56,'nt':22,'cta':13,'ctb':15,'ctc':15,'nj':22,'cja':13,'cjb':15,'cjc':15,'la':10,'ac':52,'ab':52},(7900,7898)),
+        ('kc:6',{'ac':1,'kc':-2},(11,10)),
+        ('rtc:1',{'E':-78,'H':-80,'F':20,'cta':7,'ctb':3,'ctc':5,'nj':5,'cja':7,'cjb':3,'la':2,'lb':22,'ac':7,'ab':-104,'kc':19,'rtc':-10},(4075,4074)),
+        ('end',{'E':-311,'H':-320,'F':80,'nt':19,'cta':28,'ctb':12,'cja':28,'cjb':12,'cjc':19,'la':8,'lb':88,'ac':66,'ab':-416,'rtc':38},(16288,16285)),
+    ])
+    print("Appendix ID: 6 exact price certificates on 2 orientations")
+
+
 def swiftlet():
     check_motacilla_rows(1,'t',[
         ('end',{'E':-10,'H':-4,'J':2,'pc':8,'ec':4,'pa':8,'ea':4,'cta':1,'ctb':1,'ctc':1,'nj':2,'cja':1,'cjb':1,'cjc':1,'nb':2},(203,198)),
@@ -11323,6 +11337,7 @@ if __name__ == "__main__":
     thornbill()
     motacilla()
     swiftlet()
+    lorikeet()
     linnet()
     kestrel()
     sora()

@@ -307,10 +307,12 @@ import Ternary.MesiteLow
 import Ternary.ThornbillLines
 import Ternary.MotacillaCompare
 import Ternary.SwiftletCommon
+import Ternary.LorikeetAxis
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Lorikeet.alongJ`: only the J orientation can remain.
 * `Ternary.Swiftlet.coincident`: no shifted-centre orientation remains.
 * `Ternary.Motacilla.six_cases`: two centres and six low-rank systems.
 * `Ternary.Thornbill.cross12`: 63 low-degree prices and two rear roundings

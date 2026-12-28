@@ -13869,3 +13869,10 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Swiftlet.coincident
 #print axioms Ternary.Swiftlet.reject_1t
 #print axioms Ternary.Swiftlet.reject_1b
+#print axioms Ternary.Lorikeet.reject_0a
+#print axioms Ternary.Lorikeet.alongJ
+#print axioms Ternary.Lorikeet.cut_0c_ac_11
+#print axioms Ternary.Lorikeet.cut_0c_ab_14
+#print axioms Ternary.Lorikeet.cut_0c_kc_6
+#print axioms Ternary.Lorikeet.cut_0c_rtc_1
+#print axioms Ternary.Lorikeet.reject_0c
