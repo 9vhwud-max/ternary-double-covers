@@ -1,0 +1,81 @@
+\clearpage
+\section{Only one direction can be doubled}\label{app:guillemot}
+
+\begin{theorem}\label{th:guillemot}
+A six-dimensional exact double cover of size $78$ has at
+most one direction with two minimum planes. There are at
+most four minimum planes in total. In particular
+\[
+          W\ge752,\qquad \sum_{k=0}^6 kx_k\ge284 .
+\]
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:grouse}, no direction is full.
+Suppose $s,t$ each carry two minima. Call the corresponding
+letters selected on that axis. By Appendix~\ref{app:chough}
+there is a third direction $j$ such that on both selected
+planes of $s$ the $J$ pair is $t,j$, and on both of $t$
+it is $j,s$. There is no requirement that $j$ itself be marked.
+Write $H=\{s,t,j\}$ and $R=\{a,b,c\}$ for its complement.
+Let $p,r$ count the pairs of a box on $H,R$, respectively.
+Write $Z$ for the number of core boxes, of type $(3,0)$,
+and $N$ for the number with $p=0$.
+
+\paragraph{A common diagonal.}
+Fix any selected planes on $s,t$. Their common line on $H$
+has three cells. At most one is the hole of the plane on $s$.
+At another cell we have rear points for each letter of $a$.
+Each such parent is a rear point in both planes, so the two
+diagonals of Appendix~\ref{app:blackbird} agree on every letter.
+Varying both planes shows that all four use the same diagonal.
+
+In fact for this conclusion one marked plane on $t$ would suffice.
+Every core box meets at least one selected plane on $s$.
+Group the core boxes by their letter on $a$. In each group the
+rear word is fixed, so in \emph{every} cell of $H$ the group has
+multiplicity at most two at that rear word. Since a core box
+covers eight cells of $H$, the group has at most
+$\lfloor54/8\rfloor=6$ members. Hence $Z\le18$.
+
+\paragraph{The required core size.}
+Put $D_H=\sum_{i\in H} D_i$, $D_R=W-D_H$, $f=x_5$, $g=x_6$.
+There are at most five marks by Appendix~\ref{app:kestrel},
+so $D_H\ge373$ and $W\ge751$.
+If $p\ge2$, the box is paired on $s$ or $t$, hence appears
+in a selected plane on that axis. When $r<3$, the only such
+entry of the support table has $r=0$ and both other front
+sides paired. Thus $p\ge2$ requires either a core box
+or $r=3$. In particular every rank-five box is paired on
+all of $R$. The three single-axis estimates give $D_R+6g\ge423$.
+It follows that $W+6g\ge796$, so $W+2g\ge767$: use $W\ge751$
+for $g\ge8$ and subtract $4g$ otherwise. Appendix~\ref{app:chough}
+gives $W+f+4g\le797$, whence $f+2g\le30$.
+
+Counting $p-1$ on the list gives the exact identity
+\[
+               D_H+N=312+2Z+f+2g .
+\]
+Indeed, the negative terms come from $p=0$; the positive
+terms come only from core boxes and ranks five and six.
+Consequently $31+N\le2Z$, so $N\le5$.
+
+\paragraph{Four different holes.}
+At a hole in a selected plane the seven occurrences of rear
+ranks one and two have two transverse singletons. If the hole
+also lies in a selected plane of the other axis, the same
+rule there makes \emph{all three} front sides singleton.
+That would give $N\ge7$. It follows that the holes of the
+four selected planes are four distinct cells.
+No core box meets any of them. In the preceding group count
+the capacity therefore drops to $2(27-4)=46$, allowing only
+five members in each group. Thus $Z\le15$, contradicting
+$31+N\le2Z$.
+
+At most three directions are marked by Appendix~\ref{app:violet}.
+Their counts now sum to at most $2+1+1$. Counting the remaining
+planes at cost $42$ proves the two bounds.
+\end{proof}
+
+This leaves, in particular, the possibility of one doubled
+direction with marks on both other front directions.

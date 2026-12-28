@@ -286,10 +286,12 @@ import Ternary.ChoughOrientation
 import Ternary.ChickadeeAlone
 import Ternary.GrouseFull
 import Ternary.BlackbirdDiagonal
+import Ternary.GuillemotWidth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Guillemot.only_one`: prohibit two doubled axes in a six-dimensional 78-box cover and force 284 pair sides.
 * `Ternary.Blackbird.diagonal`: determine the rear words of all twelve point occurrences in a minimum plane.
 * `Ternary.Grouse.no_full`: exclude every full direction in dimension six at size 78.
 * `Ternary.Chickadee.alone`: exclude transverse marks on a full direction at size 78.

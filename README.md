@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维 78 盒：至多一个方向能有两个最小切片（[附录 HI](paper/guillemot.tex)）
+
+假设有两个这样的方向。四个最小切片上的[三个后部词必须一致](Ternary/GuillemotTransverse.lean)。用这三个词分组，核心盒总数 $Z$ 至多为 18。另一方面，前部三轴全取单元素侧的盒数 $N$ 满足 $31+N\le2Z$，所以 $N\le5$。如果两个切片的孔重合，就已经需要 7 个这样的盒子。四个孔因此各不相同，核心盒的[容量随之降到 15](Ternary/GuillemotSaving.lean)，与至少 16 盒的需求矛盾。
+
+故 78 盒情形至多有四个最小切片，[双元素侧总数至少为 284](Ternary/GuillemotWidth.lean)。这里并未假设第三个方向也有最小切片，还没有排除全部 78 盒情形。
+
 ## 最小切片中十二个盒子的实际字母（[附录 HH](paper/blackbird.tex)）
 
 六维任意精确二重覆盖中，任取 41 盒的切片，保留五维支撑恰为两个 J 位置的十二个盒子。观察它们在另外三轴上的单元素侧，得到[恰好三个不同的三字母词，各重复四次](Ternary/BlackbirdDiagonal.lean)，而且每一列三个字母各不相同。这里不假定母覆盖是 78 盒。
@@ -1861,7 +1867,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13271 个声明的公理依赖。11318 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，367 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，872 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13297 个声明的公理依赖。11344 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，367 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，872 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1888,6 +1894,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HI](paper/guillemot.tex) rules out [two doubled directions](Ternary/GuillemotExclusion.lean) in a six-dimensional 78-box cover. It forces [at most four minimum planes and at least 284 pairs](Ternary/GuillemotWidth.lean).
 
 [Appendix HH](paper/blackbird.tex) determines the [actual rear letters](Ternary/BlackbirdDiagonal.lean) of twelve boxes in a minimum five-dimensional section by [line parity](Ternary/BlackbirdStrand.lean) and pairwise intersections.
 

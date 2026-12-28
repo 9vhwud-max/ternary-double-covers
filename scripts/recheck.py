@@ -1242,6 +1242,26 @@ def blackcap_sets():
     return sets
 
 
+def guillemot():
+    # At least one front pair lies on one of the two doubled axes if p>=2.
+    for p in range(4):
+        for r in range(4):
+            if p>=2 and r!=3 and (p,r)!=(3,0): continue
+            assert 3+p+(p==0)==4+2*((p,r)==(3,0))+(p+r==5)+2*(p+r==6)
+    # Retain all possible integer all-pair counts.
+    for g in range(79):
+        for w in range(751,798):
+            if w+6*g<796 or w+4*g>797: continue
+            assert 797-w-2*g<=30
+    before = 3*(54//8)
+    required = (373-312-30+1)//2
+    assert 2*before-31==5<7
+    after = 3*((54-2*4)//8)
+    assert (before,required,after)==(18,16,15)
+    assert 4*41+14*42==752==6*78+284
+    print("Appendix HI: core cap, need, and four-hole cap",before,required,after)
+
+
 def blackbird():
     # Multiplicities on a fixed rear letter are 2 modulo 4.
     from itertools import product
@@ -10780,6 +10800,7 @@ if __name__ == "__main__":
     chickadee()
     grouse()
     blackbird()
+    guillemot()
     linnet()
     kestrel()
     sora()
