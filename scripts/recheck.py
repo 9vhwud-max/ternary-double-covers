@@ -1242,6 +1242,25 @@ def blackcap_sets():
     return sets
 
 
+def thornbill():
+    import itertools
+    P=[3,2,0,0,0,0,0]
+    n=0
+    for flags in itertools.product(range(2),repeat=6):
+        k=sum(flags)
+        if not k: continue
+        i,j=flags[:2]
+        pair=(1+i)*(1+j)*P[k-i-j]
+        due=2*(k==1)+4*((i+j)*(k in (1,2))+i*j*((k==2)+2*(k==3)))
+        assert pair==due
+        n+=1
+    for b,e,h in itertools.product([0,3],range(12),range(23)):
+        if 8*b+11*e+6*h>=81 and 4*b+4*e+3*h>=33:
+            assert 2*e+h+4*(b//3)>=14 and 3*e+2*h+8*(b//3)>=24
+    assert n==63
+    print("Appendix IA: 63 low-degree prices and two rear roundings")
+
+
 def mesite():
     import itertools
     n=0
@@ -11211,6 +11230,7 @@ if __name__ == "__main__":
     groundjay()
     kinglet()
     mesite()
+    thornbill()
     linnet()
     kestrel()
     sora()

@@ -304,10 +304,12 @@ import Ternary.PalmchatDichotomy
 import Ternary.GroundjayAligned
 import Ternary.KingletDepth
 import Ternary.MesiteLow
+import Ternary.ThornbillLines
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Thornbill.cross12`: 63 low-degree prices and two rear roundings
 * `Ternary.Mesite.low82`: doubled degree at least 20; weighted low degree at least 82
 * `Ternary.Kinglet.ranks78`: 65 rows; rank counts 0 3 11 22 23 11 8
 * `Ternary.Groundjay.aligned`: 64 rows; the two J pairs agree

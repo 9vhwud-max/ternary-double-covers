@@ -13816,3 +13816,13 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Mesite.capacity106
 #print axioms Ternary.Mesite.low82
 #print axioms Ternary.Mesite.high_table
+#print axioms Ternary.Thornbill.two_bits
+#print axioms Ternary.Thornbill.row_cross
+#print axioms Ternary.Thornbill.cross12
+#print axioms Ternary.Thornbill.face_low
+#print axioms Ternary.Thornbill.basic_degrees
+#print axioms Ternary.Thornbill.line_eq
+#print axioms Ternary.Thornbill.direction
+#print axioms Ternary.Thornbill.rear_three
+#print axioms Ternary.Thornbill.rear33
+#print axioms Ternary.Thornbill.integral
