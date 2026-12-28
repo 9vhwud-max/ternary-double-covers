@@ -1296,6 +1296,153 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def potoo():
+    from itertools import product
+    for l,e,h in product(range(3),range(10),range(20)):
+        R=112+16*l+22*e+12*h
+        N=47+8*l+5*e+6*h
+        if R>=270 and N>=108:assert 5*(R-270)+14*(N-108)+24*l>=48
+    assert 8172-1830*2-924*2-288*9==72<3*48-24*2
+    for n,p,x,y in product(range(2),range(2,6),(0,2),(0,2)):
+        if p<3 and x+y or p<x+y:continue
+        assert 2*n+x+y<2*p
+    assert 8172-924*7-288*5==264<60*(10-4)
+    print("Appendix JA: 96>72 and 360>264; ranks 0,7,5 and 2,2,9 excluded")
+
+
+def honeyeater():
+    from itertools import product
+    P=[3,2]+[0]*6
+    R=[15,14,6]+[0]*6
+    N=[6,4,3]+[0]*6
+    for x in product((0,1),repeat=6):
+        s,t,j,a,b,c=x
+        k=sum(x)
+        A,B,C,T=[int(k==i) for i in range(4)]
+        p=sum((1+i)*R[k-i] for i in x[3:])
+        q=sum((1+i)*N[k-i] for i in x[3:])
+        m=sum((1+i)*(1+r)*P[k-i-r] for i in (t,j) for r in x[3:])
+        w=sum((1+s)*(1+i)*P[k-i-s] for i in (t,j))
+        v=49*A+34*B+20*C+8*T
+        g=(156*(t+j)+72*s)*B+(108*(t+j)+36*s*(t+j)+72*t*j)*C+(144*t*j+72*s*(t+j))*T
+        h=120*(t+j)*B+(36*(t+j)+72*t*j)*C+144*t*j*T
+        assert 54*v==5*p+11*(1+s)*R[k-s]+14*q+2*(1+s)*N[k-s]+9*m+g+1830*A+924*B+288*C
+        assert 54*v==2*p+2*(1+s)*R[k-s]+20*q+20*(1+s)*N[k-s]+9*(m+w)+h+1830*A+996*B+360*C
+    out=[]
+    for a,b,c in product(range(5),range(9),range(30)):
+        if 305*a+154*b+48*c>1362 or 305*a+166*b+60*c>1542:continue
+        if 3*a+2*b<6 or 18*a+14*b+6*c<108 or (2-a-2*b-4*c)%8:continue
+        if a==0 and (b==3 or b==5 and c<8 or b==7 and c<4):continue
+        for g in range(7,23):
+            r=610-49*a-34*b-20*c-16*g
+            if r<0 or r%8:continue
+            t=r//8
+            e=5*(78-a-b-c-t-g)-(287-b-2*c-3*t-6*g)
+            f=78-a-b-c-t-e-g
+            if min(e,f)<0 or 298*a+233*b+144*c+77*t+28*e<4551:continue
+            if 135*a+94*b+60*c+24*t<1422:continue
+            out.append((a,b,c,t,e,f,g))
+    assert out==[(0,5,8,21,24,13,7),(0,5,10,16,28,12,7),(0,7,5,20,27,12,7),
+                 (2,0,14,15,28,12,7),(2,2,9,19,27,12,7)]
+    print("Appendix IZ: 64 words, two decompositions, 5 rank vectors, seven masks each")
+
+
+def bateleur():
+    from itertools import product
+    for x,y in product((0,2),repeat=2):
+        if x+y>0 and x+y<3:continue
+        assert x+y==2*x and x+y in (0,4)
+    out=set()
+    for H,j,ds,dt,dj,st,sj,tj in product((0,2),(0,2),range(5),range(5),range(5),range(5),range(5),range(5)):
+        d=ds+dt+dj
+        if j>H or d+st+sj+tj>8:continue
+        if 1+H>ds+dt or ds+dt+st>3+j:continue
+        if H==2 and d>4:continue
+        if not j:
+            if 5-H+2*dj<9 or sj+tj+dj>4:continue
+            if H==0 and ((sj<=2 and ds<2) or (tj<=2 and dt<2)):continue
+        elif st+2*sj+ds!=4 or st+2*tj+dt!=4:continue
+        out.add((j,d,st+sj+tj,8-d-st-sj-tj))
+    assert out=={(2,4,2,2)} and all(r%4 for j,d,f,r in out)
+    assert 41+17*42==755
+    print("Appendix IY: rear total 2 is not divisible by 4; exactly one minimum and seventeen 42-box planes")
+
+
+def cockatiel():
+    from itertools import product
+    P=[3,2]+[0]*6
+    R=[15,14,6]+[0]*6
+    N=[6,4,3]+[0]*6
+    for x in product((0,1),repeat=6):
+        k=sum(x);r=sum(x[3:]);s,t,j=x[:3]
+        F=int(r==0 and k in (2,3))
+        L=int(r==1 and k in (1,2))
+        A,B,C,T=[int(k==i) for i in range(4)]
+        a=sum((1+i)*R[k-i] for i in x[3:])
+        b=sum((1+i)*N[k-i] for i in x[3:])
+        M=sum((1+i)*(1+j)*P[k-i-j] for i in x[:3] for j in x[3:])
+        V=49*A+34*B+20*C+8*T
+        bill=8*(a+b)+9*M+432*F+180*L+762*B+216*C+372*B*(r==0)
+        assert 54*V-bill==1899*A+144*T*(r==1)
+        for u,v in product((0,1),repeat=2):
+            if u and ((r==0 and not t*j) or (r==1 and t+j)):continue
+            if v and ((r==0 and not s*j) or (r==1 and s+j)):continue
+            if u*v and r==1:continue
+            y=(u+v)*(r==1)
+            assert y<=L*(1-j)
+            assert L*(1-j)+B*(s+t)+C*s*t<=y+(u+v+j==0)
+    base=54*514-8*(810+324)-9*502-432*15-180*6-762*5
+    assert base-216*8==1068 and base-216*10==636
+    pairs=set()
+    for c,h,d in product((8,10),(0,2,3,4,5),range(11)):
+        l=5-h+d
+        if l<6 or 372*h+180*(l-6)>base-216*c:continue
+        if 516*5+216*c+144*(l-6)>5148:continue
+        pairs.add((c,h,d))
+    assert max(d for c,h,d in pairs if h==2)==4
+    assert max(h for c,h,d in pairs)==2
+    assert {(h,d) for c,h,d in pairs if c==10}=={(0,1),(0,2),(0,3)}
+    for x,y,z in product(range(16),repeat=3):
+        if x%2==0 and x<=z and y<=z and x+y==2*z:assert z%2==0
+        if 1 not in (x,y,z) and (x+y+z)%2==1:
+            assert x+y+z>=3 and (x+y+z!=3 or max(x,y,z)==3)
+    for ds,dt,dj in product(range(4),repeat=3):
+        if ds+dt<1 or ds+dt+dj>3 or 5+2*dj<9:continue
+        assert dj==2 and ds+dt==1 and 10-3-3-dj-ds-dt<=1
+    print("Appendix IX: three-price margins 1068 and 636; ten edges would need at most 3 bridges, but at least 4")
+
+
+def kookaburra():
+    from itertools import product
+    P=[3,2]+[0]*6
+    R=[15,14,6]+[0]*6
+    N=[6,4,3]+[0]*6
+    for x in product((0,1),repeat=6):
+        k=sum(x);r=sum(x[3:])
+        F=int(r==0 and k in (2,3))
+        L=int(r==1 and k in (1,2))
+        G=int(r==2 and k in (2,3))
+        A,B,C,T=[int(k==i) for i in range(4)]
+        Z=lambda i: int(k==3 and r==i)
+        a=sum((1+i)*R[k-i] for i in x[3:])
+        b=sum((1+i)*N[k-i] for i in x[3:])
+        M=sum((1+i)*(1+j)*P[k-i-j] for i in x[:3] for j in x[3:])
+        V=49*A+34*B+20*C+8*T
+        assert 22*V==4*a+5*M+176*F+763*A+366*B+72*C+68*(k==2 and r==1)+64*(k==1 and r==0)+48*Z(1)+32*Z(3)
+        assert 27*V==a+10*b+216*F+144*L+72*G+1098*A+516*B+216*C+240*(k==1 and r==0)+144*Z(1)
+    S=[]
+    for a,b,c in product(range(5),range(10),range(45)):
+        if a+2*b+4*c==0 or (a+2*b+4*c-1458)%8:continue
+        if 3*a+2*b<6 or 18*a+16*b+6*c<108:continue
+        if 763*a+366*b+72*c>2918 or 763*a+298*b+72*c>2510:continue
+        if 1098*a+516*b+216*c>5148:continue
+        if not a and (b==3 or b==5 and c<8 or b==7 and c<4):continue
+        S.append((a,b,c))
+    assert S==[(0,5,8),(0,5,10),(2,0,12)]
+    assert 2+4+4>8
+    print("Appendix IW: double minimum implies 0,5,8 or 0,5,10. Crossing price 502; 2922>2918")
+
+
 def caracara():
     from itertools import product
     for s,t,j,a,b,c in product((0,1),repeat=6):
@@ -11827,6 +11974,11 @@ if __name__ == "__main__":
     bushlark()
     bellminer()
     caracara()
+    kookaburra()
+    cockatiel()
+    bateleur()
+    honeyeater()
+    potoo()
     linnet()
     kestrel()
     sora()

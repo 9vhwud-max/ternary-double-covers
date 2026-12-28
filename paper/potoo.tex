@@ -1,0 +1,66 @@
+\clearpage
+\section{Three surviving rank vectors}\label{app:potoo}
+
+\begin{theorem}\label{th:potoo}
+Rows 3 and 5 in Theorem~\ref{th:honeyeater} are impossible.
+Thus a size-$78$ cover in dimension six has low ranks
+$(0,5,8)$, $(0,5,10)$ or $(2,0,14)$.
+\end{theorem}
+
+We use the first identity of Appendix~\ref{app:honeyeater}.
+For each rear axis define
+$D_i=5(R_i-270)+14(N_i-108)$ and put
+$D_s=11(R_s-318)+2(N_s-132)$.
+Keep the excess of the front bill as well:
+\begin{equation}\label{eq:potoo}
+  D_a+D_b+D_c+D_s+(F_1-3456)
+       \le8172-1830A-924B-288C .
+\end{equation}
+All five terms on the left are nonnegative. We use
+$R_i-2N_i=3A+6B+12e_i$ on every axis, with no size
+restriction.
+
+\paragraph{Two points and two lines.}
+At $(2,2,9)$ the right side is $72$. Each rear axis has
+$D_i+24\ell_i\ge48$. Indeed if $e_i\le2$, the price
+$R_i\ge270$ requires $N_i\ge114$, while if $e_i\ge4$,
+$N_i\ge108$ requires $R_i\ge282$. At $e_i=3$ we have
+$D_i=24(N_i-108)$ and $N_i=62+8\ell_i+6h_i$.
+For $\ell_i=0,1$ this forces $N_i\ge110,112$
+respectively. Larger line counts need no further bound.
+Since there are only two lines, the three rear axes alone
+cost at least $144-48=96$.
+
+\paragraph{A blank pair in any dimension.}
+Take $x_0=0,x_1=7$ and let $b_0$ count the blank directions.
+Any positive edge $ij$ between blanks implies
+\[
+                              x_2\ge b_0+2 .
+\]
+To prove this let $Z$ be the sum of all directed charges
+of Appendix~\ref{app:hazel}. Each blank pays at least one.
+Write $p=p_{ij}$, and $x,y$ for the two charges on $ij$.
+Each of $x,y$ is zero or two. If either is two then that
+blank pays at least one above its floor. Reserving the
+unused part of this particular edge gives
+\[
+ 2Z\ge2b_0+x+y,\qquad Z+p-x-y\le x_2 .
+\]
+Thus $2(x_2-b_0)\ge2p-x-y$. A single edge is impossible
+by the no-unit argument of Appendix~\ref{app:cockatiel}.
+For $p=2$, neither end can call the other, so $x+y=0$.
+For $p\ge3$, use $x+y\le p$ and integrality.
+
+\paragraph{Seven lines.}
+At $(0,7,5)$ the right side of \eqref{eq:potoo} is $264$.
+There are at least four blanks and each nonblank has at
+least three lines by Appendix~\ref{app:petrel}. Since
+$F_1-3456\ge156(\ell_t+\ell_j)$, both $t,j$ are blank.
+Their edge is therefore absent by the preceding bound.
+
+Each of $s,a,b,c$ has $D_i\ge60(e_i-1)$ by the difference
+$R_i-2N_i$ above. The four degrees sum to $10-E$, where
+$E=e_t+e_j$. Since $p_{tj}=0$, all twelve J pairs must lift
+to triples, so $F_1-3456\ge108E$. The total left side is
+at least $60(6-E)+108E\ge360$. This proves
+Theorem~\ref{th:potoo}.

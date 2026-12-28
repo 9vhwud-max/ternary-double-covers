@@ -1,0 +1,80 @@
+\clearpage
+\section{Five lines at every crossing}\label{app:kookaburra}
+
+\begin{theorem}\label{th:kookaburra}
+If a six-dimensional exact double cover of size $78$ has
+two minimum planes then $(x_0,x_1,x_2)$ is either
+$(0,5,8)$ or $(0,5,10)$.
+\end{theorem}
+
+Let $A,B,C,T$ denote the first four counts as in
+Appendix~\ref{app:caracara}. Order the axes $s,t,j,a,b,c$
+with the first two marked and $j$ the remaining J axis.
+All rear sums refer to the same set of three axes, even when
+the centres differ. Write
+\[
+      V=49A+34B+20C+8T\le514 .
+\]
+Let $R$ and $N$ sum respectively the $(15,14,6)$ and
+$(6,4,3)$ prices over the nine letter cuts on rear axes.
+Then $R\ge810$ and $N\ge324$. Let $M$ sum the $(3,2)$
+prices over all double cuts joining the three front axes to
+the three rear axes. Each pair of axes pays at least $54$.
+The two A positions in each marked plane give at least
+$58$ each, by Appendix~\ref{app:sunbird}. Thus
+$M\ge2(58+58+54)+3\cdot54=502$.
+
+Write $F$ for the number of rank-two and rank-three boxes
+paired only on front axes, and $L_i$ for the number of
+boxes with exactly $i$ rear pairs and at most one front pair.
+We use $L_i$ only for $i=1,2$. We have
+\[
+                    F\ge15,\qquad L_1\ge6,\qquad L_2\ge8.
+\]
+The first is the front union in Appendix~\ref{app:lapland}.
+For each of the other two bounds the marked planes supply
+three or four occurrences each. They cannot double count:
+an occurrence meeting both would also meet some letter on $j$,
+but the common row misses the hole and thus contains no
+rear rank one or two.
+
+Let $B_F$ count lines on front axes, $D$ count edges with
+one front and one rear endpoint, and $Z_i$ count triples
+having $i$ rear pairs. Direct counting gives the two identities
+\begin{align*}
+ 22V={}&4R+5M+176F+763A+366B+72C\\
+       &{}+68D+64B_F+48Z_1+32Z_3,\\
+ 27V={}&R+10N+216F+144L_1+72L_2\\
+       &{}+1098A+516B+216C+240B_F+144Z_1 .
+\end{align*}
+For example, an edge with one endpoint on each side contributes
+$40$ to $R$, $28$ to $M$ and one to $D$, yielding
+$4\cdot40+5\cdot28+72+68=440$. The Lean proof checks both
+identities on all $64$ supports, then sums over occurrences.
+
+Since $L_1=B-B_F+D\ge6$, the resulting upper bounds include
+\begin{align*}
+ 763A+366B+72C&\le2918,\\
+ 763A+298B+72C&\le2510,\\
+ 1098A+516B+216C&\le5148 .
+\end{align*}
+
+\begin{proof}[Proof of Theorem~\ref{th:kookaburra}]
+The first bound and volume parity leave $A=0,2$. With
+$A=2$, the second bound, $18A+16B+6C\ge108$ and volume
+modulo eight force $B=0,C=12$. Suspend the two points as in
+Appendix~\ref{app:hazel}. In dimension seven the matching
+bound is attained, so the original positive edges all have
+size four. Both centres require at least three rank-two
+lifts on their respective marked axes. These therefore cost
+eight, whereas the two exterior points leave room for at
+most six by Appendix~\ref{app:lapland}.
+
+Now $A=0$, so $B$ is odd and at least three.
+Appendix~\ref{app:caracara} excludes three. At $B=7$ the
+blank-axis bound in Appendix~\ref{app:avocet} and parity
+give $C\ge5$, but $366\cdot7+72\cdot5=2922>2918$.
+Larger values of $B$ already violate the first bound.
+At $B=5$, the bound $C\ge8$ of Appendix~\ref{app:matching}
+and the third upper bound leave $8,10$.
+\end{proof}

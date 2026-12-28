@@ -1,0 +1,97 @@
+\clearpage
+\section{Five rank vectors at size 78}\label{app:honeyeater}
+
+\begin{theorem}\label{th:honeyeater}
+Any six-dimensional double cover of size $78$ must have
+one of the following lists of occurrence counts:
+\[
+\begin{array}{c|rrrrrrr}
+ &x_0&x_1&x_2&x_3&x_4&x_5&x_6\\\hline
+ 1&0&5&8&21&24&13&7\\
+ 2&0&5&10&16&28&12&7\\
+ 3&0&7&5&20&27&12&7\\
+ 4&2&0&14&15&28&12&7\\
+ 5&2&2&9&19&27&12&7
+\end{array}
+\]
+\end{theorem}
+
+Write $(A,B,C,T)=(x_0,x_1,x_2,x_3)$ and
+$V=49A+34B+20C+8T$. With the unique minimum on $s$ let
+$t,j$ be its J axes, $a,b,c$ its rear axes. Let
+$R_i,N_i$ sum the prices $(15,14,6)$ and $(6,4,3)$
+over the three cuts at $i$. In degree notation,
+\begin{align*}
+ R_i&=15A+14B+6C+16\ell_i+22e_i+12h_i,\\
+ N_i&=6A+4B+3C+8\ell_i+5e_i+6h_i.
+\end{align*}
+The general bounds are $R_i\ge270,N_i\ge108$.
+But the minimum plane itself pays $138,60$, giving
+$R_s\ge318,N_s\ge132$. Let $R,N$ be the sums over the
+three rear axes only.
+
+For a pair of axes let $P_{ik}$ sum the price $(3,2)$
+over the nine double cuts. Write $M$ for the sum
+over the six pairs from $\{t,j\}$ to the rear. Then
+$M\ge324$. Moreover $P_{st},P_{sj}\ge90$:
+the three cuts in the minimum plane have total price
+$2\cdot3+4\cdot12=54$, and each of the other six
+pays at least six.
+
+\paragraph{Retaining the front costs.}
+Put $G=\ell_t+\ell_j$, $E=e_t+e_j$, $p=p_{tj}$,
+$q=h_{stj}$ and $U=p_{st}+p_{sj}$. Define
+\begin{align*}
+ F_1={}&156G+72\ell_s+108E+36U+72p\\
+       &\qquad{}+144h_{tj}+72(h_{st}+h_{sj}),\\
+ F_2={}&120G+36E+72p+144h_{tj}.
+\end{align*}
+The following equalities are checked on all $64$ supports:
+\begin{align*}
+ 54V={}&5R+11R_s+14N+2N_s+9M\\
+       &\qquad{}+F_1+1830A+924B+288C,\\
+ 54V={}&2R+2R_s+20N+20N_s+9M+9(P_{st}+P_{sj})\\
+       &\qquad{}+F_2+1830A+996B+360C.
+\end{align*}
+For example the edge on $t,j$ contributes $288$ to $F_1$
+and $144$ to $F_2$. Both sides of each identity charge it
+$1080$. These equations use no rounding or independence
+between planes.
+
+By lifting the twelve J pairs, $p+q\ge12$.
+Also $E\ge2p+U$ and $h_{tj},h_{st},h_{sj}\ge q$.
+In particular $F_1\ge3456+156G+72\ell_s+144U$
+and $F_2\ge1728+120G$. As $V+16x_6=610$ and
+$x_6\ge7$, substitution gives
+\begin{equation}\label{eq:honeyeater}
+ \begin{split}
+ 305A+154B+48C&\le1362,\\
+ 305A+166B+60C&\le1542 .
+ \end{split}
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:honeyeater}]
+Volume gives $A+2B+4C\equiv2\pmod8$. Apply
+\eqref{eq:honeyeater}, $3A+2B\ge6$ and
+$18A+14B+6C\ge108$. When $A=0$, three lines are
+excluded by Appendix~\ref{app:caracara}; use $C\ge8$
+for five lines and $C\ge4$ for seven.
+The surviving triples are those in the table and $(2,0,12)$.
+
+At $W=755$ the two rank accounts read
+\[
+ 49A+34B+20C+8T+16x_6=610,\qquad
+ 17A+10B+4C+8x_5+32x_6=410 .
+\]
+Eliminating the middle ranks in the prices
+$(298,233,144,77,28)$ at $4551$ and $(135,94,60,24)$
+at $1422$ gives
+\[
+ 526+112x_6\le235A+254B+60C,\qquad
+ 12x_6+3A+2B\le102 .
+\]
+The first excludes $(2,0,12)$ and bounds $x_6$ by seven
+at $(2,0,14)$. The second bounds $x_6$ by seven in every
+other case. Now the two accounts and the total size give
+the remaining entries.
+\end{proof}

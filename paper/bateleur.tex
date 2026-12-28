@@ -1,0 +1,54 @@
+\clearpage
+\section{Exactly one minimum plane at size 78}\label{app:bateleur}
+
+\begin{theorem}\label{th:bateleur}
+If an exact double cover in dimension six has size $78$, the
+eighteen plane sizes consist of one $41$ and seventeen $42$s.
+In particular $W=755$.
+\end{theorem}
+
+\paragraph{A weighted degree identity.}
+In any dimension $d$ consider the equality case
+$x_0=0,x_1=5,x_2=2d-4$. By Appendix~\ref{app:petrel}
+the two centres $r,z$ have two and three lines respectively.
+Every edge not incident with $r$ has multiplicity zero or four,
+and for each blank $i$ we have
+\[
+                         e_i+p_{ir}=4 .
+\]
+Indeed $z$ has no incident edge by the centre classification.
+On two blanks $i,k$ the charge from each end is either zero
+or two. A nonzero charge requires $p_{ik}\ge3$, and the
+two charges exactly fill the edge. Hence if positive they
+are both two, and $p_{ik}$ is twice the charge at $i$.
+On $ir$ the whole multiplicity is charged to $i$. Doubling
+the total charge of two at $i$ proves the identity.
+
+\begin{proof}[Proof of Theorem~\ref{th:bateleur}]
+By Appendix~\ref{app:firecrest} it remains to exclude two
+minimum planes. Assume there are two, so that
+$(x_0,x_1,x_2)=(0,5,8)$ by Appendix~\ref{app:cockatiel}.
+The degree identity applies. Use the same $s,t,j$, $H$
+and $D_s,D_t,D_j$ as in that appendix.
+
+Suppose $j$ is blank. We have $D_s+D_t\ge1+H$ and
+$2D_j\ge4+H$. Thus $H=2$ would require $D\ge6$ despite
+$D\le4$. Hence $H=0$. Since $e_j\le4$ and $D_j\ge2$,
+both $p_{sj},p_{tj}$ are at most two. The nine-line
+argument at each of $s,t$ now gives $D_s,D_t\ge2$,
+contradicting $D_s+D_t\le3$ in \eqref{eq:cockatiel}.
+
+Consequently $j$ is the double centre $r$, since $H\le2$.
+Both $s,t$ are blank and $3\le D_s+D_t\le D\le4$.
+Add their two weighted degree identities:
+\[
+                   2(p_{st}+p_{sj}+p_{tj})+D_s+D_t=8 .
+\]
+So $D_s+D_t=4$, $D_j=0$ and the three front edges
+together have multiplicity two. Exactly $8-4-2=2$ edges
+must remain within the rear. But these edges avoid $r$,
+so their total is divisible by four. This contradiction
+leaves just one minimum plane and $W=755$. The remaining
+seventeen planes each have size at least $42$, and
+$41+17\cdot42=755$ proves the assertion.
+\end{proof}

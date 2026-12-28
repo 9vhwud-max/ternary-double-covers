@@ -326,10 +326,20 @@ import Ternary.WattlebirdExclude
 import Ternary.BushlarkFifteen
 import Ternary.BellminerSeventeen
 import Ternary.CaracaraExclude
+import Ternary.KookaburraFive
+import Ternary.CockatielTen
+import Ternary.BateleurSpectrum
+import Ternary.HoneyeaterFive
+import Ternary.PotooThree
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Potoo.three_lists`: exclude seven lines and two points with two lines, leaving three size-78 candidates.
+* `Ternary.Honeyeater.five_lists`: all seven ranks at size 78 fit one of five lists and there must be exactly seven full masks.
+* `Ternary.Bateleur.spectrum`: at size 78 the eighteen planes have sizes 41 once and 42 seventeen times.
+* `Ternary.Cockatiel.eight_only`: two minimum planes at size 78 require exactly five lines and eight edges.
+* `Ternary.Kookaburra.five_lines`: two common-support identities force five lines at a crossing.
 * `Ternary.Caracara.lower`: at least 79 in dimension six with no points and three lines.
 * `Ternary.Bellminer.edge17`: combine the two-four rebate with low reserves and force seventeen edges.
 * `Ternary.Bushlark.edge_floor`: uniform crossing prices 172 and 236; at least 15 rank-two boxes.

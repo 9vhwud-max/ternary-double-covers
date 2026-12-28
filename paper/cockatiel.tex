@@ -1,0 +1,98 @@
+\clearpage
+\section{Ten edges cannot support two minimum planes}\label{app:cockatiel}
+
+\begin{theorem}\label{th:cockatiel}
+In dimension six, a size-$78$ exact double cover with two
+minimum planes must have $(x_0,x_1,x_2)=(0,5,8)$.
+\end{theorem}
+
+Keep the notation of Appendix~\ref{app:kookaburra}. Write
+$D_z=p_{za}+p_{zb}+p_{zc}$ for $z=s,t,j$, so
+$D=D_s+D_t+D_j$. Let $H=\ell_s+\ell_t+\ell_j$.
+We use the same actual boxes in every count.
+
+\paragraph{A combined price.}
+The following bound applies to every support, and hence to
+the total counts:
+\[
+ 8(R+N)+9M+432F+180L_1+762B+216C+372H\le54V .
+\]
+The slack is $1899A+144Z_1$, checked on all $64$ words.
+Thus with $A=0,B=5$,
+\[
+ 372H+180(L_1-6)\le
+ \begin{cases}1068&C=8,\\636&C=10.\end{cases}
+\]
+No line direction occurs once. Therefore $H=0$ or $2$,
+and $H=2$ forces $C=8,D\le4$, using $L_1=5-H+D$.
+If $C=10$, then $H=0$ and the second identity in
+Appendix~\ref{app:kookaburra} also gives
+$144(L_1-6)\le5148-516\cdot5-216\cdot10=408$.
+In particular $D\le3$.
+
+\paragraph{A two-sided count on the marked axes.}
+The six rear lines required by the two marked planes are
+distinct occurrences as before. Each is a parent rear line or
+a rear edge to one of the two marked axes, not to $j$.
+Conversely, among these candidates any box that hits a
+mark must project to such a line, by the marked support
+table. The lines on $s,t$ and the edges on $st$ cannot
+meet either mark. All the boxes just counted have a
+singleton on $j$, and at most two such exterior occurrences
+are available by Appendix~\ref{app:lapland}. Thus
+\begin{equation}\label{eq:cockatiel}
+ 6\le B-H+D_s+D_t,\qquad
+ B+D_s+D_t+p_{st}\le8+\ell_j .
+\end{equation}
+
+\subsection{Reversing a missing direction}
+
+Use the notation $Y_{ij}(v)$ of Appendix~\ref{app:petrel}.
+In any dimension assume there are no points, direction $q$
+is blank, and the cut $p=u$ has neither points nor lines in
+direction $q$. Then
+\[
+                      Y_{qp}(v)\equiv0\pmod2
+                      \qquad\text{for all }v .
+\]
+Indeed, in the point-free cut $q=v$ put $y=Y_{qp}(v)$.
+The three further point counts along $p$ are even, sum to
+$2y$ and are each at most $y$. One of them vanishes by
+cutting in the reverse order. Thus the other two both equal
+$y$. In particular this applies when $p=u$ is a minimum plane
+and the blank direction is not its centre.
+
+Suppose $j$ is blank. For each $j$ cut the two front
+contributions along $s,t$ are even by this reversal.
+The total line count is odd, and no direction has count
+one. At least three rear lines are required in each cut, so
+\[
+                        9\le B-H+2D_j .
+\]
+If equality holds, each cut has three lines on one rear
+axis and no other rear lines. When $D_j\le2$, a blank
+rear direction $a$ cannot have three in any cut since
+$Y_{ja}(v)\le p_{ja}\le2$. Then $2p_{ja}=0$. The same
+argument applies to each blank rear direction.
+
+\begin{proof}[Proof of Theorem~\ref{th:cockatiel}]
+Suppose $C=10$. Then $H=0,D\le3$. The first bound of
+\eqref{eq:cockatiel} requires $D_s+D_t\ge1$ and the
+reversal requires $D_j\ge2$. Thus $D_j=2,D_s+D_t=1$,
+with equality in the nine-line bound.
+
+If $p_{sj}\le2$, the counts $Y_{sj}(v)$ are even since
+they are at most two and never one. The $Y_{st}(v)$
+are even by reversal at the other marked plane. The same
+nine-line argument now gives $D_s\ge2$, impossible.
+Hence $p_{sj}\ge3$ and similarly $p_{tj}\ge3$.
+
+There is a blank rear axis since five lines cannot use
+three directions. Its edge to $j$ is absent by the equality
+case. Its edges to $s,t$ are also absent: a single edge
+between blanks is impossible since it would give three
+direction counts at most one, none equal to one, summing
+to two. At most $10-3-3-3=1$ edge remains inside the rear.
+Thus the blank has degree at most one, contradicting
+$18\le2B+4e_i$ on a blank axis.
+\end{proof}

@@ -26,6 +26,36 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五个秩向量中排除两个（[附录 JA](paper/potoo.tex)）
+
+$(2,2,9)$ 的剩余额度只有 72，三个后轴上的整数余量之和却至少是 96。$(0,7,5)$ 的额度为 264，度数与前部费用合计至少 360。[两者均被排除](Ternary/PotooThree.lean)。
+
+这里还有一条[不限定维数的约束](Ternary/PotooBlanks.lean)：没有点盒、恰有 7 个一阶盒时，若两个无一阶线的方向之间有二阶盒，则二阶盒总数至少比无一阶线的方向数多 2。
+
+## 六维 78 盒的完整秩向量只剩五种（[附录 IZ](paper/honeyeater.tex)）
+
+把唯一最小切片的支出与其余 17 片分开计算。两个 J 轴各自与标记轴形成的九个交叉切片，总价下限由 54 提高到 90。用[两条逐盒恒等式](Ternary/HoneyeaterPayments.lean)保留低阶盒的实际投影费用，可以把七个秩的计数同时限制到[五个候选向量](Ternary/HoneyeaterFive.lean)。
+
+它们的前三项为 $(0,5,8)$、$(0,5,10)$、$(0,7,5)$、$(2,0,14)$ 或 $(2,2,9)$，最后一项都等于 7。向量仅为必要条件，没有断言存在对应覆盖。
+
+## 六维 78 盒必须恰有一个最小切片（[附录 IY](paper/bateleur.tex)）
+
+[18 个切片的大小被完全确定](Ternary/BateleurSpectrum.lean)：一个 41、十七个 42，总和 755。这里仍是假设存在 78 盒覆盖后得到的必要条件，不是构造。
+
+两个最小切片的最后一种候选只有 8 个二阶盒。将无一阶线方向的二阶度数与它通向双线中心的边权相加，[在任意维数的相应等号情形下都等于 4](Ternary/BateleurPartners.lean)。结合反向切片奇偶性，后组三轴内必须恰有 2 个二阶盒，但每条边的权只能为 0 或 4，[矛盾](Ternary/BateleurUnique.lean)。
+
+## 两个最小切片排除恰有 10 个二阶盒的情形（[附录 IX](paper/cockatiel.tex)）
+
+假设六维 78 盒中有两个最小切片和 10 个二阶盒。把三种切片价格同时用于每个盒子，得到前后三轴之间至多有 3 个二阶盒。[反向切片的奇偶性](Ternary/CockatielParity.lean)却要求[至少 4 个](Ternary/CockatielTen.lean)，故只剩 $(0,5,8)$。
+
+反向切片引理不限定维数：若没有点盒，$q$ 方向没有线，且某个 $p$ 切片既无点盒又没有 $q$ 方向的线，则每个 $q$ 切片中 $p$ 方向的线数都是偶数。
+
+## 两个最小切片只剩五线情形（[附录 IW](paper/kookaburra.tex)）
+
+在六维 78 盒的假设下，若有两个 41 盒切片，则[前三阶只能是 $(0,5,8)$ 或 $(0,5,10)$](Ternary/KookaburraFive.lean)。两个候选都没有点盒。
+
+[两条逐盒恒等式](Ternary/KookaburraPrices.lean)同时统计前后轴交叉切片的费用和两个最小切片对低秩盒的需求。七条线的最低费用 2922 已超过上限 2918；两点零线情形则要求匹配中的两条边只花 6 个盒子，实际需要 8 个。
+
 ## 六维：无点盒且有 3 条线时至少需要 79 个盒子（[附录 IV](paper/caracara.tex)）
 
 **不再限制二阶以上的任何计数。** 若只有 78 个盒子，附录 IU 要求二阶盒至少 17 个，而把三个后轴的需求与前轴同时计费，得到[至多 15 个](Ternary/CaracaraExclude.lean)。两个界矛盾。
@@ -2101,7 +2131,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14070 个声明的公理依赖。12066 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，10 个仅用 `Quot.sound`，570 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14151 个声明的公理依赖。12141 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，575 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2128,6 +2158,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JA](paper/potoo.tex) proves [a blank-edge bound in all dimensions](Ternary/PotooBlanks.lean) and [excludes two of the five lists](Ternary/PotooThree.lean) by retaining integer surpluses.
+
+[Appendix IZ](paper/honeyeater.tex) uses [two exact price decompositions](Ternary/HoneyeaterPayments.lean) to restrict [all seven ranks to just five possibilities](Ternary/HoneyeaterFive.lean) at size 78.
+
+[Appendix IY](paper/bateleur.tex) rules out the last crossing by [a weighted degree identity](Ternary/BateleurPartners.lean): [any 78-box cover in dimension six has one plane of size 41 and seventeen of size 42](Ternary/BateleurSpectrum.lean).
+
+[Appendix IX](paper/cockatiel.tex) uses [an all-dimensional parity lemma](Ternary/CockatielParity.lean) to show that [ten edges cannot support two minima](Ternary/CockatielTen.lean).
+
+[Appendix IW](paper/kookaburra.tex) uses [two exact support identities](Ternary/KookaburraPrices.lean) to [force five lines and eight or ten edges at any crossing](Ternary/KookaburraFive.lean).
 
 [Appendix IV](paper/caracara.tex) combines [a reverse bound on rank two](Ternary/CaracaraAlone.lean) with the preceding floor: [every six-dimensional double cover with no points and three lines needs at least 79 boxes](Ternary/CaracaraExclude.lean).
 
