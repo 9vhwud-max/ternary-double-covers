@@ -281,10 +281,12 @@ import Ternary.BustardSharp
 import Ternary.BowerbirdRepair
 import Ternary.FulvettaSharp
 import Ternary.ShoebillRecords
+import Ternary.CurrawongSix
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Currawong.through_six`: prove the extra unit per panel in dimension six by lifting a one-star bound to every ordered pair.
 * `Ternary.Shoebill.layers`: price arbitrary signal unions recursively and sum the exact private values on every multiple-star layer.
 * `Ternary.Fulvetta.profile`: bound ordered arcs by the falling squares of both the moving rank and its complement in the order.
 * `Ternary.Bowerbird.mixed_repair`: charge twice every five-axis single-star deficit to the physical price of the same section.

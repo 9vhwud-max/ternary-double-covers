@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维补偿定理：严格差 22（[附录 HD](paper/currawong.tex)）
+
+**在 $d\le6$ 维的混合覆盖中，普通盒若分成 $b$ 个非空偶固定模板组，则 [总费用 $K\ge 2^d+b$](Ternary/CurrawongSix.lean)。** 特别地，普通交图每个连通分量都是团时，可令 $b$ 为分量数。这推进的是带额外补偿的定理，并非一般覆盖的维数纪录。
+
+关键是把同一实际切片内的五维单星估计[同时提升到六维的 30 个有序轴对](Ternary/CurrawongTransfer.lean)，再与四星层的 60 单位、总点体积 1458 和附录 HB 的两个边数上界结合。令 $P=K-b$，得到[整数证书](Ternary/CurrawongCertificate.lean) $1214P\ge76504>76482=1214\cdot63$。51 个局部参数组合的比较直接由 Lean 验证，不依赖浮点求解器或 Python。
+
 ## 任意星号深度的二项式约束（[附录 HC](paper/shoebill.tex)）
 
 高、低位信号与掩码按并集覆盖全部窗口时，星号子节点的费用加上发生进位的信号数不超过父费用。于是得到[整数下界](Ternary/ShoebillFloor.lean) $g_0=1,\ g_{j+1}=\lceil 5g_j/3\rceil$，前七项为 $1,2,4,7,12,20,34$。
@@ -1829,7 +1835,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13090 个声明的公理依赖。11153 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，362 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，862 个仅用 `propext`，5 个仅用 `Quot.sound`，562 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13151 个声明的公理依赖。11204 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，366 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，867 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1856,6 +1862,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HD](paper/currawong.tex) establishes [one extra unit per panel or clique component through dimension six](Ternary/CurrawongSix.lean). Its [integer certificate](Ternary/CurrawongCertificate.lean) beats the deficit threshold by 22.
 
 [Appendix HC](paper/shoebill.tex) proves a [price recursion for arbitrary unions](Ternary/ShoebillFloor.lean) and [binomial inequalities on every star layer](Ternary/ShoebillLayers.lean) in arbitrary dimension.
 

@@ -1242,6 +1242,34 @@ def blackcap_sets():
     return sets
 
 
+def currawong():
+    from math import comb
+    yes=[]
+    for r in range(7):
+        for l in range(r+1):
+            for n in range(l+2,13):
+                if n>2*l and (l,n) not in ((0,2),(1,3),(4,9)):continue
+                s=6-r
+                h=min(l,n-l)
+                e=h*(h-1) if n>l+2 else 0
+                def price(k):
+                    return (n-1)*comb(s,k)+l*comb(s,k-1)
+                lhs=22*e+153*price(1)+4*n*(1<<r)+9*price(4)
+                rhs=410*(n-1)+44*price(2)+140*(r==6)
+                assert lhs<=rhs
+                yes.append((rhs-lhs,r,l,n))
+    assert len(yes)==51
+    eq=[(r,l,n) for z,r,l,n in yes if not z]
+    assert eq==[(4,4,8),(6,6,12)]
+    # Combine: 11 times the ordered relation, then the panel table.
+    assert 11*5760+4*1458-140==69052
+    assert 11*60+410==1070 and 11*15-153==12
+    bound=69052+9*60+12*576
+    mult=1070+12*12
+    assert bound-mult*63==22 and mult*64>=bound
+    print('HD: local profiles',len(yes),'tight',eq,'; dimension six',bound,'>',mult*63)
+
+
 def shoebill():
     from itertools import product,combinations
     from math import comb,prod
@@ -10638,6 +10666,7 @@ if __name__ == "__main__":
     bowerbird()
     fulvetta()
     shoebill()
+    currawong()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,119 @@
+\clearpage
+\section{A margin of twenty-two in dimension six}\label{app:currawong}
+
+The layer inequalities of Appendix~\ref{app:shoebill}
+have a useful companion: a lower bound on one star in
+the physical letter sections compares the first two
+layers of the \emph{same} family. Combining this
+comparison with the fourth layer and the two falling
+squares rules out a six-dimensional deficit.
+
+\begin{theorem}\label{th:currawong}
+Suppose the ordinary boxes of a mixed cover in dimension
+$D\le6$ are partitioned into $b$ nonempty even panels.
+Then
+\[
+                            K\ge2^D+b .
+\]
+In particular this holds with $b$ the number of components
+of the ordinary intersection graph when all components
+are cliques. The bound also applies in every physical
+section of at most six coordinates, counting the
+nonempty restricted panels. No bound is imposed on the
+number of panels.
+\end{theorem}
+
+Use the duplicate representation of masks. A nonempty
+panel costs $m=n-1$; the sum of these costs is $P=K-b$,
+where $b$ counts the original ordinary groups, not the
+duplicate panels. As before $P_i,P_{ij}$ denote prices
+after stars, $S_1=\sum_i P_i$ and $S_2=\sum_{i<j}P_{ij}$.
+Write $N_{ij}$ for the number of panels with arc
+$i\to j$ and $E=\sum_{i\ne j}N_{ij}$.
+
+\paragraph{Transfer of a one-star inequality.}
+Here is a general version. Suppose for all physical
+instances in dimension $D-1$ one has $aP+b'P_i\ge w$
+for every $i$, with nonnegative integer coefficients.
+In dimension $D\ge2$, for all $i\ne j$,
+\begin{equation}\label{eq:currawong-pair}
+    3w+aP_j+b'P_{ij}\le 2aP+2b'P_i+b'N_{ij}.
+\end{equation}
+Indeed the three physical letters at $j$ have prices
+summing to $2P-P_j$. In those three sections star $i$.
+The resulting prices are unchanged if one first stars
+$i$ and then takes the respective letters at $j$:
+these restrictions commute on every trace. Their sum
+is at most $2P_i+N_{ij}-P_{ij}$ by the four-child
+identity and the necessary arc for each pulse.
+Sum the three physical inequalities.
+
+For $D=6$ use $(a,b',w)=(1,2,64)$ from
+Appendix~\ref{app:bowerbird}. Add all thirty ordered
+comparisons, counting each double star twice. This gives
+\begin{equation}\label{eq:currawong-ordered}
+                  5760+4S_2\le60P+15S_1+2E .
+\end{equation}
+Formally the double-star sum is computed off the
+diagonal. For a panel with singleton indicators $p_i$
+and variation indicators $v_i$ its term at $(i,j)$ is
+$mp_ip_j+v_ip_j+p_iv_j$. Since $p_iv_i=0$, this
+sums to twice its second layer.
+
+\paragraph{Local integer certificate.}
+Let $r$ count pair positions, $\ell$ varying columns,
+$e$ ordered arcs in this panel, and $n$ occurrences.
+Write $s=6-r$ and
+\[
+            B_k=m\binom{s}{k}+\ell\binom{s}{k-1}.
+\]
+For every nonempty panel,
+\begin{equation}\label{eq:currawong-local}
+   22e+153B_1+4n2^r+9B_4
+     \le 410m+44B_2+140\,{\bf1}_{r=6}.
+\end{equation}
+For a short reproducible check, take
+$0\le\ell\le r\le6$ and $\ell+2\le n\le12$ subject
+to the upper bound and three exceptions of
+Appendix~\ref{app:fulvetta}. Use $e=0$ for $n=\ell+2$;
+otherwise substitute $e=h(h-1)$ with
+$h=\min(\ell,n-\ell)$. These are upper bounds, so no
+realizability assumption is required. There are 51
+triples $(r,\ell,n)$. The minimum slack is zero, only
+at $(4,4,8)$ and $(6,6,12)$ with the substituted edge
+counts. The finite comparison is checked directly in
+Lean using natural numbers. Its coefficients are fixed
+integers; the proof needs neither a numerical solver nor
+the audit script.
+
+\paragraph{A credit that can only be taken once.}
+Two nonempty panels with $r=6$ necessarily intersect:
+take any one box from each and choose a common letter
+on every coordinate. Each panel uses both incidences
+at that point. Thus at most one such panel can occur,
+including multiplicities. Also $\sum n2^r=2\cdot3^6=1458$
+by the physical equation. Adding
+\eqref{eq:currawong-local} now yields
+\[
+         22E+153S_1+4\cdot1458+9S_4
+              \le 140+410P+44S_2.
+\]
+Add eleven times \eqref{eq:currawong-ordered} to cancel
+both $E$ and $S_2$:
+\[
+                     69052+9S_4\le1070P+12S_1 .
+\]
+Appendix~\ref{app:shoebill} gives $S_4\ge60$.
+At each coordinate the three letter siblings have price
+at least 32 each by Appendix~\ref{app:raven}, so
+$S_1+576\le12P$. Substitution proves
+\[
+                  1214P\ge76504>76482=1214\cdot63 .
+\]
+Hence $P\ge64$. The clique-component consequence uses
+the same decomposition as in Appendix~\ref{app:raven}.
+
+This advances the extra-unit theorem, not the
+unrestricted dimensional frontier. A general noncomplete
+component need not be an even panel, and the certificate
+uses six-coordinate data.
