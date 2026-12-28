@@ -1,0 +1,90 @@
+\clearpage
+\section{The minimum and its forced intersecting planes}\label{app:fruitcrow}
+
+We prove optimality for the local obstruction of
+Appendix~\ref{app:drongo}. There is no restriction on the
+number of boxes generating an individual low bit. No lift
+to an exact mixed cover is needed here.
+
+\begin{theorem}\label{th:fruitcrow}
+Take a family of panels on three coordinates. Suppose
+their low bits, the parities of the trace totals, cover all
+64 windows by ordinary union. At least seven panels are
+necessary and seven suffice. If there are seven, the pair
+sets of the panels are exactly
+\[
+   \varnothing,\quad\varnothing,\quad\varnothing,\quad
+   \{2,3\},\quad\{1,3\},\quad\{1,2\},\quad\{1,2,3\}.
+\]
+Some point window receives at least two contributions,
+and at least three if the exclusive-or is identically one.
+In particular disjoint point supports require at least eight
+panels.
+\end{theorem}
+
+\paragraph{A system for any dimension.}
+Partition the windows according to their set $Z$ of letter
+positions, using stars elsewhere. A panel with pair set $R$
+has zero low bit throughout this class unless $R\subseteq Z$.
+If $R\subseteq Z$, it contributes on at most
+\[
+           c_0=1,\qquad c_j=2\cdot3^{j-1}\quad(j=|R|\ge1)
+\]
+windows. Indeed a fixed singleton permits only its own letter
+if tested at a letter, and a star there gives the same low bit.
+All pair positions must be tested at letters. On the last such
+position the three bits have even sum since the star gives
+zero; at most two are one. On each earlier pair use the
+trivial factor three. This argument also covers the empty
+panel, which contributes nowhere. Hence for each $Z$ one
+has
+\[
+                   3^{|Z|}\le\sum_{C:\,R_C\subseteq Z}c_{|R_C|}.
+\]
+
+\paragraph{Three positions.}
+Let $p$ count the empty patterns, $x_i$ count the patterns
+$\{i\}$, $a_i$ count the patterns missing only $i$, and $q$
+count the full patterns. Write $l=\sum x_i$, $r=\sum a_i$.
+For distinct $i,j,k$ the tests say
+\[
+\begin{split}
+  1&\le p,\qquad 3\le p+2x_i,\qquad
+           9\le p+2(x_j+x_k)+6a_i,\\
+ 27&\le p+2l+6r+18q,\qquad 27\le3p+4l+6r .
+\end{split}
+\]
+The last inequality sums the three two-letter tests.
+
+Suppose $p+l+r+q\le7$. If $q=0$, the point test implies
+$5p+4l\le15$, and $p\le2$ would give $l\ge3$. Hence
+$p=3$, $l=0$, $r=4$. If $q\ge1$, the last test gives
+$3p+2l+6q\le15$. Either $p=3,l=0,r=3,q=1$, or
+$p=1,l=3,r=2,q=1$. In the latter case every $x_i=1$ and
+then every $a_i\ge1$, impossible. Thus in both surviving
+cases we have $p=3,l=0$ and every $a_i\ge1$. At least two
+of the $a_i$ are one. The independent audit checks all
+6435 profiles of total size at most seven, leaving four
+before the next step.
+
+\paragraph{From prices to actual intersections.}
+When $a_i=1$, the projection with a star only at $i$ has
+just nine units available: three from the point patterns
+and six from the unique plane missing $i$. Every one is
+needed. The plane therefore has six ones on this projection.
+Replace the star by its fixed singleton letter. This yields
+a three-by-three table of actual points with six ones. Each
+row and column has at most two ones by line parity, so each
+has exactly two.
+
+Take two such planes of different orientations. Their
+supporting coordinate planes intersect along a line of
+three points. Each table has two ones on it, so they overlap.
+In the exclusive-or case the point count there must be odd,
+hence at least three. Even in the union case we need more
+than 27 point contributions. This excludes $q=0$, which
+allowed exactly 27, proving the pattern assertion. The
+seven suffix panels of Appendix~\ref{app:drongo} give the
+matching upper bound. This argument does not require that
+general low-bit projections of disjoint physical groups
+remain disjoint.

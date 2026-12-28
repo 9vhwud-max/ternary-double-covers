@@ -271,10 +271,12 @@ import Ternary.BluethroatExact
 import Ternary.RailbirdTest
 import Ternary.CurassowSparse
 import Ternary.DrongoFormula
+import Ternary.FruitcrowEquality
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Fruitcrow.equality`: prove the minimum seven in the three-coordinate low-bit model, its unique pattern counts and forced overlap.
 * `Ternary.Drongo.obstruction`: realize pooling after one common prefix in a mixed cover and separate the unrestricted low-bit model from the lifting question.
 * `Ternary.Curassow.locate`: prove exact savings on panels and locate every lost half-unit between two witnesses.
 * `Ternary.Railbird.collision`: track simultaneous half-unit losses and prove a whole-unit saving gap for each panel and each short partial double.

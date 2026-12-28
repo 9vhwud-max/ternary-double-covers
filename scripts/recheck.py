@@ -1242,6 +1242,32 @@ def blackcap_sets():
     return sets
 
 
+def fruitcrow():
+    from itertools import combinations_with_replacement,product,permutations
+    profiles=[]
+    examined=0
+    for n in range(8):
+        for a in combinations_with_replacement(range(8),n):
+            examined+=1
+            if all(3**w.bit_count()<=sum((1 if u==0 else 2*3**(u.bit_count()-1))
+                   for u in a if not u&~w) for w in range(8)):
+                profiles.append(a)
+    assert examined==6435
+    assert set(profiles)=={tuple(sorted([0,0,0,3,5,6,r])) for r in (3,5,6,7)}
+    # All possible 6-point tables and all lifts to the cube.
+    points=list(product(range(3),repeat=3))
+    planes=[]
+    for axis in range(3):
+        a,b=[i for i in range(3) if i!=axis]
+        planes.append([{x for x in points if x[axis]==u and x[b]!=p[x[a]]}
+                       for u in range(3) for p in permutations(range(3))])
+    overlaps=[len(A&B) for i in range(3) for j in range(i)
+              for A in planes[i] for B in planes[j]]
+    assert len(overlaps)==972 and set(overlaps)=={1,2}
+    print('GT:',examined,'profiles checked;',len(profiles),'before overlap;',
+          len(overlaps),'plane pairs checked')
+
+
 def drongo():
     from itertools import product
     # Prefix dominoes: A, B, C are singleton sides and 0, 1, 2 are pair omissions.
@@ -10221,6 +10247,7 @@ if __name__ == "__main__":
     railbird()
     curassow()
     drongo()
+    fruitcrow()
     linnet()
     kestrel()
     sora()

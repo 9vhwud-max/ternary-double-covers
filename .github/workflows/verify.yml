@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10778
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10816
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1867,8 +1867,15 @@ jobs:
           grep -Fxq "'Ternary.Drongo.pure_trigger' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Drongo.individual' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Drongo.private_price' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12624
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12624
+          grep -Fxq "'Ternary.Fruitcrow.at_fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.row_pair' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.row_fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.tail_subset' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.eight' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.fitting' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Fruitcrow.sub_fits' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12669
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12669
 
   independent-checks:
     runs-on: ubuntu-latest
