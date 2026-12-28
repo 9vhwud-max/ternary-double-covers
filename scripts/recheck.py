@@ -1242,6 +1242,31 @@ def blackcap_sets():
     return sets
 
 
+def groundjay():
+    import itertools
+    supports=[(0,0,1,0,0),(1,1,0,0,0),(0,0,0,1,1),(1,1,1,0,0),
+              (1,1,1,1,0),(1,1,1,0,1),(1,1,1,1,1)]
+    F=dict(zip(supports,[84,72,94,92,70,70,0]))
+    P=[3,2,0,0,0,0,0]
+    G=[15,14,12,8,0,0]
+    B=[15,14,6,0,0,0]
+    n=tight=0
+    for A,D,C,T,J,U,V,Y in itertools.product(range(2),repeat=8):
+        if not 1<=U+V+Y<=2: continue
+        x,y=(A,D,C,T,J),(T,J,C,A,D)
+        if (U and x not in F) or (V and y not in F): continue
+        r=sum(x)
+        k=r+U+V+Y-1
+        fee=24*P[k]+U*F.get(x,0)+V*F.get(y,0)+6*Y*G[r]+70*(r-C)+26*C
+        fee+=4*(1+C)*B[k-C]+3*sum((1+a)*(1+t)*P[k-a-t] for a in (A,D) for t in (T,J))
+        assert fee<=306
+        n+=1
+        tight+=int(fee==306)
+    assert 24*6+2*2876+6*266+70*192+26*48+4*270+3*216==23908>306*78==23868
+    assert (n,tight)==(64,35)
+    print("Appendix HX: 64 rows; the two J pairs agree")
+
+
 def palmchat():
     import itertools
     supports=[(0,0,1,0,0),(1,1,0,0,0),(0,0,0,1,1),(1,1,1,0,0),
@@ -11137,6 +11162,7 @@ if __name__ == "__main__":
     puffbird()
     bellbird()
     palmchat()
+    groundjay()
     linnet()
     kestrel()
     sora()

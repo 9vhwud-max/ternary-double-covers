@@ -13783,3 +13783,15 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Palmchat.row_rank
 #print axioms Ternary.Palmchat.tables
 #print axioms Ternary.Palmchat.check_row
+#print axioms Ternary.Groundjay.no_exchange
+#print axioms Ternary.Groundjay.common_J
+#print axioms Ternary.Groundjay.aligned
+#print axioms Ternary.Groundjay.two_axes
+#print axioms Ternary.Groundjay.cross
+#print axioms Ternary.Groundjay.row_bound
+#print axioms Ternary.Groundjay.total_bound
+#print axioms Ternary.Groundjay.low5_price
+#print axioms Ternary.Groundjay.high5_price
+#print axioms Ternary.Groundjay.centre_rate
+#print axioms Ternary.Groundjay.spare_rate
+#print axioms Ternary.Groundjay.finite

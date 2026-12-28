@@ -1,0 +1,49 @@
+\clearpage
+\section{Parallel minima must have the same J pair}\label{app:groundjay}
+
+\begin{theorem}\label{th:groundjay}
+At size $78$ in dimension six, any doubled axis $s$ admits
+a common pair of $J$ positions for its two minimum planes.
+There is no assumption about transverse marks.
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:palmchat} it remains to exclude the
+interchange. Use the notation there: the tables have orders
+$a,b,c,t,j$ and $t,j,c,a,b$, respectively, with the same
+centre $c$. Use the following prices indexed from zero,
+extending by zero:
+\[
+ P=(3,2),\qquad B=(15,14,6),\qquad G=(15,14,12,8).
+\]
+In the \emph{support} order of Appendix~\ref{app:palmchat}
+use $F=(84,72,94,92,70,70,0)$. Let $S=A+B'+T+J$ with
+$B'$ denoting the pair flag on $b$ to distinguish it from
+the price $B$. On each parent put
+\[
+ D=\sum_{i\in\{a,b\}}\sum_{\ell\in\{t,j\}}
+      (1+b_i)(1+b_\ell)P(k-b_i-b_\ell),
+\]
+where $b_i$ denotes a pair flag. Then
+\begin{align*}
+ 24P(k)+UF_1+VF_2+6YG(r)+70S+26C\\
+ {}+4(1+C)B(k-C)+3D &\le306 .
+\end{align*}
+Of the $64$ admissible rows, $35$ give equality.
+For the four summands of $D$, the point-line price applies
+in all nine cuts per axis pair. Hence $\sum D\ge216$.
+The three cuts at $c$ contribute at least $3\cdot90$ to
+the $B$ term before its factor four. On the remaining letter
+plane at $s$, $G$ sums to at least $266$ by
+Appendix~\ref{app:canary}. Each minimum pays $2876$ in
+support prices. Consequently the sum of the left side is
+at least
+\begin{align*}
+ &24\cdot6+2\cdot2876+6\cdot266+70\cdot192\\
+ &\qquad+26\cdot48+4\cdot270+3\cdot216=23908.
+\end{align*}
+This exceeds $306\cdot78=23868$, excluding the interchange.
+\end{proof}
+
+The two centres may still differ. In particular no consistency
+of the three remaining labels is required to apply the theorem.

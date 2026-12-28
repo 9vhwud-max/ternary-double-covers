@@ -301,10 +301,12 @@ import Ternary.SeriemaBoth
 import Ternary.PuffbirdIsolated
 import Ternary.BellbirdBridge
 import Ternary.PalmchatDichotomy
+import Ternary.GroundjayAligned
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Groundjay.aligned`: 64 rows; the two J pairs agree
 * `Ternary.Palmchat.dichotomy`: 63 and 62 rows; alignment or total interchange
 * `Ternary.Bellbird.two_bridges`: 24 rows; at least two common rank-two projections
 * `Ternary.Puffbird.doubled_cost`: exclude a minimum transverse to any doubled direction at size 78.
