@@ -1242,6 +1242,26 @@ def blackcap_sets():
     return sets
 
 
+def raven():
+    from itertools import product
+    data='200 112 120 002 021 211'.split()
+    arc=lambda i,j: all(len({w[j] for w in data if w[i]==x})>=2 for x in '012')
+    assert sum(arc(i,j) for i,j in product(range(3),repeat=2))==6
+    point=[sum(all(x!=y for x,y in zip(w,p)) for w in data)
+           for p in product('012',repeat=3)]
+    assert set(point)=={0,2} and sum(point)==48
+    assert 34*6==3*48+12*5
+    for r in range(64):
+        for n in range(9):
+            e=0 if n<6 else r*(r-1)
+            if n==6:
+                u=max(r-2,0)
+                e-=u*(u-1)
+            assert 34*e<=3*n*(1<<r)+12*max(n-1,0)
+    assert 20*3==60 and (6*3**5+12*31)//34==53
+    print('GX: sharp 6-arc twist; rank checks through 63; five-dimensional contradiction 60 > 53')
+
+
 def nighthawk():
     from itertools import permutations,product
     from math import prod
@@ -10448,6 +10468,7 @@ if __name__ == "__main__":
     nene()
     nunbird()
     nighthawk()
+    raven()
     linnet()
     kestrel()
     sora()

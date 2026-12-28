@@ -1,0 +1,86 @@
+\clearpage
+\section{Sixty incidences versus fifty-three}\label{app:raven}
+
+The simultaneous requirements of Appendix~\ref{app:nighthawk}
+are inconsistent. The key is to charge the directed pairs
+against two resources: the number of point incidences and
+the private price. Neither charge is multiplied by the
+number of possible orders.
+
+\begin{theorem}\label{th:raven}
+Suppose a mixed cover has $a$ ordinary boxes in $b$ nonempty
+even panels and masks $M$. Write $E$ for the sum over the
+panels of their numbers of ordered pairs $i\to j$, and
+$V_M$ for the sum of the volumes of the masks. Then in
+every dimension
+\[
+                34E+12b+6V_M\ \le\ 6\cdot3^d+12a .
+\]
+For $d\le5$ one has $a+|M|\ge2^d+b$. In particular the
+latter bound holds with $b$ the number of components of the
+ordinary intersection graph if all its components are
+cliques and $d\le5$.
+\end{theorem}
+
+\paragraph{A six-box restriction.}
+Fix a nonempty panel of order $n$ with $r$ pair positions.
+Write $e$ for its number of arcs. An arc can only join two
+different pair positions; at its source the three omission
+classes must each have at least two occurrences. Hence
+$e\le r(r-1)$, and $e=0$ if $n<6$.
+
+If $n=6$ and there is an arc $i\to j$, the three
+classes on $i$ have exactly two occurrences each. Any
+two occurrences agreeing on $i$ must then differ on $j$.
+In particular if two occurrences agree on $c$ of the pair
+positions, all $c(c-1)$ arcs inside that set are forbidden.
+
+Choose a box $A$ in the panel. Its intersections with
+the other occurrences partition $A$, since the point totals
+are zero or two. Some other occurrence meets $A$ in at
+least a fifth of its volume. The fraction is $2^{c-r}$,
+so $r\le c+2$. Equivalently, in the formal proof the
+common-mark row sum is $2^d$, and each summand is at
+most $2^d2^{c-r}$. The same near-partner argument applies
+through order eight. In particular, at order six we have
+\[
+                 r=4\ \Longrightarrow\ e\le10,\qquad
+                 r=5\ \Longrightarrow\ e\le14.
+\]
+
+\paragraph{Interpolation.}
+We claim that
+\[
+                  34e\ \le\ 3n2^r+12(n-1).
+\]
+For $n\ge6$ and $r\ge6$, use $34r(r-1)\le18\cdot2^r$,
+true at six and preserved by incrementing $r$. For
+$r\le5$ substitute $r(r-1)$ and the two exceptional
+bounds just proved, distinguishing $n=6$ from $n\ge7$.
+The inequality is sharp: the six omission words
+\[
+                200,\ 112,\ 120,\ 002,\ 021,\ 211
+\]
+form a partial double with all six arcs. Here both sides
+are 204. An executable test of the three omission
+classes is proved equivalent to the arc predicate.
+
+By the mixed equation the sum of $n2^r$ over the panels
+is $2\cdot3^d-2V_M$. Adding the inequalities proves the
+all-dimensional claim.
+
+\paragraph{Five dimensions.}
+If $a+|M|<32+b$, then
+\[
+        E\le\left\lfloor\frac{6\cdot243+12\cdot31}{34}
+               \right\rfloor=53 .
+\]
+Yet all twenty ordered pairs require at least three
+incidences each, giving $E\ge60$. This is the desired
+contradiction. Dimensions three and four follow from the
+last-three bound and its one-step extension. In smaller
+dimensions no middle position in a triple is possible,
+so Appendix~\ref{app:curassow} applies.
+The graph statement uses the even component decomposition
+and the fact that every clique component is a panel.
+No assertion about general noncomplete components is needed.

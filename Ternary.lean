@@ -275,10 +275,12 @@ import Ternary.FruitcrowEquality
 import Ternary.NeneSharp
 import Ternary.NunbirdPrice
 import Ternary.NighthawkTight
+import Ternary.RavenSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Raven.through_five`: combine an all-rank bound on directed arcs with the sixty required incidences to obtain the additive panel theorem through dimension five.
 * `Ternary.Nighthawk.all_pairs`: introduce an executable clipped debt valid for all panel covers, eliminate the first-star restriction and force 60 ordered incidences in the five-dimensional deficit case.
 * `Ternary.Nunbird.price`: extend the three-coordinate price floor to mixtures of low panels, high partial doubles and arbitrary mask marks.
 * `Ternary.Nene.sharp`: separate one pair star from two stars by a full-line argument, even with arbitrary masks.
