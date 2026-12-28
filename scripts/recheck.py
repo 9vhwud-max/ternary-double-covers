@@ -1242,6 +1242,27 @@ def blackcap_sets():
     return sets
 
 
+def bellbird():
+    def price(v,k):
+        return v[k] if k<len(v) else 0
+    count=tight=0
+    for p in range(2):
+        for a in range(2):
+            for r in range(6):
+                k,z=r+p,1+p-a
+                l=2*price([18,14,6],k)+z*price([0,18,20,8],r)
+                l+=16*a+2*a*price([3,2],r)+16*r+16*(k==6)
+                l+=7*(k==0)+2*(k==1 and not p)+8*(k==3 and not p)+8*(a and not p and r==2)
+                u=64+16*z*(r==5)+a*2**r+8*(z==2 and r==2)
+                assert l<=u
+                count+=1
+                tight+=int(l==u)
+    assert count==24 and tight==21
+    assert 2*108+2*(3*18+16*20+4*8)+16*42+2*6+16*248==5680
+    assert 64*78+16*12+486==5670
+    print("Appendix HV: 24 rows; at least two common rank-two projections")
+
+
 def puffbird():
     from itertools import product
     def pointline(i):
@@ -11081,6 +11102,7 @@ if __name__ == "__main__":
     cacique()
     seriema()
     puffbird()
+    bellbird()
     linnet()
     kestrel()
     sora()

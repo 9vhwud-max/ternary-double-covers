@@ -1,0 +1,55 @@
+\clearpage
+\section{Two bridges between parallel minima}\label{app:bellbird}
+
+\begin{theorem}\label{th:bellbird}
+In an exact double cover of size $78$ in dimension six, suppose
+two planes on $s$ are minimum. Write $\alpha$ for the remaining
+letter. At least two rank-three occurrences meet both planes
+and project to rank two. More precisely, let $Z$ count these
+bridges, $N_k$ the rank-$k$ parents singleton on $s$, and $U$
+the rank-two parents with side $\{\alpha\}$ on $s$. Then
+\[
+        8Z\ge10+7x_0+2N_1+8N_3+8U .
+\]
+In particular $Z\ge2+N_3+U$. No correspondence of the two
+support tables is assumed.
+\end{theorem}
+
+\begin{proof}
+Put $R=\sum_x(\operatorname{rank}(x)-[x\text{ paired on }s])$
+and $g=x_6$. All five other axes are unmarked by
+Appendix~\ref{app:puffbird}, so $R\ge240$.
+Since $D_s\ge124$ and $W\le755$, we have $R\le241$.
+Choose an axis $i$ outside both $J$ pairs among the five.
+Every rank-five box singleton on $i$ would meet a selected
+plane and project there to rank four, impossible as the
+projection has to pair every non-$J$ axis.
+Consequently $D_i+2g\ge141$. Using the other four widths gives
+$R+2g\ge255$, so $g\ge7$ and by integrality $R+g\ge248$.
+
+For one occurrence let $p$ be its pair flag at $s$, $a$ the
+indicator of meeting $\alpha$, $r$ its projected rank and
+$k=r+p$. Then $z=1+p-a$ counts the selected letters it hits.
+Use the prices, indexed from zero and extended by zeros,
+\[
+ B=(18,14,6),\qquad F=(0,18,20,8),\qquad P=(3,2).
+\]
+For all $24$ choices of $p,a\in\{0,1\}$ and $0\le r\le5$,
+\begin{align*}
+ &2B(k)+zF(r)+16a+2aP(r)+16r+16[k=6]\\
+ &\quad+7[k=0]+2[k=1,p=0]+8[k=3,p=0]+8[a=1,p=0,r=2]\\
+ &\le64+16z[r=5]+a2^r+8[z=2,r=2].
+\end{align*}
+The global $B$ sum is at least $108$. On each selected plane
+the rank counts $(0,3,16,4,12,6)$ give $F$ sum $406$.
+On the remaining plane the size is at least $42$, the $P$
+sum at least six, and the volume exactly $486$. Thus the first
+line sums to at least
+$216+812+672+12+16\cdot248=5680$.
+The right side sums to $64\cdot78+192+486+8Z=5670+8Z$,
+which proves the claim.
+\end{proof}
+
+The two-element support of a bridge must be either the $A$
+pair or the $J$ pair in each of the two tables. The two
+roles need not be the same a priori.

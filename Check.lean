@@ -13740,3 +13740,17 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Puffbird.selected
 #print axioms Ternary.Puffbird.rest_total
 #print axioms Ternary.Puffbird.arithmetic
+#print axioms Ternary.Bellbird.charging
+#print axioms Ternary.Bellbird.two_bridges
+#print axioms Ternary.Bellbird.bridge_data
+#print axioms Ternary.Bellbird.third_size
+#print axioms Ternary.Bellbird.missing
+#print axioms Ternary.Bellbird.width_eq
+#print axioms Ternary.Bellbird.at_minimum
+#print axioms Ternary.Bellbird.selected_costs
+#print axioms Ternary.Bellbird.mass
+#print axioms Ternary.Bellbird.small_table
+#print axioms Ternary.Bellbird.price
+#print axioms Ternary.Bellbird.low_bill
+#print axioms Ternary.Bellbird.by_rank
+#print axioms Ternary.Bellbird.wide
