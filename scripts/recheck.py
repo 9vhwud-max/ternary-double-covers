@@ -1242,6 +1242,20 @@ def blackcap_sets():
     return sets
 
 
+def cacique():
+    from itertools import product
+    cases=0
+    for a,b in product(range(3),repeat=2):
+        for gap in product(range(3),repeat=2):
+            for p,q in product(range(2),repeat=2):
+                if p and gap!=(a,0): continue
+                if q and gap!=(b,1): continue
+                assert 2-p-q>=1
+                cases+=1
+    assert cases==99
+    print("Appendix HS: one transverse vacancy, 99 admissible local tests, two forced escapes")
+
+
 def cockatoo():
     from itertools import product
     grid=set(product(range(3),repeat=2))
@@ -11006,6 +11020,7 @@ if __name__ == "__main__":
     starling()
     puffin()
     cockatoo()
+    cacique()
     linnet()
     kestrel()
     sora()

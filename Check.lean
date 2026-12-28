@@ -13686,3 +13686,13 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Cockatoo.one_vacancy
 #print axioms Ternary.Cockatoo.wing_uniform
 #print axioms Ternary.Cockatoo.single_cell
+#print axioms Ternary.Cacique.vacant_at
+#print axioms Ternary.Cacique.tip_vacant
+#print axioms Ternary.Cacique.tip_escape
+#print axioms Ternary.Cacique.match_tip
+#print axioms Ternary.Cacique.panel_positive
+#print axioms Ternary.Cacique.no_dye_j
+#print axioms Ternary.Cacique.from_rim
+#print axioms Ternary.Cacique.find_tip
+#print axioms Ternary.Cacique.pay
+#print axioms Ternary.Cacique.two_escapes

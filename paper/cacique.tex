@@ -1,0 +1,45 @@
+\clearpage
+\section{A transverse vacancy cannot be spent twice}\label{app:cacique}
+
+\begin{theorem}\label{th:cacique}
+Consider the size-$78$ pattern with two minima perpendicular to
+$s$ and one at $t=v$ as in Appendix~\ref{app:chiffchaff}.
+At least two rank-four occurrences have
+\begin{itemize}
+\item a selected singleton on $s$ and a singleton on $j$,
+\item precisely the pair missing $v$ on $t$, and
+\item pairs on all three rear axes.
+\end{itemize}
+In fact each repeated colour supplies such an occurrence.
+\end{theorem}
+
+\begin{proof}
+Fix a colour repeated at rank six. It meets every letter of
+each front axis. Thus on either selected $s$ plane it has a
+square. By Appendix~\ref{app:cockatoo} it needs a complementary
+pair in the column missed by that square. This complement has
+$t$ paired and $j$ singleton. It must be singleton on $s$:
+otherwise it would be rank five in a repeated colour, contrary
+to Appendix~\ref{app:starling}.
+
+Suppose both complements meet $t=v$. Each projects there to
+a single cell in the $(j,s)$ grid. These cells are different
+because their $s$ coordinates are different. We claim both
+must be vacant in the colour sublist of
+Appendix~\ref{app:cockatoo} on $t=v$.
+
+Indeed the diagonal on either parallel plane agrees with that
+on the transverse plane. Thus the complementary pair and any
+member of that sublist of its colour have identical third rear
+omissions: test the diagonal word missed on the third axis,
+using the two common omissions on the first two axes.
+The overlap price excludes two copies of that rear mask at
+any cell of the transverse minimum. The complement does not
+itself belong to the sublist there, because both $s,j$ are
+singleton. Hence its cell must be vacant.
+
+But the colour has a square on $t=v$ as well, so just one
+vacancy is available. At least one of the two complements
+therefore misses $v$. Apply this separately to the two
+different repeated colours; an occurrence cannot serve both.
+\end{proof}

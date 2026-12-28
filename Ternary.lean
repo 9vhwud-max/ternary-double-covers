@@ -296,10 +296,12 @@ import Ternary.ChiffchaffVisible
 import Ternary.StarlingFour
 import Ternary.PuffinOthers
 import Ternary.CockatooVacancy
+import Ternary.CaciqueTwo
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cacique.two_escapes`: force two rank-four complements off the transverse mark.
 * `Ternary.Cockatoo.one_vacancy`: locate the unique gap left by the square and its two complements.
 * `Ternary.Puffin.other_tiles`: constrain all extra rear-full squares by two distinct collisions.
 * `Ternary.Starling.all_directions`: at most four rank-five boxes missing any single direction in the three-mark band.
