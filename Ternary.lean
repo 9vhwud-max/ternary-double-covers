@@ -336,10 +336,14 @@ import Ternary.SaddlebackTen
 import Ternary.SheathbillRear
 import Ternary.GalahSeventyNine
 import Ternary.DarterRange
+import Ternary.HillstarSlope
+import Ternary.KokakoBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kokako.bound`: the exact minimum with ordinary boxes and the mask ranks at the floor.
+* `Ternary.Hillstar.best`: determine the exact mixed surplus rates on one to four axes.
 * `Ternary.Darter.size9`: raise the bound to 519 in dimension nine and propagate through dimension sixteen.
 * `Ternary.Galah.lower6`: every six-dimensional exact double cover has at least 79 boxes.
 * `Ternary.Sheathbill.twins`: prove a two-three split of the five lines in any size-78 cover.

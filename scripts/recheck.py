@@ -1296,6 +1296,73 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def kokako():
+    # Order: volume, triangle lift, negative cap lift, tariff lift,
+    # the fifteen sharp prices, and the unsliced triangle.
+    rows = [
+        (1,2,4,8,16,32,2,4,8,16,32,64,486),
+        (30,36,36,24,0,0,60,48,24,0,0,0,540),
+        (0,0,0,-1,-8,-40,0,0,0,-6,-48,-240,-540),
+        (150,228,312,360,288,0,300,360,360,240,0,0,8100),
+        (35,42,49,56,63,70,40,48,56,64,72,80,1920),
+        (3,2,0,0,0,0,6,0,0,0,0,0,6),
+    ]
+    def combine(w):
+        return tuple(sum(x*y for x,y in zip(w,c)) for c in zip(*rows))
+    assert combine((18,3,0,1,0,10)) == (
+        288,392,492,576,576,576,576,576,576,528,576,1152,18528)
+    assert combine((6,4,4,0,9,6)) == (
+        459,546,609,644,631,662,648,648,648,648,648,144,20232)
+    # With m=32 and a full mask, all four inequalities in the
+    # second combination are tight. Check the remaining counts.
+    found = []
+    for b in range(31):
+        for c in range(31-b):
+            for t in range(31-b-c):
+                M = (1,b,c,t,30-b-c-t,1)
+                if all(sum(x*y for x,y in zip(M,rows[i][6:12])) == rows[i][-1]
+                       for i in (0,1,2,4,5)):
+                    found.append(M)
+    assert found == [(1,5,10,10,5,1)]
+    print("Appendix JH: both prices; cost 32 leaves only the binomial mask ranks")
+
+
+def hillstar():
+    # Audit rank conditions, not labelled covers. Enumerate ordinary and
+    # mask ranks interleaved from the highest rank to the lowest.
+    def visit(k, volume, cap):
+        if k < 0:
+            if volume == 0:
+                yield (), ()
+            return
+        scale = 1 << k
+        for s in range(min(cap, volume//scale)+1):
+            for m in range(min(cap-s, (volume//scale-s)//2)+1):
+                v = volume - scale*(s+2*m)
+                q = cap-s-m
+                if v <= q*scale:
+                    for left, right in visit(k-1, v, q):
+                        yield left+(s,), right+(m,)
+
+    kept = 0
+    full = []
+    for S, M in visit(4,162,17):
+        a,b,c,t,g = S
+        u,v,w,y,z = M
+        if 3*a+3*b+2*c+6*u+3*v < 18:
+            continue
+        if 15*a+21*b+24*c+18*t+30*u+30*v+20*w < 270:
+            continue
+        if t+8*g+6*y+48*z > 72:
+            continue
+        kept += 1
+        assert 128+sum(S) <= 8*(sum(S)+sum(M))
+        if sum(S)>=8:
+            full.append((S,M))
+    assert kept == 116 and full == [((0,0,0,0,8),(1,8,0,0,0))]
+    print("Appendix JG: 116 rank pairs; only the cycle ranks at eight or more ordinary boxes")
+
+
 def darter():
     m=79
     for d,c,n,g in [
@@ -12090,6 +12157,8 @@ if __name__ == "__main__":
     sheathbill()
     galah()
     darter()
+    hillstar()
+    kokako()
     linnet()
     kestrel()
     sora()

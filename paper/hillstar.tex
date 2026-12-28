@@ -1,0 +1,115 @@
+\clearpage
+\section{Sharp linear surplus through four axes}\label{app:hillstar}
+
+In a mixed cover $S,M$ of $\A^d$ the lists satisfy
+$n_S+2n_M=2$. Write $s=|S|$, $m=|M|$, $n=s+m$ and
+$S_r,M_r$ for their counts at rank $r$ (the number of pair
+sides). In particular $n$ is the price, not the number $s+2m$
+after expanding the masks.
+
+\begin{theorem}\label{th:hillstar}
+For $1\le d\le4$ the least integer $q$ for which all mixed covers
+satisfy $s\le q(n-2^d)$ is
+\[
+             q=\max(3,2d).
+\]
+In four dimensions, $n\le17$ and $s\ge8$ force
+\[
+   (S_0,\ldots,S_4)=(0,0,0,0,8),\qquad
+   (M_0,\ldots,M_4)=(1,8,0,0,0).
+\]
+This is a statement about counts, not uniqueness of a labelled cover.
+\end{theorem}
+
+\paragraph{Two lists, two prices.}
+Volume is $\sum_r 2^r(S_r+2M_r)=2\cdot3^d$.
+In a sum over all $3d$ letter sections a child count of rank $r$
+in either list gives
+\begin{equation}\label{eq:hillstar-lift}
+                (d-r)X_r+2(r+1)X_{r+1}
+\end{equation}
+in terms of that same parent list $X$. This follows by distinguishing
+a singleton on the cut axis from a pair. Every section is mixed.
+
+In all positive dimensions,
+\begin{equation}\label{eq:hillstar-triangle}
+                    3S_0+2S_1+6M_0\ge6 .
+\end{equation}
+Indeed, volume gives $S_0+2M_0+2S_1\equiv2\pmod4$.
+If $S_0=M_0=0$ then $S_1$ is odd, and one ordinary line is
+impossible. It would give at most one ordinary point in each
+letter section, hence none by parity. The total would be two
+by \eqref{eq:hillstar-lift}. In dimension two we also have
+$S_2+4M_2\le4$. At $M_2=0$ use volume. Two full masks would
+intersect, as would a full mask and a full ordinary box.
+The same disjointness argument and summation over sections
+give $S_3+6M_3\le6$ in dimension three.
+
+\paragraph{The first rounding.}
+In dimension three the two plane prices sum to
+\[
+  9a+10b+8c+12v\ge54,\qquad
+  c+6S_3+4M_2+24M_3\le36 ,
+\]
+where $a=S_0+2M_0,\ b=S_1,\ c=S_2,\ v=M_1$. We improve the
+first of these in the direction of the first two ranks:
+\begin{equation}\label{eq:hillstar-tariff}
+                     15a+18b+12c+20v\ge90 .
+\end{equation}
+Multiplying the first price by $3/2$ suffices if
+$3a+6b+4v\ge18$. Otherwise \eqref{eq:hillstar-triangle}
+and $a+2b\equiv2\pmod4$ force $a=2,b=0,v\le2$.
+At $v=0,2$ the plane price gives $c\ge5,2$ respectively.
+At $v=1$ it gives $c\ge3$, and volume modulo eight makes $c$
+even. Each case proves the claim.
+
+For completeness, the small surplus checks in Lean are integer
+eliminations. In dimension one use volume and
+\eqref{eq:hillstar-triangle}; in dimension two use also its
+sum over the six lines. In dimension three one may enumerate
+$M_3=1,S_3=0$ or $M_3=0,0\le S_3\le6$ in the displayed
+prices and volume. These give $s\le q(n-2^d)$ in each case,
+with $q=3,4,6$ respectively.
+
+\paragraph{Two opposite prices for the full mask.}
+For the rest of the proof let $d=4$. Use lower case letters
+$(a,b,c,t,g)$ and $(u,v,w,y,z)$ for the ranks of $S$ and
+$M$ in increasing order. Summing the two lower prices
+\eqref{eq:hillstar-triangle} and \eqref{eq:hillstar-tariff}
+and the top-rank upper bound on the twelve sections gives
+\begin{align*}
+ I&=3a+3b+2c+6u+3v\ge18,\\
+ J&=15a+21b+24c+18t+30u+30v+20w\ge270,\\
+ K&=t+8g+6y+48z\le72 .
+\end{align*}
+With $V=162$ the volume and $H=3a+2b+6u$, use
+$30V+12J+10H$ and $15V+10I+3J-10K$, respectively.
+All mask terms except $z$ enter at the same price:
+\begin{align}
+ 120(n+z-17)&\ge60a+37b+18c+6t,\label{eq:hillstar-plus}\\
+ 180(n-z-15)&\ge90a+57b+28c+16t+20g.\label{eq:hillstar-minus}
+\end{align}
+At $n\le16$ the first forces $z\ge1$, and the second gives
+$n=16,s=0$. At $n\ge18$, expanding the masks gives
+$2n-s\ge21$, which suffices. It remains to consider
+$n=17,s\ge8$.
+
+If $z=0$, the first price gives $a=b=c=t=0$. Now $J\ge270$
+requires at least nine masks, with exactly nine possible and
+$w=y=0$. Volume gives $u=1,v=8$.
+If $z>0$, then $g=0$ by disjointness. The second price gives
+$z=1$, $a=0$ and $b\le1$, whence $b=0$ by the ordinary
+point test on sections. Comparing volume with $8n$ and using
+$K$ yields
+\[
+         1+2c+3u+2v\le4y,\qquad 6y\le16+c .
+\]
+Thus $9u+6v+4c\le29$, whereas $2I\ge36$ gives
+$12u+6v+4c\ge36$. Hence $u\ge3$, forcing $c=0$ and $4y\ge10$,
+incompatible with $6y\le16$. This proves both lower bounds.
+
+To see sharpness, use the three ordinary pairs in dimension
+one and the twisted cycle with its masks in dimensions two
+through four. In each case $n=2^d+1$ and $s=q$.
+The same construction forces $q\ge2d$ in higher dimensions,
+but does not prove that this rate suffices there.

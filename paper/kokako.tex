@@ -1,0 +1,69 @@
+\clearpage
+\section{Strict mixed surplus on five axes}\label{app:kokako}
+
+Use the mixed-cover notation of Appendix~\ref{app:hillstar}.
+We distinguish a minimum price with a nonempty ordinary list
+from the best linear price per ordinary box.
+
+\begin{theorem}\label{th:kokako}
+In dimension five, $n\le32$ forces $s=0$ and
+\[
+              M=(1,5,10,10,5,1)
+\]
+in rank order. The minimum cost with $s>0$ is exactly $33$.
+Every mixed cover satisfies $s\le24(n-32)$, whereas the
+twisted cycle forces any such coefficient to be at least $10$.
+\end{theorem}
+
+\paragraph{A common set of sections.}
+For a pair of row vectors $p,q$ write $[p;q]=p\cdot S+q\cdot M$.
+Below each tuple is in order of increasing rank. Sum the
+triangle, upper bound on the full rank, and tariff of
+Appendix~\ref{app:hillstar} over the same $90$ three-dimensional
+sections, using \eqref{eq:hillstar-lift} twice and dividing by
+two for the two orders of cutting. Also sum $7s+8m\ge128$
+over all fifteen four-dimensional sections. This gives
+\begin{align*}
+ T&=[(30,36,36,24,0,0);(60,48,24,0,0,0)]\ge540,\\
+ K&=[(0,0,0,1,8,40);(0,0,0,6,48,240)]\le540,\\
+ P&=[(150,228,312,360,288,0);(300,360,360,240,0,0)]\ge8100,\\
+ B&=[(35,42,49,56,63,70);(40,48,56,64,72,80)]\ge1920 .
+\end{align*}
+Let $V=486$ denote volume, $H=3S_0+2S_1+6M_0\ge6$, and $z=M_5$.
+The combinations $18V+3T+P+10H$ and $6V+4T-4K+9B+6H$
+charge all masks below rank five equally:
+\begin{align}
+ 576(n+z)&\ge18528+288S_0+184S_1+84S_2+48M_3,
+                  \label{eq:kokako-plus}\\
+ 648n+14S_5&\ge20232+504z+189S_0+102S_1
+                   +39S_2+4S_3+17S_4 . \label{eq:kokako-minus}
+\end{align}
+
+\paragraph{At the floor.}
+If $n\le32$, the first inequality gives $z\ge1$.
+Every full ordinary box would intersect a full mask, so
+$S_5=0$. Now $20232+504=648\cdot32$, and the second
+inequality forces $z=1$, $n=32$ and $S=0$. Equality holds
+in each of $T,K,B,H$. Thus $M_0=1$, $2M_1+M_2=20$,
+$M_3+8M_4=50$. These equations with volume and $m=32$
+give exactly the stated ranks. They occur by taking a fixed
+partition into a singleton and a pair independently on each
+axis. No uniqueness of a labelled partition is asserted.
+
+\paragraph{One unit above the floor.}
+Suppose $n=33$. If $z=0$, the right-hand surcharge in
+\eqref{eq:kokako-plus} is at most $480$. Thus $S_0=0$ by
+parity, $S_1=0$ or $2$ by the no-single-line test, and $S_2\le5$.
+At $S_1=2$ we even have $S_2\le1$ and $M_3\le2$.
+In either case $H\ge6$ forces $M_0>0$.
+
+The expanded list $S,M,M$ has $2n-s\ge41$ entries.
+If $s\ge25$ it must have exactly $41$, so its rank counts
+at $0$ and $5$ are respectively $0$ and $6$ by the minimum
+rank theorem (\texttt{Thorn.minimum\_ranks}). The first
+excludes $z=0$ by the preceding paragraph. At $z>0$, however,
+$S_5=0$ and \eqref{eq:kokako-minus} gives $z\le2$; hence
+$S_5+2z<6$, again impossible. Thus $s\le24$ here.
+For $n\ge34$, $s\le n\le24(n-32)$ suffices. Finally,
+the twisted cycle has $s=10$ and $n=33$, proving the
+attainment and the lower bound on the coefficient.

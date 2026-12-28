@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维混合覆盖：有普通盒时最少 33 个（[附录 JH](paper/kokako.tex)）
+
+沿用 $n=s+m$。若 $n\le32$，则 [普通盒数为零](Ternary/KokakoBalance.lean)，[掩码盒的各秩数目](Ternary/KokakoEquality.lean) 为 $(1,5,10,10,5,1)$。若 $s>0$ 则 $n\ge33$，而扭转循环以 $s=10$ 达到 33。[每个五维混合覆盖都满足](Ternary/KokakoBound.lean) $s\le24(n-32)$；这里只证明了最优常数在 $10$ 与 $24$ 之间。
+
+## 混合覆盖：一至四维的最优线性盈余（[附录 JG](paper/hillstar.tex)）
+
+普通盒 $s$ 个、掩码盒 $m$ 个，每个掩码在覆盖中算两次、在费用中只算一次。记 $n=s+m$。对 $1\le d\le 4$，
+$$
+s\le c_d(n-2^d),\qquad (c_1,c_2,c_3,c_4)=(3,4,6,8).
+$$
+[这四个常数都是最优的](Ternary/HillstarSlope.lean)。四维若 $n\le17$ 且 $s\ge8$，则[普通盒全部是八个满秩盒，掩码恰为一个点和八条线](Ternary/HillstarEight.lean)。这只确定各秩的数目，不声称标号唯一。
+
 ## 六维的新下界传递至十六维（[附录 JF](paper/darter.tex)）
 
 | 维数 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
@@ -2163,7 +2175,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14260 个声明的公理依赖。12249 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14325 个声明的公理依赖。12314 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2190,6 +2202,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JH](paper/kokako.tex) gives a [sharp cost of 33](Ternary/KokakoBound.lean) with ordinary boxes in dimension five and [binomial mask ranks](Ternary/KokakoEquality.lean) at 32.
+
+[Appendix JG](paper/hillstar.tex) finds the [exact mixed surplus rates](Ternary/HillstarSlope.lean) on one to four axes and forces the [eight-box support counts](Ternary/HillstarEight.lean) at cost seventeen.
 
 [Appendix JF](paper/darter.tex) raises the [dimension 7–11 bounds](Ternary/DarterNine.lean) and [dimension 12–16 bounds](Ternary/DarterRange.lean) and counts the tight sections at each threshold.
 
