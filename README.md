@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 双星七单位强制五维多付两单位（[附录 GY](paper/babbler.tex)）
+
+五维混合覆盖中设普通盒分为 $b$ 个非空偶固定模板组，记 $P=K-b$。若任意两轴取星号后私有值与存活掩码合计只有七，则[其中一个单星分支至少要十九](Ternary/BabblerCharge.lean)，从而 $P\ge34$。[当 $P=32$ 或 $33$ 时，所有次序的双星分支都至少为八](Ternary/BabblerPhysical.lean)。
+
+三个六点平面两两相交。把每个平面还原到原始覆盖，对应的是固定标签上的整条触发线。若两条触发线方向不同，就会在实际点交叉，违反普通组之间的点支撑互斥。因此三个平面共用一个触发方向；只切标签轴时，每组都比双星后至少多付四单位。
+
 ## 五维的 60 与 53 矛盾（[附录 GX](paper/raven.tex)）
 
 在 $d\le5$ 维混合覆盖中，若普通盒分为 $b$ 个非空偶固定模板组，总费用[至少为 $2^d+b$](Ternary/RavenCliques.lean)。这包括普通交图的所有分量都是团的情形，不再要求不同组的三色变化位置错开。
@@ -1793,7 +1799,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12841 个声明的公理依赖。10951 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，351 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，836 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12879 个声明的公理依赖。10986 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，351 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，836 个仅用 `propext`，5 个仅用 `Quot.sound`，555 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1820,6 +1826,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GY](paper/babbler.tex) lifts all three planes to actual lines. A seven-unit double-star branch needs [at least nineteen on its tag branch](Ternary/BabblerCharge.lean), forcing [two surplus units at the five-axis root](Ternary/BabblerPhysical.lean).
 
 [Appendix GX](paper/raven.tex) proves [one extra unit per even panel through dimension five](Ternary/RavenCliques.lean). A five-dimensional shortfall would require 60 directed incidences, but an [all-rank volume bound](Ternary/RavenGlobal.lean) permits at most 53.
 

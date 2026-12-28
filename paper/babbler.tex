@@ -1,0 +1,108 @@
+\clearpage
+\section{Lifting all three planes to a common trigger}\label{app:babbler}
+
+The example of Appendix~\ref{app:nene} really can gain
+a unit at a double star. Here we show that this gain
+requires a larger surplus in the same physical slice.
+The two possible trigger directions cannot both be used
+by the three saturated planes.
+
+\begin{theorem}\label{th:babbler}
+Consider a five-coordinate mixed cover with the ordinary
+occurrences partitioned into $b$ nonempty even panels.
+Write $P=K-b$. For any ordered pair of distinct coordinates
+$i,j$ let $P_i$ and $P_{ij}$ be the sum of the private
+floor prices and surviving mask counts after starring $i$
+and after starring both, respectively. Use any fixed order
+on the last three coordinates. Then
+\[
+       P_{ij}=7\quad\Longrightarrow\quad
+          \max(P_i,P_j)\ge19,\qquad P\ge34 .
+\]
+In particular $P+2P_{ij}\ge48$.
+At $P=32$ or $33$ every such branch has price at least
+eight. If $e_{ij}$ counts discarded half-units at $j$
+after a star at $i$, these two cases require
+$2P_i+e_{ij}\ge32$.
+\end{theorem}
+
+As usual, the order for $P_i$ starts with $j$ and that
+for $P_j$ starts with $i$. At the root a nonempty panel
+of order $n$ costs $n-1$. The estimate applies to any
+physical five-coordinate section by first making letter
+cuts and dropping empty groups.
+
+\paragraph{Back to the original rows.}
+By Appendix~\ref{app:nunbird}, $P_{ij}\ge7$.
+Suppose equality holds. In its proof put any signal
+with a high representation on the high side. No broad
+high signal can then be present. Narrow high signals can
+be replaced by mask marks at no greater cost. Apply the
+classification of Appendix~\ref{app:fruitcrow} to the
+resulting low bits, keeping the original indices of all
+the low-only signals. All three plane orientations are
+present exactly once. On each corresponding two-letter
+projection every unit of capacity is needed; the unique
+plane must give six ones. A mask gives at most four.
+Hence there are three different original low-only signals
+with those six-point projections.
+
+Each pair meets on an actual suffix point: intersect
+their two coordinate planes and use two out of three
+letters on the common line from each. The meeting point
+is allowed to be different for different pairs.
+
+\paragraph{The price of lifting a plane.}
+Let $g$ be one of the three signals. It is a nonzero low
+bit of a panel and costs one. At least one suffix axis is
+open for $g$, in the sense of Appendix~\ref{app:curassow}:
+otherwise its support would be contained in the mark set
+of a single box and it would give at most four on any
+two-letter projection.
+
+If $g$ comes by a star from a high panel, that star
+must be on a pair position, since a fixed singleton would
+keep it high. The open axis requires variation on it
+in each of the three omission classes of the starred
+position. Thus the parent high panel has at least six
+occurrences and costs at least five.
+
+\paragraph{Full lines cannot cross.}
+Of the two starred positions, exactly one must be a pair
+position of the original panel. Two pairs would give zero
+and two fixed singletons would keep a high signal. Call
+the pair position the trigger and the singleton position
+the tag. At each suffix point with $g=1$ the original
+physical support contains the entire trigger line at the
+panel's tag, by Appendix~\ref{app:nene}.
+
+Two different triggers would give perpendicular full
+lines at a common suffix point. They would intersect,
+although the original high supports are disjoint at
+physical points. Consequently the three triggers have
+the same direction. This step uses the intersections
+of specific lifted supports, not an assumption of
+disjointness after the two stars.
+
+\paragraph{Paying at the tag.}
+Star the common tag first. Each of the three panels now
+costs at least five instead of the one after both stars.
+The other contributions cannot increase on taking the
+second star. For masks this is immediate. For a high bit
+use the exact private price on a fixed column and the bound
+one at a pair star. For a low bit use the fact that any
+nonzero restriction already requires a nonzero parent.
+Thus the tag branch costs at least $7+3(5-1)=19$.
+Its three letter siblings each cost at least sixteen
+by Appendix~\ref{app:nighthawk}. Since high signals do
+not discard a half-unit on the first cut, $2P\ge48+19$,
+as asserted. The combined inequality uses
+Appendix~\ref{app:raven} when $P_{ij}\ge8$.
+
+Finally the three letter children at $j$ after the star
+at $i$ cost at least eight by cleanliness. If $P\le33$
+the star child too costs eight or more. Sum their prices
+to obtain the last inequality in the theorem. In the example
+of Appendix~\ref{app:nene} the prices of the root, tag,
+trigger and double-star nodes are $92,66,33,7$ respectively.
+We do not claim sharpness of nineteen or thirty-four.

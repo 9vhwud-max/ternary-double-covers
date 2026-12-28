@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10951
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10986
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1911,8 +1911,11 @@ jobs:
           grep -Fxq "'Ternary.Raven.full_volume' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Raven.rank_equal' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Raven.panel_volume' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12841
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12841
+          grep -Fxq "'Ternary.Babbler.mirror_back' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Babbler.twin_turn' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Babbler.turn_volume' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12879
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12879
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1242,6 +1242,56 @@ def blackcap_sets():
     return sets
 
 
+def babbler():
+    from itertools import permutations,product
+    from math import prod
+    rows=["B0AAA B1AAA B2AAA","C0BBB C1BBB C2BBB","A0CCC A1CCC A2CCC","A0A20 A1A12 A2A10 A0A02 A2A01 A1A21","B02B0 B11B2 B21B0 B00B2 B20B1 B12B1","C020C C112C C210C C002C C201C C121C","A0012 A1012 A2012"]
+    masks=["1B C1",
+           "B2 0C C2",
+           "0B B1",
+           "0B C1",
+           "1A C0",
+           "",
+           "B2 0C C2",
+           "B2 0C C2",
+           "2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "2A A0",
+           "1A A0",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "A2 1C C2",
+           "2C A2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "0C B2"]
+    groups=[s.split() for s in rows]
+    fillers=[u+''.join(xx) for rec,xx in zip(masks,product('ABC',repeat=3)) for u in rec.split()]
+    planes=[set() for _ in range(3)]
+    for j,P in enumerate(groups[3:6]):
+        assert len(P)==6 and all(s[0]=='ABC'[j] and s[1].isdigit() for s in P)
+        for a in product('012',repeat=3):
+            f=[sum(all((c!=x if c.isdigit() else c=='ABC'[int(x)])
+                 for x,c in zip((v,)+a,s[1:])) for s in P) for v in '012']
+            assert all(r in (0,2) for r in f)
+            if min(f)==2: planes[j].add(a)
+    assert all(len(L)==6 for L in planes)
+    assert all(A&B for A,B in permutations(planes,2))
+    prices=(sum(len(g)-1 for g in groups)+len(fillers),
+            sum(len(g)-1 for g in groups)+sum(not b[0].isdigit() for b in fillers),
+            len(groups)+sum(not b[1].isdigit() for b in fillers),len(groups))
+    assert len(set.intersection(*planes))==1 and max(prices[1:3])>=19
+    print('GY: three pairwise intersections; root, tag, trigger, both',prices)
+
+
 def raven():
     from itertools import product
     data='200 112 120 002 021 211'.split()
@@ -10469,6 +10519,7 @@ if __name__ == "__main__":
     nunbird()
     nighthawk()
     raven()
+    babbler()
     linnet()
     kestrel()
     sora()
