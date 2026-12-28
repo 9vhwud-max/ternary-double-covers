@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 十三盒超支只能出现在固定模板上（[附录 GO](paper/wheatear.tex)）
+
+对 13 盒的零或二重族，若有一列既不全是双元素侧，也不全是同一单元素侧，则[奇窗口数至多为 $415\cdot2^d/32$](Ternary/WheatearRigidity.lean)，严格低于线性预算 $13\cdot2^d$。选盒数最少的字母切片，再从另两个字母中选较小的漏色类。该切片要么自身留有余量，要么能用附录 GN 的联合交叠抵扣费用。
+
+因此当所有普通分量至多 13 盒时，要使总费用比 $2^d$ 少 $r$，至少需要 [**$4r+1$ 个确实超支的十三盒分量**](Ternary/WheatearDeficit.lean)。少一个盒子也需要五个这样的分量，而非仅仅四个。这里还没有排除五个或更多分量同时超支。
+
 ## 三个同色投影的联合交叠节省（[附录 GN](paper/waxwing.tex)）
 
 取一个坐标，把漏掉同一字母的双元素侧投影到余下坐标。给自由切片定价时，只需付这些投影在各窗口的标记次数的奇偶值。若它们同时出现在一个每列全为双元素侧或固定单元素侧的零或二重字母切片中，则可以[定量扣回重复的标记](Ternary/WaxwingRecover.lean)。
@@ -1731,7 +1737,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12446 个声明的公理依赖。10649 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，319 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，783 个仅用 `propext`，4 个仅用 `Quot.sound`，548 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12468 个声明的公理依赖。10669 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，319 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，784 个仅用 `propext`，4 个仅用 `Quot.sound`，549 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1758,6 +1764,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GO](paper/wheatear.tex) proves that [thirteen-box overruns must be panels](Ternary/WheatearRigidity.lean). With all ordinary components of order at most thirteen, a deficit of one requires [at least five actual overruns](Ternary/WheatearDeficit.lean).
 
 [Appendix GN](paper/waxwing.tex) recovers [coincidences of marks in any one panel letter child](Ternary/WaxwingRecover.lean). A [joint dyadic triangle bound](Ternary/WaxwingTriangle.lean) improves the guaranteed saving for three projections from three units to five.
 

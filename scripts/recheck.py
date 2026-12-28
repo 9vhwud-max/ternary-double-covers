@@ -1242,6 +1242,60 @@ def blackcap_sets():
     return sets
 
 
+def wheatear():
+    from itertools import product
+    from fractions import Fraction
+    a = [0,8,16,32,48,64,84,100,122,144,161,185,207]
+    m = [0,8,16,32,48,64,84,100,120,144,160,176,192,212]
+    d = [0,0,0,24,40,56,74,92,114,132]
+    worst = {}
+    checks = 0
+    risky = 0
+    for r in product(range(14),repeat=3):
+        if 1 in r:
+            continue
+        f = 26-sum(r)
+        if f==13 and max(r)<13:
+            assert sum(m[x] for x in r)<=192
+        if not 3<=f<13:
+            continue
+        x = min(r)
+        l = [(0 if f!=3 else 1),(0 if f!=3 else 2)]
+        for k in range(7):
+            if 2*k+l[0]>x or max(r)+k+l[1]>13:
+                continue
+            checks += 1
+            z = a[f]+sum(m[i] for i in r)+16*k
+            if z<=415:
+                continue
+            risky += 1
+            assert 4<=x<=7 and 2<=k<=3
+            worst[x] = max(worst.get(x,0),z)
+            save = Fraction(16*(5 if k==3 else 2),2**(x-k))
+            assert z-min(m[x]-d[x],save)<=415
+    assert worst=={4:419,5:416,6:424,7:420}
+    # Construct the actual lengths from arbitrary omission and
+    # singleton-letter counts and check the cross-index selection.
+    def pieces(t):
+        for i in range(t+1):
+            for j in range(t-i+1):
+                yield (i,j,t-i-j)
+    profiles=0
+    for f in range(3,13):
+        for p in pieces(13-f):
+            for q in pieces(f):
+                if f==3 and max(q)>1:
+                    continue
+                r=[13-f-p[i]+q[i] for i in range(3)]
+                if 1 in r:
+                    continue
+                u = r.index(min(r))
+                k = min(p[j] for j in range(3) if j!=u)
+                assert min(r)>=2*k+(f==3) and max(r)+k+2*(f==3)<=13
+                profiles+=1
+    print('GO:',checks,'relaxed rows;',risky,'near rows;',profiles,'profiles;',worst)
+
+
 def waxwing():
     from itertools import product, combinations, combinations_with_replacement
     # All dyadic rows in units of 1/2^(m-2). Candidate rows in the
@@ -9962,6 +10016,7 @@ if __name__ == "__main__":
     shearwater()
     woodcock()
     waxwing()
+    wheatear()
     linnet()
     kestrel()
     sora()

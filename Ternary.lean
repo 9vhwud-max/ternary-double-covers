@@ -266,10 +266,12 @@ import Ternary.RosefinchZero
 import Ternary.ShearwaterBoundary
 import Ternary.WoodcockFraction
 import Ternary.WaxwingRecover
+import Ternary.WheatearDeficit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Wheatear.rigidity`: prove a quantitative non-panel gap at thirteen and count the genuinely over-budget components.
 * `Ternary.Waxwing.recover`: recover a joint dyadic rebate from the pair overlaps of any one panel child.
 * `Ternary.Woodcock.all_prices`: give the sharp all-dimension parity prices for partial doubles of any side types through thirteen.
 * `Ternary.Shearwater.twelve`: prove the parity bound for arbitrary zero-or-two lists through twelve and apply it to every component.

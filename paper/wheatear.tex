@@ -1,0 +1,111 @@
+\clearpage
+\section{Rigidity beyond the linear budget}\label{app:wheatear}
+
+\begin{theorem}\label{th:wheatear}
+Let $C$ be a thirteen-box partial double in dimension $d$,
+and put $N=2^d$. If $C$ is not a panel, then
+\[
+                    32\beta(C)\le415N .
+\]
+Consequently every group of size at most thirteen reaching
+or exceeding its linear budget must be a panel.
+\end{theorem}
+
+The comparison threshold is $416N$. The argument below
+uses different letters for the charge and the geometric
+saving. In particular it does not assume all three slices
+simultaneously attain the tabulated prices.
+
+\paragraph{Choosing a child and a hue.}
+Suppose $32\beta(C)>415N$. This implies minimality under
+ordinary and mask replacement: a cheaper representation
+would have cost at most twelve and would imply $\beta(C)\le
+12N$ by Appendix~\ref{app:woodcock}. Dimension zero is
+immediate. Take a coordinate containing a singleton, with
+notation $f,p_j,q_j,m_j$ as in Appendix~\ref{app:shearwater}.
+Write $T=N/2$.
+
+If $f=13$, then $\sum m_j=13$. Unless one length is thirteen,
+the sum of the three $M_{m_j}$ is at most 192 by the table
+of Appendix~\ref{app:woodcock}, since no length is one.
+The free parity count is no more than the sum of the fixed
+parity counts, so $16\beta(C)\le384T$, a contradiction.
+Thus this column is a fixed singleton.
+
+Otherwise $3\le f<13$, and at three the singleton letters
+are distinct. Choose $u$ minimizing $m_u$. Among the
+\emph{other two} indices choose $v$ minimizing $p_v$ and
+put $k=p_v$, $x=m_u$. The choice ensures that all $k$
+projected omissions are actually in the $u$-child. Also
+\[
+  2k\le m_j\le13-k,\qquad
+  f=3\quad\Longrightarrow\quad 2k+1\le m_j\le13-k-2.
+\]
+Indeed $m_u$ includes both other omission classes and $q_u$.
+The upper bounds follow on the other two children from
+$m_j=13-f-p_j+q_j$, hence also on the shortest child.
+We do not require $3k+f\le13$ for this choice.
+
+\paragraph{Two alternative savings.}
+Let $R$ be the rebate of the $k$ projections in
+Theorem~\ref{th:waxwing}, and
+$D=T M_x-16\beta(C_u)$ the unused price on the shortest child.
+Then $R,D\ge0$ and
+\[
+   16\beta(C)+16R+D\le T c,\qquad
+   c=a(f)+\sum_j M_{m_j}+16k .
+\]
+Use the old even-list price $a$ on the singleton projection,
+the corrected free charge, and Theorem~\ref{th:woodcock}
+on the actual letter lists.
+
+Enumerate the ordered triples in $[0,13]$ avoiding one with
+$f=26-\sum m_j$ in $[3,12]$, and impose just the displayed
+intervals. When $c>415$ only the following cases remain:
+\[
+\begin{array}{cc|r|r|r}
+x& k &\max c&\text{non-panel } D/T\text{ at least}
+               &\text{panel } 16R/T\text{ at least}\\ \hline
+4&2&419&8&8\\
+5&2&416&8&4\\
+6&3&424&10&10\\
+7&3&420&8&5
+\end{array}
+\]
+The first saving uses the small mixed-column gap
+$M_x-D_x$ from Appendix~\ref{app:woodcock}.
+The second uses the joint estimate of Appendix~\ref{app:waxwing}
+on that same child. Each row now gives $16\beta(C)\le415T$,
+contradicting the hypothesis. In the last two rows using
+only the individual pair minima would not suffice.
+The separate audit counts 2066 relaxed rows, including
+49 above 415, and checks the cross-index bounds on 6330
+profiles obtained from the actual counts by letter.
+This proves Theorem~\ref{th:wheatear}.
+
+\paragraph{A strict surcharge rule.}
+In a mixed cover with nonempty ordinary list let $K$ denote
+the total cost. Partition the ordinary occurrences into even
+groups. Fix a positive integer $t$ and assign nonnegative
+integers $c_C$ such that
+\[
+               t\beta(C)\le N(t|C|+c_C)
+\]
+and equality is possible only on panels. Then
+\[
+                        tN<tK+\sum_C c_C .
+\]
+Indeed a failure gives equality throughout the aggregate
+parity count. The windows would be tiled with multiplicity
+one, and every group would be a panel meeting or exceeding
+its linear budget. This contradicts the signed test of
+Appendix~\ref{app:rosefinch}.
+
+Now assume every group has size at most thirteen. Use $t=4$
+and $c_C={\bf1}_{\beta(C)>N|C|}$. The two preceding
+price and rigidity results verify both hypotheses.
+Thus a deficit $N-K\ge r\ge0$ forces at least $4r+1$
+\emph{actual overruns}, all thirteen-box panels.
+This applies to the partition into ordinary intersection
+components in particular. Four such components cannot save
+even one box. No claim is made here that five can.
