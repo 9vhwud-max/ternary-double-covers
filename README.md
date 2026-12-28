@@ -26,6 +26,10 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意最小切片上的单空格定理（[附录 HR](paper/cockatoo.tex)）
+
+这一步不要求总盒数为 78。在六维覆盖的任一 41 盒切片中，只看后部全双、至少一条横轴取双元素侧的盒子。它们按后部掩码分为六种颜色。每色恰有一个 $2\times 2$ 方块，[另有一对格在方块漏掉的行、一对格在漏掉的列](Ternary/CockatooRim.lean)。这三项不会重叠，在九格中[恰留一个空格](Ternary/CockatooVacancy.lean)。各色空格不必相同，且不是说该格在原覆盖中为空。
+
 ## 四个强制方块和两个剩余位置（[附录 HQ](paper/puffin.tex)）
 
 仍取六维 78 盒的 $2+1$ 型。在未选中的平面 $s=\alpha$ 上看后部全双、前部在 $t,j$ 都是双元素侧的方块。给两个碰撞格编号后，[两种重复颜色的四个方块位置完全确定](Ternary/PuffinForced.lean)。[其余方块只有两种位置可选](Ternary/PuffinOthers.lean)，都必须经过 $t=v$；这里限制的是位置，不是方块的总数。
@@ -1913,7 +1917,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13523 个声明的公理依赖。11559 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，879 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13549 个声明的公理依赖。11584 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，880 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1940,6 +1944,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HR](paper/cockatoo.tex) forces one square and [two complementary pairs](Ternary/CockatooRim.lean) with [one vacancy per colour](Ternary/CockatooVacancy.lean) on any minimum plane.
 
 [Appendix HQ](paper/puffin.tex) determines [four forced pair squares](Ternary/PuffinForced.lean) and [the two possible positions for the others](Ternary/PuffinOthers.lean).
 

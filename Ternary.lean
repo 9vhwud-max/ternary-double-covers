@@ -295,10 +295,12 @@ import Ternary.TowheeSite
 import Ternary.ChiffchaffVisible
 import Ternary.StarlingFour
 import Ternary.PuffinOthers
+import Ternary.CockatooVacancy
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cockatoo.one_vacancy`: locate the unique gap left by the square and its two complements.
 * `Ternary.Puffin.other_tiles`: constrain all extra rear-full squares by two distinct collisions.
 * `Ternary.Starling.all_directions`: at most four rank-five boxes missing any single direction in the three-mark band.
 * `Ternary.Chiffchaff.visible`: show that no rank-five parent can avoid all three marked planes at size 78.

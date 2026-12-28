@@ -1242,6 +1242,27 @@ def blackcap_sets():
     return sets
 
 
+def cockatoo():
+    from itertools import product
+    grid=set(product(range(3),repeat=2))
+    count=0
+    for u,v in grid:
+        square={(i,j) for i,j in grid if i!=u and j!=v}
+        seen=set()
+        for l,r in grid:
+            row={(u,j) for j in range(3) if j!=r}
+            col={(i,v) for i in range(3) if i!=l}
+            if row & col: continue
+            assert not square & (row | col)
+            gap=grid-(square|row|col)
+            assert len(gap)==1
+            seen |= gap
+            count+=1
+        assert seen==grid-square
+    assert count==45
+    print("Appendix HR: 6 colours, 4+2+2 of nine cells each; 45 single-colour layouts")
+
+
 def puffin():
     from itertools import product, combinations_with_replacement
     grid=list(product(range(3),repeat=2))
@@ -10984,6 +11005,7 @@ if __name__ == "__main__":
     chiffchaff()
     starling()
     puffin()
+    cockatoo()
     linnet()
     kestrel()
     sora()

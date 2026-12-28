@@ -1,0 +1,49 @@
+\clearpage
+\section{One vacancy per colour on every minimum plane}\label{app:cockatoo}
+
+\begin{theorem}\label{th:cockatoo}
+Let $s=u$ be a $41$-box section of a six-dimensional exact
+double cover, with $J$ axes $t,j$. There is no hypothesis
+on the size of the original cover. Retain the occurrences
+paired on all three rear axes and on at least one of $t,j$.
+Colour them by their first two rear omissions.
+There are six colours. Each contributes
+\begin{itemize}
+\item one square, with a pair on each transverse axis;
+\item one pair on the row missed by the square;
+\item one pair on the column missed by the square.
+\end{itemize}
+The three footprints are disjoint and leave exactly one of
+the nine cells vacant for this colour. The vacancy refers to
+this sublist only, and need not be the hole of the plane.
+\end{theorem}
+
+\begin{proof}
+Use Appendix~\ref{app:tinamou}. A square contributes a mask
+to each of two rows. Each colour has at most one mask per
+row and therefore at most one square. At any fixed first
+omission, at least one second omission is absent from all
+rows, so at most two squares are possible. The support table
+gives six squares in total. Thus for each first omission
+the two available colours both have a square.
+Every row also has exactly two masks for that first omission.
+Consequently its two colours are precisely the two square
+colours. This argument is unchanged on interchanging the
+transverse axes, with the same six squares.
+
+For any one colour the row mask comes from the square
+unless the row is missed by it. On the missed row the mask
+must be singleton in the row index. The same argument for
+columns gives the other complement. These counts refer to
+occurrences even when the parents have different cut sides.
+
+Finally the third rear omission is determined by the first
+two across \emph{both} kinds of pairs. Indeed each avoids
+the same three diagonal words and misses each of them in
+exactly one place. Take a word missed in its third place
+by one of the two pairs; its first two coordinates force
+the other pair to miss it in that same place.
+Thus the overlap bound $H+7M\le16$ applies jointly to the
+three occurrences. Since $H\ge4$ everywhere in the plane,
+$M\le1$. Their $4+2+2=8$ incidences are in distinct cells.
+\end{proof}
