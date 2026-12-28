@@ -1296,6 +1296,63 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def tattler():
+    from itertools import combinations
+    # Distinct leading mark pairs and the singleton activity test.
+    sides=list(combinations(range(4),2))
+    tri=[s for s in sides if 3 not in s]
+    n=0
+    for mask in range(1,64):
+        X=[s for j,s in enumerate(sides) if mask>>j&1]
+        active=set().union(*X)
+        t=all(s in X for s in tri)
+        if len(active)-t<=2:
+            assert (X==tri and 3 not in active) if t else len(X)==1
+            n+=1
+    assert n==7
+    for d in range(2,25):
+        assert max(3,2*(d-1))<2*d
+    print("Appendix JS: only six constant columns and the all-pair tricolour pass the unit test")
+
+
+def bulbul():
+    from itertools import product
+    s,p=(0,),(1,2)
+    D=[(s,p),(p,s)]
+    A=D+D
+    M=[(s,s),(p,p)]
+    def marks(X,w):
+        return sum(all((z==3 and len(t)==1) or z in t
+                       for z,t in zip(w,b)) for b in X)
+    for w in product(range(4),repeat=2):
+        assert marks(D,w)<=1 and marks(A,w)==2*marks(D,w)
+        assert marks(D+M,w)==1
+        if max(w)<3:
+            assert marks(A,w)+2*marks(M,w)==2
+    assert 4+len(D)==len(A+M)
+    for a,full,three in product(range(2),repeat=3):
+        bad=0 if three else 1 if full else 3
+        assert a*bad+three<=2*a*(1-full)+1
+    print("Appendix JR: all eight allowance rows and a sharp two-rectangle packing at price six")
+
+
+def greenshank():
+    from itertools import product
+    # Probe each leading omission count, independently of its multiplicity.
+    cases=0
+    for a,b,c in product(range(9),repeat=3):
+        row=(b+c,a+c,a+b)
+        if any(t%2 for t in row):
+            continue
+        gains=[t//2 for t in row]
+        assert sum(gains)>=2*max(gains)
+        cases+=1
+    assert cases==189
+    table=[[2*(i!=j) for i in range(3)] for j in range(3)]
+    assert sum(map(max,table))==6 and max(map(sum,zip(*table)))==4
+    print("Appendix JQ: 189 even leading triples; independent peak price 6 versus common price 4")
+
+
 def rockfowl():
     # Each four-axis section appears twice in the iterated sum.
     def lift(a):
@@ -12357,6 +12414,9 @@ if __name__ == "__main__":
     frigatebird()
     laughingthrush()
     rockfowl()
+    greenshank()
+    bulbul()
+    tattler()
     linnet()
     kestrel()
     sora()

@@ -346,10 +346,16 @@ import Ternary.WaxbillSharp
 import Ternary.FrigatebirdCredit
 import Ternary.LaughingthrushBest
 import Ternary.RockfowlCost
+import Ternary.GreenshankSeparate
+import Ternary.BulbulSharp
+import Ternary.TattlerMaximum
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Tattler.maximum`: gives the sharp first-surplus ordinary count in the one-exceptional-colour class.
+* `Ternary.Bulbul.compressed`: prices arbitrary mark rearrangements with one exceptional pair colour.
+* `Ternary.Greenshank.peaks`: sums the peak half-multiplicities of independent all-pair groups even without point tests.
 * `Ternary.Rockfowl.sharp_cost`: exact positive-part minimum through dimension six and binomial ranks at equality.
 * `Ternary.Laughingthrush.through5`: the sharp mixed surplus coefficient through five axes.
 * `Ternary.Frigatebird.no_full`: a four-axis price and at most twenty ordinary occurrences at cost 34 without a full mask.

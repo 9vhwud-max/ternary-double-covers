@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12476
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12545
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2035,8 +2035,31 @@ jobs:
           grep -Fxq "'Ternary.Aracari.project_mem' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Woodhen.side_total' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Rockfowl.unit_pair' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 14490
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 14490
+          grep -Fxq "'Ternary.Bulbul.hits_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bulbul.has_mark' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bulbul.small_clean' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bulbul.cross_clean' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bulbul.cross_mixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bulbul.stair_ok' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.pure_lists' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.pure_tail' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.pure_crop' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.star_drop' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.flat_cut' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.top_ge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.height_live' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.different' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenshank.passes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tattler.crop_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tattler.pair_first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tattler.good_letter' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tattler.flat_row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tattler.pair_panel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tattler.pure_stem' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Tattler.stem_pure' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Tattler.stem_panel' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 14582
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 14582
 
   independent-checks:
     runs-on: ubuntu-latest

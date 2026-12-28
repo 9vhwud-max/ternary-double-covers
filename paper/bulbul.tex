@@ -1,0 +1,103 @@
+\clearpage
+\section{Pricing a cover of the marks alone}\label{app:bulbul}
+
+Fix an order of the coordinates. In this section a list is called
+\emph{clean} if it satisfies the following recursive condition.
+At the current coordinate choose one exceptional pair colour $v$.
+Every occurrence with pair colour other than $v$ must have
+an all-pair tail. Singletons are unrestricted. After any of
+the four cuts, the surviving list must again be clean; in
+dimension zero the condition is empty. The exceptional colour
+can depend on the previous cuts. In particular the staircase
+lists of Appendix~\ref{app:greylag} qualify. A simple sufficient
+test on the input is that at any coordinate, among occurrences
+having a singleton later on, at most one pair colour appears.
+Only ordinary occurrences enter this condition.
+
+Write $H_L(w)=\sum_{B\in L}m_B(w)$, and $U_L=\{w:H_L(w)>0\}$.
+All lists may have repetitions.
+
+\begin{theorem}\label{th:bulbul}
+For any mixed cover $(L,M)$ with clean ordinary list $L$,
+let $n=|L|+|M|$ and $N=2^d$.
+\begin{enumerate}
+\item Every list $R$ of proper boxes with
+$U_L\cup U_M\subseteq U_R$ satisfies $|R|\ge N$.
+No inclusion of lists or pointwise covering equation on $R$
+is assumed.
+\item For every window $w$, $H_L(w)\le2(n-N)$. If $L$ is
+nonempty then $n>N$.
+\item If $U_D\subseteq U_L$ and $H_D\le1$ everywhere, then
+$|D|\le n-N$. Thus one can pack arbitrary pairwise disjoint
+mark rectangles inside the ordinary mark region, not only
+rectangles coming from the given list.
+\end{enumerate}
+\end{theorem}
+
+\paragraph{A signed comparison.}
+Let $L$ be any clean even list. Take two lists $R,D$, an
+integer $k\ge0$, and a parameter $a=0$ or $1$. The eligible
+windows are all windows for $a=0$, only nonpoints for $a=1$.
+Set
+\[
+      p(w)=kH_L(w)/2,\qquad z(w)=H_R(w)-H_D(w)-p(w).
+\]
+Each $H_L(w)$ is even, by reducing the ordinary trace sum
+modulo two. Assume
+\[
+ z\ge0,\qquad z\ge1\ \text{on }U_L,\qquad
+ z+h_L\ge1\ \text{on the eligible windows}.
+\]
+Write $b(L,a)=0$ if $L$ contains an all-pair occurrence, and
+$b(L,a)=a$ otherwise. We claim that for every $w$
+\begin{equation}\label{eq:bulbul}
+                  N+|D|+p(w)\le |R|+b(L,a).
+\end{equation}
+
+\begin{proof}
+In dimension zero use $z\ge1$ if $L$ is nonempty and the
+eligible-window test if $L$ is empty and $a=0$. Otherwise
+the unit allowance suffices.
+
+For positive dimension cut the first coordinate. The mark
+counts, hence $z$, descend exactly. Evenness is preserved.
+The letter children inherit the parameter $a$. At the star
+child a failure of the eligible-window inequality can occur
+only when the child has no ordinary mark. By the carry formula
+\eqref{eq:greylag-carry}, every pair colour then has to
+supply a marked tail. Indeed if colour $i$ supplies none,
+the carry modulo two is exactly the child trace parity at
+letter $i$: omitted tails and all singleton tails contribute
+zero modulo two. This parity is zero. Thus the parent second
+bit would be preserved and the test could not fail.
+
+If some colour is missing, use parameter zero at the star.
+If all three occur, use one: an all-pair tail cannot mark a
+window with any star, and two colours have only such tails.
+In this latter case every letter child has an all-pair
+occurrence. The sum of the four child allowances is then at
+most one. When a colour is missing the sum is at most $3a$,
+and at most $a$ if there is a parent all-pair occurrence,
+since it survives at two letters. In every case the sum is
+at most $2b(L,a)+1$.
+
+Use the same tail of $w$ in the four child estimates.
+The four prices sum to at least $2p(w)$, since every ordinary
+mark at $w$ survives in two cuts. Each list length is counted
+twice. Summing and rounding proves \eqref{eq:bulbul}.
+\end{proof}
+
+\paragraph{Three applications.}
+For the first assertion use $k=a=0$ and $D$ empty. The mixed
+equation implies $h_L+H_M\ge1$, so the hypothesis on $R$
+suffices. For the second take $R$ to be the whole input,
+$D$ empty, $k=1$, $a=0$. Every positive $H_L$ is at least two.
+For the last assertion take the same $R$ with $k=a=0$ and
+the proposed packing as $D$. Removing at most one mark from
+a positive $H_L$ leaves at least one.
+
+For sharpness put $s=\{0\}$ and $t=\{1,2\}$. Use two copies
+of both $s\times t$ and $t\times s$, with masks $s\times s$
+and $t\times t$. The two ordinary pair sets are incomparable.
+One copy of each ordinary box forms a packing of size two,
+exactly $6-4$.

@@ -1,0 +1,64 @@
+\clearpage
+\section{Point multiplicities without point tests}\label{app:greenshank}
+
+Here we allow arbitrary overlaps, without the pointwise
+upper bound two. Let $C$ range over a list of groups of
+all-pair boxes, each individually even. Let $M$ be a list
+of arbitrary masks, and write $n=|M|+\sum_C |C|$. Use
+$h_C,m_B$ as in Appendix~\ref{app:greylag}. Write $t_C(x)$
+for the point multiplicity and put
+\[
+ r_C=\max_x\max\{[C\ne\varnothing],t_C(x)/2\},\qquad
+ R=\sum_C r_C,\qquad a=[\text{some group is nonempty}].
+\]
+The maximizing point can be chosen separately in each group.
+
+\begin{theorem}\label{th:greenshank}
+If $\sum_C h_C(w)+\sum_{B\in M}m_B(w)\ge1$ for every window
+with at least one star, then
+\[
+                    2^d+a+R\le n+1 .
+\]
+Thus with any ordinary occurrences, even this relaxed test
+pays the sum of the separate peak half-multiplicities.
+For a single nonempty group at cost at most $2^d+1$ the cost
+is exactly $2^d+1$, the group is an actual partial double
+and its numerical profile belongs to Theorem~\ref{th:tilia}.
+\end{theorem}
+
+\begin{proof}
+In dimension zero, $2R=\sum_C|C|$ and $R\ge a$. Otherwise
+use the four cuts of Appendix~\ref{app:greylag}.
+For any point $(i,x)$ and any one group,
+\[
+              \sum_u t_{C_u}(x)\ge 2t_C(i,x).
+\]
+Every box containing this point survives two cuts with a
+tail containing $x$. All the projected lists are even. Also a
+nonempty group survives at least twice. Hence the four values
+of $r_{C_u}$ sum to at least $2r_C$. Sum this over the groups.
+The star child has no ordinary occurrences, so
+$\sum_{v=0}^2 R_v\ge 2R$ on the letter children alone.
+
+Let $\tau$ be one if some group varies on this coordinate,
+zero otherwise. The activity flags on the letter children
+sum to at least $2a+\tau$: a varying group reaches all
+three. The letter tests pass to the children. Apply induction
+there. On the star child all nonpoint tests still pass; when
+$\tau=0$ all point tests pass there too, by the common-side
+carry argument. Thus its mask cost is at least
+$2^{d-1}-\tau$ by Lemma~\ref{lem:greylag}. Adding gives
+\[
+                  2\cdot 2^d+2a+2R\le 2n+3 .
+\]
+Round down. If $a=1$ and $n\le2^d+1$, necessarily $R=1$.
+Every point multiplicity in the unique nonempty group is even
+and at most two. This gives the claimed application of the
+numerical classification.
+\end{proof}
+
+A common maximizing point would give a weaker price. In one
+dimension use three groups indexed by $i=0,1,2$, each with
+four copies of the pair omitting $i$, and one singleton mask
+to pass the only nonpoint test. Then $R=6$ while at every
+point the combined half-multiplicity is four.

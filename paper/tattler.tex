@@ -1,0 +1,69 @@
+\clearpage
+\section{Exact first-surplus rigidity in any dimension}\label{app:tattler}
+
+\begin{theorem}\label{th:tattler}
+Suppose the ordinary list in a mixed cover is clean in the
+sense of Appendix~\ref{app:bulbul}. If $n\le2^d+1$, the
+ordinary list consists of a common prefix of prescribed
+sides, followed by an all-pair list. In particular it is a
+single panel. The prefix may contain pairs as well as
+singletons. Thus if the list is not a panel,
+$n\ge2^d+2$ under the same cleanliness hypothesis.
+
+For $d\ge1$ the largest ordinary count at $n=2^d+1$ in this
+class is exactly $\max(3,2d)$. For $d\ge2$, attaining this
+count requires every ordinary side to be a pair.
+\end{theorem}
+
+\paragraph{The four costs.}
+Assume the ordinary list is nonempty and the dimension
+positive. After each cut $u$ write $K_u$ for the cost of the
+two projected lists minus $2^{d-1}$, and $a_u$ for the
+indicator that any ordinary occurrence survives. Then
+\[
+  \sum_u K_u=2(n-2^d)\le2,\qquad
+  K_v\ge a_v\quad(v=0,1,2),\qquad K_*\ge a_*-t ,
+\]
+where $t=1$ if the first coordinate uses all three ordinary
+pair colours, and zero otherwise. On letters this follows from
+the exact mixed equation and Theorem~\ref{th:bulbul}. On
+the star use the comparison \eqref{eq:bulbul} at the child
+with $k=1$, $D$ empty and $R$ the projected whole input.
+The proof of that comparison passes precisely the required
+tests with parameter $t$. For a nonempty projected ordinary
+list, choose a window marking some occurrence; by evenness
+the price there is at least one.
+
+If $t=0$, at most two children are active. Any two distinct
+leading sides would activate at least three, since each
+activates a different pair among the four cuts. Thus all
+leading sides agree and each active child has cost surplus
+one. If $t=1$, all three letter children are active. Hence
+the star has no ordinary survivors, and again each letter
+surplus is one. In particular \emph{every} letter child in
+either case has surplus at most one.
+
+\paragraph{Induction.}
+For a common first side, take a letter in it. The entire
+ordinary list survives, so induction gives the asserted form
+with this side prefixed. In the three-colour case every
+ordinary first side is a pair. Each letter child contains
+an all-pair occurrence: at least two colours have only
+all-pair tails. By induction that child has a fixed prefix,
+and every side in that prefix must be a pair because of this
+occurrence. Thus all the children are all-pair lists, and
+so is the original list. The empty list and dimension zero
+are immediate.
+
+\paragraph{The maximum.}
+For an all-pair list apply the dimension maximum of
+Appendix~\ref{app:tilia}. In dimension four replace the
+exceptional nine by eight using Appendix~\ref{app:hillstar},
+since a mixed completion at cost $17$ is required.
+A list which is not all-pair has a constant first side;
+cutting there preserves its length at cost at most
+$2^{d-1}+1$. Induction gives the bound $\max(3,2(d-1))$
+in this case, with the harmless bound three also used at
+dimension zero. This is strictly below $2d$ for $d\ge2$.
+The one-dimensional triangle and the twisted cycles give
+the stated maxima.

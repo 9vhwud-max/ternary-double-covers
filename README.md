@@ -26,6 +26,22 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：第一档盈余时普通盒的精确最大数（[附录 JS](paper/tattler.tex)）
+
+在附录 JR 的例外色条件下，若总费用至多 $2^d+1$，则[普通盒必须共用一个固定前缀，其余每个方向都是双元素侧](Ternary/TattlerPanel.lean)。不是单个这种面板时，盈余至少为 2。
+
+当 $d\ge1$ 且总费用恰为 $2^d+1$ 时，[普通盒数的精确最大值为 $\max(3,2d)$](Ternary/TattlerMaximum.lean)。从二维起，达到最大值时[所有普通盒都只能有双元素侧](Ternary/TattlerRate.lean)。这是附加结构下的任意维定理，不是对无条件猜想的证明。
+
+## 任意维：只保留标记并集也有下界（[附录 JR](paper/bulbul.tex)）
+
+每步允许一种双元素侧颜色的尾部不受限制，另两种颜色的尾部只能有双元素侧。例外色可随已做的切片变化。这个条件包括普通盒的双元素坐标集相互嵌套的情形，也允许[某些不嵌套的实例](Ternary/BulbulSharp.lean)。
+
+对于这类混合覆盖，[即使新盒族只覆盖原标记并集，仍须至少 $2^d$ 个盒子](Ternary/BulbulCompress.lean)。总盈余同时不小于任一窗口普通标记数的一半，也不小于[普通标记区域内任意一族两两不交标记矩形的数量](Ternary/BulbulPacking.lean)。因此非空普通部分强制严格盈余。证明使用[带正负号的两张标记表](Ternary/BulbulAccount.lean)，不要求新盒族继续满足点覆盖方程。
+
+## 不检查任何点，仍可同时控制各组的峰值（[附录 JQ](paper/greenshank.tex)）
+
+允许若干组全双元素侧普通盒，每组在每个点的覆盖次数只须为偶数，无上限。若普通盒非空，仅在带星号的窗口上通过附录 Greylag 的填充测试，就有[总费用至少为 $2^d$ 加各组最大覆盖次数的一半之和](Ternary/GreenshankPeaks.lean)。各组可以在不同点取最大值。单组且只多一个费用单位时，普通盒自动构成[实际的局部双覆盖](Ternary/GreenshankSpectrum.lean)，可直接使用全双元素侧分类。
+
 ## 六维只要有普通盒，最低费用恰为 65（[附录 JP](paper/rockfowl.tex)）
 
 [对相同的 135 个四维切片重新计价](Ternary/RockfowlPrices.lean)，在费用 64 时超出可用预算 16200，除非有满秩掩码。结合附录 JK，得到了[一至六维的精确最低费用 $2^d+1$](Ternary/RockfowlCost.lean)（要求普通部分非空）。此外，[任意维每窗标记次数恒定为 $k$ 的带权盒族](Ternary/RockfowlPascal.lean)在第 $r$ 秩的权重恰为 $k\binom dr$。六维费用 64 只能全为掩码，秩向量是 $(1,6,15,20,15,6,1)$。
@@ -2213,7 +2229,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14490 个声明的公理依赖。12476 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，901 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14582 个声明的公理依赖。12545 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，390 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，912 个仅用 `propext`，11 个仅用 `Quot.sound`，577 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2240,6 +2256,12 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JS](paper/tattler.tex) proves [first-surplus rigidity](Ternary/TattlerPanel.lean) and the [sharp ordinary count](Ternary/TattlerMaximum.lean) in every dimension under that colour condition.
+
+[Appendix JR](paper/bulbul.tex) gives [signed prices](Ternary/BulbulAccount.lean), [compression](Ternary/BulbulCompress.lean) and [packing](Ternary/BulbulPacking.lean) with an exceptional pair colour.
+
+[Appendix JQ](paper/greenshank.tex) bounds [independent peak multiplicities without point tests](Ternary/GreenshankPeaks.lean) and recovers the [partial-double spectrum at unit surplus](Ternary/GreenshankSpectrum.lean).
 
 [Appendix JP](paper/rockfowl.tex) gives [the exact positive-part minimum through six dimensions](Ternary/RockfowlCost.lean) and a [binomial identity in arbitrary dimension](Ternary/RockfowlPascal.lean).
 
