@@ -1,0 +1,39 @@
+\clearpage
+\section{A four-axis price theorem without word hypotheses}\label{app:trogon}
+
+A partial assignment prescribes distinct coordinates, by a
+letter or a star. A full assignment prescribes all four.
+Here is a second criterion for the single-star conclusion
+of Appendix~\ref{app:songlark}.
+
+\begin{theorem}\label{th:trogon}
+Assign a nonnegative integer $p$ to every partial assignment
+on four coordinates, independently of order. Require the
+following only at assignments containing at least one star.
+\begin{enumerate}
+\item On prescribing any unassigned coordinate, the sum
+of the four child prices is twice the current price.
+\item At a full assignment of price zero, there is a star
+such that replacing it by any letter gives price at least two.
+\end{enumerate}
+Then $p(i=*)\ge6$ for some coordinate $i$.
+\end{theorem}
+
+\begin{proof}
+Consider the array of full assignments. On a line with
+one other fixed star and two fixed letters, the total of
+the four prices is even by splitting. This gives the parity
+of each panel against both its neighbours. The second
+hypothesis gives the zero rule for the panels and three-star
+lines. At the centre either the price is positive or the
+second hypothesis produces a positive price on a three-star
+line. Thus Appendix~\ref{app:baldibis} gives a face of total
+price above $40$. By splitting three times, its total price
+is $8p(i=*)$. Integrality proves the claim.
+\end{proof}
+
+In contrast to Appendix~\ref{app:riflebird}, we did not
+require any arrows, common word family or lower bound on
+the prices of live partial assignments. The replacement
+condition at zero is essential to this argument; a witness
+of each colour alone is not a price bound.

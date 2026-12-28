@@ -1,0 +1,36 @@
+\clearpage
+\section{A two-unit allowance on a closed four-set}\label{app:fishowl}
+
+\begin{theorem}\label{th:fishowl}
+In an even filled list on $d$ coordinates, take a set of four
+coordinates with no outgoing three-colour arrow, with the
+remaining mixed axes ranked in triples. Then for at least one
+of the four coordinates $i$ the number of ordinary and mask
+occurrences with a singleton side at $i$ is at least
+\[
+                             2^{d-1}-2.
+\]
+\end{theorem}
+
+\begin{proof}
+Use the shifted price of Appendix~\ref{app:songlark} on all
+partial assignments of the named axes:
+\[
+                  p(X)=s(X)+m(X)+2^{4-|X|}-2^{d-|X|}.
+\]
+It is nonnegative on full assignments by
+Appendix~\ref{app:broadbill}. Since all terms separately obey
+the splitting law, this propagates to partial assignments,
+and splitting is exact even if the formula is implemented
+by natural-number subtraction. Prices are order independent.
+
+At a full assignment of price zero the surviving count is
+$2^{d-4}-1$. Appendix~\ref{app:goawaybird} gives three
+replacements with surviving count at least $2^{d-4}+1$,
+hence with price at least two. Apply
+Appendix~\ref{app:trogon} to get $p(i=*)\ge6$.
+The shift at this assignment is $8-2^{d-1}$, as required.
+\end{proof}
+
+The four named axes need not all be mixed. No bound on
+the number of arrows from outside into them has been used.

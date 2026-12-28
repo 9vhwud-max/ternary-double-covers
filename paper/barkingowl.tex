@@ -1,0 +1,49 @@
+\clearpage
+\section{One terminal four below arbitrarily many triples}\label{app:barkingowl}
+
+\begin{theorem}\label{th:barkingowl}
+Let $(A,M)$ be even and filled. Rank the rich coordinates by
+nonnegative integers so that for every three-colour arrow
+between rich coordinates the target has no higher rank than
+the source. Suppose rank zero has at most four members, and
+each positive rank has at most three. Then
+\[
+                       |A|+|M|\ge 2^d+[A\ne\varnothing].
+\]
+In particular any double cover with such a ranking has
+strictly more than $2^d$ occurrences.
+\end{theorem}
+
+\begin{proof}
+First impose this ranking on all mixed axes instead of just
+the rich ones. If the bottom rank has at most three members
+use Appendix~\ref{app:jackdaw}. Otherwise name its four
+members. It is closed since every target is mixed and arrows
+cannot increase rank. The remaining mixed axes are ranked in
+triples. By Appendix~\ref{app:fishowl} there is a bottom
+coordinate $i$ with star surplus at least $-2$.
+
+After any cut at $i$ each rank has at most three members:
+witnesses lift and the deleted axis is no longer available.
+Thus all letter children pass the strict bound by
+Appendix~\ref{app:jackdaw}. In the tricoloured case all
+three are active, giving a sum of surpluses at least
+$3-2=1$. If a colour is missing the star child also passes
+all tests, and at least two children are active. The
+integral surplus of the parent is therefore positive.
+
+To rank only rich axes, apply the light-cut induction of
+Appendix~\ref{app:scops}. The full rank condition on rich
+axes is hereditary under each ordinary projection, since
+both richness and arrows lift, and the supplementary masks
+used for a light cut change neither. If there is no light
+mixed axis then every mixed axis is rich and the preceding
+argument applies.
+\end{proof}
+
+Unlike Appendix~\ref{app:scops}, this result permits
+arbitrarily many rich axes. Arrows from different upper
+levels may have the same target in the bottom rank; the
+proof does not separate the boxes into independent blocks.
+The theorem makes no assertion for two ranks of size four,
+or for a rank containing five axes.

@@ -1,0 +1,40 @@
+\clearpage
+\section{A common replacement direction for every deficit}\label{app:goawaybird}
+
+\begin{theorem}\label{th:goawaybird}
+Let $A$ be even and $(A,M)$ filled. Choose any set $I$ of
+coordinates with no outgoing three-colour arrow, whose
+complement has a ranking of its mixed coordinates in
+blocks of at most three. Put $r=d-|I|$. For any assignment
+$X$ to $I$, if fewer than $2^r$ occurrences mark $X$, then
+there is a star $i$ of $X$ such that all three replacements
+of that \emph{same} star by a letter have at least $2^r+1$
+marked occurrences each.
+\end{theorem}
+
+\begin{proof}
+In fact only tests agreeing with $X$ and tests with a free
+star need pass. There are no ordinary survivors, by
+Appendix~\ref{app:broadbill}. Delete the assigned entries in
+any order. Tests with a free star still pass after every
+step, regardless of agreement: any loss on deleting a star
+would exhibit an arrow leaving the assigned set. Closure,
+evenness and the ranking on the free axes persist.
+
+Some step must lose a test agreeing with the residual
+assignment. Otherwise the final lists would be filled,
+and Appendix~\ref{app:jackdaw} gives at least $2^r$
+survivors. Choose the first such step. It is not a letter
+cut, which preserves agreeing tests. Immediately before
+this step all hypotheses of Appendix~\ref{app:fernbird}
+hold: in particular the survivor count of ordinary boxes
+is still zero after imposing the remaining assignment.
+This gives three letter replacements of the indicated star
+with the claimed counts. Lifting through the preceding
+deletions preserves those counts and the identity of the
+changed coordinate.
+\end{proof}
+
+There is no bound on the size of $I$. The ranking assumption
+concerns the outside only. In particular this replacement
+law holds even with $I$ the set of all axes.

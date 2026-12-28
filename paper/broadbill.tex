@@ -1,0 +1,45 @@
+\clearpage
+\section{Cutting a closed set above a ranked remainder}\label{app:broadbill}
+
+Let $X$ be an assignment of cuts on a set $I$ of distinct
+axes. Write $s(X),m(X)$ for the numbers of ordinary and
+mask occurrences marking the assignment, $r=d-|I|$. Call
+an axis outside $I$ free. A window agrees with $X$ if it
+has the prescribed entries on $I$.
+
+\begin{theorem}\label{th:broadbill}
+Let $A$ be even. Suppose that no three-colour arrow goes
+from $I$ to a free axis, that the free mixed axes are ranked
+in triples, and that $(A,M)$ passes all agreeing tests with
+at least one free star. Then
+\[
+                s(X)+m(X)+1\ge 2^r+[s(X)>0].
+\]
+If moreover some auxiliary list $B$ has odd mark count at
+an agreeing window, even count at every agreeing window with
+a free star, and positive ordinary support at every agreeing
+odd window, then $s(X)+m(X)\ge 2^r+1$.
+\end{theorem}
+
+\begin{proof}
+Delete prescribed positions one by one. A letter cut retains
+the required tests. On deleting a star, a lost test having
+a free star would imply an arrow to that free axis by
+Appendix~\ref{app:hoopoe}. Arrows and singleton witnesses in
+the remaining coordinates lift to the preceding list. Thus
+closure and the ranking persist; evenness also persists.
+
+Cut the auxiliary list by the same entries. The ordinary
+and auxiliary mark counts on agreeing windows are unchanged
+on the corresponding residual windows. In particular the
+auxiliary odd witness survives. At the end, the ordinary and
+mask list lengths are $s(X)$ and $m(X)$, all nonpoint tests
+pass and the mixed axes have a ranking in triples.
+Appendix~\ref{app:jackdaw} gives the first inequality.
+With the auxiliary witness apply Appendix~\ref{app:treecreeper}
+instead.
+\end{proof}
+
+This allows arbitrarily many mixed axes outside the cut set.
+A deficit requires that no ordinary box survive and the mask
+count be exactly one below $2^r$.

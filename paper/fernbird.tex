@@ -1,0 +1,47 @@
+\clearpage
+\section{The common parity of a lost star}\label{app:fernbird}
+
+Keep the closed set and ranked remainder of
+Appendix~\ref{app:broadbill}. Strengthen the test assumption:
+every window with a free star passes, even without agreement.
+Distinguish one assigned star $i$; the other assigned entries
+are $Y$. Suppose all windows agreeing with $i=*,Y$ pass,
+but deleting the star at $i$ loses an agreeing test.
+Suppose also that no ordinary occurrence marks $i=*,Y$.
+
+\begin{lemma}\label{th:fernbird}
+For each letter $v$, at least $2^r+1$ ordinary and mask
+occurrences together mark $i=v,Y$, where $r$ is the number
+of free axes.
+\end{lemma}
+
+\begin{proof}
+Work after projecting out $i$. Let $S$ be the ordinary
+singleton section and $B_a$ the ordinary section from pairs
+omitting $a$. For an agreeing residual window $w$ let $H$ be
+the sum of the intersection volumes of all three $B_a$ with
+$w$. We have $c_S(w)=0$ by the no-survivor assumption.
+For each $a$, the total volume in the corresponding letter
+section is $H$ minus the contribution of $B_a$ plus the
+contribution of singletons of letter $a$. The latter is even,
+as is the total, by evenness of the ordinary list. Therefore
+\[
+                        c_{B_a}(w)\equiv H\pmod2
+                   \qquad (a=0,1,2).
+\]
+
+At a lost window, the mask marks are unchanged and absent.
+The ordinary volume before deletion of the star is the
+volume for $S$ plus $2H$. As there are no ordinary marks
+on either side, loss means the second binary digit changes
+from one to zero, forcing $H$ odd.
+
+Whenever $H$ is odd, all three pair colours have a mark.
+Thus every letter child has an ordinary mark. Furthermore
+$w$ cannot have a free star: such marks in all three colours
+would produce an outgoing arrow from $i$ to that free axis.
+Consequently $B_0$ gives the auxiliary witness required by
+Appendix~\ref{app:broadbill} for every letter child at once.
+The tests with free stars pass in each such child by letter
+restriction. The result follows.
+\end{proof}

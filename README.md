@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
-**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。这个条件与下面的投影图条件不同。
+**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。更强地，若三色箭头不升层，允许一个底层四轴块和任意多个上层三轴块，仍有[严格下界](Ternary/BarkingowlMain.lean)。这个条件与下面的投影图条件不同。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
@@ -27,6 +27,42 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维：一个底层四轴块加任意多个上层三轴块（[附录 KW](paper/barkingowl.tex)）
+
+只对富轴排名。三色箭头指向同层或更低层，底层至多四轴，其他每层至多三轴，层数不限。此时普通盒和掩码盒合计[至少有 $2^d+[A\ne\varnothing]$ 个](Ternary/BarkingowlMain.lean)，故精确双覆盖严格超过 $2^d$。允许跨层指向同一底层坐标，不要求盒族分块独立。这里是三色箭头图，不是奇偶投影图。
+
+## 封闭四轴块的实际星号切片至多亏二（[附录 KV](paper/fishowl.tex)）
+
+将附录 KU 的共同替换方向代入附录 KQ 定价定理。在外部混合轴按三轴分层时，即使它们任意指向封闭四轴块，也[总有一个块内方向的普通盒与掩码盒的单元素侧数之和至少为 $2^{d-1}-2$](Ternary/FishowlExit.lean)。
+
+## 任意大小封闭集：每个亏损都有共同的替换方向（[附录 KU](paper/goawaybird.tex)）
+
+取一个没有向外三色箭头的坐标集 I，外部 r 维的混合轴按每层至多三轴排列。若某个赋值的幸存盒不足 $2^r$，则[一定能找到同一个星号，换成任一字母都有至少 $2^r+1$ 个幸存盒](Ternary/GoawaybirdFirst.lean)。I 本身没有大小限制。证明沿任意删除顺序定位第一个相合测试丢失的步骤。
+
+## 同一丢失窗口的三色奇偶性（[附录 KT](paper/fernbird.tex)）
+
+在附录 KS 的封闭性和外部排名条件下，若没有普通盒幸存、删星前所有相合测试以及带自由星号的测试均通过、删星后有相合测试丢失，则三个双元素颜色的标记数具有相同的奇偶性，在丢失处同时为奇。任选一个颜色都能给三个字母切片提供同一个奇偶支撑，故[各切片至少有 $2^r+1$ 个幸存盒](Ternary/FernbirdHigh.lean)。
+
+## 封闭坐标集之外允许任意多层三轴块（[附录 KS](paper/broadbill.tex)）
+
+固定一组不向外发出三色箭头的坐标，外部混合轴只要求按每层至多三轴排列。若通过所有与赋值相合且在外部有星号的测试，剩余 r 维的幸存盒[至少有 $2^r-1$ 个](Ternary/BroadbillTotal.lean)，亏损时不能有普通盒幸存。若还携带奇偶支撑，下界提高到 $2^r+1$。
+
+## 奇偶支撑补回全部点测试的豁免（[附录 KR](paper/treecreeper.tex)）
+
+只要求普通盒族为偶、混合轴按每层至多三轴向下排列、通过全部非点窗口测试。若存在辅助盒族 B，其标记数在非点窗口全偶、在至少一个点为奇，且每个奇点都被普通盒覆盖，那么[普通盒和掩码盒合计至少有 $2^d+1$ 个](Ternary/TreecreeperStrict.lean)。关键是每个方向都至少有两个字母切片继承这种支撑。
+
+## 四轴星号定价：不再预设箭头数（[附录 KQ](paper/trogon.tex)）
+
+只在含星号的赋值上要求价格守恒。如果任意零价的完整星号窗口都能选一个星号，换成任一字母均达到二价，则[某轴的单星价格至少为 6](Ternary/TrogonSix.lean)。无需给出共同词族，也不要求每个轴有两个目标。应用时仍须验证实际覆盖的零价替换条件。
+
+## 四个三元立方体的联合定价（[附录 KP](paper/baldibis.tex)）
+
+将四维星号窗口按星号个数分层。假设双星格与相邻单星线合计偶价，双星或三星零价格都能退去一个星号得到三个至少二价的邻居，且三星或四星中至少有一个正价格。则[四张星号面的总价不可能分别都不超过 40](Ternary/BaldibisPrices.lean)。双星层的每个半价项在两次计数中精确抵消。
+
+## 三元方阵的高价整线界（[附录 KO](paper/poliolimnas.tex)）
+
+在总价至多 40 的三维三元数组中，有 h 个单元的价格至少为 2。若 L 条坐标线上的三个单元全都达到这一价格，则 [`4L ≤ 3h+3`](Ternary/PoliolimnasLanes.lean)。证明只需对三张九格切片的三个计数查表，避免了枚举整个价格数组。
 
 ## 任意维：至多四个富轴的严格下界（[附录 KN](paper/scops.tex)）
 
@@ -2355,7 +2391,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15085 个声明的公理依赖。12924 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，442 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，968 个仅用 `propext`，11 个仅用 `Quot.sound`，586 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15205 个声明的公理依赖。13022 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，448 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，978 个仅用 `propext`，11 个仅用 `Quot.sound`，592 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2382,6 +2418,24 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KW](paper/barkingowl.tex) proves [strictness for one terminal four and arbitrarily many upper triples](Ternary/BarkingowlMain.lean).
+
+[Appendix KV](paper/fishowl.tex) obtains [a two-unit star allowance with a ranked remainder](Ternary/FishowlExit.lean).
+
+[Appendix KU](paper/goawaybird.tex) finds [one star with three strict replacements at every deficit](Ternary/GoawaybirdFirst.lean).
+
+[Appendix KT](paper/fernbird.tex) uses [one parity witness to protect all three letters](Ternary/FernbirdHigh.lean).
+
+[Appendix KS](paper/broadbill.tex) carries [parity support across a closed set of cuts](Ternary/BroadbillTotal.lean).
+
+[Appendix KR](paper/treecreeper.tex) proves [strictness with a parity support and exempt points](Ternary/TreecreeperStrict.lean).
+
+[Appendix KQ](paper/trogon.tex) forces [a price of at least six without arrow hypotheses](Ternary/TrogonSix.lean).
+
+[Appendix KP](paper/baldibis.tex) combines [six panels and four line budgets](Ternary/BaldibisPrices.lean).
+
+[Appendix KO](paper/poliolimnas.tex) bounds [lines of high cells](Ternary/PoliolimnasLanes.lean).
 
 [Appendix KN](paper/scops.tex) forces [at least five rich axes in any failure of strictness](Ternary/ScopsRich.lean).
 

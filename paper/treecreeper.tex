@@ -1,0 +1,44 @@
+\clearpage
+\section{A parity support that pays for exempt points}\label{app:treecreeper}
+
+For a list $B$ write $c_B(w)$ for its number of marked
+occurrences at window $w$, with multiplicities. Recall that
+nonpoint windows have at least one star. Say $B$ gives a
+\emph{parity support} for $A$ if $c_B$ is odd somewhere,
+is even on every nonpoint window, and $c_A(w)>0$ wherever
+$c_B(w)$ is odd. This definition does not require $B$ to
+be part of $A$.
+
+\begin{theorem}\label{th:treecreeper}
+Suppose $A$ is even and its mixed coordinates are ranked in
+blocks of at most three as in Appendix~\ref{app:jackdaw}.
+If $(A,M)$ passes every nonpoint test and $A$ admits a
+parity support, then
+\[
+                       |A|+|M|\ge 2^d+1 .
+\]
+\end{theorem}
+
+\begin{proof}
+On any coordinate line of four windows, the sum of the
+four $c_B$ counts is even: each box contributes twice or
+not at all. Starting at an odd window, the star child has
+even count, so exactly two letter children have odd count.
+In both corresponding sections the restricted list $B$
+gives a parity support. This holds in every direction,
+not just one picked before seeing the odd window.
+
+Induct on dimension. If no mixed coordinate is present,
+$A$ is nonempty and Appendix~\ref{app:jay} applies. Otherwise
+use the mixed pivot of Appendix~\ref{app:jackdaw}, whose
+star child has surplus at least $-1$ since it is active.
+All letter children inherit the hypotheses about ranks,
+evenness and nonpoint tests. The two with a parity support
+have surplus at least one each by induction. In the
+tricoloured case the remaining letter child is active and
+has nonnegative surplus by Appendix~\ref{app:jackdaw}.
+Otherwise that child may have surplus $-1$, but the star
+child passes all tests and has surplus at least one.
+In either case the sum of the four surpluses is positive.
+It equals twice the integral parent surplus.
+\end{proof}

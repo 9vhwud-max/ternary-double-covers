@@ -1,0 +1,41 @@
+\clearpage
+\section{High lines in the ternary part of a star face}\label{app:poliolimnas}
+
+We give a second way of forcing a large star price, this time
+without assuming a common word family for all the faces. Its
+local input is a bound on lines consisting entirely of expensive
+cells.
+
+\begin{lemma}\label{th:poliolimnas}
+In a three-dimensional ternary array of nonnegative integers
+of sum at most $40$, let $L$ count the coordinate lines whose
+three entries are all at least two. If $h$ is the number of
+entries at least two, then
+\[
+            4L\le 3h+3\le 3\sum_x \lfloor p(x)/2\rfloor+3.
+\]
+\end{lemma}
+
+\begin{proof}
+Mark the $h\le20$ entries. In a ternary square with $a$ marks,
+$r$ completely marked rows and $c$ completely marked columns
+we have $3(r+c)-rc\le a$. This gives the following upper bound
+$b(a)$ on $r+c$:
+\[
+\begin{array}{c|rrrrrrrrrr}
+ a&0&1&2&3&4&5&6&7&8&9\\ \hline
+ b(a)&0&0&0&1&1&2&2&3&4&6 .
+\end{array}
+\]
+Partition the cube into three parallel squares with $a_0,a_1,a_2$
+marks. The transverse lines contribute at most $\min_i a_i$.
+For $0\le a_i\le9$ with $\sum_i a_i\le20$, substitution in the
+table gives
+\[
+          4\bigl(\min_i a_i+\textstyle\sum_i b(a_i)\bigr)
+                     \le 3\textstyle\sum_i a_i +3 .
+\]
+The Lean proof checks this last inequality on the three small
+integer arguments, not on the arrays. Each marked cell contributes
+at least one to the sum of the half prices, as claimed.
+\end{proof}

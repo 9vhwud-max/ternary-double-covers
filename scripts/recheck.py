@@ -1296,6 +1296,125 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def barkingowl():
+    from itertools import product
+    n=0
+    for a in product(range(5),repeat=4):
+        if a[0]!=4 or max(a[1:])>3:
+            continue
+        for b in product(*(range(t+1) for t in (3,)+a[1:])):
+            assert max(b)<=3
+            n+=1
+    assert n==4000
+    print("Appendix KW: induced rank counts after one bottom cut",n)
+
+
+def fishowl():
+    for d in range(4,201):
+        shift=lambda t: 2**(4-t)-2**(d-t)
+        for t in range(4):
+            assert 4*shift(t+1)==2*shift(t)
+        assert 2**(d-4)-1+shift(4)==0
+        assert 2**(d-4)+1+shift(4)==2
+        assert 6-shift(1)==2**(d-1)-2
+    print("Appendix KV: closed four-set prices checked in dimensions 4 to 200")
+
+
+def goawaybird():
+    from itertools import product,permutations
+    n=0
+    for w in product(range(4),repeat=4):
+        for k,x in enumerate(w):
+            if x!=3:
+                continue
+            for p in permutations(range(4)):
+                for y in range(3):
+                    a=list(w)
+                    a[k]=y
+                    b=[w[i] for i in p]
+                    b[p.index(k)]=y
+                    assert [a[i] for i in p]==b
+                    n+=1
+    assert n==4*64*24*3
+    print("Appendix KU: checked replacement orders",n)
+
+
+def fernbird():
+    from itertools import product
+    n=0
+    for a in product(range(8),repeat=3):
+        h=sum(a)
+        if any((h-x)%2 for x in a):
+            continue
+        assert all(x%2==h%2 for x in a)
+        for s in range(0,16,4):
+            if (s+2*h)//2%2:
+                assert all(x%2 for x in a)
+                n+=1
+    print("Appendix KT: parity losses",n,"in three colour volumes through seven")
+
+
+def broadbill():
+    from itertools import product
+    marks=[{i,3} for i in range(3)]+[set(range(3))-{i} for i in range(3)]
+    n=0
+    for b in product(marks,repeat=3):
+        for w in product(range(4),repeat=3):
+            if not all(x in s for x,s in zip(w,b)):
+                continue
+            assert w[0] in b[0] and w[1] in b[1] and w[2] in b[2]
+            n+=1
+    assert n==6**3*8
+    print("Appendix KS: joint three-cut incidence count",n)
+
+
+def treecreeper():
+    from itertools import product
+    gains=[]
+    for a in product((0,1),repeat=3):
+        if not any(a) or sum(a)%2:
+            continue
+        assert sum(a)==2
+        for k in (0,1):
+            gains.append(sum(1 if i else k-1 for i in a)+1-2*k)
+    assert set(gains)=={1,2}
+    print("Appendix KR: protected splits",len(gains),"minimum aggregate surplus",min(gains))
+
+
+def trogon():
+    from itertools import product
+    from collections import Counter
+    U=list(product(range(4),repeat=4))
+    hist=Counter(x.count(3) for x in U)
+    assert [hist[i] for i in range(5)]==[81,108,54,12,1]
+    for i in range(4):
+        face=Counter(x.count(3) for x in U if x[i]==3)
+        assert [face[k] for k in range(1,5)]==[27,27,9,1]
+    print("Appendix KQ: multiplicities",dict(sorted(hist.items())))
+
+
+def baldibis():
+    for v in range(41):
+        low=2*(v%2)+6*v+8*(v==0)
+        assert low>=8+4*(v//2)
+    for k in range(81):
+        for w in range(54):
+            if 72<=6*w+4*k:
+                assert 408+4*k+9*w>=480+3*w
+    print("Appendix KP: panel and line charges",8*54-4*6,2*12*3)
+
+
+def poliolimnas():
+    from itertools import product
+    b=[]
+    for a in range(10):
+        b.append(max(r+c for r,c in product(range(4),repeat=2) if 3*(r+c)-r*c<=a))
+    assert b==[0,0,0,1,1,2,2,3,4,6]
+    gaps=[4*(min(p)+sum(b[x] for x in p))-3*sum(p) for p in product(range(10),repeat=3) if sum(p)<=20]
+    assert max(gaps)==3
+    print("Appendix KO: slice triples",len(gaps),"maximum additive term",max(gaps))
+
+
 def scops():
     from itertools import product
     cases=0
@@ -12921,6 +13040,15 @@ if __name__ == "__main__":
     songlark()
     littleauk()
     scops()
+    poliolimnas()
+    baldibis()
+    trogon()
+    treecreeper()
+    broadbill()
+    fernbird()
+    goawaybird()
+    fishowl()
+    barkingowl()
     linnet()
     kestrel()
     sora()

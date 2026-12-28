@@ -370,10 +370,28 @@ import Ternary.CisticolaExpense
 import Ternary.SonglarkRelease
 import Ternary.LittleaukMixed
 import Ternary.ScopsRich
+import Ternary.PoliolimnasLanes
+import Ternary.BaldibisPrices
+import Ternary.TrogonSix
+import Ternary.TreecreeperStrict
+import Ternary.BroadbillTotal
+import Ternary.FernbirdHigh
+import Ternary.GoawaybirdFirst
+import Ternary.FishowlExit
+import Ternary.BarkingowlMain
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Barkingowl.ordered`: allow a terminal rank of four rich axes below any number of triples.
+* `Ternary.Fishowl.exit_price`: prove the two-unit allowance on a closed four-set with a ranked remainder.
+* `Ternary.Goawaybird.burst`: force three strict replacements for every deficient assignment on a closed set.
+* `Ternary.Fernbird.three_prices`: use one set of parity witnesses for the three letter replacements.
+* `Ternary.Broadbill.funded`: carry parity support through a closed set while ranking only the remainder.
+* `Ternary.Treecreeper.firm`: restore strict surplus with nonpoint tests and a nontrivial parity support.
+* `Ternary.Trogon.sixth`: replace arrow conditions by pricing three neighbours of each zero.
+* `Ternary.Baldibis.forbidden`: bound four star faces by charging all six intervening panels.
+* `Ternary.Poliolimnas.full_line_price`: control all high ternary lines inside a one-star face.
 * `Ternary.Scops.four_rich`: strictness with at most four rich coordinates, in any dimension.
 * `Ternary.Littleauk.at_most_four`: prove strictness with four unrestricted mixed coordinates.
 * `Ternary.Songlark.release`: four mixed axes with two targets each admit a star of deficit at most two.

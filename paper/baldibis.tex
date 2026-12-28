@@ -1,0 +1,58 @@
+\clearpage
+\section{Charging each panel to its two adjacent cubes}\label{app:baldibis}
+
+We relate four ternary cubes of prices, one for each choice
+of the single star among four coordinates. The remaining
+cells with more than one star form six square panels, four
+lines and one central cell. An incidence between a cube
+and one of its panels pairs each panel cell with the line
+of three cells obtained by changing the new star to a letter.
+
+\begin{lemma}\label{th:baldibis}
+Suppose all prices are nonnegative integers.
+\begin{enumerate}
+\item Each panel entry and its corresponding line in either
+incident cube have even total price.
+\item For each zero on a panel or a three-star line, at least
+one of its stars can be changed to a letter in all three ways
+with all three resulting prices at least two.
+\item Some cell with at least three stars has positive price.
+\end{enumerate}
+Then for some coordinate the total cost of cells starred on
+that coordinate exceeds $40$.
+\end{lemma}
+
+\begin{proof}
+Suppose otherwise. Write $T_t$ for the total price at cells
+with exactly $t$ stars, $E_t$ for the sum there of the prices
+divided by two and rounded down cell by cell. A cube of mass
+$Q$ can pay its three incidences with a budget equal to six
+plus three times the sum of $Q$ and the three panel masses.
+In fact, charge each panel cell of price $v$ the amount
+\[
+             (v\bmod 2)+3v+8[\text{entire line high}]
+\]
+at each incidence. The parity terms sum to at most three
+times the number of odd entries in the cube. The high-line
+terms sum to at most six times its sum of half prices plus
+six by Appendix~\ref{app:poliolimnas}, since $Q\le40$.
+Together these cost at most $3Q+6$ before adding the panel
+mass terms.
+
+Combining both incidences gives at least $8+4\lfloor v/2\rfloor$
+per cell: use the required high line for $v=0$, and otherwise
+the parity and mass terms suffice. With $54$ panel entries
+and four budgets,
+\[
+              408+4E_2\le3(T_1+2T_2).
+\]
+A three-star cell of price $v$ contributes $3v$ and can
+also borrow the half prices of its nine panel neighbours.
+The sum is at least three, by the zero rule. Each panel
+cell is used twice, so doubling this estimate gives
+\[
+             72\le 6T_3+4E_2 .
+\]
+Thus $480\le 3T_1+6T_2+6T_3$. But the four assumed caps give
+$3T_1+6T_2+9T_3+12T_4\le480$, contrary to $T_3+T_4>0$.
+\end{proof}
