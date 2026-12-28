@@ -338,10 +338,16 @@ import Ternary.GalahSeventyNine
 import Ternary.DarterRange
 import Ternary.HillstarSlope
 import Ternary.KokakoBound
+import Ternary.WoodhenPrice
+import Ternary.BramblingSeventeen
+import Ternary.AracariThrough
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Aracari.through6`: all mixed costs are at least 64 in dimension six. A full mask at equality forces an empty ordinary list.
+* `Ternary.Brambling.seventeen`: paired four-axis prices 282 and 888 and a mixed coefficient of seventeen.
+* `Ternary.Woodhen.price4`: count ordinary square incidences once at tight directions and reduce both local prices.
 * `Ternary.Kokako.bound`: the exact minimum with ordinary boxes and the mask ranks at the floor.
 * `Ternary.Hillstar.best`: determine the exact mixed surplus rates on one to four axes.
 * `Ternary.Darter.size9`: raise the bound to 519 in dimension nine and propagate through dimension sixteen.

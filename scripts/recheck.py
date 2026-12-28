@@ -1296,6 +1296,89 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def aracari():
+    def lift(p):
+        # Arbitrary row on the five-axis restrictions.
+        return tuple((6-i)*(p[i] if i<len(p) else 0) +
+                     (2*i*p[i-1] if 0<i<=len(p) else 0) for i in range(7))
+    P=lift((125,162,178,156,96))+lift((250,236,184,96))
+    Q=lift((275,358,404,392,352,320))+lift((520,512,448,384,384))
+    H=lift((3,2))+lift((6,))
+    V=tuple(j<<i for j in (1,2) for i in range(7))
+    assert all(x%2==0 for x in P+Q)
+    assert tuple(960-p//2-5*h-15*v for p,h,v in zip(P,H,V)) == (
+        480,320,180,72,0,0,0, 0,0,0,24,96,0,-960)
+    assert tuple(1920-q//2-10*h for q,h in zip(Q,H)) == (
+        915,590,316,120,0,0,0, 0,0,0,0,0,0,1920)
+    assert 4230*9+5*108+15*1458==960*63
+    assert 13320*9+10*108==1920*63
+    assert 18*5 < 18*10
+    print("Appendix JK: the mixed six-axis floor is 64; equality with a full mask is all-mask")
+
+
+def brambling():
+    # Check the two four-axis roundings without using any external solver.
+    def audit():
+        for a in range(0,12,2):
+            for b in range(11):
+                for c in range(13):
+                    for v in range(9):
+                        if 2*a+2*b+c+2*v!=12 or (a+2*b+4*c+4*v)%8!=2:
+                            continue
+                        for t in range(21):
+                            for w in range(18):
+                                if 9*a+12*b+13*c+9*t+18*v+12*w<162:
+                                    continue
+                                if 3*a+2*b>=6:
+                                    assert 25*a+28*b+22*c+12*t+34*v+16*w>=282
+                                slack=130-a-2*b-4*c-4*v-8*t-8*w
+                                if slack<0 or slack%16 or t+6*(slack//16)>24:
+                                    continue
+                                for s in range(0,a+1,2):
+                                    if s==0 and b==1:
+                                        continue
+                                    assert 52*a+3*s+62*b+52*c+40*t+76*v+48*w+3*slack>=888
+    audit()
+    locks = []
+    for a in range(26):
+        for b in range(42):
+            for v in range(5,17):
+                k=995-39*a-24*b-59*v
+                if k<0 or k%46:
+                    continue
+                w=k//46
+                j=121-2*a-4*b-v-2*w
+                if j>=0 and j%8==0 and a+2*v+w>=20 and 8*a+6*b+9*v+9*w>=195:
+                    locks.append((a,b,v,w))
+    assert locks == [(0,10,5,10)]
+    print("Appendix JJ: rounded prices 282, 888 and the five-axis equality row",locks[0])
+
+
+def woodhen():
+    # Relaxation before the reverse-cut argument. Only low ranks
+    # and volume modulo eight; a counts points with multiplicity.
+    bad = []
+    for d in (3,4):
+        for a in range(0,6,2):
+            for b in range(7):
+                if 3*a+2*b<6:
+                    continue
+                for v in range(6):
+                    for c in range(12):
+                        if (a+2*b+4*c+4*v-2*3**d)%8:
+                            continue
+                        left=3*d*a+(2*d+4)*b+12*v
+                        if left+6*c<18*d<=left+8*c:
+                            bad.append((d,a,b,c,v))
+                            if 3*a+2*b==6:
+                                assert 4*b+7*c+12*v<12*d
+                            else:
+                                assert 3*a+2*b==10 and b+2*c+3*v<=2*d
+    assert sorted(bad)==[(3,2,0,5,0),(3,2,2,2,0),(4,0,3,5,0),
+                         (4,2,0,5,1),(4,2,0,6,0),(4,2,2,3,0)]
+    print("Appendix JI: the two incidence bounds exclude all six low-rank exceptions")
+
+
 def kokako():
     # Order: volume, triangle lift, negative cap lift, tariff lift,
     # the fifteen sharp prices, and the unsliced triangle.
@@ -12159,6 +12242,9 @@ if __name__ == "__main__":
     darter()
     hillstar()
     kokako()
+    woodhen()
+    brambling()
+    aracari()
     linnet()
     kestrel()
     sora()

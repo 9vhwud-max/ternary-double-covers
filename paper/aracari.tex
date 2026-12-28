@@ -1,0 +1,95 @@
+\clearpage
+\section{The mixed lower bound through six axes}\label{app:aracari}
+
+\begin{theorem}\label{th:aracari}
+For $0\le d\le6$, every mixed cover satisfies $n=s+m\ge2^d$.
+In dimension six, if $M_6>0$ and $n=64$, then $s=0$.
+\end{theorem}
+
+There is no sparsity or separation hypothesis. In particular the
+argument need not identify a preferred prefix. The all-mask product
+partition realizes $n=2^d$. The lower bound here charges a mask
+only once; it does not follow just by expanding the masks and using
+the ordinary double-cover bound.
+
+\paragraph{Transfer.}
+Use $P,Q,H$ from Appendix~\ref{app:brambling}.
+Let $P_6,Q_6$ be the sums of $P,Q$ over the $135$ four-axis
+sections. Equivalently these are half the sums of $\bar P,\bar Q$
+over the eighteen five-axis sections. Let $H_6$ sum $H$ over
+the latter sections. Thus
+\[
+ P_6\ge38070,\qquad Q_6\ge119880,\qquad H_6\ge108.
+\]
+At equality in any sum each constituent attains its own bound,
+including the intermediate five-axis prices. This argument counts
+all labeled sections, including repetitions.
+
+With $V=1458$, expand $15V+P_6+5H_6$ and $Q_6+10H_6$
+by \eqref{eq:hillstar-lift}. The full mask has opposite costs:
+\begin{align}
+ 960(n+M_6)&\ge60480+480S_0+320S_1+180S_2+72S_3
+                       +24M_3+96M_4,\label{eq:aracari-pos}\\
+ 1920n&\ge120960+1920M_6+915S_0+590S_1+316S_2+120S_3 .
+                         \label{eq:aracari-neg}
+\end{align}
+
+\paragraph{The contradiction at 63.}
+Suppose $n\le63$. Then \eqref{eq:aracari-neg} forces $M_6=0$.
+In \eqref{eq:aracari-pos}, all slack vanishes:
+\[
+ S_0=S_1=S_2=S_3=M_3=M_4=0,\qquad P_6=38070,\quad H_6=108 .
+\]
+On \emph{every} five-axis section, a rank drops by at most one,
+so $S'_0=S'_1=S'_2=M'_3=0$. Equality in $H$ gives $M'_0=1$,
+and equality in $\bar P$ gives $M'_1=5$ and $M'_2=10$ by
+\eqref{eq:brambling-lock}. Summing the two mask ranks separately
+over the same eighteen sections now requires
+\[
+        5M_1+4M_2=90,\qquad 4M_2+6M_3=180 .
+\]
+As $M_3=0$, this is impossible. For smaller dimensions use the
+previous mixed bounds, or the defining equation in dimension zero.
+
+\paragraph{Equality with a full mask.}
+Suppose $M_6>0$ and $n=64$. Equality in \eqref{eq:aracari-neg}
+gives $S_0=S_1=S_2=S_3=0$, $H_6=108$ and $Q_6=119880$.
+Every five-axis section therefore has $S'_0=S'_1=S'_2=0$,
+$M'_0=1$ and $\bar Q=13320$. Each further section has
+$Q=888$ and no ordinary point or line.
+
+First we show that each such four-axis section has one point
+mask. Use the notation of Appendix~\ref{app:brambling} locally,
+so $x=2M_0$ and $b=S_0=0$. If $z=0$, then $P=282$ and
+$3P=4J+14L+11x+2v$ forces $11x\le30$; also $x\ge2$.
+If $z=1$, then $K\le24$ and
+\[
+                28L-10x-4v=108+8K\le300.
+\]
+Since $10x+4v\le5L$, $L\le13$. At $L=13$, $x$ is even,
+$x+v\le6$, and $10x+4v\le60$, a contradiction.
+At $L=12$, $M_0$ is odd by volume modulo four and is at most
+three. Three would give $x=6,c=v=0$, impossible modulo eight.
+Hence always $M_0=1$. Returning to the five-axis section,
+$5M'_0+2M'_1=15$, so $M'_1=5$.
+
+If this five-axis section has a full mask, then $M'_5=1,S'_5=0$.
+Indeed all full boxes intersect one another. The top-rank
+cap on a four-axis mixed cover is $S_4+9M_4\le9$, by summing
+the three-axis cap and using disjointness. Thus, with
+$a=S'_3,b=S'_4,w=M'_2,y=M'_4$,
+\[
+ b+9y\le45,\qquad 3a+4w\ge40 ,
+\]
+where the latter inequality uses $\bar L$. Subtracting a multiple
+of volume from $\bar Q=13320$ gives
+\[
+               4b+48y=240+a+8(3a+4w-40).
+\]
+Consequently $y\ge5$ and then $y=5,b=a=0$. Such a section
+has no ordinary occurrences.
+
+Finally, any parent ordinary box would have a pair side since
+$S_0=0$. On that coordinate it shares a letter with a full mask.
+The resulting five-axis section would contain both an ordinary
+box and a full mask, contradicting the preceding paragraph.

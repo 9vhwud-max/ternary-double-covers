@@ -26,6 +26,24 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维混合覆盖：总费用至少 64（[附录 JK](paper/aracari.tex)）
+
+不限制普通盒数量、共同前缀或连通分量。[所有 $0\le d\le6$ 的混合覆盖都满足 $s+m\ge2^d$](Ternary/AracariThrough.lean)。在六维，若有一个六阶掩码盒，等号要求普通盒族为空。
+
+证明的关键是[五维切片之间不能同时取等](Ternary/AracariFloor.lean)。若六维费用至多 63，则所有 18 个五维切片都必须有 5 个一阶、10 个二阶掩码盒，而原覆盖中没有三阶掩码盒。双重计数要求 $5M_1+4M_2=90$ 和 $4M_2=180$，矛盾。该结果针对掩码只收费一次的混合覆盖，与普通双覆盖的 $f(6)\ge79$ 是不同结论。
+
+## 五维混合覆盖：线性系数从 24 降到 17（[附录 JJ](paper/brambling.tex)）
+
+三、四维新价格给出 $s\le17(n-32)$。若 $n=33,\ s=17$，则[唯一可能的秩向量](Ternary/BramblingSeventeen.lean)是
+$$
+ S=(0,0,0,0,10,7),\qquad M=(1,5,10,0,0,0).
+$$
+这只是必要条件，未假设存在这样的覆盖。另给出[一个五轴切片价格取等时的限制](Ternary/BramblingLock.lean)，用于检查同一六维覆盖的各个切片。
+
+## 交换切片次序，降低普通方盒的系数（[附录 JI](paper/woodhen.tex)）
+
+记 $a=S_0+2M_0,\ b=S_1,\ c=S_2,\ v=M_1$。在三、四维，逐轴相加只能给出 $3da+(2d+4)b+8c+12v\ge18d$。现在[可把 $8c$ 换成 $6c$](Ternary/WoodhenPrice.lean)。关键是[同一个普通二阶盒不能同时支撑两条满足指定取等条件的轴](Ternary/WoodhenBridge.lean)：沿一个方向切出的三条线会迫使反向三个切片都用三条线，而反向总量最多为六。
+
 ## 五维混合覆盖：有普通盒时最少 33 个（[附录 JH](paper/kokako.tex)）
 
 沿用 $n=s+m$。若 $n\le32$，则 [普通盒数为零](Ternary/KokakoBalance.lean)，[掩码盒的各秩数目](Ternary/KokakoEquality.lean) 为 $(1,5,10,10,5,1)$。若 $s>0$ 则 $n\ge33$，而扭转循环以 $s=10$ 达到 33。[每个五维混合覆盖都满足](Ternary/KokakoBound.lean) $s\le24(n-32)$；这里只证明了最优常数在 $10$ 与 $24$ 之间。
@@ -2175,7 +2193,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14325 个声明的公理依赖。12314 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14399 个声明的公理依赖。12386 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，900 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2202,6 +2220,12 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JK](paper/aracari.tex) proves the [unconditional mixed floor through six axes](Ternary/AracariThrough.lean) using [two incompatible mask incidence counts](Ternary/AracariFloor.lean).
+
+[Appendix JJ](paper/brambling.tex) lowers the [five-axis mixed coefficient to 17](Ternary/BramblingCredit.lean) and derives the [necessary ranks](Ternary/BramblingSeventeen.lean) for equality at cost 33.
+
+[Appendix JI](paper/woodhen.tex) proves a [reverse-cut obstruction](Ternary/WoodhenBridge.lean) and [reduced square coefficients](Ternary/WoodhenPrice.lean) for three and four axes.
 
 [Appendix JH](paper/kokako.tex) gives a [sharp cost of 33](Ternary/KokakoBound.lean) with ordinary boxes in dimension five and [binomial mask ranks](Ternary/KokakoEquality.lean) at 32.
 

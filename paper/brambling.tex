@@ -1,0 +1,102 @@
+\clearpage
+\section{Rounding the two square prices}\label{app:brambling}
+
+\begin{theorem}\label{th:brambling}
+Every mixed cover in dimension five satisfies $s\le17(n-32)$.
+At $n=33$, $s=17$ would require
+\[
+        S=(0,0,0,0,10,7),\qquad M=(1,5,10,0,0,0).
+\]
+These are necessary counts, not an existence claim.
+\end{theorem}
+
+\paragraph{Two prices in dimension four.}
+Write $x=S_0+2M_0$, $b=S_1$, $c=S_2$, $t=S_3$,
+$g=S_4$, $v=M_1$, $w=M_2$, $y=M_3$ and $z=M_4$.
+The four-axis price and the sum of the three-axis prices of
+Appendix~\ref{app:woodhen}, scaled down, are
+\[
+ L=2x+2b+c+2v\ge12,\qquad
+ J=9x+12b+13c+9t+18v+12w\ge162 .
+\]
+We claim
+\begin{align}
+ P&=25x+28b+22c+12t+34v+16w\ge282,\label{eq:brambling-plus}\\
+ Q&=52x+3S_0+62b+52c+40t+32g+76v+48w+48y\ge888 .
+ \label{eq:brambling-minus}
+\end{align}
+
+Indeed $3P=4J+14L+11x+8b+2v$. Since $3x+2b\ge6$ and
+$x$ is even, $11x+8b\ge22$. Only $L=12$ and
+$11x+8b+2v<30$ need attention. By
+$x+2b+4c+4v\equiv2\pmod8$, $(x,b,v)$ is one of
+$(2,0,0),(2,0,2),(0,3,1)$. In the first case $J\equiv2$
+modulo three and in the other two $J\equiv1$. This supplies
+the missing units in each case.
+
+For $z=0$, $Q=2P+324+3S_0+2b+16y$ by volume.
+Otherwise $z=1,g=0$ and $K=t+6y\le24$ by the three-axis
+cap summed over the twelve sections. Now
+\[
+         Q+8K=780+28L-10x-6b-4v+3S_0 .
+\]
+For $L\ge13$ use $10x+6b+4v\le5L$ and its evenness.
+For $L=12$ we only have to check $10x+6b+4v>36+3S_0$.
+The same volume congruence gives
+\[
+ (x,b,c,v)=(2,4,0,0)\quad\text{or}\quad(4,1,0,1).
+\]
+The latter requires $S_0\ge2$ by the no-single-line test.
+In both cases volume and $J\ge162$ give $t+w+2y=15$
+and $6t+48y\le168$. Splitting at $y\le2$ yields $K\le23$,
+as needed.
+
+\paragraph{Five axes.}
+Use $[p;q]$ as in Appendix~\ref{app:kokako}, with trailing
+zero coefficients omitted. Write bars for the sum over the
+fifteen letter sections. By \eqref{eq:hillstar-lift},
+\begin{align*}
+ \bar P&=[(125,162,178,156,96);(250,236,184,96)]\ge4230,\\
+ \bar Q&=[(275,358,404,392,352,320);(520,512,448,384,384)]\ge13320,\\
+ \bar J&=[(45,66,87,96,72);(90,108,108,72)]\ge2430,\\
+ \bar L&=[(10,12,11,6);(20,16,8)]\ge180 .
+\end{align*}
+Write $H=3S_0+2S_1+6M_0$ and $V=486$.
+Use $27V+16H+\bar H+6\bar J+12\bar L$ and
+$78V+28H+6\bar J+12\bar Q$. After dropping nonnegative terms
+in the second price we get
+\begin{align*}
+ 960n+768M_5&\ge30048+96s+384S_0+224S_1+94S_2+96(M_3+M_4),\\
+ 7104n+432S_5&\ge212496+1200s+2112M_5 .
+\end{align*}
+At $n=33$ the first price gives $s\le17$ if $M_5=0$.
+Otherwise $S_5=0$, so the second gives $s\le16$.
+At seventeen, equality in the first requires
+$S_0=S_1=S_2=M_3=M_4=M_5=0$ and $H=6,\bar H=90$.
+Thus $M_0=1$, $M_1=5$, $M_2=10$.
+Volume gives $3S_3+2S_4=20$, and $\bar J$ requires
+$4S_3+3S_4\ge30$, giving the stated counts.
+For $n\le32$ use Theorem~\ref{th:kokako}, and for $n\ge34$
+use $s\le n$.
+
+\paragraph{Another equality test.}
+Suppose $\bar P=4230$, $S_0=S_1=S_2=M_3=0$ and $M_0=1$.
+Write $(a,b,v,w)=(S_3,S_4,M_1,M_2)$ and
+$r=S_5+M_4+2M_5$. Then
+\begin{align*}
+ 39a+24b+59v+46w&=995,&
+ 2a+4b+v+2w+8r&=121 .
+\end{align*}
+The triangle prices on dimensions four and three give
+$v\ge5$ and $a+2v+w\ge20$. Also $\bar J$ gives
+$8a+6b+9v+9w\ge195$. These force
+\begin{equation}\label{eq:brambling-lock}
+                  (a,b,v,w)=(0,10,5,10).
+\end{equation}
+For an explicit elimination, the first two equations make
+$a=4i$, $v=5+2j$. Put $k=a+2v+w-20$. Then
+\[
+ 7a+23v\le215,\qquad5k+3j\le6i,\qquad
+ 14i+15j+24r=168+17k .
+\]
+Testing $i=0,1,2,3$ leaves only $i=j=k=0$, giving the row.

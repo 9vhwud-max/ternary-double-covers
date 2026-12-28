@@ -1,0 +1,103 @@
+\clearpage
+\section{Reversing the two cuts on an ordinary square}\label{app:woodhen}
+
+For the mixed equation write
+\[
+ a=S_0+2M_0,\quad b=S_1,\quad c=S_2,\quad v=M_1,
+ \qquad H=3a+2b.
+\]
+A square is a rank-two occurrence, irrespective of its singleton
+coordinates. The sum of the triangle prices over all letter sections
+gives $3da+(2d+4)b+8c+12v\ge18d$. The next result reduces the
+coefficient of the ordinary squares without charging any mask
+of rank two or more.
+
+\begin{theorem}\label{th:woodhen}
+In dimensions three and four,
+\begin{equation}\label{eq:woodhen}
+                 3da+(2d+4)b+6c+12v\ge18d.
+\end{equation}
+In every dimension $d\ge2$ we have the following implications:
+\begin{align}
+ H=6&\quad\Longrightarrow\quad12d\le4b+7c+12v,\label{eq:woodhen6}\\
+ H=10&\quad\Longrightarrow\quad2d<b+2c+3v.\label{eq:woodhen10}
+\end{align}
+\end{theorem}
+
+\paragraph{Direction counts.}
+Let $b_i,c_i,v_i$ count the corresponding occurrences with a
+pair on axis $i$. They sum over $i$ to $b,2c,v$, respectively.
+Use primes for child counts. For one fixed $i$, the three
+sections together have
+\[
+       \sum a'=a+2b_i+4v_i,\qquad
+       \sum b'=b-b_i+2c_i .
+\]
+Consequently
+\begin{equation}\label{eq:woodhen-cut}
+            H+4b_i+4c_i+12v_i\ge18 .
+\end{equation}
+At equality every child has either $b'=0$ or $S'_0=0,b'=3$.
+Call such a child rigid.
+
+When there are no ordinary points, a direction cannot support
+exactly one ordinary line: the three sections in that direction
+would each have at most one ordinary point, hence none by
+parity, but their sum would be two. Thus when there are three
+ordinary lines and no ordinary points all three lines have
+the same direction. Each of its three letter sections contains
+exactly two ordinary points, since the sum is six and each
+count is even and at most three.
+
+\paragraph{Why a square cannot be used twice.}
+Mark an axis $i$ if $b_i=0$, $c_i=3$ and all three children
+are rigid. Suppose an ordinary square joins two marked axes
+$i,j$. Choose a letter of $i$ met by that square. Its section
+contains an ordinary line along $j$, so all three ordinary
+lines there run along $j$, and there are no ordinary points.
+Each further restriction at a letter of $j$ produces two
+ordinary points.
+
+All these points come from squares through $i,j$: there
+was no point after the first cut, and no parent line along $j$.
+Thus, cutting in reverse order, \emph{each} letter of $j$
+gives a child with an ordinary line along $i$. Rigidity forces
+three such lines in every child. This requires nine incidences,
+whereas the parent supplies at most $2(b_i+c_i)=6$. This
+contradiction uses the actual common squares; the two
+one-coordinate histograms alone need not detect it.
+Writing $g_i$ for the mark indicator, we conclude
+$3\sum_i g_i\le c$.
+
+\paragraph{The two low prices.}
+If $H=6$, either $b=0$ or $a=0,b=3$. Hence $b_i$ is zero or
+three. By \eqref{eq:woodhen-cut},
+\[
+                12\le4b_i+3c_i+12v_i+3g_i .
+\]
+Indeed the only case needing the mark is $b_i=v_i=0,c_i=3$,
+where all three children are rigid by equality.
+Summation proves \eqref{eq:woodhen6}.
+
+If $H=10$, then $b_i+c_i+3v_i\ge2$ at each coordinate.
+Equality in the sum forces equality everywhere. All children
+would be rigid, yet in any such child each surviving direction
+$j$ has at most $b_j+c_j\le2$ ordinary lines. Thus no child
+contains an ordinary line at all. Their total $(d-1)b+4c$
+is positive, because $3a+2b=10$ forces $b>0$. This proves
+\eqref{eq:woodhen10}.
+
+\paragraph{Integer check.}
+Use $H\ge6$, volume $a+2b+4c+4v\equiv2\cdot3^d\pmod8$ and
+the weaker price with $8c$. Failure with $6c$ leaves just
+\[
+\begin{array}{c|l}
+d &(a,b,c,v)\\\hline
+3 &(2,0,5,0),\ (2,2,2,0)\\
+4 &(0,3,5,0),\ (2,0,5,1),\ (2,0,6,0),\ (2,2,3,0).
+\end{array}
+\]
+For this check $a$ is even and below six, $b\le6$, $c<12$ and
+$v<6$ by the strict failure. The two implications just proved
+exclude all six tuples. Lean derives the prices from the
+incidence inequalities and exact volume without assuming this list.
