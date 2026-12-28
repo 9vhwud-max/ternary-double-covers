@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10438
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10513
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1757,8 +1757,31 @@ jobs:
           grep -Fxq "'Ternary.Pratincole.no_sheet' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Pratincole.sample' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Pratincole.lift_triple' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12174
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12174
+          grep -Fxq "'Ternary.Roller.alike_map' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Roller.conflict_zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.newly_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.relaxed' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Roller.use_limit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.enlarge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.move_limit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Roller.literal' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Roller.sheets_append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.simple_join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.extend_small' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.still_ok' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.raise_ok' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Roller.mapped' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Roller.place' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Roller.place_free' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Roller.unique_pattern' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.from_game' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.newly_mem' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.empty_branch' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.wheel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.wheels' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roller.attached' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12272
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12272
 
   independent-checks:
     runs-on: ubuntu-latest

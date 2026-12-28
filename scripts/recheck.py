@@ -1242,6 +1242,62 @@ def blackcap_sets():
     return sets
 
 
+def roller():
+    """Audit all hot/cold transitions and the physical four-arc wheel."""
+    from itertools import product
+    def loss(c,w):
+        n = c+w
+        if n <= 3:
+            return int(w==3)
+        if n==4:
+            return 4 if w==4 else int(w!=0)
+        assert n==5 and w<5
+        return 3 if w==0 else 4
+    def assignments(m):
+        for i in range(m+1):
+            for k in range(m+1-i):
+                yield (i,k,m-i-k)
+    rows = 0
+    for n in range(3,6):
+        for w in range(n+1):
+            c = n-w
+            for a in range(w+1):
+                for b in range(c+1):
+                    for x,y in product(assignments(w-a),assignments(c-b)):
+                        cases = []
+                        if n==w and n<=4 and a<w:
+                            cases.append((loss(0,w),loss(0,w-a)))
+                        if n==w and n>=4 and a<=2 and max(x)<n-a:
+                            special = 3 if n==4 else 6
+                            cases.append((special,special if a==0 else loss(0,w-a)))
+                        if c>0 and n>=4:
+                            few = 1 if n==4 else 2
+                            if (w<=few and b<c) or (w>few and 0<a<w):
+                                cases.append((loss(c,w),loss(c-b,w-a+b)))
+                            if w>few and not a and max(x)<w:
+                                cases.append((loss(c,w), (3 if n==4 else 6)
+                                             if b==c else loss(c-b,w+b)))
+                        for allowance,star in cases:
+                            letters = sum(loss(b+v,a+u) for u,v in zip(x,y))
+                            assert letters+star+a<=2*allowance+1, (c,w,a,b,x,y)
+                            rows += 1
+    P,S = frozenset((1,2)),frozenset((0,))
+    masks = [(0,0,0,0),(1,0,1,0),(0,1,0,1)]
+    masks += [v for v in product(range(2),repeat=4) if sum(v)>=3]
+    M = [tuple(S if v else P for v in m) for m in masks]
+    def arc(i,v):
+        return tuple(S if t==i else (set(range(3))-{v} if t==(i+1)%4 else P)
+                     for t in range(4))
+    def hit(b,x):
+        return all(t in s for t,s in zip(x,b))
+    G = [[arc(i,v) for v in range(3)] for i in range(4)]
+    for x in product(range(3),repeat=4):
+        a = [sum(hit(b,x) for b in g) for g in G]
+        assert set(a)<={0,2} and sum(a)+2*sum(hit(b,x) for b in M)==2
+    assert len(M)+sum(map(len,G))==2**4+4
+    print('GJ: numeric moves',rows,'four labels, 12+8, warm-triangle price 1')
+
+
 def pratincole():
     """Independent prefix counts, including a lost row that covers all four cuts."""
     from itertools import product
@@ -9737,6 +9793,7 @@ if __name__ == "__main__":
     noddy()
     oilbird()
     pratincole()
+    roller()
     linnet()
     kestrel()
     sora()

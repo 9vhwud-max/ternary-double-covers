@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 四个模板保留全部加项，五个模板也有严格界（[附录 GJ](paper/roller.tex)）
+
+逐点偶覆盖的普通组可以任意多。若每组匹配至多四个给定模板之一，则[总费用至少为 $2^d+b$](Ternary/RollerCover.lean)，其中 $b$ 是非空组数。给五个模板时仍至少为 $2^d+b-3$。若 $b$ 小，还可改用实际需要的模板数；所以只要有普通盒，[五个模板也保证费用大于 $2^d$](Ternary/RollerCollect.lean)。例如五个孤立团至少要 $2^d+2$ 个盒子。
+
+关键是允许部分分支暂时差一个单位，即使它们碰上了附录 GH 的三个例外同时在场的障碍。再利用固定单元素侧只在一个字母分支存活，以及四个分支合计后可以取整，在根部收回这一个单位。[四维例子](Ternary/RollerWheel.lean)用 12 个普通盒和 8 个掩码取等，且这四组不能改用三个模板。
+
+所以任何普通盒非空而总费用不超过 $2^d$ 的混合覆盖，要么有[六个两两不相交的普通盒](Ternary/RollerPacking.lean)，要么出现相邻两点换搭档且两搭档不交的结构。这仍是反例的必要条件。
+
 ## 给任意后缀集合定价（[附录 GI](paper/pratincole.tex)）
 
 不再要求每笔补偿是矩形。给一个窗口集合定价：零维看它是否非空，每往上一层，就将四个子价格相加后除以二并向上取整。[每一层可以共用一个价格单位](Ternary/PratincoleReserve.lean)，另给各个产生三色共同标记的组一个私有单位。
@@ -1698,7 +1706,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12174 个声明的公理依赖。10438 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，309 个仅用 `propext` 和 `Quot.sound`，139 个仅用 `propext` 和 `Classical.choice`，751 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12272 个声明的公理依赖。10513 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，312 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，766 个仅用 `propext`，4 个仅用 `Quot.sound`，534 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1725,6 +1733,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GJ](paper/roller.tex) keeps [every credit with four arbitrary templates](Ternary/RollerCover.lean) and gives strictness for five. A deficient nonempty list needs [six disjoint boxes or a local change of partners](Ternary/RollerPacking.lean).
 
 [Appendix GI](paper/pratincole.tex) prices [arbitrary suffix sets](Ternary/PratincoleBudget.lean). A failure of the additive bound forces a [common expensive coordinate](Ternary/PratincoleJam.lean), including after all earlier letters have been dropped without filtering.
 

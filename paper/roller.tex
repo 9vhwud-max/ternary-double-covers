@@ -1,0 +1,207 @@
+\clearpage
+\section{Four and five templates with controlled losses}\label{app:roller}
+
+A branch in Appendix~\ref{app:oilbird} with three outstanding
+labels can genuinely fall short by one. We will allow that
+loss on some branches. Crucially, it does not cost a full unit
+at the parent.
+
+\begin{theorem}\label{th:roller}
+In a mixed cover with cost $n$, let $b$ be the number of
+nonempty individually even ordinary groups. If each group
+fits one of four given templates, then
+\[
+                             n\ge 2^d+b.
+\]
+With five templates one has $n\ge 2^d+b-3$, and in particular
+$n>2^d$ whenever $b>0$. The templates may be arbitrary and
+can be reused without limit. The four-template bound is sharp
+even when no three templates suffice for the same groups.
+\end{theorem}
+
+For the strict conclusion, if $1\le b\le4$, retain just one
+witness template per nonempty group and use the first bound.
+With $b\ge5$ the second bound gives at least $2^d+2$.
+
+\paragraph{Counting permissions.}
+Replace every prescribed pair slot of an initial template by
+a free slot, enlarging the permitted class. Henceforth each
+slot is free or a fixed singleton. Use the active groups and
+outstanding exception sheets of Appendix~\ref{app:oilbird}.
+Let $C,W$ be the lists of cold and warm permissions respectively.
+Every nonempty group must fit a member of $C$ and every
+outstanding sheet must belong to $W$. We write $c=|C|$,
+$w=|W|$ and $m=c+w$. These counts are not numbers of groups or
+actual debts. A loss bound $k$ in dimension $r$ means
+\begin{equation}\label{eq:roller}
+                 2^r+b\le n+|Q|+k,
+\end{equation}
+where $Q$ is the actual list of outstanding sheets.
+We assume only even groups and the filling tests outside
+those sheets. At the root $Q$ is empty and the mixed
+equation gives the tests.
+
+Choose a coordinate with $a$ warm and $f$ cold free slots.
+On a letter, free labels keep their status; a fixed label
+stays only at the letter it names. On the star, fixed labels
+stay, free cold labels become warm, and free warm labels drop
+out. The star child thus has counts
+\[
+              c_*=c-f,\qquad w_*=w-a+f,\qquad m_*=m-a.
+\]
+On the letter children, each free slot contributes three
+times and each fixed slot contributes once. In particular
+\[
+ \sum_v m_v=m+2(a+f),\qquad
+ \sum_v w_v=w+2a,\qquad
+ m_v\ge a+f,\quad w_v\ge a .
+\]
+Whenever one specified label is fixed, it drops out on the
+two letters other than its own.
+
+\begin{lemma}\label{lem:roller}
+Write $k_*$ and $k_v$ for valid bounds on the four children.
+The parent bound $k$ holds if
+\[
+                        \sum_v k_v+k_*+a\le 2k+1 .
+\]
+\end{lemma}
+\begin{proof}
+Discard duplicate old sheets before the cut. They then give
+at most $2|Q|+a$ child sheets. Every new loss is covered
+by the remaining template of a free cold label. As before,
+new sheets cost at most $\sum_u b_u-2b$ since each issuing
+group survives at all three letters. The sum of child costs
+excluding sheets is $2n$. Sum \eqref{eq:roller} for the
+children and use integrality. Dimension zero follows from
+the two entries per live group and the test on the only
+window.
+\end{proof}
+
+\paragraph{Loss table.}
+We prove the following bounds by dimension induction,
+permitting a common coordinate change before any step. Only
+the displayed entries are needed. A dash is not a claim of
+failure.
+\[
+\begin{array}{c|rrrrrr}
+m\backslash w &0&1&2&3&4&5\\\hline
+0,1,2 &0&0&0&-&-&-\\
+3&0&0&0&1&-&-\\
+4&0&1&1&1&4&-\\
+5&3&4&4&4&4&-
+\end{array}
+\]
+Only feasible columns $w\le m$ are read. Additionally, with
+four warm labels one can use 3 if two heads are parallel,
+and with five warm labels one can use 6 if three heads are
+parallel. Parallel means equal sets of free coordinates,
+not necessarily equal fixed letters. Identical permissions
+of one status may always be merged.
+
+\paragraph{All warm.}
+For $m\le3$ with $w\le2$ use Appendix~\ref{app:oilbird},
+padding with an unused cold label if necessary. With three
+warm labels expose a fixed slot. If there is none, merge.
+At most one letter retains all three, so the letter losses
+sum to at most 1. If $a=0$ the star costs at most 1, otherwise
+it costs zero and $a\le2$. This proves the entry 1, sharp by
+the three-sheet example there.
+
+With four warm labels again expose a fixed slot. If $a=0$,
+the letter losses sum to at most 4, since no child needs more
+than its number of labels and these sum to 4. The star costs
+at most 4. For $1\le a\le3$ the letter bounds are at most
+$4,1,1$ in some order; the star costs at most 1, or zero if
+$a=3$. The sum including $a$ is at most 9.
+
+For a parallel pair, merge if identical, else expose two
+different fixed letters of the pair. Now all three letter
+children have at most three labels, and $a\le2$. If $a=0$
+the star costs at most 4; otherwise it costs at most 1.
+This gives loss at most 3. For a parallel triple among five
+warm labels, likewise expose a disagreement unless they
+merge. All three are fixed, so $a\le2$. All letter lists have
+length at most four and their losses sum to at most $5+2a$.
+For $a=0,1,2$ respectively the star costs at most $6,4,1$;
+in the first case the parallel triple persists. This proves
+the additional bounds.
+
+\paragraph{Four labels with at least one cold.}
+First allow loss 1, including at $w=0$. If $w\le1$ expose a
+fixed cold slot, or merge identical cold labels. At most one
+letter needs a unit of loss, the star retains a cold label,
+and $a\le1$. For $w=2,3$ with nonparallel warm heads, expose
+a coordinate free in one and fixed in another. Again at most
+one letter needs a unit. For $a=1$ the star has at most
+three labels; for $a=2$ at most two. In both cases the
+lemma gives loss 1.
+
+If the warm heads are parallel, expose a warm disagreement
+unless they merge. Here $a=0$. Each letter drops a warm
+label, so needs no allowance. Even if all labels at the star
+are now warm, they include a parallel pair and cost at most 3.
+Finally improve the all-cold bound to zero by a fresh induction:
+expose a fixed cold slot. Every letter has loss zero and the
+star still has a cold label, hence loss at most 1.
+
+\paragraph{Five labels.}
+Start with the bound 4 for $w\le4$. The following saving on
+the letters will be useful:
+\[
+ a\le1,\quad a+f\le3\qquad\Longrightarrow\qquad
+                         \sum_v k_v\le4 .
+\]
+Indeed if every letter has at most four labels and at most
+three warm, each costs at most 1. If a letter retains five,
+both others have at most three labels and at most one warm.
+If a letter retains four warm labels, there is at most one
+cold label in total and each other letter has at most one
+warm. Only one letter can then cost anything.
+
+For $w=1,2$ expose a fixed cold slot, or merge identical cold
+labels. When $a=0$, we have $f\le3$; use the saving and
+charge the star at most 4. When $a>0$, the letter costs are
+at most $4,1,1$ and the star has at most four labels with
+at least one cold, so costs at most 1. Including $a\le2$
+the sum is at most 9.
+
+For $w=3,4$ with nonparallel warm heads choose a warm split,
+so $1\le a\le3$. For $a=1$ use the saving ($f\le2$) and
+charge at most 4 at the star. For $a=2,3$ the letter bounds
+are $4,1,1$ and the star costs at most $1,0$ respectively.
+With parallel warm heads expose a disagreement unless they
+merge. Every letter then costs at most 1 and $a=0$. If the
+star becomes all warm it retains the parallel triple, so
+even then costs at most 6.
+
+With five cold labels, expose a fixed slot unless they merge.
+Two letters have at most four labels and cost zero. The
+remaining letter uses the induction bound, and the star
+retains a cold label so costs at most 4. This works first
+with bound 4 and then with 3, since $3+4=2\cdot3+1$.
+This proves the table and the theorem.
+
+\paragraph{Consequence for intersection graphs.}
+In a mixed cover with nonempty ordinary list and $n\le2^d$,
+either six ordinary boxes are pairwise disjoint or there is
+a local change of partners as in Appendix~\ref{app:goldcrest}.
+In fact without such a change there is no induced path on three
+vertices. Remove an occurrence and all its neighbours: this
+is an isolated clique. Both it and the remainder are even,
+and any disjoint family in the remainder can be enlarged by
+one. Without six disjoint boxes this yields at most five
+nonempty clique groups, each fitting its own template. The
+strict bound rules this out.
+
+\paragraph{Sharp four-label example.}
+Split each axis into $s=\{0\}$ and $p=\{1,2\}$. In dimension
+four, for each $i$ modulo four put $s$ at $i$, each of the
+three pair sides in turn at $i+1$, and $p$ elsewhere.
+This group covers two binary cells twice: those with singleton
+positions $\{i\}$ and $\{i,i+1\}$. Add one mask on each of the
+eight remaining cells. Thus $n=12+8=2^4+4$. The singleton
+positions distinguish all four templates even after relaxing
+fixed pairs. With these relaxed heads a first star gives
+the three warm permissions of Appendix~\ref{app:oilbird}.
+They are permissions, not necessarily three actual debts.
