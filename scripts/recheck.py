@@ -1296,6 +1296,56 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def waxbill():
+    # Only the boundary cases of the four-axis price eliminations.
+    low = []
+    for c in range(6):
+        for w in range(6-c):
+            for t in range(18):
+                for v in range(9):
+                    r = 40-c-v-2*t-2*w
+                    if r<0 or r%4 or 2*c+3*v<12 or c+2*v<8:
+                        continue
+                    if 13*c+9*t+18*v+12*w<144:
+                        continue
+                    if 55*c+33*t+72*v+48*w<576:
+                        low.append((c,v,t,w))
+                        assert c==0 and v==4 and 2*t+3*w<18
+    assert set(low)=={(0,4,7,1),(0,4,8,0)}
+    rim = []
+    for a in range(0,6,2):
+        for b in range(7):
+            for c in range(10):
+                for u in range(4):
+                    for v in range(6):
+                        x = a+2*u
+                        if (a==0 and b==1) or 2*x+2*b+c+2*v<12 or 3*x+2*b<6:
+                            continue
+                        if (x+2*b+4*c+4*v)%8!=2:
+                            continue
+                        if 259*a+254*b+160*c+444*u+276*v<1548:
+                            rim.append((a,b,c,u,v))
+    assert rim==[(0,0,1,3,0),(0,4,0,1,0),(2,1,0,1,1),(2,4,0,0,0)]
+    assert 2880*33-88128-4032-256*11==64
+    assert (90-60-11)%6!=0
+    print("Appendix JM: four rim rows, slack 64; maximum 10 ordinary occurrences at cost 33")
+
+
+def takahe():
+    # Low-rank implications after comparing the two letters of a cube.
+    rows = []
+    for t in range(20):
+        for w in range(20):
+            if t+w<=18 and (t+w)%2==0 and 3*t+4*w>=24:
+                if 2*t+3*w<18:
+                    rows.append((t,w))
+                if 3*t+6*w>=28:
+                    assert 2*t+3*w>=18
+    assert rows==[(7,1),(8,0)]
+    assert 16*10<180
+    print("Appendix JL: the 7/1 and 8/0 cube rows fail; no cost 33 with 17 ordinary boxes")
+
+
 def aracari():
     def lift(p):
         # Arbitrary row on the five-axis restrictions.
@@ -12245,6 +12295,8 @@ if __name__ == "__main__":
     woodhen()
     brambling()
     aracari()
+    takahe()
+    waxbill()
     linnet()
     kestrel()
     sora()

@@ -26,6 +26,14 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 五维费用 33 时普通盒的最大数恰为 10（[附录 JM](paper/waxbill.tex)）
+
+[十盒是可达的精确最大值](Ternary/WaxbillSharp.lean)，不只是一条松弛不等式。若有 11 个普通盒，新的两条定价使所有 15 个字母切片总共只剩 64 单位余量。[含满秩掩码的切片不能有普通方形](Ternary/WaxbillSquare.lean)，求和后所有三阶普通盒都消失；再对四阶盒计数，[得到模 6 矛盾](Ternary/WaxbillTen.lean)。一般五维费用下也有 $s\le13(n-32)$。
+
+## 两个字母切片所需的掩码方向发生冲突（[附录 JL](paper/takahe.tex)）
+
+[排除了附录 JJ 留下的 17 个普通盒的秩向量](Ternary/TakaheFive.lean)。若四维切片的普通盒秩都至少为三，且掩码中有一个点和四条线，那么 $2S_3+3M_2\ge18$。原来的价格只给出 $3S_3+4M_2\ge24$。[新限制](Ternary/TakaheCollision.lean)使用了同一个三阶盒在两个字母切片中留下的相同二阶支撑。
+
 ## 六维混合覆盖：总费用至少 64（[附录 JK](paper/aracari.tex)）
 
 不限制普通盒数量、共同前缀或连通分量。[所有 $0\le d\le6$ 的混合覆盖都满足 $s+m\ge2^d$](Ternary/AracariThrough.lean)。在六维，若有一个六阶掩码盒，等号要求普通盒族为空。
@@ -2193,7 +2201,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14399 个声明的公理依赖。12386 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，900 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14436 个声明的公理依赖。12423 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，900 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2220,6 +2228,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JM](paper/waxbill.tex) bounds the [slack of every section](Ternary/WaxbillAllowance.lean) and proves that [ten is the exact maximum at cost 33](Ternary/WaxbillSharp.lean) in dimension five.
+
+[Appendix JL](paper/takahe.tex) proves a [cube and mask-line obstruction](Ternary/TakaheCollision.lean) and [removes the seventeen-ordinary row](Ternary/TakaheFive.lean).
 
 [Appendix JK](paper/aracari.tex) proves the [unconditional mixed floor through six axes](Ternary/AracariThrough.lean) using [two incompatible mask incidence counts](Ternary/AracariFloor.lean).
 

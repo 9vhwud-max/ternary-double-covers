@@ -1,0 +1,77 @@
+\clearpage
+\section{Two letters of the same ordinary cube}\label{app:takahe}
+
+Call an ordinary rank-three box a cube. In this appendix the
+directions of a box are its pair coordinates. A mask line is a
+mask of rank one.
+
+\begin{theorem}\label{th:takahe}
+For a four-axis mixed cover with $S_0=S_1=S_2=0$,
+$M_0=1$ and $M_1=4$, put $t=S_3,w=M_2$. Then
+\[
+                  3t+6w\ge28,\qquad 2t+3w\ge18 .
+\]
+In particular the five-axis cost-$33$ row with seventeen
+ordinary occurrences in Theorem~\ref{th:brambling} is impossible.
+\end{theorem}
+
+\paragraph{A three-dimensional obstruction.}
+Suppose a mixed cover in dimension three has
+$S_0=S_1=0$, $S_2=4$, $M_0=M_1=1$. Write $c_i$ for the
+number of ordinary squares with direction $i$ and $j$ for the
+direction of the mask line. We claim that $c_j=0$.
+
+For $i\ne j$, \eqref{eq:woodhen-cut} gives $c_i\ge3$.
+Equality makes $i$ a marked axis of Appendix~\ref{app:woodhen}.
+At most one of the two axes can be marked since three times
+the number marked is at most four. Thus the other two directions
+use at least seven of the eight square incidences, leaving
+$c_j\le1$. If $c_j=1$, a letter hit by this square would give a
+section with no ordinary point and just one ordinary line,
+impossible by parity. This proves the claim.
+
+\paragraph{A common direction on two letters.}
+Now assume the four-axis hypotheses. In every letter section
+$S'_0=S'_1=0$ and $M'_0\ge1$. Since
+$4M_0+2M_1=12$, each $M'_0=1$. Hence there is one mask line
+in each direction: at any fixed axis $i$ the three point counts
+sum to one plus twice the number of mask lines along $i$.
+
+Write $t_i,w_i$ for the numbers of ordinary cubes and mask
+squares with direction $i$. From the three-axis price
+\eqref{eq:woodhen} in each letter section,
+\[
+ c'+2v'\ge6,\qquad c'=S'_2,\quad v'=M'_1 .
+\]
+Summing over the three letters of $i$ yields
+$2t_i+2(3+2w_i)\ge18$, that is, $t_i+2w_i\ge6$.
+
+Suppose $t_i=6,w_i=0$. All three sections attain the price.
+Volume modulo eight gives $c'+v'$ odd; hence $v'$ is odd.
+The three $v'$ sum to three, so each section has $v'=1,c'=4$.
+Choose one of the six cubes through $i$. It appears in two
+letter sections with exactly the same two square directions.
+In both sections, the sole mask line has to avoid both of
+these directions by the three-dimensional obstruction. Thus
+both mask lines must use the one remaining direction. But there
+is only one parent mask line in that direction. It is a singleton
+on $i$ and no mask square through $i$ can supply a second copy.
+This contradiction proves $t_i+3w_i\ge7$ on every axis.
+
+Summing gives $3t+6w\ge28$. The earlier price $J\ge162$
+from Appendix~\ref{app:brambling} gives $3t+4w\ge24$, and
+volume gives $t+w$ even. Before the new bound the only
+possibilities with $2t+3w<18$ were $(7,1)$ and $(8,0)$.
+Both violate it.
+
+\paragraph{Return to dimension five.}
+Suppose $S_0=S_1=S_2=S_3=0$ and $(M_0,M_1,M_2)=(1,5,10)$.
+Every four-axis section has the hypotheses of the theorem:
+the first three ordinary ranks vanish and both $H$ and $L$
+are tight on average, hence on every section. Summing
+$2S'_3+3M'_2\ge18$ over the fifteen sections gives
+\[
+       16S_4+18M_3\ge180.
+\]
+The row in Theorem~\ref{th:brambling} has $S_4=10,M_3=0$,
+contradicting this bound.

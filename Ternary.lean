@@ -341,10 +341,14 @@ import Ternary.KokakoBound
 import Ternary.WoodhenPrice
 import Ternary.BramblingSeventeen
 import Ternary.AracariThrough
+import Ternary.TakaheFive
+import Ternary.WaxbillSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Waxbill.sharp33`: exact ordinary maximum at cost 33 in dimension five.
+* `Ternary.Takahe.no17`: remove the seventeen-occurrence row at mixed cost 33 via mask direction incompatibility.
 * `Ternary.Aracari.through6`: all mixed costs are at least 64 in dimension six. A full mask at equality forces an empty ordinary list.
 * `Ternary.Brambling.seventeen`: paired four-axis prices 282 and 888 and a mixed coefficient of seventeen.
 * `Ternary.Woodhen.price4`: count ordinary square incidences once at tight directions and reduce both local prices.
