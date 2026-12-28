@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 双标记方向迫使唯一秩分布（[附录 HY](paper/kinglet.tex)）
+
+在六维 78 盒假设下，若某个方向有两个 41 盒切片，则[七个秩的数量只能是 $(0,3,11,22,23,11,8)$](Ternary/KingletRanks.lean)，[其余 16 个切片全部恰有 42 盒](Ternary/KingletDepth.lean)。
+
+证明不固定两片的中心，只要求 J 轴已经对齐。把两条 J 轴、三条后轴和六种交叉方向统一计费，[逐盒不等式](Ternary/KingletTable.lean)给出 $125636\le1440\cdot78+512(x_5+2x_6)$，比允许 $x_5+2x_6=26$ 的数值多 4。取整后全局账户必须达到上限。
+
 ## 两个平行最小切片的 J 轴对必定相同（[附录 HX](paper/groundjay.tex)）
 
 **六维 78 盒覆盖中，只要某一方向有两个最小切片，[就能为它们选定同一对 J 轴](Ternary/GroundjayAligned.lean)。** 不再需要其他方向存在标记，也没有假定两片的中心相同。
@@ -1951,7 +1957,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13658 个声明的公理依赖。11686 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，5 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13670 个声明的公理依赖。11697 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，6 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1978,6 +1984,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HY](paper/kinglet.tex) forces the [unique rank vector](Ternary/KingletRanks.lean) and [all exterior plane sizes](Ternary/KingletDepth.lean) for a doubled direction.
 
 [Appendix HX](paper/groundjay.tex) excludes the interchange by [64 integer tests](Ternary/GroundjayTable.lean), proving [alignment of the J positions](Ternary/GroundjayAligned.lean) without a transverse mark.
 

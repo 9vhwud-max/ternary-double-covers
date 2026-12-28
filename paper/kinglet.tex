@@ -1,0 +1,55 @@
+\clearpage
+\section{A unique rank vector for a doubled axis}\label{app:kinglet}
+
+\begin{theorem}\label{th:kinglet}
+In dimension six at size $78$, a doubled axis $s$ forces
+\[
+ (x_0,x_1,x_2,x_3,x_4,x_5,x_6)=(0,3,11,22,23,11,8).
+\]
+Every nonminimum plane has size $42$. The numbers of pairs
+at $s$ and at any other axis are $46$ and $48$, respectively.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:groundjay} gives common $J$ axes $t,j$.
+Write $R$ for the three remaining axes and $f=x_5$, $g=x_6$.
+A rank-five occurrence singleton on an axis of $R$ would
+meet a minimum and project to rank four without that pair.
+Hence $\sum_{i\in R}D_i+6g\ge423$. The other widths are at
+least $124,126,126$ and $W\le755$, so $g\ge8$.
+
+For one parent with flags $b_i$ put
+$p=b_s$, $q=b_t+b_j$, $r=\sum_{i\in R}b_i$ and $k=p+q+r$.
+Let $Y$ indicate hitting the remaining letter on $s$ and
+$z=1+p-Y$. Use the point-line price $P$ and five-dimensional
+price $B$ from Appendix~\ref{app:groundjay}. Put
+\[
+\begin{split}
+ L&=\sum_{i\in\{t,j\}}(1+b_i)P(k-b_i),\\
+ M&=\sum_{i\in R}(1+b_i)B(k-b_i),\\
+ D&=\sum_{i\in\{t,j\},\,\ell\in R}
+ (1+b_i)(1+b_\ell)P(k-b_i-b_\ell).
+\end{split}
+\]
+Let $F=(416,428,416,400,512,416)$ in projected rank order.
+When $z>0$, $r=0$ requires $q=2$ and $r=1,2$ require $q=0$.
+For the $65$ permitted binary flag tuples, $44$ with equality,
+\begin{align*}
+ 84P(k)+zF(q+r)+416Y+304q+208r&\\
+ {}+6L+8M+7D+400[k=6]&\le1440+512([k=5]+2[k=6]).
+\end{align*}
+Each minimum pays $18180$ in $F$. The sums of $L,M,D$
+are at least $36,810,324$, from two, three and six choices
+of cuts. The other five axes are unmarked. Hence
+\begin{align*}
+ 125636&=84\cdot6+36360+416\cdot42+304\cdot96+208\cdot144\\
+       &\qquad +6\cdot36+8\cdot810+7\cdot324+400\cdot8\\
+       &\le1440\cdot78+512(f+2g).
+\end{align*}
+At $f+2g=26$ the right side is only $125632$.
+Thus $f+2g\ge27$. Since $W\ge754$ and $g\ge8$, this forces
+$W+f+4g=797$, $W=754$, $f=11$ and $g=8$.
+Appendix~\ref{app:chough} now gives $(0,3,11)$ at the first
+three ranks; size and volume fix the last two unknowns. All
+widths are at their lower bounds, giving the plane counts.
+\end{proof}

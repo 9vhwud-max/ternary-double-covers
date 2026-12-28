@@ -302,10 +302,12 @@ import Ternary.PuffbirdIsolated
 import Ternary.BellbirdBridge
 import Ternary.PalmchatDichotomy
 import Ternary.GroundjayAligned
+import Ternary.KingletDepth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kinglet.ranks78`: 65 rows; rank counts 0 3 11 22 23 11 8
 * `Ternary.Groundjay.aligned`: 64 rows; the two J pairs agree
 * `Ternary.Palmchat.dichotomy`: 63 and 62 rows; alignment or total interchange
 * `Ternary.Bellbird.two_bridges`: 24 rows; at least two common rank-two projections

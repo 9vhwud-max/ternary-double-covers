@@ -1242,6 +1242,34 @@ def blackcap_sets():
     return sets
 
 
+def kinglet():
+    import itertools
+    P=[3,2,0,0,0,0,0]
+    B=[15,14,6,0,0,0,0]
+    F=[416,428,416,400,512,416]
+    n=tight=0
+    for p,y,t,j,a,b,c in itertools.product(range(2),repeat=7):
+        q,r=t+j,a+b+c
+        z=1+p-y
+        if z and ((not r and q!=2) or (r in (1,2) and q)): continue
+        k=p+q+r
+        bill=84*P[k]+z*F[q+r]+416*y+304*q+208*r+400*(k==6)
+        bill+=6*sum((1+i)*P[k-i] for i in (t,j))
+        bill+=8*sum((1+i)*B[k-i] for i in (a,b,c))
+        bill+=7*sum((1+i)*(1+l)*P[k-i-l] for i in (t,j) for l in (a,b,c))
+        margin=1440+512*((k==5)+2*(k==6))-bill
+        assert margin>=0
+        tight+=int(margin==0)
+        n+=1
+    assert sum(i*j for i,j in zip(F,[0,3,16,4,12,6]))==18180
+    assert 84*6+36360+416*42+304*96+208*144+6*36+8*810+7*324+400*8==1440*78+512*26+4
+    v=[0,3,11,22,23,11,8]
+    assert sum(v)==78 and sum(x*2**i for i,x in enumerate(v))==1458
+    assert sum(x*(6+i) for i,x in enumerate(v))==754
+    assert (n,tight)==(65,44)
+    print("Appendix HY: 65 rows; rank counts 0 3 11 22 23 11 8")
+
+
 def groundjay():
     import itertools
     supports=[(0,0,1,0,0),(1,1,0,0,0),(0,0,0,1,1),(1,1,1,0,0),
@@ -11163,6 +11191,7 @@ if __name__ == "__main__":
     bellbird()
     palmchat()
     groundjay()
+    kinglet()
     linnet()
     kestrel()
     sora()

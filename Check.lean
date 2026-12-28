@@ -13795,3 +13795,15 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Groundjay.centre_rate
 #print axioms Ternary.Groundjay.spare_rate
 #print axioms Ternary.Groundjay.finite
+#print axioms Ternary.Kinglet.per_box
+#print axioms Ternary.Kinglet.depths
+#print axioms Ternary.Kinglet.axis_counts
+#print axioms Ternary.Kinglet.exterior
+#print axioms Ternary.Kinglet.mask_floor
+#print axioms Ternary.Kinglet.small_costs
+#print axioms Ternary.Kinglet.price27
+#print axioms Ternary.Kinglet.equality78
+#print axioms Ternary.Kinglet.ranks78
+#print axioms Ternary.Kinglet.sum_K
+#print axioms Ternary.Kinglet.twice_plane
+#print axioms Ternary.Kinglet.check_K
