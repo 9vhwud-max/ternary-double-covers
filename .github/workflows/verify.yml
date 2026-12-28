@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10986
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11018
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1914,8 +1914,25 @@ jobs:
           grep -Fxq "'Ternary.Babbler.mirror_back' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Babbler.twin_turn' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Babbler.turn_volume' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12879
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12879
+          grep -Fxq "'Ternary.Bustard.subface' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bustard.unretain' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.retain' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.survive' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bustard.placed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.remains' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.double_order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.three_order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.order_panel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bustard.line' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.show_hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.crop_cost' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.face_cell' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.face_pair' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bustard.reflect' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bustard.order_visible' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bustard.side_hits' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12928
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12928
 
   independent-checks:
     runs-on: ubuntu-latest

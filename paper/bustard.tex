@@ -1,0 +1,84 @@
+\clearpage
+\section{Five projected occurrences above a missing corner}\label{app:bustard}
+
+We need a way to turn two arcs into information about
+the actual intersection of a panel with a prescribed
+two-coordinate face. We give a local argument which
+also recovers clique closure from Appendix~\ref{app:junco}.
+It does not use the profile classification or an induction
+on the interaction graph.
+
+\begin{theorem}\label{th:bustard}
+Let $C$ be a panel with point counts zero or two. Select
+three pair positions $j,k,i$ in that order. Suppose no
+occurrence meets $(j,k)=(a,b)$. At any fixed letter point
+on all remaining positions, at most five occurrences can
+be present before testing $j,k,i$. This is sharp.
+
+For distinct positions $i,j$, the arc $i\to j$ of
+Appendix~\ref{app:curassow} is equivalent to the projection
+of the support on $(i,j)$ being the whole nine-point square.
+If $i\to j$ and $i\to k$ with $j\ne k$, then the projection
+on $(j,k)$ is also full. Thus adjoining equality to the arc
+relation makes it an equivalence relation.
+\end{theorem}
+
+\paragraph{Common point lemma.}
+Any two sublists of a single panel whose low bits are not
+identically zero have a common letter point where both bits
+are one. Indeed, at a fixed singleton position one can
+choose its letter in both lists. At a pair position the
+star gives zero; a nonzero slice in a four-cut line then
+requires exactly two letter ones on that line. Take such
+a line separately for each list, choose a common letter,
+and recurse on the two restricted lists. They still fit
+the same remaining panel. No partial-double hypothesis
+is needed here.
+
+\paragraph{The local table.}
+Fix the remaining point $x$. Let $F(y,z)$ count occurrences
+there with $j,k$ accommodating $y,z$, ignoring the trigger
+$i$. Each contributes two incidences on the trigger line,
+so $F\le3$. Each row sum of $F$ is even, hence at most
+eight. Row $a$ has the zero at $b$ and therefore sums to
+at most six. Every occurrence present at $x$ contributes
+four to the table total; thus there are at most
+$\lfloor(6+8+8)/4\rfloor=5$. Moreover no occurrence can
+hit both $(a,z)$ and $(y,b)$ without hitting $(a,b)$, so
+\[
+                       F(a,z)+F(y,b)\le5 .
+\]
+The omission words $200,010,020,101,102$ give a partial
+double attaining both bounds with the table
+\[
+               \begin{pmatrix}0&3&3\\2&2&2\\2&3&3\end{pmatrix}.
+\]
+As an independent audit, the missing corner leaves five
+possible projected rectangles. Of the $4^5$ multiplicity
+vectors with entries from zero through three, 84 respect
+the upper limit of three per cell. All satisfy the bounds.
+
+\paragraph{Filling the square.}
+An arc implies a full projection since each omission class
+on the source can accommodate every letter on the target.
+Conversely a full projection requires two pair positions.
+After fixing any target letter all three letters are
+still covered on the source; its column cannot be constant.
+The moving-column argument of Appendix~\ref{app:curassow}
+gives a nonzero low bit after starring the source and
+therefore all three omission colours. Repeating for each
+fixed target letter forces variation inside every source
+class.
+
+Now suppose $i\to j$ and $i\to k$ but $(a,b)$ is missing.
+Choose $z\ne b$ and $y\ne a$. At $(a,z)$ every omission
+class at $i$ survives: in that class one can meet $a$ on
+$j$, and any such occurrence must omit $b$ on $k$.
+The same holds at $(y,b)$. Hence on each of the two
+arms, taking a star at $i$ gives a nonzero low bit on
+the remaining positions. The two underlying projected
+lists are sublists of the same panel with $j,k,i$ deleted.
+The common point lemma gives one $x$ with both bits one.
+Both entries must then be three by the full-line rule,
+contradicting their combined budget of five. This argument
+works with arbitrary singleton tags and arbitrary repetitions.

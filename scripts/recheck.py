@@ -1242,6 +1242,28 @@ def blackcap_sets():
     return sets
 
 
+def bustard():
+    from itertools import product
+    words='200 010 020 101 102'.split()
+    table=lambda W:[[sum(i!=s[0] and j!=s[1] for s in W) for j in '012'] for i in '012']
+    m=table(words)
+    assert m==[[0,3,3],[2,2,2],[2,3,3]]
+    assert all(sum(all(a!=b for a,b in zip(w,x)) for w in words) in (0,2)
+               for x in product('012',repeat=3))
+    # All 2x2 submatrices from omitting one row and one column.
+    # Only five of the nine avoid the top-left corner.
+    W=[i+j for i,j in product('012',repeat=2) if '0' in (i,j)]
+    best=seen=0
+    for d in product(range(4),repeat=len(W)):
+        u=[w for k,w in zip(d,W) for _ in range(k)]
+        a=table(u)
+        if max(map(max,a))>3:continue
+        best=max(best,len(u));seen+=1
+        assert a[0][0]==0 and max(a[0])+max(r[0] for r in a)<=5
+    assert best==5
+    print('GZ: sharp missing corner',m,'; admissible projected multisets',seen)
+
+
 def babbler():
     from itertools import permutations,product
     from math import prod
@@ -10520,6 +10542,7 @@ if __name__ == "__main__":
     nighthawk()
     raven()
     babbler()
+    bustard()
     linnet()
     kestrel()
     sora()

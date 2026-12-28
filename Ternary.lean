@@ -277,10 +277,12 @@ import Ternary.NunbirdPrice
 import Ternary.NighthawkTight
 import Ternary.RavenSharp
 import Ternary.BabblerSample
+import Ternary.BustardSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bustard.triangle`: a missing corner permits only five projected occurrences and the destinations of one trigger must fill a square.
 * `Ternary.Babbler.joint`: force one common trigger, nineteen units on the tag branch and thirty-four at the five-dimensional root if a double star costs seven.
 * `Ternary.Raven.through_five`: combine an all-rank bound on directed arcs with the sixty required incidences to obtain the additive panel theorem through dimension five.
 * `Ternary.Nighthawk.all_pairs`: introduce an executable clipped debt valid for all panel covers, eliminate the first-star restriction and force 60 ordered incidences in the five-dimensional deficit case.
