@@ -1,0 +1,56 @@
+\clearpage
+\section{The only alternative to aligned J pairs}\label{app:palmchat}
+
+\begin{theorem}\label{th:palmchat}
+Consider two parallel minimum planes at size $78$ in dimension
+six. Either their $J$ pairs can be taken equal or the two
+tables interchange the $A$ and $J$ pairs, preserving the centre.
+\end{theorem}
+
+\begin{proof}
+Appendix~\ref{app:bellbird} supplies a common two-element
+support. If this is a $J$ pair both times we are done.
+Write the first table in order $a,b,c,t,j$, with $A$ pair
+$a,b$, centre $c$ and $J$ pair $t,j$. Reordering within
+either pair has no effect. The seven possible supports, with
+their multiplicities, are
+\[
+  c:3,\quad ab:4,\quad tj:12,\quad abc:4,\quad
+  abct:6,\quad abcj:6,\quad abctj:6.
+\]
+Use the same order when specifying a price vector for either
+table. On one parent let $A,B,C,T,J$ be the corresponding
+pair flags. Write $U,V,Y$ for the three hits at $s$, in order
+of the two minima and the remaining letter. Put
+$r=A+B+C+T+J$ and $k=r+U+V+Y-1$.
+
+\paragraph{Common $A$ pair.}
+Different centres reduce by relabelling to the second table
+$a,b,j,t,c$. Give each table the price $F=(0,1,1,1,1,0,0)$.
+Subscripts on prices indicate which table is read, so that
+$F_1,F_2$ need not agree. With $P=(3,2,0,\ldots)$ and
+$H(n,b)=(1+b)P(n-b)$ one has
+\[
+ 4(J+C+UF_1+VF_2)+YH(r,A)+H(k,B)\le8 .
+\]
+Indeed take the six nonempty proper hit patterns and the
+$32$ five-bit words, requiring the listed support whenever
+the corresponding minimum is hit. All $63$ admissible rows
+pass. The two $H$ terms sum to at least $18$ each: apply
+the point-line price in the three cuts on $a$ inside the
+remaining plane and in the three cuts on $b$ in the original
+cover. The other axes are unmarked. Summing gives
+$4(48+48+26+26)+36=628>624=8\cdot78$.
+
+\paragraph{Common pair with changing role.}
+Take it to be $A$ in the first table and $J$ in the second.
+With unequal centres the second order is $c,j,t,a,b$ up
+to the same symmetries. Take $G=(1,0,1,0,0,0,0)$ and
+$H'=(1,1,0,1,0,1,0)$. This time all $62$ admissible rows give
+\[
+             A+UG_1+VH'_2\le1 .
+\]
+The sum on the left is at least $48+15+17=80>78$.
+With equal centres the two other positions are forced, giving
+the asserted interchange.
+\end{proof}

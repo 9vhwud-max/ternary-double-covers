@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个平行最小切片只能对齐或整对互换（[附录 HW](paper/palmchat.tex)）
+
+沿用六维 78 盒假设。由一个共同秩二投影追踪两份支撑表：[要么 J 轴对相同，要么 A、J 两对完整交换且中心不动](Ternary/PalmchatDichotomy.lean)。
+
+证明中同一对若都是 A，换中心将迫使 $628\le624$；若从 A 变成 J，换中心将迫使 $80\le78$。[逐盒核对](Ternary/PalmchatTables.lean)分别覆盖 63 与 62 种合法情形，未给第三个字母的切片指定支撑表。
+
 ## 两个平行最小切片至少共用两个秩二投影（[附录 HV](paper/bellbird.tex)）
 
 假设六维 78 盒覆盖沿同一轴有两个最小切片。在不假定两片的 J 轴或中心一致的情况下，[至少两个秩三盒必须同时穿过这两片](Ternary/BellbirdBridge.lean)。它们投影后的双元素轴对在两份支撑表中都必须出现。
@@ -1939,7 +1945,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13617 个声明的公理依赖。11651 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，881 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13646 个声明的公理依赖。11675 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，885 个仅用 `propext`，5 个仅用 `Quot.sound`，564 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1966,6 +1972,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HW](paper/palmchat.tex) reduces two parallel minima to [alignment or a complete swap](Ternary/PalmchatDichotomy.lean) by [two local inequalities](Ternary/PalmchatMove.lean).
 
 [Appendix HV](paper/bellbird.tex) forces [two shared rank-two projections](Ternary/BellbirdBridge.lean) between parallel minimum planes via a [24-row price](Ternary/BellbirdPrice.lean).
 

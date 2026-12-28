@@ -1242,6 +1242,39 @@ def blackcap_sets():
     return sets
 
 
+def palmchat():
+    import itertools
+    supports=[(0,0,1,0,0),(1,1,0,0,0),(0,0,0,1,1),(1,1,1,0,0),
+              (1,1,1,1,0),(1,1,1,0,1),(1,1,1,1,1)]
+    freq=[3,4,12,4,6,6,6]
+    F=[0,1,1,1,1,0,0]
+    G=[1,0,1,0,0,0,0]
+    H=[1,1,0,1,0,1,0]
+    def fee(k,p):
+        return (1+p)*[3,2,0,0,0,0,0][k-p]
+    def dot(y):
+        return sum(x*z for x,z in zip(y,freq))
+    rows=[0,0]
+    tight=[0,0]
+    for A,B,C,T,J,U,V,Y in itertools.product(range(2),repeat=8):
+        if not 1<=U+V+Y<=2: continue
+        x=(A,B,C,T,J)
+        if U and x not in supports: continue
+        i=supports.index(x) if U else 0
+        r=sum(x)
+        for n,y in enumerate([(A,B,J,T,C),(C,J,T,A,B)]):
+            if V and y not in supports: continue
+            j=supports.index(y) if V else 0
+            d=8-4*(J+C+U*F[i]+V*F[j])-Y*fee(r,A)-fee(r+U+V+Y-1,B) if not n else 1-A-U*G[i]-V*H[j]
+            assert d>=0
+            rows[n]+=1
+            tight[n]+=int(d==0)
+    assert rows==[63,62] and tight==[44,46]
+    assert 4*(96+2*dot(F))+36==628>8*78
+    assert 48+dot(G)+dot(H)==80>78
+    print("Appendix HW: 63 and 62 rows; alignment or total interchange")
+
+
 def bellbird():
     def price(v,k):
         return v[k] if k<len(v) else 0
@@ -11103,6 +11136,7 @@ if __name__ == "__main__":
     seriema()
     puffbird()
     bellbird()
+    palmchat()
     linnet()
     kestrel()
     sora()

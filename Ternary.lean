@@ -300,10 +300,12 @@ import Ternary.CaciqueTwo
 import Ternary.SeriemaBoth
 import Ternary.PuffbirdIsolated
 import Ternary.BellbirdBridge
+import Ternary.PalmchatDichotomy
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Palmchat.dichotomy`: 63 and 62 rows; alignment or total interchange
 * `Ternary.Bellbird.two_bridges`: 24 rows; at least two common rank-two projections
 * `Ternary.Puffbird.doubled_cost`: exclude a minimum transverse to any doubled direction at size 78.
 * `Ternary.Seriema.twice_paid`: switch complementary pairs so as to avoid both the marked row and the spare column.
