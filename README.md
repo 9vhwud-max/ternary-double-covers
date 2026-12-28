@@ -26,6 +26,10 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同时避开横向标记与第三列（[附录 HT](paper/seriema.tex)）
+
+在六维 78 盒的 $2+1$ 型中，设两个碰撞格不在的那一列为 $y$。两种重复颜色[各有一个四阶盒既避开横向标记又避开 $y$](Ternary/SeriemaBoth.lean)。这里允许双元素侧从横轴换到列轴：若附录 HS 的盒子落在 $y$ 上，改取另一碰撞行中同色的掩码。它既不能在该格重复同色，也不能延伸到异色碰撞格。新旧两次计数可以重用同一盒子，不能相加成四个不同盒子。
+
 ## 横向切片的空格只能用一次（[附录 HS](paper/cacique.tex)）
 
 在六维 78 盒的 $2+1$ 型中，给定双标记轴 $s$、横向标记 $t=v$ 及第三前轴 $j$，至少有[两个不同的四阶盒](Ternary/CaciqueTwo.lean)在 $s$ 上取选中字母、在 $j$ 上取单元素侧、在 $t$ 上恰取 $v$ 的补集，且后部三轴均为双元素侧。
@@ -1923,7 +1927,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13559 个声明的公理依赖。11594 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，880 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13571 个声明的公理依赖。11606 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，880 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1950,6 +1954,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HT](paper/seriema.tex) permits [switching the direction](Ternary/SeriemaSwitch.lean) of these two payments to [avoid the spare column too](Ternary/SeriemaBoth.lean).
 
 [Appendix HS](paper/cacique.tex) uses the single vacancy across planes to force [two rank-four occurrences missing the transverse mark](Ternary/CaciqueTwo.lean).
 

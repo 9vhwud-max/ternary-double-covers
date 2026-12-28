@@ -1,0 +1,37 @@
+\clearpage
+\section{Switching the direction to avoid a spare column}\label{app:seriema}
+
+\begin{theorem}\label{th:seriema}
+In the setting of Appendix~\ref{app:cacique}, let the two
+collisions be in columns $\delta,\varepsilon$, with $y$ the
+remaining letter. At least two fully paired rear occurrences
+have a selected singleton on $s$ and precisely one pair among
+$t,j$, with \emph{both} $v$ on $t$ and $y$ on $j$ missed.
+More precisely each repeated colour supplies such an occurrence.
+The occurrences need not be those counted in
+Appendix~\ref{app:cacique}.
+\end{theorem}
+
+\begin{proof}
+Consider the colour $A$ of the collision in column $\delta$;
+write $(o,\varepsilon)$ for the other collision. Take a
+complement as in Appendix~\ref{app:cacique}, on some selected
+$s=u$. It has $t$ paired missing $v$ and $j$ singleton.
+If it avoids $y$, retain it. Otherwise it occupies $(o,y)$
+on this plane.
+
+Look at the mask of colour $A$ in row $o$ of $s=u$.
+It exists by Appendix~\ref{app:cockatoo}, since this plane
+has a square of colour $A$. It is paired on $j$, hence is
+different from the complement just used. It must miss $y$
+by disjointness within the colour. In particular it reaches
+$\varepsilon$.
+
+This mask cannot come from a rank-six parent. Both full parents
+of colour $A$ meet $s=\alpha$, so this would place one of them
+at the collision of the other colour. Nor can the parent be
+rank five by Appendix~\ref{app:starling}. Since it already
+has four pairs, it is singleton on $s,t$. Its row $o$ is
+not $v$. Thus it pays the required charge with the other
+transverse axis paired. Apply the same argument to $B$.
+\end{proof}

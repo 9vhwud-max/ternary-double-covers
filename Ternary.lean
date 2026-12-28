@@ -297,10 +297,12 @@ import Ternary.StarlingFour
 import Ternary.PuffinOthers
 import Ternary.CockatooVacancy
 import Ternary.CaciqueTwo
+import Ternary.SeriemaBoth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Seriema.twice_paid`: switch complementary pairs so as to avoid both the marked row and the spare column.
 * `Ternary.Cacique.two_escapes`: force two rank-four complements off the transverse mark.
 * `Ternary.Cockatoo.one_vacancy`: locate the unique gap left by the square and its two complements.
 * `Ternary.Puffin.other_tiles`: constrain all extra rear-full squares by two distinct collisions.

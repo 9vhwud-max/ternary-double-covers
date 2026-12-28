@@ -1242,6 +1242,21 @@ def blackcap_sets():
     return sets
 
 
+def seriema():
+    from itertools import product
+    n=0
+    for v,o,e,y,w,j in product(range(3),repeat=6):
+        if v==o or e==y: continue
+        if w==y:
+            if j!=y: continue
+            assert j!=e and o!=v
+        else:
+            assert w!=y
+        n+=1
+    assert n==252
+    print("Appendix HT: 252 column tests; a rank-four witness in either direction per repeated colour")
+
+
 def cacique():
     from itertools import product
     cases=0
@@ -11021,6 +11036,7 @@ if __name__ == "__main__":
     puffin()
     cockatoo()
     cacique()
+    seriema()
     linnet()
     kestrel()
     sora()

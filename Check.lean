@@ -13696,3 +13696,15 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Cacique.find_tip
 #print axioms Ternary.Cacique.pay
 #print axioms Ternary.Cacique.two_escapes
+#print axioms Ternary.Seriema.sum_two
+#print axioms Ternary.Seriema.twice_paid
+#print axioms Ternary.Seriema.erase_cell
+#print axioms Ternary.Seriema.row_omission
+#print axioms Ternary.Seriema.exchange_flip
+#print axioms Ternary.Seriema.pays
+#print axioms Ternary.Seriema.exchanged
+#print axioms Ternary.Seriema.no_five
+#print axioms Ternary.Seriema.outside_mask
+#print axioms Ternary.Seriema.reaches_alpha
+#print axioms Ternary.Seriema.no_full
+#print axioms Ternary.Seriema.switch_axes
