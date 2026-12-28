@@ -1,0 +1,104 @@
+\clearpage
+\section{A joint saving for three omissions}\label{app:waxwing}
+
+We now keep the part of a free charge lost to coincidences of
+\emph{actual} marks. This is a general result, independent of
+the size tables. For a list $P$ in dimension $d$, write
+$N=2^d$, let $r_P(w)$ count its marks at $w$, and put
+\[
+    J(P)=\sum_w\big(r_P(w)-(r_P(w)\bmod 2)\big).
+\]
+Multiplicity is retained throughout. Recall that a panel has,
+in each column, either all pair sides or a common singleton.
+
+\begin{theorem}\label{th:waxwing}
+Select $k\ge2$ occurrences $P$ in a partial-double panel
+of order $m$. Then
+\[
+  2^{m-k}J(P)\ \ge\
+  \begin{cases}
+    5N & k=3,\ m\ge6,\\
+    kN & \text{otherwise}.
+  \end{cases}
+\]
+For an arbitrary even parent in dimension $d+1$ cut at one
+coordinate, let $S$ be the singleton projections and $P$ the
+projections of pairs omitting $v$. The covered-window count
+on the free branch satisfies
+\[
+                    F+J(P)\le\Omega(S)+N|P|.
+\]
+In particular, the first estimate applies to this saving if
+\emph{one} letter child $u\ne v$ is a partial-double panel
+of order $m$. Neither the parent nor the other children
+need be panels.
+\end{theorem}
+
+\paragraph{The corrected free charge.}
+Fix a tail window. When some member of $S$ marks it, the
+indicator in $\Omega(S)$ is already one. Otherwise the
+singleton contribution at letter $v$ has even total trace.
+As the entire letter child is even, the sum of the traces
+of \emph{all} projected pairs has the same parity as the
+sum for $P$. The free trace is the trace of $S$ plus twice
+that sum for all pairs. The free indicator is therefore at
+most the indicator for $S$ plus $r_P\bmod 2$. Summation
+gives the assertion since each occurrence marks $N$ windows.
+For $u\ne v$ every occurrence of $P$ is present in the
+$u$-child, even if projections have coalesced.
+
+\paragraph{A dyadic matrix.}
+In a partial-double panel every window receiving a mark
+receives exactly two marks. Indeed on a pair column a mark
+requires a letter; on a singleton column either compatible
+cut has the effect of the fixed letter. The marked boxes
+are precisely the occurrences covering the resulting point.
+For two occurrences $a,b$ let $\rho_{ab}$ be their number
+of common marks divided by $N$. Then
+\[
+     \rho_{ab}=2^{-\operatorname{dist}(a,b)},\qquad
+     \sum_{b\ne a}\rho_{ab}=1,\qquad
+     \rho_{ab}\rho_{ac}\le\rho_{bc}.
+\]
+The sum is over other \emph{positions} in the list. The
+distance counts columns of unequal sides: there are two
+common marking cuts on equal sides and one on unequal sides
+of the same type. This also proves the multiplicative triangle
+inequality. In particular every off-diagonal entry is positive.
+
+Any sum of $q$ inverse powers of two strictly below one is
+at most $1-2^{-q}$, and at equality with $q>0$ one summand
+is $1/2$. Indeed, if all terms are larger than $2^{-q}$,
+the gap is a multiple of $2^{1-q}$. Otherwise remove a
+small term and induct, checking $q=1$ directly. For each
+selected occurrence the sum over the $m-k$ external partners
+is strictly below one since a selected partner exists. Thus
+the row contributes at least $2^{k-m}$ internally. The sum
+of these internal contributions is exactly $J(P)/N$, giving
+the first bound without the exceptional improvement.
+
+\paragraph{Three selected occurrences.}
+Write $e=2^{2-m}$ and assume $m\ge6$. Removing one entry
+in a row gives $\rho_{ab}\ge e$ for all distinct positions.
+If equality holds, the rest of that row contains a half.
+We claim that on a triple
+\[
+                    \rho_{xy}+\rho_{xz}+\rho_{yz}\ge5e.
+\]
+Otherwise, by dyadicity we may label the triple so that
+$\rho_{xy}=\rho_{xz}=e$ and $\rho_{yz}\le2e$.
+There are external partners $u,v$ with
+$\rho_{yu}=\rho_{zv}=1/2$. They are distinct, since a
+shared partner would give $\rho_{yz}\ge1/4>2e$.
+The triangle inequality now gives
+$\rho_{xu},\rho_{xv}\le2e$. These four entries of row $x$
+sum to at most $6e$, but the other $m-5$ entries leave a
+gap at least $2^{5-m}=8e$. This contradiction proves the
+claim. Each of the three intersections contributes twice
+to $J(P)/N$, as required.
+
+For example, a three-entry hue in a panel child of order
+six or seven saves respectively at least $5N/8$ or $5N/16$.
+The individual pair minima would give only $3N/8$ and
+$3N/16$. The improvement uses two other rows of the same
+incidence matrix, not just three independent distance bounds.

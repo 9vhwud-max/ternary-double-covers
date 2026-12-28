@@ -265,10 +265,12 @@ import Ternary.RollerSharp
 import Ternary.RosefinchZero
 import Ternary.ShearwaterBoundary
 import Ternary.WoodcockFraction
+import Ternary.WaxwingRecover
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Waxwing.recover`: recover a joint dyadic rebate from the pair overlaps of any one panel child.
 * `Ternary.Woodcock.all_prices`: give the sharp all-dimension parity prices for partial doubles of any side types through thirteen.
 * `Ternary.Shearwater.twelve`: prove the parity bound for arbitrary zero-or-two lists through twelve and apply it to every component.
 * `Ternary.Rosefinch.strict`: require templates only at the parity boundary, covering any number of nine-entry components.

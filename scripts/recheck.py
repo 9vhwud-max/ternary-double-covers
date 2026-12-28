@@ -1242,6 +1242,43 @@ def blackcap_sets():
     return sets
 
 
+def waxwing():
+    from itertools import product, combinations, combinations_with_replacement
+    # All dyadic rows in units of 1/2^(m-2). Candidate rows in the
+    # triangle obstruction must contain at least one smallest unit.
+    rows = []
+    for m in range(4,13):
+        b = 1<<(m-2)
+        entries = [1<<i for i in range(m-2)]
+        valid = [r for r in combinations_with_replacement(entries,m-1)
+                 if sum(r)==b]
+        assert valid
+        for r in valid:
+            for j in range(1,m):
+                assert sum(r[:j])*(1<<(m-1-j))>=b
+            if r[0]==1:
+                assert r[-1]==b//2
+                if m>=6 and r[1]==1:
+                    assert r[3]>2
+        rows.append(len(valid))
+    aff='1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()
+    twist='200 112 120 002 021 211'.split()
+    # The star and fixed letter mark the same tail on a fixed singleton.
+    checked = 0
+    for L in (twist,aff):
+        m = len(L)
+        d = len(L[0])
+        pts = [tuple(j for j,w in enumerate(L) if all(x!=y for x,y in zip(w,p)))
+               for p in product('012',repeat=d)]
+        assert all(len(v) in (0,2) for v in pts)
+        for k in range(2,m+1):
+            for H in combinations(range(m),k):
+                saving=sum(2 for v in pts if v and set(v)<=set(H))
+                assert saving*(1<<(m-k)) >= (5 if k==3 else k)*(1<<d)
+                checked += 1
+    print('GN: dyadic row counts',rows,'geometric rebate checks',checked)
+
+
 def woodcock():
     from itertools import product
     a = [0,8,16,32,48,64,84,100,122,144,161,185,207,230]
@@ -9924,6 +9961,7 @@ if __name__ == "__main__":
     rosefinch()
     shearwater()
     woodcock()
+    waxwing()
     linnet()
     kestrel()
     sora()

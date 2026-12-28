@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三个同色投影的联合交叠节省（[附录 GN](paper/waxwing.tex)）
+
+取一个坐标，把漏掉同一字母的双元素侧投影到余下坐标。给自由切片定价时，只需付这些投影在各窗口的标记次数的奇偶值。若它们同时出现在一个每列全为双元素侧或固定单元素侧的零或二重字母切片中，则可以[定量扣回重复的标记](Ternary/WaxwingRecover.lean)。
+
+特别地，三个投影同在六盒或七盒切片内，分别至少省下 $5N/8$ 或 $5N/16$，其中 $N$ 为余下维数对应的二次幂。逐对取下界只能得到 $3N/8$ 或 $3N/16$。[改进的关键](Ternary/WaxwingTriangle.lean)是每个盒子的全部搭档交叠之和固定，三个最小交叠不能同时出现。一般公式不限制盒数。
+
 ## 任意侧的精确奇窗口上界推进到十三盒（[附录 GM](paper/woodcock.tex)）
 
 对每点覆盖零次或两次的 $n$ 个普通盒，令 $N=2^d$。即使允许混用单元素侧与双元素侧，$2\le n\le13$ 时，[奇窗口数乘 $16/N$ 的最优上界](Ternary/WoodcockAll.lean)依次仍为
@@ -1725,7 +1731,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12399 个声明的公理依赖。10610 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，317 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，777 个仅用 `propext`，4 个仅用 `Quot.sound`，548 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12446 个声明的公理依赖。10649 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，319 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，783 个仅用 `propext`，4 个仅用 `Quot.sound`，548 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1752,6 +1758,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GN](paper/waxwing.tex) recovers [coincidences of marks in any one panel letter child](Ternary/WaxwingRecover.lean). A [joint dyadic triangle bound](Ternary/WaxwingTriangle.lean) improves the guaranteed saving for three projections from three units to five.
 
 [Appendix GM](paper/woodcock.tex) determines the [sharp partial-double prices through thirteen](Ternary/WoodcockAll.lean) for arbitrary sides. When every ordinary component has at most thirteen occurrences, [the total cost exceeds 52/53 of the conjectured bound](Ternary/WoodcockFraction.lean).
 
