@@ -1,0 +1,59 @@
+\clearpage
+\section{Visibility in a J triple}\label{app:brolga}
+
+Choose three minimum planes on distinct axes $s,t,j$,
+each using the other two as its $J$ positions. Call these
+the front axes; call the remaining three axes the rear.
+No common ordering of the rear axes is assumed. For a single
+box let $q,r$ be its front and rear ranks, $k=q+r$, and
+$h$ its number of hits on the three chosen planes.
+Write
+\[
+ V_i=\sum [r=i][h>0],\qquad
+ W_i=\sum [r=i]\min(h,2).
+\]
+These count occurrences, not distinct projected boxes.
+
+\begin{theorem}\label{th:brolga}
+Let $z$ be the hole indicator at the common front cell.
+For each of the three pairwise intersection lines of front
+cells count the holes on it. Let $y$ be the sum of those
+three counts. Then $y\ge3z$ and
+\begin{align*}
+ V_1+3y&=9+3z,& W_1+3z&=9,\\
+ V_2+4y&=12+4z,& W_2+4z&=12,\\
+ V_3+2z&=36+2y.
+\end{align*}
+Further, if $r=1$ or $2$, then $h>0$ forces $q\le1$
+and $h>1$ forces $q=0$.
+\end{theorem}
+
+\begin{proof}
+At a cell of any of the three planes the counts in positive
+rear ranks are $(3w,4w,6-2w)$ with hole indicator $w$,
+by Appendices~\ref{app:blackbird} and~\ref{app:tinamou}.
+In particular $w$ is determined by the first count, so there
+is no ambiguity on an intersection. This proves $y\ge3z$.
+
+A whole plane has counts $(3,4,22)$. On a pairwise
+intersection line with $b$ holes, the three cell counts
+sum to $(3b,4b,18-2b)$. The first two ranks are single
+on the free front axis by the minimum support table. In
+rank three exactly six occurrences are paired on that axis
+by Appendix~\ref{app:tinamou}, so the counts on the line
+itself are $(3b,4b,12-2b)$. Thus we have the following
+three rows of incidence sums:
+\[
+\begin{array}{c|rrr}
+ \text{weight}&r=1&r=2&r=3\\ \hline
+ h&9&12&66\\
+ \binom h2&3y&4y&36-2y\\
+ {[h=3]}&3z&4z&6-2z .
+\end{array}
+\]
+Subtract the second row from the first and add the third
+for $V_i$; subtract the third from the first for $W_i$.
+Finally at rear rank one or two, every plane met forces
+the other two front flags to vanish. This proves both
+restrictions on $q$.
+\end{proof}

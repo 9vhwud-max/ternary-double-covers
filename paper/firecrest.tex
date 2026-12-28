@@ -1,0 +1,51 @@
+\clearpage
+\section{At most two minimum planes}\label{app:firecrest}
+
+\begin{theorem}\label{th:firecrest}
+In a six-dimensional exact double cover of size $78$ at
+most two of the eighteen letter planes have size $41$.
+They must be on distinct axes. The sum of their sizes
+and the sizes of the other planes is at least $754$.
+In particular the number of pair sides is at least $286$.
+\end{theorem}
+
+\begin{proof}
+Suppose there are three. They are on distinct axes by
+Appendix~\ref{app:batara} and form a J triple by
+Appendix~\ref{app:solitaire}. Use the notation of
+Appendices~\ref{app:brolga} and~\ref{app:partridge}. Write
+$v_i=[r=i][h>0]$ and $w_i=[r=i]\min(h,2)$ for the contributions
+of one occurrence to $V_i,W_i$. The two comparisons are
+\begin{align*}
+ 121\cdot2^k+1840q+10R+920S+7F&\\
+ {}+760v_1+1488v_2+1840v_3&\le824+1888U,\\[2pt]
+ 144q+2R+72S+3F+84w_1&\\
+ {}+40v_2+8w_2+144v_3&\le360+9\cdot2^k+68v_1 .
+\end{align*}
+They can be checked by letting $q,r,h$ run from zero to
+three independently, putting $k=q+r$ and skipping a word
+only if $r\in\{1,2\}$ and either $h>0,\ q>1$ or $h>1,\ q>0$.
+This leaves $48$ words; the numbers of equalities are $27$
+and $29$ respectively.
+
+Sum on the same list of $78$ occurrences, use the volume
+$1458$ and substitute the floors and cap from
+Theorem~\ref{th:partridge}. The visibility formulas give,
+respectively,
+\[
+ 240+4552z\le4552y,\qquad 332y\le324+616z .
+\]
+The first requires $y\ge z+1$ by integrality. If $z=0$
+the second would require $332\le324$. If $z\ge1$ use
+$y\ge3z$ to get $380z\le324$. Thus no such triple exists.
+The width bound follows from $18\cdot42-2=754$ and the
+pair count from subtracting $6\cdot78$.
+\end{proof}
+
+Since the width is at most $755$ by Appendix~\ref{app:curlew},
+the remaining possibilities for the number of minima and total
+width are exactly the candidates
+\[
+           (1,755),\quad(2,754),\quad(2,755).
+\]
+This is a list of necessary cases, not a claim of existence.

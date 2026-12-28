@@ -1,0 +1,54 @@
+\clearpage
+\section{Three marks must form a J triple}\label{app:solitaire}
+
+\begin{theorem}\label{th:solitaire}
+Suppose a six-dimensional double cover of size $78$ has
+three marked axes. In every minimum plane the other two
+marked axes are precisely its two $J$ positions.
+\end{theorem}
+
+\begin{proof}
+By Appendices~\ref{app:violet} and~\ref{app:batara} the only
+alternative is three distinct axes $s,a,b$ with the following
+frames: in each minimum plane the other two marked axes are
+its $A$ pair, the centre is $c$, and its $J$ pair is $t,j$.
+Choose one minimum plane per marked axis. We prove for these
+frames, without any size assumption, that
+\[
+             96K+2832\le384m,\qquad K=\sum_k kx_k .
+\]
+This implies $K\le282$ at size $78$, against $K\ge285$.
+
+Use the point-line price $P=(3,2,0,\ldots)$ and
+$B=(99,86,60,24,0,\ldots)$ from Appendix~\ref{app:avocet}.
+For one occurrence of rank $k$ let $S,A,B',C,T,J$ be the
+six pair flags in the order $s,a,b,c,t,j$; let $U,V,W$
+indicate meeting the three chosen planes in order. Define
+\[
+ M(x,y)=96[x+y+C=0,\ T=J=1]+32[x=y=1,\ C+T+J=0].
+\]
+For all $2^9$ choices of the flags and hits, with no support
+filter, the following inequality holds ($260$ equalities):
+\begin{align*}
+ &96k+24P(k)+8\sum_{i\in\{s,a,b\}}(1+b_i)P(k-b_i)
+                       +(1+C)B(k-C)\\
+ &\qquad +UM(A,B')+VM(S,B')+WM(S,A)\\
+ &\le384+3\cdot2^k+
+  48\big(U(V+W)[A+B'+C=0]+VW[S+B'+C=0]\big).
+\end{align*}
+Here $b_i$ denotes the corresponding pair flag, not a line
+count. To check the inequality one can replace $T,J$ by their
+sum and test $k=S+A+B'+C+T+J$ directly.
+
+Each $M$ term sums to $96\cdot12+32\cdot4=1280$ on its
+minimum plane. Each of the three products on the right
+counts the rear points of one plane meeting a fixed rear
+letter, exactly four by Appendix~\ref{app:blackbird}. Summing
+therefore gives
+\[
+ 96K+24\cdot6+8\cdot54+3\cdot1122+3\cdot1280
+      \le384m+3\cdot1458+48\cdot12 .
+\]
+This is the asserted estimate, with a gap of $240$ at
+$m=78$, $K=285$.
+\end{proof}

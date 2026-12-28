@@ -1296,6 +1296,91 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def firecrest():
+    from itertools import product
+    def P(k): return 3*(k==0)+2*(k==1)
+    def L(k): return 15*(k==0)+14*(k==1)+6*(k==2)
+    def B(k,r): return (3-r)*P(k)+2*r*P(k-1)
+    rows=first=second=0
+    for q,r,h in product(range(4),repeat=3):
+        if r in (1,2) and ((h>0 and q>1) or (h>1 and q>0)): continue
+        rows+=1
+        k=q+r
+        F=(3-q)*B(k,r)+2*q*B(k-1,r)
+        R=(3-r)*L(k)+2*r*L(k-1)
+        S=r+(3-r)*(k==5)+2*(k==6)
+        U=k+(k==5)+4*(k==6)
+        v=lambda i:int(h>0 and r==i)
+        w=lambda i:min(h,2)*(r==i)
+        a=121*2**k+1840*q+10*R+920*S+7*F+760*v(1)+1488*v(2)+1840*v(3)
+        b=824+1888*U
+        c=144*q+2*R+72*S+3*F+84*w(1)+40*v(2)+8*w(2)+144*v(3)
+        d=360+9*2**k+68*v(1)
+        assert a<=b and c<=d
+        first+=int(a==b)
+        second+=int(c==d)
+    assert (rows,first,second)==(48,27,29)
+    for y,z in product(range(4),range(2)):
+        if y<3*z: continue
+        a,b,c=9-3*y+3*z,12-4*y+4*z,36+2*y-2*z
+        bound1=121*1458+1840*141+10*810+920*160+7*510+760*a+1488*b+1840*c-824*78-1888*329
+        bound2=144*141+2*810+72*160+3*510+84*(9-3*z)+40*b+8*(12-4*z)+144*c-360*78-9*1458-68*a
+        assert bound1==240+4552*(z-y)
+        assert bound2==332*y-324-616*z
+        assert max(bound1,bound2)>0
+    print("Appendix IJ: 48 signatures, 27 and 29 equalities; no three marked axes")
+
+
+def partridge():
+    from itertools import product
+    def P(k): return 3*(k==0)+2*(k==1)
+    def B(k,r): return (3-r)*P(k)+2*r*P(k-1)
+    for word in product(range(2),repeat=6):
+        q,r=sum(word[:3]),sum(word[3:])
+        k=q+r
+        a=sum((1+x)*(1+y)*P(k-x-y) for x in word[:3] for y in word[3:])
+        assert a==(3-q)*B(k,r)+2*q*B(k-1,r)
+    assert 3*B(1,1)+4*B(2,2)+12*B(2,0)==62
+    assert 3*(62+2*54)==510
+    assert min(max(144+2*g,189-4*g) for g in range(79))==160
+    print("Appendix II: 64 mixed price checks, total at least 510, reserve 160")
+
+
+def brolga():
+    from itertools import product
+    for bits in product(range(2),repeat=3):
+        h=sum(bits)
+        pairs=sum(bits[i]*bits[(i+1)%3] for i in range(3))
+        assert int(h>0)+pairs==h+int(h==3)
+        assert min(2,h)+int(h==3)==h
+    for y,z in product(range(4),range(2)):
+        if y<3*z: continue
+        a=(9,12,66)
+        b=(3*y,4*y,36-2*y)
+        c=(3*z,4*z,6-2*z)
+        assert tuple(i-j+k for i,j,k in zip(a,b,c))==(9-3*y+3*z,12-4*y+4*z,36+2*y-2*z)
+    print("Appendix IH: 8 hit words and the three visible rear ranks")
+
+
+def solitaire():
+    from itertools import product
+    def P(k): return 3*(k==0)+2*(k==1)
+    def label(a,b,c,t,j): return 96*(a+b+c==0 and t==j==1)+32*(a==b==1 and c+t+j==0)
+    tight=0
+    for s,a,b,c,t,j,u,v,w in product(range(2),repeat=9):
+        k=s+a+b+c+t+j
+        cut=sum((1+i)*P(k-i) for i in (s,a,b))
+        left=96*k+24*P(k)+8*cut+(1+c)*[99,86,60,24,0,0][k-c]
+        left+=u*label(a,b,c,t,j)+v*label(s,b,c,t,j)+w*label(s,a,c,t,j)
+        right=384+3*2**k+48*(u*(v+w)*(a+b+c==0)+v*w*(s+b+c==0))
+        assert left<=right
+        tight+=int(left==right)
+    assert tight==260
+    assert 24*6+8*54+3*1122+3*(96*12+32*4)-3*1458-48*12==2832
+    assert 96*285+2832-384*78==240
+    print("Appendix IG: 512 unrestricted rows, 260 equalities, gap 240")
+
+
 def megapode():
     import itertools
     assert 6-2==4 and 3*(6-2)-2*(6-2)==4
@@ -11367,6 +11452,10 @@ if __name__ == "__main__":
     lorikeet()
     batara()
     megapode()
+    solitaire()
+    brolga()
+    partridge()
+    firecrest()
     linnet()
     kestrel()
     sora()

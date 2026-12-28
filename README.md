@@ -26,6 +26,34 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维 78 盒：18 个切片中至多两个是最小切片（[附录 IJ](paper/firecrest.tex)）
+
+**三个最小切片的情形已全部排除。** 两个平行切片由附录 IE 排除，三个不同轴的 A 型由附录 IG 排除。最后的 J 型只需检查 48 种逐盒数据，得到[同一组孔数必须同时满足](Ternary/FirecrestConflict.lean)
+$$
+240+4552z\le4552y,\qquad 332y\le324+616z,\qquad y\ge3z.
+$$
+第一式要求 $y\ge z+1$。当 $z=0$ 时，第二式要求 $332\le324$；当 $z\ge1$ 时，后两式要求 $380z\le324$。
+
+因此[全部切片大小之和至少为 754，双元素侧总数至少为 286](Ternary/FirecrestWidth.lean)。尚未排除的（最小切片数，切片大小之和）只有 $(1,755)$、$(2,754)$、$(2,755)$ 三种候选，后两种的切片不平行。
+
+## 前后九对轴的联合费用提高到 510（[附录 II](paper/partridge.tex)）
+
+三个不同方向的最小切片形成 J 三元组时，沿前后各一轴的 81 个截面，逐个用点线估计原本得到 486。每个已知最小切片上的后轴费用恰为 62 而非 54，由此[提高到 510](Ternary/PartridgeMixed.lean)，不限母覆盖大小。
+
+在 78 盒假设下，若 $g$ 是六阶盒数，后部预留量同时至少为 $144+2g$ 和 $189-4g$。利用 $g$ 为整数得到[至少 160](Ternary/PartridgeReserve.lean)。两条估计用的是同一批六阶盒。
+
+## 三个 J 型切片实际碰到多少个盒子（[附录 IH](paper/brolga.tex)）
+
+选择三个最小切片，各片上另两条切轴都是 J 轴。记三条交线上孔数之和为 $y$，共同格的孔标志为 $z$。同一个孔在交线上由后部一阶盒数唯一识别，所以 $y\ge3z$。
+
+按后部秩 1、2、3 计数，至少碰到一片的盒子分别恰为 [$9-3y+3z$、$12-4y+4z$、$36+2y-2z$](Ternary/BrolgaCount.lean)。这里按原始盒子做容斥，交线上有六个后部全双盒会各出现两次，必须先扣掉。不要求三片的中心一致，也不限制总盒数。
+
+## 排除三个 A 型标记，三标记只能形成 J 三元组（[附录 IG](paper/solitaire.tex)）
+
+六维 78 盒中若有三个最小切片，则[在每片上另两条切轴恰好是它的 J 对](Ternary/SolitaireTriple.lean)。三个 A 型切片会迫使双元素侧总数 $K\le282$，但此前已有 $K\ge285$。
+
+更一般地，三个 A 型标记在任意盒数 $m$ 下都满足 [$96K+2832\le384m$](Ternary/SolitaireGap.lean)。证明保留了每两个切片共同计到的四个点。逐盒不等式覆盖六个双元素标志和三个命中标志的全部 512 种取值，不必预先过滤不可能的组合。
+
 ## 中心相交的两个最小切片必须共享全部四个剩余标签（[附录 IF](paper/megapode.tex)）
 
 不限制六维母覆盖的大小。若 41 盒切片 $s=u$ 的中心轴 $c$ 上也有一个 41 盒切片，原来的反向标签定理只确定第二片以 $s$ 为中心。现在证明[两片的 J 对和 A 对必须分别一致](Ternary/MegapodeAlign.lean)。
@@ -2001,7 +2029,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13763 个声明的公理依赖。11778 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，374 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，893 个仅用 `propext`，7 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13816 个声明的公理依赖。11827 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，374 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，895 个仅用 `propext`，8 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2028,6 +2056,14 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+**[Appendix IJ](paper/firecrest.tex) proves that at most [two of eighteen letter sections](Ternary/FirecrestWidth.lean) can have size 41 at size 78; they must be on distinct axes.**
+
+[Appendix II](paper/partridge.tex) strengthens the [nine front–rear prices to 510](Ternary/PartridgeMixed.lean) and forces a [reserve of 160](Ternary/PartridgeReserve.lean).
+
+[Appendix IH](paper/brolga.tex) determines [visible counts and capped hit counts](Ternary/BrolgaCount.lean) for three transverse J planes.
+
+[Appendix IG](paper/solitaire.tex) shows that [three marked directions must form a J triple](Ternary/SolitaireTriple.lean) at size 78.
 
 [Appendix IF](paper/megapode.tex) recovers [all four remaining labels](Ternary/MegapodeAlign.lean) when two minima cross through a centre, without a size assumption.
 

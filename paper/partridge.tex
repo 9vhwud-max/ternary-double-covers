@@ -1,0 +1,50 @@
+\clearpage
+\section{Nine mixed cuts and a rear reserve}\label{app:partridge}
+
+Keep the notation of Appendix~\ref{app:brolga}. For a box of
+front and rear ranks $q,r$, set $k=q+r$. Write
+$P=(3,2,0,\ldots)$ and $L=(15,14,6,0,\ldots)$ for the
+point-line and low-rank prices, respectively. Define
+\begin{align*}
+ B(k,r)&=(3-r)P(k)+2rP(k-1),\\
+ F(q,r)&=(3-q)B(k,r)+2qB(k-1,r),\\
+ R(k,r)&=(3-r)L(k)+2rL(k-1),\\
+ S(k,r)&=r+(3-r)[k=5]+2[k=6],\\
+ U(k)&=k+[k=5]+4[k=6].
+\end{align*}
+Ignore a term with zero multiplier; no negative argument
+is needed.
+
+\begin{theorem}\label{th:partridge}
+For any such triple $\sum F\ge510$ and $\sum R\ge810$.
+At size $78$ one also has
+\[
+ \sum q\ge141,\quad \sum r\ge144,\quad
+ \sum S\ge160,\quad \sum U\le329.
+\]
+\end{theorem}
+
+\begin{proof}
+$B$ and $R$ sum their respective prices over all cuts on
+one rear axis, added over the three axes. In particular the
+second gives at least $9\cdot90$. The price $F$ applies $B$
+after one front cut. On the chosen minimum of a front axis
+the three centre lines contribute $3(6+2+2)=30$ and the
+four occurrences supported on the rear $A$ pair contribute
+$4(4+4)=32$. No other support contributes. On each of the
+two remaining planes all nine cuts cost at least six apiece.
+This gives $3(62+2\cdot54)=510$, rather than $81\cdot6$.
+
+Now take $m=78$. Each front axis has depth at least $125$
+and the unmarked rear axes have depth at least $126$,
+giving the two degree bounds. The upper bound for $U$
+is $797-6\cdot78$ by Appendix~\ref{app:chough}.
+Let $g=x_6$ and let $N$ count rank-five boxes whose only
+singleton is on the rear. The three rear axis inequalities
+$D_i+N_i+2g\ge141$ give
+\[
+ \sum S=\sum r+N+2g\ \ge\ \max(144+2g,189-4g).
+\]
+If $g\le7$ the second expression is at least $161$;
+if $g\ge8$ the first is at least $160$.
+\end{proof}

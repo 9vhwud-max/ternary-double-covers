@@ -310,10 +310,18 @@ import Ternary.SwiftletCommon
 import Ternary.LorikeetAxis
 import Ternary.BataraUnique
 import Ternary.MegapodeAlign
+import Ternary.SolitaireTriple
+import Ternary.BrolgaCount
+import Ternary.PartridgeReserve
+import Ternary.FirecrestWidth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Firecrest.two_marks`: at most two minimum letter planes at size 78.
+* `Ternary.Partridge.mixed510`: nine mixed pairs cost at least 510.
+* `Ternary.Brolga.Nest.visibility`: count actual hits, not distinct projected boxes.
+* `Ternary.Solitaire.triple_J`: only the J triple can have three marked axes.
 * `Ternary.Megapode.hub_aligned`: central crossings recover all four free labels.
 * `Ternary.Batara.no_double_mark`: at most one minimum plane on every axis.
 * `Ternary.Lorikeet.alongJ`: only the J orientation can remain.
