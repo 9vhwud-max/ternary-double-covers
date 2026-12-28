@@ -13876,3 +13876,17 @@ example : Double Foot.Mixed.realCover ∧ Five Foot.Mixed.realCover ∧
 #print axioms Ternary.Lorikeet.cut_0c_kc_6
 #print axioms Ternary.Lorikeet.cut_0c_rtc_1
 #print axioms Ternary.Lorikeet.reject_0c
+#print axioms Ternary.Batara.reject_0t
+#print axioms Ternary.Batara.cut_0t_dt_17
+#print axioms Ternary.Batara.cut_0t_S_21
+#print axioms Ternary.Batara.cut_0t_ba_25
+#print axioms Ternary.Batara.cut_0t_hb_34
+#print axioms Ternary.Batara.cut_0t_bb_25
+#print axioms Ternary.Batara.cut_0t_stj_14
+#print axioms Ternary.Batara.cut_0t_ac_15
+#print axioms Ternary.Batara.cut_0t_ka_10
+#print axioms Ternary.Batara.no_double_mark
+#print axioms Ternary.Batara.depth_floor
+#print axioms Ternary.Batara.equality
+#print axioms Ternary.Batara.cut_0t_dt_18
+#print axioms Ternary.Batara.cut_0t_S_20

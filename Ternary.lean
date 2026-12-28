@@ -308,10 +308,12 @@ import Ternary.ThornbillLines
 import Ternary.MotacillaCompare
 import Ternary.SwiftletCommon
 import Ternary.LorikeetAxis
+import Ternary.BataraUnique
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Batara.no_double_mark`: at most one minimum plane on every axis.
 * `Ternary.Lorikeet.alongJ`: only the J orientation can remain.
 * `Ternary.Swiftlet.coincident`: no shifted-centre orientation remains.
 * `Ternary.Motacilla.six_cases`: two centres and six low-rank systems.
