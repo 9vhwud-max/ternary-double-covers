@@ -1,0 +1,110 @@
+\clearpage
+\section{Binomial constraints at every star depth}\label{app:shoebill}
+
+A low signal can discard a half-unit only at a cut where
+it spends its entire remaining price on letter children.
+This gives an integer lower bound for arbitrary unions.
+For actual panels we can sum that bound over all choices
+of a starred prefix, using only the column counts.
+
+\begin{theorem}\label{th:shoebill}
+Put
+\[
+    g_0=1,\qquad g_{j+1}=\left\lceil 5g_j/3\right\rceil .
+\]
+Any union covering the $4^j$ windows by high signals of
+partial-double panels, low signals of arbitrary panels,
+and mask marks costs at least $g_j$ in private prices.
+The successive bounds start $1,2,4,7,12,20,34$.
+
+For a physical mixed cover in dimension $D$ with the
+ordinary boxes grouped into even panels, replace masks
+by duplicate panels as in Appendix~\ref{app:bowerbird}.
+For a nonempty panel $C$ put $m_C=|C|-1$, let $s_C$
+count its singleton columns and let $\ell_C$ count its
+varying columns. For every $0\le k\le D$,
+\[
+ S_k:=\sum_C\left[m_C\binom{s_C}{k}
+              +\ell_C\binom{s_C}{k-1}\right]
+       \ \ge\ \binom{D}{k}g_{D-k}.
+\]
+Use zero for an out-of-range binomial coefficient
+and omit empty panels. In particular $S_4\ge60$ in six
+dimensions.
+\end{theorem}
+
+\paragraph{A cut inequality with a double weight.}
+Let $P$ be the price at a node and $P_*,P_0,P_1,P_2$
+the four child prices. For an individual signal let
+$\delta$ be its discarded half-unit flag, i.e.\ the
+parity of the sum of its four child prices. Then
+\[
+                  J(f_*)+\delta\le J(f).
+\]
+If $\delta=0$ this is star monotonicity from
+Appendix~\ref{app:babbler}. High signals never discard.
+A low signal on a fixed singleton has two identical
+children and two zeros, so cannot discard either. On a
+pair column its star child vanishes. If it discards, its
+child sum is three by Appendix~\ref{app:curassow}, so
+the signal costs one, as required. Mask marks have two
+paid children, at most one being the star. Adding and
+using the exact child sum gives
+\[
+                    2P_*+P_0+P_1+P_2\le3P.
+\]
+Every child retains the union coverage and the allowed
+signal types. This proves the recursion starting from
+the one window in dimension zero.
+
+\paragraph{The value of a prefix.}
+For a subset of $k$ starred positions write $r$ for the
+number of pair columns among them, and $l$ for the number
+that vary. The private value of the restricted high signal
+of $C$ is
+\[
+              m_C\quad(r=0),\qquad
+              l\quad(r=1),\qquad
+              0\quad(r\ge2).
+\]
+Indeed singleton stars simply delete the column. The
+first pair star leaves a low signal worth exactly one
+when that column varies and zero otherwise. Thereafter
+a singleton star still preserves the private price and
+any further pair star annihilates the signal. This proof
+also shows that neither the star order nor the order
+used in the remaining price calculation matters.
+
+\paragraph{Counting without materializing the subsets.}
+The expression for $S_k$ now follows by choosing either
+$k$ singletons, or one varying column and $k-1$
+singletons. Every restriction is a union cover, so the
+first part gives the stated inequality.
+
+For clarity, the formal averaging proof uses only a
+pointed-subset recurrence. For a record with initial
+price $m$, $s$ singleton columns and $\ell$ varying ones,
+write $B_k(m,s,\ell)$ for its summand. Point the first
+star in a test of length $k+1$. Each singleton gives a
+residual test with the same price and variation, and one
+fewer singleton. Each varying position leaves price one,
+no further variation and $s$ singleton positions; a
+constant pair leaves price zero. Thus
+\[
+ s B_k(m,s-1,\ell)+\ell\binom{s}{k}
+               =(k+1)B_{k+1}(m,s,\ell).
+\]
+At $s=0$ the first term is understood as zero. Place the
+pointed position first and allow all orders on the remaining
+coordinates. Summing the residual lower bounds gives the
+same factor $k+1$ by the binomial identity, which can be
+cancelled. This argument works for a common order of the
+whole family, not a separate optimization for each panel.
+
+An independent audit adds two singleton columns and a
+constant pair to the six-word test of
+Appendix~\ref{app:fulvetta}, and two singleton columns to
+the nine-word test. Computing the private floors directly
+on all subsets gives layer totals
+$(5,13,11,3,0,0,0)$ and $(8,20,16,4,0,0,0)$ respectively.
+These test individual summands, not whole covers.

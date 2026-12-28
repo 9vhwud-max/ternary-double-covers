@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11109
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 11153
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1949,8 +1949,17 @@ jobs:
           grep -Fxq "'Ternary.Fulvetta.pair_eq' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Fulvetta.varies_pair' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Fulvetta.samples' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 13037
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 13037
+          grep -Fxq "'Ternary.Shoebill.constant_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.split_bin' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Shoebill.extend_inv' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.push_first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.push_next' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.unit_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.rest_off' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Shoebill.front_order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Shoebill.zero_front' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 13090
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 13090
 
   independent-checks:
     runs-on: ubuntu-latest

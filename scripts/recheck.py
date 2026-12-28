@@ -1242,6 +1242,46 @@ def blackcap_sets():
     return sets
 
 
+def shoebill():
+    from itertools import product,combinations
+    from math import comb,prod
+    def cost(sig):
+        n=len(sig)
+        if n==1:return sig[0]
+        t=n//4
+        vals=[cost(sig[i:i+t]) for i in range(0,n,t)]
+        return sum(vals)//2
+    def check(C):
+        d=len(C[0]);m=len(C)-1
+        pairs={i for i,c in enumerate(C[0]) if c.isdigit()}
+        changes={i for i,b in enumerate(zip(*C)) if len(set(b))>1}
+        s,l=d-len(pairs),len(changes)
+        def vol(c,x):
+            if x=='*':return 1+c.isdigit()
+            if c.isdigit():return int(c!=x)
+            return int('ABC'[int(x)]==c)
+        def bit(w):
+            return (sum(prod(map(vol,u,w)) for u in C)//2)%2
+        out=[]
+        for k in range(d+1):
+            z=0
+            for I in combinations(range(d),k):
+                sig=[bit(w) for w in product(*['*' if i in I else '*012' for i in range(d)])]
+                t=len(pairs.intersection(I))
+                price=m if not t else len(changes.intersection(I)) if t==1 else 0
+                assert cost(sig)==price
+                z+=price
+            out.append(z)
+            assert z==m*comb(s,k)+(l*comb(s,k-1) if k else 0)
+        return out
+    x=check(['A'+s+'B1' for s in '200 112 120 002 021 211'.split()])
+    y=check(['B'+s+'C' for s in '0000 0112 0221 1011 1120 1202 2022 2101 2210'.split()])
+    m=[1]
+    for _ in range(6):m.append((m[-1]*5+2)//3)
+    assert m==[1,2,4,7,12,20,34] and m[2]*comb(6,4)==60
+    print('HC: all subsets for two six-axis panels',x,y,'; integer floors',m)
+
+
 def fulvetta():
     from itertools import product,permutations
     def facts(rows):
@@ -10597,6 +10637,7 @@ if __name__ == "__main__":
     bustard()
     bowerbird()
     fulvetta()
+    shoebill()
     linnet()
     kestrel()
     sora()

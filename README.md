@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意星号深度的二项式约束（[附录 HC](paper/shoebill.tex)）
+
+高、低位信号与掩码按并集覆盖全部窗口时，星号子节点的费用加上发生进位的信号数不超过父费用。于是得到[整数下界](Ternary/ShoebillFloor.lean) $g_0=1,\ g_{j+1}=\lceil 5g_j/3\rceil$，前七项为 $1,2,4,7,12,20,34$。
+
+对普通盒分成偶固定模板组的实际混合覆盖，把每个掩码看作两个相同盒子的一组。记每组盒数减一为 $m$，单元素列数为 $s$，变化列数为 $\ell$。同时对每个 $k$ [都有](Ternary/ShoebillLayers.lean)
+
+$$
+\sum_{\text{组}}\left[m\binom{s}{k}+\ell\binom{s}{k-1}\right]\ge\binom{d}{k}g_{d-k}.
+$$
+
+特别地，六维取四个星号的 15 个分支合计至少要 60 个单位。整个推导不需要穷举排列。
+
 ## 同一组的两个有向边数上界（[附录 HB](paper/fulvetta.tex)）
 
 对任意维数、点重数为零或二的非空固定模板组，记盒子数为 $n$，有变化的列数为 $\ell$，附录 GR 的有向边数为 $e$。令 $q=n-\ell$，则 [$e\le\min\{\ell(\ell-1),q(q-1)\}$](Ternary/FulvettaProfile.lean)，而且 $q\ge2$，$q=2$ 时没有边。因此六盒组在**任意维数**都至多有六条边，有边时恰有三列变化。
@@ -1817,7 +1829,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13037 个声明的公理依赖。11109 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，362 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，855 个仅用 `propext`，5 个仅用 `Quot.sound`，560 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13090 个声明的公理依赖。11153 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，362 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，862 个仅用 `propext`，5 个仅用 `Quot.sound`，562 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1844,6 +1856,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HC](paper/shoebill.tex) proves a [price recursion for arbitrary unions](Ternary/ShoebillFloor.lean) and [binomial inequalities on every star layer](Ternary/ShoebillLayers.lean) in arbitrary dimension.
 
 [Appendix HB](paper/fulvetta.tex) bounds [all ordered arcs of a panel](Ternary/FulvettaProfile.lean) by two falling squares. The proof [splits the two-column data](Ternary/FulvettaSeparate.lean) on the actual omission words.
 

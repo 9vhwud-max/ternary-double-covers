@@ -280,10 +280,12 @@ import Ternary.BabblerSample
 import Ternary.BustardSharp
 import Ternary.BowerbirdRepair
 import Ternary.FulvettaSharp
+import Ternary.ShoebillRecords
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Shoebill.layers`: price arbitrary signal unions recursively and sum the exact private values on every multiple-star layer.
 * `Ternary.Fulvetta.profile`: bound ordered arcs by the falling squares of both the moving rank and its complement in the order.
 * `Ternary.Bowerbird.mixed_repair`: charge twice every five-axis single-star deficit to the physical price of the same section.
 * `Ternary.Bustard.triangle`: a missing corner permits only five projected occurrences and the destinations of one trigger must fill a square.
