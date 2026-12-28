@@ -1,0 +1,50 @@
+\clearpage
+\section{Only four colours can supply rank five}\label{app:starling}
+
+\begin{theorem}\label{th:starling}
+In the setting of Appendix~\ref{app:chiffchaff}, let $N_i$
+count rank-five occurrences singleton on $i$. Then
+\[
+                        N_i\le4
+\]
+for every direction. More precisely the rank-five occurrences
+can use only the four colours used once at rank six, at most
+once for each colour and missing direction.
+\end{theorem}
+
+\begin{proof}
+A rank-five parent is paired on all three rear axes by
+Appendix~\ref{app:guillemot}. It has two front pairs and
+meets a selected plane. At least one of the two transverse
+axes there is paired. The exact avoidance argument of
+Appendix~\ref{app:tinamou} therefore applies, interchanging
+those axes if necessary. Every rank-five parent misses each
+word of the common diagonal in exactly one rear position.
+Its colour determines its full rear mask, just as at rank six.
+It is a colour already used at rank six: for each first
+omission one of the three second omissions is forbidden to
+both ranks, and rank six uses all six available colours.
+
+\paragraph{No overlap.}
+In a cell containing a rank-five occurrence, $H$, the number of
+fully paired rear occurrences, is at least three. On a marked
+plane it is at least four. Otherwise the cell contains two
+rank-six contributions by Appendix~\ref{app:chiffchaff},
+in addition to the rank-five entry. Hence $H+7M\le16$
+forces $M\le1$ for the combined rank-five and rank-six count
+of the colour of this entry.
+
+\paragraph{A letter price.}
+Fix a front axis $i$ and a colour. Write $F$ for the rank-five
+list of that colour missing $i$, and $G$ for its rank-six list.
+Every parent on either list is paired on the other two front
+axes. If a letter of $i$ sees any $F$ then it sees exactly
+one and no $G$, since two pair squares in the three-by-three
+grid always intersect. If $|G|=2$, every letter of $i$
+sees $G$, so $F$ is empty. If $|G|=1$, the sum of the two
+incidence counts is at most one on each letter. Consequently
+$|F|+2|G|\le3$, so $|F|\le1$.
+
+Equivalently, in all cases $|F|+|G|\le2[|G|>0]$.
+Summing gives $N_i+8\le12$. On the rear $N_i=0$.
+\end{proof}

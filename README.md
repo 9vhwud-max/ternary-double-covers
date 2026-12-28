@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 每一轴至多被四个五阶盒遗漏（[附录 HP](paper/starling.tex)）
+
+六维 78 盒的 $2+1$ 型还必须满足：对任意轴 $i$，恰在 $i$ 取单元素侧的五阶盒[至多 4 个](Ternary/StarlingFour.lean)。这比仅知道五阶盒总数至多 12 更强。
+
+五阶盒与六阶盒使用同一组后部掩码。每个含五阶盒的格子至少有三个后部全双盒，所以[这种颜色不能在此格重复出现](Ternary/StarlingPrice.lean)。已经用了两次的两种颜色覆盖每个前轴的全部字母，不能再提供五阶盒；其他四种颜色各至多提供一个遗漏指定轴的五阶盒。
+
 ## 两个重合格不能同列（[附录 HO](paper/chiffchaff.tex)）
 
 在 78 盒的 $2+1$ 型中，全六轴双元素盒恰有两种颜色各出现两次。它们在六个未标记格中[每格合计恰好出现两次](Ternary/ChiffchaffCurtain.lean)。两次重合不但在不同行，也在[不同的列](Ternary/ChiffchaffSites.lean)。
@@ -1903,7 +1909,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13484 个声明的公理依赖。11524 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，370 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，876 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13514 个声明的公理依赖。11550 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，371 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，879 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1930,6 +1936,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HP](paper/starling.tex) restricts rank five to the four unrepeated colours and [at most four omissions per axis](Ternary/StarlingFour.lean).
 
 [Appendix HO](paper/chiffchaff.tex) separates the [two collisions in both coordinates](Ternary/ChiffchaffSites.lean) and makes [every rank-five parent visible](Ternary/ChiffchaffVisible.lean).
 

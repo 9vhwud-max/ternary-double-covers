@@ -1242,6 +1242,23 @@ def blackcap_sets():
     return sets
 
 
+def starling():
+    from itertools import product
+    assert (16-3)//7==1
+    def bound(g):
+        best=0
+        for v in product(range(3),repeat=3):
+            if sum(v)!=2*g or max(v)>g or (g==2 and 0 in v): continue
+            for w in product(range(2),repeat=3):
+                if any(s*t for s,t in zip(v,w)) or (g==0 and any(w)): continue
+                assert sum(w)+g<=2*(g>0)
+                best=max(best,sum(w))
+        return best
+    assert [bound(g) for g in range(3)]==[0,1,0]
+    assert 2*6-8==4
+    print("Appendix HP: rank-five budgets by colour [0, 1, 0]; four per direction")
+
+
 def chiffchaff():
     from itertools import product, combinations_with_replacement
     letters=range(3)
@@ -10945,6 +10962,7 @@ if __name__ == "__main__":
     tinamou()
     towhee()
     chiffchaff()
+    starling()
     linnet()
     kestrel()
     sora()
