@@ -1242,6 +1242,53 @@ def blackcap_sets():
     return sets
 
 
+def nunbird():
+    from itertools import combinations, product
+    table=[]
+    for a,l,r,q in product(range(8),repeat=4):
+        if a+l+r+q>7 or a<1 or 3*a+2*l<9:
+            continue
+        if 3*a+4*l+6*r<27 or a+2*l+6*r+18*q<27:
+            continue
+        table.append((a,l,r,q))
+        assert a+l+r+q==7
+        assert 3*a+4*l+6*r==27 or (q==0 and a+2*l+6*r==27)
+    assert table==[(1,3,2,1),(3,0,3,1),(3,0,4,0)]
+    # Enumerate distinct all-pair rows on their free coordinates;
+    # add fixed singletons by multiplying by (1+x) for each.
+    checked=0
+    for d in [2,3]:
+        pts=list(product(range(3),repeat=d))
+        traces=[sum(1<<i for i,x in enumerate(pts) if all(u!=v for u,v in zip(b,x))) for b in pts]
+        for n in range(3,7):
+            for row in combinations(traces,n):
+                once=twice=0
+                for mask in row:
+                    if twice&mask:
+                        break
+                    twice|=once&mask
+                    once|=mask
+                else:
+                    if once!=twice:
+                        continue
+                    line=0
+                    for i in range(d):
+                        for fix in product(range(3),repeat=d-1):
+                            line+=all(twice>>j&1 for j,x in enumerate(pts)
+                                      if x[:i]+x[i+1:]==fix)
+                    points=twice.bit_count()
+                    assert 2*points==n*(2**d)
+                    if d==2:
+                        assert n<=4 and line<=2*n-4 and line+points<4*(n-2)+6
+                        assert points<2*(n-2)+6
+                    else:
+                        assert line<6*(n-2)
+                        assert points<=6*(n-2)+18
+                    checked+=1
+    assert checked>300
+    print('GV: three critical level profiles and',checked,'wide partial doubles verified')
+
+
 def nene():
     from itertools import product
     # Prefix dominoes: A, B, C are singleton sides and 0, 1, 2 are pair omissions.
@@ -10325,6 +10372,7 @@ if __name__ == "__main__":
     drongo()
     fruitcrow()
     nene()
+    nunbird()
     linnet()
     kestrel()
     sora()

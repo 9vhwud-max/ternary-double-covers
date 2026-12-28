@@ -1,0 +1,117 @@
+\clearpage
+\section{Mixed prices on the last three coordinates}\label{app:nunbird}
+
+We can add arbitrary high signals from partial doubles
+without asking them to be disjoint from one another or
+from any of the low bits. Here covering means ordinary union
+of supports on windows, not exact multiplicities on points.
+
+\begin{theorem}\label{th:nunbird}
+Consider three coordinates and the following signals:
+\begin{itemize}
+\item low bits $l_C$ of arbitrary panels;
+\item high bits $h_C$ of panels with point counts zero or
+two;
+\item individual mask marks.
+\end{itemize}
+Charge each panel its private floor value $J$ and each
+mask one. Covering all 64 windows requires at least seven
+units. Eight are necessary if the point supports of the
+low bits alone are mutually disjoint. Eight are also
+necessary if any high bit is from a panel of at least
+three boxes with at least two pair positions.
+\end{theorem}
+The floors for unrestricted and disjoint low signals are
+attained, by Appendix~\ref{app:nene} for seven and the
+ordinary binary split on each coordinate for eight.
+A zero low bit can be discarded; a nonzero one costs one.
+A nonempty high panel of order $n$ costs $n-1$, by
+Appendix~\ref{app:curassow}.
+
+\paragraph{Projection identities.}
+For the high bit of a panel with pair set $R$ let $H(Z)$
+sum the signal on windows with letters exactly in $Z$,
+as in Appendix~\ref{app:fruitcrow}. In any dimension:
+\begin{enumerate}
+\item $H(Z)$ depends only on $Z\cap R$;
+\item $H(Z)=0$ if $|R\setminus Z|\ge2$;
+\item if $R\subseteq Z$ then $2H(Z)=2^{|R|}n$.
+\end{enumerate}
+For the first identity, a fixed singleton either passes
+a star or just its own letter; both leave the same trace.
+Two starred pairs make every trace divisible by four.
+Finally, on point windows the total of the high bits
+equals half the total point multiplicity. Equivalently,
+sum recursively over letter children, where every pair
+box appears twice and every singleton once.
+
+\paragraph{The two broad profiles.}
+Call a high panel broad when $n\ge3$ and $|R|\ge2$.
+Write $u_j=\sum_{|Z|=j}H(Z)$. If $|R|=2$ the profile is
+\[
+                   (0,b,2n+b,2n),\qquad b\le2n-4.
+\]
+Indeed the projection on $R$ has only nine windows, so
+$2n\le9$ and $n\le4$. By Appendix~\ref{app:woodcock}
+the sum of the four entries is at most $8(n-1)$, giving
+the claim. If $|R|=3$, the profile is instead
+\[
+        (0,0,c,4n),\qquad c\le 4n-8+2\,{\bf1}_{n=6}.
+\]
+Here $4n\le27$, and we used the same table through six.
+In particular $c<6(n-2)$, including at six.
+
+\paragraph{Four accounting units.}
+Sum the low-bit bounds of Appendix~\ref{app:fruitcrow}
+by number of letter positions. A low panel of rank
+$0,1,2,3$ is bounded respectively by the rows
+\[
+        (1,3,3,1),\quad(0,2,4,2),\quad
+        (0,0,6,6),\quad(0,0,0,18).
+\]
+A broad high panel of rank two fits under $n-2$ copies
+of the second row and one of the third, strictly at levels
+two and three. A broad panel of rank three fits under
+$n-2$ copies of the third row and one of the fourth,
+strictly at level two. These numerical majorants need
+not be realizable panels.
+
+With respective row counts $p,l,r,q$ and at most seven
+units, the inequalities
+\[
+\begin{split}
+  1\le p,\quad 9&\le3p+2l,\quad 27\le3p+4l+6r,\\
+  27&\le p+2l+6r+18q
+\end{split}
+\]
+leave just $(1,3,2,1)$, $(3,0,3,1)$ and $(3,0,4,0)$.
+Indeed $p\le2$ forces $l\ge3$ (for $p=2$ split on
+$q=0$), and the coarse argument of
+Appendix~\ref{app:fruitcrow} applies. In the first two
+profiles level two is tight. In the third, $q=0$ and
+level three is tight. Thus no broad panel is possible.
+
+\paragraph{Narrow panels and the final intersection.}
+We can replace every other high panel by individual masks
+without increasing its price or losing any covered
+window. Empty lists need no masks, order one is impossible,
+and at order two the hit functions coincide, giving one
+mask. In general $2^{|R|}$ masks suffice: retain each
+fixed singleton and take both members of the standard
+binary split on each pair position. Every window with
+positive trace is marked by at least one such mask.
+For $n\ge3$ and $|R|\le1$ this uses at most $n-1$ masks.
+
+Make these replacements before the four-row argument.
+When the cost is at most seven, there are therefore
+only low bits and individual masks left. The minimum
+and the forced overlap of two saturated planes now follow
+as in Appendix~\ref{app:nene}. Neither plane can be
+supplied by an individual mask. In particular the required
+overlap is between two of the original low signals, even
+if the replacement introduced many new intersections.
+
+The independent audit checks the three aggregate profiles
+and enumerates all 321 distinct broad omission sets on
+two and three free positions with point counts zero or
+two. This search is not needed by the proof.

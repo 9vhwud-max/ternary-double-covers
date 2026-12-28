@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三轴上的高低位混合定价（[附录 GV](paper/nunbird.tex)）
+
+允许任意多个零或二重模板组的高位信号、任意模板组的低位信号以及掩码，共同以普通并集覆盖 64 个窗口。按各自的递归值收费，仍然至少要七个单位。**只需低位信号彼此在点上不相交**，便[至少需要八个单位](Ternary/NunbirdPrice.lean)，不要求高位信号有任何相互兼容性。
+
+若有一个高位组至少含三个盒子并至少有两个双元素侧坐标，也必须支付八个单位。[证明](Ternary/NunbirdReduce.lean)用四层投影的严格余量排除该类高位组，其余高位组可由代价不增加的掩码替换。
+
 ## 一次星号与两次星号的分界（[附录 GU](paper/nene.tex)）
 
 在四维混合覆盖中，若普通盒分成偶固定模板组，且首轴都是双元素侧，那么首轴取星号后，[各组递归值与存活掩码数之和至少为八](Ternary/NenePrice.lean)。不限制掩码侧型。因为普通组每贡献一个点信号，便占满整条三点线；而一个掩码不能充当必须相交的六点平面。
@@ -1775,7 +1781,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12706 个声明的公理依赖。10837 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，346 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，820 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12742 个声明的公理依赖。10870 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，347 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，822 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1802,6 +1808,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GV](paper/nunbird.tex) admits arbitrary extra high bits of partial-double panels at three remaining positions. Even with masks, [disjointness of the low bits alone](Ternary/NunbirdPrice.lean) forces the private sum back up to eight.
 
 [Appendix GU](paper/nene.tex) proves that [one pair star cannot cause this deficit](Ternary/NenePrice.lean) with three coordinates left, allowing arbitrary masks. [Two stars suffice](Ternary/NeneCost.lean), with a single unit of pooling and only two triple windows.
 
