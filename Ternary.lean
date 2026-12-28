@@ -272,10 +272,12 @@ import Ternary.RailbirdTest
 import Ternary.CurassowSparse
 import Ternary.DrongoFormula
 import Ternary.FruitcrowEquality
+import Ternary.NeneSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Nene.sharp`: separate one pair star from two stars by a full-line argument, even with arbitrary masks.
 * `Ternary.Fruitcrow.equality`: prove the minimum seven in the three-coordinate low-bit model, its unique pattern counts and forced overlap.
 * `Ternary.Drongo.obstruction`: realize pooling after one common prefix in a mixed cover and separate the unrestricted low-bit model from the lifting question.
 * `Ternary.Curassow.locate`: prove exact savings on panels and locate every lost half-unit between two witnesses.

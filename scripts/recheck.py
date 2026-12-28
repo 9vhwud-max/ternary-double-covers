@@ -1242,6 +1242,82 @@ def blackcap_sets():
     return sets
 
 
+def nene():
+    from itertools import product
+    # Prefix dominoes: A, B, C are singleton sides and 0, 1, 2 are pair omissions.
+    rows=["B0AAA B1AAA B2AAA","C0BBB C1BBB C2BBB","A0CCC A1CCC A2CCC","A0A20 A1A12 A2A10 A0A02 A2A01 A1A21","B02B0 B11B2 B21B0 B00B2 B20B1 B12B1","C020C C112C C210C C002C C201C C121C","A0012 A1012 A2012"]
+    masks=["1B C1",
+           "B2 0C C2",
+           "0B B1",
+           "0B C1",
+           "1A C0",
+           "",
+           "B2 0C C2",
+           "B2 0C C2",
+           "2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "2A A0",
+           "1A A0",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "A2 2C B2",
+           "A2 1C C2",
+           "A2 1C C2",
+           "2C A2",
+           "B2 0C C2",
+           "B2 0C C2",
+           "0C B2"]
+    def hit(b,x):
+        return int(all((a!=z if a.isdigit() else 'ABC'[int(z)]==a) for a,z in zip(b,x)))
+    triples=[''.join(x) for x in product('012',repeat=3)]
+    pairs=[''.join(x) for x in product('012',repeat=2)]
+    count=0
+    point={}
+    for s,r in zip(triples,masks):
+        tiles=r.split()
+        assert all(sum(c.isdigit() for c in t)==1 for t in tiles)
+        count+=len(tiles)
+        for u in pairs:
+            v=[sum(hit(b,u+s) for b in r.split()) for r in rows]
+            point[u,s]=v
+            assert set(v)<={0,2}
+            assert sum(v)+2*sum(hit(t,u) for t in tiles)==2
+    assert count==69
+    values=[[] for _ in rows]
+    for w in product('012*',repeat=3):
+        for i,arr in enumerate(values):
+            pts=sum(point[u,s][i] for u in pairs for s in triples
+                    if all(x=='*' or x==y for x,y in zip(w,s)))
+            arr.append(pts//2%2)
+    assert list(map(sum,values))==[8,8,8,12,12,12,8]
+    assert sorted(map(sum,zip(*values)))==[1]*62+[3]*2
+    def floorprice(t):
+        return t[0] if len(t)==1 else floorprice([sum(t[i:i+4])//2 for i in range(0,len(t),4)])
+    assert [floorprice(v) for v in values]==[1]*7
+    assert floorprice([sum(v)%2 for v in zip(*values)])==8
+    def spills(v):
+        if len(v[0])==1:
+            return 0
+        def cut(t,i):
+            width=len(t)//4
+            return t[width*i:width*(i+1)]
+        children=[[cut(t,i) for t in v] for i in range(4)]
+        return (sum(sum(floorprice(c[j]) for c in children)%2 for j in range(len(v)))+
+                sum(map(spills,children)))//2
+    assert spills(values)==1
+    assert all(sum(v)==0 or sum(v)==2 for v in point.values())
+    for v in product((0,2),repeat=3):
+        if sum(v)%2==0 and max(v)<=sum(v)//2:
+            assert 6*((sum(v)//2)%2)<=sum(v)
+    print('GU: checked 243 points, 69 invisible dominoes; residual prices 7 vs 8 and spill one')
+
+
 def fruitcrow():
     from itertools import combinations_with_replacement,product,permutations
     profiles=[]
@@ -10248,6 +10324,7 @@ if __name__ == "__main__":
     curassow()
     drongo()
     fruitcrow()
+    nene()
     linnet()
     kestrel()
     sora()

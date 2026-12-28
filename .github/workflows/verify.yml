@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10816
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10837
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1874,8 +1874,24 @@ jobs:
           grep -Fxq "'Ternary.Fruitcrow.eight' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Fruitcrow.fitting' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Fruitcrow.sub_fits' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12669
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12669
+          grep -Fxq "'Ternary.Nene.atom_panel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nene.marked_atoms' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.pure_trigger' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.individual' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.private_price' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.spectrum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.volume' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.bridge' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nene.dominoes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.panels' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nene.valid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nene.counts' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.two_windows' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.no_extra_masks' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nene.trace_point' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nene.child_le' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12706
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12706
 
   independent-checks:
     runs-on: ubuntu-latest

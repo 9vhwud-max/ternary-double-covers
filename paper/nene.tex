@@ -1,0 +1,84 @@
+\clearpage
+\section{One star versus two with three positions left}\label{app:nene}
+
+The following comparison takes place in actual mixed
+covers. The extra assumption on the ordinary sides in the
+first part is important. Masks are unrestricted.
+
+\begin{theorem}\label{th:nene}
+Suppose the ordinary boxes of a mixed cover on four
+coordinates are grouped into even panels $C$, all with
+pair sides on the first coordinate. Let $m_*$ be the number
+of masks with a singleton on that coordinate. If $J$ is
+the floor price of Appendix~\ref{app:railbird} and $h_C$
+is the second bit of the panel trace, then
+\[
+               8\ \le\ m_*+\sum_C J(h_C(*,\cdot)).
+\]
+In contrast, a five-coordinate mixed cover with a fixed
+singleton tag in each panel followed by a pair trigger can
+have no mask marks on the two-star branch and private sum
+only seven. Its joint signal there is constant one. In this
+example the pooling bound $D=1$ is attained.
+\end{theorem}
+
+\paragraph{Full lines at the first star.}
+This step works with an arbitrary number of remaining
+coordinates. Drop the first sides of the panel to obtain
+a list $C'$. At a suffix window $w$ let $b$ be its total
+trace and let $a_0,a_1,a_2$ be the three letter totals of
+the original panel. We have
+\[
+       a_i\le b,\qquad a_i\equiv0\pmod2,\qquad
+       a_0+a_1+a_2=2b.
+\]
+In particular $b=1$ is impossible. The restricted signal
+is the low bit of $C'$, so each one costs at least six
+units of the original trace. At a point window of the
+suffix there are only six available, even before masks
+are charged. Hence the supports of these signals are
+pairwise disjoint on points.
+
+\paragraph{Why masks do not undo the argument.}
+Represent each surviving mask by the low bit of a one-box
+panel. Together these and the original low bits cover
+all suffix windows. Delete zero-price rows: by the detection
+lemma they are identically zero. If the displayed bound
+fails there are at most seven rows left.
+Appendix~\ref{app:fruitcrow} forces two differently oriented
+planes attaining six on projections with two letter slots.
+An individual mask contributes at most four there: the
+general bound is $2^{|Z|}$ since each letter slot allows at
+most two marked choices, and a star allows at most one.
+Thus both planes come from ordinary groups. Their point
+supports must meet, contrary to the full-line argument.
+This works even though two of the surviving masks could
+have common projected points.
+
+\paragraph{Tight loss with two stars.}
+Use coordinates $(t,s,x_0,x_1,x_2)$ and number letters
+modulo three. The tag $t$ is a singleton and the trigger
+$s$ is a pair. A digit on a pair slot indicates its
+omission.
+\begin{itemize}
+\item For $a=0,1,2$ use tag $a+1$, suffix point $aaa$
+and all three trigger pairs.
+\item For $i=0,1,2$ use tag $i$ and singleton $x_i=i$.
+On $s$ and the other two coordinates in order take
+$020,112,210,002,201,121$.
+\item Use tag zero, suffix pairs with omissions $012$,
+and all three trigger pairs.
+\end{itemize}
+The 30 ordinary boxes are completed with 69 domino masks
+on the first two positions, each with a fixed suffix point.
+The matchings are listed in \texttt{NenePacking.lean}.
+As in Appendix~\ref{app:drongo}, letter recursion checks
+the multiplicity equation on the full cube. Every mask
+vanishes at the two stars; the ordinary signals reduce
+to seven panel low bits. Their respective masses are
+$8,8,8,12,12,12,8$. Exactly two windows have triple
+contributions: the all-star suffix and the point $012$.
+All other windows have one. The kernel verifies the seven
+private prices, joint price and pooling bound directly.
+The total cost is 99, not a counterexample to the original
+problem.

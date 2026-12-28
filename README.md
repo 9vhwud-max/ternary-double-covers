@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 一次星号与两次星号的分界（[附录 GU](paper/nene.tex)）
+
+在四维混合覆盖中，若普通盒分成偶固定模板组，且首轴都是双元素侧，那么首轴取星号后，[各组递归值与存活掩码数之和至少为八](Ternary/NenePrice.lean)。不限制掩码侧型。因为普通组每贡献一个点信号，便占满整条三点线；而一个掩码不能充当必须相交的六点平面。
+
+多加一个标签轴就会失效：[五维实际覆盖](Ternary/NenePacking.lean)由 30 个普通盒和 69 个掩码组成。前两轴同时取星号，私有值之和七，联合值八，[进位上界恰为一并被取到](Ternary/NeneCost.lean)。这说明不能把单星结论无条件迭代，并非原猜想的反例。
+
 ## 七组是最少的，而且一定交叠（[附录 GT](paper/fruitcrow.tex)）
 
 在三轴叶子上，用固定模板盒族的低位信号覆盖 64 个窗口，哪怕只要求每个窗口至少被覆盖一次，[也至少需要七组](Ternary/FruitcrowSeven.lean)。取等时，恰好有三组是单点模式、每种二轴模式各一组，还有一组全双元素侧，没有一轴模式。
@@ -1769,7 +1775,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12669 个声明的公理依赖。10816 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，341 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，809 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12706 个声明的公理依赖。10837 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，346 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，820 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1796,6 +1802,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GU](paper/nene.tex) proves that [one pair star cannot cause this deficit](Ternary/NenePrice.lean) with three coordinates left, allowing arbitrary masks. [Two stars suffice](Ternary/NeneCost.lean), with a single unit of pooling and only two triple windows.
 
 [Appendix GT](paper/fruitcrow.tex) proves [seven signals are necessary](Ternary/FruitcrowSeven.lean) even for an ordinary union in the three-coordinate low-bit model, and [eight are needed with disjoint point supports](Ternary/FruitcrowSeparate.lean).
 
