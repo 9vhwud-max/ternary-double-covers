@@ -1,0 +1,102 @@
+\clearpage
+\section{Unbounded cliques and the exact cost of an overrun}
+\label{app:bluethroat}
+
+The small component restriction and a restriction on graph
+shape need not be imposed simultaneously. Let $N=2^d$ and
+write $a$ and $m$ for the ordinary and mask counts.
+
+\begin{theorem}\label{th:bluethroat}
+Suppose every connected component of the ordinary intersection
+graph in a mixed cover is either complete, of any size, or has
+at most thirteen occurrences, of any shape. Let $b$ be the
+number of components, with orders $n_1,\ldots,n_b$. Then
+\begin{align*}
+      28N+\sum_j(36+f_{(n_j-2)\bmod 7})&\le32a+28m,\\
+                       7N+9b&\le8a+7m,
+\end{align*}
+where $(f_0,\ldots,f_6)=(0,4,8,12,9,13,10)$.
+In particular an ordinary double cover of this kind needs at
+least $(7N+9b)/8$ boxes.
+\end{theorem}
+
+The estimate is linear in $N$, with no limit on the number of
+large cliques. It says nothing similar yet about a large
+noncomplete component. In fact, if $a>0$ and $8a+7m<7N+9$,
+some noncomplete component has order at least fourteen.
+
+\paragraph{Deleting singleton slots.}
+A clique component is a partial double and fits a single
+template by Appendix~\ref{app:goldcrest}. Hence it is a
+panel. Delete a fixed singleton coordinate, retaining the
+child $G$ at its fixed letter. The number of occurrences is
+unchanged, the other two letter lists are empty, and the
+star test agrees with that on $G$ on every tail window.
+The child is again a partial-double panel, so iteration gives
+an all-pair partial double in dimension $j\le d$ with the
+same normalized bill $\beta/2^d$. No change of multiplicity
+or assumption on the positions of the singleton columns is
+needed.
+
+Define $\tau(n)=36+f_{(n-2)\bmod7}$ for $n\ge2$ and set
+$\tau(0)=0$. Theorem~\ref{th:tilia-m} on the reduced list
+gives
+\[
+                   28\beta(C)+N\tau(n)\le32nN .
+\]
+For $n\le13$ the same conclusion for arbitrary sides follows
+from Theorem~\ref{th:woodcock}: its table satisfies
+$28M_n+16\tau(n)=16\cdot32n$ at every displayed length.
+Sum these estimates over the components and use the parity
+cover with total mass at least $N^2$. This gives the first
+inequality, and dropping only the residue terms gives the
+second. Both apply as well to any partition into nonempty
+even groups, each a panel or of order at most thirteen.
+
+\paragraph{A strict alternative.}
+For nonempty ordinary list and $K=a+m$ the same hypotheses
+also give
+\[
+       28N<28K+\sum_{C:\,\beta(C)>N|C|}
+                         (4|C|-\tau(|C|)).
+\]
+Only groups actually over budget appear. Their charges are
+positive by the preceding estimate. Every group meeting its
+assigned bound is a panel: for the small groups this is the
+rigidity in Appendix~\ref{app:wheatear}. Thus its strict
+surcharge rule applies with $t=28$.
+
+\paragraph{A discrete jump at thirteen.}
+There is no continuously variable positive excess through
+thirteen occurrences. For \emph{every} partial double
+$C$ of order $n\le13$,
+\[
+        \beta(C)>nN\quad\Longrightarrow\quad
+                n=13,\qquad d\ge7,\qquad4\beta(C)=53N.
+\]
+Conversely the example of Appendix~\ref{app:tilia} attains
+this excess. A nonempty panel in this size range strictly
+below its linear budget misses by at least $3N/16$.
+
+For the proof, use the panel reduction and the numerical
+spectrum in Theorem~\ref{th:tilia}. Increments $s=n-2$
+add at a join, as does
+$r=16(\beta(C)/N-n+1)$. An idle slot changes neither.
+The point and triangle have $r=0$. The affine atom gives
+$(s,r)=(7,16)$, and the normal atoms in dimensions three
+through six give $(4,4),(6,8),(8,11),(10,13)$. No other
+normal atom fits since $s\le11$. The resulting possibilities
+and their lower bounds on $s$ are
+\[
+ \begin{array}{c|rrrrrrrr}
+      r&0&4&8&11&12&13&16&20\\ \hline
+      s\text{ at least}&0&4&6&8&10&10&7&11.
+ \end{array}
+\]
+The induction checks that every sum whose two minimum
+increments add to at most eleven is still in the table.
+The first entry above sixteen is twenty and requires
+$n=13$. Such a panel leaves at least seven coordinates after
+deleting singleton slots by the all-pair size bound.
+The preceding appendix puts every overrun in the panel
+case, proving the assertion for arbitrary sides.

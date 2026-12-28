@@ -1242,6 +1242,53 @@ def blackcap_sets():
     return sets
 
 
+def bluethroat():
+    # All small atom sums without invoking the proof's level test.
+    from fractions import Fraction
+    fee = [0,4,8,12,9,13,10]
+    levels = {0:{Fraction()}}
+    for s in range(1,12):
+        a = set()
+        if s==1:
+            a.add(Fraction())
+        if s==7:
+            a.add(Fraction(1))
+        if s%2==0 and 4<=s:
+            n=s+2
+            a.add(1-Fraction(n,1<<(n//2)))
+        for i in range(1,s):
+            a.update(x+y for x in levels[i] for y in levels[s-i])
+        levels[s]=a
+        n=s+2
+        assert 28*(n-1+max(a))+36+fee[s%7]==32*n
+    need = {}
+    for s,a in levels.items():
+        for x in a:
+            assert (16*x).denominator==1
+            need.setdefault(int(16*x),s)
+            if x>1:
+                assert s==11 and x==Fraction(5,4)
+    assert need=={0:0,4:4,8:6,11:8,12:10,13:10,16:7,20:11}
+    for x in range(7):
+        for y in range(7):
+            assert fee[(x+y)%7]<=fee[x]+fee[y]
+    # Adding a fixed singleton anywhere doubles the parity price.
+    from itertools import product
+    words='200 112 120 002 021 211'.split()
+    for j in range(4):
+        boxes=[w[:j]+'s'+w[j:] for w in words]
+        support=[]
+        for t in product('012',repeat=4):
+            z=sum(all((v=='0' if u=='s' else u!=v) for u,v in zip(w,t)) for w in boxes)
+            assert z in (0,2)
+            if z==2:
+                support.append(t)
+        b=sum(sum(all(a=='*' or a==v for a,v in zip(w,t)) for t in support)%2
+              for w in product('012*',repeat=4))
+        assert b==84
+    print('GP: first increments',sorted(need.items()),'four singleton insertions give 84')
+
+
 def wheatear():
     from itertools import product
     from fractions import Fraction
@@ -10017,6 +10064,7 @@ if __name__ == "__main__":
     woodcock()
     waxwing()
     wheatear()
+    bluethroat()
     linnet()
     kestrel()
     sora()

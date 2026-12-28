@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 不限大小的团与十三盒超支的精确值（[附录 GP](paper/bluethroat.tex)）
+
+在混合覆盖中，若普通盒交图的每个连通分量要么是**任意大小的团**，要么至多 13 盒，则普通盒数 $a$、掩码数 $m$、普通分量数 $b$ 满足 [**$8a+7m\ge7\cdot2^d+9b$**](Ternary/BluethroatGraph.lean)。还可根据各分量大小模 7 的余数加强。不限制分量个数；尚未涵盖 14 盒以上的非完全分量。
+
+另一个结论适用于任意侧：只要某个至多 13 盒的零或二重组超出线性预算，就一定处于至少七维，恰好有 13 盒，且[超支恰为 $1/4$ 个盒子](Ternary/BluethroatExact.lean)，不可能介于零和 $1/4$ 之间。
+
 ## 十三盒超支只能出现在固定模板上（[附录 GO](paper/wheatear.tex)）
 
 对 13 盒的零或二重族，若有一列既不全是双元素侧，也不全是同一单元素侧，则[奇窗口数至多为 $415\cdot2^d/32$](Ternary/WheatearRigidity.lean)，严格低于线性预算 $13\cdot2^d$。选盒数最少的字母切片，再从另两个字母中选较小的漏色类。该切片要么自身留有余量，要么能用附录 GN 的联合交叠抵扣费用。
@@ -1737,7 +1743,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12468 个声明的公理依赖。10669 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，319 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，784 个仅用 `propext`，4 个仅用 `Quot.sound`，549 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12501 个声明的公理依赖。10699 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，321 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，785 个仅用 `propext`，4 个仅用 `Quot.sound`，549 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1764,6 +1770,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GP](paper/bluethroat.tex) gives a [seven-eighths bound with a component credit](Ternary/BluethroatGraph.lean) for arbitrary cliques together with arbitrary components through thirteen. The [thirteen-box excess, if positive, is exactly one quarter](Ternary/BluethroatExact.lean).
 
 [Appendix GO](paper/wheatear.tex) proves that [thirteen-box overruns must be panels](Ternary/WheatearRigidity.lean). With all ordinary components of order at most thirteen, a deficit of one requires [at least five actual overruns](Ternary/WheatearDeficit.lean).
 

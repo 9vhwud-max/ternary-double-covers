@@ -267,10 +267,12 @@ import Ternary.ShearwaterBoundary
 import Ternary.WoodcockFraction
 import Ternary.WaxwingRecover
 import Ternary.WheatearDeficit
+import Ternary.BluethroatExact
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bluethroat.component`: prove the residue-corrected bound for arbitrary cliques and small components and determine the only positive overrun through thirteen.
 * `Ternary.Wheatear.rigidity`: prove a quantitative non-panel gap at thirteen and count the genuinely over-budget components.
 * `Ternary.Waxwing.recover`: recover a joint dyadic rebate from the pair overlaps of any one panel child.
 * `Ternary.Woodcock.all_prices`: give the sharp all-dimension parity prices for partial doubles of any side types through thirteen.
