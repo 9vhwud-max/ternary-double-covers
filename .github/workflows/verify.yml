@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10582
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10610
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1800,8 +1800,18 @@ jobs:
           grep -Fxq "'Ternary.Shearwater.at_ten' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Shearwater.at_eleven' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Shearwater.at_twelve' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12361
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12361
+          grep -Fxq "'Ternary.Woodcock.all13' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.prices' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok2' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok3' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok4' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok5' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok6' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok7' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok8' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Woodcock.ok9' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12399
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12399
 
   independent-checks:
     runs-on: ubuntu-latest

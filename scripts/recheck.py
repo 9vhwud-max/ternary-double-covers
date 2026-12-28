@@ -1242,6 +1242,47 @@ def blackcap_sets():
     return sets
 
 
+def woodcock():
+    from itertools import product
+    a = [0,8,16,32,48,64,84,100,122,144,161,185,207,230]
+    m = a[:8]+[120,144,160,176,192,212]
+    low = [0,0,0,24,40,56,74,92,114,132]
+    for n in range(2,14):
+        for x,y,z in product(range(n+1),repeat=3):
+            if x+y+z==n and 1 not in (x,y,z):
+                assert m[x]+m[y]+m[z]<=m[n]
+    # Compute the small and the exceptional-cut maxima, without
+    # maximizing k in advance or fixing the order of the three arms.
+    rows = []
+    for n in list(range(2,10))+[13]:
+        cases = top = 0
+        for r in product(range(n+1),repeat=3):
+            f = 2*n-sum(r)
+            if 1 in r or not 2<=f<=n or (f==n and n in r):
+                continue
+            if n==13 and not 3<=f<13:
+                continue
+            for k in range((n-f)//3+1):
+                lo,hi = (2*k+1,n-k-2) if n==13 and f==3 else (2*k,n-k)
+                if lo>min(r) or hi<max(r):
+                    continue
+                bound = m if n==13 else a
+                top = max(top,a[f]+16*k+sum(bound[x] for x in r))
+                cases += 1
+        assert top==2*(m[n] if n==13 else low[n])
+        rows.append((n,cases,top))
+    # Direct max-plus splicing of the all-pair atoms.
+    # x = n-2; joining adds x's and adds prices after subtracting 16.
+    atoms = {1:16,7:128}
+    for d in range(3,7):
+        atoms[2*d-2] = (32*d*((1<<d)-1))//(1<<d)-16
+    gain = [0]
+    for i in range(1,12):
+        gain.append(max([atoms.get(i,0)]+[gain[j]+gain[i-j] for j in range(1,i)]))
+    assert [v+16 for v in gain]==m[2:]
+    print('GM: (size, cuts, maximum)', rows, 'sixteenth prices', m[2:])
+
+
 def shearwater():
     from itertools import product
     a = [0,8,16,32,48,64,84,100,122,144,161,185,207]
@@ -9882,6 +9923,7 @@ if __name__ == "__main__":
     roller()
     rosefinch()
     shearwater()
+    woodcock()
     linnet()
     kestrel()
     sora()

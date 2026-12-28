@@ -264,10 +264,12 @@ import Ternary.PratincoleEscape
 import Ternary.RollerSharp
 import Ternary.RosefinchZero
 import Ternary.ShearwaterBoundary
+import Ternary.WoodcockFraction
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Woodcock.all_prices`: give the sharp all-dimension parity prices for partial doubles of any side types through thirteen.
 * `Ternary.Shearwater.twelve`: prove the parity bound for arbitrary zero-or-two lists through twelve and apply it to every component.
 * `Ternary.Rosefinch.strict`: require templates only at the parity boundary, covering any number of nine-entry components.
 * `Ternary.Roller.strict_five`: pay for exceptional branches and retain strictness even at five arbitrary labels.

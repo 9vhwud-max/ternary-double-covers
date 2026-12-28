@@ -1,0 +1,120 @@
+\clearpage
+\section{Sharp partial-double prices through thirteen}\label{app:woodcock}
+
+The failure of the linear budget at thirteen does not mean
+its possible overspend is unknown. The following compares
+\emph{arbitrary} proper sides with the all-pair frontier.
+As before $N=2^d$. No completion by masks is assumed.
+
+\begin{theorem}\label{th:woodcock}
+If $C$ is a partial double (point counts zero or two), with
+$n\le13$ occurrences, then
+\[
+                         16\beta(C)\le M_nN,
+\]
+where $M_0=0$, length one is impossible, and
+\[
+\begin{array}{c|rrrrrrrrrrrr}
+n&2&3&4&5&6&7&8&9&10&11&12&13\\ \hline
+M_n&16&32&48&64&84&100&120&144&160&176&192&212.
+\end{array}
+\]
+For every displayed length this constant is attained by
+all-pair lists in all sufficiently large dimensions.
+\end{theorem}
+
+Thus a thirteen-box group can overspend by at most a quarter
+of a box, exactly the excess in the construction recalled in
+Appendix~\ref{app:shearwater}. The assertion concerns the
+maximum over dimensions, not necessarily the maximum in each
+smaller dimension.
+
+\paragraph{The small mixed-column gap.}
+In fact, if an even list $C$ of length at most nine is not a
+panel, then $16\Omega(C)\le D_n N$, with
+\[
+\begin{array}{c|rrrrrrrr}
+n&2&3&4&5&6&7&8&9\\ \hline
+D_n&0&24&40&56&74&92&114&132 .
+\end{array}
+\]
+Here evenness alone suffices and $\Omega$ is the stronger
+covered-window count. Choose a column containing a singleton
+but not consisting of copies of the same singleton. Let
+$f,k,m_v$ be as in Appendix~\ref{app:shearwater}; put
+$T=N/2$ and let $a$ denote the old even-list table. The free
+charge and all three letter bounds use the old table, giving
+\[
+     16\Omega(C)\le T\left(a(f)+16k+\sum_v a(m_v)\right).
+\]
+Enumerate $2\le f\le n$, $3k+f\le n$, and the three ordered
+lengths with sum $2n-f$, none equal to one, each between
+$2k$ and $n-k$. Exclude $f=n$ with a letter length $n$:
+this would make the chosen column a fixed singleton. The
+maxima of the parentheses are $2D_n$ (no rows for $n=2$).
+This computation does not claim that the maximizing rows
+are realizable.
+
+\paragraph{Induction on dimension.}
+The all-pair upper bound and attainment come directly from
+the exact all-pair frontier: substituting $2\le n\le13$ in
+its corrected rate gives the displayed table. In dimension
+zero the only possible lengths are zero and two. At any
+dimension the previous estimates already give the result
+through twelve except at eight. At eight any mixed column
+with $0<f<n$ gives the stronger bound $114$ above.
+
+At a column with $f=n$, the three letter lengths sum to $n$.
+The table satisfies $\sum_v M_{m_v}\le M_n$ for these triples.
+The free parity count is no larger than the sum of the three
+letter parity counts, by addition modulo two. Twice that sum
+is at most $M_n N/16$ by induction. This handles all-singleton
+columns even when not constant.
+
+It remains to consider $n=13$, $0<f<n$. If $\beta(C)<13N$
+we are done. Otherwise $C$ cannot have a shorter representation
+with the same point multiplicities using ordinary boxes and
+doubled masks. Indeed the ordinary part of such a representation
+would itself be a partial double of size at most twelve, and
+the previous appendix bounds its parity count by its linear
+budget. Each mask adds at most $N$. This contradicts
+$\beta(C)\ge13N$. The two- and three-entry exchanges of that
+appendix are valid for every list minimal in this sense.
+Therefore $f\ge3$ and if $f=3$ there is one of each letter.
+
+Use $a(f)$ on the free child and the inductive prices on
+the three letter lists, which are partial doubles. This time
+\[
+      16\beta(C)\le T\left(a(f)+16k+\sum_v M_{m_v}\right)
+                          \le424T .
+\]
+For the last check use the same intervals and sum as before
+with $3\le f<13$, tightening the intervals to
+$[2k+1,13-k-2]$ when $f=3$. There are 1866 ordered rows
+including each admissible $k$. The kernel check needs only
+the largest candidate $k$ per triple; the separate audit
+tries all of them. A child of length thirteen can use the
+new price since the dimension has fallen. This proves the
+theorem.
+
+\paragraph{An aggregate obstruction.}
+Let $K$ be the total cost in an exact mixed cover, and
+partition the ordinary list into even groups of size at most
+thirteen. Write $b$ for the number of groups of size thirteen
+and $R=\sum_C(16|C|-M_{|C|})_+$ for the total credit.
+The parity cover of Appendix~\ref{app:rosefinch} gives
+\[
+             16N+R\le16K+4b.
+\]
+Indeed its total mass is at least $N^2$, while the masks
+contribute $N$ each and the groups have the stated prices.
+A deficit of one box requires at least four groups of
+thirteen, and each group of size two to five requires
+another four. Also $13b\le K$, hence
+\[
+                           53K>52N.
+\]
+Equality is arithmetically impossible since $53$ does not
+divide $N$. This applies in particular if the ordinary
+intersection graph has all components of size at most
+thirteen. It is not yet the conjectured bound.

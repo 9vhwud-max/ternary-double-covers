@@ -26,6 +26,13 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意侧的精确奇窗口上界推进到十三盒（[附录 GM](paper/woodcock.tex)）
+
+对每点覆盖零次或两次的 $n$ 个普通盒，令 $N=2^d$。即使允许混用单元素侧与双元素侧，$2\le n\le13$ 时，[奇窗口数乘 $16/N$ 的最优上界](Ternary/WoodcockAll.lean)依次仍为
+`16, 32, 48, 64, 84, 100, 120, 144, 160, 176, 192, 212`。每一项都能由[全双元素侧盒族达到](Ternary/WoodcockPure.lean)，维数可以充分大。
+
+因此 13 盒组最多超出线性预算 **1/4 个盒子**。若所有普通分量至多 13 盒、总费用为 $K$，则 [**$53K>52N$**](Ternary/WoodcockFraction.lean)。想节省一个盒子，至少需要四个 13 盒组；每多一个二至五盒组，还要再增加四个 13 盒组。这个界依赖分量大小条件，不是任意维猜想的证明。
+
 ## 任意多个十二盒分量，奇窗口计数的最后一个安全规模（[附录 GL](paper/shearwater.tex)）
 
 把普通盒任意分成逐点偶覆盖的组。每组至多 **12** 个盒子、普通盒非空，就有[总费用严格大于 $2^d$](Ternary/ShearwaterEscape.lean)。所以反例的普通盒相交图必须有至少一个连通分量达到 **13** 个盒子。这里没有分量个数、模板个数或维数的限制。
@@ -1718,7 +1725,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12361 个声明的公理依赖。10582 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，317 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，777 个仅用 `propext`，4 个仅用 `Quot.sound`，538 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12399 个声明的公理依赖。10610 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，317 个仅用 `propext` 和 `Quot.sound`，143 个仅用 `propext` 和 `Classical.choice`，777 个仅用 `propext`，4 个仅用 `Quot.sound`，548 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1745,6 +1752,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GM](paper/woodcock.tex) determines the [sharp partial-double prices through thirteen](Ternary/WoodcockAll.lean) for arbitrary sides. When every ordinary component has at most thirteen occurrences, [the total cost exceeds 52/53 of the conjectured bound](Ternary/WoodcockFraction.lean).
 
 [Appendix GL](paper/shearwater.tex) proves the [parity budget through twelve occurrences](Ternary/ShearwaterTwelve.lean) for arbitrary partial doubles, and hence a [strict bound for components through twelve](Ternary/ShearwaterEscape.lean). A seven-dimensional list of size thirteen exceeds the parity budget.
 
