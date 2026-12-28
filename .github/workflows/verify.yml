@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10399
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10438
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1745,8 +1745,20 @@ jobs:
           grep -Fxq "'Ternary.Oilbird.cool' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Oilbird.triple_move' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Oilbird.complete_inks' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12123
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12123
+          grep -Fxq "'Ternary.Pratincole.colour_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.tail_pop' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.triple_iff' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.physical' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.row_test' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.row_exact' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.lost_row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.unpaid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.escape' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.no_sheet' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.sample' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pratincole.lift_triple' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12174
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12174
 
   independent-checks:
     runs-on: ubuntu-latest

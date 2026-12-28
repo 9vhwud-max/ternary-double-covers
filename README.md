@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 给任意后缀集合定价（[附录 GI](paper/pratincole.tex)）
+
+不再要求每笔补偿是矩形。给一个窗口集合定价：零维看它是否非空，每往上一层，就将四个子价格相加后除以二并向上取整。[每一层可以共用一个价格单位](Ternary/PratincoleReserve.lean)，另给各个产生三色共同标记的组一个私有单位。
+
+把普通盒任意分成 $b$ 个非空偶数组。若总费用小于 $2^d+b$，那么对每种坐标顺序，必有[同一个轴](Ternary/PratincoleJam.lean)让某一组的三色共同标记价格至少为 3，或两个不同组的价格都至少为 2。这里只删除较早的坐标，不筛选盒子。价格不超过三种遗漏色中最少的出现次数；反向则不成立。[实际三维例子](Ternary/PratincoleDemo.lean)的首轴三色各出现三次，却只需一个单位，四个真正丢失的窗口甚至无法同时放进一张旧式例外表。
+
 ## 三个模板不再要求统一顺序（[附录 GH](paper/oilbird.tex)）
 
 把普通盒分成逐点偶覆盖的组。若每组符合三个模板之一，则对任意维数、任意掩码、任意非空组数 $b$，[总成本至少是](Ternary/OilbirdCover.lean) $2^d+b$。特别地，普通盒相交图恰有三个分量且各为团时，至少要 $2^d+3$ 个盒子。
@@ -1692,7 +1698,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12123 个声明的公理依赖。10399 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，304 个仅用 `propext` 和 `Quot.sound`，139 个仅用 `propext` 和 `Classical.choice`，744 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12174 个声明的公理依赖。10438 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，309 个仅用 `propext` 和 `Quot.sound`，139 个仅用 `propext` 和 `Classical.choice`，751 个仅用 `propext`，4 个仅用 `Quot.sound`，533 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1719,6 +1725,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GI](paper/pratincole.tex) prices [arbitrary suffix sets](Ternary/PratincoleBudget.lean). A failure of the additive bound forces a [common expensive coordinate](Ternary/PratincoleJam.lean), including after all earlier letters have been dropped without filtering.
 
 [Appendix GH](paper/oilbird.tex) proves the [additive bound for three arbitrary templates](Ternary/OilbirdCover.lean) by adapting the coordinate order after the cut. A nonempty deficient cover needs [four disjoint ordinary occurrences or an adjacent change of partners](Ternary/OilbirdFour.lean).
 

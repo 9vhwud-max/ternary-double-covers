@@ -1,0 +1,136 @@
+\clearpage
+\section{Pricing arbitrary sets of suffixes}\label{app:pratincole}
+
+There is a way to spend the rounding unit of a four-way cut on
+a whole set of suffixes. Neither the set nor its projections
+need be rectangular. Use the individually even ordinary groups
+and masks of Appendix~\ref{app:flycatcher}, and fix an order on
+the coordinates. For a set $Z$ of windows put
+\[
+ p_0(Z)={\bf1}_{Z\ne\varnothing},\qquad
+ p_{r+1}(Z)=\left\lceil\frac{\sum_{u}p_r(Z_u)}{2}\right\rceil,
+ \quad Z_u=\{w:(u,w)\in Z\}.
+\]
+Here $u$ ranges over three letters and a star. Omit the subscript
+on $p$ when the remaining dimension is clear. A box marks a
+window if its intersection with the window has odd size.
+
+For group $C$ and coordinate $i$ delete all coordinates before
+$i$, \emph{without filtering any boxes}. Form a set $T_i(C)$ of
+windows strictly after $i$. For each of the three colours $v$,
+there must be a box in $C$ omitting $v$ on $i$ whose remaining
+tail marks this same window. Write $r_i(C)=p(T_i(C))$.
+
+\begin{theorem}\label{th:pratincole}
+If $n<2^d+b$, where $n$ is the cost and $b$ the number of
+nonempty groups, some coordinate $i$ satisfies at least one of
+the following:
+\begin{enumerate}
+\item $r_i(C)\ge3$ for some group $C$;
+\item $r_i(C),r_i(D)\ge2$ for two distinct groups $C,D$.
+\end{enumerate}
+This holds for each order. Each of the three omission counts
+of $C$ at $i$ is at least $r_i(C)$.
+\end{theorem}
+
+In fact, for the positive conclusion $n\ge2^d+b$, it is enough
+that at every $i$ there be one set $U_i$ and private sets
+$Y_{i,C}$ with
+\begin{equation}\label{eq:pratincole}
+ p(U_i)\le1,\qquad p(Y_{i,C})\le1,\qquad
+ T_i(C)\subseteq U_i\cup Y_{i,C}\quad\text{for all }C .
+\end{equation}
+Different coordinates need not use compatible sets. Even
+arbitrarily many groups of price two can pass if they share
+enough of their suffixes.
+
+\paragraph{Properties of the price.}
+Monotonicity and subadditivity follow from the recursion.
+The windows marked by a list of $k$ boxes have price at most
+$k$: induct on dimension, using the fact that each box survives
+two cuts and marks exactly its surviving tail marks there. This
+proves the omission-count bound by using one colour at a time.
+
+If $p(Z)\le a+b'$ for nonnegative integers $a,b'$, then $Z$ can
+be covered by two sets of prices at most $a,b'$. This is
+immediate at dimension zero. At a split, distribute up to $2a$
+units over the four child prices, taking as much as possible
+at each child in turn. At most $2b'$ units remain. Use induction
+at each child with its two amounts, and join the corresponding
+pieces across the cuts. In particular if neither alternative of
+the theorem holds at $i$, split the unique price-two set, if any,
+into a common and a private part. Give every other group its
+entire set privately. This gives \eqref{eq:pratincole}.
+
+\paragraph{A general assignment rule.}
+At a node with $r+1$ coordinates left, keep each occurrence
+whose current side has odd intersection with the chosen cut.
+Drop that coordinate. Let $b_u$ be the resulting numbers of
+nonempty groups. Assign a set $Z$ of suffixes to the star here,
+allowed to depend on the prefix, subject to
+\[
+                     2b+p(Z)\le\sum_u b_u+1 .
+\]
+Suppose every window unmarked by ordinary boxes and masks has
+at least one star with its remaining suffix assigned there.
+Then $n\ge2^d+b$. This rule alone needs only evenness and the
+stated assignment, not exact coverage.
+
+Indeed, allow an additional set $R$ of exceptions and prove
+$n+p(R)\ge2^d+b$. In dimension zero each live group has at
+least two entries. If there is no such group, either a mask
+or the exceptional set pays for the only window. For the
+induction send $R_u$ to child $u$, adding $Z$ by union at the
+star only. The resulting prices sum to at most $2p(R)+p(Z)$.
+The costs in the children sum to $2n$, so
+\[
+  2n+2p(R)\ \ge\ 4\cdot2^r+\sum_u b_u-p(Z)
+                       \ \ge\ 2(2^{r+1}+b)-1 .
+\]
+Round up. Notice that a child can receive more than the
+parent price; no capacity bound on an individual child is used.
+
+\paragraph{Paying for actual failures.}
+Use the active groups of Appendix~\ref{app:flycatcher}: a group
+is active if it has a mark or its total intersection volume
+divided by two is odd. Exact coverage guarantees activity or a
+mask mark initially since every window has odd size. Marks
+persist and at dimension zero any active group gives a mark.
+An unmarked window must therefore lose the last active group.
+This requires a star. For the set $Z$ there take all suffixes
+with no active group in the star child and with some group
+having odd total tail volume among its pair occurrences.
+This catches every such loss by the cut identity. As in
+Appendix~\ref{app:flycatcher}, all three omission colours of
+that group then have tail marks.
+
+For each current group the simultaneous marks are contained
+in $T_i(C)$ of its original group: the cuts could only discard
+occurrences. Use the common unit of \eqref{eq:pratincole} once,
+and charge a private unit only for a group with a nonempty
+current simultaneous set. Such a group reaches all three
+letters instead of just two children. Thus
+$p(Z)\le 1+\sum_u b_u-2b$. This proves the assignment rule's
+hypothesis and the theorem.
+
+\paragraph{One unit beyond rectangles.}
+In dimension three start with the following two-coordinate
+lists, writing a side as a string of its letters:
+\[
+ \begin{array}{c|l}
+ \text{ordinary}&(12,01),\ (02,01),\ (01,02),\ (0,12),\ (1,12)\\
+ \text{mask}&(2,2).
+ \end{array}
+\]
+Extend each of the first three by the three separate singleton
+sides; extend each remaining occurrence by the two sides $0,12$
+separately. This is a mixed cover with thirteen ordinary boxes
+in one group and two masks. The successive prices are $1,2,0$.
+In particular all three omission counts at the first coordinate
+are three, yet the common set is exactly
+$\{0\}\times\{0,1,2,*\}$. All four suffixes are actual losses:
+the full windows have no marks and the ordinary half-volume is
+odd, but activity vanishes after the star. No sheet of
+Appendix~\ref{app:flycatcher} contains them all, since even a
+free final slot admits only three cuts. Here the price is one
+because the only occupied child has price two.

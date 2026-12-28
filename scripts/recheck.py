@@ -1242,6 +1242,40 @@ def blackcap_sets():
     return sets
 
 
+def pratincole():
+    """Independent prefix counts, including a lost row that covers all four cuts."""
+    from itertools import product
+    from math import prod
+    slots = range(4)
+    def price(X, d):
+        if not d:
+            return int(bool(X))
+        return (1+sum(price({w[1:] for w in X if w[0]==u}, d-1) for u in slots))//2
+    def tensor(b, w):
+        return prod(len(s) if u==3 else int(str(u) in s) for s,u in zip(b, w))
+    a,b,c = '0','1','2'
+    A = [(x,y,z) for x,y in [('12','01'),('02','01'),('01','02')] for z in (a,b,c)]
+    A += [(x,'12',z) for x in (a,b) for z in (a,'12')]
+    M = [(c,c,z) for z in (a,'12')]
+    for p in product(range(3),repeat=3):
+        assert sum(tensor(t,p) for t in A)+2*sum(tensor(t,p) for t in M)==2
+    def common(k):
+        return {w for w in product(slots,repeat=2-k)
+                if all(any(t[k]==s and tensor(t[k+1:],w)%2 for t in A)
+                       for s in ('01','02','12'))}
+    row = {(0,u) for u in slots}
+    assert common(0)==row
+    charges = [price(common(k),2-k) for k in range(3)]
+    assert charges==[1,2,0]
+    for w in row:
+        word = (3,)+w
+        assert not any(tensor(t,word)%2 for t in A+M)
+        assert sum(tensor(t,word) for t in A)%4==2
+        assert not sum(tensor(t,word) for t in A if len(t[0])==1)
+    assert all(sum(t[0]==s for t in A)==3 for s in ('01','02','12'))
+    print('GI: tail prices',charges,'actual losses on row:',len(row))
+
+
 def oilbird():
     """Check the adaptive strategy, six fixed-order failures, and the all-warm barrier."""
     from itertools import product, combinations
@@ -9702,6 +9736,7 @@ if __name__ == "__main__":
     mynah()
     noddy()
     oilbird()
+    pratincole()
     linnet()
     kestrel()
     sora()

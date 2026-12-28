@@ -260,10 +260,12 @@ import Ternary.MotmotShare
 import Ternary.MynahFork
 import Ternary.NoddyClose
 import Ternary.OilbirdSharp
+import Ternary.PratincoleEscape
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Pratincole.obstruction`: force a common expensive coordinate by assigning arbitrary suffix sets to stars.
 * `Ternary.Oilbird.three_templates`: adapt the next coordinate after the star branch; give separate credits to all nonempty groups.
 * `Ternary.Noddy.six_separate`: combine nonpoint potentials and odd-neighbour pressure to eliminate separate sixes.
 * `Ternary.Mynah.strong_account`: sharpen the six-entry price and transfer it to a common set.
