@@ -1,0 +1,95 @@
+\clearpage
+\section{Excluding a shared hole with just three minima}\label{app:mockingbird}
+
+\begin{theorem}\label{th:mockingbird}
+At size $78$ suppose $s$ is doubled and a different axis $t$
+has a minimum at $v$. Take the common third axis $j$ supplied
+by Appendix~\ref{app:chough}. Neither parallel hole can lie on
+$t=v$. The parallel holes have the same transverse position.
+Moreover, with the notation of Appendix~\ref{app:killdeer},
+\[
+                     Z\le15,\qquad 5+N\le Y,\qquad N\le10.
+\]
+\end{theorem}
+
+\begin{proof}
+We retain the notation of Appendix~\ref{app:goldfinch},
+including the one-box flags $y,p,r$ and the counts $P,S,K,H_0$.
+The third axis $j$ is not assumed to carry a minimum.
+By the new bound on the total number of minima,
+\[
+ P\ge141,\qquad K\ge285,\qquad W\ge753 .
+\]
+As $D_R+6g\ge423$ while $D_H=234+P\ge375$ and $W\le755$,
+we have $g\ge8$. Thus $f+2g\le28$ by $W+f+4g\le797$.
+The front identity now gives $35+N\le2Z+Y$.
+
+\paragraph{One word is already too costly.}
+Suppose $(u,v,w)$ is the hole of $s=u$. As in
+Appendix~\ref{app:killdeer}, $M$ counts front singletons
+(all three sides singleton) missing $t=v$. We have
+$N\ge7+M$, $Y+M\le15$ and $Z\le17$. Consequently
+$Z\ge14+M$ and $M\le3$. Even one diagonal word with six
+cores needs four of these $M$ occurrences by the reverse
+three-cube argument. It follows that $Z\le15$.
+
+\paragraph{Two separate counts on the parallel planes.}
+Write $Y_0$ for type $(p,r)=(2,0)$. Of the twelve rear points
+in the plane $t=v$, each has a pair on $s$, so is a core.
+Six meet $s=u$ by the line count through its hole, and at
+most nine meet the other parallel minimum: the line has at
+most eighteen incidences, with two per point parent.
+Thus at least $24-6-9=9$ core incidences are on the remaining
+$s$ letter. The two parallel planes also have 24 rear-point
+incidences. Every noncore among these has just one $s$ letter,
+so we obtain
+\[
+                         2Z+Y_0\ge33 .
+\]
+For $i=1,2$ write $N_i$ for the number with $p=0,r=i$, and
+let $A$ count the boxes with $r=1$ and both $t,j$ singleton.
+The shared hole gives $N_1\ge3,\ N_2\ge4$. Also $A\ge6$:
+a rear-rank-one parent meeting both parallel planes would
+place both holes on $t=v$, which has only one hole.
+
+\paragraph{Discarding the wrong direction.}
+Let $a=x_0$, let $b_j$ count lines in direction $j$, and
+let $c_j$ count rank-two parents paired on $j$. Denote the
+number with support precisely $\{j,t\}$ by $c_{jt}$. We claim
+\[
+          Q=3a+6b_j+2(x_1-b_j)+4(c_j-c_{jt})\ge18 .
+\]
+Cut each letter on $j$. In the child charge three per point
+and two per line \emph{not} in direction $t$. With any points
+the price is at least six by parity. Otherwise the line total
+is odd, and every nonempty direction has at least two lines.
+The further cut $t=v$ has no points: in the reverse order the
+$t$ minimum has only rear lines. All projected $t$ lines thus
+miss $v$, and their count is even by cutting either other letter.
+As before, at least three lines remain. Summing over the three
+children gives the stated bound, even after dropping the
+additional subtraction of twice the original lines in direction
+$t$. In particular this price does not require $a=0$.
+
+\paragraph{Certificate.}
+The following inequality holds:
+\begin{align*}
+ 8(P+S+K)+16g+4(2Z+Y_0)&+3Q+16N_1+4A+20N_2+8H_0\\
+     &\le32m+1458+24Z .
+\end{align*}
+Check one parent at a time, substituting its volume for $1458$.
+Retain the three front flags separately and vary $0\le r\le3$.
+The same support rule for $y=1$ as in Appendix~\ref{app:goldfinch}
+leaves 23 cases; 18 give equality. Since $S\ge46$ and the
+$t$ minimum gives $H_0\ge10$, substitution requires
+\[
+                    4322\le32\cdot78+1458+24\cdot15=4314,
+\]
+which is impossible.
+
+Without a shared hole the disjoint-list argument of
+Appendix~\ref{app:killdeer} forces the two parallel holes
+to agree in their transverse position. The aligned bound
+$Z\le15$ there uses only the $t$ mark in addition to the two
+$s$ marks. Finally use $35+N\le2Z+Y$ and $Y\le15$.
+\end{proof}

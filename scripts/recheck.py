@@ -1242,6 +1242,30 @@ def blackcap_sets():
     return sets
 
 
+def mockingbird():
+    rows=[]
+    for y in range(2):
+        for t in range(2):
+            for j in range(2):
+                for r in range(4):
+                    if y and r<3 and t+j!=(2 if not r else 0): continue
+                    p=y+t+j
+                    k=p+r
+                    z=int((p,r)==(3,0))
+                    q=3*(k==0)+(6 if j else 2)*(k==1)+4*(k==2 and j and not t)
+                    h=int(not y and r==3)*(1+(p==0))
+                    left=8*(p+y+k)+16*(k==6)+4*(2*z+((p,r)==(2,0)))+3*q
+                    left+=16*((p,r)==(0,1))+4*(p==y and r==1)+20*((p,r)==(0,2))+8*h
+                    margin=32+2**k+24*z-left
+                    assert margin>=0
+                    rows.append(margin)
+    assert (len(rows),rows.count(0))==(23,18)
+    assert 2*12+2*12-6-9==33
+    assert 8*(141+46+285)+16*8+4*33+3*18+16*3+4*6+20*4+8*10==4322
+    assert 4322>4314==32*78+1458+24*15
+    print("Appendix HL: 23 rows, 18 tight; shared hole 4322 > 4314")
+
+
 def goldfinch():
     rows=[]
     for y in range(2):
@@ -10858,6 +10882,7 @@ if __name__ == "__main__":
     guillemot()
     killdeer()
     goldfinch()
+    mockingbird()
     linnet()
     kestrel()
     sora()

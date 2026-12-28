@@ -289,10 +289,12 @@ import Ternary.BlackbirdDiagonal
 import Ternary.GuillemotWidth
 import Ternary.KilldeerSeparate
 import Ternary.GoldfinchWidth
+import Ternary.MockingbirdAlignment
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Mockingbird.aligned_cost`: exclude a shared hole with only one transverse mark at size 78.
 * `Ternary.Goldfinch.floor753`: exclude the four-minimum pattern and force at least 285 pair sides at size 78.
 * `Ternary.Killdeer.separate`: force aligned parallel holes and disjoint transverse lists in the four-minimum pattern.
 * `Ternary.Guillemot.only_one`: prohibit two doubled axes in a six-dimensional 78-box cover and force 284 pair sides.

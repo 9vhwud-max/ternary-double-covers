@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 三个最小切片也不能共孔（[附录 HL](paper/mockingbird.tex)）
+
+六维 78 盒情形中，只要一个方向有两个最小切片、另一个有一个，就能[排除平行孔与横向孔重合](Ternary/MockingbirdExclusion.lean)。第三个方向不需要任何标记。证明把二次切片的奇偶估计推广到[允许点盒](Ternary/MockingbirdDiscount.lean)的情形：共孔会要求 $4322\le4314$。
+
+于是两个平行孔的横向位置[必须一致](Ternary/MockingbirdAlignment.lean)。按附录 HJ 的记号，剩余结构满足 $Z\le15$、$5+N\le Y$、$N\le10$。这些是必要条件，尚未排除对齐的情形。
+
 ## 六维 78 盒：排除四个最小切片（[附录 HK](paper/goldfinch.tex)）
 
 **若存在六维 78 盒的精确二重覆盖，[18 个切片中至多 3 个能达到 41 盒](Ternary/GoldfinchWidth.lean)，双元素侧总数至少为 285。**
@@ -1879,7 +1885,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13381 个声明的公理依赖。11425 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，368 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，874 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13397 个声明的公理依赖。11441 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，368 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，874 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1906,6 +1912,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HL](paper/mockingbird.tex) proves that [even one transverse minimum forces alignment](Ternary/MockingbirdAlignment.lean) using a [line bound that allows points](Ternary/MockingbirdDiscount.lean).
 
 [Appendix HK](paper/goldfinch.tex) rules out [the four-minimum pattern](Ternary/GoldfinchExclusion.lean) by reversing two cuts. In a six-dimensional 78-box cover there are [at most three minimum planes and at least 285 pair sides](Ternary/GoldfinchWidth.lean).
 
