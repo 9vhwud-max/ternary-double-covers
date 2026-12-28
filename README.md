@@ -26,6 +26,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 排除四轴联合定价系统（[附录 KJ](paper/riflebird.tex)）
+
+[Lean 已排除同时满足三条条件的四轴系统](Ternary/RiflebirdImpossible.lean)：非空面至少值 2 且价格按切割守恒；单星号价格至多 5 且非空零价赋值必须有共同支撑；每个方向至少有两个目标。
+
+最后两对互相缺箭头的坐标也无法同时成立。一个固定字母与星号各花 4，另两个字母都在剩余方阵迫出[至少三行正价](Ternary/RiflebirdCross.lean)，各花 2。总费用至少 12，而上限只有 10。该定理本身是条件性的，应用到盒覆盖还需要构造相应价格和支撑。
+
+## 四轴定价：缺箭头只能互相配对（[附录 KI](paper/fantail.tex)）
+
+在附录 KH 的四轴定价假设下，[任意一条箭头都排除两端同时出现单元素侧](Ternary/FantailClean.lean)。关键是对同一盒族统计两轴共同可见的切割对：两个坐标都出现三种双元素侧时，若其中一个还有单元素侧，至少有 10 对；若两个都有，[至少有 11 对](Ternary/FantailColumns.lean)，超过预算。
+
+若缺少从 j 到 i 的箭头，则[反向箭头也必定缺失](Ternary/FantailMates.lean)，并且在 i 上用单元素侧的所有盒子在 j 上使用同一个单元素侧。这排除了缺箭头构成有向四环的情形。
+
+## 三条入箭头会使邻轴星号超支（[附录 KH](paper/rufous.tex)）
+
+在附录 KG 的定价中，若单星号价格至多 5，且非空零价赋值都有三种双元素侧的共同支撑，则[每个坐标最多接收两条箭头](Ternary/RufousFan.lean)。三条入箭头会迫使一个双星号至少值 6，邻轴的三个字母切片又各至少值 2，超过两倍预算 10。
+
+在四个坐标上，若每个坐标至少指向两个目标，则入度和出度必须全为 2，所有双星号都为正价。对每个坐标 i，在 i 上为单元素侧的普通盒，必须在[唯一不指向 i 的其他坐标上使用完全相同的侧](Ternary/RufousRemaining.lean)。这是带定价假设的结构定理。
+
+## 三轴联合变动迫使星号价格为零（[附录 KG](paper/rosella.tex)）
+
+在按四种切割分摊、非空面至少值 2 的整数定价中，若两个坐标各有三种双元素侧，另一个坐标的侧不恒定，而当前价格至多 5，那么[前两个坐标都没有单元素侧，且对应星号子面价格均为零](Ternary/RosellaBill.lean)。这是对同一批实际侧的联合约束，不能由三个独立的边际计数代替。
+
+关键是[统计哪些子面仍能看到另一坐标的变化](Ternary/RosellaRows.lean)。单元素侧会把两倍价格抬到至少 11；排除单元素侧后，字母子面仍要用足 10。
+
 ## 任意维：同一组富轴上的七个不同源投影（[附录 KF](paper/hamerkop.tex)）
 
 违反严格混合下界的列表必须有[同一个非空富轴集合 S](Ternary/HamerkopStall.lean)：对其中每个方向，源窗口在 S 上的投影都无法被三个二符号矩形覆盖，因而至少有 **7 个不同投影**。附录中的原门槛是两个矩形、5 个投影。这里不限制普通标签数。
@@ -2305,7 +2329,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14893 个声明的公理依赖。12781 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，415 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，952 个仅用 `propext`，11 个仅用 `Quot.sound`，580 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15003 个声明的公理依赖。12855 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，435 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，963 个仅用 `propext`，11 个仅用 `Quot.sound`，585 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2332,6 +2356,14 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KJ](paper/riflebird.tex) [excludes the four-axis price system](Ternary/RiflebirdImpossible.lean).
+
+[Appendix KI](paper/fantail.tex) forces [reciprocal missing arrows via common visibility](Ternary/FantailMates.lean).
+
+[Appendix KH](paper/rufous.tex) excludes [three incoming arrows under a star cap](Ternary/RufousFan.lean).
+
+[Appendix KG](paper/rosella.tex) proves [a zero-price rule from three simultaneous variations](Ternary/RosellaBill.lean).
 
 [Appendix KF](paper/hamerkop.tex) forces [seven source projections on one common rich set](Ternary/HamerkopStall.lean).
 

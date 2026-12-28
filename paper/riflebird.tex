@@ -1,0 +1,49 @@
+\clearpage
+\section{Excluding the four-coordinate price system}\label{app:riflebird}
+
+\begin{theorem}\label{th:riflebird}
+On four coordinates there is no family of ordinary words and
+no nonnegative integer price satisfying all the following.
+\begin{enumerate}
+\item Prices do not depend on assignment order, the four child
+prices sum to twice the parent price, and live faces cost at least
+two.
+\item Single-star prices are at most five. Every nonempty
+assignment of price zero has a spark as in
+Appendix~\ref{app:rufous}.
+\item Every coordinate has at least two targets.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+By Appendices~\ref{app:rufous} and~\ref{app:fantail} the missing
+arrows form two reciprocal pairs, say $i,j$ and $k,l$.
+Write $a$ for the fixed singleton letter at $j$ in $B_i$,
+$b$ for that at $l$ in $B_k$, and $c$ for that at $k$ in $B_l$.
+Fix $i=*$. Both $j=*$ and $j=a$ retain all of $B_i$ and hence
+cost at least four, by variation at $k,l$.
+
+Fix either other letter $j=u$, so $u\ne a$. The following entries
+in the remaining square have positive price:
+\[
+       (k,l)=(*,v)\quad(v\ne b),\qquad
+       (k,l)=(w,*)\quad(w\ne c),
+\]
+where $v,w$ are letters. Indeed, in the first case only $i,k$
+are starred. To emit at $i$ one would need a word in $B_k$
+marking $l=v$, and to emit at $k$ one would need a word in $B_i$
+marking $j=u$. Neither is possible. The second case is symmetric.
+
+The four positive entries occupy at least three distinct $k$-rows.
+Each of those rows therefore costs at least one. By splitting and
+integrality the face $i=*,j=u$ costs at least two, not merely one.
+But then twice the price at $i=*$ is at least
+\[
+                         4+4+2+2=12,
+\]
+contrary to the cap.
+\end{proof}
+
+The contradiction uses no independent choice of box families at
+different faces. A separate application must furnish the word
+family, the prices and the two-target condition together.

@@ -1296,6 +1296,90 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def riflebird():
+    from itertools import product
+    seen=0
+    for a,b,c in product(range(3),repeat=3):
+        bills=[]
+        for u in range(4):
+            if u==a or u==3:
+                bills.append(4)
+                continue
+            forced={(3,v) for v in range(3) if v!=b}|{(v,3) for v in range(3) if v!=c}
+            rows=[sum(r==x for r,_ in forced) for x in range(4)]
+            cols=[sum(t==x for _,t in forced) for x in range(4)]
+            assert sorted(rows)==sorted(cols)==[0,1,1,2]
+            bills.append((sum((v+1)//2 for v in rows)+1)//2)
+        assert sum(bills)==12
+        seen+=1
+    print("Appendix KJ:",seen,"partner assignments; minimum forced double price",sum(bills))
+
+
+def fantail():
+    from itertools import combinations,product
+    sides=list(combinations(range(4),2))
+    tri=[e for e in sides if 3 not in e]
+    def tiles(p,q):
+        return sum(1<<(4*u+v) for u,v in product(p,q))
+    def add(s,tileset):
+        return {x|y for x in s for y in tileset}
+    s={0}
+    for t in tri:
+        s=add(s,[tiles(t,x) for x in sides])
+        s=add(s,[tiles(x,t) for x in sides])
+    s=add(s,[tiles(x,y) for x,y in product(sides,repeat=2) if 3 in x])
+    a=min(x.bit_count() for x in s)
+    s=add(s,[tiles(x,y) for x,y in product(sides,repeat=2) if 3 in y])
+    b=min(x.bit_count() for x in s)
+    assert a>=10 and b>=11
+    print("Appendix KI: one witness per required side, minimum areas",a,b)
+
+
+def rufous():
+    from itertools import product
+    edges=[(i,j) for i in range(4) for j in range(4) if i!=j]
+    classes={}
+    for flags in product([0,1],repeat=len(edges)):
+        left=[0]*4
+        right=[0]*4
+        for (i,j),b in zip(edges,flags):
+            left[i]+=b
+            right[j]+=b
+        if min(left)<2 or max(right)>2:
+            continue
+        assert left==right==[2]*4
+        missing={(i,j) for (i,j),b in zip(edges,flags) if not b}
+        mutual=sum((j,i) in missing for i,j in missing)//2
+        classes[mutual]=classes.get(mutual,0)+1
+    assert classes=={0:6,2:3}
+    print("Appendix KH: missing-arrow classes among 4096 directed graphs",sorted(classes.items()))
+
+
+def rosella():
+    from itertools import combinations,product
+    sides=list(combinations(range(4),2))
+    tri=sides[0],sides[1],sides[3]
+    assert all(3 not in x for x in tri)
+    low=[4]*3
+    seen=0
+    for xs in product(sides,repeat=3):
+        z=list(zip(tri,xs))
+        for e in [None]+[(x,y) for x,y in product(sides,repeat=2) if 3 in x]:
+            w=z+([e] if e else [])
+            ys={y for _,y in w}
+            if len(ys)<2:
+                continue
+            seen+=1
+            d=sum(len({y for x,y in w if a in x})>1 for a in range(4))
+            low[0]=min(low[0],d)
+            if not e:
+                low[1]=min(low[1],d)
+            if set(tri)<=ys:
+                low[2]=min(low[2],d)
+    assert seen== (6**3*19-6*4) and low==[1,2,2]
+    print("Appendix KG:",seen,"varying samples; minima general, pure, tricolour",low)
+
+
 def hamerkop():
     from itertools import combinations,product
     bits=[sum(1<<j for j in s) for s in combinations(range(4),2)]
@@ -12767,6 +12851,10 @@ if __name__ == "__main__":
     hillmyna()
     silvereye()
     hamerkop()
+    rosella()
+    rufous()
+    fantail()
+    riflebird()
     linnet()
     kestrel()
     sora()

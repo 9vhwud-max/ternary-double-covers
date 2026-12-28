@@ -1,0 +1,55 @@
+\clearpage
+\section{A joint variation bound for three cuts}\label{app:rosella}
+
+Represent an ordinary side by the two cuts it marks. With
+alphabet $\{0,1,2,*\}$ these are the six edges: a singleton
+marks its letter and the star, a pair marks its two letters.
+Use any family $B$ of such words, possibly projected from a
+longer list. At a partial assignment $X$ of cuts, retain the
+words marking every entry. The face is live if any word remains.
+A free coordinate varies if the surviving words have at least
+two different sides there. It is tricoloured if they include
+all three pairs, whether or not singletons occur.
+
+A price $p(X)$ is a nonnegative integer independent of the order
+of the entries, at least two on every live face, with
+\[
+            2p(X)=\sum_u p(X,i=u)
+\]
+for every unused coordinate $i$. No upper bound is imposed on
+the price of an empty face. Below, all side conditions refer
+to the surviving words at the specified face.
+
+\begin{theorem}\label{th:rosella}
+Suppose $i,j,k$ are distinct unused coordinates, $i,j$ are
+tricoloured and $k$ varies. If $p(X)\le5$, there is no singleton
+at $i$ and $p(X,i=*)=0$. The same holds with $i,j$ interchanged.
+\end{theorem}
+
+\begin{proof}
+Write $r_i$ for the number of live children at $i$. Then
+$p(X)\ge r_i$. In particular, variation at $i$ costs at least
+three. Two varying coordinates cost at least four: if only three
+children are live at the first, every two surviving words have
+a common mark there. One child thus still varies at the second
+coordinate. The children cost at least $3+2+2$, so round up.
+
+For tricoloured $i$, let $D_{ij}$ count those $i$-children
+in which $j$ varies. If $j$ varies then $D_{ij}\ge1$, and
+$D_{ij}\ge2$ if $i$ has no singleton or $j$ is tricoloured.
+Indeed if $D_{ij}\le1$, choose two constant letter children.
+Their values at $j$ agree by the pair connecting them. Any
+departure must be a singleton at the third letter of $i$, so
+it is seen both at that letter and at the star. The third
+letter also sees a connecting pair, proving the first claim.
+If $j$ is tricoloured, two different departures are necessary,
+and both children vary.
+
+Applying the two-coordinate estimate in each row gives
+\[
+                  2p(X)\ge 2r_i+D_{ij}+D_{ik}.
+\]
+A singleton at $i$ would force at least $8+2+1=11$.
+Without one, the right side is at least $6+2+2=10$, all
+charged to letter children, leaving zero for the star.
+\end{proof}

@@ -1,0 +1,44 @@
+\clearpage
+\section{Three incoming arrows exceed the star price}\label{app:rufous}
+
+Use the words, faces and prices of Appendix~\ref{app:rosella}.
+Here $B_i$ is the subfamily marking $i=*$, namely the words
+with a singleton at $i$. Draw $j\to i$ when $B_i$ is tricoloured
+at $j$. Say $i$ can emit at $X$ if $X$ includes $i=*$ and for
+each pair at $i$ some word with that pair marks all other entries
+of $X$. A face has a spark if some coordinate can emit there.
+
+\begin{theorem}\label{th:rufous}
+Suppose each one-star face has price at most five, and every
+nonempty assignment of price zero has a spark. Then every
+indegree is at most two. On four coordinates, if every outdegree
+is at least two, all degrees are two and every two-star price is
+positive. Moreover if $j,k$ point to $i$, all words of $B_i$
+have exactly the same side at the fourth coordinate.
+\end{theorem}
+
+\begin{proof}
+Suppose $j,k,l$ point to $i$. By Theorem~\ref{th:rosella}
+none of these three has a singleton in $B_i$ and the double star
+at $i,j$ costs zero. Every extension costs zero as well, by
+nonnegativity and splitting. Consider the four extensions
+\[
+                      i=*,\ j=*,\ k=*,\ l=u .
+\]
+There must be a spark. Only $i$ can emit, since any other emitter
+would require simultaneous singletons at $i$ and at least one
+of $j,k$. Thus on $j=*,k=*,l=u$ we have all three pair colours
+at $i$. The price is at least three for each $u$, so $j=*,k=*$
+costs at least six. Interchanging $k,l$, we see that every
+$j=*,k=v$ for a letter $v$ is live. Hence twice the price at
+$j=*$ is at least $6+3\cdot2=12$, impossible.
+
+On four coordinates, compare the total indegree and outdegree.
+All are two. The all-star face cannot have a spark as the emitter
+would have three targets. It has positive price, hence so does
+every double star. A varying fourth coordinate in $B_i$ would
+now contradict Theorem~\ref{th:rosella}.
+\end{proof}
+
+These conclusions concern a price system with explicit hypotheses,
+not arbitrary four-coordinate projections of ordinary boxes.

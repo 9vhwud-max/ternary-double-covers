@@ -1,0 +1,54 @@
+\clearpage
+\section{The joint visibility matrix and missing arrows}\label{app:fantail}
+
+Retain the hypotheses of Appendix~\ref{app:rufous} on four
+coordinates, including two or more targets per coordinate.
+
+\begin{theorem}\label{th:fantail}
+If $j\to i$, no word is singleton at both $i,j$. If $j\not\to i$
+and $j\ne i$, the reverse arrow is missing too, and every word
+singleton at $i$ has one and the same singleton side at $j$.
+\end{theorem}
+
+\paragraph{A two-dimensional count.}
+In any family tricoloured at $j,k$, consider the four-by-four
+zero-one matrix marking those pairs of cuts visible to a common
+word. If a singleton occurs at $j$, the matrix has at least ten
+ones: each row has at least two, and by
+Appendix~\ref{app:rosella} two rows vary at $k$ and thus have
+at least three. If there are exactly ten, no row has four.
+
+If $k$ also has a singleton, there are at least eleven ones.
+Indeed let $c$ be the letter of a singleton at $j$, and $r$ its
+row size. Row $c$ has at least two common ones with every other
+row: a pair connects it to each other letter and the singleton
+connects it to the star. Each column absent in row $c$ has at
+least two ones, since all four columns are live. Thus the matrix
+has at least $r+6+2(4-r)=14-r$ ones. Ten is impossible.
+
+\paragraph{Charging the transpose.}
+Apply this to $B_i$ and its two incoming directions $j,k$.
+Each row size is at most the price of that child of $i=*$,
+so the area is at most ten. Suppose there is a singleton at
+$j$ in this family. There are then exactly ten ones and no
+singleton at $k$. But the columns must obey the same price
+inequalities, so equality would force zero price for the empty
+star column at $k$, contrary to the positive double-star bound.
+
+\paragraph{The remaining coordinate.}
+Now let $j\not\to i$. The other two coordinates $k,l$ point to
+$i$, and $j$ points to both of them. By Appendix~\ref{app:rufous}
+all words of $B_i$ have the same side at $j$. For each of the
+two cuts marking that side, the child costs at least four by
+variation at $k,l$. Suppose this side is a pair. Then
+$i=*,j=*$ can cost at most two.
+
+Among $i,j,k$ no two singletons occur together, so no face
+starring all three can have a spark, even with another entry.
+The same holds for $i,j,l$. Thus the face $i=*,j=*,l=*$
+has price at least two, since each of its four children is
+positive. At $i=*,j=*$, each letter child along $l$ is also
+positive by extension with $k=*$. The price at this double star
+is therefore at least $\lceil(2+3)/2\rceil=3$, impossible.
+So the common side is a singleton, which rules out the reverse
+arrow by the first part.

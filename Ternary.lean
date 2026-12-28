@@ -362,10 +362,18 @@ import Ternary.PetroniaPivot
 import Ternary.HillmynaGap
 import Ternary.SilvereyeIssue
 import Ternary.HamerkopStall
+import Ternary.RosellaBill
+import Ternary.RufousRemaining
+import Ternary.FantailMates
+import Ternary.RiflebirdImpossible
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Riflebird.no_board`: exclude every four-coordinate joint price system with two targets per source.
+* `Ternary.Fantail.mates`: missing arrows require reciprocal singleton partners.
+* `Ternary.Rufous.indegree`: exclude three incoming arrows under a star price cap.
+* `Ternary.Rosella.saturated`: zero price at a star under three simultaneous variations.
 * `Ternary.Hamerkop.necessary`: seven projected sources per direction on one common rich set.
 * `Ternary.Silvereye.pure_price`: price for an unbounded nested stack of rectangular exceptions.
 * `Ternary.Hillmyna.two_units`: two units of surplus for two through five ordinary labels.
