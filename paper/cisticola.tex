@@ -1,0 +1,54 @@
+\clearpage
+\section{Costs after cutting all mixed coordinates}\label{app:cisticola}
+
+Let $(A,M)$ be even and filled as in Appendix~\ref{app:hoopoe}.
+Fix a set of $r$ distinct coordinates including every mixed
+coordinate of $A$, and put any cut (letter or star) on each.
+Keep ordinary and mask occurrences whose sides mark every
+chosen entry, and delete these $r$ coordinates. Write $s,m$
+for the numbers left. In the sense of Appendix~\ref{app:rufous},
+test for a spark using the original ordinary words restricted to
+these $r$ coordinates.
+
+\begin{theorem}\label{th:cisticola}
+For every such assignment in every dimension,
+\[
+      s+m+1\ge 2^{d-r}+2[s>0].
+\]
+If $s+m<2^{d-r}$, necessarily $s=0$, $m=2^{d-r}-1$ and the
+assignment has a spark.
+\end{theorem}
+
+\begin{proof}
+We describe the invariant during deletion. Let $X$ be the
+remaining assignment on the current coordinates. The unassigned
+coordinates are pure. Maintain evenness, and require the filling
+test for any window agreeing with $X$ and having a star outside
+$X$. In a second, stronger version assume no spark on $X$ and
+require all agreeing windows to pass. These conditions hold at
+the outset, in the stronger version when applicable.
+
+When cutting one entry, the letter case preserves the required
+tests directly. In the star case a lost test, lifted to the parent,
+has a witness of every pair colour on the cut axis, each marking
+the entire residual test, by the argument of
+Appendix~\ref{app:hoopoe}. An outside star would then have
+a singleton, impossible. In the stronger version the same
+witnesses mark all the other chosen entries, giving a spark at
+the deleted star. Also any spark in a child lifts to one on
+the parent assignment: each witnessing occurrence came from
+a word marking the deleted entry. No distinctness or disjointness
+of projected occurrences is required. Both versions of the
+invariant therefore persist. Evenness follows by restriction
+or by summing modulo two.
+
+At termination the ordinary list is all-pair and all nonpoint
+tests pass. Apply Appendix~\ref{app:jay}. This proves the first
+inequality and leaves just the indicated integer deficit with
+empty ordinary list. In the absence of a spark all tests pass
+and Appendix~\ref{app:hoopoe} rules out even that deficit.
+\end{proof}
+
+The formalization counts survivors in the original lists,
+so it also proves order independence. A further cut counts
+each retained occurrence exactly twice over its four children.

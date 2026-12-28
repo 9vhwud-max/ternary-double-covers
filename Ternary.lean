@@ -366,10 +366,18 @@ import Ternary.RosellaBill
 import Ternary.RufousRemaining
 import Ternary.FantailMates
 import Ternary.RiflebirdImpossible
+import Ternary.CisticolaExpense
+import Ternary.SonglarkRelease
+import Ternary.LittleaukMixed
+import Ternary.ScopsRich
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Scops.four_rich`: strictness with at most four rich coordinates, in any dimension.
+* `Ternary.Littleauk.at_most_four`: prove strictness with four unrestricted mixed coordinates.
+* `Ternary.Songlark.release`: four mixed axes with two targets each admit a star of deficit at most two.
+* `Ternary.Cisticola.expense`: a deficit after cutting all mixed axes forces a common tricolour witness.
 * `Ternary.Riflebird.no_board`: exclude every four-coordinate joint price system with two targets per source.
 * `Ternary.Fantail.mates`: missing arrows require reciprocal singleton partners.
 * `Ternary.Rufous.indegree`: exclude three incoming arrows under a star price cap.

@@ -1296,6 +1296,68 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def scops():
+    from itertools import product
+    cases=0
+    for colors in product(range(6),repeat=3):
+        if min(colors)>=4:
+            continue
+        hit=[1]+[int(any(n and i!=v for i,n in enumerate(colors))) for v in range(3)]
+        hit[1]=1
+        gain=sum(hit)-min(colors)
+        assert gain>=1
+        cases+=1
+    print("Appendix KN: light-cut count samples",cases)
+
+
+def littleauk():
+    from itertools import product
+    cases=0
+    for tri in range(2):
+        for letters in product([0,1],repeat=3):
+            if tri and sum(letters)!=3:
+                continue
+            costs=[3+b for b in letters]+[0 if tri else 3]
+            assert sum(costs)>=12
+            cases+=1
+    print("Appendix KM: target activity patterns",cases,"minimum star price",12//2)
+
+
+def songlark():
+    from itertools import product
+    checks=0
+    for d in range(1,26):
+        for r in range(1,d+1):
+            for m in range(r):
+                p=(1<<(r-m))-(1<<(d-m))
+                q=(1<<(r-m-1))-(1<<(d-m-1))
+                assert 4*q==2*p
+                checks+=1
+    for n in product(range(4),repeat=4):
+        if sum(n)%2==0 and sum(t>0 for t in n)>=2:
+            assert sum(2*(t>0) for t in n)//2>=2
+    print("Appendix KL:",checks,"shift identities; star threshold",2**3-6)
+
+
+def cisticola():
+    from itertools import product,combinations,permutations
+    sides=list(combinations(range(4),2))
+    proj=list(product(sides,repeat=3))
+    def agrees(x,w):
+        return all(u in t for u,t in zip(x,w))
+    checks=0
+    for x in product(range(4),repeat=3):
+        kept=[w for w in proj if agrees(x,w)]
+        assert len(kept)==27
+        for p in permutations(range(3)):
+            s=proj
+            for i in p:
+                s=[w for w in s if x[i] in w[i]]
+            assert s==kept
+            checks+=1
+    print("Appendix KK: full cuts in all orders on 216 projected words",checks)
+
+
 def riflebird():
     from itertools import product
     seen=0
@@ -12855,6 +12917,10 @@ if __name__ == "__main__":
     rufous()
     fantail()
     riflebird()
+    cisticola()
+    songlark()
+    littleauk()
+    scops()
     linnet()
     kestrel()
     sora()

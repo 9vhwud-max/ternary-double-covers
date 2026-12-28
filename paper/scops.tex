@@ -1,0 +1,47 @@
+\clearpage
+\section{At most four rich coordinates}\label{app:scops}
+
+Recall that a rich coordinate has an ordinary singleton and
+at least four ordinary occurrences of each of the three pair
+colours. There is no bound here on the number of other
+coordinates with singletons.
+
+\begin{theorem}\label{th:scops}
+Let $(A,M)$ be even and filled in dimension $d$. If at most
+four coordinates are rich, then
+\[
+                        |A|+|M|\ge 2^d+[A\ne\varnothing].
+\]
+In particular this holds for mixed covers. Any exact double
+cover of size at most $2^d$ must have at least five distinct
+rich coordinates.
+\end{theorem}
+
+\begin{proof}
+Induct on dimension. Dimension zero is immediate by the
+filling test and evenness. If every mixed coordinate is rich,
+apply Appendix~\ref{app:littleauk}.
+
+Otherwise choose a nonrich mixed coordinate $i$. Richness
+lifts through any cut: a singleton occurrence lifts, and the
+population of each remaining pair colour cannot increase after
+cutting and projecting. Hence the induction hypothesis applies
+to every letter child. It also applies to the star child after
+adding, as masks, the projections of the ordinary occurrences
+of one chosen pair colour at $i$. These masks restore every lost
+test by the three-colour witness property. They do not affect
+the ordinary richness counts.
+
+If all colours occur, choose a colour of population at most
+three. All four children have ordinary occurrences, so that
+twice the parent surplus is at least $4-3=1$. If a colour is
+missing, take it and add no masks; at least two children are
+active. In either case the integer parent surplus is positive.
+Taking $M$ empty gives the double-cover assertion.
+\end{proof}
+
+This extends the single-block size in
+Appendix~\ref{app:jackdaw} from three to four. It does not
+assume an ordering on the four coordinates. The bound refers
+to the total number of rich coordinates, not to component sizes
+in the parity projection graph, which is a different graph.

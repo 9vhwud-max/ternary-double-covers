@@ -1,0 +1,48 @@
+\clearpage
+\section{Four mixed coordinates in any dimension}\label{app:littleauk}
+
+\begin{theorem}\label{th:littleauk}
+If at most four coordinates have an ordinary singleton in an
+even filled list, then
+\[
+                   |A|+|M|\ge 2^d+[A\ne\varnothing].
+\]
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:jackdaw} we need consider only four
+mixed axes. Name these four as in Appendix~\ref{app:songlark}.
+After cutting any one of them we have a ranking in triples:
+give all remaining mixed axes the same rank. This applies to
+the free child as well as the letter children, since witnesses
+lift. We will use the nonpoint estimate of
+Appendix~\ref{app:jackdaw} on such lists, in which the
+right-hand side of the displayed bound is decreased by one.
+
+\paragraph{Finding a star.}
+We claim that some mixed axis $i$ has $p(i=*)\ge6$, i.e.,
+$N(i=*)\ge 2^{d-1}-2$. With at least two targets per axis
+this is Appendix~\ref{app:songlark}. Otherwise take an axis
+$i$ with at most one target, and choose a different mixed axis
+$j$ such that every target of $i$ equals $j$. All targets have to be mixed.
+
+The free child at $i$ passes every test with a star outside
+$j$, by the loss witnesses of Appendix~\ref{app:hoopoe}.
+Thus each letter child at $j$ passes every nonpoint test. Its
+shift is four, so its price is at least three plus its activity.
+If $j$ is tricoloured after the free cut, all three letter
+children are active, giving at least twelve in total without
+charging the double star. Otherwise that double star also
+passes all nonpoint tests: a loss would require all three
+colours at $j$. Its price is then at least three and again
+the four children cost at least twelve. This proves the claim.
+
+\paragraph{Using the star.}
+Cut the selected $i$. Write $K=N(\varnothing)-2^d$
+and $K_u=N(i=u)-2^{d-1}$. If $i$ is tricoloured, all three
+letter children are active and fully tested, so $K_u\ge1$ for
+each letter. Then $2K=\sum_u K_u\ge3-2=1$, which suffices.
+If a colour is missing the star is fully tested as well, and
+the four activity indicators sum to at least two. This proves
+the bound without tricolour hypotheses.
+\end{proof}

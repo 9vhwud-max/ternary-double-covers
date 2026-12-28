@@ -1,0 +1,50 @@
+\clearpage
+\section{A shifted count that pays all the faces}\label{app:songlark}
+
+Name $r$ distinct coordinates of an even filled list $(A,M)$,
+including all its mixed coordinates. For a partial assignment
+$X$ on these coordinates put $m=|X|$. Write $N(X)$ for the
+number of ordinary and mask occurrences marking $X$, counting
+each surviving occurrence once. Consider the price
+\[
+             p(X)=N(X)+2^{r-m}-2^{d-m}.
+\]
+
+\begin{theorem}\label{th:songlark}
+These are nonnegative integers satisfying the splitting and
+activity conditions of Theorem~\ref{th:riflebird}. A zero price
+requires a spark. In particular, if $r=4$ and every named
+coordinate has at least two targets among them, some named
+coordinate $i$ satisfies
+\[
+                     N(i=*)+2\ge 2^{d-1}.
+\]
+\end{theorem}
+
+\begin{proof}
+The expression is independent of the order of the assignment.
+The sum over the four children is twice the parent, by the same
+law for each of the three terms. At full assignments the
+first inequality of Theorem~\ref{th:cisticola} gives
+$p(X)\ge 2[X\text{ live}]$. Propagate this inequality backwards:
+each live face has at least two live children, since even a
+single surviving word has two marks on every coordinate.
+This also shows that the natural-number subtraction in the
+formalization loses nothing.
+
+A zero price forces all children to have price zero. Complete
+the assignment by letters only. At the resulting full assignment
+the second part of Theorem~\ref{th:cisticola} gives a spark.
+Its emitting star must already have been assigned, and its
+witnesses also work before the completion.
+
+Arrows on projected words are exactly the original three-colour
+arrows between the named coordinates. In the four-coordinate
+case Theorem~\ref{th:riflebird} now forces a one-star price at
+least six. The shift at that face is eight, proving the assertion.
+\end{proof}
+
+The one-star estimate concerns the sum of the two actual
+singleton-section lengths and uses no extra masks. In contrast
+to separate recursive bounds for the four sections, the prices
+here come from a single pair of lists.

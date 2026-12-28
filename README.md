@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。这个条件与下面的投影图条件不同。
+
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
 $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
@@ -25,6 +27,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维：至多四个富轴的严格下界（[附录 KN](paper/scops.tex)）
+
+[若一份精确双覆盖的大小不超过 `2^d`，则必须至少有五个不同的富轴](Ternary/ScopsRich.lean)。富轴指普通盒在该坐标出现单元素侧，且三种双元素侧分别至少出现 4 次。对任意维混合覆盖，只要富轴不超过四个，普通盒与掩码盒总数就至少为 `2^d+[普通盒非空]`。
+
+证明允许其余任意多个坐标出现单元素侧。在这些非富轴上，最多增加三个掩码就能[修复星号切片的全部丢失测试](Ternary/ScopsPass.lean)，由四个子切片的盈余支付。该结论限制的是富轴总数，和奇偶投影图的强连通分量大小不同。
+
+## 任意维：至多四个混合坐标的严格下界（[附录 KM](paper/littleauk.tex)）
+
+[若普通盒仅在至多四个坐标出现单元素侧，总成本至少为 `2^d+[普通盒非空]`](Ternary/LittleaukMixed.lean)。不限制总维数、标签数、普通盒个数，也不要求四个方向之间的箭头稀疏。
+
+每个方向都有两个目标时用附录 KL；若有方向最多只有一个目标，则[沿该目标再切一次](Ternary/LittleaukSpare.lean)，用非点测试给四个子切片定价。两种情形都能找到亏损至多 2 的星号切片，再与字母切片联合结算。
+
+## 任意维的实际计数定价与四轴星号切片下界（[附录 KL](paper/songlark.tex)）
+
+在覆盖全部混合坐标的 r 个坐标上，已赋值 m 个时，令 N 为同时满足指定项的普通盒和掩码盒总数。用[实际价格 `N+2^(r−m)−2^(d−m)`](Ternary/SonglarkBook.lean)同时支付所有切片：价格非负，非空普通面至少值 2，零价面必有共同的三色支撑。
+
+当 r=4 且每个坐标至少有两个目标时，[至少一个单星号切片的实际总数不低于 `2^(d−1)−2`](Ternary/SonglarkRelease.lean)。这一步把附录 KJ 的抽象矛盾转化为实际盒子计数。
+
+## 任意维、任意多个混合坐标的联合亏损证书（[附录 KK](paper/cisticola.tex)）
+
+选定包含全部混合坐标的 r 个坐标，在每个坐标上指定字母或星号。按奇交保留同时满足全部指定项的实际盒子。设剩下 s 个普通盒、m 个掩码盒，则[总数至少为 `2^(d−r)−1+2[s>0]`](Ternary/CisticolaExpense.lean)。
+
+若发生亏损，只能恰好差一，且 s=0。更重要的是，某个指定的星号坐标上三种双元素侧各有实际普通盒作证，三个见证必须[同时满足其余全部指定项](Ternary/CisticolaFrame.lean)。这一结论没有四轴限制。
 
 ## 排除四轴联合定价系统（[附录 KJ](paper/riflebird.tex)）
 
@@ -2329,7 +2355,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15003 个声明的公理依赖。12855 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，435 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，963 个仅用 `propext`，11 个仅用 `Quot.sound`，585 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15085 个声明的公理依赖。12924 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，442 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，968 个仅用 `propext`，11 个仅用 `Quot.sound`，586 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2356,6 +2382,14 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KN](paper/scops.tex) forces [at least five rich axes in any failure of strictness](Ternary/ScopsRich.lean).
+
+[Appendix KM](paper/littleauk.tex) proves [the strict bound for at most four mixed coordinates](Ternary/LittleaukMixed.lean).
+
+[Appendix KL](paper/songlark.tex) gives [a two-unit star deficit for four named axes with two exits each](Ternary/SonglarkRelease.lean).
+
+[Appendix KK](paper/cisticola.tex) proves [simultaneous witnesses for every deficient full cut](Ternary/CisticolaExpense.lean).
 
 [Appendix KJ](paper/riflebird.tex) [excludes the four-axis price system](Ternary/RiflebirdImpossible.lean).
 

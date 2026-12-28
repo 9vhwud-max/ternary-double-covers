@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12855
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 12924
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2169,8 +2169,21 @@ jobs:
           grep -Fxq "'Ternary.Rufous.Quad.first' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Rufous.Quad.next' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Rufous.Quad.last' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 15003
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15003
+          grep -Fxq "'Ternary.Cisticola.flag_equal' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.letter_equal' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.relabel_mem' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.relabel_axes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.relabel_len' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.injective_map' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.valid_relabel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.original' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.reindex' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cisticola.spark_relabel' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Scops.inherits' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Songlark.no_new' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Songlark.arrows' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 15085
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15085
 
   independent-checks:
     runs-on: ubuntu-latest
