@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10763
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10778
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1847,8 +1847,28 @@ jobs:
           grep -Fxq "'Ternary.Curassow.union_pair' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Curassow.star_single' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Curassow.open_lift' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12589
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12589
+          grep -Fxq "'Ternary.Drongo.block_axis' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.inherit_slot' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.panel_product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.dominoes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.distribute' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.symbol_all' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.signature' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Drongo.effective' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.spectrum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.certify' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.panels' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.valid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.counts' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.volume' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.bridge' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Drongo.times_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.pure_trigger' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.individual' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Drongo.private_price' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12624
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12624
 
   independent-checks:
     runs-on: ubuntu-latest

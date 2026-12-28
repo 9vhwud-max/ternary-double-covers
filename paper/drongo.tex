@@ -1,0 +1,98 @@
+\clearpage
+\section{Seven actual signals forcing eight units}\label{app:drongo}
+
+The loss of additivity in Appendix~\ref{app:railbird}
+occurs after a common prefix in a genuine mixed cover.
+It need not be removable by changing the order of what
+remains. Here the signals are restrictions of the
+second bits of the ordinary groups, not just arbitrary
+functions with the right mass.
+
+\begin{theorem}\label{th:drongo}
+There is a six-dimensional mixed cover with seven even
+panels of total order 36 and 288 masks such that after
+three star cuts:
+\begin{enumerate}
+\item no ordinary or mask mark survives;
+\item each restricted panel signal has saving one;
+\item their exclusive-or is identically one and hence
+has saving eight.
+\end{enumerate}
+The pooling bound $D$ in the displayed order of the last
+three coordinates is two. The net gain is one.
+\end{theorem}
+
+\paragraph{Construction.}
+Write the coordinates as two tag letters, a trigger and
+three suffix coordinates. A tag always denotes two fixed
+singletons. All boxes have a pair on the trigger. In a
+word of digits below, a digit is an \emph{omission}.
+\begin{itemize}
+\item For each $a=0,1,2$ use tag $a0$, suffix point $aaa$,
+and each of the three trigger pairs.
+\item For $i=0,1,2$ use tag $i1$, fix suffix coordinate $i$
+to the singleton zero, and on the trigger and the remaining
+two suffix coordinates use the six words
+\[
+             020,\ 112,\ 210,\ 002,\ 201,\ 121 .
+\]
+\item At tag $02$ use the following nine words on the
+trigger and suffix:
+\[
+          1120,\ 0021,\ 2000,\ 1201,\ 2111,\ 0210,\
+          0102,\ 2222,\ 1012 .
+\]
+\end{itemize}
+All seven groups separately have point totals zero or two.
+For each suffix point, pair the uncovered prefix points
+so that each pair differs in exactly one coordinate.
+Each pair thus gives one mask. The table of all 27 matchings
+is in \texttt{DrongoCover.lean}; each record specifies the
+suffix point and the list of three-coordinate dominoes.
+One way to generate the table is to select an uncovered point
+with fewest available neighbours, try these neighbours in turn,
+and recurse on the remaining points. Only the resulting list,
+not the search, enters the proof. The kernel verifies the
+mixed equation by recursively checking all three letter
+children and the terminal multiplicities. All masks have a
+prefix pair, so all disappear after the three stars.
+
+\paragraph{The actual branch.}
+On the three-star prefix, trace volume for an ordinary box
+is twice the volume for its suffix alone. Hence each signal
+is exactly the low bit of a panel. Put $s_a(u)=1$ for
+$u=*$ or $u=a$ and zero otherwise. Put $E(u,v)=1$ for
+two distinct letters, zero otherwise. The first three
+signals are $\prod_j s_a(w_j)$, the next three are
+$s_0(w_i)E(w_j,w_k)$ with $j,k$ the other two positions,
+and the last is one precisely on letter triples of nonzero
+sum modulo three. These formulae are checked on all 64
+windows. Their masses are $8,8,8,12,12,12,18$.
+Each is nonzero, so the preceding appendix gives saving one.
+
+Exactly 57 windows have one contribution, and the other
+seven have three. This also follows for oddness alone from
+the mixed equation and the absence of surviving masks.
+The constant signal retains its value under any change of
+order, even one depending on earlier cuts. Thus an argument
+allocating just one unit to each residual signal at this node
+cannot be valid in general. The cover itself costs 324, far
+above $2^6$.
+
+\paragraph{A distinction about tensor powers.}
+Discard the requirement of realization at a star prefix.
+Allow arbitrary panel low bits. For each $r\ge0$ there are
+$7^r$ such signals in dimension $3r$ with exclusive-or one.
+Their individual savings sum to at most $7^r$, whereas the
+joint saving is $8^r$.
+
+Indeed the seven suffix lists just constructed give the first
+step. For two lists take the list of all ordered products of
+their boxes on successive coordinate blocks. A product of
+panels is a panel and the total trace factors, so the low
+bits multiply. Taking all products of two families therefore
+multiplies their exclusive-ors. Start in dimension zero with
+a single one-point list. The individual bound follows from
+Appendix~\ref{app:railbird}. This construction makes no
+claim of lifting the higher tensor powers to mixed covers:
+a product of two partial doubles need not be a partial double.

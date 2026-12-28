@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 同一实际覆盖中的七组共同进位（[附录 GS](paper/drongo.tex)）
+
+在一个[六维混合覆盖](Ternary/DrongoCover.lean)里，36 个普通盒分成七组，另有 288 个掩码。前三轴全取星号时，普通盒与掩码都没有直接标记。七组的奇偶信号各自的递归值均为 1，[合起来的异或却恒为 1，递归值为 8](Ternary/DrongoJoint.lean)，改变后三轴的处理顺序也无济于事。
+
+若只保留“信号是固定模板盒族的低位”这一个局部条件，那么这种差距可以[放大到 $7^r$ 对 $8^r$](Ternary/DrongoBarrier.lean)。只有第一层的例子在这里被实现为实际覆盖。这个结果否定逐组相加的局部定价规则，**不否定原猜想**。
+
 ## 用三个坐标定位共同进位（[附录 GR](paper/curassow.tex)）
 
 任意大小的非空固定模板零或二重组，按任意坐标顺序，附录 GQ 中的[单组整数值都恰好等于组大小减一](Ternary/CurassowExact.lean)。在某个前缀之后，若下一轴 $j$ 上有半个单位被舍去，必有[三个坐标 $i<j<k$](Ternary/CurassowLocate.lean)：按 $i$ 轴所漏的字母分成三类，每类在 $j$ 轴上至少有两种侧，在 $k$ 轴上也至少有两种侧。
@@ -1757,7 +1763,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12589 个声明的公理依赖。10763 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，330 个仅用 `propext` 和 `Quot.sound`，144 个仅用 `propext` 和 `Classical.choice`，794 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 12624 个声明的公理依赖。10778 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，336 个仅用 `propext` 和 `Quot.sound`，145 个仅用 `propext` 和 `Classical.choice`，807 个仅用 `propext`，5 个仅用 `Quot.sound`，553 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1784,6 +1790,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix GS](paper/drongo.tex) exhibits an [actual star branch](Ternary/DrongoJoint.lean) whose seven individual prices add to seven but give eight together. [Tensor powers](Ternary/DrongoBarrier.lean) apply only to the unrestricted panel low bits, not to covers.
 
 [Appendix GR](paper/curassow.tex) shows that [a lost half-unit needs three positions](Ternary/CurassowLocate.lean). It gives an [additive bound for cliques](Ternary/CurassowSparse.lean) via a static test on the omission tables.
 

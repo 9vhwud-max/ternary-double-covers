@@ -1242,6 +1242,67 @@ def blackcap_sets():
     return sets
 
 
+def drongo():
+    from itertools import product
+    # Prefix dominoes: A, B, C are singleton sides and 0, 1, 2 are pair omissions.
+    rows=["AA0AAA AA1AAA AA2AAA","BA0BBB BA1BBB BA2BBB","CA0CCC CA1CCC CA2CCC","AB0A20 AB1A12 AB2A10 AB0A02 AB2A01 AB1A21","BB02A0 BB11A2 BB21A0 BB00A2 BB20A1 BB12A1","CB020A CB112A CB210A CB002A CB201A CB121A","AC1120 AC0021 AC2000 AC1201 AC2111 AC0210 AC0102 AC2222 AC1012"]
+    masks=["2BB 2CC C2B BA2 0AC C1A BC2 CC0",
+           "AA2 2AC BA2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 2AC BA2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 2AC BB1 B2B B1A BC0 CA2 C1C CC2",
+           "A2A AA0 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A1B AA1 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 2AC BB1 B2B B1A BC0 CA2 C1C CC2",
+           "A1A AA0 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2C AA2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2A A2B A2C BA2 B1C BC2 CA2 C1C CC2",
+           "A2B A2C A2A B2A BA0 BC2 0CC CA1 C2B CB1 CC2",
+           "A2B A2C A2A 2CA BA2 B1C 0CB CA2 C2C CB2 CC1",
+           "A2B A2C A2A 0BA B2B B2C B1A BC0 CA2 C1C CC2",
+           "AA2 A2C 2CC AB2 BB1 B0B 0CA CA2 C2C CB2 CC0",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2A A2C A2B 2CB B2B B2A B2C BC1 CA2 C1C CC2",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2A A2B A2C BA2 B1C BC2 CA2 C1C CC2",
+           "A2A A2C A2B 2CB BA2 B1C 0CA CA2 C2C CB2 CC0",
+           "A2A A2B A2C B2C BA2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2B A2C A2A 2CA B2A B2B B2C BC0 CA2 C1C CC2",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "A2A A2B A2C 0BC B2A B2B B1C BC2 CA2 C1C CC2",
+           "AA2 A2C AB2 BA2 B2C BB2 BC2 0CC CA1 C2B CB1 CC2",
+           "AA2 A2C 2CC AB2 BA1 B2B BB1 BC2 CB2 C0C CC2"]
+    def hit(b,x):
+        return int(all((a!=z if a.isdigit() else 'ABC'[int(z)]==a) for a,z in zip(b,x)))
+    triples=[''.join(x) for x in product('012',repeat=3)]
+    count=0
+    point={}
+    for s,r in zip(triples,masks):
+        tiles=r.split()
+        assert all(sum(c.isdigit() for c in t)==1 for t in tiles)
+        count+=len(tiles)
+        for u in triples:
+            v=[sum(hit(b,u+s) for b in r.split()) for r in rows]
+            point[u,s]=v
+            assert set(v)<={0,2}
+            assert sum(v)+2*sum(hit(t,u) for t in tiles)==2
+    assert count==288
+    values=[[] for _ in rows]
+    for w in product('012*',repeat=3):
+        for i,arr in enumerate(values):
+            pts=sum(point[u,s][i] for u in triples for s in triples
+                    if all(x=='*' or x==y for x,y in zip(w,s)))
+            arr.append(pts//2%2)
+    assert list(map(sum,values))==[8,8,8,12,12,12,18]
+    assert sorted(map(sum,zip(*values)))==[1]*57+[3]*7
+    def floorprice(t):
+        return t[0] if len(t)==1 else floorprice([sum(t[i:i+4])//2 for i in range(0,len(t),4)])
+    assert [floorprice(v) for v in values]==[1]*7
+    assert floorprice([sum(v)%2 for v in zip(*values)])==8
+    print('GS: checked 729 points, 288 invisible dominoes; residual prices 7 vs 8')
+
+
 def curassow():
     from itertools import permutations
     a='1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()
@@ -10159,6 +10220,7 @@ if __name__ == "__main__":
     bluethroat()
     railbird()
     curassow()
+    drongo()
     linnet()
     kestrel()
     sora()
