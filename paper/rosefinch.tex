@@ -1,0 +1,119 @@
+\clearpage
+\section{A signed test at the smallest singleton set}\label{app:rosefinch}
+
+This argument allows arbitrarily many templates. It bounds
+the sizes of the individual groups instead, and does not
+ask for templates in the small-group theorem.
+
+\begin{theorem}\label{th:rosefinch}
+In a mixed cover partition the ordinary occurrences into
+individually even groups $C$. Write $N=2^d$, and suppose
+the ordinary list is nonempty. If each group has at most
+nine occurrences then the total cost is at least $N+1$.
+More generally the same conclusion holds if
+\begin{enumerate}
+\item $\beta(C)\le N|C|$ for every group;
+\item only in case of equality, each coordinate of $C$
+must consist of pairs or be a common fixed singleton.
+\end{enumerate}
+\end{theorem}
+
+Recall that $\beta(C)=\sum_x b_C(x)$, where $b_C(x)$
+is the parity of half the total trace volume on the window
+$x$. We call a list satisfying the coordinate restriction
+a \emph{panel}. There is no restriction on the number of
+different singleton patterns. In particular, the theorem
+applies when every connected component of the intersection
+graph on ordinary occurrences has order at most nine.
+Its strict bound is sharp already for a triangle in one
+dimension.
+
+\paragraph{Parity cover.}
+Write $m_B(x)$ for the indicator of a mark by a mask $B$.
+As the ordinary groups are even, their point multiplicities
+in the mixed cover are zero or two. Summing the cover equation
+over $x$, dividing by two and taking parity gives
+\[
+                  Q(x)=\sum_C b_C(x)+\sum_B m_B(x)\ge1.
+\]
+Indeed $Q(x)$ is odd. Each mask has total mark count $N$.
+Thus cost at most $N$ and the first hypothesis would force
+$Q\equiv1$ and $\beta(C)=N|C|$ for every group. Plain
+counting gives no contradiction at this endpoint.
+
+\paragraph{Extracting a singleton pattern.}
+For a set $S$ of coordinates define an integer-valued
+linear test on functions of windows:
+\[
+ \Phi_S(f)=\sum_x f(x)\prod_{i\in S}\sigma(x_i)
+                   \prod_{i\notin S}\tau(x_i),\qquad
+ \begin{array}{c|rr}
+        & * & \text{each letter}\\ \hline
+ \sigma & 2 &0\\
+ \tau   &-1 &1
+ \end{array}
+\]
+Thus $\Phi_S(1)=N$. For any individual mask $B$ one has
+$\Phi_S(m_B)=N$ if its singleton set is $S$, and zero
+otherwise. Indeed a singleton marks the star and one letter,
+and a pair marks just two letters.
+
+If a panel $C$ has a singleton position outside $S$, then
+$\Phi_S(b_C)=0$: the star and its fixed letter contribute
+oppositely and the two other letters contribute zero. On
+the diagonal, where its singleton set is exactly $S$, one has
+\begin{equation}\label{eq:rosefinch}
+              \Phi_S(b_C)=N|C|-\beta(C).
+\end{equation}
+To see this, on each fixed singleton slot the two compatible
+cuts give the same function, with total weight two both
+in the test and in the unweighted sum. Remove those slots.
+On the remaining axes, all sides are pairs. With two or more
+stars every trace volume is divisible by four. With exactly
+one star the test and the unweighted sum cancel. On points
+they add, giving exactly the ordinary multiplicity by the
+zero-or-two condition. Summing over the points gives
+$2^{d-|S|}|C|$ and restoring the fixed slots gives the claim.
+The formal proof uses a recursion including the low bit
+for a pair column cut at the star.
+
+\paragraph{The obstruction at equality.}
+In fact, in \emph{any} tiling $Q\equiv1$ by parity sets of
+zero-or-two panels and mask marks, with an ordinary occurrence,
+some panel has $\beta(C)<N|C|$. Choose an ordinary occurrence
+with the fewest singleton positions, and take its singleton
+set $S$. Any nonempty panel with another pattern has a
+singleton outside $S$. A mask with pattern $S$ is impossible:
+take stars on $S$ and elsewhere choose a letter common to
+its pair and the chosen occurrence's pair. This marks the
+mask and makes the chosen panel bit one. Indeed at fixed
+singleton positions the stars may be replaced by the fixed
+letters, after which this is a point of multiplicity two.
+This would contradict $Q\equiv1$. Consequently
+\[
+ N=\Phi_S(Q)=
+          \sum_{C:\,\text{pattern }S}\big(N|C|-\beta(C)\big).
+\]
+This proves the assertion and the general theorem.
+
+\paragraph{Nine and the graph formulation.}
+The table in Theorem~\ref{th:novarate} gives
+$16\beta(C)/N\le B_{|C|}$ with entries
+$0,8,16,32,48,64,84,100,122,144$ through nine.
+Apart from the empty group, only nine can attain $16|C|$.
+In that case equality also holds for the covered-window
+count, so the nine-entry rigidity in Appendix~\ref{app:opal}
+makes $C$ a panel. The issue is real: the affine nine of
+Appendix~\ref{app:elm} has $\beta=144=9\cdot16$ and
+$\Phi_\varnothing=0$. The coefficient for its first slot
+alone is 36.
+
+Finally split the ordinary intersection graph along any
+nontrivial partition without a crossing edge. Each part
+still has multiplicities zero or two. Iteration gives a
+partition into actual connected components, treating equal
+boxes as distinct occurrences. Thus a deficient nonempty
+cover needs a component of size at least ten which either
+exceeds its parity budget or attains the budget without
+being a panel. This is not a bound on the total number of
+ordinary boxes.

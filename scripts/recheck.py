@@ -1242,6 +1242,40 @@ def blackcap_sets():
     return sets
 
 
+def rosefinch():
+    from itertools import product
+    from math import prod
+    # Entries 0..2 omit the displayed letter; 3..5 keep one letter.
+    def tr(b, u):
+        if u==3:
+            return 1+(b<3)
+        return int(b!=u if b<3 else b-3==u)
+    def spectra(n,L,half=True):
+        W=list(product(range(4),repeat=n))
+        vals=[sum(prod(tr(b,u) for b,u in zip(B,w)) for B in L) for w in W]
+        if half:
+            assert all(a%2==0 for a in vals)
+            assert all(a in [0,2] for a,w in zip(vals,W) if 3 not in w)
+        bits=[(a//(1+half))%2 for a in vals]
+        Z={}
+        for s in product(range(2),repeat=n):
+            Z[s]=sum(x*prod((2 if u==3 else 0) if k else (-1 if u==3 else 1)
+                             for k,u in zip(s,w)) for x,w in zip(bits,W))
+        return sum(bits), Z
+    for b in product(range(6),repeat=3):
+        val,Z=spectra(3,[b],False)
+        assert val==8
+        assert all(x==8*(tuple(int(t>=3) for t in b)==k) for k,x in Z.items())
+    L=[tuple(map(int,q)) for q in '1110 0011 2000 1201 2121 0220 0102 2212 1022'.split()]
+    val,Z=spectra(4,L)
+    assert val==144 and Z[(0,0,0,0)]==0
+    assert all(x==36*(sum(k)==1) for k,x in Z.items())
+    v,Y=spectra(5,[(5,)+b for b in L])
+    assert v==288
+    assert all(x==72*(k[0]==1 and sum(k)==2) for k,x in Y.items())
+    print('GK: 216 masks; nine boxes; parity mass',val,'diagonal',Z[0,0,0,0])
+
+
 def roller():
     """Audit all hot/cold transitions and the physical four-arc wheel."""
     from itertools import product
@@ -9794,6 +9828,7 @@ if __name__ == "__main__":
     oilbird()
     pratincole()
     roller()
+    rosefinch()
     linnet()
     kestrel()
     sora()

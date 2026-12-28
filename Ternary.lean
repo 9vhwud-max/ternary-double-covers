@@ -262,10 +262,12 @@ import Ternary.NoddyClose
 import Ternary.OilbirdSharp
 import Ternary.PratincoleEscape
 import Ternary.RollerSharp
+import Ternary.RosefinchZero
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Rosefinch.strict`: require templates only at the parity boundary, covering any number of nine-entry components.
 * `Ternary.Roller.strict_five`: pay for exceptional branches and retain strictness even at five arbitrary labels.
 * `Ternary.Pratincole.obstruction`: force a common expensive coordinate by assigning arbitrary suffix sets to stars.
 * `Ternary.Oilbird.three_templates`: adapt the next coordinate after the star branch; give separate credits to all nonempty groups.

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10513
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 10559
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -1780,8 +1780,25 @@ jobs:
           grep -Fxq "'Ternary.Roller.wheel' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Roller.wheels' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Roller.attached' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 12272
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12272
+          grep -Fxq "'Ternary.Rosefinch.uni_left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.one_first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.pair_first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.singleton_row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.pair_nil' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.pair_mark' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.small_table' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.fork' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.panel_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.align_sub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.crop_row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.panel_align' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.single_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.double_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.off_row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.nine_cost' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rosefinch.sample_entry' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 12335
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 12335
 
   independent-checks:
     runs-on: ubuntu-latest
