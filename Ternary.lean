@@ -288,10 +288,12 @@ import Ternary.GrouseFull
 import Ternary.BlackbirdDiagonal
 import Ternary.GuillemotWidth
 import Ternary.KilldeerSeparate
+import Ternary.GoldfinchWidth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Goldfinch.floor753`: exclude the four-minimum pattern and force at least 285 pair sides at size 78.
 * `Ternary.Killdeer.separate`: force aligned parallel holes and disjoint transverse lists in the four-minimum pattern.
 * `Ternary.Guillemot.only_one`: prohibit two doubled axes in a six-dimensional 78-box cover and force 284 pair sides.
 * `Ternary.Blackbird.diagonal`: determine the rear words of all twelve point occurrences in a minimum plane.

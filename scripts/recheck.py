@@ -1242,6 +1242,32 @@ def blackcap_sets():
     return sets
 
 
+def goldfinch():
+    rows=[]
+    for y in range(2):
+        for p in range(y,y+3):
+            for r in range(4):
+                if y and r<3 and p!=(3 if r==0 else 1): continue
+                k=p+r
+                f,g,z=int(k==5),int(k==6),int(p==3 and r==0)
+                b=int(y==0 and p<=1 and r==1)
+                c=int(y==0 and p<=1 and r==2)
+                d=c+2*(y==1 and r==2)
+                h=int(y==0 and r==3)*(1+(p==0))
+                n=int(p==0 and r==1)
+                a=2+29*(k+f+4*g)+14*z-(2*2**k+26*p+9*y+17*r+9*b+11*c+2*d+9*h+26*g)
+                l=2+f+2*g+2*z-(p+y+c+h+b+n)
+                assert min(a,l)>=0
+                rows.append((y,p,r,a,l))
+    assert len(rows)==18
+    base=2*1458+9*6+11*8+2*16
+    assert base+26*140+9*71+17*189-94*7==9924>9907==156+29*329+14*15
+    assert base+9*140+17*284+9*56+26*8==9890>9878==156+29*328+14*15
+    assert 140+46+8+10+9+3==216>215==156+29+2*15
+    assert 3*41+15*42==753==6*78+285
+    print("Appendix HK:",len(rows),"rows; strict gaps",17,12,1,"; pair floor",285)
+
+
 def killdeer():
     # Only the s pair is guaranteed to meet a marked plane.
     for s in range(2):
@@ -10831,6 +10857,7 @@ if __name__ == "__main__":
     blackbird()
     guillemot()
     killdeer()
+    goldfinch()
     linnet()
     kestrel()
     sora()

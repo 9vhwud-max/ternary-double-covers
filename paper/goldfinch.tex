@@ -1,0 +1,125 @@
+\clearpage
+\section{Excluding four minimum planes}\label{app:goldfinch}
+
+\begin{theorem}\label{th:goldfinch}
+If a six-dimensional exact double cover has $78$ boxes then
+at most three of its eighteen letter sections have size $41$.
+In particular
+\[
+                        W\ge753,\qquad K\ge285,
+\]
+where $K$ is the total number of pair sides.
+\end{theorem}
+
+\begin{proof}
+Suppose there are four such planes. By
+Appendix~\ref{app:guillemot} they are distributed as $2,1,1$.
+Use the notation of Appendix~\ref{app:killdeer}. We will price
+the same boxes twice. The first bound forces a point-free rank
+profile; the second incorporates parity after \emph{two} cuts.
+
+\paragraph{The charges.}
+On one parent write $y$ for the pair flag at $s$, $p,r$ for
+the front and rear ranks, and $k=p+r$. We use the following
+counts, summing the indicated charges over the list:
+\[
+\begin{array}{c|l}
+ S,P,R & y,\ p,\ r\text{ respectively}\\
+ B_i & [y=0,\ p\le1,\ r=i]\quad(i=1,2)\\
+ D & [y=0,\ p\le1,\ r=2]+2[y=1,\ r=2]\\
+ H_0 & [y=0,\ r=3](1+[p=0])\\
+ N_1 & [p=0,\ r=1].
+\end{array}
+\]
+Retain $Z$ for the number with $(p,r)=(3,0)$, and put
+$f=x_5,\ g=x_6,\ F=K+f+4g$. We have
+\[
+ S\ge46,\quad P\ge140,\quad K=P+R\ge284,\quad R+6g\ge189,
+ \quad Z\le15,\quad F\le329,\quad f+2g\le29 .
+\]
+Indeed the front depths sum to at least $374$, and the rear
+depths plus $6g$ to at least $423$; subtract $3\cdot78$.
+Use Appendices~\ref{app:grouse}--\ref{app:killdeer} for the
+individual and total depths and the aligned core cap, and
+Appendix~\ref{app:chough} for $W+f+4g\le797$.
+
+By the disjoint transverse lists, $B_1\ge6,\ B_2\ge8$.
+Moreover, $D\ge16$. Indeed each of the four planes needs four
+rear-rank-two parents. No low parent can occur in both a
+parallel and a transverse plane: the parallel holes avoid
+both transverse marks. Only a pair on $s$ can be charged twice.
+
+The plane $t=v$ alone requires ten high entries singleton on $s$,
+so $H_0\ge10$. Also
+\[
+                        S+H_0+2g\ge71 .
+\]
+To see this, each transverse plane has four fully paired rear
+entries singleton on both remaining front sides. An entry used
+twice this way has $p=0$ and is charged twice in $H_0$. These
+eight charges are separate from the rank-five boxes singleton
+on $s$ (type $y=0,p=2,r=3$). Adding the eight to the single-axis
+bound $S+\#\{\text{rank five missing }s\}+2g\ge63$ gives the claim.
+
+\paragraph{Two integer inequalities.}
+The following inequalities hold with $m=78$:
+\begin{align}
+ 2\cdot1458+26P+9S+17R+9B_1+11B_2
+   +2D+9H_0+26g
+   &\le 2m+29F+14Z,\label{eq:goldfinch-first}\\
+ P+S+B_2+H_0+B_1+N_1
+   &\le 2m+f+2g+2Z.\label{eq:goldfinch-second}
+\end{align}
+For direct verification replace $1458$ by $2^k$, $m$ by one,
+$F$ by $k+[k=5]+4[k=6]$ and all counts by their one-box charges.
+Check $y\in\{0,1\},\ y\le p\le y+2,\ 0\le r\le3$. When $y=1$
+and $r<3$, the support table forces $p=3$ for $r=0$ and $p=1$
+otherwise, as the box reaches a selected $s$ plane. This leaves
+just eighteen triples. Summing gives the displayed inequalities.
+
+In~\eqref{eq:goldfinch-first} the volume and the $B_1,B_2,D$
+terms already give $3090$. If $g\le7$ the left side is at least
+\[
+ 3090+26\cdot140+9\cdot71+17\cdot189-94\cdot7=9924.
+\]
+But the right side is at most $9907$. Thus $g\ge8$ and the
+left side is at least
+\[
+ 3090+9\cdot140+17\cdot284+9(46+10)+26\cdot8=9890.
+\]
+If $F\le328$ the right side is at most $9878$. Therefore $F=329$.
+Equality in the account of Appendix~\ref{app:chough} yields
+$(x_0,x_1,x_2)=(0,3,11)$.
+
+\paragraph{The price of the even column.}
+The three lines are parallel. They cannot be on any marked axis:
+at its minimum letter the projected point count is zero, while
+the other two counts are even and at most three each. They
+cannot sum to six. Thus all three lines are on the rear, so
+$N_1=3$.
+
+Cut any letter of $t$. There are no projected points. The
+number of projected lines is odd and no direction can have
+exactly one (Appendix~\ref{app:petrel}). The number in direction
+$j$ is even. Indeed the further cut at $j=w$ has zero points,
+as seen in the opposite order: on the $j$ minimum every line
+is on the rear. Thus all projected $j$ lines miss $w$ and hit
+each of the other two letters. Their count equals the even
+point count at either further cut.
+
+Consequently there are at least three lines in directions
+other than $j$ in each of the three cuts on $t$. Across those
+cuts the three original lines contribute just three. Thus at
+least three rank-two parents pair $t$ to a direction other
+than $j$. That other direction cannot be $s$ by the support
+rule for $y=1,r=0$. It is a rear direction. The same argument
+at $j$ gives three more such parents. All six and the three
+original lines contribute to $B_1$, so $B_1\ge9$.
+
+Finally~\eqref{eq:goldfinch-second} gives
+\[
+         216=140+46+8+10+9+3\le 156+29+2\cdot15=215,
+\]
+a contradiction. With at most three minima the depth bound
+is $3\cdot41+15\cdot42=753$, which proves both conclusions.
+\end{proof}

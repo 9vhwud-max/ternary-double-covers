@@ -26,6 +26,12 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维 78 盒：排除四个最小切片（[附录 HK](paper/goldfinch.tex)）
+
+**若存在六维 78 盒的精确二重覆盖，[18 个切片中至多 3 个能达到 41 盒](Ternary/GoldfinchWidth.lean)，双元素侧总数至少为 285。**
+
+在剩下的 $2+1+1$ 型中，[第一条整数不等式](Ternary/GoldfinchLimit.lean)迫使秩分布从 $(0,3,11)$ 开始。再把同一交叉面按相反次序切两遍，指定方向的线数被强制为偶数；其他方向每片合计至少 3 条。由此得到[至少 9 个不同的低阶盒](Ternary/GoldfinchTransfer.lean)，代入第二条不等式要求 $216\le215$。该证明仍没有排除最小切片更少的覆盖。
+
 ## 四个最小切片的孔必须对齐（[附录 HJ](paper/killdeer.tex)）
 
 在六维 78 盒的假想覆盖中，若有四个最小切片，则只能按 $2+1+1$ 分布。[两个平行孔的横向坐标完全相同](Ternary/KilldeerAlignment.lean)，而且都避开另两个标记字母。此时核心盒[至多有 15 个](Ternary/KilldeerAligned.lean)，两个横向最小切片各自的 7 个低阶盒[互不复用](Ternary/KilldeerSeparate.lean)。
@@ -1873,7 +1879,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13348 个声明的公理依赖。11392 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，368 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，874 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13381 个声明的公理依赖。11425 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，368 个仅用 `propext` 和 `Quot.sound`，146 个仅用 `propext` 和 `Classical.choice`，874 个仅用 `propext`，5 个仅用 `Quot.sound`，563 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -1900,6 +1906,8 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix HK](paper/goldfinch.tex) rules out [the four-minimum pattern](Ternary/GoldfinchExclusion.lean) by reversing two cuts. In a six-dimensional 78-box cover there are [at most three minimum planes and at least 285 pair sides](Ternary/GoldfinchWidth.lean).
 
 [Appendix HJ](paper/killdeer.tex) forces [parallel alignment](Ternary/KilldeerAlignment.lean) and [two disjoint transverse lists](Ternary/KilldeerSeparate.lean) if a six-dimensional 78-box cover has four minimum planes.
 
