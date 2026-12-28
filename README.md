@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：盈余为一的标签数空档扩大到五类（[附录 KD](paper/hillmyna.tex)）
+
+[实际使用 2–5 种普通标签时，总成本至少为 `2^d+2`](Ternary/HillmynaGap.lean)。因此在 `n=2^d+1` 且普通盒非空时，标签数只能是 **1 或至少 6**。前一种情形有至多 `max(3,2d)` 个普通盒；维数至少 2 时取等要求所有普通侧都是双元素侧。
+
+若需要三张新例外表，附录 KC 将星号处的两个模板压缩为一个，额外损失从三降到一。若只需一张，要么有字母切片多赚一单位，要么三个字母的模板已经覆盖整个星号子族，损失降到零。[四种费用的联合结算](Ternary/HillmynaDebit.lean)都给出至少三单位的两倍盈余。
+
+## 任意维：在会合并的坐标上切开（[附录 KC](paper/petronia.tex)）
+
+[新的选轴定理](Ternary/PetroniaPivot.lean)适用于任意偶覆盖列表，不需要逐点至多二重。若不能按标签分别拆成偶覆盖，就能选出两个同模式、不同字母的标签，在一个冲突坐标上切开。若星号只保留两个原模板，它们删去该坐标后**必定合并成同一标签**。
+
+证明先移走可拆的偶类，再在真正不偶的类上固定其余单元素坐标。如果两个尾标签仍不同，这个固定操作会让其中一类的每个窗口都被迫取偶，与选取矛盾。结论用于原列表，不只用于剩下的子列表。
+
 ## 任意维：五种标签，不要求各自偶覆盖（[附录 KB](paper/turnicid.tex)）
 
 每个普通盒只需分别匹配给定五个模板之一。只要普通盒非空，就有[总成本严格大于 `2^d`](Ternary/TurnicidStrict.lean)。这去掉了附录 GJ 对五个模板的独立偶覆盖要求。因此违反严格混合下界至少需要 **6 种普通标签**，即使交图有不完全分量也一样。
@@ -2281,7 +2293,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14821 个声明的公理依赖。12718 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，414 个仅用 `propext` 和 `Quot.sound`，153 个仅用 `propext` 和 `Classical.choice`，946 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14847 个声明的公理依赖。12736 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，415 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，951 个仅用 `propext`，11 个仅用 `Quot.sound`，580 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2308,6 +2320,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix KD](paper/hillmyna.tex) proves a [two-unit surplus for two through five ordinary labels](Ternary/HillmynaGap.lean).
+
+[Appendix KC](paper/petronia.tex) gives a [compressing conflict for even lists](Ternary/PetroniaPivot.lean).
 
 [Appendix KB](paper/turnicid.tex) proves [strictness for five individually assigned templates](Ternary/TurnicidStrict.lean).
 

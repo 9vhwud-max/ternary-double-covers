@@ -358,10 +358,14 @@ import Ternary.SparrowhawkRival
 import Ternary.RobinchatSeparate
 import Ternary.PomarineRate
 import Ternary.TurnicidStrict
+import Ternary.PetroniaPivot
+import Ternary.HillmynaGap
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Hillmyna.two_units`: two units of surplus for two through five ordinary labels.
+* `Ternary.Petronia.pivot`: a defect pivot with forced suffix compression.
 * `Ternary.Turnicid.five_unassigned`: strictness for five templates chosen per occurrence.
 * `Ternary.Pomarine.two_extra`: two through four distinct labels cost two extra units.
 * `Ternary.Robinchat.four_unassigned`: strictness with four templates per family, assigned individually.

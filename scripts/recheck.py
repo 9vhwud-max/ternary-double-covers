@@ -1296,6 +1296,71 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def hillmyna():
+    from itertools import product
+    minima=[99]*4
+    cases=0
+    for h in range(2,6):
+        for z in range(2,h+1):
+            for f in range(h-z+1):
+                for extra in product((0,1),repeat=3):
+                    if f>=2 and min(extra)==0:
+                        continue
+                    star=1 if z==2 else z
+                    if not any(extra):
+                        star=min(star,3)
+                    loss=f
+                    if star+f<=4:
+                        loss=min(loss,int(f>=3 or (f==2 and star==2)))
+                    k=(4 if f else 3)+sum(extra)-f-loss
+                    assert k>=3
+                    minima[f]=min(minima[f],k)
+                    cases+=1
+    assert cases==132 and minima==[3,3,3,3]
+    print("Appendix KD:",cases,"label/bonus cases, doubled gain",minima)
+
+
+def petronia():
+    from itertools import combinations, product
+    sides=[(i,) for i in range(3)]+[(0,1),(0,2),(1,2)]
+    labels=[]; bits=[]
+    for s,t in product(sides,repeat=2):
+        labels.append(tuple(u[0] if len(u)==1 else 3 for u in (s,t)))
+        bits.append(sum(1<<(3*i+j) for i,j in product(s,t)))
+    n=[0,0,0]
+    for l in range(1,6):
+        for boxes in combinations(range(len(bits)),l):
+            p=0
+            for b in boxes:
+                p^=bits[b]
+            if p:
+                continue
+            by={}
+            for b in boxes:
+                v=labels[b]
+                by[v]=by.get(v,0)^bits[b]
+            if not any(by.values()):
+                n[0]+=1
+                continue
+            found=False
+            for i in (0,1):
+                heads=[v for v in by if v[i]<3]
+                for v,w in combinations(heads,2):
+                    if v[i]==w[i] or (v[1-i]<3)!=(w[1-i]<3):
+                        continue
+                    if not by[v] and not by[w]:
+                        continue
+                    assert len(heads)>=3 or v[1-i]==w[1-i]
+                    found=True
+                    break
+                if found:
+                    n[1+(len(heads)>2)]+=1
+                    break
+            assert found
+    assert n==[30,549,369]
+    print("Appendix KC: separate, merged and three-head families",n)
+
+
 def turnicid():
     from itertools import product
     opts=[(0,1,2)]+[(i,j) for i in range(4) for j in range(i+1,4)]
@@ -12640,6 +12705,8 @@ if __name__ == "__main__":
     robinchat()
     pomarine()
     turnicid()
+    petronia()
+    hillmyna()
     linnet()
     kestrel()
     sora()

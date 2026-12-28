@@ -1,0 +1,62 @@
+\clearpage
+\section{The first surplus with five templates}\label{app:hillmyna}
+
+\begin{theorem}\label{th:hillmyna}
+For a mixed cover in any dimension using at least two and
+at most five ordinary labels, $n\ge 2^d+2$.
+With at most five labels and $n\le2^d+1$, the ordinary list
+fits a single template and has size at most $\max(3,2d)$;
+for $d\ge2$, equality requires all ordinary sides to be pairs.
+\end{theorem}
+
+We prove the two-unit estimate for the filling tests with
+no incoming sheets, requiring just that the combined ordinary
+list be even. Write $N=2^d$. In dimension zero there cannot
+be two labels.
+
+\paragraph{Separate groups.}
+Apply Theorem~\ref{th:petronia}. In the first case, group
+the list accordingly. There are at least two live groups.
+With at most four, give each its own template and use
+Appendix~\ref{app:sungrebe}. With five or more, use the
+five original templates after freeing pair positions.
+The all-cold bound of Appendix~\ref{app:roller} subtracts
+at most three from the group count. Either way the cost is
+at least $N+2$.
+
+\paragraph{Choosing the star price.}
+In the other case use the conflict selected by
+Theorem~\ref{th:petronia}. Write $s$ for the sum of the
+four activity indicators, $z$ for the number of ordinary
+templates retained at the star before merging, and $b$ for
+the number of letter children using at least two labels.
+Use the issue rule of Appendix~\ref{app:pomarine}. There are
+$f\le5-z\le3$ fresh sheets. Each letter has at most four
+templates, hence earns its activity plus its contribution
+to $b$ by the same appendix.
+
+If the star is allowed loss $x$ beyond its $f$ sheets, then
+\[
+                   2n-2N\ge s+b-f-x .
+\]
+We can always use $x=f$ by Appendix~\ref{app:turnicid}.
+For $f=0$, $s\ge3$ suffices. For $f=2$, $s=4$ and $b=3$
+give at least three as well. Two cases need attention.
+
+\begin{itemize}
+\item For $f=1$ we have $s=4$. If $b\ge1$ the default
+price works. Otherwise each letter has a single template.
+All star occurrences must occur in at least one letter,
+so these three templates suffice at the star. By
+Appendix~\ref{app:robinchat} we may take $x=0$.
+\item For $f=3$, we have $s=4$, $b=3$ and $z=2$. Now
+the choice of conflict forces the star into just one
+template. With three sheets and one template the same
+four-slot bound gives $x=1$, not three.
+\end{itemize}
+
+Thus $2n-2N\ge3$ in all cases. Rounding proves the first
+part. At surplus at most one we are left with one template;
+apply the size and equality clauses of Appendix~\ref{app:pomarine}.
+No upper bound on the number of occurrences per label
+was assumed.

@@ -1,0 +1,57 @@
+\clearpage
+\section{Choosing a conflict that compresses at the star}\label{app:petronia}
+
+The argument in Appendix~\ref{app:turnicid} uses an arbitrary
+conflict. For the next improvement it matters \emph{which}
+label fails evenness. We work with an even list, with no
+pointwise upper bound on its multiplicities.
+
+\begin{theorem}\label{th:petronia}
+Either the list is a union of individually even one-label
+lists, or there is a coordinate with the following properties:
+\begin{enumerate}
+\item Two labels of the same pattern fix different letters
+there. In particular the star and at least two letter
+children are nonempty.
+\item If at most two templates of the given assignment survive
+the star, the entire star child fits a single template.
+\end{enumerate}
+\end{theorem}
+
+Here a surviving template is counted before identifying equal
+tails. One may in particular use the canonical labels themselves
+for the assignment.
+
+\paragraph{Find a class that fails.}
+Choose an occurrence $b$ of maximum singleton count. If its
+label class is even, remove the whole class and repeat on the
+even remainder. If this exhausts the list we are done.
+Otherwise write $D$ for the remaining list at the first
+failure. By the separation identity of
+Appendix~\ref{app:sparrowhawk}, some $c$ in $D$ has the
+same pattern as $b$ but a different label. Put a coordinate
+of disagreement first. This is a permutation on windows
+and on labels, so the class of $b$ in $D$ is still not even.
+
+\paragraph{Pin the other singletons.}
+If at most two templates survive, every occurrence with
+singleton first side, even in the original list, has the
+label of $b$ or $c$. Indeed each distinct label requires
+a distinct surviving template. Suppose the two labels still
+differ after dropping the first coordinate.
+
+For an arbitrary window $w$ form $v$ with a star first,
+the actual letters of $b$ at its remaining singletons, and
+the entries of $w$ at its pair positions. Every occurrence
+of the class of $c$ misses $v$ at a remaining singleton
+where the letters disagree. Every occurrence with first side
+a pair has even trace at $v$. Consequently the class of $b$
+in $D$ has even total trace at $v$. For every occurrence $t$
+of this class, writing $S$ for the singleton positions of $b$,
+\[
+               |t\cap w|=|t\cap v|\prod_{i\in S}|b_i\cap w_i|.
+\]
+Hence this class has even trace at every $w$, a contradiction.
+The labels therefore coincide after deleting the coordinate.
+This proves the compression for the full star child, not just
+for the remaining sublist $D$.
