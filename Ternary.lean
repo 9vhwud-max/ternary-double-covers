@@ -314,10 +314,20 @@ import Ternary.SolitaireTriple
 import Ternary.BrolgaCount
 import Ternary.PartridgeReserve
 import Ternary.FirecrestWidth
+import Ternary.PrionbirdRanks
+import Ternary.KingbirdCentre
+import Ternary.JuniperCentre
+import Ternary.BluejayCross
+import Ternary.SunbirdIntersection
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sunbird.all_crossings`: force all transverse minimum intersections to have size 21.
+* `Ternary.Bluejay.only_J`: exclude side crossings at size 78.
+* `Ternary.Juniper.no_centre`: exclude the central crossing at size 78.
+* `Ternary.Kingbird.matching`: show that the eleven edges reduce to a matching with weights 4,4,3.
+* `Ternary.Prionbird.Hinge.histogram`: fix all ranks for a common J pair.
 * `Ternary.Firecrest.two_marks`: at most two minimum letter planes at size 78.
 * `Ternary.Partridge.mixed510`: nine mixed pairs cost at least 510.
 * `Ternary.Brolga.Nest.visibility`: count actual hits, not distinct projected boxes.

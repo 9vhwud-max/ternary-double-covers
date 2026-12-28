@@ -1,0 +1,64 @@
+\clearpage
+\section{Three disjoint edges at a common J pair}\label{app:kingbird}
+
+Keep the notation of Appendix~\ref{app:prionbird}. Write $\ell_i,e_i,h_i$
+for the degrees of axis $i$ at ranks one, two and three. Write
+$p_{ij}$ for the multiplicity of the edge $ij$, $h_{ij}$ for the
+number of triples through $ij$ and $h_{ijk}$ for the multiplicity
+of the indicated triple. Here and below a triple is a rank-three
+support, counted with occurrence multiplicity.
+
+\begin{theorem}\label{th:kingbird}
+At a common $J$ pair in a cover of size $78$, the positive
+edges form a perfect matching of the six axes, with weights
+$4,4,3$. The edge $tj$ has weight four. Also
+\[
+       h_{stj}+h_{atj}\ge16,\qquad h_b,h_c\le8.
+\]
+All three lines are parallel to one of $b,c$, and this axis
+is incident to the edge of weight three.
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:prionbird} the first four ranks are
+$(0,3,11,24)$. In the matching argument of
+Appendices~\ref{app:birch} and~\ref{app:quill} the five
+choices have at least one unreciprocated choice, by parity.
+This uses the whole residual budget $11-2\cdot5=1$.
+Hence each edge has weight zero, three or four.
+More explicitly, for $u,v$ the two choice bits, the edge
+has weight exactly $2(u+v)+|u-v|$: the upper bound follows
+by reserving the other unreciprocated choices and the lower
+bound is the original edge cost.
+
+The two planes have twelve occurrences apiece with only
+the $J$ positions paired in projection. The four common to
+both are actual $tj$ edges: if the first plane sees only the
+$J$ pair and the box meets the second plane, a pair on $s$
+would give a forbidden single rear flag there. Hence
+$p_{tj}=4$. The union of the two lists uses twenty distinct
+parent occurrences, each supported on $tj,stj$ or $atj$.
+This gives the lower bound on the two triples. Neither triple
+contains $b$ or $c$, leaving at most eight for each.
+
+The low-degree comparisons of Appendix~\ref{app:thornbill}
+only use $(x_0,x_1,x_2)=(0,3,11)$ in their first two steps:
+\begin{align*}
+ 8\ell_i+11e_i+6h_i&\ge81,\\
+ \ell_i+\ell_j+e_i+e_j+p_{ij}+2h_{ij}&\ge12\quad(i\ne j).
+\end{align*}
+In particular $e_b,e_c$ are positive, because $8\cdot3+6\cdot8=72$.
+They are therefore at least three. The marked axes $s,a$
+already cost at least three each by Appendix~\ref{app:chough}.
+Since the six degrees sum to $22$ and $t,j$ cost at least four
+apiece, the other four degrees are at most five, while $t,j$
+have degree at most six. No axis can afford two different
+neighbours. All have positive degree and so the matching is
+perfect.
+
+The direction of the three lines has degree at most three by
+Appendix~\ref{app:birch}. It cannot be marked: the three
+point counts after cutting in that direction are even, each
+at most three, and sum to six, so none is zero. Thus it is
+one of $b,c$, as claimed.
+\end{proof}

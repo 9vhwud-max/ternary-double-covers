@@ -1296,6 +1296,140 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def sunbird():
+    from itertools import product
+    def P(k): return 3*(k==0)+2*(k==1)
+    def L(k): return 15*(k==0)+14*(k==1)+6*(k==2)
+    def ok(a,b,c,t,j):
+        return (a,b,c,t,j) in ((0,0,1,0,0),(0,0,0,1,1),(1,1,0,0,0)) or a*b*c
+    tight=valid=ties=0
+    for s,t,j,a,b,c in product(range(2),repeat=6):
+        r=a+b+c
+        k=r+s+t+j
+        tax=int((r==0 and j and s+t>0) or (r==3 and not j) or (a*b and k==2))
+        mix=sum((1+i)*(1+l)*P(k-i-l) for i in (s,t) for l in (a,b))
+        used=48*(k+(k==6))+21*P(k)+24*j+2*(1+c)*L(k-c)+3*mix+24*tax
+        cap=168+3*2**k
+        assert used<=cap
+        tight+=int(used==cap)
+        for u,v,w in product(range(2),repeat=3):
+            if (u and not ok(a,b,c,t,j)) or (v and not ok(a,b,c,s,j)): continue
+            valid+=1
+            claim=(u+v)*(r==0 or (r==3 and not j))
+            claim+=u*v*(w*((r==1)+2*(r==2))+j*(r==3))
+            assert claim<=tax+u*v
+            ties+=int(claim==tax+u*v)
+    bill=48*(286+7)+21*6+24*48+2*270+3*232
+    slack=168*78+3*1458-bill
+    assert slack==900 and slack//24==37 and 2*22+3+8+6-23==38
+    print(f"Appendix IO: {tight}/64 tight; {ties}/{valid} tight, tax 38 > 37; intersection size 21")
+
+
+def bluejay():
+    from itertools import product
+    rows=0
+    for s,t,j,a,b,c in product(range(2),repeat=6):
+        if sum((s,t,j,a,b,c))!=3: continue
+        use=4*(s*t*j+a*t*j+s*a*b)+2*(t*b+j*b+c)+s*c+a*c
+        assert use<=4
+        rows+=1
+    assert rows==20
+    for centre in (0,1):
+        lb,lc=3*centre,3*(1-centre)
+        eb,ec=4-centre,3+centre
+        assert 2*((12-lb-eb-4+1)//2)+(81-8*lc-11*ec+5)//6>=8
+    assert 4*(16+4)+2*8+1==4*24+1
+    print("Appendix IN: 20 triple supports, demand 97 exceeds capacity 96, only J crossings remain")
+
+
+def juniper():
+    from itertools import product
+    counts=[r for r in product(range(10), repeat=3) if sum(r)==9 and min(r)>=3]
+    assert counts==[(3,3,3)]
+    cases=[(h,k) for h in range(9) for k in range(h+1) if 2*k+72<=3*(8+2*h)]
+    assert cases==[(8,0)] and all(3+k<4 for h,k in cases)
+    for s,a,b,c,t,j,u in product(range(2),repeat=7):
+        k=s+a+b+c+t+j
+        assert u*c*(k-s==1)<=c*(k==1)+s*c*(k==2)
+        assert u*a*b*(k-s==2)<=a*b*(k==2)+s*a*b*(k==3)
+        assert 2*a*b*(k==3)<=(1+a)*b*(k==2+a)
+    print("Appendix IM: line counts 3+3+3, no triple on the threefold spoke, central crossing excluded")
+
+
+def kingbird():
+    from itertools import product,combinations
+    edges=list(combinations(range(6),2))
+    seen=set()
+    # Keep one J pair (1,2); each positive multiplicity is three or four.
+    for support in combinations(edges,3):
+        if (1,2) not in support: continue
+        for light in support:
+            if light==(1,2): continue
+            degree=[sum((4-(e==light))*(i in e) for e in support) for i in range(6)]
+            if min(degree)==0: continue
+            assert sorted(degree)==[3,3,4,4,4,4]
+            for centre in (4,5):
+                if centre not in light: continue
+                seen.add((support,light,centre))
+    assert len(seen)==6
+    assert 4*3>11
+    words=0
+    for s,t,j,a,b,c,u,v in product(range(2),repeat=8):
+        def ok(y,r):
+            return not y or (r==0 and t+j==2) or (r in (1,2) and t+j==0) or r==3
+        if not ok(u,a+b+c) or not ok(v,s+b+c): continue
+        k=s+t+j+a+b+c
+        p=t*j*(k==2)
+        h=t*j*(s+a)*(k==3)
+        common=u*v*(a+b+c==0)
+        assert common<=p
+        assert u*(a+b+c==0)+v*(s+b+c==0)<=p+h+common
+        words+=1
+    assert words==125
+    assert 8*3+6*(24-(12+12-4-4))<81
+    print("Appendix IL: 125 joint checks, a matching of weights 4,4,3; six labelled choices including the line axis")
+
+
+def prionbird():
+    from itertools import product
+    def P(k): return 3*(k==0)+2*(k==1)
+    def L(k): return (15,14,6,0,0,0,0)[k]
+    def H(k): return (99,86,60,24,0,0,0)[k]
+    def valid(u,q,r):
+        return not u or (r==0 and q==2) or (r in (1,2) and q==0) or r==3
+    rows=tight1=tight2=0
+    for s,t,j,a,b,c,u,v in product(range(2),repeat=8):
+        k=s+t+j+a+b+c
+        if not (valid(u,t+j,a+b+c) and valid(v,t+j,s+b+c)): continue
+        rows+=1
+        z=lambda n:u*(a+b+c==n)+v*(s+b+c==n)
+        x=u*v*(a+b+c==0)
+        y=u*(k-s==3)+v*(k-a==3)
+        q=t+j+(k==5)*(2-t-j)
+        R=lambda f:sum((1+w)*f(k-w) for w in (b,c))
+        O=lambda f:(1+s-u)*f(k-s)+(1+a-v)*f(k-a)
+        m=sum((1+i)*(1+l)*P(k-i-l) for i in (t,j) for l in (b,c))
+        first=1648*k+600*P(k)+728*z(1)+312*z(2)+1336*z(0)+32*R(L)+55*m+52*O(L)
+        second=(116*2**k+320*k+200*P(k)+598*z(1)+372*z(2)+120*y+996*z(0)+240*q+
+                5*R(H)+33*m+12*O(L)+5*O(H)+1056*(k==6))
+        first-=6592+640*x+1648*((k==5)+2*(k==6))
+        second-=4096+608*x+1696*((k==5)+4*(k==6))
+        assert first<=0 and second<=0
+        tight1+=int(first==0)
+        tight2+=int(second==0)
+    assert (rows,tight1,tight2)==(125,77,85)
+    a=1648*286+600*6+728*6+312*8+1336*24+32*540+55*216+52*360
+    b=(116*1458+320*286+200*6+598*6+372*8+120*8+996*24+
+       240*104+5*6732+33*216+12*360+5*4488+1056*7)
+    assert a-(6592*78+640*4+1648*27)==504
+    assert b-(4096*78+608*4+1696*42)==24
+    assert [(f,g) for g in range(7,11) for f in range(44)
+            if f+2*g>=28 and f+4*g==43]==[(15,7)]
+    r=(0,3,11,24,18,15,7)
+    assert (sum(r),sum(2**i*v for i,v in enumerate(r)),sum(i*v for i,v in enumerate(r)))==(78,1458,286)
+    print("Appendix IK: 125 signatures, gaps of 504 and 24, shared J pair fixes ranks",r)
+
+
 def firecrest():
     from itertools import product
     def P(k): return 3*(k==0)+2*(k==1)
@@ -11456,6 +11590,11 @@ if __name__ == "__main__":
     brolga()
     partridge()
     firecrest()
+    prionbird()
+    kingbird()
+    juniper()
+    bluejay()
+    sunbird()
     linnet()
     kestrel()
     sora()

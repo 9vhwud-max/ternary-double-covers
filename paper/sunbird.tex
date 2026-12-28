@@ -1,0 +1,78 @@
+\clearpage
+\section{Every crossing has size 21}\label{app:sunbird}
+
+\begin{theorem}\label{th:sunbird}
+In a six-dimensional exact double cover of size $78$,
+any two minimum planes on distinct axes meet in a
+four-dimensional minimum of size $21$. In either minimum plane,
+the hole is off the other plane.
+\end{theorem}
+
+\begin{proof}
+Let the planes be $s=u$ and $t=v$. By Appendix~\ref{app:bluejay}
+they cross in type $J$; write $j$ for the other $J$ position,
+which is common by Appendix~\ref{app:violet}. Denote the first
+plane's rear by $a,b,c$ in $A,A,C$ order. Suppose the row
+$t=v$ in this plane contains the hole, at $j=w$. Its three rear
+lines each meet both planes. In either frame a rear line can
+only use the centre, so both centres are $c$. Thus $a,b$ are
+the two $A$ positions in both, after a possible interchange.
+
+For a parent occurrence use capital letters for the six pair
+flags. Put $r=A+B+C$, $k=S+T+J+r$. Count the occurrence
+once in $Z$ if any of the following holds:
+\[
+ \begin{array}{lll}
+ r=0,\ J=1,\ S+T>0;& r=3,\ J=0;& k=2,\ A=B=1 .
+ \end{array}
+\]
+
+\paragraph{At least 38.}
+In each plane select the twelve front pairs with rear rank
+zero and the ten occurrences with $r=3,J=0$. All are counted
+in $Z$. At most ten are selected twice: the common row has
+size $23$ by Appendix~\ref{app:tinamou}, and the following
+disjoint sets in that row are never selected:
+the three rear lines and four rear pairs at the hole, and
+the six masks with $r=3,J=1$. Moreover those four rear pairs
+have $S=T=J=0$ by the two frames. They are counted in $Z$
+but not selected in either plane. This gives
+\[
+                Z\ge 22+22-(23-3-4-6)+4=38 .
+\]
+
+\paragraph{At most 37.}
+Use $P=(3,2)$ and $L=(15,14,6)$, extended by zeros, and put
+\[
+ M=\sum_{p\in(S,T)}\sum_{q\in(A,B)}
+       (1+p)(1+q)P(k-p-q)
+\]
+with repetitions. Each double cut has nine sections, each
+paying at least six in $P$. In the three sections within its
+marked plane the total is in fact $3\cdot2+4\cdot4=22$,
+from the centre lines and the $A$ pairs. Hence
+$\sum M\ge4(22+6\cdot6)=232$.
+
+Write $z$ for the contribution to $Z$. The following
+inequality works on all $64$ flag words, with $41$ equalities:
+\[
+ 48(k+[k=6])+21P(k)+24J+2(1+C)L(k-C)+3M+24z
+       \le168+3\cdot2^k .
+\]
+Summing $D_i+N_i+2x_6\ge141$ over all six axes and using
+$W+x_5+4x_6\le797$ gives $8x_6\ge49$, hence $x_6\ge7$.
+Also $\sum k\ge286$ by Appendix~\ref{app:firecrest}, and
+$\sum J\ge48$ since $j$ is unmarked. The three cuts on $c$
+each pay at least $90$ in $L$. Therefore
+\begin{align*}
+ 24Z&\le168\cdot78+3\cdot1458-48(286+7)\\
+    &\quad{}-21\cdot6-24\cdot48-2\cdot270-3\cdot232=900 .
+\end{align*}
+This forces $Z\le37$, a contradiction. With no hole the row
+has size $21$, and exchanging the planes gives the other
+assertion.
+\end{proof}
+
+No common centre is assumed or deduced for a clean crossing.
+Both centre orders and the single-plane case still have to be
+considered.

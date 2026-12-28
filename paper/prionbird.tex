@@ -1,0 +1,92 @@
+\clearpage
+\section{A common J pair fixes all seven ranks}\label{app:prionbird}
+
+\begin{theorem}\label{th:prionbird}
+Suppose that two minimum planes on distinct axes $s,a$ of a
+six-dimensional cover of size $78$ have the same pair of $J$
+positions $t,j$. Label the two remaining axes $b,c$ in either
+order. Then the rank histogram, starting at rank zero, is
+\[
+               (0,3,11,24,18,15,7).
+\]
+Moreover $D_s=D_a=125$ and $D_t=D_j=D_b=D_c=126$.
+This applies to crossings of both types $A,C$, by
+Appendices~\ref{app:solitaire} and~\ref{app:megapode}.
+\end{theorem}
+
+\begin{proof}
+No third axis is marked by Appendix~\ref{app:firecrest}.
+Write $f=x_5,\ g=x_6$ and $N_i$ for the number of rank-five
+occurrences with a singleton on $i$. In the first plane four
+strips missing $t$ meet the second plane (Appendix~\ref{app:megapode}).
+Each has just one $J$ flag. The support table in the second
+plane forces all three of its rear flags, including the one on $s$.
+Thus these are four actual rank-five occurrences in the parent.
+Likewise for $j$. In particular $N_t+N_j\ge8$.
+Summing $D_i+N_i+2g\ge141$ over $i=s,a,b,c$ gives
+\[
+ W+f+8g\ge564+252+8=824.
+\]
+Here $W=\sum_i D_i$. As $W+f+4g\le797$, we have $g\ge7$.
+In the same intersection there are exactly four occurrences
+with no rear pair in the first plane, by the four-per-letter
+count used in Appendix~\ref{app:solitaire}.
+
+\paragraph{Two prices on the same occurrences.}
+For each box use $S,T,J,A,B,C$ for
+the pair flags in order $s,t,j,a,b,c$, and $U,V$ for
+the indicators of hitting the two marked planes, respectively.
+Put $k=S+T+J+A+B+C$, $e_i=[k=i]$ and
+\begin{align*}
+ Z_i &=U[A+B+C=i]+V[S+B+C=i],\\
+ Y &=U[k-S=3]+V[k-A=3],\qquad X=UV[A+B+C=0],\\
+ Q &=T+J+e_5(2-T-J).
+\end{align*}
+Thus $Z_3$ counts by three rear positions, whereas $Y$ counts
+by the whole projected rank. Use the functions
+\[
+ P=(3,2),\qquad L=(15,14,6),\qquad H=(99,86,60,24)
+\]
+indexed from zero and extended by zeros. Put
+\begin{align*}
+ R(F)&=\sum_{p\in(B,C)}(1+p)F(k-p),\\
+ O(F)&=(1+S-U)F(k-S)+(1+A-V)F(k-A),\\
+ M&=\sum_{p\in(T,J),\,q\in(B,C)}(1+p)(1+q)P(k-p-q).
+\end{align*}
+These sums use positions, with repetitions. The two comparisons are
+\begin{align*}
+ 1648k+600P(k)+728Z_1+312Z_2+1336Z_0
+   &\\[-2pt]
+ {}+32R(L)+55M+52O(L)
+   &\le6592+640X+1648(e_5+2e_6),\\[3pt]
+ 116\cdot2^k+320k+200P(k)+598Z_1+372Z_2
+   &\\[-2pt]
+ {}+120Y+996Z_0+240Q+5R(H)+33M
+   &\\[-2pt]
+ {}+12O(L)+5O(H)+1056e_6
+   &\le4096+608X+1696(e_5+4e_6).
+\end{align*}
+For verification run over the eight bits, imposing just two tests.
+If $U=1$, then $A+B+C=0$ requires $T=J=1$, and
+$A+B+C\in\{1,2\}$ requires $T=J=0$. Use the analogous test
+for $V$ with $S$ replacing $A$. This leaves $125$ words,
+of which $77$ attain equality in the first comparison and
+$85$ in the second.
+
+Sum on the parent. The sums for $(Z_0,Z_1,Z_2,Y,X)$ are
+$(24,6,8,8,4)$; those for $k,P(k),Q$ are at least $286,6,104$.
+Each of the six sections used in $R$, and each of the four
+remaining sections used in $O$, pays at least $90$ in $L$
+and $1122$ in $H$. The four double cuts give at least
+$4\cdot9\cdot6=216$ in $M$. The volume is $1458$. At
+$f+2g=27$ the first comparison fails by $504$ units;
+at $f+4g=42$ the second fails by $24$. Hence
+\[
+              f+2g\ge28,\qquad f+4g\ge43 .
+\]
+With $W\ge754$, $g\ge7$ and $W+f+4g\le797$, these force
+$g=7,f=15,W=754$. Equality in the account of
+Appendix~\ref{app:chough} fixes the first three ranks at $0,3,11$.
+Size and volume give ranks three and four, and every width
+is at its floor.
+\end{proof}

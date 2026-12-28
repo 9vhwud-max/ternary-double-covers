@@ -1,0 +1,54 @@
+\clearpage
+\section{A spoke cannot supply the missing fourth pair}\label{app:juniper}
+
+\begin{lemma}\label{lem:juniper}
+Suppose that a six-dimensional double cover has first four
+rank counts $(0,3,11,24)$. If $i\ne j$, $\ell_i=0$,
+$\ell_j=3$ and $e_i=p_{ij}=3$, then
+\[
+                       2h_{ij}+48\le6h_i .
+\]
+\end{lemma}
+
+\begin{proof}
+Cut in direction $i$. There are no point occurrences in any
+of the three sections. The number of lines across the three
+is $3+2e_i=9$, so there are exactly three in each.
+The number parallel to $j$ is $\ell_j+2p_{ij}=9$ across
+these very same sections. Thus all three sections have their
+line centre at $j$.
+
+In any one of the sections the centre bound of
+Appendix~\ref{app:birch} gives $e'_j+24\le3x'_2$.
+Sum over the three letters. Each triple containing $ij$
+projects to an edge at $j$ twice. The sum of $x'_2$ is
+$11-e_i+2h_i=8+2h_i$. Hence
+$2h_{ij}+72\le3(8+2h_i)$, as required.
+\end{proof}
+
+\begin{theorem}\label{th:juniper}
+In a six-dimensional cover of size $78$ no minimum plane
+has another minimum plane across its centre.
+\end{theorem}
+
+\begin{proof}
+Suppose the first plane is on $s$, with $A$ pair $a,b$,
+centre $c$ and $J$ pair $t,j$. Suppose $c$ is marked.
+Appendix~\ref{app:megapode} gives the same $J$ pair in
+the second plane. Use the matching in Appendix~\ref{app:kingbird}
+with the marked axes now named $s,c$.
+
+The three lines in the first plane require
+$3\le\ell_c+p_{sc}$. As $\ell_c=0$, this forces the
+edge $sc$. With $tj$ already present, the other edge is $ab$.
+One of $a,b$ carries the lines, so $p_{ab}=3$.
+Write $i$ for its blank endpoint and $k$ for its line
+endpoint. Then $e_i=3$ and $h_i\le8$ by the matching and
+triple bounds. Lemma~\ref{lem:juniper} gives $h_{ik}=0$.
+But the four projections with support $ab$ in the first
+plane can only come from $ab$ or $sab$. This requires
+\[
+                  4\le p_{ab}+h_{sab}\le3+h_{ik}=3 ,
+\]
+a contradiction.
+\end{proof}

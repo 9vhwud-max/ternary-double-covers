@@ -26,6 +26,36 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 两个最小切片的交集必为四维最优覆盖（[附录 IO](paper/sunbird.tex)）
+
+**若六维 78 盒覆盖有两个不同方向的 41 盒切片，它们的交集恰有 21 盒。** 两个切片的洞都不能落在交线上。这里没有预设中心重合。
+
+若交线上有洞，三条共同的线就会[强制中心重合](Ternary/SunbirdCentre.lean)。同时计算两片的重叠，至少有 38 个母盒落入三类指定支撑；[四种双切的联合定价](Ternary/SunbirdPrice.lean)却给出至多 37 个。[交集定理](Ternary/SunbirdIntersection.lean)排除了 23 盒交集，但没有排除无洞交叉或单切片。
+
+## 六维 78 盒：两极小切片若交叉，只能是 J 型（[附录 IN](paper/bluejay.tex)）
+
+A 型交叉在两侧都要补足四个投影；由完美匹配，其中一侧必须全靠三阶盒补足。将它们与另外两种高重数三阶支撑、双轴费用一并计数，需要至少 97 个单位，但 24 个三阶盒至多提供 96 个单位。
+
+[Lean 已排除两个 A 位置](Ternary/BluejayCross.lean)。结合附录 IM 和 IJ，只剩单极小切片与双极小切片 J 型交叉。尚未证明六维下界 79。
+
+## 六维 78 盒：中心轴上的交叉不可能（[附录 IM](paper/juniper.tex)）
+
+若三个一阶盒平行于轴 $j$，而轴 $i$ 只出现在三份 $ij$ 二阶支撑中，则沿 $i$ 切出的三个切片都恰有三条平行于 $j$ 的线。把三个切片的中心费用相加得到 $2h_{ij}+48\le6h_i$，其中 $h$ 计数包含指定轴的三阶盒。
+
+在中心型交叉中，该不等式迫使 $h_{ij}=0$，但极小切片里的四个 A 对投影只有三个能由二阶盒提供。[第四个投影无处可来](Ternary/JuniperCentre.lean)。
+
+## 共用 J 轴时，11 个二阶盒只占三条互不相交的边（[附录 IL](paper/kingbird.tex)）
+
+沿用附录 IK。两个切片中各有 12 个盒子在投影后只保留两条 J 轴；其中 4 个共同出现，因此至少 16 个三阶盒的支撑是这两条 J 轴加一条标记轴。余下两轴各自至多出现在 8 个三阶盒中。
+
+[二阶支撑必须形成完美匹配](Ternary/KingbirdMatching.lean)，重数为 $4,4,3$。三条一阶线都平行于余下两轴之一，且该轴必在重数 3 的边上。
+
+## 两个极小切片共用 J 轴时只剩一个阶数向量（[附录 IK](paper/prionbird.tex)）
+
+六维 78 盒中，若不同轴上的两个 41 盒切片共用同一对 J 轴，则[各阶盒数只能是 $(0,3,11,24,18,15,7)$](Ternary/PrionbirdRanks.lean)。这同时适用于 A 型和 C 型交叉，不要求两个切片的中心一致。
+
+每个 J 方向都至少有四个以它为唯一单元素侧的五阶盒。再对同一组 [125 种局部情形](Ternary/PrionbirdPrices.lean)使用两套费用，分别以 504 和 24 个单位的差额排除更低的高阶盒总量。这是必要条件，不是构造。
+
 ## 六维 78 盒：18 个切片中至多两个是最小切片（[附录 IJ](paper/firecrest.tex)）
 
 **三个最小切片的情形已全部排除。** 两个平行切片由附录 IE 排除，三个不同轴的 A 型由附录 IG 排除。最后的 J 型只需检查 48 种逐盒数据，得到[同一组孔数必须同时满足](Ternary/FirecrestConflict.lean)
@@ -2029,7 +2059,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13816 个声明的公理依赖。11827 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，374 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，895 个仅用 `propext`，8 个仅用 `Quot.sound`，565 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 13899 个声明的公理依赖。11902 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，376 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，897 个仅用 `propext`，9 个仅用 `Quot.sound`，568 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2056,6 +2086,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix IO](paper/sunbird.tex) proves that [every crossing has size 21](Ternary/SunbirdIntersection.lean), via incompatible bounds of 38 and 37 on the same supports.
+
+**[Appendix IN](paper/bluejay.tex) proves that [every remaining crossing is of type J](Ternary/BluejayCross.lean) at size 78.**
+
+[Appendix IM](paper/juniper.tex) uses all three children along a blank axis to [exclude a central crossing](Ternary/JuniperCentre.lean).
+
+[Appendix IL](paper/kingbird.tex) forces a [perfect matching of the six axes](Ternary/KingbirdMatching.lean) and locates the three parallel lines.
+
+[Appendix IK](paper/prionbird.tex) fixes the [entire rank vector](Ternary/PrionbirdRanks.lean) whenever two transverse size-41 planes share their J pair at size 78.
 
 **[Appendix IJ](paper/firecrest.tex) proves that at most [two of eighteen letter sections](Ternary/FirecrestWidth.lean) can have size 41 at size 78; they must be on distinct axes.**
 

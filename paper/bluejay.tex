@@ -1,0 +1,56 @@
+\clearpage
+\section{The only remaining crossing is of type J}\label{app:bluejay}
+
+\begin{theorem}\label{th:bluejay}
+Consider any size-$41$ plane on $s$ in a six-dimensional exact
+double cover of size $78$. If another direction is marked, it is
+one of the two $J$ positions of this plane.
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:juniper} the centre is excluded.
+Suppose one of the two $A$ positions is marked. Name it $a$,
+the other $b$, the centre $c$ and the $J$ pair $t,j$.
+Use the aligned frame of Appendix~\ref{app:solitaire} on $a$,
+with $A$ pair $s,b$. Lifting the four occurrences supported
+on the $A$ pair in each plane gives
+\[
+                   p_{ab}+h_{sab}\ge4,\qquad
+                   p_{sb}+h_{sab}\ge4 .
+\]
+At least one edge is absent by Appendix~\ref{app:kingbird},
+so $h_{sab}\ge4$.
+
+Here are two further demands:
+\[
+             h_{tb}+h_{jb}+h_c\ge8,\qquad h_{sc}+h_{ac}\ge1 .
+\]
+To see the first, recall that the three lines in the parent
+are parallel to $b$ or to $c$. If parallel to $c$, then
+$e_c=3$, and $8\ell_c+11e_c+6h_c\ge81$ gives $h_c\ge4$.
+Since $p_{tb}=p_{jb}=0$, the two-axis bound in
+Appendix~\ref{app:kingbird} gives $h_{tb},h_{jb}\ge2$.
+If parallel to $b$ instead, $h_c\ge7$ and $h_{tb},h_{jb}\ge1$.
+For the second demand choose $i\in\{s,a\}$ with $p_{ic}=0$.
+As $\ell_i+\ell_c+e_i+e_c\le3+4+4<12$, the same
+two-axis bound gives $h_{ic}\ge1$.
+
+Finally, charge each triple at most four units:
+\[
+ 4(h_{stj}+h_{atj}+h_{sab})+2(h_{tb}+h_{jb}+h_c)+h_{sc}+h_{ac}
+ \le4x_3 .
+\]
+Indeed, the first three supports pay only their own four.
+A different triple containing $c$ pays two there, then at
+most two more: using a $tb$ or $jb$ pair exhausts its
+remaining positions. Without $c$ there are just the two
+possible charges of two. Now $h_{stj}+h_{atj}\ge16$, so
+\[
+                  4(16+4)+2\cdot8+1=97>96=4\cdot24 .
+\]
+This proves the exclusion for either $A$ position.
+\end{proof}
+
+Thus the unresolved size-$78$ cases have either one minimum plane
+or two minimum planes meeting in type $J$. No assertion of
+existence is made for either.
