@@ -343,10 +343,16 @@ import Ternary.BramblingSeventeen
 import Ternary.AracariThrough
 import Ternary.TakaheFive
 import Ternary.WaxbillSharp
+import Ternary.FrigatebirdCredit
+import Ternary.LaughingthrushBest
+import Ternary.RockfowlCost
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Rockfowl.sharp_cost`: exact positive-part minimum through dimension six and binomial ranks at equality.
+* `Ternary.Laughingthrush.through5`: the sharp mixed surplus coefficient through five axes.
+* `Ternary.Frigatebird.no_full`: a four-axis price and at most twenty ordinary occurrences at cost 34 without a full mask.
 * `Ternary.Waxbill.sharp33`: exact ordinary maximum at cost 33 in dimension five.
 * `Ternary.Takahe.no17`: remove the seventeen-occurrence row at mixed cost 33 via mask direction incompatibility.
 * `Ternary.Aracari.through6`: all mixed costs are at least 64 in dimension six. A full mask at equality forces an empty ordinary list.

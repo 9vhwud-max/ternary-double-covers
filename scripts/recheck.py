@@ -1296,6 +1296,63 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def rockfowl():
+    # Each four-axis section appears twice in the iterated sum.
+    def lift(a):
+        return [(d-i)*(a[i] if i<d else 0)+(2*i*a[i-1] if i else 0)
+                for i in range(d+1)]
+    def up(a):
+        nonlocal d
+        d=5
+        a=lift(a+[0]*(5-len(a)))
+        d=6
+        z=lift(a)
+        assert all(x%2==0 for x in z)
+        return [x//2 for x in z]
+    d=6
+    for mult,H,L,B,loss in [
+        (1,[3,2],[2,2,1],[237,243,180,108],[41310,22960,8908,1740,144,0,0]),
+        (2,[6],[4,2],[357,256,166],[0,180,0,0,4032,0,-103680])]:
+        H4,L4,B4=map(up,(H,L,B))
+        H5=lift(H+[0]*(6-len(H)))
+        assert [103680-1620*mult*(1<<j)-100*H4[j]-405*H5[j]-210*L4[j]-12*B4[j]
+                for j in range(7)]==loss
+    assert 1620*1458+100*810+405*108+210*1620+12*318735==6651720
+    assert 6651720-103680*64==16200
+    print("Appendix JP: 16200 above the threshold; sharp positive-part price 65 on six axes")
+
+
+def laughingthrush():
+    # At 34 with a full mask and s>=21.
+    rows=[(v,y) for v in range(12) for y in range(12-v)
+          if v+2*y>=14 and 14*y+3*v<=71]
+    assert rows==[(8,3)] and all(v%2==0 for v,y in rows)
+    assert 2*35-41<10*(35-32)
+    assert 9*10+10*23==320
+    print("Appendix JO: the last line count would be 8 and odd; sharp rate 10")
+
+
+def frigatebird():
+    rows = []
+    for c in range(12):
+        for v in range(7):
+            if c+2*v<8 or (c+v)%2:
+                continue
+            for w in range(6):
+                for t in range(10):
+                    r=40-c-v-2*t-2*w
+                    if r<0 or r%4 or 13*c+9*t+18*v+12*w<144:
+                        continue
+                    short=2004-180*c-108*t-256*v-166*w
+                    if short>0:
+                        rows.append((c,t,v,w,short))
+    assert sorted(rows)==[(0,7,4,1,58),(0,8,4,0,116),(1,5,5,0,4),
+                          (2,4,4,1,22),(3,3,3,2,40),(4,7,2,0,16),
+                          (7,4,1,0,56),(8,2,0,2,16),(9,1,1,0,20)]
+    assert 1954*34-61719==4717<226*21
+    print("Appendix JN: nine low rows; 4717 < 4746 without a full mask")
+
+
 def waxbill():
     # Only the boundary cases of the four-axis price eliminations.
     low = []
@@ -12297,6 +12354,9 @@ if __name__ == "__main__":
     aracari()
     takahe()
     waxbill()
+    frigatebird()
+    laughingthrush()
+    rockfowl()
     linnet()
     kestrel()
     sora()

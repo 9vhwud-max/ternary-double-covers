@@ -1,0 +1,116 @@
+\clearpage
+\section{A seventeen-unit price on three letters}\label{app:frigatebird}
+
+\begin{theorem}\label{th:frigatebird}
+On five axes with $M_5=0$, cost $34$ implies at most
+twenty ordinary occurrences.
+\end{theorem}
+
+\paragraph{The four-axis inequality.}
+With the notation of Appendix~\ref{app:waxbill}, we prove
+\begin{equation}\label{eq:frigatebird}
+ B=237a+243b+180c+108t+357u+256v+166w\ge2361 .
+\end{equation}
+Since
+\[
+ B=12J+20L+89a+59b+4c+61u+22w,
+\]
+it suffices to consider $89a+59b+61u<177$.
+By point parity, $H\ge6$, the no-single-line test and the
+volume congruence, this requires $a=b=0,u=1$.
+Now
+\[
+ c+2v\ge8,\quad 13c+9t+18v+12w\ge144,\quad
+ c+v+2t+2w+4(g+y+2z)=40 .
+\]
+Failure would imply $90c+54t+128v+83w<1002$, hence
+$12c+20v+11w\le137$ by the second inequality.
+The possible rows are displayed with the shortfall $2361-B$:
+\[
+\begin{array}{rrrr|r}
+ c&t&v&w&2361-B\\\hline
+ 0&8&4&0&116\\
+ 0&7&4&1&58\\
+ 1&5&5&0&4\\
+ 2&4&4&1&22\\
+ 3&3&3&2&40\\
+ 4&7&2&0&16\\
+ 7&4&1&0&56\\
+ 8&2&0&2&16\\
+ 9&1&1&0&20
+\end{array}
+\]
+For an explicit check take $0\le c\le11$, $0\le v\le6$
+with $c+v$ even, $0\le w\le5$ and $0\le t\le9$.
+The first two rows contradict Theorem~\ref{th:takahe}.
+The third violates the square direction restriction of the
+same appendix. We address the other six by keeping the
+three letters of each direction together.
+
+\paragraph{A local bill.}
+Use $r,h,l,p$ for the counts of ordinary squares, ordinary
+cubes, mask lines and mask squares, respectively, with a pair
+on a specified axis. Primes denote the three-dimensional
+letter sections along this axis. We have $a'=0$ and
+\[
+ \sum b'=2r,\quad \sum c'=c-r+2h,\quad
+ \sum u'=1+2l,\quad \sum v'=v-l+2p.
+\]
+Also $b'\le r$, $c'\le c-r+h$, $u'\le1+l$.
+If $r<3$, every letter has $u'\ge1$ by the triangle price,
+so $l\ge1$. Recall $r\ne1$.
+
+If $l\le1$, then $u'\le2$ and each letter satisfies
+\[
+             3b'+2c'+5u'+4v'\ge17.
+\]
+Indeed three times the left side is at least $54-b'-3u'$
+by the three-axis price in Appendix~\ref{app:woodhen}.
+Use this when $b'+3u'\le5$; otherwise $b'+u'$ is odd
+and $b'\ne1$, and the $b',u'$ terms alone suffice.
+Equality requires $u'\le1$. For $u'=1$ equality implies
+$v'\ge1$: the possibilities $b'=0,2,4$ with $v'=0$
+give the wrong volume modulo eight. At $u'=v'=1,b'=0$
+equality requires $c'=4$.
+
+Write $D=2r+2h+3l+4p$. Summing over the three letters gives
+\begin{equation}\label{eq:frigatebird-axis}
+             2c+4v+5+2D\ge51\qquad(l\le1).
+\end{equation}
+When $l=1$ and equality holds, all $u'=1$, hence $\sum v'\ge3$.
+The four values of $D$ sum to $4c+6t+3v+8w$.
+
+\paragraph{Eliminating the rows.}
+For $v\le1$ the axis bound applies everywhere. Its sum gives
+$8c+6t+10+11v+8w\ge102$, excluding $c=7,9$.
+At $c=8,v=0$, each $D$ is even, so each is at least $16$,
+whereas the four sum to $60$.
+
+For $c=3$ we have $J=162$. All twelve sections attain
+the three-axis price that sums to $4J$. Adding on one axis
+and dividing by two gives
+$7r+6h+12l+12p=45$. Thus $r\equiv3\bmod6$, impossible
+on four axes with $\sum r=6$.
+
+For $c=4$, each $r+3l\ge3$ and the sum is $14$, hence
+$l\le1$ throughout. On axes with $l=0$ the even value $D$
+is at least $16$. On those with $l=1$, $D=15$ would require
+$\sum v'\ge3$, but $v-l+2p=1$. So $D\ge17$ there by parity.
+This gives $\sum D\ge66$, against $64$ from the row.
+
+Finally, for $c=2$ we have $l\ge1$ on each axis and
+$\sum l=4$. Thus all $l=1$ and all $D\ge13$, necessarily
+with equality since $\sum D=52$. If $p=0$ then $r+h=5$;
+as $r\le2$, $r\ne1$ and $h\le4$, we have $r=2,h=3$.
+Every $u'=v'=1$ since $\sum v'=3$. Some $b'=0$ since
+$\sum b'=4$ and $b'\ne1$. In that section $c'=4$, but
+$c'\le c-r+h=3$. Thus $p\ge1$ throughout, contradicting
+$\sum p=2$. This completes \eqref{eq:frigatebird}.
+
+\paragraph{Five axes.}
+Take $54V+10H+\overline B$ using all fifteen sections.
+This gives
+\[
+  1954n+1502M_5\ge61719+226s+459S_0+154S_1+M_0+94M_3+226M_4 .
+\]
+At $M_5=0$ and $n=34$ this leaves $226s\le4717<226\cdot21$.

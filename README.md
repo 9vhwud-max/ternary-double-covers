@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 六维只要有普通盒，最低费用恰为 65（[附录 JP](paper/rockfowl.tex)）
+
+[对相同的 135 个四维切片重新计价](Ternary/RockfowlPrices.lean)，在费用 64 时超出可用预算 16200，除非有满秩掩码。结合附录 JK，得到了[一至六维的精确最低费用 $2^d+1$](Ternary/RockfowlCost.lean)（要求普通部分非空）。此外，[任意维每窗标记次数恒定为 $k$ 的带权盒族](Ternary/RockfowlPascal.lean)在第 $r$ 秩的权重恰为 $k\binom dr$。六维费用 64 只能全为掩码，秩向量是 $(1,6,15,20,15,6,1)$。
+
+## 五维最优线性盈余系数恰为 10（[附录 JO](paper/laughingthrush.tex)）
+
+任意五维混合覆盖都满足 **$9s+10m\ge320$**，即 $s\le10(n-32)$；扭转循环在费用 33 处取等。[满秩掩码情形](Ternary/LaughingthrushTwenty.lean)同样不能在费用 34 时容纳 21 个普通盒：最后只剩一个掩码线数被迫既为 8 又为奇数的矛盾。[统一定理](Ternary/LaughingthrushBest.lean)覆盖一至五维，最佳系数分别是 3、4、6、8、10。
+
+## 五维费用 34 且没有满秩掩码时至多 20 个普通盒（[附录 JN](paper/frigatebird.tex)）
+
+把三个字母保持在同一个轴上，[对每个切片收取至少 17 单位](Ternary/FrigatebirdSeventeen.lean)，并比较取等所需的掩码方向和实际能留下的方形数。[四轴新定价](Ternary/FrigatebirdBill.lean)排除九行临界计数，其中两方形情形要求一个掩码方形同时沿四个坐标方向。提升至五轴后，21 个普通盒需要 4746 单位，最多只有 4717。
+
 ## 五维费用 33 时普通盒的最大数恰为 10（[附录 JM](paper/waxbill.tex)）
 
 [十盒是可达的精确最大值](Ternary/WaxbillSharp.lean)，不只是一条松弛不等式。若有 11 个普通盒，新的两条定价使所有 15 个字母切片总共只剩 64 单位余量。[含满秩掩码的切片不能有普通方形](Ternary/WaxbillSquare.lean)，求和后所有三阶普通盒都消失；再对四阶盒计数，[得到模 6 矛盾](Ternary/WaxbillTen.lean)。一般五维费用下也有 $s\le13(n-32)$。
@@ -2201,7 +2213,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14436 个声明的公理依赖。12423 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，900 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14490 个声明的公理依赖。12476 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，379 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，901 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2228,6 +2240,12 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JP](paper/rockfowl.tex) gives [the exact positive-part minimum through six dimensions](Ternary/RockfowlCost.lean) and a [binomial identity in arbitrary dimension](Ternary/RockfowlPascal.lean).
+
+[Appendix JO](paper/laughingthrush.tex) settles the [full-mask case](Ternary/LaughingthrushTwenty.lean) and proves the [optimal linear coefficients through dimension five](Ternary/LaughingthrushBest.lean).
+
+[Appendix JN](paper/frigatebird.tex) uses [tight prices on three letters](Ternary/FrigatebirdLight.lean) to [bound the cost-34 case without a full mask](Ternary/FrigatebirdCredit.lean).
 
 [Appendix JM](paper/waxbill.tex) bounds the [slack of every section](Ternary/WaxbillAllowance.lean) and proves that [ten is the exact maximum at cost 33](Ternary/WaxbillSharp.lean) in dimension five.
 

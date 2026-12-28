@@ -1,0 +1,52 @@
+\clearpage
+\section{The exact five-axis linear rate}\label{app:laughingthrush}
+
+\begin{theorem}\label{th:laughingthrush}
+For $1\le d\le5$ and nonnegative integer $q$,
+\[
+  \bigl(\text{every mixed cover satisfies }s\le q(n-2^d)\bigr)
+     \quad\Longleftrightarrow\quad q\ge\max(3,2d).
+\]
+In particular, $9s+10m\ge320$ on five axes.
+\end{theorem}
+
+\paragraph{The full-mask case at cost 34.}
+Only dimension five is new. Let $n=34$, $z=M_5>0$, and suppose
+$s\ge21$. Keep the triangle slack in \eqref{eq:waxbill-minus}:
+\[
+ 88128+256s+1107S_0+646S_1+240S_2+320S_5+4032z+216M_0
+ \le2880n+216 .
+\]
+The original inequality forces $z=1$, $S_0=S_1=0$ and $S_2\le1$.
+A unique square would have degree one on one of its directions,
+impossible by \texttt{Takahe.square\_direction}. Also $S_5=0$
+by disjointness. The displayed inequality and oddness of $M_0$
+now give $M_0=1$.
+
+Write $t=S_3$, $g=S_4$, $(v,w,x,y)=(M_1,M_2,M_3,M_4)$.
+The lengths and volume imply
+\[
+ t+g\ge21,\quad t+g+v+w+x+y=32,\quad
+             2t+3v+2w=23+4y .
+\]
+Summing $L\ge12$ and $S'_4+9M'_4\le9$ over the fifteen
+four-dimensional sections gives
+\[
+                  3t+8v+4w\ge80,\qquad g+9y\le45 .
+\]
+Hence $34+t\le2v+8y$. As $w\le11-v-y$ we have
+$2t\ge1+6y-v$, so $5v+10y\ge69$. Thus $v+2y\ge14$
+and $y\ge3$. The upper price gives $t\ge9y-24$;
+substitution in the volume identity gives $14y+3v\le71$.
+Together these imply $y=3,v=8$, impossible since $v$ is odd.
+This covers every remaining case at cost $34$.
+
+\paragraph{Sufficiency and sharpness.}
+Costs below $32$ are impossible, and cost $32$ forces $s=0$
+by Theorem~\ref{th:kokako}. At $33$ use
+Theorem~\ref{th:waxbill}. At $34$ combine the preceding argument
+with Theorem~\ref{th:frigatebird}. Finally, for $n\ge35$
+the expanded length $2n-s\ge41$ gives $s<10(n-32)$.
+Thus the coefficient ten suffices. The twisted cycle gives
+ten ordinary boxes at cost $33$, so no smaller coefficient works.
+For the lower dimensions use Theorem~\ref{th:hillstar}.

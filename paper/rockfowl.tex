@@ -1,0 +1,57 @@
+\clearpage
+\section{Strict surplus on six axes and binomial ranks}\label{app:rockfowl}
+
+\begin{theorem}\label{th:rockfowl}
+For $1\le d\le6$ the least cost of a mixed cover with at
+least one ordinary occurrence is exactly $2^d+1$.
+At cost $2^d$ all occurrences are masks and
+$M_r=\binom dr$. In six dimensions $s\le51(n-64)$,
+and an optimal coefficient for such an inequality lies between
+$12$ and $51$.
+\end{theorem}
+
+\paragraph{The strict inequality.}
+Only the case $d=6$ remains. Write $H_j$ for the sum of
+the triangle price in the $j$-dimensional sections,
+and $B_4,L_4$ for the sums of the prices $B$ and $L$
+from Appendices~\ref{app:frigatebird} and~\ref{app:brambling}
+over all $135$ four-axis sections. The sums $H_4,B_4,L_4$
+count each section once, not once for each ordering of the two
+fixed axes. With $V=1458$ form
+\[
+                 1620V+100H_4+405H_5+210L_4+12B_4 .
+\]
+The lower bounds on the last four terms before multiplication
+are $810,108,1620,318735$. By \eqref{eq:hillstar-lift},
+collecting coefficients gives
+\begin{align*}
+ 103680(n+M_6)\ \ge\ &6651720+41310S_0+22960S_1+8908S_2\\
+                     &{}+1740S_3+144S_4+180M_1+4032M_4 .
+\end{align*}
+The constant exceeds $64\cdot103680$ by $16200$.
+Thus $n\le64$ requires a full mask. By the full-mask result
+of Appendix~\ref{app:aracari}, the ordinary list must be
+empty and there are exactly $64$ masks.
+
+The twisted cycle realizes cost $65$ with $12$ ordinary
+occurrences, giving the lower limit on the coefficient.
+At cost at least $65$, the expansion bound $2n-s\ge79$
+from Appendix~\ref{app:galah} gives $s\le51(n-64)$.
+
+\paragraph{A weighted rank calculation in arbitrary dimension.}
+Suppose the number of marks on \emph{every} window is a
+constant $k$. Nonnegative integer occurrence weights are
+allowed here. Fix the tail window and weight each occurrence
+by its weight times its tail mark. On the first axis the
+four probes give total $4k$, counting each side twice.
+The star probe counts precisely the singletons, with weight
+$k$. The remaining weight $k$ belongs to pairs.
+
+Thus after projecting away the first axis, both the
+singleton and pair sublists have constant mark count $k$
+on the tail. Splitting rank $r$ between ranks $r$ and $r-1$
+in these sublists proves by Pascal recursion that the weight
+of rank $r$ is $k\binom dr$. This applies in particular to
+every partition into $2^d$ masks: each window has one mark by
+\texttt{Peak.marks}. Hence at cost $64$ the six-axis rank
+vector is $(1,6,15,20,15,6,1)$.
