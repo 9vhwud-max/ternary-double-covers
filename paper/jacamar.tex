@@ -1,0 +1,93 @@
+\clearpage
+\section{Two points force an impossible parity}\label{app:jacamar}
+
+\begin{theorem}\label{th:jacamar}
+Every six-dimensional double cover of size $78$ has no
+points, five lines and seven full masks. Its four remaining
+counts $(x_2,x_3,x_4,x_5)$ are $(8,21,24,13)$ or $(10,16,28,12)$.
+\end{theorem}
+
+It remains to exclude $(A,B,C,T)=(2,0,14,15)$.
+Use $s,t,j,a,b,c$ as in Appendix~\ref{app:honeyeater}.
+Recall $e_i,h_i$ count incident pairs and triples, and
+$p_{ik},h_{ik}$ count those containing both indices.
+
+\paragraph{The cost of the two points.}
+On any axis $i$ the three sections see a total of two
+points as there are no lines. Their point counts are even
+by volume. Each section has at most $e_i$ lines since
+every line must lift to a pair through $i$.
+In five dimensions a cover with two points and at most
+five lines satisfies
+\[
+                     6A'+4B'+3C'\ge40.
+\]
+Indeed the possible line counts are $0,2,4$. For zero use
+$15A'+14B'+6C'\ge90$. For two use $30\le3C'+8$,
+and for four use $5\le C'+1$ (the two-point bounds).
+In the two-point, two-line case these bounds also
+directly rule out row 5 of Appendix~\ref{app:honeyeater}
+in dimension six, since $36>3\cdot9+8$.
+
+Write $r_i$ for the number of minimum planes on axis $i$.
+Each contributes $60$ instead of $36$ to $N_i$ and is
+point-free. Thus $N_i=54+5e_i+6h_i\ge108+24r_i$,
+with a further four units if $e_i\le5$. The one-axis
+price $3A+2B+4\ell_i+4e_i\ge18$ gives $e_i\ge3$.
+Rounding at $e_i=3,4,5$ and using the general bound above
+for $e_i\ge6$, we have
+\begin{align*}
+ 3h_i+4e_i&\ge36+12r_i,&
+ 2h_i+3e_i&\ge25+8r_i,\\
+ h_i+e_i&\ge10+4r_i,&
+ h_i+e_i=10+4r_i&\ \Longrightarrow\ e_i=6 .
+\end{align*}
+These inequalities do not require a size assumption
+on the parent.
+
+\paragraph{The two J axes separate.}
+Write $E=e_t+e_j$, $p=p_{tj}$ and $q=h_{stj}$.
+Let $R=\{a,b,c\}$, $E_R=\sum_{i\in R}e_i$,
+$H=h_s+\sum_{i\in R}h_i$ and
+$Y=\sum_{i\in R}(h_{ti}+h_{ji})$.
+Counting the support of a triple gives
+\[
+                          2H+Y+4q\le6T=90 .
+\]
+A triple with zero, one or two J axes pays at most six
+in each case, including the triple $stj$.
+Every two-cut comparison gives
+$12\le e_z+e_i+p_{zi}+2h_{zi}$ for $z=t,j$ and $i\in R$.
+The six $p_{zi}$ sum to at most $E-2p$, so
+\[
+ 72+2p\le4E+2E_R+2Y,\qquad
+ 156\le3H+4(e_s+E_R).
+\]
+The second inequality uses the minimum on $s$.
+Substitute $e_s+E_R=28-E$ and $q\ge12-p$ to obtain
+\[
+                 p+5(E-2p)+3e_s\le14 .
+\]
+Since $E\ge6$, $e_s\ge3$ and $E-2p\ge0$, this forces
+$E=2p$, $3\le p\le5$ and $e_s=3$. In particular
+$e_t=e_j=p$ and all six crossing pair counts vanish.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:jacamar}]
+For each $i\in R$ put
+\[
+                 D_i=2h_i+3e_i+h_{ti}+h_{ji}+p .
+\]
+The two-cut bounds give $h_{ti}+h_{ji}+p+e_i\ge12$,
+so $D_i\ge32$ and $D_i\le33$ requires $e_i=6$.
+If $p=5$, then $D_i\ge33$: when $e_i=6$ both
+crossing triple counts are at least one.
+But the common triple budget gives
+\[
+ \sum_{i\in R}D_i
+ \le90-4q-2h_s+3E_R+3p
+ \le126+p-(2h_s+3e_s)\le93+p .
+\]
+For $p=5$ this would give $99\le98$.
+Otherwise each $D_i\le33$, forcing $E_R=18$, whereas
+$E_R=25-2p$ is odd.
+\end{proof}

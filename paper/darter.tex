@@ -1,0 +1,48 @@
+\clearpage
+\section{Propagation of the new six-dimensional floor}\label{app:darter}
+
+\begin{theorem}\label{th:darter}
+For dimension $d$ in the table below, $f(d)\ge m_d$.
+The starting value is $m_6=79$ from Theorem~\ref{th:galah}.
+If a cover has size exactly $m_d$, at most $g_d$ of
+its $3d$ letter sections have size greater than $m_{d-1}$.
+\[
+\begin{array}{r|r|r|r|r}
+d&c_d&m_d&g_d&3d-g_d\\\hline
+7&108&148&9&12\\
+8&319&277&7&17\\
+9&818&519&7&20\\
+10&1958&974&4&26\\
+11&4494&1832&4&29\\
+12&10028&3454&8&28\\
+13&21956&6528&10&29\\
+14&47385&12368&7&35\\
+15&101114&23489&18&27\\
+16&213759&44708&9&39\\
+\end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+Use the depth bounds $\Delta_d\ge c_d$ of
+Appendix~\ref{app:tanager}. Let $E$ be the sum of the
+section sizes in excess of $m_{d-1}$.
+Every occurrence with $k$ pair sides lies in $d+k$ sections.
+Thus in a cover of size $m$,
+\[
+      (2d-2)m=3d\,m_{d-1}+c_d+E+(\Delta_d-c_d) .
+\]
+The last two terms are nonnegative by induction, so
+$m\ge m_d=\lceil(3d\,m_{d-1}+c_d)/(2d-2)\rceil$.
+When $m=m_d$ these terms sum to the rounding remainder
+$g_d=(2d-2)m_d-3d\,m_{d-1}-c_d$.
+Every exceptional section uses at least one unit of $E$.
+\end{proof}
+
+For example, at size $974$ in dimension ten at least $26$
+of the $30$ sections would have size $519$, and at least six
+axes would have all three sections of this size.
+If the depth exceeds $1958$, each unit of that excess
+reduces the section allowance by one.
+The new lower bound is $50$ below the conjectured
+threshold in dimension ten.

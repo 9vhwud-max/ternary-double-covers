@@ -1296,6 +1296,112 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def darter():
+    m=79
+    for d,c,n,g in [
+        (7,108,148,9),
+        (8,319,277,7),
+        (9,818,519,7),
+        (10,1958,974,4),
+        (11,4494,1832,4),
+        (12,10028,3454,8),
+        (13,21956,6528,10),
+        (14,47385,12368,7),
+        (15,101114,23489,18),
+        (16,213759,44708,9),
+    ]:
+        assert (2*d-2)*n==3*d*m+c+g and 0<=g<2*d-2
+        m=n
+    print("Appendix JF: 79 gives 277,519,974; 44708 at dimension 16")
+
+
+def galah():
+    from itertools import product
+    for p,d,e in product(range(3),repeat=3):
+        if d+e+p>2:continue
+        r=(3+2*p+6*d)//6
+        z=(2+2*p+6*e)//6
+        assert 6*(r+z)+2*p<=17 and r+z<=2
+    ok=set()
+    for a,b,p in product((0,2,3),(0,2,3),range(7)):
+        if p>6-2*(a>0)-2*(b>0):continue
+        for M,D,U,S in product(range(66,80),range(42,50),range(8),range(2,11)):
+            if M+4*D+2*U+2*S<=226+2*p+a+b:
+                ok.add((a,b,p,M,D,U,S))
+    assert ok=={(0,0,6,66,42,0,2)}
+    assert all(6+2+2*q!=11 for q in range(17))
+    print("Appendix JE: 6 weak hits per section, at most 17 total; 78 excluded, f(6)>=79")
+
+
+def sheathbill():
+    from itertools import product
+    for a,b,c in product((0,2,4),range(18),range(24)):
+        if (a+2*b+4*c)%8!=6:continue
+        if a==0 and 3*c+4*b>=36:
+            assert 2*c+3*b>=25 and (2*c+3*b!=25 or b<=3)
+        if a==2 and c>={0:11,2:8,4:5}.get(b,0):
+            assert 2*c+3*b+4*int(b==6 and not c)>=22
+        if a==4 and 3*c+4*b>=15:assert 2*c+3*b>=11
+    B=set()
+    for g,p,d in product((0,5),range(5),range(40,52)):
+        if g==5 and p>2 or g==0 and p not in (0,4):continue
+        if 5*d>=200+4*g and 4*d<=156+2*p+g:B.add((g,p))
+    assert B=={(0,4)}
+    for e in range(2,5):
+        fee=4*(10+int(e!=2))+2*(4+e+2*((8-e)//2))
+        assert fee>=62+e
+    for s in range(5,16):assert 24+2*max(11,4+s)>=39+s
+    assert 58+2*62+39+17==238>226+2*4
+    print("Appendix JD: 238>234 excludes the single direction at ten pairs")
+
+
+def saddleback():
+    for l,e,P in ((3,0,98),(2,0,102),(2,4,116),(2,8,118)):
+        h=(P+4*l-44-5*e+5)//6
+        assert 3*(2*h+l+e)>=60+5*l
+    assert 2*((126+8-44)//6)+4==34
+    for e in (2,4):
+        for r in (0,1):
+            h=(64+24*r-5*e+5)//6
+            assert 3*(2*h+(1+r)*e)>=60+30*r
+    good=[]
+    for p,G in [(0,k) for k in range(6)]+[(2,2),(4,0)]:
+        for b in range(140):
+            if 3*b+5*G>=295 and 66+G+2*b<=240+6*p:
+                good.append((p,G,b,240+6*p-G-2*b))
+    assert good==[(4,0,99,66)]
+    assert all((4+e+2*h)%2==0 for e in (2,4) for h in range(22))
+    print("Appendix JC: one rank vector remains at size 78: 0,5,10,16,28,12,7")
+
+
+def jacamar():
+    from itertools import product
+    for b,c in product((0,2,4),range(17)):
+        if 14*b+6*c<60 or b==2 and 3*c+8<30 or b==4 and c<4:continue
+        assert 12+4*b+3*c>=40
+    for e,h,r in product(range(3,15),range(16),range(4)):
+        if 5*e+6*h<54+24*r+4*(e<=5):continue
+        assert 3*h+4*e>=36+12*r and 2*h+3*e>=25+8*r
+        assert h+e>=10+4*r and (h+e!=10+4*r or e==6)
+    for s,t,j,a,b,c in product((0,1),repeat=6):
+        if s+t+j+a+b+c==3:
+            assert 2*(s+a+b+c)+(t+j)*(a+b+c)+4*s*t*j<=6
+    for p,E,z in product(range(15),range(6,29),range(3,15)):
+        if E>=2*p and p+5*(E-2*p)+3*z<=14:
+            assert E==2*p and 3<=p<=5 and z==3
+    for p in (3,4,5):
+        best={}
+        for e in range(3,15):
+            h=max(10-e+(e!=6),0)
+            v=max(0,(13-e-p)//2)
+            d=2*h+3*e+2*v+p
+            assert d>=32+(p==5) and (d>33 or e==6)
+            best[e]=d
+        assert min(sum(best[z] for z in r) for r in product(best,repeat=3)
+                   if sum(r)==25-2*p)>93+p
+    print("Appendix JB: two points excluded by 99>98 or odd rear degree")
+
+
 def potoo():
     from itertools import product
     for l,e,h in product(range(3),range(10),range(20)):
@@ -11979,6 +12085,11 @@ if __name__ == "__main__":
     bateleur()
     honeyeater()
     potoo()
+    jacamar()
+    saddleback()
+    sheathbill()
+    galah()
+    darter()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,77 @@
+\clearpage
+\section{The last rank vector at size 78}\label{app:saddleback}
+
+\begin{theorem}\label{th:saddleback}
+A six-dimensional double cover of size $78$, if it exists, has
+\[
+                   (x_0,\ldots,x_6)=(0,5,10,16,28,12,7).
+\]
+\end{theorem}
+
+We exclude the other row in Appendix~\ref{app:jacamar}.
+The following argument keeps the two line directions free
+until the final comparison. In particular the marked axis
+is not assumed blank.
+
+\paragraph{Six tickets.}
+Set $S_i=\ell_i+e_i$, $D_i=2h_i+S_i$,
+$G=\ell_t+\ell_j$, and $p=p_{tj}$.
+Use the notation of Appendix~\ref{app:jacamar} and write
+\[
+ B_* = D_s+S_s+D_a+D_b+D_c,\qquad
+ M=\sum_{v\in\{t,j\},\,i\in R}(S_v+S_i+p_{vi}+2h_{vi}) .
+\]
+The summands of $M$ are called tickets. For any frame
+with a minimum plane on $s$,
+\begin{equation}\label{eq:saddleback}
+            96+M+G+2B_*\le12T+8C+4B+6p .
+\end{equation}
+Indeed the crossing pairs sum to at most
+$S_t+S_j-G-2p$. Use $\sum_i S_i=2C+B$,
+$2H+Y+4q\le6T$ and $q+p\ge12$.
+When $A=0,B=5$, each ticket is at least eleven
+by the two-cut comparison.
+
+\paragraph{The price at eight pairs.}
+Assume $A=0,B=5,C=8$.
+The two hubs $r,z$ have two and three lines respectively.
+Every blank is either matched to another blank with
+weight four or joined to $r$ with weight two.
+We claim
+\[
+                 3D_i\ge60+5\ell_i,\qquad
+                 3(D_s+S_s)\ge90+5\ell_s .
+\]
+For a blank use $e_i=2,4$ and
+$N_i=44+5e_i+6h_i\ge108$, raised to $132$ on the mark.
+At the hubs use the prices $P_i$ of Appendix~\ref{app:egret}:
+\[
+                     P_i+4\ell_i=44+5e_i+6h_i .
+\]
+At $z$ we have $e_z=0$, $P_z\ge98$ and $D_z\ge25$.
+Each section there contains two points so $z\ne s$.
+At $r$ the possible degrees are $0,4,8$, with
+$P_r\ge102,116,118$, respectively. Each yields $D_r\ge24$.
+
+If $r=s$, the minimum is the unique point-free section at
+$r$, so the other two have no lines: the line totals are
+$3+2w,w,w$ as in Appendix~\ref{app:petrel}.
+The latter two have at least eleven pairs each, and
+the minimum has sixteen. Thus $P_r\ge126$,
+giving $D_r+S_r\ge34$. This finishes the claim.
+On summing over $s,a,b,c$ it gives
+\[
+                       3B_*+5G\ge295 .
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:saddleback}]
+At $T=21$ equation~\eqref{eq:saddleback} gives
+$M+G+2B_*\le240+6p$.
+Either $p=0$ and $G\le5$, or $(p,G)=(2,2),(4,0)$.
+With $M\ge66$ only the last choice survives and then
+$B_*=99$, $M=66$. In particular all six tickets equal
+eleven. But $t$ is matched to $j$, so $S_t=4$ and
+$p_{ti}=0$ at every rear axis. At least one rear axis $i$
+is blank, so $S_i$ is even. Its ticket with $t$ cannot be
+eleven. Apply Theorem~\ref{th:jacamar}.
+\end{proof}

@@ -1,0 +1,85 @@
+\clearpage
+\section{Seventy-nine boxes in dimension six}\label{app:galah}
+
+\begin{theorem}\label{th:galah}
+Every exact double cover of the ternary six-cube by proper
+boxes, with repetitions allowed, has at least $79$ boxes.
+\end{theorem}
+
+It suffices to rule out $78$ by Appendix~\ref{app:umber}.
+By Theorems~\ref{th:saddleback} and~\ref{th:sheathbill},
+the rank vector must be $(0,5,10,16,28,12,7)$, with
+two lines on $r$ and three on $z$. We first improve the
+weak-section bound of Appendix~\ref{app:petrel}.
+This step needs only the first three counts and the line split.
+
+\paragraph{Two units for large spokes.}
+For a hub $u\in\{r,z\}$ write
+\[
+       E_u=\sum_{i\ \mathrm{blank}}\max(0,p_{ui}-2),
+       \qquad k=p_{rz}.
+\]
+Let $Z$ sum the directed charges of Appendix~\ref{app:hazel}.
+Each of the four blanks pays at least two,
+and also pays at least the sum of its two edges to the hubs.
+Thus
+\[
+                8+E_r+E_z\le Z,\qquad Z+k\le10 .
+\]
+The second bound reserves the edge between the two hubs,
+which is not charged.
+
+\paragraph{Count the lines seen on weak letters only.}
+A weak section has two points, six lines and no pairs.
+Each nonzero line count in it is at least three.
+For a blank $i$, the $i$ column at a weak letter of $u$
+is therefore zero if $p_{ui}\le2$.
+Otherwise even across all letters it has only
+$2p_{ui}\le6(p_{ui}-2)$ hits.
+The other hub contributes at most its original line count
+plus $2k$. With $W_u$ denoting the number of weak letters,
+\[
+       6W_r\le3+2k+6E_r,\qquad
+       6W_z\le2+2k+6E_z .
+\]
+Hence $6(W_r+W_z)+2k\le17$, ruling out three weak letters.
+No blank has a weak letter.
+
+\paragraph{Saturating the front.}
+Keep the frame and the notation $p,G,D,U,M,S_i,d_i$
+from Appendix~\ref{app:sheathbill}.
+An edge between blanks has weight at most six:
+its two directed charges are at most two each and the entire
+unspent amount is at most $10-Z\le2$.
+An edge joining a hub to a blank has weight at most four
+by the bounds on $E_r,E_z$. The hub edge has weight at most two.
+Consequently
+\[
+        2p+G\le12,
+        \qquad 2p+G=12\ \Longrightarrow\ p=6,\ G=0 .
+\]
+Indeed a mixed edge gives at most $8+3$ and the two hubs
+give at most $4+5$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:galah}]
+Sum \eqref{eq:sheathbill-degree} over the four axes $s,a,b,c$.
+There is a minimum plane at $s$ and at most two weak letters
+in all. Hence $D\ge44-2=42$. By \eqref{eq:sheathbill},
+\[
+   238=66+4\cdot42+2\cdot2
+   \le M+4D+2U+2S_s
+   \le226+2p+G\le238 .
+\]
+Thus $M=66$, $D=42$, $U=0$, and $t,j$ are blanks
+joined by a sixfold edge. In particular $S_t=6$ and no
+other pair meets $t$. For each rear axis $i$ we have
+$d_i+W_i=10$ by equality in the sum of the four degree bounds.
+Choose a blank among the three rear axes. Then $d_i=10$
+so $e_i=2$, by the blank equality statement in
+Appendix~\ref{app:sheathbill}.
+The ticket on $t,i$ is $6+2+2h_{ti}$, an even integer.
+But every ticket is eleven. This contradiction proves the theorem.
+\end{proof}
+
+This is a lower bound, not an assertion of attainment.
+The Lean entry point is \texttt{Ternary.Galah.lower6}.

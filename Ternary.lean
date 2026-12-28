@@ -331,10 +331,20 @@ import Ternary.CockatielTen
 import Ternary.BateleurSpectrum
 import Ternary.HoneyeaterFive
 import Ternary.PotooThree
+import Ternary.JacamarParity
+import Ternary.SaddlebackTen
+import Ternary.SheathbillRear
+import Ternary.GalahSeventyNine
+import Ternary.DarterRange
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Darter.size9`: raise the bound to 519 in dimension nine and propagate through dimension sixteen.
+* `Ternary.Galah.lower6`: every six-dimensional exact double cover has at least 79 boxes.
+* `Ternary.Sheathbill.twins`: prove a two-three split of the five lines in any size-78 cover.
+* `Ternary.Saddleback.only_ten`: force the seven counts 0,5,10,16,28,12,7 whenever there are 78 boxes.
+* `Ternary.Jacamar.two_lists`: force zero points and five lines at size 78 by a parity contradiction.
 * `Ternary.Potoo.three_lists`: exclude seven lines and two points with two lines, leaving three size-78 candidates.
 * `Ternary.Honeyeater.five_lists`: all seven ranks at size 78 fit one of five lists and there must be exactly seven full masks.
 * `Ternary.Bateleur.spectrum`: at size 78 the eighteen planes have sizes 41 once and 42 seventeen times.

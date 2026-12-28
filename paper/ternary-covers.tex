@@ -36,18 +36,18 @@ for ternary double covers\par}
 \begin{abstract}
 Let $f(d)$ be the minimum number of products of nonempty proper
 subsets of $\{0,1,2\}$ that cover each point of the $d$-cube exactly
-twice, counting repetitions. We prove $f(8)\ge274$ and $f(9)\ge514$.
+twice, counting repetitions. We prove $f(8)\ge277$ and $f(9)\ge519$.
 In particular $f(d)>2^d$ for $1\le d\le9$. We compare the
 three letter sections along a common coordinate. In dimension
 five this recovers the support counts of an optimizer. In higher
 dimensions it gives prices depending on the point and line counts
-of a section. A global bound on how often different sections
-can spend the same pair box excludes the last eight-dimensional
-count vector below the new threshold. The proofs, including
+of a section. At size $78$ in dimension six, the section counts
+would force six odd crossing prices, one of which must be even.
+The resulting bound propagates through dimension sixteen. The proofs, including
 the finite cases, are formalized in Lean~4.
 
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
-$78,146,274,514,966,1819,3433$ in dimensions six through twelve.
+$79,148,277,519,974,1832,3454$ in dimensions six through twelve.
 There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
@@ -708,6 +708,13 @@ $41$ and seventeen of size $42$.
 Appendix~\ref{app:honeyeater} restricts a size-$78$
 cover to five complete lists of ranks, each with seven full masks.
 Appendix~\ref{app:potoo} excludes two of the five lists.
+Appendix~\ref{app:jacamar} forces zero points and five lines.
+Appendix~\ref{app:saddleback} determines all seven counts.
+Appendix~\ref{app:sheathbill} rules out parallel lines at size $78$.
+Appendix~\ref{app:galah} rules out the last case and proves
+$f(6)\ge79$.
+Appendix~\ref{app:darter} propagates this improvement through
+dimension sixteen, including $f(9)\ge519$ and $f(10)\ge974$.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1307,5 +1314,10 @@ different directions through the same window.
 \renewcommand{\thesection}{J\Alph{section}}
 \renewcommand{\theHsection}{extJ.\arabic{section}}
 \input{potoo.tex}
+\input{jacamar.tex}
+\input{saddleback.tex}
+\input{sheathbill.tex}
+\input{galah.tex}
+\input{darter.tex}
 \input{verification.tex}
 \end{document}

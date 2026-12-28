@@ -1,0 +1,86 @@
+\clearpage
+\section{Five parallel lines are impossible}\label{app:sheathbill}
+
+\begin{theorem}\label{th:sheathbill}
+If a six-dimensional double cover has size $78$ then its
+five lines use two directions, with multiplicities two and three.
+\end{theorem}
+
+Use the rank vector of Theorem~\ref{th:saddleback}.
+Put $d_i=e_i+h_i$, $S_i=e_i+\ell_i$,
+$D=d_s+d_a+d_b+d_c$ and $U=e_t+e_j-2p$.
+Keep $G=\ell_t+\ell_j$, $p=p_{tj}$, and let $M$ be the
+six-ticket sum of Appendix~\ref{app:saddleback}.
+Since $\sum_i S_i=25$ and $U\ge0$, \eqref{eq:saddleback} gives
+\begin{equation}\label{eq:sheathbill}
+             M+4D+2U+2S_s\le226+2p+G .
+\end{equation}
+Here $M\ge66$ and $S_i\ge2$ by the one-axis price.
+
+\paragraph{The price without full masks.}
+For a section with first three counts $a',b',c'$ let
+$Q=2c'+3b'$ and $w$ indicate $(2,6,0)$.
+Write $m'$ for its size. Then
+\[
+\begin{array}{c|c}
+ a' &\text{bound}\\\hline
+ 0& Q\ge25+16[m'=41]\\
+ 2& Q+4w\ge22\\
+ 4& Q\ge11
+\end{array}
+\]
+For zero or four points use $3c'+4b'\ge36$ or $15$,
+respectively, and odd $b'$. At zero points equality requires
+$b'\le3$, also true at size $41$ by the minimum list.
+At two points use $c'\ge11,8,5$ for $b'=0,2,4$ and
+even $c'$ at $b'=6$.
+
+Let $r_i$ and $W_i$ count the minimum and weak sections
+respectively on axis $i$. Summing $Q$ over that axis gives
+$35+4d_i-3\ell_i$. When $\ell_i\le3$ its sections have
+zero or two points, the latter on exactly $\ell_i$ letters.
+Therefore
+\begin{equation}\label{eq:sheathbill-degree}
+                  d_i+W_i\ge10+4r_i .
+\end{equation}
+For a blank, $W_i=0$ and equality requires $e_i=2$:
+the three line counts are at most three each and sum to $5+2e_i$.
+
+\paragraph{One hub.}
+Suppose all lines are on $z$. Each blank pays at least two
+to the directed charges of Appendix~\ref{app:hazel}.
+These payments exhaust the ten pairs, so each is two and
+each edge is covered by its two charges.
+A positive edge between blanks must have weight four,
+since a call there needs at least three and pays two.
+Thus a blank has degree at most four, and a hub edge
+has weight at most two.
+
+The hub sections have $4,4,2$ points, so $z\ne s$.
+There is no weak section at $z$ by the single-centre argument
+of Appendix~\ref{app:petrel}. Thus $20+4d_z\ge44$
+and $d_z\ge6$.
+If $G=5$, then $D\ge44$ and $p\le2$, impossible
+in \eqref{eq:sheathbill}. Hence $G=0$ and $D\ge40$,
+forcing $p>0$. So $t,j$ are matched blanks of degree four.
+There are no other pairs through either, and
+$S_s+S_a+S_b+S_c=17$.
+
+\begin{proof}[Completion of the proof of Theorem~\ref{th:sheathbill}]
+For a rear axis $i$ let $L_i$ be the sum of its two tickets.
+At a blank,
+\[
+                         4d_i+L_i\ge62+S_i .
+\]
+Indeed at $d_i=10$ we have $S_i=2$, so both tickets are
+even and at least twelve. Otherwise use $S_i\le4$.
+At the hub, $4d_z+L_z\ge39+S_z$ by charging eleven for
+one ticket and $4+S_z$ for the other.
+Finally $4d_s+2S_s\ge58+S_s$.
+Thus \eqref{eq:sheathbill} would require
+\[
+             238=58+2\cdot62+39+17\le226+8=234 .
+\]
+This rules out one direction. No direction can have exactly
+one line, leaving only the stated split.
+\end{proof}

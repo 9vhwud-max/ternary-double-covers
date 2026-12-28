@@ -4,7 +4,7 @@
 
 [英文论文 PDF](output/pdf/ternary-covers.pdf) · [LaTeX](paper/ternary-covers.tex) · [Lean 入口](Ternary.lean) · [检索记录](docs/priority.md) · [独立投稿文件](submission/README.md)
 
-研究草稿，尚未同行评审。**[八维 $f(8)\ge274$、九维 $f(9)\ge514$](Ternary/TanagerStrict.lean)**。设 $m$ 是精确双覆盖的盒数。
+研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
@@ -25,6 +25,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 六维的新下界传递至十六维（[附录 JF](paper/darter.tex)）
+
+| 维数 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| 无条件下界 | 79 | 148 | 277 | 519 | 974 | 1832 | 3454 | 6528 | 12368 | 23489 | 44708 |
+
+[七至十一维](Ternary/DarterNine.lean)与[十二至十六维](Ternary/DarterRange.lean)也同时给出取到各下界时的切片约束。例如十维如果恰有 974 盒，则至少 26 个九维切片恰有 519 盒，至少 6 个方向的三片全都达到 519。十维距离 $2^{10}$ 尚差 50。
+
+## 六维无条件下界提高到 79（[附录 JE](paper/galah.tex)）
+
+**[Lean 定理：六维精确二重覆盖至少需要 79 个盒子](Ternary/GalahSeventyNine.lean)**。允许重复，不限定任何支撑、切片或连通分量结构。不宣称 79 可以达到。
+
+最后一组候选中，弱切片恰有两个点盒、六条线且没有二阶盒。只数弱切片中出现的线，两条中心轴合计[至多贡献 17 次命中](Ternary/GalahWeak.lean)，所以弱切片至多两张。将这一约束代回六对交叉切片的费用后，上下界同为 238。取等却要求同一项既等于 11 又是偶数，故 78 不可能。
+
+## 五条线不可能平行（[附录 JD](paper/sheathbill.tex)）
+
+对于六维 78 盒的最后一个秩向量，五条一阶线[只能分成两个方向，分别有 2 条和 3 条](Ternary/SheathbillRear.lean)。
+
+对每个方向，三片的 $2c'+3b'$ 之和可直接用二阶和三阶度数表示，不需要全双元素侧盒数。若五线平行，J 对必须用满四个二阶盒；再合算六笔交叉费用，总支出至少 238，而上限只有 234。
+
+## 六维 78 盒的秩向量唯一（[附录 JC](paper/saddleback.tex)）
+
+若六维 78 盒覆盖存在，则从零阶到六阶的盒数[只能依次为 0、5、10、16、28、12、7](Ternary/SaddlebackTen.lean)。这里说的是必要条件，尚未断言存在或同构唯一。
+
+在另一组候选里，把 J 轴与三个后轴组成的六对切片合并计费。整数下界迫使六笔费用都等于 11，然而总能找到一笔是偶数。推导中允许带两条线的轴本身就是最小切片所在轴。
+
+## 两个点盒会导致奇偶矛盾（[附录 JB](paper/jacamar.tex)）
+
+六维 78 盒若存在，必定没有点盒，恰有 5 个一阶盒和 7 个全双元素侧盒。二至五阶计数[只剩两组](Ternary/JacamarParity.lean)：$(8,21,24,13)$ 或 $(10,16,28,12)$。
+
+关键是[包含两点的切片要多付 4](Ternary/JacamarPoints.lean)。这使 J 对与其余轴之间不能再有二阶盒。若 J 对有 5 个二阶盒，总费用至少 99、至多 98；若只有 3 或 4 个，三个后轴度数都得是 6，但度数之和为奇数。
 
 ## 五个秩向量中排除两个（[附录 JA](paper/potoo.tex)）
 
@@ -2131,7 +2163,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14151 个声明的公理依赖。12141 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，575 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14260 个声明的公理依赖。12249 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，378 个仅用 `propext` 和 `Quot.sound`，147 个仅用 `propext` 和 `Classical.choice`，899 个仅用 `propext`，11 个仅用 `Quot.sound`，576 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2158,6 +2190,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JF](paper/darter.tex) raises the [dimension 7–11 bounds](Ternary/DarterNine.lean) and [dimension 12–16 bounds](Ternary/DarterRange.lean) and counts the tight sections at each threshold.
+
+[Appendix JE](paper/galah.tex) limits the weak cuts to [seventeen hits](Ternary/GalahWeak.lean), thereby [proving the unconditional bound $f(6)\ge79$](Ternary/GalahSeventyNine.lean).
+
+[Appendix JD](paper/sheathbill.tex) uses a [combined degree price](Ternary/SheathbillDegrees.lean) to [force a two-three split of the lines](Ternary/SheathbillRear.lean).
+
+[Appendix JC](paper/saddleback.tex) prices [all six crossings together](Ternary/SaddlebackCharges.lean) to [force a single rank vector at size 78](Ternary/SaddlebackTen.lean).
+
+[Appendix JB](paper/jacamar.tex) proves a [premium for cuts containing both points](Ternary/JacamarPoints.lean) and [reduces size 78 to two point-free rank vectors](Ternary/JacamarParity.lean).
 
 [Appendix JA](paper/potoo.tex) proves [a blank-edge bound in all dimensions](Ternary/PotooBlanks.lean) and [excludes two of the five lists](Ternary/PotooThree.lean) by retaining integer surpluses.
 
