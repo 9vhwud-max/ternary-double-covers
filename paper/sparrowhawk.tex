@@ -1,0 +1,64 @@
+\clearpage
+\section{When singleton positions determine their letters}\label{app:sparrowhawk}
+
+Give a box its \emph{label} by recording its singleton
+positions and the letter at each, writing a free symbol at
+every pair. The \emph{pattern} is the set of singleton
+positions alone. A template that prescribes some pairs can
+be replaced by the label obtained by freeing them. Thus a
+list is covered by $k$ templates precisely when it uses at
+most $k$ distinct labels, with no parity assumption on any
+label class.
+
+\begin{theorem}\label{th:sparrowhawk}
+In any even list, if the pattern determines the label, every
+label class is even. In a mixed cover under this condition
+two ordinary occurrences intersect if and only if they have
+the same label. There is no bound on the number of labels.
+
+Conversely, in a connected noncomplete partial double, take
+any box $b$ of maximum singleton count. Write $S$ for its
+pattern. There is a choice of letters outside $S$ such that,
+at the window with those letters and stars on $S$, the class
+of $b$ has total trace one and all other classes together
+have odd trace. In particular a different label of exactly
+the same pattern $S$ occurs there.
+\end{theorem}
+
+\paragraph{Separating a class.}
+For an arbitrary window $w$, let $w'$ replace its entries
+in $S$ by stars. A box with odd trace at $w'$ has singleton
+sides everywhere in $S$, so by maximality it has exactly
+this pattern. For a box $c$ with the label of $b$ one has
+the integer identity
+\[
+ |c\cap w|=|c\cap w'|\prod_{i\in S}|b_i\cap w_i|.
+\]
+Here a star denotes the full alphabet. If $S$ determines
+one label, the class has even trace at $w'$ and therefore
+at every $w$. Remove the entire class and repeat. The
+remaining list is still even. This proves the first claim.
+
+Any two occurrences with the same label meet, since any
+two pairs meet. In a mixed cover two different even classes
+cannot meet, since each would contribute at least two to
+the same point. In particular this gives the group assignment
+needed in Appendix~\ref{app:roller} from a condition on the
+original sides alone, and the number of nonempty groups
+is the number of labels.
+
+\paragraph{A common witness in a noncomplete component.}
+The class of $b$ is a proper nonempty sublist, since a single
+label would give a complete graph. By connectedness it has
+an edge to its complement. At a point of that intersection
+there is exactly one occurrence from the class, by the cap
+two. Apply the displayed identity with this point as $w$,
+summing over the class. A product of nonnegative integers
+is one, hence the class trace at $w'$ is exactly one.
+Evenness forces odd trace from the complement. At least
+one other occurrence has odd trace there; the maximality
+argument gives the same pattern, as asserted.
+
+This last conclusion concerns each label with the maximum
+number of singleton positions, not just one such label
+selected for convenience.

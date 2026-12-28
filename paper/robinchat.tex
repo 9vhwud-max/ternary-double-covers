@@ -1,0 +1,72 @@
+\clearpage
+\section{Four templates without even groups}\label{app:robinchat}
+
+\begin{theorem}\label{th:robinchat}
+In a mixed cover in any dimension, if every ordinary box fits
+one of four given templates, then
+\[
+                    n\ge 2^d+[A\ne\varnothing].
+\]
+The assignment is \emph{per occurrence}. Neither the original
+colour classes nor any proposed regrouping need be even.
+\end{theorem}
+
+This differs from Appendix~\ref{app:roller}. There each whole
+even group had to fit a template, with a full unit earned per
+nonempty group. Here the price is one unit for the entire
+nonempty ordinary list.
+
+\paragraph{Induction.}
+Keep that list as a single even group, so $a$ in
+Appendix~\ref{app:sungrebe} is its nonemptiness indicator.
+We prove the same table of allowances with the weaker
+template condition, including nodes with incoming sheets.
+At dimension zero use the same endpoint. If the singleton
+pattern determines the label, apply the decomposition of
+Appendix~\ref{app:sparrowhawk}. It preserves the filling test:
+if the whole list marks a window then a group marks it, and
+if its second bit is one, at least one group has second bit
+one since all group traces are even. The new active count is
+at least $a$, so the grouped result applies after freeing
+prescribed pair positions.
+
+Otherwise choose two actual occurrences with the same pattern
+and different labels. Free all prescribed pairs and cut at a
+position where the two labels fix different singletons. The
+star retains at least two ordinary templates; each letter loses
+at least one. Retain only the tails of the admitting templates
+in each child. Every surviving ordinary occurrence fits one
+of them. In particular the star child is genuinely nonempty.
+
+\paragraph{The new bill.}
+If no three colours have simultaneous tail marks there are
+no new sheets. Otherwise issue the tails of all ordinary
+templates lost at the star. They cover every lost test,
+since any of its three witnesses has a pair side and hence
+comes from a lost template. At most two such sheets are
+issued. The witnesses ensure that all three letters have
+nonempty lists; the two fixed singletons ensure this at the
+star as well. Thus $2a+|F|\le\sum_u a_u$ even though the
+list was not split. In the case without new sheets use the
+ordinary two-cut bound.
+
+\paragraph{Rounding.}
+Now $h\ge2$ and $l\le2$. Each letter has at most three slots,
+at most two of them sheets, so has allowance zero. The star
+has at most two sheets since it retains two ordinary slots.
+If $r$ incoming sheets are free on this coordinate, the star
+has at most $4-r$ slots, so can be charged $\max(0,1-r)$.
+For $r\le1$ the left side of \eqref{eq:sungrebe} is at most
+one. For $r=2$ it is at most two, but the parent then has
+$h=l=2$ and allowance one. This closes the induction. At the
+root $l=0$, and the filling test follows from the mixed equation.
+
+\paragraph{An example outside the grouped hypothesis.}
+Take $D=\{0,1\}$. Use the four ordinary boxes
+$\{i\}\times D,D\times\{i\}$ for $i\in D$ and the masks
+$\{2\}\times\{2\},\{2\}\times D,D\times\{2\}$.
+All four labels are necessary. A row meets a column of a
+different label, so they cannot belong to separate even groups
+and they cannot fit one common template. No permutation and
+regrouping makes the earlier hypothesis apply. This example
+separates the hypotheses, not the numerical bounds.

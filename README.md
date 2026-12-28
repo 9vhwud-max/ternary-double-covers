@@ -26,6 +26,18 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维：四模板不必各自偶覆盖（[附录 JZ](paper/robinchat.tex)）
+
+这是与附录 GJ 不同的情形。现在只要求**每个普通盒分别匹配四个模板之一**，不要求模板内部偶覆盖，也不要求能重分成这样的组。只要有普通盒，就有 [总费用至少 `2^d + 1`](Ternary/RobinchatUnassigned.lean)。因此严格界的反例至少需要 5 种标签。
+
+若相同的单元素位置上出现不同字母，切开一个冲突坐标：每个字母分支都丢掉至少一个模板，星号保留至少两个。于是[新增费用最多两张表](Ternary/RobinchatBill.lean)，整个普通盒族作为一组就足够支付。若没有冲突，则用附录 JY 自动分组。[四标签的行列交叉例子](Ternary/RobinchatExample.lean)已验证[不可能按旧条件重分组](Ternary/RobinchatSeparate.lean)。
+
+## 任意维：从单元素坐标反推分组（[附录 JY](paper/sparrowhawk.tex)）
+
+给普通盒记录所有单元素坐标及字母，把双元素坐标记成自由位，称为标签。**如果单元素坐标集合唯一决定字母**，则每个标签类[自动逐点偶覆盖](Ternary/SparrowhawkPeel.lean)。对混合覆盖，此时[两盒相交当且仅当标签相同](Ternary/SparrowhawkGeometry.lean)。标签数和维数都不限。
+
+对连通且不完全的零或二重盒族，每个单元素坐标数最多的标签都必须有[同位置、不同字母的竞争标签](Ternary/SparrowhawkRival.lean)。还可以同时固定所有其余坐标，使原标签的窗口交量恰为 1，其余标签合计为奇数。
+
 ## 四个位置的两项中间费用降低（[附录 JX](paper/sungrebe.tex)）
 
 与[附录 GJ](paper/roller.tex) 相比，**三个普通模板加一张例外表**不再需要额外的 1 单位费用；**四张例外表的前两张有相同的单元素坐标集合**时，即使颜色不同，额外费用也从 3 降为 2。[两条 Lean 结论](Ternary/SungrebeReserve.lean) 均适用于任意维数。
@@ -2257,7 +2269,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14737 个声明的公理依赖。12657 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，404 个仅用 `propext` 和 `Quot.sound`，150 个仅用 `propext` 和 `Classical.choice`，936 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 14782 个声明的公理依赖。12687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，409 个仅用 `propext` 和 `Quot.sound`，151 个仅用 `propext` 和 `Classical.choice`，945 个仅用 `propext`，11 个仅用 `Quot.sound`，579 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2284,6 +2296,10 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix JZ](paper/robinchat.tex) proves [strictness for four templates assigned per box](Ternary/RobinchatUnassigned.lean) and [separates this from the grouped hypothesis](Ternary/RobinchatSeparate.lean).
+
+[Appendix JY](paper/sparrowhawk.tex) proves [automatic evenness of label classes](Ternary/SparrowhawkPeel.lean) and a [common-window obstruction](Ternary/SparrowhawkRival.lean).
 
 [Appendix JX](paper/sungrebe.tex) sharpens [two intermediate charges](Ternary/SungrebeReserve.lean) with four slots.
 

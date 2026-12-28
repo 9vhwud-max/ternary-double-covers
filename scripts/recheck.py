@@ -1296,6 +1296,58 @@ def check_motacilla_rows(shift,line,rows):
         else: assert goal==rows[-1][0]
 
 
+def robinchat():
+    from itertools import product
+    opts=[(0,1,2)]+[(i,j) for i in range(4) for j in range(i+1,4)]
+    def fee(h,l):
+        return int(l==3 or l==2 and h==2)
+    runs=0
+    for h in range(2,5):
+        for l in range(5-h):
+            for row in product(opts,repeat=h+l):
+                high,low=row[:h],row[h:]
+                if len({t for t in high if 3 in t})<2:
+                    continue
+                c=[sum(i in t for t in high) for i in range(4)]
+                assert min(c[3],2)==2 and max(c[:3])<h
+                for f in range(h-c[3]+1):
+                    b=[sum(i in t for t in low)+(i==3)*f for i in range(4)]
+                    assert f<=2 and max(b)<=2
+                    assert low.count(opts[0])+sum(fee(i,j) for i,j in zip(c,b))<=2*fee(h,l)+1
+                    runs+=1
+    a=[{0},{1}]
+    grid=[(i,{0,1}) for i in a]+[({0,1},i) for i in a]
+    masks=[({2},{2}),({2},{0,1}),({0,1},{2})]
+    for i,j in product(range(3),repeat=2):
+        assert sum(i in b and j in c for b,c in grid+2*masks)==2
+    assert runs==4260
+    print("Appendix JZ:",runs,"conflict bills and a four-label grid")
+
+
+def sparrowhawk():
+    from itertools import product
+    a=[frozenset([i]) for i in range(3)]
+    full=frozenset(range(3))
+    boxes=list(product(a+[full-t for t in a],repeat=2))
+    windows=list(product(a+[full],repeat=2))
+    def pattern(b):
+        return {i for i in range(2) if len(b[i])==1}
+    def vol(b,w):
+        return len(b[0]&w[0])*len(b[1]&w[1])
+    hits=diag=0
+    for b,c,w in product(boxes,boxes,windows):
+        s,t=pattern(b),pattern(c)
+        q=[full if i in s else w[i] for i in range(2)]
+        if len(t)<=len(s) and vol(c,q)%2:
+            assert t==s
+            hits+=1
+        if s==t and all(b[i]==c[i] for i in s):
+            assert vol(c,w)==vol(c,q)*int(all(b[i]&w[i] for i in s))
+            diag+=1
+    assert (hits,diag)==(2916,2304)
+    print("Appendix JY:",hits,"surviving probes and",diag,"label identities")
+
+
 def sungrebe():
     from itertools import product
     free=(0,1,2)
@@ -12540,6 +12592,8 @@ if __name__ == "__main__":
     rockjumper()
     coot()
     sungrebe()
+    sparrowhawk()
+    robinchat()
     linnet()
     kestrel()
     sora()
