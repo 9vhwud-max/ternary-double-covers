@@ -75,6 +75,8 @@ even with only one pressure axis chosen per unmarked window.
 At least eight rich axes are strongly connected even if we
 keep only arrows to unpressured stars that survive the
 deletion of three marking products and one extra window.
+For $e$ intersecting pairs of occurrences we prove
+$15\cdot 2^d\le4e+6m$ by a signed cube argument.
 The general conjecture remains open.
 \end{abstract}
 
@@ -980,6 +982,20 @@ in dimension ten.
 Appendix~\ref{app:littleowl} gives common colour
 multiplicities and separates opposite directions by
 their mark parities.
+Appendix~\ref{app:torrentduck} gives a division-free
+half-size lemma for localized orthogonal operators.
+Appendix~\ref{app:shortwing} constructs the signed toggle operator and
+computes its square.
+Appendix~\ref{app:coalcrest} proves adjointness on the window list
+with the census normalisation.
+Appendix~\ref{app:hawkowl} bounds pinned packets even when their
+pinned axes differ.
+Appendix~\ref{app:forktail} identifies the surviving edge incidence
+and the pin of a physical triangle.
+Appendix~\ref{app:duskywing} bounds clean appearances of each
+intersection across all third boxes.
+Appendix~\ref{app:pinkfoot} proves $15\cdot2^d\le4e+6m$ by
+counting thin windows on each edge.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1720,5 +1736,15 @@ different directions through the same window.
 \input{scarletwing.tex}
 \input{tailorbird.tex}
 \input{littleowl.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{O\Alph{section}}
+\renewcommand{\theHsection}{extO.\arabic{section}}
+\input{torrentduck.tex}
+\input{shortwing.tex}
+\input{coalcrest.tex}
+\input{hawkowl.tex}
+\input{forktail.tex}
+\input{duskywing.tex}
+\input{pinkfoot.tex}
 \input{verification.tex}
 \end{document}

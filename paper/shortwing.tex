@@ -1,0 +1,35 @@
+\clearpage
+\section{A signed operator with inactive coordinates}\label{app:shortwing}
+
+Use Huang's signed cube construction
+(\arx{1907.00847}), allowing inactive coordinates
+and working on the full four-letter alphabet.
+An instruction $q_i$ either skips a coordinate or
+chooses a letter $a$. In the latter case let $\pi_a$
+swap $*$ with $a$ and interchange the other two
+letters. Give the first element of each pair (star
+or the smaller of the other two letters) sign $+1$
+and its partner $-1$, writing $\sigma_a$ for this sign.
+
+For a function $f$ write $f_u(y)=f(u,y)$. Define
+$L_\varnothing=0$ and recursively
+\[
+  (L_{(*,q)} f)_u=L_q f_u,\qquad
+  (L_{(a,q)} f)_u=f_{\pi_a(u)}+\sigma_a(u)L_q f_u .
+\]
+Here $*$ in an instruction denotes a skip, regardless
+of the letter of the window at that position.
+
+\begin{lemma}\label{lem:shortwing}
+If $r$ instructions are active, $L_q$ is integral
+linear with $L_q^2=r\,\mathrm{Id}$.
+\end{lemma}
+\begin{proof}
+Linearity follows recursively. For an active first
+axis the two mixed terms in the square have coefficient
+$\sigma_a(u)+\sigma_a(\pi_a(u))=0$. The first-axis
+term contributes the identity since $\pi_a^2=1$;
+the last term is the square on the tail since
+$\sigma_a(u)^2=1$. A skip just copies the tail action.
+Induct starting from the zero operator.
+\end{proof}

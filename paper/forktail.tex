@@ -1,0 +1,41 @@
+\clearpage
+\section{A surviving incidence under a flip}\label{app:forktail}
+
+Fix two box values $b,c$. Activate exactly the
+coordinates where both sides are pairs and the two
+pairs are distinct. The instruction at such a coordinate
+is the unique common letter $i$ of the two pairs.
+Write $K_{bc}$ for the windows marking their intersection
+and $R_{bca}=K_{bc}\cap K_{ba}\cap K_{ca}$.
+
+\begin{lemma}\label{lem:forktail}
+Steps preserve $K_{bc}$. For each step there, one can
+order its ends $x,y$ so that simultaneously for every
+$a$ with $y\in R_{bca}$, at least one of $ba,ca$
+is marked at $x$. Furthermore if $R_{bca}\ne\varnothing$
+and the three boxes have empty common intersection,
+$R_{bca}$ is pinned.
+\end{lemma}
+\begin{proof}
+The trace of an intersection factors over coordinates.
+At an active coordinate the two symbols marking the
+intersection are precisely $*$ and $i$. Order the step
+from star to letter. If both other edges are marked
+at the letter, the side of $a$ contains $i$. At least
+one of its intersections with the two distinct pairs
+is a singleton: otherwise the side of $a$ would have
+to equal both pairs. This edge stays marked at the
+star, since all other coordinates are unchanged.
+
+For the pin choose a coordinate where the three sides
+have empty common intersection. Such a coordinate
+exists by the product structure. Each pair of sides
+meets since the three edges are simultaneously marked.
+In a ternary alphabet this forces three different
+two-element sides. The coordinate is active, and only
+the star can mark the three intersections together.
+\end{proof}
+
+The surviving edge need not be the same for different
+third boxes. It is the direction of the step that is
+uniform.

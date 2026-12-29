@@ -1,0 +1,37 @@
+\clearpage
+\section{Pinned packets on the toggle graph}\label{app:hawkowl}
+
+Join two windows by a step if they differ by the
+involution of Appendix~\ref{app:shortwing} in just one
+active coordinate. Call a set pinned if it lies in the
+star layer of some active coordinate.
+
+\begin{theorem}\label{th:hawkowl}
+Fix any instruction word. Let $G\subseteq K\subseteq V_d$
+and suppose all neighbours of $G$ lie in $K$. If each
+$x\in G$ belongs to some pinned set $R$ from which no
+step within $G$ exits, then $2|G|\le|K|$.
+\end{theorem}
+\begin{proof}
+The operator $L_q$ at any window depends only on
+neighbours there. Thus a vector supported on $G$ has
+image supported on $K$. At a window in $G$, masking
+such a vector by $R$ commutes with $L_q$ since the
+step relation is symmetric and no step within $G$
+crosses the boundary of $R$.
+
+Suppose $f,L_q f$ are both supported on a pinned set.
+At a window in the pin layer change the pin to its
+paired letter. At the new window $L_q f$ vanishes and
+the only term that can contribute is, up to sign, the
+value of $f$ at the original window. Hence $f=0$.
+The Lean proof passes through earlier coordinates by
+recursion: off the projected pin, all four first-letter
+values vanish along with their images, forcing the
+four tail images to vanish as well.
+
+Apply Lemmas~\ref{lem:coalcrest} and
+\ref{lem:torrentduck}. In particular the pinned
+coordinate may depend on the connected component;
+there is no common-axis hypothesis.
+\end{proof}

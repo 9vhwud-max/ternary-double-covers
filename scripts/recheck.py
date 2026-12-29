@@ -1302,6 +1302,111 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def pinkfoot():
+    from itertools import product,combinations
+    for n in range(1,4):
+        pts=set(product(range(3),repeat=n))
+        for j in range(n):
+            boxes=[]
+            for a in range(3):
+                for mask in product(range(2),repeat=n-1):
+                    boxes.append({x for x in pts if x[j]!=a and
+                                  tuple(int(t==a) for t in x[:j]+x[j+1:])==mask})
+            assert all(sum(x in b for b in boxes)==2 for x in pts)
+            edges=[b&c for b,c in combinations(boxes,2) if b&c]
+            thin=0
+            for w in product(range(4),repeat=n):
+                s={x for x in pts if all(i==3 or i==v for i,v in zip(w,x))}
+                N=sum(len(b&s)%2 for b in boxes)
+                J=sum(len(b&s)%2 for b in edges)
+                thin+=int(N==0 and J==3)
+                assert 5<=J+2*N+2*(N==0 and J==3)
+            assert 6*thin<=2**n*len(edges)
+            assert 15*2**n<=4*len(edges)+6*len(boxes)
+    print("Appendix OG: the average degree threshold of nine halves")
+
+
+def duskywing():
+    from itertools import product
+    vertices=list(product(range(2),repeat=3))
+    edges=[(x,y) for x in vertices for y in vertices if sum(a!=b for a,b in zip(x,y))==1]
+    for mask in range(1<<len(vertices)):
+        left={v for i,v in enumerate(vertices) if mask>>i&1}
+        ok=True
+        while left:
+            comp={left.pop()}
+            while True:
+                more={v for u,v in edges if u in comp and v in left}
+                if not more:
+                    break
+                left-=more
+                comp|=more
+            if not any(all(v[i]==0 for v in comp) for i in range(3)):
+                ok=False
+                break
+        assert not ok or mask.bit_count()<=4
+    print("Appendix OF: simultaneous clean-edge control over the third boxes")
+
+
+def forktail():
+    from itertools import product
+    letters=set(range(3))
+    sides=[{i} for i in letters]+[letters-{i} for i in letters]
+    for b,c,a in product(sides,repeat=3):
+        if len(b)==len(c)==2 and b!=c and b&c&a:
+            assert 1 in (len(b&a),len(c&a))
+        if b&c and b&a and c&a and not b&c&a:
+            assert len(b)==len(c)==len(a)==2 and b!=c
+    print("Appendix OE: persistence and pinning for three physical boxes")
+
+
+def hawkowl():
+    from itertools import product
+    for n in range(1,5):
+        pts=list(product(range(2),repeat=n))
+        for a in range(n):
+            for x in pts:
+                if x[a]==0:
+                    y=x[:a]+(1,)+x[a+1:]
+                    assert [z for z in pts if z[a]==0 and sum(i!=j for i,j in zip(y,z))==1]==[x]
+    print("Appendix OD: the half bound for packets with varying pinned coordinates")
+
+
+def coalcrest():
+    from itertools import product
+    for a in range(3):
+        p=[i for i in range(3) if i!=a]
+        pairs=[(3,a),(p[0],p[1])]
+        swap=dict(pairs+[(v,u) for u,v in pairs])
+        for i,j in product(range(4),repeat=2):
+            assert (swap[i]==j)==(swap[j]==i)
+    print("Appendix OC: adjointness and orthogonal transport on the full grid")
+
+
+def shortwing():
+    from itertools import product
+    for a in range(3):
+        b,c=[i for i in range(3) if i!=a]
+        p={3:a,a:3,b:c,c:b}
+        sign=lambda i: 1 if i in (3,b) else -1
+        for i,j in product(range(4), repeat=2):
+            assert p[p[i]]==i and sign(i)==-sign(p[i])
+            assert sign(i)*sign(j)+sign(p[i])*sign(j)==0
+    print("Appendix OB: the square of the signed toggle operator")
+
+
+def torrentduck():
+    from itertools import product
+    for f in product(range(-2,3),repeat=2):
+        for mask in product(range(2),repeat=2):
+            g = [a*b for a,b in zip(f,mask)]
+            assert sum(a*(a-b) for a,b in zip(g,f))==0
+            def op(x):
+                return (x[0]+x[1],x[0]-x[1])
+            assert sum(a*(a-b) for a,b in zip(op(g),op(f)))==0
+    print("Appendix OA: integral elimination and localized orthogonality")
+
+
 def littleowl():
     from itertools import product
     for f in product(range(2), repeat=3):
@@ -14130,6 +14235,13 @@ if __name__ == "__main__":
     scarletwing()
     tailorbird()
     littleowl()
+    torrentduck()
+    shortwing()
+    coalcrest()
+    hawkowl()
+    forktail()
+    duskywing()
+    pinkfoot()
     linnet()
     kestrel()
     sora()

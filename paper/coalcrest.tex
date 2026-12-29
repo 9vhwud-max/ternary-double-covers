@@ -1,0 +1,36 @@
+\clearpage
+\section{Adjointness on the complete window list}\label{app:coalcrest}
+
+Let $V_d$ be the list of windows, formed recursively as
+the concatenation of the four layers with given first
+letter. Each window occurs once. The sum of any natural
+number weight over $V_d$ agrees with the census at
+weights $(1,1)$, by the same four-term recursion.
+
+\begin{lemma}\label{lem:coalcrest}
+For the ordinary dot product on $V_d$,
+\[
+        \langle L_q f,g\rangle=\langle f,L_q g\rangle,\qquad
+        \langle L_q f,L_q g\rangle=r\langle f,g\rangle .
+\]
+\end{lemma}
+\begin{proof}
+Split the product into four layers. On a skipped
+coordinate, use the first identity inductively on each
+layer. On an active one the same argument applies to
+the tail terms with their respective signs. For the
+remaining four terms use
+\[
+        \sum_u\langle f_{\pi_a(u)},g_u\rangle
+         =\sum_u\langle f_u,g_{\pi_a(u)}\rangle
+\]
+since $\pi_a$ is an involution. The zero-dimensional
+case is immediate, and the second identity follows
+from Lemma~\ref{lem:shortwing}. In particular the
+operator takes orthogonal pairs to orthogonal pairs.
+\end{proof}
+
+Working on $V_d$ rather than on the binary cube for
+one edge lets us use a single scalar product: the
+support condition in Lemma~\ref{lem:torrentduck}
+will isolate the relevant cube.

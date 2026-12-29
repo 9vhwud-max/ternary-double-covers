@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[实际交叠图的新界](Ternary/PinkfootGraph.lean)**：若相交的盒对数为 $e$（按出现次数计），则 $15\cdot2^d\le4e+6m$。因此实际交叠图平均度不超过 $9/2$ 即可推出 $m\ge2^d$，允许任意三角形。[证明](paper/pinkfoot.tex) · [带符号立方体引理](Ternary/HawkowlBound.lean)
+
 **[压力图源分量下界](Ternary/CardinalWidth.lean)**：若 $m\le 2^d$，即使每个未标记窗口只任意保留一个压力方向，每个源强连通分量仍至少有八轴；十维、十一维至少九轴。[附录 NR](paper/cardinal.tex) 证明了这个结论。这里不假定不同分量相互独立。
 
 **[加强到至少八个富轴](Ternary/TailorbirdRich.lean)**：若 $m\le 2^d$，只保留指向无压力星号轴、且能经受三个标记盒和一个额外窗口删除的箭头，仍有至少八个富轴强连通。每个富轴都有单元素侧和三种各不少于四次的双元素侧。在无法用三个盒子补偿的混合轴上，若压力图的强连通分量至多七轴，[则严格有 $m>2^d$](Ternary/TailorbirdStrict.lean)。这个条件与下面的投影图条件不同。
@@ -29,6 +31,34 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无三角形限制的平均交叠度门槛提高到 4.5（[附录 OG](paper/pinkfoot.tex)）
+
+令 $m$ 为实际盒数、$e$ 为相交盒对数，均按出现次数计。证明 $15\cdot2^d\le4e+6m$，因此只要 $4e\le9m$ 就有 $m\ge2^d$。若恰好少一个盒子，必须有 $4e\ge9m+15$。[薄窗计数](Ternary/PinkfootCensus.lean) · [Lean 主定理](Ternary/PinkfootGraph.lean)
+
+## 每条交叠边同时约束所有第三盒（[附录 OF](paper/duskywing.tex)）
+
+若标记的边在三角形中，且两个端点都没有连向三角形以外的标记边，称为干净。相邻干净窗口的第三个盒子不能更换。因此每条边所有干净窗口的并集至多占标记该边的窗口的一半；第三个盒子仍可连向别处。[Lean](Ternary/DuskywingHalf.lean)
+
+## 三条交叠边共同标记的实际约束（[附录 OE](paper/forktail.tex)）
+
+固定两个盒子，仅在它们取不同双元素侧时翻转。若在公共字母端两个盒子都和第三盒相交并标记，翻回星号后至少保留一条关联边。三个盒子没有公共点时，同时标记三边还必然固定某个星号。[翻转](Ternary/ForktailJoint.lean) · [固定轴](Ternary/ForktailPin.lean)
+
+## 允许不同连通块固定不同坐标（[附录 OD](paper/hawkowl.tex)）
+
+若在目标集合内沿翻转边移动不会离开所在组，而且每组都固定了某个活跃坐标为星号，则目标集合至多占允许区域的一半。不需要一根全局公共轴。[Lean 定理](Ternary/HawkowlBound.lean)
+
+## 四字母窗口上的自伴性（[附录 OC](paper/coalcrest.tex)）
+
+证明按窗口枚举得到的内积与原论文的计数归一化一致，翻转算子自伴且保正交。[Lean](Ternary/CoalcrestAdjoint.lean)
+
+## 可跳过坐标的带符号翻转算子（[附录 OB](paper/shortwing.tex)）
+
+把黄皓的带符号立方体矩阵递归写在四字母窗口上。只激活指定坐标，算子的平方恰是活跃维数乘恒等算子。[Lean](Ternary/ShortwingSquare.lean)
+
+## 不要求各组互斥的半数引理（[附录 OA](paper/torrentduck.tex)）
+
+用整数消元和正交性证明：若在目标区域内可以分别截取每一组，且没有非零向量连同其像都支撑于该组，则目标区域至多占允许位置的一半。[Lean 消元](Ternary/TorrentduckKernel.lean) · [半数引理](Ternary/TorrentduckHalf.lean)
 
 ## 同一对轴上的三色共同支撑（[附录 NZ](paper/littleowl.tex)）
 
@@ -2723,7 +2753,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16090 个声明的公理依赖。13787 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，485 个仅用 `propext` 和 `Quot.sound`，156 个仅用 `propext` 和 `Classical.choice`，1039 个仅用 `propext`，11 个仅用 `Quot.sound`，612 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16162 个声明的公理依赖。13837 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，490 个仅用 `propext` 和 `Quot.sound`，159 个仅用 `propext` 和 `Classical.choice`，1052 个仅用 `propext`，11 个仅用 `Quot.sound`，613 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2750,6 +2780,20 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix OG](paper/pinkfoot.tex) proves [the average intersection degree threshold of 9/2](Ternary/PinkfootGraph.lean).
+
+[Appendix OF](paper/duskywing.tex) bounds the [union over third boxes for each edge](Ternary/DuskywingHalf.lean).
+
+[Appendix OE](paper/forktail.tex) proves [one-sided persistence](Ternary/ForktailJoint.lean) and [pinning for triangles](Ternary/ForktailPin.lean).
+
+[Appendix OD](paper/hawkowl.tex) bounds [pinned packets on the induced toggle graph](Ternary/HawkowlBound.lean).
+
+[Appendix OC](paper/coalcrest.tex) proves [self-adjointness on the full list of windows](Ternary/CoalcrestAdjoint.lean).
+
+[Appendix OB](paper/shortwing.tex) constructs a [signed cube operator with skips](Ternary/ShortwingSquare.lean).
+
+[Appendix OA](paper/torrentduck.tex) proves an [integral orthogonal packet bound](Ternary/TorrentduckHalf.lean).
 
 [Appendix NZ](paper/littleowl.tex) forces [common two-axis colour counts and forward--reverse parity separation](Ternary/LittleowlSeparate.lean).
 

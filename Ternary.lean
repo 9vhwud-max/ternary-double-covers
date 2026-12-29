@@ -460,10 +460,24 @@ import Ternary.ClapperrailCore
 import Ternary.ScarletwingTests
 import Ternary.TailorbirdRich
 import Ternary.LittleowlEnough
+import Ternary.TorrentduckHalf
+import Ternary.ShortwingSquare
+import Ternary.CoalcrestAdjoint
+import Ternary.HawkowlBound
+import Ternary.ForktailPin
+import Ternary.DuskywingHalf
+import Ternary.PinkfootGraph
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Pinkfoot.sufficient`: the average degree threshold of nine halves
+* `Ternary.Duskywing.clean_half`: simultaneous clean-edge control over the third boxes
+* `Ternary.Forktail.pinned`: persistence and pinning for three physical boxes
+* `Ternary.Hawkowl.bound`: the half bound for packets with varying pinned coordinates
+* `Ternary.Coalcrest.orth`: adjointness and orthogonal transport on the full grid
+* `Ternary.Shortwing.twice`: the square of the signed toggle operator
+* `Ternary.Torrentduck.half`: integral elimination and localized orthogonality
 * `Ternary.Littleowl.four_each`: common actual colour counts and opposite parity profiles
 * `Ternary.Tailorbird.strict`: eight rich axes in the robust pressure obstruction
 * `Ternary.Scarletwing.paired_pass`: transfer of the extreme cut budgets to all seven sizes

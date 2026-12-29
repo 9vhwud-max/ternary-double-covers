@@ -1,0 +1,48 @@
+\clearpage
+\section{Average intersection degree up to nine halves}\label{app:pinkfoot}
+
+Write $T=2^d$, $V=4^d$. As in Section~\ref{sec:cometind}
+let $m,e$ be the numbers of occurrences and physical
+intersections of pairs of occurrences, and $N,J$ the
+numbers of marked vertices and edges. A window is
+\emph{thin} here if $N=0$ and $J=3$. Write $D$ for
+the number of thin windows.
+
+\begin{theorem}\label{th:pinkfoot}
+Every exact double cover satisfies
+\[
+             6D\le Te,\qquad 15T\le4e+6m .
+\]
+In particular $m\ge T$ whenever $4e\le9m$.
+No restriction on triangles, repeated values or
+projection components is needed.
+\end{theorem}
+\begin{proof}
+Every edge marked at a thin window is clean. Indeed
+its endpoints have distinct values $b,c$ since every
+diagonal mark is zero. Move these two occurrences
+to the front of the list. Each has even positive
+degree, so among the remaining occurrences each
+has at least one neighbour. The three-edge budget
+gives exactly one apiece and leaves no edge within
+the remaining list. Parity at the first neighbour
+forces it to be the other neighbour as well. Its
+value differs from both ends, again by the zero
+diagonal. Thus three clean edges occur at every
+thin window. Sum Theorem~\ref{th:duskywing} over
+pairs of occurrences to obtain $6D\le Te$.
+
+Pointwise we have
+\[
+                5\le J+2N+2{\bf1}_{\rm thin}.
+\]
+Indeed $J$ is odd, $N$ is even, and $J+N\ge3$.
+Sum and multiply by three to obtain
+$15V\le 3Te+6Tm+6D\le 4Te+6Tm$. Cancel $T$.
+\end{proof}
+
+This improves the unrestricted average-degree
+threshold from four to $9/2$; the triangle-free
+threshold of six in Section~\ref{sec:dawncut} is
+a different sufficient condition. A cover with
+$m=T-1$ would need $4e\ge9m+15$.

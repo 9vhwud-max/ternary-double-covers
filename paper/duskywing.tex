@@ -1,0 +1,44 @@
+\clearpage
+\section{A half bound per physical intersection}\label{app:duskywing}
+
+Fix two box values $b,c$ in the list. A window is
+\emph{clean for $bc$} if $b,c$ and some third value $a$
+are distinct and form a marked triangle, and any
+other value adjacent to $b$ or $c$ by a marked edge
+is in this triangle. We impose no condition on
+edges elsewhere or from the third value to the rest
+of the graph. Put $G_{bc}$ equal to this clean set,
+empty by convention for $b=c$.
+
+\begin{theorem}\label{th:duskywing}
+For every exact double cover,
+\[
+            2|G_{bc}|\le |K_{bc}|=
+            2^d\,{\bf1}_{b\cap c\ne\varnothing}.
+\]
+\end{theorem}
+\begin{proof}
+A clean window has a unique third value. For a step
+between clean windows, order its endpoints as in
+Lemma~\ref{lem:forktail}. The third value at the
+letter end still has a marked edge to at least one
+of $b,c$ at the star end. Cleanliness forces it to
+be the third value there too.
+
+Use $R_{bca}$ as a packet for a clean window with
+third value $a$. At every clean window of this packet
+the third value must be $a$, so the preceding argument
+gives stability within $G_{bc}$. Three distinct box
+values from an exact double cover have no common
+point, since the corresponding three occurrences
+would contribute at least three to its tally.
+Thus the packet is pinned by Lemma~\ref{lem:forktail}.
+That lemma also gives closure of $K_{bc}$ under steps.
+Apply Theorem~\ref{th:hawkowl}; the size of $K_{bc}$
+is the odd-intersection count from
+Section~\ref{sec:cometind}.
+\end{proof}
+
+In particular the assertion controls the union over
+all possible third values at once, rather than
+charging a half cube per triangle.

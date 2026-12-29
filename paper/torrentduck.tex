@@ -1,0 +1,48 @@
+\clearpage
+\section{An integral half-size lemma for packets}\label{app:torrentduck}
+
+We return to the graph of actual box occurrences
+in Section~\ref{sec:cometind}. Our aim is to bound the
+number of times a fixed edge can occur in a marked
+graph consisting of a single triangle. Here is the
+linear algebra behind the argument.
+
+\begin{lemma}\label{lem:torrentduck}
+Let $V$ be a finite set, $G\subseteq K\subseteq V$,
+and let $L$ be an integral linear operator on
+$\mathbb Z^V$ taking orthogonal pairs to orthogonal pairs.
+Suppose $Lf$ is supported on $K$ whenever $f$ is
+supported on $G$. Write $P_R$ for restriction to $R$
+by setting other entries to zero.
+Suppose each $x\in G$ lies in a set $R$ satisfying
+\begin{enumerate}
+\item $LP_R f=P_R Lf$ on $G$ for every $f$ supported on $G$;
+\item if $g,Lg$ are both supported on $R$, then $g=0$.
+\end{enumerate}
+Then $2|G|\le |K|$. The sets $R$ need not be disjoint.
+\end{lemma}
+
+\begin{proof}
+Otherwise the $|K\setminus G|$ equations $(Lf)_y=0$
+for $y\in K\setminus G$ in $|G|$ unknowns have a
+nonzero integral solution supported on $G$. To see
+this without division, discard any identically zero
+row. For a nonzero row $r$ pick a vector $p$ with
+$r(p)\ne0$, fix a nonzero coordinate of $p$, and put
+that coordinate of the new unknown $h$ equal to zero.
+Substitute $r(p)h-r(h)p$ for $f$, eliminating one row
+and one unknown. This map sends nonzero $h$ to nonzero
+vectors by inspection of the fixed coordinate. Induct
+on the number of rows.
+
+Now $Lf$ is supported on $G$. For any permitted $R$
+put $g=P_R f$. The vectors $g,g-f$ are orthogonal, so
+\[
+               0=\langle Lg,Lg-Lf\rangle
+                =\sum_{y\notin G}(Lg)_y^2.
+\]
+Indeed on $G$ either $(Lg)_y=0$ or $(Lg)_y=(Lf)_y$
+by the first condition. Thus $Lg$ vanishes outside $G$,
+and inside $G$ it vanishes off $R$. The second condition
+gives $g=0$. Apply this at a nonzero coordinate of $f$.
+\end{proof}
