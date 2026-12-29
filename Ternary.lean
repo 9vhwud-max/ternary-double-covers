@@ -477,10 +477,22 @@ import Ternary.StoneturnerRecur
 import Ternary.SaltatorAll
 import Ternary.TurnstoneCost
 import Ternary.FrogmouthCriterion
+import Ternary.PlumetailReach
+import Ternary.TreetopValues
+import Ternary.WhimbrelGap
+import Ternary.TrumpeterBill
+import Ternary.GyrfalconTransfer
+import Ternary.BerrypeckerInterpolate
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Berrypecker.universal`: a sufficient average degree of twenty-four fifths
+* `Ternary.Gyrfalcon.transfer`: the sparse transfer from thin windows to charged marks
+* `Ternary.Trumpeter.single_bill`: at most one ambiguous edge in the pentagon
+* `Ternary.Whimbrel.Change.gap`: the detour obstruction at a common coordinate
+* `Ternary.Treetop.Ring.different`: pentagon recognition on five-edge windows
+* `Ternary.Plumetail.sparse_cost`: a selective boundary inequality for pinned sets
 * `Ternary.Frogmouth.threshold`: the mixed-edge interpolation up to average degree eight
 * `Ternary.Turnstone.pay`: the integral entropy estimate with its shared-side penalty
 * `Ternary.Saltator.refund_eq`: the depth formula and the exact common-side identity

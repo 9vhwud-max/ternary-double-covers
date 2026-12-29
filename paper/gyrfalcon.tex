@@ -1,0 +1,38 @@
+\clearpage
+\section{Extending the pin to the free pentagon rows}\label{app:gyrfalcon}
+
+For each edge $ab$ take $G$ to consist of thin
+windows marking it. Charge every other window
+marking $ab$, with one exception: at a five-window
+only an ambiguous edge is charged. Let $C(x)$ be the
+number of charges there, and let $D$ be the number
+of thin windows.
+
+\begin{theorem}\label{th:gyrfalcon}
+For each edge $ab$ the number of its marks on thin
+windows is at most the number of windows charging
+this edge. Thus $3D\le\sum_x C(x)$.
+\end{theorem}
+\begin{proof}
+For a triangle $abp$ seen in $G$, take the packet
+of all windows of $G$ with third value $p$.
+Apply Theorem~\ref{th:plumetail} with the instruction
+word for $ab$. At uncharged rows in $G$ the third
+value agrees with that at each neighbour in $G$ by
+Appendix~\ref{app:duskywing}. Any other uncharged row
+with such a neighbour must be a five-window, since
+a step preserves the mark of $ab$. All hints there
+agree by the charging rule. This proves coherence.
+
+At every uncharged row near this packet, $ab$ and
+at least one of $ap,bp$ are marked. This is immediate
+in $G$; in the pentagon case use the surviving link
+from the proof of Theorem~\ref{th:trumpeter}.
+Take a coordinate where the three sides have empty
+common intersection. It is active by
+Lemma~\ref{lem:forktail}. A letter there cannot
+mark $ab$ and either link: it would belong to all
+three sides. Thus the enlarged packet is still
+pinned. This proves the edge bound and summation
+gives the stated inequality.
+\end{proof}

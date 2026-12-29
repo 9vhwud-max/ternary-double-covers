@@ -1,0 +1,43 @@
+\clearpage
+\section{An actual pentagon at five marks}\label{app:treetop}
+
+Call $x$ a five-window if $N(x)=0$ and $J_x=5$.
+The graph in question counts occurrences rather
+than box values and retains precisely the edges
+whose intersections are marked at $x$.
+
+\begin{lemma}\label{lem:treetop}
+At a five-window the nonisolated part of the graph
+is a single pentagon. Its five values are distinct.
+Starting with any edge $bc$ of this graph, every
+marked neighbour of $b$ has one of the two values
+adjacent to $b$ in the pentagon.
+\end{lemma}
+\begin{proof}
+There are no diagonal marks. Each vertex of
+positive degree has even degree by
+Lemma~\ref{lem:cometind}. After removing $b,c$ the
+numbers of links back to them are positive odd
+integers with sum at most four. If the sum were
+four, the residual graph would have no edges.
+Every residual vertex would then have identical
+incidences to $b,c$, contradicting the two
+different link counts one and three.
+
+Thus each has just one other neighbour. These
+neighbours are distinct: otherwise the remaining
+two edges would form a simple graph with all
+degrees even. Write $r,s$ for the neighbours of
+$b,c$, respectively. Both have degree two by the
+same argument as for $b,c$. They cannot be adjacent,
+since the one leftover edge would have odd degrees.
+Their two links therefore go to the same fifth
+vertex by parity. All five edges have now been used.
+Two equal values would have identical open
+neighbourhoods because the diagonal is zero, which
+does not occur in a five-cycle.
+\end{proof}
+
+For the next argument it matters that a chord
+is not marked here. It may still be a physical
+edge, marked on other windows.

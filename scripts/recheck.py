@@ -1302,6 +1302,104 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def berrypecker():
+    from itertools import product
+    for i,z,s,w in product(range(10),repeat=4):
+        if s%2 or not (i+z)%2 or (z==1 and s<2):continue
+        J=i+z+s+2*w
+        N=2*i+s+2*w
+        D=int(not N and J==3)
+        F=int(not N and J==5)
+        C=0 if D else 1 if F else J
+        assert 21+2*F+2*C+3*s+12*w<=5*J+9*N+6*D
+    for k in range(100):
+        assert 10*(12+24*k)-24*(3+10*k)==48
+    print("Appendix OW: a sufficient average degree of twenty-four fifths")
+
+
+def gyrfalcon():
+    from itertools import permutations
+    S=[{i} for i in range(3)]+[set(range(3))-{i} for i in range(3)]
+    n=0
+    for a,b,c in permutations(S,3):
+        if not (a&b and b&c and c&a) or a&b&c:continue
+        for i in range(3):
+            assert not (i in a&b and (i in a&c or i in b&c))
+        n+=1
+    assert n==6
+    print("Appendix OV: the sparse transfer from thin windows to charged marks")
+
+
+def trumpeter():
+    from itertools import product
+    V=range(5)
+    n=0
+    for P in product((False,True),repeat=5):
+        allowed=[i for i in V if P[i] and not P[(i+3)%5]]
+        for A in product((False,True),repeat=5):
+            if any(A[i] and (i not in allowed or not P[(i-1)%5]) for i in V):continue
+            assert sum(A)<=1
+            n+=sum(A)
+    assert n>0
+    print("Appendix OU: at most one ambiguous edge in the pentagon")
+
+
+def whimbrel():
+    from itertools import permutations, product
+    S=[{i} for i in range(3)]+[set(range(3))-{i} for i in range(3)]
+    n=0
+    for i,u,v in permutations(range(3)):
+        a,b={i,v},{i,u}
+        for c,r in product(S,repeat=2):
+            if b&c==b&r=={u} and len(c&r)==1:
+                assert not (a&c and a&r)
+                n+=1
+    assert n==18
+    print("Appendix OT: the detour obstruction at a common coordinate")
+
+
+def treetop():
+    from itertools import combinations
+    E=list(combinations(range(6),2))
+    n=0
+    for F in combinations(E,5):
+        N=[{v for a in F if i in a for v in a if v!=i} for i in range(6)]
+        if any(len(x)%2 for x in N):continue
+        assert sorted(map(len,N))==[0,2,2,2,2,2]
+        assert len(set(map(frozenset,N)))==6
+        n+=1
+    assert n==72
+    print("Appendix OS: pentagon recognition on five-edge windows")
+
+
+def plumetail():
+    from itertools import product
+    V=range(8)
+    near=[{i,i^1,i^2,i^4} for i in V]
+    seen=0
+    for tag in product(range(3),repeat=8):
+        G={i for i in V if tag[i]==1}
+        E={i for i in V if tag[i]==2}
+        rem=G.copy()
+        ok=True
+        while rem:
+            R={min(rem)}
+            while True:
+                P={i for i in V if i not in E and near[i]&R}
+                S=G&set().union(*(near[i] for i in P))
+                if S==R: break
+                R=S
+            rem-=R
+            if not any(all(i & m for i in P) for m in (1,2,4)):
+                ok=False
+                break
+        if ok:
+            assert len(G)<=len(E)
+            seen+=1
+    assert seen>256
+    print("Appendix OR: a selective boundary inequality for pinned sets")
+
+
 def frogmouth():
     from itertools import product
     for k in range(50):
@@ -14374,6 +14472,12 @@ if __name__ == "__main__":
     saltator()
     turnstone()
     frogmouth()
+    plumetail()
+    treetop()
+    whimbrel()
+    trumpeter()
+    gyrfalcon()
+    berrypecker()
     linnet()
     kestrel()
     sora()

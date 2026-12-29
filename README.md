@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[平均度 4.8 的无附加条件判据](Ternary/BerrypeckerDegree.lean)**：$21\cdot2^d\le5e+9m$，其中 $e$ 为实际相交的盒对数，$m$ 为盒子数。五环上至多一条边会对相邻三角形的第三盒子产生歧义。结合定价，若混合边至多共享 $k$ 个相同双元素侧，充分平均度提高到 $24/5+48/(5(3+10k))$。[五环限制](paper/trumpeter.tex) · [求和](paper/berrypecker.tex) · [Lean](Ternary/BerrypeckerInterpolate.lean)
+
 **[交叠度的联合定价](Ternary/FrogmouthCriterion.lean)**：在双元素侧位置集合不同的相交盒对中，若取完全相同双元素侧的坐标至多 $k$ 个，则 $(3+8k)e\le(12+18k)m$ 足够。任意 $d\ge1$ 可取 $k=d-1$，此时平均度门槛为 $9/2+21/(2(8d-5))$；若可取 $k=0$，门槛为八。[熵界](paper/turnstone.tex) · [消元](paper/frogmouth.tex)
 
 **[实际交叠图的新界](Ternary/PinkfootGraph.lean)**：若相交的盒对数为 $e$（按出现次数计），则 $15\cdot2^d\le4e+6m$。因此实际交叠图平均度不超过 $9/2$ 即可推出 $m\ge2^d$，允许任意三角形。[证明](paper/pinkfoot.tex) · [带符号立方体引理](Ternary/HawkowlBound.lean)
@@ -33,6 +35,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无附加侧条件的平均度门槛提高到 4.8（[附录 OW](paper/berrypecker.tex)）
+
+令 $m$ 为盒子数，$e$ 为实际相交的盒对数，$F$ 为五环窗口数。新界为 $21\cdot4^d+2F+3S+12W\le2^d(5e+9m)$，其中 $S,W$ 是删去已标记顶点后得到的两个非负计数。因此 $5e\le12m$ 足够，反例必须满足 $5e\ge12m+21$。若混合边至多共享四个完全相同的双元素侧，平均度五也足够。[联合定价](Ternary/BerrypeckerPrice.lean) · [平均度](Ternary/BerrypeckerDegree.lean) · [消元](Ternary/BerrypeckerInterpolate.lean)
+
+## 让三角形的固定星延伸到免费五环（[附录 OV](paper/gyrfalcon.tex)）
+
+对每条交叠边，只给存在歧义的五环窗口收费。其余五环窗口只要保留一条通向第三盒子的边，就仍固定原来的星号。把这一点代入稀疏边界定理，得到逐边的总费用界。[固定星](Ternary/GyrfalconPin.lean) · [延伸](Ternary/GyrfalconPacket.lean) · [求和](Ternary/GyrfalconTransfer.lean)
+
+## 五环至多有一条歧义边（[附录 OU](paper/trumpeter.tex)）
+
+对五环上的每条边，分别检查同一覆盖中相邻的三角形窗口。若同一边能看到两个不同的第三盒子，就会排除在它之前的两条边也有这种歧义。由五环的循环次序，最多只剩一条。[相邻窗口](Ternary/TrumpeterLocation.lean) · [实际弦约束](Ternary/TrumpeterConflict.lean) · [计数](Ternary/TrumpeterBill.lean)
+
+## 翻转坐标迫使一条弦实际不相交（[附录 OT](paper/whimbrel.tex)）
+
+研究同一条边的相邻标记窗口时，可以把所有边的变化同时投影到同一个坐标。满足指定变化的三边绕路，必迫使两条候选弦之一在原盒子中就不相交，而不只是当前窗口没有标记。[坐标](Ternary/WhimbrelDirection.lean) · [弦](Ternary/WhimbrelChord.lean)
+
+## 五边形与真实邻点（[附录 OS](paper/treetop.tex)）
+
+若窗口没有盒子标记且恰有五个交叠标记，忽略孤立点后一定是一个五环。证明直接处理盒子列表和重复值；环上的弦在当前窗口不亮，但在原交叠图中仍可能存在。[五环](Ternary/TreetopRing.lean) · [邻点](Ternary/TreetopRotate.lean) · [重复值](Ternary/TreetopValues.lean)
+
+## 只给一部分外边界付费（[附录 OR](paper/plumetail.tex)）
+
+在翻转图中，对每个目标点选一组含它的点。如果未收费处的闭邻域对这组点的归属没有歧义，而且扩张到这些未收费邻点后仍固定某一颗星，那么目标点总数不超过收费点数。无需假设两个外部点之间也相容。[限制向量](Ternary/PlumetailIsolate.lean) · [边界定理](Ternary/PlumetailReach.lean)
 
 ## 联合定价把平均交叠度门槛进一步提高（[附录 OQ](paper/frogmouth.tex)）
 
@@ -2795,7 +2821,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16265 个声明的公理依赖。13926 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，495 个仅用 `propext` 和 `Quot.sound`，160 个仅用 `propext` 和 `Classical.choice`，1058 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16348 个声明的公理依赖。13990 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，498 个仅用 `propext` 和 `Quot.sound`，169 个仅用 `propext` 和 `Classical.choice`，1065 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2822,6 +2848,18 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix OW](paper/berrypecker.tex) proves [the new five-window price](Ternary/BerrypeckerPrice.lean), [the 4.8 degree criterion](Ternary/BerrypeckerDegree.lean) and [the new interpolation](Ternary/BerrypeckerInterpolate.lean).
+
+[Appendix OV](paper/gyrfalcon.tex) uses [one surviving incidence](Ternary/GyrfalconPin.lean) to [extend the pin](Ternary/GyrfalconPacket.lean) and [sum charges](Ternary/GyrfalconTransfer.lean).
+
+[Appendix OU](paper/trumpeter.tex) proves [the hint location](Ternary/TrumpeterLocation.lean) and [the one-edge limit](Ternary/TrumpeterBill.lean).
+
+[Appendix OT](paper/whimbrel.tex) extracts [the actual pivot coordinate](Ternary/WhimbrelProjection.lean) and forces [a missing physical chord](Ternary/WhimbrelChord.lean).
+
+[Appendix OS](paper/treetop.tex) recognizes [pentagons](Ternary/TreetopRing.lean) and [their neighbours](Ternary/TreetopRotate.lean) on actual occurrences.
+
+[Appendix OR](paper/plumetail.tex) charges [only selected exterior rows](Ternary/PlumetailReach.lean) by [orthogonality](Ternary/PlumetailIsolate.lean).
 
 [Appendix OQ](paper/frogmouth.tex) combines [both prices](Ternary/FrogmouthEliminate.lean) to obtain [degree thresholds up to eight](Ternary/FrogmouthCriterion.lean).
 

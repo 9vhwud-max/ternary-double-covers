@@ -1,0 +1,44 @@
+\clearpage
+\section{Only one pentagon edge can be ambiguous}\label{app:trumpeter}
+
+At a five-window $x$ use the instruction word of a
+particular marked edge $ab$. A hint is the third box
+of a triangle at a thin neighbour of $x$ marking $ab$.
+Say $ab$ is ambiguous if there are hints of two
+different values. Neighbours are taken separately for
+each edge, not with one global instruction word.
+
+\begin{theorem}\label{th:trumpeter}
+At most one of the five edges is ambiguous.
+\end{theorem}
+\begin{proof}
+Write the cycle as $a,b,c,r,s,a$. A thin neighbour
+$y$ marking $ab$ shares no edge $cr,rs$ with the
+cycle, since both are disjoint from $ab$ as graph
+edges. If $y$ is on the star side of the step, then
+the four-edge path from $b$ through $c,r,s$ to $a$
+must have an edge shared with $y$, by
+Lemma~\ref{lem:whimbrel}. Hence $bc$ or $sa$ is
+shared. But the third box would then contain the
+common letter at the step coordinate; both other
+triangle edges would survive at $x$. This is
+impossible in a pentagon.
+
+So $x$ is on the star side. By
+Lemma~\ref{lem:forktail} at least one of the links
+to the third box survives there, and the hint must
+be either $s$ or $c$. If it is $s$, then $bs$
+appears only at $y$, while $bc,rs$ appear only at
+$x$ in this comparison. Lemma~\ref{lem:whimbrel}
+shows that $ac,ar$ cannot both be physical edges.
+
+Now ambiguity on $ab$ requires both hints. In
+particular $ac$ is physical and $ar$ is not.
+Ambiguity on either $sa$ or $rs$ would require
+$ar$. Thus an ambiguous edge excludes the preceding
+two edges, and rotation proves the claim.
+\end{proof}
+
+This uses the actual sides shared between windows.
+An arbitrary assignment of a triangle to each nearby
+window need not have this restriction.

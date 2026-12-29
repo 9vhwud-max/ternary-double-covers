@@ -1,0 +1,42 @@
+\clearpage
+\section{Charging a sparse boundary instead of every exit}\label{app:plumetail}
+
+Keep the signed toggle graph and operator $L$ of
+Appendix~\ref{app:shortwing}. In the next application we
+need to pay for only some of the rows outside a set $G$.
+Call two windows near if equal or joined by a step.
+
+\begin{theorem}\label{th:plumetail}
+Let $G,E$ be disjoint sets of windows. Suppose each
+$x\in G$ belongs to some set $R$ with the following
+properties:
+\begin{enumerate}
+\item At any $z\notin E$, all members of $G$ near $z$
+agree on membership in $R$.
+\item The set $P$ of rows outside $E$ near some member
+of $G\cap R$ is pinned: one active coordinate is
+starred throughout $P$.
+\end{enumerate}
+Then $|G|\le |E|$. In particular an exterior row with a
+unique neighbour in $G$ need not cost anything if it
+preserves the pin.
+\end{theorem}
+\begin{proof}
+Otherwise take a nonzero integral vector $f$ supported
+on $G$ with $Lf$ zero on $E$, by the elimination of
+Appendix~\ref{app:torrentduck}. Choose $x\in G$ with
+$f(x)\ne0$, take its set $R$ and put $g=\ind_P f$.
+Then $g(x)=f(x)$. For $z\notin E$, all neighbours
+in $G$ belong to $P$ if $z\in P$, and none otherwise,
+by the first condition and $P\cap G=R\cap G$.
+Hence $Lg=\ind_P Lf$ off $E$. By orthogonality,
+\[
+  0=\langle Lg,Lg-Lf\rangle=\sum_{z\in E}(Lg)_z^2.
+\]
+Thus $Lg$ is also supported on $P$. The escape argument
+of Appendix~\ref{app:hawkowl} forces $g=0$, a contradiction.
+\end{proof}
+
+The first condition involves no adjacency between two
+exterior rows. Even if they are adjacent, they can be
+assigned to two different pins.

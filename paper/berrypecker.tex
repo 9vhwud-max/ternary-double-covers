@@ -1,0 +1,46 @@
+\clearpage
+\section{Average intersection degree up to twenty-four fifths}\label{app:berrypecker}
+
+Let $F$ now count five-windows, $T=2^d$ and $V=4^d$.
+Use $S,W$ as in Appendix~\ref{app:sabrewing}.
+
+\begin{theorem}\label{th:berry}
+Every exact double cover satisfies
+\[
+            21V+2F+3S+12W\le T(5e+9m).
+\]
+Thus $5e\le12m$ suffices for $m\ge T$. A violation
+would require $5e\ge12m+21$.
+\end{theorem}
+\begin{proof}
+At a window, write $D_x,F_x$ for the indicators
+of thin and five-windows, respectively, and use
+the charge $C(x)$ of Appendix~\ref{app:gyrfalcon}.
+With $i,z,s,w$ from Section~\ref{sec:dawncut},
+\[
+  21+2F_x+2C(x)+3s+12w\le 5J+9N+6D_x.
+\]
+Indeed $C=0$ on thin windows. On five-windows
+$C\le1$ by Theorem~\ref{th:trumpeter}.
+Elsewhere it suffices to use $C\le J$ and prove
+$21\le21i+3z+9s+12w$. If $i=0$ then $z$ is
+odd. At $z=1$ we have $s\ge2$; at $z=3,5$
+we have $s+2w\ge2$ since $N>0$.
+Sum the local bound and use $3\sum_xD_x\le\sum_x C(x)$.
+
+If $k$ bounds the number of identical pair sides
+on mixed edges as in Appendix~\ref{app:frogmouth},
+combine $2k$ times this bound with three times
+the entropy bound used there:
+\[
+ (36+42k)V+4kF+12kW\le T((24+18k)m+(3+10k)e).
+\]
+The sufficient average degree becomes
+$\frac{24}{5}+\frac{48}{5(3+10k)}$.
+In particular $k=4$ permits average degree five,
+and $k=d-1$ is always available when $d\ge1$.
+\end{proof}
+
+There is no general upper bound on $e$ asserted
+here. Even two different product partitions may
+give many intersections.

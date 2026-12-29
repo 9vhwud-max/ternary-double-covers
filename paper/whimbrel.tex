@@ -1,0 +1,38 @@
+\clearpage
+\section{Reading the side at an actual step}\label{app:whimbrel}
+
+Use the instruction word for the physical edge $ab$
+from Appendix~\ref{app:forktail}. Let $x,y$ be
+adjacent windows marking $ab$, with $x$ on the star
+side. There is a common coordinate, with side map
+$f$ on the boxes, at which $f(a),f(b)$ are distinct
+pairs with common letter $i$. They are tested on $*$
+at $x$ and on $i$ at $y$. For any edge marked on
+either window the other coordinates have already
+passed, so we can test the other window just at this
+coordinate.
+\begin{lemma}\label{lem:whimbrel}
+An edge marked at $y$ but not at $x$ has identical
+pair sides containing $i$. In particular a path
+from $a$ to $b$ cannot consist entirely of such edges.
+
+Suppose $bc,cr,rs$ are marked at $x$, the two outer
+edges are not marked at $y$, and $bs$ is marked at
+$y$ but not at $x$. Then at least one of $ac,ar$ is
+not even a physical edge.
+\end{lemma}
+\begin{proof}
+A common side intersection containing $i$ but of even
+size has size two. This proves the first assertion.
+For the second, write
+$f(a)=\{i,v\}$ and $f(b)=f(s)=\{i,u\}$.
+Both $f(c)$ and $f(r)$ contain $u$ but not $i$.
+If both meet $f(a)$, both must equal $\{u,v\}$,
+contradicting the mark of $cr$ at the star.
+\end{proof}
+
+We use only the necessary condition that physical
+intersection requires overlapping sides at the
+chosen coordinate. No independence of the other
+coordinates, nor any upper bound on their number,
+is used.
