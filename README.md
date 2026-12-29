@@ -8,7 +8,7 @@
 
 **[压力图源分量下界](Ternary/CardinalWidth.lean)**：若 $m\le 2^d$，即使每个未标记窗口只任意保留一个压力方向，每个源强连通分量仍至少有八轴；十维、十一维至少九轴。[附录 NR](paper/cardinal.tex) 证明了这个结论。这里不假定不同分量相互独立。
 
-**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。更强地，在无法用三个盒子补偿的混合轴上，[压力图必有至少五轴的强连通分量](Ternary/CreeperStrict.lean)。所以富轴三色箭头图若每个强连通分量都至多四轴，就有严格下界；允许任意多个四轴块及跨块箭头。这个条件与下面的投影图条件不同。
+**[加强到至少八个富轴](Ternary/TailorbirdRich.lean)**：若 $m\le 2^d$，只保留指向无压力星号轴、且能经受三个标记盒和一个额外窗口删除的箭头，仍有至少八个富轴强连通。每个富轴都有单元素侧和三种各不少于四次的双元素侧。在无法用三个盒子补偿的混合轴上，若压力图的强连通分量至多七轴，[则严格有 $m>2^d$](Ternary/TailorbirdStrict.lean)。这个条件与下面的投影图条件不同。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
@@ -29,6 +29,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同一对轴上的三色共同支撑（[附录 NZ](paper/littleowl.tex)）
+
+筛出起点取某种双元素侧、终点取单元素侧的实际盒子，再投影掉这两根轴。在严格箭头的同一见证窗上，正向三种颜色计数全奇，反向三种全偶。每条保留的箭头对**同一个终点**每色至少需要四个实际盒子，且正反向之和不能由三个盒子在双星号窗口上表示其奇偶性，即使允许错一个窗口。[Lean 奇偶分离](Ternary/LittleowlSeparate.lean) · [强连通结论](Ternary/LittleowlEnough.lean)
+
+## 三盒核心的强连通门槛从五轴提高到八轴（[附录 NY](paper/tailorbird.tex)）
+
+在任意维若 $m\le2^d$，即使只保留能经受所有 $8q+w\le25$ 删除的严格箭头，仍有至少八个富轴强连通。压力图限制在三盒无法修复的轴上，分量至多七轴就能推出严格下界。十维的一盒核心至少需要九轴分量。大维数可提高抗删除盒数门槛，例如二十维提升到 116 盒。[Lean 主定理](Ternary/TailorbirdStrict.lean) · [富轴推论](Ternary/TailorbirdRich.lean)
+
+## 七个割只需检验两个端点（[附录 NX](paper/scarletwing.tex)）
+
+对任意 $d\ge10$，单轴和七轴两项预算足以控制所有中间大小。不仅可以删去容易覆盖的箭头，还可以让不同箭头选择不同的盒数和单窗数组合。[Lean 统一估计](Ternary/ScarletwingTests.lean)
+
+## 只留下抗删除的严格箭头（[附录 NW](paper/clapperrail.tex)）
+
+保留能抵抗给定区域内每一种删除的严格箭头。若每种轴集大小都通过相应的费用检验，就能在这个更稀疏的图中找到大的源分量。每个分量内的入箭头保证单元素侧，出箭头保证该轴的全部压力窗不能被小盒族擦除。[Lean 图定理](Ternary/ClapperrailWall.lean) · [核心轴推论](Ternary/ClapperrailCore.lean)
+
+## 同一条严格箭头抵抗整个费用区间（[附录 NV](paper/whistler.tex)）
+
+十维 $m\le1024$ 时，对任意七轴集，都能先固定一条严格入箭头，再任意选择 $8q+w\le25$ 的删除方式，仍有见证窗。其起点在该轴集的漏窗中能抵抗 $8q+w\le179$ 的所有删除。两种预算都允许标记盒和单窗混用。[Lean 证明](Ternary/WhistlerPair.lean)
+
+## 普通盒、带指定星号的盒与单窗统一计费（[附录 NU](paper/bluefinch.tex)）
+
+十维若 $m\le1024$，任意七轴集的漏窗都需要 同时满足 $8a+w\ge540$ 和 $8a+2w\ge577$。这里 $a$ 是指定星号盒数加普通标记盒数的两倍，$w$ 是额外删除的单窗数。因此只用带指定星号的盒，至少要 73 个。[Lean 证明](Ternary/BluefinchExclude.lean)
+
+## 保留外部星号，标记盒费用减半（[附录 NT](paper/longspur.tex)）
+
+起点为 $i$ 的见证窗必有 $x_i=*$。在切到这根轴时，三个字母分支都不需要这笔修复费；星号分支才按普通价支付。不同起点可以各自保留自己的星号约束，再合并费用。[Lean 切片证书](Ternary/LongspurSplit.lean)
+
+## 跨界箭头的两个端点都可以预先固定（[附录 NS](paper/gumleaf.tex)）
+
+只保留指向**本身无压力**的星号轴的箭头。在十维 $m\le1024$ 时，对任意七轴集，先固定外部起点及内部终点，再任意擦掉一个标记盒和另外九个窗口，仍有窗口见证这条箭头。[Lean 证明](Ternary/GumleafHard.lean)
 
 ## 压力图的源强连通分量至少有八轴（[附录 NR](paper/cardinal.tex)）
 
@@ -2691,7 +2723,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16017 个声明的公理依赖。13717 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，485 个仅用 `propext` 和 `Quot.sound`，156 个仅用 `propext` 和 `Classical.choice`，1037 个仅用 `propext`，11 个仅用 `Quot.sound`，611 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16090 个声明的公理依赖。13787 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，485 个仅用 `propext` 和 `Quot.sound`，156 个仅用 `propext` 和 `Classical.choice`，1039 个仅用 `propext`，11 个仅用 `Quot.sound`，612 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2718,6 +2750,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix NZ](paper/littleowl.tex) forces [common two-axis colour counts and forward--reverse parity separation](Ternary/LittleowlSeparate.lean).
+
+[Appendix NY](paper/tailorbird.tex) forces [eight strongly connected rich axes](Ternary/TailorbirdRich.lean) and proves [the strict bound at core width seven](Ternary/TailorbirdStrict.lean).
+
+[Appendix NX](paper/scarletwing.tex) reduces seven simultaneous deletion tests to [two endpoint inequalities](Ternary/ScarletwingTests.lean).
+
+[Appendix NW](paper/clapperrail.tex) transfers [robust strict arrows to strongly connected sets of unpatchable axes](Ternary/ClapperrailCore.lean).
+
+[Appendix NV](paper/whistler.tex) makes the [strict pair work on a whole region of deletion costs](Ternary/WhistlerPair.lean).
+
+[Appendix NU](paper/bluefinch.tex) proves [joint prices with pinned and ordinary repairs](Ternary/BluefinchExclude.lean).
+
+[Appendix NT](paper/longspur.tex) certifies the [half price for pinned marking products](Ternary/LongspurSplit.lean).
+
+[Appendix NS](paper/gumleaf.tex) fixes [both ends of a robust incoming pressure arrow](Ternary/GumleafHard.lean).
 
 [Appendix NR](paper/cardinal.tex) forces [eight axes in a source component, nine in dimensions ten and eleven](Ternary/CardinalWidth.lean).
 

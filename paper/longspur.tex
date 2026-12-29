@@ -1,0 +1,41 @@
+\clearpage
+\section{A prescribed outside star halves the price}\label{app:longspur}
+
+An erasing product used for the nominated axis $i$
+is needed only at windows with $x_i=*$. Forgetting this
+condition in a union of certificates wastes half its
+value. Keep $J$ fixed. We use the following rules to
+certify the erasure of a family $P$:
+\begin{itemize}
+\item If all its rows are marked by a list of $q$
+products, charge $2q$.
+\item If in addition every row in $P$ has a star at a
+specified $i\notin J$, charge only $q$.
+\item To erase a subset of a union, add the charges
+of the two certificates.
+\end{itemize}
+The second rule is a \emph{pin}. Different terms of a
+union may have different pins.
+
+\begin{lemma}\label{lem:longspur}
+When cutting along an axis not in $J$, a certificate
+of charge $a$ gives certificates in the four children
+whose charges sum to at most $2a$. When only $J$
+remains, there is a single erasing list of length at
+most $a/2$.
+\end{lemma}
+\begin{proof}
+In the ordinary rule every product survives on two
+children. The same is true with an unresolved pin if
+we cut along a different axis. If we cut at the pin,
+the three letter children require nothing, and
+the star child pays the ordinary charge for at most
+$q$ surviving products. Both assertions respect
+unions, and at a leaf no outside pin is possible.
+\end{proof}
+
+Equivalently, with $k$ outside axes a single pinned
+product need only be repaired on at most $2^{k-1}$
+leaves. The star is a condition on the rows where
+the product is used, not a change of the physical
+side into an inadmissible side.

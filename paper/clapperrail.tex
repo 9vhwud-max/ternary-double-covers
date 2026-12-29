@@ -1,0 +1,41 @@
+\clearpage
+\section{A graph with only resistant arrows}\label{app:clapperrail}
+
+For a region $U$ of integer pairs containing $(0,0)$,
+keep a strict arrow exactly when its supporting family
+survives \emph{every} deletion of $q$ products and $w$
+individual rows with $(q,w)\in U$. Call this graph $H_U$.
+Nominations are arbitrary as in Appendix~\ref{app:gumleaf}.
+
+\begin{theorem}\label{th:clapperrail}
+Let $1\le h\le8$, $h<d$. Suppose that for each
+$1\le r\le h$ there is one $c\in\{1,2\}$ such that,
+with $k=d-r$, for every $(q,w)\in U$,
+\[
+             2^k m+kr(2^k q+cw)<D_c.
+\]
+Then every source set of $H_U$ has more than $h$
+vertices. For any $(q,0)\in U$ there is a strongly
+connected set of more than $h$ axes in the pressure
+graph on $C_q(A)$ of Appendix~\ref{app:woodswallow}.
+\end{theorem}
+\begin{proof}
+For fixed $r$, the integer $2^k q+cw$ is bounded on
+$U$ since $kr>0$. Take its maximum $t$. Apply
+Theorem~\ref{th:whistler} at $s=rt$. Thus every
+$r$-set has a strict entering arrow in $H_U$.
+Take a minimal source set. It is strongly connected
+and each vertex has both an incoming and an outgoing
+arrow within the set, since it has at least two members.
+An incoming pressure arrow forces a singleton side
+by Appendix~\ref{app:weka}. An outgoing arrow survives
+any $q$ erasing products, so these cannot erase all
+pressure windows of its tail. These are precisely the
+two conditions for membership in $C_q(A)$. The original
+pressure graph contains every retained arrow.
+\end{proof}
+
+The surviving set is common to all $(q,0)\in U$.
+Different arrows need not use the same supporting rows
+after deletion, but every retained arrow has a witness
+after any one common deletion.

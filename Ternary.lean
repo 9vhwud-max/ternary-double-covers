@@ -452,10 +452,26 @@ import Ternary.TreepipitNumbers
 import Ternary.RosyfinchForce
 import Ternary.BristlebirdGains
 import Ternary.CardinalWidth
+import Ternary.GumleafHard
+import Ternary.LongspurSplit
+import Ternary.BluefinchExclude
+import Ternary.WhistlerPair
+import Ternary.ClapperrailCore
+import Ternary.ScarletwingTests
+import Ternary.TailorbirdRich
+import Ternary.LittleowlEnough
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Littleowl.four_each`: common actual colour counts and opposite parity profiles
+* `Ternary.Tailorbird.strict`: eight rich axes in the robust pressure obstruction
+* `Ternary.Scarletwing.paired_pass`: transfer of the extreme cut budgets to all seven sizes
+* `Ternary.Clapperrail.core_bound`: mixed deletion regions and robust source components
+* `Ternary.Whistler.paired`: a common strict pair for a full mixed-price region
+* `Ternary.Bluefinch.excludes`: joint effective charges with an odd number of pins
+* `Ternary.Longspur.divide`: unrestricted and pinned product charges under a cut
+* `Ternary.Gumleaf.robust`: one strict pair survives both deletion lists
 * `Ternary.Cardinal.width`: every minimal source induces a strongly connected graph
 * `Ternary.Bristlebird.closed`: strict margins up to seven and two eight-axis cases
 * `Ternary.Rosyfinch.forcing`: two incoming boundary prices with product deletions

@@ -1,0 +1,41 @@
+\clearpage
+\section{One incoming pair throughout a price region}\label{app:whistler}
+
+Use the nominations and strict arrows of
+Appendix~\ref{app:gumleaf}. For $k=d-r$, let
+$P_c(q,w)=2^kq+cw$ and put
+\[
+ D_2=b_r4^k+e_r3^k,\qquad
+ D_1=(b_r-1)4^k+(e_r+1)3^k.
+\]
+A row family survives price $s$ if no erasure with
+$P_c(q,w)\le s$ suffices.
+
+\begin{theorem}\label{th:whistler}
+Let $1\le r\le8$, $|J|=r$ and $c\in\{1,2\}$.
+For nonnegative integers $s,t$ with
+\[
+        2^km+ks<D_c,\qquad rt\le s,
+\]
+some $i\notin J$ has its family of nominated leaks of
+$J$ surviving price $s$, and some $j\in J$ has the
+strict arrow $i\to j$ surviving price $t$.
+\end{theorem}
+\begin{proof}
+If the first conclusion fails, for each outside axis
+choose products and rows of total price at most $s$
+erasing its nominated leaks. Every such leak has a
+star at the nominating axis. Pin the products there
+and use the union rule. By
+Theorem~\ref{th:bluefinch} we need $2^km+ks\ge D_c$.
+If the second conclusion fails, the $r$ families
+at price at most $t$ erase all the nominated leaks
+of this same $i$ at price at most $rt$. The two kinds
+of erasures can be mixed differently at each step.
+\end{proof}
+
+For $d=10$, $r=7$, $m\le1024$, the paired price
+allows $s=179$, $t=25$. One strict pair therefore
+survives every $(q,w)$ with $8q+w\le25$, including
+three products and one extra row. Its tail survives
+the whole region $8q+w\le179$ on its nominated leaks.

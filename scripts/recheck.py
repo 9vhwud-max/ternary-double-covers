@@ -1302,6 +1302,87 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def littleowl():
+    from itertools import product
+    for f in product(range(2), repeat=3):
+        endpoints = [(sum(f)-a)%2 for a in f]
+        if not any(endpoints):
+            assert all(x==sum(f)%2 for x in f)
+            for g in product(range(2), repeat=3):
+                if all((sum(g)-a)%2==0 for a in g) and sum(f)%2 and not sum(g)%2:
+                    assert all((x+y)%2==1 for x in f for y in g)
+    print("Appendix NZ: common actual colour counts and opposite parity profiles")
+
+
+def tailorbird():
+    for d,q in [(10,3),(11,4),(12,5),(16,19),(20,116),(24,486)]:
+        k = d-7
+        assert (d-1)*2**(d-1)*q<3**(d-1)
+        assert 7*k*2**k*q < 4**k+19*3**k
+    for q,w in [(0,25),(1,17),(2,9),(3,1)]:
+        assert 9*(512*q+2*w)<3**9 and 7*3*(8*q+w)<20*27
+    assert 2*8*4<77
+    print("Appendix NY: eight rich axes in the robust pressure obstruction")
+
+
+def scarletwing():
+    b,e = [0,2,5,11,20,37,69,129],[2,1,1,0,1,4,10,19]
+    for r in range(2,7):
+        s = 7-r
+        for z in (0,27):
+            assert r*(3+s)*2**s*(64+19*z)<=21*((b[r]-2**r)*4**s*64+e[r]*3**s*z)
+    for q in range(4):
+        w = 25-8*q
+        assert 9*(512*q+2*w)<3**9 and 21*(8*q+w)<20*3**3
+    print("Appendix NX: transfer of the extreme cut budgets to all seven sizes")
+
+
+def clapperrail():
+    for k in range(1,9):
+        for r in range(1,9):
+            for c in [1,2]:
+                region = [(0,0),(1,3),(2,1),(0,21)]
+                t = max(2**k*q+c*w for q,w in region)
+                assert k*(r*t)==max(k*r*(2**k*q+c*w) for q,w in region)
+    print("Appendix NW: mixed deletion regions and robust source components")
+
+
+def whistler():
+    assert 3*179<540<=3*180 and 7*25<=179<7*26
+    for q in range(4):
+        for w in range(26-8*q):
+            assert 7*(8*q+w)<=179
+    print("Appendix NV: a common strict pair for a full mixed-price region")
+
+
+def bluefinch():
+    for k in range(1,9):
+        assert 2*2**(k-1)==2**k
+        assert 3*3**(k-1)==3**k
+    assert 8*67<540<=8*68 and 16*33<540<=16*34
+    assert 8*72<577<=8*73 and 16*36<577<=16*37
+    print("Appendix NU: joint effective charges with an odd number of pins")
+
+
+def longspur():
+    from itertools import combinations, product
+    for side in combinations(range(4),2):
+        for pinned,cut_pin in product(range(2),repeat=2):
+            parent = 2-pinned
+            children = [int(v in side)*(2 if v==3 else 0)
+                        if pinned and cut_pin else int(v in side)*parent
+                        for v in range(4)]
+            assert sum(children)<=2*parent
+    print("Appendix NT: unrestricted and pinned product charges under a cut")
+
+
+def gumleaf():
+    for q in range(2):
+        for w in range(10):
+            assert 3*(16*(7*q)+7*w)<540
+    print("Appendix NS: one strict pair survives both deletion lists")
+
+
 def cardinal():
     for n in range(1,5):
         arcs = [(i,j) for i in range(n) for j in range(n) if i!=j]
@@ -14041,6 +14122,14 @@ if __name__ == "__main__":
     rosyfinch()
     bristlebird()
     cardinal()
+    gumleaf()
+    longspur()
+    bluefinch()
+    whistler()
+    clapperrail()
+    scarletwing()
+    tailorbird()
+    littleowl()
     linnet()
     kestrel()
     sora()

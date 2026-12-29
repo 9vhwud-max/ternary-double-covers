@@ -1,0 +1,41 @@
+\clearpage
+\section{Opposite directions on the same double star}\label{app:littleowl}
+
+For distinct axes $i,j$ and letter $v$, let $B_{ijv}$
+consist of the actual occurrences with pair missing $v$
+at $i$ and a singleton at $j$, with those axes projected
+out. Pad both axes by the singleton $\{0\}$ and write
+$N_{ijv}$ for the resulting mark count. On a window
+starred at both axes the padding letters are immaterial.
+
+\begin{theorem}\label{th:littleowl}
+On every strict witness of $i\to j$, simultaneously
+for all letters $v,u$,
+\[
+               N_{ijv}\equiv1,\qquad N_{jiu}\equiv0
+                         \pmod 2.
+\]
+If the arrow survives $(q,w)$ deletions, every
+$B_{ijv}$ has more than $q$ occurrences. Moreover any
+list whose mark parity agrees with $N_{ijv}+N_{jiu}$
+on the double star except for at most $w$ rows
+also has more than $q$ occurrences.
+\end{theorem}
+\begin{proof}
+On an unmarked window starred at $i$, each pair colour
+at $i$ has the common parity given by the pressure
+test. When $j$ is also starred, only its singletons
+enter that count. Interchange $i,j$ and use strictness.
+Both the forward list and any list representing the sum
+must therefore mark every remaining witness, which the
+deletion hypothesis forbids at size at most $q$.
+\end{proof}
+
+It follows that at $m\le2^d$ the graph joining $i$ to
+$j$ when $|B_{ijv}|\ge4$ for all three colours has a
+strongly connected set of at least eight axes in
+$C_3(A)$. The same destination $j$ now works for all
+four occurrences in each colour, rather than just for
+one occurrence of each. This is a statement about
+projections of the original list, not boxes added to
+repair a descendant.

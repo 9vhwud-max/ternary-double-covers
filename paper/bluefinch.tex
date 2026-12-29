@@ -1,0 +1,34 @@
+\clearpage
+\section{Joint repair with unequal product fees}\label{app:bluefinch}
+
+\begin{theorem}\label{th:bluefinch}
+For $J$ of size $r$ and $k=d-r$, erase a family of
+rows by a certificate of charge $a$ from
+Appendix~\ref{app:longspur}, and $w$ further rows individually.
+If no leak of $J$ survives, then
+\begin{align*}
+ 2^k(m+a)+2w &\ge b4^k+e3^k,\\
+ 2^k(m+a)+w  &\ge (b-1)4^k+(e+1)3^k
+\end{align*}
+for the floors of Theorem~\ref{th:rosyfinch}.
+In particular, $q$ pinned products and $q'$ ordinary
+products can be charged at $a=q+2q'$.
+\end{theorem}
+\begin{proof}
+Take four children as in Theorem~\ref{th:rosyfinch}.
+A leak in a child lifts to a leak upstairs since all
+line tests in $J$ are preserved. Pass the individual
+rows to their unique children and pass the erasure
+certificate by Lemma~\ref{lem:longspur}. The sum of
+the child charges plus list lengths is at most
+$2(m+a)$. At a leaf, twice the length of the list
+needed to repair the certificate is at most the charge.
+Use the two repairs for individual rows on leaves
+reached by a star cut, and the exact floor on all-letter
+leaves. The same induction gives both formulas.
+\end{proof}
+
+For example, in dimension ten, $m\le1024$, any seven
+axes require both $8a+w\ge540$ and $8a+2w\ge577$.
+At $w=0$ the latter is stronger, ruling out $72$
+pinned products, compared with $36$ ordinary products.

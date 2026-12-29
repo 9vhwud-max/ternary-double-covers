@@ -1,0 +1,43 @@
+\clearpage
+\section{Only two cuts need testing}\label{app:scarletwing}
+
+Suppose $d=7+k$, $k\ge3$, and $m\le2^d$. Define
+$U_2$ and $U_1$ by the common first condition
+\[
+ (d-1)(2^{d-1}q+2w)<3^{d-1}
+\]
+and the respective second conditions
+\begin{align*}
+ U_2:&\quad 7k(2^kq+2w)<4^k+19\cdot3^k,\\
+ U_1:&\quad 7k(2^kq+w)<20\cdot3^k.
+\end{align*}
+
+\begin{theorem}\label{th:scarletwing}
+Both regions pass the seven tests of
+Theorem~\ref{th:clapperrail} for $h=7$.
+\end{theorem}
+\begin{proof}
+The common condition pays the one-axis price.
+The last conditions are the two seven-axis prices.
+In the middle use the direct price throughout.
+Write $r=7-s$, $2\le r\le6$, and
+$G_r(t)=(b_r-2^r)4^t+e_r3^t$.
+For either last price $c$,
+\begin{align*}
+ 21r(k+s)(2^{k+s}q+2w)
+ &\le r(3+s)2^s\cdot7k(2^kq+cw)\\
+ &<r(3+s)2^s(4^k+19\cdot3^k)\\
+ &\le21G_r(k+s).
+\end{align*}
+The first line uses $3(k+s)\le(3+s)k$ and $s\ge1$.
+For the second line use $3^k\le4^k$. To check the last
+line divide by $4^k$. The difference is affine in
+$(3/4)^k$, hence it suffices to check $0$ and
+$27/64$ for each of the five values of $r$.
+Finally $2^{k+s}m\le2^r4^{k+s}$, as required.
+\end{proof}
+
+At $d=10$ the paired region includes $8q+w\le25$.
+Each of the two regions uses one graph for all seven
+cut sizes. The graphs for the two regions need not
+have the same source components.

@@ -1,0 +1,39 @@
+\clearpage
+\section{A fixed pair across the cut}\label{app:gumleaf}
+
+At each unmarked window nominate any nonempty subset
+of the pressure axes. A row gives a \emph{strict} arrow
+$i\to j$ if $i$ is nominated, $j$ is starred and
+$j$ is not under pressure, even before the nominations.
+Call a family of rows $(q,w)$-resistant if it cannot
+be erased by $q$ marking products and $w$ individual rows.
+
+Write $R(d,r,m,q,w)$ if either inequality in
+Theorem~\ref{th:rosyfinch}, with the floors from
+Appendix~\ref{app:treepipit}, fails. This is a numerical
+test, not a condition on which rows are erased.
+
+\begin{theorem}\label{th:gumleaf}
+Take $1\le r\le8$, a fixed $r$-set $J$, $k=d-r$.
+Suppose $R(d,r,m,kt,kv)$ holds. Then there is an
+$i\notin J$ for which the leaks of $J$ nominating $i$
+are $(t,v)$-resistant. For this same $i$, if $rq\le t$
+and $rw\le v$, some $j\in J$ has a $(q,w)$-resistant
+family of strict arrows $i\to j$.
+\end{theorem}
+\begin{proof}
+Otherwise, in the first assertion, combine one erasure
+certificate for each of the $k$ outside axes.
+Every leak nominates at least one outside axis.
+The resulting list erases all leaks within the forbidden
+budget. For the second assertion, combine certificates
+for the $r$ possible destinations. Every leak nominating
+$i$ gives a strict arrow to at least one of them.
+\end{proof}
+
+The endpoints are chosen before the deleting lists,
+not just after deletions. For example, at $d=10$,
+$m\le1024$, $r=7$, the paired price permits
+$3(16t+v)<540$. Taking $t=7$, $v=63$ gives one
+strict pair that survives a product and nine additional
+individual erasures simultaneously.
