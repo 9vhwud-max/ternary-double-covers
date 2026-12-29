@@ -1,0 +1,42 @@
+\clearpage
+\section{Price at every test box in the original coordinates}\label{app:kiwi}
+
+Let $L$ be any partial double, $b$ any test box,
+$k=|P_b|$, $D=D_b$ as in Appendix~\ref{app:wryneck},
+and $n$ the number of occurrences meeting $b$.
+In particular $n=\deg b+1$ when $b$ is an occurrence.
+\begin{theorem}\label{th:kiwi}
+For every nonnegative integer $q$ one has
+\[
+ n\le (q+1)\max(1,D)+H_q(k),
+\]
+where $H_q$ is the recursion of Appendix~\ref{app:citrilfinch}.
+For an actual occurrence we also have
+\[
+ \begin{aligned}
+ k>0&\quad\Longrightarrow\quad n\le(2k+1)\max(1,D),\\
+ D>0&\quad\Longrightarrow\quad
+ n\le (2(k-j)+1)D+2(3/2)^j\qquad(0\le j\le k).
+ \end{aligned}
+\]
+For example, when $k=10$ a degree above $31$ forces
+at least three neighbours to lose a pair position of $b$.
+\end{theorem}
+\begin{proof}
+Use the completed list $L[b]$ of Appendix~\ref{app:sunangel}.
+Split it according to the \emph{original} contacts, keeping
+multiplicities even if different contacts complete to the
+same box. Drop the singleton coordinates by the common
+chart of Appendix~\ref{app:orangechat}. The two parts have
+lengths $n-D,D$. By the chart identity, their combined
+multiplicity is even. Each contact in the first part was
+only restricted by completion, so their combined good
+multiplicity is still at most two.
+
+When $D>0$, apply Theorem~\ref{th:citrilfinch} and add $D$.
+Otherwise the all-pair list itself is a partial double
+and $n\le M(k)\le q+1+H_q(k)$. At $k=10$ take $q=10$,
+with $H_{10}(10)=10$.
+\end{proof}
+This counts distinct occurrences, not the total number of
+positions lost over all neighbours.

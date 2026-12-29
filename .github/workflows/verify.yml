@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14680
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14733
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2459,8 +2459,21 @@ jobs:
           grep -Fxq "'Ternary.Weaverbird.cell_triangle' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Weaverbird.local_pair' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Whitecap.letters' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 17118
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17118
+          grep -Fxq "'Ternary.Bluegill.flat_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Citrilfinch.base_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Citrilfinch.flat_zero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Kiwi.adjoining' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Orangechat.chart' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Orangechat.transfer' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.in_pairs' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.from_pairs' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.shrink_pure' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.part_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.coordinate' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Roughleg.same_omit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Sunangel.table' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 17184
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17184
 
   independent-checks:
     runs-on: ubuntu-latest

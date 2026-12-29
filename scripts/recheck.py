@@ -1302,6 +1302,87 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def kiwi():
+    def offset(k,q):
+        v=0
+        for j in range(k+1):
+            m=2 if not j else 2*j+(j in (1,4))
+            v=max(m if q==0 else m-q-1,3*v//2)
+        return v
+    assert offset(10,10)==10 and 2*11+10-1==31
+    assert [min((q+1)*t+offset(10,q)-1 for q in range(21)) for t in range(1,5)]==[19,31,41,49]
+    print("Appendix RY: neighbourhood bounds at every test box in the original coordinates")
+
+
+def citrilfinch():
+    def price(k,q):
+        u=0
+        for j in range(k+1):
+            peak=2 if j==0 else 2*j+int(j in (1,4))
+            u=max(peak if q==0 else peak-1-q,3*u//2)
+        return u
+    assert [min(price(10,q)+b*q for q in range(21)) for b in range(1,5)]==[19,30,39,46]
+    for k in range(1,22):
+        assert price(k,2*k)==0
+        for q in range(2*k+1):
+            assert 2*price(k,q)+1>=3*price(k-1,q)
+    print("Appendix RX: the joint dimension and exception bound for all-pair lists")
+
+
+def bluegill():
+    for k in range(25):
+        assert k*2**k<=3**k
+        for b in range(1,26):
+            cap=min(2*3**k//2**k,(2*k+1 if k else 2)-b%2)
+            for j in range(k+1):
+                assert 2**j*cap<=2**j*2*(k-j)*b+2*3**j
+    print("Appendix RW: the interpolation estimate for a constant list of exceptions")
+
+
+def roughleg():
+    from itertools import product
+    for k in range(1,5):
+        for a,b in product(product(range(3), repeat=k),repeat=2):
+            if a==b: continue
+            i=next(i for i in range(k) if a[i]!=b[i])
+            sizes=[(a[i]!=v)+(b[i]!=v) for v in range(3)]
+            assert min(sizes)>0 and sum(sizes)==4
+    print("Appendix RV: simultaneous slicing of capped and exceptional all-pair lists")
+
+
+def orangechat():
+    cap=lambda k:1 if k==0 else 2*k if k in (1,4) else 2*k-1
+    assert [cap(k) for k in range(7)]==[1,2,3,5,8,9,11]
+    for a in range(1,25):
+        for b in range(1,25):
+            assert cap(a)+cap(b)-1<=cap(a+b)
+    print("Appendix RU: the all-pair order spectrum at a single centre with at most one exceptional neighbour")
+
+
+def wryneck():
+    for d in range(40):
+        for n in (0,2):
+            for m in range(0,n+d+1,2):
+                assert m<=2+2*(d//2)
+                if d<=1: assert m in (0,2)
+    print("Appendix RT: a centre-wise multiplicity bound and the exact simplicial criterion")
+
+
+def sunangel():
+    from itertools import product
+    U=set(range(3))
+    sides=[{i for i in U if m>>i&1} for m in range(1,7)]
+    for b,c in product(sides,repeat=2):
+        if not b&c:
+            continue
+        a=b if len(b)==1 else c if len(c)==2 else c|(U-b)
+        assert a&b==c&b and len(a)==len(b)
+        for i in U:
+            x=U if len(b)==2 and i not in b else {i}
+            assert len(b&c&x)%2==int(i in a)
+    print("Appendix RS: a parity-preserving same-key completion at any test box, retaining every original cell")
+
+
 def greenfinch():
     for r in range(1000):
         p=min(840+420*r,1260+210*r,1680+105*r)
@@ -15382,6 +15463,13 @@ if __name__ == "__main__":
     millbird()
     needletail()
     greenfinch()
+    sunangel()
+    wryneck()
+    orangechat()
+    roughleg()
+    bluegill()
+    citrilfinch()
+    kiwi()
     linnet()
     kestrel()
     sora()

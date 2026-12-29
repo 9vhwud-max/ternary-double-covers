@@ -556,10 +556,24 @@ import Ternary.HoneyguideCredits
 import Ternary.MillbirdClass
 import Ternary.NeedletailConnected
 import Ternary.GreenfinchReduced
+import Ternary.SunangelCenter
+import Ternary.WryneckClique
+import Ternary.OrangechatCharge
+import Ternary.RoughlegSpread
+import Ternary.BluegillScale
+import Ternary.CitrilfinchFrontier
+import Ternary.KiwiDegree
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kiwi.ten`: neighbourhood bounds at every test box in the original coordinates
+* `Ternary.Citrilfinch.exact_slope`: the joint dimension and exception bound for all-pair lists
+* `Ternary.Bluegill.flat_rate`: the interpolation estimate for a constant list of exceptions
+* `Ternary.Roughleg.spreading`: simultaneous slicing of capped and exceptional all-pair lists
+* `Ternary.Orangechat.charge`: the all-pair order spectrum at a single centre with at most one exceptional neighbour
+* `Ternary.Wryneck.detect`: a centre-wise multiplicity bound and the exact simplicial criterion
+* `Ternary.Sunangel.center`: a parity-preserving same-key completion at any test box, retaining every original cell
 * `Ternary.Greenfinch.necessary`: the reduced mixed-cover obstruction at 71e at least 180s plus 315, with additional closed credits
 * `Ternary.Needletail.mixed`: the connected ordinary mean-degree threshold of 360 over 71 without a maximum-degree bound
 * `Ternary.Millbird.class_bound`: directional pricing at seventy units of imbalanced incidence instead of eighty-four

@@ -1,0 +1,33 @@
+\clearpage
+\section{Collapse of coincident exceptions}\label{app:bluegill}
+
+Keep the two lists and hypotheses of Appendix~\ref{app:roughleg}.
+\begin{lemma}\label{lem:bluegill}
+Always $2^k a\le 2\cdot 3^k$. If $b>0$ and all entries of $B$
+coincide, then
+\[
+ a+(b\bmod 2)\le 2k+1\quad(k>0),
+ \qquad
+ 2^j a\le 2^j\cdot 2(k-j)b+2\cdot 3^j
+                \quad(0\le j\le k).
+\]
+\end{lemma}
+\begin{proof}
+Each good entry covers $2^k$ points and each point has
+at most two good hits. For coincident exceptions, cancel
+equal pairs within $B$. The list now has even multiplicity
+at most three, hence at most two. For $k>0$ the size
+bound in Appendix~\ref{app:tilia} gives the first assertion
+about coincident exceptions, also trivial for an empty
+remaining list.
+
+For $j=k$ use the volume bound. If $j<k$ we have
+$a\le 2(k-j)b+2j$: for $b=1$ use $a\le 2k$, while for
+$b\ge 2$ the right hand side is at least $2k+2$.
+Finally $2^j j\le 3^j$, by checking $j=0,1,2$ and using
+$2(j+1)\le 3j$ thereafter.
+\end{proof}
+
+Only the parity of the exceptional multiplicity was used;
+in particular the original combined list need not be a
+partial double cover.

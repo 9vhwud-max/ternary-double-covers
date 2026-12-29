@@ -1,0 +1,43 @@
+\clearpage
+\section{A degree spectrum controlled by local pair dimension}\label{app:orangechat}
+
+For an actual occurrence $b$ in a partial double cover
+write $r_b=\deg b$, $k=|P_b|$, and keep $D_b$ from
+Appendix~\ref{app:wryneck}.
+\begin{theorem}\label{th:orangechat}
+If $D_b\le1$, the all-pair spectrum of
+Theorem~\ref{th:tilia} contains a triple $(k,r_b+1,t)$.
+In particular
+\[
+ r_b\le
+ \begin{cases}
+ 1 & k=0,\\
+ 2k & k=1,4,\\
+ 2k-1 & \text{otherwise}.
+ \end{cases}
+\]
+The completed support also satisfies
+\[
+ 28\beta(L[b])+(36+P_{(r_b-1)\bmod7})T
+                     \le 32(r_b+1)T
+\]
+with the seven corrections of Appendix~\ref{app:tilia}.
+\end{theorem}
+\begin{proof}
+The list $L[b]$ is a partial double with $r_b+1$ entries
+and key that of $b$. Drop precisely the singleton slots.
+All entries have the same fixed letters there. Inserting
+those letters back into a test point of the $k$-cube
+preserves each hit, so the projected list remains a partial
+double. It has only pair sides. Apply the spectrum theorem
+and its size bound. Apply the panel estimate of
+Appendix~\ref{app:bluethroat} before dropping the
+singleton slots to obtain the last inequality.
+\end{proof}
+
+These are local conclusions. The physical neighbours can
+have different keys and the original component need not be
+a clique. A larger degree than the displayed cap requires
+at least two distinct neighbour occurrences losing a pair
+position of $b$, not just two lost positions on one
+neighbour.

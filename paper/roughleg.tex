@@ -1,0 +1,33 @@
+\clearpage
+\section{Slicing the good and exceptional completions together}\label{app:roughleg}
+
+Let $A$ and $B$ be two lists of all-pair boxes on $k$ axes.
+We ask only that
+\[
+ m_A(p)\le2,\qquad m_A(p)+m_B(p)\equiv0\pmod2
+ \quad\text{at every physical point }p.
+\]
+Here $m$ denotes covering multiplicity. Thus a point covered
+by many entries of $B$ is allowed. Both lists are restricted
+at the \emph{same} physical letter and projected away from
+the chosen axis. Write $a_v,b_v$ for the resulting list
+lengths and $a,b$ for the original lengths.
+\begin{lemma}\label{lem:roughleg}
+Every such slice again satisfies the two displayed conditions,
+and
+\[
+ \sum_{v=0}^2 a_v=2a,\qquad \sum_{v=0}^2 b_v=2b.
+\]
+If two entries of $B$ differ, there is a single axis on
+which all three $b_v$ are positive.
+\end{lemma}
+\begin{proof}
+Reinserting the letter into a test point recovers both
+multiplicities. Each entry survives for exactly two
+letters. Take an axis on which the two exceptional boxes
+differ: their sides miss different letters, so their
+union contains all three.
+\end{proof}
+This choice will allow a recursion without a separate
+estimate for exception-free children. It does not require
+the exceptional boxes to be distinct as a list.

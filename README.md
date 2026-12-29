@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[实际盒邻域的补全与整数定价](Ternary/KiwiDegree.lean)**：把测试盒遇到的全部交叠单元一次补成同键的偶重盒族。允许任意多个邻居丢失测试盒的双元素轴，按实际邻居数和双元素轴数联合估计。十个双元素轴的中心若度数超过 31，至少三个邻居必须丢失双元素轴。该定理不假设连通分量是完全图，也不排除所有高密度反例。[补全](paper/sunangel.tex) · [整数递推](paper/citrilfinch.tex) · [度数估计](paper/kiwi.tex)
+
 **[排除五顶点分量与方向定价](Ternary/GreenfinchReduced.lean)**：约化混合覆盖的每个非空普通分量至少有六个顶点。五点将强制全部有向深度等于二，但同一键类中每条边至多有一个周长六的补全。另证一个外部盒在整个下层键类上的联合容量。普通盒平均度门槛从 $86/17$ 提高到 $360/71$；任一反例都能在原维数内约化为满足 $71e_A\ge180s+315$ 的反例，其中 $s$ 为普通盒数。**更稠密的情形尚未解决。** [精确切割成本](paper/redbird.tex) · [五点排除](paper/beecreeper.tex) · [方向定价](paper/millbird.tex) · [必要条件](paper/greenfinch.tex)
 
 **[部分支撑与跨分量补偿](Ternary/BarnowlDensity.lean)**：对每个点覆盖零次或两次的盒族，若有 $m$ 个盒、$e$ 对相交，$\beta$ 个窗口与支撑区域相交于奇数个点，则 $9\beta\le2^d(4m+2e)$，无需覆盖补集。在总成本不增下取普通盒最少的混合覆盖，设普通盒数 $s$、掩码数 $p$、闭类顶点数 $b$。证明 $s+p+\delta\le2^d$ 时必有 $430s+756\delta+36b\le170e_A$。因此约化后普通图平均度不超过 $86/17$ 即足够，不要求连通。**一般高平均度情形尚未解决。** [部分支撑](paper/sandgrouse.tex) · [闭类补偿](paper/quailthrush.tex) · [独立集替换](paper/coucal.tex) · [约化判据](paper/barnowl.tex)
@@ -47,6 +49,34 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 实际盒族的任意邻域（[附录 RY](paper/kiwi.tex)）
+
+对任意测试盒 $b$，设 $k$ 是其双元素轴数，$D$ 数相交而丢失至少一个双元素轴的盒子。相交盒数不超过 $(q+1)\max(1,D)+H_q(k)$，对每个非负整数 $q$ 同时成立。$k=10$ 时，度数超过 31 必有至少三个例外邻居。[原坐标模型](Ternary/KiwiRealise.lean) · [度数约束](Ternary/KiwiDegree.lean)
+
+## 任意例外盒的维数定价（[附录 RX](paper/citrilfinch.tex)）
+
+任意 $b>0$ 个例外盒、$a$ 个好盒满足 $a\le 2(k-j)b+2(3/2)^j$，还可用整数斜率递推取更小的上界。十维 $b=1,2,3,4$ 时分别得到 $19,30,39,46$，没有假定这些上界能达到。[插值](Ternary/CitrilfinchTriple.lean) · [整数斜率](Ternary/CitrilfinchFrontier.lean)
+
+## 同形例外消去（[附录 RW](paper/bluegill.tex)）
+
+所有例外盒相同时，成对消掉它们后逐点重数既是偶数又至多三，所以剩余盒族是部分双覆盖。[证明](Ternary/BluegillFlat.lean) · [插值式](Ternary/BluegillScale.lean)
+
+## 好盒与例外盒联合切片（[附录 RV](paper/roughleg.tex)）
+
+只要求好盒的逐点重数不超过二、总重数为偶数。两例外盒不同时，存在同一坐标令三个子问题均有例外盒，且两组盒数分别按二倍守恒。[切片](Ternary/RoughlegSlices.lean) · [选择坐标](Ternary/RoughlegSpread.lean)
+
+## 由局部双元素轴数给出度数上限（[附录 RU](paper/orangechat.tex)）
+
+记 $k$ 为中心盒的双元素轴数。至多一个邻居损失其双元素轴时，中心度数加一必须属于恰好 $k$ 维的全双元素侧谱。故度数在 $k=0$ 时至多一，$k=1,4$ 时至多 $2k$，其他情形至多 $2k-1$。这里既不要求整座分量完全，也不要求邻居同键。[Lean](Ternary/OrangechatOrder.lean)
+
+## 允许邻域中有一个邻居损失双元素轴（[附录 RT](paper/wryneck.tex)）
+
+对一个中心 $b$，只数与它相交且至少损失一个双元素轴的邻居，记作 $D_b$。补全重数处处至多 $2+2\lfloor D_b/2\rfloor$；因此 $D_b\le1$ 即为部分双覆盖。对真实顶点，$D_b=0$ 等价于邻居两两相交。[重数](Ternary/WryneckDrop.lean) · [等价](Ternary/WryneckClique.lean)
+
+## 任意邻域的统一补全（[附录 RS](paper/sunangel.tex)）
+
+任选测试盒 $b$，把每个非空交叠单元补成与 $b$ 同键的盒子。新列表在 $b$ 内保留每个交叠单元及原重数，且在整个立方体上重数都是偶数。一般情形还不能断言补全后的重数至多为二。[逐点恒等式](Ternary/SunangelRecover.lean) · [偶性](Ternary/SunangelGraft.lean)
 
 ## 不要求连通的统一密度障碍（[附录 RR](paper/greenfinch.tex)）
 
@@ -3125,7 +3155,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17118 个声明的公理依赖。14680 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，516 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1115 个仅用 `propext`，12 个仅用 `Quot.sound`，623 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17184 个声明的公理依赖。14733 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，519 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1123 个仅用 `propext`，12 个仅用 `Quot.sound`，625 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3152,6 +3182,20 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix RY](paper/kiwi.tex) turns [completed lists](Ternary/KiwiSplit.lean) into [bounds at arbitrary test boxes](Ternary/KiwiRealise.lean) and [degree obstructions](Ternary/KiwiDegree.lean).
+
+[Appendix RX](paper/citrilfinch.tex) gives [a family of integer prices](Ternary/CitrilfinchFrontier.lean) as well as [a closed-form bound](Ternary/CitrilfinchTriple.lean) with arbitrary exceptions.
+
+[Appendix RW](paper/bluegill.tex) combines [parity cancellation](Ternary/BluegillFlat.lean) and [interpolation](Ternary/BluegillScale.lean) for coincident exceptions.
+
+[Appendix RV](paper/roughleg.tex) introduces an [even list with exceptions](Ternary/RoughlegModel.lean) and its [splitting axis](Ternary/RoughlegSpread.lean).
+
+[Appendix RU](paper/orangechat.tex) deduces [a degree spectrum in the local dimension of one box](Ternary/OrangechatOrder.lean).
+
+[Appendix RT](paper/wryneck.tex) proves [a partial double even with one neighbour losing pair positions](Ternary/WryneckDrop.lean).
+
+[Appendix RS](paper/sunangel.tex) turns [any neighbourhood into an even list of a single key](Ternary/SunangelGraft.lean).
 
 [Appendix RR](paper/greenfinch.tex) proves [the reduced mean-degree threshold and its additive margin](Ternary/GreenfinchReduced.lean).
 

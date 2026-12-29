@@ -1,0 +1,39 @@
+\clearpage
+\section{Turn every neighbourhood into a single-key even list}\label{app:sunangel}
+
+Fix any test box $b$, not necessarily in a partial
+double cover $L$. For each occurrence $c$ meeting $b$,
+replace $c$ by a box $\widehat c$ with the key of $b$:
+keep the singleton sides of $b$, keep the pair sides
+of $c$ on $P_b$, and when $b_i$ is a pair and $c_i$
+is a singleton, add to $c_i$ the letter missing from
+$b_i$. Drop the occurrences missing $b$ altogether.
+Denote the list by $L[b]$.
+
+\begin{theorem}\label{th:sunangel}
+Every $L[b]$ has even multiplicity at every point.
+On $b$ its multiplicities agree with those of $L$, and
+all individual cells $b\cap c=b\cap\widehat c$ and
+depths $r_{bc}=r_{b\widehat c}$ are unchanged.
+If $b$ occurs in $L$, then $L[b]$ has $\deg b+1$
+entries including $b$, and covers $b$ exactly twice.
+\end{theorem}
+\begin{proof}
+For a point $p$ form the window $x$ by turning $p_i$
+into a star precisely when $b_i$ is a pair omitting
+$p_i$. Then
+\[
+        {\bf1}_{\widehat c}(p)=|x\cap b\cap c|\bmod2 .
+\]
+Indeed on a star the side of $b\cap c$ is odd exactly
+when the pair of $b$ was cut, which is exactly when
+the new side contains the missing letter. All other
+coordinates are point tests. Sum over $c$; the right
+side has even sum because the total multiplicity of
+$L$ on $x\cap b$ is even. The other assertions follow
+coordinate by coordinate from the construction.
+\end{proof}
+
+The completion can increase multiplicities outside
+$b$. The assertion is evenness, not a bound of two
+on these new multiplicities.

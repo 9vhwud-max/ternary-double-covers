@@ -1,0 +1,42 @@
+\clearpage
+\section{When a completed neighbourhood is a partial double}\label{app:wryneck}
+
+Let $D_b$ be the number of occurrences meeting $b$
+that have a singleton side at some position where
+$b$ has a pair. Each such occurrence counts only once,
+irrespective of how many such coordinates it has.
+Call an occurrence simplicial if its neighbours are
+pairwise adjacent.
+
+\begin{theorem}\label{th:wryneck}
+In any partial double cover, at every point $p$,
+\[
+ n_{L[b]}(p)\le n_L(p)+D_b,\qquad
+ n_{L[b]}(p)\le 2+2\lfloor D_b/2\rfloor.
+\]
+In particular $D_b\le1$ makes $L[b]$ a partial
+double. For an actual occurrence $b$ we have
+\[
+                    D_b=0\quad\Longleftrightarrow\quad
+                     b\text{ is simplicial}.
+\]
+\end{theorem}
+\begin{proof}
+On every contact not counted in $D_b$ the completion of
+Appendix~\ref{app:sunangel} is a restriction of the old
+box: the only change is pinning singleton letters as in
+Appendix~\ref{app:treefinch}. On the other contacts an
+extra hit costs one. This proves the first inequality;
+evenness and $n_L\le2$ give the second.
+
+When $D_b=0$, all those restricted boxes have the same
+key. They therefore meet pairwise, so their originals
+do as well. Conversely a contact counted in $D_b$ gives
+a missing edge within the neighbourhood by
+Appendix~\ref{app:whitecap}.
+\end{proof}
+
+The allowance of one contact is local to the centre.
+In particular, no relation is required between the
+positions lost at different centres and the original
+graph need not be a disjoint union of cliques.

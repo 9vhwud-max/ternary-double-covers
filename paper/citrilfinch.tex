@@ -1,0 +1,50 @@
+\clearpage
+\section{A dimension--exception tradeoff without any locality assumption}\label{app:citrilfinch}
+
+Keep the model of Appendix~\ref{app:roughleg}; assume $b\ge1$.
+Write $M(0)=2$, $M(1)=3$, $M(4)=9$ and $M(k)=2k$
+at all other dimensions. For every integer $q\ge0$ set
+\[
+ U_q(k)=
+ \begin{cases}
+ M(k)&q=0,\\
+ (M(k)-1-q)_+&q>0,
+ \end{cases}
+ \qquad H_q(0)=U_q(0),
+\]
+\[
+ H_q(k+1)=\max\left\{U_q(k+1),
+                  \left\lfloor\tfrac32 H_q(k)\right\rfloor\right\}.
+\]
+\begin{theorem}\label{th:citrilfinch}
+For arbitrary exceptional lists, with no multiplicity cap on
+them, we have simultaneously
+\[
+ a\le qb+H_q(k)\quad(q\ge0),\qquad
+ a\le 2(k-j)b+2(3/2)^j\quad(0\le j\le k).
+\]
+Also $a\le 2kb$ for $k>0$.
+\end{theorem}
+\begin{proof}
+Induct on $k$. For identical exceptions,
+$a+(b\bmod2)\le M(k)$ by pair cancellation and the spectrum.
+If $q>0$, then $qb+(b\bmod2)\ge q+1$, giving the required
+offset. The second bound follows from
+Lemma~\ref{lem:bluegill}. This covers dimension zero.
+
+Otherwise choose the common axis of
+Lemma~\ref{lem:roughleg}. All three children have positive
+exception counts. Adding their first inequalities gives
+$2a\le2qb+3H_q(k-1)$, including the desired rounding.
+For $j>0$ apply the second inequality with $j-1$ to
+all children; dividing their sum by two gives exactly the
+claimed bound. For $j=0$ use the child estimates at zero:
+$a\le2(k-1)b+3\le2kb+2$.
+
+Finally for $k>0$ the case $b=1$ follows by cancellation
+and $M(k)\le2k+1$. For $b\ge2$ take $j=1$.
+\end{proof}
+
+For example at $k=10$ and $b=1,2,3,4$ the integer prices
+give $a\le19,30,39,46$, respectively. These numbers are
+upper bounds, not claims of attainability.
