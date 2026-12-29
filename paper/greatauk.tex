@@ -1,0 +1,42 @@
+\clearpage
+\section{Three distinct symbols among actual losses}\label{app:greatauk}
+
+Use the single failed step $(A,M)$ of
+Appendix~\ref{app:bullfinch}. In particular the
+nonpoint tests hold and the induction bounds hold on
+proper descendants. Use the hot path and $Z_1(X)$
+of Appendix~\ref{app:firefinch}.
+
+\begin{theorem}\label{th:greatauk}
+For every valid nonempty hot path $X$, the set $Z_1(X)$
+contains three windows taking pairwise distinct symbols
+at some one free position. Every single-star assignment
+on a mixed coordinate is hot. Thus each mixed $i$ has
+three actual pressure windows, unmarked also by the
+masks, each with another star, witnessing this variation
+on a coordinate different from $i$.
+\end{theorem}
+
+\begin{proof}
+If each coordinate takes at most two symbols on
+$Z_1(X)$, choose one side marking both at each
+coordinate. This is possible since the six sides mark
+the six two-element subsets of the four symbols.
+Repeated symbols or a missing constraint present no
+difficulty. The product marks all of $Z_1(X)$,
+contradicting the one-box obstruction. Variation must
+be on a free axis.
+
+For the second assertion take the block of all mixed
+coordinates. This block is closed since the endpoint
+of a pressure arrow has an ordinary singleton. Apply
+Appendix~\ref{app:bullfinch} and the single-star
+discount of Appendix~\ref{app:goldeneye}. Removing
+the shift gives $a+m+2\le 2^{d-1}$. As $a>0$ this
+is hotness. With just one star prescribed, odd assigned
+pressure means pressure on that very axis.
+\end{proof}
+
+The extra stars in the three windows need not be at the
+same coordinate. The witnesses above use the same mask
+list for all choices of the mixed coordinate.

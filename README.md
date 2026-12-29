@@ -28,6 +28,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 去掉缺少共同未命中见证的箭头后，仍有至少四轴强连通核心（[附录 MP](paper/puffleg.tex)）
+
+如果存在大小不超过 $2^d$ 的精确双覆盖，那么在附录 LV 得到的同一失败实例中，即使删除所有缺少普通盒与掩码同时零命中见证的压力箭头，原来的至少五轴封闭强连通块里仍有至少四轴的封闭强连通子集。四轴是对**更小的图**的下界，不能当作原图的五轴界有数值提高。[Lean 证明](Ternary/PufflegHub.lean)
+
+## 两箭头汇聚的三元组必有出口（[附录 MO](paper/sunbittern.tex)）
+
+若实际未命中压力图中两个不同顶点同时指向同一轴，三者中必有一个指向三元组外。证明只用孙切片上一个单位的活跃增益，不再要求两个单位。[Lean 证明](Ternary/SunbitternMore.lean)
+
+## 只保留实际未命中压力箭头，仍须留下两个不同目标（[附录 MN](paper/monkbird.tex)）
+
+删掉所有没有掩码零命中见证的压力箭头后，任意封闭集内从任一混合轴出发，仍可只增添星号，得到一条高短缺路径。它的实际损失窗口没有共同自由星号，集内至少还有两个不同的未指定目标。[Lean 证明](Ternary/MonkbirdExit.lean)
+
+## 最后一个高短缺切片的全部方向同时受限（[附录 MM](paper/crossbill.tex)）
+
+从任一混合轴的星号出发，不断延伸到带活跃修正的短缺至少为 3、再也无法延伸而保持该性质的路径。此时短缺只能是 3 或 4，而且**每个自由轴**的四个子短缺都在 0 到 2 之间，至少两个恰为 2。[Lean 证明](Ternary/CrossbillBranches.lean)
+
+## 每个混合轴都迫使实际损失窗口出现三种不同符号（[附录 ML](paper/greatauk.tex)）
+
+同一失败实例中，每个混合轴都有三个实际受压窗口，普通盒和掩码均未命中，每个窗口都另含星号，且在同一个其他坐标上取三个两两不同的符号。这比只排除覆盖整个压力集的单盒修复更强。[Lean 证明](Ternary/GreataukAxis.lean)
+
+## 联合修复只须覆盖奇数次翻转的窗口（[附录 MK](paper/firefinch.tex)）
+
+任意切片是否修复成功，等价于新增掩码是否覆盖所有同时未命中且受压次数为奇数的相应窗口。计费只算新增掩码中的存活者。带活跃修正的短缺至少为 3 时，任何一个盒子都不足以修复残余非点测试。[Lean 证明](Ternary/FirefinchAvoid.lean)
+
+## 多轴同时切片：测试丢失的充要条件（[附录 MJ](paper/crake.tex)）
+
+无须封闭性，也不要求切片内普通盒全部消失。原本通过测试的窗口，在完成任意给定的切片后失效，当且仅当普通盒和掩码都未命中它，且**已切星号中受压方向数为奇数**。中间步骤失效也可在后续恢复；两次翻转恰好抵消。两种测试层级的预算都能用这个原维数判据验证。[Lean 证明](Ternary/CrakeLoss.lean)
+
+## 不用低维归纳假设的两单位活跃门槛（[附录 MI](paper/cattleegret.tex)）
+
+将此前的全覆盖假设削弱为局部条件。固定所有出现过普通单元素侧的轴后，若还剩 $r$ 个轴，则仅需切片上的非点测试通过。全无普通盒时允许存活数为 $2^r-1$，而只要一个普通盒存活，下界就升到 $2^r+1$。若全部测试通过，亏损必由指定星号上的压力触发。[Lean 证明](Ternary/CattleegretQuiet.lean)
+
 ## 第二位恰等于全部受压星号的奇偶和（[附录 MH](paper/wheatears.tex)）
 
 对任意偶盒族，只要指定轴上的普通存活数为零，交叠体积和的第二个二进制位就等于指定星号中受压方向数的奇偶性。该恒等式无需封闭性。对实际含星零价叶，每个洞上必有奇数个方向受压，且该位是所有自由星处为 0、所有洞处为 1 的唯一命中奇偶模式。[Lean 证明](Ternary/WheatearsOdd.lean)
@@ -2541,7 +2573,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15620 个声明的公理依赖。13348 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，478 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1022 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15699 个声明的公理依赖。13422 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，479 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1026 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2568,6 +2600,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix MP](paper/puffleg.tex) locates [a closed strongly connected unmarked subgraph of size at least four in each obstruction](Ternary/PufflegHub.lean).
+
+[Appendix MO](paper/sunbittern.tex) proves [an outgoing unmarked pressure arrow from each convergent triple](Ternary/SunbitternMore.lean).
+
+[Appendix MN](paper/monkbird.tex) forces [two unused targets in the graph of actual unmarked pressures](Ternary/MonkbirdExit.lean).
+
+[Appendix MM](paper/crossbill.tex) establishes [the exact range at a last hot path and two sharp children per free coordinate](Ternary/CrossbillBranches.lean).
+
+[Appendix ML](paper/greatauk.tex) proves [three-symbol variation for the unmarked crossings of every mixed axis](Ternary/GreataukAxis.lean).
+
+[Appendix MK](paper/firefinch.tex) gives [the repair cost of simultaneous parity losses at both test levels](Ternary/FirefinchRepair.lean).
+
+[Appendix MJ](paper/crake.tex) gives [a necessary and sufficient condition for losing a test after arbitrary cuts](Ternary/CrakeLoss.lean).
+
+[Appendix MI](paper/cattleegret.tex) proves [a two-unit activation gap without induction hypotheses on descendants](Ternary/CattleegretQuiet.lean).
 
 [Appendix MH](paper/wheatears.tex) proves [an exact pressure parity identity and uniqueness of the second trace bit](Ternary/WheatearsOdd.lean).
 

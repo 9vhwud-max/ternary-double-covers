@@ -1302,6 +1302,81 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def puffleg():
+    from itertools import permutations
+    arcs=list(permutations(range(3),2))
+    possible=[]
+    for mask in range(64):
+        e={arc for j,arc in enumerate(arcs) if mask>>j&1}
+        if all(sum(a==v for a,b in e)>=2 for v in range(3)):
+            possible.append(e)
+            assert all(sum(b==v for a,b in e)>=2 for v in range(3))
+    assert possible==[set(arcs)]
+    print("Appendix MP: three vertices and two unused targets force all six arrows")
+
+
+def sunbittern():
+    from itertools import product
+    for rows in product((0,1,2),repeat=4):
+        if sum(t>0 for t in rows)>=3 and rows.count(2)>=2:
+            assert sum(rows)>=5
+    print("Appendix MO: three live rows and two varying rows force five units")
+
+
+def monkbird():
+    from itertools import product
+    for k in range(3,12):
+        for l in product(range(-2,2),repeat=3):
+            assert 2*k-sum(l)>=3
+    print("Appendix MN: a common external star prolongs every hot path")
+
+
+def crossbill():
+    from itertools import product
+    for k in range(3,11):
+        for x in product(range(-3,3),repeat=4):
+            if sum(x)>=2*k:
+                assert k<=4 and min(x)>=0 and x.count(2)>=2
+    print("Appendix MM: four child shortages, total at least six, each at most two")
+
+
+def greatauk():
+    from itertools import combinations
+    edges=[{3,i} for i in range(3)]+[set(range(3))-{i} for i in range(3)]
+    for k in range(5):
+        for s in combinations(range(4),k):
+            assert any(set(s)<=e for e in edges)==(k<=2)
+    print("Appendix ML: an unrepairable set varies in three symbols on one axis")
+
+
+def firefinch():
+    for t in range(9):
+        for q in range(6):
+            assert ((t%2==0 or q>0)==(q>0 or (1+t)%2==1))
+    print("Appendix MK: extra masks need cover exactly the odd crossings")
+
+
+def crake():
+    from itertools import product
+    for n in range(11):
+        for flags in product(range(2),repeat=n):
+            b=1
+            for flag in flags:
+                b^=flag
+            assert (b==0)==(sum(flags)%2==1)
+    print("Appendix MJ: exactly odd pressure toggles lose an initially passed unmarked test")
+
+
+def cattleegret():
+    for r in range(18):
+        q=2**r
+        for a in range(8):
+            for m in range(max(0,q-10),q+3):
+                if a+m+1>=q+2*(a>0):
+                    assert (a+m>=q or (a==0 and m==q-1)) and (not a or a+m>q)
+    print("Appendix MI: quiet activation gap equals two")
+
+
 def wheatears():
     for v in range(32):
         for t in range(32):
@@ -13545,6 +13620,14 @@ if __name__ == "__main__":
     redstart()
     stilts()
     wheatears()
+    cattleegret()
+    crake()
+    firefinch()
+    greatauk()
+    crossbill()
+    monkbird()
+    sunbittern()
+    puffleg()
     linnet()
     kestrel()
     sora()

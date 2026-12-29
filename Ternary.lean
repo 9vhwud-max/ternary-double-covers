@@ -416,10 +416,26 @@ import Ternary.ElepaioZero
 import Ternary.RedstartEvery
 import Ternary.StiltsLinear
 import Ternary.WheatearsOdd
+import Ternary.CattleegretFire
+import Ternary.CrakeLoss
+import Ternary.FirefinchAvoid
+import Ternary.GreataukAxis
+import Ternary.CrossbillBranches
+import Ternary.MonkbirdExit
+import Ternary.SunbitternMore
+import Ternary.PufflegHub
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Puffleg.double`: every small double cover forces a closed jointly unmarked pressure component of at least four vertices in the actual obstruction.
+* `Ternary.Sunbittern.more`: any two unmarked pressure arrows into a vertex force an arrow leaving the triple.
+* `Ternary.Monkbird.exit_set`: a hot star-only path in each closed set leaves two distinct targets in the unmarked pressure graph.
+* `Ternary.Crossbill.branches`: a last hot path has at least two sharp children on every free axis.
+* `Ternary.Greatauk.every_axis`: the actual unmarked external pressure windows of each mixed coordinate vary in three symbols.
+* `Ternary.Firefinch.charge`: repair inequalities requiring only odd joint losses.
+* `Ternary.Crake.exact_loss`: exact mask-aware parity criterion for losses after arbitrary cuts.
+* `Ternary.Cattleegret.budget`: a quiet slice pays two units upon activation, with no lower-dimensional conjecture.
 * `Ternary.Wheatears.unique_digit`: the second bit of an inactive slice is the exact pressure parity and is determined by the holes.
 * `Ternary.Stilts.linear`: every homogeneous binary relation among pressure signals extends from the holes.
 * `Ternary.Redstart.every`: every direction with a pressure witness forces three high prices.

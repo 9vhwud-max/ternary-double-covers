@@ -1,0 +1,57 @@
+\clearpage
+\section{An exact test after arbitrary simultaneous cuts}\label{app:crake}
+
+Let $A$ be even. Take any valid assignment $X$ and
+write $J$ for its prescribed stars. No closure or
+inactivity condition is imposed. Put
+\[
+     H_X(w)=\sum_{i\in J}P_i(w),\qquad
+     b(w)=\lfloor V_A(w)/2\rfloor\bmod 2 .
+\]
+
+\begin{theorem}\label{th:crake}
+On the residual lists obtained after the cuts, the
+test at an extension $w$ passes exactly when
+\[
+  c_A(w)>0\quad\text{or}\quad c_M(w)>0\quad\text{or}\quad
+                 b(w)+H_X(w)\equiv1\pmod 2.
+\]
+All quantities here are evaluated \emph{before} the cuts.
+Consequently, among tests that pass originally, the
+ones lost are precisely the jointly unmarked windows
+with odd $H_X(w)$.
+\end{theorem}
+
+\begin{proof}
+Both mark counts are preserved under the correspondence
+between residual windows and extensions. Thus only
+extensions with both counts zero need be considered.
+At every step the current ordinary mark count is still
+zero, even though other windows of the slice can have
+positive counts. The digit computation and the two-way
+pressure transport in Appendix~\ref{app:wheatears}
+therefore apply at that window. A star cut toggles the
+second bit exactly for a pressured star; a letter cut
+does not change it. Adding these toggles gives the
+formula. In particular two toggles cancel even if the
+intermediate test failed.
+\end{proof}
+
+\begin{corollary}\label{co:crake}
+Suppose $X$ is nonempty, and the induction bounds of
+Appendix~\ref{app:weka} hold on proper descendants.
+Write $r=d-|X|$ and let $a,m$ be the survivor counts.
+Choose $e=0$ to test all extensions, or $e=1$ to test
+only those with a free star. If the selected tests pass
+originally and
+\[
+                       a+m+e<2^r+[a>0],
+\]
+then one of these extensions is jointly unmarked and
+has odd $H_X$.
+\end{corollary}
+\begin{proof}
+Otherwise every selected test passes at the end of
+the cuts. The corresponding residual budget contradicts
+the strict inequality.
+\end{proof}

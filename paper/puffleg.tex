@@ -1,0 +1,46 @@
+\clearpage
+\section{An unmarked strongly connected core inside the obstruction}\label{app:puffleg}
+
+\begin{theorem}\label{th:puffleg}
+In a failed step of Appendix~\ref{app:bullfinch},
+each set closed under the unmarked pressure graph $G_0$
+and containing a mixed vertex contains a closed strongly
+connected set of at least four mixed vertices in $G_0$.
+
+Consequently any exact double cover of size at most
+$2^d$ would yield the ordinary descendant and masks of
+Appendix~\ref{app:ptarmigan} with an additional property:
+inside the closed strongly connected pressure block of
+size at least five there is such a set of size at least
+four even after deleting all arrows lacking a jointly
+unmarked witness.
+\end{theorem}
+
+\begin{proof}
+First, any such closed set contains at least three
+vertices by Appendix~\ref{app:monkbird}: start at
+a mixed vertex and take the two unused targets. With
+only three vertices the hot star path constructed there
+can use only the initial vertex, so it must point to
+both others. Both targets are mixed. Repeating the
+argument with each as initial vertex shows that all
+six arrows are present. The two arrows back into the
+initial vertex now force an arrow out of the triple
+by Appendix~\ref{app:sunbittern}, a contradiction.
+
+Restrict the given set to its mixed vertices; closure
+is preserved since every target is mixed. Take a
+smallest nonempty closed subset. It has at least four
+members by what was just proved. The vertices reachable
+inside this subset from any one of them form a nonempty
+closed set and must therefore fill the subset.
+
+For the final assertion take the actual failed step
+of Appendix~\ref{app:ptarmigan}. Its closed mixed
+block for the ordinary pressure graph is closed also
+for $G_0$, so apply the first assertion there.
+\end{proof}
+
+The four-vertex bound is for the smaller graph using
+one common mask list. It does not improve the numerical
+five-vertex bound for the original pressure graph.

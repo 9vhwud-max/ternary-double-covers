@@ -1,0 +1,48 @@
+\clearpage
+\section{Two unused targets in the unmarked pressure graph}\label{app:monkbird}
+
+Keep the failed step $(A,M)$ of Appendix~\ref{app:bullfinch}.
+Retain a pressure arrow $i\to j$ only if some witnessing
+window has \emph{no mask mark}. Denote this directed
+graph by $G_0$. Its edges still require pressure at $i$
+and a star at $j\ne i$. In particular every endpoint
+is mixed.
+
+\begin{theorem}\label{th:monkbird}
+For a last hot $X$, no free position is starred on
+all of $Z_1(X)$. At least two distinct free coordinates
+are targets in $G_0$ of prescribed stars.
+
+Moreover, given any set $R$ closed under outgoing arrows
+of $G_0$ and any mixed $i\in R$, there is a hot
+assignment $Y$ consisting solely of stars in $R$,
+including $i$, with no free star common to $Z_1(Y)$.
+There are at least two distinct unused targets in $R$
+of these stars.
+\end{theorem}
+
+\begin{proof}
+For each free coordinate of a last hot path there is
+a letter child of shortage two by
+Appendix~\ref{app:crossbill}. By Appendix~\ref{app:crake},
+that child has an actual odd crossing with a free star.
+It also belongs to $Z_1(X)$ since prescribing a letter
+does not change the set of prescribed stars.
+
+For the assertion about $R$, begin with the hot assignment
+$i=*$ of Appendix~\ref{app:greatauk}. Whenever all
+crossings in $Z_1$ have a common free star, prescribe it.
+Indeed, the three letter children in that direction have
+shortages at most one, since any larger shortage would
+give a crossing avoiding the common star. The four
+shortages sum to at least six, so the star child stays hot.
+The crossing set is nonempty, and each crossing has a
+pressured prescribed star. Thus the new position is a
+target in $G_0$ and belongs to $R$. This iteration ends
+after finitely many steps.
+
+In either case, pick a free star on a crossing and a
+second crossing avoiding that star. The latter has
+another free star. Both are targets of prescribed stars
+by the odd pressure condition.
+\end{proof}

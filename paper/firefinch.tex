@@ -1,0 +1,45 @@
+\clearpage
+\section{Repairing the odd crossings only}\label{app:firefinch}
+
+For a valid $X$ and a test level $e$ as in
+Appendix~\ref{app:crake}, let $Z_e(X)$ consist of the
+selected extensions with no mark in either list and
+odd assigned pressure count. Suppose all the selected
+tests pass originally.
+
+\begin{theorem}\label{th:firefinch}
+For any additional list of masks $Q$ the selected
+residual tests all pass if and only if $Q$ marks
+every window of $Z_e(X)$. Suppose in addition that $X$
+is nonempty and the induction bounds hold on proper
+descendants of the even ordinary list. Let $q$ count
+the surviving occurrences of $Q$. Every such repair
+satisfies
+\[
+                a+m+q+e\ge2^r+[a>0].
+\]
+At level one, if the slice admits an auxiliary parity
+support, then $a+m+q\ge2^r+1$.
+\end{theorem}
+
+\begin{proof}
+Apply the exact criterion of Appendix~\ref{app:crake}.
+New masks can only add marks, and do not affect the
+ordinary bit or pressure. Necessity and sufficiency
+follow. The survivor count of the concatenated masks
+is $m+q$. Apply the appropriate induction bound after
+the cuts. For the protected bound, the auxiliary list
+cuts along the path as well: the mark count on each
+agreeing window is preserved, so the residual list
+gives a parity support.
+\end{proof}
+
+Call the path \emph{hot} if
+\[
+                       a+m+3\le 2^r+[a>0].
+\]
+At level one, for each box there must then be some
+window of $Z_1(X)$ it does not mark: otherwise $q\le1$
+contradicts the theorem. Importantly, the repair is
+only required to mark the \emph{odd} crossings, not the
+union of all individual pressure sets.

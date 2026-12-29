@@ -1,0 +1,46 @@
+\clearpage
+\section{A convergent triple must have an exit}\label{app:sunbittern}
+
+Keep the graph $G_0$ of Appendix~\ref{app:monkbird}.
+
+\begin{theorem}\label{th:sunbittern}
+If $j\to i$ and $k\to i$ in $G_0$, where $j\ne k$,
+then there is an arrow in $G_0$ from some member of
+$\{i,j,k\}$ to a vertex outside this triple.
+\end{theorem}
+
+\begin{proof}
+More generally, take a hot assignment $X$ and two
+different free axes $j,k$ tricoloured among the
+ordinary survivors. We claim some assignment of these
+two additional axes leaves shortage at least two.
+Suppose not. Write $b=2^{d-|X|-2}$, and $N$ for total
+survivor cost. Each grandchild costs at least
+$b-1$ plus its indicator of ordinary activity.
+
+In a row with $j$ fixed, write $a$ for activity
+and $v$ for the indicator that the survivors have
+different sides on $k$. At least two entries are
+active if $a=1$, and at least three if $v=1$.
+By the splitting law and rounding,
+\[
+                    N(\text{row})+2\ge2b+a+v .
+\]
+There are at least three active rows and at least two
+varying rows by the two-tricolour estimate of
+Appendix~\ref{app:rosella}. Thus
+\[
+                     2N(X)+8\ge8b+5,
+\]
+contradicting $N(X)+2\le4b$. Notice that only a
+\emph{one}-unit activity improvement at the grandchildren
+was used.
+
+Apply this to $X=(i=*)$, hot by
+Appendix~\ref{app:greatauk}. The two incoming arrows
+give the required three colours on both axes. A
+grandchild of shortage at least two has an unmarked
+odd crossing with a free star by Appendix~\ref{app:crake}.
+A pressured prescribed star of that crossing points
+to the free star, as claimed.
+\end{proof}

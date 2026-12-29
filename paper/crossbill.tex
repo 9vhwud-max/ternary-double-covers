@@ -1,0 +1,47 @@
+\clearpage
+\section{A last hot slice and two sharp children}\label{app:crossbill}
+
+Write the signed shortage, with its activation adjustment, as
+\[
+                 k(X)=2^{d-|X|}+[a(X)>0]-a(X)-m(X).
+\]
+Thus hot means $k(X)\ge3$. Call a path last hot if it
+is valid, nonempty and hot but no one-step extension
+on a free coordinate is hot.
+
+\begin{theorem}\label{th:crossbill}
+In a failed step of Appendix~\ref{app:bullfinch},
+every mixed star belongs to some last hot path $X$.
+For each such $X$,
+\begin{enumerate}
+\item $3\le k(X)\le4$;
+\item along \emph{every} free axis the four child
+shortages lie in $\{0,1,2\}$, with at least two equal to
+two. At least one of these two children is a letter.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Start with the hot star given by
+Appendix~\ref{app:greatauk}. Prolong by any hot child
+while possible. The number of free coordinates drops
+at each step. A hot path cannot be complete: its
+baseline plus activation would be at most two.
+
+For each free axis the four children satisfy
+\[
+                     \sum_u k(X,u)\ge 2 k(X).
+\]
+Indeed, the baseline and both survivor counts split
+exactly. When an ordinary occurrence survives it
+survives on two children, so activation can only
+increase the sum relative to twice the parent.
+At termination each child shortage is an integer at
+most two. Their sum is at least six and at most eight.
+Thus none is negative and at least two attain two.
+This also bounds the parent shortage by four.
+\end{proof}
+
+The argument constrains one and the same path for
+every remaining direction, not a separately chosen path
+for each direction.

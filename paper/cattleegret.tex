@@ -1,0 +1,48 @@
+\clearpage
+\section{A two-unit activation gap without a descendant hypothesis}\label{app:cattleegret}
+
+Appendix~\ref{app:cisticola} gave the activation gap
+for filled lists. We localize its test hypothesis and
+replace a combinatorial spark by actual pressure.
+Call a valid assignment $X$ \emph{quiet} if every
+coordinate with any ordinary singleton has been assigned.
+It may prescribe additional coordinates. Write $r=d-|X|$
+and let $a,m$ denote the ordinary and mask survivor counts.
+
+\begin{theorem}\label{th:cattleegret}
+Let $A$ be even. If all extensions of a quiet $X$ with
+a free star pass, then
+\[
+                  a+m+1\ \ge\ 2^r+2[a>0].
+\]
+If $a+m<2^r$ then $a=0$ and the mask path is short.
+If all extensions pass and there is a deficit, some
+prescribed star is pressured on an extension.
+In particular, when all extensions pass, a letter-only
+quiet assignment costs at least $2^r$.
+\end{theorem}
+
+\begin{proof}
+Make the prescribed cuts. A free position has no ordinary
+singleton even before these cuts and cannot acquire one.
+Losing a test with a free star on a star cut would force
+a pressure arrow to that free position and hence a singleton
+there. Thus the residual nonpoint tests pass. The residual
+ordinary list is even and all-pair. Apply the sharp
+nonpoint bound of Appendix~\ref{app:jay}. This requires
+no assertion of the conjecture or of the three induction
+bounds in smaller dimensions.
+
+In a deficit there are no ordinary survivors. On
+extensions with a free star, no prescribed star can be
+pressured, by the same arrow argument. The identity in
+Appendix~\ref{app:wheatears} makes the second bit zero
+there, so masks must mark all these extensions. This is
+shortness. If all extensions pass, take any mask hole.
+The second bit must be one, hence an odd number of
+prescribed stars are pressured there.
+\end{proof}
+
+In contrast with the general closed-block bound, activating a
+quiet leaf raises the minimum number of survivors from
+$2^r-1$ directly to $2^r+1$, even without a point test.
