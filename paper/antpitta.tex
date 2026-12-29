@@ -1,0 +1,44 @@
+\clearpage
+\section{A quadratic charge at a stopping threshold}\label{app:antpitta}
+
+We return to the original double cover. We will count disjoint
+slices, not the number of possible directions in an obstruction.
+First consider a finite tree with four children at each internal
+node. Give its nodes nonnegative integer gaps $g$, where
+$2g\le\sum_i g_i$ in terms of the four child gaps.
+Fix an integer $a\ge1$ and suppose leaf gaps are at most $a$.
+Count a node if its gap exceeds $a$ but no strict descendant
+has gap exceeding $a$.
+
+\begin{lemma}\label{th:antpitta}
+With $N$ counted nodes below a vertex, including the vertex
+itself, its gap satisfies
+\[
+                g\le a\qquad\text{or}\qquad
+                g^2\le9a^2 N .
+\]
+Every counted gap lies in $(a,2a]$. For $a=1$ all four
+children of a counted node have gap exactly one.
+\end{lemma}
+\begin{proof}
+Write $s=\sum_i N_i$. The count is $s$ unless $s=0$
+and $g>a$, in which case it is one. In the latter case
+the four child gaps are at most $a$, giving $g\le 2a$,
+with all four equal to $a$ if $g=2a$.
+
+Induct from the leaves. Only $g>2a$ requires proof.
+If $s\le1$, each child gap is at most $a+2aN_i$.
+Consequently $2g\le4a+2as$, which forces $s=1$ and
+$g\le3a$. For $s\ge2$ and $g\le4a$ use $16\le18$.
+Finally for $g\ge4a$ we have, at every child,
+\[
+                      4gg_i\le g^2+36a^2 N_i.
+\]
+Indeed for $g_i\le a$ the first term suffices. Otherwise
+use $(g-2g_i)^2\ge0$ and the induction hypothesis.
+Summing gives $8g^2\le4g^2+36a^2s$.
+\end{proof}
+
+An intermediate drop to the threshold does not cut off a
+branch: a later return above it must still be counted.
+The contributing vertices form an antichain.

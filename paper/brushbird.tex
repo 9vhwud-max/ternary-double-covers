@@ -1,0 +1,53 @@
+\clearpage
+\section{Exponentially many disjoint deficient slices}\label{app:brushbird}
+
+Let $d=6+k$ and fix \emph{any} schedule as in
+Appendix~\ref{app:hawkfinch}. Follow all letter branches
+until the first star or until $k$ cuts have been made.
+In each subtree entered with a first star during these
+$k$ cuts, count the last nodes with gap above $a$, as
+defined there. Let $N_a$ denote the sum. The slices in
+this count are disjoint: first-star roots are incomparable
+and the count within each is an antichain.
+
+\begin{theorem}\label{th:brushbird}
+If a ternary double cover has $m+\delta\le 2^d$ with
+$\delta\ge0$, then simultaneously for $a=1,\ldots,15$,
+\[
+ \boxed{\displaystyle
+ \big((15-a)3^k+(a+\delta)2^k\big)^2
+       \le9a^2(4^k-3^k)N_a.}
+\]
+For each fixed $1\le a<15$ this requires at least
+$\frac{(15-a)^2}{9a^2}(9/4)^k$ disjoint slices,
+each with gap in $(a,2a]$. At $d=10$ and $\delta=0$
+the respective lower bounds for $a=1,2,4,8$ are
+$840,187,37,5$. Disjointness is asserted separately
+within each count, not between scales.
+\end{theorem}
+\begin{proof}
+More generally let a dimension $s$ have lower bound
+$2^s+b$ and let $d=s+k$, $1\le a\le b$. For every
+double cover, without a size restriction, we claim
+\[
+                  R_k(d,m)^2\le F_k N_a
+\]
+in the notation of Appendix~\ref{app:catbird}. At
+$k=0$ this is the given lower bound. At a split, the
+three letter restrictions remain exact double covers,
+so apply the induction hypothesis in each of them.
+The star restriction need not be a double cover:
+Appendix~\ref{app:hawkfinch} supplies precisely the
+remaining alternative in the joining lemma. This proves
+the claim in every schedule.
+
+Take $s=6,b=15$ by Appendix~\ref{app:galah} and use
+$2^d-m\ge\delta$. Dropping the second summand before
+squaring and replacing $4^k-3^k$ by $4^k$ gives the
+simpler growth estimate. The four integer ceilings
+use the full inequality.
+\end{proof}
+
+This is a necessary condition, not an upper bound on
+the number of stops in a realizable list. In particular
+it does not exclude a cover missing the target by one.

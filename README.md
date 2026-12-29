@@ -28,6 +28,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意自适应顺序下都必须出现指数多个互不相交的亏损切片（[附录 NB](paper/brushbird.tex)）
+
+写 $d=6+k$。只考虑前 $k$ 次切割中第一次出现星号后进入的子树。若双覆盖有 $m+\delta\le2^d$ 个盒子的预算，则对每个 $1\le a\le15$，记 $N_a$ 为这些子树中亏损超过 $a$、但全部严格后代都不超过 $a$ 的节点总数，有
+
+$$((15-a)3^k+(a+\delta)2^k)^2\le9a^2(4^k-3^k)N_a.$$
+
+固定 $a<15$，同一门槛下互不相交的切片数至少按 $(9/4)^k$ 增长。十维中，若盒数不超过 1024，对门槛 1、2、4、8 分别至少需要 840、187、37、5 个。不同门槛的计数不能直接相加。还未证明实际覆盖无法容纳这些切片。[Lean 主定理](Ternary/BrushbirdForce.lean) · [整数推论](Ternary/BrushbirdNumbers.lean)
+
+## 从第一次出现星号的位置合并各层亏损（[附录 NA](paper/catbird.tex)）
+
+三个字母子树继续向下计费，星号子树从这里开始按超标节点数计费。加权柯西不等式将各层系数精确合并为 $9a^2(4^k-3^k)$，无需开平方或假设各切片独立。[Lean 证明](Ternary/CatbirdSum.lean)
+
+## 在任意自适应切片顺序下计数互不相交的亏损切片（[附录 MZ](paper/hawkfinch.tex)）
+
+每次切哪一轴都可根据已见符号决定。若 $m+a<2^d$，最后超出门槛的切片数 $N$ 满足 $(2^d-m)^2\le9a^2N$。对偶覆盖，取 $a=1$ 时数到的恰是最后一层的全空线。这个结论单独用于总盒数接近 $2^d$ 时较弱，后文将改从字母切片的强制盈余计费。[Lean 证明](Ternary/HawkfinchLine.lean)
+
+## 把亏损的平方分摊到最后一次超出门槛的节点（[附录 MY](paper/antpitta.tex)）
+
+在四叉切片树中，只数亏损超过 $a$ 且所有严格后代都不再超过 $a$ 的节点。若当前亏损 $g>a$，这些互不包含的节点至少有 $g^2/(9a^2)$ 个，且每个亏损都在 $(a,2a]$。中间回落后再次超标也会计入。[Lean 证明](Ternary/AntpittaCount.lean)
+
 ## 删除五个盒子后，非零且互异的压力列仍然线性无关（[附录 MX](paper/seaparrot.tex)）
 
 在临界实例中删掉至多 $2\delta+4$ 个盒子的标记行，消失的二元列和只能由零列组成。增加到 $2\delta+5$ 个时，任何消失列和里的非零列都必须有完全相同的搭档。回到原覆盖，附录 MT 的同一组强连通轴可承受任意三个盒子的删除。零列和重复列的分类只针对临界矩阵。[Lean 证明](Ternary/SeaparrotTwin.lean)
@@ -2605,7 +2625,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15793 个声明的公理依赖。13511 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1028 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15829 个声明的公理依赖。13544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1029 个仅用 `propext`，11 个仅用 `Quot.sound`，609 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2632,6 +2652,14 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix NB](paper/brushbird.tex) forces [exponentially many disjoint deficient slices for every adaptive schedule](Ternary/BrushbirdForce.lean).
+
+[Appendix NA](paper/catbird.tex) derives [the factor 4^k minus 3^k in the weighted sum](Ternary/CatbirdSum.lean).
+
+[Appendix MZ](paper/hawkfinch.tex) applies [quadratic stopping to adaptive cut trees](Ternary/HawkfinchLast.lean).
+
+[Appendix MY](paper/antpitta.tex) proves [a quadratic charge for the last large shortages](Ternary/AntpittaCascade.lean).
 
 [Appendix MX](paper/seaparrot.tex) proves [independence of distinct nonzero critical columns after five deletions](Ternary/SeaparrotTwin.lean).
 

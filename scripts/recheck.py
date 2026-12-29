@@ -1302,6 +1302,70 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def brushbird():
+    def floor(k,a,delta=0):
+        x = ((15-a)*3**k+(a+delta)*2**k)**2
+        y = 9*a*a*(4**k-3**k)
+        return (x+y-1)//y
+    assert [floor(4,a) for a in (1,2,4,8)]==[840,187,37,5]
+    for k in range(1,51):
+        for a in range(1,16):
+            n = floor(k,a)
+            assert 9*a*a*n*4**k >= (15-a)**2*9**k
+            assert floor(k,a,1)>=n
+    print("Appendix NB: multiscale ceilings in dimension ten and growth comparisons")
+
+
+def catbird():
+    from itertools import product
+    for k,a in product(range(7), range(1,10)):
+        f = lambda j: 9*a*a*(4**j-3**j)
+        assert f(k+1)==3*f(k)+4**k*9*a*a
+        for xs in product(range(3,11,2),repeat=4):
+            R = lambda j,r,m: 3**j*(11-a)+2**j*(a+2**r-m)
+            p = R(k+1,4,sum(xs)//2)
+            q = [R(k,3,m) for m in xs[:3]]+[2**k*(8-xs[-1]-a)]
+            assert p==sum(q)
+            assert max(p,0)<=sum(max(y,0) for y in q)
+    print("Appendix NA: signed request and coefficient recurrences")
+
+
+def hawkfinch():
+    from itertools import product
+    def visit(a, sides, d):
+        if not d: return 0
+        v = sum(visit(a,[x[1:] for x in sides if k in x[0]],d-1) for k in range(4))
+        return v or int(len(sides)+a<2**d)
+    edges = [(i,j) for i in range(4) for j in range(i)]
+    for d in range(1,5):
+        grid = list(product(edges,repeat=d))
+        for step in (1,2,5,11):
+            s = grid[::step][:2**d//2]*2
+            for b in ([],s[:2],s):
+                assert visit(1,b,d)==sum(not any(all(v in side for v,side in zip(w,x))
+                    for x in b) for w in product(range(4),repeat=d-1))
+                for a in range(1,8):
+                    if len(b)+a<2**d:
+                        assert (2**d-len(b))**2 <= 9*a*a*visit(a,b,d)
+    print("Appendix MZ: last stops and empty lines on doubled products")
+
+
+def antpitta():
+    from itertools import combinations_with_replacement
+    for a in range(1,5):
+        for xs in combinations_with_replacement(range(7*a+1),4):
+            g = sum(xs)//2
+            if g<=a:
+                continue
+            v = sum((x*x+9*a*a-1)//(9*a*a) for x in xs if x>a)
+            assert g*g<=9*a*a*max(1,v)
+            if not v:
+                assert g<=2*a
+                if a==1:
+                    assert xs==(1,)*4
+    print("Appendix MY: quadratic stopping charge on bounded four-tuples")
+
+
 def seaparrot():
     from itertools import combinations
     for n in range(2,5):
@@ -13719,6 +13783,10 @@ if __name__ == "__main__":
     woodsnipe()
     fairybird()
     seaparrot()
+    antpitta()
+    hawkfinch()
+    catbird()
+    brushbird()
     linnet()
     kestrel()
     sora()

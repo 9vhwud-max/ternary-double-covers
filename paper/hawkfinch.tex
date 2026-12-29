@@ -1,0 +1,50 @@
+\clearpage
+\section{Disjoint stops in any adaptive order}\label{app:hawkfinch}
+
+At a node with $r$ remaining axes choose any of these axes.
+For each of its four symbols, keep the occurrences marking
+that symbol and delete the chosen coordinate. The next
+coordinate may differ in the four branches. Continue to
+$r=0$. This is a \emph{schedule}; it partitions the window
+space at every step even when different branches use
+different orders.
+
+\begin{theorem}\label{th:hawkfinch}
+Start with an arbitrary list of $m$ boxes on $d$ axes.
+Give a residual list $B$ on $r$ axes gap
+$g=(2^r-|B|)_+$. For a schedule $T$ and integer $a\ge1$
+let $N$ count nodes with $g>a$ and no strict descendant in
+$T$ with gap above $a$. If $m+a<2^d$, then
+\[
+                     (2^d-m)^2\le 9a^2N .
+\]
+The counted slices are disjoint and have gaps in $(a,2a]$.
+If the initial list is even and $a=1$, these are precisely
+the empty lines at the last split.
+\end{theorem}
+
+\begin{proof}
+The four child sizes sum to twice the parent size since
+each occurrence marks two symbols. The signed deficits
+split in the same way. Taking positive parts can only
+increase the child sum relative to twice the parent gap.
+At zero remaining axes the gap is at most one.
+Apply Appendix~\ref{app:antpitta}. Distinct counted nodes
+must differ at their first divergent cut, giving
+disjoint window cylinders.
+
+For the last assertion, evenness is preserved under
+all four cuts. A nonempty even list cannot have just
+one occurrence. In any subtree with positive remaining
+dimension and no gap greater than one, the root has at
+least $2^r$ survivors. Indeed at $r=1$ it is nonempty
+and therefore has at least two; now sum over four
+children and divide by two.
+
+At a counted node of threshold one all four child gaps
+are one. Positive remaining dimension in a child would
+contradict the subtree bound just proved. Hence the
+parent is a line, necessarily empty since its gap is
+two. The converse holds since its leaves have gap at
+most one.
+\end{proof}

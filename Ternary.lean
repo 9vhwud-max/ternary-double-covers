@@ -432,10 +432,18 @@ import Ternary.OchrewingTriple
 import Ternary.WoodsnipeDelete
 import Ternary.FairybirdThree
 import Ternary.SeaparrotLift
+import Ternary.AntpittaCount
+import Ternary.HawkfinchLine
+import Ternary.CatbirdSum
+import Ternary.BrushbirdNumbers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Brushbird.force15`: simultaneous shortage counts at fifteen thresholds in every adaptive schedule.
+* `Ternary.Catbird.combine`: a weighted join before the first star.
+* `Ternary.Hawkfinch.many`: a stopping count in every adaptive order.
+* `Ternary.Antpitta.count`: a quadratic bound for the last nodes above each cutoff.
 * `Ternary.Seaparrot.necessary`: Even after five box deletions the distinct nonzero critical columns remain independent.
 * `Ternary.Fairybird.three_arrows`: Count every selected singleton budget, the letter surplus and up to three incoming neighbours.
 * `Ternary.Woodsnipe.root`: Use one excess table for all partial assignments on the selected axes.

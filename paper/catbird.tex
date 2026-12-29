@@ -1,0 +1,46 @@
+\clearpage
+\section{Three requests and a new star}\label{app:catbird}
+
+To use the preceding bound at many depths, keep track of
+the cost still required before the first star. For
+$1\le a\le b$, current dimension $r$, size $m$ and
+another $k$ letter levels to go, put
+\[
+ R_k(r,m)=\big(3^k(b-a)+2^k(a+2^r-m)\big)_+,\qquad
+ F_k=9a^2(4^k-3^k).
+\]
+For $k=0$ the request vanishes as soon as $m\ge2^r+b$.
+
+\begin{lemma}\label{th:catbird}
+Write $x_0,x_1,x_2,t$ for the three letter sizes
+and the star size at a split from dimension $r+1$,
+with sum $2m$. Suppose
+\[
+ R_k(r,x_j)^2\le F_k N_j \quad(j=0,1,2),\qquad
+ 2^r\le t+a\ \text{or}\ (2^r-t)_+^2\le9a^2N_* .
+\]
+Then
+\[
+             R_{k+1}(r+1,m)^2 \le
+             F_{k+1}(N_0+N_1+N_2+N_*).
+\]
+\end{lemma}
+\begin{proof}
+Before taking positive parts the new request is exactly
+the sum of the three old expressions and $2^k(2^r-t-a)$,
+by the size identity. Thus it is bounded after truncation
+by the sum of the three old requests and $2^k(2^r-t-a)_+$.
+By the star alternative, the last square has coefficient $4^k9a^2$. The elementary
+weighted inequality
+\[
+ u^2\le A m,\quad v^2\le B n\quad\Longrightarrow\quad
+ (u+v)^2\le(A+B)(m+n)
+\]
+for nonnegative numbers follows from $2uv\le An+Bm$.
+Apply it three times. The coefficient is
+$3F_k+4^k9a^2=F_{k+1}$.
+\end{proof}
+
+The calculation does not assume the four sizes to be
+independent. The proof is integral, including when one
+of the coefficients is zero.
