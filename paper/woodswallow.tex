@@ -1,0 +1,49 @@
+\clearpage
+\section{Covering all pressure windows at one axis}\label{app:woodswallow}
+
+Call a list of at most $k$ boxes marking every window
+pressured at $i$ a $k$-patch at $i$. The boxes may be
+chosen freely; only positive mark count is required.
+Let $C_k(A)$ consist of the mixed axes with no such patch.
+These notions involve ordinary boxes only, in the sense
+that changing $M$ does not affect them.
+
+\begin{lemma}\label{th:woodswallow}
+For an even list $A$ the following statements hold.
+\begin{enumerate}
+\item A patch restricts through any cut on a different
+axis. In particular membership of $C_k$ lifts from child
+to parent.
+\item Every omitted-letter class at $i$ provides a patch
+of its own cardinality. Thus on $C_k$ each class has
+at least $k+1$ occurrences.
+\item If $(A,M)$ passes all nonpoint tests, a $k$-patch
+at $i$ makes the star child pass \emph{all} tests upon
+adding at most $k$ masks.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Reinsert the cut entry to lift each pressure window.
+Cut the patch by the same entry. Its length cannot
+increase, and its mark count on the residual window
+is the original count on the lifted window.
+
+For the second part project the chosen class off $i$
+and insert any singleton at $i$ in each projection.
+It marks all pressured windows there since the chosen
+class has odd projected mark count at each of them.
+
+For the third, take just the singleton section of the
+patch at $i$. Every test lost on star deletion came
+from a pressured window by Appendix~\ref{app:weka}.
+At least one projected patch mask therefore marks it.
+Every previously passing test still passes.
+\end{proof}
+
+If $\mathcal R$ holds on proper descendants and $i$ is
+mixed, the original star child thus has surplus at least
+$1-k$. In particular a two-box patch suffices to prove
+$\mathcal R(A)$, by Appendix~\ref{app:monal}. We will
+use a three-box patch for the weaker task of closing
+the full-test bound alone.

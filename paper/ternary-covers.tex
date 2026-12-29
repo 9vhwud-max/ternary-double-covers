@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 27 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 28 December 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -68,11 +68,11 @@ together with a proper-box partition of its complement, has at
 least $2^j+1$ members in total. An attaining family gives
 $\limsup f(d)/2^d\le1$. The strict mixed bound extends to nested
 pair supports and, with a surplus per block, to all-pair head
-blocks with arbitrary tail boxes. Any double cover of size
-at most $2^d$ needs at least five coordinates having a singleton
-and four or more occurrences of each pair colour. These
-coordinates cannot be ranked in triples above a terminal
-block of four under the three-colour arrows.
+blocks with arbitrary tail boxes. Any double cover of size at most
+$2^d$ needs a strongly connected set of at least five rich
+coordinates under a pressure test on ordinary mark counts.
+In particular the rich coordinates cannot be ranked in blocks
+of at most four under the three-colour arrows.
 The general conjecture remains open.
 \end{abstract}
 
@@ -827,6 +827,22 @@ Appendix~\ref{app:pittas} constructs the common
 assignments directly from the zero rule.
 Appendix~\ref{app:sandhill} raises the guaranteed
 four-axis single-star price to seven.
+Appendix~\ref{app:crane} gives one uniform price
+condition for all nonempty blocks through size four.
+Appendix~\ref{app:weka} proves a conditional
+replacement law using only proper descendants.
+Appendix~\ref{app:parrotbill} lifts the uniform
+price to one mixed pivot for any admissible block size.
+Appendix~\ref{app:monal} closes the three
+induction bounds at one admissible block.
+Appendix~\ref{app:woodswallow} covers all possible
+losses with arbitrary pressure patches.
+Appendix~\ref{app:malkoha} iterates the three
+budgets along strongly connected pressure subgraphs.
+Appendix~\ref{app:creeper} proves strictness for
+arbitrarily many four-axis components on the three-patch core.
+Appendix~\ref{app:pardalote} gives an explicit
+local obstruction at the size of a strongly connected set.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1487,5 +1503,13 @@ different directions through the same window.
 \input{antwren.tex}
 \input{pittas.tex}
 \input{sandhill.tex}
+\input{crane.tex}
+\input{weka.tex}
+\input{parrotbill.tex}
+\input{monal.tex}
+\input{woodswallow.tex}
+\input{malkoha.tex}
+\input{creeper.tex}
+\input{pardalote.tex}
 \input{verification.tex}
 \end{document}

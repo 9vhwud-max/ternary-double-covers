@@ -1,0 +1,45 @@
+\clearpage
+\section{A one-unit pivot without any point tests}\label{app:parrotbill}
+
+\begin{theorem}\label{th:parrotbill}
+Let $A$ be even, assume $\mathcal R$ on every proper
+descendant and suppose $(A,M)$ passes all nonpoint
+tests. Choose any nonempty set of $n$ coordinates with
+no outgoing pressure arrow. If $\mathcal P(n)$ holds,
+then for some $i$ in that set the ordinary and mask
+singleton sections together have size at least
+\[
+                         2^{d-1}-1 .
+\]
+In particular this applies for $1\le n\le4$.
+\end{theorem}
+
+\begin{proof}
+For an assignment $X$ on a subset of the $n$ coordinates put
+\[
+                 p(X)=s(X)+m(X)+2^{n-|X|}-2^{d-|X|}.
+\]
+On prescribing all $n$ coordinates, every test with a free
+star passes as it is a nonpoint test. By
+Appendix~\ref{app:weka} the price is nonnegative.
+Each summand obeys the splitting law separately, so this
+also holds on partial assignments. In particular, truncated
+subtraction in the formal statement causes no loss.
+The price is independent of the order of the prescribed axes.
+
+Now let $X$ prescribe all $n$ axes and \emph{contain a star}.
+Every agreeing window is then a nonpoint, so the agreement
+hypothesis of Appendix~\ref{app:weka} also holds. Price zero
+means exactly $2^{d-n}-1$ survivors, hence a deficit.
+The three letter replacements in the same direction
+then have price at least two. No agreement test is required
+for an all-letter assignment.
+
+This gives the rules of $\mathcal P(n)$. Apply it to get
+$p(i=*)\ge 2^{n-1}-1$ and cancel the shift in the displayed
+formula. The last assertion uses Appendix~\ref{app:crane}.
+\end{proof}
+
+The distinction between agreement and a free star permits
+us to use the pivot again in descendants where the point
+tests no longer pass.

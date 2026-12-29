@@ -1,0 +1,44 @@
+\clearpage
+\section{A local obstruction at a strongly connected size}\label{app:pardalote}
+
+\begin{theorem}\label{th:pardalote}
+An exact double cover of size at most $2^d$ would force
+some $5\le n\le d$ with the following two properties
+simultaneously:
+\begin{enumerate}
+\item There are $n$ distinct axes of $C_3(A)$ inducing
+a strongly connected pressure subgraph. Thus each has a
+singleton side, at least four occurrences of each pair
+colour, and its pressure windows cannot be marked by any
+three boxes.
+\item There is a nonnegative integer price on the partial
+assignments of $n$ axes satisfying the order, splitting
+and replacement rules of Appendix~\ref{app:crane} with
+\[
+                        p(i=*)+2\le2^{n-1}
+                       \qquad\text{for every }i.
+\]
+\end{enumerate}
+In fact the same conclusion holds for any even filled
+list violating the strict bound of Appendix~\ref{app:creeper}.
+\end{theorem}
+
+\begin{proof}
+If the graph on $C_3(A)$ were admissible that bound
+would hold. For a double cover take the mask list empty;
+the ordinary list is nonempty. Failure of admissibility
+gives an injectively named strongly connected set on
+which $\mathcal P(n)$ fails, meaning precisely the price
+obstruction above. Its size is at most $d$ by injectivity
+and cannot lie between one and four by
+Appendix~\ref{app:crane}. The colour counts follow from
+Appendix~\ref{app:woodswallow}.
+\end{proof}
+
+In particular, establishing $\mathcal P(n)$ for every
+$5\le n\le d$ would suffice for the strict bound in
+dimension $d$. This is only a sufficient criterion.
+The two witnesses above share a size; the abstract price
+need not be the price of the original cover. Finding a
+failure of the local criterion by itself would not
+disprove the cover conjecture.

@@ -1,0 +1,98 @@
+\clearpage
+\section{Only assigned stars need to be closed}\label{app:weka}
+
+We can use a smaller directed graph than the three-colour
+arrow graph. For a window $w$ with a star at $i$, write
+$w[i:u]$ for the window obtained by inserting $u$ there
+and leaving all other coordinates fixed. Recall that
+$c_A$ counts ordinary occurrences with odd intersection
+volume. Say $w$ is \emph{pressured at $i$} if
+\[
+           c_A(w)=0,\qquad
+           \sum_{u\in\{0,1,2,*\}} c_A(w[i:u])\equiv2\pmod4 .
+\]
+Draw a pressure arrow $i\to j$ for $j\ne i$ when some
+window pressured at $i$ also has a star at $j$.
+
+\begin{lemma}\label{th:pressures}
+For even $A$, a pressure window at $i$ is exactly a window
+with no ordinary mark there such that each of the three
+omitted-letter classes has odd mark count after deleting
+$i$. Every lost test on deleting the star at $i$ requires
+such a pressure window. Every pressure arrow is a
+three-colour arrow. Pressure arrows lift under every cut.
+\end{lemma}
+
+\begin{proof}
+Write $x$ for the window on the remaining coordinates,
+$S$ for the ordinary singleton section and $B_v$ for the
+three omitted-letter sections. Each occurrence marking
+$x$ after projection contributes twice on the four-entry
+line. Hence the sum in the test is
+\[
+                     2\big(c_S(x)+\sum_v c_{B_v}(x)\big).
+\]
+The count $c_S(x)$ equals $c_A(w)$. When it vanishes the
+three summands in the sum over $v$ have the same parity,
+by Appendix~\ref{app:fernbird}. Thus the residue two
+requires three odd counts and conversely. Loss forces that
+parity, and another star at $j$ requires a singleton there
+in every witnessing occurrence. Finally each cut on
+another axis preserves all four ordinary counts upon
+reinserting its prescribed entry in the windows, proving
+the lifting claim.
+\end{proof}
+
+In particular, three witnesses on different windows need
+not certify a pressure arrow. The graph uses no mask data.
+
+\clearpage
+\subsection*{Propagation using the pressure graph}
+
+For an ordinary list $A$ write $\mathcal R(A)$ for the
+following three bounds, each for \emph{every} mask list
+$M$ satisfying the indicated tests. Here $K=|A|+|M|-2^d$.
+\begin{align*}
+ \text{All tests:}\qquad & K\ge[A\ne\varnothing],\\
+ \text{Nonpoint tests:}\qquad & K\ge[A\ne\varnothing]-1,\\
+ \text{Nonpoint tests and a parity support:}\qquad & K\ge1.
+\end{align*}
+A proper descendant of $A$ is obtained by at least one letter
+or star cut, with any further cuts in the remaining axes.
+
+\begin{theorem}\label{th:weka}
+Let $A$ be even and assume $\mathcal R$ on every proper
+descendant, not necessarily at the root. Prescribe a nonempty
+assignment $X$ on distinct axes, leaving $r$ free axes.
+No assigned \emph{star} may point by a pressure arrow
+to a free axis. Suppose every window with a free star
+passes, whether or not it agrees with $X$. Then
+\[
+             s(X)+m(X)+1\ge 2^r+[s(X)>0].
+\]
+If all windows agreeing with $X$ also pass, then any deficit
+$s(X)+m(X)<2^r$ admits one star of $X$ whose three letter
+replacements all have at least $2^r+1$ survivors.
+\end{theorem}
+
+\begin{proof}
+The restriction proof of Appendix~\ref{app:broadbill}
+uses closure only when deleting stars. By the lemma a lost
+test with a free star forces a pressure arrow to it. Thus the free-star
+tests persist, even if an assigned letter has arrows leaving
+the assigned set. On reaching the residual list use the
+second bound of $\mathcal R$, or the third if an auxiliary
+parity support was carried along. A cut has been made,
+so this is never an appeal to $\mathcal R(A)$.
+
+Under the additional agreement hypothesis, a deficit
+forces an agreeing test to fail at some step by the first
+bound of $\mathcal R$. Use the first such step as in
+Appendix~\ref{app:goawaybird}. It deletes a star, so the
+common odd mark parity in Appendix~\ref{app:fernbird}
+would itself give a pressure arrow if it occurred with a
+free star. Replacing that star by a letter retains all
+remaining closure conditions and gives the auxiliary
+witness for each replacement. The third bound applies
+at the end of each path.
+\end{proof}

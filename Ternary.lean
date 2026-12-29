@@ -386,10 +386,26 @@ import Ternary.StonechatGroup
 import Ternary.AntwrenLedger
 import Ternary.PittasRegister
 import Ternary.SandhillSeven
+import Ternary.CraneStandard
+import Ternary.WekaBurst
+import Ternary.ParrotbillExit
+import Ternary.MonalStep
+import Ternary.WoodswallowLight
+import Ternary.MalkohaForest
+import Ternary.CreeperRanks
+import Ternary.PardaloteGeneral
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Pardalote.sufficient`: a common size obstruction, and sufficiency of the uniform price theorem through the ambient dimension.
+* `Ternary.Creeper.arbitrary_fours`: strictness for arbitrarily many ranks of four, and for the smaller pressure graph.
+* `Ternary.Malkoha.three_budgets`: simultaneous induction for arbitrarily many pressure components of size at most four.
+* `Ternary.Woodswallow.light`: a patch of two arbitrary masks suffices for the three-budget induction step.
+* `Ternary.Monal.paid_block`: the three simultaneous induction budgets at any closed block of admissible size.
+* `Ternary.Parrotbill.exit_price`: bound the singleton section with only nonpoint tests at the parent.
+* `Ternary.Weka.burst`: a mod-four pressure graph and the replacement law on proper descendants.
+* `Ternary.Crane.small`: a uniform single-star bound at lengths one to four.
 * `Ternary.Sandhill.seventh`: a single-star price of at least seven on four axes, with no unstarred splitting.
 * `Ternary.Pittas.impossible`: simultaneous high lines for all six panels and twelve layers.
 * `Ternary.Antwren.pointed`: the matching of six panels with twelve layers.

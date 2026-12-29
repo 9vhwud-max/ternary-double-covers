@@ -1,0 +1,50 @@
+\clearpage
+\section{Iterating over strongly connected sets}\label{app:malkoha}
+
+Use the pressure graph from Appendix~\ref{app:weka}.
+For a vertex set $P$ call the induced graph admissible if
+$\mathcal P(n)$ holds at the size $n$ of each nonempty
+strongly connected induced subgraph of $P$. This definition
+uses subgraphs, not just maximal components: a cut may
+delete vertices and arrows.
+
+\begin{theorem}\label{th:malkoha}
+Suppose $A$ is even and the graph on $C_2(A)$ is admissible.
+Then $\mathcal R$ holds on $A$ and all its descendants.
+In particular this is true whenever every strongly
+connected component on $C_2(A)$ has size at most four,
+without a bound on the number of components.
+\end{theorem}
+
+\begin{proof}
+A finite nonempty induced subgraph is strongly connected
+exactly when it has no proper nonempty subset closed under
+its own arrows. Indeed, the vertices reachable by directed
+walks from any one vertex form a nonempty closed subset;
+conversely, membership in a closed subset propagates
+along walks. Both formulations give the same property in
+the formal proof.
+
+Induct on dimension. Evenness is inherited. On any cut,
+the surviving vertices of the child's two-patch core
+lift injectively into the parent's core, and all pressure
+arrows lift. Extra edges in the parent do not spoil strong
+connectivity. Hence admissibility passes to the child
+and $\mathcal R$ holds on all proper descendants.
+
+If some mixed axis has a two-box patch, use
+Appendix~\ref{app:woodswallow}. Otherwise every mixed axis
+belongs to $C_2(A)$. If there are none, apply the all-pair
+case of Appendix~\ref{app:monal}. If there are any,
+choose a shortest nonempty list without repetitions of
+mixed axes closed under pressure arrows. Such a list exists
+because every pressure arrow targets a mixed axis. A
+nonempty closed subset in the induced graph would be
+closed in the whole graph, so minimality forces strong
+connectivity. Admissibility supplies $\mathcal P$ at its
+size and Appendix~\ref{app:monal} closes the induction.
+
+Finally each strongly connected induced subgraph lies
+in a single component. Apply Appendix~\ref{app:crane} for
+the assertion with the numerical cap.
+\end{proof}

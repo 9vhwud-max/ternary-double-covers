@@ -1,0 +1,49 @@
+\clearpage
+\section{Closing the three induction bounds together}\label{app:monal}
+
+\begin{theorem}\label{th:monal}
+Suppose $A$ is even and every proper descendant satisfies
+$\mathcal R$. Then $\mathcal R(A)$ holds in each of the
+following cases:
+\begin{enumerate}
+\item there are no mixed axes;
+\item a mixed axis lacks a pair colour;
+\item there is a nonempty pressure-closed set of $n$ mixed axes
+with $\mathcal P(n)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Use Appendices~\ref{app:hoopoe} and \ref{app:treecreeper}
+in the all-pair case. Otherwise take a mixed axis missing
+a colour if there is one. In the remaining case each
+mask list with the required tests admits a tricoloured
+pivot by Appendix~\ref{app:parrotbill}. The pivot may
+depend on the masks.
+
+At a tricoloured pivot all three letter children are active.
+Their surpluses are at least one with full tests and at
+least zero with nonpoint tests. If a parity support is
+given, two letter children also have a parity support as
+in Appendix~\ref{app:treecreeper}, so their surpluses are
+at least one. The star child has surplus at least $-1$.
+
+At a pivot missing a pair colour, the mixed hypothesis
+makes the star child active and the missing colour implies
+it passes every test. Its surplus is at least one. With
+full tests at least one more child is active. With nonpoint
+tests alone, if only one letter child is active the other
+two may each have surplus $-1$. With parity support two
+letter children have surplus at least one. In summary the
+lower bounds on the sum of the four child surpluses are
+\[
+\begin{array}{c|rrr}
+    &\text{full}&\text{nonpoint}&\text{with support}\\\hline
+ \text{tricoloured}&2&-1&1\\
+ \text{missing colour}&2&-1&2
+\end{array}
+\]
+This sum is twice the integral parent surplus, proving
+all three assertions. Each appeal to a child bound is
+on a proper descendant.
+\end{proof}

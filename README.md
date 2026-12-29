@@ -6,7 +6,7 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
-**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。更强地，若三色箭头不升层，允许一个底层四轴块和任意多个上层三轴块，仍有[严格下界](Ternary/BarkingowlMain.lean)。这个条件与下面的投影图条件不同。
+**[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。更强地，在无法用三个盒子补偿的混合轴上，[压力图必有至少五轴的强连通分量](Ternary/CreeperStrict.lean)。所以富轴三色箭头图若每个强连通分量都至多四轴，就有严格下界；允许任意多个四轴块及跨块箭头。这个条件与下面的投影图条件不同。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
 
@@ -27,6 +27,40 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 反例同时要求强连通集合和同规模的价格障碍（[附录 LL](paper/pardalote.tex)）
+
+若有大小不超过 $2^d$ 的精确双覆盖，则某个 $5\le n\le d$ 同时满足两件事：存在 $n$ 个不能用三盒补偿的轴构成强连通压力子图；存在一套 $n$ 轴价格，所有单星价格都至多为 $2^{n-1}-2$。[Lean 同时验证了必要条件与充分归约](Ternary/PardaloteGeneral.lean)。二者只保证规模相同；抽象价格反例本身不是覆盖反例。
+
+## 任意多个四轴块：不要求独立，也不禁止跨块箭头（[附录 LK](paper/creeper.tex)）
+
+任意维下，在无法用三个盒子补偿的混合轴上建立压力图。若各强连通分量都至多四轴，则普通盒和掩码盒合计[至少有 $2^d+[A\ne\varnothing]$ 个](Ternary/CreeperStrict.lean)。特别地，只需富轴三色箭头图各强连通分量至多四轴，就能得出严格双覆盖下界。与附录 KW 不同，四轴层的个数和位置都没有限制。
+
+## 任意多个四轴压力分量的联合归纳（[附录 LJ](paper/malkoha.tex)）
+
+在无法用两个盒子补偿的混合轴上作压力图。每个强连通分量至多四轴时，[三个预算在任意维数及所有切割后代同时成立](Ternary/MalkohaForest.lean)。证明允许分量间有箭头，取最小非空闭合集来选下一次切割，不假定各块独立。
+
+## 用任意盒子同时覆盖一个方向的受压窗口（[附录 LI](paper/woodswallow.tex)）
+
+补偿盒不必选自实际盒族。只要至多 $k$ 个盒子能标记该轴的所有受压窗口，就能[用至多 $k$ 个掩码修复星号子问题的全部测试](Ternary/WoodswallowColumns.lean)。这个判据能沿切割传递；每个省略色类都给出一种选择。$k=2$ 足以完成三项归纳，$k=3$ 用于全测试情形。
+
+## 一个混合轴同时关闭三项归纳（[附录 LH](paper/monal.tex)）
+
+在三色齐备时，普通字母子问题、带奇支撑的字母子问题和星号子问题分别提供不同下界。三个字母与星号的盈余之和等于母问题盈余的两倍。[用整数性同时完成三个归纳目标](Ternary/MonalStep.lean)，因此不再需要另设“其他层至多三轴”的前提。
+
+## 在完全免检点窗时仍只亏一个（[附录 LG](paper/parrotbill.tex)）
+
+在后代已满足三项下界的归纳步骤中，任意非空压力闭合块只要满足附录 LE 的价格条件，就[至少有一轴的两类单元素侧盒数合计不低于 $2^{d-1}-1$](Ternary/ParrotbillExit.lean)。带星的完整赋值才需要一致窗口通过测试；这种窗口必然不是点。因而这个结论可以在递归中重复使用。
+
+## 只对已指定的星号要求闭合（[附录 LF](paper/weka.tex)）
+
+窗口在 $i$ 有星号且普通标记数为零，沿 $i$ 的四个标记数之和模 4 余 2，就称该窗口在 $i$ 受压。只有同一个受压窗口在 $j$ 也有星号，才画压力箭头 $i\to j$。[压力箭头沿切割反向提升](Ternary/WekaSpoke.lean)，普通覆盖重数处处为偶数时它一定是三色箭头，反向不作假设。
+
+假设所有至少经过一次切割的后代已经满足全测试、非点测试及带奇支撑的三项下界。对非空赋值，[共同补全证明](Ternary/WekaBurst.lean)只需禁止已指定的星号向自由轴发出压力箭头，已指定的字母可以向外指。证明没有在原维数调用待证下界。
+
+## 一至四轴统一只允许亏损一单位（[附录 LE](paper/crane.tex)）
+
+令 $n$ 为非空块的轴数。在四轴定价定理的相同规则下，$n\le4$ 时总有 $p(i=*)+1\ge2^{n-1}$。[三轴证明](Ternary/CraneTriangle.lean)只需双星零格的补全规则：先证明每条边界都有正格，再由偶价性排除全部高行，最后所有边界都必须全正，超出预算。
 
 ## 四轴单星价格从六提高到七（[附录 LD](paper/sandhill.tex)）
 
@@ -2419,7 +2453,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15284 个声明的公理依赖。13080 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，448 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，986 个仅用 `propext`，11 个仅用 `Quot.sound`，605 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15384 个声明的公理依赖。13170 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，449 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，994 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2446,6 +2480,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix LL](paper/pardalote.tex) gives [an explicit local obstruction to any violation](Ternary/PardaloteGeneral.lean).
+
+[Appendix LK](paper/creeper.tex) proves [strictness for arbitrarily many four-axis components](Ternary/CreeperStrict.lean) on the three-patch core.
+
+[Appendix LJ](paper/malkoha.tex) proves [all three bounds for arbitrarily many pressure components of size at most four](Ternary/MalkohaForest.lean) on the two-patch core.
+
+[Appendix LI](paper/woodswallow.tex) permits [arbitrary masks covering the pressure windows](Ternary/WoodswallowLight.lean).
+
+[Appendix LH](paper/monal.tex) closes [all three bounds at one pivot](Ternary/MonalStep.lean).
+
+[Appendix LG](paper/parrotbill.tex) transfers [the abstract price to a closed block with all points exempt](Ternary/ParrotbillExit.lean).
+
+[Appendix LF](paper/weka.tex) restricts [closure to the assigned stars](Ternary/WekaBurst.lean) under a proper-descendant hypothesis.
+
+[Appendix LE](paper/crane.tex) gives [one deficit bound for lengths one to four](Ternary/CraneStandard.lean).
 
 [Appendix LD](paper/sandhill.tex) proves [a price of at least seven on a single star](Ternary/SandhillSeven.lean) with splitting only on starred paths.
 

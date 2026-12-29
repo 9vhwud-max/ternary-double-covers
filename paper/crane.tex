@@ -1,0 +1,53 @@
+\clearpage
+\section{The same one-unit allowance for smaller blocks}\label{app:crane}
+
+Let $\mathcal P(n)$ be the following statement. For every
+nonnegative integer price on partial assignments to $n$
+coordinates satisfying the two rules and order invariance
+of Appendix~\ref{app:sandhill}, there is a coordinate
+$i$ such that
+\[
+                     p(i=*)+1\ge 2^{n-1}.
+\]
+Only starred paths are subject to the two rules.
+
+\begin{theorem}\label{th:crane}
+$\mathcal P(n)$ holds for $1\le n\le4$.
+\end{theorem}
+
+\begin{proof}
+The case $n=1$ is immediate. For $n=2$, if both single-star
+prices vanish, splitting once makes both lines through
+the two-star corner identically zero, violating the
+replacement rule there. The case $n=4$ is
+Appendix~\ref{app:sandhill}.
+
+Let $n=3$ and suppose all three single-star prices
+are at most two. Each one-star plane has total at most
+eight, even line sums and total divisible by four.
+Write $H$ for the number of high entries in its ternary
+interior. Write $P$ for the number of positive letter
+entries on one boundary line of the plane, and $d$ for
+half the sum of the other boundary line, including the
+corner. The even row estimate of Appendix~\ref{app:leafbird}
+gives
+\[
+                              H+P+d\le4.
+\]
+It holds in both orientations.
+
+Each plane can thus have at most one entirely high
+letter row in the interior. Every zero letter entry of a
+common boundary line requires such a row in one of the
+two incident planes. Hence each boundary line has at
+least one positive letter entry. In particular $P,d\ge1$
+in every orientation. Now $H\le2$, so no entirely high
+row is possible. Every letter entry of every boundary
+must be positive. This gives $P=3$, $d\ge2$, a
+contradiction even without the replacement rule at the
+three-star corner.
+\end{proof}
+
+The point of the normalization is that one can use all
+four sizes at the same step of an induction. No extension
+to larger sizes is being assumed.

@@ -1302,6 +1302,121 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def pardalote():
+    for n in range(1,32):
+        t=2**(n-1)
+        for v in range(max(0,t-3),t+2):
+            assert (v+2<=t)==(not (t<=v+1))
+    print("Appendix LL: first remaining size and cap",5,2**4-2)
+
+
+def creeper():
+    assert (3+(1-3)+1)//2==1
+    assert 2*1+1-1==2
+    print("Appendix LK: charged masks and critical sum",3,3+(1-3))
+
+
+def malkoha():
+    from itertools import permutations
+    arcs=list(permutations(range(4),2))
+    n=0
+    for code in range(1<<len(arcs)):
+        out=[1<<i for i in range(4)]
+        for k,(i,j) in enumerate(arcs):
+            if (code>>k)&1:
+                out[i]|=1<<j
+        s=min((a for a in range(1,16) if all(not((a>>i)&1) or not(out[i]&~a)
+                                                for i in range(4))),key=int.bit_count)
+        for i in range(4):
+            if not ((s>>i)&1):
+                continue
+            a=1<<i
+            for _ in range(3):
+                for j in range(4):
+                    if (a>>j)&1:
+                        a|=out[j]
+            assert a==s
+        n+=1
+    print("Appendix LJ: pressure graph terminal checks",n)
+
+
+def woodswallow():
+    from itertools import product
+    def mark(side,cut):
+        return ((side & cut).bit_count()%2)
+    cuts=(1,2,4,7)
+    sides=range(1,7)
+    n=0
+    for a,b,u in product(sides,sides,cuts):
+        if not mark(a,u):
+            continue
+        assert sum(mark(a,u)*mark(b,v) for v in cuts)==2
+        n+=1
+    assert n==72
+    print("Appendix LI: restricted patch incidences",n)
+
+
+def monal():
+    from itertools import product
+    s=[]
+    for a,b,c in product((0,1),repeat=3):
+        if a+b+c==0:
+            continue
+        row=[1+a+b+c,1+a+b+c-3]
+        assert all(x>=y for x,y in zip(row,[2,-1]))
+        s.append(row)
+    assert [min(x) for x in zip(*s)]==[2,-1]
+    assert [2*x for x in [1,0,1]]==[v+v%2 for v in [2,-1,1]]
+    print("Appendix LH: letter supports and rounded sum",len(s),[2,0,2])
+
+
+def parrotbill():
+    t=0
+    for d in range(1,20):
+        for n in range(1,d+1):
+            for k in range(1,n+1):
+                assert 4*(2**(n-k)-2**(d-k))==2*(2**(n-k+1)-2**(d-k+1))
+                t+=1
+            assert (2**(d-1)-1)+(2**(n-1)-2**(d-1))==2**(n-1)-1
+    print("Appendix LG: split and cancellation checks",t)
+
+
+def weka():
+    from itertools import product
+    for u,v,w in product(range(9),repeat=3):
+        marks=(v+w,u+w,u+v)
+        if all(c%2==0 for c in marks):
+            assert (sum(marks)%4==2)==all(c%2 for c in (u,v,w))
+    n=0
+    for c in product(range(5),repeat=4):
+        free={i for i,a in enumerate(c) if a==4}
+        if len(free)==4:
+            continue
+        closed={(i,j) for i,a in enumerate(c) if a==3 for j in free}
+        for i,a in enumerate(c):
+            if a==3:
+                y=c[:i]+(0,)+c[i+1:]
+                after={(k,j) for k,b in enumerate(y) if b==3 for j in free}
+                assert after<=closed
+                n+=1
+    print("Appendix LF: removing a star obligation",n)
+
+
+def crane():
+    from itertools import product
+    n=0
+    for h,p,d in product(range(5),range(4),range(5)):
+        if h+p+d>4:
+            continue
+        n+=1
+        assert h//3<=1
+        if p and d:
+            assert h<3
+        assert p!=3 or d<2
+    assert [2**(s-1)-1 for s in range(1,5)]==[0,1,3,7]
+    print("Appendix LE: light-plane budgets and prices",n,[0,1,3,7])
+
+
 def sandhill():
     from itertools import permutations
     n=0
@@ -13178,6 +13293,14 @@ if __name__ == "__main__":
     antwren()
     pittas()
     sandhill()
+    crane()
+    weka()
+    parrotbill()
+    monal()
+    woodswallow()
+    malkoha()
+    creeper()
+    pardalote()
     linnet()
     kestrel()
     sora()

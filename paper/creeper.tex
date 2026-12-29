@@ -1,0 +1,53 @@
+\clearpage
+\section{Arbitrarily many four-axis components}\label{app:creeper}
+
+\begin{theorem}\label{th:creeper}
+Let $A$ be even and $(A,M)$ filled. Suppose the pressure
+graph on $C_3(A)$ is admissible. Then
+\[
+                     |A|+|M|\ \ge\ 2^d+[A\ne\varnothing].
+\]
+This applies in particular if all strongly connected
+components of that graph have size at most four. Hence
+under this size condition any exact double cover has
+strictly more than $2^d$ occurrences.
+\end{theorem}
+
+\begin{proof}
+Induct on dimension, using the all-pair bound for
+dimension zero. If no mixed coordinate admits a three-box
+patch then $C_2(A)=C_3(A)$ and
+Appendix~\ref{app:malkoha} applies.
+
+Otherwise take a mixed coordinate admitting such a patch.
+The three letter children are filled, and the graph
+hypothesis descends under any cut even if we subsequently
+adjoin masks. For a missing pair colour the star child is
+filled as well. At least two children have ordinary boxes,
+giving positive surplus at the parent.
+
+When all pair colours occur, the three letter children
+each have surplus at least one. The star child is active.
+It passes all tests upon adjoining at most three masks by
+Appendix~\ref{app:woodswallow}; its original surplus is
+therefore at least $1-3=-2$. The sum of the four child
+surpluses is at least $3-2=1$. As it equals twice the
+parent surplus, integrality gives the claim. Apply
+Appendix~\ref{app:crane} for the numerical bound.
+\end{proof}
+
+\begin{corollary}\label{co:creeper}
+It suffices that every strongly connected component in
+the original three-colour graph on rich axes has size
+at most four. In particular one may rank the rich axes
+in arbitrarily many levels of size at most four with
+all arrows going to the same or a lower level.
+\end{corollary}
+
+\begin{proof}
+Every axis of $C_3(A)$ is rich by Appendix~\ref{app:woodswallow},
+and pressure arrows are three-colour arrows. Extra vertices
+and edges cannot split a strongly connected set. Under a
+ranking, every directed walk goes weakly downwards, so
+mutual reachability forces equality of ranks.
+\end{proof}
