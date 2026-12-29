@@ -594,10 +594,30 @@ import Ternary.OwletnightjarExit
 import Ternary.ShiningbirdWidth
 import Ternary.FrostwingIn
 import Ternary.CranehawkMixed
+import Ternary.SkylarkfinchImage
+import Ternary.CrimsonchatImage
+import Ternary.HawkeagleFloor
+import Ternary.CanopybirdRent
+import Ternary.GraywingBooks
+import Ternary.WhydahDirection
+import Ternary.QueleaClosed
+import Ternary.NestingbirdCut
+import Ternary.WhitefacePositive
+import Ternary.ForestfinchTriad
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Forestfinch.three`: three distinct negative image fibres per coordinate
+* `Ternary.Whiteface.one_axis`: a nonnegative-net criterion on any single axis
+* `Ternary.Nestingbird.every_tiling`: incoming faces at every deficient panel
+* `Ternary.Quelea.confined`: the signed panel-tiling inequality
+* `Ternary.Whydah.windfall`: actual switch witnesses
+* `Ternary.Graywing.local_bound`: the exact net support budget
+* `Ternary.Canopybird.underfull`: tiling identities for vertices and base occurrences
+* `Ternary.Hawkeagle.contracted`: positive contraction to a mixed cover
+* `Ternary.Crimsonchat.pooled`: exact projected-box pooling
+* `Ternary.Skylarkfinch.projected`: the mixed signed contraction identity
 * `Ternary.Cranehawk.for_ordinary`: the simultaneous signed-face bound at all roots
 * `Ternary.Frostwing.paired`: the uniform two-per-receiver budget
 * `Ternary.Shiningbird.away`: the budget outside width three

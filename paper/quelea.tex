@@ -1,0 +1,41 @@
+\clearpage
+\section{A dimension-free signed tiling inequality}\label{app:quelea}
+
+Fix a tiling $\mathcal P$ and a single root. Assume the
+mixed lower bound in each retained dimension. In the
+case of a least-dimensional counterexample this holds
+automatically on any tiling by proper panels.
+
+\begin{theorem}\label{th:quelea}
+Suppose the list is a mixed cover of cost $n$. Either
+some panel has a strictly negative net coefficient on
+an actual image, or
+\[
+     \boxed{\displaystyle
+      2^d+\sum_{Q\in\mathcal P} W_Q
+       \le n+\sum_{Q\in\mathcal P} J_Q .}
+\]
+In the absence of negative nets, $\sum J_Q\le\sum W_Q$
+suffices for the conjectured bound; in particular it
+suffices that no positive occurrence has two or more
+switches. If every occurrence with nonzero coefficient
+on any panel is anchored there, then $n\ge 2^d$ with
+no separate sign assumption.
+\end{theorem}
+\begin{proof}
+Unless a negative net occurs, add Lemma~\ref{lem:graywing}
+over the panels and use both identities in
+Lemma~\ref{lem:canopybird}. The criterion with at most
+one switch follows from Lemma~\ref{lem:whydah}.
+That lemma would also give a nonanchored term for
+either a negative net or any positive $J_Q$, proving
+the last assertion.
+\end{proof}
+
+This compares losses and gains across the whole tiling;
+there is no need to balance them in each panel.
+For a deficit $g>0$, every proper tiling at every root
+must exhibit a negative net or at least
+$g+\sum W_Q$ distinct panel--image exceptions.
+This is a necessary condition, not an existence proof
+for a tiling that excludes a deficit.

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[最低维反例的三色分离定理](Ternary/ForestfinchTriad.lean)**：若混合下界在某个维数第一次失效，则对每个坐标，三个字母必须各有一个不同的实际尾盒，使该色单元素侧的总权重严格超过其他两色单元素侧的权重之和，再加上缺该色双元素侧总权重的两倍。更一般地，在任意布尔分块上先按完整投影消去；要么出现净负类，要么 `2^d + ΣW ≤ n + ΣJ`。这允许不同子块互相补偿，**还不能推出无条件下界**。[联合补偿](paper/quelea.tex) · [跨块见证](Ternary/NestingbirdCut.lean) · [三色分离](paper/forestfinch.tex)
+
 **[任意维数的符号面交叠定理](Ternary/CranehawkJoint.lean)**：任取根 `r`，包含掩码在内的盒数 `n` 满足 `2^d + H_r ≤ n + B_r ≤ n + 2I_r`。`H_r` 统计至少两个单元素侧与根匹配的盒子。测试顶点上只按不同的活跃自由方向集合计数，`I_r` 是每个顶点超出第一类的类数之和。即使不同方向的面相交，只要有一个根满足 `B_r ≤ H_r` 就够了。新费用不再乘以可能很大的符号项绝对值。**尚未证明总能选到这样的根。** [局部费用](paper/sapphirefly.tex) · [宽度三](Ternary/FrostwingIn.lean) · [全局证明](paper/cranehawk.tex)
 
 **[任意维数排除七顶点分量](Ternary/TeitaEight.lean)**：约化混合覆盖中，每个非空普通盒实际相交分量现在至少有八个顶点。若七盒的支撑不能用七个掩码分割，则能在同维数内用星号截面补全为全双元素侧。这样七行的有序距离和必须在 112 到 119 之间，可是任意列只能贡献 0、30 或 32，故总和至多 96 或至少 120。这个矛盾排除了七盒反例，**不等于排除所有更大的分量**。[双切片联合掩码](paper/malimbe.tex) · [星号补全](paper/helmetshrike.tex) · [距离和](paper/eremomela.tex) · [八点下界](paper/teita.tex)
@@ -55,6 +57,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 每个坐标必须有三个不同的负净尾盒（[附录 TN](paper/forestfinch.tex)）
+
+记 `S_v(c)`、`P_v(c)` 为尾盒恰是 c、当前侧为单点 v 或缺 v 的双元素侧的总权重。每个字母 v 都要有 `S_v(c) > 2P_v(c) + Σ_{w≠v}S_w(c)` 的尾盒，且这三个尾盒不能相同。[按色求和](Ternary/ForestfinchHue.lean) · [单射](Ternary/ForestfinchTriad.lean)
+
+## 任一坐标的一次有符号切分（[附录 TM](paper/whiteface.tex)）
+
+固定一个坐标和一个字母。只要在测试一的那一半，按保留的实际盒子合并后没有负系数，就可以从低维结论推出原下界，无须这个字母完全不作单元素侧出现。[切分](Ternary/WhitefaceHalf.lean) · [判据](Ternary/WhitefacePositive.lean)
+
+## 每个不足额的块都有外来的面（[附录 TL](paper/nestingbird.tex)）
+
+最低维混合反例中，每个基点数少于块大小的真子块都必须接触来自块外的非零符号支撑。分块内部可以任意交叠。[相交等价](Ternary/NestingbirdMeet.lean) · [局部结论](Ternary/NestingbirdCut.lean)
+
+## 任意分块上的联合补偿（[附录 TK](paper/quelea.tex)）
+
+若低维下界成立，则任意分块要么有净负类，要么满足 `2^d + ΣW ≤ n + ΣJ`。损耗可以抵消其他块的额外费用，而不必逐块抵消。[全局不等式](Ternary/QueleaGlobal.lean) · [充分条件](Ternary/QueleaClosed.lean)
+
+## 净负类与额外正类的实际见证（[附录 TJ](paper/whydah.tex)）
+
+净负类需要原盒在至少一个固定坐标上发生匹配单元素侧切换。没有基点的正净类至少需要两个这样的坐标，且必须来自同一个实际盒子。[符号](Ternary/WhydahCross.lean) · [见证](Ternary/WhydahDirection.lean)
+
+## 合并投影时的精确损耗（[附录 TI](paper/graywing.tex)）
+
+正净类没有基点才可额外记一，正净类中多出的基点和非正类中的全部基点则要扣回。[纤维求和](Ternary/GraywingCoins.lean) · [净费用](Ternary/GraywingBooks.lean)
+
+## 任意布尔分块的两笔总数（[附录 TH](paper/canopybird.tex)）
+
+每个原盒只给含有其基点的块记一次账，彼此不交且穷尽测试立方体的分块总大小为 `2^d`，总基点数为原盒数。[逐盒正性](Ternary/CanopybirdTile.lean) · [双重求和](Ternary/CanopybirdRent.lean)
+
+## 非负净系数给出真正的降维覆盖（[附录 TG](paper/hawkeagle.tex)）
+
+全部净系数非负时，每个正系数只能为一或二，分别变成普通盒或掩码。新覆盖的费用恰等于正净类数。[逐盒上界](Ternary/HawkeagleLight.lean) · [降维定理](Ternary/HawkeagleFloor.lean)
+
+## 按保留盒逐类消去（[附录 TF](paper/crimsonchat.tex)）
+
+先合并整个投影完全相同的项，再判断符号。负项不等于净负类。[重排](Ternary/CrimsonchatPool.lean) · [符号见证](Ternary/CrimsonchatImage.lean)
+
+## 保留任意三元坐标的符号投影（[附录 TE](paper/skylarkfinch.tex)）
+
+在其余坐标固定布尔测试，原盒的单元素侧与双元素侧都按实际贡献计算。对每一个保留点，有符号覆盖重数仍恰为二。[模式](Ternary/SkylarkfinchPanel.lean) · [逐点等式](Ternary/SkylarkfinchImage.lean)
 
 ## 任意维数的符号面交叠定理（[附录 TD](paper/cranehawk.tex)）
 
@@ -3285,7 +3327,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17449 个声明的公理依赖。14934 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，534 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1152 个仅用 `propext`，12 个仅用 `Quot.sound`，645 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17511 个声明的公理依赖。14983 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，536 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1160 个仅用 `propext`，12 个仅用 `Quot.sound`，648 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3312,6 +3354,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix TN](paper/forestfinch.tex) constructs an [injective choice of three deficit tails](Ternary/ForestfinchTriad.lean) per axis.
+
+[Appendix TM](paper/whiteface.tex) gives an [arbitrary-axis nonnegative-net test](Ternary/WhitefacePositive.lean).
+
+[Appendix TL](paper/nestingbird.tex) locates an [incoming face on the deficient panel](Ternary/NestingbirdCut.lean).
+
+[Appendix TK](paper/quelea.tex) proves the [global signed tiling inequality](Ternary/QueleaGlobal.lean) and a [confinement criterion](Ternary/QueleaClosed.lean).
+
+[Appendix TJ](paper/whydah.tex) finds [one- and two-switch witnesses](Ternary/WhydahDirection.lean) in distinct fibres.
+
+[Appendix TI](paper/graywing.tex) compares [anchored cost with distinct positive fibres](Ternary/GraywingBooks.lean).
+
+[Appendix TH](paper/canopybird.tex) partitions [both budgets](Ternary/CanopybirdRent.lean) over arbitrary Boolean subcube tilings.
+
+[Appendix TG](paper/hawkeagle.tex) constructs a [mixed cover from nonnegative nets](Ternary/HawkeagleFloor.lean).
+
+[Appendix TF](paper/crimsonchat.tex) proves [fibrewise cancellation](Ternary/CrimsonchatImage.lean) with strict-sign witnesses.
+
+[Appendix TE](paper/skylarkfinch.tex) gives the [signed contraction identity](Ternary/SkylarkfinchImage.lean) on arbitrary panels.
 
 [Appendix TD](paper/cranehawk.tex) proves [global compensation](Ternary/CranehawkJoint.lean) with [a necessary collision bound](Ternary/CranehawkMixed.lean) for every deficient root.
 

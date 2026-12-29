@@ -1,0 +1,37 @@
+\clearpage
+\section{A cut in an arbitrary coordinate}\label{app:whiteface}
+
+Fix an axis $i$ and letter $v=r_i$. Take the two
+panels obtained by fixing bit $i$ to $0$ and $1$
+respectively. Each has retained dimension $d-1$; the
+order of the other axes is the same in both halves.
+At bit $0$ all terms are nonnegative. At bit $1$
+the single-side factors, before multiplication by
+the price, are
+\[
+\begin{array}{c|rrrr}
+\text{side}&\{v\}&\{w\},\,w\ne v&
+   \{0,1,2\}\setminus\{v\}&\text{pair containing }v\\
+\hline
+\text{factor}&-1&1&2&0.
+\end{array}
+\]
+
+\begin{corollary}\label{cor:whiteface}
+Assume lower-dimensional mixed bounds. If all the
+net coefficients in the bit $1$ half for even one
+choice of $i,v$ are nonnegative, the list has cost
+at least $2^d$.
+\end{corollary}
+\begin{proof}
+This is a tiling by two proper panels, and no
+occurrence can make two switches on either.
+Apply Theorem~\ref{th:quelea}.
+\end{proof}
+
+This test does not simply look for a letter missing
+from the list of singleton sides. A negative individual
+term is harmless if absorbed by other terms with
+the same actual tail. Neither a choice of ordering of
+the axes nor a symmetry assumption on the cover is
+needed.

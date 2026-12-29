@@ -1,0 +1,44 @@
+\clearpage
+\section{Signed contraction on selected coordinates}\label{app:skylarkfinch}
+
+A root $r\in\{0,1,2\}^d$ gives two normalized tests per
+coordinate. Test $0$ evaluates at $r_i$; test $1$ sums the
+two other entries and subtracts the entry at $r_i$. A
+\emph{panel} $Q$ specifies either one of these bits or a
+free position at each coordinate. Write $k=k(Q)$ for
+the number of free positions. We use $Q$ both as a
+Boolean subcube of size $2^k$ and as an instruction
+to keep $k$ coordinates \emph{ternary}.
+
+For an occurrence $a$ of price $w_a\in\{1,2\}$, let
+$c_Q(a)$ be the actual box on the retained coordinates,
+in their original order. Put
+\[
+ u_Q(a)=w_a\prod_{i\ {\rm fixed}}
+         \ell_{r_i,Q_i}({\bf1}_{a_i}),
+\]
+where $\ell$ denotes the tests just described.
+Products and sums here are over the integers, not modulo
+two.
+
+\begin{lemma}\label{lem:skylarkfinch}
+In a mixed cover, at every ternary point $p$ in
+dimension $k$,
+\[
+       \sum_{a} u_Q(a){\bf1}_{c_Q(a)}(p)=2 .
+\]
+\end{lemma}
+\begin{proof}
+Insert evaluation at the successive letters of $p$
+between the fixed tests. All of the resulting functionals
+have value one on the constant function one. Their tensor
+product therefore takes the original coverage function
+to two. On a single box the product separates into the
+fixed factors and the indicator of the retained box.
+Summation with the original prices proves the claim.
+\end{proof}
+
+The retained boxes are still proper in each coordinate.
+This does not by itself give a lower-dimensional mixed
+cover: before any cancellations the coefficients may be
+negative or larger than two.

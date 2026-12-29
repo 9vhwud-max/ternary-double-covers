@@ -1,0 +1,39 @@
+\clearpage
+\section{A crossing at each deficient panel}\label{app:nestingbird}
+
+The tiling criterion has a local geometric consequence.
+Write $F_r(a)$ for the full Boolean support of the signed
+bid of $a$. This is the face containing $b_r(a)$ with
+free axes exactly the matching singletons. Say a panel
+has an \emph{incoming face} if $F_r(a)$ meets it for
+some occurrence with base outside it.
+
+\begin{lemma}\label{lem:nestingbird}
+Suppose the mixed lower bound holds in the retained
+dimension of $Q$. If $Q$ has no incoming face then
+\[
+                  2^{k(Q)}+W_Q\le n_Q.
+\]
+In particular, in a least-dimensional mixed
+counterexample, at every root and in every tiling by
+proper panels there is an underfunded panel
+$n_Q<2^{k(Q)}$, and \emph{each} such panel has
+an incoming face.
+\end{lemma}
+\begin{proof}
+An occurrence has $u_Q(a)\ne0$ precisely when
+$F_r(a)\cap Q$ is nonempty. Indeed all fixed factors
+must be nonzero, and then the base bits on the free
+positions complete the test word. In the absence of
+an incoming face, every nonzero term is anchored.
+Lemma~\ref{lem:whydah} rules out both a negative net
+and a positive $J_Q$. Apply Lemma~\ref{lem:graywing}
+and then Lemma~\ref{lem:canopybird}.
+\end{proof}
+
+Thus if a proper tiling keeps every exceptional face
+inside the panel of its base, it excludes a
+least-dimensional counterexample. The faces need
+not be disjoint within a panel. The assertion concerns
+one and the same configuration of actual boxes on
+the entire Boolean cube.

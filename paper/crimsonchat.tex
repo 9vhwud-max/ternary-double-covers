@@ -1,0 +1,39 @@
+\clearpage
+\section{Cancellation by exact image boxes}\label{app:crimsonchat}
+
+Fix a panel $Q$ and root $r$. Let $K$ be the set of
+different retained boxes $c_Q(a)$, with no repetitions,
+and set
+\[
+          z(c)=\sum_{a:\ c_Q(a)=c} u_Q(a).
+\]
+The equality in this definition tests the entire
+retained product, not only its shape or volume.
+The signs are added \emph{before} any test for
+negativity. A mask and an ordinary box may contribute
+to the same sum.
+
+\begin{lemma}\label{lem:crimsonchat}
+For each retained point $p$,
+\[
+             \sum_{c\in K} z(c){\bf1}_c(p)=2 .
+\]
+A positive (respectively negative) coefficient has a
+witnessing occurrence in its fibre with the same strict sign.
+\end{lemma}
+\begin{proof}
+For any integer function $g$ on the retained boxes, expand
+$\sum_{c\in K}z(c)g(c)$ and interchange the two finite sums.
+Every occurrence contributes in exactly one position, since
+the list enumerating $K$ has no duplicates and contains
+every image. This leaves $\sum_a u_Q(a)g(c_Q(a))$.
+Use $g(c)={\bf1}_c(p)$ and Lemma~\ref{lem:skylarkfinch}.
+If all terms in a fibre are nonpositive, so is its sum;
+likewise with the signs reversed.
+\end{proof}
+
+For example, at a single fixed test $1$ a matching
+singleton of price two contributes $-2$. An ordinary
+pair missing the root contributes $+2$. If and only if
+their retained boxes coincide, the two terms cancel in
+that single fibre.

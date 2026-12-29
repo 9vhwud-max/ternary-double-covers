@@ -1,0 +1,37 @@
+\clearpage
+\section{Positive contractions are genuine mixed covers}\label{app:hawkeagle}
+
+The following is an integral, not a fractional,
+dimension reduction. For a list $K$ of boxes in $k$
+coordinates and integer coefficients $z(c)$ write
+$P(K,z)=\sum_{c\in K}{\bf1}_{z(c)>0}$.
+
+\begin{lemma}\label{lem:hawkeagle}
+Suppose $\sum_{c\in K} z(c){\bf1}_c=2$ pointwise and
+all coefficients are nonnegative. Then each coefficient
+is in $\{0,1,2\}$, and there is a mixed cover of cost
+exactly $P(K,z)$.
+\end{lemma}
+\begin{proof}
+Choose a point of any specified box, which exists since
+each side is nonempty. At that point the selected
+coefficient is bounded by the sum, namely two.
+Use the boxes with coefficient one as ordinary boxes
+and those with coefficient two as masks, ignoring
+zero coefficients. The given equality now reads exactly
+as the mixed covering condition. Both the tally and
+cost assertions hold even in dimension zero.
+\end{proof}
+
+Consequently if the mixed lower bound is known in
+dimension $k(Q)$ and $z(c)\ge0$ in Lemma~\ref{lem:crimsonchat}
+for every retained image, then
+\[
+              2^{k(Q)}\le |\{c\in K:z(c)>0\}|.
+\]
+In a least-dimensional mixed counterexample this applies
+to every proper panel with nonnegative net coefficients.
+In particular a positive net of size larger than two is
+itself evidence of some negative net elsewhere; an
+individual occurrence of that size need not be, because
+it may cancel within its fibre.

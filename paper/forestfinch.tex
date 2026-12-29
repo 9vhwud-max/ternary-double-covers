@@ -1,0 +1,40 @@
+\clearpage
+\section{Three different deficit tails on every axis}\label{app:forestfinch}
+
+At a fixed axis $i$ and exact retained box $c$, let
+$S_v(c)$ be the total price of occurrences with tail
+$c$ and singleton side $\{v\}$, and $P_v(c)$ the
+total price with tail $c$ and pair side omitting $v$.
+The signed half for letter $v$ has net
+\[
+    z_v(c) = 2P_v(c)+\sum_{w\ne v} S_w(c)-S_v(c).
+\]
+
+\begin{theorem}\label{th:forestfinch}
+In any least-dimensional mixed counterexample, on
+\emph{every} axis there are three pairwise distinct
+tails $c_0,c_1,c_2$ with
+\[
+  S_v(c_v)> 2P_v(c_v)+\sum_{w\ne v} S_w(c_v)
+          \quad(v=0,1,2).
+\]
+Each is the actual retained box of a singleton occurrence
+of its own colour.
+\end{theorem}
+\begin{proof}
+The formula for $z_v$ is the table in
+Appendix~\ref{app:whiteface}. For each $v$,
+Corollary~\ref{cor:whiteface} forces a negative net.
+At any such tail there must be a contributing singleton
+of colour $v$. For two distinct colours $v,w$,
+$z_v(c)+z_w(c)\ge0$ term by term: a negative singleton
+is positive for the other colour, and pairs are
+nonnegative in both tests. Thus a single tail cannot
+witness two deficits.
+\end{proof}
+
+The calculation counts the occurrence of a mask once
+when computing the cost, but with price two in all
+three signed sums. Having different singleton colours
+somewhere in the original list is weaker than the
+three simultaneous inequalities.

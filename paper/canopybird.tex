@@ -1,0 +1,36 @@
+\clearpage
+\section{The two budgets in a Boolean tiling}\label{app:canopybird}
+
+Write $b_r(a)_i=1$ if the $i$th side misses $r_i$,
+and $0$ otherwise. This is the base vertex of the
+Boolean face on which the original occurrence has
+nonzero bids. Call $a$ anchored on $Q$ if $b_r(a)\in Q$;
+write $n_Q$ for its count, with multiplicities but
+without prices. Each anchored occurrence has
+$u_Q(a)>0$: every fixed factor is strictly positive
+at its base bit.
+
+\begin{lemma}\label{lem:canopybird}
+For \emph{any} tiling $\mathcal P$ of the Boolean test cube
+by disjoint panels, and a list of $n$ occurrences,
+\[
+       \sum_{Q\in\mathcal P}2^{k(Q)}=2^d,\qquad
+       \sum_{Q\in\mathcal P} n_Q=n.
+\]
+If $n<2^d$ some panel has $n_Q<2^{k(Q)}$.
+\end{lemma}
+\begin{proof}
+An unfixed position doubles the number of test
+vertices in a panel, and a fixed position leaves that
+number unchanged. Sum the membership indicators over
+all panels and test vertices. For the second identity,
+sum the same indicators only at the $n$ base vertices,
+keeping repetitions. If all the panel costs were at
+least their sizes the two equalities would give
+$n\ge2^d$.
+\end{proof}
+
+The tiling need not arise from an ordered sequence
+of cuts. Different panels may retain different
+positions and have different dimensions; a single
+root is used throughout.

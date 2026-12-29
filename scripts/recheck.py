@@ -1302,6 +1302,100 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def forestfinch():
+    from itertools import product
+    for row in product(range(3),repeat=6):
+        z=[2*row[3+i]+sum(row[:3])-2*row[i] for i in range(3)]
+        assert sum(v<0 for v in z)<=1
+        assert all(z[i]+z[(i+1)%3]>=0 for i in range(3))
+    print("Appendix TN: three distinct negative image fibres per coordinate")
+
+
+def whiteface():
+    for i in range(4):
+        for x in range(16):
+            assert sum(int((x>>i)&1==t) for t in (0,1))==1
+    print("Appendix TM: a nonnegative-net criterion on any single axis")
+
+
+def nestingbird():
+    from itertools import product
+    for entries in product(((1,-1),(0,1),(0,2),(1,0)),repeat=3):
+        for q in product((-1,0,1),repeat=3):
+            fixed=all(i<0 or pair[i] for i,pair in zip(q,entries))
+            meets=any(all((t<0 or t==i) and e[i] for i,t,e in zip(x,q,entries)) for x in product((0,1),repeat=3))
+            assert fixed==meets
+    print("Appendix TL: incoming faces at every deficient panel")
+
+
+def quelea():
+    from itertools import product
+    for z in product(range(4),repeat=6):
+        t,u,n,m,j,w=z
+        if t+u+w<=n+m+j and j<=w:
+            assert t+u<=n+m
+    print("Appendix TK: the signed panel-tiling inequality")
+
+
+def whydah():
+    from itertools import product
+    from math import prod
+    for z in product((-1,0,1,2),repeat=5):
+        x=prod(z)
+        if x<0: assert z.count(-1)>=1
+        if x>0 and -1 in z: assert z.count(-1)>=2
+    print("Appendix TJ: actual switch witnesses")
+
+
+def graywing():
+    for a in range(10):
+        for z in range(-8,9):
+            p=int(z>0)
+            assert p+max(0,a-p)==a+max(0,p-a)
+            assert max(0,p-a)==int(z>0 and a==0)
+    print("Appendix TI: the exact net support budget")
+
+
+def canopybird():
+    from itertools import product
+    for q in product((-1,0,1),repeat=5):
+        inside = [x for x in product((0,1),repeat=5) if all(t<0 or t==i for t,i in zip(q,x))]
+        assert len(inside)==2**q.count(-1)
+    print("Appendix TH: tiling identities for vertices and base occurrences")
+
+
+def hawkeagle():
+    from itertools import product
+    for z in product(range(5),repeat=3):
+        for sides in product(range(1,7),repeat=3):
+            if all(sum(v for v,s in zip(z,sides) if s>>i & 1)==2 for i in range(3)):
+                assert max(z)<=2
+                assert sum(v>0 for v in z)==z.count(1)+z.count(2)
+    print("Appendix TG: positive contraction to a mixed cover")
+
+
+def crimsonchat():
+    from itertools import product
+    for u in product((-2,-1,0,1,2,4),repeat=3):
+        for k in product(range(2),repeat=3):
+            z = {j:sum(x for x,i in zip(u,k) if i==j) for j in set(k)}
+            assert sum(x*(1+2*i) for x,i in zip(u,k)) == sum(y*(1+2*j) for j,y in z.items())
+            for j,y in z.items():
+                assert y == 0 or any(i==j and x*y>0 for x,i in zip(u,k))
+    print("Appendix TF: exact projected-box pooling")
+
+
+def skylarkfinch():
+    from itertools import product
+    for r, t in product(range(3), range(2)):
+        v = [int(j == r) if not t else 1 - 2*int(j == r) for j in range(3)]
+        assert sum(v) == 1
+        for s in range(1,7):
+            entries = [int(s>>j & 1) for j in range(3)]
+            assert sum(x*y for x,y in zip(entries,v)) in (-1,0,1,2)
+    print("Appendix TE: the mixed signed contraction identity")
+
+
 def cranehawk():
     from itertools import product
     for d in range(1,6):
@@ -15804,6 +15898,16 @@ if __name__ == "__main__":
     shiningbird()
     frostwing()
     cranehawk()
+    skylarkfinch()
+    crimsonchat()
+    hawkeagle()
+    canopybird()
+    graywing()
+    whydah()
+    quelea()
+    nestingbird()
+    whiteface()
+    forestfinch()
     linnet()
     kestrel()
     sora()

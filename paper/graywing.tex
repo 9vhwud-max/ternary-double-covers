@@ -1,0 +1,38 @@
+\clearpage
+\section{The exact loss from pooling}\label{app:graywing}
+
+In the fibre of retained box $c$ put $a_c$ equal to
+the number of anchored occurrences and
+$\pi_c={\bf1}_{z(c)>0}$. These are counts, not prices.
+Use the two nonnegative integers
+\[
+          J_Q=\sum_c(\pi_c-a_c)_+,\qquad
+          W_Q=\sum_c(a_c-\pi_c)_+ .
+\]
+Thus $J_Q$ counts distinct positive images having
+\emph{no} anchor, while $W_Q$ counts redundant anchors
+in positive fibres and every anchor in nonpositive
+fibres.
+
+\begin{lemma}\label{lem:graywing}
+For any list, $P(K,z)+W_Q=n_Q+J_Q$. If it is a mixed
+cover, all net coefficients on $Q$ are nonnegative and
+the mixed lower bound holds in dimension $k(Q)$, then
+\[
+               2^{k(Q)}+W_Q\le n_Q+J_Q.
+\]
+\end{lemma}
+\begin{proof}
+Apply the finite interchange of
+Appendix~\ref{app:crimsonchat} to the anchor indicators,
+so $\sum_c a_c=n_Q$. For each fibre,
+$\pi_c+(a_c-\pi_c)_+=a_c+(\pi_c-a_c)_+$.
+Sum and use Lemma~\ref{lem:hawkeagle}.
+\end{proof}
+
+The loss term cannot be discarded when measuring how
+much an off-base contribution helps. Two anchored
+ordinary occurrences with the same positive image
+use up two units of the original budget but can
+supply only one distinct box in the contracted list.
+A cancellation to zero loses all units in that fibre.
