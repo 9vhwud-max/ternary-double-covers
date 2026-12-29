@@ -1,0 +1,41 @@
+\clearpage
+\section{Counting only the rivals that can interfere}\label{app:sapphirefly}
+
+At a test vertex $x$ call $D$ a receiver if $z_D(x)=2$
+and there is an occurrence $b$ with negative bid there
+and $D\not\subseteq D_b$. Write $u_x$ for the number of
+receivers and $t_x$ for the number of negative bids
+from occurrences having exactly one free bit. Define
+\[
+ B_x=\begin{cases}
+ (1+q_x+2u_x-C_x-p_x-t_x)_+& e_x\ge2,\\
+ 0&e_x\le1 .
+ \end{cases}
+\]
+The rival is required to be a genuine negative term,
+but its own class need not have negative net sum.
+
+\begin{lemma}\label{lem:sapphirefly}
+Every vertex satisfies $0\le B_x\le 2(e_x-1)_+$.
+At $e_x\ge2$ we have
+\[
+ 1+q_x+2u_x\le C_x+p_x+t_x+B_x .
+\]
+At $e_x\le1$ there are no receivers.
+\end{lemma}
+\begin{proof}
+A negative term cannot be regular. A receiver forces
+both its own class and the different class of its rival
+to be active. This gives the last claim.
+The displayed inequality is by definition.
+Since $u_x\le p_x$ and $p_x+q_x\le e_x$, the charge
+is at most $(1+e_x-C_x)_+$ in the first case. This
+suffices unless $e_x=2$ and $C_x=0$. Then use
+Lemma~\ref{lem:eagleowl} to save one more unit.
+\end{proof}
+
+Thus no amplification of a single large bid is needed
+in the local charge. The issue left by this calculation
+is to pay for a shortage on a vertex having just one
+active class. It may have rivals at neighbouring
+vertices even when none can interfere locally.

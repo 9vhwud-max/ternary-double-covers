@@ -1,0 +1,47 @@
+\clearpage
+\section{A global charge independent of bid magnitudes}\label{app:cranehawk}
+
+For a mixed cover of cost $n$, let $H_r$ count its
+occurrences with at least two singleton matches at
+the root $r$. With the notation of
+Appendices~\ref{app:blossomhead}--\ref{app:leaftosser},
+write
+\[
+ I_r=\sum_x(e_x-1)_+,\qquad B_r=\sum_x B_x .
+\]
+At each test vertex, $I_r$ counts only the distinct
+active sets of free directions after the first.
+It does not count all pairs of occurrences meeting
+there, or the sizes of their signed contributions.
+
+\begin{theorem}\label{th:cranehawk}
+For every root, in every dimension,
+\[
+          \boxed{2^d+H_r\le n+B_r\le n+2I_r.}
+\]
+In particular $2I_r\le H_r$ at even one root suffices
+for the conjectured bound. If $n+g\le2^d$ then
+$H_r+g\le B_r\le2I_r$ at every root; moreover $H_r>0$
+if some ordinary occurrence is present.
+\end{theorem}
+\begin{proof}
+Summing Lemma~\ref{lem:leaftosser} over vertices,
+the $p,q$ counts cancel by Lemma~\ref{lem:eagleowl}.
+The total number of senders is at most twice the
+total number of receivers by Theorem~\ref{th:frostwing}
+summed over the free sets. Thus
+$2^d\le\sum_x(C_x+t_x)+B_r$.
+Each regular occurrence contributes once to the
+first count. Each occurrence with one matching
+singleton has two opposite nonzero bids and
+contributes once to the second count. This accounts
+for exactly $n-H_r$ occurrences. Now apply
+Lemma~\ref{lem:sapphirefly}. If $H_r=0$ and the
+ordinary list is nonempty, Appendix~\ref{app:nightjar}
+gives $n>2^d$.
+\end{proof}
+
+This permits intersecting exceptional faces with
+different free directions. We have not shown that
+one can always choose a root with $B_r\le H_r$.
+The unrestricted conjecture remains open.

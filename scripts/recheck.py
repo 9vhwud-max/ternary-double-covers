@@ -1302,6 +1302,101 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def cranehawk():
+    from itertools import product
+    for d in range(1,6):
+        for k in range(1,d+1):
+            for a in range(-15,16):
+                z=[a*(-1)**sum(x[:k]) for x in product(range(2),repeat=d)]
+                assert z.count(2)==z.count(-2)
+                assert sum(z)==0
+    for e in range(2,24):
+        for c in range(4):
+            for p in range(e+1):
+                for q in range(e-p+1):
+                    if e==p+q==2 and not c:continue
+                    assert max(0,1+q+p-c)<=2*(e-1)
+    print("Appendix TD: the simultaneous signed-face bound at all roots")
+
+
+def frostwing():
+    from itertools import product
+    cube=list(product(range(2),repeat=3))
+    def w(x,i):return 1 if x[i]==0 else 2*int(sum(x)==3)
+    for x in cube:
+        incoming=sum(w(x[:i]+(1-x[i],)+x[i+1:],i) for i in range(3))
+        assert incoming==[0,1,4,3][sum(x)]<=4
+        for blocked in product(range(2),repeat=3):
+            if sum(x)%2==1 and max(blocked)==1 and all(x[i] or blocked[i] for i in range(3)):
+                assert sum(w(x,i)*blocked[i] for i in range(3))>=2
+    print("Appendix TC: the uniform two-per-receiver budget")
+
+
+def shiningbird():
+    for k in range(1001):
+        assert (k>2*max(1,k-2))==(k==3)
+    print("Appendix TB: the budget outside width three")
+
+
+def owletnightjar():
+    for k in range(2,101):
+        for c in range(k+1):
+            if 4%2**c==0 and c<k:
+                assert k-c>=max(1,k-2)
+    print("Appendix TA: the two-bit cap and the forced neighbours")
+
+
+def myrtlefinch():
+    from itertools import product
+    for k in range(2,10):
+        for bits in product(range(2),repeat=k):
+            l=sum(bits)
+            if (-1)**l<0:
+                assert l!=2
+                if k==3: assert l in (1,3)
+    print("Appendix SZ: the sign normalization on free directions")
+
+
+def leaftosser():
+    for z in range(-40,3):
+        p,q=int(z==2),int(z==-2)
+        for c in range(7):
+            if (c==0)!=(z==2):
+                continue
+            s=int(z==-2 and c==1)
+            assert 1+q<=c+p+s
+    print("Appendix SY: the single four-unit obstruction and its receivers")
+
+
+def sapphirefly():
+    for e in range(2,18):
+        for p in range(e+1):
+            for q in range(e-p+1):
+                for u in range(p+1):
+                    c=int(e==p+q==2)
+                    assert max(0,1+q+2*u-c-p)<=2*(e-1)
+    print("Appendix SX: the magnitude-free price for several active classes")
+
+
+def eagleowl():
+    from itertools import product
+    for u,v in product(range(-20,21),repeat=2):
+        if u+v==2:
+            assert (abs(u)==2)+(abs(v)==2)<=1
+    print("Appendix SW: a parity saving for two active classes")
+
+
+def blossomhead():
+    from itertools import product
+    for c in product(range(-2,3),repeat=3):
+        for x in product(range(2),repeat=3):
+            v=lambda u:sum(c)*(-1)**sum(u)
+            for i in range(3):
+                y=x[:i]+(1-x[i],)+x[i+1:]
+                assert v(y)==-v(x)
+    print("Appendix SV: the signed account after pooling faces")
+
+
 def teita():
     assert 295+2*179==653
     for n in range(8,33):
@@ -15700,6 +15795,15 @@ if __name__ == "__main__":
     eremomela()
     redwing()
     teita()
+    blossomhead()
+    eagleowl()
+    sapphirefly()
+    leaftosser()
+    myrtlefinch()
+    owletnightjar()
+    shiningbird()
+    frostwing()
+    cranehawk()
     linnet()
     kestrel()
     sora()

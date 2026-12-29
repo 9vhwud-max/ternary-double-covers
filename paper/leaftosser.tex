@@ -1,0 +1,44 @@
+\clearpage
+\section{The remaining loss has one four-unit bidder}\label{app:leaftosser}
+
+Call $(x,D)$ a sender if
+\[
+ e_x\le1,\quad R_x=4,\quad C_x=1,\quad t_x=0,
+                  \qquad z_D(x)=-2 .
+\]
+Let $s_x$ count these pairs at $x$. A direction $i$
+is clear at $x$ if all negative bidders at either
+$x$ or $x^i$ have $i$ free, as in
+Appendix~\ref{app:gannet}.
+
+\begin{lemma}\label{lem:leaftosser}
+For every vertex
+\[
+             1+q_x+2u_x\le C_x+p_x+t_x+B_x+s_x .
+\]
+At a sender $(x,D)$ some occurrence of class $D$
+has a negative bid and $|D|\ge2$. For every $i\in D$
+not clear at $x$, the vertex $x^i$ has a receiver of
+class $D$.
+\end{lemma}
+\begin{proof}
+Only $e_x\le1$ needs checking, and $u_x=0$ there.
+If $C_x=0$, the only active class has sum two.
+If $C_x>0$, a shortage requires exactly
+$C_x=q_x=1$, $p_x=t_x=0$. Thus the regular
+sum is four and one sender suffices.
+
+The negative sum of the sending class forces an
+actual negative occurrence. It has a free position,
+and cannot have just one since $t_x=0$.
+All negative terms at $x$ belong to this class, so
+none can obstruct $i\in D$. A failure of clearness
+therefore comes from a negative term at $x^i$
+missing the free bit $i$. The sending class now
+has net sum two, hence qualifies as a receiver.
+\end{proof}
+
+A sender specifies an entire coincidence class,
+not a particular choice of its negative bidder.
+Different neighbouring obstructions will have to
+be charged together.

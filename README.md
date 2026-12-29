@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维数的符号面交叠定理](Ternary/CranehawkJoint.lean)**：任取根 `r`，包含掩码在内的盒数 `n` 满足 `2^d + H_r ≤ n + B_r ≤ n + 2I_r`。`H_r` 统计至少两个单元素侧与根匹配的盒子。测试顶点上只按不同的活跃自由方向集合计数，`I_r` 是每个顶点超出第一类的类数之和。即使不同方向的面相交，只要有一个根满足 `B_r ≤ H_r` 就够了。新费用不再乘以可能很大的符号项绝对值。**尚未证明总能选到这样的根。** [局部费用](paper/sapphirefly.tex) · [宽度三](Ternary/FrostwingIn.lean) · [全局证明](paper/cranehawk.tex)
+
 **[任意维数排除七顶点分量](Ternary/TeitaEight.lean)**：约化混合覆盖中，每个非空普通盒实际相交分量现在至少有八个顶点。若七盒的支撑不能用七个掩码分割，则能在同维数内用星号截面补全为全双元素侧。这样七行的有序距离和必须在 112 到 119 之间，可是任意列只能贡献 0、30 或 32，故总和至多 96 或至少 120。这个矛盾排除了七盒反例，**不等于排除所有更大的分量**。[双切片联合掩码](paper/malimbe.tex) · [星号补全](paper/helmetshrike.tex) · [距离和](paper/eremomela.tex) · [八点下界](paper/teita.tex)
 
 **[任意维数排除六顶点分量](Ternary/YellowfrontSeven.lean)**：约化混合覆盖的普通盒实际相交图中，每个非空分量至少有七个顶点。关键是把六盒分成三对，证明它们的奇偶分解不能独立选择，再用一个只需核验 64 种状态的恒等式构造至多六个实际掩码。无需假设分量是完全图。这里的分量不是坐标投影图的强连通分量；一般猜想仍未解决。[三对归约](paper/jackalhawk.tex) · [联合标准形](paper/rivertern.tex) · [掩码分割](paper/blackbun.tex) · [七点下界](paper/yellowfront.tex)
@@ -53,6 +55,42 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维数的符号面交叠定理（[附录 TD](paper/cranehawk.tex)）
+
+混合覆盖总成本 n 和任意根 r 都满足 2^d + H_r ≤ n + B_r ≤ n + 2I_r。这里 H_r 数至少两处单元素侧与根匹配的盒子，I_r 在每个顶点只数首类以外不同的活跃自由方向集合。费用不再乘以贡献的绝对值。若有一个根满足 B_r ≤ H_r 即可排除亏损，但尚未证明这样的根总存在。[Lean](Ternary/CranehawkJoint.lean)
+
+## 宽度三的联合接收上限（[附录 TC](paper/frostwing.tex)）
+
+全一顶点必须有一个受阻方向，其余发送点至少有两个零位方向受阻。按半单位计数，每个接收点的流入最多为四。[Lean](Ternary/FrostwingIn.lean)
+
+## 按自由方向集合逐类计费（[附录 TB](paper/shiningbird.tex)）
+
+宽度 k 的发送点数乘以 max(1,k−2) 不超过同类接收点数的 k 倍；除了 k=3 都已得到二倍上限。[Lean](Ternary/ShiningbirdWidth.lean)
+
+## 同一短缺顶点至多有两个清晰方向（[附录 TA](paper/owletnightjar.tex)）
+
+四单位项在每个清晰方向都含因子二，因此宽度为 k 的短缺类至少通向 max(1,k−2) 个接收点。[Lean](Ternary/OwletnightjarDivides.lean)
+
+## 自由方向上置一的位数决定符号（[附录 SZ](paper/myrtlefinch.tex)）
+
+在三个自由方向中，短缺顶点只能有一位或三位置一；相邻翻转会改变同一类的符号。[Lean](Ternary/MyrtlefinchSign.lean)
+
+## 单类短缺必有唯一四单位贡献者（[附录 SY](paper/leaftosser.tex)）
+
+若局部费用仍未结清，则常规项恰有一个且贡献为四。每个不清晰的自由方向都通向同一类的接收点。[Lean](Ternary/LeaftosserReply.lean)
+
+## 同一顶点上的有效竞争（[附录 SX](paper/sapphirefly.tex)）
+
+只给有不同方向负项参与的两单位类预留费用，多类顶点的费用至多是超出首类的类数的两倍。[Lean](Ternary/SapphireflyCharge.lean)
+
+## 两单位类的正负配对（[附录 SW](paper/eagleowl.tex)）
+
+正负两单位的类在整张表中一一抵消，两个活跃类不可能在没有常规贡献时同时取绝对值二。[Lean](Ternary/EagleowlParity.lean)
+
+## 同一顶点上重合的符号面只计一类（[附录 SV](paper/blossomhead.tex)）
+
+按根点单元素侧所在的方向集合归并贡献，记录抵消前的活跃类。[Lean](Ternary/BlossomheadNet.lean)
 
 ## 任意维数排除七顶点分量（[附录 SU](paper/teita.tex)）
 
@@ -3247,7 +3285,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17383 个声明的公理依赖。14868 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，534 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1152 个仅用 `propext`，12 个仅用 `Quot.sound`，645 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17449 个声明的公理依赖。14934 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，534 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1152 个仅用 `propext`，12 个仅用 `Quot.sound`，645 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3274,6 +3312,24 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix TD](paper/cranehawk.tex) proves [global compensation](Ternary/CranehawkJoint.lean) with [a necessary collision bound](Ternary/CranehawkMixed.lean) for every deficient root.
+
+[Appendix TC](paper/frostwing.tex) closes [the width-three exception](Ternary/FrostwingIn.lean) by counting half-units.
+
+[Appendix TB](paper/shiningbird.tex) proves [a price on every free set](Ternary/ShiningbirdWidth.lean).
+
+[Appendix TA](paper/owletnightjar.tex) bounds [all clear directions together](Ternary/OwletnightjarExit.lean).
+
+[Appendix SZ](paper/myrtlefinch.tex) normalizes [the signs of all terms in a pool](Ternary/MyrtlefinchSign.lean).
+
+[Appendix SY](paper/leaftosser.tex) identifies [isolated unpaid vertices](Ternary/LeaftosserNeed.lean) and their [neighbours](Ternary/LeaftosserReply.lean).
+
+[Appendix SX](paper/sapphirefly.tex) prices [rivals at a shared vertex](Ternary/SapphireflyCharge.lean) without charging their magnitudes.
+
+[Appendix SW](paper/eagleowl.tex) matches [opposite signed class totals](Ternary/EagleowlMatch.lean).
+
+[Appendix SV](paper/blossomhead.tex) pools [coincident exceptional faces](Ternary/BlossomheadSheet.lean) before charging an interference.
 
 [Appendix SU](paper/teita.tex) excludes [every seven-member component](Ternary/TeitaEight.lean) and updates the [closed-class degree obstruction](Ternary/TeitaCredit.lean).
 

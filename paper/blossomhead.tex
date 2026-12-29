@@ -1,0 +1,37 @@
+\clearpage
+\section{Coincident faces before charging interference}\label{app:blossomhead}
+
+We return to the signed tests of Appendix~\ref{app:gannet}.
+This and the following appendices work for an arbitrary
+mixed cover and every root $r$. Each occurrence has
+price one or two in the equation and costs one.
+Write $x\in\{0,1\}^d$ for a test vertex, $x^i$ for a bit flip
+and $D_b$ for the coordinates where the side of $b$
+is exactly $\{r_i\}$. Regular occurrences have $D_b=\varnothing$.
+Their contributions at $x$ have sum $R_x$ and exactly
+$C_x$ of them are nonzero.
+
+For a nonempty set $D$ among the $D_b$ put
+\[
+ z_D(x)=\sum_{b:D_b=D}v_b(x),\qquad
+ A_x=\{D:\exists b,\ D_b=D,\ v_b(x)\ne0\}.
+\]
+Here $v_b$ includes the price. The test support of $b$
+is a Boolean face with free directions $D_b$. In particular
+two active occurrences of a given class have identical
+support. Activity is tested on the individual terms.
+The following equalities hold with no disjointness
+hypothesis on these faces:
+\begin{equation}\label{eq:blossomhead}
+ R_x+\sum_D z_D(x)=2,\qquad z_D(x^i)=-z_D(x)\quad(i\in D).
+\end{equation}
+Indeed the regular terms are nonnegative and every
+other summand belongs to one class. Each free bit
+changes exactly the sign of the corresponding factor;
+the support and hence the set of occurrences in this
+class contributing at the two vertices are identical.
+
+The set $A_x$ is not a set of boxes: for example, two
+different occurrences with the same free directions
+cost a single place at every shared vertex. In fact, the active terms in each such class will
+all have the same sign (Appendix~\ref{app:myrtlefinch}).

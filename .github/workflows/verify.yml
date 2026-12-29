@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14868
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14934
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2536,8 +2536,8 @@ jobs:
           grep -Fxq "'Ternary.Redwing.one_side' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Redwing.seen_sum' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Woodshrike.split_tally' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 17383
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17383
+          test "$(wc -l < axioms.log)" -eq 17449
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17449
 
   independent-checks:
     runs-on: ubuntu-latest

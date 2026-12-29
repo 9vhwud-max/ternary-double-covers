@@ -1,0 +1,40 @@
+\clearpage
+\section{Two-unit classes and a parity exclusion}\label{app:eagleowl}
+
+Continue with the pooled signed sums of
+Appendix~\ref{app:blossomhead}. Put
+\[
+ e_x=|A_x|,\quad
+ p_x=\#\{D:z_D(x)=2\},\quad
+ q_x=\#\{D:z_D(x)=-2\}.
+\]
+These are tests of the net amounts, not counts of
+the summands making up an amount. There is no
+bound assumed on the magnitudes of the summands.
+
+\begin{lemma}\label{lem:eagleowl}
+One has
+\[
+ p_x+q_x\le e_x,\qquad \sum_x p_x=\sum_x q_x .
+\]
+Moreover, if $e_x=2$ and $C_x=0$, then $p_x+q_x\le1$.
+\end{lemma}
+\begin{proof}
+An inactive class has net amount zero. For each
+class fix any one of its free bits. Flipping it gives a
+bijection between its positive and negative two-unit
+vertices by~\eqref{eq:blossomhead}. Summing gives the
+equality.
+
+Whenever $p_x+q_x=e_x$ the contribution of the
+exceptional occurrences is exactly $2(p_x-q_x)$.
+In the proposed two-class case this would be a
+multiple of four, whereas $C_x=0$ leaves the entire
+two units to the exceptional occurrences. This
+contradiction gives the strict inequality.
+\end{proof}
+
+The parity exclusion survives merging arbitrarily
+many equal faces. For example, at two active classes
+one cannot simply infer $p_x+q_x=2$ by finding
+one two-unit occurrence in each.

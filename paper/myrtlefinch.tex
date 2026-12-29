@@ -1,0 +1,35 @@
+\clearpage
+\section{The sign within a class}\label{app:myrtlefinch}
+
+For $D$ fixed write $k=|D|$ and
+$l_D(x)=\#\{i\in D:x_i=1\}$. In particular, for
+$i\in D$ the move $x\mapsto x^i$ increases this count
+by one at a zero bit and decreases it by one at a
+one bit. These counts use neither the fixed bits
+outside the face nor the dimensions of other faces.
+
+\begin{lemma}\label{lem:myrtlefinch}
+Every occurrence of class $D$ satisfies
+\[
+                (-1)^{l_D(x)}v_b(x)\ge0 .
+\]
+In particular a sender has $k\ge2$ and $l_D(x)\ne2$.
+\end{lemma}
+\begin{proof}
+In a free position the two entries of the local
+test are exactly $1,-1$. In any other position both
+entries are nonnegative. Each of the $l_D(x)$ negative
+factors is cancelled by one copy of $-1$, and the
+price of the occurrence is positive. The sender has
+a strictly negative occurrence by
+Lemma~\ref{lem:leaftosser}, which also gives the
+size condition.
+\end{proof}
+
+In width three there are just two possibilities at a
+sender: one or three of the free bits are set. At the
+former, two different directions have bit zero.
+At the latter, all three neighbours in the face have
+exactly two bits set and each has just one neighbour
+with three. This distinction will prevent a third
+simultaneous charge to the same receiver.

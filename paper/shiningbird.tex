@@ -1,0 +1,37 @@
+\clearpage
+\section{Accounting separately on every free set}\label{app:shiningbird}
+
+For any nonempty free set $D$, let $S_D,U_D$ be the
+numbers of its sending and receiving vertices over
+the entire test cube. Put $k=|D|$.
+\begin{lemma}\label{lem:shiningbird}
+For every free set, including those not used by the cover,
+\[
+                  \max(1,k-2)S_D\le kU_D.
+\]
+Hence $S_D\le2U_D$ for every $k\ne3$.
+\end{lemma}
+\begin{proof}
+Use nonnegative integer weights $w(x,i)$ and
+integer-valued functions $f,g\ge0$. In general,
+\[
+ \begin{gathered}
+ a f(x)\le\sum_i w(x,i)g(x^i),\qquad
+ \sum_i w(x^i,i)\le b\\
+ \Longrightarrow\qquad a\sum_x f(x)\le b\sum_x g(x).
+ \end{gathered}
+\]
+Indeed, sum the first inequality and change variables
+$x\leftrightarrow x^i$ separately for each $i$.
+Now use the two indicators for $D$, weighting a
+direction by one inside $D$ and zero outside.
+The outgoing estimate at every sender follows from
+Theorem~\ref{th:owletnightjar}, and the incoming weight
+is exactly $k$. This proves the first assertion.
+For $k\ne3$, $k\le2\max(1,k-2)$ gives the second.
+\end{proof}
+
+There is no interference between different classes in
+this double count: $U_D$ counts only receivers carrying
+the prescribed free set. No assumption that they have
+unique rivals has been made.

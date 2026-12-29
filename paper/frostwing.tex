@@ -1,0 +1,42 @@
+\clearpage
+\section{Width three without an extra unit}\label{app:frostwing}
+
+\begin{theorem}\label{th:frostwing}
+For every set $D$, $S_D\le2U_D$.
+\end{theorem}
+\begin{proof}
+By Lemma~\ref{lem:shiningbird} it remains to handle
+$k=3$. Set $l=l_D(x)$ and use the edge weights
+\[
+ w(x,i)=
+ \begin{cases}
+ 1&i\in D,\ x_i=0,\\
+ 2&i\in D,\ l=3,\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+At a sender with $l=3$ there is at least one
+blocked direction and it carries weight two.
+Otherwise $l\ne2$ by Lemma~\ref{lem:myrtlefinch},
+so there are at least two zero bits in $D$.
+Both are blocked by Theorem~\ref{th:owletnightjar}.
+Thus in either case the weight going to actual
+receivers is at least two.
+
+For the incoming count we need not even check
+which neighbours are senders. At any vertex $x$,
+\[
+       \sum_i w(x^i,i)=l+2(3-l)\mathbf1_{\{l=2\}} .
+\]
+Indeed the one bits give incoming unit edges; a zero
+bit brings two units exactly when changing that bit
+makes all three bits one. The four possibilities
+$l=0,1,2,3$ give $0,1,4,3$. Therefore
+$2S_D\le4U_D$ by the weighted transfer.
+\end{proof}
+
+No matching of individual senders to a single
+neighbour was required. In particular, a vertex with
+two bits set can have three adjacent senders. Counting
+the three adjacent positions as three full charges
+would miss the factor two.

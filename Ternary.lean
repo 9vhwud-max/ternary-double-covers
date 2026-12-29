@@ -585,10 +585,28 @@ import Ternary.BronzemannikinCells
 import Ternary.EremomelaBand
 import Ternary.RedwingCensus
 import Ternary.TeitaCredit
+import Ternary.BlossomheadSheet
+import Ternary.EagleowlParity
+import Ternary.SapphireflyCharge
+import Ternary.LeaftosserReply
+import Ternary.MyrtlefinchSign
+import Ternary.OwletnightjarExit
+import Ternary.ShiningbirdWidth
+import Ternary.FrostwingIn
+import Ternary.CranehawkMixed
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cranehawk.for_ordinary`: the simultaneous signed-face bound at all roots
+* `Ternary.Frostwing.paired`: the uniform two-per-receiver budget
+* `Ternary.Shiningbird.away`: the budget outside width three
+* `Ternary.Owletnightjar.at_least_one`: the two-bit cap and the forced neighbours
+* `Ternary.Myrtlefinch.sender_size`: the sign normalization on free directions
+* `Ternary.Leaftosser.reply`: the single four-unit obstruction and its receivers
+* `Ternary.Sapphirefly.crowded`: the magnitude-free price for several active classes
+* `Ternary.Eagleowl.parity_two`: a parity saving for two active classes
+* `Ternary.Blossomhead.balance_sheet`: the signed account after pooling faces
 * `Ternary.Teita.deficit`: the unconditional exclusion of order seven after reduction
 * `Ternary.Redwing.all_columns`: the exact three-value column census at order seven
 * `Ternary.Eremomela.band`: the interval missed by a column sum with increments thirty or thirty-two

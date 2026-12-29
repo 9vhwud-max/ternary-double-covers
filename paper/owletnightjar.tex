@@ -1,0 +1,38 @@
+\clearpage
+\section{At most two clear bits at a sender}\label{app:owletnightjar}
+
+An obstruction to clearness on a free direction
+will be called a block. The point is to find many
+different blocks using the same regular occurrence.
+
+\begin{theorem}\label{th:owletnightjar}
+A sender $(x,D)$ has at most two clear directions in
+$D$, all at bits set to one. At least one direction
+in $D$ is blocked. In particular at least
+$\max(1,|D|-2)$ neighbours are receivers of class $D$.
+\end{theorem}
+\begin{proof}
+The one nonzero regular bid at $x$ equals four.
+On any clear direction its side must omit the root
+and the bit must be set, by the two nonroot
+evaluations of Appendix~\ref{app:gannet}. Thus for
+every collection $J$ of clear directions the product
+in this bid is divisible by $2^{|J|}$. This follows
+by taking out the factor two at each position in $J$;
+the price is an integer too. Consequently $|J|\le2$.
+In particular every zero bit in $D$ is blocked.
+
+If all of $D$ were clear, the negative occurrence
+from Lemma~\ref{lem:leaftosser} would be protected.
+Then $R_x\le2C_x+2t_x$ by Appendix~\ref{app:gannet},
+contradicting $4>2$. Each blocked direction gives a
+receiver by the same lemma on senders, and flips at
+different positions give different vertices.
+\end{proof}
+
+A single receiver in width $k$ can be adjacent to
+$k$ possible senders of its class. Hence the ratio of
+senders to receivers is already at most $k/(k-2)$
+in width at least four. This count alone allows a
+ratio of three in width three. The bit condition is
+needed to bring that last ratio down to two.
