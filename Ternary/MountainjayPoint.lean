@@ -28,13 +28,13 @@ theorem at_point (b : Box d) (p : Point d) : oddHit (dots p) b=hit b p := by
     have e : b.1.hit i=0 ∨ b.1.hit i=1 := by cases b.1 <;> simp [Side.hit] <;> grind
     rcases e with e|e <;> simp [dots,vol,hit,overlap,e,ih]
 
-theorem unique (h : Double L) (u : b∈L) (v : c∈L)
+theorem unique (h : CometCore.Twice L) (u : b∈L) (v : c∈L)
     (e : key a=key b) (n : key b≠key c) (w : live b c) :
     ∃ x, CometInd.charge (memberOf a) L x%2=1 := by
   have t : b≠c := fun g => n (congrArg key g)
   obtain ⟨A,q⟩ := front u v t
   obtain ⟨p,j⟩ := w
-  have r : total L (fun c => hit c p)=2 := h p
+  have r : total L (fun c => hit c p)≤2 := Sandgrouse.ceiling h p
   rw [total_perm q,total_cons,total_cons] at r
   have g : hit b p≠0 ∧ hit c p≠0 := by
     unfold inter at j

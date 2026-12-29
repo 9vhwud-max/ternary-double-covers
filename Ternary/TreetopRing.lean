@@ -12,7 +12,7 @@ open Active.Refine.Foot.Offset.Carrier
 open Hawkowl Forktail Duskywing Pinkfoot
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
 variable {p r s t u : Box d} {A : List (Box d)}
-theorem bridge (h : Double L) (v : Five L x)
+theorem bridge (h : CometCore.Twice L) (v : Five L x)
     (q : L.Perm (b::c::r::s::A)) (m : lit x b c=1)
     (j : lit x b r=1) (k : lit x c s=1) :
     ∃ t∈A, lit x r t=1 ∧ lit x s t=1 := by
@@ -22,7 +22,7 @@ theorem bridge (h : Double L) (v : Five L x)
   have n : oddHit x t≤count L x := member _ sub
   have := v.1
   have := CometInd.incident u x
-  have a := rowParity h t x
+  have a := Sandgrouse.row_even h t x
   simp only [total_perm q,total_cons,litSwap x t b,litSwap x t c,
     litSwap x t r,litSwap x t s] at a
   have := member (lit x b) u
@@ -35,7 +35,7 @@ def Ring (L : List (Box d)) (x : Window d) (a b c r s : Box d) : Prop :=
   (∃ A, L.Perm (a::b::c::r::s::A)) ∧
     lit x a b=1 ∧ lit x b c=1 ∧ lit x c r=1 ∧ lit x r s=1 ∧ lit x s a=1
 
-theorem cycle_at (h : Double L) (v : Five L x) (q : L.Perm (b::c::A))
+theorem cycle_at (h : CometCore.Twice L) (v : Five L x) (q : L.Perm (b::c::A))
     (m : lit x b c=1) : ∃ s t r, Ring L x b c s t r := by
   obtain ⟨r,s,B,p,j,k,_⟩ := neighbours h v q m
   have n := q.trans ((p.cons c).cons b)
@@ -46,7 +46,7 @@ theorem cycle_at (h : Double L) (v : Five L x) (q : L.Perm (b::c::A))
   · rw [litSwap];exact g
   rw [litSwap];exact j
 
-theorem cycle (h : Double L) (v : Five L x) :
+theorem cycle (h : CometCore.Twice L) (v : Five L x) :
     ∃ a b c r s, Ring L x a b c r s := by
   obtain ⟨b,c,A,q,m⟩ := first_edge v.1 (by have := v.2;omega)
   exact ⟨b,c,cycle_at h v q m⟩

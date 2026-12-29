@@ -12,14 +12,14 @@ open Active.Refine.Foot.Offset.Carrier
 open Plumetail Whimbrel Treetop Shortwing Hawkowl Forktail Duskywing Pinkfoot
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
 variable {p r s t u : Box d} {A : List (Box d)}
-theorem gaps (h : Double L) (v : Five L x) (k : Ring L x a b c r s)
+theorem gaps (h : CometCore.Twice L) (v : Five L x) (k : Ring L x a b c r s)
     (n : Thin L y) (z : Apex L a b p y) : ¬Mark c r y ∧ ¬Mark r s y := by
   obtain ⟨_,_,u,w,g⟩ := k.inside
   obtain ⟨_,ac,ar,ax⟩ := k.different v
   obtain ⟨bc,br,bs,_⟩ := k.turn.different v
   exact ⟨leftover h n z u w ac bc ar br,leftover h n z w g ar br ax bs⟩
 
-theorem no_lift (h : Double L) (v : Five L x) (k : Ring L x a b c r s)
+theorem no_lift (h : CometCore.Twice L) (v : Five L x) (k : Ring L x a b c r s)
     (n : Thin L y) (z : Apex L a b p y) (w : Change a b y x) : False := by
   obtain ⟨f,g⟩ := gaps h v k n z
   obtain ⟨_,_,u,_,t⟩ := k.inside

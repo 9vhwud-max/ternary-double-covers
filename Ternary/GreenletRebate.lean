@@ -15,7 +15,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
-theorem transfer (h : Double L) :
+theorem transfer (h : CometCore.Twice L) :
     6*census 1 1 (ind (Thin L)) ≤ census 1 1 (due L) := by
   let F (x : Window d) := duos L (fun a b => ind (Target L a b) x)
   have f (x : Window d) : 3*ind (Thin L) x≤F x := by
@@ -46,10 +46,10 @@ theorem rebate (h : Double L) :
   simp only [census_const,census_add,census_mul,liveCount,census_count] at t
   rw [show 1+3*1=4 by decide] at t
   have r (x) : surplus L x+due L x=2*Gyrfalcon.cost L x :=
-    Nat.sub_add_cancel (old_bound h x)
+    Nat.sub_add_cancel (old_bound (Sandgrouse.partial_of_full h) x)
   have w := congrArg (census 1 1) (funext r)
   rw [census_add,census_mul] at w
-  have := transfer h
+  have := transfer (Sandgrouse.partial_of_full h)
   rw [Nat.mul_add,Nat.mul_left_comm (2^d) 5,Nat.mul_left_comm (2^d) 9]
   unfold DawnCut.excess DawnCut.pairsSaved
   omega

@@ -16,7 +16,7 @@ def pairSum (L : List (Box d)) (x : Window d) (f : Box d → Nat) :=
 def kept (L : List (Box d)) (x : Window d) (f : Box d → Nat) :=
   fun b => f b*keep L x b
 
-theorem transfer (h : Double L) (x : Window d) (f : Box d → Nat)
+theorem transfer (h : CometCore.Twice L) (x : Window d) (f : Box d → Nat)
     (a : ∀ b c, matched x b c≠0 → f b=f c) :
     total L (kept L x f)+2*pairSum L x f=total L f := by
   have u (b c : Box d) : f b*matched x b c + f c*matched x c b =
@@ -35,7 +35,7 @@ theorem transfer (h : Double L) (x : Window d) (f : Box d → Nat)
   unfold pairSum
   omega
 
-theorem smaller (h : Double L) (s : Inside y x) :
+theorem smaller (h : CometCore.Twice L) (s : Inside y x) :
     total L (kept L x (vol y))+2*pairSum L x (vol y)=total L (vol y) :=
   transfer h x _ (fun _ _ => same_mass s)
 

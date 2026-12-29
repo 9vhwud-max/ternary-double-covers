@@ -31,7 +31,7 @@ theorem marked (h : Double L) (v : Active.count L x≠0) :
   rw [Greenlet.due,discount,←Crestedlark.add,←Greenlet.twice]
   apply Sittella.pairs_eq
   intro b u c w
-  have t := Greenlet.dominated h u w x
+  have t := Greenlet.dominated (Sandgrouse.partial_of_full h) u w x
   have := Berrypecker.bound_entry L x b c
   rw [rebate,ite_eq_right v]
   omega

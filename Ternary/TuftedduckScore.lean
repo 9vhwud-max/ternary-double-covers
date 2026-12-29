@@ -12,14 +12,14 @@ open Active.Refine.Foot.Offset.Carrier
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
 theorem net (h : Double L) (x : Window d) :
     6+4*duos L (matched x)≤total L (raw x) := by
-  have e := local_bound L _ (start h x) (slice_test h x)
-  have t := transfer h x (raw x) (fun b c q => congrArg Lower.cost
+  have e := local_bound L _ (start h x) (slice_test (Sandgrouse.partial_of_full h) x)
+  have t := transfer (Sandgrouse.partial_of_full h) x (raw x) (fun b c q => congrArg Lower.cost
     (same_mass (y:=x) (x:=x) (fun _ => Nat.le_refl _) q))
   rw [at_two (by intro b u;rw [raw,u];rfl)] at t
   have r : total L (fun b => Lower.cost (kept L x (vol x) b)) ≤ total L (kept L x (raw x)) := by
     apply total_le
     intro b m
-    have := weight_bit h x m
+    have := weight_bit (Sandgrouse.partial_of_full h) x m
     rcases (show keep L x b=0 ∨ keep L x b=1 by omega) with z|z
     · simp [kept,z,Lower.cost]
     simp [kept,raw,z]

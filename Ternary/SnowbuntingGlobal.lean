@@ -40,7 +40,7 @@ theorem global (h : Double L) :
   have w := census_mono 1 1 (additional h)
   simp only [census_const,census_add,census_mul,liveCount,census_count] at w
   rw [show 1+3*1=4 by decide,Snowbunting.sum] at w
-  have := Greenlet.transfer h
+  have := Greenlet.transfer (Sandgrouse.partial_of_full h)
   rw [Nat.mul_add,Nat.mul_left_comm (2^d) 2,Nat.mul_left_comm (2^d) 4]
   unfold DawnCut.excess DawnCut.pairsSaved
   omega

@@ -42,7 +42,7 @@ theorem spare_edges (k : Ring L x a b c r s) :
   have := t a s
   omega
 
-theorem at_five (h : Double L) (v : Five L x) : Gyrfalcon.cost L x≤1 := by
+theorem at_five (h : CometCore.Twice L) (v : Five L x) : Gyrfalcon.cost L x≤1 := by
   obtain ⟨a,b,c,r,s,k⟩ := cycle h v
   have u (a b) : paid L x a b≤Trumpeter.fee L x a b := by
     unfold paid ind

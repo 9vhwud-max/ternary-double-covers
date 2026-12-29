@@ -21,7 +21,7 @@ open Redshank
 theorem general (h : Double L) {r : Nat} (t : Redshank.Fits (tariff r) k) :
     27*k*2^d + r*L.length ≤
       (1+12*k)*L.length+(1+3*k)*(2*CometInd.edges L)+exemptions r L := by
-  have a := ceiling h t
+  have a := ceiling (Sandgrouse.partial_of_full h) t
   have s := Nat.mul_le_mul_left k (actual h)
   apply Nat.le_of_mul_le_mul_left _ (Nat.two_pow_pos d)
   rw [Nat.mul_add (2^d),Nat.mul_left_comm (2^d) _ (2^d),←Nat.mul_pow,show 2*2=4 by decide]

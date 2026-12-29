@@ -25,7 +25,7 @@ def spareEnd (L : List (Box d)) (x : Window d) (b c : Box d) :=
 
 theorem ends_row (h : Double L) (x : Window d) :
     duos L (fun b c => endMark x b c+endMark x c b)=Active.count L x := by
-  simpa only [Nat.one_mul,Active.count] using at_window h x (fun _ => 1)
+  simpa only [Nat.one_mul,Active.count] using at_window (Sandgrouse.partial_of_full h) x (fun _ => 1)
 
 theorem split_end (x : Window d) (b c : Box d) :
     (lit x b c-endMark x b c)+(lit x c b-endMark x c b)+

@@ -41,7 +41,7 @@ theorem escape (r : Labels L a b g) (f : ∀ z, ¬E z → Safe L a b z)
   rw [l] at j
   exact restore t u.1 ((site s j).1.trans i.symm)
 
-theorem funded_exits (h : Double L) (r : Labels L a b g)
+theorem funded_exits (h : CometCore.Twice L) (r : Labels L a b g)
     (f : ∀ z, ¬E z → Safe L a b z) (v : ∀ z, B z → Ready L a b z) :
     Extra (plan a b) (Target L a b) E B g := by
   intro y m

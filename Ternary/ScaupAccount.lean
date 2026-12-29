@@ -10,7 +10,7 @@ open scoped Classical
 open Active Active.Refine SupportCode Beacon CometInd Riverchat Tuftedduck
 open Active.Refine.Foot.Offset.Carrier
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
-theorem at_window (h : Double L) (x : Window d) (f : Box d → Nat) :
+theorem at_window (h : CometCore.Twice L) (x : Window d) (f : Box d → Nat) :
     duos L (fun b c => f b*endMark x b c+f c*endMark x c b) =
       total L (fun b => f b*oddHit x b) := by
   have r := aggregate L (fun b c => f b*endMark x b c)
@@ -24,7 +24,7 @@ theorem at_window (h : Double L) (x : Window d) (f : Box d → Nat) :
   rw [total_scale] at a
   omega
 
-theorem accounting (h : Double L) (f : Box d → Nat) :
+theorem accounting (h : CometCore.Twice L) (f : Box d → Nat) :
     duos L (contribution f)=2^d*total L f := by
   have r := congrArg (census 1 1) (funext fun x => at_window h x f)
   rw [allPairs (fun x b c => f b*endMark x b c+f c*endMark x c b),

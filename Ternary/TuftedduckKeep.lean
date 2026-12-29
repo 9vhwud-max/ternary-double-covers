@@ -26,7 +26,7 @@ def multip (L : List (Box d)) (x : Window d) (b : Box d) :=
 def keep (L : List (Box d)) (x : Window d) (b : Box d) :=
   1+twin x b-multip L x b
 
-theorem multip_bound (h : Double L) (x : Window d) (b : Box d) :
+theorem multip_bound (h : CometCore.Twice L) (x : Window d) (b : Box d) :
     multip L x b≤1+twin x b := by
   by_cases a : vol x b=2
   · have s : 2*multip L x b ≤ total L (trace x b) := by
@@ -36,17 +36,18 @@ theorem multip_bound (h : Double L) (x : Window d) (b : Box d) :
       intro c _
       unfold matched
       split <;> omega
-    rw [row h,a] at s
+    have t := Sandgrouse.row_le h x b
+    rw [a] at t
     simp only [twin,a,ite_true]
     omega
   have v : matched x b=fun _ => 0 := by funext c;simp [matched,a]
   simp [multip,v,total_const]
 
-theorem balance (h : Double L) (x : Window d) (b : Box d) :
+theorem balance (h : CometCore.Twice L) (x : Window d) (b : Box d) :
     keep L x b+multip L x b=1+twin x b :=
   Nat.sub_add_cancel (multip_bound h _ _)
 
-theorem weight_bit (h : Double L) (x : Window d) (m : b∈L) :
+theorem weight_bit (h : CometCore.Twice L) (x : Window d) (m : b∈L) :
     keep L x b≤1 := by
   have t := member (matched x b) m
   rw [diagonal] at t

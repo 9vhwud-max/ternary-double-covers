@@ -31,7 +31,7 @@ theorem half (s : Safe L a b x) (t : Ready L a b x) : fee L x a b≤1 := by
   rw [ite_eq_left s,ite_eq_left t]
   split <;> decide
 
-theorem free_edge (h : Double L) (u : a∈L) (v : b∈L) (c : ¬Charge L a b x) :
+theorem free_edge (h : CometCore.Twice L) (u : a∈L) (v : b∈L) (c : ¬Charge L a b x) :
     fee L x a b=0 := by
   apply waived
   · rintro p ⟨y,i,n,z⟩
@@ -43,7 +43,7 @@ theorem free_edge (h : Double L) (u : a∈L) (v : b∈L) (c : ¬Charge L a b x) 
     exact e ((agree_near b i z).trans (agree_near b j t).symm)
   exact g.2 ⟨p,r,⟨y,i,n,z⟩,⟨w,j,l,t⟩,e⟩
 
-theorem dominated (h : Double L) (u : a∈L) (v : b∈L) (x : Window d) :
+theorem dominated (h : CometCore.Twice L) (u : a∈L) (v : b∈L) (x : Window d) :
     fee L x a b ≤ 2*Berrypecker.paid L x a b := by
   by_cases m : Charge L a b x
   · simpa [Berrypecker.paid,ind,m] using cap L x a b

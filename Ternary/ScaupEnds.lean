@@ -19,14 +19,14 @@ def joined (b c : Box d) := census 1 1 (fun x => DawnCut.bright x b c)
 def contribution (f : Box d → Nat) (b c : Box d) :=
   f b * headcount b c + f c * headcount c b
 
-theorem end_degree (h : Double L) (x : Window d) (m : b∈L) :
+theorem end_degree (h : CometCore.Twice L) (x : Window d) (m : b∈L) :
     total L (endMark x b)=2*oddHit x b := by
   unfold endMark
   rw [total_scale]
   have e : oddHit x b=0 ∨ oddHit x b=1 := by unfold oddHit;omega
   rcases e with u|u
   · simp [u]
-  rw [DawnCut.markDegree h b m u,Nat.mul_comm]
+  rw [Sandgrouse.marked h b m u,Nat.mul_comm]
 
 theorem on_self (x : Window d) (b : Box d) : endMark x b b=oddHit x b := by
   rw [endMark,lit,loop]

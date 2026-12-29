@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[部分支撑与跨分量补偿](Ternary/BarnowlDensity.lean)**：对每个点覆盖零次或两次的盒族，若有 $m$ 个盒、$e$ 对相交，$\beta$ 个窗口与支撑区域相交于奇数个点，则 $9\beta\le2^d(4m+2e)$，无需覆盖补集。在总成本不增下取普通盒最少的混合覆盖，设普通盒数 $s$、掩码数 $p$、闭类顶点数 $b$。证明 $s+p+\delta\le2^d$ 时必有 $430s+756\delta+36b\le170e_A$。因此约化后普通图平均度不超过 $86/17$ 即足够，不要求连通。**一般高平均度情形尚未解决。** [部分支撑](paper/sandgrouse.tex) · [闭类补偿](paper/quailthrush.tex) · [独立集替换](paper/coucal.tex) · [约化判据](paper/barnowl.tex)
+
 **[连通交叠图与任意掩码](Ternary/KingeiderConnected.lean)**：在 $n_A+2n_M=2$ 的混合覆盖中，只在普通盒 $A$ 中统计相交对 $e_A$。证明 $9\cdot2^d\le 2e_A+4|A|+9|M|$，所以普通盒平均度至多五时 $|A|+|M|\ge2^d$。若普通盒交叠图连通，平均度上限提高到 $86/17$，不要求最大度或二阶矩有界。一般情形还保留封闭类修正项，**未无条件解决原猜想**。[连通图](paper/heronbill.tex) · [掩码退费](paper/skuabird.tex) · [联合判据](paper/kingeider.tex)
 
 **[邻居对的共同支撑和度数二阶矩](Ternary/KnotLogarithmic.lean)**：在每个盒内，邻居交叠单元的分裂坐标集相差 $D$ 轴、另有 $w$ 轴固定相反字母，则共同标记数恰为 $2^{d-D-w}$。由此得到不要求最大度的充分条件：若边端平均度 $\sum_b\deg(b)^2/(2e)\le 1+2^{t-1}$ 且平均度至多 $5+7/(5+16t)$，则 $m\ge 2^d$。若每个盒的交叠划分都能递归二分，平均度上限可取 $26/5$；若每个盒的分裂集合直径都至多二，可取 $16/3$。[共同支撑](paper/beardedreedling.tex) · [递归二分](paper/fairywren.tex) · [任意阈值](paper/snowfinch.tex) · [二阶矩](paper/knot.tex)
@@ -43,6 +45,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 约化混合覆盖无须连通性，也没有三角形例外（[附录 RG](paper/barnowl.tex)）
+
+若总成本不增时无法再减少普通盒数，任何非空普通分量至少有五个顶点，五点时必须是完全图。设 $s,p,b$ 分别为普通盒数、掩码数、闭类顶点数。若 $s+p+\delta\le2^d$，则 $430s+756\delta+36b\le170e_A$。因此约化覆盖只需检验普通交叠图平均度是否至多 $86/17$。约化可能改变平均度，**未排除一般高平均度反例**。[Lean](Ternary/BarnowlDensity.lean)
+
+## 独立集与剩余交叠盒给出的真实替换（[附录 RF](paper/coucal.tex)）
+
+在总成本不增的范围内取普通盒数最小的混合覆盖。从任意非空普通分量并中删去独立集 $I$，余下 $B$ 必须满足 $e_B>|B|$。否则，将 $I$ 的盒子和 $B$ 的所有非空两两交集改成掩码，就得到了真实的更小普通盒族，不只是形式上的奇偶表示。[Lean](Ternary/CoucalMinimal.lean)
+
+## 多分量判据允许 31 个例外三角形（[附录 RE](paper/pipipi.tex)）
+
+对于普通盒 $A$ 加掩码 $M$ 的混合覆盖，若普通交叠图的平均度不超过 $86/17$，且三成员闭类不超过 31 个，则 $|A|+|M|\ge2^d$。实际上，若有 $b$ 个闭类顶点，其中 $c$ 个属于三成员闭类，那么 $11c\le7b+377$ 也足够。只有相互隔离的三成员闭类计入 $c$，并不限制开放类内部的三角形。[Lean](Ternary/PipipiAverage.lean)
+
+## 闭类例外只剩独立的三顶点分量（[附录 RD](paper/quailthrush.tex)）
+
+设 $c$ 只数恰有三个成员的闭类内的盒子（每个这样的分量贡献三），$G$ 是全部闭类节省的费用。证明 $756\beta+2^d G\le2^d(326m+170e+8c)$。原来的 $E_{11}$ 被精确缩减；只要 $c=0$，平均度 $86/17$ 的判据便不再需要连通。一维三盒例子说明固定其他系数时，八不能再小。[Lean](Ternary/QuailthrushComponents.lean) · [取等例](Ternary/QuailthrushSharp.lean)
+
+## 纯分量计费只有一个例外（[附录 RC](paper/pinefinch.tex)）
+
+选取四档斜率后，单个闭类顶点按 $326+85r$ 计费，其中 $r$ 是物理度数。只有 $r=2$ 需额外八个单位；其余顶点至少节省十四个单位。度数一、三、四、五分别节省 33、14、36、89。[Lean](Ternary/PinefinchRate.lean)
+
+## 每个盒子按自己的度数选熵斜率（[附录 RB](paper/shorelark.tex)）
+
+若每个度数 $r$ 都存在 $j$ 使 $a(2^j(j+2)+r)\le2^j f(r)$，便有 $6a\beta\le 2^d\sum_b f(r_b)+aP$。可以逐点选斜率，不必全图共用一个参数。[Lean](Ternary/ShorelarkSum.lean)
+
+## 按开放状态切开真实交叠图（[附录 RA](paper/ploverling.tex)）
+
+将开放类放在 $A$，闭类放在 $B$。若 $C$ 个窗口同时与两个支撑区域奇交，则 $\beta_L+2C=\beta_A+\beta_B$。分别计费得到 $756\beta_L+1512C+84Z_A\le2^d(326|A|+170e_A+378|B|+126e_B)$。没有假设两边窗口独立。[Lean](Ternary/PloverlingDivide.lean)
+
+## 开放类估计推广到任意部分支撑（[附录 QZ](paper/greenthroat.tex)）
+
+保留偶窗盈余，证明 $756\beta+84Z\le2^d(326m+170e+E_{11})$。因而若交叠图连通或所有键类都开放，平均度上限 $86/17$ 对部分覆盖也成立；无需把补集分割成盒子。[Lean](Ternary/GreenthroatOpen.lean)
+
+## 部分双覆盖的全套熵斜率（[附录 QY](paper/booby.tex)）
+
+任取整数 $k\ge0$，均有 $6\cdot 2^k\beta\le 2^d(2^k(k+2)m+2e)+2^k P$，其中 $P$ 是共同双元素侧惩罚。若每条边的两个端点都在同一个键类中，$P=0$；此时平均度至多八足以保证 $\beta\le 2^dm$。不同部分可以分别选斜率。[Lean](Ternary/BoobyPure.lean)
+
+## 无需补齐空缺的部分双覆盖估计（[附录 QX](paper/sandgrouse.tex)）
+
+允许每个点被覆盖零次或两次。若有 $m$ 个盒子、$e$ 对相交，$\beta$ 个窗口与双覆盖区域相交于奇数个点，则 $9\beta\le 2^d(2e+4m)$。特别地，每个平均度不超过五的分量单独满足 $\beta\le 2^d m$。证明在分量本身重算薄窗和临近关系，保留偶窗盈余。[Lean](Ternary/SandgrousePrice.lean)
 
 ## 混合覆盖的连通判据与共同侧插值（[附录 QW](paper/kingeider.tex)）
 
@@ -3037,7 +3079,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16904 个声明的公理依赖。14491 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，508 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1105 个仅用 `propext`，11 个仅用 `Quot.sound`，618 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17016 个声明的公理依赖。14591 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，510 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1112 个仅用 `propext`，12 个仅用 `Quot.sound`，620 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3064,6 +3106,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix RG](paper/barnowl.tex) proves [the reduced-cover criterion without a connectivity restriction](Ternary/BarnowlDensity.lean).
+
+[Appendix RF](paper/coucal.tex) gives [a constructive compression by independent sets and actual edge cells](Ternary/CoucalCompress.lean).
+
+[Appendix RE](paper/pipipi.tex) allows [31 exceptional triangles at average degree 86/17](Ternary/PipipiAverage.lean).
+
+[Appendix RD](paper/quailthrush.tex) proves [the compensation formula](Ternary/QuailthrushComponents.lean) and [the sharp eight-unit example](Ternary/QuailthrushSharp.lean).
+
+[Appendix RC](paper/pinefinch.tex) shows [which degrees earn refunds in the pure part](Ternary/PinefinchSaving.lean).
+
+[Appendix RB](paper/shorelark.tex) proves [the vertex-dependent entropy tariff](Ternary/ShorelarkSum.lean).
+
+[Appendix RA](paper/ploverling.tex) keeps [the cancellation between open and closed parts](Ternary/PloverlingDivide.lean).
+
+[Appendix QZ](paper/greenthroat.tex) shows [how to apply the class bound to partial support](Ternary/GreenthroatOpen.lean).
+
+[Appendix QY](paper/booby.tex) derives [all the dyadic entropy slopes on partial support](Ternary/BoobyTangent.lean).
+
+[Appendix QX](paper/sandgrouse.tex) proves [the degree-five support estimate without a completion](Ternary/SandgrousePrice.lean).
 
 [Appendix QW](paper/kingeider.tex) proves [the connected ordinary-graph and shared-side tests](Ternary/KingeiderConnected.lean).
 

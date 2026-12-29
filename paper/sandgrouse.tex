@@ -1,0 +1,53 @@
+\clearpage
+\section{Price only the odd support of a partial cover}\label{app:sandgrouse}
+
+Let $L$ have multiplicity zero or two at each point,
+without assumptions on its uncovered region. Write
+$D$ for its double region and
+$q(x)=|D\cap x|\bmod 2$, $\beta=\sum_x q(x)$.
+Keep all the graph statistics of
+Appendix~\ref{app:flowerpiercer} on $L$ itself and put
+\[
+ H_q(x)=\big(J_x+4N(x)-9q(x)-s(x)-4w(x)\big)_+ .
+\]
+
+\begin{theorem}\label{th:sandgrouse}
+For any such list,
+\[
+  9\beta+S+4W+\sum_x H_q(x)\le T(2e+4m).
+\]
+In particular $2e\le5m$ implies $\beta\le Tm$.
+\end{theorem}
+\begin{proof}
+The marked degree is still even before deleting
+the loop at each occurrence. Indeed the sum of
+intersection sizes against any test box is twice
+its trace on $D$. At a marked occurrence the loop
+contributes one and there is exactly one other
+marked incidence. The two identities for $J,N$
+of Section~\ref{sec:dawncut} therefore persist.
+Now $J_x\bmod 2=q(x)$, not necessarily one.
+
+The local graph and neighbour arguments up to the
+seven-edge bound require only these degree facts
+and the absence of physical triple intersections.
+In particular the binary cut identity used in
+Appendix~\ref{app:sittella} reads
+$(T_1(x)+R(x))\bmod2=J_x\bmod2$ in the cut
+notation of Section~\ref{sec:cometind}. At a hole
+the number of crossing marks is still even.
+The transfer $6D_{\rm thin}\le\sum_x P(x)$
+thus holds for the partial list itself.
+
+On $q=1$ apply the local calculation of
+Appendix~\ref{app:flowerpiercer}. On $q=0$ use
+$P(x)\le2J_x$ and $s+2w\le N$ directly. Together,
+\[
+ 18q+P+2s+8w+2H_q\le4J+8N+6{\bf1}_{\rm thin}.
+\]
+Sum and apply the transfer.
+\end{proof}
+
+The spectral targets are formed again on the partial
+list. We have not inferred that a row thin in a
+component must be thin in a completion.

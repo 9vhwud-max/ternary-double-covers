@@ -35,7 +35,7 @@ theorem owe (r : Nat) (L : List (Box d)) :
   unfold Pochard.cost exempt tariff
   split <;> omega
 
-theorem ceiling (h : Double L) {r : Nat} (t : Redshank.Fits (tariff r) k) :
+theorem ceiling (h : CometCore.Twice L) {r : Nat} (t : Redshank.Fits (tariff r) k) :
     2^d*(r*L.length) ≤
       2^d*(L.length+2*CometInd.edges L+exemptions r L)+k*total L (runoff L) := by
   have a := Nat.mul_le_mul_left (2^d) (owe r L)

@@ -42,7 +42,7 @@ theorem flow (h : Double L) (u : Bank L k) :
 
 theorem criterion (h : Double L) (u : Bank L k) :
     756*2^d+84*k ≤ 326*L.length+170*CometInd.edges L+exemptions 11 L := by
-  have a := Heronbill.ceiling h eleven
+  have a := Heronbill.ceiling (Sandgrouse.partial_of_full h) eleven
   have s := flow h u
   apply Nat.le_of_mul_le_mul_left _ (Nat.two_pow_pos d)
   rw [Nat.mul_add (2^d),Nat.mul_left_comm (2^d) 756,←Nat.mul_pow,show 2*2=4 by decide]

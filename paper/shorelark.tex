@@ -1,0 +1,48 @@
+\clearpage
+\section{Individual slopes at the vertices}\label{app:shorelark}
+
+Write $r_b$ for the ordinary physical degree of $b$,
+counting occurrences and not its own loop. Given an
+integer scale $a\ge0$, let $f$ be a nonnegative
+integer price function such that for each $r$ there
+is some $j\ge0$ with
+\[
+       a\big(2^j(j+2)+r\big)\le2^j f(r).
+\]
+
+\begin{theorem}\label{th:shorelark}
+For every partial double cover, with $P$ the
+shared-side penalty of Appendix~\ref{app:turnstone},
+\[
+        6a\beta\le T\sum_b f(r_b)+aP.
+\]
+In particular the penalty vanishes if every edge
+has ends of equal key.
+\end{theorem}
+\begin{proof}
+Fix an occurrence $b$. Choose $j$ from its
+own degree only. The cells at $b$ partition it:
+each of its $T$ marked windows has exactly one
+other marked incidence. Consequently the
+outgoing $X_{bc}$ sum to $T$, excluding the loop.
+Apply the directed tangent of
+Appendix~\ref{app:booby} at $j$ to this row:
+\[
+         2^j(H_b+T)\le 2^j jT+Tr_b .
+\]
+Here $H_b=\sum_{c\ne b} r_{bc} X_{bc}$ in the
+directed-depth notation of Appendix~\ref{app:saltator}.
+The sum omits only the specified occurrence,
+not its other copies.
+The tariff condition gives
+$a(3T+H_b)\le T f(r_b)$.
+The directed entropies sum to the undirected one;
+now use Theorem~\ref{th:booby}.
+\end{proof}
+
+At real precision the available prices divided
+by $a>0$ are $j+2+r/2^j$. Adjacent prices agree
+at $r=2^{j+1}$. The integer formulation permits
+a common denominator for any finite range of slopes.
+In particular a large component does not require
+the smaller ones to use the same slope.

@@ -36,6 +36,6 @@ theorem clean_half (h : Double L) (b c : Box d) :
   rintro x ⟨a,t⟩
   have z := invariant t
   obtain ⟨u,v,w,e,f,g,l,_⟩ := t
-  exact ⟨Facet b c a,l,pinned l (apart h u v w e f g),z⟩
+  exact ⟨Facet b c a,l,pinned l (apart (Sandgrouse.partial_of_full h) u v w e f g),z⟩
 
 end Ternary.Duskywing

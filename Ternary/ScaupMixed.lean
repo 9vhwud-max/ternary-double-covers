@@ -21,7 +21,7 @@ theorem ends_eq (b c : Box d) : ends b c=2*joined b c+uneven b c := by
   omega
 
 theorem endsTotal (h : Double L) : duos L ends=2^d*L.length := by
-  have r := accounting h (fun _ => 1)
+  have r := accounting (Sandgrouse.partial_of_full h) (fun _ => 1)
   unfold contribution at r
   unfold ends
   simpa only [Nat.one_mul,total_const] using r

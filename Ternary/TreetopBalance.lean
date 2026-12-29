@@ -18,11 +18,11 @@ theorem first_edge (e : count L x=0) (v : duos L (lit x)≠0) :
   obtain ⟨A,u⟩ := front h j (by rintro rfl;have := off e h;omega)
   exact ⟨p,q,A,u,m⟩
 
-theorem balanced (h : Double L) (v : Five L x) (q : L.Perm (b::c::A))
+theorem balanced (h : CometCore.Twice L) (v : Five L x) (q : L.Perm (b::c::A))
     (m : lit x b c=1) :
     total A (lit x b)=1 ∧ total A (lit x c)=1 ∧ duos A (lit x)=2 := by
-  have r := rowParity h b x
-  have s := rowParity h c x
+  have r := Sandgrouse.row_even h b x
+  have s := Sandgrouse.row_even h c x
   have t := v.2
   have l := off v.1 (q.mem_iff.mpr (List.mem_cons_self ..))
   have g := off v.1 (q.mem_iff.mpr (List.mem_cons_of_mem b (List.mem_cons_self ..)))
@@ -31,7 +31,7 @@ theorem balanced (h : Double L) (v : Five L x) (q : L.Perm (b::c::A))
   rw [count_perm q,duos,total_cons,duos,m] at t
   by_cases z : duos A (lit x)=0
   · have eq (a) (k : a∈A) : lit x b a=lit x c a := by
-      have j := rowParity h a x
+      have j := Sandgrouse.row_even h a x
       rw [total_perm q,total_cons,total_cons,litSwap x a b,litSwap x a c] at j
       have n := CometInd.incident k x
       have y : oddHit x a≤count L x :=

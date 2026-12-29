@@ -22,25 +22,25 @@ theorem twice (L : List (Box d)) (f : Box d → Box d → Nat) :
   | cons a A ih =>
     rw [duos,duos,total_scale,ih,Nat.mul_add]
 
-theorem old_bound (h : Double L) (x : Window d) : due L x≤2*Gyrfalcon.cost L x := by
+theorem old_bound (h : CometCore.Twice L) (x : Window d) : due L x≤2*Gyrfalcon.cost L x := by
   change duos L _ ≤ 2*duos L (Berrypecker.paid L x)
   rw [← twice]
   exact duo_le (fun _ u _ v => dominated h u v x)
 
-theorem any (h : Double L) (x : Window d) : due L x≤2*duos L (lit x) :=
+theorem any (h : CometCore.Twice L) (x : Window d) : due L x≤2*duos L (lit x) :=
   Nat.le_trans (old_bound h x) (Nat.mul_le_mul_left 2 (Berrypecker.any L x))
 
-theorem at_three (h : Double L) (m : Thin L x) : due L x=0 := by
+theorem at_three (h : CometCore.Twice L) (m : Thin L x) : due L x=0 := by
   have := Berrypecker.at_three m
   have := old_bound h x
   omega
 
-theorem at_five (h : Double L) (m : Five L x) : due L x≤2 := by
+theorem at_five (h : CometCore.Twice L) (m : Five L x) : due L x≤2 := by
   have := Berrypecker.at_five h m
   have := old_bound h x
   omega
 
-theorem deposit (h : Double L) (u : a∈L) (v : b∈L) :
+theorem deposit (h : CometCore.Twice L) (u : a∈L) (v : b∈L) :
     2*census 1 1 (ind (Target L a b)) ≤ census 1 1 (fun x => fee L x a b) := by
   let E (x) := fee L x a b=2
   let B (x) := fee L x a b=1

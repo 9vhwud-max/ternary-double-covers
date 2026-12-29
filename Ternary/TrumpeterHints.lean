@@ -30,7 +30,7 @@ theorem Clash.rev (z : Clash L x a b) : Clash L x b a := by
   obtain ⟨p,r,u,v,e⟩ := z
   exact ⟨p,r,u.rev,v.rev,e⟩
 
-theorem leftover (h : Double L) (n : Thin L y) (z : Apex L a b p y)
+theorem leftover (h : CometCore.Twice L) (n : Thin L y) (z : Apex L a b p y)
     (u : r∈L) (v : s∈L) (i : a≠r) (j : b≠r) (k : a≠s) (l : b≠s) :
     ¬Mark r s y := by
   obtain ⟨A,q,_,_,w⟩ := endpoints h n z.1 z.2.1 z.2.2.2.2.2.2.1.1

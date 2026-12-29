@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14491
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14591
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2434,8 +2434,20 @@ jobs:
           grep -Fxq "'Ternary.Redhead.on_edge' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Reedbunting.survives' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Snowbunting.loop_free' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 16904
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 16904
+          grep -Fxq "'Ternary.Barnowl.reindex' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Coucal.global' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pinefinch.small' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Split.sub' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Split.cases_mem' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Split.restrict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Apart.rev' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Split.rev' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Ploverling.Split.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Quailthrush.triangle_cover' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sandgrouse.partial_of_full' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 17016
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17016
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -28,7 +28,7 @@ theorem coupon (h : Double L) :
 theorem weighted (h : Double L) :
     6*4^d ≤ 3*(2^d*L.length)+duos L entropy+duos L penalty := by
   have e := identity_sum L
-  rw [accounting h] at e
+  rw [accounting (Sandgrouse.partial_of_full h)] at e
   have t := coupon h
   rw [Nat.mul_add,Nat.mul_left_comm (2^d) 3] at t
   omega

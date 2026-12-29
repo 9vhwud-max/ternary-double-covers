@@ -20,14 +20,14 @@ theorem single {A : List (Box d)} (w : a∈A) (g : Mark b a x)
   rw [total_perm r,total_cons,total_cons,v,g] at e
   omega
 
-theorem link (h : Double L) (p : Thin L x) (u : b∈L) (v : c∈L)
+theorem link (h : CometCore.Twice L) (p : Thin L x) (u : b∈L) (v : c∈L)
     (m : Mark b c x) : Clean L b c x := by
   obtain ⟨A,q,j,k,e⟩ := endpoints h p u v m
   obtain ⟨a,t,g⟩ := witness (show total A (lit x b)≠0 by omega)
   have w : a∈L := q.mem_iff.mpr (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ t))
   have l : Mark b a x := by unfold Mark lit;unfold lit at g;omega
   have r : Mark c a x := by
-    have z := rowParity h a x
+    have z := Sandgrouse.row_even h a x
     rw [total_perm q,total_cons,total_cons,litSwap x a b,litSwap x a c] at z
     have y := incident t x
     have f : oddHit x a=0 := by

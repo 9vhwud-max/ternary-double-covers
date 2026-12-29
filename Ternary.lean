@@ -535,10 +535,30 @@ import Ternary.SkuabirdMixed
 import Ternary.ReedbuntingMixed
 import Ternary.WoodcreeperImbalance
 import Ternary.KingeiderConnected
+import Ternary.SandgrousePrice
+import Ternary.BoobyPure
+import Ternary.GreenthroatJoint
+import Ternary.PloverlingDivide
+import Ternary.ShorelarkSum
+import Ternary.PinefinchSaving
+import Ternary.QuailthrushSharp
+import Ternary.PipipiAverage
+import Ternary.CoucalMinimal
+import Ternary.BarnowlDensity
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Barnowl.deficit`: the reduced mixed-cover deficit criterion without a connectivity or exceptional-class assumption
+* `Ternary.Coucal.obstruction`: an independent-set compression by physical masks on every union of components
+* `Ternary.Pipipi.full`: up to 31 closed triangle components at average degree 86/17 for mixed covers
+* `Ternary.Quailthrush.necessary_eight`: the sharp isolated-triangle correction for arbitrary partial intersection graphs
+* `Ternary.Pinefinch.pure`: an explicit pure-component tariff with just one exceptional degree
+* `Ternary.Shorelark.aggregate`: independent entropy tariffs for all physical degrees
+* `Ternary.Ploverling.combined`: separate pricing with the full common odd-window cancellation
+* `Ternary.Greenthroat.connected_support`: open-class, connected and mixed-depth criteria on partial support with an even-row reserve
+* `Ternary.Booby.eight`: all dyadic entropy slopes for partial covers, including average degree eight in the pure case
+* `Ternary.Sandgrouse.support_five`: the degree-five inequality for the odd support of arbitrary partial double covers
 * `Ternary.Kingeider.universal`: connected ordinary graph at 86/17 and shared-side interpolation for mixed covers
 * `Ternary.Woodcreeper.imbalance`: entropy tangent on mixed covers with zero added imbalance
 * `Ternary.Reedbunting.shortage`: exact mask cancellation for the class-size correction

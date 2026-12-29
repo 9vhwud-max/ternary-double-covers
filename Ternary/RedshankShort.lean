@@ -17,7 +17,7 @@ open Redhead
 open Velvetwing
 open Mountainjay
 open Pochard
-theorem scarce (h : Double L) (u : b∈L) (v : c∈L)
+theorem scarce (h : CometCore.Twice L) (u : b∈L) (v : c∈L)
     (n : key b≠key c) (e : live b c) (z : Saltator.depth b c=0) :
     Pochard.size L b≤1 := by
   obtain ⟨A,p⟩ := front u v (fun g => n (congrArg key g))
@@ -45,7 +45,7 @@ theorem single_price (b c : Box d) :
   · simpa [spill,remote,z,adj,v] using Swamphen.small_end (k:=0) v (by omega)
   simp [spill,z,null_end v]
 
-theorem double_price (h : Double L) (u : b∈L) (v : c∈L) (t : 2≤Pochard.size L b) :
+theorem double_price (h : CometCore.Twice L) (u : b∈L) (v : c∈L) (t : 2≤Pochard.size L b) :
     2*spill b c≤2^d*remote b c := by
   by_cases z : key b=key c
   · simp [spill,z]

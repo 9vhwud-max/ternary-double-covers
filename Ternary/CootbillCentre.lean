@@ -16,7 +16,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
 variable {F H K : Box d → Box d → Nat} {n : Nat}
-theorem centre (k : Tour L x a b c r s t u) (h : Double L)
+theorem centre (k : Tour L x a b c r s t u) (h : CometCore.Twice L)
     (v : Seven L x) (n : ¬Tri L x) (e : 10<Greenlet.due L x) :
     Pivot L x a b u := by
   by_cases i : 0<Greenlet.fee L x a b
@@ -31,7 +31,7 @@ theorem centre (k : Tour L x a b c r s t u) (h : Double L)
     omega
   exact (pair k.turn.turn.turn.turn.turn.turn h v n j).2
 
-theorem stops (k : Tour L x a b c r s t u) (h : Double L)
+theorem stops (k : Tour L x a b c r s t u) (h : CometCore.Twice L)
     (v : Seven L x) (n : ¬Tri L x) (e : 10<Greenlet.due L x) :
     DoubleStop a b c := by
   obtain ⟨ab,ac,ar,_,at',au⟩ := k.distinct h v n

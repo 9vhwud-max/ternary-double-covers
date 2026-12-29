@@ -12,7 +12,7 @@ open Active.Refine.Foot.Offset.Carrier
 open Trumpeter Plumetail Whimbrel Treetop Shortwing Hawkowl Forktail Duskywing Pinkfoot
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
 variable {p r s t u : Box d} {A : List (Box d)}
-theorem edge (h : Double L) (u : a∈L) (v : b∈L) :
+theorem edge (h : CometCore.Twice L) (u : a∈L) (v : b∈L) :
     census 1 1 (ind (Target L a b)) ≤ census 1 1 (ind (Charge L a b)) := by
   apply sparse_cost (plan a b) (fun _ z => disjoint z)
   rintro x ⟨m,n⟩
@@ -24,7 +24,7 @@ theorem edge (h : Double L) (u : a∈L) (v : b∈L) :
 noncomputable def cost (L : List (Box d)) (x : Window d) : Nat :=
   duos L (fun a b => ind (Charge L a b) x)
 
-theorem transfer (h : Double L) :
+theorem transfer (h : CometCore.Twice L) :
     3*census 1 1 (ind (Thin L)) ≤ census 1 1 (cost L) := by
   let F (x : Window d) := duos L (fun a b => ind (Target L a b) x)
   have f (x : Window d) : 3*ind (Thin L) x≤F x := by

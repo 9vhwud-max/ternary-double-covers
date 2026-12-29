@@ -26,7 +26,7 @@ theorem unique (n : ¬Facet a b p x)
     exact unique_hit u.1 v.1 g k m
   exact unique_hit u.1 v.1 f j l
 
-theorem two_only (h : Double L) (u : a∈L) (v : b∈L)
+theorem two_only (h : CometCore.Twice L) (u : a∈L) (v : b∈L)
     (w : ∀ p, Hint L x a b p → ¬Facet a b p x)
     (k : ∀ p, Hint L x a b p → p=s ∨ p=t) :
     Two (Target L a b) (plan a b) x := by

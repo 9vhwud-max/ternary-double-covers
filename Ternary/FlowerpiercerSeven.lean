@@ -31,7 +31,7 @@ theorem at_edge (g : Three L x F a b c) (q : Four L x F r s t u) (e : Edge L F a
   obtain ⟨_,_,_,j⟩ := start_at q e
   exact at_vertex g j
 
-theorem tri_price (h : Double L) (v : Seven L x) (e : Tri L x) :
+theorem tri_price (h : CometCore.Twice L) (v : Seven L x) (e : Tri L x) :
     Greenlet.due L x≤10 := by
   obtain ⟨a,b,c,F,g⟩ := Firetail.peel h v e
   obtain ⟨r,s,t,u,q⟩ := Firetail.square g.rest
@@ -48,7 +48,7 @@ theorem tri_price (h : Double L) (v : Seven L x) (e : Tri L x) :
     (fun p t => n ⟨p,t⟩) (fun p t => i ⟨p,t⟩)
   omega
 
-theorem seven (h : Double L) (v : Seven L x) : Greenlet.due L x≤10 := by
+theorem seven (h : CometCore.Twice L) (v : Seven L x) : Greenlet.due L x≤10 := by
   by_cases i : Tri L x
   · exact tri_price h v i
   exact Cootbill.cycle_cost h v i

@@ -40,7 +40,7 @@ theorem crossing_at (a : Box d) (x : Window d) (b c : Box d) :
   rw [ite_eq_right t,ite_eq_right (Ne.symm t)]
   omega
 
-theorem flow_at (h : Double L) (a : Box d) (x : Window d) :
+theorem flow_at (h : CometCore.Twice L) (a : Box d) (x : Window d) :
     CometInd.charge (memberOf a) L x%2 ≤
       total L (fun b => total L (localFlux a x b)) := by
   rw [Tuftedduck.aggregate L (localFlux a x)]

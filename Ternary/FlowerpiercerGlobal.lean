@@ -27,10 +27,10 @@ theorem local_bound (h : Double L) (x : Window d) :
   have := DawnCut.single L x
   have := DawnCut.evenBoundary L x
   have := oddGraph h x
-  have := Greenlet.any h x
-  have v3 : Thin L x → Greenlet.due L x=0 := Greenlet.at_three h
-  have v5 : Five L x → Greenlet.due L x≤2 := Greenlet.at_five h
-  have v7 : Seven L x → Greenlet.due L x≤10 := seven h
+  have := Greenlet.any (Sandgrouse.partial_of_full h) x
+  have v3 : Thin L x → Greenlet.due L x=0 := Greenlet.at_three (Sandgrouse.partial_of_full h)
+  have v5 : Five L x → Greenlet.due L x≤2 := Greenlet.at_five (Sandgrouse.partial_of_full h)
+  have v7 : Seven L x → Greenlet.due L x≤10 := seven (Sandgrouse.partial_of_full h)
   unfold surplus ind
   unfold Treetop.Five at v5
   unfold Seven at v7
@@ -43,7 +43,7 @@ theorem global_bound (h : Double L) :
   have w := census_mono 1 1 (local_bound h)
   simp only [census_const,census_add,census_mul,liveCount,census_count] at w
   rw [show 1+3*1=4 by decide] at w
-  have := Greenlet.transfer h
+  have := Greenlet.transfer (Sandgrouse.partial_of_full h)
   rw [Nat.mul_add,Nat.mul_left_comm (2^d) 2,Nat.mul_left_comm (2^d) 4]
   unfold DawnCut.excess DawnCut.pairsSaved
   omega

@@ -1,0 +1,46 @@
+\clearpage
+\section{A replacement by actual masks}\label{app:coucal}
+
+Call a mixed cover reduced if no mixed cover
+of at most its total cost has fewer ordinary
+occurrences. Every mixed cover can be reduced
+without increasing either total cost or ordinary
+count: repeat a reducing step, which strictly
+decreases the latter.
+
+\begin{theorem}\label{th:coucal}
+In a reduced cover take any nonempty union $D$
+of ordinary graph components. Delete an arbitrary
+independent set $I$ from the induced graph on $D$.
+For the remaining list $B$ one necessarily has
+\[
+                       e_B>|B|.
+\]
+\end{theorem}
+\begin{proof}
+The ordinary list on $D$ has multiplicity zero or
+two at each point. Keep the boxes in $I$ as masks.
+For each edge of $B$ add its nonempty intersection
+box as a mask. These are proper boxes, not a
+fractional cost or a parity representation.
+
+At a point in $I$ there is exactly one occurrence
+of $B$, so no edge cell marks this point. Off $I$
+there are zero or two occurrences in $B$, giving
+zero or one cell. Equivalently for the list of
+cells $Q$ the pointwise identity is
+$2n_Q+n_B=n_B^2$, by adding one occurrence at
+a time.
+
+Replace $D$ by these $|I|+e_B$ masks. The
+multiplicity elsewhere is unchanged by the
+physical split. If $e_B\le|B|$ this gives a mixed
+cover at no greater cost and strictly reduces its
+ordinary count, a contradiction.
+\end{proof}
+
+Here $D$ can be a single component. The argument
+also permits $I=\varnothing$; then the entire
+component is replaced by its intersections. We do
+not assume that a cover minimal among ordinary
+covers alone has this mixed minimality property.

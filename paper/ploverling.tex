@@ -1,0 +1,52 @@
+\clearpage
+\section{Cut the actual graph and count common odd traces}\label{app:ploverling}
+
+A split $L=A+B$ means a partition of the occurrences
+in any order with no physical edge between the two
+parts. Write $\beta_L$ for the odd support weight
+and put
+\[
+       C(A,B)=\#\{x:q_A(x)=q_B(x)=1\}.
+\]
+
+\begin{lemma}\label{lem:ploverling}
+In a split of a partial double cover each child is
+itself a partial double cover. Edge counts add,
+and
+\[
+            \beta_L+2C(A,B)=\beta_A+\beta_B .
+\]
+Key class sizes and open status agree in each child
+with their original values.
+\end{lemma}
+\begin{proof}
+A point belongs to at most one physical support.
+The odd bit of the union is the sum of the two bits
+minus twice their product. Two boxes with one key
+are necessarily in the same part, as is any box
+witnessing openness.
+\end{proof}
+
+\begin{theorem}\label{th:ploverling}
+There is a split with every class of $A$ open and
+all edges of $B$ internal to individual keys.
+For any such split, with $Z_A$ as in
+Appendix~\ref{app:greenthroat},
+\begin{align*}
+  756\beta_L+1512 C(A,B)+84 Z_A
+      &\le T\big(326|A|+170e_A\\
+      &\hspace{38mm}+378|B|+126e_B\big).
+\end{align*}
+\end{theorem}
+\begin{proof}
+Group all open classes on one side. An edge to
+a closed class would either make that class open
+or have both ends in the same class, a contradiction.
+Use the open bound of Theorem~\ref{th:greenthroat}
+on $A$ and the tangent $k=1$ of
+Theorem~\ref{th:booby} on $B$.
+\end{proof}
+
+Physical disjointness does not give disjoint sets of
+odd windows. Their exact overlap is a saving rather
+than a reason to assume independence.

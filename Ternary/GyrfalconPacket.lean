@@ -12,7 +12,7 @@ open Active.Refine.Foot.Offset.Carrier
 open Trumpeter Plumetail Whimbrel Treetop Shortwing Hawkowl Forktail Duskywing Pinkfoot
 variable {d : Nat} {x y : Window d} {a b c : Box d} {L : List (Box d)}
 variable {p r s t u : Box d} {A : List (Box d)}
-theorem coherent_at (h : Double L) (u : a∈L) (v : b∈L) (p : Box d) :
+theorem coherent_at (h : CometCore.Twice L) (u : a∈L) (v : b∈L) (p : Box d) :
     Coherent (plan a b) (Target L a b) (Charge L a b) (Apex L a b p) := by
   rintro z f x y i j ⟨k,n⟩ ⟨l,m⟩ r
   obtain ⟨c,w⟩ := link h m u v l
@@ -26,7 +26,7 @@ theorem coherent_at (h : Double L) (u : a∈L) (v : b∈L) (p : Box d) :
   subst c
   exact w
 
-theorem reached (h : Double L) (u : a∈L) (v : b∈L)
+theorem reached (h : CometCore.Twice L) (u : a∈L) (v : b∈L)
     (j : Reach (plan a b) (Target L a b) (Charge L a b) (Apex L a b p) x) :
     Remnant a b p x := by
   obtain ⟨f,y,l,⟨k,n⟩,w⟩ := j

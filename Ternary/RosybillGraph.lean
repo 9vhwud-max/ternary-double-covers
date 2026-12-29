@@ -19,7 +19,7 @@ variable {F H K : Box d → Box d → Nat} {n : Nat}
 abbrev Matrix (d : Nat) := Box d → Box d → Nat
 
 structure Graph (L : List (Box d)) (x : Window d) (F : Matrix d) : Prop where
-  cover : Double L
+  cover : CometCore.Twice L
   hole : count L x=0
   sym : ∀ a b, F a b=F b a
   le : ∀ a b, F a b≤lit x a b
@@ -32,7 +32,7 @@ def Is (a b u v : Box d) := u=a ∧ v=b ∨ u=b ∧ v=a
 noncomputable def drop (F : Matrix d) (a b : Box d) : Matrix d :=
   fun u v => if Is a b u v then 0 else F u v
 
-theorem initial (h : Double L) (v : count L x=0) : Graph L x (lit x) :=
+theorem initial (h : CometCore.Twice L) (v : count L x=0) : Graph L x (lit x) :=
   ⟨h,v,litSwap x,fun _ _ => Nat.le_refl _⟩
 
 theorem Graph.bit (g : Graph L x F) (a b : Box d) : F a b≤1 :=
@@ -55,7 +55,7 @@ theorem Graph.unique (g : Graph L x F) (m : Edge L F a b)
   obtain ⟨t,j⟩ := v
   have u : hit a t≠0 := fun l => j (by simp [inter,l])
   have w : hit b t≠0 := fun l => j (by simp [inter,l])
-  have e : total L (fun c => hit c t)=2 := g.cover t
+  have e : total L (fun c => hit c t)≤2 := Sandgrouse.ceiling g.cover t
   rw [total_perm q,total_cons,total_cons] at e
   constructor
   · intro l

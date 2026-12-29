@@ -31,7 +31,7 @@ theorem collect (L : List (Box d)) (w : Nat → Nat) :
     ac_rfl
   simp only [r]
 
-theorem weighted (h : Double L) (w : Nat → Nat) :
+theorem weighted (h : CometCore.Twice L) (w : Nat → Nat) :
     2^d*total L (cost L w) ≤
       total L (fun c => size L c*w (size L c)*runoff L c) := by
   rw [←collect,←total_scale]

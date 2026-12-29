@@ -16,9 +16,9 @@ variable {p r s t u : Box d} {A : List (Box d)}
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
 variable {F H K : Box d → Box d → Nat} {n : Nat}
-theorem first (h : Double L) (v : count L x=0) (e : duos L (lit x)=n) :
+theorem first (h : CometCore.Twice L) (v : count L x=0) (e : duos L (lit x)=n) :
     Closed L x (lit x) n :=
-  ⟨initial h v,e,fun t _ => rowParity h t x⟩
+  ⟨initial h v,e,fun t _ => Sandgrouse.row_even h t x⟩
 
 theorem Closed.find (q : Closed L x F (n+1)) : ∃ a b, Edge L F a b := by
   have v : duos L F≠0 := by rw [q.size];omega

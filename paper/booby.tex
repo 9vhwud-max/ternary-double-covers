@@ -1,0 +1,48 @@
+\clearpage
+\section{All dyadic slopes on a partial cover}\label{app:booby}
+
+Retain the odd support weight $\beta$ of
+Appendix~\ref{app:sandgrouse}. The entropy
+$H$ and penalty $P=\sum h(b,c)U_{bc}$ here
+are those of Appendix~\ref{app:turnstone}.
+For a physical edge let $r$ be its directed
+depth at one of its endpoints.
+
+\begin{theorem}\label{th:booby}
+For every partial double cover and every integer
+$k\ge0$,
+\begin{align*}
+  6\beta &\le 3Tm+H+P,\\
+  6\cdot2^k\beta &\le T\big(2^k(k+2)m+2e\big)+2^k P .
+\end{align*}
+If all physical edges are within key classes,
+$P=0$. Then $6\beta\le T\min(2m+2e,3m+e)$,
+and $e\le4m$ suffices for $\beta\le Tm$.
+\end{theorem}
+\begin{proof}
+Remove matched pairs of two-point traces
+as in Appendix~\ref{app:tuftedduck}. Every
+subwindow still has even total multiplicity.
+On an odd-support row the total before removal
+is two modulo four, so the elementary bound
+of six applies after removal. On an even row
+use zero instead. The four-unit saving for
+each removed pair is valid in both cases.
+Summation and the same incidence identity as in
+Appendix~\ref{app:turnstone} give the first bound.
+
+The integer tangent at $k,k+1$ reads
+$2^k(r+1)\le2^k k+2^r$. For $r<k$ this is
+immediate, and otherwise use $j+1\le2^j$ for
+$j=r-k$. Multiply by $X_{bc}$ and sum over
+both ends of the edges. The incidences sum to
+$Tm$, and each $2^rX_{bc}=T$. Hence
+$2^k(H+Tm)\le 2^k kTm+2Te$. Substitute.
+
+An edge within one class has $U_{bc}=0$;
+apply $k=0,1,2$ to get the stated consequences.
+\end{proof}
+
+The slope can be chosen separately for disjoint
+parts of the physical support. No restriction on
+the ambient dimension occurs in these estimates.

@@ -1,0 +1,44 @@
+\clearpage
+\section{No triangle correction in a reduced mixed cover}\label{app:barnowl}
+
+Let $b$ count all closed ordinary occurrences,
+$s$ all ordinary occurrences and $p$ the masks.
+
+\begin{theorem}\label{th:barnowl}
+For a reduced mixed cover, every nonempty union
+$D$ of ordinary components contains at least five
+occurrences. At order five its graph must be complete.
+For every vertex $v$ in it,
+\[
+                 e_D\ge |D|+\deg_D(v).
+\]
+If $s+p+\delta\le T$, then
+\[
+             430s+756\delta+36b\le170e_A.
+\]
+Thus $17e_A\le43s$ suffices in every reduced mixed
+cover, regardless of connectivity or mask count.
+\end{theorem}
+\begin{proof}
+After deleting an independent set, at least four
+vertices must remain by Theorem~\ref{th:coucal}:
+on at most three vertices the number of edges
+is at most the order. Delete one vertex to get
+the size bound and the displayed edge inequality.
+If there are five vertices, deleting two nonadjacent
+ones would leave only three.
+
+A closed key class itself forms an entire component,
+so each has at least five vertices. There are no
+closed triangles. Every closed vertex has degree
+at least four and saves at least $22\cdot4-52=36$
+by Theorem~\ref{th:pinefinch}. Apply the deficit
+bound of Appendix~\ref{app:pipipi}.
+\end{proof}
+
+In particular a counterexample would yield, in the
+same dimension, a reduced mixed counterexample
+subject to these conditions. The new graph need not
+be the original one. We make no claim that reductions
+preserve an upper bound on average degree, nor that
+the conditions are contradictory in every dimension.

@@ -16,7 +16,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
 variable {F H K : Box d → Box d → Nat} {n : Nat}
-theorem conflict (h : Double L) (n : count L x=0) (e : 0<Greenlet.fee L x a b) :
+theorem conflict (h : CometCore.Twice L) (n : count L x=0) (e : 0<Greenlet.fee L x a b) :
     Clash L x a b := Classical.byContradiction fun t => by
   have := Greenlet.waived (safe h n a b) t
   omega
@@ -25,7 +25,7 @@ theorem reach (v : Pivot L x a b p) : Can b p := by
   obtain ⟨_,_,y,_,_,_,_,z,_⟩ := v
   exact ⟨y,z.2.2.2.2.2.2.1.2.2⟩
 
-theorem pair (k : Tour L x a b c r s t u) (h : Double L)
+theorem pair (k : Tour L x a b c r s t u) (h : CometCore.Twice L)
     (v : Seven L x) (n : ¬Tri L x) (e : 0<Greenlet.fee L x a b) :
     Pivot L x a b u ∧ Pivot L x b c a := by
   obtain ⟨p,q,i,j,y⟩ := conflict h v.1 e

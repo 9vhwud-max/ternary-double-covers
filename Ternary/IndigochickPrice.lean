@@ -15,7 +15,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
-theorem labels (h : Double L) (u : a∈L) (v : b∈L) :
+theorem labels (h : CometCore.Twice L) (u : a∈L) (v : b∈L) :
     ∃ g, Labels L a b g := by
   refine Classical.axiomOfChoice (r:=fun y p => Target L a b y → Apex L a b p y) ?_
   intro y
@@ -35,7 +35,7 @@ theorem colours (L : List (Box d)) : ∃ P : List (Box d), P.Nodup ∧ ∀ a∈L
     intro b i
     exact List.mem_cons.mpr ((List.mem_cons.mp i).imp_right (v b))
 
-theorem price (h : Double L) (u : a∈L) (v : b∈L)
+theorem price (h : CometCore.Twice L) (u : a∈L) (v : b∈L)
     (f : ∀ z, ¬E z → Safe L a b z) (n : ∀ z, B z → Ready L a b z)
     (w : ∀ z, ¬E z → ¬B z → ¬Clash L z a b) :
     2*census 1 1 (ind (Target L a b)) ≤ 2*census 1 1 (ind E)+census 1 1 (ind B) := by

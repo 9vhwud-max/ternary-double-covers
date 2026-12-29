@@ -23,7 +23,7 @@ theorem swap_stop (v : Stop a b c k) : Stop a c b k := by
   rintro ⟨i,p,q,r⟩
   exact v ⟨i,p,r,q⟩
 
-theorem two (h : Double L) (v : Pivot L x a b p) (w : Pivot L x c b r)
+theorem two (h : CometCore.Twice L) (v : Pivot L x a b p) (w : Pivot L x c b r)
     (t : Mark b c x) (t' : Mark b a x) (f : Can a c)
     (l : Mark p s x) (m : s∈L) (a0 : a∈L) (c0 : c∈L)
     (ab : a≠b) (ac : a≠c) (bc : b≠c) (ap : a≠p) (bp : b≠p)

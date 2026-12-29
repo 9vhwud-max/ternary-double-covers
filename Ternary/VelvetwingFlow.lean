@@ -23,7 +23,7 @@ theorem one_charge (a b c : Box d) :
   · simp [localFlux,spill,v,census_const]
   simp only [localFlux,spill,v,ite_false,census_mul,memberOf,headcount]
 
-theorem visible (h : Double L) (a : Box d) :
+theorem visible (h : CometCore.Twice L) (a : Box d) :
     massOdd (CometInd.charge (memberOf a) L) ≤ flux L a := by
   have t := census_mono 1 1 (flow_at h a)
   rw [census_total 1 1 L (fun x b => total L (localFlux a x b))] at t
@@ -33,7 +33,7 @@ theorem visible (h : Double L) (a : Box d) :
   simp only [z] at t
   exact t
 
-theorem floor (h : Double L) (w : CometInd.charge (memberOf a) L x%2=1) :
+theorem floor (h : CometCore.Twice L) (w : CometInd.charge (memberOf a) L x%2=1) :
     2^d≤flux L a := Nat.le_trans (minimal (class_linear _ _) w) (visible h _)
 
 end Ternary.Velvetwing

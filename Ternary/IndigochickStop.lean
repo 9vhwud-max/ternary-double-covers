@@ -31,7 +31,7 @@ theorem physical (v : ∀ i, Meet (axis a i) (axis b i) (axis p i)) :
     obtain ⟨u,p⟩ := p
     exact tail (v 0) (ih (a:=a) (b:=b) (p:=p) (fun i => v i.succ))
 
-theorem stop_exists (h : Double L) (r : Apex L a b p x) : ∃ k, Stop a b p k := by
+theorem stop_exists (h : CometCore.Twice L) (r : Apex L a b p x) : ∃ k, Stop a b p k := by
   obtain ⟨u,v,w,e,f,g,_⟩ := r
   apply Classical.byContradiction
   intro t

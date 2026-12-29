@@ -26,7 +26,7 @@ theorem Take.pay (t : Take L x F H a b) :
 theorem Closed.free (q : Closed L x F 0) : Paintedfinch.toll L x F=0 :=
   q.graph.empty_sum q.size _
 
-theorem due (h : Double L) (x : Window d) :
+theorem due (h : CometCore.Twice L) (x : Window d) :
     Greenlet.due L x=Paintedfinch.toll L x (lit x) := by
   apply pairs_eq
   intro u i v j

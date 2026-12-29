@@ -45,6 +45,6 @@ theorem quiet_half (h : Double L) (b c : Box d) :
   rintro x ⟨a,t⟩
   have z := stable_tip t
   obtain ⟨u,v,w,e,f,g,l,_,_,o,_⟩ := t
-  exact ⟨Patch b c a,⟨l,o⟩,subset_pin (pinned l (apart h u v w e f g)) (fun _ h => h.1),z⟩
+  exact ⟨Patch b c a,⟨l,o⟩,subset_pin (pinned l (apart (Sandgrouse.partial_of_full h) u v w e f g)) (fun _ h => h.1),z⟩
 
 end Ternary.Triller

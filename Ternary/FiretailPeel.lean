@@ -39,7 +39,7 @@ structure Four (L : List (Box d)) (x : Window d) (F : Matrix d)
   pay : Paintedfinch.toll L x F=Greenlet.fee L x r s+Greenlet.fee L x s t+
     Greenlet.fee L x t u+Greenlet.fee L x u r
 
-theorem peel (h : Double L) (v : Seven L x) (t : Tri L x) :
+theorem peel (h : CometCore.Twice L) (v : Seven L x) (t : Tri L x) :
     ∃ a b c F, Three L x F a b c := by
   obtain ⟨a,b,c,i,j,k,l,m,n⟩ := t
   have g : Closed L x (lit x) 7 := Paintedfinch.first h v.1 v.2

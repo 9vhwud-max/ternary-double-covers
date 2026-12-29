@@ -16,7 +16,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
 variable {F H K : Box d → Box d → Nat} {n : Nat}
-theorem half (k : Tour L x a b c r s t u) (h : Double L)
+theorem half (k : Tour L x a b c r s t u) (h : CometCore.Twice L)
     (v : Seven L x) (n : ¬Tri L x) (e : 10<Greenlet.due L x) :
     Greenlet.fee L x a b≤1 := by
   apply Greenlet.half (safe h v.1 a b)
@@ -30,7 +30,7 @@ theorem half (k : Tour L x a b c r s t u) (h : Double L)
   · exact reflect (rotate (stops k.turn.turn.turn.turn.turn.turn h v n e))
   exact stops k h v n e
 
-theorem cycle_cost (h : Double L) (v : Seven L x) (n : ¬Tri L x) :
+theorem cycle_cost (h : CometCore.Twice L) (v : Seven L x) (n : ¬Tri L x) :
     Greenlet.due L x≤10 := by
   obtain ⟨a,b,c,r,s,t,u,k⟩ := Marshwren.cycle h v n
   apply Nat.le_of_not_gt

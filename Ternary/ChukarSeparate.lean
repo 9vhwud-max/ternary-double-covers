@@ -31,7 +31,7 @@ theorem cover {a b c s : Side} {i j : Fin 3}
         cases s with
         | one l | omitOne l => revert i j t₁ v w l;decide +kernel
 
-theorem separate (h : Double L) (v : Gate L x a b p k) (w : Gate L x c b r k)
+theorem separate (h : CometCore.Twice L) (v : Gate L x a b p k) (w : Gate L x c b r k)
     (t : Stop a b c k) (l : Mark p s x) (m : s∈L)
     (ap : a≠p) (bp : b≠p) (cp : c≠p)
     (as' : a≠s) (bs : b≠s) (cs : c≠s) : False := by

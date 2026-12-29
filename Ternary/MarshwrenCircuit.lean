@@ -16,7 +16,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
 variable {F H K : Box d → Box d → Nat} {n : Nat}
-theorem cycle (h : Double L) (v : Seven L x) (t0 : ¬Tri L x) :
+theorem cycle (h : CometCore.Twice L) (v : Seven L x) (t0 : ¬Tri L x) :
     ∃ a b c r s t u, Tour L x a b c r s t u := by
   have g : Closed L x (lit x) 7 := Paintedfinch.first h v.1 v.2
   obtain ⟨a,b,F₁,m₁,w₁⟩ := g.begin_walk

@@ -15,7 +15,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
-theorem survive (h : Double L) (n : count L x=0) (m : Mark a b x)
+theorem survive (h : CometCore.Twice L) (n : count L x=0) (m : Mark a b x)
     (d : Thin L y) (z : Apex L a b p y) (w : Change a b y x) : Mark a p x := by
   by_cases r : Mark b p x
   · exact w.carryover r z.2.2.2.2.2.2.1.2.1
@@ -47,11 +47,11 @@ theorem survive (h : Double L) (n : count L x=0) (m : Mark a b x)
   unfold Mark at w
   omega
 
-theorem keep_both (h : Double L) (n : count L x=0) (m : Mark a b x)
+theorem keep_both (h : CometCore.Twice L) (n : count L x=0) (m : Mark a b x)
     (d : Thin L y) (z : Apex L a b p y) (w : Change a b y x) : Facet a b p x :=
   ⟨m,survive h n m d z w,survive h n (mark_rev m) d (flip_tip z) w.rev⟩
 
-theorem safe (h : Double L) (n : count L x=0) (a b : Box d) : Safe L a b x := by
+theorem safe (h : CometCore.Twice L) (n : count L x=0) (a b : Box d) : Safe L a b x := by
   rintro p ⟨y,e,d,z⟩
   have m := near_mark e z.2.2.2.2.2.2.1.1
   refine ⟨m,?_⟩

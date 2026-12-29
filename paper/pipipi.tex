@@ -1,0 +1,43 @@
+\clearpage
+\section{Disconnected ordinary graphs and simultaneous mask marks}\label{app:pipipi}
+
+For a mixed cover with $s$ ordinary boxes $A$,
+$p$ masks $M$ and $e_A$ ordinary edges, keep $G,c$
+of Appendix~\ref{app:quailthrush} on $A$ only.
+Write $N_M$ for the number of masks marking a
+window and $F=\sum_x\lfloor N_M(x)/2\rfloor$.
+
+\begin{theorem}\label{th:pipipi}
+Every mixed cover satisfies
+\[
+  T(756T+G)+1512F\le T(326s+170e_A+8c+756p).
+\]
+If $17e_A\le43s$, either of the conditions
+\[
+            c\le94,\qquad 11c\le7b+377
+\]
+suffices for $s+p\ge T$, where $b$ is the
+total number of closed ordinary occurrences.
+In particular up to 31 closed triangle components
+are allowed, regardless of the number of masks.
+\end{theorem}
+\begin{proof}
+The ordinary part is a partial double cover.
+At each window $q_A+N_M\equiv1\pmod2$ because
+the ordinary double region and the individual masks
+partition the cube. Thus
+$\beta_A+Tp=T^2+2F$. Substitute in
+Theorem~\ref{th:quailthrush}.
+
+For $s+p+\delta\le T$ we obtain
+$430s+756\delta+G\le170e_A+8c$.
+At the indicated average degree this requires
+$756\delta+G\le8c$. Also $G\ge14(b-c)$,
+so $378\delta+7b\le11c$. Take $\delta=1$
+and use integrality.
+\end{proof}
+
+This test does not constrain triangles inside open
+classes. For $p=0$ it applies to the ordinary problem
+itself without any connectivity hypothesis.
+The degree condition is still a hypothesis.

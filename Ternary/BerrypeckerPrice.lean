@@ -23,7 +23,7 @@ theorem local_bound (h : Double L) (x : Window d) :
   have := oddGraph h x
   have := any L x
   have v3 : Thin L x → Gyrfalcon.cost L x=0 := at_three
-  have v5 : Five L x → Gyrfalcon.cost L x≤1 := at_five h
+  have v5 : Five L x → Gyrfalcon.cost L x≤1 := at_five (Sandgrouse.partial_of_full h)
   unfold ind
   unfold Treetop.Five at v5 ⊢
   unfold Thin at v3 ⊢
@@ -35,7 +35,7 @@ theorem global_bound (h : Double L) :
   have w := census_mono 1 1 (local_bound h)
   simp only [census_const,census_add,census_mul,liveCount,census_count] at w
   rw [show 1+3*1=4 by decide] at w
-  have := Gyrfalcon.transfer h
+  have := Gyrfalcon.transfer (Sandgrouse.partial_of_full h)
   rw [Nat.mul_add,Nat.mul_left_comm (2^d) 5,Nat.mul_left_comm (2^d) 9]
   unfold DawnCut.excess DawnCut.pairsSaved
   omega

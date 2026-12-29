@@ -1,0 +1,48 @@
+\clearpage
+\section{Only degree two needs an exception}\label{app:pinefinch}
+
+For an integer degree $r$ define a rounded tariff
+in units of $1/756$:
+\[
+ p(r)=\begin{cases}
+ 252+126r & r\le2,\\
+ 378+63r & 3\le r\le4,\\
+ 504+\lceil63r/2\rceil & 5\le r\le8,\\
+ 630+\lceil63r/4\rceil & 9\le r .
+ \end{cases}
+\]
+Let $g(r)=326+85r+8{\bf1}_{r=2}-p(r)$.
+For example,
+\[
+\begin{array}{c|rrrrrr}
+ r&0&1&2&3&4&5\\ \hline
+ p(r)&252&378&504&567&630&662\\
+ g(r)&74&33&0&14&36&89
+\end{array}
+\]
+
+\begin{theorem}\label{th:pinefinch}
+For a partial cover in which every edge has
+equal-key endpoints,
+\[
+ 756\beta+T\sum_b g(r_b)\le
+ T\big(326m+170e+8\#\{b:r_b=2\}\big).
+\]
+For $r\ne2$ we have $g(r)\ge14$ and
+$g(r)\ge22r-52$.
+\end{theorem}
+\begin{proof}
+Take $a=126$ and $f=p$ in
+Theorem~\ref{th:shorelark}. The four lines use
+$j=0,1,2,3$ respectively. The penalty vanishes.
+Both lower estimates on $g$ follow by substitution
+in the four intervals with the indicated rounding.
+Sum $p+g$ over the occurrences using
+$\sum_b r_b=2e$.
+\end{proof}
+
+The price at degree two cannot be rounded down to
+$326+2\cdot85$: the three distinct pair sides
+in dimension one have $\beta=4$, $T=2$ and
+$756\beta/(3T)=504$. This concerns a linear
+bound on odd support, not the conjecture itself.

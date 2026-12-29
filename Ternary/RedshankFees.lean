@@ -20,7 +20,7 @@ open Pochard
 def Fits (w : Nat → Nat) (k : Nat) :=
   w 1≤k+1 ∧ ∀ n : Nat, 2≤n → n*w n≤k+2
 
-theorem toll (h : Double L) (u : b∈L) (v : c∈L)
+theorem toll (h : CometCore.Twice L) (u : b∈L) (v : c∈L)
     {w : Nat → Nat} (t : Fits w k) :
     Pochard.size L b*w (Pochard.size L b)*spill b c ≤
       2^d*remote b c+k*spill b c := by
@@ -37,7 +37,7 @@ theorem toll (h : Double L) (u : b∈L) (v : c∈L)
   have := single_price b c
   omega
 
-theorem class_bill (h : Double L) {w : Nat → Nat} (t : Fits w k) :
+theorem class_bill (h : CometCore.Twice L) {w : Nat → Nat} (t : Fits w k) :
     2^d*total L (Pochard.cost L w) ≤
       2^d*total L (fun b => total L (remote b))+k*total L (runoff L) := by
   apply Nat.le_trans (Pochard.weighted h w)

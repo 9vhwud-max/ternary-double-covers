@@ -15,7 +15,7 @@ variable {p r s t u : Box d} {A : List (Box d)}
 
 variable {z q : Window d} {j k : Fin d}
 variable {E B : Window d → Prop} {g : Window d → Box d}
-theorem pivot (h : Double L) (n : count L x=0) (v : Hint L x a b p)
+theorem pivot (h : CometCore.Twice L) (n : count L x=0) (v : Hint L x a b p)
     (u : ¬Mark b p x) : Pivot L x a b p := by
   obtain ⟨y,e,d,z⟩ := v
   have t := z.2.2.2.2.2.2.1
@@ -38,18 +38,18 @@ theorem pivot (h : Double L) (n : count L x=0) (v : Hint L x a b p)
   have s := shrink (reverse_turn w) l r g
   exact False.elim (u (keep_both h n m d z s).2.2)
 
-theorem swing (h : Double L) (n : Thin L y) (z : Apex L a b p y) :
+theorem swing (h : CometCore.Twice L) (n : Thin L y) (z : Apex L a b p y) :
     Apex L a p b y := by
   obtain ⟨i,j,k,n1,n2,n3,r,_⟩ := z
   obtain ⟨c,m⟩ := link h n i k r.2.1
   have u := m.2.2.2.2.2.2.2 b j n1 (Ne.symm n3) (.inl r.1)
   exact u.symm ▸ m
 
-theorem Gate.flip (v : Gate L x a b p k) (h : Double L) : Gate L x a p b k := by
+theorem Gate.flip (v : Gate L x a b p k) (h : CometCore.Twice L) : Gate L x a p b k := by
   obtain ⟨i,y,r,s,t,n,z,w⟩ := v
   exact ⟨i,y,r,by rwa [← t],t.symm,n,swing h n z,w⟩
 
-theorem Pivot.flip (v : Pivot L x a b p) (h : Double L) : Pivot L x a p b :=
+theorem Pivot.flip (v : Pivot L x a b p) (h : CometCore.Twice L) : Pivot L x a p b :=
   let ⟨k,w⟩ := v
   ⟨k,w.flip h⟩
 

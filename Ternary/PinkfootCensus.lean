@@ -36,7 +36,7 @@ theorem counted (h : Double L) (p : Thin L x) : 3≤flags L x := by
   intro b u c v
   unfold ind
   by_cases m : Mark b c x
-  · rw [ite_eq_left (link h p u v m),show lit x b c=1 from m];exact Nat.le_refl _
+  · rw [ite_eq_left (link (Sandgrouse.partial_of_full h) p u v m),show lit x b c=1 from m];exact Nat.le_refl _
   have t : lit x b c=0 := by unfold Mark lit at m;unfold lit;omega
   omega
 

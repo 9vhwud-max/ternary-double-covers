@@ -1,0 +1,44 @@
+\clearpage
+\section{Closed triangles and the exact remaining correction}\label{app:quailthrush}
+
+Let $c$ denote the number of occurrences in closed
+classes of size three. These classes are isolated
+triangle components: each contributes three to $c$.
+This is not a count of all triangles of the graph.
+Define
+\[
+          G=\sum_{b\ {\rm closed}}g(n_b-1)
+\]
+using the saving of Appendix~\ref{app:pinefinch}.
+
+\begin{theorem}\label{th:quailthrush}
+Every partial double cover satisfies
+\[
+       756\beta+TG\le T(326m+170e+8c).
+\]
+The left side can be increased by
+$1512C(A,B)+84Z_A$ in the status split of
+Theorem~\ref{th:ploverling}. In particular,
+$17e\le43m$ implies $\beta\le Tm$ if $c=0$.
+The coefficient eight cannot be decreased with
+the two graph coefficients fixed, even for full
+covers and even after dropping $G$.
+\end{theorem}
+\begin{proof}
+Use $A$ for the open classes and $B$ for the
+remaining ones. At each $b\in B$, all its physical
+neighbours lie in its own key class, so its degree
+is exactly $n_b-1$. Conversely any edge between
+different keys would make both classes open.
+Thus the sum in Theorem~\ref{th:pinefinch} for
+$B$ is exactly $G$, and its exceptional count is
+$c$. Use that theorem on $B$, the open estimate
+on $A$, and the overlap identity. The one-dimensional
+triple in Appendix~\ref{app:pinefinch} has $c=3$,
+$m=e=3$, $\beta=4$, $T=2$ and $G=0$, giving equality.
+\end{proof}
+
+This removes every previously charged class size
+except three. Closed pairs, for example, now earn
+$33$ per occurrence rather than requiring an allowance.
+Open components need not be connected to each other.

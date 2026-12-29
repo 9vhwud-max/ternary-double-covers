@@ -1302,6 +1302,115 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def barnowl():
+    for n in range(4):
+        assert n*(n-1)//2<=n
+    assert 22*4-52==36
+    for n in range(1,80):
+        for deg in range(n):
+            for e in range(n*(n-1)//2+1):
+                if e-deg>n-1:
+                    assert e>=n+deg
+    print("Appendix RG: the reduced mixed-cover deficit criterion without a connectivity or exceptional-class assumption")
+
+
+def coucal():
+    for i in (0,1):
+        for b in range(3):
+            e=b*(b-1)//2
+            assert 2*e+b==b*b
+            if i+b in (0,2):
+                assert 2*(i+e)==i+b
+    print("Appendix RF: an independent-set compression by physical masks on every union of components")
+
+
+def pipipi():
+    for n in range(40):
+        assert (1-n%2)+n==1+2*(n//2)
+    assert 8*94 < 756 <= 8*95
+    assert 8*3*31 < 756 <= 8*3*32
+    for c in range(120):
+        for b in range(c,130):
+            assert (756+14*(b-c)<=8*c)==(378+7*b<=11*c)
+    print("Appendix RE: up to 31 closed triangle components at average degree 86/17 for mixed covers")
+
+
+def quailthrush():
+    assert (756*4-2*(326+170)*3)//(2*3)==8
+    assert 756-326==430
+    from fractions import Fraction
+    assert Fraction(2*430,170)==Fraction(86,17)
+    for n in range(1,25):
+        old=n*max(0,11-n)
+        new=8*n*(n==3)
+        assert new<=old
+    print("Appendix RD: the sharp isolated-triangle correction for arbitrary partial intersection graphs")
+
+
+def pinefinch():
+    from fractions import Fraction
+    from math import ceil
+    for r in range(1025):
+        p=min(ceil(126*(j+2+Fraction(r,2**j))) for j in range(4))
+        g=326+85*r+8*(r==2)-p
+        assert (g==0 if r==2 else g>=max(14,22*r-52))
+    assert 756*4==3*2*504
+    print("Appendix RC: an explicit pure-component tariff with just one exceptional degree")
+
+
+def shorelark():
+    from fractions import Fraction
+    for r in range(1,140):
+        prices=[j+2+Fraction(r,2**j) for j in range(10)]
+        j=r.bit_length()-1
+        assert prices[j]==min(prices)
+        for s in range(9):
+            assert (prices[s]==prices[s+1])==(r==2**(s+1))
+    print("Appendix RB: independent entropy tariffs for all physical degrees")
+
+
+def ploverling():
+    for a in range(2):
+        for b in range(2):
+            assert (a^b)+2*a*b==a+b
+    assert 756*2==1512 and 756//6==126 and 126*3==378
+    print("Appendix RA: separate pricing with the full common odd-window cancellation")
+
+
+def greenthroat():
+    assert 3*28==84 and 84*9==756
+    assert 84*2+2==170 and 84*4+1-11==326
+    for j in range(9):
+        for k in range(24):
+            assert 2**j*(j+2)+2**j*k*4==2**j*(j+2+4*k)
+            assert 2+2**j*k*2==2+2**(j+1)*k
+    print("Appendix QZ: open-class, connected and mixed-depth criteria on partial support with an even-row reserve")
+
+
+def booby():
+    for k in range(30):
+        for r in range(70):
+            assert 2**k*(r+1)<=2**k*k+2**r
+            assert (2**k*(r+1)==2**k*k+2**r) == (r in (k,k+1))
+    assert 6*4==4*4+2*4
+    print("Appendix QY: all dyadic entropy slopes for partial covers, including average degree eight in the pure case")
+
+
+def sandgrouse():
+    for j in range(32):
+        for i in range(j+1):
+            for s in range(0,j-i+1,2):
+                for w in range((j-i-s)//2+1):
+                    z=j-i-s-2*w
+                    if z==1 and s<2:
+                        continue
+                    n=2*i+s+2*w
+                    fee=2*j if n else {3:0,5:2,7:10}.get(j,2*j)
+                    q=j%2
+                    assert 18*q+fee+2*s+8*w+2*max(j+4*n-9*q-s-4*w,0)<=4*j+8*n+6*(n==0 and j==3)
+    print("Appendix QX: the degree-five inequality for the odd support of arbitrary partial double covers")
+
+
 def kingeider():
     from fractions import Fraction
     for k in range(41):
@@ -15123,6 +15232,16 @@ if __name__ == "__main__":
     reedbunting()
     woodcreeper()
     kingeider()
+    sandgrouse()
+    booby()
+    greenthroat()
+    ploverling()
+    shorelark()
+    pinefinch()
+    quailthrush()
+    pipipi()
+    coucal()
+    barnowl()
     linnet()
     kestrel()
     sora()

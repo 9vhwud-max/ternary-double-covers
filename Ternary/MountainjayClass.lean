@@ -21,7 +21,7 @@ def OpenClass (L : List (Box d)) (a : Box d) :=
 theorem same_class (L : List (Box d)) (e : key a=key b) :
     OpenClass L a ↔ OpenClass L b := by unfold OpenClass;rw [e]
 
-theorem budget (h : Double L) (w : OpenClass L a) : 2^d≤flux L a := by
+theorem budget (h : CometCore.Twice L) (w : OpenClass L a) : 2^d≤flux L a := by
   obtain ⟨b,u,e,c,v,n,j⟩ := w
   obtain ⟨x,g⟩ := unique h u v e n j
   exact Velvetwing.floor h g
@@ -38,7 +38,7 @@ theorem shut (n : ¬OpenClass L a) : flux L a=0 := by
     simp [memberOf,v]
   rw [flux,Sittella.sum_eq f,total_const,Nat.zero_mul]
 
-theorem iff_odd (h : Double L) :
+theorem iff_odd (h : CometCore.Twice L) :
     OpenClass L a ↔ ∃ x, CometInd.charge (memberOf a) L x%2=1 := by
   constructor
   · rintro ⟨b,u,e,c,v,n,j⟩

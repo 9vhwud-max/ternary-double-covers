@@ -1,4 +1,5 @@
 import Ternary.DuskywingApex
+import Ternary.SandgrouseMark
 
 /-! Move the selected edge forward; three distinct boxes have no common point. -/
 namespace Ternary.Duskywing
@@ -25,13 +26,13 @@ theorem front (u : b∈L) (v : c∈L) (e : b≠c) :
   have q := List.mem_of_ne_of_mem (Ne.symm e) (p.mem_iff.mp v)
   exact ⟨_,p.trans ((List.perm_cons_erase q).cons b)⟩
 
-theorem apart (h : Double L) (u : b∈L) (v : c∈L) (w : a∈L)
+theorem apart (h : CometCore.Twice L) (u : b∈L) (v : c∈L) (w : a∈L)
     (e : b≠c) (f : b≠a) (g : c≠a) : ¬Triple b c a := by
   rintro ⟨z,i,j,k⟩
   obtain ⟨A,p⟩ := front u v e
   have n := List.mem_of_ne_of_mem (Ne.symm g)
     (List.mem_of_ne_of_mem (Ne.symm f) (p.mem_iff.mp w))
-  have t : total L (fun b => hit b z)=2 := h z
+  have t : total L (fun b => hit b z)≤2 := Sandgrouse.ceiling h z
   rw [total_perm p,total_cons,total_cons] at t
   have y := member (fun b => hit b z) n
   omega

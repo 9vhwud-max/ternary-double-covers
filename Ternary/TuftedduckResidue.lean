@@ -22,12 +22,12 @@ theorem at_two {f : Box d → Nat} (u : ∀ b, vol x b=2 → f b=2) :
 
 theorem start (h : Double L) (x : Window d) :
     total L (kept L x (vol x)) % 4=2 := by
-  have t := smaller (x:=x) (y:=x) h (fun _ => Nat.le_refl _)
+  have t := smaller (x:=x) (y:=x) (Sandgrouse.partial_of_full h) (fun _ => Nat.le_refl _)
   rw [at_two (fun _ u => u)] at t
   have := double_mod h x
   omega
 
-theorem slice_test (h : Double L) (x : Window d) (b : Box d)
+theorem slice_test (h : CometCore.Twice L) (x : Window d) (b : Box d)
     (u : kept L x (vol x) b % 4=2) :
     ∃ g : Box d → Nat, g b%2=1 ∧ (∀ a, kept L x (vol x) a%4=0 → g a%2=0) ∧
       total L g%2=0 := by
@@ -50,7 +50,7 @@ theorem slice_test (h : Double L) (x : Window d) (b : Box d)
     rw [retain v,Nat.mul_one] at t ⊢
     exact p a t
   have := smaller h w
-  have := double_mod h y
+  have := CometCore.even h y
   omega
 
 end Ternary.Tuftedduck
