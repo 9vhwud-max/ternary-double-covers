@@ -1,0 +1,39 @@
+\clearpage
+\section{Three choices with forced residuals}\label{app:halfcollar}
+
+Keep the notation and hypotheses of Lemma~\ref{lem:leaflove}
+and suppose also that $s\ne t$. Write $z=s\oplus t$ and
+$W=U\oplus V$ as \emph{functions}; these need not a priori
+be proper products.
+\begin{lemma}\label{lem:halfcollar}
+Up to swapping its terms the second representation is
+one of
+\[
+  (sU,tV),\qquad (sW,zV),\qquad (tW,zU).
+\]
+Here juxtaposition denotes a product across the cut.
+Whenever either of the last two choices occurs, both
+$z$ and $W$ have actual proper representatives.
+\end{lemma}
+\begin{proof}
+Both $s,t$ occur among $u,w,u\oplus w$ and are distinct.
+If both are actual sides $u,w$, order them as $s,t$.
+Otherwise one is the sum and the other is a summand;
+the missing summand is then $z$.
+
+For each fixed residual point, coefficients of $s,t$
+in a binary combination are unique: evaluate on a letter
+where the two sides differ to recover one coefficient,
+then on any letter of the other side to recover the
+second. This settles the first choice. If the sides are
+$s,z$ then
+\[
+                  s C+z D=s(C+D)+t D,
+\]
+so $D=V$ and $C=U\oplus V$. The case $t,z$ follows by
+interchange. In both cases the two new functions have
+been read off from the actual factors on the right.
+\end{proof}
+This argument uses two independent factors on each
+side of one cut, not uniqueness of a tensor decomposition
+over an arbitrary number of axes.

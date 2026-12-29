@@ -1,0 +1,43 @@
+\clearpage
+\section{Six physical masks by an even-row identity}\label{app:blackbun}
+
+In Theorem~\ref{th:rivertern}, evaluate each factor
+at the corresponding part of a point. Use intersection
+within a factor and juxtaposition across factors.
+\begin{lemma}\label{lem:blackbun}
+The following masks, discarding empty products, give
+exactly half the ordinary multiplicity pointwise:
+\[
+\begin{array}{lll}
+  (H\cap K)tV, & J(z\cap t)U, & Ks(W\cap U),\\
+  (H\cap J)sU, & K(z\cap s)V, & Jt(W\cap V).
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Each mask is the intersection of two proper physical
+products, where only the indicated factor varies.
+It is empty or again a proper product. In particular
+the intersection of residuals does not have to be
+nonempty.
+
+Each triple $(H,J,K)$, $(z,s,t)$ or $(W,U,V)$
+takes a value in $\{000,011,101,110\}$. In ordinary
+integer arithmetic the identity is
+\[
+\begin{aligned}
+ &H(sU+tV)+J(tW+zU)+K(sW+zV)\\
+ &\quad=2\bigl(HKtV+HJsU+JztU+KzsV+KsWU+JtWV\bigr).
+\end{aligned}
+\]
+The kernel proof substitutes all $4^3=64$ triples of
+rows. This finite check is independent of dimension.
+Concatenate the zero- or one-element mask lists for
+the six terms on the right, reinserting the cut side
+in its original position. The identity gives the
+required equality for every point.
+\end{proof}
+In a partial double the masks are therefore disjoint.
+The scalar calculation alone would not have sufficed:
+the realisation by proper intersections is what permits
+replacement in a mixed cover.

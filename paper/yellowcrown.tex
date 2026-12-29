@@ -1,0 +1,37 @@
+\clearpage
+\section{A common parity partition and three internal edge bills}\label{app:yellowcrown}
+
+More generally allow any three lists $A,B,C$ in
+a partial double $D$ with a first column of pairs:
+the three lists correspond to omissions $0,1,2$.
+Let $F$ be their common tail parity.
+\begin{theorem}\label{th:yellowcrown}
+If $F$ admits a disjoint partition by $q$ proper tail
+boxes, then
+\[
+           P(D)\le2q+e(A)+e(B)+e(C).
+\]
+In particular, when all three lists have length two,
+an independent first list gives $P(D)\le6$.
+\end{theorem}
+\begin{proof}
+Use two masks per part of $F$, adjoining complementary
+head sides. For each of the three lists, adjoin its
+original pair side to the cell of each intersecting pair
+of occurrences within that list.
+
+At a tail point each list multiplicity is $0,1$ or $2$,
+since the sum of any two is $0$ or $2$. If the parity
+is one, all three counts are one and the first collection
+of masks gives the correct single hit on every letter.
+Otherwise, at most one count is two, and only its
+intersection cell gives a mask at that point. This
+proves the partition statement.
+
+An independent first list already partitions $F$.
+It has no internal edges and the other lists have
+at most one each, giving the last assertion.
+\end{proof}
+The term $2q$ is shared by the three sections:
+separate partitions of the physical letter sections
+would pay for the same odd region three times.

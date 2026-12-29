@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14733
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14807
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2472,8 +2472,56 @@ jobs:
           grep -Fxq "'Ternary.Roughleg.coordinate' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Roughleg.same_omit' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Sunangel.table' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 17184
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17184
+          grep -Fxq "'Ternary.Blackbun.head_row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blackbun.six_terms' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Blackbun.side_self' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.inserted' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.first_solid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.totals' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.at_point' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.order_sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Crestedhawk.order_lift' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.reaches' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.physical' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.four' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.same_port' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.through' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Gouldian.contained' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Gouldian.spare' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.projection_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.next_order' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.contribution' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.letter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gouldian.letter_twice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Halfcollar.unique_sum' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Halfcollar.reverse_sum' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Jackalhawk.constant' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Jackalhawk.avoid_two' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Leaflove.Same.reverse_first' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Leaflove.Same.reverse_last' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Leaflove.side_equal' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.lift_length' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.nonempty_side' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.side_bit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.pin' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.pin_mass' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.Solid.strip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.pay_lift' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.twice_strip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.Solid.perm' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.Solid.prefix' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Nightowl.Solid.select' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightowl.Solid.no_box' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Changed.reverse' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Term.replace' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Form.reverse' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Form.mass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Form.witness' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rivertern.Form.relabel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowcrown.triad_length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowcrown.full_letter' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 17306
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 17306
 
   independent-checks:
     runs-on: ubuntu-latest

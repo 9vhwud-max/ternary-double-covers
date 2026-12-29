@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维数排除六顶点分量](Ternary/YellowfrontSeven.lean)**：约化混合覆盖的普通盒实际相交图中，每个非空分量至少有七个顶点。关键是把六盒分成三对，证明它们的奇偶分解不能独立选择，再用一个只需核验 64 种状态的恒等式构造至多六个实际掩码。无需假设分量是完全图。这里的分量不是坐标投影图的强连通分量；一般猜想仍未解决。[三对归约](paper/jackalhawk.tex) · [联合标准形](paper/rivertern.tex) · [掩码分割](paper/blackbun.tex) · [七点下界](paper/yellowfront.tex)
+
 **[实际盒邻域的补全与整数定价](Ternary/KiwiDegree.lean)**：把测试盒遇到的全部交叠单元一次补成同键的偶重盒族。允许任意多个邻居丢失测试盒的双元素轴，按实际邻居数和双元素轴数联合估计。十个双元素轴的中心若度数超过 31，至少三个邻居必须丢失双元素轴。该定理不假设连通分量是完全图，也不排除所有高密度反例。[补全](paper/sunangel.tex) · [整数递推](paper/citrilfinch.tex) · [度数估计](paper/kiwi.tex)
 
 **[排除五顶点分量与方向定价](Ternary/GreenfinchReduced.lean)**：约化混合覆盖的每个非空普通分量至少有六个顶点。五点将强制全部有向深度等于二，但同一键类中每条边至多有一个周长六的补全。另证一个外部盒在整个下层键类上的联合容量。普通盒平均度门槛从 $86/17$ 提高到 $360/71$；任一反例都能在原维数内约化为满足 $71e_A\ge180s+315$ 的反例，其中 $s$ 为普通盒数。**更稠密的情形尚未解决。** [精确切割成本](paper/redbird.tex) · [五点排除](paper/beecreeper.tex) · [方向定价](paper/millbird.tex) · [必要条件](paper/greenfinch.tex)
@@ -49,6 +51,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维数排除六顶点分量（[附录 SK](paper/yellowfront.tex)）
+
+六个普通盒组成实心部分双覆盖时，其支撑总能用至多六个掩码分割。所以约化混合覆盖的任何非空普通分量并至少含七个顶点。这里的分量是实际相交图分量，不是坐标投影图的强连通分量。[两种分支](Ternary/YellowfrontPairs.lean) · [最终定理](Ternary/YellowfrontSeven.lean)。
+
+## 六个实际交叠掩码（[附录 SJ](paper/blackbun.tex)）
+
+三个三位向量各只有四种偶重量状态。内核逐一验证 64 种组合，再把每项解释为两个实际盒的交集，剔除空集，得到至多六个互不相交的掩码。[恒等式](Ternary/BlackbunIdentity.lean) · [构造](Ternary/BlackbunTile.lean) · [分割](Ternary/BlackbunPartition.lean)。
+
+## 三组盒对的联合标准形（[附录 SI](paper/rivertern.tex)）
+
+两组非原始分解必须各出现一次，而且共用同一个异或侧和同一个异或剩余盒。论证只假设首组相交，无须假设六盒组成完全图。[分解](Ternary/RiverternChange.lean) · [联合强制](Ternary/RiverternJoint.lean)。
+
+## 两项分解只有三种选择（[附录 SH](paper/halfcollar.tex)）
+
+若原分解为 sU、tV，则另两种分解必须是 sW、zV 或 tW、zU，其中 z=s⊕t、W=U⊕V。非原始分解的实际存在还保证 z 和 W 可以用合法侧和盒子表示。[侧的次序](Ternary/HalfcollarOrder.lean) · [逐点恢复](Ternary/HalfcollarRows.lean)。
+
+## 从共同奇偶信号提取两侧的张成空间（[附录 SG](paper/leaflove.tex)）
+
+剩余两盒即使一盒严格包含另一盒，也能通过两次实际取值的异或恢复第一侧。[二元张成](Ternary/LeafloveSpan.lean) · [取列](Ternary/LeafloveExtract.lean)。
+
+## 相交实心盒对的独立坐标切口（[附录 SF](paper/tuftbill.tex)）
+
+在任意侧不同的坐标删去这一轴后，两个剩余指示函数仍不同；否则对称差只需一个盒子。[坐标插入](Ternary/TuftbillInsert.lean) · [独立性](Ternary/TuftbillPivot.lean)。
+
+## 共同奇区只支付两次（[附录 SE](paper/yellowcrown.tex)）
+
+首列均为双元素侧时，三个缺色组尾部的共同奇区若能划分为 $q$ 个合法盒，则整体支撑的掩码费用至多 $2q$ 加三个组的内部边数。在每组两项的情形，一组内两盒分离就能把费用压到六。[一般式](Ternary/YellowcrownPayout.lean) · [六项](Ternary/YellowcrownDisjoint.lean)
+
+## 同一奇偶信号的三种双项表示（[附录 SD](paper/crestedhawk.tex)）
+
+首列三个双元素侧各出现两次。三组尾盒的逐点计数两两相加均为零或二，因而奇偶相同。不同组里不能出现同一个尾盒，但并不要求尾盒的物理支撑分离。[共同奇偶性](Ternary/CrestedhawkParity.lean) · [不同表示](Ternary/CrestedhawkDistinct.lean)
+
+## 六项切片的归约（[附录 SC](paper/jackalhawk.tex)）
+
+首列不恒定时，四个切片的项数只能是 $(3,3,3,3)$ 或 $(0,4,4,4)$ 的排列。除星号切片为空这一种外，三个真实字母切片能直接拼成至多六个掩码盒。[分类](Ternary/JackalhawkCensus.lean) · [归约](Ternary/JackalhawkReduction.lean)
+
+## 至多四盒时的实际划分（[附录 SB](paper/parrotfinch.tex)）
+
+每个非空、至多四项的部分双覆盖都能把支撑区划分成至多“项数减一”个合法盒。只在三个真实字母切片上拼接，不对星号切片使用这一上界。[证明](Ternary/ParrotfinchFour.lean) · [拼接](Ternary/ParrotfinchGlue.lean)
+
+## 三项切片强制整列活跃（[附录 SA](paper/gouldian.tex)）
+
+单元素侧标记星号和自身字母，双元素侧标记两个字母。删去首轴后四种标记切片逐点都是偶重，每个非空切片至少有三项。恰有三项时，三项的原侧各不相同，所以其他三种切片也全部非空。[最小值](Ternary/GouldianMinimum.lean) · [取等](Ternary/GouldianClosure.lean)
+
+## 任意两盒的对称差障碍（[附录 RZ](paper/nightowl.tex)）
+
+约化覆盖中，两个普通盒的对称差既不为空，也不可能恰为一个合法盒。这同时适用于彼此分离的两个盒子。条件在取子表和删除公共常列时保留。[交换](Ternary/NightowlExchange.lean) · [继承性](Ternary/NightowlParts.lean) · [常列](Ternary/NightowlConstant.lean)
 
 ## 实际盒族的任意邻域（[附录 RY](paper/kiwi.tex)）
 
@@ -3155,7 +3205,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17184 个声明的公理依赖。14733 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，519 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1123 个仅用 `propext`，12 个仅用 `Quot.sound`，625 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17306 个声明的公理依赖。14807 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，528 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1146 个仅用 `propext`，12 个仅用 `Quot.sound`，641 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3182,6 +3232,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix SK](paper/yellowfront.tex) excludes [all six-vertex ordinary components](Ternary/YellowfrontSeven.lean) after mixed-cover reduction.
+
+[Appendix SJ](paper/blackbun.tex) realises an [even-row identity](Ternary/BlackbunIdentity.lean) by [at most six masks](Ternary/BlackbunPartition.lean).
+
+[Appendix SI](paper/rivertern.tex) shows that [both alternative representations](Ternary/RiverternJoint.lean) must occur with the very same two new factors.
+
+[Appendix SH](paper/halfcollar.tex) determines the [three side choices](Ternary/HalfcollarOrder.lean) and their [forced residuals](Ternary/HalfcollarRows.lean).
+
+[Appendix SG](paper/leaflove.tex) extracts the [binary side span](Ternary/LeafloveExtract.lean) even for nested residual supports.
+
+[Appendix SF](paper/tuftbill.tex) shows how an [intersecting pair](Ternary/TuftbillPivot.lean) exposes an independent coordinate cut.
+
+[Appendix SE](paper/yellowcrown.tex) pays for [one common parity partition](Ternary/YellowcrownPayout.lean) and [settles the disjoint pair case](Ternary/YellowcrownDisjoint.lean).
+
+[Appendix SD](paper/crestedhawk.tex) identifies [the three equal parity signals](Ternary/CrestedhawkParity.lean) and [the disjointness of their representations](Ternary/CrestedhawkDistinct.lean).
+
+[Appendix SC](paper/jackalhawk.tex) establishes [the two possible cut profiles](Ternary/JackalhawkCensus.lean) and [the only one needing a joint construction](Ternary/JackalhawkReduction.lean).
+
+[Appendix SB](paper/parrotfinch.tex) proves [a strict saving in physical masks through order four](Ternary/ParrotfinchFour.lean) and [glues the three letter sections](Ternary/ParrotfinchGlue.lean).
+
+[Appendix SA](paper/gouldian.tex) shows [why a three-entry cut forces all four cuts to be occupied](Ternary/GouldianClosure.lean).
+
+[Appendix RZ](paper/nightowl.tex) proves [the symmetric-difference exchange](Ternary/NightowlExchange.lean) and [its stability under removing a constant column](Ternary/NightowlConstant.lean).
 
 [Appendix RY](paper/kiwi.tex) turns [completed lists](Ternary/KiwiSplit.lean) into [bounds at arbitrary test boxes](Ternary/KiwiRealise.lean) and [degree obstructions](Ternary/KiwiDegree.lean).
 

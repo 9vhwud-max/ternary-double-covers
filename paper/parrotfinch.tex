@@ -1,0 +1,41 @@
+\clearpage
+\section{Strict mask savings through order four}\label{app:parrotfinch}
+
+For every partial double $A$ of order $m\le4$ we have
+\[
+                       P(A)\le (m-1)_+ .
+\]
+This is an actual partition bound, with no common-key
+or graph assumption. For an empty list take no masks.
+Order one is impossible. Otherwise choose a box $b$.
+It can be used as one mask, with the physical edge cells
+among all remaining boxes as the other masks. This gives
+the claim through order three.
+
+At order four, if $b,c$ are the first two occurrences,
+then
+\[
+ P(A)\le 1+\rho(b,c)+e(A\setminus\{b,c\})
+               \le 2+\rho(b,c)
+\]
+by Appendices~\ref{app:redbird} and \ref{app:longclaw}.
+In the absence of a three-mask partition, every ordered
+pair would therefore have $\rho(b,c)\ge2$. Every cell
+cut from $b$ by another occurrence would occupy at most
+a quarter of $b$. Three cells cannot partition it.
+
+\begin{corollary}\label{cor:parrotfinch}
+For any partial double on at least one axis, write $m_v$
+for the orders of the three letter sections on its first
+axis. If all $m_v\le4$, then
+\[
+                 P(A)\le\sum_{v=0}^2(m_v-1)_+ .
+\]
+\end{corollary}
+\begin{proof}
+Use a mask partition separately on each physical section
+and reinsert its corresponding singleton side. Masks on
+different letters are disjoint.
+\end{proof}
+No partition is used on the star section, which may have
+multiplicity above two.

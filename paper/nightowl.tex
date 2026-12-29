@@ -1,0 +1,35 @@
+\clearpage
+\section{A symmetric-difference obstruction without a common key}\label{app:nightowl}
+
+Call an ordinary list \emph{solid} if the symmetric difference
+of any two distinct occurrences is neither empty nor a proper
+box. This includes pairs that do not intersect.
+\begin{lemma}\label{lem:nightowl}
+In a reduced mixed cover the ordinary list is solid.
+Solidity passes to any sublist and through deletion of
+a constant column.
+\end{lemma}
+\begin{proof}
+Suppose the symmetric difference of two ordinary boxes
+is represented modulo two by a list of length at most one.
+Use that list as ordinary boxes and add their original
+intersection as a mask if nonempty. Indeed, pointwise
+\[
+   {\bf1}_a+{\bf1}_b
+   =(({\bf1}_a+{\bf1}_b)\bmod 2)+2{\bf1}_{a\cap b}.
+\]
+The total cost does not increase, and the ordinary count
+strictly decreases. Sublist inheritance is immediate.
+For a common column, lift a proposed replacement by the
+common side to recover a replacement in the original list.
+\end{proof}
+
+For a partial double list $A$, write $P(A)\le k$ if
+there are at most $k$ proper boxes with total multiplicity
+exactly half that of $A$. Thus this is a disjoint
+partition of its support, not just parity agreement.
+The same lifting argument preserves this bound when
+a constant column is restored. In a reduced cover,
+$P(A)>|A|$ for any nonempty union of ordinary components:
+otherwise replace it by these masks. This last step uses
+that there are no physical edges across the cut.

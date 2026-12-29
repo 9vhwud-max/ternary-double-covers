@@ -1,0 +1,38 @@
+\clearpage
+\section{Three contacts on a cut determine the entire column}\label{app:gouldian}
+
+View a side as an edge of the complete graph on
+$\{*,0,1,2\}$: a singleton joins its letter to $*$;
+a pair joins its two letters. Fix the first slot of
+a solid partial double $A$. At cut $x$ keep the
+occurrences with an edge incident to $x$ and remove
+the first slot. Denote the projected list by $A_x$.
+\begin{theorem}\label{th:gouldian}
+All four lists have even pointwise multiplicity and
+$\sum_x |A_x|=2|A|$. Every occupied cut has at least
+three occurrences. If it has exactly three, their
+three original sides are distinct and all four cuts
+are occupied.
+\end{theorem}
+\begin{proof}
+Every side has two endpoints. The three letter lists
+are partial doubles; subtracting their total multiplicity
+from twice that of all the tails proves evenness of the
+star list. No multiplicity cap is required there.
+
+One occurrence cannot have even multiplicity. Two
+would have identical tails. Their original sides share
+a cut, so they coincide or have a nonempty proper
+symmetric difference on the three physical letters.
+Both cases contradict Lemma~\ref{lem:nightowl}.
+
+With three occurrences the symmetric difference of
+the tails of any two is the third tail. Equal original
+sides on that pair would therefore give one proper box
+as its symmetric difference. The three sides must be
+the three distinct edges incident to the cut, reaching
+all other cuts.
+\end{proof}
+All assertions refer to occurrences of the same original
+list. In particular we have not assumed solidity of the
+projected lists.

@@ -1302,6 +1302,126 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def yellowfront():
+    from itertools import product
+    patterns=set()
+    for v in product(range(7),repeat=4):
+        if sum(v)!=12 or v.count(0)>1 or any(0<x<3 for x in v): continue
+        if 3 in v and 0 in v: continue
+        patterns.add(tuple(sorted(v)))
+    assert patterns=={(3,3,3,3),(0,4,4,4)}
+    assert 3*(3-1)==2*(4-1)==6
+    print("Appendix SK: the unconditional exclusion of six vertices after reduction")
+
+
+def blackbun():
+    rows=[(0,0,0),(0,1,1),(1,0,1),(1,1,0)]
+    for h,j,k in rows:
+        for z,s,t in rows:
+            for w,u,v in rows:
+                a=h*(s*u+t*v)+j*(t*w+z*u)+k*(s*w+z*v)
+                b=h*k*t*v+h*j*s*u+j*z*t*u+k*z*s*v+k*s*w*u+j*t*w*v
+                assert a==2*b and b<=1
+    print("Appendix SJ: the six physical masks via all 64 row patterns")
+
+
+def rivertern():
+    forms=[{('s','U'),('t','V')},{('s','W'),('z','V')},{('t','W'),('z','U')}]
+    orders=[(i,j) for i in range(3) for j in range(3)
+            if len(forms[0]|forms[i]|forms[j])==6]
+    assert orders==[(1,2),(2,1)]
+    print("Appendix SI: the simultaneous normal form of the six terms")
+
+
+def halfcollar():
+    for s in range(1,7):
+        for t in range(1,7):
+            if s==t: continue
+            vals={(s*a)^(t*b) for a in range(2) for b in range(2)}
+            assert len(vals)==4
+            for a,b in [(0,0),(0,1),(1,0),(1,1)]:
+                v=(s*a)^(t*b)
+                assert v==(s*(a^b))^((s^t)*b)
+                assert v==(t*(a^b))^((s^t)*a)
+    print("Appendix SH: the three types of two-term decompositions")
+
+
+def leaflove():
+    for U in range(1,8):
+        for V in range(1,8):
+            if U==V: continue
+            cols={(U>>j&1)*2+(V>>j&1) for j in range(3)}|{0}
+            assert {a^b for a in cols for b in cols}=={0,1,2,3}
+    print("Appendix SG: binary span extraction for two representations")
+
+
+def tuftbill():
+    for s in range(1,7):
+        for t in range(1,7):
+            if s!=t and s&t:
+                assert 0 < (s^t) < 7
+    print("Appendix SF: the independent cut for intersecting solid pairs")
+
+
+def yellowcrown():
+    from itertools import product
+    for u in product(range(3),repeat=3):
+        if all(sum(u)-x in (0,2) for x in u):
+            for i in range(3):
+                assert (sum(u)-u[i])//2==u[0]%2+sum(u[j]//2 for j in range(3) if j!=i)
+    print("Appendix SE: the common parity partition with the three internal edge charges")
+
+
+def crestedhawk():
+    from itertools import product
+    rows=[v for v in product(range(3),repeat=3) if all(sum(v)-x in (0,2) for x in v)]
+    assert rows==[(0,0,0),(0,0,2),(0,2,0),(1,1,1),(2,0,0)]
+    assert all(len({x%2 for x in v})==1 for v in rows)
+    print("Appendix SD: three disjoint representations with the same tail parity")
+
+
+def jackalhawk():
+    from itertools import product
+    patterns=set()
+    for v in product((0,3,4,5,6),repeat=4):
+        if sum(v)!=12 or v.count(0)>=2 or (3 in v and 0 in v): continue
+        patterns.add(tuple(sorted(v)))
+        if v[0]:
+            assert sum(max(0,k-1) for k in v[1:])==6
+    assert patterns=={(0,4,4,4),(3,3,3,3)}
+    print("Appendix SC: the reduction of six occurrences to two entries per omission on one column")
+
+
+def parrotfinch():
+    from itertools import product
+    for n in (2,3):
+        assert 1+(n-1)*(n-2)//2<=n-1
+    for d in product(range(2,7),repeat=3):
+        assert sum(2**(6-i) for i in d)<64
+    assert [sum(max(0,x-1) for x in t) for t in [(3,3,3),(4,4,0),(4,4,4)]]==[6,6,9]
+    print("Appendix SB: strict physical mask savings for partial doubles of order at most four")
+
+
+def gouldian():
+    from itertools import combinations
+    sides=list(map(set,combinations(range(4),2)))
+    for x in range(4):
+        edges=[e for e in sides if x in e]
+        assert len(edges)==3 and set.union(*edges)==set(range(4))
+        for a,b in combinations(edges,2):
+            assert len((a^b)-{3}) in (1,2)
+    print("Appendix SA: the three-entry rule on the four cuts of a solid partial double")
+
+
+def nightowl():
+    from itertools import product
+    for a,b in product(range(7),repeat=2):
+        for p in (1,2,4):
+            bit=lambda s:int(bool(s&p))
+            assert bit(a)+bit(b)==bit(a^b)+2*bit(a&b)
+    print("Appendix RZ: the one-box symmetric difference obstruction on all sublists")
+
+
 def kiwi():
     def offset(k,q):
         v=0
@@ -15470,6 +15590,18 @@ if __name__ == "__main__":
     bluegill()
     citrilfinch()
     kiwi()
+    nightowl()
+    gouldian()
+    parrotfinch()
+    jackalhawk()
+    crestedhawk()
+    yellowcrown()
+    tuftbill()
+    leaflove()
+    halfcollar()
+    rivertern()
+    blackbun()
+    yellowfront()
     linnet()
     kestrel()
     sora()

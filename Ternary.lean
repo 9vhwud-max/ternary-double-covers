@@ -563,10 +563,34 @@ import Ternary.RoughlegSpread
 import Ternary.BluegillScale
 import Ternary.CitrilfinchFrontier
 import Ternary.KiwiDegree
+import Ternary.NightowlConstant
+import Ternary.GouldianClosure
+import Ternary.ParrotfinchGlue
+import Ternary.JackalhawkReduction
+import Ternary.CrestedhawkDistinct
+import Ternary.YellowcrownDisjoint
+import Ternary.TuftbillPivot
+import Ternary.LeafloveExtract
+import Ternary.HalfcollarRows
+import Ternary.RiverternJoint
+import Ternary.BlackbunPartition
+import Ternary.YellowfrontSeven
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Yellowfront.seven`: the unconditional exclusion of six vertices after reduction
+* `Ternary.Blackbun.partition`: the six physical masks via all 64 row patterns
+* `Ternary.Rivertern.forced`: the simultaneous normal form of the six terms
+* `Ternary.Halfcollar.transformed`: the three types of two-term decompositions
+* `Ternary.Leaflove.first_row`: binary span extraction for two representations
+* `Ternary.Tuftbill.pivot`: the independent cut for intersecting solid pairs
+* `Ternary.Yellowcrown.disjoint`: the common parity partition with the three internal edge charges
+* `Ternary.Crestedhawk.separation`: three disjoint representations with the same tail parity
+* `Ternary.Jackalhawk.must_pairs`: the reduction of six occurrences to two entries per omission on one column
+* `Ternary.Parrotfinch.allocation`: strict physical mask savings for partial doubles of order at most four
+* `Ternary.Gouldian.force_all`: the three-entry rule on the four cuts of a solid partial double
+* `Ternary.Nightowl.pay_lift`: the one-box symmetric difference obstruction on all sublists
 * `Ternary.Kiwi.ten`: neighbourhood bounds at every test box in the original coordinates
 * `Ternary.Citrilfinch.exact_slope`: the joint dimension and exception bound for all-pair lists
 * `Ternary.Bluegill.flat_rate`: the interpolation estimate for a constant list of exceptions
