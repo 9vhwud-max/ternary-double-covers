@@ -1,0 +1,38 @@
+\clearpage
+\section{A half price for pairs of competing neighbours}\label{app:citrine}
+
+\begin{theorem}\label{th:citrine}
+Take any instruction word, any set $G$ of labelled
+targets and two sets $E,B$ of rows. Assume:
+\begin{itemize}
+\item Off $E\cup B$, a row sees at most one label
+among its neighbours in $G$.
+\item A row in $B$ has at most two neighbours in $G$.
+\item Every target has a private exit in $E$, and
+at least two distinct ones if it has any neighbour
+in $B$.
+\end{itemize}
+Then
+\[
+                       2|G|\le2|E|+|B|.
+\]
+\end{theorem}
+\begin{proof}
+Induct on the number of targets. If every target has
+at most one neighbour in $B$, use
+Lemma~\ref{lem:desertlark}.
+
+Otherwise delete a target adjacent to two or more
+rows of $B$ and remove all its neighbouring rows
+from $B$. Each of the removed rows now has at most
+one remaining target neighbour. All previously
+private exits for the other targets are still
+private, since $E$ has not changed. The reduced
+system satisfies the same hypotheses. The left side
+has decreased by two and the right side by at least
+two, so induction gives the result.
+\end{proof}
+
+This estimate charges rows rather than pairs of
+row--target incidences. In particular it has no
+maximum-degree hypothesis on the target side.

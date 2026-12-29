@@ -1,0 +1,38 @@
+\clearpage
+\section{Two competing neighbours}\label{app:fantailshrike}
+
+Allow a second set $B$ of rows. Every row of $B$
+must have at most two neighbours in $G$. On all rows
+outside $E\cup B$ require that the neighbours in $G$
+have at most one label. As before $(Lf)|_E=0$ and
+$f$ is supported on $G$. Let $p_y$ count the private
+exits of $y$ and let $d_y$ count its neighbours in $B$.
+
+\begin{lemma}\label{lem:fantailshrike}
+With this notation
+\[
+           \sum_{y\in G}p_y f(y)^2
+            \le \sum_{y\in G}d_y f(y)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Use the row energy in Appendix~\ref{app:longbill}.
+A row in $B$ with two differently labelled neighbours
+has two signed contributions $u,v$ and total $u+v$.
+Its energy is
+\[
+         u(u-(u+v))+v(v-(u+v))
+        = (u-v)^2-u^2-v^2 .
+\]
+Thus any loss is bounded by the squares of the
+two entries of $f$. All other rows of $B$ have
+nonnegative energy. Apply Lemma~\ref{lem:longbill}
+on $E$ and outside the two sets, sum and exchange
+the order of summation. Overlap between $B$ and
+$E$ is harmless: one can count the gain and still
+allow the loss.
+\end{proof}
+
+The signs in this argument are the same fixed
+signed toggles throughout. No averaging of the
+operator over choices of labels is used.

@@ -36,6 +36,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 将局部省下的费用保留到全局不等式（[附录 PE](paper/greenlet.tex)）
+
+[全局返还项](Ternary/GreenletRebate.lean)：以半个单位计价，记新费用为 $P(x)$，旧费用为 $C(x)$，则每个窗口均有 $R(x)=2C(x)-P(x)\ge0$，且 $21\cdot4^d+2F+3S+12W+\sum_x R(x)\le2^d(5e+9m)$。
+
+## 两个强制星号带来的半价补偿（[附录 PD](paper/indigochick.tex)）
+
+[三角形折价引理](Ternary/IndigochickPrice.lean)把三盒在某轴没有公共字母这一事实转化为私有出口。两个这样的轴给出两个不同出口，从而可以对至多有两个目标邻居的竞争行使用半价定理。
+
+## 固定翻转下修复缺边的唯一性（[附录 PC](paper/fruitdove.tex)）
+
+[唯一修复](Ternary/FruitdoveUnique.lean)：在任意固定的逐轴翻转规则下，若窗口未标记某一条边，则其邻居中至多一个能标记该边；规则不必由这条边本身给出。
+
+## 相邻目标不超过两个时的半价定理（[附录 PB](paper/citrine.tex)）
+
+[半价定理](Ternary/CitrineDiscount.lean)：设 $G$ 为目标，$E$ 为全价行，$B$ 为每行至多看见两个目标的折价行。若其余行邻接目标的标签一致，每个目标都有私有出口且接触 $B$ 的目标至少有两个，则 $2|G|\le 2|E|+|B|$。目标一侧不再限制邻接的折价行数。
+
+## 可折价邻行至多一个时不损失秩（[附录 PA](paper/desertlark.tex)）
+
+[私有出口引理](Ternary/DesertlarkKernel.lean)表明：在其余行邻居标签唯一的条件下，若目标都有私有出口，且接触双邻居折价行的目标有两个私有出口、至多接触一行，则全价行数不少于目标数。
+
+## 两条不同标记的邻接贡献（[附录 OZ](paper/fantailshrike.tex)）
+
+[能量转移不等式](Ternary/FantailshrikeTransfer.lean)把所有私有出口处的平方和控制在双邻居行的相邻平方和之内；同一行至多有两个目标邻居，标签可以不同。
+
+## 按标签分别计算独占的出口（[附录 OY](paper/longbill.tex)）
+
+同一收费行可以同时是不同组的独占出口，只需每一组各自有唯一邻点。若算子在这行取零，这些邻点的平方都得到补偿。若邻点全属同一组，行能量恰为零。[定义](Ternary/LongbillPrivate.lean) · [求和](Ternary/LongbillCredit.lean)
+
+## 单个邻点的平方与整组能量（[附录 OX](paper/crowtit.tex)）
+
+一个输出行若只有一个邻点有贡献，带符号算子在这一行精确保留该邻点的平方。另一方面，任取一组输入，限制到组内后与其余部分的像仍然正交。这允许保留每行的正负贡献，而不是一有歧义就付整行费用。[平方](Ternary/CrowtitSingle.lean) · [正交](Ternary/CrowtitEnergy.lean)
+
 ## 无附加侧条件的平均度门槛提高到 4.8（[附录 OW](paper/berrypecker.tex)）
 
 令 $m$ 为盒子数，$e$ 为实际相交的盒对数，$F$ 为五环窗口数。新界为 $21\cdot4^d+2F+3S+12W\le2^d(5e+9m)$，其中 $S,W$ 是删去已标记顶点后得到的两个非负计数。因此 $5e\le12m$ 足够，反例必须满足 $5e\ge12m+21$。若混合边至多共享四个完全相同的双元素侧，平均度五也足够。[联合定价](Ternary/BerrypeckerPrice.lean) · [平均度](Ternary/BerrypeckerDegree.lean) · [消元](Ternary/BerrypeckerInterpolate.lean)
@@ -2821,7 +2853,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16348 个声明的公理依赖。13990 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，498 个仅用 `propext` 和 `Quot.sound`，169 个仅用 `propext` 和 `Classical.choice`，1065 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16423 个声明的公理依赖。14049 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，498 个仅用 `propext` 和 `Quot.sound`，170 个仅用 `propext` 和 `Classical.choice`，1080 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2848,6 +2880,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix PE](paper/greenlet.tex) proves the [global inequality with local rebates](Ternary/GreenletRebate.lean) via the new half-unit price.
+
+[Appendix PD](paper/indigochick.tex) gives [a half-price triangle bound](Ternary/IndigochickPrice.lean) via private exits.
+
+[Appendix PC](paper/fruitdove.tex) proves [uniqueness of a repair](Ternary/FruitdoveUnique.lean) under any one instruction word.
+
+[Appendix PB](paper/citrine.tex) proves [half-price competition](Ternary/CitrineDiscount.lean) by removing targets with multiple discounted neighbours.
+
+[Appendix PA](paper/desertlark.tex) proves a [rank bound](Ternary/DesertlarkKernel.lean) under a one-neighbour cap.
+
+[Appendix OZ](paper/fantailshrike.tex) bounds the [energy loss](Ternary/FantailshrikeTransfer.lean) from two competing neighbours.
+
+[Appendix OY](paper/longbill.tex) proves [the private exit credit](Ternary/LongbillGain.lean) and [the sum over labels](Ternary/LongbillCredit.lean).
+
+[Appendix OX](paper/crowtit.tex) establishes [a local square identity](Ternary/CrowtitSingle.lean) and [packet energy cancellation](Ternary/CrowtitEnergy.lean).
 
 [Appendix OW](paper/berrypecker.tex) proves [the new five-window price](Ternary/BerrypeckerPrice.lean), [the 4.8 degree criterion](Ternary/BerrypeckerDegree.lean) and [the new interpolation](Ternary/BerrypeckerInterpolate.lean).
 

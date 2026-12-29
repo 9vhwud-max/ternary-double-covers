@@ -1,0 +1,27 @@
+\clearpage
+\section{A unique repair at a given row}\label{app:fruitdove}
+
+Fix a window $x$ and an instruction word $q$.
+Use the step graph of Appendix~\ref{app:hawkowl}.
+
+\begin{lemma}\label{lem:fruitdove}
+Suppose an edge $ab$ is not marked at $x$. Among
+the neighbours of $x$ there is at most one window
+marking $ab$. The instruction word need not come
+from $ab$.
+\end{lemma}
+\begin{proof}
+Every mark is a conjunction of coordinate tests,
+by the product rule in Appendix~\ref{app:forktail}.
+At least one coordinate fails at $x$. Any successful
+neighbour must change this coordinate. The toggle
+there is fixed, so at most one neighbour works.
+\end{proof}
+
+Also, if a step out of a window changes coordinate
+$j$, the only neighbour of the resulting row that
+returns to the original symbol at $j$ is the
+original window itself. The symbols at all other
+coordinates are then unchanged. This will give
+privacy for exits obtained by changing a compulsory
+star.

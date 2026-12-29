@@ -483,10 +483,26 @@ import Ternary.WhimbrelGap
 import Ternary.TrumpeterBill
 import Ternary.GyrfalconTransfer
 import Ternary.BerrypeckerInterpolate
+import Ternary.CrowtitTwice
+import Ternary.LongbillCredit
+import Ternary.FantailshrikeTransfer
+import Ternary.DesertlarkKernel
+import Ternary.CitrineDiscount
+import Ternary.FruitdoveUnique
+import Ternary.IndigochickPrice
+import Ternary.GreenletRebate
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Greenlet.rebate`: a nonnegative local rebate in the pentagon inequality
+* `Ternary.Indigochick.price`: two compulsory stars certify half-price triangle competition
+* `Ternary.Fruitdove.restore`: uniqueness of a missing edge repair
+* `Ternary.Citrine.discount`: half-price rows without a target degree cap
+* `Ternary.Desertlark.single_discount`: rank with one spare private exit
+* `Ternary.Fantailshrike.transfer`: two-neighbour loss and private energy transfer
+* `Ternary.Longbill.one_label`: the private exit inequality for arbitrary labels
+* `Ternary.Crowtit.cancellation`: the packet energy identity for selective boundaries
 * `Ternary.Berrypecker.universal`: a sufficient average degree of twenty-four fifths
 * `Ternary.Gyrfalcon.transfer`: the sparse transfer from thin windows to charged marks
 * `Ternary.Trumpeter.single_bill`: at most one ambiguous edge in the pentagon

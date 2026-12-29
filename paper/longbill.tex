@@ -1,0 +1,38 @@
+\clearpage
+\section{Private neighbours on a charged row}\label{app:longbill}
+
+Let $G$ be a set of windows and give each member
+one label. Write $G_a$ for the class with label $a$.
+For any integer vector $f$ supported on $G$, put
+$u_a=L(\ind_{G_a}f)$ and define the row energy
+\[
+           b(z)=\sum_a u_a(z)(u_a(z)-(Lf)(z)).
+\]
+Unoccupied labels may be included in this sum.
+By Lemma~\ref{lem:crowtit}, $\sum_z b(z)=0$.
+
+\begin{lemma}\label{lem:longbill}
+If all neighbours of $z$ in $G$ have the same label,
+then $b(z)=0$. This includes having no such neighbours.
+
+Let $E$ be a set of charged rows on which $Lf$ vanishes.
+Call $z\in E$ a private exit for $y\in G$ if $z$ is
+adjacent to $y$ but to no other member of $G$ of
+the same label. Then at each $z\in E$,
+\[
+              b(z)\ \ge\!
+       \sum_{y:\ z\text{ is a private exit for } y} f(y)^2 .
+\]
+\end{lemma}
+\begin{proof}
+In the first case each $u_a(z)$ either vanishes or
+equals $(Lf)(z)$ by locality. In the second case the
+row energy is $\sum_a u_a(z)^2$. Whenever $y$ has a
+private exit at $z$ the term for its label equals
+$f(y)^2$ by Lemma~\ref{lem:crowtit}, and those
+labels are distinct.
+\end{proof}
+
+Privacy is relative to the label. Exits shared by
+targets of different labels are allowed, even when
+there are more than two such targets.

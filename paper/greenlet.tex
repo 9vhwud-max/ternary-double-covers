@@ -1,0 +1,41 @@
+\clearpage
+\section{A computable local rebate on the degree criterion}\label{app:greenlet}
+
+For each marked edge at $x$, charge in half units:
+\begin{itemize}
+\item two if some hint does not leave a remnant;
+\item zero if the remnant condition holds and there
+are not two different hints;
+\item in the remaining case, one if there are at most
+two thin target neighbours and every hint has at least
+two stops, and two otherwise.
+\end{itemize}
+Sum these charges to get $P(x)$. The rule is
+symmetric. Unmarked edges have no hint and cost zero.
+Write $C(x)$ for the old charge in
+Appendix~\ref{app:gyrfalcon}, and put $R(x)=2C(x)-P(x)$.
+
+\begin{theorem}\label{th:greenlet}
+In any exact double cover, $R(x)\ge0$ at every window,
+$6D\le\sum_x P(x)$, and
+\[
+  21V+2F+3S+12W+\sum_x R(x)\le T(5e+9m).
+\]
+\end{theorem}
+\begin{proof}
+Every edge previously free has the remnant and
+agreement properties by the proof of
+Theorem~\ref{th:gyrfalcon}. Thus $P\le2C$.
+For each occurrence pair take rows charged two
+as $E$ and rows charged one as $B$ in
+Theorem~\ref{th:indigochick}. Sum over pairs.
+Each thin window counts three times with coefficient
+two. Insert the resulting inequality into the local
+bound of Theorem~\ref{th:berry}, using
+$2\sum_x C(x)=\sum_x (P(x)+R(x))$.
+\end{proof}
+
+All tests in this price concern actual boxes and
+single-coordinate neighbours. The estimate does
+not assume that stops or paying windows for
+different pairs are disjoint.

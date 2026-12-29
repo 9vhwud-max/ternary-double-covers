@@ -1,0 +1,26 @@
+\clearpage
+\section{One spare private exit}\label{app:desertlark}
+
+Keep the notation and row conditions of
+Appendix~\ref{app:fantailshrike}.
+
+\begin{lemma}\label{lem:desertlark}
+Suppose every $y\in G$ has a private exit, and at
+least two if it is adjacent to a row of $B$.
+If each $y\in G$ is adjacent to at most one row
+of $B$, then $|G|\le |E|$.
+\end{lemma}
+\begin{proof}
+Suppose instead $|G|>|E|$. The homogeneous
+equations $(Lf)|_E=0$ on vectors supported on $G$
+have a nonzero integer solution by the integer
+kernel construction of Appendix~\ref{app:coalcrest}.
+For each $y\in G$ we have $p_y\ge d_y+1$.
+Hence Lemma~\ref{lem:fantailshrike} gives
+$\sum_{y\in G} f(y)^2\le0$, a contradiction.
+\end{proof}
+
+The distinct private exits are only required for a
+single target at a time. In particular there is no
+assumption that a matching from $G$ into $E$ has
+already been found.

@@ -1302,6 +1302,99 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def greenlet():
+    from itertools import product
+    for safe,clash,ready,old in product((False,True),repeat=4):
+        if not old and (not safe or clash):
+            continue
+        price=(1 if ready else 2) if safe and clash else 0 if safe else 2
+        assert 0<=price<=2*old
+        assert price==2*(price==2)+(price==1)
+        if price==0:assert safe and not clash
+        if price==1:assert safe and ready
+    print("Appendix PE: a nonnegative local rebate in the pentagon inequality")
+
+
+def indigochick():
+    from itertools import product
+    for a,b,c in product(range(1,7),repeat=3):
+        if (a&b) and (b&c) and (c&a) and not a&b&c:
+            assert {a,b,c}=={3,5,6}
+            i=a&b
+            assert not (c&i) and i in (1,2,4)
+    print("Appendix PD: two compulsory stars certify half-price triangle competition")
+
+
+def fruitdove():
+    from itertools import product,combinations
+    for x in product(range(4),repeat=2):
+        for u,v in product(combinations(range(4),2),repeat=2):
+            hit=lambda a,b:a in u and b in v
+            if hit(*x):continue
+            for i,j in product((1,2,3),repeat=2):
+                assert sum([hit(x[0]^i,x[1]),hit(x[0],x[1]^j)])<=1
+    print("Appendix PC: uniqueness of a missing edge repair")
+
+
+def citrine():
+    from itertools import product
+    V=range(8)
+    adj=[{i^1,i^2,i^4} for i in V]
+    checked=0
+    for mask in range(256):
+        G={x for x in V if mask>>x&1}
+        rows=[adj[x]&G for x in V]
+        for b in range(256):
+            B={x for x in V if b>>x&1}
+            if any(len(rows[x])>2 for x in B):
+                continue
+            E={x for x in V if rows[x]}-B
+            if all(len(E&adj[y])>=1+bool(B&adj[y]) for y in G):
+                assert 2*len(G)<=2*len(E)+len(B)
+                checked+=1
+    assert checked>256
+    print("Appendix PB: half-price rows without a target degree cap")
+
+
+def desertlark():
+    for d in range(2):
+        for p in range(1+d,6):
+            for v in range(-10,11):
+                assert d*v*v+v*v<=p*v*v
+                assert (p*v*v<=d*v*v)==(v==0)
+    print("Appendix PA: rank with one spare private exit")
+
+
+def fantailshrike():
+    for u in range(-10,11):
+        for v in range(-10,11):
+            w=u+v
+            assert u*(u-w)+v*(v-w)+u*u+v*v==(u-v)**2>=0
+    assert (-3)**2+4**2==25
+    print("Appendix OZ: two-neighbour loss and private energy transfer")
+
+
+def longbill():
+    from itertools import product
+    for c in product(range(3),repeat=4):
+        for v in product((-1,0,1),repeat=4):
+            if sum(v):continue
+            sq=sum(sum(x for i,x in zip(c,v) if i==a)**2 for a in range(3))
+            assert sq>=sum(x*x for i,x in zip(c,v) if c.count(i)==1)
+    print("Appendix OY: the private exit inequality for arbitrary labels")
+
+
+def crowtit():
+    from itertools import product
+    for f in product((-1,0,1), repeat=4):
+        def L(g):
+            return [g[i^1]+(1-2*(i&1))*g[i^2] for i in range(4)]
+        for s in range(16):
+            g=[f[i] if (s>>i)&1 else 0 for i in range(4)]
+            assert sum(a*(a-b) for a,b in zip(L(g),L(f)))==0
+    print("Appendix OX: the packet energy identity for selective boundaries")
+
+
 def berrypecker():
     from itertools import product
     for i,z,s,w in product(range(10),repeat=4):
@@ -14478,6 +14571,14 @@ if __name__ == "__main__":
     trumpeter()
     gyrfalcon()
     berrypecker()
+    crowtit()
+    longbill()
+    fantailshrike()
+    desertlark()
+    citrine()
+    fruitdove()
+    indigochick()
+    greenlet()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,32 @@
+\clearpage
+\section{An energy identity for a single packet}\label{app:crowtit}
+
+Our next goal is a boundary inequality in which
+some rows shared by two different packets cost
+half a unit. We keep the signed operator $L$ of
+Appendix~\ref{app:shortwing} and count each step
+once. A skipped coordinate supplies no step.
+
+\begin{lemma}\label{lem:crowtit}
+If $y$ is a neighbour of $z$ and all other
+neighbours have value zero in $f$, then
+$(Lf)(z)^2=f(y)^2$. For any set $R$ and integral
+function $f$ put $g=\ind_R f$. Then
+\[
+              \sum_z (Lg)(z)((Lg)(z)-(Lf)(z))=0 .
+\]
+\end{lemma}
+\begin{proof}
+The first identity is the unit magnitude of a
+nonzero matrix entry. At the changed coordinate
+the local flip contributes $f(y)$, and each
+preceding active coordinate contributes a sign.
+No other term survives. For the second identity
+$g$ and $g-f$ have disjoint support, so their
+images are orthogonal by Appendix~\ref{app:coalcrest}.
+\end{proof}
+
+We will keep the individual terms of this zero
+sum rather than discarding every row with an
+uncertain sign. This matters when two target
+points compete for a single exterior row.

@@ -1,0 +1,37 @@
+\clearpage
+\section{Two compulsory stars give a discount}\label{app:indigochick}
+
+Fix two box values $a,b$ occurring in the cover.
+Take $G$ to be the thin windows marking $ab$, with
+the instruction word for $ab$. Use the third box as
+label. A coordinate at which $a,b,p$ have no common
+letter will be called a stop for the triangle $abp$.
+For any hint $p$ there is at least one such coordinate:
+the three boxes are distinct and a physical triple
+intersection is forbidden.
+
+\begin{theorem}\label{th:indigochick}
+Choose sets $E,B$ of rows. Off $E$, require every
+hint $p$ to leave a remnant: the edge $ab$ and at least
+one of $ap,bp$ are marked. Off $E\cup B$, require at
+most one hint value. On $B$ require at most two
+neighbours in $G$, and at least two distinct stops
+for every hint. Then
+\[
+                        2|G|\le2|E|+|B|.
+\]
+\end{theorem}
+\begin{proof}
+A stop is active and starred at the thin triangle.
+Toggle it. By Appendix~\ref{app:gyrfalcon} the new
+row cannot retain the required remnant, so belongs
+to $E$. Each neighbour in $G$ with the original
+label must have a star at that coordinate; hence by
+Appendix~\ref{app:fruitdove} it must be the starting
+target. This proves privacy. Two distinct stops give
+distinct exits, so Theorem~\ref{th:citrine} applies.
+\end{proof}
+
+The use of actual common support here is essential:
+we count different compulsory coordinates, not
+different choices of the missing letter.
