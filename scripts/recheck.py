@@ -1302,6 +1302,107 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def cardinal():
+    for n in range(1,5):
+        arcs = [(i,j) for i in range(n) for j in range(n) if i!=j]
+        for mask in range(1<<len(arcs)):
+            e = [(i,j) for a,(i,j) in enumerate(arcs) if (mask>>a)&1]
+            incoming = [0]*n
+            for i,j in e:
+                incoming[j] |= 1<<i
+            sources = [s for s in range(1,1<<n) if all(
+                not (s>>j)&1 or not (incoming[j]&~s) for j in range(n))]
+            assert sources
+            for s in sources:
+                if any(t!=s and t&s==t for t in sources):
+                    continue
+                for i in range(n):
+                    if not (s>>i)&1:
+                        continue
+                    reached = 1<<i
+                    for _ in range(n-1):
+                        for a,b in e:
+                            if (reached>>a)&1 and (s>>b)&1:
+                                reached |= 1<<b
+                    assert reached==s
+    print("Appendix NR: every minimal source induces a strongly connected graph")
+
+
+def bristlebird():
+    b,e = [0,2,5,11,20,37,69,129,241],[2,1,1,0,1,4,10,19,36]
+    for d,r,c in [(10,1,9842),(10,7,540),(10,8,77),(11,8,6)]:
+        k = d-r
+        direct = (b[r]-2**r)*4**k + e[r]*3**k
+        pair = direct-4**k+3**k
+        assert max((direct+1)//2,pair)==c
+    assert [36*3**k-15*4**k for k in (2,3)]==[84,12]
+    print("Appendix NQ: strict margins up to seven and two eight-axis cases")
+
+
+def rosyfinch():
+    from itertools import combinations, product
+    sides = list(combinations(range(4), 2))
+    for x,y in product(range(4), repeat=2):
+        assert any(x in s and y in s for s in sides)
+    for k in range(9):
+        assert sum(all(c!=3 for c in v) for v in product(range(4),repeat=k))==3**k
+        for b,e in [(2,1),(5,1),(11,0),(20,1),(37,4),(69,10),(129,19),(241,36)]:
+            assert (b-1)*(4**k-3**k)+(b+e)*3**k==(b-1)*4**k+(e+1)*3**k
+            assert b*(4**k-3**k)+(b+e)*3**k==b*4**k+e*3**k
+    print("Appendix NP: two incoming boundary prices with product deletions")
+
+
+def treepipit():
+    from math import comb
+    b = [0,2,5,11,20,37,69,129,241]
+    s = [0,8400,12600,18900,25200,30240,36000,42000,47250]
+    for d,F,c,K,D in [
+        (4,[1,2,3],3,24,477),
+        (5,[1,2,5,3],8,80,2928),
+        (6,[40,72,176,355],768,9216,629118),
+        (7,[126,243,432,1110,1591],5760,80640,10329564),
+        (8,[900,1770,3265,4975,16275,10178],96000,1536000,370053282),
+    ]:
+        F = [0,0]+F+[0,0]
+        for k in range(d+1):
+            price = 2**k*sum(comb(d-k,j)*(25200*F[j]+s[k]*F[j+1])
+                              for j in range(d-k+1))
+            assert price+50400*c*(d+k)<=50400*K
+        assert D==sum(comb(d,j)*3**(d-j)*F[j] for j in range(d+1))+3*c*d*b[d-1]
+        assert b[d]==(D+K-1)//K
+    assert all(128*b[r]>=129*2**r for r in range(2,8))
+    print("Appendix NO: nonpoint floors through eight and a strict gap at seven")
+
+
+def copperbird():
+    from itertools import product
+    from math import comb
+    for a,b,c,t in product(range(11), repeat=4):
+        m=a+b+c+t
+        w=3*a+4*b+5*c+6*t
+        if m<=10 and 2*a+2*b+c>=10:
+            assert w+10<=6*m
+            if not t and 3*a+2*b>=6:
+                assert w<=47
+                if not a and m+c<=15:
+                    assert 14*b+18*c<=160
+    for k,T in enumerate([(2,3,9),(2,2,14),(1,0,18),(0,0,18)]):
+        def price(j):
+            h=lambda i: comb(3-k,i) if 0<=i<=3-k else 0
+            return 2**k*(30*h(j)+[0,10,15,22.5][k]*h(j-1))
+        assert T==((price(2)+price(3))/60,price(3)/10,price(1)/10)
+    print("Appendix NN: a rank obstruction on three nonpoint layers")
+
+
+def meadowlark():
+    from math import comb
+    for d,row,den in [(1,[3,2],8400),(2,[3,4,3],16800)]:
+        for k,g in enumerate(row):
+            assert 2**k*(25200*(d-k)+[0,8400,12600][k])==den*g
+        assert 50400*d*3**(d-1)==den*(6 if d==1 else 18)
+    print("Appendix NM: nonpoint layer prices in dimensions one and two")
+
+
 def stork():
     for k,miss,n,penalty,after in [(2,119,60,8,15),(3,197,66,16,14),(4,63,16,16,3)]:
         g = 30*3**k-9*4**k
@@ -13934,6 +14035,12 @@ if __name__ == "__main__":
     thrush()
     whiteeye()
     stork()
+    meadowlark()
+    copperbird()
+    treepipit()
+    rosyfinch()
+    bristlebird()
+    cardinal()
     linnet()
     kestrel()
     sora()

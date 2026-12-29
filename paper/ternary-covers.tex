@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 28 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 29 December 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -68,11 +68,11 @@ together with a proper-box partition of its complement, has at
 least $2^j+1$ members in total. An attaining family gives
 $\limsup f(d)/2^d\le1$. The strict mixed bound extends to nested
 pair supports and, with a surplus per block, to all-pair head
-blocks with arbitrary tail boxes. Any double cover of size at most
-$2^d$ needs a strongly connected set of at least five rich
-coordinates under a pressure test on ordinary mark counts.
-In particular the rich coordinates cannot be ranked in blocks
-of at most four under the three-colour arrows.
+blocks with arbitrary tail boxes. At size at most $2^d$, every
+source component of the pressure graph on ordinary mark counts
+has at least eight axes, nine in dimensions ten and eleven,
+even with only one pressure axis chosen per unmarked window.
+At least five rich axes form a strongly connected set.
 The general conjecture remains open.
 \end{abstract}
 
@@ -947,6 +947,19 @@ Appendix~\ref{app:whiteeye} packs disjoint triangular
 minors on the same eight columns.
 Appendix~\ref{app:stork} forces nine columns and
 disjoint witnesses in dimensions ten through twelve.
+Appendix~\ref{app:meadowlark} removes every point
+requirement except evenness from the layer prices.
+Appendix~\ref{app:copperbird} shows that even with all
+point demands waived, eleven boxes are necessary on three axes.
+Appendix~\ref{app:treepipit} exceeds the binary threshold
+without point demands on two through seven axes.
+Appendix~\ref{app:rosyfinch} prices only the misses with
+a star among the selected axes.
+Appendix~\ref{app:bristlebird} forces incoming rows for
+every set of one through seven axes.
+Appendix~\ref{app:cardinal} forces a source component
+of order at least eight even after choosing one pressure
+axis per unmarked window.
 It remains open here whether the same threshold holds for every $d$.
 Appendix~\ref{app:code}
 proves the strict threshold in all dimensions under a condition
@@ -1673,5 +1686,11 @@ different directions through the same window.
 \input{thrush.tex}
 \input{whiteeye.tex}
 \input{stork.tex}
+\input{meadowlark.tex}
+\input{copperbird.tex}
+\input{treepipit.tex}
+\input{rosyfinch.tex}
+\input{bristlebird.tex}
+\input{cardinal.tex}
 \input{verification.tex}
 \end{document}

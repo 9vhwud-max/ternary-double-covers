@@ -1,0 +1,57 @@
+\clearpage
+\section{Eleven boxes without point demands}\label{app:copperbird}
+
+\begin{theorem}\label{th:copperbird}
+A star-lit list in dimension two with five occurrences
+has only rank-one members. Every star-lit list in
+dimension three has at least eleven members.
+\end{theorem}
+\begin{proof}
+Write $W_i$ for the sum of the three letter-section
+sizes on axis $i$, and $W=\sum_iW_i$. Thus $W_i$ is
+the list size plus the number of pairs in that direction.
+Suppose the section floor is $b$ and all occurrences at
+size $b$ have rank $j$. An occurrence whose rank after
+dropping $i$ is not $j$ forces
+$W_i\ge 3b+1+[|B_i|=2]$: it occurs on one or two
+letters, costing an extra unit on each.
+
+\paragraph{Dimension two.}
+Use $b=2$, $j=0$ from Appendix~\ref{app:meadowlark}.
+Suppose $m=5$. If $W_i\le6$ then every rank is just
+the pair indicator on $i$. Thus $3m+x_1=2m+W_i<18$,
+impossible. Both widths are therefore at least seven.
+The exact identity
+\[
+                 W+(3m+x_1)+2x_0=7m
+\]
+now gives $2x_0\le3$. Since $x_0$ counts the marks at
+the two-star corner, it is even. The corner is unmarked.
+
+There must be pressure along one axis there. At least
+three edges in that direction are required, since their
+number is odd and each endpoint has even degree.
+These occurrences all have a singleton on the other
+axis, whose width is consequently at most seven.
+A rank-two member would require width at least eight
+on both axes. This proves the first claim.
+
+\paragraph{Dimension three.}
+Suppose $m\le10$. Use the nonpoint layers with
+weights $(F_1,F_2,F_3)$ equal to $(0,1,1)$, $(0,0,1)$
+and $(1,0,0)$ respectively:
+\[
+ \begin{split}
+        2x_0+2x_1+x_2&\ge10,\qquad 3x_0+2x_1\ge6,\\
+        9x_0+14x_1+18x_2+18x_3&\ge162 .
+ \end{split}
+\]
+The first gives $W+10\le6m$. With $b=5$, $j=1$, a
+rank-three member would force $W_i\ge17$ for each $i$,
+exceeding $W\le50$. Thus $x_3=0$. The second price now
+gives $2W+6\le10m$, so $W\le47$.
+Take an axis of width at most fifteen. All projected
+ranks must equal one. Each original rank is therefore
+one plus the pair indicator on that axis, making the
+last price exactly $10m+4W_i\le160$, a contradiction.
+\end{proof}

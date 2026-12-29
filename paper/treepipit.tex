@@ -1,0 +1,49 @@
+\clearpage
+\section{A strict nonpoint floor through seven axes}\label{app:treepipit}
+
+\begin{theorem}\label{th:treepipit}
+For dimension $r\le8$ the size of a star-lit list is
+at least $b_r$ in the table. The last row gives the
+additional guarantee for an exact double cover.
+\[
+\begin{array}{c|rrrrrrrrr}
+  r&0&1&2&3&4&5&6&7&8\\\hline
+  b_r&0&2&5&11&20&37&69&129&241\\
+  e_r&2&1&1&0&1&4&10&19&36
+\end{array}
+\]
+In particular $128b_r\ge129\cdot2^r$ whenever $2\le r\le7$.
+\end{theorem}
+\begin{proof}
+Use Appendices~\ref{app:meadowlark} and
+\ref{app:copperbird} through dimension three.
+For each further step apply the following weights to
+the nonpoint inequality with the budgets $B_r(k)$ of
+Appendix~\ref{app:goosander}. All unlisted weights are
+zero. Add $c$ times the sum of the section floors.
+\[
+\begin{array}{c|l|r|r|r}
+r& F_2,F_3,\ldots & c& K & D\\\hline
+4&1,2,3&3&24&477\\
+5&1,2,5,3&8&80&2928\\
+6&40,72,176,355&768&9216&629118\\
+7&126,243,432,1110,1591&5760&80640&10329564\\
+8&900,1770,3265,4975,16275,10178&96000&1536000&370053282
+\end{array}
+\]
+The certificates check
+\[
+ \frac{B_r(k)}{50400}+c(r+k)\le K,\qquad
+ D=\sum_j\binom rj3^{r-j}F_j+3crb_{r-1}>(b_r-1)K.
+\]
+For example the margin at seven is $7644$ over the cost
+of $128$ occurrences. This is where the extra occurrence
+in dimension three matters. The last row of the first
+table uses the earlier double-cover bounds, including
+Theorems~\ref{th:galah} and~\ref{th:darter}.
+\end{proof}
+
+The distinction between the two kinds of list is needed
+in the next argument. A star cut outside a set of axes
+can leave an uncovered point even if all the unmarked
+nonpoints on those axes still have pressure.

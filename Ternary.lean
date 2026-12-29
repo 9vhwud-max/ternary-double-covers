@@ -446,10 +446,22 @@ import Ternary.FlyeaterMany
 import Ternary.ThrushSeven
 import Ternary.WhiteeyePacking
 import Ternary.StorkAfter
+import Ternary.MeadowlarkTariff
+import Ternary.CopperbirdCube
+import Ternary.TreepipitNumbers
+import Ternary.RosyfinchForce
+import Ternary.BristlebirdGains
+import Ternary.CardinalWidth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cardinal.width`: every minimal source induces a strongly connected graph
+* `Ternary.Bristlebird.closed`: strict margins up to seven and two eight-axis cases
+* `Ternary.Rosyfinch.forcing`: two incoming boundary prices with product deletions
+* `Ternary.Treepipit.valid`: nonpoint floors through eight and a strict gap at seven
+* `Ternary.Copperbird.three`: a rank obstruction on three nonpoint layers
+* `Ternary.Meadowlark.layer`: nonpoint layer prices in dimensions one and two
 * `Ternary.Stork.packing9`: pack disjoint minors on nine fixed columns in dimensions ten to twelve.
 * `Ternary.Whiteeye.packing8`: pack disjoint triangular pivot banks on the same columns.
 * `Ternary.Thrush.dense`: reduce all earlier prices to the single last-stage budget.

@@ -1,0 +1,45 @@
+\clearpage
+\section{Only the nonpoints need pressure}\label{app:meadowlark}
+
+Call a window a \emph{nonpoint} when it has at least
+one star. A list is \emph{star-lit} if its point
+multiplicities are even and every unmarked nonpoint has
+a pressure coordinate in the sense of
+Appendix~\ref{app:weka}. Points need not be covered.
+Letter cuts preserve this condition: a remaining
+nonpoint lifts to a nonpoint, and its prescribed letter
+cannot be the pressure coordinate.
+
+\begin{lemma}\label{lem:meadowlark}
+For a star-lit list in dimension $r$ the layer
+inequality of Appendix~\ref{app:goosander} holds for all
+nonnegative integer weights $F$ with $F_0=0$.
+If the star-lit floor in dimension $r-1$ is $b$, then
+$\sum_k(r+k)x_k\ge3rb$.
+\end{lemma}
+\begin{proof}
+The first inequality uses no point demands. At a point
+we still have even degree, as needed when pricing the
+endpoints of a one-star window. At an unmarked nonpoint
+the required odd family exists by pressure. Transporting
+the endpoint fees and summing the same box budgets gives
+the claim. For the second bound sum the floors on the
+three letter sections along every axis.
+\end{proof}
+
+The layer with $F_1=1$ and all other weights zero gives,
+respectively in dimensions one and two,
+\[
+         3x_0+2x_1\ge6,\qquad
+         3x_0+4x_1+3x_2\ge18 .
+\]
+Thus at least two and five occurrences are needed.
+At size two in dimension one both occurrences must
+be singletons. In dimension two, size five requires at
+least three rank-one occurrences.
+
+The distinction from lit lists is real. Two copies of
+a singleton in dimension one pass the nonpoint test but
+miss the other two points. Dropping the point demands
+will let us keep all four cuts, not just the letter
+cuts, on axes outside a selected set.

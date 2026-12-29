@@ -1,0 +1,44 @@
+\clearpage
+\section{Every small set leaks}\label{app:bristlebird}
+
+\begin{theorem}\label{th:bristlebird}
+Suppose $m\le 2^d$. Fix $r$ distinct axes and put $k=d-r$.
+Even after deleting $q$ marking products and $w$
+individual rows, there is a remaining leak whenever
+\[
+ 2^{k+1}q+2w<
+ \begin{cases}
+  3^k & r=1,\\
+  4^k & 2\le r\le7,\\
+  84 & (d,r)=(10,8),\\
+  12 & (d,r)=(11,8).
+ \end{cases}
+\]
+Conversely, for $2\le r\le7$, if $q$ marking products
+remove all the leaks then
+$128(m+2q)\ge129\cdot2^d$, without a size assumption.
+\end{theorem}
+\begin{proof}
+If the deletions suffice, apply
+Theorem~\ref{th:rosyfinch} to the list of individual rows.
+Use $2^k2^d=2^r4^k$. With the first price the required
+budget is at least
+$(b_r-2^r)4^k+e_r3^k$. Apply
+Theorem~\ref{th:treepipit}, using $36\cdot3^k-15\cdot4^k$
+at eight. For the converse drop the letter correction
+and use $128 b_r\ge129\cdot2^r$.
+\end{proof}
+
+For example, before any deletions the number of
+\emph{distinct} leaks for every choice of axes satisfies
+\[
+\begin{array}{c|r|r|r|r}
+(d,r)&(10,1)&(10,7)&(10,8)&(11,8)\\\hline
+\text{minimum required}&9842&540&77&6
+\end{array}
+\]
+Here the single-row price gives the first and fourth
+entries. For the middle two, pairing gives
+$20\cdot3^3=540$ and $37\cdot3^2-16\cdot4^2=77$.
+In particular the crossing cannot in general be
+accounted for by just one exceptional row.

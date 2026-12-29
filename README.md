@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[压力图源分量下界](Ternary/CardinalWidth.lean)**：若 $m\le 2^d$，即使每个未标记窗口只任意保留一个压力方向，每个源强连通分量仍至少有八轴；十维、十一维至少九轴。[附录 NR](paper/cardinal.tex) 证明了这个结论。这里不假定不同分量相互独立。
+
 **[任意维的新必要条件](Ternary/ScopsRich.lean)**：若精确双覆盖的大小不超过 $2^d$，则至少五个坐标同时出现单元素侧和三种各不少于四次的双元素侧。更强地，在无法用三个盒子补偿的混合轴上，[压力图必有至少五轴的强连通分量](Ternary/CreeperStrict.lean)。所以富轴三色箭头图若每个强连通分量都至多四轴，就有严格下界；允许任意多个四轴块及跨块箭头。这个条件与下面的投影图条件不同。
 
 **只假设投影图的强连通分量至多五轴**，不限制跨块箭头，也不要求活跃状态只依赖本块，已证明与维数无关的下界：
@@ -27,6 +29,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 压力图的源强连通分量至少有八轴（[附录 NR](paper/cardinal.tex)）
+
+若 $d>0$ 且 $m\le 2^d$，在每个未标记窗口**任意只选一个**压力方向，让它指向该窗其余星号轴。所得图的每个源强连通分量都至少有八轴，十维和十一维至少九轴。因而压力图分量至多七轴时，严格有 $m>2^d$。这里不是早期的投影活跃图；证明既不逐个给五轴窗口定价，也不要求分量独立。[Lean 选边](Ternary/CardinalAssign.lean) · [主结论](Ternary/CardinalWidth.lean)
+
+## 每个至多七轴的非空集合都要从外部获得压力（[附录 NQ](paper/bristlebird.tex)）
+
+若 $m\le 2^d$，每个这样的轴集都有漏窗。十维时，任意一个、七个、八个指定轴分别至少有 9,842、540、77 个不同漏窗；十一维任意八轴至少有 6 个。反过来，若 $2\le r\le 7$ 且 $q$ 个标记盒足以擦掉所有漏窗，则 $128(m+2q)\ge129\cdot 2^d$。[Lean 证书](Ternary/BristlebirdGains.lean)
+
+## 只给指向指定轴集的漏窗计费（[附录 NP](paper/rosyfinch.tex)）
+
+在 $r$ 个指定轴中有星号、却没有压力方向的未标记窗口才算漏窗。设 $k=d-r$，用 $q$ 个标记盒擦除后还剩 $w$ 个漏窗。则 $2^k(m+2q)+2w\ge b_r4^k+e_r3^k$；把漏窗两两配对还能将 $2w$ 换成 $w$，代价是右端减 $4^k-3^k$。[切片](Ternary/RosyfinchWalk.lean) · [Lean 双界](Ternary/RosyfinchForce.lean)
+
+## 不要求覆盖点，七维仍至少 129 盒（[附录 NO](paper/treepipit.tex)）
+
+非点压力下界在一至八维依次为 $2,5,11,20,37,69,129,241$。二至七维都严格超过 $2^r$；七维只比排除 128 盒所需的加权总价高 7,644，三维的额外一个盒子起了作用。[Lean 价格](Ternary/TreepipitLayer.lean) · [下界表](Ternary/TreepipitNumbers.lean)
+
+## 三维漏点仍需十一个盒子（[附录 NN](paper/copperbird.tex)）
+
+二维的五盒临界族只能含秩一盒。这使三维只用非点条件也能排除十盒：若有全双元素盒，三轴的切片总数至少为 51，却至多为 50；否则至多为 47，必有一轴上的三个切片同时取等，代回层不等式得到 $162\le160$ 的矛盾。[Lean 二维刚性](Ternary/CopperbirdRigid.lean) · [三维下界](Ternary/CopperbirdCube.lean)
+
+## 只对非点窗口要求压力（[附录 NM](paper/meadowlark.tex)）
+
+放宽到允许漏掉实际点，但点覆盖数仍为偶数。每个没有标记、至少含一个星号的窗口都须有压力方向。把点层权重设为零后，端点定价仍可用，一、二维分别至少要 2、5 个盒子。[Lean 非点条件](Ternary/MeadowlarkTest.lean) · [层不等式](Ternary/MeadowlarkLayer.lean)
 
 ## 十至十二维都需要九个独立压力列（[附录 NL](paper/stork.tex)）
 
@@ -2665,7 +2691,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15943 个声明的公理依赖。13649 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，483 个仅用 `propext` 和 `Quot.sound`，155 个仅用 `propext` 和 `Classical.choice`，1034 个仅用 `propext`，11 个仅用 `Quot.sound`，611 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16017 个声明的公理依赖。13717 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，485 个仅用 `propext` 和 `Quot.sound`，156 个仅用 `propext` 和 `Classical.choice`，1037 个仅用 `propext`，11 个仅用 `Quot.sound`，611 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2692,6 +2718,18 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix NR](paper/cardinal.tex) forces [eight axes in a source component, nine in dimensions ten and eleven](Ternary/CardinalWidth.lean).
+
+[Appendix NQ](paper/bristlebird.tex) proves a [strict incoming margin up to seven axes](Ternary/BristlebirdGains.lean).
+
+[Appendix NP](paper/rosyfinch.tex) prices [misses with a star in the prescribed set](Ternary/RosyfinchForce.lean).
+
+[Appendix NO](paper/treepipit.tex) certifies [strict nonpoint floors on two through seven axes](Ternary/TreepipitNumbers.lean).
+
+[Appendix NN](paper/copperbird.tex) proves the [eleven-box floor with no point demands in three dimensions](Ternary/CopperbirdCube.lean).
+
+[Appendix NM](paper/meadowlark.tex) prices [unmarked nonpoints without requiring coverage at points](Ternary/MeadowlarkLayer.lean).
 
 [Appendix NL](paper/stork.tex) forces [nine fixed pressure columns in dimensions ten through twelve](Ternary/StorkPacking.lean).
 

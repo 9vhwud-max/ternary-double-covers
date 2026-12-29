@@ -1,0 +1,45 @@
+\clearpage
+\section{A price on the incoming boundary}\label{app:rosyfinch}
+
+Fix $r$ axes $J$ in a double cover in dimension $d=r+k$.
+A \emph{leak} is an unmarked window with a star in $J$
+but no pressure coordinate in $J$. Thus a leak must
+receive pressure from outside, not just miss all the
+chosen columns. Allow deletions by $q$ arbitrary
+marking products and let $W$ list the remaining leaks,
+$w=|W|$. Overcounting is allowed.
+
+\begin{theorem}\label{th:rosyfinch}
+For any nonpoint floor $b>0$ and exact floor $b+e$
+in dimension $r$, with $e\ge0$,
+\begin{align*}
+ b4^k+e3^k &\le 2^k(m+2q)+2w,\\
+ (b-1)4^k+(e+1)3^k &\le 2^k(m+2q)+w.
+\end{align*}
+\end{theorem}
+\begin{proof}
+Cut on all $k$ outside axes, taking all four symbols.
+Evenness survives each cut. An unmarked nonpoint on a
+leaf has a star in $J$. If no deletion marks it and
+it is not among the rows of $W$ that reach that leaf,
+its lift has pressure in $J$. Such pressure survives
+since the corresponding four-line counts are unchanged.
+
+On each leaf add twice every surviving deletion box
+and twice a box marking each remaining exceptional row.
+The added pairs preserve evenness and the odd test on
+unmarked lines. Hence the result is star-lit.
+Alternatively group the exceptional rows into pairs:
+on each axis any two prescribed symbols fit a marking
+side, so one doubled box suffices per pair.
+With $w'$ exceptions the latter cost is at most $w'+1$.
+On the $3^k$ all-letter leaves use the exact floor on
+the original list without any repairs. Each original
+or deletion box survives on $2^k$ leaves, each individual
+row on one. Summation gives both inequalities.
+\end{proof}
+
+In contrast with Appendix~\ref{app:mistletoebird},
+a point missed in a leaf with a star cut incurs no fee.
+This is essential for interpreting a paid row as
+an arrow entering the chosen set.

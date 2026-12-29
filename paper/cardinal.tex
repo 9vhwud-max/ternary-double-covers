@@ -1,0 +1,45 @@
+\clearpage
+\section{Large source components of the pressure graph}\label{app:cardinal}
+
+At each unmarked window choose any one pressure axis.
+Draw arrows from it to the other starred axes of that
+window. One can also keep additional arrows; in
+particular the full pressure graph of
+Appendix~\ref{app:weka} is allowed.
+A \emph{source set} is nonempty with no incoming
+arrow from its complement.
+
+\begin{theorem}\label{th:cardinal}
+For $d>0$ and $m\le2^d$, every source set of every such
+graph has at least eight vertices, and at least nine
+when $d=10$ or $11$. In particular, a double cover
+whose pressure graph has all strongly connected
+components of order at most seven satisfies $m>2^d$.
+In dimensions ten and eleven one may replace seven by eight.
+\end{theorem}
+\begin{proof}
+An incoming leak for $J$ has a star at some $j\in J$
+and its chosen pressure axis $i$ is outside $J$. The
+arrow $i\to j$ contradicts the source property.
+Apply Theorem~\ref{th:bristlebird} without deletions.
+
+For completeness, start with all vertices and take a
+smallest source set. It induces a strongly connected
+graph: otherwise the complement inside it of a
+nonempty proper successor-closed subset would itself
+be a smaller source set. The same proof works starting
+in any source set.
+\end{proof}
+
+In fact, if some rows are discarded before the
+choices, any source set has all its leaks among the
+discarded rows. Hence both prices of
+Theorem~\ref{th:rosyfinch} apply directly to the
+discarded products and individual rows. This argument
+uses only one arrow fan per surviving row and does not
+assume independence of different components.
+
+The graph here is defined by pressure on four-entry
+lines of the original mark counts. The earlier
+projection graph, defined by changes of projected
+activity, is a different graph.
