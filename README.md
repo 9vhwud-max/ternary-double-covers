@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维的动态切割与分裂深度判据](Ternary/SkatebirdTransport.lean)**：在每个窗口给未标记盒自由选择是否转发，得到 $6\cdot4^d\le3\cdot2^d m+C$。只计能在同一窗口到达分裂出口的共同侧；若不存在这样的路径，平均度上限可放宽到八。另一条不限制共同侧的判据：最大度至多六、七、八时，平均度上限分别为 $225/44$、$3328/653$、$422/83$。这些仍是**充分条件**。[动态通路](paper/reedwarbler.tex) · [精确分布](paper/striatedfinch.tex) · [Lean 数值证明](Ternary/WhipbirdExamples.lean)
+
 **[平均交叠度不超过五的判据](Ternary/FlowerpiercerDegree.lean)**：任意维数均有 $9\cdot2^d\le 2e+4m$，其中 $e$ 按出现次数统计相交盒对。任何反例都需满足 $2e\ge5m+9$。若混合边至多共享 $k$ 个完全相同的双元素侧，充分平均度为 $5+3/(1+4k)$；任意 $d\ge1$ 可取 $k=d-1$。**尚未得到对所有覆盖的无条件证明。** [半价定理](paper/citrine.tex) · [七边证明](paper/flowerpiercer.tex) · [三角形与四环共享两个顶点](Ternary/TitmouseDouble.lean) · [熵插值](Ternary/SeedcrackerDepth.lean)
 
 **[平均度 4.8 的无附加条件判据](Ternary/BerrypeckerDegree.lean)**：$21\cdot2^d\le5e+9m$，其中 $e$ 为实际相交的盒对数，$m$ 为盒子数。五环上至多一条边会对相邻三角形的第三盒子产生歧义。结合定价，若混合边至多共享 $k$ 个相同双元素侧，充分平均度提高到 $24/5+48/(5(3+10k))$。[五环限制](paper/trumpeter.tex) · [求和](paper/berrypecker.tex) · [Lean](Ternary/BerrypeckerInterpolate.lean)
@@ -37,6 +39,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 相邻门槛的有理数混合（[附录 QB](paper/whipbird.tex)）
+
+用同一批窗口上的两个相邻截断值加权，得到有限个整数不等式。最大度不超过六、七、八时，平均度上限分别可取 $225/44$、$3328/653$ 和 $422/83$，与维数无关。[Lean](Ternary/WhipbirdExamples.lean)
+
+## 按有向交叠计算完整溢出分布（[附录 QA](paper/striatedfinch.tex)）
+
+深度为 $r$ 的交叠在所有自身标记窗口上，恰有 $X_{bc}$ 倍的二项计数。删除全为字母的一项，就得到未标记端点的精确溢出费用；不假设不同交叠相互独立。[Lean](Ternary/StriatedfinchTail.lean)
+
+## 只用最大度与平均度的判据（[附录 PZ](paper/swamphen.tex)）
+
+交叠单元在各起点盒中构成二进分割。用少一个单元的严格部分和证明有向深度至多为起点度数减一。特别地，最大度至多六且平均度至多 $56/11$ 时，在任意维都有 $m\ge 2^d$。[Lean](Ternary/SwamphenDegree.lean)
+
+## 用分裂深度代替共享侧上限（[附录 PY](paper/broadwing.tex)）
+
+设有向交叠在起点盒内的余维至多 $k+1$，则平均度至多 $5+3/(1+8k)$ 即可推出猜想中的下界，不限制共享双元素侧的数量。超出深度上限时还有显式的溢出费用判据。[Lean](Ternary/BroadwingLift.lean)
+
+## 只在非空窗口为未标记端点付费（[附录 PX](paper/coppersmith.tex)）
+
+在非空窗口全部转发，空窗口全部关闭。共同的双元素侧免计费，未标记端点至少损失一个可见分裂；可收费的未标记端点总数不超过 $2T(2e+4m)-18V$。[Lean](Ternary/CoppersmithSpare.lean)
+
+## 同窗联合可达费用（[附录 PW](paper/reedwarbler.tex)）
+
+单端到达只有在同一窗口中经未标记顶点、沿共享同一双元素侧的边，确实能够抵达分裂出口时才付附加费。[Lean](Ternary/ReedwarblerCongestion.lean)
+
+## 只计真正可达的共享侧（[附录 PV](paper/bronzeeye.tex)）
+
+对每笔单端到达，只有能沿正容量通道到达深度至少二的分裂出口的共享轴才计费。若不存在这样的路径，平均度至多八即足够，不再限制共享轴总数。[Lean](Ternary/BronzeeyeThreshold.lean)
+
+## 把全局费用化成割容量（[附录 PU](paper/crestedlark.tex)）
+
+定价拆成无法消去的交叠熵与非负网络割。供给、通道和出口只用实际盒对的交叠数据计算。[Lean](Ternary/CrestedlarkBill.lean)
+
+## 不用遍历窗口的二元定价（[附录 PT](paper/mangotree.tex)）
+
+每个盒子每条轴只需一个开关。相同双元素侧的费用是二乘二表，不同侧的双元素端报价只取 $X$ 或 $T/2$。[Lean](Ternary/MangotreeGlobal.lean)
+
+## 交叠图上的逐窗换边（[附录 PS](paper/skatebird.tex)）
+
+每个压力轴的三个子窗合计至少产生六次割边计费；未标记顶点可按轴、按窗口独立选择是否中转。[Lean](Ternary/SkatebirdTransport.lean)
 
 ## 混合边熵估计与七边费用结合（[附录 PR](paper/seedcracker.tex)）
 
@@ -2907,7 +2949,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16555 个声明的公理依赖。14170 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，500 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1088 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16691 个声明的公理依赖。14290 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，503 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1100 个仅用 `propext`，11 个仅用 `Quot.sound`，616 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2934,6 +2976,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix QB](paper/whipbird.tex) checks [rational caps for maximum degrees six to eight](Ternary/WhipbirdExamples.lean).
+
+[Appendix QA](paper/striatedfinch.tex) computes [the exact binomial exposure tail](Ternary/StriatedfinchTail.lean).
+
+[Appendix PZ](paper/swamphen.tex) uses [dyadic subtotals to bound depth by physical degree](Ternary/SwamphenDegree.lean).
+
+[Appendix PY](paper/broadwing.tex) gives [a degree criterion with a splitting-depth cap](Ternary/BroadwingShallow.lean).
+
+[Appendix PX](paper/coppersmith.tex) proves [the budget for nonempty rows](Ternary/CoppersmithSpare.lean).
+
+[Appendix PW](paper/reedwarbler.tex) demands [a simultaneous marked path and exit](Ternary/ReedwarblerCongestion.lean).
+
+[Appendix PV](paper/bronzeeye.tex) restricts [the shared-side test to routes with a positive exit](Ternary/BronzeeyeThreshold.lean).
+
+[Appendix PU](paper/crestedlark.tex) writes the tariff as [a fixed entropy plus cut capacity](Ternary/CrestedlarkBill.lean).
+
+[Appendix PT](paper/mangotree.tex) computes [the exact static switch tariff](Ternary/MangotreeGlobal.lean) from physical edge data.
+
+[Appendix PS](paper/skatebird.tex) allows [arbitrary relays](Ternary/SkatebirdTransport.lean) in the three omission cuts of each child.
 
 [Appendix PR](paper/seedcracker.tex) gives the [entropy interpolation](Ternary/SeedcrackerDepth.lean) with the seven-window price.
 

@@ -1,0 +1,48 @@
+\clearpage
+\section{An entropy term and a cut with nonnegative capacities}\label{app:crestedlark}
+
+There is an exact way to separate what can be
+optimized in Appendix~\ref{app:mangotree}. Use one
+network per axis. Put $b$ on the source side if its
+bit is one. All capacities below are in doubled units.
+On a physical edge use $X,X',Y,U$ as before.
+\begin{itemize}
+\item For a shared pair add arcs from the source to
+$b,c$ of capacities $2(X'-Y),2(X-Y)$ respectively,
+and an undirected edge between them of capacity
+$2(T-X-X'+Y)$.
+\item For a pair at $b$ which is not shared identically,
+add an arc from $b$ to the sink of capacity $T-2X$.
+Apply this independently at $c$.
+\end{itemize}
+Repeated arcs add. Put $B$ equal to the total cut
+capacity over the axes and $H=\sum_{bc}H_{bc}$ as in
+Appendix~\ref{app:turnstone}.
+
+\begin{theorem}\label{th:crestedlark}
+Every choice of cuts gives
+\[
+ 12V\le6Tm+2H+B\le T(8m+e)+B .
+\]
+In particular $Te+B\le4Tm$ suffices for $m\ge T$.
+\end{theorem}
+\begin{proof}
+$X-Y$ and $X'-Y$ count marks of the edge at exactly
+the indicated end. The third count $T-X-X'+Y$
+counts edge marks at neither end. This proves
+nonnegativity and also gives a direct check of the
+four entries of the shared-side table: doubling
+each entry gives precisely the cut cost.
+
+At a split pair end the directed depth is positive.
+By Appendix~\ref{app:saltator}, $2X\le T$. The
+doubled quote is $2X$ plus the cost of the exit arc.
+Summing these fixed terms gives $2H$. Apply
+Appendix~\ref{app:mangotree} and
+$4H\le4Tm+2Te$ from Appendix~\ref{app:turnstone}.
+\end{proof}
+
+In particular one need not pay a shared-side penalty
+where the source and all positive exits are separated
+by zero capacity. The all-zero cut alone gives the
+older $2\sum_{bc}h(b,c)U_{bc}$.

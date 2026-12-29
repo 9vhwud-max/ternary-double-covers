@@ -1302,6 +1302,125 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def whipbird():
+    from math import comb
+    from fractions import Fraction
+    def f(r,k):
+        return sum(comb(r,j)*max(0,j-k) for j in range(r))
+    for delta,k,p,q,a,b,l,h in [(6,3,7,0,6,2,225,44),(7,3,20,64,84,21,3328,653),(8,4,19,9,28,7,422,83)]:
+        w=p+q
+        z=p*k+q*(k+1)
+        for r in range(delta):
+            assert w*r+p*f(r,k)+q*f(r,k+1)<=a+b*(1<<r)
+        assert Fraction(3*w+10*z-a,2*z+b)==Fraction(l,h)
+    print("Appendix QB: fractional caps and three finite depth certificates")
+
+
+def striatedfinch():
+    from math import comb
+    for r in range(12):
+        counts=[0]*(r+1)
+        for mask in range(1<<r):
+            counts[mask.bit_count()]+=1
+        assert counts==[comb(r,j) for j in range(r+1)]
+        for k in range(r+2):
+            assert sum(max(0,x.bit_count()-k) for x in range((1<<r)-1))==sum(comb(r,j)*max(0,j-k) for j in range(r))
+    print("Appendix QA: the exact exposure distribution and the deleted top term")
+
+
+def swamphen():
+    from itertools import combinations_with_replacement
+    for q in range(8):
+        for terms in combinations_with_replacement([1<<j for j in range(10)],q):
+            t=sum(terms)
+            if t<512: assert ((512-t)<<q)>=512
+            if t==512: assert all((u<<(q-1))>=512 for u in terms)
+    print("Appendix PZ: a maximum-six and average-56/11 degree test")
+
+
+def broadwing():
+    for k in range(18):
+        assert 2*(4+20*k)==5*(1+8*k)+3
+        for r in range(17):
+            for j in range(r):
+                assert j<=k+max(0,j-k)
+                if r<=k+1: assert j<=k
+    print("Appendix PY: an average degree test from exposed splitting depth")
+
+
+def coppersmith():
+    for n in range(2,22,2):
+        for j in range(1,40,2):
+            if 2*j>=n:
+                assert 2*j-n<=2*(j+4*n-9)
+    for r in range(12):
+        for mask in range(1<<r):
+            assert mask.bit_count()+(mask+1<1<<r)<=r
+    print("Appendix PX: the budget for exposed splits on nonempty rows")
+
+
+def reedwarbler():
+    from itertools import product
+    for a,b,o,p in product(range(2),repeat=4):
+        if a*o or b*p or (not a and not b and o!=p): continue
+        assert (int(not o)^int(not p))==a*(1-b)*p+b*(1-a)*o
+    print("Appendix PW: a dynamic entropy price using only simultaneous routes and exits")
+
+
+def bronzeeye():
+    from itertools import combinations
+    n=4
+    edges=list(combinations(range(n),2))
+    for mask in range(1<<len(edges)):
+        links=[e for j,e in enumerate(edges) if mask>>j&1]
+        for out in range(1<<n):
+            route=out
+            for _ in range(n):
+                for i,j in links:
+                    if route>>i&1 or route>>j&1: route|=1<<i|1<<j
+            assert route&out==out
+            assert all(not ((route>>i^route>>j)&1) for i,j in links)
+    print("Appendix PV: average degree eight with no positive arrival-to-exit route")
+
+
+def crestedlark():
+    from itertools import product
+    for u,v,z in product(range(8),repeat=3):
+        for p,q in product(range(2),repeat=2):
+            a=v*(1-p)+u*(1-q)+z*(p!=q)
+            assert a==((u+v,v+z),(u+z,0))[p][q]
+    for r in range(1,90):
+        assert (2**r-2)>=0 and 4*r<=4+2**r
+    print("Appendix PU: an exact decomposition into fixed entropy and nonnegative cut capacity")
+
+
+def mangotree():
+    from itertools import product
+    for w in range(1,11):
+        for j,u,v in product(range(w+1),repeat=3):
+            if j+u+v>w: continue
+            x,y=j+u,j+v
+            left=set(range(x)); right=set(range(j))|set(range(x,x+v))
+            for p,q in product(range(2),repeat=2):
+                a,b=(set(range(w)) if p else left),(set(range(w)) if q else right)
+                assert len(a^b)==((x+y-2*j,w-x),(w-y,0))[p][q]
+    print("Appendix PT: the exact two-bit tariff for routing at all physical edges")
+
+
+def skatebird():
+    from itertools import combinations
+    for n in range(1,6):
+        edges=list(combinations(range(n),2))
+        for mask in range(1<<len(edges)):
+            deg=0
+            for k,(a,b) in enumerate(edges):
+                if mask>>k&1: deg^=(1<<a)|(1<<b)
+            for cut in range(1<<n):
+                crosses=sum((mask>>k)&((cut>>a)^(cut>>b))&1 for k,(a,b) in enumerate(edges))
+                assert crosses%2==(cut&deg).bit_count()%2
+    print("Appendix PS: six crossing units per pressured line with arbitrary unmarked relays")
+
+
 def seedcracker():
     from fractions import Fraction
     for k in range(128):
@@ -14734,6 +14853,16 @@ if __name__ == "__main__":
     titmouse()
     flowerpiercer()
     seedcracker()
+    skatebird()
+    mangotree()
+    crestedlark()
+    bronzeeye()
+    reedwarbler()
+    coppersmith()
+    broadwing()
+    swamphen()
+    striatedfinch()
+    whipbird()
     linnet()
     kestrel()
     sora()

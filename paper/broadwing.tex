@@ -1,0 +1,42 @@
+\clearpage
+\section{A cap on exposed splitting depth}\label{app:broadwing}
+
+Retain the incidence entropy $H$ and the spare count
+$\ell$ from Appendix~\ref{app:coppersmith}. For an
+integer $k\ge0$, compute the following overflow, over
+both orientations of physical edges:
+\[
+ O_k=\sum_{(b,c)}\ \sum_{\substack{y:\ bc\text{ marked}\\ b\text{ unmarked}}}
+                      (D_{bc}(y)-k)_+ .
+\]
+Here the extra sum on empty rows is intentional.
+
+\begin{theorem}\label{th:broadwing}
+Every exact double cover satisfies
+\begin{align*}
+ 6V&\le 3Tm+H+O_k+k\ell,\\
+ (12+36k)V&\le T\big((8+16k)m+(1+8k)e\big)+2O_k .
+\end{align*}
+If every directed depth on a physical edge is at
+most $k+1$, average degree at most $5+3/(1+8k)$
+suffices for $m\ge T$. There is no bound required
+on the number of shared pair sides.
+\end{theorem}
+\begin{proof}
+On a nonempty row, each marked end costs at most
+its directed depth. Over the rows these charges sum
+to at most $H$. For each unmarked end charge $k$
+plus the overflow. This gives the first bound.
+
+Double the bound and use $4H\le4Tm+2Te$. Then
+add $2k$ times the second inequality of
+Theorem~\ref{th:coppersmith} and cancel $2k\ell$.
+Under the depth hypothesis $O_k=0$: an unmarked
+end loses at least one split. Now
+$(1+8k)e\le(4+20k)m$ gives the assertion.
+\end{proof}
+
+The overflow version allows exceptions whenever
+$2O_k\le T((4+20k)m-(1+8k)e)$. Depth measures the
+codimension of the physical intersection inside
+one end, not the size of the whole box.

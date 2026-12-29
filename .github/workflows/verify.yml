@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14170
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14290
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2406,8 +2406,24 @@ jobs:
           grep -Fxq "'Ternary.Sittella.pairs_eq' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Sittella.sum_eq' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Treehunter.reverse_turn' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 16555
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 16555
+          grep -Fxq "'Ternary.Bronzeeye.shared' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Coppersmith.unequal_table' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Coppersmith.side_cost' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Coppersmith.next' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Crestedlark.multiply' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Crestedlark.resolution' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mangotree.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mangotree.letter_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Mangotree.common_only' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Mangotree.charge_table' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Reedwarbler.visible_rev' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Reedwarbler.clear' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Reedwarbler.propagate' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Striatedfinch.digits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Striatedfinch.first_step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Whipbird.loop_depth' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 16691
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 16691
 
   independent-checks:
     runs-on: ubuntu-latest

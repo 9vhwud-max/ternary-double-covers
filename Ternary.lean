@@ -504,10 +504,30 @@ import Ternary.GroundlarkOne
 import Ternary.TitmouseDouble
 import Ternary.FlowerpiercerDegree
 import Ternary.SeedcrackerDepth
+import Ternary.SkatebirdTransport
+import Ternary.MangotreeGlobal
+import Ternary.CrestedlarkBill
+import Ternary.BronzeeyeThreshold
+import Ternary.ReedwarblerCongestion
+import Ternary.CoppersmithEnds
+import Ternary.BroadwingShallow
+import Ternary.SwamphenDegree
+import Ternary.StriatedfinchTail
+import Ternary.WhipbirdExamples
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Whipbird.eight`: fractional caps and three finite depth certificates
+* `Ternary.Striatedfinch.spill_eq`: the exact exposure distribution and the deleted top term
+* `Ternary.Swamphen.six`: a maximum-six and average-56/11 degree test
+* `Ternary.Broadwing.degree`: an average degree test from exposed splitting depth
+* `Ternary.Coppersmith.spare_budget`: the budget for exposed splits on nonempty rows
+* `Ternary.Reedwarbler.degree_bound`: a dynamic entropy price using only simultaneous routes and exits
+* `Ternary.Bronzeeye.forced`: average degree eight with no positive arrival-to-exit route
+* `Ternary.Crestedlark.confirm`: an exact decomposition into fixed entropy and nonnegative cut capacity
+* `Ternary.Mangotree.sufficient`: the exact two-bit tariff for routing at all physical edges
+* `Ternary.Skatebird.routing`: six crossing units per pressured line with arbitrary unmarked relays
 * `Ternary.Seedcracker.one`: an interpolated sufficient degree of five plus three over one plus four k
 * `Ternary.Flowerpiercer.heavy`: a sufficient average intersection degree of five
 * `Ternary.Titmouse.double_join`: two waived edges in the three-page configuration

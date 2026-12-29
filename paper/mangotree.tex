@@ -1,0 +1,47 @@
+\clearpage
+\section{Evaluating the cut without enumerating windows}\label{app:mangotree}
+
+Give each vertex $b$ a bit $r_{bi}$ for every pair
+coordinate $i$. Relay at every unmarked vertex with
+bit one and nowhere else. Write $X=X_{bc}$, $X'=X_{cb}$
+and $U=U_{bc}$ on a physical edge $bc$, as in
+Appendix~\ref{app:scaup}. Define $C_i(b,c)$ as follows.
+\begin{itemize}
+\item On differing sides add a quote for each pair end:
+$X$ at $b$ if its bit is zero, $T/2$ if one (likewise
+with $X'$ at $c$). Singletons contribute nothing.
+\item On identical pair sides use this table, with the row
+given by $r_{bi}$ and column by $r_{ci}$:
+\[
+ \begin{array}{c|cc}
+       &0&1\\\hline
+     0 & U & T-X\\
+     1 & T-X' & 0
+ \end{array}
+\]
+\item On two singleton sides take zero.
+\end{itemize}
+
+\begin{theorem}\label{th:mangotree}
+For every exact double cover and every layout of bits,
+\[
+           6V\le 3Tm+\sum_{bc\in E}\sum_i C_i(b,c) .
+\]
+Thus a table sum at most $3Tm$ proves $m\ge T$.
+\end{theorem}
+\begin{proof}
+Evaluate the cost of Appendix~\ref{app:skatebird}.
+On different sides each transmitting pair end
+pays separately. The marked end already forces
+a letter, giving $X$ or $X'$. When relaying,
+the intersection side is a singleton, so exactly half
+the $T$ edge marks have a letter there.
+
+On identical pair sides every edge mark has a
+letter. Both ends are tested by the same cut, so
+only disagreement pays. With no relay this costs $U$,
+and with one relay it costs exactly the number of edge
+marks not marking the other end. With two relays
+it costs zero. These are identities, not bounds.
+The Lean statement doubles every entry to use integers.
+\end{proof}

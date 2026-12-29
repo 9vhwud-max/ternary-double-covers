@@ -1,0 +1,46 @@
+\clearpage
+\section{Paying for unmarked ends only on nonempty rows}\label{app:coppersmith}
+
+On a marked edge $bc$ at $y$, let $D_{bc}(y)$ count
+directed splits at $b$ exposed at a letter. Here a
+split is an axis where $b$ has a pair and $c$ does not
+have that same pair. Write $r_{bc}$ for their total
+number, including stars. We have
+\[
+  D_{bc}(y)+[b\text{ unmarked at }y]\le r_{bc}.
+\]
+Indeed on an edge mark, $b$ can fail to mark only
+at a split where it sees a star: on a shared pair
+a letter inside the pair is forced, and a singleton
+side of $b$ always meets the window once.
+
+\begin{theorem}\label{th:coppersmith}
+With $J_y$ the number of marked edges, put
+$\ell=\sum_{y:N(y)>0}(2J_y-N(y))$. Then
+\[
+ 6V\le 3Tm+
+ \sum_{y:N(y)>0}\ \sum_{bc\text{ marked at }y}
+                   (D_{bc}(y)+D_{cb}(y)),
+ \qquad
+ 18V+\ell\le 2T(2e+4m).
+\]
+\end{theorem}
+\begin{proof}
+In Appendix~\ref{app:skatebird} relay at every
+unmarked vertex on nonempty rows, and nowhere on
+empty rows. A shared pair never separates, a split
+pays once at its end if exposed, and an empty row
+pays nothing.
+
+Each marked vertex has degree one in the marked
+graph, so $\ell$ counts exactly the remaining
+end incidences on nonempty rows. There $N\ge2$,
+so $2J-N\le2(J+4N-9)$. The right side is at
+most twice the sum of the boundary, four refunds
+and the positive-part surplus on that row.
+Sum and use Theorem~\ref{th:flowerpiercer}.
+\end{proof}
+
+The two estimates use the very same rows. In
+particular, the many unmarked ends on a thin
+triangle never enter the second bill.

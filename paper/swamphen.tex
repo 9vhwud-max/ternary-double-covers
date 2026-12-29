@@ -1,0 +1,47 @@
+\clearpage
+\section{An average and maximum degree test}\label{app:swamphen}
+
+Instead of counting split axes we can work entirely
+with degrees in the physical graph on occurrences.
+For a fixed $b$, its neighbors partition it into
+cells of fractions $X_{bc}/T=2^{-r_{bc}}$.
+Indeed for each window marking $b$, exactly one
+other occurrence gives a marked edge at $b$.
+
+\begin{lemma}\label{lem:swamphen}
+A proper subtotal of at most $q$ of these fractions
+is at most $1-2^{-q}$. Hence
+$r_{bc}\le\deg(b)-1$ on every oriented edge.
+\end{lemma}
+\begin{proof}
+Induct on $q$ starting from zero. If all the terms
+have depth at most $q$, the subtotal is a multiple
+of $2^{-q}$ and is strictly below one. Otherwise
+delete a term of depth greater than $q$. By induction
+the remaining subtotal is at most $1-2^{1-q}$;
+putting back at most $2^{-q}$ proves the bound.
+Delete the specified cell $bc$ from the full
+partition to get the second assertion.
+\end{proof}
+
+\begin{theorem}\label{th:swamphen}
+For any nonnegative integer $k$ one has
+\[
+  \Delta\le k+2,\qquad
+  \frac{2e}{m}\le5+\frac3{1+8k}
+  \quad\Longrightarrow\quad m\ge T ,
+\]
+where $\Delta$ is the maximum degree.
+For instance maximum degree at most six and
+average degree at most $56/11$ suffice.
+\end{theorem}
+\begin{proof}
+The lemma gives directed depth at most $k+1$.
+Apply Theorem~\ref{th:broadwing}; put $k=4$
+for the numerical assertion.
+\end{proof}
+
+The proof uses no tree representation of the
+partition and allows repeated boxes. In particular
+the removed cell is specified by its occurrence,
+not just its box value.

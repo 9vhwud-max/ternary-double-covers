@@ -1,0 +1,49 @@
+\clearpage
+\section{Switching on the actual intersection graph}\label{app:skatebird}
+
+Write $T=2^d$, $V=4^d$. For every coordinate $i$
+and every window $y$ with a letter there, take
+the graph of marked intersections at $y$ from
+Section~\ref{sec:cometind}. For each omission $v$,
+select all marked vertices having side $\A\setminus\{v\}$
+at $i$ and any subset of the unmarked vertices
+with that side. Use one decision per box value,
+independently for every $(i,y)$. Charge one unit
+for each marked edge crossing this cut, adding over
+all three cuts, all letters, all axes and all windows
+without counting any $(i,y)$ twice. Let $C$ be the result.
+
+\begin{theorem}\label{th:skatebird}
+Every such switching rule on an exact double cover gives
+\[
+                 6V\le 3Tm+C .
+\]
+In particular, it suffices to find switches of total
+cost at most $3Tm$.
+\end{theorem}
+\begin{proof}
+In a cut of any graph the crossing count has the
+same parity as the number of odd-degree vertices
+on one side. Here the odd-degree vertices are the
+marked ones. Switching at the others cannot
+change this parity.
+
+Take a pressure axis $i$ on an unmarked row $x$,
+as in Appendix~\ref{app:weka}. In each of the three
+omission classes an odd number of boxes mark the
+projection off $i$. At the child $y$ with letter $k$,
+those in each class $v\ne k$ remain marked, with
+no new marks in either class. Each of these two
+cuts therefore has an odd crossing count.
+The three children pay at least six together.
+
+For a given $i$, the children of distinct star parents
+are disjoint. Summation even pays six per pressure
+axis, whereas every unmarked row needs only one.
+The other rows have $N\ge2$ and hence cost at least
+six in $3N$. Sum using $\sum_yN(y)=Tm$.
+\end{proof}
+
+In contrast to a cut fixed on the whole physical graph,
+the choice of relays here may depend on all the letters,
+all the stars, and all the currently marked edges.

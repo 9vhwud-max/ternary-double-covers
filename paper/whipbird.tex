@@ -1,0 +1,48 @@
+\clearpage
+\section{Fractional caps with finite depth checks}\label{app:whipbird}
+
+For nonnegative integers $k,p,q$ let $w=p+q>0$,
+$z=pk+q(k+1)$ and
+\[
+ G(r)=wr+pF_k(r)+qF_{k+1}(r).
+\]
+We are mixing caps to realize the rational cap $z/w$.
+
+\begin{theorem}\label{th:whipbird}
+Every double cover satisfies
+\[
+ (6w+18z)V\le T((3w+8z)m+4ze)+
+                 \sum_{(b,c)}X_{bc}G(r_{bc}).
+\]
+Suppose $\Delta\le D+1$ and $G(r)\le A+B2^r$
+for $0\le r\le D$. Then
+\[
+       (4z+2B)e+Am\le(3w+10z)m
+       \quad\Longrightarrow\quad m\ge T.
+\]
+\end{theorem}
+\begin{proof}
+Add the first bound of Theorem~\ref{th:broadwing}
+at caps $k,k+1$ with coefficients $p,q$. Substitute
+the exact tail from Theorem~\ref{th:striatedfinch}
+and use $\ell\le2T(2e+4m)-18V$.
+
+By Lemma~\ref{lem:swamphen} the depth check applies
+to every end. As $\sum_{(b,c)}X_{bc}=Tm$ and
+$2^{r_{bc}}X_{bc}=T$, the last sum is at most
+$T(Am+2Be)$. The stated condition completes the proof.
+\end{proof}
+
+Here are three certificates, verified by the Lean
+kernel using the subset recursion. The last column
+gives a sufficient upper bound on average degree.
+\[
+\begin{array}{c|rrr|rr|c}
+\Delta\text{ at most}&k&p&q&A&B&2e/m\\\hline
+6&3&7&0&6&2&225/44\\
+7&3&20&64&84&21&3328/653\\
+8&4&19&9&28&7&422/83
+\end{array}
+\]
+These checks count only depths. They do not enumerate
+covers or require a restriction on dimension.

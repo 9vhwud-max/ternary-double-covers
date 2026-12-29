@@ -1,0 +1,46 @@
+\clearpage
+\section{Routes on a single common window}\label{app:reedwarbler}
+
+The static test allows different edges of a route to
+be witnessed on different windows. We can require
+simultaneity throughout. Fix a row $y$ and a letter
+axis $i$. Use only edges marked at $y$. Say an
+unmarked vertex $b$ is open if, travelling through
+unmarked vertices on edges sharing its pair side at
+$i$, one can reach a vertex with an edge splitting
+that pair. The final edge may lead to a marked vertex.
+Zero intermediate steps are allowed.
+
+For each marked edge $bc$ with $c$ marked and $b$
+unmarked count the axes where they have the identical
+pair side and $b$ is open. Let $R$ be the sum of
+these counts over all such arrivals on all windows.
+
+\begin{theorem}\label{th:reedwarbler}
+With $H$ the incidence entropy of
+Appendix~\ref{app:crestedlark}, every exact double
+cover satisfies
+\[
+ 6V\le3Tm+H+R,\qquad
+ 12V\le T(8m+e)+2R .
+\]
+\end{theorem}
+\begin{proof}
+Use Appendix~\ref{app:skatebird}, relaying at all
+unmarked vertices which are not open. At a marked
+edge splitting a pair the corresponding end transmits
+only if marked: otherwise that edge is already an exit.
+This gives the fixed charge $H$ since every marked end
+requires letters on all its pair axes.
+
+On a marked edge sharing a pair, two unmarked ends
+have identical openness by the one-step extension
+of a route. Two marked ends always transmit. Thus
+an edge can cost one only if exactly one end is marked,
+and then it does so precisely when the other end is open.
+That is the stated $R$. Apply the entropy tangent again.
+\end{proof}
+
+All stars, all letters, the arriving mark, the silent
+links and the exit must coexist in one actual row.
+No independence of their supports is used.

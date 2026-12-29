@@ -1,0 +1,45 @@
+\clearpage
+\section{The complete exposure distribution on an edge}\label{app:striatedfinch}
+
+The overflow in Appendix~\ref{app:broadwing} can be
+evaluated exactly from the directed depths, without
+listing windows. For a test function $g$ on the
+nonnegative integers define
+\[
+ C_0(g)=g(0),\qquad C_{r+1}(g)=C_r(g)+C_r(g(1+\cdot)).
+\]
+This is the sum of $g(|S|)$ over subsets of $r$ elements.
+
+\begin{theorem}\label{th:striatedfinch}
+For each ordered physical edge $(b,c)$, put $r=r_{bc}$.
+Then
+\[
+ \sum_{y:\ bc\text{ marked}}g(D_{bc}(y))=X_{bc}C_r(g).
+\]
+In particular define
+$F_k(r)=\sum_{j=0}^{r-1}\binom{r}{j}(j-k)_+$.
+The exact overflow is
+\[
+             O_k=\sum_{(b,c)}X_{bc}F_k(r_{bc}).
+\]
+\end{theorem}
+\begin{proof}
+Prefix one coordinate of an intersecting pair of boxes.
+On a directed split, the intersection side is a
+singleton. Its two marking choices are the star and the
+unique letter. Only the latter increments the exposed
+count. The multiplier of $X$ is one, so this is precisely
+the recursion for $C$. On a nonsplit both choices
+preserve the count and $X$ doubles. Start with one
+choice at depth zero in the empty product.
+
+On an edge mark, $b$ itself marks precisely when all
+$r$ splits have letters. This is the one top term
+$j=r$, which must be deleted, not the whole contribution
+at the cutoff $k$. Apply the first identity with
+$g(j)=(j-k)_+$ for $j\ne r$, zero at $r$.
+\end{proof}
+
+This count is for each individual intersection;
+no independence between different edges, or between
+exposure and the event $N>0$, is assumed.

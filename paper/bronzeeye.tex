@@ -1,0 +1,45 @@
+\clearpage
+\section{Charge only reachable shared sides}\label{app:bronzeeye}
+
+In the network of Appendix~\ref{app:crestedlark}, a vertex
+has a route at $i$ if it can follow zero or more positive
+undirected edges to a vertex with a positive exit to the
+sink. The latter must split at $i$ on an intersection
+of directed depth at least two. Write
+\[
+ a_{bc}=X_{cb}-Y_{bc},\qquad
+ k_{bc}=\#\{i:\ b_i=c_i\text{ is a pair and }b
+                  \text{ has a route at }i\}.
+\]
+This is directed: $b$ receives $a_{bc}$ arrivals from $c$.
+
+\begin{theorem}\label{th:bronzeeye}
+It is valid to take
+$B=2\sum_{bc\in E}(k_{bc}a_{bc}+k_{cb}a_{cb})$
+in Theorem~\ref{th:crestedlark}.
+If $k_{bc}\le k$ whenever $a_{bc}>0$, then
+\[
+          (1+4k)e\le (4+10k)m \quad\Longrightarrow\quad m\ge T .
+\]
+In particular, average degree at most eight suffices
+if no positive arrival has a route along a shared side,
+regardless of the number of such sides.
+\end{theorem}
+\begin{proof}
+Put every vertex with no route on the source side.
+No positive exit crosses, since it is already a route.
+On a positive undirected edge the existence of a route
+is identical at both ends, so this edge cannot cross
+either. Exactly the stated source charges remain.
+
+As $a_{bc}+a_{cb}=U_{bc}$, this gives
+$B\le 2k(S+2W)$ by Appendix~\ref{app:scaup}.
+Add $2k$ times Theorem~\ref{th:flowerpiercer}
+to the resulting inequality, exactly as in
+Appendix~\ref{app:seedcracker}.
+\end{proof}
+
+All routes are inside the given physical graph; the
+test makes no independence assumption. It weakens
+the earlier restriction because $k_{bc}\le h(b,c)$
+and $a_{bc}>0$ requires $U_{bc}>0$.
