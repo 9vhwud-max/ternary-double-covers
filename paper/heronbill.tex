@@ -1,0 +1,48 @@
+\clearpage
+\section{A constant gain for connected intersection graphs}\label{app:heronbill}
+
+Put $E_r=\sum_{b\ {\rm in\ closed\ classes}}(r-n_b)_+$.
+The new condition below does not involve the maximum
+degree, any higher moment, or a distance cutoff.
+
+\begin{theorem}\label{th:heronbill}
+Every exact double cover satisfies
+\[
+                  756T\le326m+170e+E_{11}.
+\]
+Thus $170e+E_{11}\le430m$ gives $m\ge T$. In
+particular, if the intersection graph is connected,
+or if all key classes are open, then
+\[
+             \frac{2e}m\le\frac{86}{17}
+                     \quad\Longrightarrow\quad m\ge T .
+\]
+\end{theorem}
+\begin{proof}
+Use $w(n)=(r-n)_+$ satisfying the price conditions
+of Lemma~\ref{lem:redshank}. Since
+$rm\le\sum_b(n_b+w_b)+E_r$, the degree identity
+and that lemma imply
+\[
+        Trm\le T(m+2e+E_r)+kR .
+\]
+By Lemma~\ref{lem:redhead} and
+Theorem~\ref{th:flowerpiercer},
+$27V+R\le3T(2e+4m)$. Eliminate $R$ and obtain
+\[
+ 27kT+rm\le(1+12k)m+(1+3k)2e+E_r .
+\]
+Take $r=11,k=28$: $n(11-n)_+\le30$ with equality
+at five and six. This gives the first assertion.
+
+If all classes are open then $E_{11}=0$. In a
+connected graph any closed class must contain
+every vertex. In this case there are no mixed edges,
+so even average degree eight suffices by
+Theorem~\ref{th:frogmouth}.
+\end{proof}
+
+Connectivity here is on actual intersecting box
+occurrences, not on the directed graph of axes.
+Equal values cannot be separated by a component
+cut.

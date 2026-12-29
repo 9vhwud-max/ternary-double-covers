@@ -1302,6 +1302,117 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def kingeider():
+    from fractions import Fraction
+    for k in range(41):
+        assert 8+8*k+4+10*k==12+18*k
+        assert Fraction(2*(4+10*k),1+4*k)==5+Fraction(3,1+4*k)
+        assert 2*k*9+12==12+18*k
+    assert Fraction(86,17)<8
+    print("Appendix QW: connected ordinary graph at 86/17 and shared-side interpolation for mixed covers")
+
+
+def woodcreeper():
+    for r in range(21):
+        for q in range(21):
+            t=2**max(r,q)
+            x=t>>r; y=t>>q
+            slack=4*(x+y)+2*t-4*(r*x+q*y)
+            assert slack>=0
+            if r==q==0: assert slack==10*t
+    assert 2*(8*2+1)-10==2*12
+    print("Appendix QV: entropy tangent on mixed covers with zero added imbalance")
+
+
+def reedbunting():
+    for n in range(1,20):
+        for r in range(1,20):
+            assert (n+2)*max(r-n-2,0)<=n*max(r-n,0)+2*max(r-2,0)
+    assert 2*326+170+18-84==756
+    print("Appendix QU: exact mask cancellation for the class-size correction")
+
+
+def skuabird():
+    for t in range(1,21):
+        for s in range(t+1):
+            for p in range(t+1-s):
+                for e in range(s*(s-1)//2+1):
+                    if 9*t+p>2*(e+p)+4*(s+2*p): continue
+                    assert 2*e>=5*s+9*(t-s-p)
+    print("Appendix QT: average degree five on the ordinary part of a mixed cover")
+
+
+def snowbunting():
+    for i in range(6):
+        for z in range(15):
+            for s in range(0,10,2):
+                for w in range(5):
+                    n=2*i+s+2*w
+                    j=i+z+s+2*w
+                    if not n or j%2==0 or (z==1 and s<2): continue
+                    h=max(j+4*n-9-s-4*w,0)
+                    assert 18+2*j+2*s+8*w+2*h<=4*j+8*n
+    print("Appendix QS: full nonempty-row rebates, including the repeated-edge special case")
+
+
+def heronbill():
+    from fractions import Fraction
+    assert max(n*max(11-n,0) for n in range(80))==30
+    assert (27*28,1+12*28-11,2*(1+3*28))==(756,326,170)
+    assert Fraction(2*(756-326),170)==Fraction(86,17)
+    print("Appendix QR: a constant average-degree gain for connected intersection graphs")
+
+
+def redshank():
+    for n in range(1,101):
+        for r in range(int(n>1),20):
+            w=max(11-n,0)
+            assert n*w<=2**r+28
+    print("Appendix QQ: a dyadic discount for external neighbors in a nonsingleton class")
+
+
+def pochard():
+    from itertools import product
+    for keys in product(range(3),repeat=6):
+        sizes=[keys.count(k) for k in keys]
+        cost=[max(11-n,0) for n in sizes]
+        flow=[j%3 for j in range(len(keys))]
+        assert sum(cost[i]*sum(flow[j] for j,k in enumerate(keys) if k==v) for i,v in enumerate(keys))==sum(a*b*c for a,b,c in zip(sizes,cost,flow))
+    print("Appendix QP: an arbitrary weighting of open classes by their sizes")
+
+
+def mountainjay():
+    from itertools import combinations_with_replacement
+    for colors in combinations_with_replacement(range(3),2):
+        for k in range(3):
+            assert (colors.count(k)%2==1)==(k in colors and len(set(colors))>1)
+    print("Appendix QO: equivalence between open classes and nonzero parity at a point")
+
+
+def velvetwing():
+    from itertools import product
+    for n in range(1,3):
+        letters=list(product(range(3),repeat=n))
+        windows=list(product(range(4),repeat=n))
+        for k in range(1,1<<len(letters)):
+            sel=[x for j,x in enumerate(letters) if (k>>j)&1]
+            wt=sum(sum(all(a==3 or a==b for a,b in zip(w,x)) for x in sel)%2 for w in windows)
+            assert wt>=1<<n
+    print("Appendix QN: a full unit of crossing flow for each visible key class")
+
+
+def redhead():
+    from itertools import product
+    for s,t in product(range(1,7),repeat=2):
+        if s&t==0: continue
+        def mark(i): return set(k for k in range(3) if i>>k&1)|({3} if i.bit_count()==1 else set())
+        a=mark(s)&mark(s&t)
+        b=mark(t)&mark(s&t)
+        if s.bit_count()==t.bit_count(): assert a==b
+        else: assert len(a)+len(b)<=3*len(a^b)
+    print("Appendix QM: an imbalance budget for the flow across singleton-pattern classes")
+
+
 def knot():
     from fractions import Fraction
     from itertools import combinations
@@ -15001,6 +15112,17 @@ if __name__ == "__main__":
     smew()
     snowfinch()
     knot()
+    redhead()
+    velvetwing()
+    mountainjay()
+    pochard()
+    redshank()
+    heronbill()
+    snowbunting()
+    skuabird()
+    reedbunting()
+    woodcreeper()
+    kingeider()
     linnet()
     kestrel()
     sora()

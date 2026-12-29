@@ -1,0 +1,41 @@
+\clearpage
+\section{An entropy tangent that is exact on added pairs}\label{app:woodcreeper}
+
+Write $H_{bc}=r_{bc}X_{bc}+r_{cb}X_{cb}$ for the
+entropy contribution of an intersecting pair and
+$h_{bc}$ for its number of identical pair sides.
+Keep $U_{bc}$ for the imbalance. All three of
+$X_{bc},H_{bc},U_{bc}$ vanish on nonedges.
+
+\begin{theorem}\label{th:woodcreeper}
+Every mixed cover satisfies
+\[
+ 12V\le T(8s+e_A+12p)+2\sum_{bc\in E(A)}h_{bc}U_{bc}.
+\]
+\end{theorem}
+\begin{proof}
+For each edge define the tangent slack
+\[
+        D_{bc}=4(X_{bc}+X_{cb})+2T-4H_{bc}\ge0
+\]
+by Appendix~\ref{app:turnstone}. On a repeated
+pair both depths vanish and $X_{bc}=X_{cb}=T$,
+so $D_{bc}=10T$. In the duplicated cover $L$
+we can thus keep $D=\sum D_{bc}\ge10Tp$.
+The entropy inequality before discarding slack
+reads
+\[
+ 24V+D\le2T(8m+e)+4\sum_{bc\in E(L)}h_{bc}U_{bc}.
+\]
+The added pairs are isolated, with zero imbalance.
+In particular the sum on the right can be taken
+over $E(A)$, and the total imbalance is also
+unchanged. Insert $m=s+2p$, $e=e_A+p$, and the
+lower bound on $D$. Divide by two.
+\end{proof}
+
+Keeping only the degree rebate from
+Appendix~\ref{app:skuabird} would not suffice to
+interpolate the two estimates at no loss. The
+entropy calculation has its own independent
+slack on exactly the same added edges.

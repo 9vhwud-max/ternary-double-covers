@@ -1,0 +1,35 @@
+\clearpage
+\section{Which classes pay the full price?}\label{app:mountainjay}
+
+Call a key class open if some edge joins one of its
+occurrences to a different class. Otherwise it is
+closed. Members of a closed class form a whole
+connected component of the intersection graph,
+since the class itself is a clique.
+
+\begin{lemma}\label{lem:mountainjay}
+For a key class $A$ in an exact double cover,
+the following conditions are equivalent.
+\begin{enumerate}
+\item The class is open.
+\item Its mark count is odd on some point window.
+\item Its mark count is odd on some window.
+\end{enumerate}
+An open class has $R_A\ge T$, while a closed class
+has $R_A=0$.
+\end{lemma}
+\begin{proof}
+Take a physical edge $bc$ with $b$ in the class
+and $c$ outside. At any point in the intersection,
+the only two occurrences present are $b$ and $c$.
+Testing on that point counts exactly one member
+of the class. The second condition implies the third.
+By Lemma~\ref{lem:velvetwing} the third gives
+$R_A\ge T$, which excludes a closed class since
+all terms leaving it vanish.
+\end{proof}
+
+A single physical contact is enough, however small
+the intersection cell itself is. The conclusion
+concerns the aggregate flow of the entire class;
+it need not be supplied by that edge alone.

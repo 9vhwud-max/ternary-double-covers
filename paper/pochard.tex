@@ -1,0 +1,37 @@
+\clearpage
+\section{Weighting class sizes without representatives}\label{app:pochard}
+
+Write $n_b$ for the size of the key class
+containing $b$. Each occurrence is counted
+separately. For any weight $w$ on the positive
+integers put $w_b=w(n_b)$ if the class of $b$
+is open and $w_b=0$ otherwise.
+
+\begin{lemma}\label{lem:pochard}
+For every nonnegative integer weight $w$,
+\[
+           T\sum_b w_b
+              \le\sum_b n_b w(n_b)R_b.
+\]
+\end{lemma}
+\begin{proof}
+At every occurrence $a$ of an open class $A$
+charge $T w(n_a)$ against $w(n_a)R_A$ using
+Lemma~\ref{lem:mountainjay}. The inequality
+also holds in a closed class with left side zero.
+Sum and switch the two occurrence indices:
+\[
+ \sum_a w(n_a)\sum_{b:\,\mathrm{key}(b)=\mathrm{key}(a)}
+                                  R_b
+       =\sum_b n_b w(n_b)R_b.
+\]
+In fact the weights are constant within a class,
+so this operation just counts the number of copies
+of the same bill.
+\end{proof}
+
+The right side now uses only the individual flows
+of Appendix~\ref{app:redhead}. A weight decreasing
+in $n_b$ can be used to charge small classes, since
+large classes already contribute many edges inside
+their cliques.

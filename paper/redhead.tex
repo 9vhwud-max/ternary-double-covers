@@ -1,0 +1,40 @@
+\clearpage
+\section{Classes that forget the pair colours}\label{app:redhead}
+
+The key of a box is its tuple of sides with every
+pair replaced by a star and each singleton retained
+with its actual letter. Count occurrences throughout.
+Two boxes of equal key meet: any two pairs on a
+ternary alphabet have a common letter. Thus every
+class of equal keys forms a clique. A physical edge
+between different keys is precisely a mixed edge
+in the sense of Appendix~\ref{app:frogmouth}.
+
+Write $X_{bc},Y_{bc},U_{bc}$ as in
+Appendix~\ref{app:scaup}. Let $R_b$ be the sum of
+$X_{bc}$ over neighbors of different key. Put
+$R=\sum_b R_b$.
+
+\begin{lemma}\label{lem:redhead}
+On an edge of different keys,
+\[
+ X_{bc}+X_{cb}\le3U_{bc}.
+\]
+In particular $R\le3(S+2W)$.
+\end{lemma}
+\begin{proof}
+At a coordinate with a singleton on just one end,
+the singleton end marks both symbols that mark the
+intersection, while both endpoints mark only one.
+All remaining coordinates allow at least as many
+symbols for one end as for both. Hence at least one
+of $X_{bc},X_{cb}$ is at least $2Y_{bc}$ and the
+other is at least $Y_{bc}$. Substitute
+$U_{bc}=X_{bc}+X_{cb}-2Y_{bc}$ and sum.
+
+On an edge of equal key the two marked-end bits
+coincide at every window. Indeed at identical
+singletons the tests agree, and at two pair sides
+both ends require a letter to mark along with the
+intersection.
+\end{proof}

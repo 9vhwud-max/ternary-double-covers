@@ -1,0 +1,43 @@
+\clearpage
+\section{An average-degree-five test with arbitrary masks}\label{app:skuabird}
+
+Let $A,M$ be a mixed cover:
+$n_A+2n_M=2$ pointwise. Write $s=|A|$, $p=|M|$,
+$e_A=e(A)$ for the number of intersecting pairs
+of ordinary occurrences alone. No degree hypothesis
+is imposed on the masks.
+
+\begin{theorem}\label{th:skuabird}
+For every mixed cover,
+\[
+           9T\le 2e_A+4s+9p .
+\]
+Thus $2e_A\le5s$ implies $s+p\ge T$. A deficit
+$s+p+\delta\le T$ forces $2e_A\ge5s+9\delta$.
+\end{theorem}
+\begin{proof}
+First, in an arbitrary exact double cover, if
+$G\ge 2Tk$, Theorem~\ref{th:snowbunting} gives
+\[
+ 9T+k\le 2e+4m,\qquad
+ 27V+3Tk+R\le 3T(2e+4m).
+\]
+Using the latter estimate instead of its version
+without $k$ in Theorem~\ref{th:heronbill} gives
+\[
+       756T+84k\le326m+170e+E_{11}.
+\]
+
+Now duplicate every mask and keep every ordinary
+occurrence. This gives an exact double cover with
+$m=s+2p$. Each added pair forms an isolated edge:
+any third occurrence meeting it would give at least
+three hits at some point. Hence $e=e_A+p$.
+By Theorem~\ref{th:snowbunting}, $k=p$ is available.
+Apply the first inequality and cancel.
+\end{proof}
+
+Keeping the rebate is essential for the coefficient
+of $p$. Without it the same duplication gives ten
+rather than nine, which does not suffice when
+$s$ is small relative to $p$.

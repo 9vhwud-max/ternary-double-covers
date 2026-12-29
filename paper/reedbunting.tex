@@ -1,0 +1,43 @@
+\clearpage
+\section{Passing the class-size correction through the masks}\label{app:reedbunting}
+
+Compute $E_r(A)$ using only the ordinary list,
+including the test of whether a class is open.
+As before, $T=2^d$.
+
+\begin{theorem}\label{th:reedbunting}
+For any mixed cover,
+\[
+ 756T\le326s+170e_A+E_{11}(A)+756p .
+\]
+Thus a deficit $s+p+\delta\le T$ requires
+\[
+ 430s+756\delta\le170e_A+E_{11}(A).
+\]
+In particular if every ordinary class is open,
+$17e_A\le43s$ suffices to rule out a deficit.
+\end{theorem}
+\begin{proof}
+Adding boxes never increases the exemption of
+an old occurrence: a previously open class
+remains open, and class sizes can only increase.
+The two new occurrences of a repeated pair lie
+in a class of size at least two. Consequently
+in the duplicated list $L$ one has
+\[
+        E_r(L)\le E_r(A)+2(r-2)_+p .
+\]
+Apply the strengthened form from the proof of
+Theorem~\ref{th:skuabird} to $L$ with $k=p$.
+The coefficient of $p$ on the right, after
+cancelling the rebate, is
+\[
+           2\cdot326+170+18-84=756 .
+\]
+The remaining assertions follow by rearrangement.
+\end{proof}
+
+This argument does not use a bound on either the
+ambient dimension or the ratio $p/s$. It does
+not assume connectivity of the duplicated list;
+that list is typically disconnected.

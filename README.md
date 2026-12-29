@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[连通交叠图与任意掩码](Ternary/KingeiderConnected.lean)**：在 $n_A+2n_M=2$ 的混合覆盖中，只在普通盒 $A$ 中统计相交对 $e_A$。证明 $9\cdot2^d\le 2e_A+4|A|+9|M|$，所以普通盒平均度至多五时 $|A|+|M|\ge2^d$。若普通盒交叠图连通，平均度上限提高到 $86/17$，不要求最大度或二阶矩有界。一般情形还保留封闭类修正项，**未无条件解决原猜想**。[连通图](paper/heronbill.tex) · [掩码退费](paper/skuabird.tex) · [联合判据](paper/kingeider.tex)
+
 **[邻居对的共同支撑和度数二阶矩](Ternary/KnotLogarithmic.lean)**：在每个盒内，邻居交叠单元的分裂坐标集相差 $D$ 轴、另有 $w$ 轴固定相反字母，则共同标记数恰为 $2^{d-D-w}$。由此得到不要求最大度的充分条件：若边端平均度 $\sum_b\deg(b)^2/(2e)\le 1+2^{t-1}$ 且平均度至多 $5+7/(5+16t)$，则 $m\ge 2^d$。若每个盒的交叠划分都能递归二分，平均度上限可取 $26/5$；若每个盒的分裂集合直径都至多二，可取 $16/3$。[共同支撑](paper/beardedreedling.tex) · [递归二分](paper/fairywren.tex) · [任意阈值](paper/snowfinch.tex) · [二阶矩](paper/knot.tex)
 
 **[任意维的动态切割与分裂深度判据](Ternary/SkatebirdTransport.lean)**：在每个窗口给未标记盒自由选择是否转发，得到 $6\cdot4^d\le3\cdot2^d m+C$。只计能在同一窗口到达分裂出口的共同侧；若不存在这样的路径，平均度上限可放宽到八。另一条不限制共同侧的判据：最大度至多六、七、八时，平均度上限分别为 $225/44$、$3328/653$、$422/83$。这些仍是**充分条件**。[动态通路](paper/reedwarbler.tex) · [精确分布](paper/striatedfinch.tex) · [Lean 数值证明](Ternary/WhipbirdExamples.lean)
@@ -41,6 +43,50 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 混合覆盖的连通判据与共同侧插值（[附录 QW](paper/kingeider.tex)）
+
+若普通盒交叠图连通，平均度不超过 $86/17$ 即足够；若不同类的相交盒至多共享 $k$ 个相同双元素侧，平均度上限可取 $5+3/(1+4k)$。两个结论都允许任意多掩码，均为充分条件，**不等于任意维数的无条件证明**。[Lean](Ternary/KingeiderConnected.lean)
+
+## 熵估计对每个掩码也精确消账（[附录 QV](paper/woodcreeper.tex)）
+
+每对复制的掩码使熵切线多出 $10T$ 的余量，且不造成端点不平衡。因此 $12V\le T(8s+e_A+12p)+2\sum h_{bc}U_{bc}$，求和只涉及普通盒之间的交叠。[Lean](Ternary/WoodcreeperImbalance.lean)
+
+## 仅用普通盒计算封闭类费用（[附录 QU](paper/reedbunting.tex)）
+
+无需把掩码计入等价类。若混合反例短缺 $\delta$ 盒，则 $430s+756\delta\le170e_A+E_{11}(A)$。当普通盒的每个类都与其他类有交叠时，平均度上限可取 $86/17$。[Lean](Ternary/ReedbuntingMixed.lean)
+
+## 任意掩码数下的平均度五判据（[附录 QT](paper/skuabird.tex)）
+
+普通盒数为 $s$，掩码数为 $p$，普通盒间相交对数为 $e_A$。将掩码各复制一遍，每对都是孤立边，能退回完整的一份费用。因此 $9T\le2e_A+4s+9p$。若差 $\delta$ 盒，则必须有 $2e_A\ge5s+9\delta$。[Lean](Ternary/SkuabirdMixed.lean)
+
+## 完整保留非空窗口少用的边费用（[附录 QS](paper/snowbunting.tex)）
+
+将非空窗口未用的半单位价格全部保留。没有任何可能三角形顶点的边可退回至少两倍的首端标记数；两个完全相同的盒子组成的边至少退回 $2\cdot2^d$。[Lean](Ternary/SnowbuntingRepeated.lean)
+
+## 连通交叠图无须任何最大度或二阶矩假设（[附录 QR](paper/heronbill.tex)）
+
+设 $E_{11}$ 对闭类内每个盒子累加 $(11-n_b)_+$，其中 $n_b$ 是所在类的大小。任意双覆盖都满足 $756\cdot2^d\le326m+170e+E_{11}$。交叠图连通或所有类都开放时，平均度至多 $86/17$ 即足够。此处是实际盒子的无向交叠图，不是坐标之间的有向图。[Lean](Ternary/HeronbillConnected.lean)
+
+## 跨类邻居的整单位抵扣（[附录 QQ](paper/redshank.tex)）
+
+非单盒类里的盒子在本类已有邻居，任一跨类单元至多占它体积的一半。将这个二分折扣与实际度数合并，可把每个跨类邻居从加权账单中扣一次。[Lean](Ternary/RedshankFees.lean)
+
+## 按类大小加权，不需要选代表元（[附录 QP](paper/pochard.tex)）
+
+对每个开放类内的出现次数收费，交换两层求和顺序，就能把一整类的外流量转化为逐盒的加权费用；这允许按类大小自由定价。[Lean](Ternary/PochardWeighted.lean)
+
+## 只要有一个点接触别类，就必须支付全类的下限（[附录 QO](paper/mountainjay.tex)）
+
+跨类边上的任一点恰由两端覆盖，两端来自不同类。因此一类在某窗口有奇数个标记，当且仅当它有跨类边。即使接触区只含一点，全类向外的标记端点数也至少是 $2^d$。[Lean](Ternary/MountainjayClass.lean)
+
+## 非零类奇偶信号至少需要一个完整单位的跨类流量（[附录 QN](paper/velvetwing.tex)）
+
+若同类盒在某个窗口的标记数为奇数，则这样的窗口至少有 $2^d$ 个；每个窗口均要求一个本类已标记端点通过已标记边连向别类。[Lean](Ternary/VelvetwingFlow.lean)
+
+## 只忘记双元素侧的颜色（[附录 QM](paper/redhead.tex)）
+
+将单元素侧的位置和字母都相同的盒子归为一类。每一类都是团。跨类交叠的两端标记总数至多为单端标记数的三倍，这一界不依赖共同侧数。[Lean](Ternary/RedheadLeakage.lean)
 
 ## 用度数二阶矩代替最大度，增益按对数衰减（[附录 QL](paper/knot.tex)）
 
@@ -2991,7 +3037,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16804 个声明的公理依赖。14399 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，505 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1102 个仅用 `propext`，11 个仅用 `Quot.sound`，616 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16904 个声明的公理依赖。14491 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，508 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1105 个仅用 `propext`，11 个仅用 `Quot.sound`，618 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3018,6 +3064,28 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix QW](paper/kingeider.tex) proves [the connected ordinary-graph and shared-side tests](Ternary/KingeiderConnected.lean).
+
+[Appendix QV](paper/woodcreeper.tex) shows [exact cancellation of masks in the entropy estimate](Ternary/WoodcreeperImbalance.lean).
+
+[Appendix QU](paper/reedbunting.tex) derives [the class-size correction for arbitrary masks](Ternary/ReedbuntingMixed.lean).
+
+[Appendix QT](paper/skuabird.tex) proves [the average-degree-five test for mixed covers](Ternary/SkuabirdMixed.lean).
+
+[Appendix QS](paper/snowbunting.tex) retains [the whole nonempty-row rebate for repeated and untargeted edges](Ternary/SnowbuntingRepeated.lean).
+
+[Appendix QR](paper/heronbill.tex) proves [the connected-graph criterion at average degree 86/17](Ternary/HeronbillConnected.lean).
+
+[Appendix QQ](paper/redshank.tex) derives [a weighted bill from the number of outside neighbors](Ternary/RedshankFees.lean).
+
+[Appendix QP](paper/pochard.tex) proves [the weighted inequality with occurrence multiplicities](Ternary/PochardWeighted.lean).
+
+[Appendix QO](paper/mountainjay.tex) characterizes [classes that meet other classes](Ternary/MountainjayClass.lean).
+
+[Appendix QN](paper/velvetwing.tex) proves [the flow floor for a visible class](Ternary/VelvetwingFlow.lean).
+
+[Appendix QM](paper/redhead.tex) controls [incidences across singleton-pattern classes](Ternary/RedheadLeakage.lean).
 
 [Appendix QL](paper/knot.tex) gives [a logarithmic average-degree criterion via the second moment](Ternary/KnotLogarithmic.lean).
 

@@ -1,0 +1,35 @@
+\clearpage
+\section{A discount for each external neighbor}\label{app:redshank}
+
+Write $a_b$ for the number of neighbors of $b$
+outside its key class. Then
+\[
+             \sum_b(n_b+a_b)=m+2e .
+\]
+This is the degree sum with one copy of each vertex
+itself included, since its own class forms a clique.
+
+\begin{lemma}\label{lem:redshank}
+Suppose $k$ is a nonnegative integer and $w$ satisfies
+\[
+ w(1)\le k+1,\qquad n w(n)\le k+2\quad(n\ge2).
+\]
+With $w_b$ as in Lemma~\ref{lem:pochard},
+\[
+               T\sum_b w_b\le T\sum_b a_b+kR .
+\]
+\end{lemma}
+\begin{proof}
+For each external neighbor $c$ of $b$,
+\[
+           n_b w(n_b)X_{bc}\le T+kX_{bc}.
+\]
+Indeed $X_{bc}\le T$. If $n_b\ge2$, then another
+neighbor already takes a nonempty cell inside $b$.
+Thus $X_{bc}<T$, and its dyadic value forces
+$2X_{bc}\le T$. Sum and apply Lemma~\ref{lem:pochard}.
+\end{proof}
+
+There is no uniform bound on the number of
+external neighbors of any vertex. The discount
+is taken from the actual degree sum.

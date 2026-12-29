@@ -1,0 +1,36 @@
+\clearpage
+\section{A uniform price for a visible class}\label{app:velvetwing}
+
+Fix a key class $A$. At each window count its
+marked vertices modulo two. Call the resulting bit
+$g_A$. Let $R_A=\sum_{b\in A} R_b$.
+
+\begin{lemma}\label{lem:velvetwing}
+If $g_A$ is not identically zero, then
+\[
+  T\le \sum_x g_A(x)\le R_A.
+\]
+\end{lemma}
+\begin{proof}
+Every box has even mark count on each four-symbol
+line: either zero or two. This property passes
+to any sum modulo two. A nonzero such array has
+weight at least $2^d$: a line containing a one
+has at least two ones, so at least two slices
+perpendicular to the line are nonzero. Apply
+induction in these slices, starting with a single
+entry in dimension zero.
+
+At each window write the number of marked vertices
+in $A$ as the number of marked ends in $A$ on
+marked edges, using the degree-one property. Edges
+internal to $A$ contribute zero or two by
+Lemma~\ref{lem:redhead}. Thus if $g_A=1$, some
+marked end in $A$ lies on a marked edge leaving
+the class. Each such incidence contributes to
+$R_A$. Sum over the windows.
+\end{proof}
+
+This bound is per class, not per marked occurrence
+and not per boundary edge. The floor is independent
+of both the class size and the splitting depths.

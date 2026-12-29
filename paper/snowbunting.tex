@@ -1,0 +1,38 @@
+\clearpage
+\section{Keeping the entire rebate on nonempty rows}\label{app:snowbunting}
+
+Use the half-unit price $P(x)$ of
+Appendix~\ref{app:greenlet}, with individual edge
+fees $p_{bc}(x)$. Retain on each edge the saving
+\[
+  G_{bc}=\sum_{x:\,N(x)>0}
+       \big(2\,{\bf1}_{bc\ {\rm marked}}-p_{bc}(x)\big).
+\]
+The summands are nonnegative. Put $G=\sum G_{bc}$,
+and here let $H$ denote the surplus of
+Appendix~\ref{app:flowerpiercer}, not the entropy.
+
+\begin{theorem}\label{th:snowbunting}
+For any exact double cover,
+\[
+  18V+2S+8W+2H+G\le2T(2e+4m).
+\]
+If $bc$ admits no apex of a thin triangle at any
+window, $G_{bc}\ge2X_{bc}$. In particular two
+occurrences of the same box save at least $2T$.
+\end{theorem}
+\begin{proof}
+On a hole nothing changes. Otherwise the row
+inequality of Theorem~\ref{th:flowerpiercer}
+uses only $P(x)\le 2J_x$. Replace the fee on its
+left by $2J_x$, then sum and apply the same
+boundary estimate. The difference is exactly $G$.
+
+With no possible apex there are no hints: the
+safety condition is vacuous and there is no clash.
+Hence the fee is zero everywhere. Every mark of
+the edge together with its first end is on a
+nonempty row, giving the second bound. Equal box
+values cannot have an apex since the three values
+are required to be distinct. In this case $X_{bc}=T$.
+\end{proof}

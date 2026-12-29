@@ -1,0 +1,44 @@
+\clearpage
+\section{Connected ordinary graphs and the entropy test}\label{app:kingeider}
+
+Consider only physical edges of the ordinary list $A$.
+Require at most $k$ identical pair sides on an edge
+whose endpoints have different keys. This imposes
+nothing on edges inside a key class.
+
+\begin{theorem}\label{th:kingeider}
+Every mixed cover under this condition satisfies
+\[
+  (12+18k)T\le(8+8k)s+(1+4k)e_A+(12+18k)p .
+\]
+Thus $(1+4k)e_A\le(4+10k)s$ implies $s+p\ge T$.
+For $d\ge1$ we may always take $k=d-1$.
+Independently of $k$, if the ordinary intersection
+graph is connected then
+\[
+            17e_A\le43s\quad\Longrightarrow\quad s+p\ge T .
+\]
+\end{theorem}
+\begin{proof}
+Put $U=\sum_{bc\in E(A)}U_{bc}$. By the two rebate
+calculations, with $W$ and $H$ the arrival pairs
+and surplus of the duplicated cover,
+\begin{align*}
+ 9V+U+2W+H&\le T(2e_A+4s+9p),\\
+ 12V&\le T(8s+e_A+12p)+2kU .
+\end{align*}
+Indeed $U=S+2W$ is unchanged by duplication, and
+$U_{bc}>0$ requires a mixed edge. Add $2k$ times
+the first estimate to the second, cancel $2kU$,
+and divide by $T$. A mixed edge has at least one
+coordinate with only one pair side.
+
+In a connected ordinary graph, either every class
+is open or there is just one key. Apply respectively
+Theorem~\ref{th:reedbunting} or the first assertion
+with $k=0$, where even $e_A\le4s$ suffices.
+\end{proof}
+
+All graph hypotheses in this theorem concern the
+ordinary boxes alone. No bound on their maximum
+degree or on the number of masks is required.

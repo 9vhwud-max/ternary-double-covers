@@ -524,10 +524,32 @@ import Ternary.BeardedreedlingPrice
 import Ternary.SmewGroup
 import Ternary.SnowfinchDiameter
 import Ternary.KnotLogarithmic
+import Ternary.RedheadLeakage
+import Ternary.VelvetwingFlow
+import Ternary.MountainjayClass
+import Ternary.PochardWeighted
+import Ternary.RedshankFees
+import Ternary.HeronbillConnected
+import Ternary.SnowbuntingRepeated
+import Ternary.SkuabirdMixed
+import Ternary.ReedbuntingMixed
+import Ternary.WoodcreeperImbalance
+import Ternary.KingeiderConnected
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Kingeider.universal`: connected ordinary graph at 86/17 and shared-side interpolation for mixed covers
+* `Ternary.Woodcreeper.imbalance`: entropy tangent on mixed covers with zero added imbalance
+* `Ternary.Reedbunting.shortage`: exact mask cancellation for the class-size correction
+* `Ternary.Skuabird.deficit`: average degree five on the ordinary part of a mixed cover
+* `Ternary.Snowbunting.repeated`: full nonempty-row rebates, including the repeated-edge special case
+* `Ternary.Heronbill.connected`: a constant average-degree gain for connected intersection graphs
+* `Ternary.Redshank.class_bill`: a dyadic discount for external neighbors in a nonsingleton class
+* `Ternary.Pochard.weighted`: an arbitrary weighting of open classes by their sizes
+* `Ternary.Mountainjay.iff_odd`: equivalence between open classes and nonzero parity at a point
+* `Ternary.Velvetwing.floor`: a full unit of crossing flow for each visible key class
+* `Ternary.Redhead.leakage`: an imbalance budget for the flow across singleton-pattern classes
 * `Ternary.Knot.logarithmic`: a logarithmic degree gain controlled by the edge-biased mean
 * `Ternary.Snowfinch.two`: a free cutoff on distant pairs and average degree 16/3 at diameter two
 * `Ternary.Smew.group`: a family of local entropy and distance estimates
