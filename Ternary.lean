@@ -491,10 +491,36 @@ import Ternary.CitrineDiscount
 import Ternary.FruitdoveUnique
 import Ternary.IndigochickPrice
 import Ternary.GreenletRebate
+import Ternary.SittellaSurvive
+import Ternary.TreehunterShadow
+import Ternary.ChukarOnly
+import Ternary.RosybillSum
+import Ternary.PaintedfinchToll
+import Ternary.MarshwrenLocation
+import Ternary.CootbillCost
+import Ternary.FiretailSwap
+import Ternary.EmeraldtoucanDisjoint
+import Ternary.GroundlarkOne
+import Ternary.TitmouseDouble
+import Ternary.FlowerpiercerDegree
+import Ternary.SeedcrackerDepth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Seedcracker.one`: an interpolated sufficient degree of five plus three over one plus four k
+* `Ternary.Flowerpiercer.heavy`: a sufficient average intersection degree of five
+* `Ternary.Titmouse.double_join`: two waived edges in the three-page configuration
+* `Ternary.Groundlark.one_join`: two waived edges at a single common vertex
+* `Ternary.Emeraldtoucan.disjoint`: the physical diagonals required by competing square hints
+* `Ternary.Firetail.Four.swap`: an edge-disjoint triangle and square splitting
+* `Ternary.Cootbill.cycle_cost`: a ten-unit bound on triangle-free seven-windows
+* `Ternary.Marshwren.Tour.location`: seven-cycle recognition and the two possible hints
+* `Ternary.Paintedfinch.due`: trail parity and small even remainders
+* `Ternary.Rosybill.Graph.erase_sum`: weighted deletion on occurrence graphs
+* `Ternary.Chukar.two_only`: two distinct stops from neighbouring repairs
+* `Ternary.Treehunter.Gate.stop`: a stop forced by a neighbouring chord repair
+* `Ternary.Sittella.safe`: a surviving triangle link on every unmarked row
 * `Ternary.Greenlet.rebate`: a nonnegative local rebate in the pentagon inequality
 * `Ternary.Indigochick.price`: two compulsory stars certify half-price triangle competition
 * `Ternary.Fruitdove.restore`: uniqueness of a missing edge repair

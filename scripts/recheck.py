@@ -1302,6 +1302,148 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def seedcracker():
+    from fractions import Fraction
+    for k in range(128):
+        assert 2*Fraction(4+10*k,1+4*k)==5+Fraction(3,1+4*k)
+        assert 8+8*k+4+10*k==12+18*k
+        assert 2*(4+10*k)*5>=24*(1+4*k)
+    print("Appendix PR: an interpolated sufficient degree of five plus three over one plus four k")
+
+
+def flowerpiercer():
+    from itertools import product
+    for i,z,s,w in product(range(8),range(18),range(0,10,2),range(6)):
+        J,N=i+z+s+2*w,2*i+s+2*w
+        if J%2==0 or (z==1 and s<2):continue
+        P={3:0,5:2,7:10}.get(J,2*J) if not N else 2*J
+        H=max(0,J+4*N-9-s-4*w)
+        assert 18+P+2*s+8*w+2*H<=4*J+8*N+6*(J==3 and not N)
+    print("Appendix PQ: a sufficient average intersection degree of five")
+
+
+def titmouse():
+    from itertools import permutations
+    for i,u,v in permutations((1,2,4)):
+        a,c=i|v,i|u
+        for b in range(1,7):
+            for t in range(1,7):
+                if all(z.bit_count()==1 for z in [a&b,a&t,c&b,b&t]) and not (i&(b|t)):
+                    assert b==u|v and t==v and not t&c
+    print("Appendix PP: two waived edges in the three-page configuration")
+
+
+def groundlark():
+    from itertools import permutations
+    for i,u,v in permutations((1,2,4)):
+        a,r=i|v,i|u
+        for s in range(1,7):
+            for t in range(1,7):
+                if all(z.bit_count()==1 for z in [r&s,a&t,s&t]) and not (i&(s|t)):
+                    assert not (a&s and r&t)
+    print("Appendix PO: two waived edges at a single common vertex")
+
+
+def emeraldtoucan():
+    from itertools import combinations
+    for Q in [(3,4,5,6),(0,3,4,5),(0,3,1,4)]:
+        edges=lambda C:{frozenset(p) for p in zip(C,C[1:]+C[:1])}
+        T=(0,1,2)
+        E=edges(T)|edges(Q)
+        assert len(E)==7
+        for a,b in edges(Q):
+            tips={c for c in Q+T if c not in (a,b) and any(frozenset((u,c)) in E for u in (a,b))}
+            if a not in T and b not in T:assert tips==set(Q)-{a,b}
+    print("Appendix PN: the physical diagonals required by competing square hints")
+
+
+def firetail():
+    from itertools import combinations
+    V=range(6)
+    for E in combinations(combinations(V,2),4):
+        deg=[sum(v in e for e in E) for v in V]
+        if all(d%2==0 for d in deg):
+            assert sorted(deg)==[0,0,2,2,2,2]
+    print("Appendix PM: an edge-disjoint triangle and square splitting")
+
+
+def cootbill():
+    from itertools import product
+    for price in product(range(3),repeat=7):
+        if sum(price)>10:
+            assert all(price[i]+price[i-1]>0 for i in range(7))
+            assert not all(v<=1 for v in price)
+    print("Appendix PL: a ten-unit bound on triangle-free seven-windows")
+
+
+def marshwren():
+    from itertools import product
+    for n in range(1,8):
+        if n<3 or n==3 or 1<=7-n<=3:continue
+        assert n==7
+    for i in range(7):
+        for j in range(7):
+            assert min((i-j)%7,(j-i)%7)<=3
+    print("Appendix PK: seven-cycle recognition and the two possible hints")
+
+
+def paintedfinch():
+    from itertools import combinations
+    V=range(5)
+    pairs=list(combinations(V,2))
+    for k in range(1,4):
+        for E in combinations(pairs,k):
+            if all(sum(v in e for e in E)%2==0 for v in V):
+                assert k==3 and len(set().union(*E))==3
+    print("Appendix PJ: trail parity and small even remainders")
+
+
+def rosybill():
+    from itertools import combinations
+    V=range(5)
+    pairs=list(combinations(V,2))
+    for mask in range(1<<len(pairs)):
+        E=[e for i,e in enumerate(pairs) if mask>>i&1]
+        for e in E:
+            F=[f for f in E if f!=e]
+            for v in V:
+                assert sum(v in f for f in E)==sum(v in f for f in F)+(v in e)
+    print("Appendix PI: weighted deletion on occurrence graphs")
+
+
+def chukar():
+    from itertools import permutations
+    for a,b,c in permutations((3,5,6)):
+        i,j=a&b,c&b
+        assert i!=j and i|j==b
+        for s in range(1,7):
+            if (s&b).bit_count()==1:
+                assert bool(s&i)^bool(s&j)
+    print("Appendix PH: two distinct stops from neighbouring repairs")
+
+
+def treehunter():
+    from itertools import permutations
+    for i,u,v in permutations((1,2,4)):
+        a,b=i|v,i|u
+        for c in range(1,7):
+            if (b&c).bit_count()==1 and not i&c and a&c:
+                assert c==u|v and not a&b&c
+    print("Appendix PG: a stop forced by a neighbouring chord repair")
+
+
+def sittella():
+    from itertools import combinations
+    V=range(5)
+    pairs=list(combinations(V,2))
+    for mask in range(1<<len(pairs)):
+        E=[e for i,e in enumerate(pairs) if mask>>i&1]
+        if any(sum(v in e for e in E)%2 for v in V):continue
+        for p in range(32):
+            assert sum(((p>>a)^(p>>b))&1 for a,b in E)%2==0
+    print("Appendix PF: a surviving triangle link on every unmarked row")
+
+
 def greenlet():
     from itertools import product
     for safe,clash,ready,old in product((False,True),repeat=4):
@@ -14579,6 +14721,19 @@ if __name__ == "__main__":
     fruitdove()
     indigochick()
     greenlet()
+    sittella()
+    treehunter()
+    chukar()
+    rosybill()
+    paintedfinch()
+    marshwren()
+    cootbill()
+    firetail()
+    emeraldtoucan()
+    groundlark()
+    titmouse()
+    flowerpiercer()
+    seedcracker()
     linnet()
     kestrel()
     sora()

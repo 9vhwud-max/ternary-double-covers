@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[平均交叠度不超过五的判据](Ternary/FlowerpiercerDegree.lean)**：任意维数均有 $9\cdot2^d\le 2e+4m$，其中 $e$ 按出现次数统计相交盒对。任何反例都需满足 $2e\ge5m+9$。若混合边至多共享 $k$ 个完全相同的双元素侧，充分平均度为 $5+3/(1+4k)$；任意 $d\ge1$ 可取 $k=d-1$。**尚未得到对所有覆盖的无条件证明。** [半价定理](paper/citrine.tex) · [七边证明](paper/flowerpiercer.tex) · [三角形与四环共享两个顶点](Ternary/TitmouseDouble.lean) · [熵插值](Ternary/SeedcrackerDepth.lean)
+
 **[平均度 4.8 的无附加条件判据](Ternary/BerrypeckerDegree.lean)**：$21\cdot2^d\le5e+9m$，其中 $e$ 为实际相交的盒对数，$m$ 为盒子数。五环上至多一条边会对相邻三角形的第三盒子产生歧义。结合定价，若混合边至多共享 $k$ 个相同双元素侧，充分平均度提高到 $24/5+48/(5(3+10k))$。[五环限制](paper/trumpeter.tex) · [求和](paper/berrypecker.tex) · [Lean](Ternary/BerrypeckerInterpolate.lean)
 
 **[交叠度的联合定价](Ternary/FrogmouthCriterion.lean)**：在双元素侧位置集合不同的相交盒对中，若取完全相同双元素侧的坐标至多 $k$ 个，则 $(3+8k)e\le(12+18k)m$ 足够。任意 $d\ge1$ 可取 $k=d-1$，此时平均度门槛为 $9/2+21/(2(8d-5))$；若可取 $k=0$，门槛为八。[熵界](paper/turnstone.tex) · [消元](paper/frogmouth.tex)
@@ -35,6 +37,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 混合边熵估计与七边费用结合（[附录 PR](paper/seedcracker.tex)）
+
+[插值定理](Ternary/SeedcrackerDepth.lean)：若混合相交边的两端至多在 $k$ 轴上有完全相同的双元素侧，平均度门槛提高到 $5+3/(1+4k)$。任意 $d\ge1$ 均可取 $k=d-1$；这是充分条件而非全称证明。
+
+## 平均交叠度不超过五即足够（[附录 PQ](paper/flowerpiercer.tex)）
+
+[全局不等式](Ternary/FlowerpiercerGlobal.lean)：令 $T=2^d$，$H=\sum_x(J+4N-9-s-4w)_+$，则 $9T^2+S+4W+H\le T(2e+4m)$。因此若 $2e\le5m$，就有 $m\ge T$；任何反例必须满足 $2e\ge5m+9$。这还不是无条件解答。[Lean 判据](Ternary/FlowerpiercerDegree.lean)。
+
+## 共用一条边的三个三角形（[附录 PP](paper/titmouse.tex)）
+
+[书页型补偿定理](Ternary/TitmouseDouble.lean)处理两个公共顶点的情况。一次跨页补弦会强制第三个外顶点在该轴只有一个字母，与另两个外顶点实际不相交，因此连向它的两条边均免费。
+
+## 三角形与四环只共用一个顶点（[附录 PO](paper/groundlark.tex)）
+
+[单交点定理](Ternary/GroundlarkOne.lean)：四环内部边若有正费用，就要求两条实际对角线同时存在。这与三角形边要求的跨环补弦矛盾，故至少两条边免费。
+
+## 三角形和四环的联合约束（[附录 PN](paper/emeraldtoucan.tex)）
+
+[双对角线引理](Ternary/EmeraldtoucanTips.lean)把不接触三角形的四环边的正费用转化为两条实际对角线；[跨环补弦引理](Ternary/EmeraldtoucanPivot.lean)约束三角形边的竞争。两环没有共同顶点时总费用至多八个半单位。
+
+## 分离标记三角形与边不交的四环（[附录 PM](paper/firetail.tex)）
+
+[分解引理](Ternary/FiretailSquare.lean)证明有标记三角形的七边窗口中，余下四边形成四个不同盒值上的四环。不能把边不交误当成顶点不交；两环还可能共用四环的一对相对顶点。
+
+## 七环的半价总费用至多十（[附录 PL](paper/cootbill.tex)）
+
+[七环补偿定理](Ternary/CootbillCost.lean)：若七条边按半单位计的总价超过十，则每个顶点都触发一次补弦，进而每条边都能折价至多一，总价反而至多七。该结论尚未包含有标记三角形的七边窗口。
+
+## 无标记三角形的七边窗口只能是七环（[附录 PK](paper/marshwren.tex)）
+
+[七环判定](Ternary/MarshwrenCircuit.lean)逐边追踪剩余图的奇偶性，证明七条边形成七个不同盒值上的一个环。每条边的[提示值](Ternary/MarshwrenLocation.lean)只能在相邻两个顶点中选取。
+
+## 在剩余图上逐条删除标记边（[附录 PJ](paper/paintedfinch.tex)）
+
+[奇偶不变量](Ternary/PaintedfinchExtend.lean)允许沿两个奇度端点之一继续删边。若剩余图所有度数均为偶数，则剩余边数不能是 1 或 2；若为 3 就出现[标记三角形](Ternary/PaintedfinchSmall.lean)。
+
+## 在盒值上删边而不假设没有重复盒（[附录 PI](paper/rosybill.tex)）
+
+[删边计数引理](Ternary/RosybillSum.lean)利用实际交点证明无标记窗口中每条标记边的两个端点各只出现一次，因此能按盒值删边、按出现次数核算费用。
+
+## 两次邻接补弦必定强制两个不同的星号位置（[附录 PH](paper/chukar.tex)）
+
+[双星号引理](Ternary/ChukarTwo.lean)证明两次补弦若用同一轴，将迫使一条额外的路径边在薄三角形中存留。[邻居数引理](Ternary/ChukarOnly.lean)将两个可能的提示值转化为至多两个实际邻居。
+
+## 缺弦强制相邻三角形的星号位置（[附录 PG](paper/treehunter.tex)）
+
+[邻接强制引理](Ternary/TreehunterShadow.lean)证明：当两个窗口相差一轴，三角形补回一条缺弦时，只要相邻的另一条弦在实际覆盖中存在，同一轴就必为那个相邻三角形的强制星号。
+
+## 所有无标记窗口都保留至少一条提示边（[附录 PF](paper/sittella.tex)）
+
+[割奇偶引理](Ternary/SittellaSurvive.lean)不限制 $J_x$。若邻近的三角形窗口在星号侧，而 $N(x)=0$ 的窗口在字母侧，则三角形的三条边全都保留。反向时至少保留通向第三盒的一条边。
 
 ## 将局部省下的费用保留到全局不等式（[附录 PE](paper/greenlet.tex)）
 
@@ -2853,7 +2907,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16423 个声明的公理依赖。14049 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，498 个仅用 `propext` 和 `Quot.sound`，170 个仅用 `propext` 和 `Classical.choice`，1080 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16555 个声明的公理依赖。14170 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，500 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1088 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2880,6 +2934,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix PR](paper/seedcracker.tex) gives the [entropy interpolation](Ternary/SeedcrackerDepth.lean) with the seven-window price.
+
+[Appendix PQ](paper/flowerpiercer.tex) proves [the average-degree-five criterion](Ternary/FlowerpiercerDegree.lean) and [the bound retaining local surpluses](Ternary/FlowerpiercerGlobal.lean).
+
+[Appendix PP](paper/titmouse.tex) handles [three triangles sharing an edge](Ternary/TitmouseDouble.lean) via an [isolated leaf](Ternary/TitmouseLeaf.lean).
+
+[Appendix PO](paper/groundlark.tex) bounds the charge for [one common vertex](Ternary/GroundlarkOne.lean).
+
+[Appendix PN](paper/emeraldtoucan.tex) relates [physical diagonals](Ternary/EmeraldtoucanTips.lean) to [cross-polygon repairs](Ternary/EmeraldtoucanPivot.lean).
+
+[Appendix PM](paper/firetail.tex) splits off a [marked triangle](Ternary/FiretailPeel.lean) and [an edge-disjoint square](Ternary/FiretailSquare.lean).
+
+[Appendix PL](paper/cootbill.tex) proves [the charge bound for seven-cycles](Ternary/CootbillCost.lean) using actual neighbouring repairs.
+
+[Appendix PK](paper/marshwren.tex) recognizes [seven-cycles](Ternary/MarshwrenCircuit.lean) and [the two possible hints](Ternary/MarshwrenLocation.lean).
+
+[Appendix PJ](paper/paintedfinch.tex) tracks [trail parity](Ternary/PaintedfinchExtend.lean) and [small remainders](Ternary/PaintedfinchSmall.lean).
+
+[Appendix PI](paper/rosybill.tex) proves [weighted edge deletion](Ternary/RosybillSum.lean) on physical box occurrences.
+
+[Appendix PH](paper/chukar.tex) proves [separation of two stops](Ternary/ChukarTwo.lean) and [uniqueness per missing tip](Ternary/ChukarOnly.lean).
+
+[Appendix PG](paper/treehunter.tex) turns a missing chord into a [compulsory star next door](Ternary/TreehunterShadow.lean).
+
+[Appendix PF](paper/sittella.tex) proves [survival of a triangle link](Ternary/SittellaSurvive.lean) at every unmarked row.
 
 [Appendix PE](paper/greenlet.tex) proves the [global inequality with local rebates](Ternary/GreenletRebate.lean) via the new half-unit price.
 

@@ -1,0 +1,48 @@
+\clearpage
+\section{An average intersection degree of five}\label{app:flowerpiercer}
+
+Set $J=J_x$ and $N=N(x)$ locally and retain the
+boundary and refund counts $s,w$ of
+Section~\ref{sec:dawncut}. Define
+\[
+ H(x)=(J+4N-9-s-4w)_+,\qquad H=\sum_x H(x).
+\]
+
+\begin{theorem}\label{th:flowerpiercer}
+Every exact double cover satisfies
+\[
+        9V+S+4W+H\le T(2e+4m),\qquad
+        9T\le 2e+4m.
+\]
+In particular $2e\le5m$ suffices for $m\ge T$.
+Any counterexample requires $2e\ge5m+9$.
+\end{theorem}
+\begin{proof}
+At a seven-window $P(x)\le10$. Without a marked
+triangle use Theorem~\ref{th:cootbill}. Otherwise
+remove a triangle. The remaining square cannot
+share adjacent vertices with it. The disjoint,
+one-vertex and opposite-vertex cases follow from
+Lemmas~\ref{lem:emeraldtoucan}, \ref{lem:groundlark}
+and \ref{lem:titmouse}.
+
+Writing $D_x$ for the thin indicator, we claim
+\[
+  18+P(x)+2s+8w+2H(x)\le4J+8N+6D_x .
+\]
+Indeed $P(x)\le2J$, which suffices if
+$J+4N-s-4w\ge9$. The latter expression is
+$9i+z+4s+6w$. If $i=0$ then $z$ is odd;
+$z=1$ forces $s\ge2$, and if $z\ge3$ with
+$N>0$ then $s+2w\ge2$. Thus only holes with
+$J=3,5,7$ need checking. There $P(x)$ is at most
+$0,2,10$, respectively, giving the claim.
+
+Sum and use $6D\le\sum_x P(x)$ from
+Theorem~\ref{th:greenlet}. Divide by two, and for
+the second bound use $V=T^2$.
+\end{proof}
+
+The first inequality even permits $2e>5m$ when
+$T(2e-5m)\le S+4W+H$. It does not assert that
+every double cover passes this test.

@@ -1,0 +1,35 @@
+\clearpage
+\section{Discounting the entire seven-cycle}\label{app:cootbill}
+
+\begin{theorem}\label{th:cootbill}
+If a seven-window contains no marked triangle, its
+charge $P(x)$ in half units is at most ten.
+\end{theorem}
+\begin{proof}
+Suppose $P(x)>10$. At most one cycle edge has zero
+charge since each costs at most two. Every positive
+edge $ab$ has two different hints by
+Lemma~\ref{lem:sittella}. They must be exactly the
+two neighbouring values by Lemma~\ref{lem:marshwren}.
+This supplies a comparison centred at each endpoint,
+with the two adjacent cycle vertices as outer values;
+the chord is absent from the marked graph since
+there is no marked triangle.
+
+Every vertex touches at least one positive edge,
+so every centre has such a comparison. For any
+consecutive triple $a,b,c$, the comparison at $b$
+ensures that $ac$ is physical. The comparisons at
+$a,c$ give two different stops for $abc$ by
+Lemma~\ref{lem:chukar}. This works for all consecutive
+triples, including both candidate triangles at
+each edge. Each edge has at most two thin target
+neighbours by the uniqueness observation in that
+appendix. Thus every edge costs at most one, giving
+$P(x)\le7$, a contradiction.
+\end{proof}
+
+The seven-window case with a marked triangle is
+not covered by the cycle argument. In particular
+one cannot assume that every nonisolated vertex
+of such a window has degree two.

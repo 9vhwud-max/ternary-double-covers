@@ -1,0 +1,29 @@
+\clearpage
+\section{Edge deletion on box values}\label{app:rosybill}
+
+At a hole $x$ use symmetric zero--one matrices $F$
+on box values dominated by the edge marking matrix
+at $x$. All sums are still on occurrences in the
+original list $L$. In particular $e(F)$ sums the
+entries on unordered pairs of different occurrences.
+
+\begin{lemma}\label{lem:rosybill}
+If $F(a,b)=1$ on two values present in $L$, they
+are distinct and each occurs only once. Erasing
+both orientations of $ab$ decreases $e(F)$ by one,
+decreases the row sums at $a,b$ by one each, and
+preserves the other row sums. For any symmetric
+weight $w$, the weighted sum decreases by $w(a,b)$.
+\end{lemma}
+\begin{proof}
+The diagonal is zero at a hole. A marked edge
+has a physical common point. Another occurrence
+of either endpoint would give three boxes at that
+point. Permute these two occurrences to the front
+of $L$. Only the pair between the first two
+positions changes, proving the identities.
+\end{proof}
+
+This reduction allows isolated repeated box values
+and does not delete their occurrences. Nor does it
+require the whole cover to consist of distinct boxes.

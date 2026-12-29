@@ -1,0 +1,33 @@
+\clearpage
+\section{The seven-window estimate with mixed-edge entropy}\label{app:seedcracker}
+
+Let $k$ bound the number of identical pair sides on
+mixed physical edges, as in Appendix~\ref{app:frogmouth}.
+Keep $H$ from Appendix~\ref{app:flowerpiercer}.
+
+\begin{theorem}\label{th:seedcracker}
+Every such double cover satisfies
+\[
+ (12+18k)V+4kW+2kH
+ \le T\big((8+8k)m+(1+4k)e\big).
+\]
+Consequently
+\[
+       (1+4k)e\le (4+10k)m\quad\Longrightarrow\quad m\ge T.
+\]
+\end{theorem}
+\begin{proof}
+Add $2k$ times Theorem~\ref{th:flowerpiercer} to
+the entropy inequality
+$12V\le T(8m+e)+2k(S+2W)$.
+The boundary term cancels. Under the additional
+condition the right side of the claimed inequality
+is at most $(12+18k)Tm$.
+\end{proof}
+
+The permitted average degree is
+$5+3/(1+4k)$, in particular $28/5$ for $k=1$.
+For $d\ge1$ one may always take $k=d-1$ and hence
+allow average degree $5+3/(4d-3)$.
+No absolute upper bound on the actual degree
+has been imposed in the first inequality.

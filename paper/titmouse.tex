@@ -1,0 +1,33 @@
+\clearpage
+\section{Three triangles on a common edge}\label{app:titmouse}
+
+\begin{lemma}\label{lem:titmouse}
+If the triangle and square share two vertices, then
+$P(x)\le10$.
+\end{lemma}
+\begin{proof}
+The two common vertices cannot be adjacent in the
+square, since no edge was repeated. Write the two
+polygons as $abc$ and $arbt$. The marked edges are
+the spine $ab$ and the six links from its endpoints
+to $c,r,t$. If both $ac,bc$ cost zero there is
+nothing to prove. Exchange the spine ends if
+necessary and assume $ac$ has positive price.
+
+Since $c$ lies outside the square,
+Lemma~\ref{lem:emeraldtoucan} gives a comparison
+centred at $a$ with outer vertices $c,r$, after
+possibly interchanging $r,t$. At the step take
+$a=\{i,v\}$ and $c=r=\{i,u\}$ in side notation.
+Neither $ab$ nor $at$ can survive at $i$, so the
+sides of $b,t$ both contain $v$ and omit $i$.
+The mark of $cb$ forces the side of $b$ to be
+$\{u,v\}$. Since $bt$ is marked at the star,
+$t$ must have the singleton side $\{v\}$.
+Thus neither $tc$ nor $tr$ is even a physical edge.
+
+Every hint for $at$ must now be $b$: it must
+retain a link and be physical with $t$. The same
+argument for $bt$ leaves only $a$. These two edges
+are free, giving the claim.
+\end{proof}

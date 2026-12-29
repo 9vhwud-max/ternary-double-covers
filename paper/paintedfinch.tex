@@ -1,0 +1,36 @@
+\clearpage
+\section{Following an even remainder}\label{app:paintedfinch}
+
+A trail state consists of the residual graph $F$ of
+Appendix~\ref{app:rosybill} and two box values $a,b$
+such that, at each value $v$ present in the cover,
+\[
+       \deg_F(v)+[v=a]+[v=b]\equiv0\pmod2 .
+\]
+An even remainder has all row sums even. At a hole
+the full marking matrix gives an even remainder.
+
+\begin{lemma}\label{lem:paintedfinch}
+Removing an edge $ab$ of an even remainder starts a
+trail state with ends $a,b$. If $a\ne b$ one can
+delete a further edge $bc$ and change the ends to
+$a,c$. Equal ends give an even remainder. No even
+remainder has one or two edges, and one with three
+edges exhibits a marked triangle.
+\end{lemma}
+\begin{proof}
+The row identities of Lemma~\ref{lem:rosybill}
+give the invariant. For distinct ends the current
+end $b$ has odd degree so an edge is available.
+No loop or immediate reversal is possible, since
+we erase both orientations and no edge occurs twice.
+Thus a walk in a nonempty even remainder cannot
+first close before the third deletion, and an empty
+remainder forces equal ends. With three edges the
+walk must close in a triangle.
+\end{proof}
+
+All subsequent price identities can be evaluated
+along these deletions. The initial weighted sum for
+the price of Appendix~\ref{app:greenlet} is $P(x)$,
+because unmarked edges have zero price.

@@ -1,0 +1,31 @@
+\clearpage
+\section{Triangle-free seven-edge holes}\label{app:marshwren}
+
+A seven-window is a hole with exactly seven
+marked edges. Here and below a marked triangle
+means three marked edges on three values in the
+cover, not just three pairwise physical intersections.
+
+\begin{lemma}\label{lem:marshwren}
+Without a marked triangle, the marked edges of a
+seven-window form a cycle on seven distinct values.
+For an edge $ab$ with adjacent edges $ua,bc$ the
+only possible hints are $u,c$.
+\end{lemma}
+\begin{proof}
+Follow the trail in Appendix~\ref{app:paintedfinch}.
+A first return after three steps is forbidden by
+hypothesis. A return after four, five or six steps
+would leave an even remainder on three, two or one
+edges, respectively, all impossible. Thus it closes
+in seven steps. Repeated vertices on the resulting
+cyclic walk would be separated by one, two or three
+steps in some direction, contradicting the absence
+of loops, repeated edges or triangles.
+Lemma~\ref{lem:sittella} forces at least one link
+to every hint, proving the last assertion.
+\end{proof}
+
+All seven edge prices are accounted for by the
+seven deletions. The conclusion permits other
+isolated vertices in the marked graph.
