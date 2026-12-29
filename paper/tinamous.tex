@@ -1,0 +1,46 @@
+\clearpage
+\section{Tracing the ordinary list to a failed step}\label{app:tinamous}
+
+A trace from $A$ to $D$ records any sequence of letter
+or star cuts on the ordinary list, including the empty
+sequence, with the resulting coordinate injection $g$
+back to the axes of $A$. Each pressure arrow in $D$
+maps to a pressure arrow in $A$ by repeated application
+of Appendix~\ref{app:weka}. Thus strongly connected sets
+lift along this very injection.
+
+Say $A$ has a trace of order $k$ if some such $D$ is even,
+satisfies the three bounds on all proper descendants but
+fails at its own root, and $g$ sends \emph{every} mixed
+axis of $D$ into $C_k(A)$. We include the common masks
+of Appendix~\ref{app:bullfinch} as part of the witness;
+they need not be cuts of the original masks.
+
+\begin{theorem}\label{th:tinamous}
+If $A$ is even and $(A,M)$ is filled but
+$|A|+|M|<2^d+[A\ne\varnothing]$, then $A$ has a trace
+of order three. In particular this holds for any exact
+double cover with at most $2^d$ boxes.
+\end{theorem}
+
+\begin{proof}
+A trace of either order in a child lifts to a trace
+of the same order in its parent: prepend the cut and
+use inheritance of unpatchability.
+
+First, without a trace of order two all three bounds hold
+throughout the tree. Induct on dimension. They hold on
+proper descendants; a root failure would give the identity
+trace since a mixed axis admitting a two-box patch suffices
+by Appendix~\ref{app:woodswallow}.
+
+Second, without a trace of order three the full-test
+bound holds. Again induct on dimension. If some mixed
+axis admits a three-box patch, apply exactly the four-child
+estimate in Appendix~\ref{app:creeper}. Adjoining masks
+does not affect the absence of traces, which concerns
+the ordinary list. Otherwise every mixed axis belongs to
+$C_3(A)$, so any trace of order two would also be a trace
+of order three. Apply the first assertion. For a double
+cover use the empty mask list.
+\end{proof}

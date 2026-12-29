@@ -1,0 +1,44 @@
+\clearpage
+\section{One witness for every closed mixed block}\label{app:bullfinch}
+
+\begin{theorem}\label{th:bullfinch}
+Suppose the even list $A$ in dimension $d$ satisfies the
+three induction bounds of Appendix~\ref{app:weka} on
+every proper descendant but not at the root. Then one
+mask list $M$ works simultaneously on \emph{every}
+nonempty closed block of mixed axes: the actual shifted
+survivor price of $(A,M)$ is a rooted obstruction there.
+In particular, a single such block of size $n$ satisfying
+$\mathcal Q(n)$ suffices for the induction step.
+\end{theorem}
+
+\begin{proof}
+Select masks witnessing a failed bound, before selecting
+the block. In all cases the nonpoint tests hold and
+$|A|+|M|\le2^d$. In case of equality either all point tests
+also hold, or there is an odd witness. Indeed, failure
+of the unprotected nonpoint bound would give a strict
+deficit since its live indicator is at most one.
+
+All mixed axes have all three pair colours by the
+missing-colour result of Appendix~\ref{app:monal}.
+Fix any closed mixed block. Each of its single-letter
+restrictions has a surviving ordinary box. By
+Appendix~\ref{app:honeysucker}, the letter floors follow,
+with an extra unit if all point tests hold. The root has
+the same excess as the original instance.
+
+If the root has zero excess and the point tests are not
+available, use the odd witness. The assignments that
+extend to its odd support form a downward-closed family:
+deleting prescriptions leaves the same extending point.
+By the branching lemma this family meets the second
+equality alternative of Appendix~\ref{app:goldeneye}.
+The price is regular by Appendix~\ref{app:parrotbill}.
+This proves the assertion for the same masks on every
+such block.
+\end{proof}
+
+This is stronger than obtaining an unrelated abstract price
+at the size of a strongly connected set. It concerns a failed
+induction step, which need not itself be an exact cover.

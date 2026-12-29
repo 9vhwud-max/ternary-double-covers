@@ -1,0 +1,46 @@
+\clearpage
+\section{A rooted reduction with an actual strongly connected block}\label{app:ptarmigan}
+
+\begin{theorem}\label{th:ptarmigan}
+An exact double cover $A$ of size at most $2^d$ would
+give a trace of ordinary cuts to an even list $D$,
+one mask list $Q$, and $5\le n\le d$ axes in $D$ such that:
+\begin{enumerate}
+\item the $n$ axes are mixed and form a closed strongly
+connected block in the pressure graph of $D$;
+\item their original axes induce a strongly connected
+subgraph on the three-patch core $C_3(A)$;
+\item on this block \emph{and on every nonempty closed
+mixed block of $D$}, the actual shifted survivor prices of
+$(D,Q)$ are rooted obstructions.
+\end{enumerate}
+The original axes in the second assertion need not be
+closed in $A$.
+\end{theorem}
+
+\begin{proof}
+Take the trace and common masks from
+Appendices~\ref{app:bullfinch} and~\ref{app:tinamous}.
+The failed step has some mixed axis, since the all-pair case
+satisfies all three bounds. Take a shortest nonempty closed
+set of mixed axes. It is strongly connected by
+Appendix~\ref{app:malkoha}. Its price is a rooted obstruction
+and hence requires at least five axes by
+Lemma~\ref{lem:goldeneye}. The coordinate injection from the
+trace preserves all pressure arrows, and its images of mixed
+axes are in $C_3(A)$.
+\end{proof}
+
+\begin{corollary}\label{co:ptarmigan}
+For an even filled list $(A,M)$, it suffices for the strict
+bound $|A|+|M|\ge2^d+[A\ne\varnothing]$ that
+$\mathcal Q(n)$ hold at every size of a strongly connected
+induced subgraph on $C_3(A)$. In particular, proving
+$\mathcal Q(n)$ for $5\le n\le d$ suffices for the strict
+double-cover bound in dimension $d$.
+\end{corollary}
+\begin{proof}
+The same trace applies to a failure of the filled bound.
+Its strongly connected block supplies a rooted obstruction
+at one of the specified sizes.
+\end{proof}

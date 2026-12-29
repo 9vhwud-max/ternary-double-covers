@@ -399,10 +399,20 @@ import Ternary.OropendolaQuote
 import Ternary.YellowhammerFailure
 import Ternary.SeedeaterScore
 import Ternary.TwiteGap
+import Ternary.HoneysuckerFork
+import Ternary.GoldeneyeStar
+import Ternary.BullfinchActual
+import Ternary.TinamousDescent
+import Ternary.PtarmiganRooted
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Ptarmigan.sufficient`: rooted reduction with a traced strongly connected block.
+* `Ternary.Tinamous.double`: explicit chain of cuts to a failed step in the original core.
+* `Ternary.Bullfinch.result`: simultaneous rooted obstructions using a single mask list.
+* `Ternary.Goldeneye.small`: star deficits from root and branching conditions.
+* `Ternary.Honeysucker.fork`: retain letter paths and all forks of an odd witness.
 * `Ternary.Twite.failure`: exponential simultaneous deficits at every size from seven on.
 * `Ternary.Seedeater.price_right`: exact one-axis product formulas for scores.
 * `Ternary.Yellowhammer.failure`: the local criterion fails at seven via a cyclic tournament.

@@ -28,6 +28,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 从原始反例提取同一实际失败实例，而不只提取规模（[附录 LV](paper/ptarmigan.tex)）
+
+若双覆盖不超过 $2^d$ 盒，可沿真实切片找到失败盒族、共用掩码和一个 $5\le n\le d$ 的封闭强连通混合块；对应原轴在三盒核心中仍强连通。该块及同一实例的所有非空封闭混合块都产生带根障碍。[Lean 归约](Ternary/PtarmiganRooted.lean)说明证明 $\mathcal Q(5),\ldots,\mathcal Q(d)$ 就足够，但尚未证明它们全部成立。
+
+## 记录从原始普通盒族到失败实例的实际切片链（[附录 LU](paper/tinamous.tex)）
+
+严格界若失败，沿普通盒族做一串真实的字母或星号切片，可到达所有真后代都通过、根却失败的实例。其每个混合轴都映回原三盒不可补偿核心，压力箭头也沿同一映射保留。[Lean 降维定理](Ternary/TinamousDescent.lean)不声称辅助掩码也是原掩码的切片。
+
+## 所有封闭混合块共用同一份掩码（[附录 LT](paper/bullfinch.tex)）
+
+如果所有真后代都通过三项归纳预算，当前偶盒族却失败，那么可先选一份掩码，再任意选非空封闭混合块；每个块的实际存活数价格都构成带根障碍。[Lean 证明](Ternary/BullfinchActual.lean)的量词顺序是先存在掩码，再对所有块成立。
+
+## 把单星缺口变成结论而不是假设（[附录 LS](paper/goldeneye.tex)）
+
+新判据 $\mathcal Q(n)$ 保留根价、纯字母下界和取等时的二分支条件。仅用根处分裂就能推出每颗单星至少亏 2；若取等时每个字母都多付 1，单星至少亏 3。[Lean 定理](Ternary/GoldeneyeStar.lean)也说明 $n\le4$ 时没有这种带根约束的障碍。
+
+## 同一实例的根价与全深度奇支撑（[附录 LR](paper/honeysucker.tex)）
+
+每条非空纯字母路径都保留原测试级别的下界。若有奇见证，可选同一个路径族：从空路径开始，无论下一步选哪个未用轴，都有至少两个字母继续留在族内；族中每条非空路径至少多付一单位。[Lean 证明](Ternary/HoneysuckerFork.lean)不要求事先固定轴顺序。
+
 ## 七轴起所有规模的单星价都可同时指数级不足（[附录 LQ](paper/twite.tex)）
 
 对 $n\ge7(k+1)$，存在满足全部分裂规则的价格，使每轴 $p(i=*)+2\cdot7^k\le2^{n-1}$，根价为 $2^n+7^{k+1}$。[Lean 一般定理](Ternary/TwiteGap.lean)证明任意固定常数的宽限都不够。这是抽象判据的障碍，不是覆盖猜想的反例，也未裁决五、六轴判据。
@@ -2473,7 +2493,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15439 个声明的公理依赖。13197 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，461 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1010 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15491 个声明的公理依赖。13244 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，464 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1012 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2500,6 +2520,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix LV](paper/ptarmigan.tex) proves [the rooted reduction for the original problem](Ternary/PtarmiganRooted.lean).
+
+[Appendix LU](paper/tinamous.tex) proves [descent along actual cuts into the original three-patch core](Ternary/TinamousDescent.lean).
+
+[Appendix LT](paper/bullfinch.tex) proves [simultaneous obstruction on every closed mixed block of a failed step](Ternary/BullfinchActual.lean).
+
+[Appendix LS](paper/goldeneye.tex) defines [a rooted price obstruction](Ternary/GoldeneyeAlarm.lean) and derives all single-star deficits from it.
+
+[Appendix LR](paper/honeysucker.tex) tracks [one common branching odd support on every letter prefix](Ternary/HoneysuckerFork.lean).
 
 [Appendix LQ](paper/twite.tex) proves [an exponential obstruction to the local criterion at every size from seven on](Ternary/TwiteGap.lean).
 

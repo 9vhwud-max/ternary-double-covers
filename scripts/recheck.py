@@ -1302,6 +1302,51 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def ptarmigan():
+    for d in range(1,64):
+        for e in range(d+1):
+            for n in range(5,e+1):
+                assert 5<=n<=d
+    print("Appendix LV: lower endpoint and inherited upper endpoint",5,"d")
+
+
+def tinamous():
+    for d in range(1,12):
+        for i in range(d):
+            old=[j if j<i else j+1 for j in range(d-1)]
+            assert len(set(old))==d-1 and i not in old
+    print("Appendix LU: old-axis injections survive deletion")
+
+
+def bullfinch():
+    for live in (0,1):
+        for e in (0,1):
+            for t in range(-8,3):
+                if t+e<live:
+                    assert t<=0 and (t<0 or e==0)
+    print("Appendix LT: equality requires full tests or odd support")
+
+
+def goldeneye():
+    from itertools import product
+    for root in range(-10,1):
+        for row in product(range(5),repeat=3):
+            star=2*root-sum(row)
+            if root<0 or sum(v>0 for v in row)>=2:
+                assert star<=-2
+            if min(row)>0:
+                assert star<=-3
+    print("Appendix LS: rooted deficits at least two and three")
+
+
+def honeysucker():
+    from itertools import product
+    for a in product(range(6),repeat=4):
+        if sum(a)%2==0 and a[3]%2==0 and any(x%2 for x in a):
+            assert sum(x%2 for x in a[:3])==2
+    print("Appendix LR: two odd continuations on a witnessed line")
+
+
 def twite():
     for n in range(7,141):
         for copies in range(1,n//7+1):
@@ -13354,6 +13399,11 @@ if __name__ == "__main__":
     yellowhammer()
     seedeater()
     twite()
+    honeysucker()
+    goldeneye()
+    bullfinch()
+    tinamous()
+    ptarmigan()
     linnet()
     kestrel()
     sora()

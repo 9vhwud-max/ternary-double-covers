@@ -1,0 +1,52 @@
+\clearpage
+\section{Root and letter constraints from the same instance}\label{app:honeysucker}
+
+Return to a closed block of $n$ axes of an even list $A$
+in dimension $d$, with masks $M$, the nonpoint tests and
+the three induction bounds below the root, as in
+Appendix~\ref{app:parrotbill}. Write $a(X),m(X)$ for
+the two survivor counts. The actual price satisfies
+\[
+  p(X)-2^{n-|X|}=a(X)+m(X)-2^{d-|X|},
+  \qquad p(\varnothing)-2^n=|A|+|M|-2^d.
+\]
+Here and below differences are in the integers. The four-way
+splits hold on every valid assignment.
+
+\begin{lemma}\label{lem:honeysucker}
+On every nonempty assignment $X$ consisting of letters,
+\[
+    p(X)+e\ \ge\ 2^{n-|X|}+[a(X)>0],
+\]
+where $e=1$ for the nonpoint tests and $e=0$ if even
+the point tests hold.
+If the odd witness condition holds, there is one family
+$\mathcal H$ of letter assignments containing the empty
+assignment such that
+\begin{enumerate}
+\item from every $X\in\mathcal H$, for \emph{each} unused
+axis, at least two different letter extensions belong to
+$\mathcal H$;
+\item $p(X)\ge2^{n-|X|}+1$ for every nonempty $X\in\mathcal H$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The identities follow from the price shift. Each letter
+cut preserves the test level. At the end of any nonempty
+sequence of such cuts the induction bounds apply. This
+gives the first inequality without a closure condition
+on the individual letters.
+
+For the last assertion, take \emph{all} assignments
+that extend to some window with odd witness count.
+Such windows are points. At one of them, vary an unused
+axis. On the resulting four-entry line the sum of witness
+counts is even, and the star count is even. Thus exactly
+two letters have odd counts. Both keep all previous
+prescriptions. Along any such nonempty assignment the
+same witness still vanishes modulo two at external stars,
+is supported on ordinary marks and has an odd entry.
+The protected induction bound in
+Appendix~\ref{app:weka} gives the extra unit.
+\end{proof}

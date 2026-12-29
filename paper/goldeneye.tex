@@ -1,0 +1,46 @@
+\clearpage
+\section{A rooted price obstruction}\label{app:goldeneye}
+
+Call a price \emph{regular} if it obeys the rules in
+Appendix~\ref{app:crane} with the four-way splits extended
+to all valid assignments. Put $D(X)=p(X)-2^{n-|X|}$.
+For $n>0$ call a regular price a \emph{rooted obstruction}
+if the following hold:
+\begin{enumerate}
+\item $D(\varnothing)\le0$. On nonempty letter assignments
+$D\ge-1$; on single letters $D\ge0$.
+\item If $D(\varnothing)=0$, at least one of these holds:
+\begin{enumerate}
+\item $D\ge0$ on all letter assignments and $D\ge1$ on
+each single letter;
+\item a downward-closed family of letter assignments
+contains the empty assignment and has at least two letter
+extensions within the family along every free axis at
+each member. Every nonempty member has $D\ge1$.
+\end{enumerate}
+\end{enumerate}
+Write $\mathcal Q(n)$ for the absence of such a price.
+No upper bound on the single stars appears in the definition.
+
+\begin{lemma}\label{lem:goldeneye}
+A rooted obstruction satisfies $D(i=*)\le-2$ for all $i$,
+and even $D(i=*)\le-3$ under the first equality alternative.
+Thus $\mathcal P(n)$ implies $\mathcal Q(n)$, and
+$\mathcal Q(n)$ holds for $n\le4$.
+\end{lemma}
+
+\begin{proof}
+Subtract the binary shifts in the split at the root:
+\[
+       D(i=*)=2D(\varnothing)-\sum_{v=0}^2 D(i=v).
+\]
+If the root difference is negative, it is at most $-1$.
+Otherwise the sum is at least three or at least two,
+respectively, by the equality alternatives. Now use
+Appendix~\ref{app:crane}, noting that the definition
+already excludes $n=0$.
+\end{proof}
+
+The large family from Appendix~\ref{app:twite} does not
+meet the root condition. This alone does not decide whether
+a different price might meet it.
