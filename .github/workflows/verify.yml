@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13294
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13348
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2282,8 +2282,19 @@ jobs:
           grep -Fxq "'Ternary.Seabird.protected_point' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Tapaculo.boundary' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Tapaculo.keep' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 15555
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15555
+          grep -Fxq "'Ternary.Redstart.perm_free' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Redstart.perm_guard' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Stilts.append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Tinkerbird.new_contrast' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Treepie.step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Treepie.cross' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Treepie.lift_coincide' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Treepie.tail' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Treepie.star' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Wheatears.starts' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Wheatears.rename' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 15620
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15620
 
   independent-checks:
     runs-on: ubuntu-latest

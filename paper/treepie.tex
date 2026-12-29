@@ -1,0 +1,42 @@
+\clearpage
+\section{Two short mask paths always share an exterior hole}\label{app:treepie}
+
+Consider a valid path $X$ in dimension $d$ with
+$r=d-|X|$ free positions. Call $(M,X)$ \emph{short} if
+the mask list $M$ marks every window extending $X$ with a
+star at a free position, but the number $m(X)$ of surviving
+masks is below $2^r$. An exterior hole is a completion
+with zero mask marks. Its free entries must all be letters.
+
+\begin{theorem}\label{th:treepie}
+A short path has $m(X)=2^r-1$ and has an exterior hole.
+Along any free axis at least two letter extensions are short.
+For any two short paths on the same free positions, even
+with different masks and different prescribed symbols,
+there are holes with identical exterior letters.
+\end{theorem}
+
+\begin{proof}
+After the cuts along $X$ the surviving masks cover every
+nonpoint in the residual window space. This follows
+one cut at a time since the mask count is preserved on
+the prescribed slice. Apply the nonpoint bound with no
+ordinary boxes. It gives $m(X)\ge2^r-1$. If there is no
+hole, use the full-test bound to get $m(X)\ge2^r$.
+
+Now take a free position. Its star child covers the entire
+remaining window space, and each letter child still covers
+all residual nonpoints. The four child costs sum to
+$2(2^r-1)$. Their respective lower bounds are $2^{r-1}$
+and three copies of $2^{r-1}-1$. Thus at least two letter
+children must be short.
+
+For two short paths, their two sets of continuing letters
+meet. Take a common letter on any chosen free axis and
+repeat on the remaining axes. At termination both paths
+still have a hole, and all formerly free positions have
+been given identical letters.
+\end{proof}
+
+The argument is pairwise: three subsets of size two in a
+three-letter alphabet need not have a common letter.

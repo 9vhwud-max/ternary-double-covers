@@ -1,0 +1,42 @@
+\clearpage
+\section{Short paths detect every change in the parity trace}\label{app:tinkerbird}
+
+Write $b_A(w)=c_A(w)\bmod 2$ for the parity of the number
+of ordinary marks; here the list $A$ need not be even.
+Two lists $A,B$ give a \emph{contrast} on $Y$ if
+$b_A=b_B$ on all extensions with a free star, but not on
+all extensions.
+
+\begin{theorem}\label{th:tinkerbird}
+Let $(M,X)$ be short. For any contrast on a path $Y$ with
+the same free positions, there is a common assignment of
+letters to those positions giving a hole on $X$ and
+different bits on $Y$. In particular the values of a
+parity trace on the holes, together with its values on the
+extensions with a free star, determine the entire trace on
+the slice $X$.
+\end{theorem}
+
+\begin{proof}
+Choose a window where the two bits differ, and vary a free
+position. The sum of mark counts over the four entries is
+even for each list: each occurrence contributes twice or
+not at all. Thus an even number of entries differ. The
+star entry agrees, so two letter entries differ.
+Both corresponding extensions are again contrasts,
+since every remaining free star was already free before
+the extension.
+
+Now pair these two letters with two short continuations
+of $X$ from Appendix~\ref{app:treepie}. At least one letter
+is common. Induct on the number of free positions; with
+none left, take a hole and any witness to the contrast.
+For $X=Y$ the two windows must coincide, since the assigned
+and the free entries both agree.
+\end{proof}
+
+Equivalently, if masks mark all extensions with a free
+star and also mark every disagreement of a contrast on
+that same slice, at least $2^{d-|X|}$ masks must survive.
+No hypothesis on the size of either of the two lists
+defining the contrast is needed.

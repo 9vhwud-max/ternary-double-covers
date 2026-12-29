@@ -410,10 +410,22 @@ import Ternary.FieldfareForce
 import Ternary.SnowcockLoss
 import Ternary.TapaculoMinimum
 import Ternary.BristleheadSharp
+import Ternary.TreepieCommon
+import Ternary.TinkerbirdUnique
+import Ternary.ElepaioZero
+import Ternary.RedstartEvery
+import Ternary.StiltsLinear
+import Ternary.WheatearsOdd
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Wheatears.unique_digit`: the second bit of an inactive slice is the exact pressure parity and is determined by the holes.
+* `Ternary.Stilts.linear`: every homogeneous binary relation among pressure signals extends from the holes.
+* `Ternary.Redstart.every`: every direction with a pressure witness forces three high prices.
+* `Ternary.Elepaio.island`: two actual zero leaves require the same exterior assignment to witness both second bits.
+* `Ternary.Tinkerbird.unique`: a parity signal is determined on a short slice by its nonpoint and hole values.
+* `Ternary.Treepie.common`: simultaneous exterior holes on two aligned short paths.
 * `Ternary.Bristlehead.exponential`: sharp root 134 for the cyclic seven and an exponential family of exact minima.
 * `Ternary.Tapaculo.pinned_min`: exact root minimum over all point completions of a mobile system.
 * `Ternary.Snowcock.monotone`: rigidity of all monotone one-unit point changes reducing the root.

@@ -28,6 +28,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 第二位恰等于全部受压星号的奇偶和（[附录 MH](paper/wheatears.tex)）
+
+对任意偶盒族，只要指定轴上的普通存活数为零，交叠体积和的第二个二进制位就等于指定星号中受压方向数的奇偶性。该恒等式无需封闭性。对实际含星零价叶，每个洞上必有奇数个方向受压，且该位是所有自由星处为 0、所有洞处为 1 的唯一命中奇偶模式。[Lean 证明](Ternary/WheatearsOdd.lean)
+
+## 零价切片的压力线性关系由洞完全决定（[附录 MG](paper/stilts.tex)）
+
+只要某方向在切片的某处受压，就能在掩码未命中的洞上找到该方向的受压见证。任意两个方向集合的受压数奇偶性若在所有洞上相同，则在整条切片上都相同。证明把每个压力方向编码成一个具体盒族，并允许与另一条短缺路径配对。[Lean 证明](Ternary/StiltsLinear.lean)
+
+## 每个实际受压方向都必须支付三个高价（[附录 MF](paper/redstart.tex)）
+
+把零价叶上“存在某个方向”加强为“每个出现过压力的方向”。只要某个星号有一个字母替换后的价格至多为 1，就能在整个外部切片上排除该方向的压力，而不仅是在未命中的洞上。[Lean 证明](Ternary/RedstartEvery.lean)
+
+## 两个含星零价叶必有共同的外部见证（[附录 ME](paper/elepaio.tex)）
+
+同一封闭块中任意两个含星的完整零价赋值，即使星号位置不相交，也能共用一组块外字母，同时使普通盒与掩码命中数均为零、普通盒交叠体积总和模 4 为 2。这直接适用于附录 LV 的实际反例归约。[Lean 证明](Ternary/ElepaioZero.lean)
+
+## 短缺路径上的洞可以检出每一次奇偶变化（[附录 MD](paper/tinkerbird.tex)）
+
+两份任意盒族的命中奇偶性若在所有带自由星号的窗口上一致，却在某处不同，则任何同自由轴的短缺路径上都有一个洞，其外部字母正好检出这个差异。特别地，给定非点奇偶性后，洞上的取值唯一决定整条切片的奇偶模式。[Lean 证明](Ternary/TinkerbirdUnique.lean)
+
+## 两条短缺路径必有同一个外部洞（[附录 MC](paper/treepie.tex)）
+
+若掩码命中路径上所有带外部星号的窗口，存活数却小于 $2^r$，则恰短缺一个，每个自由轴都有至少两个字母继续短缺。任取两条自由轴集合相同的短缺路径，即使掩码和指定符号不同，也能用同一组外部字母同时避开两边的掩码。[Lean 证明](Ternary/TreepieCommon.lean)不预设轴顺序。
+
 ## 七轴边界根价最低为 134，乘积族的最小值也已确定（[附录 MB](paper/bristlehead.tex)）
 
 允许重选全部点价格，七轴构造根价最低仍为 134，高出门槛 6。对 $n\ge7(k+1)$ 的循环乘积，最低根价恰为 $2^n+7^{k+1}-1$，而单星亏损仍至少 $2\cdot7^k$。[Lean 最小值定理](Ternary/BristleheadSharp.lean)同时给出可达性与下界。
@@ -2517,7 +2541,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15555 个声明的公理依赖。13294 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，471 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1019 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15620 个声明的公理依赖。13348 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，478 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1022 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2544,6 +2568,18 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix MH](paper/wheatears.tex) proves [an exact pressure parity identity and uniqueness of the second trace bit](Ternary/WheatearsOdd.lean).
+
+[Appendix MG](paper/stilts.tex) proves [every homogeneous parity relation on pressure directions is determined on the holes](Ternary/StiltsLinear.lean).
+
+[Appendix MF](paper/redstart.tex) proves [the three replacement inequalities in every pressured direction](Ternary/RedstartEvery.lean).
+
+[Appendix ME](paper/elepaio.tex) couples [any two starred zero leaves of the actual shifted price](Ternary/ElepaioZero.lean).
+
+[Appendix MD](paper/tinkerbird.tex) shows [uniqueness of parity signals from nonpoints and holes](Ternary/TinkerbirdUnique.lean).
+
+[Appendix MC](paper/treepie.tex) proves [a common exterior hole for every pair of short mask paths](Ternary/TreepieCommon.lean).
 
 [Appendix MB](paper/bristlehead.tex) proves [the exact minimum 134 for the seven-axis boundary and its exponential generalization](Ternary/BristleheadSharp.lean).
 

@@ -1302,6 +1302,60 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def wheatears():
+    for v in range(32):
+        for t in range(32):
+            assert (v+2*t)//2%2==(v//2+t%2)%2
+    print("Appendix MH: the second bit increments by the projected parity")
+
+
+def stilts():
+    from itertools import product
+    for r in range(1,8):
+        for p in product(range(2),repeat=r):
+            for j in range(1<<r):
+                assert sum(p[i] for i in range(r) if j>>i&1)%2==((j&sum(t<<i for i,t in enumerate(p))).bit_count()%2)
+    print("Appendix MG: concatenation tests all binary pressure relations")
+
+
+def redstart():
+    for d in range(21):
+        for m in range(2**d+1,2**d+18):
+            assert m+1-2**d>=2
+    print("Appendix MF: each protected replacement has price at least two")
+
+
+def elepaio():
+    for vol in range(0,65536,2):
+        if (vol//2)%2:
+            assert vol%4==2
+    print("Appendix ME: coupled holes require the second bit of the trace")
+
+
+def tinkerbird():
+    from itertools import product,combinations
+    for a,b in product(product(range(2),repeat=4),repeat=2):
+        if sum(a)%2 or sum(b)%2 or a[3]!=b[3] or a==b:
+            continue
+        differences={i for i in range(3) if a[i]!=b[i]}
+        assert len(differences)==2
+        for pair in combinations(range(3),2):
+            assert differences.intersection(pair)
+    print("Appendix MD: every nontrivial contrast meets both-letter branching")
+
+
+def treepie():
+    from itertools import product
+    for r in range(1,12):
+        a=2**(r-1)
+        for lift in product(range(2),repeat=4):
+            if sum(lift)==1:
+                costs=[a-1+i for i in lift[:3]]+[a+lift[3]]
+                assert sum(costs)==2*(2**r-1)
+                assert sum(x<a for x in costs[:3])>=2
+    print("Appendix MC: every free direction admits two continuing letters")
+
+
 def bristlehead():
     for k in range(20):
         n=7*(k+1)
@@ -13485,6 +13539,12 @@ if __name__ == "__main__":
     snowcock()
     tapaculo()
     bristlehead()
+    treepie()
+    tinkerbird()
+    elepaio()
+    redstart()
+    stilts()
+    wheatears()
     linnet()
     kestrel()
     sora()

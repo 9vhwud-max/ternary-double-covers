@@ -1,0 +1,43 @@
+\clearpage
+\section{The holes determine the linear pressure relations}\label{app:stilts}
+
+Consider a starred zero leaf as in Appendix~\ref{app:elepaio}.
+For each prescribed star $i$, write $P_i(w)$ for the
+indicator of pressure at $i$.
+
+\begin{theorem}\label{th:stilts}
+Every direction pressured anywhere on the slice is
+pressured on at least one mask hole on that slice.
+More generally, the set of exterior assignments where
+this direction is pressured, if nonempty, meets the
+exterior holes of \emph{any} short path with the same
+free axes. Every homogeneous binary linear relation
+among the $P_i$ holding on the mask holes of the given
+slice holds throughout that slice.
+\end{theorem}
+
+\begin{proof}
+For each $i$ take the ordinary omitted-zero column after
+projection along $i$, and reinsert a singleton of colour
+zero at $i$ in every occurrence. On our slice this list
+has mark parity $P_i$. Indeed, reinserted singletons
+mark the star, the original singleton section has no
+marks, and the omitted-letter columns have common
+parity by Appendix~\ref{app:weka}. No $P_i$ can be one
+at a window with a free star, by closure.
+
+If $P_i$ is not identically zero the resulting list
+contrasts with the empty list. Apply
+Appendix~\ref{app:tinkerbird} with the desired short path.
+On our own holes the witness is also a second-bit
+witness by Appendix~\ref{app:elepaio}.
+
+Finally, concatenating these lists realizes any binary
+sum of the $P_i$ as a single parity trace. Such a trace
+vanishes at every free star, so vanishing on the holes
+forces vanishing everywhere.
+\end{proof}
+
+In particular two directions need not be tested separately
+away from the holes to determine whether they have identical
+pressure patterns.

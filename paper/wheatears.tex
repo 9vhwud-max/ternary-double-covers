@@ -1,0 +1,47 @@
+\clearpage
+\section{The second bit is exactly the pressure parity}\label{app:wheatears}
+
+\begin{theorem}\label{th:wheatears}
+Let $A$ be even and $X$ be any valid assignment with
+zero ordinary survivors. Write $J$ for its assigned
+stars. At every extension $w$ of $X$,
+\[
+                \left\lfloor V_A(w)/2\right\rfloor
+                \equiv \sum_{i\in J} P_i(w)\pmod 2.
+\]
+In particular, on a starred zero leaf of
+Appendix~\ref{app:elepaio}, an \emph{odd} number of its
+assigned directions are pressured at every mask hole.
+The second bit is the unique mark parity pattern on the
+slice equal to one at every hole and zero at every
+extension with a free star.
+\end{theorem}
+
+\begin{proof}
+Deleting a prescribed entry preserves pressure at every
+other position, in both directions: the four mark counts
+in its defining line are unchanged, by restriction and
+reinsertion of the deleted entry. A letter cut preserves
+the entire volume sum. At a prescribed star $i$, write
+$S$ for the ordinary singleton section and $x$ for the
+remaining window. Then
+\[
+       V_A(w)=V_S(x)+2\sum_{v=0}^2 V_{B_v}(x),
+\]
+where $B_v$ are the omitted-letter columns. As there is
+no mark at $w$, the sum on the right after the factor
+two has parity $P_i(w)$ by Appendix~\ref{app:weka}.
+This gives the claimed contribution at this step.
+Iterate until the ordinary list is empty.
+
+For a starred zero leaf, closure eliminates pressure
+at every free star, while the tests force the second
+bit to be one on the holes. The identity realizes this
+bit by the concatenated lists of Appendix~\ref{app:stilts}.
+Uniqueness follows from Appendix~\ref{app:tinkerbird}.
+\end{proof}
+
+Thus if any subset of assigned stars has odd pressure
+count on every hole, its pressure parity on the entire
+slice must equal this second bit. No closure assumption
+was needed for the identity itself.

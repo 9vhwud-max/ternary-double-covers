@@ -1,0 +1,39 @@
+\clearpage
+\section{All pressured directions are expensive}\label{app:redstart}
+
+\begin{theorem}\label{th:redstart}
+Under the hypotheses of Appendix~\ref{app:parrotbill},
+let $X$ be a complete block assignment of price zero.
+For \emph{each} star $i$ of $X$, if even one extension of
+$X$ is pressured at $i$, then
+\[
+                     p(X[i:v])\ge2\qquad(v=0,1,2).
+\]
+In particular one replacement of price at most one
+excludes that pressure throughout the exterior slice,
+not just on the holes of Appendix~\ref{app:elepaio}.
+\end{theorem}
+
+\begin{proof}
+Permute the assignments to process $i$ first. By
+Appendix~\ref{app:elepaio} the ordinary singleton
+section at $i$ has no survivor after the remaining cuts.
+Consequently, on the entire remaining slice the parities
+of the three omitted-letter columns agree. The assumed
+pressure makes this common parity nonzero somewhere;
+it vanishes at every window with a free star, since
+otherwise there would be an outgoing pressure arrow.
+
+For each letter replacement the common parity is thus
+an auxiliary support: wherever it is one, both retained
+pair colours give ordinary marks. Prescribing a letter
+instead of a star leaves intact all required closure
+conditions on the other stars. The protected bound of
+Appendix~\ref{app:weka} now gives at least $2^{d-n}+1$
+survivors after each replacement. Undo the permutation
+and apply the price shift.
+\end{proof}
+
+Unlike the existential rule of Appendix~\ref{app:parrotbill},
+this argument needs no first failed test to select
+the direction.
