@@ -1,0 +1,38 @@
+\clearpage
+\section{Spend both directions on the ascending class}\label{app:honeyguide}
+
+Write $a_b$ for the number of neighbours outside the
+key of $b$, and $n_b$ for its key size. Write $b\nearrow c$
+for an ascending contact as in Appendix~\ref{app:treefinch}.
+This designation applies to at most one direction on
+an edge, and to neither when the pair sets are incomparable.
+
+\begin{theorem}\label{th:honeyguide}
+In any partial double cover
+\[
+           2\sum_{b\nearrow c} n_b X_{bc}
+                  \le T\sum_b a_b .
+\]
+\end{theorem}
+\begin{proof}
+Fix $c$. If $b\nearrow c$ then $a\nearrow c$ for all
+$a$ with the key of $b$: they meet $c$ by
+Theorem~\ref{th:treefinch} and have exactly the same
+pair positions. Thus in one such class $K$
+\[
+        \sum_{b\in K} n_b X_{bc}
+             =|K|\sum_{b\in K}X_{bc}\le |K|T.
+\]
+The right side counts $T$ for each ascending edge to
+$c$. This gives the bound without the factor two, using
+only ascending directed edges.
+
+Now sum in $c$. Each ascending contact counts a different
+undirected external edge, whereas the total external degree
+counts each such edge twice. This pays for the factor two
+and proves the inequality.
+\end{proof}
+
+In particular the class size multiplies the incidence
+before summation. A bound on the number of neighbours
+outside each class separately is not needed.

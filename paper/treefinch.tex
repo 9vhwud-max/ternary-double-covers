@@ -1,0 +1,37 @@
+\clearpage
+\section{One incoming box against an entire key class}\label{app:treefinch}
+
+Let $K$ be a key class in a partial double cover.
+Call a physical contact $b\to c$ ascending when $b\in K$,
+$c\notin K$ and $P_b\subseteq P_c$. The containment is
+strict because $b$ and $c$ meet and have different keys.
+
+\begin{theorem}\label{th:treefinch}
+For an ascending contact $b\to c$, the same occurrence
+$c$ meets every $a\in K$, and
+\[
+                   \sum_{a\in K} X_{ac}\le T .
+\]
+This is one unit for the entire class, not one per
+directed contact.
+\end{theorem}
+\begin{proof}
+Keep the pair sides of $c$ on $P_b$ and fix the other
+coordinates to the singleton letters of $b$. The resulting
+box $u$ lies in $c$ and has the key of $K$. It therefore
+meets every $a\in K$. The directed depth $r_{ac}$
+equals $r_{au}=r_{ua}$, since restricting $c$ to $u$
+does not cut any pair side of $a$. Hence $X_{ac}=X_{ua}$.
+
+At each point of $u$ one occurrence is already used by
+$c$. The other occurrences therefore cut disjoint cells
+out of $u$. In the window version, when $u$ meets a
+window at one point, deleting $c$ leaves at most one
+incidence there. Sum over the $T$ marks of $u$ to bound
+the sum of $X_{ua}$, even over all remaining occurrences.
+\end{proof}
+
+The auxiliary $u$ need not occur in the cover. The
+argument uses a single physical box $c$ throughout;
+summing bounds obtained with a different $c$ at each
+vertex would not give the same capacity.

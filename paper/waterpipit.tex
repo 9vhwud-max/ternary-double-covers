@@ -1,0 +1,38 @@
+\clearpage
+\section{Eliminating short pairs anywhere in a mixed cover}\label{app:waterpipit}
+
+A local exchange can change the ordinary list as well
+as adding masks. It need not operate on whole components.
+
+\begin{theorem}\label{th:waterpipit}
+A reduced mixed cover has no repeated ordinary box.
+For two distinct occurrences $b,c$ with the same key
+we have $r_{bc}\ge2$, whether or not their class is
+closed. Also, if $b\subseteq c$ then $r_{cb}\ge2$.
+\end{theorem}
+\begin{proof}
+If $b,c$ can be replaced by a mask $a$ and an ordinary
+list $A$ with
+\[
+            n_A+2{\bf1}_a={\bf1}_b+{\bf1}_c ,
+\]
+then $|A|\ge2$: otherwise total cost does not increase
+and the number of ordinary occurrences decreases. For
+containment take $a=b$ and partition $c\setminus b$
+by Appendix~\ref{app:redbird}. This includes the case
+of identical boxes and excludes repetition.
+
+For equal keys, distance zero would mean equality. At
+distance one take the intersection as the mask. The
+two boxes agree except for one pair side, where the
+symmetric difference is the third pair. Hence a single
+ordinary box, the predicted word $u(b,c)$ of
+Appendix~\ref{app:weaverbird}, covers this symmetric
+difference. This again contradicts the exchange bound.
+\end{proof}
+
+No restriction was placed on the other neighbours of
+the two occurrences. For instance the assertion applies
+to each key class inside a larger connected graph, not
+only to a complete component. It does not assert a
+distance-two bound on both ends of arbitrary mixed edges.

@@ -1,0 +1,40 @@
+\clearpage
+\section{A perimeter-six triangle has a unique completion}\label{app:weaverbird}
+
+Within one key write $r_{bc}$ for the directed depth.
+It is now the symmetric Hamming distance of the omission
+letters on the pair axes. Predict a third word $u=u(b,c)$
+by keeping every side on which $b,c$ agree, and taking the
+third omission on each disagreement. Write $w_a$ for the
+number of coordinates where $b,c,a$ have no common letter,
+and $p_a=r_{bc}+r_{ba}+r_{ca}$.
+
+\begin{theorem}\label{th:weaverbird}
+For arbitrary $a,v$ of the same key as $b,c$,
+\[
+ p_a=2r_{au}+3w_a,\qquad
+ 2r_{av}+3(w_a+w_v)\le p_a+p_v.
+\]
+If $b,c,a$ have no common point and $p_a=6$, then
+$a=u$. In particular, an edge in one key class of a
+partial double cover cannot have two distinct third words
+forming triangles of perimeter six with it.
+\end{theorem}
+\begin{proof}
+On an axis with only one side used, both costs vanish.
+With two different sides the contribution to the perimeter
+is two and $a$ differs from $u$. With three it is three,
+the sides have empty common intersection, and $a$ agrees
+with $u$. Sum on all axes and use the triangle inequality
+through $u$ for the second formula.
+
+Without a common point there is a coordinate of empty
+intersection, so $w_a\ge1$. The only solution of
+$2r+3w=6$ with $r\ge0$, $w\ge1$ integral is $r=0$,
+$w=2$. Zero distance within the key forces equality of
+the actual words. Three distinct occurrences of a partial
+double cover cannot have a common point.
+\end{proof}
+
+The perimeter is the sum of three distances, not a
+condition that the three distances be equal.

@@ -1,0 +1,46 @@
+\clearpage
+\section{A uniform degree obstruction after reduction}\label{app:greenfinch}
+
+Use the notation of Appendix~\ref{app:beecreeper}. In
+a general mixed cover let $c$ count the vertices of
+three-member closed classes. For an ordinary degree
+$r$ set
+\[
+  p_0(r)=\min(840+420r,1260+210r,1680+105r),\qquad
+  g(r)=1080+284r+32[r=2]-p_0(r).
+\]
+Write $G=\sum_{\rm closed}g(n_v-1)$ and
+$F=\sum_x\lfloor N_M(x)/2\rfloor$.
+\begin{theorem}\label{th:greenfinch}
+For every mixed cover
+\[
+ T(2520T+G)+5040F
+   \le T(1080s+568e_A+32c+2520p).
+\]
+After reduction, if $s+p+\delta\le T$, necessarily
+\[
+          1440s+2520\delta+295b+179B\le568e_A .
+\]
+Thus $71e_A\le180s$ suffices for $s+p\ge T$ after
+reduction. A counterexample in any dimension would
+give one in the same dimension with
+$71e_A\ge180s+315$.
+\end{theorem}
+\begin{proof}
+Separate the open and closed classes as in
+Appendix~\ref{app:ploverling}. On the open part use
+four times Theorem~\ref{th:needletail}, without the
+closed allowance. On the closed part use the slopes
+$j=0,1,2$ of Appendix~\ref{app:shorelark} at scale
+$420$; these give exactly $p_0(r)$. Sum and use the degree
+identity. The overlap of odd windows is a further
+saving. Insert the exact equation $\beta+Tp=T^2+2F$.
+
+In a reduced cover every closed class has at least six
+members. Thus $c=0$ and $g(r)=295+179(r-5)$ there.
+The last claim follows by taking $\delta=1$ and dividing
+by eight.
+\end{proof}
+The density constraint concerns the ordinary graph of
+a reduced witness. The unrestricted conjecture remains
+open.

@@ -545,10 +545,32 @@ import Ternary.QuailthrushSharp
 import Ternary.PipipiAverage
 import Ternary.CoucalMinimal
 import Ternary.BarnowlDensity
+import Ternary.WhitecapExposed
+import Ternary.RedbirdOptimal
+import Ternary.LongclawCharges
+import Ternary.WeaverbirdJoint
+import Ternary.WaterpipitDistinct
+import Ternary.BeecreeperCredit
+import Ternary.TreefinchCapacity
+import Ternary.HoneyguideCredits
+import Ternary.MillbirdClass
+import Ternary.NeedletailConnected
+import Ternary.GreenfinchReduced
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Greenfinch.necessary`: the reduced mixed-cover obstruction at 71e at least 180s plus 315, with additional closed credits
+* `Ternary.Needletail.mixed`: the connected ordinary mean-degree threshold of 360 over 71 without a maximum-degree bound
+* `Ternary.Millbird.class_bound`: directional pricing at seventy units of imbalanced incidence instead of eighty-four
+* `Ternary.Honeyguide.discount`: a two-sided edge discount for the class-weighted ascending flow
+* `Ternary.Treefinch.capacity`: an aggregate capacity bound against a single ascending neighbour of a key class
+* `Ternary.Beecreeper.deficit`: the exclusion of five-vertex components and an increasing closed-class credit after reduction
+* `Ternary.Waterpipit.no_repetitions`: ordinary distinctness and a distance-two gap inside every key of a reduced cover
+* `Ternary.Weaverbird.unique`: the shared-edge perimeter identity and uniqueness at perimeter six
+* `Ternary.Longclaw.at_five`: the arbitrary-union compression and directed pair bound in every reduced mixed cover
+* `Ternary.Redbird.optimal`: the exact directed difference cost with an overlapping-cover lower bound
+* `Ternary.Whitecap.pure_clique`: a forced non-neighbour at any mixed coordinate and purity of complete components
 * `Ternary.Barnowl.deficit`: the reduced mixed-cover deficit criterion without a connectivity or exceptional-class assumption
 * `Ternary.Coucal.obstruction`: an independent-set compression by physical masks on every union of components
 * `Ternary.Pipipi.full`: up to 31 closed triangle components at average degree 86/17 for mixed covers

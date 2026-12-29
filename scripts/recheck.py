@@ -1302,6 +1302,135 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def greenfinch():
+    for r in range(1000):
+        p=min(840+420*r,1260+210*r,1680+105*r)
+        g=1080+284*r+32*int(r==2)-p
+        assert g>=0
+        if r>=5:
+            assert g==295+179*(r-5)
+    assert 1440==8*180 and 2520==8*315 and 568==8*71
+    print("Appendix RR: the reduced mixed-cover obstruction at 71e at least 180s plus 315, with additional closed credits")
+
+
+def needletail():
+    from fractions import Fraction
+    assert 70*9==630 and 70*4+1-11==270 and 70*2+2==142
+    assert Fraction(630-270,71)==Fraction(360,71)
+    assert Fraction(360,71)-Fraction(86,17)==Fraction(14,1207)
+    print("Appendix RQ: the connected ordinary mean-degree threshold of 360 over 71 without a maximum-degree bound")
+
+
+def millbird():
+    for n in range(40):
+        assert n*max(0,11-n)<=min(30,20+2*n)
+    for u in range(31):
+        for x in range(3*u+1):
+            for y in range(min(3*u-x,u)+1):
+                assert 20*x+30*y<=70*u
+                if x<=u:
+                    assert 30*(x+y)<=60*u
+    print("Appendix RP: directional pricing at seventy units of imbalanced incidence instead of eighty-four")
+
+
+def honeyguide():
+    from itertools import product
+    for n in range(1,6):
+        for x in product(range(5),repeat=n):
+            if sum(x)<=4:
+                assert 2*sum(n*k for k in x)<=4*2*n
+    for a,b in product(range(16),repeat=2):
+        strict=lambda x,y: (x&y)==x and x!=y
+        assert int(strict(a,b))+int(strict(b,a))<=1
+    print("Appendix RO: a two-sided edge discount for the class-weighted ascending flow")
+
+
+def treefinch():
+    from itertools import product
+    sides=[set(i for i in range(3) if (m>>i)&1) for m in range(1,7)]
+    key=lambda s:sorted(s) if len(s)==1 else None
+    for b,c,a in product(sides,repeat=3):
+        if b&c and len(b)<=len(c) and key(a)==key(b):
+            u=b if len(b)==1 else c
+            assert u<=c and a&u and key(u)==key(b)
+            assert int(len(a)==2 and a!=c)==int(len(u)==2 and u!=a)
+    print("Appendix RN: an aggregate capacity bound against a single ascending neighbour of a key class")
+
+
+def beecreeper():
+    from itertools import product
+    from fractions import Fraction
+    for r in product(range(2,6),repeat=4):
+        if sum(Fraction(1,2**x) for x in r)==1:
+            assert r==(2,2,2,2)
+    for r in range(5,1000):
+        q=504+(63*r+1)//2 if r<=8 else 630+(63*r+3)//4
+        assert 326+85*r-q>=89+53*(r-5)
+    print("Appendix RM: the exclusion of five-vertex components and an increasing closed-class credit after reduction")
+
+
+def waterpipit():
+    from itertools import permutations
+    for i,j in permutations(range(3),2):
+        k=3-i-j
+        for x in range(3):
+            assert int(x!=i)+int(x!=j)==int(x!=k)+2*int(x!=i and x!=j)
+    print("Appendix RL: ordinary distinctness and a distance-two gap inside every key of a reduced cover")
+
+
+def weaverbird():
+    from itertools import product
+    for b,c,a,v in product(range(3),repeat=4):
+        u=b if b==c else 3-b-c
+        p=lambda x:int(b!=c)+int(c!=x)+int(x!=b)
+        w=lambda x:int(len({b,c,x})==3)
+        assert p(a)==2*(a!=u)+3*w(a)
+        assert 2*(a!=v)+3*(w(a)+w(v))<=p(a)+p(v)
+    assert [(r,w) for r in range(4) for w in range(1,4) if 2*r+3*w==6]==[(0,2)]
+    print("Appendix RK: the shared-edge perimeter identity and uniqueness at perimeter six")
+
+
+def longclaw():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a+b in (0,2):
+            assert 2*(int(a>0)+b*(b-1)//2)==a+b
+    for q in range(5):
+        if 1+q+3>5:
+            assert q>=2
+    print("Appendix RJ: the arbitrary-union compression and directed pair bound in every reduced mixed cover")
+
+
+def redbird():
+    from itertools import product
+    sides=[frozenset(i for i in range(3) if (m>>i)&1) for m in range(1,7)]
+    for b,c in product(list(product(sides,repeat=2)),repeat=2):
+        B,C=set(product(*b)),set(product(*c))
+        if not B&C:
+            continue
+        P,Q=next(iter(B&C)),[]
+        for j in range(2):
+            if b[j]-c[j]:
+                Q.append(P[:j]+(next(iter(b[j]-c[j])),)+P[j+1:])
+        assert set(Q)<=B-C
+        for p,q in product(Q,repeat=2):
+            if p!=q:
+                assert all(P[i] in (p[i],q[i]) for i in range(2))
+    print("Appendix RI: the exact directed difference cost with an overlapping-cover lower bound")
+
+
+def whitecap():
+    from itertools import product
+    sides=[set(i for i in range(3) if (m>>i)&1) for m in range(1,7)]
+    for b,c in product(sides,repeat=2):
+        if len(b)==2 and len(c)==1 and b&c:
+            x,=c
+            y,=b-c
+            assert all(x in a for a in sides if y in a and a&c)
+            assert y not in c
+    print("Appendix RH: a forced non-neighbour at any mixed coordinate and purity of complete components")
+
+
 def barnowl():
     for n in range(4):
         assert n*(n-1)//2<=n
@@ -15242,6 +15371,17 @@ if __name__ == "__main__":
     pipipi()
     coucal()
     barnowl()
+    whitecap()
+    redbird()
+    longclaw()
+    weaverbird()
+    waterpipit()
+    beecreeper()
+    treefinch()
+    honeyguide()
+    millbird()
+    needletail()
+    greenfinch()
     linnet()
     kestrel()
     sora()

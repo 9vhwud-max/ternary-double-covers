@@ -1,0 +1,45 @@
+\clearpage
+\section{An arbitrary union in the mask replacement}\label{app:longclaw}
+
+In a reduced mixed cover let $D$ be any nonempty
+union of ordinary components. Split its occurrences
+as $A+B$, without requiring disjointness of the
+boxes on opposite sides. Write $e_B$ for the
+number of edges induced by $B$.
+
+\begin{theorem}\label{th:longclaw}
+If the union of the boxes in $A$ can be partitioned
+into $q$ proper boxes, then
+\[
+                     q+e_B>|D|.
+\]
+In particular, for every ordered pair of distinct
+occurrences $b,c\in D$ one has
+\[
+ |D|+\deg_D(b)+\deg_D(c)\le
+                 e_D+[b\cap c\ne\varnothing]+\rho(b,c).
+\]
+At $|D|=5$ every directed depth is at least two.
+\end{theorem}
+\begin{proof}
+Make the $q$ pieces into masks. Also use as masks the
+nonempty edge cells from $B$. If $A$ hits a point at
+all, $B$ can contribute at most one hit there, so no
+edge of $B$ meets the point. If $A$ does not hit, the
+edge cells from $B$ give exactly the prescribed support
+indicator. As in Appendix~\ref{app:coucal} the resulting
+cover has fewer ordinary occurrences, hence must cost
+strictly more.
+
+For a pair use $c$ together with the pieces of
+$b\setminus c$ from Theorem~\ref{th:redbird}, for
+$q=1+\rho(b,c)$. Deleting the pair removes the sum of
+the degrees minus the adjacency indicator. Integrality
+gives the second inequality. At order five the graph is
+complete and at most three edges remain, so
+$1+r_{bc}+3>5$.
+\end{proof}
+
+The partition need not be assembled from individual
+members of $A$. It is only required to have the correct
+union and to cover that union exactly once.

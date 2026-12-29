@@ -1,0 +1,43 @@
+\clearpage
+\section{Different prices on the two ends of a crossing}\label{app:millbird}
+
+Recall $U_{bc}=X_{bc}+X_{cb}-2Y_{bc}$ and
+$U=\sum_{\{b,c\}}U_{bc}$. Give the directed incidence
+$b\to c$ price $20X_{bc}$ if ascending, $30X_{bc}$ for
+other external contacts, and zero inside a key.
+
+\begin{lemma}\label{lem:millbird}
+The two prices on any one edge sum to at most
+$70U_{bc}$. In consequence
+\[
+        T\sum_{b\ {\rm open}}(11-n_b)_+
+                  \le T\sum_b a_b+70U .
+\]
+\end{lemma}
+\begin{proof}
+If $P_b\not\subseteq P_c$, one pair side of $b$
+faces a singleton of $c$. The single-column count of
+Appendix~\ref{app:redhead}, retaining the direction,
+gives $2Y_{bc}\le X_{cb}$, so $X_{bc}\le U_{bc}$.
+If neither set contains the other, both directed
+counts are bounded by $U_{bc}$.
+
+Otherwise, for an external edge, say $b\nearrow c$.
+Then $X_{cb}\le U_{bc}$ and
+$X_{bc}+X_{cb}\le3U_{bc}$. Multiply the latter by
+twenty and add ten times the former.
+
+By Appendix~\ref{app:pochard}, the left side in the
+lemma is at most the sum of $n_b(11-n_b)_+X_{bc}$
+over directed external contacts. For all integers $n\ge0$,
+\[
+           n(11-n)_+\le \min(30,20+2n).
+\]
+Pay the price above on each directed end. The only
+extra term is at most $2\sum_{b\nearrow c} n_bX_{bc}$,
+paid by Appendix~\ref{app:honeyguide}. This proves
+the lemma.
+\end{proof}
+
+The old direction-free bound for the same left side
+used $84U$ in place of $70U$.

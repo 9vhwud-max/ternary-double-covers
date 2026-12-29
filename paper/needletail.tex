@@ -1,0 +1,42 @@
+\clearpage
+\section{A larger degree threshold without a moment assumption}\label{app:needletail}
+
+Retain the notation $T,\beta,U,Z$ of
+Appendix~\ref{app:greenthroat}. A closed vertex of key
+size $n$ contributes $(11-n)_+$ to $E_{11}$, and an
+open vertex contributes zero.
+
+\begin{theorem}\label{th:needletail}
+Every partial double cover satisfies
+\[
+           630\beta+70Z\le T(270m+142e+E_{11}).
+\]
+If all classes are open or the intersection graph is
+connected, then
+\[
+         71e\le180m\quad\Longrightarrow\quad\beta\le Tm .
+\]
+In particular a connected ordinary graph of average
+degree at most $360/71$ suffices for the conjectured
+mixed-cover bound, regardless of mask count.
+\end{theorem}
+\begin{proof}
+Use $\sum_b(n_b+a_b)=m+2e$ and
+Lemma~\ref{lem:millbird} to obtain
+\[
+        11Tm\le T(m+2e+E_{11})+70U.
+\]
+Add seventy times $9\beta+U+Z\le T(4m+2e)$ and
+cancel $70U$. This gives the first assertion.
+
+If all classes are open then $E_{11}=0$. A connected
+graph with a closed class consists of that class alone;
+there the average degree test of eight applies. Finally
+the parity account of Appendix~\ref{app:pipipi} gives
+$\beta+Tp\ge T^2$ for $p$ masks.
+\end{proof}
+
+The threshold improves on $86/17$ by $14/1207$. Both
+bounds refer to twice the number of actual edges divided
+by the number of ordinary occurrences. No upper bound
+on maximal degree has been used.

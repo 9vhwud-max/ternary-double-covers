@@ -1,0 +1,45 @@
+\clearpage
+\section{The exact cost of cutting out a box}\label{app:redbird}
+
+For proper ternary boxes $b,c$ put
+\[
+ \rho(b,c)=
+ \begin{cases}
+ r_{bc},&b\cap c\ne\varnothing,\\
+ 1,&b\cap c=\varnothing ,
+ \end{cases}
+\]
+where $r_{bc}$ counts pair sides of $b$ cut to a
+singleton by $c$.
+\begin{theorem}\label{th:redbird}
+The minimum number of proper boxes in a disjoint
+partition of $b\setminus c$ is $\rho(b,c)$. The same
+number is necessary even to cover $b\setminus c$ by
+boxes avoiding $c$, allowing overlaps and extension
+outside $b$.
+\end{theorem}
+\begin{proof}
+If the boxes are disjoint, use $b$ and note that it
+is nonempty. Otherwise order the cut axes. At each cut
+take the part of $b$ agreeing with $c$ on all previous
+axes but not on this one. These are proper products:
+the new side is a singleton and the earlier intersections
+are nonempty. This gives the asserted disjoint list,
+including the empty list when $b\subseteq c$.
+
+For the lower bound fix $p\in b\cap c$. At each cut
+change just that letter of $p$ to the other letter of
+$b$, giving one test point per cut. Any product
+containing two different test points also contains
+$p$: on every axis at least one of the two points has
+the letter of $p$. Thus each box avoiding $c$ covers at
+most one test point. Summing incidences proves the bound.
+\end{proof}
+
+In particular, for a partition we have a list $A$
+of exactly the stated length satisfying, pointwise,
+\[
+         n_A+{\bf1}_b{\bf1}_c={\bf1}_b .
+\]
+This identity, rather than just a cost estimate, permits
+replacement in an exact mixed cover.

@@ -1,0 +1,42 @@
+\clearpage
+\section{A forced missing edge at a mixed coordinate}\label{app:whitecap}
+
+This argument works in any partial double cover.
+For an occurrence $b$, let $P_b$ denote the set of
+coordinates where its side has two elements. Write
+$\Gamma[b]$ for its closed neighbourhood, including
+$b$ itself.
+
+\begin{theorem}\label{th:whitecap}
+If $b,c$ meet and $P_b\not\subseteq P_c$, some
+occurrence meets $b$ but misses $c$ altogether. Thus
+\[
+                 \Gamma[b]\subseteq\Gamma[c]
+                     \ \Longrightarrow\ P_b\subseteq P_c .
+\]
+In particular, a complete component is precisely one
+closed key class.
+\end{theorem}
+\begin{proof}
+Take $i\in P_b\setminus P_c$ and a point $x\in b\cap c$.
+Change just its $i$th letter to the other letter allowed
+by $b$, obtaining $y$. The point $y$ belongs to $b$
+but not $c$. It needs a second occurrence $a$, distinct
+from both of the displayed occurrences. If $a$ meets $c$
+anywhere, its side at $i$ contains the single letter
+allowed by $c$, so $a$ also contains $x$. That would be
+a third hit at $x$.
+
+For a complete component the containment works both
+ways, so all pair positions agree. On the remaining
+axes intersecting singletons necessarily coincide.
+This is exactly equality of keys. Equal keys always
+give an edge, so no further occurrence with that key
+can lie outside the component. Conversely a closed
+key class is a complete component.
+\end{proof}
+
+Completeness of the induced graph alone would not
+suffice: the second box through $y$ could lie outside
+the chosen sublist. It is the partial double cover
+on an entire component that gives the assertion.

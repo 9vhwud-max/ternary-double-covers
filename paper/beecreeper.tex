@@ -1,0 +1,44 @@
+\clearpage
+\section{Excluding five-vertex components}\label{app:beecreeper}
+
+Let $s,p$ be the ordinary and mask counts of a reduced
+mixed cover. Put $b=\sum_{\rm closed}1$ and
+$B=\sum_{\rm closed}(n_v-6)_+$, with both sums over
+ordinary occurrences in closed key classes.
+
+\begin{theorem}\label{th:beecreeper}
+Every nonempty union of ordinary components has at
+least six vertices. If $s+p+\delta\le T$ then
+\[
+             430s+756\delta+89b+53B\le170e_A .
+\]
+\end{theorem}
+\begin{proof}
+By Appendix~\ref{app:barnowl} only size five needs
+to be excluded, and at that size the graph is complete.
+The component has just one key by
+Appendix~\ref{app:whitecap}. Take any occurrence $v$.
+The four other occurrences cut out disjoint cells
+partitioning $v$. By Appendix~\ref{app:longclaw} every
+directed depth is at least two, so each cell takes at
+most one quarter of $v$. In the Lean proof the same
+argument uses the four numbers $X_{vu}/T=2^{-r_{vu}}$,
+whose sum is one. All four depths must therefore be
+two. Repeat at every vertex.
+
+Now keep any two vertices fixed. Every other vertex
+forms with them a triangle of perimeter six and no
+triple intersection. By Appendix~\ref{app:weaverbird}
+all three remaining vertices would be the same box,
+contrary to Appendix~\ref{app:waterpipit}.
+
+In particular a closed class now has $n_v\ge6$.
+In the piecewise formula of Appendix~\ref{app:pinefinch}
+we have $g(r)\ge89+53(r-5)$ for $r\ge5$. Apply this
+with $r=n_v-1$ in the deficit estimate of
+Appendix~\ref{app:pipipi}.
+\end{proof}
+
+These statements apply after reduction; we have not
+assumed that an arbitrary unreduced cover has only
+large components.

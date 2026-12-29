@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[排除五顶点分量与方向定价](Ternary/GreenfinchReduced.lean)**：约化混合覆盖的每个非空普通分量至少有六个顶点。五点将强制全部有向深度等于二，但同一键类中每条边至多有一个周长六的补全。另证一个外部盒在整个下层键类上的联合容量。普通盒平均度门槛从 $86/17$ 提高到 $360/71$；任一反例都能在原维数内约化为满足 $71e_A\ge180s+315$ 的反例，其中 $s$ 为普通盒数。**更稠密的情形尚未解决。** [精确切割成本](paper/redbird.tex) · [五点排除](paper/beecreeper.tex) · [方向定价](paper/millbird.tex) · [必要条件](paper/greenfinch.tex)
+
 **[部分支撑与跨分量补偿](Ternary/BarnowlDensity.lean)**：对每个点覆盖零次或两次的盒族，若有 $m$ 个盒、$e$ 对相交，$\beta$ 个窗口与支撑区域相交于奇数个点，则 $9\beta\le2^d(4m+2e)$，无需覆盖补集。在总成本不增下取普通盒最少的混合覆盖，设普通盒数 $s$、掩码数 $p$、闭类顶点数 $b$。证明 $s+p+\delta\le2^d$ 时必有 $430s+756\delta+36b\le170e_A$。因此约化后普通图平均度不超过 $86/17$ 即足够，不要求连通。**一般高平均度情形尚未解决。** [部分支撑](paper/sandgrouse.tex) · [闭类补偿](paper/quailthrush.tex) · [独立集替换](paper/coucal.tex) · [约化判据](paper/barnowl.tex)
 
 **[连通交叠图与任意掩码](Ternary/KingeiderConnected.lean)**：在 $n_A+2n_M=2$ 的混合覆盖中，只在普通盒 $A$ 中统计相交对 $e_A$。证明 $9\cdot2^d\le 2e_A+4|A|+9|M|$，所以普通盒平均度至多五时 $|A|+|M|\ge2^d$。若普通盒交叠图连通，平均度上限提高到 $86/17$，不要求最大度或二阶矩有界。一般情形还保留封闭类修正项，**未无条件解决原猜想**。[连通图](paper/heronbill.tex) · [掩码退费](paper/skuabird.tex) · [联合判据](paper/kingeider.tex)
@@ -45,6 +47,50 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 不要求连通的统一密度障碍（[附录 RR](paper/greenfinch.tex)）
+
+约化后设 $s,p,b$ 分别为普通盒数、掩码数和闭类顶点数，$B$ 为每个闭类顶点的类大小减六之和。若 $s+p+\delta\le2^d$，则 $1440s+2520\delta+295b+179B\le568e_A$。因此在相同维数内，任何反例都能约化成 $71e_A\ge180s+315$ 的反例。平均度门槛从 $86/17$ 提高到 $360/71$。**不排除更稠密的普通图。** [Lean](Ternary/GreenfinchReduced.lean)
+
+## 连通图的平均度门槛提高到 360/71（[附录 RQ](paper/needletail.tex)）
+
+对任意部分双覆盖证明 $630\beta+70Z\le 2^d(270m+142e+E_{11})$。各键类均开放或交叠图连通时，普通盒平均度不超过 $360/71$ 就足够，掩码数任意。该门槛严格高于 $86/17$，不要求控制最高度或二阶矩。[Lean](Ternary/NeedletailSupport.lean)
+
+## 异键交叠的方向定价（[附录 RP](paper/millbird.tex)）
+
+上升方向按 20 计，其他异键方向按 30 计，同一无向边合计不超过 $70U_{bc}$。结合整个键类的容量，把同一个开类流量不等式中原来的 $84U$ 降为 $70U$。[逐边证明](Ternary/MillbirdTandem.lean) · [求和](Ternary/MillbirdClass.lean)
+
+## 把双向边费合计给上升方向（[附录 RO](paper/honeyguide.tex)）
+
+若外部相交边两端的双元素轴集合严格包含，就把两份有向费用都给从小集合到大集合的方向。上升关系在整个键类内同时成立，从而 $2\sum_{b\nearrow c} n_bX_{bc}\le 2^d\sum_b a_b$，其中 $a_b$ 是异键邻居数，$n_b$ 是键类大小。[Lean](Ternary/HoneyguideCredits.lean)
+
+## 一个外部盒在整个键类上合计至多占一份（[附录 RN](paper/treefinch.tex)）
+
+若 $b$ 与异键的 $c$ 相交，且 $b$ 的双元素轴都在 $c$ 的双元素轴中，那么 $c$ 与 $b$ 的整个键类 $K$ 相交。把 $c$ 限制到 $K$ 的单元素侧，得到同键辅助盒。由实际覆盖的点重数，$\sum_{a\in K}X_{ac}\le 2^d$，不再给每条边各算一份。[Lean](Ternary/TreefinchCapacity.lean)
+
+## 排除五个顶点的普通分量（[附录 RM](paper/beecreeper.tex)）
+
+五点时四个交叠单元必须在每个顶点处各占四分之一，因而任意两点的距离都是二。这会迫使同一条边的三个补全盒完全相同，矛盾。于是每个非空普通分量至少有六个顶点。对闭键类中的每个顶点，原来的 36 单位补偿提升为 $89+53(n_v-6)$。[排除](Ternary/BeecreeperSix.lean) · [补偿](Ternary/BeecreeperCredit.lean)
+
+## 开放键类也不允许距离一（[附录 RL](paper/waterpipit.tex)）
+
+总成本不增时普通盒数已最少的混合覆盖中，普通盒不能重复。相同键的两个盒子至少有两轴的省略字母不同，否则交叠可改成掩码，对称差只需一个普通盒。若一个盒子包含另一个，被包含盒还必须切掉大盒的至少两个双元素侧。[Lean](Ternary/WaterpipitTwins.lean)
+
+## 周长六三角形的第三个盒子唯一（[附录 RK](paper/weaverbird.tex)）
+
+同一键类内以省略字母的汉明距离计长。固定 $b,c$，相同处不动、不同处取第三个字母，得到预测盒 $u$。任意第三盒 $a$ 的三角形周长等于 $2r_{au}+3w_a$，这里 $w_a$ 为三盒无共同字母的坐标数。若没有三重交点且周长为六，就必有 $a=u$。[Lean](Ternary/WeaverbirdPerimeter.lean)
+
+## 任意子族的并集替换（[附录 RJ](paper/longclaw.tex)）
+
+约化混合覆盖中取非空的普通分量之并 $D=A+B$。若 $A$ 的并集可以划分成 $q$ 个真盒，$B$ 有 $e_B$ 条内部边，则 $q+e_B>|D|$，这里允许 $A$ 内部有交叠。取任意一对作 $A$，给出两端度数的联合约束；若 $|D|=5$，所有有向切割深度至少为二。[Lean](Ternary/LongclawTwo.lean)
+
+## 两个盒子之差的精确成本（[附录 RI](paper/redbird.tex)）
+
+相交时，覆盖 $b\setminus c$ 的最少盒数等于 $b$ 中被 $c$ 切成单点的双元素轴数。即使允许盒子重叠或伸到 $b$ 外，只要不能碰 $c$，下界仍然成立；按首次偏离的坐标划分即达上界。[构造](Ternary/RedbirdSubtract.lean) · [最优性](Ternary/RedbirdOptimal.lean)
+
+## 混合侧强制缺边（[附录 RH](paper/whitecap.tex)）
+
+在任意部分双覆盖中，若相交的 $b,c$ 在某轴分别用双元素侧和单元素侧，就一定还有一个盒子碰到 $b$ 却与 $c$ 完全不交。故闭邻域的包含必推出双元素轴集合的同向包含。每个完全分量恰为一个闭键类。[Lean](Ternary/WhitecapExposed.lean)
 
 ## 约化混合覆盖无须连通性，也没有三角形例外（[附录 RG](paper/barnowl.tex)）
 
@@ -3079,7 +3125,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17016 个声明的公理依赖。14591 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，510 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1112 个仅用 `propext`，12 个仅用 `Quot.sound`，620 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17118 个声明的公理依赖。14680 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，516 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1115 个仅用 `propext`，12 个仅用 `Quot.sound`，623 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3106,6 +3152,28 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix RR](paper/greenfinch.tex) proves [the reduced mean-degree threshold and its additive margin](Ternary/GreenfinchReduced.lean).
+
+[Appendix RQ](paper/needletail.tex) raises [the connected threshold to 360/71 with any number of masks](Ternary/NeedletailConnected.lean).
+
+[Appendix RP](paper/millbird.tex) proves [a lower joint cost for the two directions of each crossing](Ternary/MillbirdTandem.lean).
+
+[Appendix RO](paper/honeyguide.tex) uses [both directions of each external edge in a class-weighted bound](Ternary/HoneyguideCredits.lean).
+
+[Appendix RN](paper/treefinch.tex) bounds [the aggregate share of a single incoming box](Ternary/TreefinchCapacity.lean).
+
+[Appendix RM](paper/beecreeper.tex) excludes [all five-vertex components after reduction](Ternary/BeecreeperSix.lean).
+
+[Appendix RL](paper/waterpipit.tex) proves [a distance gap even inside open classes](Ternary/WaterpipitTwins.lean).
+
+[Appendix RK](paper/weaverbird.tex) proves [the joint perimeter identity and unique triangle completion](Ternary/WeaverbirdJoint.lean).
+
+[Appendix RJ](paper/longclaw.tex) gives [an arbitrary-union test and a directed two-vertex bound](Ternary/LongclawCharges.lean).
+
+[Appendix RI](paper/redbird.tex) constructs [optimal directed differences with a matching lower bound](Ternary/RedbirdOptimal.lean).
+
+[Appendix RH](paper/whitecap.tex) proves [the missing-edge theorem for directed side mismatches](Ternary/WhitecapExposed.lean).
 
 [Appendix RG](paper/barnowl.tex) proves [the reduced-cover criterion without a connectivity restriction](Ternary/BarnowlDensity.lean).
 
