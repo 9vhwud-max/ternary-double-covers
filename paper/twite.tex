@@ -1,0 +1,42 @@
+\clearpage
+\section{An exponential obstruction to the local criterion}\label{app:twite}
+
+\begin{theorem}\label{th:twite}
+For integers $k\ge0$ and $n\ge7(k+1)$, there is an
+$n$-axis price satisfying the rules of
+Appendix~\ref{app:crane}, including the splitting rule
+even on assignments without stars, such that
+\[
+ p(\varnothing)=2^n+7^{k+1},\qquad
+ p(i=*)+2\cdot7^k\le 2^{n-1}\quad\text{for every }i.
+\]
+In particular $\mathcal P(n)$ is false for every $n\ge7$.
+\end{theorem}
+
+\begin{proof}
+For nonnegative integers $a\le b$ consider the condition
+\[
+                  bS_R(i=*)+a|R|\le0\qquad(\text{all }i).
+\]
+By Lemma~\ref{lem:seedeater} it is preserved under
+products: multiply the inequality in the relevant factor
+by the size of the other factor. The one-row system using
+type $2$ everywhere also satisfies it. Thus any number
+of copies of a given system can be concatenated, with
+any remaining axes padded by this one-row system.
+
+Use $(a,b)=(2,7)$. The seven rows of
+Appendix~\ref{app:yellowhammer} satisfy the condition
+with equality. The product of $k+1$ copies and the padding
+has $7^{k+1}$ rows, so its single-star scores are all at
+most $-2\cdot7^k$. Apply Theorem~\ref{th:oropendola}.
+For the last claim take $k=0$.
+\end{proof}
+
+Choosing $k=\lfloor n/7\rfloor-1$ shows why replacing the
+one-unit allowance by any fixed constant cannot rescue
+this particular relaxation. No conclusion about sizes
+five or six follows from the construction. Nor does the
+obstruction reverse the implication in
+Appendix~\ref{app:pardalote}: it supplies a price,
+not a cover.

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13170
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 13197
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2235,8 +2235,36 @@ jobs:
           grep -Fxq "'Ternary.Weka.fixed' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Weka.star' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Woodswallow.larger' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 15384
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15384
+          grep -Fxq "'Ternary.Piculet.complete_after' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Piculet.disjoint' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.zero_score' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.only' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.unused' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Piculet.score_perm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.values' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.line' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.negative' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.bounded' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.permute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.divide' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Piculet.vanishes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.left' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.left_clash' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.right_clash' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.clear' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.size' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.map_right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Seedeater.price_right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Twite.cyclic' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowhammer.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Yellowhammer.pairs' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowhammer.clear' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Yellowhammer.minus' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 15439
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 15439
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1,0 +1,42 @@
+\clearpage
+\section{Signed cylinders on the window alphabet}\label{app:piculet}
+
+We now test how far the local price problem can take us.
+The following construction uses only the window alphabet,
+not actual covering boxes. A row $r$ selects one of three
+factors at each position:
+\[
+\begin{array}{c|rrrr}
+ &0&1&2&*\\ \hline
+ 0&1&0&0&1\\
+ 1&0&1&1&0\\
+ 2&1&1&1&-1
+\end{array}
+\]
+Write $t_r(X)$ for the product of the factors on positions
+specified by $X$, with empty product one. Say that two rows
+clash if at some position they choose factors $0$ and $1$
+in either order. For a pairwise clashing list $R$ set
+$S_R(X)=\sum_{r\in R}t_r(X)$.
+
+\begin{lemma}\label{lem:piculet}
+The score $S_R$ ignores order and the four extensions at
+any unused position sum to twice the score. On a complete
+assignment the score is in $\{-1,0,1\}$. If it is $-1$,
+there is an assigned star whose replacement by \emph{any}
+letter changes the score to $+1$.
+\end{lemma}
+
+\begin{proof}
+The sums of the three factors are all two; multiplication
+commutes. At a complete assignment every clash forces a
+zero in at least one of its two rows. Thus there is at most
+one nonzero term. A negative term must have a factor of
+type $2$ evaluated at a star. Changing this star to a
+letter flips its sign without killing the term. The new
+assignment is still complete, so all other terms are
+still zero.
+\end{proof}
+
+Completeness is essential to the disjointness argument.
+At the empty assignment \emph{all} rows contribute one.

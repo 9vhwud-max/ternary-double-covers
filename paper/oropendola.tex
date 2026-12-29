@@ -1,0 +1,39 @@
+\clearpage
+\section{Lifting a signed score to a price}\label{app:oropendola}
+
+\begin{theorem}\label{th:oropendola}
+For a list $R$ as in Appendix~\ref{app:piculet} on $n$
+axes there is a price satisfying all the rules of
+Appendix~\ref{app:crane}. On every valid partial assignment
+it is
+\[
+                      p_R(X)=2^{n-|X|}+S_R(X).
+\]
+In fact the splitting rule holds even before the first star,
+and at a zero on a complete assignment the three replacement
+prices in a suitable direction are all \emph{exactly} two.
+Moreover $p_R(\varnothing)=2^n+|R|$.
+\end{theorem}
+
+\begin{proof}
+First form the displayed expression in the integers.
+The shift and the score both obey the same splitting rule:
+in the sum over four extensions the shift occurs four times
+at half its old size. At complete assignments the shift is
+one, so the expression is nonnegative by
+Lemma~\ref{lem:piculet}. Induction on the number of free
+positions now proves nonnegativity at all valid partial
+assignments, since twice the expression equals the sum
+at four children. Taking the positive part to extend the
+price to arbitrary lists of prescriptions therefore changes
+nothing on valid inputs. The order rule holds by commutativity.
+A zero on a complete assignment has score $-1$ and hence
+admits the stated replacements by the reversal lemma.
+Finally every empty product contributes one.
+\end{proof}
+
+In particular the deficit of the price at a single star,
+measured from $2^{n-1}$, is the number of rows choosing
+factor $2$ there minus the number choosing factor $0$.
+The excess at the root should not be discarded when
+comparing this construction with actual covers.

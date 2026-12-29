@@ -1,0 +1,35 @@
+\clearpage
+\section{Product of two disjoint row systems}\label{app:seedeater}
+
+\begin{lemma}\label{lem:seedeater}
+Let $R,T$ be pairwise clashing row lists on disjoint
+coordinate sets. Their product, consisting of the
+concatenations $r\,t$ in lexicographic list order, is
+pairwise clashing and has length $|R||T|$. For every
+symbol $a$ one has
+\[
+ S_{R\times T}(i=a)=
+ \begin{cases}
+ |T|S_R(i=a) &\text{if $i$ belongs to the first set},\\
+ |R|S_T(i=a) &\text{if $i$ belongs to the second set}.
+ \end{cases}
+\]
+\end{lemma}
+
+\begin{proof}
+Two different entries of the product either come from
+different first indices, in which case they clash on the
+first set, or come from the same first index and different
+second indices, in which case they clash on the second
+set. In the first score formula, each term from $R$
+is used once for each entry of $T$, with unchanged value
+because the second set is unassigned. The second formula
+follows by counting the copies of each term from $T$.
+\end{proof}
+
+Only the signed scores are multiplied in this way; the
+binary shift is added once in the combined dimension.
+In particular, a single row of type $2$ throughout a new
+set of axes gives extra positions without changing the old
+one-axis scores. Each new single-star score equals the
+negative of the old number of rows.

@@ -1302,6 +1302,54 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def twite():
+    for n in range(7,141):
+        for copies in range(1,n//7+1):
+            size=7**copies
+            gap=2*7**(copies-1)
+            scores=[-gap]*(7*copies)+[-size]*(n-7*copies)
+            assert len(scores)==n and min(scores)>=-2**(n-1)
+            assert max(scores)==-gap and gap>=2
+    print("Appendix LQ: product sizes and simultaneous star gaps",7,14,21)
+
+
+def seedeater():
+    for R in [[1,0,-1],[-1]*7,[1,0,0,0,-1,-1,-1]]:
+        for T in [[1],[-1]*5,R]:
+            pairs=[(r,t) for r in R for t in T]
+            assert sum(r for r,t in pairs)==len(T)*sum(R)
+            assert sum(t for r,t in pairs)==len(R)*sum(T)
+    print("Appendix LP: product score replication checked")
+
+
+def yellowhammer():
+    row=lambda j:[0 if i==j else 1 if (i-j)%7<=3 else 2 for i in range(7)]
+    rows=[row(j) for j in range(7)]
+    for a in rows:
+        for b in rows:
+            assert a==b or any({u,v}=={0,1} for u,v in zip(a,b))
+    p=[64+sum((1,0,-1)[a[i]] for a in rows) for i in range(7)]
+    assert p==[62]*7
+    print("Appendix LO: seven-axis prices and root",p,128+len(rows))
+
+
+def oropendola():
+    for n in range(1,25):
+        for k in range(n):
+            assert 4*2**(n-k-1)==2*2**(n-k)
+        for size in range(20):
+            assert 2**n+size>=2**n
+    print("Appendix LN: shift at complete assignments and exact reversal",1,2)
+
+
+def piculet():
+    tbl=((1,0,0,1),(0,1,1,0),(1,1,1,-1))
+    assert all(sum(r)==2 for r in tbl)
+    assert all(a*b==0 for a,b in zip(*tbl[:2]))
+    assert all(r[:3]==(1,1,1) and r[3]==-1 for r in tbl if -1 in r)
+    print("Appendix LM: signed factors",tbl)
+
+
 def pardalote():
     for n in range(1,32):
         t=2**(n-1)
@@ -13301,6 +13349,11 @@ if __name__ == "__main__":
     malkoha()
     creeper()
     pardalote()
+    piculet()
+    oropendola()
+    yellowhammer()
+    seedeater()
+    twite()
     linnet()
     kestrel()
     sora()

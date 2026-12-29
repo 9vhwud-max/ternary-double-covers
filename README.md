@@ -28,6 +28,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 七轴起所有规模的单星价都可同时指数级不足（[附录 LQ](paper/twite.tex)）
+
+对 $n\ge7(k+1)$，存在满足全部分裂规则的价格，使每轴 $p(i=*)+2\cdot7^k\le2^{n-1}$，根价为 $2^n+7^{k+1}$。[Lean 一般定理](Ternary/TwiteGap.lean)证明任意固定常数的宽限都不够。这是抽象判据的障碍，不是覆盖猜想的反例，也未裁决五、六轴判据。
+
+## 带符号柱体的乘积（[附录 LP](paper/seedeater.tex)）
+
+两组行拼接后仍逐对冲突。任一单轴分数精确乘上另一组的行数，再在总维数上加一次二进制基准。[Lean 证明](Ternary/SeedeaterScore.lean)允许两边的维数、行数都不同。
+
+## 七轴已否定抽象单星价格判据，不是否定覆盖猜想（[附录 LO](paper/yellowhammer.tex)）
+
+用七点循环锦标赛构造七行。每一列分别有 1、3、3 个 0、1、2，因而所有单星价格都是 $64-2=62$，达不到 63。[Lean 已证明 $\neg\mathcal P(7)$](Ternary/YellowhammerFailure.lean)。此例根价为 135，不能当成 128 盒以内的覆盖。
+
+## 从带符号总分构造非负整数价格（[附录 LN](paper/oropendola.tex)）
+
+把 $S_R(X)$ 加到 $2^{n-|X|}$ 上，得到满足全部价格规则的非负整数。甚至尚未指定星号时也精确分裂，完整零价处的三个替换价都恰为 2。[Lean 证明](Ternary/OropendolaQuote.lean)同时给出根价格 $2^n+|R|$，可用它区分抽象价格与真实覆盖。
+
+## 带符号柱体在完整窗口上的翻转（[附录 LM](paper/piculet.tex)）
+
+两个行向量只要在某轴上选了互补的二元支撑，完整窗口就不可能使它们同时非零。由此得到取值仅为 $-1,0,1$ 的总分；负分必有一颗星，换成任一字母都翻成正分。[Lean 证明](Ternary/PiculetSum.lean)也处理了部分赋值的四分支求和。
+
 ## 反例同时要求强连通集合和同规模的价格障碍（[附录 LL](paper/pardalote.tex)）
 
 若有大小不超过 $2^d$ 的精确双覆盖，则某个 $5\le n\le d$ 同时满足两件事：存在 $n$ 个不能用三盒补偿的轴构成强连通压力子图；存在一套 $n$ 轴价格，所有单星价格都至多为 $2^{n-1}-2$。[Lean 同时验证了必要条件与充分归约](Ternary/PardaloteGeneral.lean)。二者只保证规模相同；抽象价格反例本身不是覆盖反例。
@@ -2453,7 +2473,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15384 个声明的公理依赖。13170 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，449 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，994 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15439 个声明的公理依赖。13197 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，461 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1010 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2480,6 +2500,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix LQ](paper/twite.tex) proves [an exponential obstruction to the local criterion at every size from seven on](Ternary/TwiteGap.lean).
+
+[Appendix LP](paper/seedeater.tex) proves [exact product formulas for the scores](Ternary/SeedeaterScore.lean).
+
+[Appendix LO](paper/yellowhammer.tex) gives [a seven-axis counterexample to the local criterion](Ternary/YellowhammerFailure.lean), not to the cover conjecture.
+
+[Appendix LN](paper/oropendola.tex) constructs [integer prices from the signed scores](Ternary/OropendolaQuote.lean).
+
+[Appendix LM](paper/piculet.tex) proves [reversal for disjoint signed cylinders](Ternary/PiculetSum.lean).
 
 [Appendix LL](paper/pardalote.tex) gives [an explicit local obstruction to any violation](Ternary/PardaloteGeneral.lean).
 

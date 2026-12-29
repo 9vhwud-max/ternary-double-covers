@@ -394,10 +394,20 @@ import Ternary.WoodswallowLight
 import Ternary.MalkohaForest
 import Ternary.CreeperRanks
 import Ternary.PardaloteGeneral
+import Ternary.PiculetSum
+import Ternary.OropendolaQuote
+import Ternary.YellowhammerFailure
+import Ternary.SeedeaterScore
+import Ternary.TwiteGap
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Twite.failure`: exponential simultaneous deficits at every size from seven on.
+* `Ternary.Seedeater.price_right`: exact one-axis product formulas for scores.
+* `Ternary.Yellowhammer.failure`: the local criterion fails at seven via a cyclic tournament.
+* `Ternary.Oropendola.quote`: lift disjoint signed rows to a price satisfying every split.
+* `Ternary.Piculet.reversal`: signed rows with pairwise disjoint supports on complete assignments.
 * `Ternary.Pardalote.sufficient`: a common size obstruction, and sufficiency of the uniform price theorem through the ambient dimension.
 * `Ternary.Creeper.arbitrary_fours`: strictness for arbitrarily many ranks of four, and for the smaller pressure graph.
 * `Ternary.Malkoha.three_budgets`: simultaneous induction for arbitrarily many pressure components of size at most four.
