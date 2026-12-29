@@ -1,0 +1,38 @@
+\clearpage
+\section{Rigidity of monotone point reductions}\label{app:snowcock}
+
+\begin{theorem}\label{th:snowcock}
+Let $p,q$ be regular prices agreeing on complete nonpoints,
+with $q\le p\le q+1$ on points. If the root of $q$ is
+strictly lower, then for some omitted letters $c$,
+\[
+                        p(X)=q(X)+b_c(X)
+\]
+on every valid assignment, with $b_c$ as in
+Appendix~\ref{app:fieldfare}.
+\end{theorem}
+
+\begin{proof}
+By splitting, $q\le p$ everywhere on valid assignments.
+By Lemma~\ref{lem:seabird} the difference is at most one
+and is zero at starred assignments. Thus the difference
+$w$ is a zero-one function with root one, invariant under
+order changes and obeying every split.
+
+At any coordinate the single-letter values of $w$ sum
+to two. Choose an omitted letter $c_i$ with value zero.
+A zero of $w$ forces zero on all extensions since the
+children are nonnegative. Reorder the assignments if
+necessary: any occurrence of $i=c_i$ therefore forces
+$w=0$. Stars also give zero, so $w\le b_c$.
+
+These two functions agree at the root. At any assignment
+where they agree, equality of the child sums and the
+pointwise bound imply agreement at each child.
+This proves the formula.
+\end{proof}
+
+Monotonicity here is only a condition on complete points.
+The comparison in Appendix~\ref{app:seabird} does not
+need it, and permits some point prices to increase even
+when the root decreases.

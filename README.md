@@ -28,6 +28,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 七轴边界根价最低为 134，乘积族的最小值也已确定（[附录 MB](paper/bristlehead.tex)）
+
+允许重选全部点价格，七轴构造根价最低仍为 134，高出门槛 6。对 $n\ge7(k+1)$ 的循环乘积，最低根价恰为 $2^n+7^{k+1}-1$，而单星亏损仍至少 $2\cdot7^k$。[Lean 最小值定理](Ternary/BristleheadSharp.lean)同时给出可达性与下界。
+
+## 完整非点价格固定时，根价最低能降到多少（[附录 MA](paper/tapaculo.tex)）
+
+对每行至少有一处类型 2 的逐对冲突行族，允许任意升降点价格。最小根价恰为 $2^n+|R|-[\text{每行都含类型 }0]$。若能降价，则每个二元点矩形都必须含一个降 1 的点。[Lean 最优性定理](Ternary/TapaculoMinimum.lean)不要求修改是单调的。
+
+## 单调逐点降价的刚性（[附录 LZ](paper/snowcock.tex)）
+
+若完整非点价格固定，完整点价格只能不变或降 1，则根价一旦降低，所有合法的部分赋值上都恰好减去同一个二元矩形的指示函数。[Lean 分类定理](Ternary/SnowcockLoss.lean)从根处分裂和所有扩展继承零值推出这一结论。
+
+## 纯点二元矩形可以整体扣除（[附录 LY](paper/fieldfare.tex)）
+
+若某个每轴删一个字母的点矩形上价格恒为 1，可把根价降 1 并保留全部带星价格。若同规模没有严格根亏损的带根障碍，则全测试型障碍的高价点必须击中每个这样的矩形。[Lean 证明](Ternary/FieldfareForce.lean)只改价格，不声称可直接从实际覆盖删盒。
+
+## 任意重选整层点价格都修复不了带符号柱体反例（[附录 LX](paper/guira.tex)）
+
+只须完整非点价格不降、原单星零价保留。若有 $m$ 行用过因子 2，根价至少 $2^n+m-1$，各单星至少 $2^{n-1}-m$。带根障碍就会同时要求 $m\le1$ 和 $m\ge2$。[Lean 排除定理](Ternary/GuiraExclusion.lean)适用任意维数、任意逐对冲突行族。
+
+## 整层点窗口改价的整数比较原理（[附录 LW](paper/seabird.tex)）
+
+两个正规价格若在完整非点窗口上 $p\le q$，在完整点窗口上 $p\le q+1$，则根处仍有 $p\le q+1$，与维数无关。一单位损失取等时，每个方向都至少有两个字母继续取等。[Lean 证明](Ternary/SeabirdCompare.lean)在每层使用整数取整，而非只在最后估计总量。
+
 ## 从原始反例提取同一实际失败实例，而不只提取规模（[附录 LV](paper/ptarmigan.tex)）
 
 若双覆盖不超过 $2^d$ 盒，可沿真实切片找到失败盒族、共用掩码和一个 $5\le n\le d$ 的封闭强连通混合块；对应原轴在三盒核心中仍强连通。该块及同一实例的所有非空封闭混合块都产生带根障碍。[Lean 归约](Ternary/PtarmiganRooted.lean)说明证明 $\mathcal Q(5),\ldots,\mathcal Q(d)$ 就足够，但尚未证明它们全部成立。
@@ -2493,7 +2517,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15491 个声明的公理依赖。13244 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，464 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1012 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15555 个声明的公理依赖。13294 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，471 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1019 个仅用 `propext`，11 个仅用 `Quot.sound`，606 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2520,6 +2544,18 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix MB](paper/bristlehead.tex) proves [the exact minimum 134 for the seven-axis boundary and its exponential generalization](Ternary/BristleheadSharp.lean).
+
+[Appendix MA](paper/tapaculo.tex) determines [the exact minimum root over all point completions of a mobile system](Ternary/TapaculoMinimum.lean).
+
+[Appendix LZ](paper/snowcock.tex) classifies [all monotone unit losses that reduce the root](Ternary/SnowcockLoss.lean).
+
+[Appendix LY](paper/fieldfare.tex) proves [removal of a flat point rectangle and the resulting hitting condition](Ternary/FieldfareForce.lean).
+
+[Appendix LX](paper/guira.tex) excludes [all point completions of signed-cylinder boundaries](Ternary/GuiraExclusion.lean).
+
+[Appendix LW](paper/seabird.tex) proves [an integral comparison principle for the full point layer](Ternary/SeabirdCompare.lean).
 
 [Appendix LV](paper/ptarmigan.tex) proves [the rooted reduction for the original problem](Ternary/PtarmiganRooted.lean).
 

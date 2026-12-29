@@ -1302,6 +1302,81 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def bristlehead():
+    for k in range(20):
+        n=7*(k+1)
+        z=7**(k+1)
+        assert 2**n+z-1>2**n
+        assert 2**(n-1)-2*7**k>=0
+    assert (2**7+7-1,2**14+49-1,2**13-14)==(134,16432,8178)
+    print("Appendix MB: sharp roots in dimensions seven and fourteen",134,16432)
+
+
+def tapaculo():
+    from itertools import product
+    for n in range(1,6):
+        for r in product(range(3),repeat=n):
+            for y in product((1,2),repeat=n):
+                assert all(((1,0,0),(0,1,1),(1,1,1))[a][b] for a,b in zip(r,y))==(0 not in r)
+    for i,j in product(range(3),repeat=2):
+        assert (set(range(3))-{i}) & (set(range(3))-{j})
+    print("Appendix MA: canonical rectangle and binary intersection checked")
+
+
+def snowcock():
+    from itertools import product
+    sols=0
+    for x in product(range(2),repeat=9):
+        if sum(x)!=4 or any(sum(x[i:i+3])%2 for i in (0,3,6)) or any(sum(x[i::3])%2 for i in range(3)):
+            continue
+        sols+=1
+        rows=[i for i in range(3) if sum(x[3*i:3*i+3])]
+        cols=[i for i in range(3) if sum(x[i::3])]
+        assert len(rows)==len(cols)==2 and all(x[3*i+j] for i in rows for j in cols)
+    assert sols==9
+    print("Appendix LZ: binary point reductions on a three by three array",sols)
+
+
+def fieldfare():
+    from itertools import product
+    for n in range(1,6):
+        c=tuple(i%3 for i in range(n))
+        pts=[x for x in product(range(4),repeat=n) if all(u!=3 and u!=v for u,v in zip(x,c))]
+        assert len(pts)==2**n
+        assert all(sum(u not in (3,v) for u in range(4))==2 for v in c)
+    print("Appendix LY: binary point indicator and two children per axis")
+
+
+def guira():
+    from itertools import product
+    for n in range(1,5):
+        for r in product(range(3),repeat=n):
+            if 2 not in r:
+                continue
+            i=r.index(2)
+            for x in product(range(3),repeat=n):
+                def term(z):
+                    t=1
+                    for a,b in zip(r,z):
+                        t*=((1,0,0,1),(0,1,1,0),(1,1,1,-1))[a][b]
+                    return t
+                if term(x)==1:
+                    assert term(x[:i]+(3,)+x[i+1:])==-1
+    print("Appendix LX: mobile-point witnesses through four axes")
+
+
+def seabird():
+    from itertools import product
+    for a,b,c in product(range(-6,2),repeat=3):
+        for s in range(-6,1):
+            t=a+b+c+s
+            if t%2==0:
+                assert t//2<=1
+                if t==2:
+                    assert (a,b,c).count(1)>=2 and s>=-1
+    print("Appendix LW: one-unit integral comparison and branching at equality")
+
+
 def ptarmigan():
     for d in range(1,64):
         for e in range(d+1):
@@ -13404,6 +13479,12 @@ if __name__ == "__main__":
     bullfinch()
     tinamous()
     ptarmigan()
+    seabird()
+    guira()
+    fieldfare()
+    snowcock()
+    tapaculo()
+    bristlehead()
     linnet()
     kestrel()
     sora()

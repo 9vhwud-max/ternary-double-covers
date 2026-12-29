@@ -1,0 +1,35 @@
+\clearpage
+\section{Sharp completion cost of the cyclic obstruction}\label{app:bristlehead}
+
+\begin{theorem}\label{th:bristlehead}
+For the seven-axis boundary of Appendix~\ref{app:yellowhammer}
+the minimum root price over \emph{all} regular point
+completions is $134$. More generally, for every $k\ge0$
+and $n\ge7(k+1)$ there exists a regular price $p$ with root
+$2^n+7^{k+1}$ such that, among regular prices agreeing with
+$p$ on all complete nonpoints,
+\[
+   \min_q q(\varnothing)=2^n+7^{k+1}-1,
+   \qquad q(i=*)+2\cdot7^k\le 2^{n-1}\quad(\text{all }q,i).
+\]
+\end{theorem}
+
+\begin{proof}
+In the original seven-axis construction every row has
+both a position of type $0$ and one of type $2$.
+Apply Theorem~\ref{th:tapaculo} to obtain $128+7-1=134$.
+
+Take the product on $k+1$ blocks with any needed padding
+as in Appendix~\ref{app:twite}. Every product row still
+has both types of position, already in the first block.
+There are $7^{k+1}$ rows. Apply the same theorem.
+By splitting, the complete nonpoint values determine all
+starred partial values, in particular all single-star prices.
+Their simultaneous deficits therefore survive every such
+completion.
+\end{proof}
+
+For example, in dimension $14$ two blocks give single-star
+prices $8178$, but even the cheapest root on this boundary
+is $16432$, exceeding $2^{14}$ by $48$. Changing the point
+values alone cannot reconcile these two costs.

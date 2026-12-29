@@ -1,0 +1,44 @@
+\clearpage
+\section{Changing the point layer costs at most one unit}\label{app:seabird}
+
+\begin{lemma}\label{lem:seabird}
+Let $p,q$ be regular prices on $n$ axes. Suppose that
+on complete assignments $p\le q$ at nonpoints and
+$p\le q+1$ at points. Then on \emph{all} valid assignments
+\[
+                    p(X)\le q(X)+[X\text{ has no star}].
+\]
+Where $p(X)=q(X)+1$, along each unused axis at least
+two letter extensions also attain equality, and
+$q(X,i=*)\le p(X,i=*)+1$.
+\end{lemma}
+
+\begin{proof}
+Induct on the number of free axes. At a starred assignment
+all children are starred, so the difference is nonpositive.
+Otherwise, the three letter differences are at most one
+and the star difference at most zero. Hence
+$2(p(X)-q(X))\le3$. Integrality gives the result.
+To sum to two, at least two letter differences must be one
+and the star difference at least $-1$.
+\end{proof}
+
+\begin{corollary}\label{co:seabird}
+Suppose $p$ is at most two on points, and every point
+of price two is adjacent to a zero obtained by starring
+one of its letters. If $q\ge p$ on complete nonpoints
+and $q$ preserves the one-star zeros of $p$, then
+$p(\varnothing)\le q(\varnothing)+1$.
+\end{corollary}
+
+\begin{proof}
+A one-star zero has just one possible replacement direction.
+Thus every point of price two under $p$ has price at least
+two under $q$. At points of price at most one use $q\ge0$.
+Apply Lemma~\ref{lem:seabird}.
+\end{proof}
+
+A direct comparison of point totals would allow a loss of
+order $(3/2)^n$. The one-unit bound instead rounds at
+every split, and does not require a bound on the number
+of points whose prices change.

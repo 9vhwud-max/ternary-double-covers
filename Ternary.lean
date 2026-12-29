@@ -404,10 +404,22 @@ import Ternary.GoldeneyeStar
 import Ternary.BullfinchActual
 import Ternary.TinamousDescent
 import Ternary.PtarmiganRooted
+import Ternary.SeabirdEquality
+import Ternary.GuiraExclusion
+import Ternary.FieldfareForce
+import Ternary.SnowcockLoss
+import Ternary.TapaculoMinimum
+import Ternary.BristleheadSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bristlehead.exponential`: sharp root 134 for the cyclic seven and an exponential family of exact minima.
+* `Ternary.Tapaculo.pinned_min`: exact root minimum over all point completions of a mobile system.
+* `Ternary.Snowcock.monotone`: rigidity of all monotone one-unit point changes reducing the root.
+* `Ternary.Fieldfare.force`: one-unit removal and a hitting condition on binary point rectangles.
+* `Ternary.Guira.exclusion`: unrestricted point repricing cannot give a rooted obstruction.
+* `Ternary.Seabird.equality`: integral comparison and rigidity for repricing the point layer.
 * `Ternary.Ptarmigan.sufficient`: rooted reduction with a traced strongly connected block.
 * `Ternary.Tinamous.double`: explicit chain of cuts to a failed step in the original core.
 * `Ternary.Bullfinch.result`: simultaneous rooted obstructions using a single mask list.

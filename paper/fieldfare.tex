@@ -1,0 +1,47 @@
+\clearpage
+\section{Removing a binary rectangle at the points}\label{app:fieldfare}
+
+For a choice of omitted letters $c=(c_i)$ write
+$B_c=\prod_i(\{0,1,2\}\setminus\{c_i\})$.
+Let $b_c(X)$ be one if every prescription is a letter
+different from the corresponding $c_i$, and zero otherwise.
+
+\begin{lemma}\label{lem:fieldfare}
+Suppose a regular price $p$ is identically one on $B_c$.
+Then $p-b_c$ on valid assignments extends to a regular
+price with the same starred values and root lower by one.
+\end{lemma}
+
+\begin{proof}
+The indicator obeys all splits because precisely two
+symbols per axis are admitted. The inequality $p\ge b_c$
+on complete assignments extends to all valid assignments
+by splitting. Subtract, truncating at zero on invalid
+inputs. Order invariance and all required splits persist.
+At a complete starred zero the three high replacements
+in the original price cannot belong to $B_c$, since their
+prices are at least two. Hence the same replacements
+still work. The empty assignment has indicator one.
+\end{proof}
+
+\begin{corollary}\label{co:fieldfare}
+Fix $n$ and suppose all rooted obstructions at this size
+have root $2^n$. For any such obstruction satisfying the
+full-test alternative in Appendix~\ref{app:goldeneye},
+the points of price at least two meet every binary
+rectangle $B_c$.
+\end{corollary}
+
+\begin{proof}
+Otherwise a missed rectangle is flat at one, by the
+lower bound on point prices. Subtract its indicator.
+Each single-letter price had one unit to spare, and the
+other nonempty letter assignments can now use the
+one-unit allowance. The root is strictly below $2^n$,
+so no equality alternative is needed. This gives a rooted
+obstruction of strictly lower root, a contradiction.
+\end{proof}
+
+The rectangle here lies entirely in the point layer; the
+lemma makes no claim about deleting an actual occurrence
+from a cover.

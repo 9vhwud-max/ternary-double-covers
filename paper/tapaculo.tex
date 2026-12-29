@@ -1,0 +1,42 @@
+\clearpage
+\section{Exact root minimum for mobile rows}\label{app:tapaculo}
+
+\begin{theorem}\label{th:tapaculo}
+Let $R$ be a pairwise clashing list of mobile rows.
+Among all regular prices $q$ agreeing with $p_R$ on
+complete nonpoints, the minimum of $q(\varnothing)$ is
+\[
+  2^n+|R|-
+    [\text{every row has at least one position of type }0].
+\]
+No monotonicity of the changes to point prices is assumed.
+\end{theorem}
+
+\begin{proof}
+By Appendix~\ref{app:guira} at most one unit can be saved.
+Consider the particular rectangle $B=\{1,2\}^n$.
+If every row uses type $0$ somewhere then every row
+vanishes throughout $B$. The price there is identically
+one, so Appendix~\ref{app:fieldfare} saves a unit.
+
+Otherwise one row has no position of type $0$. Its product
+is one everywhere on $B$, as both factors $1$ and $2$
+are one at letters $1,2$. No other row can be active
+there. Thus $p_R=2$ on $B$, and each of these points
+neighbours a one-star zero, since the active row is mobile.
+Consequently $q\ge2$ everywhere on $B$.
+
+If the root did drop, then $p_R=q+1$ there. The same
+price difference must occur somewhere on \emph{every}
+binary point rectangle: at each step, the two letters
+allowed by the rectangle meet the at least two letters
+continuing equality in Lemma~\ref{lem:seabird}. Continue
+until a complete point is prescribed. This contradicts
+$q\ge2=p_R$ on $B$. The original regular price itself
+attains the remaining minimum.
+\end{proof}
+
+Thus in the case of mobile rows arbitrary point repricing
+gives no better root than either doing nothing or removing
+one flat rectangle. This is an optimization statement; it
+does not assert that each optimizer is monotone.
