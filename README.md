@@ -28,6 +28,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 删除五个盒子后，非零且互异的压力列仍然线性无关（[附录 MX](paper/seaparrot.tex)）
+
+在临界实例中删掉至多 $2\delta+4$ 个盒子的标记行，消失的二元列和只能由零列组成。增加到 $2\delta+5$ 个时，任何消失列和里的非零列都必须有完全相同的搭档。回到原覆盖，附录 MT 的同一组强连通轴可承受任意三个盒子的删除。零列和重复列的分类只针对临界矩阵。[Lean 证明](Ternary/SeaparrotTwin.lean)
+
+## 每个入选星号都必须单独支付全部字母盈余（[附录 MW](paper/fairybird.tex)）
+
+设 $E_i$ 是三个字母切片超出严格下界的盈余之和。删除列和的盒族，在每个入选轴 $i$ 都至少要有 $2\delta+3+E_i$ 个单元素侧；混合轴再加一，有一、二个入选入邻点时分别再加二、三，三个入邻点且有共同单元素侧时再加四。这里的计数只算在该轴真正能标记星号的盒子。[Lean 证明](Ternary/FairybirdThree.lean)
+
+## 在任意切片顺序上共用一张整数盈余表（[附录 MV](paper/woodsnipe.tex)）
+
+同一个删除盒族在所选轴的任意部分赋值上都给出非负整数盈余，四个分支之和精确等于父值的两倍。两轴变化可以逐层计入，三轴时利用完整保留侧型的分支。这把含混合轴的列和提高到可承受 $\delta+3$ 次删除。[Lean 证明](Ternary/WoodsnipeDelete.lean)
+
+## 恰有两个变化分支时，一个字母分支保留邻轴的全部侧型（[附录 MU](paper/ochrewing.tex)）
+
+在三色混合轴上，如果另一轴只在至多两个分支里变化，就可以选出一个字母分支，完整保留另一轴的所有侧型。用它同时约束三个轴，四个子费用总和由六提高到至少七。[Lean 证明](Ternary/OchrewingTriple.lean)
+
+## 在原覆盖的同一组轴上同时强制三种障碍（[附录 MT](paper/hatchetwing.tex)）
+
+若精确双覆盖不超过 $2^d$ 个盒子，则原覆盖的 $C_3$ 中有一个至少五轴的强连通诱导子图，其大小使有根定价判据失效，且**这同一组压力列**在任意两个盒子删除其标记行后仍在二元域上满列秩。先取全测试临界后代，再从那里开始有根定价归约，不要求两轮归约的掩码相同。[Lean 证明](Ternary/HatchetwingHard.lean)
+
+## 只要含有混合轴，任意列和还能再多承受一次删除（[附录 MS](paper/campion.tex)）
+
+非空列和只要含有一个混合轴，就能经受任意 $\delta+2$ 个盒子的删除。对于单列，成功删除至少需要 $2\delta+3+[i\text{ 为混合轴}]$ 个在该轴带单元素侧的盒子。普通盒在该轴的每种双元素侧也必须各自出现至少这么多次。[Lean 证明](Ternary/CampionDelete.lean)
+
+## 亏损加一个盒子的任意删除仍保持压力矩阵满列秩（[附录 MR](paper/turaco.tex)）
+
+临界实例亏损为 $\delta$。以所有同时未命中的窗口为行、各轴为列，记录是否受压。任取 $k>0$ 列，若用 $q$ 个盒子删掉它们奇偶和为 1 的全部行，则 $(2^k-1)q\ge 2^k(\delta+1)$。所以任意删除 $\delta+1$ 个盒子命中的行后，矩阵在二元域上仍然满列秩。[Lean 证明](Ternary/TuracoRobust.lean)
+
+## 单独保留全部测试的临界实例归约（[附录 MQ](paper/tody.tex)）
+
+从违反严格下界的偶填充实例出发，可以沿普通盒的实际切片链到达一个仍通过全部点测试的临界实例。它的每个非空投影都必须满足任意全测试修复后的严格费用界。这与此前只保留非点测试、但要求更强低维归纳假设的归约不同，不能把两者的假设直接合用。[Lean 证明](Ternary/TodyDescent.lean)
+
 ## 去掉缺少共同未命中见证的箭头后，仍有至少四轴强连通核心（[附录 MP](paper/puffleg.tex)）
 
 如果存在大小不超过 $2^d$ 的精确双覆盖，那么在附录 LV 得到的同一失败实例中，即使删除所有缺少普通盒与掩码同时零命中见证的压力箭头，原来的至少五轴封闭强连通块里仍有至少四轴的封闭强连通子集。四轴是对**更小的图**的下界，不能当作原图的五轴界有数值提高。[Lean 证明](Ternary/PufflegHub.lean)
@@ -2573,7 +2605,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15699 个声明的公理依赖。13422 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，479 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1026 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15793 个声明的公理依赖。13511 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1028 个仅用 `propext`，11 个仅用 `Quot.sound`，607 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2600,6 +2632,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix MX](paper/seaparrot.tex) proves [independence of distinct nonzero critical columns after five deletions](Ternary/SeaparrotTwin.lean).
+
+[Appendix MW](paper/fairybird.tex) forces [a separate singleton budget at every selected axis](Ternary/FairybirdThree.lean).
+
+[Appendix MV](paper/woodsnipe.tex) builds [one nonnegative integer table on all selected partial assignments](Ternary/WoodsnipeTable.lean).
+
+[Appendix MU](paper/ochrewing.tex) uses [a letter retaining all side types to exclude a joint three-axis cost of six](Ternary/OchrewingTriple.lean).
+
+[Appendix MT](paper/hatchetwing.tex) places [the rooted obstruction and robust pressure columns on the same original axes](Ternary/HatchetwingHard.lean).
+
+[Appendix MS](paper/campion.tex) sharpens [the deletion threshold for every sum involving a mixed axis](Ternary/CampionDelete.lean).
+
+[Appendix MR](paper/turaco.tex) proves [a robust full-column-rank theorem for the actual pressure matrix](Ternary/TuracoRobust.lean).
+
+[Appendix MQ](paper/tody.tex) descends [to a filled critical instance with all proper projected repair inequalities](Ternary/TodyDescent.lean).
 
 [Appendix MP](paper/puffleg.tex) locates [a closed strongly connected unmarked subgraph of size at least four in each obstruction](Ternary/PufflegHub.lean).
 

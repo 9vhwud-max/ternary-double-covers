@@ -1,0 +1,48 @@
+\clearpage
+\section{One integer excess table for all orders of cuts}\label{app:woodsnipe}
+
+Fix a critical instance and a deleting list $Q$ for
+a nonempty column sum indexed by $J$. Use
+\[
+       W(X)=a(X)+m(X)+q(X)-2^{d-|X|}
+\]
+on every partial assignment of the axes in $J$, where
+the three counts are survivors in the three lists.
+In particular $W(\varnothing)=|Q|-\delta$.
+
+\begin{theorem}\label{th:woodsnipe}
+At every such assignment $W(X)\ge[a(X)>0]$, and the
+four children in any unused direction of $J$ sum to
+$2W(X)$. If $i,k$ are different available axes, and $B$
+is the surviving ordinary family, then
+\[
+ W(X)\ge[B\ne\varnothing]+[i\text{ varies}],\qquad
+                 2W(X)\ge s_i(B)+v_{ik}(B).
+\]
+If $J$ contains a mixed axis, then $|Q|\ge\delta+4$.
+\end{theorem}
+
+\begin{proof}
+Complete the partial assignment in any order. The leaf
+inequality follows as in Appendix~\ref{app:turaco}.
+Summing back through the remaining axes proves the lower
+bound since any surviving ordinary box marks two cuts
+at every step. The splitting identity is exact, including
+the subtracted term. Two different sides mark at least
+three cuts between them, so integrality gives the variation
+bonus. Sum this bonus over the four $i$-branches for $k$.
+
+Choose the mixed axis $i$ first. If two more axes are
+available, Appendix~\ref{app:ochrewing} applies to the
+four child costs since all axes are tricoloured. This
+forces $2W(\varnothing)\ge7$. For exactly two axes,
+every first branch is live, and at least two branches
+vary in the second coordinate. There are thus at least
+ten live cells. Including the unused all-letter credit
+gives $4W(\varnothing)\ge10+|Q|$, which also implies
+$W(\varnothing)\ge4$. For just one axis use
+Appendix~\ref{app:campion}.
+\end{proof}
+
+The table inequalities apply within star branches as
+well. Next we exploit unused credit already at depth one.

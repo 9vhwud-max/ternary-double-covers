@@ -1,0 +1,51 @@
+\clearpage
+\section{Each selected star must pay the whole letter surplus}\label{app:fairybird}
+
+In the notation of Appendix~\ref{app:woodsnipe}, let
+$s_i(Q)$ count the boxes of $Q$ having a singleton at $i$.
+Before adding $Q$, put
+\[
+ E_i=\sum_{v=0}^2\bigl(a(i=v)+m(i=v)-2^{d-1}-1\bigr),
+                 \qquad R_i=2\delta+3+E_i.
+\]
+Every summand of $E_i$ is nonnegative: a letter cut
+loses no test, and tricolour guarantees activity.
+
+\begin{theorem}\label{th:fairybird}
+For \emph{each} $i\in J$ one has
+\[
+ a(i=*)+m(i=*)=2^{d-1}-R_i,\qquad
+ s_i(Q)=R_i+W(i=*).
+\]
+In particular $s_i(Q)\ge R_i+[i\text{ mixed}]$.
+The last addend can be replaced by the following:
+\begin{enumerate}
+\item two if any other selected axis varies in the
+$i$-star branch, in particular if there is an incoming
+pressure arrow from within $J$;
+\item three if there are two distinct incoming neighbours
+in $J$;
+\item four if there are three such neighbours and some
+ordinary occurrence has singletons at $i$ and at one
+of the three neighbours.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The first identity follows by subtracting the three
+letter costs from twice the original total. Adding the
+singleton masks and applying the definition of the excess
+gives the second identity. In particular this is also
+a shorter proof of the deletion threshold at the root
+in Appendix~\ref{app:woodsnipe}.
+
+In the star branch, an incoming pressure arrow makes the
+source tricoloured. A single varying axis costs two.
+With two incoming neighbours, split along the first:
+four live cuts and at least one variation, or three live
+cuts and at least two variations, require twice the cost
+to be at least five. In the last case the shared singleton
+makes the first of three tricoloured neighbours mixed
+inside the branch. Apply Appendix~\ref{app:ochrewing}
+there to require twice the cost to be at least seven.
+\end{proof}

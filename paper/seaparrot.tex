@@ -1,0 +1,46 @@
+\clearpage
+\section{After five deletions only repetitions can remain}\label{app:seaparrot}
+
+Use the pressure matrix of a critical pair, deleting the
+rows marked by $Q$ as in Appendix~\ref{app:turaco}.
+
+\begin{theorem}\label{th:seaparrot}
+The following assertions hold for arbitrary deleting boxes.
+\begin{enumerate}
+\item All columns retain full rank for $|Q|\le2\delta+2$.
+The mixed columns do so for $|Q|\le2\delta+3$.
+\item If $|Q|\le2\delta+4$, every column in a vanishing
+nonempty binary sum of distinct columns is zero.
+\item If $|Q|\le2\delta+5$, each nonzero column in such a
+sum has an identical partner in the sum. In particular
+any choice of pairwise distinct nonzero column vectors is
+linearly independent.
+\end{enumerate}
+Moreover the set of at least five original axes forced
+in Appendix~\ref{app:hatchetwing} may be required to
+tolerate \emph{three} deletions.
+\end{theorem}
+
+\begin{proof}
+The first assertion is immediate from the singleton
+charge of Appendix~\ref{app:fairybird}. For a vanishing
+sum indexed by $J$, each remaining row with a one at
+$i\in J$ has a second one at some $k\in J$. This forces
+both pressure arrows between them. Even one incoming
+neighbour in $J$ requires $2\delta+5$ deleting boxes,
+proving the second assertion.
+
+At most one incoming neighbour per selected index is
+possible at $2\delta+5$. Thus the same $k$ is forced
+on every remaining row with a one at $i$. Conversely,
+the only possible partner of $k$ is $i$. Their two
+columns are identical, proving the third assertion.
+
+Finally transfer the first assertion through the trace
+as in Appendix~\ref{app:hatchetwing}, using the mixed
+columns of the critical descendant.
+\end{proof}
+
+The assertions about zero and identical columns are for
+the critical matrix itself. Extra rows upstairs need not
+preserve equality of columns.

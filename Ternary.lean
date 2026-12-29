@@ -424,10 +424,26 @@ import Ternary.CrossbillBranches
 import Ternary.MonkbirdExit
 import Ternary.SunbitternMore
 import Ternary.PufflegHub
+import Ternary.TodyDescent
+import Ternary.TuracoRobust
+import Ternary.CampionDelete
+import Ternary.HatchetwingHard
+import Ternary.OchrewingTriple
+import Ternary.WoodsnipeDelete
+import Ternary.FairybirdThree
+import Ternary.SeaparrotLift
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Seaparrot.necessary`: Even after five box deletions the distinct nonzero critical columns remain independent.
+* `Ternary.Fairybird.three_arrows`: Count every selected singleton budget, the letter surplus and up to three incoming neighbours.
+* `Ternary.Woodsnipe.root`: Use one excess table for all partial assignments on the selected axes.
+* `Ternary.Ochrewing.triple`: Retain a whole neighbouring alphabet and exclude total price six.
+* `Ternary.Hatchetwing.necessary`: Lift the same strong set, price failure and robust pressure columns to the original cover.
+* `Ternary.Campion.group`: every sum containing a mixed axis resists a further box deletion.
+* `Ternary.Turaco.obstruction`: full binary column rank after any deficit plus one box deletions.
+* `Ternary.Tody.double`: a filled critical instance with all proper full-test budgets and an actual trace.
 * `Ternary.Puffleg.double`: every small double cover forces a closed jointly unmarked pressure component of at least four vertices in the actual obstruction.
 * `Ternary.Sunbittern.more`: any two unmarked pressure arrows into a vertex force an arrow leaving the triple.
 * `Ternary.Monkbird.exit_set`: a hot star-only path in each closed set leaves two distinct targets in the unmarked pressure graph.

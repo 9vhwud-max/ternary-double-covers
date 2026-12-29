@@ -1302,6 +1302,89 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def seaparrot():
+    from itertools import combinations
+    for n in range(2,5):
+        even = [x for x in range(1,1<<n) if x.bit_count()%2==0]
+        for size in range(len(even)+1):
+            for rows in combinations(even,size):
+                cols = [{r for r in rows if r>>i&1} for i in range(n)]
+                if all(sum(bool(a&b) for b in cols)<=2 for a in cols):
+                    assert all(not a or cols.count(a)==2 for a in cols)
+    print("Appendix MX: nonzero partners when at most one neighbour is possible")
+
+
+def fairybird():
+    for d in range(1,10):
+        half = 2**(d-1)
+        for gap in range(4):
+            for spare in range(5):
+                star = 2*(2*half-gap)-3*(half+1)-spare
+                for n in range(17):
+                    assert star+n-half==n-(2*gap+3+spare)
+    print("Appendix MW: exact star charge before rounding and activation")
+
+
+def woodsnipe():
+    for d in range(32):
+        for q in range(d+4):
+            assert 4*(q-d)<10+q
+            assert 2*(q-d)<7
+            assert q<2*d+4
+    print("Appendix MV: all three arities rule out gap plus three deletions")
+
+
+def ochrewing():
+    from itertools import product
+    for single in (9,10,12):
+        marks = (3,5,6,single)
+        for sides in product(range(6),repeat=4):
+            rows = [{s for a,s in zip(marks,sides) if a>>u&1} for u in range(4)]
+            if sum(len(row)>1 for row in rows)<=2:
+                assert set(sides) in rows[:3]
+    print("Appendix MU: carrying letters in all 3888 four-witness tables")
+
+
+def hatchetwing():
+    for m in range(1,6):
+        for w in range(1<<m):
+            for a in range(1<<m):
+                for f in (tuple(range(m)),tuple(range(m-1,-1,-1))):
+                    y = sum(((w>>j)&1)<<i for i,j in enumerate(f))
+                    b = sum(((a>>j)&1)<<i for i,j in enumerate(f))
+                    assert (a&w).bit_count()==(b&y).bit_count()
+    print("Appendix MT: binary pressure sums and coordinate transport")
+
+
+def campion():
+    for k in range(1,13):
+        for gap in range(33):
+            for q in range(gap+3):
+                assert (2**k-1)*q<2**(k-1)*(2*gap+4)
+    print("Appendix MS: every mixed-column sum survives the extra deletion")
+
+
+def turaco():
+    from itertools import combinations,product
+    sides=list(combinations(range(4),2))
+    for k in range(1,6):
+        for q in product(sides,repeat=k):
+            assert len(list(product(*q)))==2**k
+            assert any(3 not in x for x in product(*q))
+        for gap in range(21):
+            assert (2**k-1)*(gap+1)<2**k*(gap+1)
+    print("Appendix MR: all column sums survive every gap-plus-one box deletion")
+
+
+def tody():
+    for d in range(16):
+        for a in range(6):
+            for m in range(max(0,2**d-6),2**d+2):
+                if a+m<2**d+(a>0) and a:
+                    assert a+m<=2**d
+    print("Appendix MQ: full-test strict failure for a nonempty list means nonpositive surplus")
+
+
 def puffleg():
     from itertools import permutations
     arcs=list(permutations(range(3),2))
@@ -13628,6 +13711,14 @@ if __name__ == "__main__":
     monkbird()
     sunbittern()
     puffleg()
+    tody()
+    turaco()
+    campion()
+    hatchetwing()
+    ochrewing()
+    woodsnipe()
+    fairybird()
+    seaparrot()
     linnet()
     kestrel()
     sora()

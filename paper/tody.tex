@@ -1,0 +1,46 @@
+\clearpage
+\section{A different descent retaining all tests}\label{app:tody}
+
+We now use only the strict bound for filled lists. Call
+$(A,M)$ in dimension $d$ \emph{critical} if
+\begin{enumerate}
+\item $A$ is even and nonempty, $(A,M)$ is filled,
+and $|A|+|M|\le2^d$;
+\item for every nonempty valid path $X$ and every
+mask list $N$ for which all residual tests pass, we have
+\[
+               a(X)+n(X)\ge2^{d-|X|}+[a(X)>0].
+\]
+Here $a,n$ count survivors of $A,N$ respectively.
+\end{enumerate}
+The tests in the second condition can be read in the
+original dimension by Appendix~\ref{app:crake}.
+
+\begin{theorem}\label{th:tody}
+Any even filled list violating the strict bound
+$|A|+|M|\ge2^d+[A\ne\varnothing]$ has an ordinary
+descendant, possibly itself, admitting masks that make
+it critical. In particular this holds for any exact
+double cover of size at most $2^d$. A critical instance
+has a mixed axis.
+\end{theorem}
+
+\begin{proof}
+Among ordinary descendants admitting a violation take
+one of least dimension. A violation with an empty
+ordinary list is impossible by the pure bound. For
+any mask list making the projected tests pass along
+a nonempty path, restrict both lists along the path.
+The projected ordinary list is even, and minimality
+gives the stated inequality. This applies to all
+orders of the cuts: the one-step equivalence of
+Appendix~\ref{app:crake} transports the remaining test
+predicate exactly at each stage. Finally, with no mixed
+axis the nonempty all-pair bound in
+Appendix~\ref{app:jay} would already exclude a violation.
+\end{proof}
+
+This is a separate reduction. Unlike the instance of
+Appendix~\ref{app:bullfinch}, the critical list itself
+passes \emph{every} point test. We do not assume the
+stronger three induction bounds on its descendants.

@@ -1,0 +1,50 @@
+\clearpage
+\section{Full pressure rank after arbitrary box deletions}\label{app:turaco}
+
+Let $(A,M)$ be critical, and $\delta=2^d-|A|-|M|$.
+Form the binary matrix with columns indexed by the $d$
+coordinates, rows by windows unmarked by both lists,
+and entry $P_i(w)$, the pressure indicator. A box
+deletes the rows it marks. No change of the remaining
+matrix entries is made.
+
+\begin{theorem}\label{th:turaco}
+For any nonempty set $J$ of $k$ axes, let $Q$ be any
+list of $q$ boxes deleting every row on which the
+columns in $J$ sum to one modulo two. Then
+\[
+                    (2^k-1)q\ \ge\ 2^k(\delta+1).
+\]
+In particular the matrix still has full column rank
+over $\mathbb F_2$ after the deletions by any
+$\delta+1$ boxes. Any exact double cover of size at most
+$2^d$ forces a critical ordinary descendant with this
+property, using the dimension and gap of the descendant.
+\end{theorem}
+
+\begin{proof}
+Consider all $4^k$ assignments of the coordinates in
+$J$. On a window extending one assignment the prescribed
+pressure count has the required parity: indices prescribed
+a letter contribute zero. Thus the single list $Q$
+repairs every assignment by Appendix~\ref{app:crake}.
+On all-letter assignments there are no losses, and we
+can dispense with $Q$.
+
+Sum the proper bounds over all assignments. Every
+ordinary occurrence, old mask and new mask survives
+exactly $2^k$ times. Each new mask survives on at least
+one all-letter assignment, where it is not needed.
+Also at least $2^k$ assignments are active, since a
+single ordinary occurrence already survives that often.
+Consequently
+\[
+       2^k(2^d+1)+q\ \le\ 2^k(|A|+|M|+q).
+\]
+This is the desired inequality. The formal proof sums
+one coordinate at a time, retaining the unused mask cost
+on the letter branches. If $q\le\delta+1$ the inequality
+is impossible, so after any such fixed deletions every
+nonempty column sum is nonzero. Apply
+Appendix~\ref{app:tody} for the last assertion.
+\end{proof}

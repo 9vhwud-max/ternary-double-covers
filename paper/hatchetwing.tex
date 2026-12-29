@@ -1,0 +1,49 @@
+\clearpage
+\section{Simultaneous obstructions on original coordinates}\label{app:hatchetwing}
+
+On the original double cover $A$, use all windows
+unmarked by $A$ as rows of the pressure matrix.
+We say a set of columns tolerates $t$ deletions if it
+retains full binary column rank after deleting the rows
+marked by \emph{any} list of at most $t$ boxes.
+
+\begin{theorem}\label{th:hatchetwing}
+If $|A|\le2^d$, there is a set of $n\ge5$ axes
+of the original cover such that
+\begin{enumerate}
+\item they belong to $C_3(A)$ and induce a strongly
+connected pressure graph;
+\item $\mathcal Q(n)$ fails;
+\item these same $n$ columns tolerate two deletions.
+\end{enumerate}
+In particular $|A|>2^d$ if for every such strongly
+connected set with $\mathcal Q(n)$ false, the support
+of some nonempty binary column sum is covered by the
+mark products of two boxes.
+\end{theorem}
+
+\begin{proof}
+Take the critical descendant $(D,P)$ of
+Appendix~\ref{app:tody}, with gap $\delta$. Restrict a
+proposed deleting list along precisely the same trace.
+Its size cannot increase, and every window downstairs
+extends upstairs with the same mark counts in the
+ordinary and deleting lists. Pressure in each retained
+direction is preserved both ways, by
+Appendix~\ref{app:wheatears}. Thus the original columns
+corresponding to all axes of $D$ tolerate $\delta+1$
+deletions, and the subset corresponding to mixed axes
+of $D$ tolerates $\delta+2$ by Appendix~\ref{app:campion}.
+
+Now start the separate descent of
+Appendix~\ref{app:ptarmigan} \emph{at} $(D,P)$, which
+violates the filled bound. The resulting strongly
+connected set in $C_3(D)$ has size at least five and
+witnesses failure of $\mathcal Q$ at its size. It consists
+of mixed axes of $D$. Both membership in the core and
+strong connectivity lift, and the rank conclusion
+therefore holds on this same set.
+\end{proof}
+
+No equality of the two descendant lists, or of their
+respective mask lists, is used.

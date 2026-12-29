@@ -1,0 +1,45 @@
+\clearpage
+\section{Keeping a distinguished pressure column}\label{app:campion}
+
+Use the critical pair, gap $\delta$, set $J$ of $k>0$
+axes and deleting list $Q$ of size $q$ from
+Appendix~\ref{app:turaco}. Fix any $i\in J$. Let
+$s_i$ be the number of occurrences of $Q$ with a singleton
+at $i$, and $a_i$ the indicator that $i$ is mixed for
+the ordinary list.
+
+\begin{theorem}\label{th:campion}
+Every axis is tricoloured and
+\[
+                (2^k-2)q+s_i\ \ge\
+                     2^{k-1}(2\delta+3+a_i).
+\]
+Hence a column sum involving even one mixed axis survives
+any $\delta+2$ deletions by boxes. For $J=\{i\}$ the
+necessary number of deleting boxes with a singleton at
+$i$ is at least $2\delta+3+a_i$. At least this many
+ordinary occurrences of \emph{each} pair colour must
+occur at $i$.
+\end{theorem}
+
+\begin{proof}
+Apply the preceding theorem to the single column $i$
+with no deletions. Some actual row has pressure there,
+giving all three pair colours. All three letter children
+of the first cut at $i$ are therefore active. The star
+child contributes $a_i$ more. Thus at least
+$(3+a_i)2^{k-1}$ complete assignments are active.
+
+Also the cost saved on all-letter assignments is at least
+$2q-s_i$: each deleting box has at least one placement on
+the other letters, and has two choices at $i$ unless its
+side there is a singleton. Substitute these two counts
+into the sum in Appendix~\ref{app:turaco}. When $a_i=1$
+the inequality and $s_i\le q$ force $q>\delta+2$.
+
+For the final assertion project the ordinary column of
+any one pair colour along $i$ and reinsert a fixed
+singleton at $i$. Each pressure at $i$ has an odd number
+of marks from that column, so these boxes delete all
+required rows of the single-column problem.
+\end{proof}

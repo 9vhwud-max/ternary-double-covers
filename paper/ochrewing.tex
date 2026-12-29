@@ -1,0 +1,48 @@
+\clearpage
+\section{A letter carrying the whole neighbouring alphabet}\label{app:ochrewing}
+
+For an ordinary family $B$, denote its $i=u$ branch by
+$B_u$, retaining occurrences marking $u$ at $i$.
+Let $s_j(B)$ count the nonempty $j$-branches and let
+$v_{ij}(B)$ count the $i$-branches on which the side at
+$j$ varies.
+
+\begin{lemma}\label{lem:ochrewing}
+If $i$ is tricoloured and mixed and $v_{ij}(B)\le2$,
+some \emph{letter} branch $B_u$ retains every side
+occurring at $j$.
+\end{lemma}
+\begin{proof}
+There are two constant branches. A constant letter branch
+shares its $j$-value with every letter branch, by choosing
+an $i$-pair marking both letters. If two letters are
+constant, the third therefore has every value, since
+each box marks a letter. Otherwise a letter $v$ and the
+star are constant. Take a singleton at $i$ of colour $t$.
+Choose $u\ne v$ equal to $t$ if possible. The branch at
+$u$ has the constant star value as well: if $t=v$, it
+coincides with the value at $v$. Every box marks one of
+$u,v,*$, proving the assertion.
+\end{proof}
+
+\begin{theorem}\label{th:ochrewing}
+Let $i,j,k$ be tricoloured with $i$ mixed. Suppose four
+nonnegative integer costs $f_u$ satisfy
+\[
+ f_u\ge 1+[\text{side at }l\text{ varies in }B_u]
+ \quad(l=j,k),\qquad
+ 2f_u\ge s_j(B_u)+v_{jk}(B_u).
+\]
+Then $\sum_u f_u\ge7$.
+\end{theorem}
+\begin{proof}
+Each of $v_{ij},v_{ik}$ is at least two by the tricolour
+variation bound. If the sum is at most six, both equal
+two, and both first inequalities are equalities in every
+branch. Apply the lemma to retain the whole $j$-alphabet.
+On that branch $j$ varies, so the cost is two and $k$
+varies too. If $j$ is still mixed, it supplies four live
+cuts and at least one varying cut towards $k$. Otherwise
+it supplies three live cuts and at least two varying ones,
+by the pure variation bound. This would require $4\ge5$.
+\end{proof}
