@@ -1,0 +1,44 @@
+\clearpage
+\section{How many rows escape the chosen columns?}\label{app:mistletoebird}
+
+\begin{theorem}\label{th:mistletoebird}
+Let $b\ge1$ be a lit floor and $b+e$ an exact
+double-cover floor in dimension $r$, $e\ge0$.
+Fix any at most $r$ columns in a double cover $A$ of
+dimension $r+k$. Let $(D,W)$ block their misses, in
+the notation of Appendix~\ref{app:hornedowl}. Put
+\[
+             G=b\,4^k+e\,3^k-2^k(m+2q).
+\]
+Then simultaneously
+\[
+                   2w\ge G,\qquad w\ge G-(4^k-3^k).
+\]
+For an arbitrary even list the two right sides are
+$b\,4^k-2^k(m+2q)$ and $(b-1)4^k-2^k(m+2q)$,
+respectively.
+\end{theorem}
+\begin{proof}
+Cut $k$ times outside the selected columns, choosing a
+free such coordinate at each node. The $4^k$ leaves
+have total ordinary and deleting lengths $2^k m$ and
+$2^k q$, and total individual row length $w$.
+Pay twice the number of listed rows at each leaf,
+or instead once that number plus one. These give
+respectively the two bounds for even lists by
+Appendix~\ref{app:hornedowl}.
+
+For an exact double cover the $3^k$ all-letter leaves
+each need at least $b+e$ ordinary boxes, regardless
+of the deleting lists. Thus the first sum gains $e$
+per such leaf. The second gains $e+1$ as we can
+dispense with the extra unit there. The formal proof
+adds three letter inequalities and one even inequality
+directly at each node.
+\end{proof}
+
+In particular, whenever $b>2^r+1$, the second bound
+forces a positive fraction of all $4^d$ rows to escape
+the selected columns for fixed $r$ and $m\le2^d$, even
+after $o(2^d)$ deleting boxes. The constant depends
+on $r$.

@@ -440,10 +440,22 @@ import Ternary.BrowncreeperProjection
 import Ternary.GoosanderTable
 import Ternary.PintailRank
 import Ternary.GreylarkLimits
+import Ternary.HornedowlSplit
+import Ternary.MistletoebirdBound
+import Ternary.FlyeaterMany
+import Ternary.ThrushSeven
+import Ternary.WhiteeyePacking
+import Ternary.StorkAfter
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Stork.packing9`: pack disjoint minors on nine fixed columns in dimensions ten to twelve.
+* `Ternary.Whiteeye.packing8`: pack disjoint triangular pivot banks on the same columns.
+* `Ternary.Thrush.dense`: reduce all earlier prices to the single last-stage budget.
+* `Ternary.Flyeater.many`: fix one order and extract many distinct witnesses under a joint budget.
+* `Ternary.Mistletoebird.both`: count misses using both possible terminal prices.
+* `Ternary.Hornedowl.pay_rows`: pair isolated exceptions only after projecting them.
 * `Ternary.Greylark.fixed_set`: eight columns survive exponentially many arbitrary box deletions.
 * `Ternary.Pintail.select`: select a common subset with one surviving hit for each nonempty subfamily.
 * `Ternary.Goosander.pressure_price`: use the nonlinear step prices without a modular assumption.

@@ -1,0 +1,40 @@
+\clearpage
+\section{Disjoint triangular minors on eight fixed columns}\label{app:whiteeye}
+
+\begin{theorem}\label{th:whiteeye}
+Let $d=7+k$, $k\ge3$, and let $A$ be a double cover
+of size $m\le2^d$. One can fix an order of eight columns
+so that after deleting the rows marked by any $q$ boxes
+there are at least
+\[
+  N(k,q)=\max\left(0,\left\lceil\frac{4\cdot4^k+16\cdot3^k}{k}
+                 \right\rceil-2^{k+1}q\right)
+\]
+row-disjoint unit triangular minors on these columns.
+At $q=0$ the packing size satisfies $kN(k,0)\ge4\cdot4^k$.
+In dimensions ten, eleven and twelve the counts at $q=0$
+are $230,580,1597$ respectively. In dimension ten even
+$q=10$ leaves at least $70$ minors.
+\end{theorem}
+\begin{proof}
+Use the first price of Appendix~\ref{app:thrush} with
+no initial deletions and the whole region
+$k(2^{k+1}q+w)<4\cdot4^k+16\cdot3^k$. For each
+position take $N(k,q)$ distinct possible pivot rows:
+after taking any fewer, their list can be used as
+the individual exceptions while keeping the $q$
+deleting boxes. A row for a later position cannot
+have been used earlier since its entry in every earlier
+column is zero. This gives eight disjoint lists of rows.
+Reading the $i$th row in each list gives the $i$th
+triangular minor. In Lean the lists appear as consecutive
+blocks of a single duplicate-free list, in reverse order.
+\end{proof}
+
+For pure box deletions, the second price in
+Appendix~\ref{app:thrush} permits
+$k2^{k+1}q<5\cdot4^k+15\cdot3^k$ for one surviving
+minor. In dimension ten this permits $15$ deleting
+boxes while still guaranteeing a witness. The order in
+this separate assertion need not be the one used
+for the packing.

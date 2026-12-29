@@ -28,6 +28,30 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 十至十二维都需要九个独立压力列（[附录 NL](paper/stork.tex)）
+
+若 $m\le2^d$，在十、十一、十二维，任意八列分别至少漏掉 119、197、63 个未标记行。还能提前固定九列，任删 $q$ 个盒子的标记行后，仍分别有至少 $60-8q$、$66-16q$、$16-16q$ 个行互不相交的单位三角子矩阵（负数取零）。若允许删完再选，则可分别先删 15、14、3 个盒子。这些是反例必须具备的结构，不是排除反例的证明。[Lean 固定九列](Ternary/StorkPacking.lean) · [后选与漏行](Ternary/StorkAfter.lean)
+
+## 固定同一组八列，得到行互不相交的三角子矩阵（[附录 NK](paper/whiteeye.tex)）
+
+$d=7+k\ge10$，若 $m\le2^d$，能在删除前固定八列的顺序。任删 $q$ 个盒子标记的行后，还能取出至少 $\max(0,\lceil(4\cdot4^k+16\cdot3^k)/k\rceil-2^{k+1}q)$ 个互不共用行的单位三角子矩阵。十维未删时至少 230 个，删 10 个盒子后仍至少 70 个。每个位置的候选行都在更早的列上为零，所以不同位置不可能重复使用同一行。[Lean 同时构造](Ternary/WhiteeyeDisjoint.lean) · [打包定理](Ternary/WhiteeyePacking.lean)
+
+## 只核验最后一档，就能选出固定八列（[附录 NJ](paper/thrush.tex)）
+
+令 $d=7+k\ge10$，$m\le2^d$。记 $P_{k,c}(q,w)=2^{k+1}q+cw$，并把预先指定的删除代价与随后允许的 $k$ 倍删除代价相加，记为 $B_{k,c}$。只要整个允许范围统一满足 $B_{k,1}<4\cdot4^k+16\cdot3^k$ 或统一满足 $B_{k,2}<5\cdot4^k+15\cdot3^k$，就能固定八列的共同三角顺序。两种门槛各有自己的选列结果。[Lean 证明](Ternary/ThrushSeven.lean)
+
+## 同一列顺序抵抗一个范围内的混合删除（[附录 NI](paper/flyeater.tex)）
+
+允许同时删去盒子的整片标记行和零散窗口。每步用各候选列最昂贵的一份删除方案给其余方案定上界，因此只需一个共同的线性定价，不要求不同列用同一个删除方案。若删 $q$ 盒后还能任删至多 $t-1$ 行，就能构造出每个非空列子集的至少 $t$ 个互异见证行，每行恰好命中一次。[Lean 选列](Ternary/FlyeaterSteps.lean) · [互异见证](Ternary/FlyeaterMany.lean)
+
+## 定量计算任意一组压力列漏掉了多少行（[附录 NH](paper/mistletoebird.tex)）
+
+设 $d=r+k$，$r$ 维 lit 下界为 $b$，实际双覆盖下界为 $b+e$。对任意至多 $r$ 列，删掉 $q$ 个盒子标记的行后，若还有 $w$ 个未命中的未标记窗口，则令 $G=b4^k+e3^k-2^k(m+2q)$，有 $2w\ge G$ 和 $w\ge G-4^k+3^k$。改进来自全部 $3^k$ 个纯字母分支仍是实际双覆盖，配对时也不必多付一单位。[Lean 两个下界](Ternary/MistletoebirdBound.lean)
+
+## 分开计算整盒删行和单独删行（[附录 NG](paper/hornedowl.tex)）
+
+任意两个窗口都能被同一个盒子标记。若初始删除 $q$ 个盒子的标记行，另列出 $w$ 个窗口就能包含所选压力列漏掉的所有行，则在末端维数有 $b\le m+2q+\min(2w,w+1)$。沿所选列以外的轴切割时，一个盒子进入两个分支，一个单独窗口却只进入一个。因此配对要留到最后一步。[Lean 配对](Ternary/HornedowlPair.lean) · [逐行切片](Ternary/HornedowlSplit.lean)
+
 ## 任意维数下固定八列，抵抗指数多个删除盒（[附录 NF](paper/greylark.tex)）
 
 设双覆盖 $m\le2^d$，$d\ge8$。给定初始删除盒族 $D$，只要 $256(|D|+(d-7)q)<5\cdot2^d$，原压力矩阵就有固定八列，在随后任意 $q$ 个盒子删行后仍线性无关，而且每个非空子集都有恰好一次命中的行。十维可先固定八列再删 6 个盒子的行，或先删 19 个再选八列；二十维分别是 1575 和 20479。后者删完后没有七列能命中全部剩余行。没有断言这八列同属一个强连通分量，仍未排除所有反例。[Lean 一般判据](Ternary/GreylarkSteps.lean) · [换序与算例](Ternary/GreylarkLimits.lean)
@@ -2641,7 +2665,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15882 个声明的公理依赖。13594 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1031 个仅用 `propext`，11 个仅用 `Quot.sound`，610 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15943 个声明的公理依赖。13649 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，483 个仅用 `propext` 和 `Quot.sound`，155 个仅用 `propext` 和 `Classical.choice`，1034 个仅用 `propext`，11 个仅用 `Quot.sound`，611 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2668,6 +2692,18 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix NL](paper/stork.tex) forces [nine fixed pressure columns in dimensions ten through twelve](Ternary/StorkPacking.lean).
+
+[Appendix NK](paper/whiteeye.tex) [packs disjoint triangular arrays on eight fixed columns](Ternary/WhiteeyePacking.lean).
+
+[Appendix NJ](paper/thrush.tex) [reduces the eight mixed-budget checks to a single threshold](Ternary/ThrushSeven.lean).
+
+[Appendix NI](paper/flyeater.tex) [selects one triangular order for all allowed deletion counts](Ternary/FlyeaterSteps.lean) and extracts distinct witnesses.
+
+[Appendix NH](paper/mistletoebird.tex) [counts missed rows with an exact-cover correction](Ternary/MistletoebirdBound.lean).
+
+[Appendix NG](paper/hornedowl.tex) [pairs individual exceptions under one box](Ternary/HornedowlPair.lean) and tracks them through a cut.
 
 [Appendix NF](paper/greylark.tex) forces [eight fixed pressure columns with exponential deletion tolerance](Ternary/GreylarkLimits.lean) in the original cover.
 

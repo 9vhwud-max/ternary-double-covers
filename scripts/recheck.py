@@ -1302,6 +1302,81 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def stork():
+    for k,miss,n,penalty,after in [(2,119,60,8,15),(3,197,66,16,14),(4,63,16,16,3)]:
+        g = 30*3**k-9*4**k
+        f = 31*3**k-10*4**k
+        assert max((g+1)//2,f)==miss
+        assert 4*g<=4*4**(k+1)+16*3**(k+1)
+        assert 2**(k+1)*after<g<=2**(k+1)*(after+1)
+        c,u = (1,f) if k<4 else (2,g)
+        assert 4*u<=4*4**(k+1)+16*3**(k+1)
+        for q in range(20):
+            z = max(0,n-penalty*q)
+            assert not z or k*(2**(k+1)*q+c*(z-1))<u
+            assert k*(2**(k+1)*q+c*z)>=u
+    assert 30*3**5<9*4**5
+    print("Appendix NL: nine-column packings, missed rows and adaptive budgets")
+
+
+def whiteeye():
+    def quota(k,q):
+        g = 4*4**k+16*3**k
+        return max(0,(g+k-1)//k-2**(k+1)*q)
+    for k in range(3,80):
+        g = 4*4**k+16*3**k
+        assert k*quota(k,0)>=g
+        for q in (0,1,10,2**k):
+            n = quota(k,q)
+            assert not n or k*(2**(k+1)*q+n-1)<g
+            assert k*(2**(k+1)*q+n)>=g
+    assert [quota(k,0) for k in (3,4,5)]==[230,580,1597]
+    assert quota(3,10)==70 and 3*16*15<725
+    print("Appendix NK: disjoint pivot counts on eight fixed columns")
+
+
+def thrush():
+    b = [2,3,6,11,21,39,72]
+    for j in range(7):
+        s = 7-j
+        assert (3+s)*2**s*12<=3*(b[j]-2**j)*4**s
+    for k in range(3,81):
+        assert 64*3**k<=27*4**k
+        assert max(4*4**k+16*3**k,5*4**k+15*3**k)<=12*4**k
+    print("Appendix NJ: transfer to all earlier stages for both prices")
+
+
+def flyeater():
+    from itertools import product
+    for q0,w0,k,c in product(range(3),range(3),range(1,6),[1,2]):
+        def price(t):
+            return 2**(k+1)*t[0]+c*t[1]
+        for x in product([(0,0),(1,0),(0,5),(1,2)],repeat=k):
+            p = (q0+sum(t[0] for t in x),w0+sum(t[1] for t in x))
+            assert price(p)<=price((q0,w0))+k*max(map(price,x))
+    print("Appendix NI: cost of concatenating unequal deleting pairs")
+
+
+def mistletoebird():
+    for b,e in ((133,15),(247,30)):
+        x,y = b+e,b+e
+        for k in range(16):
+            assert x==b*4**k+e*3**k
+            assert y==(b-1)*4**k+(e+1)*3**k
+            x,y = 3*x+b*4**k,3*y+(b-1)*4**k
+    print("Appendix NH: simultaneous bounds with retained letter premiums")
+
+
+def hornedowl():
+    from itertools import combinations, product
+    sides = list(combinations(range(4),2))
+    for x,y in product(range(4),repeat=2):
+        assert any(x in s and y in s for s in sides)
+    for n in range(257):
+        assert 2*((n+1)//2)<=min(2*n,n+1)
+    print("Appendix NG: pair completion and the two terminal prices")
+
+
 def greylark():
     b = [2,3,6,11,21,39,72,133]
     for j in range(8):
@@ -13853,6 +13928,12 @@ if __name__ == "__main__":
     goosander()
     pintail()
     greylark()
+    hornedowl()
+    mistletoebird()
+    flyeater()
+    thrush()
+    whiteeye()
+    stork()
     linnet()
     kestrel()
     sora()

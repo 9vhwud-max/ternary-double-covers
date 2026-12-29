@@ -1,0 +1,44 @@
+\clearpage
+\section{Exceptions counted as rows rather than boxes}\label{app:hornedowl}
+
+Fix an even list $A$ and columns $J$ of its pressure
+matrix. We say that $(D,W)$ blocks the misses of $J$
+if every unmarked window with zeros in all columns of
+$J$ is either marked by a box of $D$ or belongs to
+the list of individual windows $W$. Write $m,q,w$ for
+the lengths of $A,D,W$ respectively. In particular
+one can take $W$ to be exactly the set of misses
+remaining after $D$.
+
+\begin{lemma}\label{th:hornedowl}
+In dimension $r$ with lit floor $b$, a blocking pair
+satisfies
+\[
+            b\le m+2q+\min(2w,w+1).
+\]
+On a four-way cut outside $J$, every child inherits a
+blocking pair. The sums of the three lengths over the
+four children are $2m,2q,w$, respectively.
+\end{lemma}
+\begin{proof}
+Any two windows can be marked by a common box: at each
+coordinate choose a two-element subset of the four
+symbols containing both entries. A pair of letters
+corresponds to that pair side, and a star with a letter
+to the singleton side. Grouping the list $W$ in pairs
+and covering a possible leftover row uses at most
+$\lceil w/2\rceil$ boxes. Duplicate these and $D$
+as in Appendix~\ref{app:browncreeper}.
+
+For the cut, retain a listed window in the unique child
+specified by its entry on the cut axis and erase that
+entry. If a surviving row downstairs has no hit among
+the retained columns, its extension has the same
+property upstairs, so it belongs to the inherited
+list. Each individual row is counted once, whereas
+each box marks two entries on the axis.
+\end{proof}
+
+The distinction between costs $w$ and $2q$ under a
+cut is essential: using a box for each pair \emph{before}
+cutting would lose the one-child property.

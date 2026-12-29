@@ -1,0 +1,49 @@
+\clearpage
+\section{Nine pressure columns from the letter correction}\label{app:stork}
+
+\begin{theorem}\label{th:stork}
+In a double cover with $m\le2^d$ the following are
+necessary in dimensions ten through twelve.
+\[
+\begin{array}{c|c|c|c}
+ d & \text{misses of any eight}
+ &\text{disjoint minors on nine fixed columns}
+ &\text{adaptive deletions}\\\hline
+ 10 &119& 60-8q&15\\
+ 11 &197& 66-16q&14\\
+ 12 &63 & 16-16q&3
+\end{array}
+\]
+The first column of bounds is before deletions. The
+middle column is a lower bound (truncated at zero)
+after any $q$ box deletions, with one order of nine
+columns selected in advance. The last column allows
+selection of the nine after the indicated number of
+box deletions, for one surviving triangular minor.
+\end{theorem}
+\begin{proof}
+Put $k=d-8$. Although the lit floor $247$ is below
+$256$, the exact floor $277$ supplies a correction of
+$30$ on every all-letter leaf. With the single-row
+price the available budget is $30\cdot3^k-9\cdot4^k$,
+namely $126,234,126$ at $k=2,3,4$. With the paired
+price it is $31\cdot3^k-10\cdot4^k$, namely $119,197,-49$.
+This gives the first column by
+Appendix~\ref{app:mistletoebird}.
+
+For the middle column take $c=1,1,2$ respectively and
+denote the corresponding budgets by $g=119,197,126$.
+Use the region $k(2^{k+1}q+cw)<g$. All earlier tests
+hold: $B_{k+1,1}\le4 B_{k,c}$ and
+$4g\le4\cdot4^{k+1}+16\cdot3^{k+1}$, so use
+Appendix~\ref{app:thrush}. Now apply the disjoint
+construction of Appendix~\ref{app:whiteeye}.
+For the last column instead take the single-row
+price throughout the last stage, set $q=w=w_0=0$
+and use $2^{k+1}q_0<g$ with the single-row budgets.
+The same earlier tests hold.
+\end{proof}
+
+The positive margin in this calculation disappears at
+$k=5$. This does not establish a nine-column result
+in all dimensions, or exclude the covers in the table.

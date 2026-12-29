@@ -1,0 +1,50 @@
+\clearpage
+\section{One column order for a region of deletion counts}\label{app:flyeater}
+
+Fix a double cover of size $m$ in dimension $d$. First
+delete rows by $q_0$ prescribed boxes and $w_0$ prescribed
+individual windows. Let $R$ be any set of allowed pairs
+$(q,w)$ of \emph{additional} deletion counts containing
+$(0,0)$. Define
+\[
+  P_{k,c}(q,w)=2^{k+1}q+cw,\qquad
+  B_{k,c}=P_{k,c}(q_0,w_0)+kP_{k,c}(q,w).
+\]
+
+\begin{theorem}\label{th:flyeater}
+Suppose that at each $0\le j<s\le d$, with $k=d-j$,
+one can choose $(b,e,c)$ such that the bound
+\[
+      b4^k+e3^k\le 2^k m+P_{k,c}(q',w')
+\]
+holds as in Appendix~\ref{app:mistletoebird} for
+blocking pairs of lengths $q',w'$, and
+\[
+            2^k m+B_{k,c}<b4^k+e3^k
+                     \quad((q,w)\in R).
+\]
+Then some fixed order of $s$ distinct columns has a
+triangular witness after any allowed additional deletions:
+each column has a surviving row with a one there and
+zeros in all earlier columns. The prices may depend on
+$j$, not on the allowed pair.
+\end{theorem}
+\begin{proof}
+Suppose $j$ columns have been chosen but no further
+column is possible. For each of the $k$ remaining
+columns take an allowed deleting pair eliminating
+all its possible new rows, as in
+Appendix~\ref{app:pintail}. Concatenating these pairs
+with the initial pair blocks all misses, since every
+unmarked row has some pressure. Its cost is at most
+$B_{k,c}$ evaluated at a most expensive additional pair
+among the $k$. This contradicts the two inequalities.
+Iterate to obtain the order.
+\end{proof}
+
+If $(q,0),\ldots,(q,t-1)\in R$, then after any $q$
+further box deletions every nonempty subset of these
+columns has at least $t$ distinct rows hitting it
+exactly once. At each step add the rows already used
+to the individual exceptions and take the pivot for
+the last column of the subset.

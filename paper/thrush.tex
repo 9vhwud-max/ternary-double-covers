@@ -1,0 +1,37 @@
+\clearpage
+\section{Only the last of eight budgets is needed}\label{app:thrush}
+
+\begin{theorem}\label{th:thrush}
+Write $d=7+k$, $k\ge3$. For a double cover of size
+$m\le2^d$, each of the following is a sufficient
+condition for a fixed triangular order of eight columns
+as in Appendix~\ref{app:flyeater}:
+\begin{align*}
+        B_{k,1}&<4\cdot4^k+16\cdot3^k,\\
+        B_{k,2}&<5\cdot4^k+15\cdot3^k .
+\end{align*}
+Use one of the two tests throughout the allowed region
+$R$. The orders obtained by the two tests may differ.
+\end{theorem}
+\begin{proof}
+At $j=7$ take the lit floor $133$ and the exact floor
+$148$ from Appendices~\ref{app:goosander}
+and~\ref{app:darter}. The paired price gives the first
+test, with $(b,e,c)=(132,16,1)$; the single-row price
+gives the second, with $(133,15,2)$. In either case
+$B_{k,c}<12\cdot4^k$, since $64\cdot3^k\le27\cdot4^k$.
+
+At stage $j=7-s$ with $1\le s\le7$ use the uncorrected
+lit price $(b_j,0,2)$. For either choice of $c$,
+$P_{k+s,2}\le2^s P_{k,c}$, including on the initial
+deletions. Since $3(k+s)\le(3+s)k$,
+\[
+      3 B_{k+s,2}\le(3+s)2^s B_{k,c}
+           <3(b_j-2^j)4^{k+s}.
+\]
+The last step uses $(3+s)2^s\cdot12\le
+3(b_j-2^j)4^s$, seven integer comparisons. Now
+$2^{k+s}m\le2^j4^{k+s}$, which verifies the required
+inequality. This works for every pair of counts in
+the chosen region, so the common-order result applies.
+\end{proof}
