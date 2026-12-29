@@ -1,0 +1,40 @@
+\clearpage
+\section{Trading unmarked ends for distant pairs}\label{app:smew}
+
+Write $K,u,P$ for the local data at $b$ with
+no ignored axes. For each integer $t\ge0$ define
+\[
+  C_b(t)=\sum_y (2P+tu-tK)_+,\qquad
+  Z_b(t)=\sum_{c<a}(D(c,a)-t)_+J_b(c,a).
+\]
+In particular $C_b(2)=2C_b$ and $Z_b(2)=Z_b$.
+Write $Z(t)=\sum_b Z_b(t)$; the same cutoff
+will be applied at all centers.
+
+\begin{lemma}\label{lem:smew}
+For every occurrence, and hence on summing,
+\[
+ C_b(t)\le 2H_b+2Z_b(t),\qquad
+ \sum_b C_b(t)\le 2H+2Z(t).
+\]
+\end{lemma}
+\begin{proof}
+On a mark of $b$, $K=u=1$, and $2P$ is paid
+by twice the depth of the marked cell.
+On other rows with $K>0$, Lemma~\ref{lem:owlfinch}
+and the number of marked pairs give
+\[
+  (K-1)(2P-tK)_+\le
+     2\sum_{\substack{c<a\\\text{both cells marked}}}
+                         (D(c,a)-t)_+ .
+\]
+Drop the factor $K-1\ge1$. There is no charge if
+$K=0$. Summing first over windows gives the
+individual inequality. The two orientations of each
+edge give its full entropy contribution; diagonal
+terms have zero depth.
+\end{proof}
+
+This reduction does not discard the distances
+when taking the entropy bound. The two terms count
+different cases for the mark bit of the center.

@@ -1,0 +1,43 @@
+\clearpage
+\section{A degree criterion with a free distance cutoff}\label{app:snowfinch}
+
+For an integer $t\ge0$ let $P_t$ count pairs of
+distinct neighbors of a common center $b$ with
+$D(c,a)>t$, summed over all centers. These are
+unordered pairs at a specified center.
+
+\begin{theorem}\label{th:snowfinch}
+Every exact double cover satisfies
+\[
+ (12+18t)V\le T((8+8t)m+(1+4t)e)+2Z(t).
+\]
+In particular
+\[
+  2^{t+1}(12+18t)T
+       \le 2^{t+1}((8+8t)m+(1+4t)e)+P_t .
+\]
+Thus $m\ge T$ whenever
+\[
+  2^{t+1}(1+4t)e+P_t\le 2^{t+1}(4+10t)m.
+\]
+\end{theorem}
+\begin{proof}
+Sum $2P\le (2P+tu-tK)_++t(K-u)$ on nonempty
+windows. By Theorem~\ref{th:silverbill} and
+Lemma~\ref{lem:smew} this gives
+\[
+        12V\le 6Tm+2H+2Z(t)+t\ell .
+\]
+Here $H$ is the entropy sum, and $\ell$ counts
+unmarked ends on nonempty windows. Substitute
+$2H\le T(2m+e)$ and $\ell\le T(4e+8m)-18V$.
+Now apply Lemma~\ref{lem:beardedreedling} to every
+pair: $2^{t+2}Z(t)\le TP_t$. Cancel $T$.
+\end{proof}
+
+If all local split-set diameters are at most $t$,
+then $P_t=0$, so average degree at most
+$5+3/(1+4t)$ suffices. In particular at diameter
+two the sufficient bound is $16/3$. Neither the
+degree nor the number of split directions at an
+individual vertex is bounded in this statement.

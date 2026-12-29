@@ -1,0 +1,41 @@
+\clearpage
+\section{Logarithmic dependence on the edge-biased degree}\label{app:knot}
+
+Put $M_2=\sum_b(\deg b)^2$ and $\Delta_*=M_2/(2e)$,
+the mean degree at a random edge end. In a double
+cover $e>0$; no division is used in the formal test.
+
+\begin{theorem}\label{th:knot}
+For all integral $t\ge0$,
+\[
+ 2^{t+2}(12+18t)T+2e
+  \le 2^{t+2}((8+8t)m+(1+4t)e)+M_2 .
+\]
+For a nonnegative rational $\lambda$, it suffices
+for $m\ge T$ that
+\[
+  \Delta_*\le1+2^{t+1}\lambda,\qquad
+  (1+4t+\lambda)e\le(4+10t)m .
+\]
+In particular, at $\lambda=1/4$ this becomes
+\[
+  \Delta_*\le 1+2^{t-1},\qquad
+  \frac{2e}m\le5+\frac7{5+16t}.
+\]
+\end{theorem}
+\begin{proof}
+At a center of degree $n$ there are only
+$n(n-1)/2$ neighbor pairs. Thus $2P_t+2e\le M_2$,
+using the occurrence version of the handshake
+identity. Apply Theorem~\ref{th:snowfinch}.
+Under the first condition $P_t\le2^{t+1}\lambda e$;
+the second condition now pays the full bill.
+\end{proof}
+
+The maximum degree may replace $\Delta_*$ since
+$n^2\le n\Delta$. In particular, if $\Delta\le1+2^k$
+for $k\ge0$, take $t=k+1$. The sufficient average
+degree is $5+7/(21+16k)$. The gain above five now
+decays with the logarithm of the degree bound rather
+than the degree bound itself. Exceptional high-degree
+vertices are allowed by the moment version.

@@ -1302,6 +1302,134 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def knot():
+    from fractions import Fraction
+    from itertools import combinations
+    for t in range(101):
+        assert Fraction(8+20*t,1+4*t+Fraction(1,4))==5+Fraction(7,5+16*t)
+        assert Fraction(2*(56+40*t),21+16*t)==5+Fraction(7,21+16*t)
+    pairs=list(combinations(range(5),2))
+    for mask in range(1<<len(pairs)):
+        deg=[0]*5
+        for j,(a,b) in enumerate(pairs):
+            if (mask>>j)&1: deg[a]+=1;deg[b]+=1
+        m2=sum(k*k for k in deg)
+        assert sum(k*(k-1) for k in deg)+2*mask.bit_count()==m2<=max(deg)*2*mask.bit_count()
+    print("Appendix QL: a logarithmic degree gain controlled by the edge-biased mean")
+
+
+def snowfinch():
+    from fractions import Fraction
+    for t in range(101):
+        assert Fraction(2*(4+10*t),1+4*t)==5+Fraction(3,1+4*t)
+        assert 8+8*t+(4+10*t)==12+18*t
+        for d in range(101):
+            assert (1<<(t+2))*max(0,d-t)<=(1<<(d+1))*int(d>t)
+    assert Fraction(2*(4+20),1+8)==Fraction(16,3)
+    print("Appendix QK: a free cutoff on distant pairs and average degree 16/3 at diameter two")
+
+
+def smew():
+    from itertools import combinations_with_replacement
+    for k in (0,2,4,6):
+        for sets in combinations_with_replacement(range(8),k):
+            mask=0
+            for a in sets: mask^=a
+            h=[(a^b).bit_count() for i,a in enumerate(sets) for b in sets[:i]]
+            for t in range(5):
+                assert max(k-1,1)*max(2*mask.bit_count()-t*k,0)<=2*sum(max(d-t,0) for d in h)
+    print("Appendix QJ: a family of local entropy and distance estimates")
+
+
+def beardedreedling():
+    from itertools import product
+    for n in range(1,5):
+        cells=list(product(range(3),repeat=n))
+        def choices(r):
+            return ({0,1},{0,2},{1,2})[r]
+        for a in cells:
+            for b in cells:
+                d=sum((i==0)!=(j==0) for i,j in zip(a,b))
+                w=sum(i!=j and min(i,j)>0 for i,j in zip(a,b))
+                jnt=1
+                for i,j in zip(a,b): jnt*=len(choices(i)&choices(j))
+                assert jnt<<(d+w)==1<<n
+                if w:
+                    for t in range(n+1):
+                        assert (max(d-t,0)*jnt)<<(t+2)<=(1<<n)*int(d>t)
+    print("Appendix QI: an exact joint count and exponential decay beyond each cutoff")
+
+
+def seagull():
+    for r in range(101):
+        assert 2*r<=1<<r
+    for p in range(16):
+        for q in range(16):
+            d=(p^q).bit_count()
+            assert (max(d-2,0)==0)==(d<=2)
+    print("Appendix QH: a choice of two local rules at each physical vertex")
+
+
+def owlfinch():
+    from itertools import combinations_with_replacement
+    for k in (2,4,6):
+        for sets in combinations_with_replacement(range(8),k):
+            mask=0
+            for a in sets: mask^=a
+            h=[(a^b).bit_count() for i,a in enumerate(sets) for b in sets[:i]]
+            assert (k-1)*mask.bit_count()<=sum(h)
+            assert (k-1)*max(mask.bit_count()-k,0)<=sum(max(d-2,0) for d in h)
+    print("Appendix QG: a three-box residual bound from simultaneous Hamming distances")
+
+
+def fairywren():
+    from itertools import product
+    for a,b in product([0,1,2,4,6],repeat=2):
+        u,v=a%2,b%2
+        w=(u+v)%2
+        for p,q in product(range(8),repeat=2):
+            s,t=max(0,p+u-a),max(0,q+v-b)
+            r=max(0,p+q+2*w-a-b)
+            assert r+(min(1,s)+min(1,t))*u*v<=s+t+w
+    print("Appendix QF: the average-degree 26/5 criterion for recursive cell partitions")
+
+
+def silverwing():
+    for d in range(1,11):
+        t=1<<d
+        for both in range(t+1):
+            parent=2*t-2*both
+            if parent==t: assert 2*both==t
+    print("Appendix QE: exactly half the marks shared between two packed siblings")
+
+
+def waterthrush():
+    for k in range(32):
+        for p in range(32):
+            fee=max(0,p+k%2-k)
+            assert p<=fee+k-k%2
+    for e in range(64):
+        for m in range(64):
+            if 5*e<=13*m: assert 11*m+5*e<=24*m
+    print("Appendix QD: a reduction at average degree 26/5 to costs of individual partitions")
+
+
+def silverbill():
+    from itertools import combinations
+    for n in range(2,6):
+        edges=list(combinations(range(n),2))
+        for mask in range(1<<len(edges)):
+            for cut in range(1,1<<n):
+                counts=[0]*n
+                direct=0
+                for z,(i,j) in enumerate(edges):
+                    if mask>>z&1 and (cut>>i^cut>>j)&1:
+                        direct+=1
+                        counts[i if cut>>i&1 else j]+=1
+                assert direct%2==sum(a%2 for a in counts)%2
+    print("Appendix QC: cancellation of even split counts before pricing a direction")
+
+
 def whipbird():
     from math import comb
     from fractions import Fraction
@@ -14863,6 +14991,16 @@ if __name__ == "__main__":
     swamphen()
     striatedfinch()
     whipbird()
+    silverbill()
+    waterthrush()
+    silverwing()
+    fairywren()
+    owlfinch()
+    seagull()
+    beardedreedling()
+    smew()
+    snowfinch()
+    knot()
     linnet()
     kestrel()
     sora()

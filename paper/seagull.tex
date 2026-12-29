@@ -1,0 +1,44 @@
+\clearpage
+\section{A choice of local tests for each occurrence}\label{app:seagull}
+
+Use the full split sets, without ignored directions.
+For a root $b$ let $J_b(c,a)$ count common marks
+of $b\cap c$ and $b\cap a$. Define
+\[
+ H_b=\sum_c r_{bc} X_{bc},\qquad
+ Z_b=\sum_{c<a}(D(c,a)-2)_+J_b(c,a).
+\]
+All indices here refer to occurrences left after
+removing $b$.
+
+\begin{theorem}\label{th:seagull}
+For any full double cover,
+\[
+           C_b\le H_b+Z_b,\qquad
+                  2H_b\le T\deg b.
+\]
+If at each occurrence either the partition is
+recursive or the split sets have diameter at most
+two, then $5e\le13m$ implies $m\ge T$.
+\end{theorem}
+\begin{proof}
+On a mark of $b$, its one marked cell charges its
+directed depth. This gives $H_b$ on summing since
+each incidence is counted $X_{bc}$ times. On all
+other rows apply Lemma~\ref{lem:owlfinch}; here we
+drop the divisor $K-1$. This gives the first
+inequality. For the second, apply $2r\le2^r$ and
+$2^{r_{bc}}X_{bc}=T$.
+
+At any vertex with the diameter property $Z_b=0$.
+At a recursive partition use the root bound in
+Theorem~\ref{th:fairywren}. The two arguments give
+the same budget $2C_b\le T\deg b$, and may be
+combined by Theorem~\ref{th:waterthrush}.
+\end{proof}
+
+Thus at this average degree any counterexample
+needs one and the same box to have a nonrecursive
+partition and two cells differing on at least
+three split decisions. The depths themselves
+are unrestricted.

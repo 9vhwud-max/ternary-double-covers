@@ -1,0 +1,51 @@
+\clearpage
+\section{Recursive partitions at average degree 26/5}\label{app:fairywren}
+
+Call a partition recursive if it is obtained by
+successively bisecting a current box on a pair
+coordinate. Different vertices and different
+branches may use different orders. Formally take
+packed groups as in Appendix~\ref{app:silverwing}.
+At a fork choose a new axis $j$ on which every
+cell splits the original $b$, and partition the
+list into two packed children, adding $j$ to the
+ignored axes in each. At a leaf no cell splits
+on any remaining axis. Empty cells may be assigned
+to either child. Ordinary recursive bisections
+give such certificates by grouping the final cells
+under their ancestors.
+
+\begin{theorem}\label{th:fairywren}
+If every occurrence has a recursive cell partition,
+then $24T\le11m+5e$. In particular average degree
+at most $26/5$ suffices for $m\ge T$, without a
+maximum degree or dimension bound.
+\end{theorem}
+\begin{proof}
+For a group $A$ let $n_A$ count nonempty cells,
+$R_A=(P_I(A)+u_A-K_A)_+$ and $q_A$ be zero at a
+leaf, one at a fork. Prove together
+\[
+  2\sum_y R_A+(1-q_A)T\le n_A T,\qquad
+                  R_A\ge q_A\quad\text{on }u_A=1.
+\]
+Leaves have $R_A=0$ and $n_A\ge1$. At a fork
+$L=A\sqcup B$ the new bit is $u_L$, giving the
+second assertion since $K_L=1$ on $u_L=1$.
+Pointwise we have
+\[
+ R_L+(q_A+q_B)u_Au_B\le R_A+R_B+u_L .
+\]
+Unless both children mark, this follows by
+subadditivity of positive part and the bit bound.
+If both mark, $K_A=K_B=1$, $u_L=0$, so
+$R_L\le(R_A+R_B-2)_+$. Use the second assertion
+for both children.
+
+Double and sum. Common marks give $(q_A+q_B)T$
+on the left by Lemma~\ref{lem:silverwing}, and
+the two children supply the remaining
+$(2-q_A-q_B)T$ to cancel $2\sum_y u_L$.
+This proves the induction. At the root apply
+Theorem~\ref{th:waterthrush}.
+\end{proof}

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[邻居对的共同支撑和度数二阶矩](Ternary/KnotLogarithmic.lean)**：在每个盒内，邻居交叠单元的分裂坐标集相差 $D$ 轴、另有 $w$ 轴固定相反字母，则共同标记数恰为 $2^{d-D-w}$。由此得到不要求最大度的充分条件：若边端平均度 $\sum_b\deg(b)^2/(2e)\le 1+2^{t-1}$ 且平均度至多 $5+7/(5+16t)$，则 $m\ge 2^d$。若每个盒的交叠划分都能递归二分，平均度上限可取 $26/5$；若每个盒的分裂集合直径都至多二，可取 $16/3$。[共同支撑](paper/beardedreedling.tex) · [递归二分](paper/fairywren.tex) · [任意阈值](paper/snowfinch.tex) · [二阶矩](paper/knot.tex)
+
 **[任意维的动态切割与分裂深度判据](Ternary/SkatebirdTransport.lean)**：在每个窗口给未标记盒自由选择是否转发，得到 $6\cdot4^d\le3\cdot2^d m+C$。只计能在同一窗口到达分裂出口的共同侧；若不存在这样的路径，平均度上限可放宽到八。另一条不限制共同侧的判据：最大度至多六、七、八时，平均度上限分别为 $225/44$、$3328/653$、$422/83$。这些仍是**充分条件**。[动态通路](paper/reedwarbler.tex) · [精确分布](paper/striatedfinch.tex) · [Lean 数值证明](Ternary/WhipbirdExamples.lean)
 
 **[平均交叠度不超过五的判据](Ternary/FlowerpiercerDegree.lean)**：任意维数均有 $9\cdot2^d\le 2e+4m$，其中 $e$ 按出现次数统计相交盒对。任何反例都需满足 $2e\ge5m+9$。若混合边至多共享 $k$ 个完全相同的双元素侧，充分平均度为 $5+3/(1+4k)$；任意 $d\ge1$ 可取 $k=d-1$。**尚未得到对所有覆盖的无条件证明。** [半价定理](paper/citrine.tex) · [七边证明](paper/flowerpiercer.tex) · [三角形与四环共享两个顶点](Ternary/TitmouseDouble.lean) · [熵插值](Ternary/SeedcrackerDepth.lean)
@@ -39,6 +41,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 用度数二阶矩代替最大度，增益按对数衰减（[附录 QL](paper/knot.tex)）
+
+令 $\Delta_* = \sum_b\deg(b)^2/(2e)$。若 $\Delta_*\le1+2^{t-1}$ 且平均交叠度至多 $5+7/(5+16t)$，则任意维都有 $m\ge2^d$。条件只限制二阶矩，允许个别高度数顶点；也可以将 $\Delta_*$ 替换为最大度。[Lean](Ternary/KnotLogarithmic.lean)
+
+## 局部分裂直径至多二时平均度上限提高到 16/3（[附录 QK](paper/snowfinch.tex)）
+
+对任意非负整数 $t$，令 $P_t$ 为各中心上分裂距离超过 $t$ 的邻居对总数。只需 $2^{t+1}(1+4t)e+P_t\le2^{t+1}(4+10t)m$ 即可排除反例。不假设局部深度或最大度受限。[Lean](Ternary/SnowfinchDiameter.lean)
+
+## 让未标记端点与远单元对按任意阈值交换（[附录 QJ](paper/smew.tex)）
+
+阈值 $t$ 不再固定为二。先在每行扣除 $t$ 倍未标记端点数，再用两倍的局部熵与实际远单元对的超额共同标记数支付剩余费用。[Lean](Ternary/SmewGroup.lean)
+
+## 交叠单元的共同标记数精确公式（[附录 QI](paper/beardedreedling.tex)）
+
+两单元分裂集合相差 $D$ 轴、另有 $w$ 轴固定相反字母，则共同标记数恰为 $2^{d-D-w}$。实际双覆盖要求 $w\ge1$，从而每一对超过阈值 $t$ 的单元贡献至多 $2^d/2^{t+2}$。[Lean](Ternary/BeardedreedlingPrice.lean)
+
+## 逐盒选择递归二分或小直径（[附录 QH](paper/seagull.tex)）
+
+若平均度至多 $26/5$ 却违反猜想，必须存在同一个盒子，既不能递归二分，又有两个交叠单元的分裂坐标集相差至少三项。只满足其中一项不足以构成反例。[Lean](Ternary/SeagullMixture.lean)
+
+## 只计同窗交叠单元之间超过二的分歧（[附录 QG](paper/owlfinch.tex)）
+
+用分裂坐标集的对称差定义距离，同一盒中同时标记的 $K$ 个交叠单元必须联合支付奇分裂坐标。未标记窗口的剩余费用只来自距离超过二的单元对，而且能除以 $K-1$。[Lean](Ternary/OwlfinchResidual.lean)
+
+## 局部分割允许递归二分时，不需要最大度上限（[附录 QF](paper/fairywren.tex)）
+
+不要求不同盒、不同分支使用同一坐标顺序。每次二分利用两个子块恰好一半的标记交叠抵消新费用，证明 $24\cdot2^d\le 11m+5e$。因此平均度至多 $26/5$ 即可，不再限制最大度和维数。[Lean](Ternary/FairywrenTree.lean)
+
+## 同一分割内两个子块的标记交叠（[附录 QE](paper/silverwing.tex)）
+
+若两个子族及其并都各自恰好分割一个盒子，两个子块的共同标记数严格等于 $2^{d-1}$。这一等式只利用真实交叠单元的分割结构。[Lean](Ternary/SilverwingEqual.lean)
+
+## 只检查每个盒子内部的交叠分割（[附录 QD](paper/waterthrush.tex)）
+
+对盒子 $b$，把每个窗口的奇分裂坐标数减去该盒处未标记端点数，取正部后求和为 $C_b$。若总费用不超过 $2^d e$，则平均交叠度至多 $26/5$ 时就有 $m\ge 2^d$。[Lean](Ternary/WaterthrushHalf.lean)
+
+## 在每个盒子的同一坐标上先做奇偶消去（[附录 QC](paper/silverbill.tex)）
+
+同一窗口中，以同一个盒为起点的分裂若发生偶数次，就可以全部消去。受压星号的每个字母子窗口仍至少贡献两个奇端点。[Lean](Ternary/SilverbillBound.lean)
 
 ## 相邻门槛的有理数混合（[附录 QB](paper/whipbird.tex)）
 
@@ -2949,7 +2991,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16691 个声明的公理依赖。14290 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，503 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1100 个仅用 `propext`，11 个仅用 `Quot.sound`，616 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16804 个声明的公理依赖。14399 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，505 个仅用 `propext` 和 `Quot.sound`，171 个仅用 `propext` 和 `Classical.choice`，1102 个仅用 `propext`，11 个仅用 `Quot.sound`，616 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2976,6 +3018,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix QL](paper/knot.tex) gives [a logarithmic average-degree criterion via the second moment](Ternary/KnotLogarithmic.lean).
+
+[Appendix QK](paper/snowfinch.tex) proves [the general distance criterion and its diameter-two specialization](Ternary/SnowfinchDiameter.lean).
+
+[Appendix QJ](paper/smew.tex) bounds [the scaled bill at an arbitrary cutoff](Ternary/SmewGroup.lean).
+
+[Appendix QI](paper/beardedreedling.tex) derives [exponential decay of joint marks of two actual cells](Ternary/BeardedreedlingPrice.lean).
+
+[Appendix QH](paper/seagull.tex) allows [different local rules at different boxes](Ternary/SeagullMixture.lean).
+
+[Appendix QG](paper/owlfinch.tex) proves [the cell disagreement bound including multiplicities](Ternary/OwlfinchResidual.lean).
+
+[Appendix QF](paper/fairywren.tex) proves [the average-degree 26/5 criterion for recursive partitions](Ternary/FairywrenTree.lean).
+
+[Appendix QE](paper/silverwing.tex) proves [the exact half-overlap identity for packed siblings](Ternary/SilverwingEqual.lean).
+
+[Appendix QD](paper/waterthrush.tex) reduces [the average-degree 26/5 test to local cell costs](Ternary/WaterthrushHalf.lean).
+
+[Appendix QC](paper/silverbill.tex) proves [end-local parity cancellation](Ternary/SilverbillBound.lean).
 
 [Appendix QB](paper/whipbird.tex) checks [rational caps for maximum degrees six to eight](Ternary/WhipbirdExamples.lean).
 

@@ -1,0 +1,40 @@
+\clearpage
+\section{Grouping the cells of one physical partition}\label{app:silverwing}
+
+Keep a fixed occurrence $b$. A group $A$ of the other
+occurrences is called packed when its nonempty cells
+$b\cap c$, $c\in A$, partition a proper box.
+Equivalently the sum of their trace sizes on every
+window is the trace size of that box: point windows
+suffice for the converse. The entire list after
+deleting $b$ is packed. Put $K_A$ equal to the number
+of marked cells, $u_A=K_A\bmod 2$.
+
+\begin{lemma}\label{lem:silverwing}
+On a packed group $u_A=1$ implies $K_A=1$ and
+$\sum_y u_A(y)=T$. If $A,B$ and their concatenation
+are all packed, then
+\[
+             2\sum_y u_A(y)u_B(y)=T.
+\]
+\end{lemma}
+\begin{proof}
+A mark of the union means a singleton trace, hence
+exactly one marked cell. A proper box has $T$ marks.
+Use $u_{A\sqcup B}=u_A+u_B-2u_Au_B$.
+\end{proof}
+
+Let $P_I(A)$ count the split bits as in
+Appendix~\ref{app:silverbill}, using just cells in $A$
+and ignoring axes in $I$. If $j\notin I$ is a split
+of $b$ for every nonempty cell in $A\sqcup B$, then
+\[
+ P_I(A\sqcup B)\le u_{A\sqcup B}+
+            P_{I\cup\{j\}}(A)+P_{I\cup\{j\}}(B).
+\]
+Indeed the bit at $j$ is precisely $u_{A\sqcup B}$,
+and on every remaining axis one takes the parity
+of the two child bits. The relevant cost at such
+a group $A$ is $C_I(A)=\sum_y(P_I(A)+u_A-K_A)_+$.
+With no ignored axes at the root this is exactly
+$C_b$ of Appendix~\ref{app:waterthrush}.

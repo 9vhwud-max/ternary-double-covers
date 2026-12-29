@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14290
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 14399
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2422,8 +2422,12 @@ jobs:
           grep -Fxq "'Ternary.Striatedfinch.digits' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Striatedfinch.first_step' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Whipbird.loop_depth' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 16691
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 16691
+          grep -Fxq "'Ternary.Beardedreedling.table' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Silverbill.contribution' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Silverbill.split_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Silverwing.sum_append' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 16804
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 16804
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -514,10 +514,30 @@ import Ternary.BroadwingShallow
 import Ternary.SwamphenDegree
 import Ternary.StriatedfinchTail
 import Ternary.WhipbirdExamples
+import Ternary.SilverbillBound
+import Ternary.WaterthrushHalf
+import Ternary.SilverwingIsolate
+import Ternary.FairywrenTree
+import Ternary.OwlfinchResidual
+import Ternary.SeagullMixture
+import Ternary.BeardedreedlingPrice
+import Ternary.SmewGroup
+import Ternary.SnowfinchDiameter
+import Ternary.KnotLogarithmic
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Knot.logarithmic`: a logarithmic degree gain controlled by the edge-biased mean
+* `Ternary.Snowfinch.two`: a free cutoff on distant pairs and average degree 16/3 at diameter two
+* `Ternary.Smew.group`: a family of local entropy and distance estimates
+* `Ternary.Beardedreedling.quote`: an exact joint count and exponential decay beyond each cutoff
+* `Ternary.Seagull.forced`: a choice of two local rules at each physical vertex
+* `Ternary.Owlfinch.unmarked`: a three-box residual bound from simultaneous Hamming distances
+* `Ternary.Fairywren.degree`: the average-degree 26/5 criterion for recursive cell partitions
+* `Ternary.Silverwing.start`: exactly half the marks shared between two packed siblings
+* `Ternary.Waterthrush.sufficient`: a reduction at average degree 26/5 to costs of individual partitions
+* `Ternary.Silverbill.parity_bound`: cancellation of even split counts before pricing a direction
 * `Ternary.Whipbird.eight`: fractional caps and three finite depth certificates
 * `Ternary.Striatedfinch.spill_eq`: the exact exposure distribution and the deleted top term
 * `Ternary.Swamphen.six`: a maximum-six and average-56/11 degree test

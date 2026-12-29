@@ -1,0 +1,37 @@
+\clearpage
+\section{Exponential decay for simultaneous cell marks}\label{app:beardedreedling}
+
+For nonempty $b\cap c,b\cap a$ let $w$ count
+the coordinates where they fix different letters.
+Thus $w$ is not part of the split-set distance
+$D=D(c,a)$. Take $t$ to be any nonnegative integer.
+
+\begin{lemma}\label{lem:beardedreedling}
+The exact joint count is
+\[
+               2^{D+w}J_b(c,a)=T .
+\]
+For distinct occurrences $c,a$ other than $b$,
+\[
+   2^{t+2}(D-t)_+J_b(c,a)
+        \le T\,{\bf1}_{D>t}.
+\]
+\end{lemma}
+\begin{proof}
+A coordinate contributes two common choices for
+the window symbol if the two cell sides agree,
+one otherwise. Disagreement means that just one
+side splits, or that both sides split and the
+fixed letters differ. Multiplication gives the
+identity. Since triple coverage is impossible,
+the cells are physically disjoint and $w\ge1$.
+For $D>t$ use $2(D-t)\le 2^{D-t}$. The excess is
+zero for $D\le t$. Empty cells may be left out
+of both sums.
+\end{proof}
+
+The decay is measured on the split sets of the
+actual cells around a single vertex. Common
+split directions cost nothing, but fixing opposite
+letters in several such directions gives a further
+saving in the exact formula.

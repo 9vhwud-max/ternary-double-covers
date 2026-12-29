@@ -1,0 +1,41 @@
+\clearpage
+\section{A test on the cells of each individual box}\label{app:waterthrush}
+
+For a fixed occurrence $b$, delete that occurrence
+and keep the list $A$ of the others. Let $K(y)$ count
+marked cells $b\cap c$ for $c\in A$ (empty cells
+do not count), $u(y)=K(y)\bmod 2$ and
+\[
+    C_b=\sum_y (P_b(y)+u(y)-K(y))_+ .
+\]
+Here $u$ is exactly the mark bit of $b$. Thus the
+cost is a function of its own partition, with no
+reference to how the other boxes meet one another.
+
+\begin{theorem}\label{th:waterthrush}
+In every dimension
+\[
+       24V\le T(11m+4e)+\sum_b C_b .
+\]
+In particular suppose $2C_b\le T\deg b$ at each
+vertex, or just $\sum_b C_b\le Te$. Then
+\[
+        24T\le11m+5e,\qquad
+        5e\le13m\quad\Longrightarrow\quad m\ge T.
+\]
+\end{theorem}
+\begin{proof}
+On every nonempty row, use the costs above plus
+one unit per marked edge end at an unmarked vertex.
+Indeed $P_b\le(P_b+u-K)_++K-u$. Summing $K-u$
+over the occurrences gives $2J-N$. Hence
+Theorem~\ref{th:silverbill} yields
+$6V\le3Tm+\sum_b C_b+\ell$.
+Add the bound for $\ell$ in
+Theorem~\ref{th:coppersmith}. The degrees sum to
+$2e$, giving the assertions.
+\end{proof}
+
+The local inequality is not imposed on every window.
+Savings on the marks of $b$ itself can pay for
+expensive rows where only some cells mark.

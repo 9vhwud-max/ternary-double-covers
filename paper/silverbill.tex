@@ -1,0 +1,44 @@
+\clearpage
+\section{Cancelling splits separately at each end}\label{app:silverbill}
+
+A more local test of pressure does not require
+choosing the relays. For a box occurrence $b$ and
+a coordinate $i$ let
+\[
+  d_i(b,y)=
+   \#\{bc\text{ marked at } y:
+        b_i\text{ is a pair and }b_i\ne c_i\},
+ \qquad
+  P_b(y)=\sum_i(d_i(b,y)\bmod 2).
+\]
+In particular a vertex incident to two split edges
+in the same direction need not pay twice.
+
+\begin{theorem}\label{th:silverbill}
+Every exact double cover satisfies
+\[
+              6V\le 3Tm+\sum_{y:N(y)>0}\sum_b P_b(y).
+\]
+\end{theorem}
+\begin{proof}
+For each pressure axis of a hole, and each of its
+letter children, take the three omission cuts of
+Appendix~\ref{app:skatebird}, now including every
+eligible unmarked vertex. The child has a mark,
+since each of the two relevant omission classes
+has an odd number of marked vertices.
+
+For either such class, an edge crosses exactly
+when one end is in the class and splits on this
+axis. Therefore the sum of $d_i$ over vertices of
+the class is odd. This is still true after reducing
+every individual summand modulo two. The two
+classes use different vertices, so at least two
+bits are paid. Sum over the three children; for
+each fixed axis no child has two star parents.
+As before, all nonempty rows are covered by $3N$.
+\end{proof}
+
+This parity test sees only the cells partitioning
+one particular box at a time. The next estimates
+exploit the internal organization of these partitions.

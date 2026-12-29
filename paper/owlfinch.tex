@@ -1,0 +1,36 @@
+\clearpage
+\section{Disagreements between cells on a common row}\label{app:owlfinch}
+
+The following estimate does not need a binary tree.
+For each nonempty cell $b\cap c$, write $F_c$ for
+its set of directed split axes at $b$, dropping any
+axes in $I$. Let $D(c,a)=|F_c\triangle F_a|$.
+This distance ignores which letters the cells fix.
+Write $P=P_I(A)$, $K=K_A$ and $u=u_A$ as before.
+
+\begin{lemma}\label{lem:owlfinch}
+At a window with $u=0$, summing over unordered pairs
+of distinct marked cell occurrences,
+\[
+  (K-1)P\le\sum_{c<a}D(c,a),\qquad
+  (K-1)(P-K)_+\le\sum_{c<a}(D(c,a)-2)_+ .
+\]
+When $K=0$ take both left sides to be zero. Thus
+$(P-K)_+$ is bounded by the second sum itself.
+\end{lemma}
+\begin{proof}
+At any counted axis the numbers $l,r$ of marked
+cells that split and do not split are both odd
+since $K$ is even. They contribute $lr\ge K-1$
+to the distance sum. Add over the axes. Subtract
+$K(K-1)$, which is exactly twice the number of
+pairs, and take positive parts. If $K>0$ then
+$K\ge2$; if $K=0$ every split bit is zero.
+\end{proof}
+
+This is a three-box test: both $b\cap c$ and
+$b\cap a$ must mark the very same window, even
+though their physical supports in $b$ are disjoint.
+One mismatch between the actual letters that
+define the cells does not count towards $D$ if
+both cells split there.
