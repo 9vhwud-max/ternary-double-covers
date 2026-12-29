@@ -1,0 +1,44 @@
+\clearpage
+\section{An exact two-layer reachability test}\label{app:tropicfinch}
+
+Use two copies of $K$, called lower and upper.
+For the order $v,w,u$ put the following directed arcs
+on these vertices:
+\begin{itemize}
+\item in the lower layer, both directions of every
+$v,w$ edge;
+\item in the upper layer, both directions of every
+$w,u$ edge;
+\item down at every tail, and up only at tails
+with $z_w(c)<0$.
+\end{itemize}
+Start at all lower vertices with $z_v(c)<0$.
+The forbidden vertices are upper vertices with
+$z_u(c)<0$.
+
+\begin{theorem}\label{th:tropicfinch}
+There are nested regions satisfying all the conditions
+of Lemma~\ref{lem:thickknee} if and only if no forbidden
+vertex is reachable. In particular, a least-dimensional
+mixed counterexample forces a directed walk from a start
+to a forbidden vertex for every axis and every ordering
+of its three letters.
+\end{theorem}
+\begin{proof}
+A valid pair of regions contains all starts in the
+lower region. Its two closure conditions and the
+implications of Lemma~\ref{lem:thickknee} propagate
+membership along each arc. Thus it contains every
+reachable vertex, but no forbidden one. Conversely,
+take exactly the reachable sets as the two regions.
+Downward arcs give nesting, the two horizontal rules
+give closure, and the start and upward rules give
+the first two sign implications. Avoidance of the
+forbidden vertices gives the last. The lower bound
+now follows from Lemma~\ref{lem:thickknee}.
+\end{proof}
+
+This decides the nested-switch criterion, not feasibility
+of all selectors. Walks may revisit a tail on another
+layer. No assumption that one upward move suffices is
+made.

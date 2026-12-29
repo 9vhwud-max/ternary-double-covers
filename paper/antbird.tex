@@ -1,0 +1,33 @@
+\clearpage
+\section{Three physical sections on one set of tails}\label{app:antbird}
+
+Fix any axis $i$. Delete it, keeping the other $k=d-1$
+coordinates in order. Use the same set $K$ of
+distinct actual tails for all three letters. A tail
+$c$ has physical coefficient $e_v(c)$, the total price
+of occurrences with that tail whose side at $i$
+contains $v$. Use $z_v$ as in Appendix~\ref{app:forestfinch}.
+
+\begin{lemma}\label{lem:antbird}
+For any mixed cover, both $e_v$ and $z_v$ represent
+the constant two on the tail cube. Further,
+\[
+    0\le e_v(c)\le 2,\qquad
+    2 e_v(c)+z_v(c)=z_0(c)+z_1(c)+z_2(c).
+\]
+\end{lemma}
+\begin{proof}
+On a single side the right hand sum of signed tests
+equals the size of the side. So does twice evaluation
+at $v$ plus the signed test at $v$. Multiply by
+the price and sum within each fibre. The three signed
+representations are exact by Lemma~\ref{lem:crimsonchat}.
+At each point the identity now gives twice the physical
+sum plus two equal to six. Nonnegativity is immediate;
+take a point of $c$ to obtain the upper bound.
+\end{proof}
+
+The common domain is important. It allows the sections
+to be changed locally on different parts of the same
+retained family without first permuting coordinates or
+matching lists by hand.

@@ -1,0 +1,37 @@
+\clearpage
+\section{Two lower-dimensional covers for one original budget}\label{app:verdin}
+
+Say that an integer function $y$ on the actual
+tails meets the \emph{local budget} when, for each $c$,
+\[
+    0\le y(c)\le t(c),\qquad y(c)\equiv t(c)\pmod2,
+\]
+and $y(c)\ne2$ if $m(c)=1$ and $t(c)=4$.
+Functions can be extended by zero off $K$.
+
+\begin{theorem}\label{th:verdin}
+Assume the mixed bound in dimension $d-1$.
+If $y$ meets the local budget and represents the
+constant two, then $n\ge 2^d$.
+\end{theorem}
+\begin{proof}
+Put $x=(t-y)/2$. By construction both functions
+are nonnegative and integral. By
+Lemma~\ref{lem:dovesong} both represent the constant
+two. Lemma~\ref{lem:hawkeagle} makes each a mixed
+cover costing its number of positive coefficients,
+each cost at least $2^{d-1}$.
+
+A tail with at least two original occurrences pays
+for both new entries. A tail with only one has total
+mass one, two or four. If both new entries are
+positive then $2x+y\ge3$, leaving only mass four.
+The only possibility is $(x,y)=(1,2)$, excluded
+by the local budget. Thus each tail pays for both
+lists out of its own occurrences. Sum over $K$.
+\end{proof}
+
+This uses a single new exact system in the retained
+dimension. It does not require $x$ or $y$ to be
+one of the original six sections, or a uniform
+combination of them across all tails.

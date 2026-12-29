@@ -1302,6 +1302,115 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def honeybuzzard():
+    from itertools import product
+    for n in range(2,9):
+        for layers in product((0,1),repeat=n):
+            if layers[0]==0 and layers[-1]:
+                j=max(i for i in range(n-1) if layers[i]==0 and layers[i+1])
+                assert all(layers[i] for i in range(j+1,n))
+    print("Appendix TY: a connected triple of different actual singleton deficit tails")
+
+
+def tropicfinch():
+    from itertools import product
+    for e0,e1 in product((0,1),repeat=2):
+        for bad in product(range(4),repeat=2):
+            r={i for i in range(2) if bad[i]==1}
+            arcs={(2,0),(3,1)}|{(i,i+2) for i in range(2) if bad[i]==2}
+            if e0: arcs.update(((0,1),(1,0)))
+            if e1: arcs.update(((2,3),(3,2)))
+            for _ in range(4):
+                r.update(j for i,j in arcs if i in r)
+            ok=all(i+2 not in r or bad[i]!=3 for i in range(2))
+            test=any(all(not x[i] or x[j] for i,j in arcs) and all((x[i] or bad[i]!=1) and (not x[i+2] or bad[i]!=3) for i in range(2)) for x in product((0,1),repeat=4))
+            assert ok==test
+    print("Appendix TX: an exact directed reachability obstruction for nested switches")
+
+
+def thickknee():
+    from itertools import product
+    for a,b in ((0,0),(1,0),(1,1)):
+        for v,w,u in product(range(-2,5),repeat=3):
+            y=u if b else w if a else v
+            assert y+w==(w if a else v)+(u if b else w)
+    print("Appendix TW: the nested three-colour balance rule")
+
+
+def helmetbill():
+    from itertools import product
+    for g in product((0,1),repeat=3):
+        adj=[[int(i==j) for j in range(3)] for i in range(3)]
+        for (i,j),b in zip(((0,1),(1,2),(0,2)),g):
+            adj[i][j]=adj[j][i]=b
+        r={0}
+        for _ in range(3):
+            r.update(j for i in list(r) for j in range(3) if adj[i][j])
+        assert all(not adj[i][j] or j in r for i in r for j in range(3))
+    print("Appendix TV: a necessary alternating path for each pair of colours")
+
+
+def mountainwren():
+    from itertools import product
+    for d in product(range(-2,3),repeat=4):
+        if sum(d): continue
+        for r in product((0,1),repeat=4):
+            if all(r[i]==r[j] or d[i]*d[j]>=0 for i in range(4) for j in range(4)):
+                assert sum(v*b for v,b in zip(d,r))==0
+    print("Appendix TU: simultaneous balanced switches on opposite-change components")
+
+
+def pettybird():
+    for v in range(3):
+        e=[2*int(i!=v) for i in range(3)]
+        assert all(sum(e)-2*x!=2 for x in e)
+    print("Appendix TT: the balanced selector test on exact tails")
+
+
+def flyrobin():
+    from itertools import product
+    for x,y in product(range(3),repeat=2):
+        t=2*x+y
+        if t:
+            assert int(x>0)+int(y>0)==1+int(t in (3,5,6))+int(t==4 and y==2)
+    print("Appendix TS: the exact aggregate charge for two retained covers")
+
+
+def fourspot():
+    for t in range(1,7):
+        for m in (1,2,3):
+            budget={y for y in range(3) if y<=t and (t-y)%2==0 and not(m==1 and t==4 and y==2)}
+            allowed=(t%2==0 and (m,t)!=(1,4))
+            assert budget==({t%2,2} if allowed else {t%2})
+    print("Appendix TR: an exact finite mask test on the projected rows")
+
+
+def verdin():
+    for t in (1,2,4):
+        for y in range(t+1):
+            if (t-y)%2 or (t==4 and y==2): continue
+            x=(t-y)//2
+            assert (x>0)+(y>0)<=1
+    print("Appendix TQ: two lower-dimensional covers on a common budget")
+
+
+def dovesong():
+    from itertools import product
+    for e in product(range(3),repeat=3):
+        t=sum(e)
+        assert sum(t-2*x for x in e)==t
+    assert {a*b for a,b in product((1,2),repeat=2)}=={1,2,4}
+    print("Appendix TP: the total mass and the split identity")
+
+
+def antbird():
+    for b in range(1,7):
+        e=[int(b>>v & 1) for v in range(3)]
+        z=[sum(e)-2*t for t in e]
+        assert all(2*e[v]+z[v]==sum(z) for v in range(3))
+    print("Appendix TO: the six section identities on one set of tails")
+
+
 def forestfinch():
     from itertools import product
     for row in product(range(3),repeat=6):
@@ -15908,6 +16017,17 @@ if __name__ == "__main__":
     nestingbird()
     whiteface()
     forestfinch()
+    antbird()
+    dovesong()
+    verdin()
+    fourspot()
+    flyrobin()
+    pettybird()
+    mountainwren()
+    helmetbill()
+    thickknee()
+    tropicfinch()
+    honeybuzzard()
     linnet()
     kestrel()
     sora()

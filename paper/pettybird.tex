@@ -1,0 +1,35 @@
+\clearpage
+\section{Changing the test letter separately at each tail}\label{app:pettybird}
+
+Return to the same original mixed cover and one
+arbitrary axis. A selector $s:K\to\{0,1,2\}$ assigns
+a letter to each retained box. Write
+\[
+  x(c)=e_{s(c)}(c),\qquad y(c)=z_{s(c)}(c).
+\]
+The selector is \emph{balanced} when
+$\sum_c y(c){\bf1}_c(p)=2$ at every retained point $p$.
+A constant selector is always balanced.
+
+\begin{theorem}\label{th:pettybird}
+Assuming the lower-dimensional bounds, any balanced
+selector with nonnegative $y$ proves $n\ge2^d$.
+In particular, in a least-dimensional mixed
+counterexample every choice avoiding all local negative
+signs must fail the balance equation at some actual point.
+\end{theorem}
+\begin{proof}
+We have $2x+y=t$ by Lemma~\ref{lem:dovesong}, and $x$
+is nonnegative. If the tail has just one occurrence
+and mass four then that occurrence is a pair of price
+two. Its physical coefficient is zero or two. Hence
+$y=4-2x$ cannot equal two. This verifies the exceptional
+case in Theorem~\ref{th:verdin}; all other local
+conditions follow from $x,y\ge0$ and $2x+y=t$.
+\end{proof}
+
+Each tail has at least two choices with nonnegative
+net, by the pairwise inequality in
+Theorem~\ref{th:forestfinch}. These independent choices
+are not enough: the balance condition couples tails
+that meet at retained points.

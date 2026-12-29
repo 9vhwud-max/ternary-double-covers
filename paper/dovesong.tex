@@ -1,0 +1,35 @@
+\clearpage
+\section{The total mass at a retained box}\label{app:dovesong}
+
+Let $m(c)$ be the number of occurrences with tail $c$,
+counting each mask once, and put $t(c)=\sum_v e_v(c)$.
+Each term of $t(c)$ contributes its side size times its
+price, independently of the omitted coordinate label.
+In particular
+\[
+       \sum_{c\in K}m(c)=n,\qquad
+       m(c)=1\ \Longrightarrow\ t(c)\in\{1,2,4\}.
+\]
+
+\begin{lemma}\label{lem:dovesong}
+For every actual tail,
+\[
+   \sum_v z_v(c)=t(c),\qquad z_v(c)=t(c)-2e_v(c).
+\]
+If $2x(c)+y(c)=t(c)$ for every tail and $y$
+represents the constant two on the retained cube,
+then so does $x$.
+\end{lemma}
+\begin{proof}
+Sum the identity of Lemma~\ref{lem:antbird} over the
+letters and cancel twice the sum of signed terms.
+This proves the first equality, and substitution gives
+the second. At a retained point the total mass is
+six, since it counts the three physical cover equations
+there. Subtract the $y$ contribution and divide by two.
+\end{proof}
+
+Thus one can vary the decomposition from one retained
+box to the next. Only one of the two pointwise systems
+needs to be enforced. There will still be sign and
+cost conditions for such a change to be useful.

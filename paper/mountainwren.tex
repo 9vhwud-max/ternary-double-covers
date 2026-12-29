@@ -1,0 +1,32 @@
+\clearpage
+\section{Trading two letters across meeting tails}\label{app:mountainwren}
+
+Fix two distinct letters $v,w$. Form a graph on $K$.
+Join two tails if they meet at an actual retained point
+and $e_v-e_w$ is strictly positive at one tail and
+strictly negative at the other. Equal coefficients do
+not give an edge. By Lemma~\ref{lem:dovesong} the
+signed differences have the opposite signs at the
+same vertices.
+
+\begin{lemma}\label{lem:mountainwren}
+For any union $U$ of components, use letter $w$ on
+$U$ and $v$ outside it. This selector is balanced.
+\end{lemma}
+\begin{proof}
+Fix a point $p$. Let $f(c)=z_v(c){\bf1}_c(p)$ and
+$g(c)=z_w(c){\bf1}_c(p)$. Both sums are two.
+If some term strictly increases on $U$, no term
+can strictly decrease outside $U$: the two tails
+would meet at $p$ and give a crossing edge.
+Thus the switched sum is at most the sum of $g$.
+If no term increases on $U$, it is at most the
+sum of $f$. Interchanging increase and decrease
+gives the lower bound two. This works at every
+point for the same $U$.
+\end{proof}
+
+The graph records a common point of the two tails
+and a strict change of sign. Mere intersection of
+projections, or two opposite changes that never
+meet, do not force letters to be switched together.

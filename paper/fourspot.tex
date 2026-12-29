@@ -1,0 +1,39 @@
+\clearpage
+\section{An exact mask completion test on actual tails}\label{app:fourspot}
+
+The integral test of Appendix~\ref{app:verdin} is
+a finite set problem, not an optimization over signed
+coefficients of unbounded size. Take one ordinary copy
+of each tail with $t(c)$ odd. Allow a mask on an
+actual tail if and only if
+\[
+    t(c)\ge2,\qquad t(c)\equiv0\pmod2,\qquad
+    (m(c),t(c))\ne(1,4).
+\]
+There is no requirement here that the tail have
+originally come from a mask.
+
+\begin{lemma}\label{lem:fourspot}
+The local-budget system has a solution exactly when
+a subset of the allowed masks completes the indicated
+ordinary list to a mixed cover of the retained cube.
+Consequently in a least-dimensional mixed counterexample
+the mask completion problem is infeasible on every axis.
+\end{lemma}
+\begin{proof}
+If $H$ is a completing subset, take
+$y(c)=(t(c)\bmod 2)+2{\bf1}_{c\in H}$.
+It satisfies the budget and represents two. Conversely
+any solution has coefficients in $\{0,1,2\}$ by
+Lemma~\ref{lem:hawkeagle}. Its coefficient is one
+precisely at odd mass and can be two only at an allowed
+tail. Taking the tails with coefficient two gives $H$.
+Now use Theorem~\ref{th:verdin}.
+\end{proof}
+
+Equivalently, each retained point met twice by odd
+tails must avoid all chosen masks, and each point missed
+by odd tails must be covered by exactly one. If more
+than two odd tails already cover a point, this particular
+test cannot succeed. The equivalence is for the stated
+system, not for the original conjecture.

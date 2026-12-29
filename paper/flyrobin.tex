@@ -1,0 +1,42 @@
+\clearpage
+\section{Paying for selected mass-four tails globally}\label{app:flyrobin}
+
+We can drop the exceptional pointwise restriction on
+$y$ by accounting for all unused occurrences. For
+$1\le t\le6$ let $r(t)=2$ if $t=3,5,6$ and $r(t)=1$
+otherwise. Define
+\[
+ R=n-\sum_{c\in K} r(t(c)),\qquad
+ B(y)=|\{c\in K:t(c)=4,\ y(c)=2\}|.
+\]
+The quantity $R$ is nonnegative by the single-occurrence
+rule of Appendix~\ref{app:dovesong}.
+
+\begin{theorem}\label{th:flyrobin}
+Suppose $2x+y=t$, with $x,y$ nonnegative and integral,
+and $y$ represents the constant two. The combined cost of
+the two retained mixed covers is exactly $n-R+B(y)$.
+Assuming the lower-dimensional mixed bounds,
+\[
+                       2^d+R\le n+B(y).
+\]
+\end{theorem}
+\begin{proof}
+Every actual tail has positive total mass. By the two
+representation equations, both coefficients are at most
+two. The possible positive-entry counts in each fibre are
+\[
+\begin{array}{c|rrrrrr}
+ t &1&2&3&4&5&6\\ \hline
+ {\bf1}_{x>0}+{\bf1}_{y>0}
+   &1&1&2&1+{\bf1}_{y=2}&2&2 .
+\end{array}
+\]
+Thus the cost is the sum of the reserved amounts plus
+$B(y)$. Apply the mixed bound to each list.
+\end{proof}
+
+For a deficit $g$, every such completion must therefore
+select at least $R+g$ mass-four tails. A saving at one
+tail may pay for choosing a mask at a different tail,
+even if that other tail had just one original occurrence.

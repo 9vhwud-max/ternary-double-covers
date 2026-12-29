@@ -1,0 +1,40 @@
+\clearpage
+\section{Two nested changes of colour}\label{app:thickknee}
+
+Order the letters as $v,w,u$.
+Choose $A$ closed under the opposite-change edges
+for $v,w$, and $B$ closed under those for $w,u$.
+Assume $B\subseteq A$. Select $v$ outside $A$,
+$w$ on $A\setminus B$, and $u$ on $B$.
+
+\begin{lemma}\label{lem:thickknee}
+This selector is balanced. In particular, assuming
+lower-dimensional mixed bounds, $n\ge 2^d$ if the
+following implications hold at every tail:
+\[
+ \begin{aligned}
+ z_v(c)<0 &\ \Longrightarrow\ c\in A,\\
+ c\in A,\ z_w(c)<0 &\ \Longrightarrow\ c\in B,\\
+ c\in B &\ \Longrightarrow\ z_u(c)\ge0 .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Let $a$ be the net after switching $v$ to $w$ on
+$A$ alone and $b$ the net after switching $w$ to
+$u$ on $B$ alone. Both represent two by
+Lemma~\ref{lem:mountainwren}. For the nested choice,
+its net $y$ satisfies
+\[
+                        y+z_w=a+b
+\]
+at every tail, as is seen separately on $B$, on
+$A\setminus B$ and off $A$. Thus $y$ represents
+two as well. The three implications exclude negative
+values on the three respective regions. Apply
+Theorem~\ref{th:pettybird}.
+\end{proof}
+
+Neither region has to be closed under the unused
+colour pair $v,u$. The second switch can cover several
+components of its own graph inside the first region.

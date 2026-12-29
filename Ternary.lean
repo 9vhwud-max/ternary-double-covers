@@ -604,10 +604,32 @@ import Ternary.QueleaClosed
 import Ternary.NestingbirdCut
 import Ternary.WhitefacePositive
 import Ternary.ForestfinchTriad
+import Ternary.AntbirdSlices
+import Ternary.DovesongOne
+import Ternary.VerdinTest
+import Ternary.FourspotConverse
+import Ternary.FlyrobinExact
+import Ternary.PettybirdBlock
+import Ternary.MountainwrenEdges
+import Ternary.HelmetbillPair
+import Ternary.ThickkneePlan
+import Ternary.TropicfinchOrders
+import Ternary.HoneybuzzardJoint
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Honeybuzzard.three_in_one`: a connected triple of different actual singleton deficit tails
+* `Ternary.Tropicfinch.every_order`: an exact directed reachability obstruction for nested switches
+* `Ternary.Thickknee.sufficient`: the nested three-colour balance rule
+* `Ternary.Helmetbill.pair_link`: a necessary alternating path for each pair of colours
+* `Ternary.Mountainwren.trade`: simultaneous balanced switches on opposite-change components
+* `Ternary.Pettybird.noncommuting`: the balanced selector test on exact tails
+* `Ternary.Flyrobin.pooled_bound`: the exact aggregate charge for two retained covers
+* `Ternary.Fourspot.obstruction`: an exact finite mask test on the projected rows
+* `Ternary.Verdin.one_test`: two lower-dimensional covers on a common budget
+* `Ternary.Dovesong.lone`: the total mass and the split identity
+* `Ternary.Antbird.range`: the six section identities on one set of tails
 * `Ternary.Forestfinch.three`: three distinct negative image fibres per coordinate
 * `Ternary.Whiteface.one_axis`: a nonnegative-net criterion on any single axis
 * `Ternary.Nestingbird.every_tiling`: incoming faces at every deficient panel

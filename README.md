@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[把三色短缺连在同一区域内](Ternary/HoneybuzzardJoint.lean)**：在最低维混合反例的任意坐标，任排三个字母，三个不同的短缺尾盒不能彼此孤立。换色图只在两个尾盒实际相交、指定两色的权重差严格异号时连边。新证明给出了六种顺序都必须存在的双层有向路径，抽出同一中间短缺尾盒，把三色联系起来。另有两份低维覆盖的精确费用公式。这是必要条件，**尚未排除所有路径同时存在**。[精确费用](paper/flyrobin.tex) · [双层判定](Ternary/TropicfinchOrders.lean) · [共同见证](paper/honeybuzzard.tex)
+
 **[最低维反例的三色分离定理](Ternary/ForestfinchTriad.lean)**：若混合下界在某个维数第一次失效，则对每个坐标，三个字母必须各有一个不同的实际尾盒，使该色单元素侧的总权重严格超过其他两色单元素侧的权重之和，再加上缺该色双元素侧总权重的两倍。更一般地，在任意布尔分块上先按完整投影消去；要么出现净负类，要么 `2^d + ΣW ≤ n + ΣJ`。这允许不同子块互相补偿，**还不能推出无条件下界**。[联合补偿](paper/quelea.tex) · [跨块见证](Ternary/NestingbirdCut.lean) · [三色分离](paper/forestfinch.tex)
 
 **[任意维数的符号面交叠定理](Ternary/CranehawkJoint.lean)**：任取根 `r`，包含掩码在内的盒数 `n` 满足 `2^d + H_r ≤ n + B_r ≤ n + 2I_r`。`H_r` 统计至少两个单元素侧与根匹配的盒子。测试顶点上只按不同的活跃自由方向集合计数，`I_r` 是每个顶点超出第一类的类数之和。即使不同方向的面相交，只要有一个根满足 `B_r ≤ H_r` 就够了。新费用不再乘以可能很大的符号项绝对值。**尚未证明总能选到这样的根。** [局部费用](paper/sapphirefly.tex) · [宽度三](Ternary/FrostwingIn.lean) · [全局证明](paper/cranehawk.tex)
@@ -57,6 +59,50 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 三色短缺同时出现在同一连通区域（[附录 TY](paper/honeybuzzard.tex)）
+
+任取一个坐标和字母顺序 v、w、u。最低维混合反例必须有三个不同的实际短缺尾盒 a、b、c，从 a 到 b 只需两种图边，从同一个 b 到 c 只需 w、u 的边。证明用有向路径的最后一次上行。[抽取](Ternary/HoneybuzzardRises.lean) · [三色联合结论](Ternary/HoneybuzzardJoint.lean)
+
+## 双层有向图精确判定嵌套换色（[附录 TX](paper/tropicfinch.tex)）
+
+下层沿 v、w 的异号边走，上层沿 w、u 的异号边走。每个尾盒都允许下行，仅 w 对应的短缺尾盒允许上行。从 v 的下层短缺点出发，不能到达 u 的上层短缺点，当且仅当这种嵌套换色可行。[图](Ternary/TropicfinchReach.lean) · [双向证明](Ternary/TropicfinchOrders.lean)
+
+## 两层相互嵌套的换色（[附录 TW](paper/thickknee.tex)）
+
+按照 v、w、u 的顺序，先在 A 上把 v 换成 w，再在 A 内的 B 上把 w 换成 u。两块只需分别对相应的异号交叠边集合封闭，便能保持逐点平衡。[恒等式](Ternary/ThickkneeNested.lean) · [判据](Ternary/ThickkneePlan.lean)
+
+## 每一对颜色的短缺尾盒必须沿交替路径相连（[附录 TV](paper/helmetbill.tex)）
+
+从全部 v 色短缺点出发，沿实际相交、系数差异号的边不断扩展。如果始终到不了 w 色短缺点，换色就给出原下界。[有限步可达性](Ternary/HelmetbillWalk.lean) · [必要路径](Ternary/HelmetbillPair.lean)
+
+## 沿实际相交且差值异号的尾盒换色（[附录 TU](paper/mountainwren.tex)）
+
+两个字母的物理系数之差在两个尾盒上严格异号，而且这两个盒子相交，才在它们之间连边。图中任意多个完整分量同时换色，所有保留点上的和仍为二。[局部求和](Ternary/MountainwrenSwap.lean) · [换色](Ternary/MountainwrenEdges.lean)
+
+## 允许逐个尾盒选择颜色（[附录 TT](paper/pettybird.tex)）
+
+不再要求同一坐标统一取一个根字母。只要各尾盒分别选出的符号系数非负，且在每个保留点仍加成二，就能推出原下界。困难在于各点必须同时满足方程。[选择定理](Ternary/PettybirdSelect.lean) · [失败见证](Ternary/PettybirdBlock.lean)
+
+## 总质量四的掩码可以跨尾盒结算（[附录 TS](paper/flyrobin.tex)）
+
+质量为 3、5、6 的尾盒预留两个原盒，其他尾盒预留一个，余下 R 个都可以跨类使用。若补全选中了 B 个质量四的尾盒，则两份覆盖的总费用恰为 `n−R+B`。[预留](Ternary/FlyrobinSpare.lean) · [全局恒等式](Ternary/FlyrobinExact.lean)
+
+## 把整数方程变成实际尾盒上的有限补全（[附录 TR](paper/fourspot.tex)）
+
+总质量为奇数的尾盒各取一个普通盒，其余符合条件的尾盒可以用作掩码。能完成一次精确覆盖当且仅当上一节的局部费用方程有解，不是原猜想的等价判定。[构造](Ternary/FourspotFill.lean) · [反向证明](Ternary/FourspotConverse.lean)
+
+## 一笔原始费用同时支付两份低维覆盖（[附录 TQ](paper/verdin.tex)）
+
+只需找到一份非负整数系数 y 的二重覆盖，使 `0≤y≤t`、`y≡t mod 2`，且单个原盒给出总质量四时不能取 y=2。另一份覆盖直接取 `(t−y)/2`。[逐类费用](Ternary/VerdinRate.lean) · [定理](Ternary/VerdinTest.lean)
+
+## 尾盒总质量（[附录 TP](paper/dovesong.tex)）
+
+把三个切片的系数逐个尾盒相加得到 t。若 `2x+y=t`，只要 y 的覆盖重数是二，x 的覆盖重数也必是二。仅有一个原盒的尾盒只能有总质量 1、2、4。[总量](Ternary/DovesongTotals.lean) · [单盒](Ternary/DovesongOne.lean)
+
+## 把三个物理切片和三个符号切片放在同一个尾盒集合上（[附录 TO](paper/antbird.tex)）
+
+对切片字母 v，尾盒 c 的物理权重 `e_v(c)` 介于零和二之间，且 `2e_v+z_v=z_0+z_1+z_2`。这些等式逐个实际尾盒成立。[侧表](Ternary/AntbirdSides.lean) · [切片恒等式](Ternary/AntbirdSlices.lean)
 
 ## 每个坐标必须有三个不同的负净尾盒（[附录 TN](paper/forestfinch.tex)）
 
@@ -3327,7 +3373,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17511 个声明的公理依赖。14983 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，536 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1160 个仅用 `propext`，12 个仅用 `Quot.sound`，648 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17567 个声明的公理依赖。15034 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，536 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1161 个仅用 `propext`，12 个仅用 `Quot.sound`，652 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3354,6 +3400,28 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix TY](paper/honeybuzzard.tex) links [all three forced deficit tails](Ternary/HoneybuzzardJoint.lean) using a common middle witness.
+
+[Appendix TX](paper/tropicfinch.tex) proves an [exact graph test for the nested switches](Ternary/TropicfinchOrders.lean).
+
+[Appendix TW](paper/thickknee.tex) proves the [nested two-switch criterion](Ternary/ThickkneePlan.lean).
+
+[Appendix TV](paper/helmetbill.tex) links [deficit tails by alternating walks](Ternary/HelmetbillPair.lean).
+
+[Appendix TU](paper/mountainwren.tex) performs [simultaneous component switches](Ternary/MountainwrenEdges.lean) on the actual tails.
+
+[Appendix TT](paper/pettybird.tex) proves the [tail-dependent selector criterion](Ternary/PettybirdSelect.lean).
+
+[Appendix TS](paper/flyrobin.tex) computes the [exact two-cover cost and pooled reserve](Ternary/FlyrobinExact.lean).
+
+[Appendix TR](paper/fourspot.tex) shows [equivalence to a finite mask completion](Ternary/FourspotConverse.lean).
+
+[Appendix TQ](paper/verdin.tex) proves the [two-cover criterion](Ternary/VerdinTest.lean) with one exceptional mass value.
+
+[Appendix TP](paper/dovesong.tex) derives the [total tail mass equations](Ternary/DovesongTotals.lean) and the [single-occurrence rule](Ternary/DovesongOne.lean).
+
+[Appendix TO](paper/antbird.tex) relates [all six sections on one tail set](Ternary/AntbirdSlices.lean).
 
 [Appendix TN](paper/forestfinch.tex) constructs an [injective choice of three deficit tails](Ternary/ForestfinchTriad.lean) per axis.
 

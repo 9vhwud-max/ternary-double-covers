@@ -1,0 +1,38 @@
+\clearpage
+\section{Three deficit tails in one connected region}\label{app:honeybuzzard}
+
+\begin{theorem}\label{th:honeybuzzard}
+Suppose the mixed bound first fails in dimension $d$.
+Take any violating mixed list there, any axis and any
+ordering $v,w,u$ of the letters. There are distinct
+actual tails $a,b,c$ with
+\[
+               z_v(a)<0,\qquad z_w(b)<0,\qquad z_u(c)<0
+\]
+such that
+\begin{enumerate}
+\item $a$ is linked to $b$ using only the union of
+the $v,w$ and $w,u$ opposite-change graphs;
+\item $b$ is linked to $c$ using only the $w,u$ graph.
+\end{enumerate}
+All three tails have actual singleton witnesses of
+the corresponding colours.
+\end{theorem}
+\begin{proof}
+Use the directed walk of Theorem~\ref{th:tropicfinch}.
+Its first vertex is a lower $v$-deficit and its last
+is an upper $u$-deficit. The last transition from
+lower to upper occurs at some $w$-deficit $b$.
+Discard the vertical moves before this last ascent:
+the remaining steps yield the first walk. After the
+last ascent there can be no descent, so the rest
+uses only the second horizontal graph. Apply
+Theorem~\ref{th:forestfinch} for distinctness and the
+singleton witnesses.
+\end{proof}
+
+The same middle tail is used in both walks. Simply
+choosing three unrelated pairwise walks would not
+ensure this. These necessary conditions do not rule
+out simultaneous obstructions on all axes, and the
+unrestricted lower bound remains open.

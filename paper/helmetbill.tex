@@ -1,0 +1,35 @@
+\clearpage
+\section{Alternating paths between deficit tails}\label{app:helmetbill}
+
+Use the graph of Appendix~\ref{app:mountainwren} for
+one pair $v,w$ and one axis. A $v$-deficit tail has
+$z_v(c)<0$, hence $e_v(c)>e_w(c)$: the physical
+coefficient for $v$ exceeds the sum of both others.
+
+\begin{theorem}\label{th:helmetbill}
+In a least-dimensional mixed counterexample, for
+every axis and every pair of distinct colours there
+is a walk from a $v$-deficit to a $w$-deficit.
+Its vertices are actual tails and every step crosses
+between the two strict signs of $e_v-e_w$ at a
+nonempty intersection. The two end tails are
+distinct and are realized by occurrences with the
+respective singleton sides.
+\end{theorem}
+\begin{proof}
+Take $U$ to be all tails reachable by a finite walk
+from some $v$-deficit, including each starting vertex.
+Extending a walk by one edge shows that $U$ is
+closed under neighbours. Switch from $v$ to $w$ on
+$U$, keeping $v$ elsewhere. This is balanced by
+Lemma~\ref{lem:mountainwren}. If $U$ contains no
+$w$-deficit then no selected coefficient is negative,
+contradicting Theorem~\ref{th:pettybird}. Distinctness
+and actual singleton witnesses follow from
+Theorem~\ref{th:forestfinch}.
+\end{proof}
+
+Thus having separate negative tails for each colour
+does not suffice: even the test using only two of the
+three colours requires an obstruction within a single
+connected part of the trade graph.
