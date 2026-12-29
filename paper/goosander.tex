@@ -1,0 +1,51 @@
+\clearpage
+\section{Pricing just the unmarked rows}\label{app:goosander}
+
+\begin{theorem}\label{th:goosander}
+For $0\le r\le8$ the following are valid floors for lit
+lists, and hence valid values of $b$ in
+Appendix~\ref{app:browncreeper}:
+\[
+               (b_r)=(2,3,6,11,21,39,72,133,247).
+\]
+\end{theorem}
+\begin{proof}
+In dimension zero the one window must be marked, hence
+marked at least twice. For $r>0$ put
+$S=(0,8400,12600,18900,25200,30240,36000,42000,47250)$.
+Use any nonnegative integer layer weights $F_j$.
+If $x_k$ counts occurrences of rank $k$, then
+\begin{align*}
+ \sum_k B_r(k)x_k&\ge50400\sum_j \binom rj3^{r-j}F_j,\\
+ B_r(k)&=2^k\sum_{j=0}^{r-k}\binom{r-k}{j}
+                   (25200F_j+S_k F_{j+1}).
+\end{align*}
+Indeed the earlier nonlinear endpoint pricing still
+works: a marked window supplies at least two unit
+traces, while an unmarked one has an odd edge family
+on a starred axis. The three endpoint degrees of this
+family are even by evenness of the corresponding mark
+counts. These are all the hypotheses on the list used
+by the endpoint estimate. Summing as in the layer
+argument gives the displayed budget. Also
+$\sum_k(r+k)x_k\ge3r b_{r-1}$ by the letter sections.
+
+Here are certificates; omitted coefficients are zero.
+On each rank $B_r(k)/50400+c(r+k)\le K$.
+The sum of the corresponding demands exceeds $(b_r-1)K$.
+\[
+\begin{array}{c|l|r|r}
+ r & F_0,F_1,\ldots & c&K\\\hline
+ 1&1&0&1\\
+ 2&1,0,3&0&2\\
+ 3&5,0,9&0&20\\
+ 4&3,0,4,2,3&0&24\\
+ 5&0,0,1,2,5,3&8&80\\
+ 6&0,0,40,72,176,355&768&9216\\
+ 7&0,0,126,243,432,1110,1591&5760&80640\\
+ 8&0,0,900,1770,3265,4975,16275,10178&96000&1536000
+\end{array}
+\]
+This reuses the step prices without assuming a modular
+list. The last floor is below $2^8$.
+\end{proof}

@@ -1,0 +1,48 @@
+\clearpage
+\section{Pressure transversals after deleting boxes}\label{app:browncreeper}
+
+Call a list \emph{lit} if it has even multiplicity at
+all ternary points and every unmarked window has some
+pressure coordinate. No condition modulo four on the
+volume of a marked window is imposed. At an unmarked
+window $x$ with $x_i=*$, pressure in direction $i$ is
+equivalent to an odd number of edge traces in that
+direction: the sum of the four mark counts along the
+line equals twice this number. Indeed the star term is
+zero, and each such edge contributes at two letters.
+Thus every double cover is lit. A letter cut preserves
+this test, since the cut coordinate cannot be a pressure
+coordinate on a letter.
+
+\begin{theorem}\label{th:browncreeper}
+Suppose every lit list in dimension $r$ has size at
+least $b$. Let $A$ have even point multiplicities in
+dimension $d=r+k$. Delete all rows marked by any of a
+list $Q$ of arbitrary boxes. If at most $r$ columns
+of the pressure matrix of $A$ hit all remaining
+unmarked rows, then
+\[
+              |A|+2|Q|\ \ge\ b\,2^k .
+\]
+Here hitting means a one in at least one of the chosen
+columns, not an odd sum.
+\end{theorem}
+\begin{proof}
+Adjoin two copies of $Q$ to $A$. The result is still
+even. Its unmarked rows are precisely the ones in
+question, and the parity of each edge count at these
+rows is unchanged. Thus the chosen columns serve the
+new list without deletions.
+
+Induct on $k$. At $k=0$ use the lit bound. Otherwise
+choose an axis outside the serving set and take all
+four mark cuts. Evenness survives. In each child every
+unmarked window lifts to an unmarked window, and all
+chosen pressure columns restrict exactly by
+Appendix~\ref{app:wheatears}. Each child therefore
+has size at least $b\,2^{k-1}$. Their sizes sum to
+twice the parent size, proving the assertion.
+\end{proof}
+
+This argument does not pass to a critical descendant.
+The deleting boxes need not be members of $A$.

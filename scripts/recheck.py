@@ -1302,6 +1302,68 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def greylark():
+    b = [2,3,6,11,21,39,72,133]
+    for j in range(8):
+        assert 798+59*(7-j)<=6*b[j]*2**(7-j)
+    def allowances(d):
+        t = (5*2**d-1)//256
+        return t//(d-7),t
+    for d in range(8,151):
+        u,v = allowances(d)
+        assert 256*v<5*2**d<=256*(v+1)
+        for j in range(8):
+            assert 2**d+2*(d-j)*u<b[j]*2**(d-j)
+    assert [allowances(d) for d in (10,16,20)]==[(6,19),(142,1279),(1575,20479)]
+    print("Appendix NF: eight fixed columns before and after deletions")
+
+
+def pintail():
+    for n in range(1,6):
+        for u in range(1<<(n*(n-1)//2)):
+            # Enumerate entries strictly to the right of each diagonal.
+            a = [(1<<i)|(((u>>((n-1-i)*(n-i)//2))%(1<<(n-1-i)))<<(i+1))
+                 for i in range(n)]
+            for k in range(1,1<<n):
+                i = k.bit_length()-1
+                assert a[i]&k==1<<i
+    print("Appendix NE: every subset is isolated by its last row")
+
+
+def goosander():
+    from math import comb
+    b = [2,3,6,11,21,39,72,133,247]
+    S = [0,8400,12600,18900,25200,30240,36000,42000,47250]
+    rows = [([1],0,1),([1,0,3],0,2),([5,0,9],0,20),([3,0,4,2,3],0,24),
+            ([0,0,1,2,5,3],8,80),([0,0,40,72,176,355],768,9216),
+            ([0,0,126,243,432,1110,1591],5760,80640),
+            ([0,0,900,1770,3265,4975,16275,10178],96000,1536000)]
+    for n,(w,c,K) in enumerate(rows,1):
+        f = w+[0]*10
+        for k in range(n+1):
+            v = 2**k*sum(comb(n-k,j)*(25200*f[j]+S[k]*f[j+1]) for j in range(n-k+1))
+            assert v+50400*c*(n+k)<=50400*K
+        demand = sum(comb(n,j)*3**(n-j)*f[j] for j in range(n+1))
+        assert demand+3*n*c*b[n-1]>(b[n]-1)*K
+    print("Appendix ND: low-dimensional pressure prices and caps")
+
+
+def browncreeper():
+    from itertools import product
+    sides = [frozenset(x) for x in ((0,1),(1,2),(0,2),(0,3),(1,3),(2,3))]
+    for n in range(5):
+        for a in product(sides,repeat=n):
+            c = [sum(i in s for s in a) for i in range(4)]
+            assert sum(c)==2*n
+            if c[3]==0:
+                assert (sum(c)%4==2)==(n%2==1)
+            for q in sides:
+                z = [v+2*(i in q) for i,v in enumerate(c)]
+                assert sum(z)%4==sum(c)%4
+                assert all((z[i]==0)==(c[i]==0 and i not in q) for i in range(4))
+    print("Appendix NC: four-symbol incidence, edge parity and doubled masks")
+
+
 def brushbird():
     def floor(k,a,delta=0):
         x = ((15-a)*3**k+(a+delta)*2**k)**2
@@ -13787,6 +13849,10 @@ if __name__ == "__main__":
     hawkfinch()
     catbird()
     brushbird()
+    browncreeper()
+    goosander()
+    pintail()
+    greylark()
     linnet()
     kestrel()
     sora()

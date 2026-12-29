@@ -28,6 +28,22 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 任意维数下固定八列，抵抗指数多个删除盒（[附录 NF](paper/greylark.tex)）
+
+设双覆盖 $m\le2^d$，$d\ge8$。给定初始删除盒族 $D$，只要 $256(|D|+(d-7)q)<5\cdot2^d$，原压力矩阵就有固定八列，在随后任意 $q$ 个盒子删行后仍线性无关，而且每个非空子集都有恰好一次命中的行。十维可先固定八列再删 6 个盒子的行，或先删 19 个再选八列；二十维分别是 1575 和 20479。后者删完后没有七列能命中全部剩余行。没有断言这八列同属一个强连通分量，仍未排除所有反例。[Lean 一般判据](Ternary/GreylarkSteps.lean) · [换序与算例](Ternary/GreylarkLimits.lean)
+
+## 先选列，后删行：让每个非空子集都能被单独命中（[附录 NE](paper/pintail.tex)）
+
+初始删除盒族为 $D$。若对每个 $0\le j<s$ 都有 $m+2(|D|+(d-j)q)<b_j2^{d-j}$，则可提前固定 $s$ 列，保证再删任意 $q$ 个盒子的标记行后，每个非空子集都存在只在其中一列取 1 的剩余行。关键是若每个备选列都能分别被消除，把这些删除方案合并就会违反投影下界。[Lean 选列](Ternary/PintailSelect.lean) · [独立性](Ternary/PintailRank.lean)
+
+## 只要求未标记行存在压力方向的维数下界（[附录 ND](paper/goosander.tex)）
+
+把非线性端点定价推广到 lit 盒族，逐维核验 $r=0,\ldots,8$ 的下界 $2,3,6,11,21,39,72,133,247$。前八项都严格大于 $2^r$。这里不要求每一点重数都是模四余二，不能直接套用先前更强的模四下界。[Lean 定价](Ternary/GoosanderLayer.lean) · [整数证书](Ternary/GoosanderFloors.lean)
+
+## 删除任意盒子的标记行后，多少压力列能命中全部剩余行？（[附录 NC](paper/browncreeper.tex)）
+
+只要求点重数为偶数，并且每个未标记窗口都有压力方向，称这样的盒族为 lit。若 $r$ 维 lit 盒族都至少有 $b$ 个盒子，在 $d=r+k$ 维删掉任意 $q$ 个盒子标记的行后，只要有至多 $r$ 列能命中剩余全部未标记行，就必须有 $m+2q\ge b\,2^k$。证明把删除盒各追加两次，再沿所选列以外的轴取四种切片。命中只需有一个 1，不要求异或为 1。[Lean 归约](Ternary/BrowncreeperProjection.lean)
+
 ## 任意自适应顺序下都必须出现指数多个互不相交的亏损切片（[附录 NB](paper/brushbird.tex)）
 
 写 $d=6+k$。只考虑前 $k$ 次切割中第一次出现星号后进入的子树。若双覆盖有 $m+\delta\le2^d$ 个盒子的预算，则对每个 $1\le a\le15$，记 $N_a$ 为这些子树中亏损超过 $a$、但全部严格后代都不超过 $a$ 的节点总数，有
@@ -2625,7 +2641,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15829 个声明的公理依赖。13544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1029 个仅用 `propext`，11 个仅用 `Quot.sound`，609 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 15882 个声明的公理依赖。13594 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，482 个仅用 `propext` 和 `Quot.sound`，154 个仅用 `propext` 和 `Classical.choice`，1031 个仅用 `propext`，11 个仅用 `Quot.sound`，610 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2652,6 +2668,14 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix NF](paper/greylark.tex) forces [eight fixed pressure columns with exponential deletion tolerance](Ternary/GreylarkLimits.lean) in the original cover.
+
+[Appendix NE](paper/pintail.tex) [selects columns before the additional deletions](Ternary/PintailSelect.lean) and isolates every nonempty subset.
+
+[Appendix ND](paper/goosander.tex) certifies [local pressure floors through dimension eight](Ternary/GoosanderTable.lean).
+
+[Appendix NC](paper/browncreeper.tex) [reduces pressure transversals to a local floor](Ternary/BrowncreeperProjection.lean) without assuming criticality.
 
 [Appendix NB](paper/brushbird.tex) forces [exponentially many disjoint deficient slices for every adaptive schedule](Ternary/BrushbirdForce.lean).
 

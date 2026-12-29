@@ -1,0 +1,47 @@
+\clearpage
+\section{Choosing the columns before the deletions}\label{app:pintail}
+
+Let $A$ be a lit list in dimension $d$. Fix an initial
+list of deleting boxes $D$. Say that a set of columns
+\emph{isolates} after $q$ further deletions if, for
+every additional list $Q$ of at most $q$ boxes and
+every nonempty subset of these columns, some unmarked
+row surviving $D,Q$ has exactly one entry equal to one
+in that subset. In particular every nonempty binary
+sum has a nonzero entry. The same observation works
+over any field by taking the support of the coefficients.
+
+\begin{theorem}\label{th:pintail}
+Let $1\le s\le d$, with lit floors $b_j$ for
+$0\le j<s$. Suppose that for every such $j$,
+\[
+        |A|+2\big(|D|+(d-j)q\big)< b_j\,2^{d-j}.
+\]
+Then some fixed set of $s$ columns isolates after
+$q$ further deletions.
+\end{theorem}
+\begin{proof}
+Build an ordered list one column at a time. Suppose $J$
+has already been selected and $|J|=j$. A new row for
+$i\notin J$ is a surviving row with a one on $i$ and
+zeros on all of $J$. We claim that some $i$ always
+has a new row, regardless of the further $q$ deletions.
+
+Otherwise, for each $i$ outside $J$ take a deleting
+list of length at most $q$ that eliminates its new rows.
+Adjoin all these lists to $D$. Every unmarked row
+surviving the union has a one somewhere since $A$ is
+lit. If missed by $J$, it would be a new row for
+one of the outside columns, which is impossible.
+Now apply Appendix~\ref{app:browncreeper} with $r=j$
+to contradict the strict inequality.
+
+Append this $i$ to the order. For any nonempty subset
+take its last column in that order. Its new row after
+the specified deletions has exactly one hit on the
+subset. This proves the claim simultaneously for all
+subsets and deleting lists.
+\end{proof}
+
+No choice of the row itself is committed to before the
+deleting list is revealed.

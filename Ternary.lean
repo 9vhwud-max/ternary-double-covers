@@ -436,10 +436,18 @@ import Ternary.AntpittaCount
 import Ternary.HawkfinchLine
 import Ternary.CatbirdSum
 import Ternary.BrushbirdNumbers
+import Ternary.BrowncreeperProjection
+import Ternary.GoosanderTable
+import Ternary.PintailRank
+import Ternary.GreylarkLimits
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Greylark.fixed_set`: eight columns survive exponentially many arbitrary box deletions.
+* `Ternary.Pintail.select`: select a common subset with one surviving hit for each nonempty subfamily.
+* `Ternary.Goosander.pressure_price`: use the nonlinear step prices without a modular assumption.
+* `Ternary.Browncreeper.transversal`: turn masks into two extra copies and project outside the columns.
 * `Ternary.Brushbird.force15`: simultaneous shortage counts at fifteen thresholds in every adaptive schedule.
 * `Ternary.Catbird.combine`: a weighted join before the first star.
 * `Ternary.Hawkfinch.many`: a stopping count in every adaptive order.

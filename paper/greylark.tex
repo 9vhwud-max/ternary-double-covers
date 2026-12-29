@@ -1,0 +1,49 @@
+\clearpage
+\section{Eight fixed columns and exponential resilience}\label{app:greylark}
+
+\begin{theorem}\label{th:greylark}
+Let $A$ be a double cover with $m\le2^d$, $d\ge8$.
+Delete the rows marked by any prescribed list $D$ of
+boxes. If
+\[
+             256\big(|D|+(d-7)q\big)<5\cdot2^d ,
+\]
+then there are eight fixed columns of the original
+pressure matrix that isolate, and hence remain
+independent, after every further $q$ deletions.
+
+In particular put $t=\lfloor(5\cdot2^d-1)/256\rfloor$.
+One can choose eight columns \emph{before}
+$\lfloor t/(d-7)\rfloor$ deletions or \emph{after}
+$t$ deletions. In the second case no seven columns hit
+all surviving unmarked rows. The two allowances are
+\[
+\begin{array}{c|rrr}
+ d&10&16&20\\\hline
+ \text{before}&6&142&1575\\
+ \text{after}&19&1279&20479
+\end{array}
+\]
+\end{theorem}
+\begin{proof}
+Write $P=2^{d-7}$. We prove the stronger sufficient
+condition
+\[
+ m+2(|D|+(d-7)q)<133P,\qquad 12q\le59P.
+\]
+Indeed $6\cdot133+59(7-j)\le6b_j2^{7-j}$ for
+$0\le j\le7$ by Appendix~\ref{app:goosander}. Thus
+the extra cost $2(7-j)q$ still fits at each preceding
+step. Apply Appendix~\ref{app:pintail}. For $q=0$
+the assertion about seven columns follows directly
+from Appendix~\ref{app:browncreeper}. The stated
+hypothesis implies both sufficient inequalities since
+$m\le128P$ and $d-7\ge1$.
+\end{proof}
+
+This concerns the original matrix, not a critical
+descendant. Unlike the smaller fixed set of
+Appendix~\ref{app:seaparrot}, these eight need not
+be certified to lie in one strongly connected component.
+Neither the rank nor the deletion bound alone gives a
+contradiction.
