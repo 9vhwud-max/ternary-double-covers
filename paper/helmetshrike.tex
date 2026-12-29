@@ -1,0 +1,38 @@
+\clearpage
+\section{Moving the star into a vacant letter}\label{app:helmetshrike}
+
+Let $G$ have a first column missing letter $j$.
+Replace every singleton in the column by its union
+with $\{j\}$. Leave every pair unchanged.
+\begin{lemma}\label{lem:helmetshrike}
+If $G$ and its star section are partial doubles, so is
+the new list $G'$. If $G$ is solid, so is $G'$, and
+$P(G)\le P(G')$.
+\end{lemma}
+\begin{proof}
+The two other letter sections are unchanged. The
+section at $j$ is the old star section, since exactly
+the old singleton sides now use $j$. Intersect each
+new mask in the first slot with the complement of $j$
+and discard empty products. This gives the common
+restriction in Lemma~\ref{lem:brushfinch}, proving
+the remaining assertions.
+\end{proof}
+\begin{theorem}\label{th:helmetshrike}
+If a solid partial double of order seven in positive
+dimension cannot be partitioned into seven masks,
+one with only pair sides exists in the same dimension.
+\end{theorem}
+\begin{proof}
+Minimise the total number of singleton sides. If it is
+positive, bring a coordinate with a singleton to the
+front. For a constant column, a vacant letter exists
+and the star section is the nonempty physical section.
+Otherwise apply Theorem~\ref{th:spurfowl} and then
+Theorem~\ref{th:oriolefinch}. In either case the lemma
+applies and removes all singletons in this column,
+a strict decrease.
+\end{proof}
+This procedure does not add a dimension and does not
+convert a general partial double to one with only pair
+sides. It uses the partition alternatives at order seven.

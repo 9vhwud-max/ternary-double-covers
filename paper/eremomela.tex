@@ -1,0 +1,41 @@
+\clearpage
+\section{An interval avoided by the column contributions}\label{app:eremomela}
+
+For an all-pair list $A$ let
+\[
+   D(A)=\sum_{b,c\in A}r_{bc}
+\]
+be the sum of Hamming distances of omission words over
+\emph{ordered} pairs, including the zero diagonal.
+\begin{lemma}\label{lem:eremomela}
+If $A$ is a solid all-pair partial double of order seven,
+\[
+                        112\le D(A)\le119 .
+\]
+If every column contributes either $0$, $30$ or $32$ to
+$D(A)$, this interval is impossible.
+\end{lemma}
+\begin{proof}
+All occurrences have the same key. Equal words would
+violate solidity; at distance one the symmetric difference
+is a single product, by the local identity of
+Appendix~\ref{app:waterpipit}. Thus each off-diagonal
+distance is at least two. Any two all-pair boxes meet.
+The six cells within each box partition it, so
+Lemma~\ref{lem:bronzemannikin} gives row sum $16$ or
+$17$. Summing seven rows proves the bounds.
+
+On the other hand, the contributions of the columns
+sum to $D(A)$ by expanding each distance coordinate
+by coordinate. This can be done by removing the first
+coordinate and retaining the entire tail list, including
+repetitions. If $k$ contributions are nonzero under
+the stated alternatives, then
+\[
+                       30k\le D(A)\le32k .
+\]
+For $k\le3$ the upper bound is at most $96$ and for
+$k\ge4$ the lower bound is at least $120$.
+\end{proof}
+In making this comparison, no partial double property
+of the list obtained by erasing a column is assumed.

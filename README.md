@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维数排除七顶点分量](Ternary/TeitaEight.lean)**：约化混合覆盖中，每个非空普通盒实际相交分量现在至少有八个顶点。若七盒的支撑不能用七个掩码分割，则能在同维数内用星号截面补全为全双元素侧。这样七行的有序距离和必须在 112 到 119 之间，可是任意列只能贡献 0、30 或 32，故总和至多 96 或至少 120。这个矛盾排除了七盒反例，**不等于排除所有更大的分量**。[双切片联合掩码](paper/malimbe.tex) · [星号补全](paper/helmetshrike.tex) · [距离和](paper/eremomela.tex) · [八点下界](paper/teita.tex)
+
 **[任意维数排除六顶点分量](Ternary/YellowfrontSeven.lean)**：约化混合覆盖的普通盒实际相交图中，每个非空分量至少有七个顶点。关键是把六盒分成三对，证明它们的奇偶分解不能独立选择，再用一个只需核验 64 种状态的恒等式构造至多六个实际掩码。无需假设分量是完全图。这里的分量不是坐标投影图的强连通分量；一般猜想仍未解决。[三对归约](paper/jackalhawk.tex) · [联合标准形](paper/rivertern.tex) · [掩码分割](paper/blackbun.tex) · [七点下界](paper/yellowfront.tex)
 
 **[实际盒邻域的补全与整数定价](Ternary/KiwiDegree.lean)**：把测试盒遇到的全部交叠单元一次补成同键的偶重盒族。允许任意多个邻居丢失测试盒的双元素轴，按实际邻居数和双元素轴数联合估计。十个双元素轴的中心若度数超过 31，至少三个邻居必须丢失双元素轴。该定理不假设连通分量是完全图，也不排除所有高密度反例。[补全](paper/sunangel.tex) · [整数递推](paper/citrilfinch.tex) · [度数估计](paper/kiwi.tex)
@@ -51,6 +53,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维数排除七顶点分量（[附录 SU](paper/teita.tex)）
+
+七盒全双元素侧情形出现行列距离和矛盾。配合星号补全，任意实心七盒部分双覆盖都能用至多七个掩码分割。约化后每个非空普通分量至少有八个顶点，闭类每个顶点至少可计入 653 单位盈余。[八点下界](Ternary/TeitaEight.lean) · [闭类补偿](Ternary/TeitaCredit.lean)。
+
+## 七盒每一列的三种贡献（[附录 ST](paper/redwing.tex)）
+
+一个全双元素侧坐标的有序距离贡献为各字母截面数乘其补数之和。实心七盒的截面阶数只能是 (0,7,7)、(4,4,6)、(4,5,5) 的排列，贡献分别为 0、30、32。[公式](Ternary/RedwingWeights.lean) · [逐列核验](Ternary/RedwingCensus.lean)。
+
+## 七行距离和与列贡献的间隙（[附录 SS](paper/eremomela.tex)）
+
+实心全双元素侧七盒部分双覆盖的有序距离和在 112 到 119 之间。但若每个坐标仅贡献 0、30 或 32，就只能至多 96 或至少 120。[逐行距离和](Ternary/EremomelaRows.lean) · [列分解](Ternary/EremomelaBand.lean)。
+
+## 六个交叠单元的深度和刚性（[附录 SR](paper/bronzemannikin.tex)）
+
+六个深度至少为二的二进单元若分割中心盒，各自深度至多四，深度和只能是 16 或 17。最大深度由取整等号推出，而非预先截断。[整数取整](Ternary/BronzemannikinUnits.lean) · [行刚性](Ternary/BronzemannikinCells.lean)。
+
+## 将星号填入未用字母（[附录 SQ](paper/helmetshrike.tex)）
+
+在空缺字母处插入星号截面，同时把单元素侧补成双元素侧。限制任意新掩码即可拉回原空间。若七盒问题存在反例，在同维中也存在全双元素侧的反例。[拉回](Ternary/HelmetshrikeReclaim.lean) · [补全](Ternary/HelmetshrikeFill.lean) · [下降](Ternary/HelmetshrikeDescend.lean)。
+
+## 限制映射与单元素侧下降（[附录 SP](paper/brushfinch.tex)）
+
+若对任意新掩码列表都能在原空间取不增成本的限制，并逐项保持普通盒的命中，则实心性向前传递、掩码分割可向后拉回。这也适用于把任意指定轴移到首位的操作。[限制引理](Ternary/BrushfinchPullback.lean) · [任意坐标](Ternary/BrushfinchSlot.lean) · [下降量](Ternary/BrushfinchCost.lean)。
+
+## 七盒的未付清列（[附录 SO](paper/spurfowl.tex)）
+
+实心七盒部分双覆盖中，若一列非常值且包含单元素侧，除非它缺少一个物理字母且星号阶数至多为四，否则已经可以付清七个掩码。剩余情况正好可以用星号截面补全。[全占用](Ternary/SpurfowlOccupied.lean) · [有空位](Ternary/SpurfowlVacant.lean)。
+
+## 两个物理切片的联合掩码费用（[附录 SN](paper/malimbe.tex)）
+
+固定第三个字母后，另两片共享的盒族先按较小的那片补全，再在两个字母上同时使用分割。差额只需分别支付两片的独有盒族内部相交对。[精确数量](Ternary/MalimbeCommon.lean) · [联合费用](Ternary/MalimbeJoint.lean)。
+
+## 只用一个补全给两切片的共同部分分割（[附录 SM](paper/woodshrike.tex)）
+
+若 C+A 是部分双覆盖、C=C₀+D，只需给 C₀ 的分割补上 D 内部和 D 与 A 之间的交叠单元，就得到整个 C 的分割。这个分割也可复用在 C+B 上。[交叉单元](Ternary/WoodshrikeBridge.lean) · [复用定理](Ternary/WoodshrikeShare.lean)。
+
+## 四个单元素侧以内的星号截面（[附录 SL](paper/oriolefinch.tex)）
+
+实心部分双覆盖若在某一轴上只有至多四个单元素侧，其星号截面不仅重数为偶数，而且重数至多为二。结论与总盒数及其他轴的结构无关。[两个分解不可能同时双重命中](Ternary/OriolefinchVanish.lean) · [截面定理](Ternary/OriolefinchStar.lean)。
 
 ## 任意维数排除六顶点分量（[附录 SK](paper/yellowfront.tex)）
 
@@ -3205,7 +3247,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17306 个声明的公理依赖。14807 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，528 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1146 个仅用 `propext`，12 个仅用 `Quot.sound`，641 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17383 个声明的公理依赖。14868 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，534 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1152 个仅用 `propext`，12 个仅用 `Quot.sound`，645 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3232,6 +3274,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix SU](paper/teita.tex) excludes [every seven-member component](Ternary/TeitaEight.lean) and updates the [closed-class degree obstruction](Ternary/TeitaCredit.lean).
+
+[Appendix ST](paper/redwing.tex) proves the [column formula](Ternary/RedwingWeights.lean) and its [three values](Ternary/RedwingCensus.lean).
+
+[Appendix SS](paper/eremomela.tex) compares [all seven rows](Ternary/EremomelaRows.lean) with the [gap in the column sum](Ternary/EremomelaBand.lean).
+
+[Appendix SR](paper/bronzemannikin.tex) determines the [six-cell depth sums](Ternary/BronzemannikinCells.lean) by an [integer rounding argument](Ternary/BronzemannikinUnits.lean).
+
+[Appendix SQ](paper/helmetshrike.tex) reduces [order seven to pair sides alone](Ternary/HelmetshrikeDescend.lean) by [filling a missing letter](Ternary/HelmetshrikeFill.lean).
+
+[Appendix SP](paper/brushfinch.tex) transports [solidity and partitions](Ternary/BrushfinchPullback.lean) through restrictions while tracking [singleton sides](Ternary/BrushfinchCost.lean).
+
+[Appendix SO](paper/spurfowl.tex) reduces [order seven](Ternary/SpurfowlVacant.lean) to a column eligible for star completion.
+
+[Appendix SN](paper/malimbe.tex) gives the [joint two-section price](Ternary/MalimbeJoint.lean) with [exact size data](Ternary/MalimbeCommon.lean).
+
+[Appendix SM](paper/woodshrike.tex) partitions [the common union of two sections](Ternary/WoodshrikeShare.lean) using only one of the two completions.
+
+[Appendix SL](paper/oriolefinch.tex) rules out [a fourfold hit on a small star section](Ternary/OriolefinchStar.lean) by [vanishing of the second pair](Ternary/OriolefinchVanish.lean).
 
 [Appendix SK](paper/yellowfront.tex) excludes [all six-vertex ordinary components](Ternary/YellowfrontSeven.lean) after mixed-cover reduction.
 

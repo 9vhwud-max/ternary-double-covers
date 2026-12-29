@@ -1,0 +1,36 @@
+\clearpage
+\section{Pulling masks back through restrictions}\label{app:brushfinch}
+
+The next step will change the physical products, not
+merely their order. Here is a sufficient condition for
+such a change to preserve the obstructions.
+\begin{lemma}\label{lem:brushfinch}
+Let $F$ take each old product to a new one. Suppose
+that for every list $Y$ of new masks there exists an
+old list $X$, $|X|\le|Y|$, with the following property
+at each old point. Either $X$ and all old ordinary
+terms vanish, or there is a new point where the
+multiplicity of $Y$ equals that of $X$ and the hits
+of the transformed ordinary terms equal the old hits,
+term by term. Then
+\[
+ P(L)\le P(F(L)),\qquad
+ L\text{ solid}\ \Longrightarrow\ F(L)\text{ solid}.
+\]
+\end{lemma}
+\begin{proof}
+A partition on the new list pulls back to half the old
+multiplicity, including at points where all terms
+vanish. For solidity, a proposed zero- or one-mask
+representation of a symmetric difference pulls back
+to such a representation for the original two
+occurrences. Even if some images coincide, two list
+positions have two distinct preimage positions.
+\end{proof}
+One application is to bring any selected coordinate
+to the front and restore masks by insertion. This
+preserves partial doubles and the total number of
+singleton sides. If any singleton occurs, some such
+change of order gives a positive star count on the
+first coordinate. These operations allow descent in
+the total singleton count without privileging an axis.

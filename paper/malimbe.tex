@@ -1,0 +1,38 @@
+\clearpage
+\section{A two-section price with a free choice of the third letter}\label{app:malimbe}
+
+On the first coordinate let $j,v,o$ be the three
+distinct physical letters. Write $C$ for the tails
+of occurrences with head $\{v,o\}$. The sections at
+$v,o$ are respectively $C+X,C+Y$, up to permutation.
+Set $c=|C|,x=|X|,y=|Y|$.
+\begin{theorem}\label{th:malimbe}
+If the section at $j$ has a partition into at most
+$k$ masks and $c>0$, then
+\[
+ P(G)\le k+1+\binom{c-1}{2}+(c-1)x
+                 +\binom{x}{2}+\binom{y}{2}.
+\]
+The letters $v,o$ may be ordered so that $x\le y$.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{th:woodshrike} on $C+X$. Adjoin the
+pair side $\{v,o\}$ to each piece of the resulting
+partition of the union of $C$. At either letter this
+gives the required single hit wherever $C$ is active.
+The remaining cells are exactly the internal edges of
+$X$ and $Y$, inserted respectively with singleton heads
+$v$ and $o$. Add the masks at $j$ with that singleton
+head. These four lists give the required half of the
+multiplicity.
+\end{proof}
+For application to a column with cut orders $m_i$
+and $m_*$, write $b_j$ for the number of singleton
+heads $\{j\}$. The exact counts are
+\[
+ c+m_*+m_j=|G|+b_j,\qquad
+ c+x=m_v,\qquad c+y=m_o .
+\]
+Indeed an occurrence outside the shared class is either
+a singleton or uses $j$, with exactly the $b_j$ singletons
+counted twice in this description.

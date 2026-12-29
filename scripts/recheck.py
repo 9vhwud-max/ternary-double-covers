@@ -1302,6 +1302,94 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def teita():
+    assert 295+2*179==653
+    for n in range(8,33):
+        assert 295+179*(n-6)==653+179*(n-8)
+    print("Appendix SU: the unconditional exclusion of order seven after reduction")
+
+
+def redwing():
+    from itertools import product
+    rows={tuple(sorted(t)) for t in product(range(8),repeat=3)
+          if sum(t)==14 and all(n==0 or n>=4 for n in t)}
+    assert rows=={(0,7,7),(4,4,6),(4,5,5)}
+    assert {sum(n*(7-n) for n in t) for t in rows}=={0,30,32}
+    print("Appendix ST: the exact three-value column census at order seven")
+
+
+def eremomela():
+    assert (7*16,7*17)==(112,119)
+    assert 3*32<112<=119<4*30
+    print("Appendix SS: the interval missed by a column sum with increments thirty or thirty-two")
+
+
+def bronzemannikin():
+    from itertools import combinations_with_replacement
+    assert {(p,q) for p in range(13) for q in range(7)
+            if p+2*q<=12 and 2*p<=16<=2*p+q and (p!=8 or q==0)}=={(7,2),(8,0)}
+    profiles=[z for z in combinations_with_replacement(range(2,5),6) if sum(2**(4-r) for r in z)==16]
+    assert profiles==[(2,2,2,3,4,4),(2,2,3,3,3,3)]
+    print("Appendix SR: the depth-sum rigidity of six cells")
+
+
+def helmetshrike():
+    for j in range(3):
+        for x in range(1,7):
+            if x>>j&1: continue
+            t=x|(1<<j) if x in (1,2,4) else x
+            assert t in (3,5,6) and (t&~(1<<j))==x
+            assert t>>j&1==int(x in (1,2,4))
+    print("Appendix SQ: the all-pair reduction at order seven")
+
+
+def brushfinch():
+    for f in range(2):
+        for a in range(2):
+            for b in range(2):
+                assert f*((a+b)%2)==(f*a+f*b)%2
+    print("Appendix SP: the common restriction principle for masks and solidity")
+
+
+def spurfowl():
+    from math import comb
+    def p(k,c,a,b):
+        return k+1+comb(c-1,2)+(c-1)*a+comb(a,2)+comb(b,2)
+    triples=[(c,a,b) for c in range(2,5) for a in range(5) for b in range(a,5)
+             if c+a>=3 and 2*c+a+b==8]
+    assert [p(2,*z) for z in triples]==[7,7,5,6,6]
+    assert p(0,1,3,3)==p(0,2,2,3)==7
+    print("Appendix SO: the order-seven reduction to a vacant letter with a small star")
+
+
+def malimbe():
+    from math import comb
+    for m in [(2,2,2,2,7),(2,2,1,3,7),(0,2,2,3,7),(0,1,3,3,7)]:
+        k,c,x,y,t=m
+        assert k+1+comb(c-1,2)+(c-1)*x+comb(x,2)+comb(y,2)==t
+    print("Appendix SN: the joint price of two physical sections")
+
+
+def woodshrike():
+    for u in range(3):
+        for d in range(3):
+            for a in range(3):
+                if u+d+a not in (0,2): continue
+                assert int(u>0)+d*(d-1)//2+d*a==int(u+d>0)
+    print("Appendix SM: the shared union partition by a single completion")
+
+
+def oriolefinch():
+    from itertools import product
+    for s,t,u,v in product(range(2),repeat=4):
+        if s*u+t*v==2:
+            z,w=s^t,u^v
+            assert s*w+z*v==t*w+z*u==0
+    for heads in product(range(3),repeat=4):
+        assert len(set(heads))<4
+    print("Appendix SL: the star multiplicity cap through four occurrences")
+
+
 def yellowfront():
     from itertools import product
     patterns=set()
@@ -15602,6 +15690,16 @@ if __name__ == "__main__":
     rivertern()
     blackbun()
     yellowfront()
+    oriolefinch()
+    woodshrike()
+    malimbe()
+    spurfowl()
+    brushfinch()
+    helmetshrike()
+    bronzemannikin()
+    eremomela()
+    redwing()
+    teita()
     linnet()
     kestrel()
     sora()

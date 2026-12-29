@@ -575,10 +575,30 @@ import Ternary.HalfcollarRows
 import Ternary.RiverternJoint
 import Ternary.BlackbunPartition
 import Ternary.YellowfrontSeven
+import Ternary.OriolefinchStar
+import Ternary.WoodshrikeShare
+import Ternary.MalimbeJoint
+import Ternary.SpurfowlVacant
+import Ternary.BrushfinchCost
+import Ternary.HelmetshrikeDescend
+import Ternary.BronzemannikinCells
+import Ternary.EremomelaBand
+import Ternary.RedwingCensus
+import Ternary.TeitaCredit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Teita.deficit`: the unconditional exclusion of order seven after reduction
+* `Ternary.Redwing.all_columns`: the exact three-value column census at order seven
+* `Ternary.Eremomela.band`: the interval missed by a column sum with increments thirty or thirty-two
+* `Ternary.Bronzemannikin.six_cells`: the depth-sum rigidity of six cells
+* `Ternary.Helmetshrike.to_pairs`: the all-pair reduction at order seven
+* `Ternary.Brushfinch.find_slot`: the common restriction principle for masks and solidity
+* `Ternary.Spurfowl.remaining`: the order-seven reduction to a vacant letter with a small star
+* `Ternary.Malimbe.joint`: the joint price of two physical sections
+* `Ternary.Woodshrike.first`: the shared union partition by a single completion
+* `Ternary.Oriolefinch.star_twice`: the star multiplicity cap through four occurrences
 * `Ternary.Yellowfront.seven`: the unconditional exclusion of six vertices after reduction
 * `Ternary.Blackbun.partition`: the six physical masks via all 64 row patterns
 * `Ternary.Rivertern.forced`: the simultaneous normal form of the six terms

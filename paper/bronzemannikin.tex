@@ -1,0 +1,35 @@
+\clearpage
+\section{Six dyadic cells have just two depth profiles}\label{app:bronzemannikin}
+
+Fix a box cut by six actual neighbours. Suppose the
+six cells partition it, with all directed depths at
+least two. Write $r$ for a depth and $2^{-r}$ for its
+fraction of the central box.
+\begin{lemma}\label{lem:bronzemannikin}
+Every depth is at most four. The depth sum is
+either $16$ or $17$.
+\end{lemma}
+\begin{proof}
+Give each cell a token $p=(4-r)_+$ and a flag
+$q=[r\ge4]$. In units of one sixteenth of the box,
+its size is at least $2p$ and at most $2p+q$; the
+first inequality is strict for a flagged cell.
+Also $p+2q\le2$. Summing, with totals $P,Q$, gives
+\[
+      P+2Q\le12,\qquad 2P\le16\le2P+Q,\qquad
+                     P=8\Longrightarrow Q=0.
+\]
+The only possibilities are $(P,Q)=(8,0),(7,2)$.
+Both force equality in the upper size bound at each
+cell. Hence $r\le4$ and $r+p=4$ for every cell. The
+sum is $24-P$ as claimed.
+\end{proof}
+In integer form the verification uses $T=2^d$ and
+the counts $X$ of Appendix~\ref{app:beecreeper}.
+At each cell it uses
+\[
+                  2pT+q\le16X\le(2p+q)T .
+\]
+Thus the long cells are not subject to an assumed
+depth cutoff. The two profiles, in increasing order,
+are $(2,2,3,3,3,3)$ and $(2,2,2,3,4,4)$.

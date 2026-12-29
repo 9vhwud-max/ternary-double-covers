@@ -1,0 +1,38 @@
+\clearpage
+\section{Partitioning a shared union from just one completion}\label{app:woodshrike}
+
+Suppose two physical letter sections of the same
+partial double have lists $C+A$ and $C+B$. The common
+list $C$ need not be a partial double. We can nonetheless
+pay for its union just once. Write $e(D,A)$ for the
+number of physical edges between the two lists, with
+occurrences distinguished.
+\begin{theorem}\label{th:woodshrike}
+Let $C=C_0+D$, and suppose the union of $C_0$ can be
+partitioned into $q$ proper boxes. The union of $C$
+then has a partition into
+\[
+                      q+e(D)+e(D,A)
+\]
+proper boxes. It is enough that $C+A$ is a partial
+double; the other completion is not used.
+\end{theorem}
+\begin{proof}
+Keep the $q$ pieces. Add the nonempty pair cells
+internal to $D$ and those between $D$ and $A$.
+At a point covered by $C_0$, at most one further hit
+is possible, so there are no new cells. At a point
+not covered by $C_0$ but covered by $D$, the second
+hit is either in $D$ or in $A$ and exactly one cell
+appears. Otherwise no piece is present.
+\end{proof}
+In particular, taking a single member of $C$ for
+$C_0$, putting $c=|C|>0$, $a=|A|$, gives a partition
+of the union of $C$ into at most
+\[
+                   1+\binom{c-1}{2}+(c-1)a
+\]
+pieces. Any such partition can also be used on
+$C+B$, even if the members of $B$ intersect $D$ in
+a completely different way. Only the residual cells
+internal to $B$ are then needed.

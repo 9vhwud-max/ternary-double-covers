@@ -1,0 +1,43 @@
+\clearpage
+\section{The three weights of a column at order seven}\label{app:redwing}
+
+For a column of pairs write $m_v$ for its physical
+section order at letter $v$, and $m$ for the order
+of the whole list. Its contribution to the sum of
+ordered distances is
+\[
+                  \sum_{v=0}^2 m_v(m-m_v).
+\]
+Indeed two omissions differ just when the second
+side hits the unique letter missed by the first.
+Summing these directed tests over both occurrences
+gives the formula, including repeated terms.
+
+\begin{lemma}\label{lem:redwing}
+In a solid all-pair partial double of order seven
+each column contributes $0$, $30$ or $32$.
+\end{lemma}
+\begin{proof}
+Bring the chosen slot to the front by
+Appendix~\ref{app:brushfinch}. The star count is
+zero. Each physical count is zero or at least four,
+since three forces a nonempty star and smaller
+positive counts are forbidden by
+Appendix~\ref{app:gouldian}. The three counts sum to
+fourteen. Up to permutation, the only possibilities
+are
+\[
+\begin{array}{c|rrr}
+ (m_0,m_1,m_2)&(0,7,7)&(4,4,6)&(4,5,5)\\
+ \hline
+ \sum_v m_v(7-m_v)&0&30&32 .
+\end{array}
+\]
+This is a count for the chosen slot in the original
+partial double, not a claim about a succession of
+smaller projected lists.
+\end{proof}
+The contribution of a variable column is thus
+confined to an interval of width two, although there
+is no bound being imposed on the number of constant
+columns.
