@@ -467,10 +467,30 @@ import Ternary.HawkowlBound
 import Ternary.ForktailPin
 import Ternary.DuskywingHalf
 import Ternary.PinkfootGraph
+import Ternary.TrillerPatch
+import Ternary.ScrubwrenCap
+import Ternary.SabrewingCriteria
+import Ternary.RiverchatMatched
+import Ternary.TuftedduckScore
+import Ternary.ScaupMixed
+import Ternary.StoneturnerRecur
+import Ternary.SaltatorAll
+import Ternary.TurnstoneCost
+import Ternary.FrogmouthCriterion
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Frogmouth.threshold`: the mixed-edge interpolation up to average degree eight
+* `Ternary.Turnstone.pay`: the integral entropy estimate with its shared-side penalty
+* `Ternary.Saltator.refund_eq`: the depth formula and the exact common-side identity
+* `Ternary.Stoneturner.recurrent`: the simultaneous recursion for the three edge counts
+* `Ternary.Scaup.unevenTotal`: oriented endpoint accounting and its imbalance
+* `Ternary.Tuftedduck.census_matched`: the four-unit local refund with simultaneous erasure
+* `Ternary.Riverchat.same_mass`: coincidence on all smaller windows
+* `Ternary.Sabrewing.uniform`: the unit-cost deletion test and the weighted residual refund
+* `Ternary.Scrubwren.half_toll`: the residual triangle cap on each occurrence edge
+* `Ternary.Triller.quiet_half`: clean-edge coherence after vertex stripping
 * `Ternary.Pinkfoot.sufficient`: the average degree threshold of nine halves
 * `Ternary.Duskywing.clean_half`: simultaneous clean-edge control over the third boxes
 * `Ternary.Forktail.pinned`: persistence and pinning for three physical boxes

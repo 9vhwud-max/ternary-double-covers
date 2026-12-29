@@ -1,0 +1,41 @@
+\clearpage
+\section{Triangle deletion at unit cost}\label{app:sabrewing}
+
+Put $T=2^d$, $V=4^d$. Use the prices $p_{bc}$ and
+threshold $k$ of Section~\ref{sec:dawncut}, so that
+the sum of prices on a triangle of distinct values is
+at least $k$. With $h_{bc}$ as in Appendix~\ref{app:scrubwren}
+define
+\[
+           C_p=\sum_{bc\in E}p_{bc}\min(T,2h_{bc}).
+\]
+Thus $C_p\le TB$ and $C_p\le2R$, in the notation of
+that section. Let $S=\sum_x s(x)$.
+
+\begin{theorem}\label{th:sabrewing}
+Every exact double cover satisfies
+\[
+  5kV+4kW\le k\big(T(e+m)+2I\big)+C_p .
+\]
+In particular $ke+B\le3km$ with $k>0$ suffices for
+$m\ge T$. For a deletion of $r$ edges by box values
+destroying all triangles, the test is now
+$e+r\le3m$ rather than $e+2r\le3m$.
+Unconditionally,
+\[
+                 15V+18W+3S\le T(4e+6m).
+\]
+\end{theorem}
+\begin{proof}
+The local inequality $5\le5i+z+2s$ can fail only
+at scarce windows: $i+z$ is odd, $s$ is even and
+$z=1$ implies $s\ge2$. On a scarce window charge
+twice the sum of residual prices just as in
+Section~\ref{sec:dawncut}; elsewhere charge nothing.
+The total is $2\sum_{bc} p_{bc}t_{bc}\le C_p$
+by Lemma~\ref{lem:scrubwren}. The same summation
+as in~\eqref{eq:dawnfive} proves the assertion.
+Use $2I\le Tm$ and $C_p\le TB$ for the sufficient
+condition. To get the final inequality use $k=3$,
+all prices one and $2I=Tm-S-2W$.
+\end{proof}

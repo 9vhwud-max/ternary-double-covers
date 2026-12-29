@@ -1,0 +1,37 @@
+\clearpage
+\section{Incidence accounting with an arbitrary vertex price}\label{app:scaup}
+
+For an ordered edge $bc$ let $X_{bc}$ count the windows
+marking the edge and its first end $b$. For the unordered
+edge let $Y_{bc}$ count those marking it and both ends.
+Write $T=2^d$ and
+\[
+           U_{bc}=X_{bc}+X_{cb}-2Y_{bc}.
+\]
+Thus $U_{bc}$ counts marks of that edge with exactly
+one marked endpoint. The convention for nonedges is
+zero. These counts apply to fixed occurrences even
+when their box values are equal.
+
+\begin{lemma}\label{lem:scaup}
+For any nonnegative integer function $g$ on box values,
+\[
+   \sum_{bc\in E}(g_b X_{bc}+g_c X_{cb})=T\sum_b g_b .
+\]
+In particular $\sum_{bc\in E}(X_{bc}+X_{cb})=Tm$
+and $\sum_{bc\in E}U_{bc}=S+2W$ with $S,W$ as in
+Appendix~\ref{app:sabrewing}.
+\end{lemma}
+\begin{proof}
+Whenever $b$ is marked, its trace is a singleton,
+and exactly one other occurrence covers that point.
+Hence the marked vertex has exactly one incident
+marked edge on this window. Transfer its price to
+that edge, then sum over windows, using that the
+vertex is marked $T$ times. The special cases use
+$g=1$, $\sum Y_{bc}=I$ and $2I+S+2W=Tm$.
+\end{proof}
+
+We will use this with the price equal to the number
+of pair sides. The asymmetry of $X$ is essential:
+in a mixed pair the two counts need not agree.

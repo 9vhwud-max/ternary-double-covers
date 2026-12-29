@@ -1,0 +1,36 @@
+\clearpage
+\section{Stripping vertices does not break coherence}\label{app:triller}
+
+Return to the residual graph $H$ of
+Section~\ref{sec:dawncut}: remove all marked vertices
+and all their incident edges. Call a window quiet for
+$bc$ if the edge is clean \emph{in $H$}, allowing
+either endpoint to have any number of additional
+neighbours among the removed vertices. Let $Q_{bc}$
+be the set of such windows.
+
+\begin{lemma}\label{lem:triller}
+For any exact double cover and any two box values,
+$2|Q_{bc}|\le |K_{bc}|$.
+\end{lemma}
+\begin{proof}
+The extra issue is whether the surviving incidence in
+Lemma~\ref{lem:forktail} disappears on stripping vertices.
+Consider the same orientation of the step from star $x$
+to letter $y$. If the third value $a$ at $y$ is
+unmarked there, it stays unmarked at $x$. Indeed its
+side contains the chosen letter. For a singleton the
+trace size is unchanged, and for a pair the restored
+star makes that size even. If both windows are quiet,
+$b,c$ are also unmarked at $x$. The surviving incidence
+therefore belongs to $H$ and forces agreement of the
+two third values.
+
+Use as a packet for $a$ the part of $R_{bca}$ on which
+$a$ is unmarked. It is still pinned, and at any quiet
+window in this packet the third value is $a$. Thus it
+is stable within $Q_{bc}$. Apply
+Theorem~\ref{th:hawkowl} on the original $K_{bc}$,
+not on the possibly non-invariant subset left by the
+vertex stripping.
+\end{proof}

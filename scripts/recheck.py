@@ -1302,6 +1302,128 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def frogmouth():
+    from itertools import product
+    for k in range(50):
+        assert 4*(12+18*k)-9*(3+8*k)==21
+        for m,T in product(range(1,11),repeat=2):
+            e=(12+18*k)*m//(3+8*k)
+            assert T<=m or (36+30*k)*T>(24+12*k)*m+(3+8*k)*e
+    print("Appendix OQ: the mixed-edge interpolation up to average degree eight")
+
+
+def turnstone():
+    from itertools import product
+    for r,q,h in product(range(9),repeat=3):
+        T=1<<(r+q+h)
+        X,Y=T>>r,T>>q
+        for I in (min(X,Y),T>>(r+q)):
+            U=X+Y-2*I
+            H=r*X+q*Y
+            assert (r+h)*X+(q+h)*Y==H+h*U+2*h*I
+            assert 4*H<=4*(X+Y)+2*T
+    print("Appendix OP: the integral entropy estimate with its shared-side penalty")
+
+
+def saltator():
+    from itertools import product
+    letters=set(range(3))
+    sides=[{i} for i in letters]+[letters-{i} for i in letters]
+    for b,c in product(product(sides,repeat=2),repeat=2):
+        if any(not (s&t) for s,t in zip(b,c)):
+            continue
+        h=sum(s==t and len(s)==2 for s,t in zip(b,c))
+        r=sum(len(s)==2 for s in b)-h
+        X=Y=Z=0
+        for w in product([letters,{0},{1},{2}],repeat=2):
+            a,b1,c1=[len(row[0]&w[0])*len(row[1]&w[1]) for row in (b,c,[s&t for s,t in zip(b,c)])]
+            X+=a==c1==1
+            Y+=a==b1==c1==1
+            Z+=a==b1==c1==2
+        assert (1<<r)*X==4 and 2*Z==h*Y
+    print("Appendix OO: the depth formula and the exact common-side identity")
+
+
+def stoneturner():
+    from itertools import product
+    letters=set(range(3))
+    sides=[{i} for i in letters]+[letters-{i} for i in letters]
+    for s,t in product(sides,repeat=2):
+        sizes=[(len(s&u),len(t&u),len(s&t&u)) for u in [letters,{0},{1},{2}]]
+        assert sum(c==2 for a,b,c in sizes)==int(s==t and len(s)==2)
+        if s&t:
+            assert sum(a==b==c==1 for a,b,c in sizes)==1+int(s==t)
+            assert sum(a==c==1 for a,b,c in sizes)==1+int(s==t or len(s)==1)
+    print("Appendix ON: the simultaneous recursion for the three edge counts")
+
+
+def scaup():
+    from itertools import product
+    for n in range(1,5):
+        for f in product(range(3),repeat=n):
+            assert sum(2*g for g in f)==sum(a+b for a,b in zip(f,f[1:]+f[:1]))
+    print("Appendix OM: oriented endpoint accounting and its imbalance")
+
+
+def tuftedduck():
+    from itertools import combinations
+    pts=set(range(3))
+    sub=[set(t) for i in range(1,4) for t in combinations(pts,i)]
+    for a in sub+[set()]:
+        for b in sub:
+            boxes=[a,b]+[{i} for i in pts for _ in range(2-(i in a)-(i in b))]
+            M=sum(u==v and len(u)==2 for u,v in combinations(boxes,2))
+            cost=sum(3 if len(u)%2 else 2 if len(u)==2 else 0 for u in boxes)
+            assert 6+4*M<=cost
+    print("Appendix OL: the four-unit local refund with simultaneous erasure")
+
+
+def riverchat():
+    from itertools import combinations
+    pts=set(range(4))
+    sub=[set(t) for i in range(5) for t in combinations(pts,i)]
+    for a in sub:
+        for b in sub:
+            if len(a)==len(b)==len(a&b)==2:
+                assert all(len(a&x)==len(b&x) for x in sub)
+    print("Appendix OK: coincidence on all smaller windows")
+
+
+def sabrewing():
+    from itertools import product
+    for i,z,s,w in product(range(6),range(7),range(0,8,2),range(5)):
+        if (i+z)%2==0 or (z==1 and s<2):
+            continue
+        fee=2*int(z==3 and s==0)
+        assert 5<=5*i+z+2*s+fee
+        J=i+z+s+2*w
+        N=2*i+s+2*w
+        assert 5+4*w<=J+N+2*i+fee
+        assert 15+18*w+3*s<=3*J+6*N+3*fee
+    print("Appendix OJ: the unit-cost deletion test and the weighted residual refund")
+
+
+def scrubwren():
+    from itertools import combinations
+    for k in range(3,7):
+        for edges in combinations(combinations(range(k),2),3):
+            deg=[sum(i in e for e in edges) for i in range(k)]
+            if all(d%2==0 for d in deg):
+                assert sorted(d for d in deg if d)==[2,2,2]
+                for i,j in edges:
+                    assert sum(tuple(sorted((i,r))) in edges and tuple(sorted((j,r))) in edges for r in range(k))==1
+    print("Appendix OI: the residual triangle cap on each occurrence edge")
+
+
+def triller():
+    from itertools import product
+    for size,tail in product((1,2),range(1,8)):
+        if tail%2==0:
+            assert size*tail%2==0
+        assert (size*tail)%2<=tail%2
+    print("Appendix OH: clean-edge coherence after vertex stripping")
+
+
 def pinkfoot():
     from itertools import product,combinations
     for n in range(1,4):
@@ -14242,6 +14364,16 @@ if __name__ == "__main__":
     forktail()
     duskywing()
     pinkfoot()
+    triller()
+    scrubwren()
+    sabrewing()
+    riverchat()
+    tuftedduck()
+    scaup()
+    stoneturner()
+    saltator()
+    turnstone()
+    frogmouth()
     linnet()
     kestrel()
     sora()

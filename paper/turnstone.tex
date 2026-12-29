@@ -1,0 +1,43 @@
+\clearpage
+\section{An entropy bound with a shared-side penalty}\label{app:turnstone}
+
+Write $V=4^d$. For every physical edge set
+\[
+  H_{bc}=r_{bc} X_{bc}+r_{cb}X_{cb},\qquad
+  P_{bc}=h(b,c)U_{bc}.
+\]
+The name entropy refers to the first sum: for fixed
+$b$, the nonempty intersection cells partition $b$,
+in fractions $X_{bc}/T=2^{-r_{bc}}$. Thus
+$\sum_{bc\in E}H_{bc}/T$ is the sum of the binary
+entropies of these partitions over all occurrences.
+
+\begin{theorem}\label{th:turnstone}
+For any exact double cover, with sums over actual edges,
+\begin{align*}
+           6V&\le 3Tm+\sum H_{bc}+\sum P_{bc},\\
+          12V&\le T(8m+e)+2\sum P_{bc}.
+\end{align*}
+Consequently $Te+2\sum P_{bc}\le4Tm$ suffices for $m\ge T$.
+\end{theorem}
+\begin{proof}
+At unit census weights the elementary cost of box $b$
+summed over windows is $T(3+p_b)$. Apply
+Theorem~\ref{th:tuftedduck} to get
+\[
+             6V+4\sum Z_{bc}\le T(3m+\sum_b p_b).
+\]
+Transfer $p_b$ to the edges using Lemma~\ref{lem:scaup}.
+On a single edge the identity
+\[
+    p_b X_{bc}+p_c X_{cb}=H_{bc}+P_{bc}+4Z_{bc}
+\]
+follows from $p_b=r_{bc}+h(b,c)$ and
+Lemma~\ref{lem:saltator}. Cancel the common refund.
+
+For the second bound use $4r\le4+2^r$ for nonnegative
+integers, with equality at two and three. Multiply
+by $X_{bc}$ and use $2^{r_{bc}}X_{bc}=T$.
+Summing at both ends gives $4\sum H_{bc}\le4Tm+2Te$,
+which yields the result.
+\end{proof}

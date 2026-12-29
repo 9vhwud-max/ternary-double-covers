@@ -1,0 +1,47 @@
+\clearpage
+\section{A four-unit refund per matched pair}\label{app:tuftedduck}
+
+Let $M_x$ count unordered matched occurrence pairs
+at $x$, and retain the elementary cost $c(n)$:
+three for odd $n$, two for $n\equiv2\bmod4$, and
+zero otherwise. The following strengthens the starting
+window estimate, not the triangle hypothesis.
+
+\begin{theorem}\label{th:tuftedduck}
+At each window of any exact double cover,
+\[
+             6+4M_x\le \sum_b c(|b\cap x|).
+\]
+Thus for any nonnegative integer census weights $P,Q$
+the left side of the elementary weighted estimate may
+be increased by four times the weighted sum of $M_x$.
+\end{theorem}
+\begin{proof}
+Disjointly pair the occurrences with coincident
+two-point traces. Indeed three such occurrences
+sharing a point would violate exactness. Retain the
+other occurrences. By Lemma~\ref{lem:riverchat},
+for any subwindow $y$ the sum of retained trace sizes
+is the original sum minus twice the sum of one size
+per matched pair. The retained total at $x$ is
+therefore still two modulo four, and the total at
+every subwindow is even. Each retained trace of size
+two modulo four admits a slice as in that lemma.
+The elementary local bound applied to the retained
+list gives cost at least six. Restore the two costs
+of two for each erased pair.
+
+For clarity, the formal proof uses an occurrence
+weight rather than choosing an order of deletions.
+Let $m_x(b,c)$ be the zero-one matching test, including
+the diagonal, and set
+\[
+       u_b=1+m_x(b,b)-\sum_{c\in L}m_x(b,c).
+\]
+On the list $u_b$ is zero or one and implements exactly
+the stated retention. For any weight $g$ equal on matched
+pairs, summing the ordered pairs gives
+$\sum_b u_b g_b+2\sum_{bc\ {\rm matched}}g_b=\sum_b g_b$,
+with the latter pair sum unordered. This applies both
+to subwindow trace sizes and to the cost at $x$.
+\end{proof}

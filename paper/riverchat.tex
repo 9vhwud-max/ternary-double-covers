@@ -1,0 +1,38 @@
+\clearpage
+\section{Cancelling coincident two-point traces}\label{app:riverchat}
+
+We now modify the elementary window score directly.
+On a window $x$ call a pair of distinct occurrences
+$b,c$ matched if
+\[
+           |b\cap x|=|c\cap x|=|b\cap c\cap x|=2 .
+\]
+This test is symmetric. We allow equal box values;
+when applying the numerical test to a self-pair,
+it simply tests whether the trace has size two.
+
+\begin{lemma}\label{lem:riverchat}
+At every subwindow of $x$ two matched occurrences have
+the same trace size. If $|b\cap x|\equiv2\bmod4$, there
+exists a subwindow $y\subseteq x$ making $|b\cap y|$ odd
+while keeping $|a\cap y|$ even whenever $|a\cap x|$
+is divisible by four.
+\end{lemma}
+\begin{proof}
+Equality of the three sizes in the matching test says
+that the two traces coincide. Formally, the nonnegative
+mass of the difference from their intersection is zero
+on $x$, hence also on every subwindow.
+
+For the second assertion, a trace of size two modulo
+four has exactly one local factor two and all others
+one. Restrict its unique pair factor to one letter in
+that pair, leaving every other coordinate unchanged.
+The new mass of any nonnegative function is bounded
+by its old mass. An empty trace stays empty and a trace
+with at least two factors two retains at least one.
+\end{proof}
+
+This uses a single slice chosen for the occurrence
+being tested. The same slice respects all matched
+pairs, including ones unrelated to this occurrence.

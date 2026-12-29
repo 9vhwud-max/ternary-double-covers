@@ -1,0 +1,37 @@
+\clearpage
+\section{Charging only residual triangle windows}\label{app:scrubwren}
+
+Keep the notation $i,z,s,w$ of
+Section~\ref{sec:dawncut}. Here $z$ is the edge count
+of the stripped graph $H$, $s$ its number of odd-degree
+vertices. We call a window scarce if $z=3$ and $s=0$.
+This can hold even when $N>0$. For a physical edge $bc$
+write $h_{bc}$ for the number of windows on which
+the edge belongs to $H$ and $t_{bc}$ for the number
+of those windows that are scarce.
+
+\begin{lemma}\label{lem:scrubwren}
+For every actual intersection $bc$,
+\[
+                 2t_{bc}\le \min(2^d,2h_{bc}).
+\]
+\end{lemma}
+\begin{proof}
+Both endpoints of a surviving edge on a scarce
+window have positive even degree in $H$. Put those
+occurrences first. In the remaining list each must
+have exactly one neighbour since there are just
+three edges. No edge remains entirely in the list,
+so evenness at either neighbour forces them to be
+the same occurrence. The residual diagonal is zero
+even in the presence of repetitions, so the three
+values are distinct. Hence the window is quiet for
+$bc$, giving $2t_{bc}\le2^d$ by
+Lemma~\ref{lem:triller}. The second bound is immediate.
+\end{proof}
+
+All statements count occurrences. In particular
+if two occurrences have the same box value then
+their common edge cannot survive vertex stripping:
+a marked diagonal intersection marks both endpoints.
+Its residual charge is zero.

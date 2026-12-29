@@ -1,0 +1,38 @@
+\clearpage
+\section{Three coupled edge counts by coordinates}\label{app:stoneturner}
+
+In addition to $X_{bc}$ and $Y_{bc}$ write $Z_{bc}$
+for the number of windows matching $b,c$ in the sense
+of Appendix~\ref{app:riverchat}. For first sides $s,t$
+and a window letter $u$, let $a,b',c'$ be the local
+trace sizes of $s,t,s\cap t$, respectively. Consider
+the letter counts
+\[
+  F=\#\{u:a=c'=1\},\quad
+  D=\#\{u:a=b'=c'=1\},\quad
+  G=\#\{u:c'=2\}.
+\]
+\begin{lemma}\label{lem:stoneturner}
+Prefixing the sides $s,t$ changes the ordered triple
+of counts by
+\[
+            (X,Y,Z)\longmapsto(FX,DY,DZ+GY).
+\]
+For sides meeting physically, $D=2$ if they agree
+and $D=1$ otherwise; $F=1$ if the first side is a
+pair different from the second side and $F=2$
+otherwise. In all cases $G$ is one for equal pairs
+and zero otherwise.
+\end{lemma}
+\begin{proof}
+A nonempty trace is a product of ones and twos,
+so odd means one, including for a nonempty intersection
+box. The first two recurrences follow. For the third
+test, all three trace sizes must be two. If $c'=2$,
+the first two factors are also two and all tail
+sizes must be one. If $c'=1$, the tail intersection
+has size two. Since it is contained in both tail
+traces, their sizes must also be two and $a=b'=1$.
+These are disjoint cases. The coefficients follow by
+counting the four letters in a single coordinate.
+\end{proof}

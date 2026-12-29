@@ -1,0 +1,47 @@
+\clearpage
+\section{Eliminating the imbalance in two different prices}\label{app:frogmouth}
+
+A physical edge is mixed if some coordinate has a
+singleton on one end and a pair on the other. Let
+$k\ge0$ be any upper bound for $h(b,c)$ on mixed edges.
+There is no bound on common sides on the other edges.
+
+\begin{theorem}\label{th:frogmouth}
+With $S,W$ as in Appendix~\ref{app:sabrewing},
+\[
+ (36+30k)V+24kW\le
+           T\big((24+12k)m+(3+8k)e\big).
+\]
+In particular
+\[
+           (3+8k)e\le(12+18k)m
+                       \quad\Longrightarrow\quad m\ge T .
+\]
+This allows average degree eight if no mixed edge
+shares an identical pair side. In dimension $d\ge1$
+one may always take $k=d-1$, giving the unrestricted
+sufficient average degree
+\[
+                \frac92+\frac{21}{2(8d-5)} .
+\]
+\end{theorem}
+\begin{proof}
+If the two pair supports agree, then $X_{bc}=Y_{bc}$
+and $X_{cb}=Y_{bc}$ by the one-letter recursion:
+$F=D$ regardless of pair colours. Thus $U_{bc}=0$.
+A mixed axis cannot be a common pair, proving the
+assertion about $d-1$. Theorem~\ref{th:turnstone}
+and Lemma~\ref{lem:scaup} give
+\[
+        12V\le T(8m+e)+2k(S+2W).
+\]
+Multiply by three and add $2k$ times the last
+inequality of Theorem~\ref{th:sabrewing}. This
+eliminates $S$ and leaves $24kW$ on the left.
+The criterion follows on cancelling positive factors.
+\end{proof}
+
+Neither approach separately gives this interpolation:
+the entropy price loses on one-ended marks, whereas
+the signed argument earns a refund from them. The
+condition on $e$ is sufficient, not automatic.

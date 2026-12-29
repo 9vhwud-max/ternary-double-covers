@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[交叠度的联合定价](Ternary/FrogmouthCriterion.lean)**：在双元素侧位置集合不同的相交盒对中，若取完全相同双元素侧的坐标至多 $k$ 个，则 $(3+8k)e\le(12+18k)m$ 足够。任意 $d\ge1$ 可取 $k=d-1$，此时平均度门槛为 $9/2+21/(2(8d-5))$；若可取 $k=0$，门槛为八。[熵界](paper/turnstone.tex) · [消元](paper/frogmouth.tex)
+
 **[实际交叠图的新界](Ternary/PinkfootGraph.lean)**：若相交的盒对数为 $e$（按出现次数计），则 $15\cdot2^d\le4e+6m$。因此实际交叠图平均度不超过 $9/2$ 即可推出 $m\ge2^d$，允许任意三角形。[证明](paper/pinkfoot.tex) · [带符号立方体引理](Ternary/HawkowlBound.lean)
 
 **[压力图源分量下界](Ternary/CardinalWidth.lean)**：若 $m\le 2^d$，即使每个未标记窗口只任意保留一个压力方向，每个源强连通分量仍至少有八轴；十维、十一维至少九轴。[附录 NR](paper/cardinal.tex) 证明了这个结论。这里不假定不同分量相互独立。
@@ -31,6 +33,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 联合定价把平均交叠度门槛进一步提高（[附录 OQ](paper/frogmouth.tex)）
+
+若每对有单、双元素侧混合的相交盒子最多在 $k$ 轴取相同的双元素侧，那么 $(3+8k)e\le(12+18k)m$ 足够。不混合的边不受这个限制。总可取 $k=d-1$（$d\ge1$）；取 $k=0$ 时平均度门槛为八。[消元](Ternary/FrogmouthEliminate.lean) · [Lean 侧条件](Ternary/FrogmouthCriterion.lean)
+
+## 交叠分割的熵与真正需要付费的混合边（[附录 OP](paper/turnstone.tex)）
+
+把每个盒子的双元素侧数按有向边分摊，重合二点迹恰好抵消两端共同形成的部分。只剩下每个盒子被相邻盒子分割的熵，以及共同双元素侧数乘单端标记次数。[Lean 熵界](Ternary/TurnstoneScore.lean) · [费用判据](Ternary/TurnstoneCost.lean)
+
+## 共同双元素侧给出的精确返还（[附录 OO](paper/saltator.tex)）
+
+对相交的盒对，令 $h$ 为取完全相同双元素侧的坐标数，$r$ 为第一个盒子被交集固定的双元素侧数。第一个端点和边共同标记的窗口有 $2^{d-r}$ 个，重合二点迹数恰是双端标记数的 $h/2$ 倍。[Lean](Ternary/SaltatorAll.lean)
+
+## 用同一个四字母表计算三个交叠量（[附录 ON](paper/stoneturner.tex)）
+
+把单端标记、双端标记和重合二点迹放在同一递推中计算。出现重合二点迹时，要么这一轴三个局部迹全为一，要么三个全为二。[Lean](Ternary/StoneturnerRecur.lean)
+
+## 将任意顶点价格分配给有向相交边（[附录 OM](paper/scaup.tex)）
+
+盒子被标记时只留下一个点，因此只有一条关联边被标记。按被标记的端点分别计数，可在每个窗口准确转移任意盒价，还能把单端标记总量和前面的配对补偿直接相连。[Lean](Ternary/ScaupAccount.lean)
+
+## 每对重合二点迹返还四个计分单位（[附录 OL](paper/tuftedduck.tex)）
+
+在每个窗口内同时去掉所有相同二点迹的盒对。原窗口的总迹模四不变，每个子窗口的总迹模二不变。余下盒子仍至少付六分，因此原来的基本不等式能按每对额外加四分，也适用于加权计数。[Lean](Ternary/TuftedduckScore.lean)
+
+## 同一窗口内重合的二点迹可以同时抵消（[附录 OK](paper/riverchat.tex)）
+
+若两个盒子在窗口里截出相同的两个点，那么任何子窗口都无法区分它们。证明使指定盒子变为奇数迹的切片能取在原窗口之内，因此不会破坏其他盒对的抵消。[Lean](Ternary/RiverchatMatched.lean)
+
+## 消去三角形的每条边只需付一次费（[附录 OJ](paper/sabrewing.tex)）
+
+若按盒值删去 $r$ 条边后没有三角形，则 $e+r\le3m$ 足够，原判据为 $e+2r\le3m$。同时得到含配对补偿的无条件下界 $15\cdot4^d+18W+3S\le2^d(4e+6m)$。[加权定理](Ternary/SabrewingWeighted.lean) · [Lean 判据](Ternary/SabrewingCriteria.lean)
+
+## 只对剩余图有三条边且全为偶度的窗口收费（[附录 OI](paper/scrubwren.tex)）
+
+对一条实际相交边，记删点后的出现次数为 $h$，其中剩余图恰为一个三角形的次数为 $t$。即使窗口在别处有顶点被标记，也有 $2t\le\min(2^d,2h)$。[Lean](Ternary/ScrubwrenCap.lean)
+
+## 删掉所有已标记顶点后，半数界仍成立（[附录 OH](paper/triller.tex)）
+
+只要求三角形的两个端点在剩余图中没有额外邻居，允许它们与任意多个已标记顶点相连。翻回星号时第三盒仍未标记，保留下来的边不会因删点而消失。[Lean](Ternary/TrillerPatch.lean)
 
 ## 无三角形限制的平均交叠度门槛提高到 4.5（[附录 OG](paper/pinkfoot.tex)）
 
@@ -2753,7 +2795,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16162 个声明的公理依赖。13837 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，490 个仅用 `propext` 和 `Quot.sound`，159 个仅用 `propext` 和 `Classical.choice`，1052 个仅用 `propext`，11 个仅用 `Quot.sound`，613 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 16265 个声明的公理依赖。13926 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，495 个仅用 `propext` 和 `Quot.sound`，160 个仅用 `propext` 和 `Classical.choice`，1058 个仅用 `propext`，11 个仅用 `Quot.sound`，615 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -2780,6 +2822,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix OQ](paper/frogmouth.tex) combines [both prices](Ternary/FrogmouthEliminate.lean) to obtain [degree thresholds up to eight](Ternary/FrogmouthCriterion.lean).
+
+[Appendix OP](paper/turnstone.tex) derives [an entropy bound](Ternary/TurnstoneScore.lean) with [a shared-side penalty](Ternary/TurnstoneCost.lean).
+
+[Appendix OO](paper/saltator.tex) evaluates [directed incidence counts and the exact opening refund](Ternary/SaltatorAll.lean).
+
+[Appendix ON](paper/stoneturner.tex) derives [three simultaneous recurrences on actual edges](Ternary/StoneturnerRecur.lean).
+
+[Appendix OM](paper/scaup.tex) proves [ordered endpoint accounting](Ternary/ScaupAccount.lean) and [the exact imbalance sum](Ternary/ScaupMixed.lean).
+
+[Appendix OL](paper/tuftedduck.tex) proves [the four-unit refund with any census weights](Ternary/TuftedduckScore.lean).
+
+[Appendix OK](paper/riverchat.tex) tracks [coincident two-point traces on subwindows](Ternary/RiverchatMatched.lean).
+
+[Appendix OJ](paper/sabrewing.tex) proves [the unit-cost triangle deletion criterion](Ternary/SabrewingCriteria.lean) with [a weighted cap](Ternary/SabrewingWeighted.lean).
+
+[Appendix OI](paper/scrubwren.tex) limits [each residual triangle incidence by a two-way cap](Ternary/ScrubwrenCap.lean).
+
+[Appendix OH](paper/triller.tex) proves [coherence after vertex stripping](Ternary/TrillerPatch.lean).
 
 [Appendix OG](paper/pinkfoot.tex) proves [the average intersection degree threshold of 9/2](Ternary/PinkfootGraph.lean).
 

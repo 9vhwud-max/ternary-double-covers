@@ -1,0 +1,39 @@
+\clearpage
+\section{Depth and common sides on a physical edge}\label{app:saltator}
+
+Write $h(b,c)$ for the number of coordinates with
+the very same pair side, not just two sides of size
+two. If $b$ has $p_b$ pair sides, let
+$r_{bc}=p_b-h(b,c)$. On a physical edge $bc$ this
+is the binary codimension of the intersection in $b$:
+every pair in $b$ not shared identically has been
+restricted to one letter.
+
+\begin{lemma}\label{lem:saltator}
+For each physical edge, with the three counts of
+Appendix~\ref{app:stoneturner},
+\[
+      2^{r_{bc}}X_{bc}=T,\qquad
+                  2Z_{bc}=h(b,c)Y_{bc}.
+\]
+On nonedges all three counts vanish.
+\end{lemma}
+\begin{proof}
+Start with the empty product, where $X=Y=1$, $Z=0$.
+Each prefixed coordinate doubles $T$. It either
+increases $r_{bc}$ by one and leaves $X$ unchanged
+or leaves the depth unchanged and doubles $X$.
+For the second identity, a common pair gives
+$Y'=2Y$, $Z'=2Z+Y$ and $h'=h+1$. Every other
+intersecting pair of sides leaves $h$ unchanged
+and multiplies $Y,Z$ by the same factor. Use the
+recursion of Lemma~\ref{lem:stoneturner}. An empty
+intersection cannot pass any of the three tests.
+\end{proof}
+
+The second formula is the link between the elementary
+score and the marked graph. A simultaneous vertex
+mark on an edge can be changed to a matched two-point
+trace by opening one shared pair. Two choices of the
+old letter give the same opening, explaining the
+factor two.
