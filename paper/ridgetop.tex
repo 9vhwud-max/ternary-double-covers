@@ -1,0 +1,53 @@
+\clearpage
+\section{Three rows and at most six times the error tolerance}\label{app:ridgetop}
+
+The columns will be directions $i$ that acquire a gap;
+a row $k$ names the moving direction. For a window $v$
+let $H_{ij}(v)$ count heavy windows on resampling $i,j$,
+with repetitions. Define
+\[
+ h(i,j;v)=[i=j]N(v)+D(i;\{j\};v)+D(j;\{i\};v)+H_{ij}(v).
+\]
+For two receipts, $h=0$ ensures distinct directions
+and a clean light pair panel. The diagonal is intentional.
+
+Fix a destination $z$, one letter $a$, and an integer
+tolerance $q\ge0$. Each row has one source
+$v_k=z[k\gets a]$. Put an entry in column $i$ of row $k$
+if $(v_k,z;i,k)$ is a ray and $\sum_j h(i,j;v_k)\le q$.
+Call a pair of rows $k,l$ clear at $i$ if
+\[
+        k\ne l,\qquad U(i,k,l;z)=0,\qquad
+                       \sum_j H_{ijkl}(z)\le q.
+\]
+A column is common to a triple $k,l,n$ if all three
+entries are present and all three row pairs are clear
+there.
+
+\begin{theorem}\label{th:ridgetop}
+Every triple of rows has at most $6q$ common columns.
+\end{theorem}
+\begin{proof}
+If there is a common column, fix one, say $i$. For
+any common column $j$, including $i$ itself, we have
+\[
+   1\le \sum_{u\in\{k,l,n\}} h(i,j;v_u)
+          + H_{ijkl}(z)+H_{ijkn}(z)+H_{ijln}(z).
+\]
+Indeed if the right hand side vanished, $i,j$ would
+be distinct and Lemma~\ref{lem:olivewing} would give
+a fan in one of two orientations on each row.
+Two rows would have the same orientation. This
+contradicts Theorem~\ref{th:redcrest}, since both
+columns are common and their four-axis panel has
+no heavy window. Interchanging $i,j$ does not change
+the panel.
+
+Now sum over $j$. The three source bounds for $i$
+cost $3q$ in total, as do the three depth bounds for
+the pairs. This proves the assertion.
+\end{proof}
+
+The source letter is fixed across the whole count.
+In particular it cannot be chosen separately for
+each comparison of columns.

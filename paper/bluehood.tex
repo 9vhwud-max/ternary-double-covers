@@ -1,0 +1,41 @@
+\clearpage
+\section{Which occurrences can reach the centre?}\label{app:bluehood}
+
+Consider a fan as in Lemma~\ref{lem:olivewing}, with
+source $v$, destination $z$, directions $i,j,k$, and
+first gap $a$. Use $b$ for the gap on the $j$-line at
+$z$. The source row is
+$\{v[i\gets a,j\gets u]:u\in\A\}$.
+
+\begin{lemma}\label{lem:bluehood}
+Each occurrence marking a position of the source row
+has pairs on $i,j,k$ and omits $z_k$ on $k$.
+Moreover if a fourth direction $l$ is clean on both
+the $i,k,l$ and the $j,k,l$ panels through $z$, that
+occurrence has a pair on $l$ too.
+\end{lemma}
+\begin{proof}
+Fix such an occurrence. Its $i,j$ sides are pairs
+by the clean $i,j$ panel at $v$. If both omitted
+their central letters $v_i,v_j$, they would contain
+both off-centre letters in each direction. This would
+give a mark at the hole of Lemma~\ref{lem:moorhen}.
+Consequently we may restore at least one of the
+two central letters while preserving the mark.
+The resulting mark lies on one of the $i,k$ and
+$j,k$ panels at $v$, so the $k$ side is a pair.
+It also lies on one of the two specified panels at
+$z$, proving the last assertion when required.
+
+Suppose next that the $k$ side allowed $z_k$.
+If the $j$ side admitted $v_j=z_j$, we would obtain
+a mark at $z[i\gets a]$. If not, it would admit $b$,
+since $b\ne z_j$ and the side is a pair. In this case
+the $i$ side admits $z_i$, giving a mark at
+$z[j\gets b]$. Both alternatives contradict a gap.
+\end{proof}
+
+Thus the \emph{same} occurrences mark the exposed
+row at both letters different from $z_k$, whether or
+not the three-axis panel is clean away from the source
+planes.

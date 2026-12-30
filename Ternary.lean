@@ -674,10 +674,20 @@ import Ternary.TopknotFlow
 import Ternary.YellowwingEnvelope
 import Ternary.LackeyCancel
 import Ternary.TawnyeyeSparse
+import Ternary.MoorhenOrient
+import Ternary.OlivewingFan
+import Ternary.BluehoodOmission
+import Ternary.RedcrestClash
+import Ternary.RidgetopWidth
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Ridgetop.triple_width`: a six-budget bound on simultaneous columns for three rows
+* `Ternary.Redcrest.collision_cost`: collision obstruction without full source panels
+* `Ternary.Bluehood.common_omission`: source-row boxes persist at both noncentral letters
+* `Ternary.Olivewing.fans_agree`: a common occurrence identifies an orientation from three pair tests
+* `Ternary.Moorhen.orient`: a line choice from one actual mark on a pair plane
 * `Ternary.Tawnyeye.abundance`: four fifths for heavy mass of order one over dimension
 * `Ternary.Lackey.large_range`: linear absorption of the heavy correction
 * `Ternary.Yellowwing.full_scale`: staggered cutoffs with a tangent at the mean

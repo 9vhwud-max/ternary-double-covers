@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[三行共同列至多 $6q$](Ternary/RidgetopWidth.lean)**：三个方向同时开线时，在每个源位置只检验三个二维面，不再要求整个三维面干净。[同向扇的碰撞](paper/redcrest.tex)仍然需要付费，在逐行和逐对容限 $q$ 下得到[共同列上限](paper/ridgetop.tex)。这是联合计数的局部结论。
+
 **[同样的稀疏条件，更强的任意维下界](Ternary/TawnyeyeSparse.lean)**：记 $W=4^d,M=2^dm$，有至少四次标记的窗口数为 $H$。每个双覆盖都满足 $W^5\le2d^4M^5+16d^5M^4H$。于是原来只能推出 $5/6$ 指数的 $H=O(M/d)$ 条件，现在给出 $m=\Omega(2^d/d^{4/5})$。关键是[同一条线的三个子窗共用价格](paper/tigerfinch.tex)，再[用两个阈值保住低度数贡献](paper/yellowwing.tex)。[定理与逆推](paper/tawnyeye.tex)
 
 **[少重窗时，下界指数从 $5/6$ 改进到 $4/5$](Ternary/BluecapDensity.lean)**：若有至少四次标记的窗口数为 $O(4^d/d^2)$，则 $m=\Omega(2^d/d^{4/5})$。证明把同一位置的两次开线放到两个相交平面上联合计数，再按请求度数分摊费用。[碰撞引理](paper/specklewing.tex) · [无条件权衡式](paper/bluecap.tex)。一般猜想仍开放。
@@ -71,6 +73,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 三个方向同时开线的上限（[附录 WK](paper/ridgetop.tex)）
+
+固定目标窗、一个源字母和容限 $q$。每个移动方向是一行，每个出现缺口的方向是一列。对三行，满足源位置和目标位置两种费用限制的[共同列至多 $6q$ 个](Ternary/RidgetopWidth.lean)。证明只需选定一个共同列；若另一列对六项费用都没有贡献，三个扇中[至少两个同向](Ternary/RidgetopThrice.lean)，与碰撞定理矛盾。
+
+## 先删除未知的交线（[附录 WJ](paper/redcrest.tex)）
+
+两个扇在同一有序方向对上相遇时，不能直接假定交线无标记。只保留在两个移动方向中[至少漏掉一个中心字母](Ternary/RedcrestScreen.lean)的相关盒子，两张面的其余标记[仍然齐全](Ternary/RedcrestFaces.lean)，因而得到与原方法费用相同的[碰撞定理](Ternary/RedcrestClash.lean)，但对源位置的要求更弱。
+
+## 追踪满线上的实际盒子（[附录 WI](paper/bluehood.tex)）
+
+每个在源满线上留下标记的盒子[至少能回到一条中心线](Ternary/BluehoodVisibility.lean)，否则它会填上二维面的洞。由此可证它[一定漏掉移动方向的目标字母](Ternary/BluehoodOmission.lean)，所以同一批盒子可同时在另两个字母处计数。
+
+## 从三个二维面得到有向扇（[附录 WH](paper/olivewing.tex)）
+
+在同一条有收据的线上，两个不同字母处[必有一个共同标记盒](Ternary/OlivewingBridge.lean)。当两个方向在同一次移动后出现空位时，三个二维面的检验就能[选定一条满线](Ternary/OlivewingFan.lean)，不再要求移动涉及的整个三维面干净且轻。
+
+## 用一个实际盒子决定方向（[附录 WG](paper/moorhen.tex)）
+
+只看源窗处两个有收据的方向。若这个二维面干净且每窗至多两次标记，[唯一的洞](Ternary/MoorhenPuncture.lean)避开两条中心线；若一个实际盒子漏掉两个字母 $a,b$，则对应的行、列中[至少有一条满线](Ternary/MoorhenOrient.lean)。这里不要求整个三维面干净。
 
 ## 恢复原来的稀疏范围（[附录 WF](paper/tawnyeye.tex)）
 
@@ -3621,7 +3643,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17950 个声明的公理依赖。15371 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1185 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17996 个声明的公理依赖。15413 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1189 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3648,6 +3670,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix WK](paper/ridgetop.tex) forces [a repeated orientation](Ternary/RidgetopThrice.lean) and proves [at most six times the error tolerance in common columns](Ternary/RidgetopWidth.lean).
+
+[Appendix WJ](paper/redcrest.tex) proves [the two rows survive deletion](Ternary/RedcrestFaces.lean) and [a collision theorem for fans](Ternary/RedcrestClash.lean).
+
+[Appendix WI](paper/bluehood.tex) finds [a central line through each contributing box](Ternary/BluehoodVisibility.lean) and [the forced missing letter](Ternary/BluehoodOmission.lean).
+
+[Appendix WH](paper/olivewing.tex) proves [the common occurrence](Ternary/OlivewingBridge.lean) and [the fan lemma using three separate pairs](Ternary/OlivewingFan.lean).
+
+[Appendix WG](paper/moorhen.tex) proves [the two-plane puncture](Ternary/MoorhenPuncture.lean) and [its orientation by an actual occurrence](Ternary/MoorhenOrient.lean).
 
 [Appendix WF](paper/tawnyeye.tex) gives [the homogeneous fifth-power inequality](Ternary/TawnyeyeTrade.lean) and [the four-fifths exponent on the full sparse range](Ternary/TawnyeyeSparse.lean).
 

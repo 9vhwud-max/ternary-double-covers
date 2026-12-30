@@ -1,0 +1,44 @@
+\clearpage
+\section{Reaching a gap with three separate pair tests}\label{app:olivewing}
+
+Say that $(v,z;i,k)$ is a \emph{ray} if $i,k$ are distinct
+receipt directions at $v$, the $i,k$ panel there is clean
+and light, and $z$ differs from $v$ by one letter change
+at $k$, with $N(z[i\gets a])=0$ for some letter $a$.
+The required $z$ exists for each such pair at $v$,
+by the puncture in Lemma~\ref{lem:moorhen}.
+The receipt in direction $k$ is retained at $z$.
+
+\begin{lemma}\label{lem:olivewing}
+Suppose there are rays $(v,z;i,k)$ and $(v,z;j,k)$
+with $i\ne j$, and the $i,j$ panel through $v$ is
+clean and light. After possibly interchanging $i,j$
+there is a letter $a$ such that
+\[
+        N(z[i\gets a])=0,\qquad
+        N(v[i\gets a,j\gets u])=2\quad(u\in\A).
+\]
+Call this ordered configuration a \emph{fan}.
+At fixed $z$ and first direction $i$, the letter $a$
+is the same for all such fans.
+\end{lemma}
+\begin{proof}
+There is an occurrence marking both $v$ and $z$.
+Indeed the three letters on this $k$-line have two
+marks each and the contributing sides are pairs.
+If none of the occurrences were common, both marks at
+each of $v,z$ would also occur at the third letter.
+
+Let $a,b$ be the two gaps of the rays at $z$. Every
+occurrence marking $z$ omits $a,b$ on $i,j$, since
+the sides are pairs and the gaps have no marks.
+Apply Lemma~\ref{lem:moorhen} at $v$ to the common
+occurrence. This gives the required orientation.
+The same observation about any mark at $z$ gives
+uniqueness of the first gap across fans.
+\end{proof}
+
+Unlike Lemma~\ref{lem:violetcap}, the assertion does
+not assume that the entire three-axis panel at $v$ is
+clean and light. It does not claim an empty line at $z$,
+only a single missing position.

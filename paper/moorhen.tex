@@ -1,0 +1,43 @@
+\clearpage
+\section{Reading the missing row from one box}\label{app:moorhen}
+
+We seek a bound using three simultaneous changes of
+direction rather than two. For this purpose a clean light
+three-axis source panel is too costly. We start again
+on just two axes. Write $a_i(x)$ for a receipt in
+direction $i$ at $x$, as in Appendix~\ref{app:brant}.
+
+\begin{lemma}\label{lem:moorhen}
+Let $i,j$ be distinct receipt directions at $x$ and
+suppose the two-axis panel there is clean and light.
+Its letter grid has a unique hole, off both lines through
+$x$. If a box marking $x$ omits $a,b$ on $i,j$, respectively,
+then either the row $i=a$ or the column $j=b$ has two
+marks at every position.
+\end{lemma}
+\begin{proof}
+All boxes contributing a mark on this grid have pair
+sides there. Read their two omissions, with repetitions.
+If $P=N/2$ on this grid then $P$ is binary.
+Both central lines consist of ones, and every line
+through a one has at least two ones by the pair sides.
+Thus the grid has at least seven ones. Their number is
+even, as each contributing occurrence makes four marks,
+so there are eight.
+
+For the last claim let $m_{ab}$ count occurrences with
+omissions $a,b$. If $R_a,C_b$ are the row and column
+sums of $P$, the recovery formula~\eqref{eq:auk-plane}
+reads
+\[
+          m_{ab}+R_a+C_b=4+2P(a,b).
+\]
+The specified box gives $m_{ab}\ge1$. A hole at
+$(a,b)$ would give $R_a=C_b=2$ and $m_{ab}=0$.
+Otherwise at most one of the two lines contains the
+unique hole, proving the claim.
+\end{proof}
+
+The box that identifies the row or column will be chosen
+on a third axis, but no property of the three-dimensional
+interior is required here.

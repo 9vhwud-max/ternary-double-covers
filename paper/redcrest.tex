@@ -1,0 +1,44 @@
+\clearpage
+\section{Deleting the unknown intersection before counting}\label{app:redcrest}
+
+Retain $U(i,k,l;z)$ and $H_{ijkl}(z)$ from
+Appendix~\ref{app:specklewing}. The four-axis count
+may always be taken with multiplicities under resampling.
+
+\begin{theorem}\label{th:redcrest}
+Suppose that $k\ne l$ give fans at the same $z$ for
+the same ordered pair $i,j$. Their two sources may be
+different. Then
+\[
+      1\le U(i,k,l;z)+U(j,k,l;z)+H_{ijkl}(z).
+\]
+\end{theorem}
+\begin{proof}
+Assume the right hand side is zero. Both moving
+directions have receipts at $z$. As in
+Theorem~\ref{th:specklewing}, $l$ is clean on the
+$i,k,l$ and $j,k,l$ panels at $z$, and similarly
+with $k,l$ interchanged. The first gap $a$ is common
+to the two fans by Lemma~\ref{lem:olivewing}.
+
+Set $i=a$ and vary $j,k,l$ on the letter grid.
+We do not know that the intersection of $k=z_k$
+and $l=z_l$ is empty. Instead restrict the actual list
+to those occurrences with pairs on $j,k,l$ which
+omit $z_k$ on $k$ or $z_l$ on $l$. This single
+restriction is symmetric in $k,l$. It gives zero
+marks on the intersection.
+
+On $l=z_l$, at any $k\ne z_k$ and any $j$-letter,
+use the two occurrences from that $j$-position of the
+first source row. Both remain on the restricted list,
+by Lemma~\ref{lem:bluehood}, and both mark the stated
+position. There cannot be more, by the heavy count.
+The same holds for $k=z_k$ and $l\ne z_l$.
+The restricted list now contradicts
+Lemma~\ref{lem:whiteneck}.
+\end{proof}
+
+The exceptional costs match those in
+Theorem~\ref{th:specklewing}, but the tests needed
+at either source involve only pairs of directions.

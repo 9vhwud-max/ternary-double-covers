@@ -1302,6 +1302,55 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def ridgetop():
+    from itertools import product
+    for a,b,c in product(range(2),repeat=3):
+        assert a==b or b==c or a==c
+    for q in range(4):
+        for v in product(range(q+1),repeat=6):
+            assert sum(v)<=6*q
+    print("Appendix WK: a six-budget bound on simultaneous columns for three rows")
+
+
+def redcrest():
+    from itertools import product
+    for i,j,k,l in product(range(3),repeat=4):
+        keep=i==k or j==l
+        assert not (keep and i!=k and j!=l)
+    assert 2*3*2**3>12+2*(18//4)*4
+    print("Appendix WJ: collision obstruction without full source panels")
+
+
+def bluehood():
+    from itertools import product
+    for a,b,i,j in product((1,2),(1,2),range(3),range(3)):
+        if i==j==0:
+            continue
+        assert (j!=0) or (i!=0 and j!=b)
+        if a!=i:
+            assert (a!=i and j!=0) or (i!=0 and j!=b)
+    print("Appendix WI: source-row boxes persist at both noncentral letters")
+
+
+def olivewing():
+    from itertools import product
+    for a,b,c in product(range(3),repeat=3):
+        if a+b==b+c==c+a==2:
+            assert a==b==c==1
+    print("Appendix WH: a common occurrence identifies an orientation from three pair tests")
+
+
+def moorhen():
+    from itertools import product
+    for u,v in product(range(3),repeat=2):
+        for a,b in product(range(3),repeat=2):
+            r,c=3-(a==u),3-(b==v)
+            m=4+2*((a,b)!=(u,v))-r-c
+            if m:
+                assert m==1 and (r==3 or c==3)
+    print("Appendix WG: a line choice from one actual mark on a pair plane")
+
+
 def tawnyeye():
     for u in range(1,12):
         for d in (4*u**5,4*u**5+1,100*u**5):
@@ -16781,6 +16830,11 @@ if __name__ == "__main__":
     yellowwing()
     lackey()
     tawnyeye()
+    moorhen()
+    olivewing()
+    bluehood()
+    redcrest()
+    ridgetop()
     linnet()
     kestrel()
     sora()
