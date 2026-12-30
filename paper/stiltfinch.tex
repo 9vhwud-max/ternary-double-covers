@@ -1,0 +1,51 @@
+\clearpage
+\section{Prices from two extensions of the same line}\label{app:stiltfinch}
+
+We return to unrestricted double covers. The next argument
+raises the lower bound on $\liminf d f(d)/2^d$ from just above
+$25$ to $177/7$. Its new term compares the masses of two
+different pages through the same line. It requires neither
+a multiplicity cap nor a restriction on the pair supports.
+
+Use a clean field as in Appendix~\ref{app:euphonia}.
+At a position let $p=N/2$. Write $r_i$ for the sum of $p$
+on its ternary $i$-line, $h_i=r_i\bmod2$, and $z_i$ for
+the indicator that the two other entries agree.
+On the transverse $ij$-page let $m_{ij}$ be half the sum
+of its nine entries and $e_{ij}$ the number of zero entries.
+For distinct directions the page mass counts occurrences:
+each one included contributes four marks.
+
+Here are the only nonzero weights $w_r$ and the signed
+profile $X_r(m)$ on page masses $2,\ldots,6$. Use zero
+outside the table.
+\[
+\begin{array}{c|r|rrrrr}
+ r&w_r&2&3&4&5&6\\\hline
+ 0&226&-18&40&31&5&0\\
+ 2&192&15&-20&-4&0&2\\
+ 3&128&0&-18&6&6&-8
+\end{array}
+\]
+Set $U_{ij}=X_{r_i}(m_{ij})$, $A=371700$, $B=176400$.
+For ordered directions $i,j,k$, distinguishing $k$,
+use the following price, with $a,b$ from the next appendix:
+\begin{equation}\label{eq:stiltfinch}
+\begin{aligned}
+ C_{ijk}={}&Bp-Ah_k+a(2h_k-1)+b(4z_k+3h_k-3)\\
+ &-w_{r_i}U_{ij}^2-w_{r_j}U_{ji}^2
+     +w_{r_k}(U_{ki}-U_{kj})^2 .
+\end{aligned}
+\end{equation}
+The page price drops only the last, nonnegative square.
+That square can improve a three-axis test without a net
+expense: the sum of all three quadratic terms over ordered
+triples is $-2\sum_i w_{r_i}(\sum_j U_{ij})^2$.
+We will include repetitions when using this identity.
+
+Lean stores $X+20$ and adds $3000000$ to each price.
+Indeed $a\le424528$, $b\le493300$ and each single
+deduction $w_r X_r^2$ is at most $361600$. Thus the
+shift covers even $A+424528+3\cdot493300+2\cdot361600$.
+The proof of the price identity checks explicitly that
+natural-number subtraction loses nothing.

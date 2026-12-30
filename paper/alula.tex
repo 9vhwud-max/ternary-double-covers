@@ -1,0 +1,42 @@
+\clearpage
+\section{An exact common-line variance identity}\label{app:alula}
+
+For clarity, take any finite list $J$ of $u$ indices and
+any integer values $x_i\ge-20$. Expanding both sides gives
+\begin{equation}\label{eq:alula}
+ \sum_{i,j\in J}(x_i-x_j)^2+2\left(\sum_{i\in J}x_i\right)^2
+               =2u\sum_{i\in J}x_i^2.
+\end{equation}
+The formal calculation puts $t_i=x_i+20$ and uses
+$s(a,b)=(a-b)_+^2+(b-a)_+^2$. It sums
+$s(t_i,t_j)+2t_it_j=t_i^2+t_j^2$ over all ordered pairs
+and uses the same expansion with $t_i,20$ and with
+$\sum_i t_i,20u$. This proves the identity without a sign
+convention for truncated subtraction.
+
+At a fixed window put
+\[
+ R=\sum_{k\in J} w_{r_k}\left(\sum_{i\in J}U_{ki}\right)^2.
+\]
+The following equality is pointwise:
+\begin{align*}
+ &\sum_{i,j,k\in J}
+ w_{r_k}(U_{ki}-U_{kj})^2+2R\\
+ &\hspace{14mm}=u\sum_{i,j\in J}
+       \big(w_{r_i}U_{ij}^2+w_{r_j}U_{ji}^2\big).
+\end{align*}
+Indeed apply \eqref{eq:alula} at each fixed $k$ with
+$x_i=U_{ki}$ and multiply by $w_{r_k}$.
+Cycle the three indices in the first sum and transpose
+the second copy of the two-index sum on the right.
+The two page masses $m_{ij},m_{ji}$ agree: for distinct
+coordinates the replacements commute, and for equal
+coordinates they are the same expression. This also
+identifies the right side with the deductions actually
+used in the price.
+
+Thus high variation among the extensions of a line need
+not be charged to the diameter budget. Only the sum of
+the signed profiles remains, and its square occurs with
+the favourable sign. The identity is valid at vacant
+positions as well.

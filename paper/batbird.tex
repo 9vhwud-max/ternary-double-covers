@@ -1,0 +1,43 @@
+\clearpage
+\section{Exhaustion at small three-axis mass}\label{app:batbird}
+
+\begin{lemma}\label{lem:batbird}
+All nondecreasing triples $0\le u\le v\le w$ of sheet lengths
+with $u+v+w\le8$ pass the sorted energy test.
+\end{lemma}
+\begin{proof}
+Use the preceding reduction. For each of the $41$ length
+triples the formal test runs through the sixteen parity keys.
+For each key it iterates through the cards of length $u$,
+then length $v$, then length $w$ having that key. At each
+extension reject the candidate order only if the current
+marginals are not sorted. For each surviving triple assemble
+the $27$ half counts and test
+\[
+              81\cdot3000000\le\mathcal E(P)+81\cdot3000000 .
+\]
+The right side here is evaluated as the sum of the $81$
+shifted prices. Lean checks all branches by kernel reduction;
+the proof that the length triples are exhaustive uses only
+linear arithmetic. In particular $(2,2,4)$ includes both
+the zero key and the other fifteen keys.
+\end{proof}
+
+As an independent check, the following counts retain
+the order of the three sheets at equal lengths and all
+letter labels in the two transverse directions. Each
+sheet is a multiset. The minima use the signed prices.
+\[
+\begin{array}{c|rrrrrrr}
+n&2&3&4&5&6&7&8\\\hline
+\text{triples}&9&15&153&270&2214&5391&24246\\
+\min\mathcal E&96&144&176&240&284&328&386
+\end{array}
+\]
+Size zero adds the empty example and size one is impossible.
+For this check one may replace the three quadratic terms in
+the cyclic sum by $-2w_{r_k}U_{ki}U_{kj}$ summed cyclically,
+by expanding the square and cancelling the individual terms.
+It is not necessary to implement the positive shift, the
+sorting rule, or the packed cards in the second calculation.
+The numerical margins in this table are not used in the proof.

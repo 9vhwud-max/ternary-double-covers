@@ -1,0 +1,45 @@
+\clearpage
+\section{Local estimate with a line remainder}\label{app:rosewing}
+
+As before, at a marked window let $t$ be the largest
+distance of a pair of marking occurrences on the clean
+axes, using zero where there is no pair. Write
+$y=(2t-u)_+$ and $l=\sum_k h_k$.
+
+\begin{theorem}\label{th:rosewing}
+Every clean field satisfies
+\begin{equation}\label{eq:rosewing}
+\begin{aligned}
+ u^2 A\langle l\rangle+2\langle R\rangle
+ \le u^2\big(& (Bu+43845300)\langle p\rangle\\
+             &{}+1479900\langle y\rangle\big).
+\end{aligned}
+\end{equation}
+In particular for $S=2\langle l\rangle$, $M=2\langle p\rangle$
+and $Y=\langle y\rangle$,
+\[
+        371700S\le(176400u+43845300)M+2959800Y.
+\]
+\end{theorem}
+\begin{proof}
+Keep both transverse directions fixed. The two filters
+do not depend on $k$ and cannot both be nonzero.
+For $p=1$ the two marks differ on each live axis,
+so $2l-u\le y$. The light term therefore sums over
+$k$ to at most $424528y$. For $p=2$, summing the balanced
+directions in Appendix~\ref{app:xantus} gives
+$4\sum_k z_k-3(u-l)\le3y$. The other filter thus
+costs at most $3\cdot493300y$. At every other half
+count the two terms vanish.
+
+Sum over $i,j$ and use the exact cancellation in
+Appendix~\ref{app:alula}. Pointwise this gives
+\[
+ D+A u^2l+2R
+ \le u^3(3000000+Bp)+1479900u^2y .
+\]
+Sum over the field, apply Lemma~\ref{lem:greaterwing} to
+$D$, and cancel the shift. This proves \eqref{eq:rosewing}.
+Drop the remainder, multiply by two and cancel $u^2$;
+for $u=0$ the left side of the second estimate vanishes.
+\end{proof}

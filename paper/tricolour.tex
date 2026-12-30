@@ -1,0 +1,44 @@
+\clearpage
+\section{Keeping the spread in all three orientations}\label{app:tricolour}
+
+For a realized three-axis field $P(a,b,c)$ of half counts
+let $\mathcal E(P)$ be the sum of \eqref{eq:stiltfinch} over
+all $27$ positions and the three cyclic orders. At word
+count $n\ge9$, Lemma~\ref{lem:bricktail} already gives
+$\mathcal E(P)\ge0$. This also follows directly by using the
+three page representations in Appendix~\ref{app:cassowary}:
+if the omitted letter of a word is $c$, its sheet contributes
+to the other two pages, and the difference of these pages
+does not depend on that sheet. Thus the two values on them
+agree exactly when the other two raw sheet entries agree.
+
+At small size one must retain the extra squares and combine
+all three orders. Here is a reduction of the check to
+sorted triples. Write $D_0,D_1,D_2$ for the raw sheets
+in one chosen direction, and let
+\[
+ P(a,b,c)=\tfrac12\big(D_{c+1}(a,b)+D_{c+2}(a,b)\big)
+\]
+with indices modulo three. From any of the $27$ positions
+the extension masses for the last term in
+\eqref{eq:stiltfinch} can now be read directly from $P$.
+The two extra pages are obtained by holding respectively
+$b$ and $a$ fixed, not by just using the other two
+parallel pages.
+
+Independently permuting the alphabets preserves
+$\mathcal E$. Each page mass and vacancy count is moved
+to the relabelled position; the tie test is unchanged
+even if the two other letters are exchanged. This applies
+to the other two cyclic scores by cycling the permutations.
+We may therefore order the sheet lengths and sort the
+rows and columns by the marginal sums of
+\[
+              32^2 D_0+32D_1+D_2 .
+\]
+For $n\le8$ each marginal of each sheet is at most $24$,
+so the same order works on the first sheet and then on
+the first two. No arbitrary choice among ties needs to
+be reproduced by the checker. The formal reduction first
+recovers the three original sheets from their packed
+representatives, then removes the common permutations.

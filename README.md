@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维的无条件系数提高到 $177/7$](Ternary/PapyrusBound.lean)**：[三轴联合计数](paper/bobwhite.tex)比较同一条线在两个方向上扩展得到的页面质量。[逐线求和](Ternary/AlulaPool.lean)后额外费用由平方项抵消，从而得到 $\liminf d f(d)/2^d\ge177/7$。[显式有限式](paper/papyrus.tex) 的阈值很大，结论仍是 $2^d/d$ 量级。
+
 **[取等族：最小局部宽度为二，最少全局标签数为指数级](Ternary/BarbtailOptimal.lean)**：在 $d=4+r$ 维构造有 $b=2^r+1$ 个非空组的[实际混合覆盖](paper/greycap.tex)，总费用恰为 $2^d+b$。标记影子连成星图，任何标签列表[最少需要 $b$ 个](Ternary/PeregrinusRequired.lean)，局部宽度却只需 2。$r>0$ 时，即使重新分组、重新选标签并任意重排坐标，也过不了[旧的后缀检验](Ternary/AshwingRobust.lean)。这说明新判据的组盈余系数已最优；不是无条件原猜想的证明。
 
 **[无全局标签数上限的混合覆盖定理](Ternary/RockpigeonSurplus.lean)**：$b$ 是非空偶数组数，$n$ 含掩码。要求两个标记影子相交时，后者可动坐标包含于前者。在当前影子的每个面上，只数可达的剩余标签投影后不同的单元素模式。这个**局部宽度**至多 4 时 $n\ge 2^d+b$，至多 5 时 $5n\ge 5\cdot2^d+2b$，均不限制组数。[论文定理](paper/rockpigeon.tex) · [联合可达测试](paper/rufftail.tex) · [Lean 判定器及正确性](Ternary/ThrushletCertificate.lean)。尚未去掉单向包含和宽度条件。
@@ -72,13 +74,57 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-新的[显式下界族](Ternary/EuphoniaBound.lean)进一步给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge3737400/149477$**，不需要限制重窗口数量。
+[逐线方差下界](Ternary/PapyrusBound.lean) 给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge177/7$**，改进了[此前的系数](Ternary/EuphoniaBound.lean) $3737400/149477$，不限制重窗口数量。
 
 若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无条件渐近下界提高到 $177/7$（[附录 YB](paper/papyrus.tex)）
+
+[全维有限不等式](Ternary/PapyrusTransfer.lean) 推出
+$$
+\liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7}=25+\frac27.
+$$
+[精确的有理数量词结论](Ternary/PapyrusBound.lean) 不对重窗口、分量或盒子结构加条件。有限阈值很大；该结果仍与原猜想差一个维数因子。
+
+## 逐点余量与直径预算的联合估计（[附录 YA](paper/rosewing.tex)）
+
+[两类互斥的定价](Ternary/RosewingWeights.lean) 共用一次直径预算。求和后仍保留每条线的平方余量，得到[局部证书](Ternary/RosewingField.lean)。
+
+## 逐线抵消两个扩展的费用（[附录 XZ](paper/alula.tex)）
+
+[整数平方恒等式](Ternary/AlulaCentring.lean) 允许正负剖面。[逐点求和](Ternary/AlulaPool.lean) 保留各线剖面和的平方作为非负余量。
+
+## 相同方向也纳入求和（[附录 XY](paper/greaterwing.tex)）
+
+[重合指标的代价](Ternary/GreaterwingDiagonal.lean) 只用二轴页面质量与一条线的和。[全部三元组求和](Ternary/GreaterwingIntegrate.lean) 使两个扩展方向可独立取遍整个方向集。
+
+## 无重数上限的联合能量（[附录 XX](paper/bobwhite.tex)）
+
+[三轴定理](Ternary/BobwhiteGrid.lean) 只要求每个位置的重数为偶数。[实际窗口上的结论](Ternary/BobwhiteWindow.lean) 保留同一份盒族在三个方向上的取值。
+
+## 小质量三轴枚举（[附录 XW](paper/batbird.tex)）
+
+[零键与其余十五键](Ternary/BatbirdCorner.lean) 分开核验。[完整分支证明](Ternary/BatbirdPass.lean) 覆盖总长度不超过八的全部 41 组排序长度，无需把 Python 输出作为前提。
+
+## 三轴联合测试中的额外平方项（[附录 XV](paper/tricolour.tex)）
+
+保留同一条线在两个方向上的质量差，分别处理[总质量至少九](Ternary/TricolourScores.lean)和[小质量排序](Ternary/TricolourInspect.lean)。
+
+## 总质量至少九时的三页合计（[附录 XU](paper/bricktail.tex)）
+
+[大页面的精确公式](Ternary/BricktailAffine.lean) 把问题压缩到有限个长度三元组。[三页合计定理](Ternary/BricktailTriple.lean) 保留三个页面共同的奇偶矩阵。
+
+## 按页面空位数细分价格（[附录 XT](paper/dovelet.tex)）
+
+对同一个奇偶矩阵下的两个省略列表，用页面空位数区分相同线和的局部结构。[无序归约](Ternary/DoveletLift.lean) 和 [十六组检验](Ternary/DoveletCases.lean) 均由 Lean 证明。
+
+## 同一条线的两个扩展（[附录 XS](paper/stiltfinch.tex)）
+
+用三组整数给不同扩展的质量定价。[逐点恒等式](Ternary/StiltfinchPricing.lean) 保留负项，[页面定价](Ternary/StiltfinchPage.lean) 与字母重排无关。
 
 ## 任意维取等族的最小局部宽度恰好为二（[附录 XR](paper/barbtail.tex)）
 
@@ -3781,7 +3827,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18196 个声明的公理依赖。15544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，576 个仅用 `propext` 和 `Quot.sound`，180 个仅用 `propext` 和 `Classical.choice`，1216 个仅用 `propext`，12 个仅用 `Quot.sound`，668 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18325 个声明的公理依赖。15604 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，577 个仅用 `propext` 和 `Quot.sound`，239 个仅用 `propext` 和 `Classical.choice`，1217 个仅用 `propext`，12 个仅用 `Quot.sound`，676 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3808,6 +3854,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix YB](paper/papyrus.tex) proves the [explicit finite bound](Ternary/PapyrusTransfer.lean) and [unrestricted asymptotic coefficient](Ternary/PapyrusBound.lean) of $177/7$.
+
+[Appendix YA](paper/rosewing.tex) uses [disjoint distance filters](Ternary/RosewingWeights.lean) to produce an [unrestricted local certificate](Ternary/RosewingField.lean).
+
+[Appendix XZ](paper/alula.tex) proves the [centred identity](Ternary/AlulaCentring.lean) and [pointwise summation](Ternary/AlulaPool.lean).
+
+[Appendix XY](paper/greaterwing.tex) gives the [diagonal cost](Ternary/GreaterwingDiagonal.lean) and [all-triples estimate](Ternary/GreaterwingIntegrate.lean).
+
+[Appendix XX](paper/bobwhite.tex) proves the [uncapped grid estimate](Ternary/BobwhiteGrid.lean) and [window transfer](Ternary/BobwhiteWindow.lean).
+
+[Appendix XW](paper/batbird.tex) checks [the split at the zero key](Ternary/BatbirdCorner.lean) and [the complete list of size triples](Ternary/BatbirdPass.lean).
+
+[Appendix XV](paper/tricolour.tex) proves the [high-mass bound](Ternary/TricolourScores.lean) and [sorted low-mass reduction](Ternary/TricolourInspect.lean).
+
+[Appendix XU](paper/bricktail.tex) sums the [affine and finite page prices](Ternary/BricktailAffine.lean) over [all three pages](Ternary/BricktailTriple.lean).
+
+[Appendix XT](paper/dovelet.tex) checks the [unordered reduction](Ternary/DoveletLift.lean) and [all sixteen length pairs](Ternary/DoveletCases.lean).
+
+[Appendix XS](paper/stiltfinch.tex) checks [the shifted accounting identity](Ternary/StiltfinchPricing.lean) and [page invariance](Ternary/StiltfinchPage.lean).
 
 [Appendix XR](paper/barbtail.tex) excludes [both orders of the critical pair](Ternary/BarbtailOrder.lean) and [certifies minimum width two](Ternary/BarbtailOptimal.lean).
 

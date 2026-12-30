@@ -1302,6 +1302,270 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def _paired_profiles(full=False):
+    # Independent raw counts, without packing or external optimizers.
+    from itertools import combinations_with_replacement as choose
+    def sheets(limit):
+        tables=[]
+        for n in range(limit+1):
+            at={}
+            for a in choose(range(9),n):
+                raw=tuple(sum(t//3!=i//3 and t%3!=i%3 for t in a) for i in range(9))
+                at.setdefault(tuple(x%2 for x in raw),[]).append(raw)
+            tables.append(at)
+        return tables
+    rates={
+        (1,2,2,2):46796,
+        (1,3,2,3):233470,
+        (1,4,3,3):5267,
+        (1,4,2,3):223261,
+        (2,4,4,4,2):299760,
+        (1,4,2,4):338823,
+        (1,4,2,2):135914,
+        (2,4,4,4,3):153190,
+        (2,4,4,4,5):113028,
+        (1,5,3,4,0):7024,
+        (2,5,4,4):493300,
+        (1,5,3,3,0):286223,
+        (2,5,4,5):21430,
+        (1,5,2,5,1):424528,
+        (1,5,3,4,1):382578,
+        (1,5,2,4,1):395458,
+        (2,6,4,4):177840,
+        (2,6,5,5):37654,
+        (1,6,3,5):82792,
+        (2,6,4,5):42560,
+        (1,6,3,3):24172,
+        (1,6,3,4):32405,
+        (1,6,2,5):10687,
+        (1,6,2,3):146463,
+        (2,6,4,6):97790,
+        (1,6,2,4):121227,
+        (1,6,2,6):169839,
+        (1,6,2,2):242454,
+    }
+    profile={0:(226,[-18,40,31,5,0]),2:(192,[15,-20,-4,0,2]),3:(128,[0,-18,6,6,-8])}
+    table={
+        (0,0,0):0,
+        (0,2,0):-439328,
+        (1,1,4):-1551760,
+        (0,3,0):-2367252,
+        (1,2,4):-1986292,
+        (0,4,0):-1533222,
+        (1,3,4):-1378716,
+        (2,2,0):-307702,
+        (2,2,4):-1021304,
+        (2,2,6):316,
+        (0,5,0):-944184,
+        (1,4,4):-350542,
+        (2,3,0):-187564,
+        (2,3,4):-186912,
+        (2,3,6):-100,
+        (0,6,0):356580,
+        (1,5,4):43260,
+        (2,4,0):409800,
+        (2,4,4):356194,
+        (2,4,6):-239154,
+        (3,3,4):43260,
+        (3,3,0):2166588,
+        (3,3,6):48,
+    }
+    def reserve(r,m):
+        w=row=0
+        if r in profile and 2<=m<=6:
+            w,series=profile[r]
+            row=series[m-2]
+        return w*row**2
+    def account(a,b):
+        p=[(x+y)//2 for x,y in zip(a,b)]
+        m=sum(p)//2
+        e=p.count(0)
+        left=[sum(p[j:j+3]) for j in (0,3,6)]
+        up=[sum(p[j::3]) for j in range(3)]
+        value=0
+        for t,u in enumerate(p):
+            x,y=sorted((left[t//3],up[t%3]))
+            h=a[t]%2
+            key=(u,m,x,y)
+            if (u,m) in ((1,5),(2,4)): key+=(e,)
+            s=2*h-1 if u==1 else 4*(a[t]==b[t])+3*h-3
+            value+=176400*u-371700*h+rates.get(key,0)*s-reserve(x,m)-reserve(y,m)
+        return value
+    if full: return sheets,profile,rates
+    return sheets,profile,table,account
+
+def _line_grid():
+    from itertools import product
+    sheets,profile,rates=_paired_profiles(True)
+    R=range(3)
+    def price(P):
+        # Rows are fixed on the third letter. Evaluate the signed expression.
+        a=tuple(sum(pg)//2 for pg in P)
+        b=tuple(pg.count(0) for pg in P)
+        rows=[[sum(pg[h:h+3]) for h in (0,3,6)] for pg in P]
+        cols=[[sum(pg[h::3]) for h in R] for pg in P]
+        def X(k,m):
+            if 2<=m<=6 and k in profile: return profile[k][1][m-2]
+            return 0
+        t=0
+        for i,j in product(R,repeat=2):
+            w=3*i+j
+            k=P[0][w]+P[1][w]+P[2][w]
+            h=k%2
+            if k in profile:
+                u=sum(cols[l][j] for l in R)//2
+                v=sum(rows[l][i] for l in R)//2
+                t-=6*profile[k][0]*X(k,u)*X(k,v)
+            for z in R:
+                p=P[z][w]
+                t+=176400*p-371700*h
+                if p not in (1,2): continue
+                x,y=sorted((rows[z][i],cols[z][j]))
+                key=p,a[z],x,y
+                if (p,a[z]) in ((1,5),(2,4)): key+=(b[z],)
+                same=P[(z+1)%3][w]==P[(z+2)%3][w]
+                t+=rates.get(key,0)*(2*h-1 if p==1 else 4*same+3*h-3)
+        return t
+    def score(d,e,f):
+        s=[d,e,f]
+        P=tuple(tuple((x+y)//2 for x,y in zip(s[z-2],s[z-1])) for z in R)
+        t=0
+        for _ in R:
+            t+=price(P)
+            P=tuple(tuple(P[k][3*i+j] for j in R for k in R) for i in R)
+        return t
+    return sheets,score
+
+def papyrus():
+    from fractions import Fraction
+    a=3000
+    assert (371700,176400)==(6300*59,6300*28)
+    assert 1479900<=6300*235 and 43845300<=6300*6960
+    assert 4*12*59*(2*a+1)-101*(28*(2*a+1)+236)==168
+    assert Fraction(12*59,28)==Fraction(177,7)>Fraction(3737400,149477)
+    print("Appendix YB: the unconditional lower coefficient 177/7")
+
+
+def rosewing():
+    assert 3*493300==1479900 and 424528<1479900
+    for u in range(14):
+        for t in range(u+1):
+            y=max(0,2*t-u)
+            assert 424528*(2*t-u)<=1479900*y
+            for l in range(u+1):
+                for z in range(u-l+1):
+                    if 3*l+4*z<=6*t:
+                        assert (4*z+3*l-3*u)*493300<=1479900*y
+    print("Appendix YA: one distance budget and a nonnegative line remainder")
+
+
+def alula():
+    from itertools import product
+    _,profile,_=_paired_profiles(True)
+    for _,row in profile.values():
+        for n in range(5):
+            for v in product(row,repeat=n):
+                assert sum((a-b)**2 for a in v for b in v)+2*sum(v)**2==2*n*sum(a*a for a in v)
+    print("Appendix XZ: an exact common-line variance remainder")
+
+
+def greaterwing():
+    from itertools import product
+    assert 3*(3000000*9//2+371700*3)==43845300
+    for n in range(12):
+        assert sum((i==j)+(j==k)+(k==i) for i,j,k in product(range(n),repeat=3))==3*n*n
+    print("Appendix XY: the diagonal correction on all ordered triples")
+
+
+def bobwhite():
+    from itertools import product
+    _,score=_line_grid()
+    for n in range(18):
+        z=(0,)*9
+        a=tuple(2*n*int(i//3!=2 and i%3!=1) for i in range(9))
+        assert score(a,z,z)==score(z,z,a)>=0
+    assert 27*3*3000000==243000000
+    print("Appendix XX: an uncapped joint price on three resampled axes")
+
+
+def batbird():
+    from itertools import combinations_with_replacement
+    sheets,score=_line_grid()
+    rows=sheets(8)
+    counts=[0]*9
+    lowest=[10**9]*9
+    for u,v,w in combinations_with_replacement(range(9),3):
+        n=u+v+w
+        if n>8: continue
+        for g,left in rows[u].items():
+            for d in left:
+                for e in rows[v].get(g,[]):
+                    for f in rows[w].get(g,[]):
+                        t=score(d,e,f)
+                        assert t>=0
+                        counts[n]+=1
+                        lowest[n]=min(lowest[n],t)
+    assert counts==[1,0,9,15,153,270,2214,5391,24246]
+    assert lowest[2:]==[96,144,176,240,284,328,386]
+    print("Appendix XW: the forty-one three-axis length tests with spread")
+
+
+def tricolour():
+    from itertools import product
+    for a,b,c in product(range(9),repeat=3):
+        if (a-b)%2 or (b-c)%2: continue
+        p,q,r=(a+b)//2,(a+c)//2,(b+c)//2
+        assert (q==r)==(a==b) and (p+q+r)%2==a%2
+    for a,b,c in product(range(25),repeat=3):
+        t=1024*a+32*b+c
+        assert t//32==32*a+b and t//1024==a
+    print("Appendix XV: ties and common ordering in all three orientations")
+
+
+def bricktail():
+    from itertools import product
+    _,_,table,_=_paired_profiles()
+    def h(q,a,b):
+        if a+b>6: return 352800*(a+b)-371700*q
+        return table[min(a,b),max(a,b),q]
+    for q in (0,4,6):
+        feasible=[a for a in range(10) if q<=4*a and (a!=1 or q==4)]
+        for a,b,c in product(feasible,repeat=3):
+            if a+b+c>=9:
+                assert h(q,a,b)+h(q,b,c)+h(q,c,a)>=0
+    print("Appendix XU: the simultaneous three-page bound at nine")
+
+
+def dovelet():
+    sheets,_,table,account=_paired_profiles()
+    rows=sheets(6)
+    check={}
+    tested=0
+    for u in range(4):
+        for v in range(u,7-u):
+            for g,left in rows[u].items():
+                for a in left:
+                    for b in rows[v].get(g,[]):
+                        key=u,v,sum(g)
+                        t=account(a,b)
+                        check[key]=min(check.get(key,t),t)
+                        tested+=1
+    assert check==table
+    assert tested==5584
+    print("Appendix XT: the paired-page test through mass six")
+
+
+def stiltfinch():
+    x={0:(226,[-18,40,31,5,0]),2:(192,[15,-20,-4,0,2]),3:(128,[0,-18,6,6,-8])}
+    assert max(w*z*z for w,row in x.values() for z in row)==361600
+    assert 371700+424528+3*493300+2*361600<=3000000
+    for w,row in x.values():
+        for a in row:
+            for b in row:
+                assert w*((a-b)**2-a*a-b*b)==-2*w*a*b
+    print("Appendix XS: the signed line profiles and nonnegative price shift")
+
+
 def barbtail():
     from itertools import product
     for r in range(6):
@@ -17265,6 +17529,16 @@ if __name__ == "__main__":
     ashwing()
     daggerbill()
     barbtail()
+    stiltfinch()
+    dovelet()
+    bricktail()
+    tricolour()
+    batbird()
+    bobwhite()
+    greaterwing()
+    alula()
+    rosewing()
+    papyrus()
     linnet()
     kestrel()
     sora()

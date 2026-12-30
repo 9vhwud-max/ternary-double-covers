@@ -1,0 +1,48 @@
+\clearpage
+\section{A universal coefficient of $177/7$}\label{app:papyrus}
+
+\begin{theorem}\label{th:papyrus}
+For the original problem, with no restriction on the
+multiplicities at windows,
+\[
+ \boxed{\displaystyle
+  \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7}
+                                  =25+\frac27 .}
+\]
+For an explicit version take any integer $a\ge1$ and set
+\[
+\begin{gathered}
+ A_a=59(2a+1), B_a=28(2a+1)+235,\\
+ F_a=6960(2a+1)+940a(2a+5), r_a=6F_a,\\
+ K_a=4(B_a+1)+2r_a+18A_a(2\cdot9^{2r_a}+1).
+\end{gathered}
+\]
+Then every exact double cover of size $m$ in dimension $d$ satisfies
+\begin{equation}\label{eq:papyrus}
+             12A_a 2^d\le\big((B_a+1)d+K_a\big)m .
+\end{equation}
+For example $101\cdot2^d\le4dm$ once $101K_{3000}\le168d$.
+\end{theorem}
+\begin{proof}
+Divide the second conclusion of Theorem~\ref{th:rosewing}
+by $6300$ and round up only error coefficients:
+\[
+                59S\le (28u+6960)M+470Y .
+\]
+Use the general transfer of Appendix~\ref{app:anhinga}
+with $(A,B,C,E)=(59,28,235,6960)$ to obtain
+\eqref{eq:papyrus}. The example uses
+$4\cdot12A_{3000}-101(B_{3000}+1)=168$.
+For all natural $p,q$ with $7p<177q$, equivalently
+$28p<12\cdot59q$, the rational form of the transfer
+gives $p2^d\le qdm$ for every sufficiently large $d$.
+This is the exact quantifier statement checked in Lean.
+\end{proof}
+
+The improvement uses the vacancy count to price the
+same transverse data differently, and the dispersion
+of extension masses to compare pages through a common line.
+The coefficient increases from $3737400/149477$.
+The explicit thresholds remain very large, and this is
+still a lower bound of order $2^d/d$, not the conjectured
+$2^d$ bound.

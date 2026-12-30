@@ -1,0 +1,52 @@
+\clearpage
+\section{The vacancy filter on paired sheets}\label{app:dovelet}
+
+Here are the two multipliers in \eqref{eq:stiltfinch}.
+Read $m=m_{ij}$, $x=\min(r_i,r_j)$, $y=\max(r_i,r_j)$ and
+$e=e_{ij}$. The left table requires $p=1$, the right
+$p=2$. A dash ignores $e$ and any missing weight is zero.
+\[
+\begin{array}{cccc|r@{\qquad}cccc|r}
+m&x&y&e&a&m&x&y&e&b\\\hline
+2&2&2&-&46796&4&4&4&2&299760\\
+3&2&3&-&233470&4&4&4&3&153190\\
+4&2&2&-&135914&4&4&4&5&113028\\
+4&2&3&-&223261&5&4&4&-&493300\\
+4&2&4&-&338823&5&4&5&-&21430\\
+4&3&3&-&5267&6&4&4&-&177840\\
+5&2&4&1&395458&6&4&5&-&42560\\
+5&2&5&1&424528&6&4&6&-&97790\\
+5&3&3&0&286223&6&5&5&-&37654\\
+5&3&4&0&7024\\
+5&3&4&1&382578\\
+6&2&2&-&242454\\
+6&2&3&-&146463\\
+6&2&4&-&121227\\
+6&2&5&-&10687\\
+6&2&6&-&169839\\
+6&3&3&-&24172\\
+6&3&4&-&32405\\
+6&3&5&-&82792
+\end{array}
+\]
+In particular, $e$ matters only for $(p,m)=(1,5)$ or $(2,4)$.
+This information is available before choosing $k$.
+
+Take two omission lists of lengths $u\le v$ in the transverse
+directions. Let $D,E$ be their raw $3$-by-$3$ incidence
+tables and assume they have the same parity matrix $G$.
+Use $P=(D+E)/2$ for the page, $G$ for the values of $h_k$
+and $[D=E]$ entrywise for the ties $z_k$. Thus $m=u+v$.
+The price summed here is the page price, \emph{without}
+the last square.
+
+For $u+v\le6$ we test it against the table in the next
+appendix. We use the packed enumeration and sorting proof
+of Appendix~\ref{app:blackcap}. There are sixteen length
+pairs, including the combinations that cannot share a key.
+Weighting by $e$ does not affect the symmetry argument,
+since a row or column permutation preserves the number of
+zero cells. Independent enumeration with all labels retained
+gives $5584$ pairs of lists stored as multisets and attains
+all $23$ tabulated minima. Only the lower inequalities are
+needed in Lean.

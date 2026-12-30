@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15544
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15604
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2673,8 +2673,77 @@ jobs:
           grep -Fxq "'Ternary.Sootywing.arm_fit' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Sootywing.core_value' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Sootywing.wing_value' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 18196
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18196
+          grep -Fxq "'Ternary.Batbird.main224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.rest224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_224' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_233' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_044' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_122' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_123' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_124' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_125' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_133' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_134' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_222' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_223' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_022' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_023' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_024' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_025' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_026' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_033' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_034' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_035' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_111' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_112' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_113' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_114' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_115' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_116' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_000' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_001' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_002' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_003' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_004' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_005' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_006' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_007' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_008' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_011' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_012' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_013' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_014' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_015' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_016' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Batbird.fee_017' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Bricktail.end_test' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_00' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_01' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_02' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_03' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_04' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_05' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_06' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_11' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_12' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_13' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_14' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_15' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_22' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_23' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_24' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.pair_33' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Dovelet.price_swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Papyrus.comparison' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.flip_cost' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.first_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.next_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.pale_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.dark_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.tag_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Stiltfinch.reserve_cap' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 18325
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18325
 
   independent-checks:
     runs-on: ubuntu-latest

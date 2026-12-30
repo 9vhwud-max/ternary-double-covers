@@ -1,0 +1,53 @@
+\clearpage
+\section{Payment by three pages from size nine}\label{app:bricktail}
+
+For the common parity size $q=\sum G$ let $H_q(u,v)$ be
+the following lower bound on the sum of the nine page prices,
+without the shift. Exchange the lengths if necessary.
+The dashes are incompatible with the parity size.
+\[
+\begin{array}{cc|rrr}
+u&v&H_0&H_4&H_6\\\hline
+0&0&0&\text{--}&\text{--}\\
+0&1&\text{--}&\text{--}&\text{--}\\
+0&2&-439328&\text{--}&\text{--}\\
+0&3&-2367252&\text{--}&\text{--}\\
+0&4&-1533222&\text{--}&\text{--}\\
+0&5&-944184&\text{--}&\text{--}\\
+0&6&356580&\text{--}&\text{--}\\
+1&1&\text{--}&-1551760&\text{--}\\
+1&2&\text{--}&-1986292&\text{--}\\
+1&3&\text{--}&-1378716&\text{--}\\
+1&4&\text{--}&-350542&\text{--}\\
+1&5&\text{--}&43260&\text{--}\\
+2&2&-307702&-1021304&316\\
+2&3&-187564&-186912&-100\\
+2&4&409800&356194&-239154\\
+3&3&2166588&43260&48
+\end{array}
+\]
+For $u+v>6$, all filters and both line deductions vanish,
+so use the exact value
+\[
+ H_q(u,v)=352800(u+v)-371700q.
+\]
+
+\begin{lemma}\label{lem:bricktail}
+On any realized three-axis grid of size $n\ge9$,
+the sum of \eqref{eq:stiltfinch} over the $27$ positions
+is nonnegative for each distinguished direction.
+\end{lemma}
+\begin{proof}
+Group by the omitted letter in that direction. The three
+sheets have common parity since each pair sums to an even
+matrix. Its size is $q\in\{0,4,6\}$ by
+Appendix~\ref{app:blackcap}. For lengths $u,v,w$
+summing to $n$ the page sum is at least
+$H_q(u,v)+H_q(v,w)+H_q(w,u)$.
+Each length $a$ satisfies $q\le4a$ and $a=1\Rightarrow q=4$.
+Cap the lengths at nine. This preserves these tests
+and the threshold; every changed pair stays in the
+increasing affine range. Testing the three values of
+$q$ and the capped lengths gives a nonnegative sum.
+Restore the omitted squares, which are nonnegative.
+\end{proof}

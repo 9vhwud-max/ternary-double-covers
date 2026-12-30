@@ -1,0 +1,44 @@
+\clearpage
+\section{The joint energy on actual windows}\label{app:bobwhite}
+
+\begin{theorem}\label{th:bobwhite}
+Let $P$ be half the multiplicity of a list of ternary
+all-pair boxes on three axes. Suppose its entries are
+integers. Then $\mathcal E(P)\ge0$. There is no upper
+bound on an entry or on the number of occurrences.
+\end{theorem}
+\begin{proof}
+With $n$ occurrences the entries sum to $4n$. If this is
+at least $36$, use Lemma~\ref{lem:bricktail} in the three
+orientations. Otherwise sort the three sheet lengths
+by permuting the third alphabet. Grouping the occurrence
+list gives all three raw sheets and their shared parity.
+The reduction in Appendix~\ref{app:tricolour} and
+Lemma~\ref{lem:batbird} give the result. In particular,
+the proof does not need an assumption that every page
+is positive or that its entries are at most two.
+\end{proof}
+
+Here is the exact use of this theorem on windows.
+In a clean field, resample three distinct coordinates
+$i,j,k$ simultaneously, each over the three letters.
+Denote summation over this chart by $S_{ijk}$. Write
+$\widehat C=C+3000000$ for the shifted price. Then
+\begin{equation}\label{eq:bobwhite}
+3 S_{ijk}(3000000)\le
+ S_{ijk}(\widehat C_{ijk}+\widehat C_{jki}+\widehat C_{kij}).
+\end{equation}
+Indeed every marking occurrence on the chart has a pair
+in every chosen coordinate: a singleton could be changed
+to a star while preserving the mark. The chart count is
+even by the full cover equation. Hence it gives an actual
+three-axis list as in the theorem.
+
+The transverse page is obtained by holding the distinguished
+letter fixed. Its vacancy count is the sum of $[p=0]$ under
+the other two resamplings. For the spread term, resample
+$k,i$ and $k,j$ instead. Their middle lines use the same
+value of the remaining fixed letter as the original chart.
+Cycling the coordinates preserves the $27$-term sum, so
+all three prices in \eqref{eq:bobwhite} use the same
+realization.

@@ -712,10 +712,30 @@ import Ternary.FeathertailPaths
 import Ternary.AshwingRobust
 import Ternary.DaggerbillRelabel
 import Ternary.BarbtailOptimal
+import Ternary.StiltfinchPage
+import Ternary.DoveletCases
+import Ternary.BricktailTriple
+import Ternary.TricolourInspect
+import Ternary.BatbirdPass
+import Ternary.BobwhiteWindow
+import Ternary.GreaterwingIntegrate
+import Ternary.AlulaPool
+import Ternary.RosewingField
+import Ternary.PapyrusBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Papyrus.eventual`: the unconditional lower coefficient 177/7
+* `Ternary.Rosewing.line_certificate`: one distance budget and a nonnegative line remainder
+* `Ternary.Alula.pool`: an exact common-line variance remainder
+* `Ternary.Greaterwing.integral`: the diagonal correction on all ordered triples
+* `Ternary.Bobwhite.distinct`: an uncapped joint price on three resampled axes
+* `Ternary.Batbird.passed_fee`: the forty-one three-axis length tests with spread
+* `Ternary.Tricolour.before_sort`: ties and common ordering in all three orientations
+* `Ternary.Bricktail.three_pages`: the simultaneous three-page bound at nine
+* `Ternary.Dovelet.verified_pairs`: the paired-page test through mass six
+* `Ternary.Stiltfinch.moved_cost`: the signed line profiles and nonnegative price shift
 * `Ternary.Barbtail.exact_width`: exact minimum local width two on the sharp family
 * `Ternary.Daggerbill.no_coherence`: a persistent shadow intersection with unequal frames
 * `Ternary.Ashwing.sharp_connected`: an order obstruction surviving even regroupings of sharp instances

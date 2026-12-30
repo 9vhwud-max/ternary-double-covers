@@ -1,0 +1,45 @@
+\clearpage
+\section{The cost of coincident directions}\label{app:greaterwing}
+
+Put $u=|J|$ and let $\langle\cdot\rangle$ denote the
+field sum invariant under uniform letter resampling.
+For every ordered triple, allow repeated directions by
+using successive line sums in the displayed order. Thus
+$m_{ij}$ is the sum under resampling $i$ then $j$, divided
+by two with downward rounding, and $e_{ij}$ uses the same
+two resamplings. Write $D=\sum_{i,j,k}\widehat C_{ijk}$
+and $b_0=3000000$.
+
+\begin{lemma}\label{lem:greaterwing}
+On any clean field,
+\[
+      u^3\langle b_0\rangle
+        \le\langle D\rangle+43845300\,u^2\langle p\rangle.
+\]
+\end{lemma}
+\begin{proof}
+We use a bound that is insensitive to whether an empty
+position has a nonempty two-axis page:
+\[
+ b_0\le\widehat C_{ijk}+3000000\,m_{ij}+371700\,r_k .
+\]
+For positive page mass use nonnegativity. At zero mass
+the two filters and both deductions vanish, and
+$h_k\le r_k$. This proof applies even if all three
+directions coincide. Since
+$2\langle m_{ij}\rangle\le9\langle p\rangle$ and
+$\langle r_k\rangle=3\langle p\rangle$, one orientation
+costs at most $14615100\langle p\rangle$.
+
+For distinct directions sum \eqref{eq:bobwhite} over the
+field and cancel the common resampling factor $27$.
+For the others pay for three orientations, using
+$[i=j]+[j=k]+[k=i]$ as an upper bound on the indicator
+of any repetition. This total is $3u^2$. The three
+cyclic sums over all triples coincide, so division
+by three gives the assertion.
+\end{proof}
+
+Keeping the repetitions is useful: at a fixed line the two
+extension directions will now run independently over the
+whole of $J$. No independence of the boxes is implied.
