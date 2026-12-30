@@ -1,0 +1,48 @@
+\clearpage
+\section{Summing the column inequality without a moment loss}\label{app:screamer}
+
+For each source letter $a$ sum $n_i$ over $z,i$,
+then sum over the three letters to obtain $E$.
+Let $D=\sum_{z,i}D_i$; these penalties do not depend on
+$a$. Again $B=(r+2)d$.
+
+\begin{lemma}\label{lem:screamer}
+For any nonnegative integer $s$,
+\[
+    216s^2 E \le 3(108d s^3 +96 q B^3) M + 486sD.
+\]
+\end{lemma}
+\begin{proof}
+We first prove the scalar implication
+\begin{equation}\label{eq:screamer}
+   n^3\le C+3nP \quad\Longrightarrow\quad
+   108s^2 n\le 108s^3+16C+81sP,
+\end{equation}
+for nonnegative $n,C,P$.
+For $16n\le27s$ use
+\[
+    16n^3+108s^3-108s^2n=4(n+3s)(2n-3s)^2,
+       \qquad 48nP\le81sP .
+\]
+Otherwise, multiply the desired inequality by $n>0$.
+The square $(n-2s)^2$ gives
+\[
+ 108s^2n^2\le108s^3n+27sn^3
+       \le108s^3n+16nC+81snP .
+\]
+
+Fix $z,a$. Apply \eqref{eq:screamer} to the columns
+of Lemma~\ref{lem:capercaillie} with $P=D_i$ and sum over
+$i$. If there is any contribution to $E$ at $z$, then
+$N(z)\ge2$. Thus, including also all sites with zero
+contribution,
+\[
+ 216s^2\sum_i n_i \le
+          (108d s^3+96q B^3)N(z) + 162s\sum_i D_i .
+\]
+Summing over $z,a$ proves the result.
+\end{proof}
+
+In particular we do not replace $n_i$ on the defect
+term of the cubic inequality by a uniform upper bound.
+The parameter $s$ can be much smaller than $B$.

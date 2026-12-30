@@ -57,9 +57,11 @@ and $\liminf_{d\to\infty}d f(d)/2^d\ge3737400/149477$.
 The proof combines two product walks with a cubic count of
 intersecting lines and a second moment at windows meeting
 four or more boxes in one point each.
-For a cover of size $m$ we obtain $m=\Omega(2^d/d^{4/5})$
-if only $O(2^dm/d)$ windows meet four or more boxes in one
-point each, by pricing simultaneous openings on whole lines.
+Let $H$ count the windows meeting four or more boxes in one
+point each and set $M=2^d m$. We obtain $m=\Omega(2^d/d^{4/5})$
+if $H=O(M/d)$. Counting common columns of three openings
+gives $4^d\le7d^{3/4}M+d^{9/4}H$, hence $m=\Omega(2^d/d^{3/4})$
+if $H=O(M/d^{3/2})$.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -2012,6 +2014,14 @@ Appendix~\ref{app:olivewing} obtains an oriented fan using three separate tests 
 Appendix~\ref{app:bluehood} shows that every source-row mark omits the destination letter on the moving axis.
 Appendix~\ref{app:redcrest} bounds collisions of fans after a single symmetric deletion.
 Appendix~\ref{app:ridgetop} bounds the number of columns simultaneously usable by three rows.
+Appendix~\ref{app:capercaillie} bounds the cube of the weighted column sum, keeping one line price on a failed depth test.
+Appendix~\ref{app:screamer} integrates the cubic bound with a two-range scalar inequality.
+Appendix~\ref{app:goosefinch} charges the two- and four-axis failures, retaining a weight through resampling.
+Appendix~\ref{app:lightwing} compares the weighted first moment to arrivals by a single-letter transfer.
+Appendix~\ref{app:orangebreast} recovers a lower bound on the source sum from three truncated degrees.
+Appendix~\ref{app:siberianjay} balances the line, row and depth budgets with explicit integer parameters.
+Appendix~\ref{app:snowcrest} gives an all-dimensional bound by rounding the fourth root in opposite directions.
+Appendix~\ref{app:whistlingduck} gives the three-quarter exponent when the heavy count is of order at most the mark mass divided by $d^{3/2}$.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2222,5 +2232,13 @@ Appendix~\ref{app:ridgetop} bounds the number of columns simultaneously usable b
 \input{bluehood.tex}
 \input{redcrest.tex}
 \input{ridgetop.tex}
+\input{capercaillie.tex}
+\input{screamer.tex}
+\input{goosefinch.tex}
+\input{lightwing.tex}
+\input{orangebreast.tex}
+\input{siberianjay.tex}
+\input{snowcrest.tex}
+\input{whistlingduck.tex}
 \input{verification.tex}
 \end{document}

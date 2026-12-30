@@ -679,10 +679,26 @@ import Ternary.OlivewingFan
 import Ternary.BluehoodOmission
 import Ternary.RedcrestClash
 import Ternary.RidgetopWidth
+import Ternary.CapercaillieTotal
+import Ternary.ScreamerArrivals
+import Ternary.GoosefinchPairs
+import Ternary.LightwingDemand
+import Ternary.OrangebreastNeeded
+import Ternary.SiberianjayBalance
+import Ternary.SnowcrestFine
+import Ternary.WhistlingduckSparse
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Whistlingduck.heavy_floor`: a three-quarter exponent under a sparse heavy budget and the converse
+* `Ternary.Snowcrest.floor_bound`: opposite fourth-root rounding and the unconditional weighted inequality
+* `Ternary.Siberianjay.total`: the balanced demand estimate with coefficients 233 and 35
+* `Ternary.Orangebreast.demand_floor`: the sibling lower bound for weighted first moments
+* `Ternary.Lightwing.demand_bound`: single-source transfer and an upper bound on first moment demand
+* `Ternary.Goosefinch.scratch_bound`: the weighted depth bound and the two-index source bill
+* `Ternary.Screamer.arrival_bound`: a two-range scalar bound and the total arrival inequality
+* `Ternary.Capercaillie.kept_sum`: the weighted cubic column bound and summed common-column payment
 * `Ternary.Ridgetop.triple_width`: a six-budget bound on simultaneous columns for three rows
 * `Ternary.Redcrest.collision_cost`: collision obstruction without full source panels
 * `Ternary.Bluehood.common_omission`: source-row boxes persist at both noncentral letters

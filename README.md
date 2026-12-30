@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维三方向计数](Ternary/SnowcrestFine.lean)**：$m$ 是盒数，$W=4^d$，$M=2^dm$，$H$ 是至少四次标记的窗口数。证明了 $W\le 7d^{3/4}M+d^{9/4}H$。因此 $H=O(M/d^{3/2})$ 时，$m=\Omega(2^d/d^{3/4})$。**无重窗时**有显式下界 $2^d/(7d^{3/4})$。关键是[三行共有列的加权计数](paper/capercaillie.tex)与[每个收入只计一次的回传](paper/lightwing.tex)。[论文定理](paper/whistlingduck.tex) · [整数形式和逆推](Ternary/WhistlingduckSparse.lean)。一般猜想仍未解决。
+
 **[三行共同列至多 $6q$](Ternary/RidgetopWidth.lean)**：三个方向同时开线时，在每个源位置只检验三个二维面，不再要求整个三维面干净。[同向扇的碰撞](paper/redcrest.tex)仍然需要付费，在逐行和逐对容限 $q$ 下得到[共同列上限](paper/ridgetop.tex)。这是联合计数的局部结论。
 
 **[同样的稀疏条件，更强的任意维下界](Ternary/TawnyeyeSparse.lean)**：记 $W=4^d,M=2^dm$，有至少四次标记的窗口数为 $H$。每个双覆盖都满足 $W^5\le2d^4M^5+16d^5M^4H$。于是原来只能推出 $5/6$ 指数的 $H=O(M/d)$ 条件，现在给出 $m=\Omega(2^d/d^{4/5})$。关键是[同一条线的三个子窗共用价格](paper/tigerfinch.tex)，再[用两个阈值保住低度数贡献](paper/yellowwing.tex)。[定理与逆推](paper/tawnyeye.tex)
@@ -73,6 +75,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 重窗较稀时，指数降至四分之三（[附录 WS](paper/whistlingduck.tex)）
+
+对任意维双覆盖，若 $H=O(M/d^{3/2})$，则 $m=\Omega(2^d/d^{3/4})$。特别地，没有重窗时 $m\ge2^d/(7d^{3/4})$。反过来若 $W\ge14d^{3/4}M$，必有 $W^4\le16d^9H^4$。[Lean 中的整数证明](Ternary/WhistlingduckSparse.lean)不使用浮点数或实数开方。无条件的 $4H\le M$ 不足以代入稀疏条件。
+
+## 第四根两侧取整的任意维不等式（[附录 WR](paper/snowcrest.tex)）
+
+当 $Q^4\le d<(Q+1)^4$ 时，[所有精确双覆盖](Ternary/SnowcrestFine.lean)都满足 $(Q+1)^3W\le 7(Q+1)^3Q^3M+d^3H$。分别向下、向上取整，不额外放大重窗项。
+
+## 把两端的费用放在同一尺度上（[附录 WQ](paper/siberianjay.tex)）
+
+取容限 $7Q$、线价阈值 $36Q^3$ 后，[列权重总和](Ternary/SiberianjayArrival.lean)和[加权需求](Ternary/SiberianjayBalance.lean)分别得到上界。重窗项保留维数的四次方，避免后面开方取整时损失常数。
+
+## 用三个截断度数给出反向估计（[附录 WP](paper/orangebreast.tex)）
+
+[一条线有一个度数足够大的子窗](Ternary/OrangebreastSiblings.lean)时，它能支付全部三个截断度数。小度数窗则按原价计数，由此得到[需求总量下界](Ternary/OrangebreastNeeded.lean)。
+
+## 每个收入只转给一个源（[附录 WO](paper/lightwing.tex)）
+
+固定字母以后，一条线上恰有一个发出该字母的源。用[单源转账](Ternary/LightwingPickup.lean)接回全部好项，不需为两个可能的换色位置再乘二。另有[源端总费用](Ternary/LightwingDemand.lean)。
+
+## 统一结算源端和到达端的例外（[附录 WN](paper/goosefinch.tex)）
+
+[到达端](Ternary/GoosefinchDepth.lean)把第四轴的真实线价移到重窗上计费，[源端](Ternary/GoosefinchPairs.lean)把两个方向的例外费用控制在 $7dM+16d^2H$。
+
+## 用两段不等式控制所有列（[附录 WM](paper/screamer.tex)）
+
+[三次式的两段估计](Ternary/ScreamerTangent.lean)使右侧的例外费用只乘一次自由参数，而不乘最大的列和。对窗口、字母求和得到[总收入上界](Ternary/ScreamerArrivals.lean)。
+
+## 每个失败的三元组只需支付一次比较（[附录 WL](paper/capercaillie.tex)）
+
+把列权重和的[三次矩](Ternary/CapercaillieMoment.lean)拆成共同列和单对费用。深度超标时保留一个真实线价，另外用[共同列宽度](Ternary/CapercaillieTotal.lean)控制好项。
 
 ## 三个方向同时开线的上限（[附录 WK](paper/ridgetop.tex)）
 
@@ -3643,7 +3677,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17996 个声明的公理依赖。15413 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1189 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18052 个声明的公理依赖。15469 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1189 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3670,6 +3704,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix WS](paper/whistlingduck.tex) gives [the rational-budget inequality](Ternary/WhistlingduckSplit.lean) and [the three-quarter exponent and converse](Ternary/WhistlingduckSparse.lean).
+
+[Appendix WR](paper/snowcrest.tex) rounds [both sides of the fourth root](Ternary/SnowcrestRoot.lean) and obtains [the integer tradeoff](Ternary/SnowcrestFine.lean).
+
+[Appendix WQ](paper/siberianjay.tex) bounds [all arrivals](Ternary/SiberianjayArrival.lean) and then [total demand](Ternary/SiberianjayBalance.lean) at the selected scales.
+
+[Appendix WP](paper/orangebreast.tex) protects [all three truncated degrees](Ternary/OrangebreastSiblings.lean) and gives [the resulting demand floor](Ternary/OrangebreastNeeded.lean).
+
+[Appendix WO](paper/lightwing.tex) proves [single-source transport](Ternary/LightwingPickup.lean) and [the demand inequality](Ternary/LightwingDemand.lean).
+
+[Appendix WN](paper/goosefinch.tex) bounds [the incoming depth charge](Ternary/GoosefinchDepth.lean) and [the source pair cost](Ternary/GoosefinchPairs.lean).
+
+[Appendix WM](paper/screamer.tex) proves a [cubic interpolation inequality](Ternary/ScreamerTangent.lean) and [the bound on all arriving weights](Ternary/ScreamerArrivals.lean).
+
+[Appendix WL](paper/capercaillie.tex) charges [one comparison](Ternary/CapercaillieOffer.lean) in each failed triple and bounds [the surviving sum](Ternary/CapercaillieTotal.lean).
 
 [Appendix WK](paper/ridgetop.tex) forces [a repeated orientation](Ternary/RidgetopThrice.lean) and proves [at most six times the error tolerance in common columns](Ternary/RidgetopWidth.lean).
 

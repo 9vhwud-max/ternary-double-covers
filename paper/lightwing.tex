@@ -1,0 +1,51 @@
+\clearpage
+\section{Routing receipts to one source per letter}\label{app:lightwing}
+
+Consider the weighted source sum
+\[
+             Y=\sum_{x,k} b_k(x)a_k(x) A_x ,
+      \qquad A_x=\sum_i a_i(x).
+\]
+We compare it to $E$ without counting a destination
+twice for the two possible changes of letter.
+
+\begin{lemma}\label{lem:lightwing}
+For $d\ge1$,
+\[
+           qY \le qE+(qd+B) F .
+\]
+\end{lemma}
+\begin{proof}
+For fixed $i,k$ let $e_{a,z,i}(k)$ denote the offer
+of Appendix~\ref{app:capercaillie}, showing its letter
+and destination. Put
+\[
+   T_{ik}(x)=\sum_a [x_k=a]\sum_{t=0}^2
+                           e_{a,x[k\gets t],i}(k).
+\]
+Summing over $x$ charges each offer at most once:
+for fixed $a$ and all other coordinates there is
+just one source. In particular $\sum_{x,i,k} T_{ik}(x)\le E$.
+
+We claim
+\begin{align*}
+ q b_k(x)a_k(x)a_i(x)
+      &\le q T_{ik}(x)+qd\,h(i,k;x)+b_k(x)\beta_i(x).
+\end{align*}
+Assume both receipts are present. If $\beta_i(x)>q$
+the last term suffices. If $h(i,k;x)>0$ use
+$b_k(x)\le d$. Otherwise $i,k$ are distinct and
+the pair panel is clean and light. A hole off the
+central lines, as in Lemma~\ref{lem:moorhen}, gives
+a ray by changing $k$. Its entry qualifies at the
+source letter $x_k$ and its weight is $b_k(x)$,
+since this price is constant on the line.
+
+Sum over $x,i,k$. The last term costs at most $BF$
+by first summing the line price over $k$.
+\end{proof}
+
+The fixed source letter in Theorem~\ref{th:ridgetop}
+thus serves two purposes: comparing columns at the same
+sources, and routing the resulting payments back to
+these sources.

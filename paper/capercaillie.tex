@@ -1,0 +1,54 @@
+\clearpage
+\section{Charging one comparison in a triple}\label{app:capercaillie}
+
+Keep the entries and clear pairs of
+Appendix~\ref{app:ridgetop}. Use the line prices $b_k$
+of Appendix~\ref{app:tigerfinch} with cutoff $r$ and
+write $B=(r+2)d$. Fix $z$ and the source letter $a$.
+For a column $i$ put
+\begin{align*}
+ e_i(k)&=b_k[\,\text{entry at }i,k\,],\qquad
+ n_i=\sum_k e_i(k),\\
+ C_i&=\sum_{k,l,t}b_k b_l b_t
+                [\,i\text{ common to }k,l,t\,].
+\end{align*}
+All sums use ordered indices, including repetitions.
+To account for one unclear pair define
+\begin{align*}
+ V_i(k,l)&=U(i,k,l;z)+[l=k]N(z),\\
+ P_i(k,l)&=d^2 V_i(k,l)+d b_l
+              \Big[\,q<\sum_j H_{ijkl}(z)\,\Big],
+  \qquad D_i=\sum_{k,l} P_i(k,l).
+\end{align*}
+
+\begin{lemma}\label{lem:capercaillie}
+For every column $i$ we have
+\[
+       n_i^3\le C_i+3n_i D_i,\qquad
+       n_i>0\ \Longrightarrow\ N(z)\ge2.
+\]
+Moreover $\sum_i C_i\le 6q B^3$.
+\end{lemma}
+\begin{proof}
+A positive entry weight requires a receipt at $z$ in
+the moving direction. Therefore $N(z)\ge2$.
+If the pair $k,l$ is not clear at $i$, then
+$e_i(k)e_i(l)\le P_i(k,l)$. Indeed for a positive
+product the diagonal and the failure of the $U$ test
+are both covered by $d^2 V_i(k,l)$, while excessive
+depth costs at most $d b_l$.
+
+Expand the cube. A positive term not counted by $C_i$
+has an unclear pair, so is paid for by one of
+\[
+       P_i(k,l)e_i(t),\quad P_i(k,t)e_i(l),\quad
+       e_i(k)P_i(l,t).
+\]
+Each expression sums to $n_i D_i$. Finally sum $C_i$
+first over $i$ and apply Theorem~\ref{th:ridgetop}
+and $\sum_k b_k\le B$.
+\end{proof}
+
+The depth term retains a full line price. This will
+allow the last direction to be summed at the heavy
+window rather than at $z$.

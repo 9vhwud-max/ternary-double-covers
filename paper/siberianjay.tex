@@ -1,0 +1,47 @@
+\clearpage
+\section{Balancing the source and destination costs}\label{app:siberianjay}
+
+For $Q\ge10$ with $100Q^2\le d$ and $100d\le103Q^4$
+use the parameters
+\[
+       q=7Q,\quad r=36Q^3,\quad s=90Q^2d .
+\]
+
+\begin{lemma}\label{lem:siberianjay}
+For these choices,
+\[
+   E\le194Q^6d M+34d^4 H,\qquad
+   Y\le233Q^6d M+35d^4 H .
+\]
+\end{lemma}
+\begin{proof}
+We have $7Q+36Q^3+2\le37Q^3$ and also
+$(36Q^3+2)^3\le47000 Q^9$ by $20(36Q^3+2)\le721Q^3$.
+The penalty estimate of Lemma~\ref{lem:goosefinch}
+therefore gives
+\[
+          D\le13d^4M+1354Q^2d^5H.
+\]
+Substitute this and the cube estimate into
+Lemma~\ref{lem:screamer}. After division by $216s^2$
+and writing $x=d/Q^4$, the coefficient of $Q^6dM$
+is at most
+\[
+       135x+\frac{4\cdot7\cdot47000}{3\cdot90^2}
+                 +\frac{486\cdot13}{216\cdot90}x^2
+                   \le194 ,
+\]
+where $x\le103/100$ and $3x^2\le4$. The coefficient
+of $d^4H$ is at most $486\cdot1354/(216\cdot90)\le34$.
+
+By Lemmas~\ref{lem:lightwing} and~\ref{lem:goosefinch},
+\[
+       Y\le E+\frac{37Q^2d}{7}(7dM+16d^2 H).
+\]
+The two extra coefficients are bounded by
+$37x\le39$ and $16\cdot37Q^2/(7d)\le1$.
+\end{proof}
+
+We have retained $d^4 H$, rather than enlarging it
+to a bound in powers of $Q$. This distinction will
+let us round the two terms in opposite directions.

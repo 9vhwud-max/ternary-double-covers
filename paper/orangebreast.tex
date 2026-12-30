@@ -1,0 +1,46 @@
+\clearpage
+\section{Demand from three truncated degrees}\label{app:orangebreast}
+
+We now take $r=3R$, with $R$ any nonnegative integer.
+The price is still calculated from the largest degree
+on the three letter children of a requesting parent.
+Let $K=\sum_x A_x$.
+
+\begin{lemma}\label{lem:orangebreast}
+The weighted source sum satisfies
+\begin{align*}
+   d\sum_x A_x\min(R,A_x)&\le Y,\\
+                24d R W&\le 8Y+(12dR+dR^2)M .
+\end{align*}
+\end{lemma}
+\begin{proof}
+Fix a requesting parent with child degrees $u,v,w$
+and let $b$ be the common line price. Then
+\[
+ d\big(\min(R,u)+\min(R,v)+\min(R,w)\big)
+                        \le b(u+v+w).
+\]
+Indeed if $\max(u,v,w)\le3R$ we have $b=d$.
+Otherwise $b\max(u,v,w)\ge3dR$.
+Sum over the requesting parents. At $x$ the truncated
+degree is counted once for each of its $A_x$ receipts,
+giving the first claim.
+
+For any $A\ge0$,
+\[
+      4RA\le4A\min(R,A)+R^2
+\]
+by the square $(2A-R)^2$ when $A<R$. Pay the constant
+only where $A_x>0$. There $N(x)\ge2$, so summation
+and the first claim give
+\[
+                 8dRK\le 8Y+dR^2 M.
+\]
+Now use $6W\le3M+2K$.
+\end{proof}
+
+The lower bound concerns one factor of the degree
+per receipt rather than the two factors used in
+Lemma~\ref{lem:yellowwing}. A single large child can
+pay for all three siblings without any loss on lines
+below the threshold.

@@ -1,0 +1,46 @@
+\clearpage
+\section{The costs of failed comparisons}\label{app:goosefinch}
+
+Keep the notation of the preceding two appendices.
+At the source define the row cost
+$\beta_i(x)=\sum_j h(i,j;x)$ of
+Appendix~\ref{app:ridgetop}, and put
+$F=\sum_{x,i}\beta_i(x)$.
+
+\begin{lemma}\label{lem:goosefinch}
+For $d\ge1$ we have
+\[
+    qD\le 13q d^4 M + 256(r+2)d^5 H,\qquad
+      F\le 7dM+16d^2 H .
+\]
+\end{lemma}
+\begin{proof}
+In the first estimate, the $V_i$ terms cost at most
+$q d^2\cdot 13d^2 M$ by Appendix~\ref{app:topaza}.
+For the depth part use
+\[
+ q\Big[\,q<\sum_j H_{ijkl}(z)\,\Big]
+                    \le\sum_j H_{ijkl}(z).
+\]
+The remaining charge is therefore at most
+\[
+ d\sum_{z,i,j,k,l} b_l(z) H_{ijkl}(z)
+      \le d\cdot 256(r+2)d^4H
+\]
+by the weighted resampling estimate in
+Appendix~\ref{app:tigerfinch}. This step uses that the
+line price is unchanged on replacing the last symbol,
+including by a star.
+
+For the second estimate the diagonal contributes
+$dM$. Holding $j$ fixed, \eqref{eq:brant-pay} with the
+one-axis list $(j)$ bounds the sum over $x,i$ of
+$D(i;\{j\};x)$ by $3M$. Thus the two such charges
+in $h$ cost at most $6dM$. Finally, for any ordered
+pair the sum over $x$ of $H_{ij}(x)$ is $16H$.
+\end{proof}
+
+No size hypothesis on $H$ enters these estimates.
+In particular the depth budget is summed over all
+windows, even those at which no triple contributes
+to the count.

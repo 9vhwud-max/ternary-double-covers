@@ -1,0 +1,49 @@
+\clearpage
+\section{Three quarters for sparser heavy windows}\label{app:whistlingduck}
+
+The number $H$ of windows with four or more marks
+counts each such window only once. The next result uses
+the same statistic as Theorem~\ref{th:tawnyeye} but
+targets a sparser range.
+
+\begin{theorem}\label{th:whistlingduck}
+For an exact double cover of size $m$ in dimension $d\ge1$,
+and nonnegative integers $a,b$, we have
+\[
+ d^3(bH)^2\le (aM)^2\quad\Longrightarrow\quad
+        (b\,2^d)^4\le d^3\big((7b+a)m\big)^4 .
+\]
+In particular $H=O(M/d^{3/2})$ implies
+$m=\Omega(2^d/d^{3/4})$. For $H=0$ the lower bound
+is $2^d/(7d^{3/4})$. Conversely,
+\[
+     W\ge14d^{3/4} M\quad\Longrightarrow\quad
+                            W^4\le16d^9 H^4 .
+\]
+\end{theorem}
+\begin{proof}
+The statements follow from \eqref{eq:snowcrest} by
+substitution and $M=2^dm$. We give the integer argument
+as well. Take $Q$ from Theorem~\ref{th:snowcrest}
+and put $S=Q^3$, $T=(Q+1)^3$, $D=d^3$. Thus
+$S^4\le D\le T^4$. The nonnegative excess
+$y=\max(0,bW-7bSM)$ satisfies
+\[
+ T y\le D bH,\qquad
+ D y^4\le D^4(bH)^4\le D^2(aM)^4 .
+\]
+Add this fourth-power estimate after cancellation to
+$(7bSM)^4\le D(7bM)^4$, in the following sense:
+$x^4\le D u^4$ and $y^4\le D v^4$ imply
+$(x+y)^4\le D(u+v)^4$ for nonnegative inputs.
+If $u,v>0$, compare $xv$ and $yu$ and use the larger
+ratio. Zero cases are immediate. This gives the first
+assertion after cancelling $(2^d)^4$.
+
+For the converse $14SM\le W$ implies $TW\le2DH$.
+Raise to the fourth power and use $T^4\ge D$.
+\end{proof}
+
+The bound $4H\le M$ alone does not reach the sparse
+range. Neither this result nor the fourth-root rounding
+proves the unrestricted conjecture.

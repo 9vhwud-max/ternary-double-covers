@@ -1302,6 +1302,96 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def whistlingduck():
+    from math import isqrt
+    for d in (1,2,16,1000,135**4-1,135**4,10**20+1):
+        Q = isqrt(isqrt(d))
+        P = (Q+1)**3
+        for M in (1,7,123):
+            for H in (0,1,2,16,105):
+                W = 7*Q**3*M+d**3*H//P
+                for b in (1,2,17):
+                    a = (isqrt(d**3*(b*H)**2)+M)//M
+                    assert d**3*(b*H)**2 <= (a*M)**2
+                    assert (b*W)**4 <= d**3*((7*b+a)*M)**4
+                if d**3*(14*M)**4 <= W**4:
+                    assert W**4 <= 16*d**9*H**4
+    print("Appendix WS: a three-quarter exponent under a sparse heavy budget and the converse")
+
+
+def snowcrest():
+    for Q in range(1,135):
+        assert (Q+1)**4+80 <= 140*Q**3
+    assert 100*136**4 <= 103*135**4
+    assert 35*136**3 <= 36*135**3
+    assert 233+18==251
+    assert 251*135**6+18*135**3 <= 252*135**6
+    print("Appendix WR: opposite fourth-root rounding and the unconditional weighted inequality")
+
+
+def siberianjay():
+    from fractions import Fraction as F
+    x = F(103,100)
+    assert 721**3 <= 20**3 * 47000
+    assert 37*256 <= 1354*7
+    assert 135*x + F(4*7*47000,3*90**2) + F(486*13,216*90)*x*x <= 194
+    assert F(486*1354,216*90) <= 34
+    assert 37*x <= 39 and 16*37 <= 700
+    print("Appendix WQ: the balanced demand estimate with coefficients 233 and 35")
+
+
+def orangebreast():
+    from itertools import product
+    for d in range(1,11):
+        for R in range(5):
+            for a in product(range(d+1),repeat=3):
+                m = max(a)
+                b = d if m<=3*R else 3*d*R//m+1
+                assert d*sum(min(R,t) for t in a)<=b*sum(a)
+    print("Appendix WP: the sibling lower bound for weighted first moments")
+
+
+def lightwing():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        def offer(a,t):
+            return w[2*a+t-int(t>a)] if a!=t else 0
+        assert sum(sum(offer(a,t) for t in range(3)) for a in range(3)) == sum(w)
+    print("Appendix WO: single-source transfer and an upper bound on first moment demand")
+
+
+def goosefinch():
+    for q in range(21):
+        for h in range(257):
+            assert q*(h>q) <= h
+    for d in range(1,12):
+        for r in range(2*d):
+            assert d*4**4*(r+2)*d**4 == 256*(r+2)*d**5
+            assert d + 2*3*d == 7*d
+    print("Appendix WN: the weighted depth bound and the two-index source bill")
+
+
+def screamer():
+    for s in range(19):
+        for n in range(53):
+            for p in range(90):
+                c = max(0,n**3-3*n*p)
+                assert 108*s*s*n <= 108*s**3+16*c+81*s*p
+    print("Appendix WM: a two-range scalar bound and the total arrival inequality")
+
+
+def capercaillie():
+    from itertools import product
+    for e in product(range(3), repeat=3):
+        for bits in range(8):
+            clear = lambda k, l: k != l and (bits >> (k+l-1)) & 1
+            p = sum(e[k]*e[l] for k,l in product(range(3),repeat=2) if not clear(k,l))
+            c = sum(e[k]*e[l]*e[t] for k,l,t in product(range(3),repeat=3)
+                    if clear(k,l) and clear(k,t) and clear(l,t))
+            assert sum(e)**3 <= c + 3*sum(e)*p
+    print("Appendix WL: the weighted cubic column bound and summed common-column payment")
+
+
 def ridgetop():
     from itertools import product
     for a,b,c in product(range(2),repeat=3):
@@ -16835,6 +16925,14 @@ if __name__ == "__main__":
     bluehood()
     redcrest()
     ridgetop()
+    capercaillie()
+    screamer()
+    goosefinch()
+    lightwing()
+    orangebreast()
+    siberianjay()
+    snowcrest()
+    whistlingduck()
     linnet()
     kestrel()
     sora()
