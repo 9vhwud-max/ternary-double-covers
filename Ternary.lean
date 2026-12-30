@@ -615,10 +615,40 @@ import Ternary.HelmetbillPair
 import Ternary.ThickkneePlan
 import Ternary.TropicfinchOrders
 import Ternary.HoneybuzzardJoint
+import Ternary.RockthrushBalance
+import Ternary.PitohuiMasks
+import Ternary.StarchaserTests
+import Ternary.MoonbirdTwo
+import Ternary.HumminghawkMiss
+import Ternary.DawncallerSpare
+import Ternary.SnowcapPacking
+import Ternary.RicebirdPrice
+import Ternary.MannikinGlobal
+import Ternary.GoshawkAccounts
+import Ternary.SparrowlarkConservation
+import Ternary.RufouswingTight
+import Ternary.PotoobirdMeet
+import Ternary.PriniaPanels
+import Ternary.BrushturkeyBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Brushturkey.pure_double`: the size-free thin clique bound, strict with ordinary occurrences
+* `Ternary.Prinia.panels`: the mixed panel bound from actual occurrence multiplicities
+* `Ternary.Potoobird.automatic`: automatic separation from two actual occurrences
+* `Ternary.Rufouswing.supported`: tight templates and their single-column witnesses
+* `Ternary.Sparrowlark.separated_bound`: the separated-strip conservation law and its size-free bound
+* `Ternary.Goshawk.minimum`: exact cancellation of the parity mass at arbitrary group size
+* `Ternary.Mannikin.pure_odd`: ordinary odd-window prices on both sides of the singleton dichotomy
+* `Ternary.Ricebird.mask_list`: the global odd-window and mask prices
+* `Ternary.Snowcap.pack_scan`: packing disjoint strips in each parity lane
+* `Ternary.Dawncaller.individual`: the exact signed surplus per group
+* `Ternary.Humminghawk.apart_masks`: vanishing across separated strips
+* `Ternary.Moonbird.exact_lanes`: exact even and odd strip masses
+* `Ternary.Starchaser.free_lane`: the two parity recursions for fitted rows
+* `Ternary.Pitohui.masks`: cancellation against one fitted occurrence
+* `Ternary.Rockthrush.balance`: the signed size of each physical strip
 * `Ternary.Honeybuzzard.three_in_one`: a connected triple of different actual singleton deficit tails
 * `Ternary.Tropicfinch.every_order`: an exact directed reachability obstruction for nested switches
 * `Ternary.Thickknee.sufficient`: the nested three-colour balance rule

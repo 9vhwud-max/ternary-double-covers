@@ -1,0 +1,35 @@
+\clearpage
+\section{The size-free thin clique theorem}\label{app:brushturkey}
+
+\begin{theorem}\label{th:brushturkey}
+Let $A,M$ be ordinary occurrences and masks giving a
+mixed cover. If each ordinary occurrence has at most
+one singleton side and each connected component of
+the ordinary intersection graph is a clique, then
+\[
+           |A|+|M|\ \ge\ 2^d+\mathbf 1_{\{A\ne\varnothing\}} .
+\]
+Moreover, with $b$ ordinary components and $m_0$
+all-pair masks, $|A|+|M|+1\ge 2^d+b+m_0$.
+Neither the number nor the sizes of the components
+are bounded.
+\end{theorem}
+\begin{proof}
+Split the ordinary occurrences into their actual
+intersection components. The mixed equation makes
+each an even group. Each clique covering points
+zero or twice is a panel by the clique characterization.
+Apply Theorem~\ref{th:prinia} and drop $b_0\ge0$ to
+obtain the second inequality. For $b\ge2$ this already
+gives the strict bound. For one component use the
+single-clique strict bound of Appendix~\ref{app:goldcrest}.
+With no ordinary occurrences, the masks mark every
+window at least once and each marks $2^d$ windows.
+\end{proof}
+
+Thus a mixed violation with at most one singleton
+per ordinary occurrence must have a genuine nonclique
+component. The result also applies to exact double
+covers by taking $M$ empty. It does not remove the
+ordinary singleton restriction or settle the case
+of general nonclique components.

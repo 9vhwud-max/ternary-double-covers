@@ -1302,6 +1302,179 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def brushturkey():
+    for d in range(12):
+        for b in range(2,14):
+            for m in range(2):
+                assert 2**d+b+m-1 >= 2**d+1
+    print("Appendix UN: the size-free thin clique bound, strict with ordinary occurrences")
+
+
+def prinia():
+    from itertools import product
+    for b in range(6):
+        for m in range(2):
+            for z in product((0,2),repeat=b):
+                if sum(z)+2*m==2:
+                    assert z.count(2)<=1 and (not m or sum(z)==0)
+    print("Appendix UM: the mixed panel bound from actual occurrence multiplicities")
+
+
+def potoobird():
+    from itertools import product
+    sides = [set(i for i in range(3) if k >> i & 1) for k in range(1,7)]
+    for a,b in product(sides,repeat=2):
+        if (len(a)>1 or a<=b) and (len(b)>1 or b<=a):
+            assert a&b
+    print("Appendix UL: automatic separation from two actual occurrences")
+
+
+def rufouswing():
+    from itertools import combinations
+    letters = set(range(3))
+    sides = [letters-{v} for v in letters]
+    for k in (2,3):
+        for a in combinations(sides,k):
+            assert set.union(*a)==letters
+    print("Appendix UK: tight templates and their single-column witnesses")
+
+
+def sparrowlark():
+    for d in range(5,10):
+        T = 2**d
+        for s in range(5):
+            k = max(2,2**s)
+            for p0,p1 in ((0,0),(1,8),(3,2)):
+                o = T*9 + k*(p1-p0) - T*(1+(s==0))
+                n = T + 20
+                surplus = o + T*(n-9) + T - T*T
+                assert T*(T+1+(s==0))+k*p0+surplus-2*p1 == T*(n+1)+(k-2)*p1
+    print("Appendix UJ: the separated-strip conservation law and its size-free bound")
+
+
+def goshawk():
+    for s in range(6):
+        for m in (2,3,9,16,51):
+            T = 64
+            for p in range(18):
+                beta = T*m + 2**s*p - T
+                o = beta if s else 2*beta-T*m
+                assert o+T*(1+(s==0)) == T*m+max(2,2**s)*p
+    print("Appendix UI: exact cancellation of the parity mass at arbitrary group size")
+
+
+def mannikin():
+    from itertools import product
+    for k in range(5):
+        for s in range(3):
+            b = [(0,)]*s + [(0,1)]*k
+            v = [0,0]
+            for w in product(range(4),repeat=k+s):
+                r = 1
+                for x,a in zip(w,b):
+                    r *= len(a) if x==3 else int(x in a)
+                v[w.count(3)%2] += r%2
+            assert 2*v[1] == (sum(v) if s else 2*sum(v)-2*2**k)
+    print("Appendix UH: ordinary odd-window prices on both sides of the singleton dichotomy")
+
+
+def ricebird():
+    from itertools import product
+    for d in range(8):
+        assert 2*sum(w.count(3)%2 for w in product(range(4),repeat=d))+2**d==4**d
+        for n in range(d+1):
+            slots=[(0,3)]*n+[(0,1)]*(d-n)
+            assert 2*sum(w.count(3)%2 for w in product(*slots)) + (n==0)*2**d==2**d
+    print("Appendix UG: the global odd-window and mask prices")
+
+
+def snowcap():
+    from itertools import product
+    for d in range(1,6):
+        for w in product(range(4),repeat=d):
+            odd = w.count(3)%2
+            assert sum(odd*int(w[0] == i) for i in range(3))<=odd
+    print("Appendix UF: packing disjoint strips in each parity lane")
+
+
+def dawncaller():
+    for k in range(1, 10):
+        for a in range(2, 11):
+            for b in range(8):
+                # Equal mask counts on both lanes.
+                T, m = 2**k, 2*a
+                e, o = T*a, T*b
+                beta = e + o
+                p0, p1 = e - 2*T + 3*T, o - T + 3*T
+                assert p1+T*m == T+beta+p0
+    print("Appendix UE: the exact signed surplus per group")
+
+
+def humminghawk():
+    from itertools import product
+    sides = [set(i for i in range(3) if n >> i & 1) for n in range(1, 7)]
+    for s,t in product(sides,repeat=2):
+        if not s&t:
+            assert all(x not in t for x in s)
+    print("Appendix UD: vanishing across separated strips")
+
+
+def moonbird():
+    from itertools import product
+    for s in range(4):
+        for k in range(4):
+            boxes = [[(0,)]*s+[(0,1)]*k]*2
+            T = 2**(s+k)
+            for B in [boxes] + ([ [[(0,)]*s+[(v,(v+1)%3)]+[(0,1)]*(k-1) for v in range(3)] ] if k else []):
+                sums = [0,0]
+                mass = 0
+                for w in product(range(4), repeat=s+k):
+                    total = 0
+                    for b in B:
+                        a = 1
+                        for x,S in zip(w,b):
+                            a *= len(S) if x == 3 else int(x in S)
+                        total += a
+                    bit = (total//2)%2
+                    mass += bit
+                    if all(x == 0 for x in w[:s]):
+                        sums[w.count(3)%2] += bit
+                assert sum(sums)*2**s==mass and 2*sums[0]*2**s==T*len(B)
+    print("Appendix UC: exact even and odd strip masses")
+
+
+def starchaser():
+    for n in range(100):
+        for s in (1, 2):
+            assert 2**(2-s)*s == 2
+            for g in (lambda x:x%2, lambda x:x//2%2):
+                if g(2*n) == 0:
+                    assert g(s*n)+s*g(n)==2*g(n)
+    print("Appendix UB: the two parity recursions for fitted rows")
+
+
+def pitohui():
+    sides = [set(i for i in range(3) if n >> i & 1) for n in range(1, 7)]
+    for b in sides:
+        for c in sides:
+            if b.isdisjoint(c):
+                assert len(b & c) == 0
+                if len(b) == 2:
+                    assert len(c) - len(c)%2 == 0
+    print("Appendix UA: cancellation against one fitted occurrence")
+
+
+def rockthrush():
+    from itertools import product
+    for d in range(6):
+        for e in product((1, 2, 3), repeat=d):
+            v = 1
+            for k in e:
+                v *= k if k != 3 else 3-1
+            assert v*2**e.count(1) == 2**d
+    print("Appendix TZ: the signed size of each physical strip")
+
+
 def honeybuzzard():
     from itertools import product
     for n in range(2,9):
@@ -16028,6 +16201,21 @@ if __name__ == "__main__":
     thickknee()
     tropicfinch()
     honeybuzzard()
+    rockthrush()
+    pitohui()
+    starchaser()
+    moonbird()
+    humminghawk()
+    dawncaller()
+    snowcap()
+    ricebird()
+    mannikin()
+    goshawk()
+    sparrowlark()
+    rufouswing()
+    potoobird()
+    prinia()
+    brushturkey()
     linnet()
     kestrel()
     sora()

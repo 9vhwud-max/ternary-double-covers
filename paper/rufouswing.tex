@@ -1,0 +1,34 @@
+\clearpage
+\section{Fixing the common pairs of a panel}\label{app:rufouswing}
+
+A panel is a list with each column consisting either
+of pairs or of one and the same singleton. A fitting
+template for a panel is called tight if, in each free
+slot, every letter belongs to at least one occurrence
+of the panel. The occurrence may depend on the
+letter and on the slot.
+
+\begin{lemma}\label{lem:rufouswing}
+Every panel has a tight template $E$. For each
+occurrence $c$ of that panel, $s(E)$ equals the number
+of singleton sides of $c$. In every slot of a nonempty
+panel, each actual letter allowed there by the strip
+is hit by some occurrence.
+\end{lemma}
+\begin{proof}
+Fix every constant column, including a common pair.
+A nonconstant column consists of pairs. If one of
+the three letters were never hit there, all pairs
+would have to omit that same letter, contradicting
+nonconstancy. Declare exactly these nonconstant
+columns free. This gives tightness. All singleton
+slots are fixed, and every other slot uses pairs.
+For the last assertion only the fixed slots remain
+to check: any occurrence works there.
+\end{proof}
+
+The construction needs no choice of an order common
+to different groups. Nor does tightness claim that
+several prescribed letters in different free slots
+are hit by one occurrence. We use it below for at
+most one such prescription per group.

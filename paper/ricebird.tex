@@ -1,0 +1,35 @@
+\clearpage
+\section{Global price of a mask on odd windows}\label{app:ricebird}
+
+For a mask list $M$ let $m_0$ count its all-pair
+occurrences. No restriction is imposed on the other
+masks. Keep $L_t$ for the unrestricted parity tests.
+
+\begin{lemma}\label{lem:ricebird}
+The size of the odd lane and its total mask payment
+are given by
+\[
+      2 L_1(1)+T=T^2,\qquad
+      2 L_1\Big(\sum_{c\in M}m_c\Big)+Tm_0=T|M|.
+\]
+\end{lemma}
+\begin{proof}
+The two lane sizes sum to $4^d=T^2$, and their
+difference is $T$ by Lemma~\ref{lem:rockthrush}
+on the completely free template.
+
+A pair marks its two letters and not the star. Hence
+a box with pairs only contributes no odd marks. Any
+other box has a singleton coordinate. In that slot
+its marked symbols are the singleton letter and the
+star. Exchanging these two symbols pairs its even and
+odd marks bijectively. There are $T$ marks in all,
+so twice its odd contribution is exactly $T$.
+Sum over occurrences.
+\end{proof}
+
+This calculation is independent of the number and
+geometry of the ordinary groups. In particular an
+all-pair mask is not charged even once in the next
+odd-lane count. The correction is integral also for
+the empty list and for dimension zero.

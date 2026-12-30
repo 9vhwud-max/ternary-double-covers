@@ -1,0 +1,38 @@
+\clearpage
+\section{Row calculus for strip tests}\label{app:starchaser}
+
+For a list $C$ fitting $E$ let $H_g(C)(w)$ be $g$ of
+the total trace volume in $w$. Write $R$ for the list
+with first coordinates deleted and $C_a$ for its
+sublist retained at the actual letter $a$. Use $E'$
+for the tail template and $g_2(n)=g(2n)$.
+
+\begin{lemma}\label{lem:starchaser}
+For a fixed first side $S$ and either parity $t$,
+\[
+ 2^{s(E)}L_t(E,H_g(C))=
+  2\cdot 2^{s(E')} L_t(E',H_g(R)).
+\]
+If $g(0)=0$ and $H_{g_2}(R)=0$, then the unrestricted
+sum of $H_g(C)$ is twice the unrestricted sum of
+$H_g(R)$. In a free first slot,
+\[
+ L_t(E,H_g(C))=L_{1-t}(E',H_{g_2}(R))
+       +\sum_{a=0}^2L_t(E',H_g(C_a)).
+\]
+\end{lemma}
+\begin{proof}
+On a fixed side all $|S|$ retained letters see the
+same tail, and $2^{s(E)-s(E')}|S|=2$. In the
+unrestricted sum a singleton contributes both a
+letter and a star. A pair contributes its two letters;
+its star sees the doubled trace and contributes zero
+by hypothesis. In a free slot, the first star doubles
+every trace and flips the parity. Actual letters retain
+precisely the corresponding slices.
+\end{proof}
+
+All these tails fit $E'$. The property of covering
+points zero or twice passes to each letter slice,
+and to $R$ in a fixed slot. We do not infer it for
+the unsliced row after a free slot.

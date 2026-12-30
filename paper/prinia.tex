@@ -1,0 +1,41 @@
+\clearpage
+\section{Realizing the strip estimates in an actual mixed cover}\label{app:prinia}
+
+Call an ordinary list thin if each occurrence has at
+most one singleton side. Nonemptiness and evenness
+of the groups below concern occurrences, not
+distinct box types.
+
+\begin{theorem}\label{th:prinia}
+Let the ordinary occurrences of a mixed cover be
+partitioned into nonempty groups with even point
+multiplicities, each a panel. Suppose the ordinary
+list is thin. For $b$ groups, of which $b_0$ consist
+entirely of all-pair boxes, and $m_0$ all-pair masks,
+\[
+                 n+1\ \ge\ 2^d+b+b_0+m_0 .
+\]
+No separation or order hypothesis is required.
+\end{theorem}
+\begin{proof}
+Each group covers its support twice, since even
+positive multiplicity in the ordinary list cannot
+exceed two. If two groups met at a point, one
+would account for both required occurrences while
+the other contributed at least one more. Thus the
+groups are pairwise apart.
+
+Choose a tight template for each panel, using
+Lemma~\ref{lem:rufouswing}. Nonemptiness lets us read
+its singleton count from any actual occurrence,
+so that thinness gives at most one. By
+Theorem~\ref{th:potoobird} the templates have
+pairwise disjoint strips. Theorem~\ref{th:sparrowlark}
+now applies.
+\end{proof}
+
+In particular the masks may themselves have many
+singleton columns. They need not be grouped or even
+meet the same selection of ordinary strips. Their
+all-pair correction enters only through the global
+odd-window count.

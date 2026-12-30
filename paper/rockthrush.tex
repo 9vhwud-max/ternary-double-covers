@@ -1,0 +1,40 @@
+\clearpage
+\section{Two parity tests on a physical strip}\label{app:rockthrush}
+
+We return to a mixed cover by ordinary boxes and masks.
+Write $T=2^d$. A template $E$ specifies in each column
+either a fixed proper side or a free pair, as in
+Appendix~\ref{app:flycatcher}. Let $s(E)$ be the number
+of fixed singletons. Use the following different set of
+test windows:
+\[
+ G_E=\{w:\ w_i\text{ is a letter in }E_i
+              \text{ at every fixed slot }i\}.
+\]
+Thus all four symbols are allowed at each free slot;
+not even a fixed singleton allows a star.
+Write $L_t(E,h)$ for the sum of $h(w)$ on $G_E$ with
+the number of stars congruent to $t$ modulo two.
+For later use put $[h]_E=L_0(E,h)-L_1(E,h)$.
+
+\begin{lemma}\label{lem:rockthrush}
+Each test is a nonnegative linear functional. They
+have disjoint supports and
+\[
+                 2^{s(E)}[1]_E=T .
+\]
+\end{lemma}
+\begin{proof}
+At a letter the required parity stays the same, and
+at a star it switches. Hence the signed difference
+multiplies by $3-1$ at a free slot, by $2$ at a fixed
+pair and by $1$ at a fixed singleton. The zero-dimensional
+test has one even window. This proves the formula.
+\end{proof}
+
+We keep the two sums separate in Lean. In particular,
+a signed identity can be turned into a one-sided estimate
+using only the nonnegativity of its unused lane. The
+choice of fixed pair slots costs nothing in the signed
+mass; it will be important for preventing charges to
+the same window.

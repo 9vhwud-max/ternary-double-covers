@@ -1,0 +1,41 @@
+\clearpage
+\section{The signed surplus of an individual group}\label{app:dawncaller}
+
+Partition the ordinary list into nonempty groups $C$
+covering points zero or twice. Assume each fits its
+assigned template $E_C$ and these templates have
+pairwise disjoint physical strips. Define
+\[
+ Q=\sum_C b_C+\sum_{c\in M}m_c,\qquad P=Q-1 .
+\]
+The mixed equation gives $Q(w)\ge1$ at every window,
+so no truncation occurs in this definition. Let
+$p_t(C)=L_t(E_C,P)$ and $s_C=s(E_C)$.
+
+\begin{theorem}\label{th:dawncaller}
+Every group has the exact local surplus law
+\[
+   2^{s_C}p_1(C)+T|C|
+       = T+\beta(C)+2^{s_C}p_0(C).
+\]
+In particular the odd lane alone must contain at
+least $2^{-s_C}(T+\beta(C)-T|C|)$ units of surplus.
+\end{theorem}
+\begin{proof}
+Test $Q=1+P$ on the strip of $C$. All other ordinary
+groups vanish by Lemma~\ref{lem:humminghawk}.
+All masks cancel in the signed difference by
+Lemma~\ref{lem:pitohui}. Therefore
+\[
+ [b_C]_{E_C}=[1]_{E_C}+p_0(C)-p_1(C).
+\]
+Multiply by $2^{s_C}$ and substitute
+Lemma~\ref{lem:rockthrush} and
+Theorem~\ref{th:moonbird}. Nonnegativity of $p_0(C)$
+gives the bound.
+\end{proof}
+
+The two strip counts are from the same cover.
+The bound is useful precisely when the ordinary
+parity mass is large relative to the number of boxes:
+increasing that mass forces additional surplus.

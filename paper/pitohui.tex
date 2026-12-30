@@ -1,0 +1,35 @@
+\clearpage
+\section{A cancellation test against one actual occurrence}\label{app:pitohui}
+
+For a proper box $c$ write $m_c(w)$ for its mark, the
+parity of the trace volume on $w$. A box fits a template
+if all its fixed sides agree and it uses pairs in the
+free slots.
+
+\begin{lemma}\label{lem:pitohui}
+If $b$ fits $E$ and $c$ is physically disjoint from
+$b$, then $[m_c]_E=0$. The same identity holds for
+the sum of marks of any list of boxes missing $b$.
+\end{lemma}
+\begin{proof}
+The mark factors into its one-column marks. On a fixed
+column with prescribed side $S$, the local factor in
+the signed test is $|S\cap c_i|$. On a free column the
+factor is
+\[
+       |c_i|-(|c_i|\bmod 2)
+       =\begin{cases}0&\text{for a singleton},\\
+                       2&\text{for a pair}.\end{cases}
+\]
+If no factor is zero, choose a common letter in each
+fixed slot. In every free slot both sides are pairs in
+a three-letter alphabet, so choose a common letter
+there as well. Their product belongs to $b\cap c$,
+a contradiction. The list version follows by addition.
+\end{proof}
+
+In particular every mask in a mixed cover qualifies
+as soon as even one ordinary occurrence fits the
+template. A mask need not avoid the entire strip, and
+a single physical overlap test is sufficient for its
+two restricted mark totals to cancel.

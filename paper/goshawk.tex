@@ -1,0 +1,36 @@
+\clearpage
+\section{Combining the two prices without a bound on group size}\label{app:goshawk}
+
+Keep the separated strip hypotheses of
+Theorem~\ref{th:dawncaller}. Define
+\[
+ w_C=1+\mathbf 1_{\{s_C=0\}},\qquad
+ k_C=\max(2,2^{s_C}),\qquad o_C=2L_1(b_C).
+\]
+
+\begin{theorem}\label{th:goshawk}
+For each nonempty group $C$,
+\[
+ o_C+T w_C+k_Cp_0(C)=T|C|+k_Cp_1(C).
+\]
+The same equality holds summed over an arbitrary
+sublist of the groups without repetitions.
+\end{theorem}
+\begin{proof}
+If $s_C>0$, the leftmost term is $\beta(C)$ by
+Lemma~\ref{lem:mannikin} and $k_C=2^{s_C}$.
+Use Theorem~\ref{th:dawncaller} directly. If $s_C=0$,
+we have $o_C=2\beta(C)-T|C|$. Double the local
+identity and subtract $T|C|$ on both sides. This gives
+the claimed equality with $w_C=k_C=2$. Add the
+individual equalities, keeping the original cover
+in the definition of each surplus.
+\end{proof}
+
+In both cases $\beta(C)$ has disappeared from the
+account. Thus the size of an individual group need
+not be bounded to use this identity. In particular a
+large parity mass by itself is not a loss when the
+same group is also required to produce surplus on its
+own strip. The only increase in the coefficient of
+that surplus above two occurs for $s_C\ge2$.

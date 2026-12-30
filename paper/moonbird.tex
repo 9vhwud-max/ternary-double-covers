@@ -1,0 +1,39 @@
+\clearpage
+\section{How much parity mass survives in each lane?}\label{app:moonbird}
+
+Write $\beta(C)$ for the sum of $b_C(w)$ over all
+windows, where $b_C$ is the second binary digit of the
+total trace volume. Normalize both strip sums by
+$\mathcal L_t(h)=2^{s(E)}L_t(E,h)$.
+
+\begin{theorem}\label{th:moonbird}
+For any list $C$ fitting $E$ and covering points zero
+or twice, with $m=|C|$,
+\[
+ \mathcal L_0(b_C)+\mathcal L_1(b_C)=\beta(C),
+ \qquad 2\mathcal L_0(b_C)=Tm .
+\]
+Consequently $2^{s(E)}[b_C]_E=Tm-\beta(C)$.
+\end{theorem}
+\begin{proof}
+First use the low bit $g(n)=n\bmod 2$. For any fitting
+list, its normalized even sum is the unrestricted
+sum and its odd sum is zero. Indeed, in the recursion
+of Lemma~\ref{lem:starchaser} the free star vanishes,
+and fixed slots multiply the normalized and unrestricted
+sums by two. This proves the assertion by induction.
+
+Now take $g(n)=\lfloor n/2\rfloor\bmod 2$. In dimension
+zero twice the bit equals the length. At a fixed slot
+the row still covers zero or twice, so the low bit
+of each total trace vanishes. The deletion rule applies
+to all three sums. At a free slot the star sends $g$
+to the low bit of the row and switches lanes. Hence
+it contributes to the normalized odd lane alone,
+by exactly its unrestricted mass. Apply induction at
+the three letters and use $\sum_a |C_a|=2m$ to get
+the second identity.
+\end{proof}
+
+This computes both sums without assuming the row
+after a free star is itself even.

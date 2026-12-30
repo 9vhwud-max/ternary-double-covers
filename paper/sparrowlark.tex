@@ -1,0 +1,41 @@
+\clearpage
+\section{A conservation law for separated groups}\label{app:sparrowlark}
+
+Under the hypotheses of Theorem~\ref{th:dawncaller},
+write $n=\sum_C|C|+|M|$, $b$ for the group count,
+$b_0$ for the number with no singleton slots,
+$m_0$ for the all-pair mask count, and
+\[
+        U=L_1(P)-\sum_C p_1(C)\ge0 .
+\]
+Use $k_C=\max(2,2^{s_C})$ as before.
+
+\begin{theorem}\label{th:sparrowlark}
+In any dimension,
+\begin{align*}
+ &T(T+b+b_0+m_0)+\sum_C k_C p_0(C)+2U\\
+ &\hspace{20mm}=T(n+1)+\sum_C (k_C-2)p_1(C).
+\end{align*}
+If every group has at most one singleton slot, then
+\[
+                      n+1\ge T+b+b_0+m_0 .
+\]
+There is no restriction on the masks.
+\end{theorem}
+\begin{proof}
+The unrestricted odd budget obtained from $Q=1+P$
+by Lemma~\ref{lem:ricebird} reads
+\[
+  \sum_C o_C+T|M|+T=T^2+Tm_0+2L_1(P).
+\]
+Eliminate $\sum_C o_C$ by Theorem~\ref{th:goshawk}.
+After collecting $2\sum_C p_1(C)$ with $2L_1(P)$,
+the remaining terms give the displayed identity.
+Lemma~\ref{lem:snowcap} guarantees $U\ge0$. For
+$s_C\le1$ the final sum on the right is zero.
+Drop nonnegative terms on the left and cancel $T$.
+\end{proof}
+
+The only debit above $T(n+1)$ now has an explicit
+location: odd windows inside the strips of groups
+with at least two singleton slots.

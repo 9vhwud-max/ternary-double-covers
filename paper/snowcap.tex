@@ -1,0 +1,32 @@
+\clearpage
+\section{All strips spend the same parity budget}\label{app:snowcap}
+
+Let $L_t(h)$ without a template denote the unrestricted
+sum of $h(w)$ over windows with star parity $t$. This
+is the test obtained by taking every slot free.
+
+\begin{lemma}\label{lem:snowcap}
+For separated assigned templates, either $t$ and every
+nonnegative integer-valued $h$,
+\[
+             \sum_C L_t(E_C,h)\ \le\ L_t(h).
+\]
+In particular $\sum_C p_1(C)\le L_1(P)$ under the
+hypotheses of Theorem~\ref{th:dawncaller}.
+\end{lemma}
+\begin{proof}
+The local parity indicator is exactly the product
+of the strip indicator with the global parity
+indicator. Indeed, the fixed slots never carry stars.
+The sum of strip indicators is at most one at every
+window by separation. Multiply this bound by the
+common parity indicator and $h(w)$, and sum over
+windows. The second assertion uses $P\ge0$.
+\end{proof}
+
+One could instead compare the sum of the local odd
+surpluses with the entire surplus, ignoring the parity
+of the windows used. That would spend the even
+surplus on obligations which can only be paid at odd
+windows. We retain the restriction to a single lane,
+including for groups whose free slots are different.

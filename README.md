@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意个、任意大的薄团分量都可排除](Ternary/BrushturkeyBound.lean)**：对混合覆盖，只要每个普通盒至多有一个单元素侧，且普通盒相交图的每个连通分量都是团，就有 `|A|+|M| ≥ 2^d`，普通盒非空时至少为 `2^d+1`。不限制掩码，也不要求各团的单元素侧同轴、同色或有共同消元顺序。证明在同一批奇星窗口上结算所有分量，而不是逐团估计奇偶质量。尚未涵盖一般非团分量或多个单元素侧的情形。[精确守恒式](paper/sparrowlark.tex) · [自动分离](Ternary/PotoobirdMeet.lean) · [主定理](paper/brushturkey.tex)
+
 **[把三色短缺连在同一区域内](Ternary/HoneybuzzardJoint.lean)**：在最低维混合反例的任意坐标，任排三个字母，三个不同的短缺尾盒不能彼此孤立。换色图只在两个尾盒实际相交、指定两色的权重差严格异号时连边。新证明给出了六种顺序都必须存在的双层有向路径，抽出同一中间短缺尾盒，把三色联系起来。另有两份低维覆盖的精确费用公式。这是必要条件，**尚未排除所有路径同时存在**。[精确费用](paper/flyrobin.tex) · [双层判定](Ternary/TropicfinchOrders.lean) · [共同见证](paper/honeybuzzard.tex)
 
 **[最低维反例的三色分离定理](Ternary/ForestfinchTriad.lean)**：若混合下界在某个维数第一次失效，则对每个坐标，三个字母必须各有一个不同的实际尾盒，使该色单元素侧的总权重严格超过其他两色单元素侧的权重之和，再加上缺该色双元素侧总权重的两倍。更一般地，在任意布尔分块上先按完整投影消去；要么出现净负类，要么 `2^d + ΣW ≤ n + ΣJ`。这允许不同子块互相补偿，**还不能推出无条件下界**。[联合补偿](paper/quelea.tex) · [跨块见证](Ternary/NestingbirdCut.lean) · [三色分离](paper/forestfinch.tex)
@@ -59,6 +61,66 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意多、任意大的单单元素侧团分量（[附录 UN](paper/brushturkey.tex)）
+
+若每个普通盒至多有一个单元素侧，普通盒相交图的每个连通分量都是团，那么混合费用至少为 `2^d`，普通盒非空时至少为 `2^d+1`。团数及每团盒数不设上限，掩码不设限制。仍未解决任意非团分量和多单元素侧的情形。[分量归约](Ternary/BrushturkeyComponents.lean) · [最终定理](Ternary/BrushturkeyBound.lean)
+
+## 从真实混合覆盖推出全局补偿（[附录 UM](paper/prinia.tex)）
+
+普通盒分成非空偶重组，各组每列或全为双元素侧，或为共同的单元素侧。若每个普通盒至多有一个单元素侧，真实点重数强制不同组分离。无需假设各组共用坐标顺序，掩码仍然任意。[组间不交](Ternary/PriniaApart.lean) · [混合下界](Ternary/PriniaPanels.lean)
+
+## 两个实际见证强制条带分离（[附录 UL](paper/potoobird.tex)）
+
+若两条带相交，从第一组选出一个盒子命中第二组唯一可能的单元素侧，再反向独立选择另一个盒子。剩余列都是两个双元素侧，必相交，故这两个实际盒子相交。不需要两组单元素侧同轴或同色。[选择](Ternary/PotoobirdDemand.lean) · [自动分离](Ternary/PotoobirdMeet.lean)
+
+## 把共同双元素侧也固定下来（[附录 UK](paper/rufouswing.tex)）
+
+对每一组，固定所有常量列，其余列必由双元素侧组成且合起来覆盖三个字母。每个盒子的单元素侧数由模板精确记录。这里不假设任意多个自由列上的指定字母都能同时命中。[构造条件](Ternary/RufouswingSlot.lean) · [存在性](Ternary/RufouswingTight.lean)
+
+## 分离条带的全局补偿恒等式（[附录 UJ](paper/sparrowlark.tex)）
+
+令 `b` 为组数，`b₀,m₀` 分别为全双元素组数及掩码数，`n` 为混合费用。若每组至多一个固定单元素槽，则 `n+1≥2^d+b+b₀+m₀`。对任意多单元素槽的分离族，给出了保留额外费用的精确等式。[全局计数](Ternary/SparrowlarkBudget.lean) · [守恒式](Ternary/SparrowlarkConservation.lean)
+
+## 不再给组大小设上限（[附录 UI](paper/goshawk.tex)）
+
+全局奇星定价和局部条带守恒式相加后，整个 `β(C)` 消去，不需要按盒数枚举奇偶质量。只有至少两个固定单元素侧时，局部盈余的系数才会超过二。[单组](Ternary/GoshawkItem.lean) · [任意子族](Ternary/GoshawkAccounts.lean)
+
+## 零个与正数个固定单元素侧的区别（[附录 UH](paper/mannikin.tex)）
+
+若有共同单元素侧，实字母与星号可互换，故任何在零点取零的迹统计量的全局奇偶质量相等。若没有单元素侧，则二倍奇星质量为 `2β(C)-T|C|`。[换位](Ternary/MannikinSwitch.lean) · [两种费用](Ternary/MannikinGlobal.lean)
+
+## 全局奇星窗口的掩码费用（[附录 UG](paper/ricebird.tex)）
+
+奇星窗口共有 `(T²−T)/2` 个。全双元素掩码在其上不作标记，其他掩码恰标记 `T/2` 个。后面的全局费用保留这项差别。[窗口数](Ternary/RicebirdGlobal.lean) · [掩码费用](Ternary/RicebirdPrice.lean)
+
+## 所有局部费用共用同一条奇偶通道（[附录 UF](paper/snowcap.tex)）
+
+条带内的星号奇偶就是窗口自身的奇偶。只要条带分离，所有组的奇星盈余之和便不超过全局奇星盈余，而不必动用偶星盈余。[逐窗不重用](Ternary/SnowcapLamps.lean) · [联合求和](Ternary/SnowcapPacking.lean)
+
+## 逐组守恒式（[附录 UE](paper/dawncaller.tex)）
+
+令 `Q` 为各普通组的奇偶位与掩码标记数之和、`P=Q-1`。物理条带两两分离时，每组内奇星窗口的盈余减去偶星窗口的盈余，恰为 `(T+β(C)-T|C|)/2^s`。这是同一覆盖内的精确等式。[消去其他组](Ternary/DawncallerIsolate.lean) · [局部定理](Ternary/DawncallerSpare.lean)
+
+## 条带分离消除普通盒交叉项（[附录 UD](paper/humminghawk.tex)）
+
+若另一组的某个盒子在本条带有正迹，保留所有实字母，必要时将星号改成真实字母，就同时落在两条带上。分离时另一组在整条带的迹恒为零；掩码用符号抵消处理。[构造](Ternary/HumminghawkIntersect.lean) · [消去](Ternary/HumminghawkMiss.lean)
+
+## 两条奇偶通道的精确质量（[附录 UC](paper/moonbird.tex)）
+
+对符合模板的部分二重覆盖，乘上 `2^s` 后，两条通道的质量之和是总奇偶质量，偶通道的两倍恰为 `2^d · |C|`。奇通道由此唯一确定。[低位归纳](Ternary/MoonbirdBottom.lean) · [精确公式](Ternary/MoonbirdTwo.lean)
+
+## 固定槽与自由槽递归（[附录 UB](paper/starchaser.tex)）
+
+固定槽可整列删除，符号归一化后得到因子二。自由槽的三个实字母保留子列，星号则把迹总量加倍并切换奇偶性。没有假定自由槽整列删除后仍是部分二重覆盖。[继承条件](Ternary/StarchaserFit.lean) · [递归式](Ternary/StarchaserTests.lean)
+
+## 一个真实盒子足以抵消掩码的符号和（[附录 UA](paper/pitohui.tex)）
+
+只要一个普通盒子符合模板，每个掩码与它不交，因而在相应条带上两种星号奇偶的标记数相同。并未要求掩码不进入条带。[逐槽计算](Ternary/PitohuiPort.lean) · [列表抵消](Ternary/PitohuiMasks.lean)
+
+## 物理条带上的正负奇偶检验（[附录 TZ](paper/rockthrush.tex)）
+
+固定槽只取侧内的真实字母，自由槽仍容许四种符号。按星号数的奇偶分成两组，若固定单元素槽有 `s` 个，两组的基数差恰为 `2^(d-s)`。固定双元素槽不损失这一差值。[条带](Ternary/RockthrushStrip.lean) · [精确计数](Ternary/RockthrushBalance.lean)
 
 ## 三色短缺同时出现在同一连通区域（[附录 TY](paper/honeybuzzard.tex)）
 
@@ -3373,7 +3435,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17567 个声明的公理依赖。15034 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，536 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1161 个仅用 `propext`，12 个仅用 `Quot.sound`，652 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17652 个声明的公理依赖。15103 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，540 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1170 个仅用 `propext`，12 个仅用 `Quot.sound`，655 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3400,6 +3462,36 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix UN](paper/brushturkey.tex) proves the [size-free thin clique theorem](Ternary/BrushturkeyBound.lean), strict for a nonempty ordinary family.
+
+[Appendix UM](paper/prinia.tex) obtains [the mixed panel bound without a separate separation hypothesis](Ternary/PriniaPanels.lean).
+
+[Appendix UL](paper/potoobird.tex) proves [automatic separation by selecting two actual occurrences](Ternary/PotoobirdMeet.lean).
+
+[Appendix UK](paper/rufouswing.tex) constructs [tight templates by recording all constant columns](Ternary/RufouswingTight.lean).
+
+[Appendix UJ](paper/sparrowlark.tex) gives the [separated-strip conservation law and bound](Ternary/SparrowlarkConservation.lean).
+
+[Appendix UI](paper/goshawk.tex) proves [the per-group and summed account identities](Ternary/GoshawkAccounts.lean) without group-size estimates.
+
+[Appendix UH](paper/mannikin.tex) computes the [global odd-lane prices of fitted groups](Ternary/MannikinGlobal.lean).
+
+[Appendix UG](paper/ricebird.tex) computes the [exact odd-lane price of every mask](Ternary/RicebirdPrice.lean).
+
+[Appendix UF](paper/snowcap.tex) proves [joint packing into one common parity lane](Ternary/SnowcapPacking.lean).
+
+[Appendix UE](paper/dawncaller.tex) proves an [exact surplus identity per ordinary group](Ternary/DawncallerSpare.lean).
+
+[Appendix UD](paper/humminghawk.tex) proves [pointwise vanishing in separated strips](Ternary/HumminghawkMiss.lean).
+
+[Appendix UC](paper/moonbird.tex) identifies [the two normalized lane totals](Ternary/MoonbirdTwo.lean) for every fitted partial double.
+
+[Appendix UB](paper/starchaser.tex) gives the [row calculus for the two parity tests](Ternary/StarchaserTests.lean).
+
+[Appendix UA](paper/pitohui.tex) proves [signed cancellation of mask marks](Ternary/PitohuiMasks.lean) from physical disjointness.
+
+[Appendix TZ](paper/rockthrush.tex) computes the [signed mass of physical strips](Ternary/RockthrushBalance.lean).
 
 [Appendix TY](paper/honeybuzzard.tex) links [all three forced deficit tails](Ternary/HoneybuzzardJoint.lean) using a common middle witness.
 
