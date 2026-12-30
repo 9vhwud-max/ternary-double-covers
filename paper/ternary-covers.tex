@@ -57,9 +57,9 @@ and $\liminf_{d\to\infty}d f(d)/2^d\ge3737400/149477$.
 The proof combines two product walks with a cubic count of
 intersecting lines and a second moment at windows meeting
 four or more boxes in one point each.
-If only $O(4^d/d^2)$ windows meet four or more boxes in
-one point each, we obtain $m=\Omega(2^d/d^{4/5})$ by counting
-simultaneous openings with inverse-degree weights.
+For a cover of size $m$ we obtain $m=\Omega(2^d/d^{4/5})$
+if only $O(2^dm/d)$ windows meet four or more boxes in one
+point each, by pricing simultaneous openings on whole lines.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -2000,6 +2000,13 @@ Appendix~\ref{app:whiskerwing} transports weighted matches to one-step pins with
 Appendix~\ref{app:topaza} sums the absent direction before charging a collision.
 Appendix~\ref{app:cloudfinch} converts the weighted moment to a lower bound using an integer cut at the mean scale.
 Appendix~\ref{app:bluecap} proves a fifth-power tradeoff between size and heavy windows.
+Appendix~\ref{app:tigerfinch} moves the price of an entire line inside a resampling sum.
+Appendix~\ref{app:grayhood} recovers a truncated moment by grouping the three children of each request.
+Appendix~\ref{app:tangara} moves clipped match payments without loss along the final direction.
+Appendix~\ref{app:topknot} applies the same clipping to the last direction of a collision.
+Appendix~\ref{app:yellowwing} retains the small-degree contributions in full by staggering the cutoffs.
+Appendix~\ref{app:lackey} absorbs the square in the heavy-window term using the factor twenty bound.
+Appendix~\ref{app:tawnyeye} improves the sparse exponent under the original mark-relative hypothesis.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2195,5 +2202,15 @@ Appendix~\ref{app:bluecap} proves a fifth-power tradeoff between size and heavy 
 \input{topaza.tex}
 \input{cloudfinch.tex}
 \input{bluecap.tex}
+\input{tigerfinch.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{W\Alph{section}}
+\renewcommand{\theHsection}{extW.\arabic{section}}
+\input{grayhood.tex}
+\input{tangara.tex}
+\input{topknot.tex}
+\input{yellowwing.tex}
+\input{lackey.tex}
+\input{tawnyeye.tex}
 \input{verification.tex}
 \end{document}

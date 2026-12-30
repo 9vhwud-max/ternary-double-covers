@@ -1,0 +1,38 @@
+\clearpage
+\section{Clipping the second payment in a collision}\label{app:topknot}
+
+Use the notation of Appendix~\ref{app:tangara} and let
+$Z_*$ be the sum over $z,i,j$ of
+$(\sum_k t_*(i,j,k;z))^2$.
+
+\begin{lemma}\label{lem:topknot}
+The second moment satisfies
+\[
+ 2T_*^2\le d^2 M Z_*,\qquad
+ Z_*\le 50(r+1)d^4 M + 256(r+2)d^5 H .
+\]
+\end{lemma}
+\begin{proof}
+A positive payment still requires two marks at the
+centre, so the first inequality follows by Cauchy--Schwarz.
+
+When a four-axis panel has no heavy site, the product
+of clipped payments is no larger than the original
+product in Appendix~\ref{app:topaza}. There the heavy
+term is zero. When there is such a site, use instead
+\[
+  t_*(i,j,k;z)t_*(i,j,l;z)\le d\,b_l(z)H_{ijkl}(z).
+\]
+Here it is important to use the price of the last
+direction $l$ and not just the bound $b_l\le d$.
+This works also on the diagonal. Summing the displayed
+term costs at most $256(r+2)d^5H$ by
+Appendix~\ref{app:tigerfinch}. For the remaining
+charges use the original argument, with $R=r+1$.
+This gives the first term of the upper bound on $Z_*$.
+\end{proof}
+
+Thus one and the same clipping rule reduces the heavy
+terms at two different levels. The first uses $b_k$
+when producing a pin, the second $b_l$ when opening the
+same line twice.

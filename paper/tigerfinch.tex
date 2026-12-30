@@ -1,0 +1,46 @@
+\clearpage
+\section{Moving prices through a heavy panel}\label{app:tigerfinch}
+
+The price $f_x$ of Appendix~\ref{app:cloudfinch}
+is attached to a single site. This prevents us from
+summing a direction before paying for the heavy term:
+the resampling that produces the heavy site also
+changes the price. Instead let $B_k(x)$ be the largest
+degree among the three letter children of $x[k\gets *]$.
+For the same function $q$ and cutoff $r$ define
+\[
+ b_k(x)=q(B_k(x))
+     [\,x[k\gets *]\text{ requests }k\,].
+\]
+The right hand side is independent of $x_k$. In
+particular, it defines a price even at the star parent.
+
+\begin{lemma}\label{lem:tigerfinch}
+For every $x$ we have $\sum_k b_k(x)\le(r+2)d$.
+If $F$ is any nonnegative integer function and
+$\mathcal E_k F$ denotes the sum after replacing
+slot $k$ by each of the four possible symbols, then
+\[
+ \sum_k\sum_x b_k(x)\mathcal E_k F(x)
+             \le4(r+2)d\sum_x F(x).
+\]
+\end{lemma}
+\begin{proof}
+On letter axes $b_k(x)\le q(A_x)a_k(x)$, since $q$
+is nonincreasing and $B_k(x)\ge A_x$. The sum
+of these costs is at most $(r+1)d$. On all star axes
+together at most one request is made at $x$, costing
+at most $d$. For the second claim, move $b_k$ inside
+$\mathcal E_k$ and sum first over $x$.
+\end{proof}
+
+Denote by $H_{i_1\ldots i_t}(x)$ the number of heavy
+windows reached by resampling these slots, counting
+all $4^t$ choices with multiplicity. Applying the lemma
+to the count before the last resampling gives
+\begin{align*}
+ \sum_{x,i,j,k} b_k(x) H_{ijk}(x)&\le64(r+2)d^3 H,\\
+ \sum_{x,i,j,k,l} b_l(x) H_{ijkl}(x)&\le256(r+2)d^4 H .
+\end{align*}
+Indeed resampling a fixed list of $s$ slots multiplies
+total mass by $4^s$. No distinctness of the axes is needed.

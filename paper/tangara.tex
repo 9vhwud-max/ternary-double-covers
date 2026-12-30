@@ -1,0 +1,43 @@
+\clearpage
+\section{Clipping the last direction of a match}\label{app:tangara}
+
+Use $f_x=q(A_x)$ in the payments $t(i,j,k;z)$ of
+Appendix~\ref{app:whiskerwing}. With the common prices
+of Appendix~\ref{app:tigerfinch} write
+\[
+ t_*(i,j,k;z)=\min\{b_k(z),t(i,j,k;z)\},
+ \qquad T_*=\sum_{i,j,k,z}t_*(i,j,k;z).
+\]
+
+\begin{lemma}\label{lem:tangara}
+In dimension $d\ge1$ we have
+\[
+              S_*\le42d^3 M+128(r+2)d^3 H+8T_* .
+\]
+\end{lemma}
+\begin{proof}
+At a site $x$ and for a receipt in direction $k$,
+let $a$ and $b$ count the two colour classes of all
+receipts relative to $k$. Use
+\[
+          b_k(x) A_x^2\le2 b_k(x)(a^2+b^2).
+\]
+This colours the last direction too; in particular
+we have not assumed the three indices distinct.
+After summing, repetitions cost at most $6d^3M$.
+Charges for missing cleanliness cost at most
+$36d^3 M$, as in Lemma~\ref{lem:whiskerwing}.
+
+If there is a heavy window in the three-axis panel,
+bound the match charge by $b_k(x)H_{ijk}(x)$
+before the factor two. Summing now gives the
+heavy term of the lemma by Appendix~\ref{app:tigerfinch}.
+
+Otherwise a clean panel gives a pin in one of
+the two orientations at $z$ differing from $x$
+only at $k$. The original payment there covers
+$f_x\ge b_k(x)$. The clip still covers the full cost
+$b_k(x)$, since $b_k(z)=b_k(x)$. A fixed payment
+has at most two incoming letters and two orientations
+to pay for. This gives the last term.
+\end{proof}

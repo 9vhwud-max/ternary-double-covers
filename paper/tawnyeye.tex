@@ -1,0 +1,45 @@
+\clearpage
+\section{Four fifths on the full sparse range}\label{app:tawnyeye}
+
+For an exact double cover of size $m$ in dimension
+$d\ge1$ let $W=4^d$, $M=2^dm$, and let $H$ count
+the windows with at least four marks.
+
+\begin{theorem}\label{th:tawnyeye}
+For every such cover,
+\[
+               \boxed{W^5\le2d^4M^5+16d^5M^4 H .}
+\]
+Consequently, for nonnegative rational $a$,
+\[
+ dH\le aM\quad\Longrightarrow\quad
+             (2^d)^5\le (2+16a)d^4m^5.
+\]
+Conversely, for a nonnegative integer $u$,
+\[
+   dm\le u2^d,\quad d\ge4u^5
+          \quad\Longrightarrow\quad M\le32u^5 H .
+\]
+\end{theorem}
+\begin{proof}
+If $W\le128M$, use Appendix~\ref{app:lackey}.
+Otherwise set $t,s,r$ as there. Square
+$106dW^3\le M^2 S_*$ from Lemma~\ref{lem:yellowwing},
+apply Lemma~\ref{lem:lackey}, and cancel $106^2d^2 W$.
+This proves the first display. Substitute $dH\le aM$
+and divide by $(2^d)^5$ for the second.
+Finally $dM\le uW$ gives
+\[
+           dM\le 2u^5 M+16d u^5 H
+\]
+after taking fifth powers and cancelling $d^4 M^4$.
+The last assertion follows.
+\end{proof}
+
+Thus $m=\Omega(2^d/d^{4/5})$ under $H=O(M/d)$,
+the same hypothesis as for the $5/6$ exponent in
+Appendix~\ref{app:brant}. The estimate also interpolates:
+if $H=O(M/d^\delta)$ with $0\le\delta\le1$, the
+resulting exponent is $1-\delta/5$.
+The unrestricted conjecture does not follow:
+$4H\le M$ alone only yields an order $2^d/d$ bound.

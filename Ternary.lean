@@ -667,10 +667,24 @@ import Ternary.WhiskerwingCubic
 import Ternary.TopazaFlux
 import Ternary.CloudfinchThreshold
 import Ternary.BluecapDensity
+import Ternary.TigerfinchPanel
+import Ternary.GrayhoodThreshold
+import Ternary.TangaraOrdered
+import Ternary.TopknotFlow
+import Ternary.YellowwingEnvelope
+import Ternary.LackeyCancel
+import Ternary.TawnyeyeSparse
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Tawnyeye.abundance`: four fifths for heavy mass of order one over dimension
+* `Ternary.Lackey.large_range`: linear absorption of the heavy correction
+* `Ternary.Yellowwing.full_scale`: staggered cutoffs with a tangent at the mean
+* `Ternary.Topknot.flow_bound`: one line cost removed from the heavy collision term
+* `Ternary.Tangara.exposure_upper`: transport for the clipped first moment
+* `Ternary.Grayhood.exposure_floor`: eight elevenths retained on a three-child line
+* `Ternary.Tigerfinch.wet_quad`: line prices transported through heavy panels
 * `Ternary.Bluecap.no_heavy`: a four-fifths exponent for sparse heavy windows
 * `Ternary.Cloudfinch.threshold`: integer inverse-degree weights and the cutoff inequality
 * `Ternary.Topaza.flux_bound`: a joint second moment at occupied centres

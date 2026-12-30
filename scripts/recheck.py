@@ -1302,6 +1302,83 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def tawnyeye():
+    for u in range(1,12):
+        for d in (4*u**5,4*u**5+1,100*u**5):
+            m=32*u**5+1
+            w=d*m
+            scale=u
+            assert w**5>scale**5*(2*d**4*m**5+16*d**5*m**4)
+    for d in (1,2,3,9,16,128):
+        for a in range(11):
+            assert 2*d**4*d**5+16*d**5*d**4*a == (2+16*a)*d**4*d**5
+    print("Appendix WF: four fifths for heavy mass of order one over dimension")
+
+
+def lackey():
+    for t in range(10000):
+        s=(9*t+7)//8
+        r=(11*s+7)//8
+        assert 9*t<=8*s and 11*s<=8*r and 64*(r+2)<=99*t+261
+    assert 3*1764+2400*1193<=128*106**2*2
+    assert (3*2053+12288)*1193<=128*106**2*16
+    print("Appendix WE: linear absorption of the heavy correction")
+
+
+def yellowwing():
+    for t in range(40):
+        s=(9*t+7)//8
+        for a in range(100):
+            assert 3*t*t*a <= a*a*min(s,a)+2*t**3
+            if a<=s:
+                assert a**3+2*t**3-3*t*t*a==(a+2*t)*(a-t)**2
+    assert 759*767**2>=106*256*128**2
+    print("Appendix WD: staggered cutoffs with a tangent at the mean")
+
+
+def topknot():
+    for d in range(1,12):
+        for r in range(2*d):
+            assert 4*d*(r+2)*(4*d)**3*d==256*(r+2)*d**5
+            assert d*2*(r+1)*d*(12+13)*d*d==50*(r+1)*d**4
+    print("Appendix WC: one line cost removed from the heavy collision term")
+
+
+def tangara():
+    for d in range(1,18):
+        for a in range(d+1):
+            for b in range(d+1-a):
+                for p in (1,max(1,a),d):
+                    assert p*(a+b)**2 <= 2*p*(a*a+b*b)
+        assert (2*3+2*18)*d**3 == 42*d**3
+    print("Appendix WB: transport for the clipped first moment")
+
+
+def grayhood():
+    from itertools import product
+    for a,b,c in product(range(16), repeat=3):
+        u=max(a,b,c)
+        assert 8*u*(a+b+c)<=11*(a*a+b*b+c*c)
+        for r in range(16):
+            q=15 if u<=r else 15*r//u+1
+            assert 120*sum(t*min(t,r) for t in (a,b,c))<=11*q*(a*a+b*b+c*c)
+    assert 8*80>=11*58
+    print("Appendix WA: eight elevenths retained on a three-child line")
+
+
+def tigerfinch():
+    for d in range(1,14):
+        for r in range(2*d):
+            for a in range(d+1):
+                q=d if a<=r else d*r//a+1
+                assert a*q+d <= (r+2)*d
+                for b in range(a,d+1):
+                    assert (d if b<=r else d*r//b+1)<=q
+            for t in (3,4):
+                assert 4*(r+2)*d*(4*d)**(t-1)==4**t*(r+2)*d**t
+    print("Appendix VZ: line prices transported through heavy panels")
+
+
 def bluecap():
     assert 64*5**4<=2*12**4
     assert 6*42**2+48*50*321<=12800*64
@@ -16697,6 +16774,13 @@ if __name__ == "__main__":
     topaza()
     cloudfinch()
     bluecap()
+    tigerfinch()
+    grayhood()
+    tangara()
+    topknot()
+    yellowwing()
+    lackey()
+    tawnyeye()
     linnet()
     kestrel()
     sora()

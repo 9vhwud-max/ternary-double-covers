@@ -1,0 +1,45 @@
+\clearpage
+\section{Recovering the moment from three siblings}\label{app:grayhood}
+
+For the common prices of Appendix~\ref{app:tigerfinch} put
+\[
+  S_*=\sum_{x,k} b_k(x)a_k(x) A_x^2,\qquad
+  P(A)=d\min\{r,A\} A,\qquad J=\sum_x A_x P(A_x).
+\]
+We need a lower bound for $S_*$ even if one of
+the three siblings sets an exceptionally low price.
+
+\begin{lemma}\label{lem:grayhood}
+We have $8J\le11 S_*$. If $64M\le W$ and
+$rM\le5W\le(r+1)M$, then
+\[
+               58d W^3\le M^2 S_* .
+\]
+\end{lemma}
+\begin{proof}
+Consider a single requested line, with degrees $a,b,c$
+at the three children and maximum $B$. We claim that
+\[
+ 8(P(a)+P(b)+P(c))\le11q(B)(a^2+b^2+c^2).
+\]
+If $B\le r$ this follows from $P(a)\le da^2$ and
+$q(B)=d$. If $B>r$, use $P(a)\le dra$, $Bq(B)\ge dr$ and
+\[
+         8B(a+b+c)\le11(a^2+b^2+c^2).
+\]
+For the last inequality, take $a=B$, multiply by
+$11$ and note that the excess on the right is
+$B^2+(11b-4B)^2+(11c-4B)^2$.
+Sum the claim over all requested lines. Each $P(A_x)$
+enters once for each receipt. This proves $8J\le11 S_*$.
+
+As in Appendix~\ref{app:cloudfinch}, the two ranges
+$A\le r$ and $A>r$ give
+\[
+        12dr^2 A\le4 A P(A)+9dr^3.
+\]
+Double and sum where $A_x>0$ to get
+$24dr^2K\le8J+9dr^3M$. The numerical step of
+Lemma~\ref{lem:cloudfinch} gives $80dW^3\le M^2J$.
+Now use $8\cdot80\ge11\cdot58$.
+\end{proof}

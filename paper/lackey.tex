@@ -1,0 +1,45 @@
+\clearpage
+\section{Integer cutoffs and a linear heavy correction}\label{app:lackey}
+
+For $W\ge128M$ take
+\[
+ t=\left\lfloor6W/M\right\rfloor,\qquad
+ s=\left\lceil9t/8\right\rceil,\qquad
+ r=\left\lceil11s/8\right\rceil,\qquad G=r+2.
+\]
+Here $M>0$ by $6W\le(d+3)M$.
+We have $64G\le99t+261$ and hence $128GM\le1193W$.
+The earlier bound $20W\le(d+80)M$ gives
+$d\ge2400$ and $2G\le d$.
+
+\begin{lemma}\label{lem:lackey}
+With these parameters,
+\[
+       S_*^2\le 106^2 d^2 W(2d^4 M+16d^5H).
+\]
+\end{lemma}
+\begin{proof}
+Take $U=42d^3M+128Gd^3H$. By Lemmas~\ref{lem:tangara}
+and~\ref{lem:topknot},
+\[
+  S_*\le U+8T_*,\qquad
+  2T_*^2\le d^2M(50Gd^4M+256Gd^5H).
+\]
+From $4H\le M$, $2G\le d$ and $10752\le5d$,
+\[
+        U^2\le1764d^6 M^2+2053G d^7 MH .
+\]
+In fact the mixed term costs at most $5G d^7 MH$,
+and the square in $H$ at most $2048G d^7 MH$.
+Now $S_*^2\le3U^2+96T_*^2$. Substitute the bounds
+for $M$ and $GM$ in terms of $W$, and use
+\begin{align*}
+ 3\cdot1764+2400\cdot1193&\le128\cdot106^2\cdot2,\\
+ (3\cdot2053+12288)\cdot1193&\le128\cdot106^2\cdot16 .
+\end{align*}
+\end{proof}
+
+In the other range $W\le128M$ it is enough to note that
+$W^5\le 2d^4 M^5$. Indeed $6W\le(d+3)M$ gives $W\le M$
+for $1\le d\le2$ and $3W\le dM$ for $d\ge3$. In the
+latter case use $128\le 2\cdot3^4$.

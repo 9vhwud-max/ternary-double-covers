@@ -1,0 +1,43 @@
+\clearpage
+\section{Keeping the loss inside the cutoff}\label{app:yellowwing}
+
+In Lemma~\ref{lem:grayhood} a factor $8/11$ was lost
+even when no child saw a reduced price. We instead
+put the loss into the cutoff. For integers $s,t,r\ge0$
+such that $9t\le8s$ and $11s\le8r$, put
+$P_s(a)=d\min\{s,a\}a$ and $J_s=\sum_x A_x P_s(A_x)$.
+All line prices still use the cutoff $r$.
+
+\begin{lemma}\label{lem:yellowwing}
+One has
+\[
+               3dt^2K\le J_s+dt^3 M\le S_*+dt^3 M.
+\]
+If $128M\le W$ and $tM\le6W\le(t+1)M$, then
+$106dW^3\le M^2 S_*$.
+\end{lemma}
+\begin{proof}
+With $B=\max(a,b,c)$ as before, we now have
+\[
+ P_s(a)+P_s(b)+P_s(c)\le q(B)(a^2+b^2+c^2).
+\]
+Indeed when $B\le r$ use the quadratic bound and
+$q(B)=d$. Otherwise use the linear bound, $11s\le8r$,
+$8B(a+b+c)\le11(a^2+b^2+c^2)$ and $Bq(B)\ge dr$.
+Sum on the same requested lines to get $J_s\le S_*$.
+
+To prove the other inequality use the tangent
+\[
+               3dt^2 a\le aP_s(a)+2dt^3.
+\]
+For $a\le s$ the gap is $d(a+2t)(a-t)^2$; for
+$a>s$ it is at least $dt(3a-4t)^2/8$ by $8s\ge9t$.
+Sum only at positive degrees, of which there are at
+most $M/2$.
+
+Finally $6W\le3M+2K$ gives $759W+256tM\le768K$.
+This implies $759dt^2W\le256S_*$.
+As $767W\le128tM$ and
+$759\cdot767^2\ge106\cdot256\cdot128^2$,
+the last assertion follows.
+\end{proof}
