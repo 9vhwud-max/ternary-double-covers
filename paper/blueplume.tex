@@ -1,0 +1,42 @@
+\clearpage
+\section{Keeping whole groups under a new assignment}\label{app:blueplume}
+
+We allow a competing mixed cover with different masks
+and a new partition of its ordinary occurrences into
+individually even groups. Require only that every
+original ordinary box type still occurs as an ordinary
+box. This includes arbitrary even regroupings of the
+same list.
+
+\begin{lemma}\label{lem:blueplume}
+Suppose each original group fits some template.
+If the competing groups use labels from a list $Y$,
+then every nonempty original group fits a \emph{single}
+label from $Y$. In particular for the family of
+Theorem~\ref{th:greycap} we have $|Y|\ge 2^r+1$.
+\end{lemma}
+\begin{proof}
+Two intersecting ordinary occurrences in the competing
+cover cannot be in different groups. At an intersection
+each of their groups would have positive even
+multiplicity, giving at least four where the cover
+has only two. More formally, for distinct group lists
+their multiplicities sum to at most the total ordinary
+multiplicity. Identical lists need not be distinguished
+for the containment statement.
+
+Take a box of the original group and a competing group
+containing it. Every other original box in that group
+meets the selected box: both fit a single template,
+so at each free position two pairs intersect, and the
+other positions are shared. The first argument therefore
+puts every box type of this original group in the same
+competing group list. Use its label. For the last
+assertion apply Theorem~\ref{th:peregrinus}.
+\end{proof}
+
+This is stronger than preserving the number of required
+labels. It also preserves joint requirements on
+different boxes that have to be explained by the same
+template. We next exploit this to exclude a common
+ordering test after any such change of assignment.

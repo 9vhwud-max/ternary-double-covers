@@ -699,10 +699,36 @@ import Ternary.RufftailSimultaneous
 import Ternary.LancebillEliminate
 import Ternary.KitefinchWidth
 import Ternary.ThrushletCertificate
+import Ternary.SootywingHeads
+import Ternary.LeafbirdtailPreserve
+import Ternary.GreenbreastReplace
+import Ternary.BluebreastBalance
+import Ternary.GreycapEquality
+import Ternary.FlamefinchStar
+import Ternary.PearleyeCheck
+import Ternary.PeregrinusRequired
+import Ternary.BlueplumeRegroup
+import Ternary.FeathertailPaths
+import Ternary.AshwingRobust
+import Ternary.DaggerbillRelabel
+import Ternary.BarbtailOptimal
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Barbtail.exact_width`: exact minimum local width two on the sharp family
+* `Ternary.Daggerbill.no_coherence`: a persistent shadow intersection with unequal frames
+* `Ternary.Ashwing.sharp_connected`: an order obstruction surviving even regroupings of sharp instances
+* `Ternary.Feathertail.path_tail`: three terminal forms forced by two occurrences apiece
+* `Ternary.Blueplume.lower_retag`: joint label requirements under changes of grouping and masks
+* `Ternary.Peregrinus.requires_many`: a necessary exponential number of realized labels
+* `Ternary.Pearleye.passes`: the sharp family passes the certified test at width two
+* `Ternary.Flamefinch.all_rays`: one connected component with exponentially many leaves
+* `Ternary.Greycap.attains`: equality with exponentially many individually even groups
+* `Ternary.Bluebreast.wing_counts`: independent binary guard partitions on the two regions
+* `Ternary.Greenbreast.central_counts`: one central group at arbitrary guard depth
+* `Ternary.Leafbirdtail.join_assign`: adding a common leading guard side
+* `Ternary.Sootywing.arm_fit`: four-coordinate switches for exact mixed covers
 * `Ternary.Thrushlet.accept_five`: exact joint certification for the specified order and threshold
 * `Ternary.Kitefinch.narrow_iff`: exact finite search for local width violations
 * `Ternary.Lancebill.class_step`: one-step elimination of distinct projected profiles

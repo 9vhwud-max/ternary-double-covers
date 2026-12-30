@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15509
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15544
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2628,8 +2628,53 @@ jobs:
           grep -Fxq "'Ternary.Silvercap.wider_assignment' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Silvercap.inherit_match' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Thrushlet.encloses_iff' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 18116
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18116
+          grep -Fxq "'Ternary.Ashwing.paths_in' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Ashwing.fork_tail' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bluebreast.wing_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bluebreast.wing_labels' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bluebreast.wing_twice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blueplume.one_part' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Blueplume.two_parts' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Daggerbill.first_choice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Daggerbill.extend_conflict' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Daggerbill.leading' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.forced_free' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Feathertail.forced_one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.forced_core' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.forced_wing' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.path_mem' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.lower_fit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.central_tail' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Feathertail.path_tail' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Flamefinch.far_same' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Flamefinch.far_across' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Flamefinch.ray_step' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Greenbreast.root_fit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenbreast.centre_twice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenbreast.plain_step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greycap.examples_fit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greycap.wing_order' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.join_tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.place_tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.place_flatten' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.fixed_length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.place_twice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.place_fit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.place_assign' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Leafbirdtail.join_assign' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pearleye.exclusive' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Pearleye.one_wing' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Peregrinus.wing_represented' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Peregrinus.represented' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Peregrinus.explained' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.core_twice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.arm_twice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.core_fit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.arm_fit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.core_value' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Sootywing.wing_value' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 18196
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18196
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[取等族：最小局部宽度为二，最少全局标签数为指数级](Ternary/BarbtailOptimal.lean)**：在 $d=4+r$ 维构造有 $b=2^r+1$ 个非空组的[实际混合覆盖](paper/greycap.tex)，总费用恰为 $2^d+b$。标记影子连成星图，任何标签列表[最少需要 $b$ 个](Ternary/PeregrinusRequired.lean)，局部宽度却只需 2。$r>0$ 时，即使重新分组、重新选标签并任意重排坐标，也过不了[旧的后缀检验](Ternary/AshwingRobust.lean)。这说明新判据的组盈余系数已最优；不是无条件原猜想的证明。
+
 **[无全局标签数上限的混合覆盖定理](Ternary/RockpigeonSurplus.lean)**：$b$ 是非空偶数组数，$n$ 含掩码。要求两个标记影子相交时，后者可动坐标包含于前者。在当前影子的每个面上，只数可达的剩余标签投影后不同的单元素模式。这个**局部宽度**至多 4 时 $n\ge 2^d+b$，至多 5 时 $5n\ge 5\cdot2^d+2b$，均不限制组数。[论文定理](paper/rockpigeon.tex) · [联合可达测试](paper/rufftail.tex) · [Lean 判定器及正确性](Ternary/ThrushletCertificate.lean)。尚未去掉单向包含和宽度条件。
 
 **[任意维三方向计数](Ternary/SnowcrestFine.lean)**：$m$ 是盒数，$W=4^d$，$M=2^dm$，$H$ 是至少四次标记的窗口数。证明了 $W\le 7d^{3/4}M+d^{9/4}H$。因此 $H=O(M/d^{3/2})$ 时，$m=\Omega(2^d/d^{3/4})$。**无重窗时**有显式下界 $2^d/(7d^{3/4})$。关键是[三行共有列的加权计数](paper/capercaillie.tex)与[每个收入只计一次的回传](paper/lightwing.tex)。[论文定理](paper/whistlingduck.tex) · [整数形式和逆推](Ternary/WhistlingduckSparse.lean)。一般猜想仍未解决。
@@ -77,6 +79,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维取等族的最小局部宽度恰好为二（[附录 XR](paper/barbtail.tex)）
+
+哪怕重新分组、重选标签并改变顺序，中心与一片叶子的先后顺序也只有两种，分别迫使违反单向包含或出现两个不同模式。[最小局部宽度为二](Ternary/BarbtailOptimal.lean)，而全局最小标签数为 $2^r+1$。
+
+## 重选标签也不能使相交影子的可动集合相同（[附录 XQ](paper/daggerbill.tex)）
+
+中心和一片叶子的末四位由实际盒子强制。辅助侧即使改为自由槽，标记集合也只能扩大。因此[两影子始终相交且可动坐标集不同](Ternary/DaggerbillRelabel.lean)。
+
+## 任意重分组、重选标签和重排坐标都过不了旧后缀检验（[附录 XP](paper/ashwing.tex)）
+
+两类冲突列各至少两个。只要原普通盒类型都还在，[任意偶数分组及其标签都无法通过原来的统一后缀检验](Ternary/AshwingRobust.lean)。这回分离的是实际取等覆盖，不再只是预先给定的抽象标签表。
+
+## 强制末四位的三个模式（[附录 XO](paper/feathertail.tex)）
+
+中心的两个实际普通盒在末四位全部不同，两翼各有两处不同与两处固定单元素侧。因此[任何逐组拟合的标签](Ternary/FeathertailPaths.lean)在末四位分别只能是 AAAA、AAss、ssAA。
+
+## 换掩码、换分组也不能拆散一个原组（[附录 XN](paper/blueplume.tex)）
+
+只要求新的混合覆盖仍包含每一种原普通盒，且新分组逐组为偶数。两个相交盒子必须归到同一组。因此[原组能用新标签中的一个整体解释](Ternary/BlueplumeRegroup.lean)，不仅是逐盒解释。
+
+## 即使逐盒重新选择，也需要指数多个标签（[附录 XM](paper/peregrinus.tex)）
+
+每个实际盒子唯一确定放开所有双元素侧之后的模式。每一种模式都在构造中实际出现，所以[最少需要 $2^r+1$ 个标签](Ternary/PeregrinusRequired.lean)，并非原先选了冗余的表示。
+
+## 局部宽度仅为二时界已取等（[附录 XL](paper/pearleye.tex)）
+
+中心在影子图中有 $2^r$ 个后邻居，却在每个面上只碰到一个。任意 $r$ [都通过宽度二的判定器](Ternary/PearleyeCheck.lean)，说明宽度四定理中 $b$ 的系数不能再提高。
+
+## 标记影子组成一个连通星图（[附录 XK](paper/flamefinch.tex)）
+
+每个叶子影子都与中心相交，但叶子互不相交。中心有四个可动位置，每个叶子只有两个。[全体影子连通](Ternary/FlamefinchStar.lean)，而且放开固定双元素侧后仍有 $1+2^r$ 个不同标签。
+
+## 任意辅助维数的精确取等覆盖（[附录 XJ](paper/greycap.tex)）
+
+令 $d=4+r$。构造有 $b=1+2^r$ 个非空组，普通盒 $6+4\cdot2^r$ 个，掩码 $13\cdot2^r-5$ 个。[总费用正好是 $2^d+b$](Ternary/GreycapEquality.lean)，不仅是一个抽象计数例子。
+
+## 两翼使用另一种辅助坐标二分（[附录 XI](paper/bluebreast.tex)）
+
+用 $\{0\}$ 与 $\{1,2\}$ 形成 $2^r$ 个格子，每个格子放一个四盒组和八个掩码。两种二分不同，但[逐点重数恒等式仍成立](Ternary/BluebreastBalance.lean)。
+
+## 任意辅助维数只保留一个中心普通组（[附录 XH](paper/greenbreast.tex)）
+
+用 $\{0,1\}$ 与 $\{2\}$ 二分每个辅助坐标。仅在全部落在前一侧的格子里保留中心普通组，其余用掩码。[总费用恰好多一](Ternary/GreenbreastReplace.lean)。
+
+## 添加辅助坐标（[附录 XG](paper/leafbirdtail.tex)）
+
+给整组盒子和标签添加同一个前置侧，[点重数乘以该侧的指示函数](Ternary/LeafbirdtailPrepend.lean)。这允许主体与两翼在同一辅助坐标上使用不同的二分。
+
+## 构造取等族的四维替换单元（[附录 XF](paper/sootywing.tex)）
+
+对 81 个点[逐点用 Lean 内核验证](Ternary/SootywingTiles.lean)，六个普通盒可以替换为五个掩码。两翼可独立选一侧使用普通组，另一侧由掩码和公共余项补足。
 
 ## 局部宽度判定器（[附录 XE](paper/thrushlet.tex)）
 
@@ -3727,7 +3781,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18116 个声明的公理依赖。15509 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，559 个仅用 `propext` 和 `Quot.sound`，176 个仅用 `propext` 和 `Classical.choice`，1194 个仅用 `propext`，12 个仅用 `Quot.sound`，666 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18196 个声明的公理依赖。15544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，576 个仅用 `propext` 和 `Quot.sound`，180 个仅用 `propext` 和 `Classical.choice`，1216 个仅用 `propext`，12 个仅用 `Quot.sound`，668 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3754,6 +3808,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix XR](paper/barbtail.tex) excludes [both orders of the critical pair](Ternary/BarbtailOrder.lean) and [certifies minimum width two](Ternary/BarbtailOptimal.lean).
+
+[Appendix XQ](paper/daggerbill.tex) shows [persistence of the overlap](Ternary/DaggerbillConflict.lean) and [failure of coherence under relabelling](Ternary/DaggerbillRelabel.lean).
+
+[Appendix XP](paper/ashwing.tex) derives [the three required forms](Ternary/AshwingThree.lean) and [the order obstruction on actual sharp instances](Ternary/AshwingRobust.lean).
+
+[Appendix XO](paper/feathertail.tex) checks [the forcing pairs](Ternary/FeathertailDetermine.lean) and [their lifted versions](Ternary/FeathertailPaths.lean).
+
+[Appendix XN](paper/blueplume.tex) proves [joint containment](Ternary/BlueplumeTogether.lean) and [persistence under even regrouping](Ternary/BlueplumeRegroup.lean).
+
+[Appendix XM](paper/peregrinus.tex) checks [distinct realized profiles](Ternary/PeregrinusPatterns.lean) and [the minimum number of labels](Ternary/PeregrinusRequired.lean).
+
+[Appendix XL](paper/pearleye.tex) proves [uniqueness on a fixed face](Ternary/PearleyeUnique.lean) and [acceptance at width two](Ternary/PearleyeCheck.lean).
+
+[Appendix XK](paper/flamefinch.tex) proves [disjointness of leaf shadows](Ternary/FlamefinchLeaves.lean) and [all central intersections](Ternary/FlamefinchStar.lean).
+
+[Appendix XJ](paper/greycap.tex) checks [the actual mixed equation](Ternary/GreycapFamily.lean) and [exact cost for all guard depths](Ternary/GreycapEquality.lean).
+
+[Appendix XI](paper/bluebreast.tex) uses [a second guard partition](Ternary/BluebreastWings.lean) with [an exact pointwise identity](Ternary/BluebreastBalance.lean).
+
+[Appendix XH](paper/greenbreast.tex) proves [the central recursion](Ternary/GreenbreastCentre.lean) and [its exact cost](Ternary/GreenbreastReplace.lean).
+
+[Appendix XG](paper/leafbirdtail.tex) proves [guard multiplicity](Ternary/LeafbirdtailPrepend.lean) and [preservation of the group labels](Ternary/LeafbirdtailPreserve.lean).
+
+[Appendix XF](paper/sootywing.tex) certifies [the four-coordinate switches](Ternary/SootywingTiles.lean) and [the resulting panels](Ternary/SootywingHeads.lean).
 
 [Appendix XE](paper/thrushlet.tex) checks [ordered overlaps](Ternary/ThrushletOriented.lean) and [the complete sufficient certificate](Ternary/ThrushletCertificate.lean).
 

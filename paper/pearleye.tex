@@ -1,0 +1,38 @@
+\clearpage
+\section{The sharp family has local width at most two}\label{app:pearleye}
+
+\begin{theorem}\label{th:pearleye}
+At every guard depth $r$ the ordered label list of
+Theorem~\ref{th:greycap} is accepted by the verified
+checker at threshold two. Consequently the coefficient
+one of $b$ in the local width four bound cannot be
+increased, even for connected shadow graphs of local
+width at most two.
+\end{theorem}
+\begin{proof}
+The strict containments and the pairwise disjointness
+of leaf shadows in Lemma~\ref{lem:flamefinch} give a
+cascade. At the central step the four final positions
+move and all guard symbols of a face are fixed. In
+each guard the marked sets of $s$ and $p$ partition
+the four possible symbols. Thus the exterior fixes a
+unique choice between these two sides in every guard,
+leaving at most one reached wing label. Formally,
+on comparing two reached leaves, their first guard
+must agree, and then induction applies to the tails.
+Together with the central profile this gives at
+most two.
+
+Once the centre is removed, each wing face can
+reach only its own remaining label because the wing
+shadows are disjoint. This proves the width assertion,
+hence acceptance by Theorem~\ref{th:thrushlet}. Now
+Theorem~\ref{th:rockpigeon} applies, and the cost is
+exactly its lower bound by Theorem~\ref{th:greycap}.
+\end{proof}
+
+There are $2^r$ later neighbours of the centre but at
+most one on any given central face. Merely bounding
+the number of later neighbours would miss these
+examples. The distinction is captured by the joint
+test of Appendix~\ref{app:rufftail}.

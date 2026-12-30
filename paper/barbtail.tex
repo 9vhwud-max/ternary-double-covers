@@ -1,0 +1,36 @@
+\clearpage
+\section{Exact minimum local width on the sharp family}\label{app:barbtail}
+
+\begin{theorem}\label{th:barbtail}
+For every $r\ge0$ the mixed cover in dimension $4+r$
+from Theorem~\ref{th:greycap} has minimum local width
+exactly two over ordered fitting cascades. No competitor
+in the sense of Lemma~\ref{lem:blueplume} admits local
+width at most one with the required directional
+containment.
+\end{theorem}
+\begin{proof}
+The upper bound for the constructed instance is
+Theorem~\ref{th:pearleye}. For the lower bound take the
+two labels $E,F$ supplied by Lemma~\ref{lem:daggerbill}
+in the competing list. If $F$ occurs first, the
+intersection forces $J(E)\subseteq J(F)$, which is
+false. If $E$ occurs first, take any window common to
+the shadows. Its face with frame $J(E)$ reaches both
+labels, including $E$ itself. Their profiles there
+differ, so no list of length one can account for both.
+
+In terms of the recursive check, discard initial
+entries until the first of these labels occurs.
+The width bound and the cascade condition would both
+pass to the suffix. The contradiction uses the
+definition that tests every face of that step, not
+just faces still unassigned in the integration proof.
+\end{proof}
+
+Together the construction has $b=2^r+1$ necessary
+labels, a connected star of marked shadows, cost
+$2^{4+r}+b$ and local width two. Thus on these covers
+the ratio between the minimum number of global labels
+and the minimum local width is unbounded. This does
+not show that general even groups admit a cascade.

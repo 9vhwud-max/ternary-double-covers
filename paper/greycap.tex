@@ -1,0 +1,45 @@
+\clearpage
+\section{Exact cost with exponentially many groups}\label{app:greycap}
+
+Take the central group $C_r$ followed by the wing
+groups $V_r$. Use as masks the lists $D_r$ and $M_r$
+together. Assign the central template $E_r$ first and
+then the wing labels $Z_r$. We now check the entire
+mixed instance, including the cost of its complement.
+
+\begin{theorem}\label{th:greycap}
+For every $r\ge0$ this is a mixed cover in dimension
+$d=4+r$ with individually even groups. Its counts are
+\[
+\begin{array}{rl}
+ b&=1+2^r \quad\text{nonempty groups},\\
+ a&=6+4\cdot2^r \quad\text{ordinary occurrences},\\
+ m&=13\cdot2^r-5 \quad\text{masks}.
+\end{array}
+\]
+In particular
+\[
+                       a+m=2^d+b .
+\]
+\end{theorem}
+\begin{proof}
+Combining the two point identities gives
+\[
+ \begin{aligned}
+ v_{C_r}+v_{V_r}+2(v_{D_r}+v_{M_r})
+   &=2v_{P_r}+v_{V_r}+2v_{M_r}\\
+   &=2 .
+ \end{aligned}
+\]
+Each group is a partial double by
+Lemmas~\ref{lem:greenbreast} and \ref{lem:bluebreast};
+the first has six occurrences and each other group has
+four. Add the mask counts $5(2^r-1)$ and $8\cdot2^r$.
+The total is $17\cdot2^r+1$ as claimed.
+\end{proof}
+
+The numerical identity alone does not prove sharpness
+for a class with a prescribed width. We still have
+to check the ordered overlaps and local width on the
+same actual covers, and show that the large list of
+labels cannot simply be replaced by a bounded one.

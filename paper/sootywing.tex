@@ -1,0 +1,47 @@
+\clearpage
+\section{A four-dimensional switch with no excess cost}\label{app:sootywing}
+
+We construct sharp examples for the local width bound.
+In a four-coordinate word a digit denotes the pair
+omitting that digit; write $s,t,u$ for singleton letters
+$0,1,2$ respectively. Use the following lists:
+\[
+\begin{array}{c|l}
+ C&0201,\ 1001,\ 2001,\ 0102,\ 0110,\ 0120\\
+ P&s001,\ 0t01,\ 010s,\ 01u0,\ 0120\\
+ L&01ss,\ 02ss,\ 10ss,\ 20ss\\
+ R&ss01,\ ss02,\ ss10,\ ss20\\
+ P_L&s0ss,\ 0sss,\ 00ss\\
+ P_R&sss0,\ ss0s,\ ss00\\
+ U&ssss,\ s0s0,\ s00t,\ 0ts0,\ 0t0t
+\end{array}
+\]
+The lists $C,L,R,U$ are from Appendix~\ref{app:oilbird}.
+The new feature is that we can switch between an
+ordinary group and its mask representation separately
+on different sets of auxiliary coordinates.
+
+\begin{lemma}\label{lem:sootywing}
+Writing $v$ for multiplicity at a point,
+$v_C=2v_P$, and for $(D,B)$ equal to either
+$(L,P_R\cup U)$ or $(R,P_L\cup U)$,
+\[
+                     2v_P+v_D+2v_B=2 .
+\]
+Here unions concatenate lists. The lists $C,L,R$
+are partial doubles fitting $AAAA,AAss,ssAA$
+respectively, where $A$ is a free slot.
+\end{lemma}
+\begin{proof}
+Evaluate the two identities on the $81$ points
+for both choices. This is an explicit finite kernel
+check in Lean. The partial-double and fitting claims
+follow by the same point checks and by reading the
+sides in the table.
+\end{proof}
+
+Thus the central six occurrences may be replaced by
+five masks. Either four-occurrence wing may be used
+together with the eight indicated masks. Each switch
+adds exactly one to the cost when an ordinary group
+is introduced.

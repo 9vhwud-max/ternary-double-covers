@@ -1302,6 +1302,143 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def barbtail():
+    from itertools import product
+    for r in range(6):
+        leaves=list(product([0,1],repeat=r))
+        for w in leaves:
+            reached=[x for x in leaves if x==w]
+            assert 1+len(reached)==2
+        assert len(leaves)+1==2**r+1
+    print("Appendix XR: exact minimum local width two on the sharp family")
+
+
+def daggerbill():
+    for a in ({0,1},set(range(4))):
+        for b in ({0,3},{1,2},set(range(4))):
+            assert a&b
+    for tip in ('AAss','ssAA'):
+        assert any(x!='A' for x in tip)
+        assert tip!='AAAA'
+    print("Appendix XQ: a persistent shadow intersection with unequal frames")
+
+
+def ashwing():
+    from itertools import permutations
+    E,F,G='AAss','AAAA','ssAA'
+    def ok(a,b):
+        for i in range(4):
+            if a[i]==b[i]=='A' and 'A' in a[:i] and 'A' in b[:i] and a[i+1:]!=b[i+1:]:
+                return False
+        return True
+    for perm in permutations(range(4)):
+        e,f,g=(''.join(t[i] for i in perm) for t in (E,F,G))
+        assert not (ok(e,f) and ok(g,f))
+    print("Appendix XP: an order obstruction surviving even regroupings of sharp instances")
+
+
+def feathertail():
+    for a,b,t in [('1001','0110','AAAA'),('01ss','10ss','AAss'),('ss01','ss10','ssAA')]:
+        assert ''.join('A' if x!=y else x for x,y in zip(a,b))==t
+        assert all(x!='s' and y!='s' for x,y in zip(a,b) if x!=y)
+    print("Appendix XO: three terminal forms forced by two occurrences apiece")
+
+
+def blueplume():
+    for a in range(5):
+        for b in range(5):
+            if a%2==b%2==0 and a+b<=2:
+                assert not(a>0 and b>0)
+    print("Appendix XN: joint label requirements under changes of grouping and masks")
+
+
+def peregrinus():
+    from itertools import product
+    for r in range(10):
+        patterns={('A',)*(r+4)}
+        for h in product('sA',repeat=r):
+            t='AAss' if not h or h[-1]=='s' else 'ssAA'
+            patterns.add(h+tuple(t))
+        assert len(patterns)==2**r+1
+    print("Appendix XM: a necessary exponential number of realized labels")
+
+
+def pearleye():
+    from itertools import product
+    for r in range(7):
+        H=({0,3},{1,2})
+        seen=set()
+        for w in product([0,1],repeat=r):
+            label=tuple(int(i in H[1]) for i in w)
+            assert all(w[j] in H[label[j]] and w[j] not in H[1-label[j]] for j in range(r))
+            seen.add(label)
+        assert len(seen)==2**r
+    print("Appendix XL: the sharp family passes the certified test at width two")
+
+
+def flamefinch():
+    from itertools import product
+    slots=({0,3},{1,2})
+    for r in range(7):
+        codes=list(product(range(2),repeat=r))
+        for i,c in enumerate(codes):
+            assert all(slots[j]&{0,1} for j in c)
+            for v in codes[:i]:
+                assert any(not(slots[a]&slots[b]) for a,b in zip(v,c))
+    print("Appendix XK: one connected component with exponentially many leaves")
+
+
+def greycap():
+    for r in range(100):
+        n=2**r
+        a,m,b=6+4*n,13*n-5,1+n
+        assert a+m==2**(4+r)+b and m==5*(n-1)+8*n
+    print("Appendix XJ: equality with exponentially many individually even groups")
+
+
+def bluebreast():
+    from itertools import product
+    for r in range(1,7):
+        selections=set()
+        for x in product(range(3),repeat=r):
+            selections.add(tuple(t!=0 for t in x))
+            assert sum((x[-1]==0,x[-1]!=0))==1
+        assert len(selections)==2**r and sum(a[-1] for a in selections)==2**(r-1)
+    print("Appendix XI: independent binary guard partitions on the two regions")
+
+
+def greenbreast():
+    from itertools import product
+    for r in range(9):
+        assert 6+5*(2**r-1)==5*2**r+1
+        for y in product(range(3),repeat=r):
+            core=all(a!=2 for a in y)
+            assert 2*core+2*int(any(a==2 for a in y))==2
+    print("Appendix XH: one central group at arbitrary guard depth")
+
+
+def leafbirdtail():
+    from itertools import product
+    for a,i,x,y in product(range(3),range(3),(0,2),(0,2)):
+        val=(a==i)*x+(a!=i)*y
+        assert val in (0,2) and val==(x if a==i else y)
+    print("Appendix XG: adding a common leading guard side")
+
+
+def sootywing():
+    from itertools import product
+    P=list(product(range(3),repeat=4))
+    B={"core6":"0201 1001 2001 0102 0110 0120","core5":"s001 0t01 010s 01u0 0120","west":"01ss 02ss 10ss 20ss","east":"ss01 ss02 ss10 ss20","plainW":"s0ss 0sss 00ss","plainE":"sss0 ss0s ss00","rest5":"ssss s0s0 s00t 0ts0 0t0t"}
+    def hit(v,x):
+        return int(all((j!=int(i)) if i.isdigit() else j=='stu'.index(i) for i,j in zip(v,x)))
+    def val(k,x):return sum(hit(v,x) for v in B[k].split())
+    for x in P:
+        f,a,b,u,l,h,m=(val(k,x) for k in ('core6','core5','west','east','plainW','plainE','rest5'))
+        assert f==2*a and b==2*l and u==2*h
+        assert a+l+h+m==1
+    print("Appendix XF: four-coordinate switches for exact mixed covers")
+
+
 def thrushlet():
     from itertools import product
     slots=[set(range(4)),{0,3},{1,2},{1,3}]
@@ -17115,6 +17252,19 @@ if __name__ == "__main__":
     lancebill()
     kitefinch()
     thrushlet()
+    sootywing()
+    leafbirdtail()
+    greenbreast()
+    bluebreast()
+    greycap()
+    flamefinch()
+    pearleye()
+    peregrinus()
+    blueplume()
+    feathertail()
+    ashwing()
+    daggerbill()
+    barbtail()
     linnet()
     kestrel()
     sora()

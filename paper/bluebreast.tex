@@ -1,0 +1,41 @@
+\clearpage
+\section{The wings use a different binary partition}\label{app:bluebreast}
+
+For the wings use $s=\{0\}$ and $p=\{1,2\}$ on every
+guard. In each of the $2^r$ guard cells place one
+ordinary wing $D$ with its eight masks $B$ from
+Lemma~\ref{lem:sootywing}. Use $L$ if the last guard
+slot is $s$ and $R$ if it is $p$. When $r=0$ use
+either choice. Retain the guard prescriptions in
+the wing templates.
+
+Write $V_r$ for the resulting list of groups, $M_r$
+for its mask list and $Z_r$ for the list of wing
+templates. For a list of groups $v$ refers to the
+multiplicity after flattening.
+
+\begin{lemma}\label{lem:bluebreast}
+The wing groups are partial doubles with the prescribed
+templates. At every point
+\[
+                      v_{V_r}+2v_{M_r}+2v_{P_r}=2.
+\]
+There are $2^r$ groups of four occurrences each,
+$2^r$ wing labels and $8\cdot2^r$ masks in $M_r$.
+\end{lemma}
+\begin{proof}
+At depth zero the displayed equation is the second
+identity of Lemma~\ref{lem:sootywing}. For greater
+depth place the two smaller constructions on $s,p$,
+using respectively the first and second choice if the
+child has depth zero. Each point selects exactly one
+child. The central term $v_{P_r}$ ignores every guard
+by Lemma~\ref{lem:greenbreast}, so it is the right
+term in the selected child even though it uses the
+different partition $g,\bar g$. The labels and
+partial doubles lift by Lemma~\ref{lem:leafbirdtail}.
+The counts double at each step.
+\end{proof}
+
+In particular no matching of the two guard partitions
+is required at the level of physical points.

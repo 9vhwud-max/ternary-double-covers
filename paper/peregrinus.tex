@@ -1,0 +1,39 @@
+\clearpage
+\section{An exponential lower bound on the number of labels}\label{app:peregrinus}
+
+One might suspect that a long list at low local width
+is just an inefficient description. The distinction
+in our examples holds even for labelling individual
+occurrences.
+
+\begin{theorem}\label{th:peregrinus}
+Every list of templates explaining all the ordinary
+boxes of Theorem~\ref{th:greycap} needs at least
+$2^r+1$ members. This holds even if the label may
+be chosen separately for each box. Hence the
+displayed number is minimal.
+\end{theorem}
+\begin{proof}
+For a proper box let its pattern record the singleton
+side in each singleton position and a free slot
+everywhere else. Any template that it fits has this
+same pattern after all prescribed pairs are relaxed:
+a free slot is possible only at a pair, and at a
+singleton the side itself must be prescribed.
+
+Every label of our construction is used by a nonempty
+group. This follows for the centre from its six boxes;
+for the leaves use the four-box groups at depth zero
+and prefix them along the two branches, always retaining
+the prefixed label. Therefore the list of relaxed
+patterns in any competing description contains every
+relaxed pattern from the given one. The latter list has
+no repetitions by Lemma~\ref{lem:flamefinch}. Its length
+is $1+2^r$, giving the claim.
+\end{proof}
+
+Thus for $r\ge3$ the five-global-label theorem alone
+does not apply, irrespective of how prescribed pairs
+are chosen. A bound on the local width is genuinely
+different from an upper bound on the minimum number
+of labels of these instances.

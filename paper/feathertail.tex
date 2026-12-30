@@ -1,0 +1,36 @@
+\clearpage
+\section{The last four slots are forced}\label{app:feathertail}
+
+Write $\tau_r(F)$ for the template obtained by
+deleting $r$ leading guards. Pick a left wing by
+taking $s$ on every guard and a right wing by taking
+$p$ on every guard. Both wings occur whenever $r>0$.
+
+\begin{lemma}\label{lem:feathertail}
+Every fitting label of $C_r$ has terminal template
+$AAAA$. Every fitting label of the selected left
+or right wing has terminal template $AAss$ or
+$ssAA$, respectively. Here $A$ means free.
+\end{lemma}
+\begin{proof}
+A difference of sides in a position of two occurrences
+forces a free slot. A singleton side instead forces
+that exact prescription, since free slots permit only
+pairs. In $C$ the two words $1001$ and $0110$ differ
+at all four places. In $L$ use $01ss$ and $10ss$;
+in $R$ use $ss01$ and $ss10$. These witnesses force
+all four slots in each case.
+
+All guard positions in each selected group are
+prescribed in our construction, but a competing label
+could choose to make some of the pair slots free.
+Regardless of those choices, deleting the first
+guard from the whole list and from the label preserves
+fitting. Iterate down to the displayed witnesses.
+\end{proof}
+
+This argument does not claim that every guard is
+forced to stay fixed. What matters for the next
+step is that adding arbitrary guard columns cannot
+reduce the count of the two types of obstruction
+columns already present at the end.

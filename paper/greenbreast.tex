@@ -1,0 +1,38 @@
+\clearpage
+\section{Just one central group in every dimension}\label{app:greenbreast}
+
+Write $g=\{0,1\}$ and $\bar g=\{2\}$. In dimension $4+r$
+use $r$ leading guards. Put $P_r$ equal to $P$ on all
+$2^r$ guard cells formed from $g,\bar g$. Let
+$C_r=g^r C$ be a single ordinary group, and let $D_r$
+be $P_r$ without the copy of $P$ on $g^r$. The central
+template $E_r$ prescribes $g$ on every guard and is free
+on the last four positions.
+
+\begin{lemma}\label{lem:greenbreast}
+$C_r$ is a partial double fitting $E_r$ and
+\[
+        v_{C_r}+2v_{D_r}=2v_{P_r},\qquad
+        |C_r|=6,\quad |P_r|=5\cdot 2^r,\quad
+        |D_r|=5(2^r-1).
+\]
+At a point the value of $v_{P_r}$ depends only on
+the last four coordinates, where it agrees with $v_P$.
+\end{lemma}
+\begin{proof}
+Start with $C_0=C$, $P_0=P$, $D_0$ empty. For the
+inductive step take
+\[
+ C_{r+1}=g C_r,\quad P_{r+1}=gP_r\cup\bar gP_r,\quad
+ D_{r+1}=gD_r\cup\bar gP_r .
+\]
+Use Lemma~\ref{lem:leafbirdtail}. At a leading letter
+in $g$ the equality reduces to the preceding one, and
+at the other letter just $2v_{P_r}$ remains on both
+sides. The base is Lemma~\ref{lem:sootywing}. Add the
+list lengths to obtain the formulas.
+\end{proof}
+
+Compared with using masks throughout, this part of the
+construction costs one additional occurrence regardless
+of $r$.

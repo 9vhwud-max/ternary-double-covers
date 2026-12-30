@@ -1,0 +1,39 @@
+\clearpage
+\section{A connected star of shadows}\label{app:flamefinch}
+
+Place $E_r$ before the list $Z_r$ of all wing labels.
+Join two different entries whenever their marked shadows
+intersect. Recall that fixed pairs, unlike free slots,
+admit only their two marking letters.
+
+\begin{lemma}\label{lem:flamefinch}
+The intersection graph of these shadows is a star with
+centre $E_r$ and $2^r$ leaves. On every edge the leaf's
+two free positions are a proper subset of the central
+four. Moreover, even after replacing all prescribed
+pairs by free slots, the $1+2^r$ labels are pairwise
+distinct.
+\end{lemma}
+\begin{proof}
+The two wing guard symbols $s,p$ have disjoint sets
+of cuts, namely $\{0,*\}$ and $\{1,2\}$. Two different
+leaves differ on a guard, so their shadows cannot meet.
+After relaxation a singleton is still distinguished
+from a free slot there. Formally this is an induction
+on guard depth: preserve disjointness within either
+child, and separate the children by their new leading
+symbols.
+
+On the other hand $g$ marks $0,1$, so its marked
+set meets each of the two guard options. All final
+four positions are free at the centre. This gives
+intersection with every leaf. The last four positions
+also prove strict containment of free sets, and witness
+a different singleton pattern after relaxation.
+\end{proof}
+
+Consequently this example cannot be treated as a
+disjoint union of small connected systems of shadows.
+Nor do the intersecting labels have identical frames,
+as required in Appendix~\ref{app:bluebird}. These
+statements concern the displayed assignment.
