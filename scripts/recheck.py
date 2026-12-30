@@ -1302,6 +1302,75 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def barbthroat():
+    for k in (2,3,4):
+        price=248*4**k+29*3**k
+        first=price-256*4**k
+        second=30*3**k-9*4**k
+        assert (price+2**k-1)//2**k==[1058,2082,4115][k-2]
+        assert max((first+1)//2,second)==[126,234,151][k-2]
+    print("Appendix VR: resilience of the nine-axis pressure obstruction")
+
+
+def variedwing():
+    base=[0,2,5,11,21,39,72,133,248]
+    extra=[2,1,1,0,0,2,7,15,29]
+    for k in range(2,50):
+        floor=248*4**k+29*3**k
+        assert 247*4**k+30*3**k<=floor
+        for r in range(1,8):
+            s=8-r
+            assert 2**s*floor<=base[r]*4**(k+s)+extra[r]*3**(k+s)
+    print("Appendix VQ: two uniform deletion inequalities")
+
+
+def ridgetail():
+    from math import ceil
+    from fractions import Fraction
+    R=[[8,9,10,11,12,13,14,15,16,3192],[1470,2450,3780,5775,8400,11088,12960,11200,0,2143260],[980,1470,1925,2450,2800,2576,1600,0,0,476280],[525,700,750,750,600,288,0,0,0,85050],[84,98,81,57,24,0,0,0,0,4536],[14,14,8,3,0,0,0,0,0,252],[12,10,3,0,0,0,0,0,0,72],[-1,-1,-1,-1,-1,-1,-1,-1,-1,-247]]
+    cuts=[[0,0,[2016000,180,1062,4571,34825,341775,71246,32256000]],[8,21,[9600,0,6,13,175,1325,398,144000]],[-8,21,[31680,18,0,227,385,10725,80,676800]],None,[7,23,[30000,0,3,94,0,5650,0,424800,0,0,55200,2745]],[-7,23,[2928,0,3,0,94,292,39,45792,0,0,1056,670]],[6,42,[744,0,0,1,18,0,44,9960,0,0,1944,180,0,1200]],[-6,43,[7560,0,12,0,203,1687,0,129192,0,8232,0,0,15792]],[5,60,[2842,0,1,0,63,371,0,38416,0,0,7056,0,0,4214,0,2972]],[-5,62,[300,0,0,2,0,0,25,4800,0,0,0,225,300,0,600]],[6,43,[42,0,0,0,1,3,1,528,0,0,144,0,0,102,0,0,0,18]],[-5,60,[0,0,27,0,280,70,0,82320,0,82320,0,7105,82320,0,0,0,0,0,39120]],[-4,45,[0,0,59,0,875,1995,0,200410,0,200410,0,0,200410,0,0,0,48426,0,106010]],[4,46,[0,0,1,0,0,0,0,2450,0,2450,0,490,2450,0,0,0,0,0,850,126]]]
+    for cut in cuts:
+        if cut is None:
+            assert R[8]==[-1]+[0]*9
+            R.append([0,2,1]+[0]*6+[16])
+            continue
+        index,b,w=cut
+        assert len(w)<=len(R) and all(x>=0 for x in w)
+        t=[sum(x*v for x,v in zip(w,col)) for col in zip(*R)]
+        i=abs(index)
+        assert all(x<=0 or j==i for j,x in enumerate(t[:-1]))
+        sign=1 if index>0 else -1
+        assert t[i]*sign>0 and ceil(Fraction(t[9],abs(t[i])))==b*sign
+        R.append([sign*int(j==i) for j in range(9)]+[b*sign])
+    assert R[20][4]==-1 and R[21][4]==1 and R[20][-1]+R[21][-1]>0
+    print("Appendix VP: an eight-axis nonpoint floor of 248")
+
+
+def redcap():
+    from math import comb
+    v=[0,7,1,49,41,63,42,23,21]
+    s=[0,8400,12600,18900,25200,30240,36000,42000,47250]
+    data=[[480,[1470,2450,3780,5775,8400,11088,12960,11200,0],2143260],[1440,[980,1470,1925,2450,2800,2576,1600,0,0],476280],[3360,[525,700,750,750,600,288,0,0,0],85050],[16800,[84,98,81,57,24,0,0,0,0],4536],[50400,[14,14,8,3,0,0,0,0,0],252],[16800,[12,10,3,0,0,0,0,0,0],72]]
+    for j,(scale,row,demand) in enumerate(data,2):
+        assert all(scale*row[k]==2**k*(25200*comb(8-k,j)+s[k]*comb(8-k,j-1)) for k in range(9))
+        assert scale*demand==50400*comb(8,j)*3**(8-j)
+        assert sum(a*b for a,b in zip(row,v))>=demand
+    assert sum(v)==247 and sum((8+k)*a for k,a in enumerate(v))>=3192 and 2*v[1]+v[2]==15
+    print("Appendix VO: six normalized eight-axis inequalities")
+
+
+def shama():
+    for b in range(3,25):
+        for c in range(35):
+            if all(16*p<=4*c+p*b for p in range(4) if b+2*p<=10):
+                assert 2*b+c>=16 and (b<8 or 2*b+c>=18)
+    for b in range(11):
+        for p in range((10-b)//2+1):
+            for h in range(11):
+                assert b+2*h<9 or h>=p
+    print("Appendix VN: unused-axis charges for line and plane counts")
+
+
 def sunlark():
     for k in range(2,31):
         price=247*4**k+30*3**k
@@ -16528,6 +16597,11 @@ if __name__ == "__main__":
     chattybird()
     whitetail()
     sunlark()
+    shama()
+    redcap()
+    ridgetail()
+    variedwing()
+    barbthroat()
     linnet()
     kestrel()
     sora()

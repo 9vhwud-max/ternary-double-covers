@@ -1,0 +1,40 @@
+\clearpage
+\section{A nine-axis obstruction after deletions}\label{app:barbthroat}
+
+\begin{theorem}\label{th:barbthroat}
+The following are lower bounds for the stated
+quantities in exact double covers.
+\[
+\begin{array}{l|rrr}
+d&10&11&12\\\hline
+m\ \text{at pressure width at most eight}&1058&2082&4115\\
+2^{d-7}q+w\ \text{to create a small source}&126&234&151
+\end{array}
+\]
+The second row assumes $m\le2^d$; small means at
+most eight vertices. Below this deletion budget
+every assignment of the remaining pressure fans
+contains a strongly connected source set of size
+at least nine.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{th:variedwing} to a minimal
+source set, which is strongly connected. With
+$q=w=0$, divide the first price by $2^k$ and
+round up for $k=d-8=2,3,4$.
+
+For the deletion claim, suppose a small source
+exists. Subtract $2^k2^d=256\cdot4^k$ from the
+two prices. Thus $2^{k+1}q+2w$ must cover
+$29\cdot3^k-8\cdot4^k$, and $2^{k+1}q+w$ must
+cover $30\cdot3^k-9\cdot4^k$. Use the second
+inequality in dimensions ten and eleven. In
+dimension twelve the first gives
+$32q+2w\ge301$, so $32q+w\ge151$.
+\end{proof}
+
+For example, even after 150 arbitrary rows are
+removed in dimension twelve, the obstruction
+persists. No robustness against removal of 151
+rows is claimed. The graph is the pressure graph,
+not the projected-activity graph.

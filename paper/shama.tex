@@ -1,0 +1,37 @@
+\clearpage
+\section{Charging directions unused by the lines}\label{app:shama}
+
+\begin{lemma}\label{lem:shama}
+Let a star-lit list on $r\ge2$ axes have no point
+boxes. Write $b=x_1$, $c=x_2$.
+For every integer $p\ge0$ such that $b+2p\le10$,
+\[
+ 2rp\le 4c+pb.
+\]
+In particular, at $r=8$ we have $2b+c\ge16$,
+and $2b+c\ge18$ if $b\ge8$.
+\end{lemma}
+\begin{proof}
+Put $b_i=u_{i1}$ and $c_i=u_{i2}$.
+If $b_i=0$, every letter section along $i$ has
+no point boxes. Each therefore has at least three
+lines by Lemma~\ref{lem:xenicus}. Summing gives
+$9\le b+2c_i$, so $c_i\ge p$ by integrality.
+If $b_i>0$, we have $b_i\ge2$: for $b_i=1$
+the letter sections would have even point counts at
+most one with sum two. In both cases
+\[
+  2p\le 2c_i+p b_i.
+\]
+Sum over $i$ and use
+$\sum_i c_i=2c$, $\sum_i b_i=b$.
+
+For eight axes $b\ge3$. Take $p=3,2,1$ on the
+respective ranges $3\!:\!4$, $5\!:\!6$, $7\!:\!8$.
+For $b\ge9$ the conclusions are immediate.
+\end{proof}
+
+The estimate uses the same low-rank support counts
+across all axes. Counting all letter sections without
+separating out the directions with no lines would
+lose the integer rounding at each such direction.

@@ -655,10 +655,20 @@ import Ternary.SlimbillBound
 import Ternary.ChattybirdTable
 import Ternary.WhitetailEight
 import Ternary.SunlarkNine
+import Ternary.ShamaPrice
+import Ternary.RedcapHigh
+import Ternary.RidgetailBound
+import Ternary.VariedwingRobust
+import Ternary.BarbthroatDeletion
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Barbthroat.resilient`: resilience of the nine-axis pressure obstruction
+* `Ternary.Variedwing.robust`: two uniform deletion inequalities
+* `Ternary.Ridgetail.eight`: an eight-axis nonpoint floor of 248
+* `Ternary.Redcap.layer7`: six normalized eight-axis inequalities
+* `Ternary.Shama.eight_price`: unused-axis charges for line and plane counts
 * `Ternary.Sunlark.component_nine`: pressure width eight through dimension twelve
 * `Ternary.Whitetail.twelve`: source prices after product and row deletions
 * `Ternary.Chattybird.ratio`: five stronger nonpoint floors

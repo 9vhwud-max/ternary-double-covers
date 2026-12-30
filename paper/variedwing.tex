@@ -1,0 +1,35 @@
+\clearpage
+\section{One price for all source sets of order at most eight}\label{app:variedwing}
+
+\begin{theorem}\label{th:variedwing}
+Let $d=8+k\ge10$ and use the deletions of
+Theorem~\ref{th:whitetail}. Suppose the resulting
+assignment has a nonempty source set of size at most
+eight. Without knowing its size we have both
+\begin{align*}
+ 248\cdot4^k+29\cdot3^k&\le 2^k(m+2q)+2w,\\
+ 247\cdot4^k+30\cdot3^k&\le 2^k(m+2q)+w.
+\end{align*}
+For a source on at most seven axes the first bound
+holds with just $w$ in place of $2w$.
+\end{theorem}
+\begin{proof}
+At size eight apply Appendix~\ref{app:rosyfinch}
+with the floor of Theorem~\ref{th:ridgetail}
+and the unchanged exact price 277.
+
+If the size is $r\le7$, put $s=8-r\ge1$. We claim
+\[
+ b_r4^{k+s}+e_r3^{k+s}\ge
+ 2^s(248\cdot4^k+29\cdot3^k)
+\]
+with the prices of Theorem~\ref{th:chattybird}.
+For $r=1$ subtract the right side to obtain
+$1024\cdot4^k-1525\cdot3^k\ge0$.
+Otherwise $b_r4^s\ge266\cdot2^s$ and
+$18\cdot4^k\ge29\cdot3^k$. Both comparisons of
+powers hold at $k=2$ and persist by induction.
+Use the first price of Theorem~\ref{th:whitetail},
+then $2w\le2^sw$ and cancel $2^s$. This also
+implies the second bound, since $4^k\ge3^k$.
+\end{proof}

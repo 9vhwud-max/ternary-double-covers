@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[十二维删去 150 个窗口仍有九轴强连通源集](Ternary/BarbthroatDeletion.lean)**：在假设盒数不超过 4096 的十二维双覆盖中，即使任意删掉 150 个窗口，无论如何选取剩余压力方向，上述障碍仍存在。压力图各强连通分量至多八轴时，十、十一、十二维的下界分别提高到 **1058、2082、4115**。证明用[没有线盒的方向](Ternary/ShamaBlank.lean)给出的新不等式和[整数证明证书](Ternary/RidgetailSqueeze.lean)，把八维星号条件下的下界提高到 248。一般猜想仍开放。[证书表](paper/ridgetail.tex) · [强连通结论](paper/barbthroat.tex)
+
 **[压力图八轴情形推进到十二维](Ternary/SunlarkNine.lean)**：若压力图的每个强连通分量至多八轴，十至十二维的盒数分别至少为 **1056、2078、4104**。关键是[含点盒的三维最小列表至多有一个满阶盒](Ternary/BlacktopPointed.lean)，从而把[放宽点窗口要求的四维下界提高到 21](Ternary/SlimbillBound.lean)。这是压力图的条件结论，不是投影活跃图或任意维数的无条件证明。[论文](paper/sunlark.tex)
 
 **[按相交的标记区域局部定价](Ternary/BluebirdGroups.lean)**：把普通盒分成 b 个非空、各自逐点偶覆盖的组。每组固定若干坐标的侧，其他坐标允许任意双元素侧。若两组的标记区域相交就要求这两组的自由坐标集合相同，则 `|A|+|M| ≥ 2^d+b`。固定单元素侧的数量不再受限；但标记区域相交时的要求仍未去掉。[兼容性检查器](Ternary/PaintedwingCheck.lean) · [所有列序都过不了旧判据的三模板](paper/xenops.tex)
@@ -65,6 +67,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 删去一批窗口后仍有九轴强连通源集（[附录 VR](paper/barbthroat.tex)）
+
+压力图宽度不超过 8 时，[十至十二维下界](Ternary/BarbthroatFloors.lean) 改进为 **1058、2082、4115**。若 m≤2^d，则删除费用 2^(d−7)q+w 分别低于 126、234、151 时，无论如何选择剩余压力方向，[仍有至少九轴的强连通源集](Ternary/BarbthroatDeletion.lean)。特别是十二维允许任意删掉 150 个窗口。
+
+## 一到八轴源集共用一组删除价格（[附录 VQ](paper/variedwing.tex)）
+
+十维起令 k=d−8。如果删去 q 个乘积标记的窗口和 w 个单独的窗口后，某种压力方向选择仍有至多八轴的源集，则 [2^k(m+2q)+2w≥248·4^k+29·3^k，且 2^k(m+2q)+w≥247·4^k+30·3^k](Ternary/VariedwingRobust.lean)。若源集至多七轴，第一式也能只收 w。
+
+## 八维放宽下界继续提高到 248（[附录 VP](paper/ridgetail.tex)）
+
+假设只有 247 个盒，[每一行都由整数倍相加和取整](Ternary/RidgetailSqueeze.lean) 得到，先推出点盒数为零，再加入 2x₁+x₂≥16，最后迫使四阶盒数同时 ≤45 和 ≥46。因此[不要求覆盖点窗口仍须至少 248 盒](Ternary/RidgetailBound.lean)。搜索程序只用于寻找系数，Lean 不调用优化器。
+
+## 八维分层不等式的整数版本（[附录 VO](paper/redcap.tex)）
+
+保留[六层价格](Ternary/RedcapLow.lean) 的各自整数不等式，而不先取一个加权和。轮廓 (0,7,1,49,41,63,42,23,21) 能通过这些价格和总宽度检验，却违反了上一节来自空方向的新约束。
+
+## 沿没有线盒的方向同时计费（[附录 VN](paper/shama.tex)）
+
+一般 r≥2 维，没有点盒时，记一阶和二阶盒数为 b,c。对所有 b+2p≤10 的非负整数 p，都有 [2rp≤4c+pb](Ternary/ShamaBlank.lean)。关键是没被线盒使用的方向上，三张切片都没有点盒，因此各需至少三条线。[八维推论](Ternary/ShamaPrice.lean)：2b+c≥16；b≥8 时至少 18。
 
 ## 压力图八轴情形推进到十二维（[附录 VM](paper/sunlark.tex)）
 
@@ -3539,7 +3561,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17799 个声明的公理依赖。15225 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1181 个仅用 `propext`，12 个仅用 `Quot.sound`，660 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17824 个声明的公理依赖。15249 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1181 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3566,6 +3588,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix VR](paper/barbthroat.tex) improves the [width-eight bounds](Ternary/BarbthroatFloors.lean) and proves [resilience under deletion](Ternary/BarbthroatDeletion.lean).
+
+[Appendix VQ](paper/variedwing.tex) gives [two uniform prices after deletions](Ternary/VariedwingRobust.lean), without first fixing the source order.
+
+[Appendix VP](paper/ridgetail.tex) raises the [eight-axis nonpoint floor to 248](Ternary/RidgetailBound.lean) with [explicit integer certificates](Ternary/RidgetailSqueeze.lean).
+
+[Appendix VO](paper/redcap.tex) separates [low](Ternary/RedcapLow.lean), [middle](Ternary/RedcapMiddle.lean) and [high](Ternary/RedcapHigh.lean) star-depth tests for the eight-axis profile.
+
+[Appendix VN](paper/shama.tex) charges [all axes without lines](Ternary/ShamaBlank.lean) and deduces [a discrete eight-axis trade](Ternary/ShamaPrice.lean).
 
 [Appendix VM](paper/sunlark.tex) gives [explicit width-eight lower bounds](Ternary/SunlarkNine.lean) through dimension twelve and an [all-dimensional source price](Ternary/SunlarkWidth.lean).
 

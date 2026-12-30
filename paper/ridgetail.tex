@@ -1,0 +1,48 @@
+\clearpage
+\section{Integer tightening on eight axes}\label{app:ridgetail}
+
+\begin{theorem}\label{th:ridgetail}
+Every star-lit list on eight axes has size at least 248.
+\end{theorem}
+\begin{proof}
+Use rows $R_i$ in the form $a\cdot x\ge t$.
+Take $R_0$ to be the width row of Lemma~\ref{lem:redcap},
+$R_1,\ldots,R_6$ its layers in order and $R_7$ the
+contrary assumption $-\sum x_i\ge-247$.
+Here is a complete sequence of integer cuts,
+using Lemma~\ref{lem:shama} for $R_{11}$.
+An entry $j{:}u$ adds $u$ times row $R_j$.
+Drop the nonpositive terms on the left other than
+the indicated variable and round in the stated
+direction. Use the rounded row in subsequent steps.
+{\scriptsize\setlength{\arraycolsep}{2pt}
+\[
+\begin{array}{r|l|l}
+ i&R_i&\mathrm{multipliers}\\\hline
+8&x_0\le0&0{:}2016000,1{:}180,2{:}1062,3{:}4571,4{:}34825,5{:}341775,6{:}71246,7{:}32256000\\
+9&x_8\ge21&0{:}9600,2{:}6,3{:}13,4{:}175,5{:}1325,6{:}398,7{:}144000\\
+10&x_8\le21&0{:}31680,1{:}18,3{:}227,4{:}385,5{:}10725,6{:}80,7{:}676800\\
+11&2x_1+x_2\ge16&R_{11}\ (\mathrm{Shama})\\
+12&x_7\ge23&0{:}30000,2{:}3,3{:}94,5{:}5650,7{:}424800,10{:}55200,11{:}2745\\
+13&x_7\le23&0{:}2928,2{:}3,4{:}94,5{:}292,6{:}39,7{:}45792,10{:}1056,11{:}670\\
+14&x_6\ge42&0{:}744,3{:}1,4{:}18,6{:}44,7{:}9960,10{:}1944,11{:}180,13{:}1200\\
+15&x_6\le43&0{:}7560,2{:}12,4{:}203,5{:}1687,7{:}129192,9{:}8232,12{:}15792\\
+16&x_5\ge60&0{:}2842,2{:}1,4{:}63,5{:}371,7{:}38416,10{:}7056,13{:}4214,15{:}2972\\
+17&x_5\le62&0{:}300,3{:}2,6{:}25,7{:}4800,11{:}225,12{:}300,14{:}600\\
+18&x_6\ge43&0{:}42,4{:}1,5{:}3,6{:}1,7{:}528,10{:}144,13{:}102,17{:}18\\
+19&x_5\le60&2{:}27,4{:}280,5{:}70,7{:}82320,9{:}82320,11{:}7105,12{:}82320,18{:}39120\\
+20&x_4\le45&2{:}59,4{:}875,5{:}1995,7{:}200410,9{:}200410,12{:}200410,16{:}48426,18{:}106010\\
+21&x_4\ge46&2{:}1,7{:}2450,9{:}2450,11{:}490,12{:}2450,18{:}850,19{:}126\\
+\end{array}
+\]}
+For example $R_8$ follows from
+$-3857763 x_0\ge-2577078$. Its conclusion and
+nonnegativity give $x_0=0$, licensing $R_{11}$.
+The last two sums give
+$14210 x_4\le646980$ and $350 x_4\ge15760$,
+so $x_4\le45$ and $x_4\ge46$.
+\end{proof}
+
+The certificates use only the common rank counts.
+No numerical optimizer or unverified search result
+is part of the implication.

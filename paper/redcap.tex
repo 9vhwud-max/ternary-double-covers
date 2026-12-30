@@ -1,0 +1,39 @@
+\clearpage
+\section{The six normalized eight-axis rows}\label{app:redcap}
+
+We use the same tariff as before but do not
+immediately combine the star depths into one row.
+Let $x=(x_0,\ldots,x_8)$ be the rank counts of a
+star-lit list in dimension eight. All entries in
+a coefficient row after its displayed prefix are zero.
+
+\begin{lemma}\label{lem:redcap}
+The following inequalities $A_j x\ge D_j$ hold:
+\[
+\begin{array}{r|l|r}
+ j&A_j&D_j\\\hline
+2&(1470,2450,3780,5775,8400,11088,12960,11200)&2143260\\
+3&(980,1470,1925,2450,2800,2576,1600)&476280\\
+4&(525,700,750,750,600,288)&85050\\
+5&(84,98,81,57,24)&4536\\
+6&(14,14,8,3)&252\\
+7&(12,10,3)&72
+\end{array}
+\]
+In addition $\sum_k(8+k)x_k\ge3192$.
+\end{lemma}
+\begin{proof}
+For each $j$ put weight one at depth $j$ and
+zero elsewhere in Appendix~\ref{app:meadowlark}.
+Divide both sides by $480,1440,3360,16800,50400,16800$
+respectively. For the final inequality, each of the
+24 letter sections has at least 133 members by
+Theorem~\ref{th:chattybird}. Count each original
+occurrence by the number of sections it meets.
+\end{proof}
+
+The linear inequalities alone do not exclude size
+247: one feasible vector is
+\[ (0,7,1,49,41,63,42,23,21). \]
+But this vector has
+$2x_1+x_2=15$, forbidden by Lemma~\ref{lem:shama}.
