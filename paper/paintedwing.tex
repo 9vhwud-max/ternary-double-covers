@@ -1,0 +1,35 @@
+\clearpage
+\section{A columnwise test for all potential overlaps}\label{app:paintedwing}
+
+\begin{lemma}\label{lem:paintedwing}
+Coherence on overlaps can be decided on a list of
+$q$ templates using $O(q^2(d+1))$ one-slot and
+Boolean operations. The check is exact.
+\end{lemma}
+\begin{proof}
+At each position form the allowed symbols of each
+template: all four for a movable slot, or the two
+marked symbols for a fixed side. Test their
+intersection by checking all four symbols.
+A pair of shadows intersects precisely when every
+position succeeds. Necessity follows by reading a
+common window, and sufficiency by concatenating
+a witness from each position. The empty product
+always intersects.
+
+Independently compare the movable flags at all
+positions. Agreement of these flags is equivalent
+to a frame for the first template also being a
+frame for the second, by deleting the first slot
+and recursing. Accept a pair exactly when it has
+an empty intersection or agrees in frame. Check
+all ordered pairs, including repetitions.
+\end{proof}
+
+The Lean functions \texttt{touches} and
+\texttt{checkList} compute the intersection and
+the full test respectively. For example, fixed
+sides $\{0\}$ and $\{1,2\}$ already force disjoint
+shadows. Fixed singletons $\{0\}$ and $\{1\}$
+do not: the common symbol is the star. The check
+does not enumerate the $4^d$ ambient windows.

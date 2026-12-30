@@ -630,10 +630,36 @@ import Ternary.RufouswingTight
 import Ternary.PotoobirdMeet
 import Ternary.PriniaPanels
 import Ternary.BrushturkeyBound
+import Ternary.RavenhawkShadow
+import Ternary.FairyflyMass
+import Ternary.BandbirdVolume
+import Ternary.HihiMarks
+import Ternary.MonarchflyDomains
+import Ternary.GoldenthroatGlue
+import Ternary.PinkwingBudget
+import Ternary.SilveryeyeSufficient
+import Ternary.RussetwingInactive
+import Ternary.BluebirdGroups
+import Ternary.PaintedwingCheck
+import Ternary.ForestkingColumns
+import Ternary.XenopsSplit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Xenops.distinct`: a separation for three templates with arbitrary tails
+* `Ternary.Forestking.no_order`: an order-independent obstruction to the common suffix test
+* `Ternary.Paintedwing.check_iff`: exact checking of agreement on overlapping marked shadows
+* `Ternary.Bluebird.marked_panels`: the marked-shadow bound with no singleton cutoff
+* `Ternary.Russetwing.silent`: automatic transfer in both shadow states
+* `Ternary.Silveryeye.transfer_bound`: the simultaneous transfer criterion on arbitrary faces
+* `Ternary.Pinkwing.gluing_bound`: the equivalence between the marked budget and one bonus per group
+* `Ternary.Goldenthroat.glue`: local summation with agreement only at overlapping shadows
+* `Ternary.Monarchfly.separate_sum`: integration over unions of whole faces
+* `Ternary.Hihi.charge_off`: exact transmission of the second bit under projection
+* `Ternary.Bandbird.face_sum`: the common fixed-slot factor in a fitted family
+* `Ternary.Fairyfly.view_marks`: mark payments on arbitrary coordinate faces
+* `Ternary.Ravenhawk.trim_pair`: marked shadows and their free coordinates
 * `Ternary.Brushturkey.pure_double`: the size-free thin clique bound, strict with ordinary occurrences
 * `Ternary.Prinia.panels`: the mixed panel bound from actual occurrence multiplicities
 * `Ternary.Potoobird.automatic`: automatic separation from two actual occurrences

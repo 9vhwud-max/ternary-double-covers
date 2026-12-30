@@ -1,0 +1,37 @@
+\clearpage
+\section{The second bit under a change of frame}\label{app:hihi}
+
+\begin{lemma}\label{lem:hihi}
+Let $C$ agree with the fixed slots of $E$ and have
+even total volume in every
+window. Retain the free slots $R$ of $E$. The projected
+list $C|_R$ is even. On every face based in the shadow,
+\[
+       b_C(w[R:x])=b_{C|_R}(x),\qquad
+       C_{R,w}=C|_R .
+\]
+Off the shadow, both $b_C(w)$ and every individual
+mark from $C$ vanish.
+\end{lemma}
+\begin{proof}
+Choose one background in the shadow by
+Lemma~\ref{lem:bandbird}. There the fixed factor
+is one. Testing every projected window using this
+background proves evenness of the projected list.
+The same factorization gives the second-bit identity
+for every background in the shadow, and all occurrences
+survive the fixed-slot filter.
+
+Now take a background outside the shadow and restore
+its original symbols on $R$. The total trace is a
+product of two even integers: the fixed factor and
+the projected trace sum. It is therefore divisible by
+four. Each individual volume is even as well, which
+proves the claim about marks.
+\end{proof}
+
+In particular we may remove an entire inactive
+group at once if its shadow misses the face being
+tested. The group need not have the same frame as
+the active groups. No assumption about disjoint
+supports of the projected boxes is needed.

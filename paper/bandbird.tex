@@ -1,0 +1,38 @@
+\clearpage
+\section{A common factor for all traces of a group}\label{app:bandbird}
+
+For a list $C$ agreeing at the fixed slots of $E$,
+let the movable slots have arbitrary proper sides.
+For the frame $R$ consisting of
+the free slots of $E$, define
+\[
+ h_E(w)=\prod_{i\notin R}|w_i\cap E_i|.
+\]
+Denote by $C|_R$ the list of all its projected
+occurrences, before doing any filtering.
+
+\begin{lemma}\label{lem:bandbird}
+There is at least one window in $\mathcal H_E$.
+On $\mathcal H_E$ the product $h_E$ is one, and
+outside it $h_E$ is even. For every window $w$ and
+$x\in\mathcal W_k$,
+\[
+ \sum_{c\in C}\operatorname{vol}_{w[R:x]}(c)
+   = h_E(w)\sum_{a\in C|_R}\operatorname{vol}_x(a).
+\]
+\end{lemma}
+\begin{proof}
+In a fixed slot the possible trace sizes are zero,
+one and two. Thus a marked fixed side has trace
+exactly one. Choose a letter in every fixed side
+and arbitrary symbols elsewhere to see that the
+shadow is nonempty. If a fixed side is not marked,
+its factor is even. Finally the fixed sides are
+shared by every occurrence in $C$, so the product
+can be pulled outside the sum of volumes.
+\end{proof}
+
+The even case includes a star against a fixed
+pair. In that case a trace need not vanish, and
+its second bit cannot be discarded without using
+the evenness of the projected list.

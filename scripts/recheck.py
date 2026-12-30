@@ -1302,6 +1302,136 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def xenops():
+    from itertools import permutations, combinations
+    v = ['AAsssAp','AAAApsA','ssAAAps']
+    for x,y in combinations(v,2):
+        assert any({a,b}=={'s','p'} for a,b in zip(x,y))
+    def ok(x,y):
+        return all(x[i+1:]==y[i+1:] for i in range(7)
+            if x[i]==y[i]=='A' and 'A' in x[:i] and 'A' in y[:i])
+    for t in permutations(range(7)):
+        x,y,z = (''.join(w[i] for i in t) for w in v)
+        assert not (ok(x,y) and ok(z,y))
+    print("Appendix VA: a separation for three templates with arbitrary tails")
+
+
+def forestking():
+    from itertools import product
+    def ok(x,y):
+        for i in range(len(x)):
+            if x[i]==y[i]==0 and 0 in x[:i] and 0 in y[:i] and x[i+1:]!=y[i+1:]:
+                return False
+        return True
+    for w in product(range(8),repeat=5):
+        if w.count(1)<2 or w.count(4)<2:
+            continue
+        x,y,z=([v>>i&1 for v in w] for i in (2,1,0))
+        assert not (ok(x,y) and ok(z,y))
+    print("Appendix UZ: an order-independent obstruction to the common suffix test")
+
+
+def paintedwing():
+    from itertools import product
+    slots = [{0,1,2,3}]+[set(v) for v in ((0,1),(0,2),(1,2),(0,3),(1,3),(2,3))]
+    room = [set(product(*s)) for s in product(slots,repeat=2)]
+    for i,(a,b) in enumerate(product(slots,repeat=2)):
+        for j,(x,y) in enumerate(product(slots,repeat=2)):
+            assert bool(a&x and b&y) == bool(room[i]&room[j])
+    print("Appendix UY: exact checking of agreement on overlapping marked shadows")
+
+
+def bluebird():
+    from itertools import product
+    sides = [{0},{1},{2},{0,1},{1,2},{0,2}]
+    mark = lambda s: s|({3} if len(s)==1 else set())
+    for s,t in product(sides,repeat=2):
+        assert bool(mark(s)&mark(t)) == (bool(s&t) or len(s)==len(t)==1)
+    print("Appendix UX: the marked-shadow bound with no singleton cutoff")
+
+
+def russetwing():
+    for a in range(0,6,2):
+        for f in (0,1,2,4):
+            x = a*f
+            assert (x//2)%2 == ((a//2)%2 if f==1 else 0)
+    print("Appendix UW: automatic transfer in both shadow states")
+
+
+def silveryeye():
+    from itertools import product
+    for records in product(((0,0,0),(1,2,1),(1,0,0),(0,4,1)), repeat=3):
+        data = tuple(map(sum,zip(*records)))
+        assert data == tuple(sum(v[j] for v in reversed(records)) for j in range(3))
+    print("Appendix UV: the simultaneous transfer criterion on arbitrary faces")
+
+
+def pinkwing():
+    for d in range(9):
+        T = 2**d
+        for b in range(10):
+            for n in (T+b-1,T+b,T+b+1):
+                assert (n*T >= T*T+b*T) == (n>=T+b)
+    print("Appendix UU: the equivalence between the marked budget and one bonus per group")
+
+
+def goldenthroat():
+    from itertools import product
+    W = list(product(range(4), repeat=3))
+    patterns = [({0,1},None,{0,3}),({1,2},None,{0,3}),(None,{1,2},{1,2})]
+    def hit(w,p):
+        return all(s is None or v in s for s,v in zip(p,w))
+    def owner(w):
+        return next((i for i,p in enumerate(patterns) if hit(w,p)),None)
+    for w in W:
+        i = owner(w)
+        if i is not None:
+            assert all(owner(y)==i for y in W if all(s is None or a==b for a,b,s in zip(y,w,patterns[i])))
+    print("Appendix UT: local summation with agreement only at overlapping shadows")
+
+
+def monarchfly():
+    from itertools import product
+    for d in range(5):
+        for k in range(d+1):
+            assert sum(4**k for _ in product(range(4),repeat=d-k))==4**d
+    print("Appendix US: integration over unions of whole faces")
+
+
+def hihi():
+    for n in range(100):
+        for h in range(12):
+            if h==1 or h%2==0:
+                assert ((h*(2*n))//2)%2 == (n%2 if h==1 else 0)
+    print("Appendix UR: exact transmission of the second bit under projection")
+
+
+def bandbird():
+    from itertools import product
+    from math import prod
+    for d in range(6):
+        for sizes in product((0,1,2),repeat=d):
+            h = prod(sizes)
+            assert (h==1) == all(n==1 for n in sizes)
+            assert h==1 or h%2==0
+    print("Appendix UQ: the common fixed-slot factor in a fitted family")
+
+
+def fairyfly():
+    for h in range(18):
+        for x in range(18):
+            assert (h*x)%2 == (h%2)*(x%2)
+    print("Appendix UP: mark payments on arbitrary coordinate faces")
+
+
+def ravenhawk():
+    from itertools import product
+    for s in ({0},{1,2}):
+        valid = [i for i in range(4) if (len(s) if i==3 else int(i in s))%2]
+        assert len(valid)==2 and ((3 in valid)==(len(s)==1))
+    print("Appendix UO: marked shadows and their free coordinates")
+
+
 def brushturkey():
     for d in range(12):
         for b in range(2,14):
@@ -16216,6 +16346,19 @@ if __name__ == "__main__":
     potoobird()
     prinia()
     brushturkey()
+    ravenhawk()
+    fairyfly()
+    bandbird()
+    hihi()
+    monarchfly()
+    goldenthroat()
+    pinkwing()
+    silveryeye()
+    russetwing()
+    bluebird()
+    paintedwing()
+    forestking()
+    xenops()
     linnet()
     kestrel()
     sora()

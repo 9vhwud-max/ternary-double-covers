@@ -1,0 +1,34 @@
+\clearpage
+\section{An extra demand placed on one occurrence per group}\label{app:pinkwing}
+
+For each nonempty ordinary group choose its first
+occurrence $a_C$ in the given listing. Put $z_C=m_{a_C}$
+and take $z_C=0$ for an empty group. Define the
+demand and payment at a window by
+\[
+  D=1+\sum_C z_C,\qquad
+  L=\sum_C\sum_{a\in C}m_a+\sum_{b\in M}m_b .
+\]
+Here $L$ counts individual marks, not second bits.
+
+\begin{lemma}\label{lem:pinkwing}
+For $b$ nonempty ordinary groups of combined length
+$n-|M|$, the comparison $\sum_w D(w)\le\sum_w L(w)$
+is equivalent to $2^d+b\le n$. In particular it
+suffices to check the hypotheses of
+Theorem~\ref{th:goldenthroat} for $D,L$.
+\end{lemma}
+\begin{proof}
+Each occurrence marks $T=2^d$ windows. Thus the two
+sums are $T^2+bT$ and $nT$. Cancel $T>0$ and apply the
+cited theorem for the sufficient condition.
+\end{proof}
+
+On a projected face it is useful to reverse this
+argument. If the projected groups obey the ordered
+carry condition and the parity tests pass, the
+count bound of Appendix~\ref{app:greylag} gives
+the integrated comparison there. The original first
+occurrence must account for the projected extra
+demand; replacing it independently on different
+faces would not by itself give this argument.

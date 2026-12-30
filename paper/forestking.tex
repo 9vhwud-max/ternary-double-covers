@@ -1,0 +1,44 @@
+\clearpage
+\section{An order-independent obstruction for the suffix test}\label{app:forestking}
+
+Write $A$ for a free slot. For templates $E,F,G$
+let $c(E,F;G)$ count the columns where $E,F$
+are both free but $G$ is fixed.
+\begin{lemma}\label{lem:forestking}
+If
+\[
+             c(E,F;G)\ge2,\qquad c(G,F;E)\ge2,
+\]
+no common order passes the pairwise test of
+Theorem~\ref{th:flycatcher} for these templates.
+\end{lemma}
+\begin{proof}
+There are two kinds of columns counted here.
+Consider the second occurrence of each kind in
+a proposed order. At the earlier of the two,
+the free pair has already passed a common free
+slot. This forces their remaining suffixes to
+coincide. The later occurrence distinguishes
+those very suffixes, a contradiction.
+
+For a recursive version, set the allowance of
+a pair to zero if each member has already
+passed some free slot, and to one otherwise.
+When both pair tests pass, one of the two
+remaining counts must be within its allowance.
+Indeed, if the first column contributes to
+neither count both allowances are nonincreasing
+and induction suffices. If it contributes to
+one with positive allowance, its cost is one
+and the new allowance is zero. If instead
+its allowance was zero, the forced equality
+of suffixes leaves no columns at all of the
+opposite kind. This proves the assertion,
+including for partial scans.
+\end{proof}
+
+In Lean, \texttt{no\_order} compares the two
+counts under an arbitrary permutation of the
+list of simultaneous columns. The obstruction
+is to that test on the supplied templates, not
+to the lower bound itself.

@@ -1,0 +1,40 @@
+\clearpage
+\section{When different coordinate frames can be combined}\label{app:goldenthroat}
+
+Call a list of templates coherent on overlaps if
+two templates with intersecting marked shadows
+have the same set of free coordinates. There is
+no restriction between templates with disjoint
+shadows.
+
+\begin{theorem}\label{th:goldenthroat}
+Let $g,h$ be nonnegative integer-valued statistics
+on windows. For each template $E$ in a coherent
+list, with free frame $R_E$, suppose
+\[
+   V_{R_E}(w,g)\le V_{R_E}(w,h)
+       \qquad(w\in\mathcal H_E).
+\]
+If $g\le h$ pointwise off the union of shadows, then
+$\sum_w g(w)\le\sum_w h(w)$.
+\end{theorem}
+\begin{proof}
+Take any ordering of the templates. Assign a window
+in the union to the first shadow containing it. For
+a window $w\in\mathcal H_E$, changing the coordinates
+of $R_E$ stays in that shadow. It also preserves
+membership in every earlier shadow: a change of
+membership would give an intersection at one of the
+two windows, hence equal frames, in which case the
+earlier membership cannot change.
+
+Thus the portion assigned to $E$ is a union of
+whole faces of $R_E$. Apply Lemma~\ref{lem:monarchfly}
+on this portion and add the resulting inequalities
+together with the pointwise comparison outside.
+\end{proof}
+
+The local comparisons use the original statistics
+at all windows of each face. Only the summation
+regions are made disjoint. In particular, a face
+in a later shadow never has to be partially charged.

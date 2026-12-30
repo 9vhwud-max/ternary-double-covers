@@ -1,0 +1,38 @@
+\clearpage
+\section{Marked shadows with arbitrary movable coordinates}\label{app:ravenhawk}
+
+We use a different way of assigning costs. This time
+a fixed singleton allows both its letter and a star.
+For a template $E$ put
+\[
+ \mathcal H_E=\{w:\ |w_i\cap E_i|\text{ is odd at
+ every fixed slot }i\}.
+\]
+A letter denotes its singleton and a star the entire
+three-letter set. Free slots have no restriction. This
+shadow is generally larger than the physical strip
+of Appendix~\ref{app:rockthrush}.
+
+A frame $R$ retains a choice of $k$ of the $d$ slots
+in their original order. Write $w[R:x]$ for overwriting
+these slots with $x\in\mathcal W_k$, where
+$\mathcal W_k$ is the set of $k$-dimensional windows.
+The restriction of a box $c$ to them is denoted
+by $c|_R$.
+
+\begin{lemma}\label{lem:ravenhawk}
+Take the frame of free slots of $E$. Membership of
+$w[R:x]$ in $\mathcal H_E$ is independent of $x$.
+As $x$ varies, one of these windows equals $w$.
+If $c$ fits $E$, then $c|_R$ is all-pair.
+\end{lemma}
+\begin{proof}
+The overwritten coordinates do not enter the
+membership test. Use the original symbols on them
+to recover $w$. These slots are exactly where
+the template requires a pair, but does not prescribe
+which pair. The empty frame gives a single test.
+\end{proof}
+
+This permits different groups to use different
+frames, provided the local counts can be combined.

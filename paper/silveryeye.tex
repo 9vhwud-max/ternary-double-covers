@@ -1,0 +1,38 @@
+\clearpage
+\section{A local certificate with three simultaneous equalities}\label{app:silveryeye}
+
+For a face $w[R:x]$ call an ordinary group $C$
+transferable if it admits a list $C'$ in the retained
+coordinates with even traces satisfying the ordered
+carry hypothesis of Appendix~\ref{app:greylag}, and
+for every $x$ the following data agree:
+\[
+  \left(b_C,\ \sum_{c\in C}m_c,\ z_C\right)(w[R:x])
+   =\left(b_{C'},\ \sum_{a\in C'}m_a,\ z_{C'}\right)(x).
+\]
+The empty list is allowed on either side.
+
+\begin{theorem}\label{th:silveryeye}
+Suppose the parity tests $Q\ge1$ pass on all windows.
+Let a coherent list of shadows be given. If every
+group transfers on every face of every listed shadow,
+and $D\le L$ off their union, then $n\ge 2^d+b$.
+\end{theorem}
+\begin{proof}
+On a face pick one transfer list for each group
+and use $M_{R,w}$ for the masks. By the three
+equalities and Lemma~\ref{lem:fairyfly}, the
+projected lists reproduce $Q,L,D$ on that face.
+Hence the projected parity tests pass. The ordered
+carry theorem applied in dimension $k$ gives the
+count bound there, equivalently the integrated
+comparison on this face by Lemma~\ref{lem:pinkwing}.
+Use Theorem~\ref{th:goldenthroat} to combine the
+comparisons and apply Lemma~\ref{lem:pinkwing}
+once more.
+\end{proof}
+
+This argument requires neither the mixed point
+equation nor disjoint masks in the projected
+instances. In general the transferred ordinary
+groups may also overlap in the retained coordinates.

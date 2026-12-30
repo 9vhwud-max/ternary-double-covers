@@ -1,0 +1,37 @@
+\clearpage
+\section{The price of a mask inside a face}\label{app:fairyfly}
+
+Fix a frame $R$ and a background $w$. On the
+associated face the slots outside $R$ keep their
+symbols from $w$. Write
+\[
+ h_R(w,c)=\prod_{i\notin R}|w_i\cap c_i|
+\]
+for their contribution to the trace volume. Obtain
+$M_{R,w}$ by retaining mask occurrences $c$ with
+$h_R(w,c)$ odd and projecting them to $R$.
+
+\begin{lemma}\label{lem:fairyfly}
+For any mask list $M$, without a disjointness
+assumption, the mark counts on the face obey
+\begin{align*}
+ \sum_{c\in M}m_c(w[R:x])
+    &=\sum_{a\in M_{R,w}} m_a(x),\\
+ \sum_{x\in\mathcal W_k}\sum_{c\in M}m_c(w[R:x])
+    &=2^k |M_{R,w}|.
+\end{align*}
+\end{lemma}
+\begin{proof}
+The trace of $c$ has volume $h_R(w,c)$ times the
+trace volume of $c|_R$ on $x$. Its parity is zero
+for discarded occurrences and is exactly the
+projected mark for the others. Summing this identity
+gives the first assertion. Each projected box marks
+two symbols in each of its $k$ positions. This gives
+the second assertion, counting repetitions.
+\end{proof}
+
+This is also true for the ordinary mark counts.
+The second bit of an ordinary group needs a separate
+argument, since it depends on the total volume
+rather than the individual parities.

@@ -1,0 +1,43 @@
+\clearpage
+\section{Separating the two tests with independent tails}\label{app:xenops}
+
+Take $s=\{0\}$, $p=\{1,2\}$, and let $L,M,N$
+be three arbitrary templates of the same length $r$.
+Use the following templates in dimension $d=r+7$:
+\[
+\begin{array}{c|ccccccc|c}
+ E & A&A&s&s&s&A&p&L\\
+ F & A&A&A&A&p&s&A&M\\
+ G & s&s&A&A&A&p&s&N
+\end{array}
+\]
+\begin{theorem}\label{th:xenops}
+These three templates pass the marked-shadow
+test, but no common order of their coordinates
+passes the suffix test. In particular a mixed cover
+with individually even groups assigned suitable
+templates from this list has
+\[
+                   n\ge 2^{r+7}+b ,
+\]
+where $b$ counts the nonempty groups.
+\end{theorem}
+\begin{proof}
+The sides $s$ and $p$ have disjoint sets of marked
+symbols. Positions five, six and seven separate
+$E,F$, then $F,G$, then $G,E$, respectively.
+Consequently the only pairs of shadows to check
+have identical templates. Apply
+Theorem~\ref{th:bluebird}.
+
+Positions one and two contribute to $c(E,F;G)$,
+while positions three and four contribute to
+$c(G,F;E)$. The arbitrary tails can only increase
+these counts. Apply Lemma~\ref{lem:forestking}.
+\end{proof}
+
+This separates the criteria as tests of a
+\emph{given} template assignment. It does not
+preclude a different assignment or regrouping
+for an individual cover. No relation between
+the suffixes $L,M,N$ is needed.

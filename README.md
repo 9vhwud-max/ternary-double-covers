@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[按相交的标记区域局部定价](Ternary/BluebirdGroups.lean)**：把普通盒分成 b 个非空、各自逐点偶覆盖的组。每组固定若干坐标的侧，其他坐标允许任意双元素侧。若两组的标记区域相交就要求这两组的自由坐标集合相同，则 `|A|+|M| ≥ 2^d+b`。固定单元素侧的数量不再受限；但标记区域相交时的要求仍未去掉。[兼容性检查器](Ternary/PaintedwingCheck.lean) · [所有列序都过不了旧判据的三模板](paper/xenops.tex)
+
 **[任意个、任意大的薄团分量都可排除](Ternary/BrushturkeyBound.lean)**：对混合覆盖，只要每个普通盒至多有一个单元素侧，且普通盒相交图的每个连通分量都是团，就有 `|A|+|M| ≥ 2^d`，普通盒非空时至少为 `2^d+1`。不限制掩码，也不要求各团的单元素侧同轴、同色或有共同消元顺序。证明在同一批奇星窗口上结算所有分量，而不是逐团估计奇偶质量。尚未涵盖一般非团分量或多个单元素侧的情形。[精确守恒式](paper/sparrowlark.tex) · [自动分离](Ternary/PotoobirdMeet.lean) · [主定理](paper/brushturkey.tex)
 
 **[把三色短缺连在同一区域内](Ternary/HoneybuzzardJoint.lean)**：在最低维混合反例的任意坐标，任排三个字母，三个不同的短缺尾盒不能彼此孤立。换色图只在两个尾盒实际相交、指定两色的权重差严格异号时连边。新证明给出了六种顺序都必须存在的双层有向路径，抽出同一中间短缺尾盒，把三色联系起来。另有两份低维覆盖的精确费用公式。这是必要条件，**尚未排除所有路径同时存在**。[精确费用](paper/flyrobin.tex) · [双层判定](Ternary/TropicfinchOrders.lean) · [共同见证](paper/honeybuzzard.tex)
@@ -61,6 +63,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 能通过新检验但没有共同列序的三模板（[附录 VA](paper/xenops.tex)）
+
+前七列就能让三个模板的标记区域两两不交，同时保证任何列序都过不了旧的后缀检验。此后可以任意、独立地追加等长模板，费用仍至少为 `2^d+b`，其中 b 是非空组数。这里比较的是给定模板，不排除某个具体覆盖能换一种分组。[模板](Ternary/XenopsPattern.lean) · [任意后缀定理](Ternary/XenopsSplit.lean)
+
+## 无论怎样重排列都无法兼容（[附录 UZ](paper/forestking.tex)）
+
+若 E、F 同时自由而 G 固定的列和 G、F 同时自由而 E 固定的列各至少两列，则任何列序都不能让这三个给定模板通过旧的后缀判据。两个方向中先出现第二次的那一个要求剩余后缀完全相同，但另一个方向还要再出现一次。[扫描不等式](Ternary/ForestkingOrder.lean) · [重排不变性](Ternary/ForestkingColumns.lean)
+
+## 直接检查模板兼容性（[附录 UY](paper/paintedwing.tex)）
+
+逐列测试两个模板是否有共同符号。只要某一列没有公共符号就不相交；否则必须逐列比较哪些坐标自由。无需枚举所有窗口。[逐列判定](Ternary/PaintedwingTouch.lean) · [可执行检查器](Ternary/PaintedwingCheck.lean)
+
+## 任意数量单元素侧的局部合并定理（[附录 UX](paper/bluebird.tex)）
+
+若每组删去固定列后满足有序进位条件，且标记区域相交时两组自由坐标集相同，则 `n≥2^d+b`。单元素侧的个数不限；仍须检查标记区域的相交条件，实际点集不交本身并不够。[区域外](Ternary/BluebirdOutside.lean) · [主定理](Ternary/BluebirdGroups.lean)
+
+## 整组投影或整组消失（[附录 UW](paper/russetwing.tex)）
+
+活动组直接投影全部盒子，未活动组用空列表。自由列不一定全部为双元素侧：只需删去固定列后的组具有有序进位性质，全双元素侧只是一个充分条件。[投影](Ternary/RussetwingActive.lean) · [两种状态](Ternary/RussetwingInactive.lean)
+
+## 不要求投影后仍为混合覆盖的局部证书（[附录 UV](paper/silveryeye.tex)）
+
+把每个普通组的第二位、盒子标记总数和指定盒的标记同时传到低维，并验证有序进位条件即可。不同投影组可以相交，投影掩码也可以重复。[三项转移](Ternary/SilveryeyeTransfer.lean) · [充分条件](Ternary/SilveryeyeSufficient.lean)
+
+## 把每组的一单位加价放到实际盒子上（[附录 UU](paper/pinkwing.tex)）
+
+每个窗口先要求一单位，再按各组首个普通盒子的标记追加需求。所有盒子的标记总数足够支付该需求，当且仅当 `n≥2^d+b`，其中 `b` 为非空组数。局部投影会保留这一个指定的实际见证。[需求定义](Ternary/PinkwingFlag.lean) · [计数等价](Ternary/PinkwingBudget.lean)
+
+## 只在确有重叠时要求坐标集相同（[附录 UT](paper/goldenthroat.tex)）
+
+按任意顺序把每个窗口分给首个包含它的标记区域。若有交集的两个区域使用相同的自由坐标，剩余区域仍由完整坐标面组成。因此各局部求和式可相加，不会重复利用窗口。[重叠检验](Ternary/GoldenthroatOverlap.lean) · [合并定理](Ternary/GoldenthroatGlue.lean)
+
+## 在整张坐标面组成的区域内求和（[附录 US](paper/monarchfly.tex)）
+
+保留坐标的任意替换若不改变区域归属，就可将每张坐标面的不等式合并。重叠区域要先分开，不能把重复窗口的收入算两次。[逐坐标归纳](Ternary/MonarchflyIntegral.lean) · [限制求和](Ternary/MonarchflyDomains.lean)
+
+## 在不同坐标面上传递第二位（[附录 UR](paper/hihi.tex)）
+
+先选一个激活背景，证明投影后的组仍是偶重组；区域外的迹总量则是两个偶数的乘积，故第二位为零。区域内普通标记与第二位都使用完整的投影列表。[第二位](Ternary/HihiBits.lean) · [普通标记](Ternary/HihiMarks.lean)
+
+## 逐组提出公共的固定槽因子（[附录 UQ](paper/bandbird.tex)）
+
+组内固定位置的迹体积因子相同，能够从整个迹总量中提出。在标记区域内该因子为一；区域外为偶数，但未必为零。[公共因子](Ternary/BandbirdSlots.lean) · [迹总量](Ternary/BandbirdVolume.lean)
+
+## 任意坐标面上的掩码价格（[附录 UP](paper/fairyfly.tex)）
+
+在其余符号固定的窗口面上，先筛出固定槽迹体积为奇数的掩码，再投影至自由坐标。每个保留的掩码恰支付 `2^k`，重复盒依次计数，不要求投影后仍然不交。[体积分解](Ternary/FairyflyFactor.lean) · [总价格](Ternary/FairyflyMass.lean)
+
+## 带星号的标记区域（[附录 UO](paper/ravenhawk.tex)）
+
+固定单元素槽除了自己的字母还允许星号。每组可选不同的自由坐标集，在相应标记区域内变动这些坐标，成员资格不变。[坐标集](Ternary/RavenhawkFrame.lean) · [区域](Ternary/RavenhawkShadow.lean)
 
 ## 任意多、任意大的单单元素侧团分量（[附录 UN](paper/brushturkey.tex)）
 
@@ -3435,7 +3489,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17652 个声明的公理依赖。15103 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，540 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1170 个仅用 `propext`，12 个仅用 `Quot.sound`，655 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17723 个声明的公理依赖。15153 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，548 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1178 个仅用 `propext`，12 个仅用 `Quot.sound`，660 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3462,6 +3516,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix VA](paper/xenops.tex) gives a [three-template separation](Ternary/XenopsSplit.lean) for arbitrary suffixes.
+
+[Appendix UZ](paper/forestking.tex) proves an [obstruction](Ternary/ForestkingColumns.lean) to the earlier suffix test in every coordinate order.
+
+[Appendix UY](paper/paintedwing.tex) verifies [a columnwise executable check for coherence](Ternary/PaintedwingCheck.lean).
+
+[Appendix UX](paper/bluebird.tex) proves [a surplus per suitable group with any singleton counts](Ternary/BluebirdGroups.lean) using compatibility only on actual shadow intersections.
+
+[Appendix UW](paper/russetwing.tex) proves [automatic transfer for suitable groups](Ternary/RussetwingInactive.lean) by the two possible shadow statuses.
+
+[Appendix UV](paper/silveryeye.tex) proves [the three-statistic transfer theorem](Ternary/SilveryeyeSufficient.lean).
+
+[Appendix UU](paper/pinkwing.tex) uses [one extra mark demand per group](Ternary/PinkwingBudget.lean) in the local integration theorem.
+
+[Appendix UT](paper/goldenthroat.tex) gives [a local-to-global theorem for compatible overlapping shadows](Ternary/GoldenthroatGlue.lean).
+
+[Appendix US](paper/monarchfly.tex) proves [summation on unions of parallel faces](Ternary/MonarchflyDomains.lean).
+
+[Appendix UR](paper/hihi.tex) checks [the second bit on and off each shadow](Ternary/HihiBits.lean).
+
+[Appendix UQ](paper/bandbird.tex) proves the [common fixed-slot factorization for trace sums](Ternary/BandbirdVolume.lean).
+
+[Appendix UP](paper/fairyfly.tex) computes the [full projected mark cost on each face](Ternary/FairyflyMass.lean).
+
+[Appendix UO](paper/ravenhawk.tex) defines [marked shadows and arbitrary coordinate frames](Ternary/RavenhawkShadow.lean).
 
 [Appendix UN](paper/brushturkey.tex) proves the [size-free thin clique theorem](Ternary/BrushturkeyBound.lean), strict for a nonempty ordinary family.
 

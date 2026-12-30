@@ -1,0 +1,36 @@
+\clearpage
+\section{Integrating inequalities on a family of parallel faces}\label{app:monarchfly}
+
+Let $R$ retain $k$ coordinates. Define the local
+sum of a nonnegative integer-valued statistic $g$ by
+\[
+          V_R(w,g)=\sum_{x\in\mathcal W_k}g(w[R:x]).
+\]
+A region $P$ is saturated for this frame if membership
+is unchanged by every such replacement.
+
+\begin{lemma}\label{lem:monarchfly}
+For a saturated region $P$, if $V_R(w,g)\le V_R(w,h)$
+for every $w\in P$, then
+\[
+                      \sum_{w\in P}g(w)\le\sum_{w\in P}h(w).
+\]
+\end{lemma}
+\begin{proof}
+First take the full window space. For a fixed slot,
+apply induction separately at all four symbols,
+then add. For a retained slot, sum each statistic
+over its four symbols before applying induction.
+In dimension zero this is just the assumed
+inequality. Equivalently, the faces partition the
+space according to the symbols outside $R$.
+
+For a saturated region replace both statistics by
+zero off $P$. On each face both sums are unchanged
+or both become zero. Apply the full-space case.
+\end{proof}
+
+We will use this also on a region obtained by taking
+a difference of shadows. Saturation must then be
+verified on the remainder; summing over overlapping
+shadows directly would reuse the same windows.
