@@ -1302,6 +1302,94 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def bluecap():
+    assert 64*5**4<=2*12**4
+    assert 6*42**2+48*50*321<=12800*64
+    assert 6*128**2+48*256*4<=38400*4
+    for d in range(1,21):
+        for m in range(1,200):
+            if 4*d**4*m**5<=2**(5*d):
+                h=(4**d-1)//(3*d*d)
+                assert (4**d)**6>(2*d**4*4**d+6*d**6*h)*(2**d*m)**5
+    print("Appendix VY: a four-fifths exponent for sparse heavy windows")
+
+
+def cloudfinch():
+    for d in range(1,35):
+        for r in range(2*d+2):
+            for a in range(d+1):
+                q=d if a<=r else d*r//a+1
+                assert q<=d and q*a<=(r+1)*d
+                assert 12*d*r*r*a<=4*q*a**3+9*d*r**3
+    assert 26*319**2>=8*80*64**2
+    print("Appendix VX: integer inverse-degree weights and the cutoff inequality")
+
+
+def topaza():
+    for d in range(1,11):
+        for r in range(1,d+1):
+            m=3*d+7
+            a,b=12*d*d*m,13*d*d*m
+            assert d*(2*r*d)*(a+b)==50*r*d**4*m
+            assert 4**4*d**4*d*d==256*d**6
+    print("Appendix VW: a joint second moment at occupied centres")
+
+
+def whiskerwing():
+    from itertools import product
+    for d in range(1,6):
+        for R in range(1,d+1):
+            for a,b in product(range(d+1),repeat=2):
+                f=lambda n:min(d,R*d//max(1,n))
+                assert a*f(a)+b*f(b)<=2*R*d
+                for i,j in product(range(d),repeat=2):
+                    cost=lambda t: f(a)*(t<a)+f(b)*(t<b)
+                    if i<a and j<a:
+                        assert min(d,cost(i),cost(j))>=f(a)
+    print("Appendix VV: weighted cubic transport and the two-letter budget")
+
+
+def specklewing():
+    from itertools import product
+    B=['0102','0120','1112','1121','2002','2020','2201','2210']
+    def n(x):
+        return sum(all(int(t)!=s for t,s in zip(b,x)) for b in B)
+    A={x:n(x) for x in product(range(3),repeat=4)}
+    assert [(x,g) for x,g in A.items() if g not in (0,2)]==[((1,2,1,1),4)]
+    for j,k in product(range(3),repeat=2):
+        assert A[1,j,k,0]==A[1,j,0,k]==2*(k!=0)
+    print("Appendix VU: a four-axis collision with three-index exceptions")
+
+
+def violetcap():
+    from itertools import product
+    B=['000','001','012','122','222']
+    def n(x):
+        return sum(all(int(t)!=s for t,s in zip(b,x)) for b in B)
+    P=[[[n((i,j,k)) for j in range(3)] for i in range(3)] for k in range(3)]
+    assert P[0]==P[1] and P[2][0]==[0,0,0]
+    assert sorted(P[0][0])==[0,2,2] and all(row[0]==2 for row in P[0])
+    assert all(row[0]==0 for row in P[2]) and P[2][1][1]==2
+    assert [sum(map(sum,p))//2 for p in P]==[8,8,4]
+    print("Appendix VT: a common missing letter and two off-centre punctures")
+
+
+def whiteneck():
+    from itertools import product
+    words=list(product(range(3), repeat=3))
+    def hit(x,b):
+        return all(s!=t for s,t in zip(x,b))
+    for y,t in product(range(3),repeat=2):
+        for b in words:
+            cells=[x for x in words if hit(x,b)]
+            p=[x for x in cells if x[1]==y]
+            q=[x for x in cells if x[2]==t]
+            assert len(cells)==8 and len(p) in (0,4) and len(q) in (0,4)
+            assert not (p and q) or len(set(p)&set(q))==2
+    assert 12+2*(18//4)*4 < 6*8
+    print("Appendix VS: two exposed planes force 48 marks against a cap of 44")
+
+
 def barbthroat():
     for k in (2,3,4):
         price=248*4**k+29*3**k
@@ -16602,6 +16690,13 @@ if __name__ == "__main__":
     ridgetail()
     variedwing()
     barbthroat()
+    whiteneck()
+    violetcap()
+    specklewing()
+    whiskerwing()
+    topaza()
+    cloudfinch()
+    bluecap()
     linnet()
     kestrel()
     sora()

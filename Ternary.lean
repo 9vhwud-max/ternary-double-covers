@@ -660,10 +660,24 @@ import Ternary.RedcapHigh
 import Ternary.RidgetailBound
 import Ternary.VariedwingRobust
 import Ternary.BarbthroatDeletion
+import Ternary.WhiteneckExposed
+import Ternary.VioletcapAgree
+import Ternary.SpecklewingInterior
+import Ternary.WhiskerwingCubic
+import Ternary.TopazaFlux
+import Ternary.CloudfinchThreshold
+import Ternary.BluecapDensity
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bluecap.no_heavy`: a four-fifths exponent for sparse heavy windows
+* `Ternary.Cloudfinch.threshold`: integer inverse-degree weights and the cutoff inequality
+* `Ternary.Topaza.flux_bound`: a joint second moment at occupied centres
+* `Ternary.Whiskerwing.forward_cost`: weighted cubic transport and the two-letter budget
+* `Ternary.Specklewing.interior`: a four-axis collision with three-index exceptions
+* `Ternary.Violetcap.agree`: a common missing letter and two off-centre punctures
+* `Ternary.Whiteneck.exposed_faces`: two exposed planes force 48 marks against a cap of 44
 * `Ternary.Barbthroat.resilient`: resilience of the nine-axis pressure obstruction
 * `Ternary.Variedwing.robust`: two uniform deletion inequalities
 * `Ternary.Ridgetail.eight`: an eight-axis nonpoint floor of 248

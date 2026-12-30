@@ -1,0 +1,51 @@
+\clearpage
+\section{Recording an opening before crossing the empty line}\label{app:violetcap}
+
+Use the chosen requests and colours of
+Appendix~\ref{app:brant}. We write $a_i(x)$ for the
+indicator that $x$ carries a receipt in direction $i$.
+A match is an ordered triple of distinct receipt
+directions $i,j,k$ at $x$ in which $i,j$ have equal
+colour relative to $k$.
+
+\begin{lemma}\label{lem:violetcap}
+A match in a clean light three-axis panel gives,
+possibly after interchanging $i,j$, a window $z$
+differing from $x$ only by a change of letter at $k$.
+Here $N(z)=2$, $a_k(z)=1$, and some letter $u$
+has the following two properties:
+\begin{enumerate}
+\item At $i=u$, the whole $j$-line is empty for
+$k=z_k$ and has two marks at every position for
+either other $k$-letter.
+\item At each $k$-letter other than $z_k$ there
+is an empty position with both $i\ne z_i$ and
+$j\ne z_j$ in the sense of the prescribed letters.
+\end{enumerate}
+Call these data, including a clean light panel and
+three letter entries of $z$, a pin at $(z;i,j,k)$.
+At fixed $z,i,j$ every pin has the same letter $u$,
+even if $k$ changes.
+\end{lemma}
+\begin{proof}
+Take as $z_k$ the common colour, that is, the
+common missing $k$-letter of the two planes
+through $x$. This does not change the requesting
+parent. The forced orientation of
+Appendix~\ref{app:auk} gives a rectangle at this
+letter and two identical punctured planes at the
+others. The empty row or column that opens fully
+gives the first assertion. The two lines through
+the original point in the original plane were full,
+so its puncture avoids both. This gives the
+second assertion on both planes.
+
+Finally take any occurrence marking $z$. Its
+$i$-side is a pair, and it must omit $u$, since
+otherwise it would mark the empty line. This
+one occurrence works for all the pins being compared.
+\end{proof}
+
+We keep $z$, not the empty window at $i=u$. Unlike
+that empty window, $z$ still carries the original
+receipt in direction $k$.

@@ -1,0 +1,43 @@
+\clearpage
+\section{Two exposed planes suffice}\label{app:whiteneck}
+
+We return to the arbitrary-dimensional tradeoff of
+Appendix~\ref{app:brant}. Counting openings directly
+requires controlling every position of a three-axis
+panel. The following variant needs pair sides only
+on two specified planes. In particular, the rest of
+the panel may contain singleton sides even at marked
+windows.
+
+\begin{lemma}\label{lem:whiteneck}
+On a three-letter grid with distinct axes $j,k,l$,
+suppose $N\le2$ throughout. Fix one $k$-letter and
+one $l$-letter. On the two planes they specify, assume
+that $N=0$ on their intersection and $N=2$ elsewhere.
+If every occurrence marking a position on either plane
+has pair sides at all three axes, this is impossible.
+\end{lemma}
+\begin{proof}
+Keep only occurrences with the three required pairs
+that mark somewhere on the grid. Their counts still
+obey the bound two. Both specified planes retain their
+exact counts. Each retained occurrence marks eight
+positions in total and four on any plane it meets.
+
+Thus each of the two specified planes, with twelve
+marks counted with multiplicity, is met by three
+occurrences. None meets both: a product meeting
+both also meets the empty intersection. Hence the
+total is at least $6\cdot8=48$.
+
+On the other hand each of the other two parallel
+$k$-planes carries at most eighteen marks and the
+total there must be divisible by four. The three
+planes together therefore carry at most
+$12+16+16=44$ marks.
+\end{proof}
+
+After the deletion we have not assumed even
+multiplicity at a single position away from the two
+planes. The divisibility of the totals uses the
+same list of occurrences across all planes.

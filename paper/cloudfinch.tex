@@ -1,0 +1,46 @@
+\clearpage
+\section{A common integer cap at high degrees}\label{app:cloudfinch}
+
+For any integer $r\ge0$, take the following weights:
+\[
+   q(A)=\begin{cases}
+        d,& A\le r,\\
+        1+\lfloor dr/A\rfloor,& A>r,
+   \end{cases}
+   \qquad f_x=q(A_x).
+\]
+Since $A\le d$ we have $q(A)\le d$ and
+$q(A)A\le(r+1)d$. Thus both moment estimates
+apply with $R=r+1$.
+
+\begin{lemma}\label{lem:cloudfinch}
+Let $K=\sum_x A_x$. Then
+\[
+ 24d r^2K\le8S+9d r^3M.
+\]
+If $64M\le W$ and $rM\le5W\le(r+1)M$, this implies
+\[
+                  80d W^3\le M^2 S.
+\]
+\end{lemma}
+\begin{proof}
+At every degree,
+\[
+            12d r^2 A\le 4 q(A) A^3+9d r^3 .
+\]
+Below the cutoff use $A^3+2r^3\ge3r^2 A$.
+Above it use $q(A)A\ge dr$ and $(2A-3r)^2\ge0$.
+Double the inequality and sum only where $A_x>0$.
+There $N(x)\ge2$, proving the first claim.
+
+By Appendix~\ref{app:brant}, $6W\le 3M+2K$.
+Under the additional hypotheses,
+$26W+9rM\le24K$. Hence $26d r^2 W\le8S$.
+Since $319W\le64rM$ and
+$26\cdot319^2\ge8\cdot80\cdot64^2$, the result follows.
+\end{proof}
+
+Independently, $2 A_x\le dN(x)$, since each
+positive degree is at most $d$. It follows that
+$6W\le(d+3)M$, which will suffice in the
+complementary range of $M$.

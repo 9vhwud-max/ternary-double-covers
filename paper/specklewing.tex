@@ -1,0 +1,53 @@
+\clearpage
+\section{A collision paid on three indices}\label{app:specklewing}
+
+Write $D(k;I;z)$ for the receipt charge in
+Appendix~\ref{app:brant}. Put
+\[
+  U(i,k,l;z)=D(l;\{i,k\};z)+D(k;\{i,l\};z).
+\]
+Let $H_{ijkl}(z)$ count heavy windows ($N\ge4$)
+in the four-axis panel through $z$.
+
+\begin{theorem}\label{th:specklewing}
+If $k\ne l$ both give pins at the same $z;i,j$, then
+\[
+      1\le H_{ijkl}(z)+U(i,k,l;z)+U(j,k,l;z).
+\]
+In each of the last two terms, one of $i,j$ is absent.
+\end{theorem}
+\begin{proof}
+Suppose all terms vanish. Since both $k,l$ still
+carry receipts at $z$, the $l$-axis is clean
+in the two panels on $i,k,l$ and on $j,k,l$
+through $z$, and likewise with $k,l$ interchanged.
+
+By Lemma~\ref{lem:violetcap} the two pins use
+one letter $u$. Set $i=u$ and look at the $j,k,l$
+grid. On the planes $k=z_k$ and $l=z_l$ the
+counts required by Lemma~\ref{lem:whiteneck} hold.
+We must still verify the pair sides.
+
+Take a box marking the plane $l=z_l$. Its $i,j,k$
+sides are pairs by cleanliness of the first pin.
+If it admits $z_i$ on axis $i$, restore that letter
+to obtain a mark in the $j,k,l$ panel through $z$;
+its $l$-side is therefore a pair. The same holds
+if it admits $z_j$ on axis $j$. Otherwise it admits
+\emph{all} the off-centre letters in both slots.
+Its $k$-letter differs from $z_k$, since the
+intersection is empty. It would mark the puncture
+of the first pin at this letter, a contradiction.
+The other plane follows with $k,l$ interchanged.
+Lemma~\ref{lem:whiteneck} now applies.
+\end{proof}
+
+The distinction between the boundary and the
+interior is real. For example take the omission words
+\[
+   0102,\ 0120,\ 1112,\ 1121,\ 2002,\ 2020,\ 2201,\ 2210 .
+\]
+On $i=1$ the planes $k=0$ and $l=0$ have precisely the
+above pattern. Only $(1,2,1,1)$ has four marks; every
+other entry has zero or two. This is a local array, not
+an exact double cover.

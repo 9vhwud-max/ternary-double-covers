@@ -57,9 +57,9 @@ and $\liminf_{d\to\infty}d f(d)/2^d\ge3737400/149477$.
 The proof combines two product walks with a cubic count of
 intersecting lines and a second moment at windows meeting
 four or more boxes in one point each.
-For a cover of size $m$ we obtain $m=\Omega(2^d/d^{5/6})$
-if only $O(2^dm/d)$ windows meet four or more boxes in one
-point each, by counting simultaneous openings of empty lines.
+If only $O(4^d/d^2)$ windows meet four or more boxes in
+one point each, we obtain $m=\Omega(2^d/d^{4/5})$ by counting
+simultaneous openings with inverse-degree weights.
 We establish the $2^d$ bound when every strongly connected
 component of the projection graph has at most four axes.
 We also answer White's Remark~8.3 negatively: a nonempty list
@@ -1993,6 +1993,13 @@ Appendix~\ref{app:redcap} separates six eight-axis prices for integer rounding.
 Appendix~\ref{app:ridgetail} combines rounded layer inequalities with the new unused-axis constraint.
 Appendix~\ref{app:variedwing} compares both deletion prices uniformly across source orders one through eight.
 Appendix~\ref{app:barbthroat} forces a strongly connected source on at least nine axes after small deletions.
+Appendix~\ref{app:whiteneck} rules out two exposed planes using only an upper bound in the interior.
+Appendix~\ref{app:violetcap} locates two punctures and a surviving receipt one step from a match.
+Appendix~\ref{app:specklewing} charges two overlapping pins to an interior heavy window or a three-index exception.
+Appendix~\ref{app:whiskerwing} transports weighted matches to one-step pins with a budget in either transverse direction.
+Appendix~\ref{app:topaza} sums the absent direction before charging a collision.
+Appendix~\ref{app:cloudfinch} converts the weighted moment to a lower bound using an integer cut at the mean scale.
+Appendix~\ref{app:bluecap} proves a fifth-power tradeoff between size and heavy windows.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2181,5 +2188,12 @@ Appendix~\ref{app:barbthroat} forces a strongly connected source on at least nin
 \input{ridgetail.tex}
 \input{variedwing.tex}
 \input{barbthroat.tex}
+\input{whiteneck.tex}
+\input{violetcap.tex}
+\input{specklewing.tex}
+\input{whiskerwing.tex}
+\input{topaza.tex}
+\input{cloudfinch.tex}
+\input{bluecap.tex}
 \input{verification.tex}
 \end{document}

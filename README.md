@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[少重窗时，下界指数从 $5/6$ 改进到 $4/5$](Ternary/BluecapDensity.lean)**：若有至少四次标记的窗口数为 $O(4^d/d^2)$，则 $m=\Omega(2^d/d^{4/5})$。证明把同一位置的两次开线放到两个相交平面上联合计数，再按请求度数分摊费用。[碰撞引理](paper/specklewing.tex) · [无条件权衡式](paper/bluecap.tex)。一般猜想仍开放。
+
 **[十二维删去 150 个窗口仍有九轴强连通源集](Ternary/BarbthroatDeletion.lean)**：在假设盒数不超过 4096 的十二维双覆盖中，即使任意删掉 150 个窗口，无论如何选取剩余压力方向，上述障碍仍存在。压力图各强连通分量至多八轴时，十、十一、十二维的下界分别提高到 **1058、2082、4115**。证明用[没有线盒的方向](Ternary/ShamaBlank.lean)给出的新不等式和[整数证明证书](Ternary/RidgetailSqueeze.lean)，把八维星号条件下的下界提高到 248。一般猜想仍开放。[证书表](paper/ridgetail.tex) · [强连通结论](paper/barbthroat.tex)
 
 **[压力图八轴情形推进到十二维](Ternary/SunlarkNine.lean)**：若压力图的每个强连通分量至多八轴，十至十二维的盒数分别至少为 **1056、2078、4104**。关键是[含点盒的三维最小列表至多有一个满阶盒](Ternary/BlacktopPointed.lean)，从而把[放宽点窗口要求的四维下界提高到 21](Ternary/SlimbillBound.lean)。这是压力图的条件结论，不是投影活跃图或任意维数的无条件证明。[论文](paper/sunlark.tex)
@@ -67,6 +69,34 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 少重窗时的四分之五指数（[附录 VY](paper/bluecap.tex)）
+
+记 $W=4^d,\ M=2^dm$，有至少四次标记的窗口数为 $H$。[无条件不等式](Ternary/BluecapTrade.lean) $W^6\le2d^4WM^5+6d^6M^5H$ 给出[推论](Ternary/BluecapDensity.lean)：若 $d^2H\le aW$，则 $(2^d)^5\le (2+6a)d^4m^5$；反过来，若 $4d^4m^5\le(2^d)^5$，则 $3d^2H\ge W$。
+
+## 按实际度数取整（[附录 VX](paper/cloudfinch.tex)）
+
+同一套[分段整数权重](Ternary/CloudfinchTangent.lean)同时用于传递和碰撞计数。若 $64M\le W$，在阈值 $r=\lfloor5W/M\rfloor$ 处有[加权需求下界](Ternary/CloudfinchThreshold.lean) $80d W^3\le M^2 S$。
+
+## 先求和再收取三轴费用（[附录 VW](paper/topaza.tex)）
+
+[同一窗口的开线费用平方和](Ternary/TopazaSquare.lean)至多为 $50 R d^4 M+256 d^6 H$。先对异常项中没有出现的坐标应用[联合预算](Ternary/TopazaPack.lean)，再汇总异常。
+
+## 按实际请求数调整价格（[附录 VV](paper/whiskerwing.tex)）
+
+将每个位置的权重乘以它的请求数后统一封顶。这样在[两个横向方向中任选一个求和](Ternary/WhiskerwingPurse.lean)，都能控制总费用。配合[加权三次矩](Ternary/WhiskerwingCubic.lean)，可以在后续计数时不再把每个横向方向都按最高价结算。
+
+## 四轴碰撞只需按三轴计费（[附录 VU](paper/specklewing.tex)）
+
+当两个开线记录共用中心和有序轴对时，要么四轴区域有重窗，要么出现[只涉及三个轴的异常项](Ternary/SpecklewingWash.lean)。[八个省略字组成的局部例子](Ternary/SpecklewingInterior.lean)说明只检查经过中心的平面会漏掉内部重窗。
+
+## 把开线记录留在仍有标记的位置（[附录 VT](paper/violetcap.tex)）
+
+每个符合条件的三轴匹配，只改变一个字母就能得到仍携带原请求的[中心位置](Ternary/VioletcapAdvance.lean)。固定中心和有序轴对后，不同第三轴使用的缺失字母[必然相同](Ternary/VioletcapAgree.lean)。
+
+## 两平面的交线障碍（[附录 VS](paper/whiteneck.tex)）
+
+两个相交平面各有十二次标记、交线全空时，只要在平面上出现的盒子都是三轴双元素侧，就至少要有 48 次标记。但如果每个位置至多两次，最多只有 44 次。[形式证明](Ternary/WhiteneckExposed.lean) 不要求删盒后的内部位置保持偶数。
 
 ## 删去一批窗口后仍有九轴强连通源集（[附录 VR](paper/barbthroat.tex)）
 
@@ -3561,7 +3591,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17824 个声明的公理依赖。15249 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1181 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17894 个声明的公理依赖。15315 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1185 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3588,6 +3618,20 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix VY](paper/bluecap.tex) proves [the general tradeoff](Ternary/BluecapTrade.lean) and [the new exponent for few heavy windows](Ternary/BluecapDensity.lean).
+
+[Appendix VX](paper/cloudfinch.tex) chooses [integer weights](Ternary/CloudfinchTangent.lean) and proves [a large weighted demand](Ternary/CloudfinchThreshold.lean) without a loss from large degrees.
+
+[Appendix VW](paper/topaza.tex) proves [the weighted collision estimate](Ternary/TopazaFlux.lean) with [one fewer independent sum](Ternary/TopazaPack.lean).
+
+[Appendix VV](paper/whiskerwing.tex) bounds [the weighted third moment](Ternary/WhiskerwingCubic.lean) with [one price budget](Ternary/WhiskerwingPurse.lean) for either transverse direction.
+
+[Appendix VU](paper/specklewing.tex) proves [the reduced-index collision bound](Ternary/SpecklewingWash.lean), including the missing side test and an [interior example](Ternary/SpecklewingInterior.lean).
+
+[Appendix VT](paper/violetcap.tex) locates [an opening with a surviving receipt](Ternary/VioletcapAdvance.lean) and proves [agreement of its missing letter](Ternary/VioletcapAgree.lean).
+
+[Appendix VS](paper/whiteneck.tex) proves [the two-plane obstruction](Ternary/WhiteneckExposed.lean) even with singleton sides in the rest of the grid.
 
 [Appendix VR](paper/barbthroat.tex) improves the [width-eight bounds](Ternary/BarbthroatFloors.lean) and proves [resilience under deletion](Ternary/BarbthroatDeletion.lean).
 

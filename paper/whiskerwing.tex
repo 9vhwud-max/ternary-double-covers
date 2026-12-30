@@ -1,0 +1,50 @@
+\clearpage
+\section{Inverse-degree pricing of matches}\label{app:whiskerwing}
+
+Retain $W=4^d$, $M=2^d m$, and let $H$ count the
+windows with at least four marks. Write $A_x=\sum_i a_i(x)$.
+We allow any integer weights $f_x$ with
+\[
+             0\le f_x\le d,\qquad f_x A_x\le Rd
+\]
+for a parameter $R$. The second condition bounds the
+\emph{sum} of prices for directions at a site. It will
+allow us to use smaller prices at high degrees.
+
+For $z_k$ a letter, let $u(i,k;z)$ be the sum of
+$f_x a_i(x)$ at the two other letters of the $k$-line;
+set it to zero for a star. Thus for each fixed $z,k$,
+\begin{equation}\label{eq:whiskerwing}
+                      \sum_i u(i,k;z)\le 2Rd .
+\end{equation}
+Pay a pin at $(z;i,j,k)$ the amount
+\[
+ t(i,j,k;z)=\min\{d,u(i,k;z),u(j,k;z)\},
+\]
+paying zero in the absence of a pin. Count each ordered
+tuple once. Write $T$ for the sum of these payments,
+not a power of two, throughout this argument.
+
+\begin{lemma}\label{lem:whiskerwing}
+The weighted third moment satisfies
+\[
+ S:=\sum_x f_x A_x^3
+        \le 42d^3 M+128d^4 H+8T .
+\]
+\end{lemma}
+\begin{proof}
+Use the two-colour argument of Appendix~\ref{app:brant}
+at $x$ and multiply by $f_x$. Each match counts twice
+in this upper bound. Repeated indices contribute at most
+$6d^3M$. For matches in panels that are not clean and
+light, use $f_x\le d$: the three receipt charges cost
+at most $2d\cdot18d^2M$, and the heavy panels cost
+at most $2d\cdot64d^3H$.
+
+Otherwise use Lemma~\ref{lem:violetcap}. At the resulting
+pin each of the two sums in the minimum includes $f_x$.
+Hence the payment is at least this weight. For a fixed
+orientation a pin can be reached from at most two other
+letters. Allow both orientations and the original factor
+two to get $8T$.
+\end{proof}

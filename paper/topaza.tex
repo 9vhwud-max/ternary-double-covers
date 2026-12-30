@@ -1,0 +1,47 @@
+\clearpage
+\section{Paying collisions after summing the missing index}\label{app:topaza}
+
+Keep the notation and hypotheses of
+Appendix~\ref{app:whiskerwing}. For fixed $z,i,j$
+sum $t(i,j,k;z)$ over $k$, and let $Z$ be the
+sum of squares of these totals over all $z,i,j$.
+
+\begin{theorem}\label{th:topaza}
+We have
+\[
+  2T^2\le d^2 M Z,\qquad
+  Z\le 50 R d^4 M+256d^6 H.
+\]
+\end{theorem}
+\begin{proof}
+A positive payment requires $N(z)=2$, giving
+the first inequality by Cauchy--Schwarz.
+Write $V(i,k,l;z)=U(i,k,l;z)+[k=l]N(z)$
+and suppress $z$ in the following calculation.
+By the collision theorem, including the diagonal,
+\begin{align*}
+ t(i,j,k)t(i,j,l)
+ &\le d^2 H_{ijkl}+d\,u(j,k)V(i,k,l)\\
+ &\qquad + d\,u(i,k)U(j,k,l).
+\end{align*}
+Here we may count the heavy term with repetitions
+by resampling four coordinates, since the total
+cost of those terms is at most $256d^6 H$.
+For the other terms, one payment is bounded by $d$
+and the other by the corresponding $u$.
+
+For fixed axes in a two-axis list, summing $D$ over
+all receipts and all centres costs at most $6M$ by
+Appendix~\ref{app:brant}. Thus summing over three
+indices and over $z$ costs at most $12d^2 M$ for
+$U$ and $13d^2 M$ for $V$.
+Before applying these estimates, sum over the index
+missing from $V$ or $U$. By \eqref{eq:whiskerwing}
+the factor $u$ then costs at most $2Rd$, not $d^2$.
+This gives
+\[
+          d\cdot 2Rd\cdot (13+12)d^2 M=50 R d^4 M
+\]
+as required. All the sums concern the same requests;
+we have not used independence.
+\end{proof}

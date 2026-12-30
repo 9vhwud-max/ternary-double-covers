@@ -1,0 +1,49 @@
+\clearpage
+\section{A four-fifths exponent for few heavy windows}\label{app:bluecap}
+
+For an exact double cover in dimension $d\ge1$ let
+$m$ be its size, $W=4^d$, $M=2^dm$, and $H$ the
+number of windows with at least four marks.
+
+\begin{theorem}\label{th:bluecap}
+Every such cover satisfies
+\[
+           \boxed{W^6\le 2d^4 W M^5 +6d^6 M^5 H.}
+\]
+In particular, for $a\ge0$ rational, if $d^2H\le aW$, then
+\[
+                (2^d)^5\le (2+6a)d^4m^5.
+\]
+Conversely, if $4d^4m^5\le(2^d)^5$ then $W\le3d^2H$.
+\end{theorem}
+\begin{proof}
+Use $6W\le(d+3)M$ from Appendix~\ref{app:cloudfinch}.
+For $W\le64M$ we have $W^5\le 2d^4 M^5$:
+if $d=1$ then $W\le M$, and otherwise
+$12W\le 5dM$ and $64\cdot5^4\le 2\cdot12^4$.
+
+For $W>64M$ take $r=\lfloor5W/M\rfloor$ and $R=r+1$.
+Then $64RM\le321W$.
+Lemmas~\ref{lem:cloudfinch} and~\ref{lem:whiskerwing}
+and Theorem~\ref{th:topaza} give
+\begin{align*}
+ 80dW^3&\le M^2 S,\qquad
+ S\le42d^3 M+128d^4 H+8T,\\
+ 2T^2&\le d^2 M(50R d^4 M+256d^6 H).
+\end{align*}
+Bound the square of the middle expression by
+$2(x+y+z)^2\le12x^2+12y^2+3z^2$.
+Using $4H\le M$, we get
+\[
+             S^2\le6400d^2(2d^4WM+6d^6MH),
+\]
+since $(6\cdot42^2+48\cdot50\cdot321)/64\le12800$
+and $6\cdot128^2/4+48\cdot256\le38400$.
+Square the first inequality and cancel $6400d^2$.
+The two consequences follow by substitution.
+\end{proof}
+
+For $H=O(W/d^2)$ this gives $m=\Omega(2^d/d^{4/5})$.
+When $H=0$ this improves the exponent $5/6$ in
+Appendix~\ref{app:brant}. The hypotheses for nonzero
+$H$ differ; we do not assert this exponent in general.
