@@ -1,0 +1,41 @@
+\clearpage
+\section{Fractional credit for individual groups}\label{app:hookbill}
+
+To accommodate faces for which different estimates
+are available, choose nonnegative integers $p,q$,
+with $p>0$ for a numerical bound. For an ordinary
+list of groups $V$ and a mask list $M$, let $b$ count
+the nonempty groups and $n$ all occurrences including
+the masks. With the individual marks $z_C$ and
+payment $L$ of Appendix~\ref{app:pinkwing}, put
+\[
+       D_{p,q}=p+q\sum_{C\in V}z_C,\qquad L_p=pL.
+\]
+
+\begin{lemma}\label{lem:hookbill}
+The integrated inequality
+$\sum_w D_{p,q}(w)\le\sum_w L_p(w)$ is equivalent to
+\[
+                    p\,2^d+q b\le p n.
+\]
+It suffices to verify the local hypotheses of
+Theorem~\ref{th:blackspur} at these prices.
+\end{lemma}
+\begin{proof}
+The two sums are $2^d(p\,2^d+qb)$ and $2^dpn$
+respectively, by counting each individual mark on
+exactly $2^d$ windows. Cancel the positive common factor.
+The sufficient condition is immediate from the theorem.
+\end{proof}
+
+Say a class of lists admits rate $q/p$ in dimension
+$k$ if this inequality holds in that dimension for
+any number of individually even groups in the class
+and any masks, assuming only the tests $Q\ge1$.
+The class of groups satisfying the ordered carry
+condition admits rate one by Appendix~\ref{app:greylag}.
+Classes may change from face to face as long as the
+same rate is guaranteed. Away from all the assigned
+shadows the comparison is pointwise at every rate:
+all ordinary bits and first marks vanish, and at
+least one mask must mark the window.

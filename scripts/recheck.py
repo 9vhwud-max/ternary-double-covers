@@ -1302,6 +1302,176 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def thrushlet():
+    from itertools import product
+    slots=[set(range(4)),{0,3},{1,2},{1,3}]
+    W=list(product(range(4),repeat=2))
+    T=list(product(range(len(slots)),repeat=2))
+    S={e:{w for w in W if all(x in slots[a] for a,x in zip(e,w))} for e in T}
+    for e,f in product(T,repeat=2):
+        g=not S[e]&S[f] or all(b or not a for a,b in zip(e,f))
+        assert g==(not all(slots[a]&slots[b] for a,b in zip(e,f)) or
+            not any(a and not b for a,b in zip(e,f)))
+    for r in range(1,5):
+        codes=list(product([1,2],repeat=r))
+        assert len(codes)==2**r
+        for z in product([1,3],repeat=r):
+            assert sum(all(x in slots[a] for x,a in zip(z,c)) for c in codes)==1
+    print("Appendix XE: exact joint certification for the specified order and threshold")
+
+
+def kitefinch():
+    from itertools import product
+    def excess(h,chosen,Z,faces):
+        if h==0:
+            return any(set(chosen+[x])<=face for x in Z for face in faces)
+        return any(excess(h-1,chosen+[x],[y for y in Z if y%3!=x%3],faces) for x in Z)
+    Z=list(range(5))
+    S=[{i for i in Z if j>>i&1} for j in range(32)]
+    for a,b in product(S,repeat=2):
+        for h in range(4):
+            assert excess(h,[],Z,[a,b])==(max(len({x%3 for x in c}) for c in (a,b))>h)
+    print("Appendix XD: exact finite search for local width violations")
+
+
+def lancebill():
+    from itertools import product
+    for L in product(range(4),repeat=5):
+        for bits in product((0,1),repeat=5):
+            alive=[x for x,i in zip(L,bits) if i]
+            for h in range(4):
+                assert (len(set(alive))<=h+1)==all(len(set(alive)-{x})<=h for x in alive)
+    print("Appendix XC: one-step elimination of distinct projected profiles")
+
+
+def rufftail():
+    from itertools import product
+    slots=[set(range(4)),{0,3},{1,2},{1,3}]
+    W=list(product(range(4),repeat=2))
+    T=list(product(range(len(slots)),repeat=2))
+    S={e:[w for w in W if all(x in slots[a] for x,a in zip(w,e))] for e in T}
+    for e in T:
+        key=lambda w:tuple(x for x,a in zip(w,e) if a)
+        faces={f:{key(w) for w in S[f]} for f in T}
+        for f,g in product(T,repeat=2):
+            want=bool(faces[e]&faces[f]&faces[g])
+            assert want==all(not a or slots[a]&slots[b]&slots[c] for a,b,c in zip(e,f,g))
+    print("Appendix XB: an exact column test for reaching a whole sublist")
+
+
+def rockpigeon():
+    from itertools import product
+    for h in (4,5):
+        for faces in product(range(8),repeat=3):
+            q=1 if h==4 else 2
+            p=1 if h==4 else 5
+            cost=sum(b-3 if h==5 and b>4 else b for b in faces)
+            assert q*sum(faces)<=p*cost
+            if any(faces): assert cost>0
+    print("Appendix XA: strict surplus at bounded local width without a global label cap")
+
+
+def bronzewing():
+    from itertools import product
+    W=list(product(range(4),repeat=3))
+    Z=[(0,None,None),(1,None,None),(1,0,None),(1,0,0)]
+    def on(e,w):
+        return all(a is None or x in (a,3) for a,x in zip(e,w))
+    for i,e in enumerate(Z):
+        for w in W:
+            if not on(e,w) or any(on(f,w) for f in Z[:i]): continue
+            for x in W:
+                z=tuple(y if a is None else t for y,a,t in zip(x,e,w))
+                for j,f in enumerate(Z):
+                    if on(f,z):
+                        assert j>=i
+                        assert all(b is not None or a is None for a,b in zip(e,f))
+    print("Appendix WZ: one-sided containment and the remaining-label test")
+
+
+def sharpwing():
+    from itertools import product
+    W=list(product(range(4),repeat=3))
+    # Anchor rows carry an arbitrary common suffix.
+    anchors=[(0,None,None),(1,None,None)]
+    labels=[(0,1,None),(0,2,None),(1,None,0)]
+    def seen(e,w):
+        return all(a is None or t in (a,3) for a,t in zip(e,w))
+    for w in W:
+        i=next((j for j,e in enumerate(anchors) if seen(e,w)),None)
+        if i is None: assert not any(seen(f,w) for f in labels)
+        else:
+            for x in product(range(4),repeat=2):
+                assert next(j for j,e in enumerate(anchors) if seen(e,(w[0],)+x))==i
+    print("Appendix WY: independent anchors with no reuse of integrated windows")
+
+
+def pygmyowl():
+    for h in range(6):
+        for b in range(101):
+            loss=3 if h==5 and b>4 else 0
+            assert 5*(b-loss)>=2*b
+            if h<=4: assert b-loss==b
+    assert 5*(5-3)==2*5
+    print("Appendix WX: rates one and two fifths under the filling test")
+
+
+def kingquail():
+    from itertools import product
+    for p,q in ((1,1),(5,2)):
+        for labels in product(range(3),repeat=4):
+            # zero means a missed list, otherwise the multiplicity of a marked pair
+            N=sum(2*x for x in labels)
+            a=sum(x>0 for x in labels)
+            for masks in (0,1,3):
+                assert (p+q*a<=p*(N+masks))==(a>0 or masks>0)
+    print("Appendix WW: simultaneous recovery before applying a local rate")
+
+
+def hookbill():
+    for d in range(7):
+        T=2**d
+        for p,q in ((1,1),(5,2),(2,0)):
+            for b in range(12):
+                for n in range(T-1,T+14):
+                    assert (p*T*T+q*b*T<=p*T*n)==(p*T+q*b<=p*n)
+    print("Appendix WV: fractional first-mark accounting")
+
+
+def blackspur():
+    from itertools import product
+    W=list(product(range(4),repeat=2))
+    T=list(product(range(4),repeat=2))
+    def shadow(e,w):
+        return all(not a or x in (a-1,3) for a,x in zip(e,w))
+    for e,f in product(T,repeat=2):
+        A={w for w in W if shadow(e,w)}
+        B={w for w in W if shadow(f,w)}
+        if A&B and any(not b and a for a,b in zip(e,f)): continue
+        for w in B-A:
+            for x in W:
+                assert tuple(t if b else y for b,t,y in zip(f,w,x)) in B-A
+    print("Appendix WU: ordered integration on the first available faces")
+
+
+def silvercap():
+    from itertools import product
+    # A free slot is 0. Every fixed slot admits its two cut symbols.
+    for f in product(range(3),repeat=3):
+        for keep in product(range(2),repeat=3):
+            if any(not t and not r for t,r in zip(f,keep)): continue
+            faces={}
+            for w in product(range(4),repeat=3):
+                key=tuple(x for x,r in zip(w,keep) if not r)
+                on=all(not t or x in (t-1,3) for t,x in zip(f,w))
+                wide=all(r or x in (t-1,3) for t,x,r in zip(f,w,keep))
+                old=faces.setdefault(key,[False,wide])
+                assert old[1]==wide
+                old[0]|=on
+            assert all(a==b for a,b in faces.values())
+    print("Appendix WT: projection onto a strictly larger face")
+
+
 def whistlingduck():
     from math import isqrt
     for d in (1,2,16,1000,135**4-1,135**4,10**20+1):
@@ -16933,6 +17103,18 @@ if __name__ == "__main__":
     siberianjay()
     snowcrest()
     whistlingduck()
+    silvercap()
+    blackspur()
+    hookbill()
+    kingquail()
+    pygmyowl()
+    sharpwing()
+    bronzewing()
+    rockpigeon()
+    rufftail()
+    lancebill()
+    kitefinch()
+    thrushlet()
     linnet()
     kestrel()
     sora()

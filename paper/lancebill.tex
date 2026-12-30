@@ -1,0 +1,42 @@
+\clearpage
+\section{Removing an entire projected profile}\label{app:lancebill}
+
+Fix an anchor $E$ and its frame $R=J(E)$.
+The profile $\pi_E(F)$ is $F|_R$ with prescribed
+pairs replaced by free slots. We can compare two
+profiles without constructing the lower-dimensional
+templates: skip positions fixed in $E$, then compare
+the singleton prescriptions, treating all other
+entries as the same symbol.
+
+For a list $Z$ and a face at background $w$, write
+$B_h(Z,w)$ if a list of at most $h$ profiles contains
+the profiles of all labels of $Z$ reached on this face.
+Let $Z-F$ mean the list obtained by removing \emph{all}
+members of $Z$ with profile $\pi_E(F)$.
+
+\begin{lemma}\label{lem:lancebill}
+$B_0(Z,w)$ holds precisely when no label is reached.
+Furthermore
+\[
+ B_{h+1}(Z,w)
+ \quad\Longleftrightarrow\quad
+ \forall F\in Z\text{ reached on the face},\
+                         B_h(Z-F,w).
+\]
+\end{lemma}
+\begin{proof}
+A list of length zero is empty. For the forward
+implication take a covering list of at most $h+1$
+profiles. The profile of the specified $F$ occurs,
+so delete one copy. Every required profile in $Z-F$
+is different from it and therefore remains.
+For the converse, if some label is reached, take
+any such $F$ and prepend its profile to the list
+for $Z-F$. If none is reached, use the empty list.
+\end{proof}
+
+In this recursion we delete labels only for the
+profile count, not for the cascade itself. In a
+later step the frame may change, so two such labels
+may have different profiles then.

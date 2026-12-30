@@ -1,0 +1,41 @@
+\clearpage
+\section{A different class on every face}\label{app:kingquail}
+
+\begin{theorem}\label{th:kingquail}
+Assume individually even ordinary groups and $Q\ge1$
+on all windows. Fix a frame $R$ and a background $w$.
+Give each ordinary group a template with which it agrees
+in the prescribed positions. Suppose the following
+conditions hold for this face:
+\begin{enumerate}
+\item Every template reached here has all its free
+positions in $R$.
+\item The projections of the reached groups belong to
+one class containing the empty list and admitting
+rate $q/p$.
+\end{enumerate}
+Then
+\[
+                V_R(w,D_{p,q})\le V_R(w,L_p).
+\]
+\end{theorem}
+\begin{proof}
+Replace a missed group by the empty list and a reached
+group by its full projection. In both cases
+Lemma~\ref{lem:silvercap} reproduces the individual bit,
+the sum of the marks and the first mark. Project the
+masks using their exterior mark filter, which preserves
+their total marks by Lemma~\ref{lem:fairyfly}. Thus
+$Q$, $D_{p,q}$ and $L_p$ are all reproduced simultaneously.
+The projected groups are even and meet their class
+restriction, and the projected test is positive everywhere.
+The rate bound and Lemma~\ref{lem:hookbill} now give the
+desired comparison.
+\end{proof}
+
+There is no assumption that the projections are separate
+or form an exact mixed cover. This matters when a fixed
+exterior letter can be replaced by a star: several groups
+with different prescribed letters can survive together.
+For a missed group, projecting first and keeping part of
+the group would not give the three identities used here.

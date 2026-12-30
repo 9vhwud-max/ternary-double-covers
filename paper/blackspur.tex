@@ -1,0 +1,43 @@
+\clearpage
+\section{One-sided overlap and the first available face}\label{app:blackspur}
+
+A list of templates is called a cascade if, whenever
+$E$ occurs earlier than $F$ and their marked shadows meet,
+\[
+                        J(F)\subseteq J(E).
+\]
+There is no condition on nonintersecting pairs.
+For each template assign to it the portion of its
+shadow not assigned earlier.
+
+\begin{theorem}\label{th:blackspur}
+For a cascade and two nonnegative integer-valued
+statistics $g,h$ on windows, suppose
+\[
+       V_{J(E)}(w,g)\le V_{J(E)}(w,h)
+\]
+for each $w$ assigned to $E$, with $V$ as in
+Appendix~\ref{app:monarchfly}. If $g\le h$ pointwise
+outside all shadows, then $\sum_w g(w)\le\sum_w h(w)$.
+\end{theorem}
+\begin{proof}
+For $w$ in the shadow of $F$, changing positions
+from $J(F)$ keeps the window in that shadow.
+For an earlier $E$, if either the old or new window
+belongs to the shadow of $E$, the two shadows meet.
+The changed slots are then free in $E$, so both windows
+are in the earlier shadow. Thus the portion assigned to
+$F$ is saturated for its own frame.
+
+Apply Lemma~\ref{lem:monarchfly} on these portions,
+then the remaining pointwise bound. Formally we recurse
+on the list with a predicate for the unassigned region.
+Intersecting it with the complement of the first shadow
+preserves the required invariance for all later templates.
+\end{proof}
+
+Compared to Appendix~\ref{app:goldenthroat}, equality of
+frames on an overlap is replaced by a directed inclusion,
+and no local comparison is asked for on faces already
+priced by another template. A later shadow may cover
+just part of an earlier face.

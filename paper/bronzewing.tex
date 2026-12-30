@@ -1,0 +1,42 @@
+\clearpage
+\section{Deleting labels that have already been processed}\label{app:bronzewing}
+
+Take a single cascade $Z$ for both the actual labels and
+the anchors of Theorem~\ref{th:sharpwing}. At the step
+with first remaining label $E$, write $Z'$ for the whole
+remaining list, including $E$. For a face in its shadow
+retain $R=J(E)$.
+
+\begin{lemma}\label{lem:bronzewing}
+For a face assigned to $E$, every reached label has
+a copy in $Z'$ and all its free positions belong to $R$.
+Consequently, to establish $p\,2^d+qb\le pn$ for a mixed
+cover with individually even groups fitting the labels,
+it suffices at each step to do the following:
+\begin{quote}
+For each face in the shadow of $E$, find a class of
+rate $q/p$ containing the empty group and all lists
+fitting $F|_R$ for the reached members $F$ of $Z'$.
+\end{quote}
+\end{lemma}
+\begin{proof}
+Take a witness on the face in the shadow of a reached
+label $F$. No earlier shadow contains the witness:
+the entire face is assigned to $E$, by the stability
+argument of Theorem~\ref{th:blackspur}. Thus $F$ is
+still available. If $F$ is $E$, containment of its free
+positions is equality. If later, the witness gives an
+intersection, so the definition of cascade gives
+$J(F)\subseteq R$.
+
+The displayed test is sufficient even though it checks
+faces not assigned to $E$ as well. On the assigned ones
+it supplies exactly the missing class requirement of
+Theorem~\ref{th:sharpwing}. In Lean a predicate records
+that every label active on an unassigned window is in
+the remaining list. Removing the first shadow preserves
+this predicate for the tail.
+\end{proof}
+
+There is no charge for labels that have already been
+removed, even if they meet the current shadow elsewhere.

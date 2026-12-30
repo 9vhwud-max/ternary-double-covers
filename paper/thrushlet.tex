@@ -1,0 +1,41 @@
+\clearpage
+\section{A verified width certificate}\label{app:thrushlet}
+
+Use the following procedure for a list $Z$ of $N$
+templates in a specified order and a nonnegative width
+threshold $h$:
+\begin{enumerate}
+\item For each earlier $E$ and later $F$, use the
+column test of Appendix~\ref{app:paintedwing} for
+intersection of their shadows. When they meet, reject
+if any position free in $F$ is fixed in $E$.
+\item For each nonempty suffix reject if the excess
+search of Appendix~\ref{app:kitefinch} returns true.
+Otherwise accept.
+\end{enumerate}
+
+\begin{theorem}\label{th:thrushlet}
+The procedure accepts exactly the cascades of local
+width at most $h$. In particular, for a mixed cover
+with individually even groups fitting the supplied
+labels, acceptance at $4$ implies $n\ge2^d+b$ and
+acceptance at $5$ implies $5n\ge5\cdot2^d+2b$.
+\end{theorem}
+\begin{proof}
+The first step checks precisely the free-position
+inclusions in the definition of a cascade. Recursing
+on the suffixes checks all ordered pairs once.
+Theorem~\ref{th:kitefinch} gives the second equivalence.
+Apply Theorem~\ref{th:rockpigeon}.
+\end{proof}
+
+The Lean function \texttt{Ternary.Thrushlet.test}
+takes $h$ and the ordered list. For fixed $h$ a
+direct implementation uses
+$O_h((d+1)(N+1)^{h+2})$ one-slot and list operations.
+For each of at most $N$ suffixes, the last level
+considers at most $N^{h+1}$ choices with a linear
+column test. Earlier nodes may filter a full list
+after each choice, but there are only $h$ levels of
+such choices. No search over permutations is included.
+Rejection does not disprove the lower bound.

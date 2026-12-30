@@ -1,0 +1,38 @@
+\clearpage
+\section{Uniform rates for four or five local labels}\label{app:pygmyowl}
+
+\begin{lemma}\label{lem:pygmyowl}
+Fix a list of $h$ templates in dimension $k$. Consider
+the class consisting of the empty group and every list
+fitting a template from the list. This class admits
+rate one for $h\le4$, and rate $2/5$ for $h\le5$.
+There is no bound on how often a label may occur.
+\end{lemma}
+\begin{proof}
+Assume $Q\ge1$ at every window, evenness of each group
+and the stated fitting hypothesis. If no ordinary
+group is active at a window in the sense of
+Appendix~\ref{app:flycatcher}, all ordinary second
+bits vanish, so a mask marks that window. This gives
+the filling condition of Appendix~\ref{app:roller}
+with no initial exceptions. Replace fixed pairs in
+the labels by free slots. Fitting is preserved.
+
+Let $b$ be the number of nonempty groups and $n$
+the local cost. The four-label loss table gives
+$n\ge 2^k+b$ for $h\le4$. The same estimate holds if
+$b\le4$: just keep one label for each nonempty group.
+Otherwise for $h\le5$ the table gives
+\[
+                     n\ge 2^k+b-3\ge 2^k+2b/5
+\]
+since $b\ge5$. The proof of the table only requires
+the filling condition and evenness, not the mixed
+equation.
+\end{proof}
+
+This last conversion is useful for very many small
+instances. Simply summing the five-label estimate
+with loss three would incur the loss even on a face
+with only one nonempty group. The fractional rate
+avoids that fixed charge entirely.

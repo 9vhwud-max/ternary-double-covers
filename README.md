@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[无全局标签数上限的混合覆盖定理](Ternary/RockpigeonSurplus.lean)**：$b$ 是非空偶数组数，$n$ 含掩码。要求两个标记影子相交时，后者可动坐标包含于前者。在当前影子的每个面上，只数可达的剩余标签投影后不同的单元素模式。这个**局部宽度**至多 4 时 $n\ge 2^d+b$，至多 5 时 $5n\ge 5\cdot2^d+2b$，均不限制组数。[论文定理](paper/rockpigeon.tex) · [联合可达测试](paper/rufftail.tex) · [Lean 判定器及正确性](Ternary/ThrushletCertificate.lean)。尚未去掉单向包含和宽度条件。
+
 **[任意维三方向计数](Ternary/SnowcrestFine.lean)**：$m$ 是盒数，$W=4^d$，$M=2^dm$，$H$ 是至少四次标记的窗口数。证明了 $W\le 7d^{3/4}M+d^{9/4}H$。因此 $H=O(M/d^{3/2})$ 时，$m=\Omega(2^d/d^{3/4})$。**无重窗时**有显式下界 $2^d/(7d^{3/4})$。关键是[三行共有列的加权计数](paper/capercaillie.tex)与[每个收入只计一次的回传](paper/lightwing.tex)。[论文定理](paper/whistlingduck.tex) · [整数形式和逆推](Ternary/WhistlingduckSparse.lean)。一般猜想仍未解决。
 
 **[三行共同列至多 $6q$](Ternary/RidgetopWidth.lean)**：三个方向同时开线时，在每个源位置只检验三个二维面，不再要求整个三维面干净。[同向扇的碰撞](paper/redcrest.tex)仍然需要付费，在逐行和逐对容限 $q$ 下得到[共同列上限](paper/ridgetop.tex)。这是联合计数的局部结论。
@@ -75,6 +77,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 局部宽度判定器（[附录 XE](paper/thrushlet.tex)）
+
+[Thrushlet.test](Ternary/ThrushletCertificate.lean) 对指定顺序精确检查单向包含与局部宽度。固定门槛时，时间为维数与标签数的多项式。判定失败不表示下界失败。
+
+## 不枚举所有窗口的联合宽度判定（[附录 XD](paper/kitefinch.tex)）
+
+深度只由给定门槛决定。每次挑一个标签、删去其整个模式，最终检查所挑标签能否在同一面同时可达。[搜索与宽度判据等价](Ternary/KitefinchWidth.lean)。
+
+## 一次删去整个投影类别（[附录 XC](paper/lancebill.tex)）
+
+对固定面，挑一个可达标签，删去所有同模式标签，所需名额恰好少一个。[等价递归](Ternary/LancebillEliminate.lean)允许重复标签，不会把不同面上的模式混合比较。
+
+## 同面可达不要求同一点相交（[附录 XB](paper/rufftail.tex)）
+
+同一面要能碰到多组影子，只需在外部坐标有共同允许的符号。面内见证位置可以不同。[判定器](Ternary/RufftailSimultaneous.lean)不需要枚举背景。
+
+## 局部宽度四与五，标签总数不限（[附录 XA](paper/rockpigeon.tex)）
+
+若相交时后者可动坐标包含于前者，在每个当前面只数剩余标签限制到该面后的不同单元素模式。局部宽度至多 4 则 $n\ge2^d+b$，至多 5 则 $5n\ge5\cdot 2^d+2b$，有普通组时都[严格超过阈值](Ternary/RockpigeonSurplus.lean)。
+
+## 按顺序删掉已经处理过的标签（[附录 WZ](paper/bronzewing.tex)）
+
+只检查当前及后续标签。先前标签在已分配给当前锚点的整面上都不可能出现，[剩余标签的可动坐标自动落在当前面内](Ternary/BronzewingContainment.lean)。
+
+## 定价锚点与实际组标签分离（[附录 WY](paper/sharpwing.tex)）
+
+用于切分窗口的锚点不必是实际组标签。只需覆盖全部标记影子，在未被先前锚点接管的面上检查投影条件，便得到[全局不等式](Ternary/SharpwingAtlas.lean)。
+
+## 四标签与五标签在每个面上的统一费率（[附录 WX](paper/pygmyowl.tex)）
+
+先用[窗口测试推出填充条件](Ternary/PygmyowlTags.lean)，再按投影后实际非空组数分别处理。四个标签能逐组计入 1，五个标签能[逐组计入 2/5](Ternary/PygmyowlCredit.lean)，不再对每个小面一律扣掉 3。
+
+## 每个面可以使用不同的局部类别（[附录 WW](paper/kingquail.tex)）
+
+整组投影或整组丢弃，同时[复现三项统计](Ternary/KingquailRecover.lean)。只要当前面的投影类别支持所选费率，[就可逐面定价](Ternary/KingquailFace.lean)，不要求投影仍满足精确混合覆盖方程。
+
+## 每个非空组的分数盈余（[附录 WV](paper/hookbill.tex)）
+
+如果不同面都能按同一比例支付首盒标记，就能[在全局按此比例给每组计入盈余](Ternary/HookbillRate.lean)。比较时仍逐个统计实际盒子的标记。
+
+## 只要求单向包含的影子拼接（[附录 WU](paper/blackspur.tex)）
+
+两个标记影子相交时，只要求后者可动坐标包含于前者。按先后顺序去掉已定价部分，[剩余区域仍按整面拼接](Ternary/BlackspurRegion.lean)，不再要求相交时两个坐标集完全相同。
+
+## 保留更多坐标的投影（[附录 WT](paper/silvercap.tex)）
+
+只要一个面碰到某组的标记影子，并且保留了该组的全部可动坐标，就能[整组投影](Ternary/SilvercapEntry.lean)，同时保留第二位、标记总数和首盒标记。组在原影子中的活跃状态可以随面内位置改变。
 
 ## 重窗较稀时，指数降至四分之三（[附录 WS](paper/whistlingduck.tex)）
 
@@ -3677,7 +3727,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18052 个声明的公理依赖。15469 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1189 个仅用 `propext`，12 个仅用 `Quot.sound`，661 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18116 个声明的公理依赖。15509 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，559 个仅用 `propext` 和 `Quot.sound`，176 个仅用 `propext` 和 `Classical.choice`，1194 个仅用 `propext`，12 个仅用 `Quot.sound`，666 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3704,6 +3754,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix XE](paper/thrushlet.tex) checks [ordered overlaps](Ternary/ThrushletOriented.lean) and [the complete sufficient certificate](Ternary/ThrushletCertificate.lean).
+
+[Appendix XD](paper/kitefinch.tex) gives [a joint witness search](Ternary/KitefinchSearch.lean) and [its exact width specification](Ternary/KitefinchWidth.lean).
+
+[Appendix XC](paper/lancebill.tex) checks [profile equality](Ternary/LancebillProfile.lean) and [the exact one-profile recursion](Ternary/LancebillEliminate.lean).
+
+[Appendix XB](paper/rufftail.tex) checks [reachable positions](Ternary/RufftailReach.lean) and [simultaneous reachability](Ternary/RufftailSimultaneous.lean).
+
+[Appendix XA](paper/rockpigeon.tex) turns [local width](Ternary/RockpigeonWidth.lean) into [a strict bound with unbounded global labels](Ternary/RockpigeonSurplus.lean).
+
+[Appendix WZ](paper/bronzewing.tex) proves [directional containment](Ternary/BronzewingContainment.lean) and [a sufficient test on the remaining list](Ternary/BronzewingRemaining.lean).
+
+[Appendix WY](paper/sharpwing.tex) separates [labels and anchors](Ternary/SharpwingAnchor.lean) in [a local-to-global mixed bound](Ternary/SharpwingAtlas.lean).
+
+[Appendix WX](paper/pygmyowl.tex) establishes [filling without mixedness](Ternary/PygmyowlTags.lean) and [rates for four and five labels](Ternary/PygmyowlCredit.lean).
+
+[Appendix WW](paper/kingquail.tex) proves [joint recovery](Ternary/KingquailRecover.lean) and [background-dependent pricing](Ternary/KingquailFace.lean).
+
+[Appendix WV](paper/hookbill.tex) converts a [common fractional price](Ternary/HookbillPrices.lean) into [a global surplus](Ternary/HookbillRate.lean).
+
+[Appendix WU](paper/blackspur.tex) proves [directional stability](Ternary/BlackspurDirection.lean) and [integration after removing earlier shadows](Ternary/BlackspurRegion.lean).
+
+[Appendix WT](paper/silvercap.tex) extends [projection](Ternary/SilvercapEnlarge.lean) and [transfer](Ternary/SilvercapEntry.lean) to larger frames.
 
 [Appendix WS](paper/whistlingduck.tex) gives [the rational-budget inequality](Ternary/WhistlingduckSplit.lean) and [the three-quarter exponent and converse](Ternary/WhistlingduckSparse.lean).
 

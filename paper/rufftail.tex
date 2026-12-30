@@ -1,0 +1,36 @@
+\clearpage
+\section{Testing joint reach without enumerating backgrounds}\label{app:rufftail}
+
+To decide the width of an ordered list, first ask
+whether one face of a specified template $E$ can reach
+a whole sublist $Y$. The witnesses within the face
+need not be the same.
+
+\begin{lemma}\label{lem:rufftail}
+There is a face of frame $R=J(E)$ in $\mathcal H_E$
+reaching every $F\in Y$ if and only if the following
+test succeeds. At each fixed position of $E$, at least
+one of the four cuts must be allowed by $E$ and by
+every member of $Y$ at that position. There is no test
+at positions free in $E$. Here a free slot allows every
+cut, and a prescribed slot allows its two marking cuts.
+\end{lemma}
+\begin{proof}
+Every exterior symbol is common to all the witnesses,
+so the condition is necessary. Conversely, choose one
+successful symbol at each fixed position. This fixes a
+face in $\mathcal H_E$. To reach a particular $F$,
+fill each remaining position with any cut allowed by
+$F$ there. Such a cut always exists. These internal
+choices can be made afresh for every $F$.
+\end{proof}
+
+For example, if $E$ is entirely free, two templates
+prescribing complementary sides in the first position
+are both reached even though their own shadows are
+disjoint. Requiring an intersection of all the shadows
+would give an incorrect width algorithm.
+
+The Lean function \texttt{joint} tests the exterior
+positions and recurses on the tails. The work is
+$O((|Y|+1)(d+1))$ in the one-slot operation model.

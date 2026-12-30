@@ -1,0 +1,38 @@
+\clearpage
+\section{Finding too many profiles on a single face}\label{app:kitefinch}
+
+The width bound $h$ fails locally precisely if some
+face reaches $h+1$ labels with distinct profiles. We
+can look for such a witness without listing all the
+faces. Define a search $X_h(E,Y,Z)$, where $Y$ lists
+previously selected labels and $Z$ the candidates.
+\begin{itemize}
+\item For $h=0$ return true if some $F\in Z$ passes
+the joint test of Lemma~\ref{lem:rufftail} with $Y$
+augmented by $F$.
+\item For $h>0$ return true if some $F\in Z$ gives
+$X_{h-1}(E,F::Y,Z-F)$ true, with profile deletion
+as in Lemma~\ref{lem:lancebill}.
+\end{itemize}
+
+\begin{theorem}\label{th:kitefinch}
+The search returns true if and only if a face in the
+shadow of $E$ reaches all members of $Y$ and violates
+$B_h(Z,w)$. Thus local width at most $h$ is equivalent
+to failure of the search with $Y$ empty at every
+nonempty suffix, using its first member as $E$ and
+the whole suffix as $Z$.
+\end{theorem}
+\begin{proof}
+The first case is the joint test and the characterization
+of $B_0$. For the step, by Lemma~\ref{lem:lancebill}
+the failure of $B_h$ means that some reached $F$
+leaves a failure at $h-1$ after profile deletion.
+Reaching this $F$ and all of $Y$ is exactly reaching
+$F::Y$ on the same face. Use induction, then apply the
+equivalence successively to all suffixes.
+\end{proof}
+
+Carrying the selected list is essential. Finding many
+different profiles individually reachable from some
+backgrounds need not put them on a single face.

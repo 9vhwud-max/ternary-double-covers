@@ -687,10 +687,34 @@ import Ternary.OrangebreastNeeded
 import Ternary.SiberianjayBalance
 import Ternary.SnowcrestFine
 import Ternary.WhistlingduckSparse
+import Ternary.SilvercapEntry
+import Ternary.BlackspurRegion
+import Ternary.HookbillRate
+import Ternary.KingquailFace
+import Ternary.PygmyowlCredit
+import Ternary.SharpwingAtlas
+import Ternary.BronzewingRemaining
+import Ternary.RockpigeonSurplus
+import Ternary.RufftailSimultaneous
+import Ternary.LancebillEliminate
+import Ternary.KitefinchWidth
+import Ternary.ThrushletCertificate
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Thrushlet.accept_five`: exact joint certification for the specified order and threshold
+* `Ternary.Kitefinch.narrow_iff`: exact finite search for local width violations
+* `Ternary.Lancebill.class_step`: one-step elimination of distinct projected profiles
+* `Ternary.Rufftail.joint_iff`: an exact column test for reaching a whole sublist
+* `Ternary.Rockpigeon.width_strict`: strict surplus at bounded local width without a global label cap
+* `Ternary.Bronzewing.cascade_bound`: one-sided containment and the remaining-label test
+* `Ternary.Sharpwing.mixed_atlas`: independent anchors with no reuse of integrated windows
+* `Ternary.Pygmyowl.fifth_rate`: rates one and two fifths under the filling test
+* `Ternary.Kingquail.by_template`: simultaneous recovery before applying a local rate
+* `Ternary.Hookbill.collect_rate`: fractional first-mark accounting
+* `Ternary.Blackspur.ordered_sum`: ordered integration on the first available faces
+* `Ternary.Silvercap.enter`: projection onto a strictly larger face
 * `Ternary.Whistlingduck.heavy_floor`: a three-quarter exponent under a sparse heavy budget and the converse
 * `Ternary.Snowcrest.floor_bound`: opposite fourth-root rounding and the unconditional weighted inequality
 * `Ternary.Siberianjay.total`: the balanced demand estimate with coefficients 233 and 35

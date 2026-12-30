@@ -1,0 +1,43 @@
+\clearpage
+\section{Retaining more than the moving coordinates}\label{app:silvercap}
+
+The projection in Appendix~\ref{app:russetwing}
+need not use exactly the moving positions of the
+template assigned to a group. This distinction
+will let us price several groups on one face even
+if their sets of moving coordinates differ.
+
+Write $J(F)$ for the free positions of a template $F$.
+A face $w[R:x]$, with $x$ varying over $\mathcal W_k$,
+\emph{reaches} $F$ if it meets its marked shadow
+$\mathcal H_F$. Define $F^R$ by forgetting every
+prescription in $R$, and $F|_R$ by restricting to $R$.
+
+\begin{lemma}\label{lem:silvercap}
+Suppose $C$ has even traces and shares every prescribed
+side of $F$. If the face misses $F$, all three
+statistics of Appendix~\ref{app:silveryeye} vanish
+throughout the face. If it reaches $F$ and $J(F)\subseteq R$,
+the entire projection $C|_R$ is even and reproduces the
+second bit, total number of marks and first mark on the
+face. Furthermore if $C$ fits $F$, this projection fits
+$F|_R$.
+\end{lemma}
+\begin{proof}
+For a missed template use the off-shadow identities of
+Appendices~\ref{app:hihi} and \ref{app:russetwing}.
+Otherwise the free frame of $F^R$ is exactly $R$.
+Its prescriptions are shared by the group, and its
+shadow contains $\mathcal H_F$. The latter meets the
+face, so the former contains the whole face.
+Consequently every exterior factor is one and the full
+list, in order, is retained. Apply the same identities
+on this larger shadow. The last assertion follows by
+deleting the exterior slots from both sides of the
+fitting condition.
+\end{proof}
+
+In particular if the reached projection satisfies the
+ordered carry condition it gives a transfer certificate.
+No constancy of membership in $\mathcal H_F$ along the
+face has been assumed.

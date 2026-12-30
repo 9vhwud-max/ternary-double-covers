@@ -1,0 +1,43 @@
+\clearpage
+\section{Unbounded lists of labels at bounded local width}\label{app:rockpigeon}
+
+At the first remaining template $E$ consider each
+face of its shadow with frame $R=J(E)$. Take those
+remaining labels $F$ reached by the face, restrict
+them to $R$, and replace every fixed pair of the
+restriction by a free slot. Count the
+\emph{distinct} resulting templates. Call the maximum
+count over these faces and all successive steps
+the local width, zero for the empty list.
+
+\begin{theorem}\label{th:rockpigeon}
+In a mixed cover let each individually even ordinary
+group fit a member of a cascade. Let $b$ count the
+nonempty groups and $n$ include the masks. Then
+\[
+\begin{array}{ll}
+       \text{local width at most four:}& n\ge 2^d+b,\\[2pt]
+       \text{local width at most five:}&
+                       5n\ge 5\cdot 2^d+2b .
+\end{array}
+\]
+In the second case $n>2^d$ whenever $b>0$.
+The number of global labels, the number of groups
+using each label and the individual group sizes
+are unrestricted.
+\end{theorem}
+\begin{proof}
+At each step and for each background, choose the list
+of distinct relaxed projections. Every group fitting
+a reached projection still fits its relaxation. Apply
+Lemma~\ref{lem:pygmyowl} with this local list, including
+the empty group in the class. The two rates meet the
+hypotheses of Lemma~\ref{lem:bronzewing}. For positive
+$b$ the second rate already forces strict inequality.
+\end{proof}
+
+In particular different labels that prescribe the
+same singleton pattern on the current face are charged
+as a single permission. This is not a claim that the
+groups themselves can be merged. Their first marks
+and their contributions to $b$ remain separate.

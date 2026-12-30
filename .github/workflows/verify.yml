@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15469
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15509
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2604,8 +2604,32 @@ jobs:
           grep -Fxq "'Ternary.Moorhen.stamp_pair' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Moorhen.swap_plane' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.Olivewing.at_mark' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 18052
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18052
+          grep -Fxq "'Ternary.Blackspur.sweeps_preserves' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackspur.invariant' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Blackspur.remainder' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bronzewing.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bronzewing.within_self' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Bronzewing.contained' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Bronzewing.advance_region' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Bronzewing.rolling' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Kitefinch.more' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Lancebill.sameOn_iff' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Lancebill.omit_iff' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Rockpigeon.few_quote' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Rockpigeon.rolls_of_width' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Rufftail.some_symbol' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rufftail.locked_reach' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Rufftail.moving_reach' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Silvercap.wider_shape' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Silvercap.wider_side' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Silvercap.inner_match' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Silvercap.outer_shadow' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Silvercap.outer_active' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Silvercap.wider_assignment' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Silvercap.inherit_match' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Thrushlet.encloses_iff' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 18116
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18116
 
   independent-checks:
     runs-on: ubuntu-latest
