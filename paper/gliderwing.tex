@@ -1,0 +1,24 @@
+\clearpage
+\section{Sharpness with a distinguished coordinate}\label{app:gliderwing}
+
+\begin{theorem}\label{thm:gliderwing}
+For every $d\ge1$ the minimum in the class in which every box
+is canonical or thin in one frame is exactly $3\cdot2^{d-1}$.
+The same minimum holds if every box must be canonical.
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:nightbird}. For the upper
+bound designate the first coordinate. For each $a\in\A$, take
+all boxes with first side $P_a$ and with each remaining side
+chosen independently from $\{a\}$ and $P_a$. There are
+$2^{d-1}$ choices for each $a$ and each box is canonical.
+A word $x$ is eligible for exactly the two labels other than
+$x_1$. For each of these two labels the tail lies in precisely
+one member of the corresponding binary partition. This gives
+the required exact double cover, including for $d=1$.
+\end{proof}
+
+For $d>1$ this example is not invariant under all coordinate
+permutations: the first side is always a pair but other sides
+may be singletons. In particular, exclusion of face defects
+alone cannot give a factor larger than $3/2$ in this class.

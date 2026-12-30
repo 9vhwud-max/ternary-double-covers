@@ -1,0 +1,34 @@
+\clearpage
+\section{A local inequality with no invariance assumption}\label{app:greenbrow}
+
+Call a box \emph{thin} if it has at most one pair side. Both
+points and two-point sets are allowed. The following two families
+will have the same bound even though the largest canonical box
+has size $2^d$.
+
+\begin{lemma}\label{lem:greenbrow}
+If $B$ is canonical or thin, then
+\[
+                   2F(B)\le 4+T C(B).
+\]
+\end{lemma}
+\begin{proof}
+A canonical box with at least one singleton misses the
+corresponding face. It meets each of the other two faces in one
+point by Lemma~\ref{lem:amberwing}. A repeated pair $P_a^d$
+has $F=T+2$ and contains at least two monochromatic points,
+counted by their labels.
+
+Now let $B$ be thin. For $d<2$ all boxes are canonical.
+Otherwise $T\ge4$. Each face receives at most $1+v_i$, giving
+$F\le4$. If $F>2$, at most one singleton colour can occur:
+two would kill two faces, leaving at most two points. If a
+singleton colour occurs, its matching pair label is absent,
+since otherwise we would again have $F\le2$. If no singleton
+colour occurs, choose any label absent among the pairs.
+In either case Lemma~\ref{lem:amberwing} gives $C\ge1$.
+Thus $2F\le8\le4+TC$ in the only remaining case.
+\end{proof}
+
+The lemma is pointwise in a fixed frame. It allows a list to
+mix all three canonical labels and arbitrary thin boxes.

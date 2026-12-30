@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15713
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 15749
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2786,8 +2786,30 @@ jobs:
           grep -Fxq "'Ternary.Stumpbill.start' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Woodnymph.counts' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.Wrenlet.step_sum' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 18478
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18478
+          grep -Fxq "'Ternary.Amberwing.hues' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.face_single' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.face_pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.face' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.empty_tag' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.tip_hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.corner' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberwing.tip_constant' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.unit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.cons_label' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.label' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.simple_slice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.all_flat' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Gliderwing.double' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Nightbird.all_colours' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rustywing.at_cons' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Rustywing.size_edge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rustywing.size_tip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Rustywing.length' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Rustywing.decode' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Rustywing.point' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.Rustywing.count_rows' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 18536
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18536
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[同标记盒与薄盒的精确极值](Ternary/GliderwingSharp.lean)**：在同一套字母编号下，单元素侧标记其唯一字母，双元素侧标记它缺的字母。若每个盒子要么各侧标记都相同，要么至多有一个双元素侧，则每个 $d≥1$ 的最小盒数恰为 $3·2^{d-1}$。[三个二元面与三个角点](paper/rustywing.tex) 还给出[一般覆盖的亏损门槛](Ternary/NightbirdBalance.lean)：若盒数小于 $2^d$，在任何编号下总亏损都至少为 $2·2^d+4$。尚不能保证存在低亏损编号。
+
 **[任意维上界：相对超额降至平方根倒数](Ternary/JackbirdUpper.lean)**：对每个 $d≥1$ 都有 $f(d)≤(1+125/\sqrt d)2^d$。[两个余数](paper/harlequin.tex) 使整组树的[预留格不相交](Ternary/QueenbirdOrigins.lean)。由此得到的构造在 $d≥2^{26}$ 时[严格优于全部旧循环方案](Ternary/LongtailedCompare.lean)，即使旧方案允许逐步改变宽度。另有[七轴实例](paper/woodnymph.tex)和[逐点验证](scripts/recheck.py)。这是上界，原猜想的任意维下界仍未解决。
 
 **[任意维的无条件系数提高到 $177/7$](Ternary/PapyrusBound.lean)**：[三轴联合计数](paper/bobwhite.tex)比较同一条线在两个方向上扩展得到的页面质量。[逐线求和](Ternary/AlulaPool.lean)后额外费用由平方项抵消，从而得到 $\liminf d f(d)/2^d\ge177/7$。[显式有限式](paper/papyrus.tex) 的阈值很大，结论仍是 $2^d/d$ 量级。
@@ -83,6 +85,26 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同标记盒的精确极值（[附录 ZA](paper/gliderwing.tex)）
+
+首坐标用三个双元素侧，其余坐标按各自标记使用[二分划](Ternary/GliderwingCuts.lean)。[构造与取等证明](Ternary/GliderwingSharp.lean) 表明上述两类盒子即使允许混合，最小盒数也恰为 $3\cdot2^{d-1}$。这个构造指定了首坐标，并不要求坐标置换对称。
+
+## 任意标号下的亏损门槛（[附录 YZ](paper/nightbird.tex)）
+
+每个盒子的[亏损](Ternary/NightbirdCosts.lean) 定义为 $D=\max(0,2F-4-2^d C)$。若盒数小于 $2^d$，[在每种标号下](Ternary/NightbirdBalance.lean) 都必须有 $\sum D\ge2\cdot2^d+4$。只要存在一种共同标号，使全部盒子同标记或至多有一个双元素侧，盒数就至少是 $3\cdot2^{d-1}$。
+
+## 两类盒子的共同估计（[附录 YY](paper/greenbrow.tex)）
+
+[同标记盒](Ternary/GreenbrowFlat.lean) 可以有任意多个双元素侧；[至多一个双元素侧的盒](Ternary/GreenbrowThin.lean) 则可任意混用标记。两类都满足 $2F\le4+2^d C$。
+
+## 六种侧的计数公式（[附录 YX](paper/amberwing.tex)）
+
+在第 $i$ 个二元面上，[交集大小](Ternary/AmberwingLabels.lean) 为零，或为 $2^{v_i}$，其中 $v_i$ 为缺色 $i$ 的双元素侧数量。另证[单色角点的充分条件](Ternary/AmberwingTips.lean)。
+
+## 三个二元面与三个单色角点（[附录 YW](paper/rustywing.tex)）
+
+[按实际点计数](Ternary/RustywingTotal.lean)，每份二重覆盖在三个二元面上的总命中数是 $6\cdot2^d$，在三个单色角点上是 $6$。这一步不要求坐标置换不变。
 
 ## 七轴实例：四个中心同时使用（[附录 YV](paper/woodnymph.tex)）
 
@@ -3909,7 +3931,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18478 个声明的公理依赖。15713 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，595 个仅用 `propext` 和 `Quot.sound`，244 个仅用 `propext` 和 `Classical.choice`，1229 个仅用 `propext`，12 个仅用 `Quot.sound`，685 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18536 个声明的公理依赖。15749 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，600 个仅用 `propext` 和 `Quot.sound`，246 个仅用 `propext` 和 `Classical.choice`，1242 个仅用 `propext`，12 个仅用 `Quot.sound`，687 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3936,6 +3958,16 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ZA](paper/gliderwing.tex) constructs [binary partitions](Ternary/GliderwingCuts.lean) and [a sharp example](Ternary/GliderwingSharp.lean).
+
+[Appendix YZ](paper/nightbird.tex) derives [individual charges](Ternary/NightbirdCosts.lean), a [frame inequality and counterexample test](Ternary/NightbirdBalance.lean).
+
+[Appendix YY](paper/greenbrow.tex) covers [canonical boxes](Ternary/GreenbrowFlat.lean) and [boxes with at most one pair](Ternary/GreenbrowThin.lean).
+
+[Appendix YX](paper/amberwing.tex) computes [individual face sizes](Ternary/AmberwingLabels.lean) and [corner credit](Ternary/AmberwingTips.lean).
+
+[Appendix YW](paper/rustywing.tex) transfers the [word model](Ternary/RustywingWords.lean) to [three face and corner totals](Ternary/RustywingTotal.lean).
 
 [Appendix YV](paper/woodnymph.tex) checks [a four-centre instance](Ternary/WoodnymphSample.lean) and [its actual mixed cover](Ternary/WoodnymphActual.lean).
 

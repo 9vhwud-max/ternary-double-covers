@@ -1436,6 +1436,65 @@ def _line_grid():
         return t
     return sheets,score
 
+def gliderwing():
+    from itertools import product
+    for d in range(1,8):
+        L=[(7-i,)+b for i in (1,2,4) for b in product((i,7-i),repeat=d-1)]
+        assert len(L)==3*2**(d-1)
+        for x in product((1,2,4),repeat=d):
+            assert sum(all(a&b for a,b in zip(B,x)) for B in L)==2
+    print("Appendix ZA: sharp constructions checked point by point through dimension seven")
+
+
+def nightbird():
+    from itertools import product
+    from math import prod
+    for d in range(1,6):
+        T=2**d
+        for B in product(range(1,7),repeat=d):
+            f,c=(sum(prod((s&p).bit_count() for s in B) for p in tests) for tests in ((3,5,6),(1,2,4)))
+            p=sum(B==(i,)*d for i in (1,2,4))
+            s=all(i in B for i in (1,2,4))
+            assert 2*f+T*p+4*s<=4+T*c+max(0,2*f-4-T*c)
+    print("Appendix YZ: pointwise surplus and defect tests through dimension five")
+
+
+def greenbrow():
+    from itertools import product
+    from math import prod
+    for d in range(6):
+        for B in product(range(1,7),repeat=d):
+            if len({min(s,7-s) for s in B})<=1 or sum(s.bit_count()==2 for s in B)<=1:
+                f,c=(sum(prod((s&p).bit_count() for s in B) for p in tests) for tests in ((3,5,6),(1,2,4)))
+                assert 2*f<=4+2**d*c
+    print("Appendix YY: canonical or thin inequality through dimension five")
+
+
+def amberwing():
+    from itertools import product
+    for d in range(5):
+        for B in product(range(1,7),repeat=d):
+            for i in (1,2,4):
+                n=1
+                for s in B:
+                    n*=(s&(7-i)).bit_count()
+                assert n==(0 if i in B else 2**B.count(7-i))
+                if all(s.bit_count()==2 or s==i for s in B) and 7-i not in B:
+                    assert all(s&i for s in B)
+    print("Appendix YX: histogram and corner tests for all boxes through dimension four")
+
+
+def rustywing():
+    from itertools import product
+    from math import prod
+    for d in range(5):
+        for a in range(3):
+            cells=list(product((1<<a,7-(1<<a)),repeat=d))*2
+            for p in range(8):
+                assert sum(prod((s&p).bit_count() for s in B) for B in cells)==2*p.bit_count()**d
+    print("Appendix YW: product weights for all alphabet subsets through dimension four")
+
+
 def woodnymph():
     from itertools import product
     from collections import Counter
@@ -17851,6 +17910,11 @@ if __name__ == "__main__":
     jackbird()
     longtailed()
     woodnymph()
+    rustywing()
+    amberwing()
+    greenbrow()
+    nightbird()
+    gliderwing()
     linnet()
     kestrel()
     sora()

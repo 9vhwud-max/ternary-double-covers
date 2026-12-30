@@ -1,0 +1,31 @@
+\clearpage
+\section{Side histograms and face sizes}\label{app:amberwing}
+
+Give both $\{a\}$ and $P_a=\A\setminus\{a\}$ the label $a$.
+Write $u_a$ and $v_a$ for the respective numbers of these sides in
+one box $B$. Thus $r=\sum_a v_a$ is its number of pair sides, and
+$\sum_a u_a+r=d$. Call the box \emph{canonical} in the chosen
+labelling if all its sides have one common label. In particular a
+canonical box may have two different types of sides.
+
+\begin{lemma}\label{lem:amberwing}
+For each $i\in\A$,
+\[
+ |B\cap E_i|=
+ \begin{cases}
+ 2^{v_i}&u_i=0,\\
+ 0&u_i>0.
+ \end{cases}
+\]
+If all singleton sides of $B$ have label $i$ and $v_i=0$,
+then $C(B)\ge1$. This includes the case of no singleton sides.
+\end{lemma}
+\begin{proof}
+A singleton of label $i$ misses the $i$-th binary face. A pair of
+that label allows two values there. Every other side allows just one.
+The corner test follows because each of the given sides contains $i$.
+\end{proof}
+
+In particular, the corner test concerns an actual point of the
+box. We use it below when a face contribution exceeds the flat
+allowance of two points.

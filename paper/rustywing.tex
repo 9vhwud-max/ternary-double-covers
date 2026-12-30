@@ -1,0 +1,44 @@
+\clearpage
+\section{Three binary faces and three corners}\label{app:rustywing}
+
+We now return to lower bounds. This argument uses three
+binary faces of the original cube, not the space of marked
+windows. Choose a labelling of the three letters in each
+coordinate, independently if desired, and work in these labels.
+Write $T=2^d$. Set
+\[
+       E_i=(\A\setminus\{i\})^d,\qquad t_i=(i,\ldots,i).
+\]
+For an occurrence $B$ put
+\[
+ F(B)=\sum_{i=0}^2 |B\cap E_i|,\qquad
+ C(B)=\sum_{i=0}^2 {\bf1}_{t_i\in B}.
+\]
+These quantities count with multiplicity even when a point
+lies on more than one face.
+
+\begin{lemma}\label{lem:rustywing}
+In every exact double cover,
+\[
+                 \sum_B F(B)=6T,\qquad \sum_B C(B)=6.
+\]
+\end{lemma}
+\begin{proof}
+For any nonnegative integer weights $p(0),p(1),p(2)$, sum the
+cover equation at each word $x$ against $\prod_j p(x_j)$.
+The result is
+\[
+           \sum_B \prod_j \sum_{a\in B_j}p(a)
+                     =2\big(p(0)+p(1)+p(2)\big)^d.
+\]
+Use the three pair indicators and then the three singleton
+indicators.
+\end{proof}
+
+We will also consider covers invariant under coordinate
+permutations. Precisely, two boxes with the same multiplicity
+of each of the six side types must have the same occurrence
+count in the list. This is equivalent to invariance of the
+multiset, since equal histograms allow the positions of each
+side type to be matched. No permutation of the letters is
+required. Lemma~\ref{lem:rustywing} uses no symmetry.

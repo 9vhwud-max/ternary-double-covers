@@ -1,0 +1,39 @@
+\clearpage
+\section{A global bound with a face defect}\label{app:nightbird}
+
+For $d\ge1$, write $m$ for the number of occurrences, $p$ for
+the number of singleton boxes $\{t_i\}$, and $s$ for the number
+of boxes containing all three \emph{types} of singleton sides.
+Define
+\[
+         D(B)=\max(0,2F(B)-4-T C(B)).
+\]
+Counts $p,s$ and $D$ refer to one common labelling.
+
+\begin{theorem}\label{thm:nightbird}
+Every exact double cover satisfies
+\[
+                6T+Tp+4s\le4m+\sum_B D(B).
+\]
+In particular a counterexample $m<T$ needs
+$\sum_B D(B)\ge 2T+4$ in \emph{every} frame. If every box is
+canonical or thin in a single frame, then $2m\ge3T$.
+\end{theorem}
+\begin{proof}
+Let $p_B,s_B$ be the indicator contributions of a single
+occurrence. We have
+\[
+  2F(B)+T p_B+4s_B\le 4+T C(B)+D(B).
+\]
+Indeed $p_B\le C(B)$. When $s_B=1$ all faces are missed, and
+when $p_B=1$ exactly two faces are met in one point each.
+Otherwise the inequality is the definition of $D$.
+Sum over the list and apply Lemma~\ref{lem:rustywing}.
+For the last claim use Lemma~\ref{lem:greenbrow}, so that every
+defect vanishes.
+\end{proof}
+
+The frame statement is a universal application of the same
+bound: independent permutations of the letters preserve the
+box model and the pointwise multiplicities. It does not assert
+that an arbitrary cover admits a frame with small defect.

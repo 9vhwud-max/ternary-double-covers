@@ -742,10 +742,20 @@ import Ternary.CinereousBands
 import Ternary.JackbirdUpper
 import Ternary.LongtailedCompare
 import Ternary.WoodnymphActual
+import Ternary.RustywingTotal
+import Ternary.AmberwingTips
+import Ternary.GreenbrowThin
+import Ternary.NightbirdBalance
+import Ternary.GliderwingSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Gliderwing.sharp`: sharp constructions checked point by point through dimension seven
+* `Ternary.Nightbird.counter`: pointwise surplus and defect tests through dimension five
+* `Ternary.Greenbrow.simple_safe`: canonical or thin inequality through dimension five
+* `Ternary.Amberwing.from_census`: histogram and corner tests for all boxes through dimension four
+* `Ternary.Rustywing.credits`: product weights for all alphabet subsets through dimension four
 * `Ternary.Woodnymph.seven`: all 32 actual seven-axis mixed covers on 2187 points each
 * `Ternary.Longtailed.beats_cycles`: comparison with the variable-width barrier for exponents 26 through 149
 * `Ternary.Jackbird.sqrt_upper`: the interval products, with a dimension sweep from 5516 through 99999
