@@ -1,0 +1,43 @@
+\clearpage
+\section{What a change within one reserve can hide}\label{app:stumpbill}
+
+Write $x\to y$ for $y\in D(x)$, including $y=x$.
+All the following assertions concern keys of the recursively
+constructed plans. They do not assume that $y$ can reach $x$.
+
+\begin{lemma}\label{lem:stumpbill}
+At height $h$, whenever $x\to y$,
+\[
+ \begin{aligned}
+ F(x)\sim_iF(y)&\ \Longrightarrow\ G(x)\sim_iG(y)
+                                  &&(0\le i\le h),\\
+ F(x)\sim_hF(y)&\ \Longrightarrow\ x=y .
+ \end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+At height zero there is just one key. At the next level a move
+either keeps the root address or advances it one step, and
+changes at most one of the children by a move within that
+child's reserve.
+
+Consider first the second assertion at height $h+1$. Comparing the
+first colours modulo $2^h$ drops the root contribution. Cancel
+the unchanged child. The induction hypothesis identifies the other
+child as well. The remaining bit of the first colour now gives the
+parity of the root index. Thus the root did not move either.
+
+For the first assertion at precision $i\le h$ cancel the unchanged
+child as before. By induction both child $G$ comparisons hold at
+this precision. Their doubled sum agrees even modulo $2^{i+1}$.
+The remaining term $F_r\bmod 2^h$ agrees at precision $i$, proving
+the claim. At precision $h+1$ use the second assertion just proved.
+\end{proof}
+
+This detects any actual move without distinguishing all possible
+origins. For instance, take a tree of height two with one axis at
+each node. The root with index zero can spend a cell with root
+index one. If the left child also advances, the change in $F$ is
+$2+1=3$ modulo four. Moving the right child instead gives exactly
+the same first-colour change. The second colour distinguishes
+those two cases.

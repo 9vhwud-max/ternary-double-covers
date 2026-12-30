@@ -1,0 +1,39 @@
+\clearpage
+\section{A seven-axis instance with four centres}\label{app:woodnymph}
+
+One can check the substitutions and the colour rule on a small
+tree without instantiating the large block widths used for the
+asymptotic estimate. Take a full binary tree of height three,
+with one coordinate at each internal node. Each local chain has
+two entries, numbered $0,1$, for the pair $\{0,1\}$ and the
+singleton $\{2\}$ respectively. Read the seven bits in preorder
+(root, left subtree, right subtree).
+
+\begin{lemma}\label{lem:woodnymph}
+Selecting the colour $(F\bmod 8,G\bmod4)=(4,2)$ gives a mixed
+cover in dimension seven with $20$ ordinary boxes and $112$
+masks.
+\end{lemma}
+\begin{proof}
+The plan is valid by three applications of the node construction.
+The selected keys and their gains are
+\[
+\begin{array}{c|rrrr}
+ \text{key} &0000111&0011011&0100100&0111000\\ \hline
+ g          &5&4&2&5
+\end{array}
+\]
+These values follow by iterating the colour and score formulas
+on the two-entry chains. The filtering calculation gives $b=4$
+and $r=16$. Theorem~\ref{th:wrenlet} now gives $b+r=20$ and
+$128-r=112$.
+\end{proof}
+
+The Lean calculation reduces the selected list and its total
+gain in the kernel, then applies the general disjointness and
+construction lemmas. Independently, the replay script constructs
+the actual lists for each of the $32$ colours, expands every
+box into its points, and checks that the weighted count is
+exactly two at each of the $2187$ points for each colour.
+This small example illustrates the use of several centres, not
+a claim of optimality in dimension seven.

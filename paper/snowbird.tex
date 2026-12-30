@@ -1,0 +1,36 @@
+\clearpage
+\section{A mixed cover at each scale and price}\label{app:snowbird}
+
+\begin{theorem}\label{th:snowbird}
+Fix a positive height $h$ and set $K=2^h$, $d=D_h$, $A=2^d$.
+For any integer $y\ge32$ there are nonnegative integers $b,r$
+and a mixed cover on $d\le591K$ axes with $b+r$ ordinary boxes
+and $A-r$ masks, such that
+\[
+           16K^2 b+(y-32)A\ \le\ y K r .
+\]
+\end{theorem}
+\begin{proof}
+We first keep the following properties together on one plan:
+validity, both comparisons of Lemma~\ref{lem:stumpbill},
+disjointness of Theorem~\ref{th:queenbird}, and the bound
+\[
+            \bar g_h\ge\frac{h+4}{2(h+2)}\,2^h .
+\]
+The seed at height zero is valid, has a single key, and the
+gain is one, which gives equality. Given such a plan, use two
+copies and the block $t_h$ from Appendix~\ref{app:kingrail}.
+The comparison and disjointness results pass to the new plan
+using the same child data. Lemma~\ref{lem:kingrail} applies
+to this very plan, proving the gain bound. This also proves
+the asserted dimension bound.
+
+Since $\bar g_h\ge K/2$, Lemma~\ref{lem:rubythroat} applies
+at positive height. Take $p=32$ and $t=y-32$ and divide the
+result by two.
+\end{proof}
+
+The scaling by $16$ will keep the iteration integral. Different
+values of $y$ may require different mixed covers, but for each
+one the price inequality and the extension rule concern the same
+two lists of boxes.

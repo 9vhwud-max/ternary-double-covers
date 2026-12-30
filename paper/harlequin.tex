@@ -1,0 +1,48 @@
+\clearpage
+\section{Two colours and a one-bit comparison}\label{app:harlequin}
+
+Put $K=2^h$. A centre at height $h$ carries two natural numbers
+$F,G$, initially both zero. We will use the colour
+$(F\bmod K, G\bmod 2^{\max(h-1,0)})$. Thus the second
+component uses one fewer bit at every positive height. For $(z,l,r)$ one level higher, with
+$z=(C,i)$, the recursion is
+\[
+ F'=K(i\bmod2)+F_l+F_r,\qquad
+ G'=2(G_l+G_r)+(F_r\bmod K).
+\]
+In particular the right contribution is reduced \emph{before}
+it is added. Write $u\sim_jv$ for equality modulo $2^j$.
+
+\begin{lemma}\label{lem:harlequin}
+Suppose two triples have equal colours at height $h+1$.
+Denote the second triple's data by bars. If one child has
+identical data in the two triples, both children have matching
+colours at height $h$. In a different case, assume for each
+child $a=l,r$ and every $j\le h$,
+\[
+ F_a\sim_j\bar F_a\quad\Longrightarrow\quad G_a\sim_j\bar G_a .
+\]
+Then $F_a\sim_h\bar F_a$ for both children.
+\end{lemma}
+\begin{proof}
+In both cases
+$F_l+F_r\sim_h\bar F_l+\bar F_r$ by dropping the top bit.
+If one child is identical, cancel it here. Now the right
+residues agree as integers. Cancel them in the second colour
+and divide by two. This gives the claimed comparison of the
+remaining $G$ values modulo $K/2$ if $h>0$; at $h=0$
+there is nothing to compare.
+
+For the second assertion both first colours agree at precision
+zero. If they agree at precision $j<h$, both second colours
+agree at that precision. Doubling their sum raises the precision
+to $j+1$. Hence equality of the parent second colours gives
+$F_r\sim_{j+1}\bar F_r$, since reduction modulo $K$ does not
+change these bits. Subtracting in the first sum gives the same
+conclusion on the left. Iteration proves the result.
+\end{proof}
+
+The second case will apply when two possible origins spend
+a cell by changing opposite subtrees. In this argument equality
+at the highest precision does not by itself imply that two
+arbitrary labels coincide.

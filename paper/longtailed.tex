@@ -1,0 +1,32 @@
+\clearpage
+\section{A strict comparison with all cycle schedules}\label{app:longtailed}
+
+\begin{theorem}\label{th:longtailed}
+For every $n\ge 2^{26}$ there is one double cover in dimension
+$n$ with strictly fewer boxes than \emph{every} cycle schedule
+of that dimension as defined in Section~\ref{sec:cometbuild}.
+\end{theorem}
+\begin{proof}
+Choose $k\ge26$ with $2^k\le n\le 2^{k+1}$. We have
+\[
+                    (2k+3)^2\,125^2\le 2^k .
+\]
+At $k=26$ this is a direct comparison; on incrementing $k$
+the left side at most doubles since
+$2(2k+3)^2-(2k+5)^2=4k^2+4k-7\ge0$.
+
+Now take the cover of Theorem~\ref{th:jackbird}. Its excess
+$e$ satisfies
+\[
+ (2k+3)^2 e^2\le n e^2/125^2\le 4^n,
+ \qquad (2k+3)e\le2^n.
+\]
+By the barrier in Theorem~\ref{th:cometbuild} with parameter
+$k+1$, every cycle schedule in this dimension has excess $e'$
+with $(2k+3)e'>2^n$. This proves $e<e'$.
+\end{proof}
+
+The comparison is against a specified family of constructions,
+including arbitrary changes of width and arbitrary initial
+padding by a doubled partition. It makes no optimality claim
+for the tree construction among all double covers.

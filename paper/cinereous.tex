@@ -1,0 +1,42 @@
+\clearpage
+\section{Seven prices for each scale}\label{app:cinereous}
+
+\begin{theorem}\label{th:cinereous}
+For every $K=2^{j+1}$ with $j\ge0$, all eight assertions
+$T(K,c_i,x_i)$ hold simultaneously in the following table.
+\[
+\begin{array}{c|rrrrrrrr}
+ i   &0&1&2&3&4&5&6&7\\ \hline
+ c_i &1379&1970&2561&3152&3743&4334&4925&5516\\
+ x_i &90&79&70&63&57&52&48&45
+\end{array}
+\]
+The assertions are existence statements; the witnessing covers
+need not be the same for different entries.
+\end{theorem}
+\begin{proof}
+Each step increases $c_i$ by $591$. The seven values of
+$5x_{i+1}-4x_i-32$ are
+\[
+                    3,\ 2,\ 3,\ 1,\ 0,\ 0,\ 1 ,
+\]
+and the smallest target is $45$. Thus from the first column
+we obtain the next seven using Lemma~\ref{lem:meadowpipit}.
+The last column gives the first one at twice the scale, by the
+second part of the same lemma. The starting assertion at $K=2$
+begins the induction.
+\end{proof}
+
+\begin{lemma}\label{lem:cinereous}
+Each dimension $n$ either satisfies $n\le5516$ or belongs to a
+band
+\[
+                  1379 K^2\le n\le5516 K^2
+\]
+with $K=2^{j+1}$ for some $j\ge0$.
+\end{lemma}
+\begin{proof}
+The first band starts at $5516$, and the right endpoint of
+every band is the left endpoint of its successor. Induct on
+$n$, moving to the next band only at such an endpoint.
+\end{proof}

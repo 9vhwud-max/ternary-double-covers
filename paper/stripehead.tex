@@ -1,0 +1,38 @@
+\clearpage
+\section{Subtracting all reserves at once}\label{app:stripehead}
+
+Let $P$ denote the list of partition keys in a valid plan of
+height $h$. Let $C$ be any repetition-free list of its centres
+of one colour. Write $D_C$ for the concatenated list of
+$D(x)$ over $x\in C$, and $b(L)$ for the image list of a
+list of keys $L$.
+
+\begin{lemma}\label{lem:stripehead}
+There exists a list $R$ of leftover keys with
+\[
+  |D_C|+|R|=2^d,\qquad
+  n_{b(D_C)}(y)+n_{b(R)}(y)=1\quad\text{for all }y .
+\]
+Moreover a selection by filtering the given partition list
+never repeats a centre.
+\end{lemma}
+\begin{proof}
+A repeated key in the starting partition would give multiplicity
+at least two at any point of its box. Such a point exists by
+choosing one allowed letter per side.
+
+Each reserve is repetition-free by validity. If an entry of the
+first reserve appeared in the concatenation of the others, the
+two origins would be identical by Theorem~\ref{th:queenbird}.
+Induction therefore proves that $D_C$ has no repeated key.
+Every entry belongs to $P$.
+
+Remove occurrences of these keys successively. More explicitly,
+to remove one occurrence of $a$ write the current list as
+$U+[a]+V$ and keep $U+V$. Every other key still required remains
+present, the length drops by one, and the tally drops by the
+indicator of $b(a)$. Summing these identities gives both claims.
+\end{proof}
+
+This step uses only the selected colour, not an assumption that
+all reserves for all colours could be paid for simultaneously.

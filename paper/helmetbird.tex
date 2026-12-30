@@ -1,0 +1,49 @@
+\clearpage
+\section{One live occurrence supports two branches}\label{app:helmetbird}
+
+Write $(a,X;i)$ for the following assertion about an actual box
+$a$ and an ordered list of boxes $X$. One ordinary copy of $a$
+and masks $X$ can be replaced by a list $S$ of $1+i$ ordinary
+boxes and a list $M$ of $|X|-i$ masks, with exactly the same
+point multiplicities:
+\[
+                n_S+2 n_M=a+2n_X .
+\]
+Here $i\le |X|$ is required. The assertion $(a,\varnothing;0)$
+always holds.
+
+\begin{lemma}\label{lem:helmetbird}
+Suppose $a,b,p,q,e,f$ are boxes on the first block with
+\[
+              a+2b=p+q,\qquad a+b=p+e=q+f.
+\]
+Given $(l,X;i)$ and $(r,Y;j)$ on the other two blocks, one has
+$(alr,E;1+i+j)$, with the following list of masks:
+\[
+              E=blr+(a+b)Xr+(a+b)lY .
+\]
+Juxtaposition denotes the product of lists, addition their
+concatenation, and an individual box a one-term list.
+\end{lemma}
+\begin{proof}
+Let $S,M$ realize the first continuation and $W,Z$ the second.
+Take ordinary and mask lists respectively
+\[
+           pSr+qlW,\qquad pMr+qlZ+eXr+flY .
+\]
+The total point multiplicity is
+\begin{align*}
+ p(l+2X)r+ql(r+2Y)+2eXr+2flY
+ &= (p+q)lr+2(p+e)Xr+2(q+f)lY \\
+ &= alr+2E ,
+\end{align*}
+using lists also for multiplicity functions, as justified by
+Lemma~\ref{lem:greyshrike}. The ordinary length is $2+i+j$;
+the mask length is $2|X|+2|Y|-i-j$, while $|E|=1+2|X|+2|Y|$.
+\end{proof}
+
+Both new branches use the same root exchange. Each child spends
+one of the two available copies of its extra cells, after a
+change of the root side. The unused copies become the last two
+parts of the new mask list. No equality of the two child scores
+or shapes is assumed.

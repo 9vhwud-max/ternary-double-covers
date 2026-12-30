@@ -1,0 +1,43 @@
+\clearpage
+\section{The width and the density of a tree}\label{app:kingrail}
+
+The block sizes can vary with height. To add a root above two
+trees of height $h$, choose
+\[
+ q_h=\frac{(h+3)(h+4)}2,\qquad t_h=3q_h^2,\qquad
+ D_0=0,\quad D_{h+1}=2D_h+t_h .
+\]
+
+\begin{lemma}\label{lem:kingrail}
+The dimension satisfies $D_h\le591\cdot2^h$. Moreover, if
+the child plan in dimension $d$ has average gain
+$\bar g_h\ge (h+4)2^h/(2(h+2))$, then the plan at the next
+height satisfies the same bound with $h$ replaced by $h+1$.
+\end{lemma}
+\begin{proof}
+The integer polynomial
+\[
+ R(h)=3h^4+54h^3+399h^2+1476h+2364
+\]
+satisfies $R(h+1)+4t_h=2R(h)$. Therefore
+$4D_h+R(h)=2364\cdot 2^h$ by induction.
+
+Put $N=2^{t_h}$ and $U=U_{t_h}$. The block width and the
+supply estimate in Appendix~\ref{app:palehead} give
+$q_h N\le q_h U+N$, or
+\[
+   (h+5)(h+2)N \le (h+3)(h+4)U .
+\]
+Consequently Lemma~\ref{lem:juniperwing} gives
+\[
+ \bar g_{h+1}\ge \frac{2U}{N}\bar g_h
+ \ge \frac{(h+5)2^{h+1}}{2(h+3)}.
+\]
+All comparisons in the formal proof are cross-multiplied,
+including the change in the size of the partition from $2^d$
+to $(2^d)^2N$.
+\end{proof}
+
+Thus the success rate need not be close to one at every node
+in an entire tree simultaneously. Only the loss in average
+gain needs to be controlled.

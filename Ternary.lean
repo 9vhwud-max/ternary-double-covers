@@ -722,10 +722,50 @@ import Ternary.GreaterwingIntegrate
 import Ternary.AlulaPool
 import Ternary.RosewingField
 import Ternary.PapyrusBound
+import Ternary.ReedtailChains
+import Ternary.PaleheadCount
+import Ternary.GreyshrikeTriple
+import Ternary.HelmetbirdJoin
+import Ternary.MaskedowlSeat
+import Ternary.HarlequinParallel
+import Ternary.StumpbillSlope
+import Ternary.QueenbirdOrigins
+import Ternary.StripeheadReserve
+import Ternary.WrenletLift
+import Ternary.RubythroatFind
+import Ternary.JuniperwingCount
+import Ternary.KingrailDensity
+import Ternary.SnowbirdPrices
+import Ternary.BrowncapIterate
+import Ternary.MeadowpipitAdvance
+import Ternary.CinereousBands
+import Ternary.JackbirdUpper
+import Ternary.LongtailedCompare
+import Ternary.WoodnymphActual
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Woodnymph.seven`: all 32 actual seven-axis mixed covers on 2187 points each
+* `Ternary.Longtailed.beats_cycles`: comparison with the variable-width barrier for exponents 26 through 149
+* `Ternary.Jackbird.sqrt_upper`: the interval products, with a dimension sweep from 5516 through 99999
+* `Ternary.Cinereous.locate`: seven changes of price and exact doubling of the scale
+* `Ternary.Meadowpipit.advance`: the threshold shift and its exact dimension cost
+* `Ternary.Browncap.block_step`: the scaled budget update and all small starting prices
+* `Ternary.Snowbird.step_price`: admissibility of all prices from 32 to 99 through height 50
+* `Ternary.Kingrail.at_node`: the tree dimension potential and supply ratios through height 100
+* `Ternary.Juniperwing.double`: the complete two-branch gain count for small lists and all three-gate choices
+* `Ternary.Rubythroat.grant`: joint gain and cardinality selection on small class assignments
+* `Ternary.Wrenlet.update`: the exact overhead recurrence through width four
+* `Ternary.Stripehead.leftover`: simultaneous removal on all subsets through size eight
+* `Ternary.Queenbird.safe_node`: full separation on one-step and longer chains
+* `Ternary.Stumpbill.slope_node`: residues along individual paths
+* `Ternary.Harlequin.same_side`: dyadic branch comparisons at four precisions
+* `Ternary.Maskedowl.valid_node`: reserved cells at every centre through height three
+* `Ternary.Helmetbird.joined`: both continuations at all three root letters
+* `Ternary.Greyshrike.triple_cover`: triple products including empty blocks
+* `Ternary.Palehead.supply`: partial injective moves and open positions
+* `Ternary.Reedtail.concentration`: downward chains and moments through width ten
 * `Ternary.Papyrus.eventual`: the unconditional lower coefficient 177/7
 * `Ternary.Rosewing.line_certificate`: one distance budget and a nonnegative line remainder
 * `Ternary.Alula.pool`: an exact common-line variance remainder

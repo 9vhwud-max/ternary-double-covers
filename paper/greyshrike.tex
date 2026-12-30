@@ -1,0 +1,42 @@
+\clearpage
+\section{Combining three indexed lists}\label{app:greyshrike}
+
+A later construction changes some of the initial cells and
+leaves others alone. We have to count occurrences, not the
+number of distinct geometric shapes that happen to remain.
+Here we record the conventions for that count.
+
+For lists $A,L,R$ of indices, let $[A,L,R]$ enumerate all
+triples $(a,l,r)$, in that order of nesting. Each position
+is used once, even when different indices give equal boxes.
+If $p$ is a map to boxes on $t$ axes and $q$ a map to boxes
+on $d$ axes, write
+\[
+    \mathcal C(A,L,R) =
+    \big(p(a)\times q(l)\times q(r):(a,l,r)\in[A,L,R]\big).
+\]
+The maps can be identities if the indices themselves are boxes.
+For a list $Z$ write $n_Z$ for its point multiplicity.
+
+\begin{lemma}\label{lem:greyshrike}
+The list has length $|A|\,|L|\,|R|$. On a point split as
+$(x,y,z)$ in the three blocks,
+\[
+ n_{\mathcal C(A,L,R)}(x,y,z)=
+ n_{p(A)}(x)\,n_{q(L)}(y)\,n_{q(R)}(z).
+\]
+In particular if $p(A)$ and $q(L)$ are partitions with $2^t$
+and $2^d$ cells, then $\mathcal C(A,L,L)$ is a partition with
+$2^{2d+t}$ cells.
+\end{lemma}
+\begin{proof}
+Concatenation of the sides of three boxes multiplies the three
+point indicators. Sum first on $r$, then on $l$, then on $a$.
+The same calculation with all indicators replaced by one counts
+positions. Applying the two maps before or after expanding the
+lists gives the very same ordered list.
+\end{proof}
+
+Only the last conclusion uses complete partitions. In particular
+the multiplicity identity applies to the sublists of masks reserved
+for either child of a fork, including empty lists.

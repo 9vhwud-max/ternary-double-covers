@@ -1,0 +1,38 @@
+\clearpage
+\section{From reserves to a mixed extension}\label{app:wrenlet}
+
+Write $g(a)=1+s(a)$ for the gain at centre $a$ of score $s(a)$.
+Let $b=|C|$, $r=\sum_{a\in C}g(a)$, and $A=2^d$.
+
+\begin{theorem}\label{th:wrenlet}
+Under the hypotheses of Lemma~\ref{lem:stripehead} there is an
+actual mixed cover on the $d$ coordinates with $b+r$ ordinary
+boxes and $c=A-r$ masks. For every exact double cover of size
+$2^n+e$ this gives an exact double cover in dimension $n+d$ of
+size
+\[
+  2^{n+d}+ce+b2^n.
+\]
+\end{theorem}
+\begin{proof}
+Start with one mask on each partition key. Replace the mask on
+each selected centre by two identical ordinary boxes, keeping
+one unchanged. Use the other copy and the reserved extra masks
+in its certified continuation. This produces $1+g(a)$ ordinary
+boxes and removes a net $g(a)$ masks, including the one at the
+centre. Its tally on the reserved cells is exactly twice their
+initial partition tally. These substitutions add over all
+centres, with the leftover cells in Lemma~\ref{lem:stripehead}
+kept as masks. In particular $r\le A$.
+
+Tensor each ordinary box with a partition into $2^n$ boxes, and
+each mask with the given double cover. The resulting multiplicity
+is exactly two, and the size is
+\[
+ (b+r)2^n+c(2^n+e)=A2^n+ce+b2^n .
+\]
+\end{proof}
+
+Relative to the reference size $2^n$, the excess therefore
+changes by the affine rule $x\mapsto (1-r/A)x+b/A$. Both
+parameters come from the \emph{same} choice of centres.

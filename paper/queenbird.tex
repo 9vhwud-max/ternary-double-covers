@@ -1,0 +1,41 @@
+\clearpage
+\section{The same colour prevents double spending}\label{app:queenbird}
+
+\begin{theorem}\label{th:queenbird}
+In every recursively constructed plan of height $h$, the
+reserves $D(x)$ of distinct centres with the same colour are
+pairwise disjoint. At positive height just $4^h/2$ classes suffice,
+independently of the widths of the blocks.
+\end{theorem}
+\begin{proof}
+Induct on height, starting with the only centre in dimension zero.
+Suppose two centres at the new height have the same colour
+and can both spend a key $y$. Write their child pairs as
+$(l,r)$ and $(u,v)$. Both left children can spend the left
+part of $y$, and both right children its right part.
+
+If $l=u$ or $r=v$, the first case of Lemma~\ref{lem:harlequin}
+gives matching child colours. By induction the common expenditure
+identifies the two child pairs.
+
+Otherwise each move changes at most one child, so the moves
+must change opposite children. On the left we have either
+$l\to u$ or $u\to l$. Likewise on the right. Thus
+Lemma~\ref{lem:stumpbill} gives the bitwise implications in
+the second case of Lemma~\ref{lem:harlequin}, regardless of
+orientation. Both first colours match at full child precision.
+By Lemma~\ref{lem:stumpbill} again the children coincide, a
+contradiction in this case.
+
+Now cancel the identical child contributions in the first
+parent colour. The root indices have the same parity. Each
+root either stayed put or advanced one step to the common
+address in $y$, so the two decisions were identical. Injectivity
+of the successor gives the same starting address as well.
+\end{proof}
+
+The comparison proves disjointness of \emph{whole} reserves,
+not just that the two starting cells are distinct or that
+their first moves use different neighbours. It also accounts
+for masks kept aside during both repartitionings in
+Lemma~\ref{lem:helmetbird}.

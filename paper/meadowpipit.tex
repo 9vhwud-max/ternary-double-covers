@@ -1,0 +1,39 @@
+\clearpage
+\section{Dimension thresholds without divisibility restrictions}\label{app:meadowpipit}
+
+For $K$ a power of two with $K\ge2$, let $T(K,c,x)$ denote
+the assertion
+\[
+                 B(2K,x,n)\qquad\text{for all } n\ge cK^2
+\]
+with $B$ as in Appendix~\ref{app:browncap}.
+
+\begin{lemma}\label{lem:meadowpipit}
+The starting assertion $T(2,1379,90)$ holds. There are two
+operations:
+\[
+\begin{aligned}
+  T(K,c,x)&\ \Longrightarrow\ T(K,c+591,y)
+     &&(y\ge32,\ 4x+32\le5y),\\
+  T(K,5516,45)&\ \Longrightarrow\ T(2K,1379,90).
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+A partition used twice gives excess $2^n$, enough for the base
+since $16\cdot4\le90$.
+
+For the first operation, the height with $H=2K=2^h$ has
+$D_h\le591H$. The block step in Lemma~\ref{lem:browncap}
+uses $m=H/4$ extensions and hence
+\[
+                 mD_h\le591 K^2 .
+\]
+Given \emph{any} $n\ge(c+591)K^2$, the dimension $n-mD_h$
+is at least $cK^2$. Apply the hypothesis there and perform the
+block step. Thus there is no rounding loss or restriction to an
+arithmetic progression of dimensions.
+
+The second operation just uses $5516 K^2=1379(2K)^2$ and
+multiplies both sides of the excess inequality by two.
+\end{proof}

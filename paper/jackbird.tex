@@ -1,0 +1,41 @@
+\clearpage
+\section{An inverse square root upper bound}\label{app:jackbird}
+
+\begin{theorem}\label{th:jackbird}
+For every $n\ge0$ there is a nonnegative integer $e$ and a
+double cover of $\{0,1,2\}^n$ by $2^n+e$ proper boxes with
+\[
+                      n e^2\le 125^2\,4^n .
+\]
+In particular, for $n\ge1$,
+\[
+ \boxed{\displaystyle f(n)\le 2^n\big(1+125/\sqrt n\big).}
+\]
+\end{theorem}
+\begin{proof}
+For $n\le5516$, use a partition twice. Otherwise take the
+band of Lemma~\ref{lem:cinereous}. In that band choose $i<7$
+with $c_i K^2\le n\le c_{i+1} K^2$. By
+Theorem~\ref{th:cinereous} there is a cover with $2^n+e$
+boxes such that $32Ke\le x_i 2^n$. Consequently
+\[
+        (32K)^2 n e^2 \le c_{i+1}x_i^2 K^2 4^n.
+\]
+For clarity, the seven products $c_{i+1}x_i^2$ are
+\[
+\begin{gathered}
+ 15957000,\quad 15983201,\quad 15444800,\quad 14855967,\\
+ 14081166,\quad 13317200,\quad 12708864 .
+\end{gathered}
+\]
+All are at most $16000000=32^2\cdot125^2$. Cancel $(32K)^2$
+to obtain the claim.
+\end{proof}
+
+This is an upper bound on the minimum, not an estimate of its
+distance from $2^n$ on both sides. The construction achieves
+relative overhead $O(n^{-1/2})$, improving the order of the
+logarithmic cycle schedule without relying on any unproved
+lower bound. The constant is not optimized; in moderate
+dimensions one can still use any smaller previously available
+construction.

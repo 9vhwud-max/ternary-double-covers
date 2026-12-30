@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维上界：相对超额降至平方根倒数](Ternary/JackbirdUpper.lean)**：对每个 $d≥1$ 都有 $f(d)≤(1+125/\sqrt d)2^d$。[两个余数](paper/harlequin.tex) 使整组树的[预留格不相交](Ternary/QueenbirdOrigins.lean)。由此得到的构造在 $d≥2^{26}$ 时[严格优于全部旧循环方案](Ternary/LongtailedCompare.lean)，即使旧方案允许逐步改变宽度。另有[七轴实例](paper/woodnymph.tex)和[逐点验证](scripts/recheck.py)。这是上界，原猜想的任意维下界仍未解决。
+
 **[任意维的无条件系数提高到 $177/7$](Ternary/PapyrusBound.lean)**：[三轴联合计数](paper/bobwhite.tex)比较同一条线在两个方向上扩展得到的页面质量。[逐线求和](Ternary/AlulaPool.lean)后额外费用由平方项抵消，从而得到 $\liminf d f(d)/2^d\ge177/7$。[显式有限式](paper/papyrus.tex) 的阈值很大，结论仍是 $2^d/d$ 量级。
 
 **[取等族：最小局部宽度为二，最少全局标签数为指数级](Ternary/BarbtailOptimal.lean)**：在 $d=4+r$ 维构造有 $b=2^r+1$ 个非空组的[实际混合覆盖](paper/greycap.tex)，总费用恰为 $2^d+b$。标记影子连成星图，任何标签列表[最少需要 $b$ 个](Ternary/PeregrinusRequired.lean)，局部宽度却只需 2。$r>0$ 时，即使重新分组、重新选标签并任意重排坐标，也过不了[旧的后缀检验](Ternary/AshwingRobust.lean)。这说明新判据的组盈余系数已最优；不是无条件原猜想的证明。
@@ -81,6 +83,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 七轴实例：四个中心同时使用（[附录 YV](paper/woodnymph.tex)）
+
+[按两个余数选出四个中心](Ternary/WoodnymphSample.lean)，总增益为 $16$，得到 [20 个普通盒和 112 个掩码盒](Ternary/WoodnymphActual.lean)。独立脚本对全部 32 个颜色类分别构造实际盒子，并逐一核对每类覆盖的 2187 个点。
+
+## 严格超过所有原循环方案（[附录 YU](paper/longtailed.tex)）
+
+[严格比较定理](Ternary/LongtailedCompare.lean)：对每个 $n\ge2^{26}$，新构造能给出一个盒数严格小于该维所有旧循环方案的二重覆盖。旧方案允许任意改变宽度，也允许初始填充。这个结论不是对所有覆盖的下界。
+
+## 任意维数的平方根级相对超额上界（[附录 YT](paper/jackbird.tex)）
+
+[构造性定理](Ternary/JackbirdUpper.lean)：对每个 $n\ge0$，存在恰有 $2^n+e$ 个盒子的二重覆盖，满足 $ne^2\le125^2\,4^n$。所以 $n\ge1$ 时 $f(n)\le(1+125/\sqrt n)2^n$。这是上界，不把 $f(n)\ge2^n$ 当作前提。
+
+## 七档价格覆盖所有维数（[附录 YS](paper/cinereous.tex)）
+
+[七次批量扩维](Ternary/CinereousLadder.lean) 用参数 $90,79,70,63,57,52,48,45$ 完成一次尺度加倍，保留中间各档的保证。[相邻尺度首尾相接](Ternary/CinereousBands.lean)，没有维数缺口。
+
+## 从单一维数推广到全部足够大的维数（[附录 YR](paper/meadowpipit.tex)）
+
+[先从所需维数倒扣本轮扩维开销](Ternary/MeadowpipitAdvance.lean)，再使用上轮对所有维数的保证。这样不需要任何整除条件；七轮后可以[把尺度加倍](Ternary/MeadowpipitRange.lean)。
+
+## 每轮固定价格下的批量扩维（[附录 YQ](paper/browncap.tex)）
+
+若 $16He\le x2^n$，且 $y\ge32,\ 4x+32\le5y$，则[用同一价格扩维](Ternary/BrowncapDiscount.lean) 共 $H/4$ 次后，[超额满足新预算](Ternary/BrowncapIterate.lean)，将参数从 $x$ 改为 $y$。
+
+## 每个尺度都有可用的混合覆盖（[附录 YP](paper/snowbird.tex)）
+
+[同一棵树](Ternary/SnowbirdTrees.lean) 同时满足支撑与增益约束。任给整数 $y\ge32$、$K=2^h$（$h\ge1$），[同一个实际构造](Ternary/SnowbirdPrices.lean) 满足 $16K^2b+(y-32)2^d\le yKr$，维数 $d\le591K$。
+
+## 按树高分配坐标（[附录 YO](paper/kingrail.tex)）
+
+令 $q_h=(h+3)(h+4)/2$，每个新根分配 $3q_h^2$ 个坐标。[总维数](Ternary/KingrailBlocks.lean) 至多 $591\cdot2^h$；[增益递推](Ternary/KingrailDensity.lean) 只用平均值，不假设整棵树的分支都能打开。
+
+## 子树的平均增益（[附录 YN](paper/juniperwing.tex)）
+
+[按根地址分层求和](Ternary/JuniperwingTable.lean)，得到[平均增益的增长因子](Ternary/JuniperwingCount.lean) 至少是根地址开放率的两倍。不需要假设筛选后的颜色类仍保持这个开放率。
+
+## 选择净收益足够的同色中心（[附录 YM](paper/rubythroat.tex)）
+
+按两种颜色余数分别筛选，全程扣除实际中心数的成本。任给非负整数 $p,t$，都可选出[一个混合覆盖](Ternary/RubythroatFind.lean) 满足 $pK^2 b+2t\,2^d\le 2(p+t)Kr$，其中 $K=2^h$、$h>0$。
+
+## 从预留格到实际覆盖（[附录 YL](paper/wrenlet.tex)）
+
+[逐个中心做替换](Ternary/WrenletGrowth.lean)，多保留一个普通盒。若共选 $b$ 个中心、总增益 $r$，则有 $b+r$ 个普通盒和 $2^d-r$ 个掩码盒。[扩维](Ternary/WrenletLift.lean) 把超额 $e$ 变为 $(2^d-r)e+b2^n$。
+
+## 同时扣除整组预留格（[附录 YK](paper/stripehead.tex)）
+
+从原划分扣除同色中心用到的全部格后，[剩余清单](Ternary/StripeheadReserve.lean) 同时保留了准确长度和逐点覆盖等式。
+
+## 第二个余数少用一位，颜色总数减半（[附录 YJ](paper/queenbird.tex)）
+
+两个同色中心都要用同一个格时，若它们在不同子树内移动，逐位比较会迫使两个起点相同。[联合不相交定理](Ternary/QueenbirdOrigins.lean) 因而保护整个预留集合，而不只保护第一步。
+
+## 单个预留集合内的逐位控制（[附录 YI](paper/stumpbill.tex)）
+
+[第一颜色](Ternary/StumpbillStrict.lean) 能检测是否发生变化，但不能判断改变了哪个子树。[逐位传递](Ternary/StumpbillSlope.lean) 在两棵树竞争同一格时提供了额外信息。
+
+## 用两个余数比较左右子树（[附录 YH](paper/harlequin.tex)）
+
+[逐位比较定理](Ternary/HarlequinCross.lean) 处理从两边进入同一格的情况。若只在同一侧变化，[截断再相加](Ternary/HarlequinParallel.lean) 只需要第二个余数的低 $h-1$ 位。
+
+## 一棵树的全部预留格（[附录 YG](paper/maskedowl.tex)）
+
+[组装分支](Ternary/MaskedowlNode.lean) 时，额外格只在一个子树内部继续改变。[完整性定理](Ternary/MaskedowlSeat.lean) 保证每个中心独立计算出的费用都能实现，且它自己不会重复使用格子。不同中心之间还需排除冲突。
+
+## 一次分叉同时供给两个子树（[附录 YF](paper/helmetbird.tex)）
+
+两个子树可以有不同的形状和费用。[联合替换](Ternary/HelmetbirdJoin.lean) 同时给出普通盒、剩余掩码和逐点覆盖恒等式，[清单](Ternary/HelmetbirdLedger.lean) 核对实际费用。
+
+## 三块同时计数（[附录 YE](paper/greyshrike.tex)）
+
+[乘积恒等式](Ternary/GreyshrikeProduct.lean) 保留列表中的重复出现次数。[三块划分](Ternary/GreyshrikeTriple.lean) 是其特例，下一步还需处理只在局部重新安排的盒子。
+
+## 链上地址与可分叉格数（[附录 YD](paper/palehead.tex)）
+
+[地址和后继](Ternary/PaleheadSites.lean) 直接对应原来的盒子。每一条非空链只有一个不能向下走的格，因而可以[合计可用格数](Ternary/PaleheadCount.lean)，而不必假设所有格都能分叉。
+
+## 从最优划分中找可同时使用的分叉（[附录 YC](paper/reedtail.tex)）
+
+每个非空链只有一个末端。用 [链长矩估计](Ternary/ReedtailChains.lean) 证明：在 $3q^2$ 个坐标上，至少 $1-1/q$ 的初始格有唯一的下一格。配对时，[两条新的普通盒分支](Ternary/ReedtailFork.lean) 分别保留了重新划分相邻掩码的能力。
 
 ## 无条件渐近下界提高到 $177/7$（[附录 YB](paper/papyrus.tex)）
 
@@ -3827,7 +3909,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18325 个声明的公理依赖。15604 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，577 个仅用 `propext` 和 `Quot.sound`，239 个仅用 `propext` 和 `Classical.choice`，1217 个仅用 `propext`，12 个仅用 `Quot.sound`，676 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18478 个声明的公理依赖。15713 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，595 个仅用 `propext` 和 `Quot.sound`，244 个仅用 `propext` 和 `Classical.choice`，1229 个仅用 `propext`，12 个仅用 `Quot.sound`，685 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3854,6 +3936,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix YV](paper/woodnymph.tex) checks [a four-centre instance](Ternary/WoodnymphSample.lean) and [its actual mixed cover](Ternary/WoodnymphActual.lean).
+
+[Appendix YU](paper/longtailed.tex) proves [the rate comparison](Ternary/LongtailedRate.lean) and [strict improvement over all cycle schedules](Ternary/LongtailedCompare.lean).
+
+[Appendix YT](paper/jackbird.tex) proves [the scaled excess inequality](Ternary/JackbirdCap.lean) and [the all-dimensional upper bound](Ternary/JackbirdUpper.lean).
+
+[Appendix YS](paper/cinereous.tex) proves [seven explicit price transitions](Ternary/CinereousLadder.lean) and [exhaustion of all dimensions](Ternary/CinereousBands.lean).
+
+[Appendix YR](paper/meadowpipit.tex) proves [the rescaling rule](Ternary/MeadowpipitRange.lean) and [the uniform threshold step](Ternary/MeadowpipitAdvance.lean).
+
+[Appendix YQ](paper/browncap.tex) derives [one extension](Ternary/BrowncapDiscount.lean) and [the quarter-scale estimate](Ternary/BrowncapIterate.lean).
+
+[Appendix YP](paper/snowbird.tex) combines [the structural invariants](Ternary/SnowbirdTrees.lean) into [a compatible gain and cost inequality](Ternary/SnowbirdPrices.lean).
+
+[Appendix YO](paper/kingrail.tex) balances [dimension](Ternary/KingrailBlocks.lean) and [average gain](Ternary/KingrailDensity.lean) by an explicit sequence of block widths.
+
+[Appendix YN](paper/juniperwing.tex) sums gains [per open sheet](Ternary/JuniperwingTable.lean) and [over the entire product](Ternary/JuniperwingCount.lean).
+
+[Appendix YM](paper/rubythroat.tex) gives [weighted selection](Ternary/RubythroatFilter.lean) and [the mixed-cover estimate](Ternary/RubythroatFind.lean).
+
+[Appendix YL](paper/wrenlet.tex) constructs [mixed covers](Ternary/WrenletGrowth.lean) and [lifts the size exactly](Ternary/WrenletLift.lean).
+
+[Appendix YK](paper/stripehead.tex) justifies [occurrence removal](Ternary/StripeheadRemove.lean) and [the simultaneous remainder](Ternary/StripeheadReserve.lean).
+
+[Appendix YJ](paper/queenbird.tex) resolves [the common-child case](Ternary/QueenbirdParallel.lean) and proves [simultaneous separation](Ternary/QueenbirdOrigins.lean).
+
+[Appendix YI](paper/stumpbill.tex) proves [detection of moves](Ternary/StumpbillStrict.lean) and [control at each lower precision](Ternary/StumpbillSlope.lean).
+
+[Appendix YH](paper/harlequin.tex) compares [opposite branches](Ternary/HarlequinCross.lean) as well as [moves in the same branch](Ternary/HarlequinParallel.lean).
+
+[Appendix YG](paper/maskedowl.tex) builds [the tree](Ternary/MaskedowlNode.lean) and checks [all reserves without repetitions](Ternary/MaskedowlSeat.lean).
+
+[Appendix YF](paper/helmetbird.tex) counts [the masks used at a fork](Ternary/HelmetbirdLedger.lean) and proves [the two-branch identity](Ternary/HelmetbirdJoin.lean).
+
+[Appendix YE](paper/greyshrike.tex) proves [the local product rule](Ternary/GreyshrikeProduct.lean) and [its indexed form for partitions](Ternary/GreyshrikeTriple.lean).
+
+[Appendix YD](paper/palehead.tex) records the [precise moves](Ternary/PaleheadSites.lean) and [how many starting cells admit them](Ternary/PaleheadCount.lean).
+
+[Appendix YC](paper/reedtail.tex) proves [the fork equations](Ternary/ReedtailFork.lean) and [the quadratic block size](Ternary/ReedtailChains.lean).
 
 [Appendix YB](paper/papyrus.tex) proves the [explicit finite bound](Ternary/PapyrusTransfer.lean) and [unrestricted asymptotic coefficient](Ternary/PapyrusBound.lean) of $177/7$.
 

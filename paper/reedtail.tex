@@ -1,0 +1,53 @@
+\clearpage
+\section{Forks and chains of starting cells}\label{app:reedtail}
+
+We now give a construction going beyond the cycle schedules of
+Appendix~\ref{app:comet}. Its goal is an upper bound
+$2^d(1+O(d^{-1/2}))$. It is independent of the lower bounds.
+A cell of the starting partition has either $\{0,1\}$ or
+$\{2\}$ in every position. Regard a cell as a mask, of weight
+two, until it is spent.
+
+\paragraph{One exchange.}
+Let $B$ be obtained from $A$ by replacing one $\{0,1\}$ by
+$\{2\}$. Identify boxes with their indicators. We have
+\[
+ A+2B=L+R,\qquad A+B=L+L'=R+R',
+\]
+where in the same position $L,R$ omit $0,1$ respectively
+and $L',R'$ are the corresponding singletons. Thus an ordinary
+copy of $A$ and a mask $B$ give two ordinary copies with
+different sides. The two other equalities allow other masks
+to be repartitioned for use below either branch.
+
+\begin{lemma}\label{lem:reedtail}
+For $q\ge1$ the cells in $t=3q^2$ positions can be arranged in
+disjoint downward chains, with consecutive pairs as above,
+so that at most $2^t/q$ cells have no successor.
+\end{lemma}
+\begin{proof}
+Start with a one-cell chain in dimension zero. For every
+nonempty chain of length $m$, make two copies, prefixing a pair
+and a singleton respectively. Join the first cell of the pair
+copy to the beginning of the singleton copy. This leaves
+lengths $m+1,m-1$; discard empty chains. The new link uses the
+first position, and old links remain links.
+
+Let $M_j(t)$ be the sum of the $j$th powers of nonempty lengths,
+including $M_0$, the number of chains. Writing primes for the
+next dimension gives
+\[
+ M'_0\le2M_0,\quad M'_1=2M_1,\quad
+ M'_2=2M_2+2M_0,\quad M'_3=2M_3+6M_1.
+\]
+Hence $M_1=2^t$, $M_3=(1+3t)2^t$ and $M_2\ge2^t+tM_0$ by
+induction. Summing $m(m-a)^2\ge0$ with $a=3q$ gives
+\[
+  6q(2^t+tM_0)\le M_3+9q^2 M_1=(1+6t)2^t .
+\]
+In particular $qM_0\le 2^t$, as required.
+\end{proof}
+
+The successor is one-to-one on its domain. This property matters
+when we use many starting cells at once. A large number of
+separate, individually feasible exchanges would not suffice.

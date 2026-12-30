@@ -1,0 +1,42 @@
+\clearpage
+\section{Selecting a colour with net benefit}\label{app:rubythroat}
+
+Put $K=2^h$ for $h>0$ and $A=2^d$. Assume the plan is valid,
+satisfies the common-reserve implication of
+Theorem~\ref{th:queenbird}, and has total gain
+\[
+     G=\sum_{a\in P}g(a)\ \ge\ KA/2.
+\]
+
+\begin{lemma}\label{lem:rubythroat}
+For any nonnegative integers $p,t$ there are integers $b,r$
+and a mixed cover as in Theorem~\ref{th:wrenlet} such that
+\[
+            pK^2 b+2tA \ \le\ 2(p+t) K r .
+\]
+\end{lemma}
+\begin{proof}
+We need a colour with large gain \emph{after} charging its
+cardinality. Suppose a list $L$ of total weight $w(L)$ is
+split into $k>0$ classes and $u w(L)\ge v|L|+ks$. Then one class
+$I$ satisfies $u w(I)\ge v|I|+s$. Otherwise summing the strict
+reverse inequalities over the classes gives a contradiction.
+This uses all $k$ classes, including any empty ones.
+
+Here
+\[
+ 2(p+t)KG\ \ge\ (p+t)K^2 A
+             =pK^2|P|+K\big((K/2)\,2tA\big).
+\]
+Select by the first residue with charge $s=(K/2)\,2tA$, then
+by the second residue with charge $s=2tA$, keeping $u=2(p+t)K$,
+$v=pK^2$ throughout. The chosen list has size $b$ and total gain
+$r$ satisfying the claimed inequality. It is a filtered sublist
+of the partition, without repetitions by
+Lemma~\ref{lem:stripehead}, and its two residues are constant.
+Apply Theorem~\ref{th:wrenlet}.
+\end{proof}
+
+We have used that only $K/2$ choices are needed for the second
+residue. We never replace the size of the winning class by the
+average class size. The cover may depend on both prices.

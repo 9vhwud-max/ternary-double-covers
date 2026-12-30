@@ -1,0 +1,34 @@
+\clearpage
+\section{Addresses for partial moves}\label{app:palehead}
+
+Give a cell an address $z=(C,i)$, where $C$ is its entire
+chain in Appendix~\ref{app:reedtail} and $0\le i<|C|$.
+Write $V_t$ for the list of addresses in a block of $t$ positions.
+Write $b(z)$ for its actual box, and $z^+=(C,i+1)$.
+Say that $z$ is open if $i+1<|C|$. This is a test on an
+individual address, not on the other blocks.
+
+\begin{lemma}\label{lem:palehead}
+The list of images $b(z)$ is a partition of the ternary
+$t$-cube and $|V_t|=2^t$. At every open address, $z^+\in V_t$
+and the two boxes $b(z),b(z^+)$ admit the three fork equations
+of Appendix~\ref{app:reedtail}. For $t=3q^2$ and $q\ge1$, the
+number $U_t$ of open addresses satisfies
+\[
+                       q\,|V_t|\le q U_t+|V_t|.
+\]
+\end{lemma}
+\begin{proof}
+Reading out the positions in each row gives back that row
+exactly, so all the partition and consecutive-box identities hold
+for addresses. In a row of length $m$ the count of open addresses
+plus the indicator of $m>0$ is $m$. The assertion follows by
+summing this equality and using the bound on the zeroth moment.
+\end{proof}
+
+At the bottom level, a change of address is detectable by the
+parity of $i$: an unchanged address and one step forward have
+opposite parity. Moreover $z^+=w^+$ implies $z=w$, even if
+the individual step at $z$ is part of a longer path of changes
+in different blocks. Both facts will be used for simultaneous,
+rather than separate, exchanges.

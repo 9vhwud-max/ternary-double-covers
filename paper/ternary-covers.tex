@@ -37,14 +37,14 @@ for ternary double covers\par}
 Let $f(d)$ be the minimum number of products of nonempty proper
 subsets of $\{0,1,2\}$ that cover each point of the $d$-cube exactly
 twice, counting repetitions. We prove $f(8)\ge277$ and $f(9)\ge519$.
-In particular $f(d)>2^d$ for $1\le d\le9$. We compare the
-three letter sections along a common coordinate. In dimension
-five this recovers the support counts of an optimizer. In higher
-dimensions it gives prices depending on the point and line counts
-of a section. At size $78$ in dimension six, the section counts
-would force six odd crossing prices, one of which must be even.
-The resulting bound propagates through dimension sixteen. The proofs, including
-the finite cases, are formalized in Lean~4.
+In particular $f(d)>2^d$ for $1\le d\le9$.
+In the other direction we construct double covers giving
+$f(d)\le(1+125/\sqrt d)\,2^d$ for every $d\ge1$.
+We grow two branches from one ordinary box and use two residues
+to keep the cells needed by different trees disjoint. For
+$d\ge2^{26}$ this improves strictly on every variable-width
+cycle schedule considered here. The proofs, including the
+finite cases, are formalized in Lean~4.
 
 We obtain $f(4)=21$, $f(5)=41$ and lower bounds
 $79,148,277,519,974,1832,3454$ in dimensions six through twelve.
@@ -1273,6 +1273,16 @@ $c<2^j$ has limiting coefficient $S/(2^j-c)>1$ by
 Theorem~\ref{th:wall}; the unbounded family removes that constant gap.
 The theorem does not assert that the ratio tends to one from above.
 
+\paragraph{Beyond cycle schedules.}
+The logarithmic rate is not an obstruction for general covers.
+Theorem~\ref{th:jackbird} gives a construction in every dimension
+$d$ with size $2^d+e$, where $e\ge0$ and $de^2\le125^2 4^d$.
+Instead of a single cycle we start from many partition cells
+and recursively split ordinary boxes. A pair of congruences
+prevents different starts from spending the same mask.
+Theorem~\ref{th:longtailed} makes the comparison with all
+variable-width cycle schedules precise.
+
 \paragraph{Small examples.}
 The following sizes use one explicit starting cover and three successive
 lifts. The middle column gives the new width, not the total dimension.
@@ -2062,6 +2072,26 @@ Appendix~\ref{app:greaterwing} prices all triples of directions including coinci
 Appendix~\ref{app:alula} cancels the two extension charges and keeps the square of each line sum.
 Appendix~\ref{app:rosewing} retains the line remainder while charging the common diameter only once.
 Appendix~\ref{app:papyrus} raises the unrestricted lower coefficient for $d f(d)/2^d$ to $177/7$.
+Appendix~\ref{app:reedtail} constructs the local fork and a supply of injective downward moves.
+Appendix~\ref{app:palehead} checks the availability and injectivity of the successor on actual boxes.
+Appendix~\ref{app:greyshrike} gives the ordered product identity used at each branch.
+Appendix~\ref{app:helmetbird} joins two continuations without charging for a second starting box.
+Appendix~\ref{app:maskedowl} constructs the reserves of one branching tree on actual partition cells.
+Appendix~\ref{app:harlequin} compares changes in opposite branches by successive bits.
+Appendix~\ref{app:stumpbill} shows how changing a cell of a reserve affects both colours.
+Appendix~\ref{app:queenbird} separates whole reserves with a pair of colours.
+Appendix~\ref{app:stripehead} subtracts all selected reserves and keeps an exact count of the remainder.
+Appendix~\ref{app:wrenlet} converts packed centres into actual mixed covers and computes their extension cost.
+Appendix~\ref{app:rubythroat} selects a colour while charging its actual cardinality.
+Appendix~\ref{app:juniperwing} counts the gains of the two branches over the full product.
+Appendix~\ref{app:kingrail} chooses block widths with linear total cost in the number of leaves.
+Appendix~\ref{app:snowbird} gives a mixed cover at each positive height and price.
+Appendix~\ref{app:browncap} proves a block iteration at fixed price over a quarter scale.
+Appendix~\ref{app:meadowpipit} translates a block step to a uniform dimension threshold.
+Appendix~\ref{app:cinereous} uses seven prices to double the scale without losing intermediate bounds.
+Appendix~\ref{app:jackbird} proves the unrestricted upper bound with inverse square root relative overhead.
+Appendix~\ref{app:longtailed} compares the new upper bound strictly with every cycle schedule beyond a fixed dimension.
+Appendix~\ref{app:woodnymph} gives a seven-axis mixed cover with four centres and explicit lists of counts.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2321,5 +2351,25 @@ Appendix~\ref{app:papyrus} raises the unrestricted lower coefficient for $d f(d)
 \renewcommand{\theHsection}{extY.\arabic{section}}
 \input{rosewing.tex}
 \input{papyrus.tex}
+\input{reedtail.tex}
+\input{palehead.tex}
+\input{greyshrike.tex}
+\input{helmetbird.tex}
+\input{maskedowl.tex}
+\input{harlequin.tex}
+\input{stumpbill.tex}
+\input{queenbird.tex}
+\input{stripehead.tex}
+\input{wrenlet.tex}
+\input{rubythroat.tex}
+\input{juniperwing.tex}
+\input{kingrail.tex}
+\input{snowbird.tex}
+\input{browncap.tex}
+\input{meadowpipit.tex}
+\input{cinereous.tex}
+\input{jackbird.tex}
+\input{longtailed.tex}
+\input{woodnymph.tex}
 \input{verification.tex}
 \end{document}

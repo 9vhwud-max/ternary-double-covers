@@ -1,0 +1,35 @@
+\clearpage
+\section{Counting the gain of all centres}\label{app:juniperwing}
+
+For this calculation write $G(P)$ for the sum of gains over
+the keys of a valid plan $P$, and $G(P;L)$ for the sum over a
+sublist $L$. Let $P'$ be its successor with a root block of
+width $t$, and let $U_t$ count open root addresses.
+
+\begin{lemma}\label{lem:juniperwing}
+If $P$ is in dimension $d$, then
+\[
+                  G(P')\ \ge\ 2U_t 2^d G(P).
+\]
+\end{lemma}
+\begin{proof}
+For every open address $z$ one has
+\[
+  g'(z,l,r)=1+(1+s(l)+s(r))=g(l)+g(r).
+\]
+Thus for a fixed left key $l$ the sum over a right list $R$
+is $|R|g(l)+G(P;R)$. Summing over a left list $L$ gives
+\[
+             |R|G(P;L)+|L|G(P;R).
+\]
+Both lists are the full key list, of size $2^d$. Each open
+address therefore contributes $2\cdot 2^d G(P)$. At closed
+addresses the gain is one at every centre; dropping all these
+terms gives the inequality.
+\end{proof}
+
+In terms of the average gain across the original partition,
+the growth factor is at least $2U_t/2^t$. The calculation
+includes every choice of both subtrees. In particular it does
+not presume that the plan restricted to any one colour class
+has a given distribution of open addresses.

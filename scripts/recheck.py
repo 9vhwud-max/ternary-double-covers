@@ -1436,6 +1436,298 @@ def _line_grid():
         return t
     return sheets,score
 
+def woodnymph():
+    from itertools import product
+    from collections import Counter
+    # Sides are the low three bits, with 1 << i denoting the letter i.
+    cells=[((),0,0,[],[()],[])]
+    for level in range(3):
+        K=2**level
+        out=[]
+        for a,(l,f,g,L,S,M),(r,p,q,R,T,N) in product((3,4),cells,cells):
+            B=(a,)+l+r
+            F,G=K*(a==4)+f+p,2*(g+q)+p%K
+            if a==4:
+                out.append((B,F,G,[],[B],[]))
+                continue
+            E=[(4,)+l+r]
+            for z in (3,4):
+                E.extend((z,)+x+r for x in L)
+                E.extend((z,)+l+x for x in R)
+            A=[(6,)+x+r for x in S]+[(5,)+l+x for x in T]
+            Z=[(6,)+x+r for x in M]+[(5,)+l+x for x in N]
+            Z.extend((1,)+x+r for x in L)
+            Z.extend((2,)+l+x for x in R)
+            assert len(A)+len(Z)==len(E)+1
+            out.append((B,F,G,E,A,Z))
+        cells=out
+    assert len(cells)==128
+    for i,j in product(range(8),range(4)):
+        rest={x[0] for x in cells}
+        A,Z=[],[]
+        for B,F,G,E,S,M in cells:
+            if (F%8,G%4)!=(i,j): continue
+            rest.remove(B)
+            for x in E: rest.remove(x)
+            A.extend([B]+S)
+            Z.extend(M)
+        Z.extend(sorted(rest))
+        if (i,j)==(4,2): assert (len(A),len(Z))==(20,112)
+        census=Counter()
+        for weight,boxes in ((1,A),(2,Z)):
+            for B in boxes:
+                assert len(B)==7 and all(0<s<7 for s in B)
+                for x in product(*[[a for a in range(3) if s & (1<<a)] for s in B]):
+                    census[x]+=weight
+        assert len(census)==3**7 and set(census.values())=={2}
+    print("Appendix YV: all 32 actual seven-axis mixed covers on 2187 points each")
+
+
+def longtailed():
+    for k in range(26,150):
+        assert (2*k+3)**2*125**2 <= 2**k
+        assert 2*(2*k+3)**2-(2*k+5)**2 ==4*k*k+4*k-7
+    print("Appendix YU: comparison with the variable-width barrier for exponents 26 through 149")
+
+
+def jackbird():
+    c=[1379,1970,2561,3152,3743,4334,4925,5516]
+    x=[90,79,70,63,57,52,48]
+    products=[d*y*y for d,y in zip(c[1:],x)]
+    assert products==[15957000,15983201,15444800,14855967,14081166,13317200,12708864]
+    assert max(products)<=32**2*125**2
+    for n in range(5516,100000):
+        k=2
+        while n>c[-1]*k*k:k*=2
+        i=max(i for i in range(7) if c[i]*k*k<=n)
+        assert n*x[i]**2<=125**2*(32*k)**2
+    print("Appendix YT: the interval products, with a dimension sweep from 5516 through 99999")
+
+
+def cinereous():
+    c=[1379,1970,2561,3152,3743,4334,4925,5516]
+    x=[90,79,70,63,57,52,48,45]
+    for i in range(7):
+        assert c[i+1]-c[i]==591
+        assert x[i+1]>=32 and 4*x[i]+32<=5*x[i+1]
+    assert 4*c[0]==c[-1] and x[0]==2*x[-1]
+    print("Appendix YS: seven changes of price and exact doubling of the scale")
+
+
+def meadowpipit():
+    for j in range(1,30):
+        K=2**j
+        assert K//2*(591*(2*K))==591*K*K
+        assert 5516*K*K==1379*(2*K)**2
+        assert 2*16*(2*K)==16*(2*(2*K))
+    print("Appendix YR: the threshold shift and its exact dimension cost")
+
+
+def browncap():
+    for H in (4,8,16,32):
+        for y in range(32,80):
+            for x in range(1,(5*y-32)//4+1):
+                assert x*H<=y*H+(H//4)*(y-32)
+            for A in (2,4,8,16,32):
+                for r in range(A+1):
+                    b=(y*H*r-(y-32)*A)//(16*H*H)
+                    if b<0:continue
+                    for u in range(3):
+                        assert (A-r)*(y*H+u+y-32)+16*H*H*b<=(y*H+u)*A
+    print("Appendix YQ: the scaled budget update and all small starting prices")
+
+
+def snowbird():
+    for h in range(1,51):
+        K=2**h
+        for y in range(32,100):
+            assert 2*y*K*((h+4)*K)>=2*(h+2)*(32*K*K+K*(K//2)*(2*(y-32)))
+    print("Appendix YP: admissibility of all prices from 32 to 99 through height 50")
+
+
+def kingrail():
+    D=0
+    for h in range(101):
+        q=(h+3)*(h+4)//2
+        assert 4*D+3*h**4+54*h**3+399*h**2+1476*h+2364==2364*2**h
+        assert 2*(q-1)==(h+5)*(h+2)
+        D=2*D+3*q*q
+    print("Appendix YO: the tree dimension potential and supply ratios through height 100")
+
+
+def juniperwing():
+    from itertools import product
+    for n in range(1,5):
+        for g in product(range(1,4),repeat=n):
+            for opens in product(range(2),repeat=3):
+                value=sum((a+b if z else 1) for z in opens for a in g for b in g)
+                assert value==2*sum(opens)*n*sum(g)+(3-sum(opens))*n*n
+    print("Appendix YN: the complete two-branch gain count for small lists and all three-gate choices")
+
+
+def rubythroat():
+    from itertools import product
+    for k in (2,4):
+        for n in range(1,5):
+            for c in product(range(k*k//2),repeat=n):
+                w=[i+1 for i in range(n)]
+                if 2*sum(w)<k*n: continue
+                for p,t in [(1,1),(32,13),(32,47)]:
+                    assert any(2*(p+t)*k*sum(z for u,z in zip(c,w) if u==i)>=p*k*k*c.count(i)+2*t*n
+                               for i in range(k*k//2))
+    print("Appendix YM: joint gain and cardinality selection on small class assignments")
+
+
+def wrenlet():
+    for d in range(5):
+        A=2**d
+        for r in range(A+1):
+            for b in range(r+1):
+                for n in range(6):
+                    for e in range(2**n+1):
+                        assert (b+r)*2**n+(A-r)*(2**n+e)==A*2**n+(A-r)*e+b*2**n
+    print("Appendix YL: the exact overhead recurrence through width four")
+
+
+def stripehead():
+    for n in range(9):
+        for subset in range(1<<n):
+            L=list(range(n))
+            take=[i for i in L if subset>>i&1][::-1]
+            for x in take:L.remove(x)
+            assert len(take)+len(L)==n and sorted(take+L)==list(range(n))
+    print("Appendix YK: simultaneous removal on all subsets through size eight")
+
+
+def queenbird():
+    from itertools import product
+    for n,h in ((1,3),(2,2),(3,2)):
+        a=[((),0,0,{()})]
+        for i in range(h):
+            K=2**i
+            out=[]
+            seen=set()
+            for z,(l,p,q,X),(r,u,v,Y) in product(range(n+1),a,a):
+                x=(z,l,r)
+                f,g=K*(z%2)+p+u,2*(q+v)+u%K
+                D={x}
+                if z<n:
+                    for w in (z,z+1):
+                        D.update((w,b,r) for b in X)
+                        D.update((w,l,c) for c in Y)
+                for y in D:
+                    key=(f%(2*K),g%K,y)
+                    assert key not in seen
+                    seen.add(key)
+                out.append((x,f,g,D))
+            a=out
+    print("Appendix YJ: full separation on one-step and longer chains")
+
+
+def stumpbill():
+    from itertools import product
+    for h in range(4):
+        def walks(h):
+            if h==0:return {(0,0,False)}
+            K=2**(h-1)
+            w=walks(h-1)
+            return {((z*K+a)%(2*K),(2*b+s*a)%(2*K),bool(z or c))
+                    for a,b,c in w for s,z in product((0,1),repeat=2)}
+        for a,b,c in walks(h):
+            assert (a!=0)==c
+            assert all(a%(2**i) or b%(2**i)==0 for i in range(h+1))
+    print("Appendix YI: residues along individual paths")
+
+
+def harlequin():
+    from itertools import product
+    for h in range(4):
+        K=2**h
+        for a,b,c,d in product(range(K),repeat=4):
+            if (a+b)%K or (2*(c+d)+b)%K: continue
+            if all((a%2**i or not c%2**i) and (b%2**i or not d%2**i) for i in range(h+1)):
+                assert a==b==0
+        for a,b,c in product(range(2*K),repeat=3):
+            if (a-b)%K==0 and (2*c+(a%K)-(b%K))%K==0:
+                assert 2*c%K==0
+    print("Appendix YH: dyadic branch comparisons at four precisions")
+
+
+def maskedowl():
+    from itertools import product
+    def steps(x):
+        if not x or not x[0]:return [],0
+        m=len(x)//2
+        l,r=x[1:1+m],x[1+m:]
+        u,i=steps(l)
+        v,j=steps(r)
+        cells=[(0,)+l+r]
+        cells += [(s,)+a+r for s in (0,1) for a in u]
+        cells += [(s,)+l+a for s in (0,1) for a in v]
+        return cells,1+i+j
+    for h in range(4):
+        d=2**h-1
+        for x in product(range(2),repeat=d):
+            a,b=steps(x)
+            assert x not in a and len(set(a))==len(a)>=b
+            assert all(len(y)==d and all(t<=s for t,s in zip(y,x)) for y in a)
+    print("Appendix YG: reserved cells at every centre through height three")
+
+
+def helmetbird():
+    from itertools import product
+    for z in range(3):
+        a,b,p,q,e,f=map(int,(z!=2,z==2,z!=0,z!=1,z==0,z==1))
+        for l,r,x,y in product(range(3),repeat=4):
+            for m,n in product(range(x+1),range(y+1)):
+                s,w=l+2*(x-m),r+2*(y-n)
+                u=p*s*r+q*l*w
+                v=p*m*r+q*l*n+e*x*r+f*l*y
+                assert u+2*v==a*l*r+2*(b*l*r+(a+b)*(x*r+l*y))
+    print("Appendix YF: both continuations at all three root letters")
+
+
+def greyshrike():
+    from itertools import product
+    for a,l,r in product(range(4),repeat=3):
+        u,v,w = (list(range(t)) for t in (a,l,r))
+        cells=list(product(u,v,w))
+        assert len(cells)==a*l*r
+        for x,y,z in product(range(3),repeat=3):
+            c=sum(x!=i and y!=j and z!=k for i,j,k in cells)
+            assert c==(a-int(x<a))*(l-int(y<l))*(r-int(z<r))
+    print("Appendix YE: triple products including empty blocks")
+
+
+def palehead():
+    for n in range(80):
+        counts=[int(i+1<n) for i in range(n)]
+        assert sum(counts)+int(bool(n))==n
+        assert len(set((n,i+1) for i in range(n-1)))==max(0,n-1)
+        assert all((i+1)%2!=i%2 for i in range(n-1))
+    print("Appendix YD: partial injective moves and open positions")
+
+
+def reedtail():
+    from itertools import product
+    for a in range(3):
+        assert int(a != 2) + 2*(a == 2) == (a != 0) + (a != 1)
+        for b in (0,1):
+            assert (a != 2) + (a == 2) == (a != b) + (a == b)
+    rows = [[()]]
+    for d in range(11):
+        words = [u for w in rows for u in w]
+        assert sorted(words) == list(product((0,1),repeat=d))
+        for w in rows:
+            for b,c in zip(w,w[1:]):
+                assert sum(b)-sum(c)==1 and all(y<=x for x,y in zip(b,c))
+        m = [sum(len(w)**k for w in rows if w) for k in range(4)]
+        assert m[3]==(1+3*d)*2**d and 2**d+d*m[0]<=m[2]
+        rows = [v for w in rows if w for v in (
+            [(1,)+w[0]]+[(0,)+x for x in w], [(1,)+x for x in w[1:]]) if v]
+    print("Appendix YC: downward chains and moments through width ten")
+
+
 def papyrus():
     from fractions import Fraction
     a=3000
@@ -17539,6 +17831,26 @@ if __name__ == "__main__":
     alula()
     rosewing()
     papyrus()
+    reedtail()
+    palehead()
+    greyshrike()
+    helmetbird()
+    maskedowl()
+    harlequin()
+    stumpbill()
+    queenbird()
+    stripehead()
+    wrenlet()
+    rubythroat()
+    juniperwing()
+    kingrail()
+    snowbird()
+    browncap()
+    meadowpipit()
+    cinereous()
+    jackbird()
+    longtailed()
+    woodnymph()
     linnet()
     kestrel()
     sora()

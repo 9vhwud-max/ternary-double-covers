@@ -1,0 +1,40 @@
+\clearpage
+\section{A quarter-scale step for the excess}\label{app:browncap}
+
+For $H>0$ write $B(H,x,n)$ if a double cover in dimension $n$
+has size $2^n+e$ with $e\ge0$ and $16He\le x2^n$.
+
+\begin{lemma}\label{lem:browncap}
+Let $H=2^h=4m$ with $h>0$. If $y\ge32$ and $4x+32\le5y$,
+then
+\[
+ B(H,x,n)\quad\Longrightarrow\quad B(H,y,n+mD_h).
+\]
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{th:snowbird} with $K=H$, $d=D_h$, and
+write $A=2^d$, $c=A-r$ and $\delta=y-32$. Consider the budget
+\[
+                   16H^2 e \le (yH+u)2^n .
+\]
+One extension takes a budget indexed by $u+\delta$ to one
+indexed by $u$. Indeed, putting $N=2^n$, the new excess
+$e'=ce+bN$ satisfies
+\[
+\begin{aligned}
+ 16H^2 e' &\le (yH+u)Nc + (16H^2b+\delta c)N\\
+          &\le (yH+u)Nc + yH r N
+           \le (yH+u)NA .
+\end{aligned}
+\]
+We used $c\le A$ and the joint price bound for these same
+$b,r$. The cover exists by Theorem~\ref{th:wrenlet}.
+
+Now $4x+32\le5y$ gives $xH\le yH+m\delta$. Hence the original
+cover satisfies the budget with $u=m\delta$. Apply the extension
+$m$ times and cancel one factor of $H$ from the final budget.
+\end{proof}
+
+This proof permits the input excess to be well below its upper
+bound; an extension need not improve every particular input.
+It suffices that it passes the next budget test.

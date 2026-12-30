@@ -1,0 +1,46 @@
+\clearpage
+\section{The cells reserved by a single tree}\label{app:maskedowl}
+
+A plan on $d$ axes consists of a partition with $2^d$ keys,
+one for each starting cell $b(x)$, and a list $E(x)$ of extra
+keys for each centre $x$. Write
+$D(x)=[x]+E(x)$ for the reserved list. The plan is valid if
+$D(x)$ has no repetition and uses only partition keys, and
+$(b(x),b(E(x));s(x))$ holds in the sense of
+Appendix~\ref{app:helmetbird} for its nonnegative score $s(x)$.
+At height zero take the one cell in dimension zero, with no
+extra key and score zero.
+
+Take a valid plan $P$ of height $h$ on $d$ axes. Add a root
+block of $t$ axes to two disjoint copies of $P$, using the
+product partition with keys $(z,l,r)\in V_t\times P\times P$.
+We use $P$ also for its key list. When $z$ is not open, the
+extra list is empty and the score zero. Otherwise the extra
+list is
+\[
+ (z^+,l,r)+[\{z,z^+\},E(l),\{r\}]
+               +[\{z,z^+\},\{l\},E(r)] ,
+\]
+using the ordered products of Appendix~\ref{app:greyshrike}.
+The new score is $1+s(l)+s(r)$.
+
+\begin{theorem}\label{th:maskedowl}
+This operation gives a valid plan on $2d+t$ axes.
+\end{theorem}
+\begin{proof}
+The two root keys are distinct. In the middle list only the
+left child differs from its centre, and in the last list only
+the right child differs. These two lists therefore cannot
+meet each other or use either root choice with both children
+unchanged. Each is repetition-free by the product description
+and the same property for the old lists. Every index is present
+in the product partition. The list of their actual boxes is
+exactly the mask list of Lemma~\ref{lem:helmetbird}, so its
+identity proves the new score. A closed root just retains
+its ordinary copy.
+\end{proof}
+
+This guarantees that a single centre can grow its entire
+tree without spending a cell twice. Different centres may
+still compete for a cell. The next step separates them into
+classes that can be used simultaneously.
