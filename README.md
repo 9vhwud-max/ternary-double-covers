@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[压力图八轴情形推进到十二维](Ternary/SunlarkNine.lean)**：若压力图的每个强连通分量至多八轴，十至十二维的盒数分别至少为 **1056、2078、4104**。关键是[含点盒的三维最小列表至多有一个满阶盒](Ternary/BlacktopPointed.lean)，从而把[放宽点窗口要求的四维下界提高到 21](Ternary/SlimbillBound.lean)。这是压力图的条件结论，不是投影活跃图或任意维数的无条件证明。[论文](paper/sunlark.tex)
+
 **[按相交的标记区域局部定价](Ternary/BluebirdGroups.lean)**：把普通盒分成 b 个非空、各自逐点偶覆盖的组。每组固定若干坐标的侧，其他坐标允许任意双元素侧。若两组的标记区域相交就要求这两组的自由坐标集合相同，则 `|A|+|M| ≥ 2^d+b`。固定单元素侧的数量不再受限；但标记区域相交时的要求仍未去掉。[兼容性检查器](Ternary/PaintedwingCheck.lean) · [所有列序都过不了旧判据的三模板](paper/xenops.tex)
 
 **[任意个、任意大的薄团分量都可排除](Ternary/BrushturkeyBound.lean)**：对混合覆盖，只要每个普通盒至多有一个单元素侧，且普通盒相交图的每个连通分量都是团，就有 `|A|+|M| ≥ 2^d`，普通盒非空时至少为 `2^d+1`。不限制掩码，也不要求各团的单元素侧同轴、同色或有共同消元顺序。证明在同一批奇星窗口上结算所有分量，而不是逐团估计奇偶质量。尚未涵盖一般非团分量或多个单元素侧的情形。[精确守恒式](paper/sparrowlark.tex) · [自动分离](Ternary/PotoobirdMeet.lean) · [主定理](paper/brushturkey.tex)
@@ -63,6 +65,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 压力图八轴情形推进到十二维（[附录 VM](paper/sunlark.tex)）
+
+若压力图的每个强连通分量至多八轴，十、十一、十二维所需盒数分别[至少为 1056、2078、4104](Ternary/SunlarkNine.lean)。特别是十二维若不超过 4096 盒，就必须有至少九轴的强连通源集。更一般地，d=8+k≥10 时，只要删去 q 个乘积标记的窗口后存在至多八轴源集，就有 [2^k(m+2q)≥247·4^k+30·3^k](Ternary/SunlarkWidth.lean)。十三维该式只给 8132，尚未达到 8192。这是压力图结论，并非无条件的任意维证明。
+
+## 压力图的源集需要多少删除费用（[附录 VL](paper/whitetail.tex)）
+
+在各未标记窗口任选一个受压方向，指向所有其他星号轴。删除 q 个乘积的标记窗口，另删 w 个窗口后，若仍有 2 至 7 个顶点的无入边源集且 w=0，则 [128(m+2q)≥133·2^d](Ternary/WhitetailSources.lean)。十二维 m≤4096 时，要产生八轴源集必须有 [16q+w≥63](Ternary/WhitetailEight.lean)。这是压力图，而不是投影活跃图。
+
+## 五至八维的星号下界联动（[附录 VK](paper/chattybird.tex)）
+
+四维新下界代入同一套递推后，[五至八维下界](Ternary/ChattybirdLift.lean) 从 37、69、129、241 提到 **39、72、133、247**。这是无需覆盖点窗口的放宽条件；[精确双覆盖下界](Ternary/ChattybirdTable.lean) 与这些数字不能直接相加。
+
+## 四维放宽覆盖要求后仍至少 21 盒（[附录 VJ](paper/slimbill.tex)）
+
+在任意正维，没有点盒就能找到一个方向，使[三个切片都含点盒](Ternary/SlimbillCut.lean)。对四维 20 盒假设，记满阶盒数为 e。沿这个方向应用三维新定理可得 2e+657≤5W，而 W≤128+e、W≤133，矛盾。[四维下界 21](Ternary/SlimbillBound.lean) 现在不要求点窗口被覆盖；不是把原四维最小值再次提高。
+
+## 四维 20 盒的切片余量至多为一（[附录 VI](paper/antvireo.tex)）
+
+假设满足星号条件的四维列表只有 20 个盒，[三个深度的价格](Ternary/AntvireoLayer.lean) 迫使它没有点盒，且[十二个切片的总宽度](Ternary/AntvireoWidth.lean) W 只能为 132 或 133。满阶盒数至少为 W−128。
+
+## 含点盒的三维最小列表至多一个满阶盒（[附录 VH](paper/blacktop.tex)）
+
+三维星号条件下，只要存在点盒，就有 [t+54≤5m](Ternary/BlacktopPointed.lean)。当 m=11 时至多有一个满阶盒。关键是两张切片都需要平行于 k 的三条线，单看切片上界允许 3+3，但两张切片[合计所用的原始盒](Ternary/BlacktopDemand.lean) 只能提供 6−bₖ<6 条线。
+
+## 互补方向上的实际容量（[附录 VG](paper/lyrebirdfinch.tex)）
+
+在有两个点盒的 11 盒三维列表中，令 pᵢⱼ 表示只在 i,j 两轴使用双元素侧的盒数。[切 i 后 j 方向的线数](Ternary/LyrebirdfinchCap.lean) 在每张切片中至多为 bⱼ+pᵢⱼ=20−Wₖ−bᵢ。由于[无点切片必须有一个方向含至少三条线](Ternary/LyrebirdfinchFork.lean)，宽度达到 18 的 k 轴就能排除由 j 方向满足该要求。
+
+## 三维极端轮廓的方向选择（[附录 VF](paper/buntingbird.tex)）
+
+假如 11 个盒中有点盒且至少两个满阶盒，则[点盒恰有两个](Ternary/BuntingbirdMass.lean)，并且[可选三个互异方向](Ternary/BuntingbirdOrientation.lean)：bᵢ≤1，Wₖ≥18，而 Wⱼ=17 时必有 bᵢ=0、bₖ>0。这种选法让一个方向的宽度限制另一个方向的可用盒数。
+
+## 宽度 17 时复用同一张最小切片（[附录 VE](paper/redpollfinch.tex)）
+
+三维有满阶盒时每个方向的三切片总盒数至少为 17。若总盒数为 11，某个方向恰有宽度 17，则[同一张五盒切片](Ternary/RedpollfinchPrice.lean) 同时给出 4t≤2+3a+2b 和 t+2bᵢ≤b+1。因而 t≥b 时这个方向没有一阶盒。
+
+## 三维星号条件下的满阶上界（[附录 VD](paper/brushtail.tex)）
+
+三维四个阶数的盒数记作 a,b,c,t。[三组定价](Ternary/BrushtailPrice.lean) 给出任意大小 m 都有 t≤m−6；当 m=11 时还有 9a+4b≤36 和 t≤1+a+b。这没有使用精确双覆盖才有的体积等式。
+
+## 同一支撑表在三张切片之间的传递（[附录 VC](paper/sapayoa.tex)）
+
+对任意盒列表，沿方向 i 双元素侧的 k 阶盒数记为 u(i,k)。[三个切片的 k 阶盒总数](Ternary/SapayoaSlices.lean) 等于 x(k)−u(i,k)+2u(i,k+1)，单个切片的上界则把系数 2 换成 1。[满阶盒](Ternary/SapayoaTop.lean) 在每个方向必定贡献两次。这里按出现次数计，即使投影重合也不能漏计。
+
+## 无点盒时的平行线要求（[附录 VB](paper/xenicus.tex)）
+
+只要求普通盒在每点的重数为偶数，并在没有标记的非点窗口内有压力方向，不要求每点都被覆盖。没有点盒时必有一个方向承载至少三个线盒，且该方向线盒数为奇数。[角点](Ternary/XenicusCorner.lean) · [平行线](Ternary/XenicusVacancy.lean) · [最小二维切片](Ternary/XenicusSquare.lean)
 
 ## 能通过新检验但没有共同列序的三模板（[附录 VA](paper/xenops.tex)）
 
@@ -3489,7 +3539,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17723 个声明的公理依赖。15153 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，548 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1178 个仅用 `propext`，12 个仅用 `Quot.sound`，660 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 17799 个声明的公理依赖。15225 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，549 个仅用 `propext` 和 `Quot.sound`，172 个仅用 `propext` 和 `Classical.choice`，1181 个仅用 `propext`，12 个仅用 `Quot.sound`，660 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3516,6 +3566,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix VM](paper/sunlark.tex) gives [explicit width-eight lower bounds](Ternary/SunlarkNine.lean) through dimension twelve and an [all-dimensional source price](Ternary/SunlarkWidth.lean).
+
+[Appendix VL](paper/whitetail.tex) proves [stronger source prices](Ternary/WhitetailSources.lean) and a [dimension-twelve deletion budget](Ternary/WhitetailEight.lean).
+
+[Appendix VK](paper/chattybird.tex) raises [nonpoint floors](Ternary/ChattybirdLift.lean) to 39, 72, 133 and 247 and [matches the exact prices](Ternary/ChattybirdTable.lean).
+
+[Appendix VJ](paper/slimbill.tex) proves [at least 21 on four axes without point demands](Ternary/SlimbillBound.lean) via a [common pointed cut](Ternary/SlimbillCut.lean).
+
+[Appendix VI](paper/antvireo.tex) shows that [twelve sections have at most one spare unit](Ternary/AntvireoWidth.lean) for a hypothetical list of size twenty.
+
+[Appendix VH](paper/blacktop.tex) proves the [one-full-box bound for pointed minimum cubes](Ternary/BlacktopPointed.lean) by charging two sections to the same parent boxes.
+
+[Appendix VG](paper/lyrebirdfinch.tex) links the [complementary cap](Ternary/LyrebirdfinchCap.lean) to a [two-direction alternative](Ternary/LyrebirdfinchFork.lean).
+
+[Appendix VF](paper/buntingbird.tex) chooses [complementary widths](Ternary/BuntingbirdOrientation.lean) when a minimum cube has point boxes and at least two full boxes.
+
+[Appendix VE](paper/redpollfinch.tex) combines [minimum sections](Ternary/RedpollfinchNarrow.lean) with [two width charges](Ternary/RedpollfinchPrice.lean).
+
+[Appendix VD](paper/brushtail.tex) bounds [full rank on a cube](Ternary/BrushtailPrice.lean) by the list size minus six.
+
+[Appendix VC](paper/sapayoa.tex) counts [parent and section ranks](Ternary/SapayoaSlices.lean) with a [top-rank constraint](Ternary/SapayoaTop.lean).
+
+[Appendix VB](paper/xenicus.tex) derives a [parallel line demand](Ternary/XenicusVacancy.lean) without imposing coverage of points.
 
 [Appendix VA](paper/xenops.tex) gives a [three-template separation](Ternary/XenopsSplit.lean) for arbitrary suffixes.
 

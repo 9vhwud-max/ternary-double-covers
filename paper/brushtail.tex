@@ -1,0 +1,37 @@
+\clearpage
+\section{Three functionals of the cube profile}\label{app:brushtail}
+
+Let $a,b,c,t$ be the numbers of boxes of ranks
+$0,1,2,3$ in a star-lit list on a cube. These are
+counts of occurrences, not volumes. Write
+$m=a+b+c+t$.
+
+\begin{lemma}\label{lem:brushtail}
+One has
+\begin{align*}
+ 9a+14b+18c+18t&\ge162,\\
+ 2a+2b+c&\ge10,\\
+ 9a+10b+6c&\ge54.
+\end{align*}
+In particular $t+6\le m$ and
+$\sum_i W_i=5m+t-2a-b$.
+For $m=11$ the first two inequalities give
+$9a+4b\le36$ and $t\le1+a+b$.
+\end{lemma}
+\begin{proof}
+Use the star-lit tariff of
+Appendix~\ref{app:meadowlark}. The weight vectors
+indexed from zero are $(0,1)$, $(0,0,1,1)$ and
+$(0,0,1)$, extended by zeros, with divisors
+$8400$, $50400$ and $8400$, respectively. Expanding
+their four rank budgets gives the displayed bounds.
+Since every non-top member contributes at most ten
+to the third functional, at least six such members
+are needed. A rank-$k$ member contributes $3+k$
+to the sum of widths. Substitute the value of $m$
+for the last two claims.
+\end{proof}
+
+Only the parity and pressure conditions are used.
+An equality for the sum of volumes would generally
+not be legitimate on these sections.

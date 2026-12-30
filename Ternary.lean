@@ -643,10 +643,34 @@ import Ternary.BluebirdGroups
 import Ternary.PaintedwingCheck
 import Ternary.ForestkingColumns
 import Ternary.XenopsSplit
+import Ternary.XenicusSquare
+import Ternary.SapayoaTop
+import Ternary.BrushtailPrice
+import Ternary.RedpollfinchPrice
+import Ternary.BuntingbirdOrientation
+import Ternary.LyrebirdfinchFork
+import Ternary.BlacktopPointed
+import Ternary.AntvireoWidth
+import Ternary.SlimbillBound
+import Ternary.ChattybirdTable
+import Ternary.WhitetailEight
+import Ternary.SunlarkNine
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Sunlark.component_nine`: pressure width eight through dimension twelve
+* `Ternary.Whitetail.twelve`: source prices after product and row deletions
+* `Ternary.Chattybird.ratio`: five stronger nonpoint floors
+* `Ternary.Slimbill.four`: a four-axis nonpoint floor of twenty-one
+* `Ternary.Antvireo.pressure_four`: a single spare unit in twelve sections
+* `Ternary.Blacktop.pointed_cost`: at most one full box on a pointed minimum cube
+* `Ternary.Lyrebirdfinch.fork`: a complementary width identity
+* `Ternary.Buntingbird.orientation`: orientation of a minimum pointed cube
+* `Ternary.Redpollfinch.thin_pair`: two simultaneous width charges
+* `Ternary.Brushtail.six_lost`: cube profile and top rank bounds
+* `Ternary.Sapayoa.width_three`: rank transport on three sections
+* `Ternary.Xenicus.square_trade`: a directional demand for star-lit lists with no point boxes
 * `Ternary.Xenops.distinct`: a separation for three templates with arbitrary tails
 * `Ternary.Forestking.no_order`: an order-independent obstruction to the common suffix test
 * `Ternary.Paintedwing.check_iff`: exact checking of agreement on overlapping marked shadows

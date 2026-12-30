@@ -1,0 +1,40 @@
+\clearpage
+\section{Parallel lines in a point-free nonpoint problem}\label{app:xenicus}
+
+We return to the star-lit lists of
+Appendix~\ref{app:meadowlark}. These lists have even
+point multiplicities; at any window with at least one
+star and no mark, some starred axis has pressure.
+There is no coverage requirement at a point. As
+before, a point box has rank zero and a line box
+has rank one; a line box has two points, not three.
+
+\begin{lemma}\label{lem:xenicus}
+If a star-lit list in positive dimension has no
+point boxes, then in some direction the number of
+line boxes is odd and at least three. For a star-lit
+square of size $m$, with rank counts $x_0,x_1,x_2$,
+\[
+ x_2+3\le m+\lfloor x_0/2\rfloor .
+\]
+When $m=5$, necessarily $x_1=5$ and $x_2=0$.
+\end{lemma}
+\begin{proof}
+At the window with all entries stars, the trace of
+a rank-$k$ box has size $2^k$. Thus the marks
+are exactly the point boxes; there are evenly many.
+If there are none, the pressure test gives an odd
+number of line boxes parallel to one axis. Their
+degrees at the three letters are all even, so
+one such box is impossible.
+
+For a square, if $x_0=0$ we have $x_1\ge3$.
+Otherwise $x_0\ge2$ is even, so
+$x_0+\lfloor x_0/2\rfloor\ge3$.
+Use $x_0+x_1+x_2=m$. The minimum case follows
+from Theorem~\ref{th:copperbird}.
+\end{proof}
+
+In the next steps we use the direction of these
+three lines. The inequality on the total alone
+does not make them come from one support.

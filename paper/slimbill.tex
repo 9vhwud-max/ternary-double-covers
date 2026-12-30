@@ -1,0 +1,36 @@
+\clearpage
+\section{Twenty-one without requiring point coverage}\label{app:slimbill}
+
+\begin{theorem}\label{th:slimbill}
+Every star-lit list on four axes has at least 21
+members.
+\end{theorem}
+\begin{proof}
+We first record a fact in any positive dimension.
+If a star-lit list contains no point boxes, some
+axis $i$ has an odd number $b_i$ of line boxes
+by Lemma~\ref{lem:xenicus}. The three letter sections
+on that axis have even numbers of point boxes,
+each at most $b_i$, with sum $2b_i$.
+If any were zero, their sum would be at most
+$2(b_i-1)$. Thus all three sections are pointed.
+
+By Appendix~\ref{app:treepipit} it suffices to
+exclude size twenty. Lemma~\ref{lem:antvireo}
+provides the absence of points. Choose $i$ as above.
+Write $t_v$ for the number of full boxes on section
+$i=v$. The other three axes contribute at least
+$99$ to $W$. By Theorem~\ref{th:blacktop},
+\[
+ 2e+162\le\sum_v(t_v+54)\le5W_i\le5(W-99).
+\]
+The first inequality counts the two surviving
+letters of each original full box.
+But $W\le128+e$ would now force
+$3W\ge401$, contrary to $W\le133$.
+\end{proof}
+
+This matches the known four-axis exact-cover floor
+even after dropping all point-window demands.
+It is a statement about the relaxed class, not an
+increase of the four-dimensional exact minimum.

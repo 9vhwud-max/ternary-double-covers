@@ -1,0 +1,41 @@
+\clearpage
+\section{Charging a source set for the discarded rows}\label{app:whitetail}
+
+Use the pressure graph of Appendix~\ref{app:cardinal}.
+Let $q$ be the number of products whose marked
+windows we discard, and $w$ the count of further
+individual windows we discard. On each remaining
+unmarked window, draw the fan from any one pressure
+axis to the other starred axes. Additional edges are
+allowed. Suppose $J$ has no incoming edges from
+its complement, $1\le r=|J|\le8$, and $k=d-r$.
+Write $m$ for the number of boxes of the double cover.
+
+\begin{theorem}\label{th:whitetail}
+With the prices of Theorem~\ref{th:chattybird},
+\begin{align*}
+ b_r4^k+e_r3^k&\le2^k(m+2q)+2w,\\
+ (b_r-1)4^k+(e_r+1)3^k&\le2^k(m+2q)+w.
+\end{align*}
+For $2\le r\le7$ and $w=0$ this implies
+$133\cdot2^d\le128(m+2q)$.
+When $d=12$, $m\le4096$ and $r=8$,
+one must have $16q+w\ge63$.
+\end{theorem}
+\begin{proof}
+A surviving leak would force an incoming arrow, so
+the two estimates of Appendix~\ref{app:rosyfinch}
+apply with the new floors. Use the ratio bound
+and $2^k2^d=2^r4^k$ for the first consequence.
+For the second, take $k=4$:
+\[
+ 247\cdot256+30\cdot81=65662
+ \le16(m+2q)+2w.
+\]
+Subtract $16\cdot4096=65536$ and divide by two.
+\end{proof}
+
+The conclusion holds simultaneously for every choice
+of surviving fans. No independence of the chosen
+axes, or disjointness of the discarded products,
+is required.

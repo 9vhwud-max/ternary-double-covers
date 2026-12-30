@@ -1302,6 +1302,163 @@ def bluebill_data():
     tax=[[7749,8278,8543,8543],[11346,12508,12476,12383],[12758,13358,13523,13468]]
     return g,t,tax
 
+def sunlark():
+    for k in range(2,31):
+        price=247*4**k+30*3**k
+        assert 128*price<=2*4**(k+7)+3**(k+7)
+        assert price<=266*4**k
+        if k<=5:
+            assert (price+2**k-1)//2**k==[1056,2078,4104,8132][k-2]
+    print("Appendix VM: pressure width eight through dimension twelve")
+
+
+def whitetail():
+    for k in range(5):
+        margin=247*4**k+30*3**k-256*4**k
+        assert margin==[21,54,126,234,126][k]
+    for q in range(5):
+        for w in range(64):
+            assert (16*(4096+2*q)+2*w>=65662)==(16*q+w>=63)
+    print("Appendix VL: source prices after product and row deletions")
+
+
+def chattybird():
+    from math import comb
+    b=[0,2,5,11,21,39,72,133,247]
+    pricing=[[[0,0,1,2,5,3],403200,4032000],[[0,0,40,72,176,355],38707200,464486400],[[0,0,126,243,432,1110,1591],290304000,4064256000],[[0,0,900,1770,3265,4975,16275,10178],4838400000,77414400000]]
+    for r,(w,u,v) in enumerate(pricing,5):
+        D=sum(comb(r,j)*3**(r-j)*p for j,p in enumerate(w))+3*r*b[r-1]*(u//50400)
+        assert D-(b[r]-1)*(v//50400)==[8,2430,47964,1413282][r-5]
+    assert all(128*b[i]>=133*2**i for i in range(2,8))
+    print("Appendix VK: five stronger nonpoint floors")
+
+
+def slimbill():
+    from itertools import product
+    for b in range(3,24,2):
+        for v in product(range(0,b+1,2),repeat=3):
+            if sum(v)==2*b:
+                assert min(v)>0
+    for W,e in product((132,133),range(21)):
+        if W<=128+e:
+            assert 2*e+657>5*W
+    print("Appendix VJ: a four-axis nonpoint floor of twenty-one")
+
+
+def antvireo():
+    from itertools import combinations_with_replacement
+    for bars in combinations_with_replacement(range(21),4):
+        a,b,c,t,e=(j-i for i,j in zip((0,)+bars,bars+(20,)))
+        W=160-4*a-3*b-2*c-t
+        if W<132 or a%2 or 3*a+4*b+4*c+3*t<54 or 2*a+2*b+c<12 or 3*a+2*b<6:
+            continue
+        assert a==0 and W<=133 and W<=128+e
+    print("Appendix VI: a single spare unit in twelve sections")
+
+
+def blacktop():
+    from itertools import product
+    for bi,bk,p,w in product(range(2),range(5),range(5),(17,18,19,20)):
+        if bk+p+bi+w!=20 or (w==17 and (bi or not bk)):
+            continue
+        need=3*(3-(2+2*bi)//2)
+        assert bk+p<3 or bk+2*p<need
+    for m in range(12,100):
+        assert m-6+54<=5*m
+    print("Appendix VH: at most one full box on a pointed minimum cube")
+
+
+def lyrebirdfinch():
+    from itertools import product
+    for bi,bj,bk,p,ck in product(range(10),repeat=5):
+        t=9-bi-bj-bk-p-ck
+        if t>=0:
+            w=11+bk+ck+t
+            assert bj+p+bi+w==20
+            assert (bj+2*p)<=2*(bj+p)
+    print("Appendix VG: a complementary width identity")
+
+
+def buntingbird():
+    from itertools import product,permutations
+    for a in (2,4):
+        for b in range(5):
+            if 9*a+4*b>36:
+                continue
+            for t in range(2,min(11-a-b,1+a+b)+1):
+                for B in product(range(b+1),repeat=3):
+                    if sum(B)!=b:
+                        continue
+                    for w0,w1 in product(range(17,23),repeat=2):
+                        W=[w0,w1,55+t-2*a-b-w0-w1]
+                        if not 17<=W[2]<=22:
+                            continue
+                        if any(W[i]==17 and (4*t>2+3*a+2*b or t+2*B[i]>b+1) for i in range(3)):
+                            continue
+                        assert a==2 and t>=b
+                        assert any(B[i]<=1 and W[k]>=18 and (W[j]>=18 or (not B[i] and B[k]>0))
+                                   for i,j,k in permutations(range(3)))
+    print("Appendix VF: orientation of a minimum pointed cube")
+
+
+def redpollfinch():
+    from itertools import product
+    for a,b,t in product(range(12),repeat=3):
+        c=11-a-b-t
+        if c<0:
+            continue
+        for bi in range(b+1):
+            ci=6-bi-t
+            if not 0<=ci<=c or 5+bi>b+ci or 2*(c-ci+2*t)>12+a+2*bi:
+                continue
+            assert 4*t<=2+3*a+2*b and t+2*bi<=b+1
+            assert t<b or not bi
+    print("Appendix VE: two simultaneous width charges")
+
+
+def brushtail():
+    for m in range(11,24):
+        for a in range(m+1):
+            for b in range(m-a+1):
+                for c in range(m-a-b+1):
+                    t=m-a-b-c
+                    if 9*a+14*b+18*c+18*t<162 or 2*(a+b)+c<10 or 9*a+10*b+6*c<54:
+                        continue
+                    assert 3*a+4*b+5*c+6*t==5*m+t-2*a-b
+                    assert t+6<=m
+                    if m==11:
+                        assert 9*a+4*b<=36 and t<=1+a+b
+    print("Appendix VD: cube profile and top rank bounds")
+
+
+def sapayoa():
+    from itertools import product
+    for d in range(1,7):
+        for x in product(range(2),repeat=d):
+            for k in range(d+1):
+                assert sum(x)*(sum(x)==k)==k*(sum(x)==k)
+                for s in x:
+                    h=sum(x)-s==k
+                    q=s*(sum(x)==k)
+                    y=s*(sum(x)==k+1)
+                    assert (1+s)*h+q==(sum(x)==k)+2*y
+                    assert h+q<=(sum(x)==k)+y
+    print("Appendix VC: rank transport on three sections")
+
+
+def xenicus():
+    from itertools import product
+    for a,b,c in product(range(9),repeat=3):
+        if (a+b)%2 or (a+c)%2 or (b+c)%2 or not (a+b+c)%2:
+            continue
+        assert min(a,b,c)>=1 and a+b+c>=3
+    for x,y,z in product(range(11),repeat=3):
+        if x%2 or (not x and y<3):
+            continue
+        assert z+3<=x+y+z+x//2
+    print("Appendix VB: a directional demand for star-lit lists with no point boxes")
+
+
 def xenops():
     from itertools import permutations, combinations
     v = ['AAsssAp','AAAApsA','ssAAAps']
@@ -16359,6 +16516,18 @@ if __name__ == "__main__":
     paintedwing()
     forestking()
     xenops()
+    xenicus()
+    sapayoa()
+    brushtail()
+    redpollfinch()
+    buntingbird()
+    lyrebirdfinch()
+    blacktop()
+    antvireo()
+    slimbill()
+    chattybird()
+    whitetail()
+    sunlark()
     linnet()
     kestrel()
     sora()

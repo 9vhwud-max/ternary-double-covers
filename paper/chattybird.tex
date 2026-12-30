@@ -1,0 +1,44 @@
+\clearpage
+\section{Propagation of the four-axis gain}\label{app:chattybird}
+
+Use $b_r$ for a certified lower bound on the size
+of a star-lit list in dimension $r$, and $b_r+e_r$
+for a lower bound on the size of a double cover.
+
+\begin{theorem}\label{th:chattybird}
+The following simultaneous prices are valid.
+\[
+\begin{array}{c|rrrrrrrrr}
+r&0&1&2&3&4&5&6&7&8\\\hline
+b_r&0&2&5&11&21&39&72&133&247\\
+e_r&2&1&1&0&0&2&7&15&30
+\end{array}
+\]
+In particular $128 b_r\ge133\cdot2^r$ for
+$2\le r\le7$.
+\end{theorem}
+\begin{proof}
+Start with Theorem~\ref{th:slimbill}.
+Keep exactly the same weights $F$, section
+multipliers $c$ and caps $K$ as in
+Appendix~\ref{app:treepipit}. Replacing the previous
+floor at each step gives the following values of
+$D=\sum_j\binom rj3^{r-j}F_j+3crb_{r-1}$.
+\[
+\begin{array}{c|r|r|r}
+r&K&D&D-(b_r-1)K\\\hline
+5&80&3048&8\\
+6&9216&656766&2430\\
+7&80640&10692444&47964\\
+8&1536000&379269282&1413282
+\end{array}
+\]
+Every margin is positive. For the last price row,
+$b_r+e_r$ is unchanged from
+Appendix~\ref{app:treepipit}; the ratio follows by
+inspection of the new $b_r$.
+\end{proof}
+
+The gains $1,2,3,4,6$ concern sections without
+point demands. They will be used on mixed star
+and letter cuts, not added to the exact floors.

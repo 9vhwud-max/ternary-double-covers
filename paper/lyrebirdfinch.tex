@@ -1,0 +1,38 @@
+\clearpage
+\section{The cap on the complementary pair}\label{app:lyrebirdfinch}
+
+For three distinct axes $i,j,k$ write $p_{ij}$ for
+the number of rank-two boxes using $i,j$. Let
+$Y_j(v)$ count lines parallel to $j$ on the section
+$i=v$ (in the notation of the Lean files this is
+$Y(L,i,j,v)$).
+
+\begin{lemma}\label{lem:lyrebirdfinch}
+On a cube of size eleven with $a=2$,
+\[
+  Y_j(v)\le b_j+p_{ij}=20-W_k-b_i,\qquad
+  \sum_v Y_j(v)=b_j+2p_{ij}.
+\]
+For any star-lit cube, if the section at $i=v$
+contains no point boxes then $Y_j(v)\ge3$ or
+$Y_k(v)\ge3$.
+\end{lemma}
+\begin{proof}
+Only the original $j$-lines and the $ij$-boxes
+contribute, once and twice respectively, and at most
+once each at a specified letter. By definition
+$p_{ij}+c_k=c$. Substitution of
+$W_k=11+b_k+c_k+t$, $b_i+b_j+b_k=b$ and
+$b+c+t=9$ proves the identity.
+
+Cutting by a letter preserves the star-lit condition.
+The two surviving directions have counts $Y_j(v)$
+and $Y_k(v)$. In particular they sum to the rank-one
+count in the section. Apply Lemma~\ref{lem:xenicus}
+inside that section.
+\end{proof}
+
+Thus width eighteen on axis $k$ rules out a
+three-line demand being met by direction $j$,
+even when the total number of lines in the section
+would appear sufficient.

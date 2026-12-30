@@ -1,0 +1,48 @@
+\clearpage
+\section{Pressure width eight through dimension twelve}\label{app:sunlark}
+
+\begin{theorem}\label{th:sunlark}
+Let $d=8+k\ge10$. If a pressure assignment has
+a source set of size at most eight, after discarding
+the windows marked by $q$ products and no further
+windows, then
+\[
+  2^k(m+2q)\ge247\cdot4^k+30\cdot3^k.
+\]
+In particular a double cover all of whose pressure
+components have size at most eight satisfies
+\[
+\begin{array}{c|rrr}
+ d & 10&11&12\\\hline
+ m\text{ at least}&1056&2078&4104
+\end{array}
+\]
+If $10\le d\le12$ and $m\le2^d$, every assignment
+without deletions contains a strongly connected
+source set of at least nine axes.
+\end{theorem}
+\begin{proof}
+For eight axes use Theorem~\ref{th:whitetail}.
+For two through seven its ratio estimate gives
+$2^k(m+2q)\ge266\cdot4^k$, sufficient since
+$19\cdot4^k\ge30\cdot3^k$ for $k\ge2$.
+For one axis the first price gives
+\[
+  2^{k+7}(m+2q)\ge2\cdot4^{k+7}+3^{k+7}.
+\]
+Subtract 128 times the claimed right side. The
+difference $1152\cdot4^k-1653\cdot3^k$ is again
+nonnegative for $k\ge2$.
+
+Take a minimal nonempty source set as in
+Appendix~\ref{app:cardinal}. It is strongly
+connected. When the full pressure graph has width
+at most eight, apply the bound with $q=0$,
+rounding up for $k=2,3,4$. Each result strictly
+exceeds $2^d$, proving the obstruction as well.
+\end{proof}
+
+For $k=5$ the same price gives only $8132$.
+It does not establish the unrestricted conjecture,
+nor does the pressure graph here refer to the older
+graph of projected activity.

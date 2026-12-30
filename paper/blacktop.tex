@@ -1,0 +1,39 @@
+\clearpage
+\section{Pointed minimum cubes have at most one full box}\label{app:blacktop}
+
+Call a list \emph{pointed} if it contains a rank-zero
+member. This is different from meeting every point.
+
+\begin{theorem}\label{th:blacktop}
+For a pointed star-lit list of size $m$ on three axes
+the number $t$ of full boxes satisfies
+\[
+ t+54\le5m.
+\]
+In particular at size eleven there is at most one.
+\end{theorem}
+\begin{proof}
+For $m\ge12$ use $t+6\le m$.
+The cube bound excludes $m<11$. Suppose $m=11$
+and $t\ge2$ and take $i,j,k$ as in
+Lemma~\ref{lem:buntingbird}, so $a=2$.
+By Lemma~\ref{lem:lyrebirdfinch}, $Y_j(v)\le2$
+for every letter $v$ of $i$. A section without
+point boxes must then have at least three $k$-lines.
+The point counts in these sections are even, of sum
+$a+2b_i\le4$. Thus some section is point-free.
+
+If $W_j\ge18$, then $Y_k(v)\le2$ as well,
+a contradiction. Otherwise $W_j=17$,
+$b_i=0$, $b_k>0$. The sum of point counts is
+two, so at least two sections need three $k$-lines.
+Yet $b_k+p_{ik}=3$, giving
+\[
+ 6\le\sum_v Y_k(v)=b_k+2p_{ik}=6-b_k<6.
+\]
+This is the required contradiction.
+\end{proof}
+
+A separate test on each section would allow a cap
+of three to be reached twice. It is the singly spent
+$b_k$ in the shared parent list that forbids this.

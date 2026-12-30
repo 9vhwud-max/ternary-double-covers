@@ -1,0 +1,37 @@
+\clearpage
+\section{Rank transport across the three letters}\label{app:sapayoa}
+
+Write $x_k$ for the number of boxes of rank $k$,
+and $u_{ik}$ for the number of these boxes which
+have a two-element side on axis $i$. For a quantity
+in a letter section write a prime and the letter
+as an argument, keeping the cutting axis $i$ implicit.
+
+\begin{lemma}\label{lem:sapayoa}
+For an arbitrary list on $r\ge1$ axes,
+$\sum_i u_{ik}=k x_k$, and
+\[
+ \sum_v x'_k(v)+u_{ik}=x_k+2u_{i,k+1},\qquad
+ x'_k(v)+u_{ik}\le x_k+u_{i,k+1}.
+\]
+In particular $\sum_v x'_{r-1}(v)\ge2x_r$ on
+\emph{every} axis. On a cube ($r=3$) the sum of
+the three section sizes is
+$W_i=m+u_{i1}+u_{i2}+x_3$, where $m$ is the
+original list size.
+\end{lemma}
+\begin{proof}
+Count the pair sides of the rank-$k$ members.
+A singleton side puts its box in exactly one section,
+without changing its rank; a pair side puts it in
+two sections with rank one less. For a specified
+letter each contribution is at most one. All boxes of
+rank $r$ use every axis, and the width counts the
+list once plus every box using $i$ once more.
+\end{proof}
+
+The section bounds apply to occurrences. They
+remain valid when different boxes become identical
+after deleting an axis. In particular the cap in a
+single section and the equality across sections have
+the same parent counts.
