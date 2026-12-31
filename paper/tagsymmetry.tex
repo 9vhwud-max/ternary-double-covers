@@ -1,0 +1,24 @@
+\clearpage
+\section{The two ends of a link}\label{app:tagsymmetry}
+
+Call a column exclusive if at most one of its slots
+carries a letter used by no other slot. The definition
+allows a column without any such slot.
+
+\begin{lemma}\label{lem:tagsymmetry}
+Both ends of a link are exclusive. With the notation
+of Lemma~\ref{lem:taggap}, for every $x$,
+\[
+ F_s(x)=-F_t(x)\quad(s\notin\{t,u,v\}),\qquad
+ F_t(x)+F_u(x)+F_v(x)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Each non-anchor letter in either column occurs with
+both alternative letters of the other column, giving
+two distinct slots. This leaves only the anchor
+as a possible singleton at each end. In fact each
+end has counts $3,2,1$. The equations follow by
+retaining only the occupied slots in each of the four
+identities in Lemma~\ref{lem:tagexterior}.
+\end{proof}

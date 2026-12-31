@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[六串在每个满列都不平衡时的严格下界](Ternary/TagPackingBonus.lean)**：只看满列上的六种标记串，若每列都有一个字母只在其中一串出现，则指定 $r$ 个非满列时仍有 $m≥2^d+2^r$。证明将二阶差分的变化转化为[六张表上同时非零的三阶差分](Ternary/TagRankLocked.lean)，再把同一切片的十一份局部费用与六份镜像保底相加，得到[十七份对十六份的矛盾](Ternary/TagCutSeventeen.lean)。结合平衡情形，六串若有反例，必须[同时有两种不同类型的满列](Ternary/TagReductionMixed.lean)。
+
 **[两个方块要求不同权重时，反而能证明抵消](Ternary/TagDensityCost.lean)**：若所有双轴投影都没有满行满列，共用一轴的两个二乘二方块在该轴排除不同字母，则在 $4m<5·2^d$ 时两对混合项都为零。故只需检查[两端都刚性的方块](Ternary/TagFibreRigid.lean)。另有一个 [36 盒的四维实际双覆盖](paper/tagexample.tex)能用平衡六串判据，却同时过不了[原来的三种检验](Ternary/TagLinksSeparation.lean)。
 
 **[只比较满列上的标记串](Ternary/TagCrowdExcess.lean)**：删除 $r$ 个没有用齐三种标记的列后，若至多剩[五种不同的串](Ternary/TagPatternSurplus.lean)，或者每个满列中的每个字母至多对应两种不同的截短串，则精确双覆盖有 $m≥2^d+2^r$。所以当 $m≤2^d$ 时，至少要有六种截短串；恰有六种时，必须在某个满列上有[只出现一次的字母](Ternary/TagSixRare.lean)，不是每个字母各占两种。这里的次数不计串的重复。
@@ -105,6 +107,90 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 六串若有反例，必须同时出现两种列（[附录 AEI](paper/tagreduction.tex)）
+
+[平衡列必不可少](Ternary/TagReductionBalanced.lean)，而全是平衡列又已有严格下界。于是[必须有两个不同满列](Ternary/TagReductionMixed.lean)：一列二、二、二，另一列三、二、一或四、一、一。
+
+## 截短后每列都不平衡的六串定理（[附录 AEH](paper/tagpacking.tex)）
+
+[切片后仍然满的列原来就满](Ternary/TagPackingDescent.lean)，所以独占字母的位置仍然有效。指定 $r$ 个非满列时[额外得到至少 $2^r$ 盒](Ternary/TagPackingBonus.lean)。
+
+## 十七份费用与十六份预算矛盾（[附录 AEG](paper/tagcut.tex)）
+
+[局部十一份加六份保底](Ternary/TagCutSeventeen.lean)排除了每列都有稀有字母的六串覆盖。这给出[严格下界](Ternary/TagCutStrict.lean)，不能把反证中的 17/16 宣称为无条件倍率。
+
+## 每个镜像都保留保底费用（[附录 AEF](paper/tagpolarity.tex)）
+
+在[镜像等式](Ternary/TagPolarityFloor.lean)中保留反射项的最小值。再对[同一批三元采样点求和](Ternary/TagPolarityAggregate.lean)，局部费用和六项保底可相加。
+
+## 消去三轴后恢复镜像所需的条件（[附录 AEE](paper/tagaffine.tex)）
+
+八点和[不再依赖内部三轴](Ternary/TagAffineInternal.lean)。外部两轴若还有作用便与上一结论冲突，所以[所选比特间的二阶差分全部为零](Ternary/TagAffineFlat.lean)。
+
+## 同一个外部点的六个八点和合计至少十一（[附录 AED](paper/tagformula.tex)）
+
+[固定三轴以外的坐标](Ternary/TagFormulaSlice.lean)仍得到三维双覆盖。因此在[同一个实际三元点](Ternary/TagFormulaPrice.lean)上，六项合计至少十一。
+
+## 把六张表还原为实际盒子（[附录 AEC](paper/tagcounting.tex)）
+
+[按重数生成盒子](Ternary/TagCountingEmit.lean)，覆盖次数和总费用都不变。这样三维表就能直接使用[至少十一盒的既有证书](Ternary/TagCountingRealize.lean)。
+
+## 每个作用对都碰到首对的某个端点（[附录 AEB](paper/taggeometry.tex)）
+
+[两个值都非零，或其中一个为零](Ternary/TagGeometryTwoValues.lean)。两种情况下四个单槽位都已花完整个预算，另两个槽位还有保底，故[外部作用对不可能存在](Ternary/TagGeometryExclude.lean)。
+
+## 第二对只能沿同一列变化（[附录 AEA](paper/tagfamily.tex)）
+
+若第二对端点在首组三轴之外，[能改变差分的列只能是原先的第三列](Ternary/TagFamilyCentre.lean)。在第二对的四个单槽位中，[二阶差分只看一个比特](Ternary/TagFamilyPin.lean)。
+
+## 不相交的两组三轴至少付三倍的一半（[附录 ADZ](paper/tagcritical.tex)）
+
+[不同位上的求和与差分可交换](Ternary/TagCriticalCommutation.lean)。第二组三阶差分放大八倍，六张表合计[至少需要 3·2ᵈ/2 盒](Ternary/TagCriticalDisjoint.lean)。
+
+## 先留一单位再估计交替和（[附录 ADY](paper/taginduction.tex)）
+
+[每个八点和](Ternary/TagInductionCube.lean)都有一单位保底。减去保底不改变非空差分，因而大差分[还要额外付费](Ternary/TagInductionPayment.lean)。
+
+## 每个非零作用对都带出第三轴（[附录 ADX](paper/tagmap.tex)）
+
+若不随其他轴变化，[每个单槽位至少付四分之一](Ternary/TagMapCost.lean)，重复格还要付正数。所以小预算下必有[锁定的三轴组](Ternary/TagMapCapture.lean)。
+
+## 四个单槽位之外至少再付一盒（[附录 ADW](paper/tagheavy.tex)）
+
+[四项统一定价](Ternary/TagHeavyAccount.lean)时不丢弃重复格。该格必须有一张表的差分非零，因而[至少再付一盒](Ternary/TagHeavyExtra.lean)。
+
+## 六张表的三阶差分分别是非零常数（[附录 ADV](paper/tagrank.tex)）
+
+每列都能找到另一个字母来读同一个量，因而[逐坐标不变](Ternary/TagRankRigid.lean)。逐表实现任一布尔输入后，得到[六张表同时锁定](Ternary/TagRankLocked.lean)。
+
+## 沿第三轴把重复格拆开（[附录 ADU](paper/tagchoice.tex)）
+
+分别比较共同字母和另两个字母，[每次消去一个槽位](Ternary/TagChoiceDerivative.lean)。结果是[六个三阶差分只差固定符号](Ternary/TagChoiceSigns.lean)。
+
+## 能改变差分的列只能是四、一、一（[附录 ADT](paper/tagrelation.tex)）
+
+[四个单槽位](Ternary/TagRelationMoving.lean)必须共用同一字母，重复格中的两个槽位分别占据另两个字母。这样的列[不可能是作用对的端点](Ternary/TagRelationShape.lean)。
+
+## 两端都只有一个位置独占字母（[附录 ADS](paper/tagsymmetry.tex)）
+
+[三个单格和一个双格](Ternary/TagSymmetryEquations.lean)分别给出等式；两端其余字母都至少出现两次，所以[各只有一个独占位置](Ternary/TagSymmetryEnds.lean)。
+
+## 只有一个格子重复（[附录 ADR](paper/taggap.tex)）
+
+[每格取一个代表](Ternary/TagGapSpare.lean)后仅剩一个槽位，必与某个代表落在[同一格](Ternary/TagGapCollision.lean)。这是槽位数，不是盒数。
+
+## 对角的四格必须都有标记串（[附录 ADQ](paper/tagexterior.tex)）
+
+在两个轴各取两个字母，对[四点求交替和](Ternary/TagExteriorConserve.lean)。唯一字母对应的项非零，迫使[其余四格都被占用](Ternary/TagExteriorOpposite.lean)。
+
+## 小预算迫使两个唯一字母发生作用（[附录 ADP](paper/tagblock.tex)）
+
+[逐盒记录](Ternary/TagBlockLedger.lean)不改变总数。每列都能选稀有字母时，若无[非零二阶差分](Ternary/TagBlockLink.lean)，镜像估计已给出严格下界。
+
+## 把六种标记串写成六张表（[附录 ADO](paper/tagprojection.tex)）
+
+[六张非负整数表](Ternary/TagProjectionTables.lean)记录每种单、双元素侧组合的重数；[有符号求和](Ternary/TagProjectionSums.lean)可直接保留两项或三项。
 
 ## 只需检查两端都刚性的方块（[附录 ADN](paper/tagfibre.tex)）
 
@@ -4419,7 +4505,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19260 个声明的公理依赖。16233 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，674 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1374 个仅用 `propext`，12 个仅用 `Quot.sound`，706 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19359 个声明的公理依赖。16316 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，681 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1379 个仅用 `propext`，12 个仅用 `Quot.sound`，710 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4446,6 +4532,48 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AEI](paper/tagreduction.tex) forces [a balanced full column](Ternary/TagReductionBalanced.lean) and [the simultaneous presence of both types](Ternary/TagReductionMixed.lean).
+
+[Appendix AEH](paper/tagpacking.tex) checks [preservation under slicing](Ternary/TagPackingDescent.lean) and [the exponential bonus](Ternary/TagPackingBonus.lean).
+
+[Appendix AEG](paper/tagcut.tex) combines [seventeen units against sixteen](Ternary/TagCutSeventeen.lean) to prove [strictness for unbalanced columns](Ternary/TagCutStrict.lean).
+
+[Appendix AEF](paper/tagpolarity.tex) retains [the reflected floor](Ternary/TagPolarityFloor.lean) and sums [on one common sample](Ternary/TagPolarityAggregate.lean).
+
+[Appendix AEE](paper/tagaffine.tex) proves [independence of the internal coordinates](Ternary/TagAffineInternal.lean) and [flatness on all chosen bits](Ternary/TagAffineFlat.lean).
+
+[Appendix AED](paper/tagformula.tex) checks [substitution of three variables](Ternary/TagFormulaSlice.lean) and [the local bill](Ternary/TagFormulaPrice.lean).
+
+[Appendix AEC](paper/tagcounting.tex) constructs [a tagged family](Ternary/TagCountingEmit.lean) and passes [from tables to actual covers](Ternary/TagCountingRealize.lean).
+
+[Appendix AEB](paper/taggeometry.tex) handles [the two-value alternative](Ternary/TagGeometryTwoValues.lean) and [excludes exterior links](Ternary/TagGeometryExclude.lean).
+
+[Appendix AEA](paper/tagfamily.tex) forces [one common moving coordinate](Ternary/TagFamilyCentre.lean) and [two possible values per single slot](Ternary/TagFamilyPin.lean).
+
+[Appendix ADZ](paper/tagcritical.tex) verifies [commutation on distinct bits](Ternary/TagCriticalCommutation.lean) and [the three-halves charge](Ternary/TagCriticalDisjoint.lean).
+
+[Appendix ADY](paper/taginduction.tex) defines [the eight-entry sum](Ternary/TagInductionCube.lean) and prices [contrasts above the floor](Ternary/TagInductionPayment.lean).
+
+[Appendix ADX](paper/tagmap.tex) prices [a nonmoving square](Ternary/TagMapCost.lean) and deduces [a locked triple](Ternary/TagMapCapture.lean).
+
+[Appendix ADW](paper/tagheavy.tex) combines [four charges](Ternary/TagHeavyAccount.lean) with [a positive remaining cost](Ternary/TagHeavyExtra.lean).
+
+[Appendix ADV](paper/tagrank.tex) proves [constancy on ternary points](Ternary/TagRankRigid.lean) and [locking on all Boolean inputs](Ternary/TagRankLocked.lean).
+
+[Appendix ADU](paper/tagchoice.tex) extracts [the two third differences](Ternary/TagChoiceDerivative.lean) and verifies [all six signs](Ternary/TagChoiceSigns.lean).
+
+[Appendix ADT](paper/tagrelation.tex) compares [the four single slots](Ternary/TagRelationMoving.lean) and determines [the moving column](Ternary/TagRelationShape.lean).
+
+[Appendix ADS](paper/tagsymmetry.tex) records [the two signed equations](Ternary/TagSymmetryEquations.lean) and [exclusivity at the ends](Ternary/TagSymmetryEnds.lean).
+
+[Appendix ADR](paper/taggap.tex) chooses [four representatives](Ternary/TagGapSpare.lean) and isolates [the one repeated position](Ternary/TagGapCollision.lean).
+
+[Appendix ADQ](paper/tagexterior.tex) derives [the four evaluations](Ternary/TagExteriorConserve.lean) and [occupancy opposite the anchor](Ternary/TagExteriorOpposite.lean).
+
+[Appendix ADP](paper/tagblock.tex) transfers [each occurrence](Ternary/TagBlockLedger.lean) and finds [an interacting pair](Ternary/TagBlockLink.lean).
+
+[Appendix ADO](paper/tagprojection.tex) defines [the six tables](Ternary/TagProjectionTables.lean) and verifies [the signed sums with small support](Ternary/TagProjectionSums.lean).
 
 [Appendix ADN](paper/tagfibre.tex) verifies [reversal of the projection](Ternary/TagFibreSwap.lean) and [the two rigid ends criterion](Ternary/TagFibreRigid.lean).
 

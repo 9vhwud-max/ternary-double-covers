@@ -1,0 +1,29 @@
+\clearpage
+\section{Seventeen units against sixteen}\label{app:tagcut}
+
+\begin{theorem}\label{thm:tagcut}
+If every column of a full six-slot array has a
+rare letter, every exact system on that array has
+$m>2^d$. In particular this holds for a double
+cover using those tag words.
+\end{theorem}
+\begin{proof}
+Suppose $m\le T$. Choose a rare letter in each
+column. By Lemma~\ref{lem:tagblock} there is a link,
+and by Theorem~\ref{thm:tagmap} it gives a locked
+triple. Take the cube sums $R_s$ there.
+Lemma~\ref{lem:tagaffine} permits the mirror estimate
+of Lemma~\ref{lem:tagpolarity}. The local bill is at
+least eleven by Lemma~\ref{lem:tagformula}, and
+each reflected table contributes at least one by
+Lemma~\ref{lem:taginduction}. Thus
+\[
+ 16m=2\sum_s|R_s|\ge(11+6)T=17T,
+\]
+contradicting $m\le T$. For a list assign its boxes
+to slots by Lemma~\ref{lem:tagblock}.
+\end{proof}
+
+The inequality $16m\ge17T$ was obtained under the
+small-budget hypothesis. It is not asserted as a
+uniform improvement of the strict bound.

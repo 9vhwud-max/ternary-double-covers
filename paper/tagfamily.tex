@@ -1,0 +1,29 @@
+\clearpage
+\section{A second link away from the first triple}\label{app:tagfamily}
+
+Fix a locked triple $(i,j,l)$ obtained as in
+Theorem~\ref{thm:tagmap}. In this and the next
+appendix the array is full, the tables are exact,
+and $m\le T$.
+
+\begin{lemma}\label{lem:tagfamily}
+Suppose another link has ends $p,q$ outside
+$\{i,j,l\}$. Its only moving column is $l$, and
+$(p,q,l)$ is locked. For each of the four single
+slots of this second link, $\Delta_q\Delta_p g_s$
+depends only on bit $l$.
+\end{lemma}
+\begin{proof}
+By Theorem~\ref{thm:tagmap} the second link moves.
+Any moving coordinate $z$ is nonexclusive, so is
+neither $i$ nor $j$. If $z\ne l$, its locked triple
+would be disjoint from the first one, contradicting
+Theorem~\ref{thm:tagcritical}. Therefore only $l$
+can move. Changing all other coordinates one by one
+shows that the ternary reading at the anchor depends
+only on the letter at $l$. Each other single slot
+reads its negative. To compare two Boolean inputs
+agreeing at $l$, realize them at this slot by using
+the tag for one and a fixed alternative for zero.
+The resulting letters agree at $l$, as required.
+\end{proof}

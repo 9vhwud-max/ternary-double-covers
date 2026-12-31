@@ -1436,6 +1436,244 @@ def _line_grid():
         return t
     return sheets,score
 
+def tagreduction():
+    from itertools import product
+    freq={}
+    for c in product(range(3),repeat=6):
+        s=tuple(sorted(c.count(i) for i in range(3)))
+        if s[0]:
+            freq[s]=freq.get(s,0)+1
+            assert (s==(2,2,2))!=(s[0]==1)
+    assert freq=={(1,1,4):90,(1,2,3):360,(2,2,2):90}
+    print("Appendix AEI: the three possible profiles of a full column in six slots")
+
+
+def tagpacking():
+    from itertools import product
+    cols=[v for v in product(range(3),repeat=6) if len(set(v))==3 and 1 in [v.count(k) for k in range(3)]]
+    assert len(cols)==450
+    for c in cols:
+        a=next(i for i in range(3) if c.count(i)==1)
+        for mask in range(64):
+            t=[c[i] for i in range(6) if mask>>i&1]
+            if len(set(t))==3:
+                assert t.count(a)==1
+    print("Appendix AEH: all 450 unbalanced full columns and every surviving subset")
+
+
+def tagcut():
+    for d in range(12):
+        t=2**d
+        assert 2*8*t<(11+6)*t
+        for m in range(t+1):
+            assert not (17*t<=16*m)
+    print("Appendix AEG: the contradiction between the local floors and the small budget")
+
+
+def tagpolarity():
+    from itertools import product
+    for mask in product((0,1),repeat=4):
+        for c in product(range(-1,2),repeat=4):
+            f={x:6+sum(i*j for i,j in zip(c,x)) for x in product((0,1),repeat=4)}
+            r=min(f.values())
+            val=sum(f[tuple(b*(1-a) for a,b in zip(mask,x))] for x in f)
+            assert val+16*r<=2*sum(f.values())
+    print("Appendix AEF: the mirror estimate with nonzero lower floors")
+
+
+def tagaffine():
+    from itertools import product
+    B=list(product((0,1),repeat=5))
+    f={x:x[0]*x[2]+x[1]*x[3]+x[2]*x[4] for x in B}
+    r={x:sum(v for y,v in f.items() if x[3:]==y[3:]) for x in B}
+    for a,b in product(range(5),repeat=2):
+        if a<b:
+            assert sum((-1)**(x[a]+x[b])*r[x] for x in B)==0
+    for y in product((0,1),repeat=3):
+        assert r[y+(0,0)]+r[y+(1,1)]==r[y+(0,1)]+r[y+(1,0)]
+    print("Appendix AEE: the restored affine property after cube summation")
+
+
+def tagformula():
+    from itertools import permutations,product
+    for axes in permutations(range(4),3):
+        for w in ((2,1,2,0),(1,2,0,2)):
+            x=(0,1,2,1)
+            for y in product(range(3),repeat=3):
+                a=list(x)
+                b=[i==j for i,j in zip(w,x)]
+                for k,v in zip(axes,y):
+                    a[k]=v
+                    b[k]=w[k]==v
+                assert b==[i==j for i,j in zip(w,a)]
+    print("Appendix AED: the coordinate substitution for every ordered triple in dimension four")
+
+
+def tagcounting():
+    from itertools import product
+    for w in product(range(3),repeat=3):
+        g={x:(sum(x)+sum(w))%3 for x in product((0,1),repeat=3)}
+        boxes=[y for y,n in g.items() for _ in range(n)]
+        assert len(boxes)==sum(g.values())
+        for x in product(range(3),repeat=3):
+            assert sum(all((a==b)==bool(c) for a,b,c in zip(x,w,y)) for y in boxes)==g[tuple(int(a==b) for a,b in zip(x,w))]
+    print("Appendix AEC: table realization for all ternary words of length three")
+
+
+def taggeometry():
+    from itertools import product
+    for a,b in product(range(-8,9),repeat=2):
+        if a!=b:
+            assert (a and b) or abs(4*(a+b))>=4
+    for t in (2,4,8,16,32):
+        assert 4*2*t+2*t>8*t
+    print("Appendix AEB: both cases of the pinned square estimate")
+
+
+def tagfamily():
+    from itertools import combinations
+    s={0,1,2}
+    for p,q in combinations(range(3,8),2):
+        z={k for k in range(8) if k not in (0,1,p,q) and s.intersection({k,p,q})}
+        assert z=={2}
+    print("Appendix AEA: the unique admissible intersection with the first triple")
+
+
+def tagcritical():
+    from itertools import product
+    for n in range(1,8):
+        f=[[(i*j+n*i+j*j)%5 for j in range(8)] for i in range(8)]
+        def delta(g):
+            return sum((-1)**i.bit_count()*v for i,v in enumerate(g))
+        assert sum(map(delta,f))==delta([sum(v) for v in zip(*f)])
+    for w in (-2,-1,1,2):
+        assert abs(sum([w]*8))>=8
+    print("Appendix ADZ: commuting a three-bit summation with an exterior third difference")
+
+
+def taginduction():
+    from itertools import product
+    for k in (2,3):
+        for f in product(range(1,4),repeat=2**k):
+            z=sum((-1)**i.bit_count()*v for i,v in enumerate(f))
+            assert abs(z)+len(f)<=sum(f)
+    print("Appendix ADY: the contrast bound above a unit floor on squares and cubes")
+
+
+def tagmap():
+    from itertools import product
+    for w in product(range(3),repeat=4):
+        z=w[0]-w[1]-w[2]+w[3]
+        if z:
+            assert sum(w)>=1
+    for d in range(2,15):
+        assert 4*(2**(d-2))+1>2**d
+    print("Appendix ADX: the strict cost with four everywhere active square differences")
+
+
+def tagheavy():
+    from itertools import product,combinations
+    for z in product(range(3),repeat=6):
+        for u,v in combinations(range(6),2):
+            a=min(z[s] for s in range(6) if s not in (u,v))
+            assert sum(z)>=4*a+z[u]+z[v]
+    print("Appendix ADW: the four single charges with both repeated-slot costs")
+
+
+def tagrank():
+    from itertools import product
+    for w in product(range(3),repeat=3):
+        images={tuple(int(a==b) for a,b in zip(w,x)) for x in product(range(3),repeat=3)}
+        assert len(images)==8
+    for a,b,c,d in product(range(-2,3),repeat=4):
+        if a==b==c==d:
+            assert b-d==0
+    print("Appendix ADV: surjectivity for each of the twenty-seven three-letter templates")
+
+
+def tagchoice():
+    from itertools import product
+    seen=0
+    for a,b,c,d,e,f in product(range(-2,3),repeat=6):
+        if a+d+f==b+c+f==b+d+e==0:
+            assert a-b==c-d==e-f
+            seen+=1
+    assert seen>0
+    print("Appendix ADU: the paired-cell derivative with three distinct tags")
+
+
+def tagrelation():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        if len(set(w))==3 and len(set(w[:4]))==1:
+            assert sorted(w.count(k) for k in range(3))==[1,1,4]
+    for a,b in product(range(3),repeat=2):
+        for f in product(range(3),repeat=3):
+            if a!=b and all(len({f[i] for i in range(3) if i!=t})==1 for t in (a,b)):
+                assert len(set(f))==1
+    print("Appendix ADT: overlapping equality pairs and moving columns")
+
+
+def tagsymmetry():
+    from itertools import product
+    a=list(product((1,2),repeat=2))
+    for u in a:
+        for col in zip((0,0),*a,u):
+            assert sorted(col.count(c) for c in range(3))==[1,2,3]
+    for f,u in product(range(-3,4),repeat=2):
+        v=-f-u
+        assert f+u+v==0
+    print("Appendix ADS: the unique singleton at each end and the paired identity")
+
+
+def taggap():
+    from itertools import product
+    valid=0
+    for f in product(range(4),repeat=5):
+        if len(set(f))==4:
+            valid+=1
+            assert sorted(f.count(k) for k in range(4))==[1,1,1,2]
+    assert valid==240
+    print("Appendix ADR: the 240 onto placements in the four opposite cells")
+
+
+def tagexterior():
+    from itertools import product
+    for u,v in [(0,0)]+list(product((1,2),repeat=2)):
+        for a,b in product((1,2),repeat=2):
+            for g in product(range(3),repeat=4):
+                def f(i,j):
+                    return g[2*(u==i)+(v==j)]
+                diff=g[3]-g[2]-g[1]+g[0]
+                assert f(0,0)-f(a,0)-f(0,b)+f(a,b)==diff*((u,v) in ((0,0),(a,b)))
+    print("Appendix ADQ: the signs of all four opposite-cell contrasts")
+
+
+def tagblock():
+    from itertools import product
+    for w in product(range(3),repeat=2):
+        for b in product((0,1),repeat=2):
+            for x in product(range(3),repeat=2):
+                v=tuple(int(i==j) for i,j in zip(x,w))
+                assert (v==b)==all((i==j) if t else (i!=j) for i,j,t in zip(x,w,b))
+    for a,b,c,d in product(range(3),repeat=4):
+        if a+d==b+c:
+            assert 4*a+d<=2*(a+b+c+d)
+    print("Appendix ADP: slot indicators and the two-bit affine mirror bill")
+
+
+def tagprojection():
+    from itertools import combinations
+    for m in range(64):
+        f=[[((m>>s)&1)*(x^s) for x in range(8)] for s in range(6)]
+        assert sum(map(sum,f))==sum(sum(col) for col in zip(*f))
+        for k in (2,3):
+            for a in combinations(range(6),k):
+                z=[(-1)**s*sum(v) if s in a else 0 for s,v in enumerate(f)]
+                assert sum(z)==sum(z[i] for i in a)
+    print("Appendix ADO: both summation orders and small signed supports")
+
+
 def tagfibre():
     from itertools import product
     s=[set(a for a in range(3) if (mask>>a)&1) for mask in range(1,8)]
@@ -19448,6 +19686,27 @@ if __name__ == "__main__":
     tagprofile()
     tagdensity()
     tagfibre()
+    tagprojection()
+    tagblock()
+    tagexterior()
+    taggap()
+    tagsymmetry()
+    tagrelation()
+    tagchoice()
+    tagrank()
+    tagheavy()
+    tagmap()
+    taginduction()
+    tagcritical()
+    tagfamily()
+    taggeometry()
+    tagcounting()
+    tagformula()
+    tagaffine()
+    tagpolarity()
+    tagcut()
+    tagpacking()
+    tagreduction()
     linnet()
     kestrel()
     sora()

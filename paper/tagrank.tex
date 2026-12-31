@@ -1,0 +1,28 @@
+\clearpage
+\section{A nonzero constant on every Boolean pattern}\label{app:tagrank}
+
+Call the ordered triple $(i,j,l)$ locked if the
+third difference of each of the six tables on that
+triple is a nonzero constant. The constants may
+depend on the slot.
+
+\begin{theorem}\label{thm:tagrank}
+In exact tables with a full array, any moving
+column of a link gives a locked triple.
+\end{theorem}
+\begin{proof}
+For every coordinate $k$, choose a slot whose
+letter at $k$ differs from the anchor letter there.
+By Lemma~\ref{lem:tagchoice}, $H_t$ is, up to
+a fixed sign, read by this other slot as well.
+It is constant off either exceptional letter on
+a line, hence constant along the whole line.
+Changing one coordinate at a time gives global
+constancy on ternary points. There is a nonzero
+value: otherwise the two Boolean values of the
+anchor square difference across $l$ would always
+coincide, contradicting movement. The signed identity
+gives the result for the other five slots. Finally
+every Boolean pattern is read by a suitable ternary
+point for the slot under consideration.
+\end{proof}

@@ -141,6 +141,14 @@ this criterion from three earlier tests on a single
 exact cover. In a list with no full row or column in
 any projection, conflicting demands on one weight
 force separation instead (Theorem~\ref{thm:tagdensity}).
+\par\noindent\textbf{Unbalanced six-word cores.}
+The same exponential bonus holds if, instead, each
+full column has a letter in just one of the six slots
+(Theorem~\ref{thm:tagpacking}). The key is to keep
+six reflected lower floors in addition to a local
+three-dimensional bill. Thus a six-word core at or
+below the threshold must have both kinds of column
+(Corollary~\ref{cor:tagreduction}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2265,6 +2273,27 @@ Appendix~\ref{app:tagwords} propagates a single exterior tag through the square 
 Appendix~\ref{app:tagprofile} uses one column read by the square to certify separation everywhere.
 Appendix~\ref{app:tagdensity} turns incompatible excluded letters into a positive cancellation criterion.
 Appendix~\ref{app:tagfibre} reduces the separation checks to squares with two rigid ends.
+Appendix~\ref{app:tagprojection} introduces six integral tables and their two orders of summation.
+Appendix~\ref{app:tagblock} finds a nonzero interaction with two unique letters under a small budget.
+Appendix~\ref{app:tagexterior} derives the four opposite-cell equations from exact multiplicity.
+Appendix~\ref{app:taggap} identifies a unique repeated cell among the four alternatives.
+Appendix~\ref{app:tagsymmetry} separates the single and repeated cells and classifies the two end columns.
+Appendix~\ref{app:tagrelation} forces counts four, one, one at each moving column.
+Appendix~\ref{app:tagchoice} separates the two contributions to the repeated cell by a third difference.
+Appendix~\ref{app:tagrank} proves constancy and nonvanishing of all six third differences.
+Appendix~\ref{app:tagheavy} keeps a positive cost in the repeated cell while pricing the four singles.
+Appendix~\ref{app:tagmap} captures a locked triple from any link under the small budget.
+Appendix~\ref{app:taginduction} prices square and cube contrasts above an integral floor.
+Appendix~\ref{app:tagcritical} rules out two disjoint locked triples below three halves.
+Appendix~\ref{app:tagfamily} pins a second exterior interaction to one Boolean bit.
+Appendix~\ref{app:taggeometry} rules out all links disjoint from the first pair of ends.
+Appendix~\ref{app:tagcounting} constructs an actual box list from tables and applies the three-dimensional certificate.
+Appendix~\ref{app:tagformula} obtains a lower bound on the common ternary fibre without locking.
+Appendix~\ref{app:tagaffine} restores flatness on the chosen bits by summing over the captured triple.
+Appendix~\ref{app:tagpolarity} adds all slot floors to the lower bound in the mirror estimate.
+Appendix~\ref{app:tagcut} excludes every full six-slot array with a rare letter in each column.
+Appendix~\ref{app:tagpacking} lifts the strict bound with the exponential bonus on nonfull columns.
+Appendix~\ref{app:tagreduction} forces both a balanced and an unbalanced full column in a small six-word core.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2681,5 +2710,29 @@ Appendix~\ref{app:tagfibre} reduces the separation checks to squares with two ri
 \input{tagprofile.tex}
 \input{tagdensity.tex}
 \input{tagfibre.tex}
+\input{tagprojection.tex}
+\input{tagblock.tex}
+\input{tagexterior.tex}
+\input{taggap.tex}
+\input{tagsymmetry.tex}
+\input{tagrelation.tex}
+\input{tagchoice.tex}
+\input{tagrank.tex}
+\input{tagheavy.tex}
+\input{tagmap.tex}
+\input{taginduction.tex}
+\input{tagcritical.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AE\Alph{section}}
+\renewcommand{\theHsection}{extAE.\arabic{section}}
+\input{tagfamily.tex}
+\input{taggeometry.tex}
+\input{tagcounting.tex}
+\input{tagformula.tex}
+\input{tagaffine.tex}
+\input{tagpolarity.tex}
+\input{tagcut.tex}
+\input{tagpacking.tex}
+\input{tagreduction.tex}
 \input{verification.tex}
 \end{document}

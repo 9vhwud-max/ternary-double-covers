@@ -1,0 +1,36 @@
+\clearpage
+\section{Six tables on the Boolean cube}\label{app:tagprojection}
+
+Here and through Appendix~\ref{app:tagreduction}
+we treat the case of six core words with a rare
+letter in every full column. In contrast to the
+balanced case, a tag may occur four times. The main
+obstacle is a nonconstant two-coordinate contrast.
+We will show that such a contrast forces an
+integral third difference in \emph{every} table.
+Two disjoint triples cost too much, and a reflected
+estimate on the remaining coordinates finishes the proof.
+
+Write $T=2^d$. Fix six words $W_s$ of length $d$,
+one for each slot $s$. Repetitions and empty slots
+are allowed. Set $o_s(x)_i=[x_i=W_{si}]$ on ternary
+points $x$. Let $g_s$ be nonnegative integer functions
+on $\{0,1\}^d$, and put
+\[
+ |f|=\sum_{y\in\{0,1\}^d}f(y),\qquad m=\sum_s|g_s|.
+\]
+Call the tables exact if $\sum_s g_s(o_s(x))=2$
+for every $x$. We call the array full if every column
+contains all three letters.
+
+\begin{lemma}\label{lem:tagprojection}
+Summing the pointwise sum of the tables over the
+Boolean cube gives $m$. In a signed sum on six slots
+supported on two or three specified distinct slots,
+only their two or three values need be retained.
+\end{lemma}
+\begin{proof}
+Interchange the two finite sums. For the second
+identity, split off one indicator at each specified
+slot; their supports are disjoint.
+\end{proof}

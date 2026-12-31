@@ -1,0 +1,28 @@
+\clearpage
+\section{Finding an interacting pair}\label{app:tagblock}
+
+A letter is rare if at most one slot uses it in
+its column. A link $(t,i,j)$ consists of two distinct
+columns in which the letters of slot $t$ are both
+unique, with $\Delta_j\Delta_i g_t$ not identically zero.
+Here $\Delta_i$ means evaluation at bit one minus
+evaluation at bit zero.
+
+\begin{lemma}\label{lem:tagblock}
+Assigning each box to an available slot with its tag
+word gives exact tables of the same total cost for
+any exact double cover. If one can choose a rare letter
+$e_i$ in every column and $m\le T$, there is a link.
+\end{lemma}
+\begin{proof}
+Each occurrence adds one at the pattern whose bits
+record its singleton sides. Its value on $o_s(x)$ is
+its indicator at $x$, proving the first assertion.
+
+Let $E_s=\{i:W_{si}=e_i\}$. Without a link, every
+mixed second difference in $E_s$ vanishes. Apply the
+one-table mirror estimate of the five-slot argument
+to each $g_s$: twice its mass pays both its sum on the
+$T$ samples avoiding $e$ coordinatewise and its value
+at $o_s(e)$. Summing gives $2m\ge2T+2$, impossible.
+\end{proof}

@@ -1,0 +1,26 @@
+\clearpage
+\section{A moving column has counts four, one, one}\label{app:tagrelation}
+
+Call $l$ moving if changing only coordinate $l$ can
+change $F_t$. For this and all subsequent link
+arguments assume the array is full.
+
+\begin{lemma}\label{lem:tagrelation}
+At a moving column $l$ the four single slots have
+one common letter $C$. The two slots $u,v$ of the
+repeated cell carry the remaining two letters $U,V$
+in some order. In particular $l$ cannot be an end
+of any link.
+\end{lemma}
+\begin{proof}
+For any slot $s$, the ternary function $F_s$ sees
+only whether the letter in column $l$ equals
+$W_{sl}$. On a line in that direction it is constant
+off $W_{sl}$. By Lemma~\ref{lem:tagsymmetry} each
+single slot reads the same function up to sign.
+If two of their letters differed, the two pairs of
+equal values would overlap at a third letter and
+force the line to be constant. Hence all four agree.
+Fullness now forces $U,V$. Their uniqueness
+contradicts exclusivity at an end.
+\end{proof}

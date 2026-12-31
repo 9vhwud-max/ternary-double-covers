@@ -864,10 +864,52 @@ import Ternary.TagWordsCommon
 import Ternary.TagProfileCriterion
 import Ternary.TagDensityCost
 import Ternary.TagFibreRigid
+import Ternary.TagProjectionSums
+import Ternary.TagBlockLink
+import Ternary.TagExteriorOpposite
+import Ternary.TagGapCollision
+import Ternary.TagSymmetryEnds
+import Ternary.TagRelationShape
+import Ternary.TagChoiceSigns
+import Ternary.TagRankLocked
+import Ternary.TagHeavyExtra
+import Ternary.TagMapCapture
+import Ternary.TagInductionPayment
+import Ternary.TagCriticalDisjoint
+import Ternary.TagFamilyPin
+import Ternary.TagGeometryExclude
+import Ternary.TagCountingRealize
+import Ternary.TagFormulaPrice
+import Ternary.TagAffineFlat
+import Ternary.TagPolarityAggregate
+import Ternary.TagCutStrict
+import Ternary.TagPackingBonus
+import Ternary.TagReductionMixed
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TagReduction.necessary`: the three possible profiles of a full column in six slots
+* `Ternary.TagPacking.strict`: all 450 unbalanced full columns and every surviving subset
+* `Ternary.TagCut.rare_bound`: the contradiction between the local floors and the small budget
+* `Ternary.TagPolarity.collect`: the mirror estimate with nonzero lower floors
+* `Ternary.TagAffine.flat`: the restored affine property after cube summation
+* `Ternary.TagFormula.local_bill`: the coordinate substitution for every ordered triple in dimension four
+* `Ternary.TagCounting.eleven`: table realization for all ternary words of length three
+* `Ternary.TagGeometry.no_link`: both cases of the pinned square estimate
+* `Ternary.TagFamily.pin`: the unique admissible intersection with the first triple
+* `Ternary.TagCritical.collide`: commuting a three-bit summation with an exterior third difference
+* `Ternary.TagInduction.cube_pay`: the contrast bound above a unit floor on squares and cubes
+* `Ternary.TagMap.capture`: the strict cost with four everywhere active square differences
+* `Ternary.TagHeavy.extra`: the four single charges with both repeated-slot costs
+* `Ternary.TagRank.different`: surjectivity for each of the twenty-seven three-letter templates
+* `Ternary.TagChoice.determined`: the paired-cell derivative with three distinct tags
+* `Ternary.TagRelation.not_end`: overlapping equality pairs and moving columns
+* `Ternary.TagSymmetry.ends`: the unique singleton at each end and the paired identity
+* `Ternary.TagGap.isolated`: the 240 onto placements in the four opposite cells
+* `Ternary.TagExterior.occupied`: the signs of all four opposite-cell contrasts
+* `Ternary.TagBlock.find`: slot indicators and the two-bit affine mirror bill
+* `Ternary.TagProjection.three`: both summation orders and small signed supports
 * `Ternary.TagFibre.strict`: the exact test for a conflicting end
 * `Ternary.TagDensity.neutral`: the forced third-axis value at the remaining corner
 * `Ternary.TagProfile.stable`: the full-row obstruction supplied by the three read letters

@@ -1,0 +1,29 @@
+\clearpage
+\section{A local bill on an actual ternary fibre}\label{app:tagformula}
+
+\begin{lemma}\label{lem:tagformula}
+For any exact six tables, three distinct indices
+$i,j,l$ and each ternary point $x$,
+\[
+ \sum_s R_s(o_s(x))\ge11,\qquad
+ \sum_s|R_s|=8m .
+\]
+Here $R_s=S_lS_jS_i g_s$; no locking is needed.
+\end{lemma}
+\begin{proof}
+Keep the letters of $x$ off the triple. For each
+slot, substitute the three variable bits into
+$o_s(x)$ in the order $l,j,i$ and apply $g_s$.
+Use the three corresponding letters of $W_s$ as the
+new tag word. Reading this smaller table at any
+ternary triple gives exactly the original reading at
+the point with those three letters replaced. Hence
+the six smaller tables are exact. Their Boolean
+masses are the six displayed summands, so
+Lemma~\ref{lem:tagcounting} applies. The total-mass
+identity follows by three successive doublings.
+\end{proof}
+
+The point $x$ is common to all slots, whereas the
+readings $o_s(x)$ generally differ. This distinction
+matters in summing the estimates.

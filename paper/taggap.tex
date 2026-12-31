@@ -1,0 +1,25 @@
+\clearpage
+\section{The unique repeated cell}\label{app:taggap}
+
+\begin{lemma}\label{lem:taggap}
+For each link in exact six-slot tables, one of the
+four opposite cells contains exactly two slots $u,v$.
+The other three contain one slot each, and $t$ is
+alone. Thus there are four single slots including $t$.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:tagexterior} to select one slot
+in each opposite cell. These four representatives
+and the anchor $t$ are distinct. Exactly one slot
+$v$ remains. It cannot use either anchor letter, so
+it shares the cell of a unique representative $u$.
+After deleting $v$, equality of both letters away
+from the anchor implies equality of slots. This
+also shows that the other three representatives
+remain alone in the original array.
+\end{proof}
+
+The multiplicity in this lemma counts slots, not
+boxes. In particular one must not divide the
+contribution of the repeated cell evenly between
+its two slots.

@@ -1,0 +1,34 @@
+\clearpage
+\section{All links meet one pair of ends}\label{app:taggeometry}
+
+\begin{theorem}\label{thm:taggeometry}
+Under the assumptions of Lemma~\ref{lem:tagfamily},
+every link has an end in $\{i,j\}$.
+\end{theorem}
+\begin{proof}
+Column $l$ cannot be an end. Suppose both ends
+$p,q$ lie outside the triple. Fix a single slot $s$
+of the second link and let $A,B$ be the two values
+of its square difference as bit $l$ varies. They
+are distinct since $(p,q,l)$ is locked.
+
+If neither is zero then each square costs at least
+one, so $8|g_s|\ge2T$. Otherwise $A+B\ne0$.
+By commutation,
+\[
+ \Delta_q\Delta_p R_s=4(A+B).
+\]
+Indeed, bits $i,j$ give a factor four because the
+two values depend only on $l$. By
+Lemma~\ref{lem:taginduction}, again $8|g_s|\ge2T$.
+
+The four single slots of the second link thus pay
+at least $8T$ in total after scaling by eight. Each
+of the other two slots still pays at least $T$ by
+the floor on the first triple. This gives $8m\ge10T$,
+a contradiction.
+\end{proof}
+
+This argument uses neither a bound of one on the
+magnitude of a third difference nor a choice of its
+sign.

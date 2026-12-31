@@ -1,0 +1,26 @@
+\clearpage
+\section{Two disjoint triples cost three halves}\label{app:tagcritical}
+
+\begin{theorem}\label{thm:tagcritical}
+If two locked triples have disjoint sets of coordinates,
+then $2m\ge3T$. This implication needs no further
+exactness assumption.
+\end{theorem}
+\begin{proof}
+Write the triples as $(i,j,l)$ and $(p,q,z)$.
+Summation on a coordinate commutes with a difference
+on any other coordinate, by interchanging the order
+in which the two bits are set. For any slot $s$,
+\[
+ \Delta_z\Delta_q\Delta_p R_s
+ = S_l S_j S_i(\Delta_z\Delta_q\Delta_p g_s).
+\]
+The expression in parentheses is a nonzero constant
+integer. Summation multiplies it by eight.
+By Lemma~\ref{lem:taginduction}, $8|g_s|=|R_s|\ge2T$.
+Add the six inequalities to get $8m\ge12T$.
+\end{proof}
+
+The commutation argument also shows that a vanishing
+square difference outside the first triple still
+vanishes after summing in that triple.

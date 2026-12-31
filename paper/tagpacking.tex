@@ -1,0 +1,30 @@
+\clearpage
+\section{The unbalanced six-word theorem}\label{app:tagpacking}
+
+\begin{theorem}\label{thm:tagpacking}
+Suppose a double cover uses at most six specified
+words on its full columns. Count the letters on the
+six slots, not on the boxes. If every full column
+has a letter used by exactly one slot, and $r$
+nonfull columns are designated, then
+\[
+ m\ge2^d+2^r.
+\]
+\end{theorem}
+\begin{proof}
+Delete a coordinate at any nonfull column and
+delete that letter from all six words. A full
+column in the slice was full before restriction,
+so the same exceptional slot still works at each
+surviving full column. The projected words describe
+all surviving boxes, even if some slots become empty
+or coincide. Once all columns are full, the array
+is itself full because the boxes use every letter.
+Theorem~\ref{thm:tagcut} then gives strictness.
+Apply the lifting lemma of Appendix~\ref{app:taglift}
+and evaluate its bonus.
+\end{proof}
+
+The conclusion includes the cases $r=0$ and no full
+columns. It does not require that all boxes agree
+on their tags outside the full columns.

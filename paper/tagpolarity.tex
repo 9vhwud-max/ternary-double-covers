@@ -1,0 +1,30 @@
+\clearpage
+\section{A mirror estimate retaining all lower floors}\label{app:tagpolarity}
+
+\begin{lemma}\label{lem:tagpolarity}
+Let $f_s$ be six nonnegative integer tables with
+$f_s\ge r_s$ and $\sum_s f_s(o_s(x))\ge k$ for
+every ternary $x$. Choose any word $e$. If for each
+$s$ all mixed second differences on $E_s$ vanish,
+then
+\[
+ 2\sum_s |f_s|\ge \left(k+\sum_s r_s\right)T .
+\]
+\end{lemma}
+\begin{proof}
+Write $y^*$ for $y$ reflected in every bit of $E_s$
+and $\bar y$ for $y$ with those bits zeroed.
+On each such fibre the vanishing differences give
+$f_s(y)+f_s(y^*)=f_s(\bar y)+f_s((\bar y)^*)$:
+changing one bit at a time preserves the sum.
+Keep the second term on the right at its floor $r_s$.
+
+As $x$ runs through the $T$ ternary points avoiding
+$e$ in each coordinate, $o_s(x)$ enumerates the
+zeroed patterns with the same multiplicities as
+$\bar y$. Indeed outside $E_s$ each bit is either
+the sample bit or its complement, and on $E_s$ it
+is zero. Sum the inequality over $y$ and then over
+slots, using the common sample points for the
+lower bound $k$.
+\end{proof}

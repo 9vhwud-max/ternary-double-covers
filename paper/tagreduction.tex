@@ -1,0 +1,25 @@
+\clearpage
+\section{A small six-word core must mix the two types}\label{app:tagreduction}
+
+\begin{corollary}\label{cor:tagreduction}
+Suppose a double cover is described on the full
+columns by six slots. If $m<2^d+2^r$ for $r$
+designated nonfull columns, two distinct full
+columns are necessary: one with counts $2,2,2$
+and one with counts $3,2,1$ or $4,1,1$, up to
+permutation. This applies in particular if $m\le2^d$.
+\end{corollary}
+\begin{proof}
+Without a balanced full column, every full column
+would have a letter in at most one slot. It must occur
+at least once by fullness. Apply
+Theorem~\ref{thm:tagpacking}. Without an unbalanced
+full column, apply Corollary~\ref{cor:tagsix}.
+The two properties are incompatible in a single
+column, giving distinct witnesses.
+\end{proof}
+
+For $m\le2^d$, Theorem~\ref{thm:tagpattern} also
+shows that these six words are all needed. Mixed
+columns and larger cores are not resolved by this
+argument.

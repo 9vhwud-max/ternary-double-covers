@@ -1,0 +1,28 @@
+\clearpage
+\section{Four opposite cells}\label{app:tagexterior}
+
+For a link $(t,i,j)$ in exact tables define
+$F_s(x)=(\Delta_j\Delta_i g_s)(o_s(x))$. Write
+$A=W_{ti}$ and $B=W_{tj}$. A cell $(a,b)$ consists
+of the slots with those two letters at $i,j$.
+
+\begin{lemma}\label{lem:tagexterior}
+For all $a\ne A$, $b\ne B$ and every ternary $x$,
+\[
+ F_t(x)+\sum_{s\text{ in }(a,b)}F_s(x)=0 .
+\]
+All four cells opposite $(A,B)$ are occupied.
+\end{lemma}
+\begin{proof}
+Keep all other coordinates fixed at $x$. Apply the
+contrast of $A$ against $a$, and $B$ against $b$,
+to the constant sum of the six tables. Slot $t$
+gives the stated difference. All other slots avoid
+both $A$ and $B$; each cancels unless it lies in
+$(a,b)$, in which case two reversed signs give a
+positive sign. Every Boolean pattern can be read
+at some ternary point for any one fixed slot:
+use its tag for a one and a different letter for a
+zero. Thus $F_t$ is somewhere nonzero, and none of
+the four opposite sums can be empty.
+\end{proof}

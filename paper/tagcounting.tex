@@ -1,0 +1,24 @@
+\clearpage
+\section{Realizing tables as lists of boxes}\label{app:tagcounting}
+
+\begin{lemma}\label{lem:tagcounting}
+Every exact system of six tables gives a double
+cover with $m$ boxes, counted with multiplicity.
+In dimension three its cost is at least eleven.
+\end{lemma}
+\begin{proof}
+For a slot $s$ and a Boolean word $y$, emit $g_s(y)$
+copies of the box with tag word $W_s$ and singleton
+set $\{i:y_i=1\}$. This can be done recursively:
+split the table on the first bit, prefix the zero
+part by the doubleton side, and prefix the one part
+by the singleton. At dimension zero use the prescribed
+number of copies of the empty word. Thus the length
+is $|g_s|$, and the tally at $x$ is $g_s(o_s(x))$.
+Concatenation realizes the required list and preserves
+its exact tally. The dimension-three lower bound now
+follows from the layer certificate with target eleven.
+\end{proof}
+
+We only need this certificate, not the classification
+of the optimal lists in any dimension.

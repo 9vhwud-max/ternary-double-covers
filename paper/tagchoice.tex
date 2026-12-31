@@ -1,0 +1,32 @@
+\clearpage
+\section{Recovering both differences in the repeated cell}\label{app:tagchoice}
+
+At a moving column $l$, put
+$D_s=\Delta_l\Delta_j\Delta_i g_s$ and
+$H_s(x)=D_s(o_s(x))$. These are signed differences
+of integer tables. No absolute values are taken in
+the following identity.
+
+\begin{lemma}\label{lem:tagchoice}
+For every ternary point $x$,
+\[
+ H_s(x)=
+ \begin{cases}
+ H_t(x)&s\in\{t,u,v\},\\
+ -H_t(x)&\text{otherwise}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+Write $F_s(a)$ for the evaluation after setting the
+moving letter to $a$, with other coordinates fixed.
+In $F_t+F_u+F_v=0$, subtract the equation at $U$
+from that at $C$. The $v$ term cancels, giving
+$H_t-H_u=0$. The same comparison with $V$ gives
+$H_t-H_v=0$. For each of the other slots subtract
+the two evaluations in $F_t+F_s=0$ at $C$ and $U$:
+both slots read $C$, giving $H_t+H_s=0$.
+\end{proof}
+
+Consequently even one of the six readings determines
+the anchor reading at the same point.

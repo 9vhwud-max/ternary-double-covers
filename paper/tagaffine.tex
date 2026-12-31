@@ -1,0 +1,24 @@
+\clearpage
+\section{Flatness after summing over the triple}\label{app:tagaffine}
+
+\begin{lemma}\label{lem:tagaffine}
+Assume a full array with a chosen rare letter $e_i$
+in each column, exact tables, $m\le T$, and a triple
+as in Theorem~\ref{thm:tagmap}. For every $s$ all
+mixed second differences of $R_s$ in
+$E_s=\{k:W_{sk}=e_k\}$ vanish.
+\end{lemma}
+\begin{proof}
+If either coordinate belongs to the triple,
+$R_s$ is independent of that coordinate since both
+of its bit values were summed. Otherwise a nonzero
+second difference in $g_s$ on the given pair would
+make it a link: both tags are unique by the choice
+of rare letters. This contradicts
+Theorem~\ref{thm:taggeometry}. Commuting the two
+differences past the three exterior summations
+gives zero in $R_s$ as well.
+\end{proof}
+
+The lemma does not assert that the original tables
+are affine on the chosen bits.

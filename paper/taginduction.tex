@@ -1,0 +1,26 @@
+\clearpage
+\section{Paying a contrast above a floor}\label{app:taginduction}
+
+Let $S_i f$ sum the two values obtained by setting
+bit $i$ to either value, retaining the full Boolean
+domain. Set $R_s=S_l S_j S_i g_s$ for a locked
+triple $(i,j,l)$.
+
+\begin{lemma}\label{lem:taginduction}
+For each slot, $R_s\ge1$ everywhere and
+$|R_s|=8|g_s|$. More generally, if $f\ge1$ everywhere
+and the magnitude of a fixed second difference is
+everywhere at least four, then $|f|\ge2T$. The same
+conclusion holds for a fixed third difference of
+magnitude at least eight everywhere.
+\end{lemma}
+\begin{proof}
+Summing in one bit doubles the total mass. The
+unsigned sum on a cube dominates the magnitude
+of its third difference, proving the first claims.
+For the last claims subtract one at every vertex
+of a square or cube. The alternating sum is unchanged
+and all remaining entries are nonnegative. Their sum
+is at least four or eight respectively. Restoring the
+ones gives average at least two on every such face.
+\end{proof}

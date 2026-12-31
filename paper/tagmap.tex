@@ -1,0 +1,24 @@
+\clearpage
+\section{A link must move}\label{app:tagmap}
+
+\begin{theorem}\label{thm:tagmap}
+If the array is full, the tables are exact and
+$m\le T$, then every link $(t,i,j)$ gives a locked
+triple $(i,j,l)$ with $i,j$ exclusive and $l$ not
+exclusive. In particular the three indices are distinct.
+\end{theorem}
+\begin{proof}
+If there is no moving column, changing one coordinate
+at a time shows that $F_t$ is constant and nonzero.
+All four single slots then have a nonzero second
+difference at every Boolean input, by the signed
+identities and slotwise realizability of the inputs.
+Thus every two-dimensional Boolean face in the
+specified directions costs at least one in each of
+the four tables. This gives $4|g_s|\ge T$ per single
+slot. Lemma~\ref{lem:tagheavy} yields $m\ge T+1$,
+a contradiction. There is therefore a moving column,
+and the conclusion follows from
+Theorem~\ref{thm:tagrank} and
+Lemmas~\ref{lem:tagsymmetry} and~\ref{lem:tagrelation}.
+\end{proof}
