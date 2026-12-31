@@ -41,11 +41,13 @@ $f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
 in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
 \[
  \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
- \qquad f(d)\le 2^d\big(1+O(d^{-87/170})\big).
+ \qquad f(d)\le 2^d\big(1+O_\varepsilon(d^{-1+\varepsilon})\big)
 \]
-The second estimate improves the exponent $1/2$.
-It uses a five-way substitution, a matching of physical
-slices, and a coloring of reserves by three residues.
+for each fixed $\varepsilon>0$. For the upper bound we
+let the two slices use different partitions. This
+makes the support cost of one more split additive.
+A matching of slices and three simultaneous residues
+then let us use many disjoint trades at once.
 We also classify the minimizers invariant under
 all coordinate permutations for $d\ge6$ and give a two-column
 test that implies the strict lower bound in every dimension.
@@ -55,8 +57,11 @@ The unrestricted inequality $f(d)\ge2^d$ remains open.
 
 \section*{Guide to the results}
 \paragraph{Constructions and finite dimensions.}
-Our five-way construction gives the asymptotic estimate
-above (Theorem~\ref{thm:reefladder}). The binary construction
+For each $0\le p<q$ the adaptive construction produces
+$2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
+(Theorem~\ref{thm:deltabook}). A five-way construction
+already gives the fixed exponent $87/170$
+(Theorem~\ref{thm:reefladder}). The earlier binary construction
 gives the explicit $f(d)\le(1+125/\sqrt d)\,2^d$ for $d\ge1$.
 For $d\ge2^{26}$ it improves strictly on every variable-width
 cycle schedule considered here. We obtain $f(4)=21$, $f(5)=41$ and lower bounds
@@ -236,6 +241,10 @@ Repeating the same mixed cover throughout a change of
 scale controls the overhead in every dimension, not just
 at selected heights. The full integer bound is in
 Theorem~\ref{thm:reefladder}.
+Theorem~\ref{thm:deltabook} replaces the fixed
+substitution by an adaptive one: $2^h$ outputs now
+need only $h+1$ labels. The constant depends on the
+chosen power and we do not obtain exponent one.
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2583,6 +2592,19 @@ Appendix~\ref{app:reefcompact} selects a height and eliminates it by integer pow
 Appendix~\ref{app:reefproof} proves a room criterion and an exponent greater than one half.
 Appendix~\ref{app:reefbound} converts the power bound into vanishing normalized square excess.
 Appendix~\ref{app:reefladder} checks the sharper power comparison and constructs actual double-cover witnesses.
+Appendix~\ref{app:deltaroots} identifies the three pair sides and the tally on a lifted slice.
+Appendix~\ref{app:deltashift} uses two separate rows to assemble one partition.
+Appendix~\ref{app:deltaunits} constructs the adaptive partition and preserves the pivot.
+Appendix~\ref{app:deltaentry} keeps unselected zones and gives both children a shared enlarged zone.
+Appendix~\ref{app:deltabeam} defines regularity and a common signal on both rows.
+Appendix~\ref{app:deltamaps} checks separation in the new zones and the carried lists.
+Appendix~\ref{app:deltalist} extracts the spare cells and proves the exact doubled tally.
+Appendix~\ref{app:deltachild} pairs the two insertions with the closed trade.
+Appendix~\ref{app:deltafield} records the two depths and proves the iteration on a whole row.
+Appendix~\ref{app:deltagraft} turns one row into the next and iterates from dimension zero.
+Appendix~\ref{app:deltascore} builds a room retaining every output and applies the power criterion.
+Appendix~\ref{app:deltapatch} chooses an explicit height to guarantee the integer power separation.
+Appendix~\ref{app:deltabook} proves all subunit powers with actual covers in every dimension.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3249,5 +3271,18 @@ Appendix~\ref{app:reefladder} checks the sharper power comparison and constructs
 \input{reefproof.tex}
 \input{reefbound.tex}
 \input{reefladder.tex}
+\input{deltaroots.tex}
+\input{deltashift.tex}
+\input{deltaunits.tex}
+\input{deltaentry.tex}
+\input{deltabeam.tex}
+\input{deltamaps.tex}
+\input{deltalist.tex}
+\input{deltachild.tex}
+\input{deltafield.tex}
+\input{deltagraft.tex}
+\input{deltascore.tex}
+\input{deltapatch.tex}
+\input{deltabook.tex}
 \input{verification.tex}
 \end{document}

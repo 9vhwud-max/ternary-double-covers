@@ -1,0 +1,13 @@
+\section{A complete adaptive binary tree}\label{app:deltagraft}
+
+\begin{lemma}\label{lem:deltagraft}
+For every $h\ge0$ there is a closed trade on a board
+of dimension $2^h-1$, with $2^h$ outputs regular at
+level $h$ and a signal bounded by $h$.
+\end{lemma}
+\begin{proof}
+Start with the unit board and zero signal. Use the
+preceding induction with the whole current list pending.
+With none remaining the finished list itself is the
+next input. The pivot is retained each time.
+\end{proof}

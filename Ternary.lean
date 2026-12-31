@@ -1087,10 +1087,36 @@ import Ternary.ReefCompactEliminate
 import Ternary.ReefProofBetter
 import Ternary.ReefBoundTail
 import Ternary.ReefLadderUpper
+import Ternary.DeltaRootsCopies
+import Ternary.DeltaShiftAnchor
+import Ternary.DeltaUnitsPivot
+import Ternary.DeltaEntryPair
+import Ternary.DeltaBeamSignal
+import Ternary.DeltaMapsLists
+import Ternary.DeltaListCost
+import Ternary.DeltaChildTrade
+import Ternary.DeltaFieldStep
+import Ternary.DeltaGraftInduct
+import Ternary.DeltaScoreRate
+import Ternary.DeltaPatchGap
+import Ternary.DeltaBookCovers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.DeltaBook.near`: the subunit exponent inequalities including ninety-nine hundredths
+* `Ternary.DeltaPatch.gap`: power separation on two hundred fifty-six exponents and eight direct large integers
+* `Ternary.DeltaScore.rate`: the full-arity room parameters through depth two hundred fifty-seven
+* `Ternary.DeltaGraft.trees`: actual adaptive partitions, zones and double tallies through depth three
+* `Ternary.DeltaField.run`: the dimension and row invariants through forty-nine parents
+* `Ternary.DeltaChild.beginAt`: pending and completed sizes through dimension eleven
+* `Ternary.DeltaList.two`: all compatible ordinary and doubled local counts
+* `Ternary.DeltaMaps.retained`: injectivity of depth labels on binary paths
+* `Ternary.DeltaBeam.lifted`: label bounds at twenty levels
+* `Ternary.DeltaEntry.extend`: both retilings over the chosen output
+* `Ternary.DeltaUnits.clash`: alternate tilings around every box through dimension three
+* `Ternary.DeltaShift.first`: independent cyclic reindexings of two slices
+* `Ternary.DeltaRoots.count`: the three sides and lifted slice counts
 * `Ternary.ReefLadder.witnesses`: the strict eighty-seven over one hundred seventy power comparison
 * `Ternary.ReefBound.tail`: the integer comparison underlying the vanishing normalized error
 * `Ternary.ReefProof.covers`: the strict inverse square root improvement by exact power comparison

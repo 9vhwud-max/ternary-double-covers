@@ -1436,6 +1436,151 @@ def _line_grid():
         return t
     return sheets,score
 
+def deltabook():
+    for p in (0,1,2,17,51,87,99,999):
+        h=2**(p+5)
+        for q in (p+1,p+2,2*p+1):
+            assert (h+p+8)*p<=h*q
+            assert (q-p)*(p+1)>=q
+        assert 1000*p<1000*(p+1)
+    print("Appendix AMP: the subunit exponent inequalities including ninety-nine hundredths")
+
+
+def deltapatch():
+    for p in range(256):
+        h=2**(p+5)
+        assert h+2<=2**(p+6) and (h+p+8)*p<=h*(p+1)
+        if p<=7:
+            assert (2**(h+2)*(h+2))**p<=(2**h)**(p+1)
+    print("Appendix AMO: power separation on two hundred fifty-six exponents and eight direct large integers")
+
+
+def deltascore():
+    for h in range(1,257):
+        k,a,f=2**(h+1),2**h,h+2
+        assert k==2*a and 2<=a and f<=k and 2*k*f==4*a*(h+2)
+    print("Appendix AMN: the full-arity room parameters through depth two hundred fifty-seven")
+
+
+def deltagraft():
+    from itertools import product
+    seats=[((),[0])]
+    board=[()]
+    masks=[]
+    sig=[0]
+    for h in range(3):
+        prev=seats
+        seats=[]
+        while prev:
+            p,z=prev.pop()
+            def lift(L):
+                return [((3,)+b,s) for b,s in L]
+            new=list(product(*[(i,7^i) for i in p]))
+            assert new[0]==p
+            i=len(board)
+            sig=sig+[h+1]*i
+            board=[(3,)+b for b in board]+[(4,)+b for b in new]
+            masks=[(3,)+b for b in masks]+[(4,)+b for b in new[1:]]
+            prev=lift(prev)
+            seats=lift(seats)+[((j,)+p,z+[i]) for j in (5,6)]
+        d=len(board[0])
+        assert len(seats)==2**(h+1)==d+1 and len(masks)+len(seats)==len(board)==2**d
+        for b,z in seats:
+            assert [sig[i] for i in z]==list(range(h+2))
+        def region(b):
+            return set(product(*[[j for j in range(3) if a>>j&1] for a in b]))
+        count={x:0 for x in product(range(3),repeat=d)}
+        for b in [board[0]]+[b for b,z in seats]+masks+masks:
+            for x in region(b):count[x]+=1
+        assert set(count.values())=={2}
+        assert len(set().union(*(region(b) for b in board)))==3**d
+        assert sum(map(lambda b:len(region(b)),board))==3**d
+        for b,z in seats:
+            assert region(b)<=set().union(*(region(board[j]) for j in z))
+    print("Appendix AMM: actual adaptive partitions, zones and double tallies through depth three")
+
+
+def deltafield():
+    for n in range(1,50):
+        for j in range(n+1):
+            u,v,d=n-j,2*j,n-1+j
+            assert d+1==u+v and v+2*u==2*n
+    print("Appendix AML: the dimension and row invariants through forty-nine parents")
+
+
+def deltachild():
+    for d in range(12):
+        for k in range(1,2**d+1):
+            for j in (0,2**d-k):
+                m=2**d-j-k
+                assert k-1+j+2+m+(2**d-1)==2**(d+1)
+    print("Appendix AMK: pending and completed sizes through dimension eleven")
+
+
+def deltalist():
+    from itertools import product
+    for a,p,u,v,m,r in product(range(3),repeat=6):
+        if a+p+u+v+2*m!=2 or p+r!=1:continue
+        for i in range(3):
+            assert (i!=2)*(a+u+v+2*m)+((i!=0)+(i!=1))*p+2*(i==2)*r==2
+    print("Appendix AMJ: all compatible ordinary and doubled local counts")
+
+
+def deltamaps():
+    for h in range(8):
+        zones=[[(i,j>>(h-i)) for i in range(h+1)] for j in range(2**h)]
+        assert all(len({i for i,_ in z})==h+1 for z in zones)
+        assert len({z[-1] for z in zones})==2**h
+    print("Appendix AMI: injectivity of depth labels on binary paths")
+
+
+def deltabeam():
+    for h in range(20):
+        for k in range(h+1):
+            f=list(range(k+1))
+            assert len(set(f+[h+1]))==k+2 and k+4<=4*len(f)
+    print("Appendix AMH: label bounds at twenty levels")
+
+
+def deltaentry():
+    for side in (5,6):
+        for i in range(3):
+            for p in range(2):
+                for rest in range(3):
+                    pre=(p+rest)*(i!=2)+p*(i==2)
+                    post=rest*(i!=2)+p*((side>>i&1)+((7^side)>>i&1))
+                    assert pre==post
+    print("Appendix AMG: both retilings over the chosen output")
+
+
+def deltaunits():
+    from itertools import product
+    for n in range(4):
+        for p in product(range(1,7),repeat=n):
+            tiling=list(product(*[(a,7^a) for a in p]))
+            assert len(tiling)==2**n and tiling[0]==p
+            for x in product(range(3),repeat=n):
+                assert sum(all(a>>i&1 for a,i in zip(b,x)) for b in tiling)==1
+    print("Appendix AMF: alternate tilings around every box through dimension three")
+
+
+def deltashift():
+    for k in range(1,16):
+        for shift in range(k):
+            for x in range(k):
+                assert sum((j+shift)%k==x for j in range(k))==1
+    print("Appendix AME: independent cyclic reindexings of two slices")
+
+
+def deltaroots():
+    for i in range(3):
+        a,b,c,d=(int(i!=j) for j in (2,0,1,2))
+        assert b+c==a+2*(1-d)
+        for x in range(8):
+            assert a*x+(1-a)*x==x
+    print("Appendix AMD: the three sides and lifted slice counts")
+
+
 def reefladder():
     k=5**512//2
     a=k//2
@@ -21923,6 +22068,19 @@ if __name__ == "__main__":
     reefproof()
     reefbound()
     reefladder()
+    deltaroots()
+    deltashift()
+    deltaunits()
+    deltaentry()
+    deltabeam()
+    deltamaps()
+    deltalist()
+    deltachild()
+    deltafield()
+    deltagraft()
+    deltascore()
+    deltapatch()
+    deltabook()
     linnet()
     kestrel()
     sora()

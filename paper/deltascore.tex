@@ -1,0 +1,21 @@
+\clearpage
+\section{A logarithmic alphabet at full arity}\label{app:deltascore}
+
+\begin{theorem}\label{thm:deltascore}
+There is a room with $k=2^h$ outputs, empty remainder
+and signal alphabet $F=h+1$. For $h\ge1$ the choice
+\[
+        k=2^{h+1},\qquad A=2^h,\qquad F=h+2
+\]
+therefore gives the uniform power bound whenever
+$(2kF)^p\le A^q$.
+\end{theorem}
+\begin{proof}
+Use the entire regular list, without trimming.
+The unique zero, injectivity on each zone, and the
+closed trade give the room. For the shifted parameters,
+$2\le A$, $k=2A$, and $F\le k$ by $h+1\le2^h$ with
+the index shifted. Apply the general power criterion
+of Lemma~\ref{lem:reefcompact}, using the matching,
+coloring and packing steps as in Theorem~\ref{thm:reefladder}.
+\end{proof}

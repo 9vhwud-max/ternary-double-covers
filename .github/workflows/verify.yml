@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16899
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16924
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3339,8 +3339,39 @@ jobs:
           grep -Fxq "'Ternary.ReefTest.batch' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.ReefWindow.begin' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.ReefWindow.update' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20217
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20217
+          grep -Fxq "'Ternary.DeltaBeam.left' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaBeam.right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaBeam.clear' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaBeam.bound' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaBeam.lifted' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaChild.beginAt' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaEntry.carry' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaGraft.seed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaGraft.start' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaGraft.finish' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.DeltaMaps.length' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaMaps.live' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaMaps.retained' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.read' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.complement' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.branch' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaRoots.slice' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaShift.tile' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaShift.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaShift.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.DeltaShift.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaShift.joined' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.keep' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.openCell' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.pivot' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.rows' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.distinct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.DeltaUnits.clash' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20273
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20273
 
   independent-checks:
     runs-on: ubuntu-latest

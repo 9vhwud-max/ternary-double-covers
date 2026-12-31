@@ -1,0 +1,17 @@
+\section{A depth for any prescribed power}\label{app:deltapatch}
+
+\begin{lemma}\label{lem:deltapatch}
+For integers $0\le p<q$ take $h=2^{p+5}$ and the
+shifted parameters of Theorem~\ref{thm:deltascore}.
+Then $(2kF)^p\le A^q$.
+\end{lemma}
+\begin{proof}
+The elementary estimate $p(p+8)\le 2^{p+5}$ follows
+by induction: the increment $2p+9$ is at most the
+previous right side (check $p=0,1$ separately and use
+$2p+9\le p(p+8)$ for $p\ge2$). Since $h+2\le 2^{p+6}$,
+\[
+    (2kF)^p\le 2^{(h+p+8)p}
+       \le 2^{h(p+1)}\le 2^{hq}.
+\]
+\end{proof}

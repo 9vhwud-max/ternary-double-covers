@@ -1,0 +1,19 @@
+\clearpage
+\section{An exact identity for the mask list}\label{app:deltalist}
+
+\begin{lemma}\label{lem:deltalist}
+Write the old identity as $a+p+U+V+2M=2$, where
+$a$ denotes the root box. Suppose the number of outputs
+including $p$, plus the number of masks, is $2^d$.
+With $p+R=1$ the fresh tiling, the new masks are
+$I\times M$ and $J\times R$.
+\end{lemma}
+\begin{proof}
+Together with $I\times a$, the lifted lists and
+both children, the new tally is
+\[
+ I(a+p+U+V+2M)+2J(p+R)=2.
+\]
+There is one extra output and $2^d-1$ extra masks,
+so the new count excluding the root is exactly $2^{d+1}$.
+\end{proof}

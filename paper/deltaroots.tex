@@ -1,0 +1,25 @@
+\clearpage
+\section{Changing the tiling on the second slice}\label{app:deltaroots}
+
+The matching and coloring arguments need one small
+alphabet which separates the keys \emph{inside each zone}.
+They do not require a product partition. We exploit this
+freedom to replace the multiplicative growth of zone sizes
+by an increase of exactly one per level. In this and the
+following appendices a board in dimension $d$ is a partition
+into $2^d$ proper boxes indexed by its keys. A zone of an
+output box is a set of keys whose union can be repartitioned
+into the same number of proper boxes, one of them the output.
+
+\begin{lemma}\label{lem:deltaroots}
+Put $I=\{0,1\}$, $J=\{2\}$, $I_0=\{1,2\}$ and
+$I_1=\{0,2\}$. With sets denoting indicators we have
+\[
+    I+J=1,\qquad I_0+I_1=I+2J,\qquad I_b+I_b^c=I+J.
+\]
+Prepending any one side to a list preserves its length and
+multiplies the tally by the indicator of that side.
+\end{lemma}
+\begin{proof}
+Check the three letters and sum the product formula for the hits.
+\end{proof}

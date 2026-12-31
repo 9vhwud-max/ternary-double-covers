@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[对任意固定 $\varepsilon>0$，上界改进为 $2^n(1+O_\varepsilon(n^{-1+\varepsilon}))$](Ternary/DeltaBookCovers.lean)**。新坐标的两片[采用不同的分割](Ternary/DeltaUnitsFloor.lean)，每次分枝[只增加一个支撑格](Ternary/DeltaEntryPair.lean)。因此 $2^h$ 个输出共用[仅有 $h+1$ 个值的信号](Ternary/DeltaScoreRoom.lean)。Lean 证明对任意整数 $0\le p<q$，存在常数 $C_{p,q}>0$，使每个维数 $n$ 都有一份 $2^n+e$ 盒的精确双覆盖，满足 $n^p e^q\le C_{p,q}(2^n)^q$。[论文](paper/deltabook.tex)中的常数依赖指数，不包含端点 $1$，也不是最小盒数的下界。
+
 **[任意维上界：相对超额为 $O(n^{-87/170})$](Ternary/ReefLadderUpper.lean)**。存在固定常数 $C>0$，每个维数 $n$ 都有一份恰含 $2^n+e$ 个盒子的精确双覆盖，满足 $n^{87}e^{170}\le C(2^n)^{170}$。指数 $87/170>1/2$。由[五叉重铺](Ternary/ForkKernelZones.lean)、[多根匹配](Ternary/GroveRuleHalf.lean)和[不交着色](Ternary/ReefPairTree.lean)选出同一混合覆盖，在每次升阶时[反复使用](Ternary/ReefNoticeImprove.lean)，填满[全部维数](Ternary/ReefMatrixLadder.lean)。常数很大，原显式 $125/\sqrt n$ 界仍有用途。这个存在性结论不蕴含原下界。
 
 **[不同根的冲突可用三个余数排除](Ternary/ReefPairTree.lean)**：第一增量能确定辅助高度增量，故[不同子块的编号区间互不相交](Ternary/ReefPulseMixed.lean)。只需 $N(kF)^h$ 色就能使同色根的预留区全部不交，其中 $N$ 与层数无关。选一个颜色类，[同一实际混合覆盖](Ternary/ReefPiecesCovers.lean)的普通盒数为 $b+r$、掩码数为 $2^d-r$，并且 $A^h b\le 2r$、$2^d\le 2N(2F)^h r$。
@@ -129,6 +131,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 相对超额的指数可以任意接近一（[附录 AMP](paper/deltabook.tex)）
+
+[每一对整数 $0\le p<q$](Ternary/DeltaBookPowers.lean) 都能取固定常数 $C_{p,q}$，使每个 $n$ 都有[实际双覆盖](Ternary/DeltaBookCovers.lean)，盒数 $2^n+e$ 满足 $n^p e^q\le C_{p,q}(2^n)^q$。这不是对所有覆盖的下界，也没有给出端点指数一。
+
+## 按目标指数选固定深度（[附录 AMO](paper/deltapatch.tex)）
+
+给定 $0\le p<q$，[取 $h=2^{p+5}$](Ternary/DeltaPatchHeight.lean)，利用 $p(p+8)\le h$ [比较增长与费用的整数幂](Ternary/DeltaPatchGap.lean)。深度与最终维数无关。
+
+## 全部保留，信号只需对数大小（[附录 AMN](paper/deltascore.tex)）
+
+[完整保留 $2^h$ 个输出](Ternary/DeltaScoreRoom.lean)，每个区有 $h+1$ 个键，信号只需 $h+1$ 个值。将整个块[代入通用幂判据](Ternary/DeltaScoreRate.lean)，不再需要筛掉昂贵输出。
+
+## 从零维长出整树（[附录 AMM](paper/deltagraft.tex)）
+
+[上一排的结果全部进入下一排](Ternary/DeltaGraftUniform.lean)。从单个键出发，[深度 $h$ 的整树](Ternary/DeltaGraftInduct.lean)有 $2^h$ 个输出，维数恰好为 $2^h-1$。
+
+## 一整排同时换层（[附录 AML](paper/deltafield.tex)）
+
+保持[前后两个深度](Ternary/DeltaFieldState.lean)的区长与信号条件，反复执行 $(u+1,v)\mapsto(u,v+2)$。[整排完成](Ternary/DeltaFieldStep.lean)时输出总数仍为维数加一。
+
+## 插入一对子盒（[附录 AMK](paper/deltachild.tex)）
+
+[完成列表增加两项](Ternary/DeltaChildTwins.lean)，待处理列表减少一项。[整次替换](Ternary/DeltaChildTrade.lean)同时使用两个子盒，而解码时每个区独立重铺。
+
+## 补集掩码的精确费用（[附录 AMJ](paper/deltalist.tex)）
+
+在新片中[取出指定盒子](Ternary/DeltaListReserve.lean)后，余下的 $2^d-1$ 格作掩码。配合新增的一个普通盒，[点覆盖数和总价同时正确](Ternary/DeltaListCost.lean)。
+
+## 沿分枝递推（[附录 AMI](paper/deltamaps.tex)）
+
+新加入的键严格大于原区上所有标号，故[两个子区都保持单射](Ternary/DeltaMapsNew.lean)。[其他列表逐项保留](Ternary/DeltaMapsLists.lean)。
+
+## 信号无需区分整个新片（[附录 AMH](paper/deltabeam.tex)）
+
+[深度 $h$ 的区内信号](Ternary/DeltaBeamRegular.lean)取遍 $0$ 到 $h$。[第二片统一标 $h+1$](Ternary/DeltaBeamSignal.lean)，既不新增零点，也不干扰旧区。
+
+## 每次只增加一个格子（[附录 AMG](paper/deltaentry.tex)）
+
+[其他支撑区直接抬升](Ternary/DeltaEntryCarry.lean)，当前盒子的[两个子盒共用同一新区](Ternary/DeltaEntryPair.lean)，大小从 $r$ 变为 $r+1$。子盒各自可以通过重铺取出，不要求同时取出。
+
+## 保留指定键（[附录 AMF](paper/deltaunits.tex)）
+
+[主片沿用旧分割，另一片重新选分割](Ternary/DeltaUnitsFloor.lean)。随后[指定键仍可换入任意给定盒子](Ternary/DeltaUnitsPivot.lean)，并不要求两次选用相同的分割。
+
+## 同一个键集上的两行（[附录 AME](paper/deltashift.tex)）
+
+[两行用相同的编号范围](Ternary/DeltaShiftRows.lean)，但可以各自选择盒子。首坐标取互补侧，便是[一次覆盖的分割](Ternary/DeltaShiftAnchor.lean)。
+
+## 两片可以不同（[附录 AMD](paper/deltaroots.tex)）
+
+在[三个双元素侧](Ternary/DeltaRootsFaces.lean)上核对恒等式，再把任意旧列表[放到指定切片](Ternary/DeltaRootsCopies.lean)。
 
 ## 相对误差指数提高到 $87/170$（[附录 AMC](paper/reefladder.tex)）
 
@@ -5335,7 +5389,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20217 个声明的公理依赖。16899 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1463 个仅用 `propext`，12 个仅用 `Quot.sound`，748 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20273 个声明的公理依赖。16924 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，835 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1474 个仅用 `propext`，12 个仅用 `Quot.sound`，750 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5362,6 +5416,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AMP](paper/deltabook.tex) proves [all subunit powers](Ternary/DeltaBookPowers.lean) with [actual covers in every dimension](Ternary/DeltaBookCovers.lean).
+
+[Appendix AMO](paper/deltapatch.tex) chooses [an explicit height](Ternary/DeltaPatchHeight.lean) to guarantee [the integer power separation](Ternary/DeltaPatchGap.lean).
+
+[Appendix AMN](paper/deltascore.tex) builds [a room retaining every output](Ternary/DeltaScoreRoom.lean) and [applies the power criterion](Ternary/DeltaScoreRate.lean).
+
+[Appendix AMM](paper/deltagraft.tex) turns [one row into the next](Ternary/DeltaGraftUniform.lean) and [iterates from dimension zero](Ternary/DeltaGraftInduct.lean).
+
+[Appendix AML](paper/deltafield.tex) records [the two depths](Ternary/DeltaFieldState.lean) and proves [the iteration on a whole row](Ternary/DeltaFieldStep.lean).
+
+[Appendix AMK](paper/deltachild.tex) pairs [the two insertions](Ternary/DeltaChildTwins.lean) with [the closed trade](Ternary/DeltaChildTrade.lean).
+
+[Appendix AMJ](paper/deltalist.tex) extracts [the spare cells](Ternary/DeltaListReserve.lean) and proves [the exact doubled tally](Ternary/DeltaListCost.lean).
+
+[Appendix AMI](paper/deltamaps.tex) checks [separation in the new zones](Ternary/DeltaMapsNew.lean) and [the carried lists](Ternary/DeltaMapsLists.lean).
+
+[Appendix AMH](paper/deltabeam.tex) defines [regularity](Ternary/DeltaBeamRegular.lean) and [a common signal on both rows](Ternary/DeltaBeamSignal.lean).
+
+[Appendix AMG](paper/deltaentry.tex) keeps [unselected zones](Ternary/DeltaEntryCarry.lean) and gives both children [a shared enlarged zone](Ternary/DeltaEntryPair.lean).
+
+[Appendix AMF](paper/deltaunits.tex) constructs [the adaptive partition](Ternary/DeltaUnitsFloor.lean) and preserves [the pivot](Ternary/DeltaUnitsPivot.lean).
+
+[Appendix AME](paper/deltashift.tex) uses [two separate rows](Ternary/DeltaShiftRows.lean) to [assemble one partition](Ternary/DeltaShiftAnchor.lean).
+
+[Appendix AMD](paper/deltaroots.tex) identifies [the three pair sides](Ternary/DeltaRootsFaces.lean) and [the tally on a lifted slice](Ternary/DeltaRootsCopies.lean).
 
 [Appendix AMC](paper/reefladder.tex) checks [the sharper power comparison](Ternary/ReefLadderExact.lean) and constructs [actual double-cover witnesses](Ternary/ReefLadderUpper.lean).
 

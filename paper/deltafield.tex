@@ -1,0 +1,14 @@
+\section{Completing a row of arbitrary size}\label{app:deltafield}
+
+\begin{lemma}\label{lem:deltafield}
+If $u$ level-$h$ outputs remain and $v$ are finished
+at level $h+1$, all $u$ can be processed, giving $v+2u$
+finished outputs. The number of outputs stays equal to
+the dimension plus one if it was so initially.
+\end{lemma}
+\begin{proof}
+Use the pivot for each successive head, not just for
+the first. The update $(u+1,v,d)\mapsto(u,v+2,d+1)$
+preserves the stated invariant. The signal cap $h+1$
+covers both lists throughout.
+\end{proof}

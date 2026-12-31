@@ -1,0 +1,28 @@
+\section{Relative excess with every power below one}\label{app:deltabook}
+
+\begin{theorem}\label{thm:deltabook}
+For every pair of integers $0\le p<q$ there is a
+constant $C_{p,q}>0$ such that for every $n\ge0$ an
+exact double cover by $2^n+e$ proper boxes exists with
+$e\ge0$ and
+\[
+              n^p e^q\le C_{p,q}(2^n)^q .
+\]
+Consequently, for each fixed $\varepsilon>0$,
+\[
+          f(n)\le 2^n\big(1+O_\varepsilon(n^{-1+\varepsilon})\big).
+\]
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:deltascore} at the depth in
+Appendix~\ref{app:deltapatch}. The uniform power
+criterion supplies the list in each dimension. The
+integer inequality, including existence of the lists,
+is the Lean statement. For the displayed asymptotic
+notation take $q=p+1$ with $1/q\le\varepsilon$ and
+take $q$th roots for $n\ge1$.
+\end{proof}
+
+The constant may grow rapidly with the requested
+power. The argument does not give the endpoint $1$,
+nor does it prove the conjectured lower bound.
