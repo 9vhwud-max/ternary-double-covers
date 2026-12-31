@@ -1,0 +1,24 @@
+\clearpage
+\section{A uniform decrease until the target is reached}\label{app:reefsignal}
+
+Write $U=2^n$ for the partition size of a current
+cover of size $U+e$. For a mixed cover in dimension
+$d$ write $T=2^d$, $c=T-r$. Use an ordinary partition
+of size $U$ on each of its $b+r$ ordinary occurrences
+and the current double cover on each of its $c$ masks.
+This gives a double cover of size $UT+e'$ where
+$e'=ce+bU$.
+
+\begin{lemma}\label{lem:reefsignal}
+Suppose $Gb\le2r$ and $T\le2Lr$. If $Ge\le4U$,
+then $Ge'\le4UT$. If $Ge\ge4U$, then
+\[
+                         LGe'+UT\le T LGe.
+\]
+\end{lemma}
+\begin{proof}
+In the first case $Ge'=cGe+GbU\le4cU+2rU$.
+In the second case
+$TGe-Ge'=rGe-GbU\ge2rU$. Multiply by $L$
+and use $2Lr\ge T$.
+\end{proof}

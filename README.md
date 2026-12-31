@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意维上界：相对超额为 $O(n^{-87/170})$](Ternary/ReefLadderUpper.lean)**。存在固定常数 $C>0$，每个维数 $n$ 都有一份恰含 $2^n+e$ 个盒子的精确双覆盖，满足 $n^{87}e^{170}\le C(2^n)^{170}$。指数 $87/170>1/2$。由[五叉重铺](Ternary/ForkKernelZones.lean)、[多根匹配](Ternary/GroveRuleHalf.lean)和[不交着色](Ternary/ReefPairTree.lean)选出同一混合覆盖，在每次升阶时[反复使用](Ternary/ReefNoticeImprove.lean)，填满[全部维数](Ternary/ReefMatrixLadder.lean)。常数很大，原显式 $125/\sqrt n$ 界仍有用途。这个存在性结论不蕴含原下界。
+
 **[不同根的冲突可用三个余数排除](Ternary/ReefPairTree.lean)**：第一增量能确定辅助高度增量，故[不同子块的编号区间互不相交](Ternary/ReefPulseMixed.lean)。只需 $N(kF)^h$ 色就能使同色根的预留区全部不交，其中 $N$ 与层数无关。选一个颜色类，[同一实际混合覆盖](Ternary/ReefPiecesCovers.lean)的普通盒数为 $b+r$、掩码数为 $2^d-r$，并且 $A^h b\le 2r$、$2^d\le 2N(2F)^h r$。
 
 **[平均输出与维数的联合估计](Ternary/BraidHoldDimension.lean)**：在已有交换中替换一个活盒，[只需它的支撑区](Ternary/BraidRoomOpen.lean)，不必预留整个板。每个待续位置按下一层的平均输出计值，[逐次接入独立块](Ternary/BraidKeysAverage.lean)时平均计值不降。$h$ 层后实际平均输出至少为 $A^h$，所需维数至多 $d_0(k^h-1)$。不同根之间尚须另选不交子族。
@@ -127,6 +129,42 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 相对误差指数提高到 $87/170$（[附录 AMC](paper/reefladder.tex)）
+
+仍取原来的 512 层五叉块，按实际维数增长率[精确比较整数幂](Ternary/ReefLadderExact.lean)，得到[实际双覆盖](Ternary/ReefLadderUpper.lean)：$n^{87}e^{170}\le C(2^n)^{170}$。常数很大，不能据此声称小维数也改善。
+
+## 严格优于任意固定的平方根常数（[附录 AMB](paper/reefbound.tex)）
+
+[整数幂比较](Ternary/ReefBoundPower.lean)给出：任意正整数 $L$，充分大维数都可实现[满足 $Lne^2<4^n$ 的双覆盖](Ternary/ReefBoundTail.lean)。
+
+## 打破平方根倒数的相对误差指数（[附录 AMA](paper/reefproof.tex)）
+
+由[单根判据](Ternary/ReefProofCriterion.lean)得到[无条件上界](Ternary/ReefProofBetter.lean)：存在固定常数 $C$，每个维数都能实现 $2^n+e$ 个盒子，且 $n^{51}e^{100}\le C(2^n)^{100}$。
+
+## 消去层数，得到任意有理指数的条件式（[附录 ALZ](paper/reefcompact.tex)）
+
+当 $W^p\le A^q$ 时，[选取适当层数](Ternary/ReefCompactSelect.lean)，仅用整数乘方就能[消去层数](Ternary/ReefCompactEliminate.lean)，覆盖全部维数。
+
+## 不需要维数整除条件（[附录 ALY](paper/reefmatrix.tex)）
+
+先从给定维数减掉[本次真实消耗的维数](Ternary/ReefMatrixLadder.lean)，归纳后再加回来。用[连续的几何区间](Ternary/ReefMatrixLocate.lean)处理全部维数。
+
+## 维数增长的完整预算（[附录 ALX](paper/reeftest.tex)）
+
+令 $W=2kF$，把[整批新增维数](Ternary/ReefTestBudget.lean)控制在新预算的一半以内。剩下的维数[足够从上一层起步](Ternary/ReefTestScale.lean)。
+
+## 同一个混合覆盖反复使用即可升一级（[附录 ALW](paper/reefnotice.tex)）
+
+[叠加 $4AL$ 份](Ternary/ReefNoticeRepeat.lean)使目标分母从 $A^h$ 提升至 $A^{h+1}$。任意维数都有[零层初值](Ternary/ReefNoticeImprove.lean)。
+
+## 逐次拼接直至达标（[附录 ALV](paper/reefwindow.tex)）
+
+在[两个条件之一](Ternary/ReefWindowAccount.lean)下维持归纳。每一步都给出[实际双覆盖](Ternary/ReefWindowMove.lean)，不是只更新数值上界。
+
+## 目标以下保持，目标以上至少下降一个单位（[附录 ALU](paper/reefsignal.tex)）
+
+[普通盒附加费用](Ternary/ReefSignalStable.lean)和掩码减少量共同决定下一步。[高于目标时的统一下降](Ternary/ReefSignalDrop.lean)避免逐次估计几何级数。
 
 ## 每个高度都有实际混合覆盖（[附录 ALT](paper/reefpieces.tex)）
 
@@ -5297,7 +5335,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20183 个声明的公理依赖。16879 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，268 个仅用 `propext` 和 `Classical.choice`，1460 个仅用 `propext`，12 个仅用 `Quot.sound`，747 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20217 个声明的公理依赖。16899 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1463 个仅用 `propext`，12 个仅用 `Quot.sound`，748 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5324,6 +5362,24 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AMC](paper/reefladder.tex) checks [the sharper power comparison](Ternary/ReefLadderExact.lean) and constructs [actual double-cover witnesses](Ternary/ReefLadderUpper.lean).
+
+[Appendix AMB](paper/reefbound.tex) converts [the power bound](Ternary/ReefBoundPower.lean) into [vanishing normalized square excess](Ternary/ReefBoundTail.lean).
+
+[Appendix AMA](paper/reefproof.tex) proves [a room criterion](Ternary/ReefProofCriterion.lean) and [an exponent greater than one half](Ternary/ReefProofBetter.lean).
+
+[Appendix ALZ](paper/reefcompact.tex) selects [a height](Ternary/ReefCompactSelect.lean) and [eliminates it by integer powers](Ternary/ReefCompactEliminate.lean).
+
+[Appendix ALY](paper/reefmatrix.tex) proves [all dimensions above each threshold](Ternary/ReefMatrixLadder.lean) and [geometric bracketing](Ternary/ReefMatrixLocate.lean).
+
+[Appendix ALX](paper/reeftest.tex) bounds [the cost of repetition](Ternary/ReefTestBudget.lean) and [preserves the preceding scale](Ternary/ReefTestScale.lean).
+
+[Appendix ALW](paper/reefnotice.tex) repeats [one mixed cover](Ternary/ReefNoticeRepeat.lean) to prove [a one-level improvement](Ternary/ReefNoticeImprove.lean).
+
+[Appendix ALV](paper/reefwindow.tex) maintains [a two-case account](Ternary/ReefWindowAccount.lean) for [actual double covers](Ternary/ReefWindowMove.lean).
+
+[Appendix ALU](paper/reefsignal.tex) proves [stability at the target](Ternary/ReefSignalStable.lean) and [uniform descent above it](Ternary/ReefSignalDrop.lean).
 
 [Appendix ALT](paper/reefpieces.tex) factors [the palette bound](Ternary/ReefPiecesPrice.lean) to obtain [an actual mixed cover at every height](Ternary/ReefPiecesCovers.lean).
 

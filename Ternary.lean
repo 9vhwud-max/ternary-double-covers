@@ -1078,10 +1078,28 @@ import Ternary.ReefLabelsValid
 import Ternary.ReefQuotaClass
 import Ternary.ReefNumberYield
 import Ternary.ReefPiecesCovers
+import Ternary.ReefSignalDrop
+import Ternary.ReefWindowMove
+import Ternary.ReefNoticeImprove
+import Ternary.ReefTestScale
+import Ternary.ReefMatrixLocate
+import Ternary.ReefCompactEliminate
+import Ternary.ReefProofBetter
+import Ternary.ReefBoundTail
+import Ternary.ReefLadderUpper
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.ReefLadder.witnesses`: the strict eighty-seven over one hundred seventy power comparison
+* `Ternary.ReefBound.tail`: the integer comparison underlying the vanishing normalized error
+* `Ternary.ReefProof.covers`: the strict inverse square root improvement by exact power comparison
+* `Ternary.ReefCompact.envelope`: elimination of height across admissible rational powers
+* `Ternary.ReefMatrix.locate`: geometric interval placement for dimensions below one hundred fifty
+* `Ternary.ReefTest.amount`: complete dimension budgets over six successive levels
+* `Ternary.ReefNotice.first`: dimension and power updates over full batches
+* `Ternary.ReefWindow.finish`: two-case accounts through complete repetition batches
+* `Ternary.ReefSignal.step`: exact single-step inequalities on four powers of two
 * `Ternary.ReefPieces.feasible`: palette factorization through height eight
 * `Ternary.ReefNumber.priced`: all assignments of four nonuniform gains to four small palettes
 * `Ternary.ReefQuota.choose`: mixed cover sizes with up to five selected roots

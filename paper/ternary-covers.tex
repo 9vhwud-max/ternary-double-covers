@@ -41,10 +41,12 @@ $f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
 in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
 \[
  \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
- \qquad f(d)\le (1+125/\sqrt d)\,2^d\quad(d\ge1).
+ \qquad f(d)\le 2^d\big(1+O(d^{-87/170})\big).
 \]
-The upper bound uses a branching construction with disjoint
-reserved cells. We also classify the minimizers invariant under
+The second estimate improves the exponent $1/2$.
+It uses a five-way substitution, a matching of physical
+slices, and a coloring of reserves by three residues.
+We also classify the minimizers invariant under
 all coordinate permutations for $d\ge6$ and give a two-column
 test that implies the strict lower bound in every dimension.
 The proofs, including the finite cases, are formalized in Lean~4.
@@ -53,9 +55,10 @@ The unrestricted inequality $f(d)\ge2^d$ remains open.
 
 \section*{Guide to the results}
 \paragraph{Constructions and finite dimensions.}
-We grow two branches from one ordinary box and use two residues
-to keep the cells needed by different trees disjoint. For
-$d\ge2^{26}$ this improves strictly on every variable-width
+Our five-way construction gives the asymptotic estimate
+above (Theorem~\ref{thm:reefladder}). The binary construction
+gives the explicit $f(d)\le(1+125/\sqrt d)\,2^d$ for $d\ge1$.
+For $d\ge2^{26}$ it improves strictly on every variable-width
 cycle schedule considered here. We obtain $f(4)=21$, $f(5)=41$ and lower bounds
 $79,148,277,519,974,1832,3454$ in dimensions six through twelve.
 There are fourteen equivalence classes of four-dimensional
@@ -228,6 +231,11 @@ residues suffice to recover the origin, giving
 $N(kF)^h$ colors (Theorem~\ref{thm:reefpair}) and
 one mixed cover meeting both operating bounds
 (Theorem~\ref{thm:reefpieces}).
+\par\noindent\textbf{Power improvement.}
+Repeating the same mixed cover throughout a change of
+scale controls the overhead in every dimension, not just
+at selected heights. The full integer bound is in
+Theorem~\ref{thm:reefladder}.
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2566,6 +2574,15 @@ Appendix~\ref{app:reeflabels} maps the colored family to valid packing data.
 Appendix~\ref{app:reefquota} proves compatibility with the packing test and realizability of each class.
 Appendix~\ref{app:reefnumber} selects one class by its net gain and obtains two simultaneous prices.
 Appendix~\ref{app:reefpieces} factors the palette bound to obtain an actual mixed cover at every height.
+Appendix~\ref{app:reefsignal} proves stability at the target and uniform descent above it.
+Appendix~\ref{app:reefwindow} maintains a two-case account for actual double covers.
+Appendix~\ref{app:reefnotice} repeats one mixed cover to prove a one-level improvement.
+Appendix~\ref{app:reeftest} bounds the cost of repetition and preserves the preceding scale.
+Appendix~\ref{app:reefmatrix} proves all dimensions above each threshold and geometric bracketing.
+Appendix~\ref{app:reefcompact} selects a height and eliminates it by integer powers.
+Appendix~\ref{app:reefproof} proves a room criterion and an exponent greater than one half.
+Appendix~\ref{app:reefbound} converts the power bound into vanishing normalized square excess.
+Appendix~\ref{app:reefladder} checks the sharper power comparison and constructs actual double-cover witnesses.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3220,5 +3237,17 @@ Appendix~\ref{app:reefpieces} factors the palette bound to obtain an actual mixe
 \input{reefquota.tex}
 \input{reefnumber.tex}
 \input{reefpieces.tex}
+\input{reefsignal.tex}
+\input{reefwindow.tex}
+\input{reefnotice.tex}
+\input{reeftest.tex}
+\input{reefmatrix.tex}
+\input{reefcompact.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AM\Alph{section}}
+\renewcommand{\theHsection}{extAM.\arabic{section}}
+\input{reefproof.tex}
+\input{reefbound.tex}
+\input{reefladder.tex}
 \input{verification.tex}
 \end{document}

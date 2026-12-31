@@ -1,0 +1,18 @@
+\section{No gaps between dimensions}\label{app:reefmatrix}
+
+\begin{lemma}\label{lem:reefmatrix}
+For every $n\ge C_0W^h$ there is a cover of size
+$2^n+e$ with $A^h e\le4\cdot2^n$. Every $n$ is
+either less than $C_0$ or lies in an interval
+$[C_0W^h,C_0W^{h+1})$.
+\end{lemma}
+\begin{proof}
+Induct on $h$, allowing arbitrary $n$ above the
+threshold. For the step subtract the actual batch
+dimension from $n$. By Lemma~\ref{lem:reeftest} the
+remainder meets the preceding threshold. Apply
+induction, then Lemma~\ref{lem:reefnotice} to return
+to exactly $n$. The intervals are consecutive and
+their endpoints increase strictly; the formal proof
+locates the interval by induction on $n$.
+\end{proof}

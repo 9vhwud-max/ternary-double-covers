@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16879
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16899
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3325,8 +3325,22 @@ jobs:
           grep -Fxq "'Ternary.ReefSlots.left' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.ReefSlots.reverse' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.ReefSlots.resolve' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20183
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20183
+          grep -Fxq "'Ternary.ReefBound.lift' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefBound.comparison' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefCompact.eliminate' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefCompact.power' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefLadder.strict' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ReefSignal.rate' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefSignal.step' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefSignal.stable' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefSignal.drop' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefTest.positive' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefTest.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefTest.batch' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefWindow.begin' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefWindow.update' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20217
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20217
 
   independent-checks:
     runs-on: ubuntu-latest

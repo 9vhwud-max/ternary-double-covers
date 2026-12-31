@@ -1436,6 +1436,99 @@ def _line_grid():
         return t
     return sheets,score
 
+def reefladder():
+    k=5**512//2
+    a=k//2
+    f=4*(2*23**512//5**512+1)+1
+    assert (2*k*f)**87<a**170
+    assert 2*87>170 and 87*100>51*170
+    print("Appendix AMC: the strict eighty-seven over one hundred seventy power comparison")
+
+
+def reefbound():
+    for l in range(1,6):
+        for c in range(1,8):
+            n=l**50*c+1
+            assert l**50*c<n
+            for e in range(4):
+                assert n*(l*n*e**2)**50==l**50*n**51*e**100
+    print("Appendix AMB: the integer comparison underlying the vanishing normalized error")
+
+
+def reefproof():
+    k=5**512//2
+    a=k//2
+    f=4*(2*23**512//5**512+1)+1
+    assert (2*k*f)**51<=(8*k*f)**51<=a**100
+    assert 2*51>100
+    print("Appendix AMA: the strict inverse square root improvement by exact power comparison")
+
+
+def reefcompact():
+    from itertools import product
+    for a,w,p,q in product(range(2,8),range(2,10),range(1,6),range(1,7)):
+        if w**p<=a**q:
+            for h in range(6):
+                n=3*w**(h+1)
+                t=a**h
+                e=4
+                assert n**p*e**q<=(3*w)**p*4**q*t**q
+    print("Appendix ALZ: elimination of height across admissible rational powers")
+
+
+def reefmatrix():
+    from itertools import product
+    for n,c,w in product(range(150),range(1,10),range(2,10)):
+        good=[h for h in range(9) if c*w**h<=n<c*w**(h+1)]
+        assert len(good)==int(n>=c)
+    print("Appendix ALY: geometric interval placement for dimensions below one hundred fifty")
+
+
+def reeftest():
+    from itertools import product
+    for a,f,d,n in product(range(1,5),repeat=4):
+        k,w=2*a,4*a*f
+        c=8*a*n*d+1
+        for h in range(6):
+            batch=4*a*n*(2*f)**(h+1)*d*k**(h+1)
+            assert c*w**h+batch<=c*w**(h+1)
+    print("Appendix ALX: complete dimension budgets over six successive levels")
+
+
+def reefnotice():
+    from itertools import product
+    for n,a,l,d in product(range(6),range(2,6),range(1,6),range(4)):
+        m=4*a*l
+        assert 2**n*(2**d)**m==2**(n+m*d)
+    print("Appendix ALW: dimension and power updates over full batches")
+
+
+def reefwindow():
+    for T in (2,4,8):
+        for G in range(1,7):
+            for A in range(2,5):
+                L=T//2
+                m=4*A*L
+                U,e=G,4*A
+                for j in range(m+1):
+                    assert G*e<=4*U or L*G*e+j*U<=m*U
+                    if j<m: U,e=U*T,(T-1)*e+(2//G)*U
+                assert G*e<=4*U
+    print("Appendix ALV: two-case accounts through complete repetition batches")
+
+
+def reefsignal():
+    from itertools import product
+    for T,U,G,L in product((1,2,4,8),repeat=4):
+        for r in range(1,T+1):
+            if T>2*L*r: continue
+            for b,e in product(range(2*r//G+1),range(2*U+1)):
+                v=(T-r)*e+b*U
+                if G*e<=4*U: assert G*v<=4*U*T
+                if G*e>=4*U: assert L*G*v+U*T<=T*L*G*e
+    print("Appendix ALU: exact single-step inequalities on four powers of two")
+
+
 def reefpieces():
     from itertools import product
     for a,f,n in product(range(1,8),repeat=3):
@@ -21821,6 +21914,15 @@ if __name__ == "__main__":
     reefquota()
     reefnumber()
     reefpieces()
+    reefsignal()
+    reefwindow()
+    reefnotice()
+    reeftest()
+    reefmatrix()
+    reefcompact()
+    reefproof()
+    reefbound()
+    reefladder()
     linnet()
     kestrel()
     sora()

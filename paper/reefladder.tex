@@ -1,0 +1,29 @@
+\section{A sharper exponent from the same five-way construction}\label{app:reefladder}
+
+\begin{theorem}\label{thm:reefladder}
+There is an absolute constant $C>0$ such that every
+$n\ge0$ admits a list of $2^n+e$ proper boxes covering
+each point of the ternary cube exactly twice with
+\[
+                n^{87}e^{170}\le C(2^n)^{170}.
+\]
+In particular $f(n)\le 2^n(1+O(n^{-87/170}))$ and
+$87/170>1/2$.
+\end{theorem}
+\begin{proof}
+Use exactly the room of Theorem~\ref{thm:forksolution}
+and its $k,F,A$, without changing the substitution
+depth. Direct integer comparison gives
+$(2kF)^{87}<A^{170}$. Lift this room by
+Lemma~\ref{lem:grovebulk}, apply the coloring and
+mixed-cover construction of Theorems~\ref{thm:reefpair}
+and~\ref{thm:reefpieces}, then use
+Lemma~\ref{lem:reefcompact} with $p=87,q=170$.
+\end{proof}
+
+The constant contains the size of the matched board
+and can be enormous. This asymptotic improvement does
+not supersede the explicit $125/\sqrt n$ estimate in
+moderate dimensions. The assertion is an existence
+bound, not a claim that every double cover has at
+least $2^n$ occurrences.
