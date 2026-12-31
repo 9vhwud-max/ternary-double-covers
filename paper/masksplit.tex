@@ -1,0 +1,28 @@
+\clearpage
+\section{Isolated labels with no bound on the number of words}\label{app:masksplit}
+
+\begin{theorem}\label{thm:masksplit}
+Restrict each mask to the full columns.
+If some reference makes any two such masks
+equal or disjoint, the bound $m\ge2^d+2^r$
+holds. In particular it holds if every full
+column has a letter belonging to just one
+distinct projected tag word. Occurrences of
+that word may be repeated.
+\end{theorem}
+\begin{proof}
+The two boxes in the link test share a
+marked position. Thus their masks on the
+full columns agree, proving both implications.
+Apply Theorem~\ref{thm:maskstrict}. For the
+last assertion choose the isolated letter
+independently in every full column. Boxes
+sharing a match there must have the same
+projected word, hence the same projected mask.
+\end{proof}
+
+This extends the single-occurrence-label
+criterion from six slots to arbitrarily many
+words. A full column may instead have every
+letter represented by multiple words. The
+unrestricted problem remains open.

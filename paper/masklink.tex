@@ -1,0 +1,29 @@
+\clearpage
+\section{A three-coordinate test on full columns}\label{app:masklink}
+
+Write $P_i$ for the side omitting $e_i$ and
+$S_i$ for the singleton $\{e_i\}$. Call $e$
+linked if whenever two occurrences $b,c$
+satisfy
+\[
+     b_i=P_i,\quad c_i=S_i,\quad b_l=P_l
+\]
+on distinct full columns $i,l$, the following
+hold at every full column $j$: if $b_j=P_j$
+then $c_j$ has tag $e_j$, and if $c_j=P_j$
+then $b_j$ has tag $e_j$.
+
+\begin{lemma}\label{lem:masklink}
+If every column is full, a linked reference
+has no clash.
+\end{lemma}
+\begin{proof}
+In a clash, $b$ hits a point avoiding $e$,
+so all its matched positions are pairs.
+Take the triggering $i$ and any other match
+$l$. The first implication yields
+$M_b\subseteq M_c$. At any additional match
+of $c$, visibility requires its side to be a
+pair since the exterior avoids $e$. The second
+implication rules this out.
+\end{proof}

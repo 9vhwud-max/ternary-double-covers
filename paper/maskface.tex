@@ -1,0 +1,22 @@
+\clearpage
+\section{How a drop pays for a half cube}\label{app:maskface}
+
+Let $r$ be a nonnegative reserve bounded
+by $h$. Whenever a move in bit $i$ drops
+from one to zero, require $r$ to vanish on
+the entire face $y_i=0$. These conditions
+also pass to both first-bit faces.
+
+\begin{lemma}\label{lem:maskface}
+If $h$ satisfies Lemma~\ref{lem:maskgate} and
+the first move from the origin decreases $h$,
+then $h(\mathbf0)=1$. Throughout the zero face
+of the first bit, $h\ge1$ and $r=0$.
+\end{lemma}
+\begin{proof}
+The move cannot start at two by the first
+rule and cannot start at zero by nonnegativity.
+It therefore drops from one to zero. Apply the
+second rule with the origin, then the reserve
+condition.
+\end{proof}

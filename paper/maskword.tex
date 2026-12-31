@@ -1,0 +1,26 @@
+\clearpage
+\section{A global inequality for every reference word}\label{app:maskword}
+
+Put $D(e)=\sum_{M,y}D(M,y)$.
+
+\begin{theorem}\label{thm:maskword}
+For every exact double cover by proper ternary
+boxes and every reference word $e$,
+\[
+                   2T+H(e)\le2m+D(e).
+\]
+Thus $m\le T$ requires $D(e)\ge H(e)+2(T-m)$
+for every $e$. A single $e$ with $D(e)<H(e)$
+gives $m>T$.
+\end{theorem}
+\begin{proof}
+Sum Lemma~\ref{lem:maskblock} over $M,y$.
+By Lemmas~\ref{lem:masktally} and~\ref{lem:maskshift}
+this gives
+$2T^2+TH(e)\le2Tm+TD(e)$.
+Cancel the positive factor $T$.
+\end{proof}
+
+There is no hypothesis on the number of tag
+words or on the arrangement of the full
+columns. The obstruction term is retained.

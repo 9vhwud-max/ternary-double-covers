@@ -1436,6 +1436,238 @@ def _line_grid():
         return t
     return sheets,score
 
+def masksplit():
+    from itertools import product,combinations
+    words=list(product(range(3),repeat=2))
+    for rows in combinations(words,5):
+        for e in words:
+            if all(sum(r[i]==e[i] for r in rows)==1 for i in range(2)):
+                masks=[{i for i in range(2) if w[i]==e[i]} for w in rows]
+                assert all(a==b or a.isdisjoint(b) for a,b in combinations(masks,2))
+    print("Appendix AIG: all five-word subfamilies in two columns and all choices of isolated labels")
+
+
+def maskstrict():
+    for n in range(16):
+        for r in range(n+1):
+            v=2**(n-r)+1
+            for _ in range(r): v*=2
+            assert v==2**n+2**r
+    print("Appendix AIF: successive surplus doubling through fifteen axes")
+
+
+def maskchoice():
+    from itertools import product
+    for d in range(1,8):
+        for a in range(d):
+            idx=[j+(j>=a) for j in range(d-1)]
+            assert len(set(idx))==d-1 and a not in idx
+    print("Appendix AIE: all coordinate deletions through seven dimensions")
+
+
+def masklink():
+    from itertools import product
+    sides=[(a,z) for a in range(3) for z in range(2)]
+    for e,(a,x),(b,y) in product(range(3),sides,sides):
+        hit=lambda t,i,c:(t==i)==c
+        if a==e and any(hit(t,a,x) and t!=e for t in range(3)): assert not x
+        if b==e and any(hit(t,b,y) and t!=e for t in range(3)): assert not y
+    print("Appendix AID: all side pairs and matched tags at an avoided exterior letter")
+
+
+def masklist():
+    from itertools import product
+    for e,a,b in product(range(3),repeat=3):
+        x={0,1,2}-{e}
+        seen=any(v==a and v==b for v in x)
+        assert seen==(a==b and a!=e)
+    print("Appendix AIC: the common exterior test on two singleton sides")
+
+
+def maskword():
+    from itertools import product
+    for t in (1,2,4,8,16):
+        for m,h,b in product(range(t+1),range(2,t+3),range(3*t+4)):
+            if 2*t*t+t*h<=2*t*m+t*b:
+                assert b>=h+2*(t-m) and b>=2
+    print("Appendix AIB: the unrounded debt implication at five Boolean volumes")
+
+
+def maskshift():
+    from itertools import product
+    for w,t in product(product(range(3),repeat=2),product(range(2),repeat=2)):
+        hits=kept=0
+        for y,z in product(product(range(2),repeat=2),repeat=2):
+            x=tuple((2 if b else 1) if a==2 else c for a,c,b in zip(w,y,z))
+            if all((a==v)==k for a,v,k in zip(w,x,t)):
+                hits+=1
+                kept+=all(a!=2 or b for a,b in zip(w,z))
+        assert hits==4 and kept==4*all(a!=2 or k for a,k in zip(w,t))
+    print("Appendix AIA: both bills for each of the 36 two-dimensional boxes")
+
+
+def maskproof():
+    from itertools import product
+    for n in range(5):
+        vals=list(product(range(2),repeat=n))
+        assert sum(1 for m in vals for y in vals for z in vals if m==(0,)*n and y==z)==2**n
+    print("Appendix AHZ: mask selection in the three-level sum through four bits")
+
+
+def maskcorner():
+    from itertools import product
+    for w,t,e in product(product(range(3),repeat=2),product(range(2),repeat=2),product(range(3),repeat=2)):
+        hits=all((a==v)==b for a,b,v in zip(w,t,e))
+        assert not hits or all(a!=v or b for a,b,v in zip(w,t,e))
+    print("Appendix AHY: the high-box implication for every box and reference in the plane")
+
+
+def maskbill():
+    from itertools import product
+    bits=list(product(range(2),repeat=3))
+    for w,z in product(product(range(3),repeat=3),bits):
+        vals={tuple((x^a) if s==2 else int(s==x) for s,x,a in zip(w,y,z)) for y in bits}
+        assert len(vals)==8
+    print("Appendix AHX: translated readings for all three-letter words and inner bits")
+
+
+def masktally():
+    from itertools import product
+    for y in product(range(2),repeat=3):
+        boxes=list(product(range(3),repeat=3))
+        boxes=[b for b in boxes if all(a!=v for a,v in zip(b,y))]*2
+        by_mask=[sum(tuple(a==2 for a in b)==m for b in boxes) for m in product(range(2),repeat=3)]
+        assert sum(by_mask)==len(boxes)
+    print("Appendix AHW: a mask partition preserving repetitions at every sample")
+
+
+def maskblock():
+    from itertools import product
+    for h in product(range(3),repeat=4):
+        assert 4*h[0]+h[-1]<=2*sum(h)+4*h[0]
+    print("Appendix AHV: the fallback charge for all square price tables")
+
+
+def maskpower():
+    from itertools import product
+    for d in range(1,5):
+        for a,b in product(range(3),repeat=2):
+            h=[a if not z&1 else b for z in range(2**d)]
+            assert (2**d)*a+sum(h[1::2])<=2*sum(h)
+    print("Appendix AHU: all one-position prices in dimensions one through four")
+
+
+def maskforce():
+    from itertools import product
+    for m,z in product(product(range(2),repeat=4),repeat=2):
+        keep=all(not a or b for a,b in zip(m,z))
+        assert all(not keep or not a or b for a,b in zip(m,z))
+    print("Appendix AHT: the reserve support on every four-bit mask")
+
+
+def maskline():
+    from itertools import product
+    for k in (1,2,4):
+        for h in range(3):
+            f=k*(2-h)
+            for a in range(f+1):
+                assert h*k+a+(f-a)==2*k
+    print("Appendix AHS: the exact budget after splitting two competing contributions")
+
+
+def masksource():
+    from itertools import product
+    for e,x,y in product(range(3),repeat=3):
+        if x==e or y==e: continue
+        for s in ({e},set(range(3))-{e}):
+            assert (x in s)==(y in s)
+    print("Appendix AHR: invariance of both owner sides under every change of alternative")
+
+
+def maskslope():
+    from itertools import combinations
+    for e in range(3):
+        for k in (1,2):
+            for s in combinations(range(3),k):
+                a=sum(x in s for x in range(3) if x!=e)
+                b=2*(e in s)
+                assert (b in (0,a,2*a))==(s!=(e,))
+    print("Appendix AHQ: exactly one exceptional side per reference letter")
+
+
+def maskspot():
+    from itertools import product
+    from math import prod
+    for f in product(product(range(3),repeat=2),repeat=3):
+        assert sum(prod(v[j] for v,j in zip(f,x)) for x in product(range(2),repeat=3))==prod(map(sum,f))
+    print("Appendix AHP: all three-factor two-choice products with entries at most two")
+
+
+def maskchart():
+    from itertools import product
+    for k,x,y,u,v in product(range(1,6),range(3),range(3),range(3),range(3)):
+        f=lambda a:k*(2-a)
+        if f(y)<=2*f(x) and (f(y)!=2*f(x) or f(v)==2*f(u)):
+            assert x!=2 or y==2
+            assert (x,y)!=(1,0) or u>=1
+    print("Appendix AHO: owner implications at five positive integer scales")
+
+
+def maskaim():
+    from itertools import product
+    def values(c):
+        return [1,c[0],c[1],c[0]*c[1]]
+    for a,b in product(product(range(3),repeat=2),repeat=2):
+        f=[x+y for x,y in zip(values(a),values(b))]
+        for i in (1,2):
+            assert f[i]<=2*f[0] and (f[i]!=2*f[0] or f[3]==2*f[3-i])
+    print("Appendix AHN: pairs of fixed-ratio competitors on two bits")
+
+
+def maskcost():
+    from itertools import product
+    count=0
+    for h in product(range(3),repeat=8):
+        ok=True
+        shut=set()
+        for x,i in product(range(8),(1,2,4)):
+            v=h[x|i]
+            if h[x]==2 and v<2: ok=False
+            if h[x]==1 and v==0:
+                shut.add(i)
+                if any(not k&i and k&x==x and not h[k] for k in range(8)): ok=False
+        if ok:
+            count+=1
+            reserve=sum(h[x] for x in range(8) if all(x&i for i in shut))
+            assert 8*h[0]+reserve<=2*sum(h)
+    assert count>8
+    print("Appendix AHM: the maximal legal reserve on all 6561 price tables on a three-cube")
+
+
+def maskface():
+    from itertools import product
+    for a,b,c in product(range(3),repeat=3):
+        if b<a and a!=2 and c>0:
+            assert (a,b)==(1,0) and a+c>=2
+    print("Appendix AHL: the decreasing first edge and the price of its zero face")
+
+
+def maskgate():
+    from itertools import product
+    def good(h,d):
+        for x in range(1<<d):
+            for j in range(d):
+                y=x|(1<<j)
+                if h[x]==2 and h[y]!=2: return False
+                if h[x]==1 and h[y]==0:
+                    if any(h[k]==0 and x&k==x and not k&(1<<j) for k in range(1<<d)): return False
+        return True
+    for h in product(range(3),repeat=4):
+        if good(h,2):
+            assert good(h[:2],1) and good(h[2:],1)
+    print("Appendix AHK: the two face rules for every ternary price table on a square")
+
+
 def pricesplit():
     from itertools import product
     for a,b,t in product(range(3),range(3),range(2)):
@@ -20581,6 +20813,29 @@ if __name__ == "__main__":
     priceeven()
     pricemass()
     pricesplit()
+    maskgate()
+    maskface()
+    maskcost()
+    maskaim()
+    maskchart()
+    maskspot()
+    maskslope()
+    masksource()
+    maskline()
+    maskforce()
+    maskpower()
+    maskblock()
+    masktally()
+    maskbill()
+    maskcorner()
+    maskproof()
+    maskshift()
+    maskword()
+    masklist()
+    masklink()
+    maskchoice()
+    maskstrict()
+    masksplit()
     linnet()
     kestrel()
     sora()

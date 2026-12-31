@@ -1,0 +1,22 @@
+\clearpage
+\section{Placing the reserve on the upper face}\label{app:maskforce}
+
+For the rest of this argument write $h=h_{M,y}$
+when the frame is fixed. Put
+$r(z)=h(z)[M\subseteq z]$, identifying a bit
+word with its set of one bits.
+
+\begin{lemma}\label{lem:maskforce}
+The reserve $r$ is admissible in the sense of
+Appendix~\ref{app:maskface}.
+\end{lemma}
+\begin{proof}
+Clearly $r\le h$. A bit outside $M$ is ignored
+by the frame and cannot change $h$. A bit on
+which $h$ drops therefore belongs to $M$, so
+$r$ vanishes when this bit is zero.
+\end{proof}
+
+All ignored bits are retained in both sums.
+Thus this reserve uses an entire face, not
+just the all-ones vertex.

@@ -1,0 +1,27 @@
+\clearpage
+\section{The ordered pair required by every reference}\label{app:masklist}
+
+A clash at $e$ consists of two occurrences
+$b,c$ with $|M_b|\ge2$ and $M_c\ne M_b$.
+For some $i\in M_b$ the side $c_i$ is
+$\{e_i\}$. There must be one choice $y$ such
+that $b$ hits $x(y)$ and $c$ is visible in
+the frame with mask $M_b$ and exterior $y$.
+
+\begin{theorem}\label{thm:masklist}
+If some reference has no clash, then
+$2m\ge2T+H(e)$ for that reference and $m>T$.
+Consequently every cover with $m\le T$ has
+a clash at every reference.
+\end{theorem}
+\begin{proof}
+A positive $D(M,y)$ yields $b$ by
+Lemma~\ref{lem:maskblock}. Failure of the
+guard gives $c$ in that same frame. In the
+absence of a clash all terms vanish. Apply
+Theorem~\ref{thm:maskword} and $H(e)\ge2$.
+\end{proof}
+
+The two boxes must agree on a feasible
+exterior. Merely finding the required labels
+in two unrelated projections is insufficient.

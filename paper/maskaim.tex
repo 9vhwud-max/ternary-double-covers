@@ -1,0 +1,21 @@
+\clearpage
+\section{Saturation inherited by sums}\label{app:maskaim}
+
+For a nonnegative integer function $f$ say
+that its ratios are fixed if, for each $i$,
+there is $c_i\in\{0,1,2\}$ with
+$f(x+i)=c_i f(x)$ whenever $x_i=0$.
+
+\begin{lemma}\label{lem:maskaim}
+For any sum $F$ of such functions, $F(x+i)\le
+2F(x)$. If equality holds it still holds with
+$x$ replaced by any $y\supseteq x$ with $y_i=0$.
+\end{lemma}
+\begin{proof}
+For one summand equality means either $c_i=2$
+or $f(x)=0$. In the latter case the value
+remains zero as bits are added. Both cases
+give the assertion. In a sum all the slacks
+are nonnegative, so equality forces equality
+for each summand. Add again at $y$.
+\end{proof}

@@ -1,0 +1,18 @@
+\clearpage
+\section{A diagonal change of Boolean variables}\label{app:maskbill}
+
+\begin{lemma}\label{lem:maskbill}
+For one occurrence $b$ with mask $M_b$,
+the sum of its owner indicators over $(y,z)$
+equals $T$.
+\end{lemma}
+\begin{proof}
+Replace $z$ by $y\oplus z$. On $M_b$ the
+reading is $y_i\oplus z_i$. Elsewhere the
+two alternatives include the tag of $b$
+exactly once, so the reading is $y_i$ or
+its complement. For fixed $z$ the reading
+is therefore a translate of $y$. Precisely
+one $y$ gives the vector of side types of
+$b$. Sum over $z$.
+\end{proof}

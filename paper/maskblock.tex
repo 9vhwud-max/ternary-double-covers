@@ -1,0 +1,26 @@
+\clearpage
+\section{The price charged to a visible obstruction}\label{app:maskblock}
+
+Define $D(M,y)$ to be $h_{M,y}(\mathbf0)$ if
+$M$ is wide and the frame is not guarded.
+Otherwise put $D(M,y)=0$.
+
+\begin{lemma}\label{lem:maskblock}
+For every frame of a double cover,
+\[
+ Th(\mathbf0)+\sum_z r(z)
+     \le 2\sum_z h(z)+T D(M,y).
+\]
+If $D(M,y)>0$ an actual owner hits the point
+$x(y)$ that avoids the reference word.
+\end{lemma}
+\begin{proof}
+For a guarded frame apply
+Theorem~\ref{thm:maskcost} using
+Lemmas~\ref{lem:maskline} and~\ref{lem:maskforce}.
+For a thin mask use Lemma~\ref{lem:maskpower}.
+In the remaining case the last term pays the
+initial price and $r\le h$ suffices. At the
+origin take $u=y$. The physical point is $x(y)$,
+so positive price supplies the stated occurrence.
+\end{proof}

@@ -1,0 +1,24 @@
+\clearpage
+\section{The boxes credited by the reserve}\label{app:maskcorner}
+
+Call an occurrence high if all positions of
+its mask are singletons. Write $H(e)$ for
+the number of high occurrences.
+
+\begin{lemma}\label{lem:maskcorner}
+An owner hit contributes to the reserve if
+and only if the occurrence is high.
+Moreover $H(e)\ge2$.
+\end{lemma}
+\begin{proof}
+An owner hit reads $z_i$ at each marked
+position, and a hit requires exactly the
+singleton bits to read one. Hence the whole
+mask is set if and only if the occurrence
+is high. Each of the two occurrences covering
+$e$ must be high, since an omitted pair
+at a marked position would miss $e$.
+\end{proof}
+
+The converse of the last implication is not
+needed: an unmarked singleton can miss $e$.

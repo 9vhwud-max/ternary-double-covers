@@ -1,0 +1,21 @@
+\clearpage
+\section{Independent choices of alternative letters}\label{app:maskspot}
+
+\begin{lemma}\label{lem:maskspot}
+The indicator of an actual box $b$ at $x$
+is $\prod_i[b_i\ni x_i]$. If a bit $u_i$
+chooses one of two letters at $i$, possibly
+the same one twice, then
+\[
+ \sum_u [x(u)\in b]=
+ \prod_i\bigl([x_i(0)\in b_i]+[x_i(1)\in b_i]\bigr).
+\]
+Multiplying a single factor by a constant
+multiplies the result by that constant.
+\end{lemma}
+\begin{proof}
+Expand the product by the first coordinate
+and use induction for the remaining choices.
+The same recursion proves the single-factor
+claim including zero factors.
+\end{proof}

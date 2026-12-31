@@ -1,0 +1,26 @@
+\clearpage
+\section{A fixed ratio for each competing box}\label{app:maskslope}
+
+Fix a reference word $e$, a set $M$ of marked
+coordinates and a Boolean word $y$. Write
+$x(y)$ for the choice of one of the other two
+letters at each position. A frame $X(z,u)$
+uses $x(y)$ outside $M$. On $M$ it uses $e_i$
+when $z_i=1$ and the alternative specified by
+$u_i$ otherwise. Always sum over all $d$ bits
+of $u$; unused bits are not deleted.
+
+\begin{lemma}\label{lem:maskslope}
+If a box $c$ has no singleton $\{e_i\}$ on $M$,
+then $f_c(z)=\sum_u[X(z,u)\in c]$ has fixed
+ratios as in Lemma~\ref{lem:maskaim}.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:maskspot}. Off $M$ the
+factor does not change. On $M$, a singleton
+other than $e_i$ or a pair missing $e_i$
+changes its factor to zero. A pair containing
+$e_i$ changes its factor from one to two.
+The only remaining side, the singleton
+$\{e_i\}$, is precisely the excluded case.
+\end{proof}

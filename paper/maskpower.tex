@@ -1,0 +1,23 @@
+\clearpage
+\section{Thin masks cost nothing extra}\label{app:maskpower}
+
+\begin{lemma}\label{lem:maskpower}
+If $|M|\le1$ then $Th(\mathbf0)+\sum_z r(z)
+\le2\sum_z h(z)$, whether or not the frame
+is guarded.
+\end{lemma}
+\begin{proof}
+For $M=\varnothing$ the price is constant
+and $r=h$. Otherwise pair $z$ with its bitwise
+complement. One of them has price
+$h(\mathbf0)$ and reserve zero. The other
+has reserve equal to its price. Thus
+\[
+  2h(\mathbf0)+r(z)+r(\bar z)
+       \le 2\bigl(h(z)+h(\bar z)\bigr).
+\]
+Sum over $z$ and divide by two.
+\end{proof}
+
+Call all other masks wide. Only wide masks
+can contribute to the cost of unguarded frames.

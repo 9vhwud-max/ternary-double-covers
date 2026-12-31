@@ -964,10 +964,56 @@ import Ternary.PriceEdgeBound
 import Ternary.PriceEvenCost
 import Ternary.PriceMassStable
 import Ternary.PriceSplitEscape
+import Ternary.MaskGateCut
+import Ternary.MaskFaceCrossing
+import Ternary.MaskCostDirect
+import Ternary.MaskAimMild
+import Ternary.MaskChartGate
+import Ternary.MaskSpotIntegrate
+import Ternary.MaskSlopeScore
+import Ternary.MaskSourceOwner
+import Ternary.MaskLineGuard
+import Ternary.MaskForceWatch
+import Ternary.MaskPowerPair
+import Ternary.MaskBlockWitness
+import Ternary.MaskTallyPoint
+import Ternary.MaskBillFull
+import Ternary.MaskCornerReserve
+import Ternary.MaskProofPiece
+import Ternary.MaskShiftSum
+import Ternary.MaskWordDebt
+import Ternary.MaskListStrict
+import Ternary.MaskLinkLinked
+import Ternary.MaskChoiceHereditary
+import Ternary.MaskStrictBonus
+import Ternary.MaskSplitSparse
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.MaskSplit.sparse`: all five-word subfamilies in two columns and all choices of isolated labels
+* `Ternary.MaskStrict.strict`: successive surplus doubling through fifteen axes
+* `Ternary.MaskChoice.hereditary`: all coordinate deletions through seven dimensions
+* `Ternary.MaskLink.safe`: all side pairs and matched tags at an avoided exterior letter
+* `Ternary.MaskList.necessary`: the common exterior test on two singleton sides
+* `Ternary.MaskWord.strict`: the unrounded debt implication at five Boolean volumes
+* `Ternary.MaskShift.remaining`: both bills for each of the 36 two-dimensional boxes
+* `Ternary.MaskProof.amount`: mask selection in the three-level sum through four bits
+* `Ternary.MaskCorner.guaranteed`: the high-box implication for every box and reference in the plane
+* `Ternary.MaskBill.full`: translated readings for all three-letter words and inner bits
+* `Ternary.MaskTally.initial`: a mask partition preserving repetitions at every sample
+* `Ternary.MaskBlock.origin`: the fallback charge for all square price tables
+* `Ternary.MaskPower.thin`: all one-position prices in dimensions one through four
+* `Ternary.MaskForce.watch`: the reserve support on every four-bit mask
+* `Ternary.MaskLine.gate`: the exact budget after splitting two competing contributions
+* `Ternary.MaskSource.own_score`: invariance of both owner sides under every change of alternative
+* `Ternary.MaskSlope.mild`: exactly one exceptional side per reference letter
+* `Ternary.MaskSpot.integrate`: all three-factor two-choice products with entries at most two
+* `Ternary.MaskChart.gate`: owner implications at five positive integer scales
+* `Ternary.MaskAim.steady`: pairs of fixed-ratio competitors on two bits
+* `Ternary.MaskCost.spread`: the maximal legal reserve on all 6561 price tables on a three-cube
+* `Ternary.MaskFace.crossing`: the decreasing first edge and the price of its zero face
+* `Ternary.MaskGate.cut_rule`: the two face rules for every ternary price table on a square
 * `Ternary.PriceSplit.escape`: nonfull-column separation and the exponential surplus through dimension eleven
 * `Ternary.PriceMass.stable`: all two-axis proper boxes and the table-to-cover reading
 * `Ternary.PriceEven.impossible`: the degree and price contradiction at every scale through seventeen

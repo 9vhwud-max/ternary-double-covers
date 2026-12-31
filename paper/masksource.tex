@@ -1,0 +1,28 @@
+\clearpage
+\section{Owners and visible competitors}\label{app:masksource}
+
+The mask of $b$ is
+$M_b=\{i:\operatorname{tag}(b_i)=e_i\}$.
+For a specified $M$, the owners are the boxes
+with $M_b=M$. Other boxes are competitors.
+A competitor is visible if it hits some
+$X(z,u)$. Call the frame guarded if no visible
+competitor has a singleton $\{e_i\}$ on $M$.
+
+\begin{lemma}\label{lem:masksource}
+In a guarded frame every competitor has the
+saturation property of Lemma~\ref{lem:maskaim}.
+For each owner the indicator at $X(z,u)$ is
+independent of $u$.
+\end{lemma}
+\begin{proof}
+An invisible competitor has zero score and
+a visible one satisfies Lemma~\ref{lem:maskslope}.
+An owner reads bit $z_i$ on $M$, regardless
+of which alternative letter was chosen. The
+other coordinates were fixed from the start.
+\end{proof}
+
+Visibility only asks for a hit by one actual
+box; it does not assume that different boxes
+are simultaneously available.

@@ -181,6 +181,16 @@ Counting these vertices proves
 $m\ge2^d+2^r$ whenever at most six tag words
 remain after deleting the $r$ nonfull columns
 (Theorem~\ref{thm:pricesplit}).
+\par\noindent\textbf{Arbitrarily many words.}
+The same surplus holds if each full column has
+a letter belonging to only one projected word
+(Theorem~\ref{thm:masksplit}). More generally,
+a three-column test on the sides suffices.
+For arbitrary double covers, every reference
+word gives a quantitative comparison between
+the deficit and the occurrences exposed to a
+second box at a common exterior
+(Theorem~\ref{thm:maskword}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2405,6 +2415,29 @@ Appendix~\ref{app:priceedge} bounds the loss and the receiver capacity together.
 Appendix~\ref{app:priceeven} closes the budget for any mixture of six-slot column profiles.
 Appendix~\ref{app:pricemass} returns from exact arrays to a hereditary condition on actual lists.
 Appendix~\ref{app:pricesplit} gives an exponential surplus for all covers with six projected words.
+Appendix~\ref{app:maskgate} introduces a persistent two-unit rule on a Boolean cube.
+Appendix~\ref{app:maskface} isolates the exceptional first-bit drop.
+Appendix~\ref{app:maskcost} pays the initial price and a separate reserve by induction.
+Appendix~\ref{app:maskaim} propagates saturation under sums of fixed-ratio functions.
+Appendix~\ref{app:maskchart} derives the owner rules from competitor saturation.
+Appendix~\ref{app:maskspot} factors the sum of actual hits over two choices per axis.
+Appendix~\ref{app:maskslope} gives actual competitors a coordinatewise ratio test.
+Appendix~\ref{app:masksource} separates the owners of a mask from its visible competitors.
+Appendix~\ref{app:maskline} identifies the actual two-unit budget for a mask.
+Appendix~\ref{app:maskforce} keeps a full upper face as reserve.
+Appendix~\ref{app:maskpower} exempts masks of size zero and one from the guard.
+Appendix~\ref{app:maskblock} limits extra costs to visible wide-mask obstructions.
+Appendix~\ref{app:masktally} recovers the two initial units at every sample.
+Appendix~\ref{app:maskbill} integrates a box exactly by a diagonal change of variables.
+Appendix~\ref{app:maskcorner} recognizes the reserved occurrences by their sides.
+Appendix~\ref{app:maskproof} counts a box in a three-level sum without overcounting its mask.
+Appendix~\ref{app:maskshift} obtains exact bills for owners and upper-face reserves.
+Appendix~\ref{app:maskword} compares the actual deficit with a charge for each reference word.
+Appendix~\ref{app:masklist} requires two boxes with a jointly realizable exterior at every reference.
+Appendix~\ref{app:masklink} tests the obstruction using only three full columns at a time.
+Appendix~\ref{app:maskchoice} preserves the linked-word test through every section.
+Appendix~\ref{app:maskstrict} lifts the linked-word bound across nonfull columns.
+Appendix~\ref{app:masksplit} removes the word-count restriction for isolated projected labels.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2933,5 +2966,31 @@ Appendix~\ref{app:pricesplit} gives an exponential surplus for all covers with s
 \input{priceeven.tex}
 \input{pricemass.tex}
 \input{pricesplit.tex}
+\input{maskgate.tex}
+\input{maskface.tex}
+\input{maskcost.tex}
+\input{maskaim.tex}
+\input{maskchart.tex}
+\input{maskspot.tex}
+\input{maskslope.tex}
+\input{masksource.tex}
+\input{maskline.tex}
+\input{maskforce.tex}
+\input{maskpower.tex}
+\input{maskblock.tex}
+\input{masktally.tex}
+\input{maskbill.tex}
+\input{maskcorner.tex}
+\input{maskproof.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AI\Alph{section}}
+\renewcommand{\theHsection}{extAI.\arabic{section}}
+\input{maskshift.tex}
+\input{maskword.tex}
+\input{masklist.tex}
+\input{masklink.tex}
+\input{maskchoice.tex}
+\input{maskstrict.tex}
+\input{masksplit.tex}
 \input{verification.tex}
 \end{document}

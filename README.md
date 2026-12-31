@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[满列上的单现标签不再限制串数](Ternary/MaskSplitSparse.lean)**：若每个满列都有一个字母只出现在一种投影标签串中，串数任意，仍有 $m\ge 2^d+2^r$。更一般地，[只需检验三个满列上的侧关系](Ternary/MaskStrictBonus.lean)。证明不枚举列型：选参考串 $e$，按标签匹配的位置集合分组，证明[对所有覆盖都成立的费用式](Ternary/MaskWordAccount.lean) $2\cdot 2^d+H(e)\le 2m+D(e)$。$H$ 数的是从未省去对应参考字母的盒子，$D$ 只在同一外部取值下出现[一对实际冲突盒子](Ternary/MaskListClash.lean)时收费。一般情形的 $D$ 仍待控制。
+
 **[满列上的六个标签串保证指数盈余](Ternary/PriceSplitSurplus.lean)**：每个单元素侧用自身、每个双元素侧用缺失的字母作标签。删去所有 $r$ 个未用齐三种标签的列后，如果剩余标签串至多六种，就有 $m\ge 2^d+2^r$；不再限制各列所属的类型。[交叉下降](Ternary/PriceOffsetRich.lean)迫使第三个字母出现至少三次，故每条盈利边有[孤立端](Ternary/PriceShiftAlone.lean)。按槽位分别翻转求和，把平均盈利槽位数压到 $3/2$，从而[排除小费用](Ternary/PriceEvenCost.lean)。标签串任意多的一般情形仍未解决。
 
 **[不限制其他列，也能同时消去两类相互作用](Ternary/PriceOrderSilent.lean)**：在每列都用齐三色的六槽位系统里，若 $m≤2^d$，则[单现标签之间无活跃连边](Ternary/PriceOrderNoLink.lean)，平衡列对在公共输入上的总二阶差分也为零。两种违反都会把任意维数的系统压到[四十八个非负数和三十四条不等式](Ternary/BalanceExtendCompact.lean)上。四份整数证书的下界均严格超过预算；Lean 直接核验，不依赖数值求解器。
@@ -115,6 +117,98 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 单现标签情形取消标签串数量限制（[附录 AIG](paper/masksplit.tex)）
+
+只看满列，只要参考串使不同盒子的匹配位置集合[相同或不交](Ternary/MaskSplitBlocks.lean)，就有指数盈余。特别地，[每列有一种标签只属于一个不同的投影串](Ternary/MaskSplitSparse.lean)就足够；不限制投影串总数和盒子的重复次数。
+
+## 三坐标判据下的指数盈余（[附录 AIF](paper/maskstrict.tex)）
+
+将[全满列严格性与切片保持性](Ternary/MaskStrictStable.lean)结合，得到[非满列数为 r 时至少多出 2^r 个盒子](Ternary/MaskStrictBonus.lean)。
+
+## 参考串随切片一同缩短（[附录 AIE](paper/maskchoice.tex)）
+
+切片后的满列来自原满列，并且[不同列不会合并](Ternary/MaskChoiceInjection.lean)，所以[三坐标判据保持](Ternary/MaskChoiceHereditary.lean)。
+
+## 满列上的三坐标判据（[附录 AID](paper/masklink.tex)）
+
+若 b 在两个满列都省去参考字母，而 c 在其中一列恰取该字母，则要求任一盒子在第三列省去参考字母时另一盒子的标签也匹配。由[实际取值限制](Ternary/MaskLinkAvoid.lean)可证[该条件排除冲突](Ternary/MaskLinkLinked.lean)。
+
+## 同一外部取值下的有序冲突（[附录 AIC](paper/masklist.tex)）
+
+[冲突见证](Ternary/MaskListClash.lean)必须来自两个实际盒子，而且外部取值要兼容。任一个参考串无冲突，就有[严格下界](Ternary/MaskListStrict.lean)。
+
+## 对每个参考串成立的全局不等式（[附录 AIB](paper/maskword.tex)）
+
+令 H 为高盒子数、D 为可见且无保护的宽掩码起点费用总和。对每个参考串都有[2·2^d + H ≤ 2m + D](Ternary/MaskWordAccount.lean)。若只差一个盒子，则[每个参考串都必须满足 D ≥ H + 2](Ternary/MaskWordDebt.lean)。
+
+## 全体盒子和高盒子的两张账（[附录 AIA](paper/maskshift.tex)）
+
+高盒子每次命中都[贡献预留](Ternary/MaskShiftReserve.lean)，故[两次求和](Ternary/MaskShiftSum.lean)分别得到盒子总数和高盒子数乘以布尔体积。
+
+## 三重求和中的一次计数（[附录 AHZ](paper/maskproof.tex)）
+
+对[掩码、外参和内参求和](Ternary/MaskProofTotal.lean)，单个盒子只有一个所属掩码，所以[单项总额](Ternary/MaskProofPiece.lean)不会多出一个体积因子。
+
+## 哪些盒子贡献预留量（[附录 AHY](paper/maskcorner.tex)）
+
+[高盒子](Ternary/MaskCornerHigh.lean)的所有匹配位都是单元素侧，命中时一律计入预留。覆盖参考点的[至少两个盒子](Ternary/MaskCornerReserve.lean)必为高盒子。
+
+## 对角换元给出每个盒子的总价（[附录 AHX](paper/maskbill.tex)）
+
+对内外变量异或换元，完整读数成为[外部变量的平移](Ternary/MaskBillRead.lean)。每个内参下恰有一次命中，故[总数为布尔体积](Ternary/MaskBillFull.lean)。
+
+## 所有起点价格的总和（[附录 AHW](paper/masktally.tex)）
+
+每个实际盒子[恰好分到一个掩码](Ternary/MaskTallySingle.lean)，所以每个外部选择的[起点价格之和都是二](Ternary/MaskTallyPoint.lean)。
+
+## 仅在有实际见证的帧收取额外费用（[附录 AHV](paper/maskblock.tex)）
+
+对宽且未受保护的帧计入[起点价格](Ternary/MaskBlockLoss.lean)；有正费用就必有[命中同一采样点的实际盒子](Ternary/MaskBlockWitness.lean)。
+
+## 至多一个匹配位无须保护（[附录 AHU](paper/maskpower.tex)）
+
+将[互补读数配对](Ternary/MaskPowerThin.lean)后，即使存在新单元素侧，[薄掩码的费用也能直接支付](Ternary/MaskPowerPair.lean)。
+
+## 整个上端面都可预留（[附录 AHT](paper/maskforce.tex)）
+
+先确定[价格实际依赖的位置](Ternary/MaskForceRead.lean)。每个下降位必在掩码内，因此[预留整个全命中面](Ternary/MaskForceWatch.lean)仍满足要求。
+
+## 同一实际覆盖的两单位预算（[附录 AHS](paper/maskline.tex)）
+
+对每个内部选择都使用精确二重覆盖，得到[本组价格与外部竞争总量的恒等式](Ternary/MaskLineBudget.lean)，由此验证[有保护条件时的价格规则](Ternary/MaskLineGuard.lean)。
+
+## 按匹配掩码分组（[附录 AHR](paper/masksource.tex)）
+
+掩码是标签与参考串相同的位置集合。只有在共同外部取值下可出现的其他组盒子才需要[检查单元素侧](Ternary/MaskSourceGuard.lean)，本组的[命中则与内部替代字母无关](Ternary/MaskSourceOwner.lean)。
+
+## 每个外部盒子的倍率（[附录 AHQ](paper/maskslope.tex)）
+
+在标记位开启参考字母，否则试另两种字母。[逐侧检查](Ternary/MaskSlopeFrame.lean)表明，只有恰为参考字母的单元素侧能从零变正；其余情形给出[固定倍率](Ternary/MaskSlopeScore.lean)。
+
+## 独立选择替代字母（[附录 AHP](paper/maskspot.tex)）
+
+逐坐标验证[改变一个因子的效果](Ternary/MaskSpotProduct.lean)，并把[所有实点命中的布尔求和](Ternary/MaskSpotIntegrate.lean)写成乘积。
+
+## 把竞争者的饱和传回本组（[附录 AHO](paper/maskchart.tex)）
+
+用[精确二单位预算](Ternary/MaskChartBudget.lean)将价格下降转化为竞争者恰好翻倍，进而得到[本组的两条局部规则](Ternary/MaskChartGate.lean)。
+
+## 饱和等式可向上保持（[附录 AHN](paper/maskaim.tex)）
+
+各单项上的零值不可恢复，且各方向的[倍率固定为零、一或二](Ternary/MaskAimMild.lean)。亏量非负，所以[求和后仍保持翻倍等式](Ternary/MaskAimSteady.lean)。
+
+## 带预留量的布尔价格不等式（[附录 AHM](paper/maskcost.tex)）
+
+用首位的两个面[归纳证明价格不等式](Ternary/MaskCostCoupon.lean)；当起点无费用或始终不低于起点时可[直接求和](Ternary/MaskCostDirect.lean)。
+
+## 首步下降时由半个立方体付款（[附录 AHL](paper/maskface.tex)）
+
+[预留量](Ternary/MaskFaceWatch.lean)只在允许的面取值。若首步下降，则[整个零面价格至少为一](Ternary/MaskFaceCrossing.lean)，且该面没有预留量。
+
+## 不依赖标签串数的布尔局部规则（[附录 AHK](paper/maskgate.tex)）
+
+允许总数为 0、1、2，要求[从二不能下降，从一降到零时同侧上方保持正值](Ternary/MaskGateRule.lean)。这两条规则都[传给固定首位的面](Ternary/MaskGateCut.lean)。
 
 ## 满列上的六个标签串保证指数盈余（[附录 AHJ](paper/pricesplit.tex)）
 
@@ -4829,7 +4923,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19691 个声明的公理依赖。16565 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，738 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1401 个仅用 `propext`，12 个仅用 `Quot.sound`，714 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19769 个声明的公理依赖。16618 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，756 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1406 个仅用 `propext`，12 个仅用 `Quot.sound`，716 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4856,6 +4950,52 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AIG](paper/masksplit.tex) proves [the equal-or-disjoint test](Ternary/MaskSplitBlocks.lean) and its [isolated-label corollary](Ternary/MaskSplitSparse.lean).
+
+[Appendix AIF](paper/maskstrict.tex) combines [core strictness and heredity](Ternary/MaskStrictStable.lean) for the [exponential surplus](Ternary/MaskStrictBonus.lean).
+
+[Appendix AIE](paper/maskchoice.tex) uses [injectivity of the coordinates](Ternary/MaskChoiceInjection.lean) to prove [slice closure](Ternary/MaskChoiceHereditary.lean).
+
+[Appendix AID](paper/masklink.tex) checks [the sides at a match](Ternary/MaskLinkAvoid.lean) and proves [the link criterion](Ternary/MaskLinkLinked.lean).
+
+[Appendix AIC](paper/masklist.tex) identifies [the ordered obstruction](Ternary/MaskListClash.lean) and proves [the strict test](Ternary/MaskListStrict.lean).
+
+[Appendix AIB](paper/maskword.tex) derives the [unconditional inequality](Ternary/MaskWordAccount.lean) and [its deficit test](Ternary/MaskWordDebt.lean).
+
+[Appendix AIA](paper/maskshift.tex) integrates the [reserve contribution](Ternary/MaskShiftReserve.lean) and sums [over occurrences](Ternary/MaskShiftSum.lean).
+
+[Appendix AHZ](paper/maskproof.tex) sets up [nested sums](Ternary/MaskProofTotal.lean) and integrates [one term](Ternary/MaskProofPiece.lean).
+
+[Appendix AHY](paper/maskcorner.tex) characterizes [high boxes](Ternary/MaskCornerHigh.lean) and proves [the two-unit minimum](Ternary/MaskCornerReserve.lean).
+
+[Appendix AHX](paper/maskbill.tex) uses the [translated reading](Ternary/MaskBillRead.lean) for a [single-occurrence integral](Ternary/MaskBillFull.lean).
+
+[Appendix AHW](paper/masktally.tex) charges [one mask per box](Ternary/MaskTallySingle.lean) and sums [the initial prices](Ternary/MaskTallyPoint.lean).
+
+[Appendix AHV](paper/maskblock.tex) bounds [the local loss](Ternary/MaskBlockLoss.lean) and finds [an actual witness](Ternary/MaskBlockWitness.lean).
+
+[Appendix AHU](paper/maskpower.tex) pairs [complementary inputs](Ternary/MaskPowerThin.lean) to prove [the thin-mask bound](Ternary/MaskPowerPair.lean).
+
+[Appendix AHT](paper/maskforce.tex) identifies [the relevant bits](Ternary/MaskForceRead.lean) and [a valid reserve](Ternary/MaskForceWatch.lean).
+
+[Appendix AHS](paper/maskline.tex) proves the [frame identity](Ternary/MaskLineBudget.lean) and the [guarded price rule](Ternary/MaskLineGuard.lean).
+
+[Appendix AHR](paper/masksource.tex) checks the [guard](Ternary/MaskSourceGuard.lean) and the [owner invariance](Ternary/MaskSourceOwner.lean).
+
+[Appendix AHQ](paper/maskslope.tex) defines the [frame and six side cases](Ternary/MaskSlopeFrame.lean) and multiplies [one-box ratios](Ternary/MaskSlopeScore.lean).
+
+[Appendix AHP](paper/maskspot.tex) records [product edits](Ternary/MaskSpotProduct.lean) and the [Boolean integral](Ternary/MaskSpotIntegrate.lean).
+
+[Appendix AHO](paper/maskchart.tex) uses the [two-unit budget](Ternary/MaskChartBudget.lean) to prove the [owner rule](Ternary/MaskChartGate.lean).
+
+[Appendix AHN](paper/maskaim.tex) proves [closure under addition](Ternary/MaskAimSteady.lean) from the [one-term property](Ternary/MaskAimMild.lean).
+
+[Appendix AHM](paper/maskcost.tex) proves the [reserve inequality](Ternary/MaskCostCoupon.lean) and two [direct special cases](Ternary/MaskCostDirect.lean).
+
+[Appendix AHL](paper/maskface.tex) defines an [admissible reserve](Ternary/MaskFaceWatch.lean) and proves [the half-cube payment](Ternary/MaskFaceCrossing.lean).
+
+[Appendix AHK](paper/maskgate.tex) defines [two rules](Ternary/MaskGateRule.lean) and checks their [heredity](Ternary/MaskGateCut.lean).
 
 [Appendix AHJ](paper/pricesplit.tex) lifts [the strict bound](Ternary/PriceSplitSurplus.lean) and shows that [every six words miss a box](Ternary/PriceSplitEscape.lean) below the threshold.
 

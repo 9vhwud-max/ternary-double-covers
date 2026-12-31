@@ -1,0 +1,23 @@
+\clearpage
+\section{A reserve on top of the initial price}\label{app:maskcost}
+
+\begin{theorem}\label{thm:maskcost}
+For $h,r$ as above on $d$ bits,
+\[
+ 2^d h(\mathbf0)+\sum_z r(z)\le 2\sum_z h(z).
+\]
+\end{theorem}
+\begin{proof}
+In dimension zero use $r\le h$. If the first
+move from the origin is nondecreasing, apply
+induction on each face. Their two initial
+prices sum to at least twice the price at
+the origin. If the first move decreases,
+Lemma~\ref{lem:maskface} pays $2^d$ from twice
+the sum over the zero face. The reserve is
+confined to the one face, where $r\le h$ suffices.
+\end{proof}
+
+If $h(\mathbf0)=0$ or if $h$ never falls below
+its initial price, the same conclusion follows
+from $0\le r\le h$ alone.

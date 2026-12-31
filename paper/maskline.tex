@@ -1,0 +1,21 @@
+\clearpage
+\section{The exact two-unit identity in a frame}\label{app:maskline}
+
+Let $T=2^d$. Denote by $h_{M,y}(z)$ the number
+of owners hitting $X(z,u)$, independent of $u$.
+Write $F(z)$ for the sum of $f_c(z)$ over all
+competitors, counting occurrences.
+
+\begin{lemma}\label{lem:maskline}
+For every exact double cover,
+$T h_{M,y}(z)+F(z)=2T$. In a guarded frame
+$h_{M,y}$ satisfies both Boolean price rules.
+\end{lemma}
+\begin{proof}
+Sum double coverage over $u$. Each owner hit
+is counted $T$ times by Lemma~\ref{lem:masksource}.
+In a guarded frame each competitor has the
+saturation property. So does their sum by
+Lemma~\ref{lem:maskaim}. Apply
+Lemma~\ref{lem:maskchart}.
+\end{proof}

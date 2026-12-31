@@ -1,0 +1,25 @@
+\clearpage
+\section{A Boolean price rule independent of the number of words}\label{app:maskgate}
+
+We now allow arbitrarily many tag words. The
+argument starts with a local estimate on a
+Boolean cube. Write $x\subseteq y$ for inclusion
+of the sets of one bits, and $x+i$ for turning
+one zero bit $i$ into a one.
+
+\begin{lemma}\label{lem:maskgate}
+Let $h$ have values in $\{0,1,2\}$ and satisfy
+two rules on the Boolean cube:
+\begin{enumerate}
+\item If $h(x)=2$, then $h(x+i)=2$.
+\item If $h(x)=1$ and $h(x+i)=0$, then $h(y)>0$
+whenever $x\subseteq y$ and $y_i=0$.
+\end{enumerate}
+Both rules hold on either face of the first bit.
+\end{lemma}
+\begin{proof}
+Inserting the fixed bit preserves inclusion,
+the values being compared, and all edits in
+the remaining positions. Apply each rule before
+deleting the fixed bit.
+\end{proof}
