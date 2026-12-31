@@ -1436,6 +1436,189 @@ def _line_grid():
         return t
     return sheets,score
 
+def cedarjay():
+    for d in range(18):
+        for k in range(1,18):
+            t=2**d
+            m=min(t+k-1,(5*t+3)//4)
+            assert (m>=t+k-1 or 4*m>=5*t)
+            assert m-1<t+k-1 and 4*(m-1)<5*t
+            assert k==1 or m>t
+    print("Appendix ACS: the integral minimum of the two thresholds")
+
+
+def flowjay():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        f=lambda x,y:int((x==a)==(y==b))
+        assert sum(f(x,y) for x,y in product(range(3),repeat=2))==5
+        for n in range(2,8):
+            m=sum(2**(n-2)*f(x,y) for x,y in product(range(3),repeat=2))
+            assert 4*m==5*2**n
+    print("Appendix ACR: every five-cell mask and the sharp arithmetic of its sum")
+
+
+def wavejay():
+    for n in range(2,11):
+        for g in range(-4,5):
+            if g:
+                for sign in (1,-1):
+                    z=sign*g*2**(n-2)
+                    assert 4*abs(z)>=2**n
+    print("Appendix ACQ: nonzero signed coefficients through dimension ten")
+
+
+def reefjay():
+    from itertools import product
+    from math import prod
+    for d in range(5):
+        for g in product(range(3),repeat=d):
+            v=[[int(x!=y) for x in range(3)] for y in g]
+            assert 4*prod(map(sum,v))==2**(d+2)
+            for a,y in zip(v,g):
+                assert all(a[x]==sum(a)-a[x]==1 for x in range(3) if x!=y)
+    print("Appendix ACP: binary tests with all missing letters through four exterior coordinates")
+
+
+def nightfinch():
+    from itertools import product
+    from math import prod
+    opts=[(-1,2,1),(0,1,-1),(0,0,1),(2,-3,0)]
+    for d in range(5):
+        for z in product(opts,repeat=d):
+            s=sum(prod(f[t] for f,t in zip(z,x)) for x in product(range(3),repeat=d))
+            assert s==prod(map(sum,z))
+    print("Appendix ACO: integer product normalization through four exterior coordinates")
+
+
+def glassjay():
+    from itertools import product
+    for w in product(range(-3,4),repeat=3):
+        for a,b in product(range(-2,3),repeat=2):
+            assert sum(x*(a-b) for x in w)==sum(w)*(a-b)
+        for s in range(1,7):
+            assert sum(w[t] for t in range(3) if s>>t&1)==sum(x*((s>>t)&1) for t,x in enumerate(w))
+    print("Appendix ACN: multilinear expansion for signed ternary weights")
+
+
+def wrenjay():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a==b: continue
+        for z in product(range(-2,3),repeat=3):
+            if all(len({z[x] for x in range(3) if x!=t})==1 for t in (a,b)):
+                assert z[0]==z[1]==z[2]
+    print("Appendix ACM: two distinct forced letters with five possible signed values")
+
+
+def darkjay():
+    from itertools import product
+    for a,b,x,y in product(range(3),repeat=4):
+        if x==a or y==b: continue
+        q=[[(int(u==a)-int(u==x))*(int(v==b)-int(v==y)) for v in range(3)] for u in range(3)]
+        assert not any(map(sum,q)) and not any(map(sum,zip(*q)))
+        assert all(q[u][v]==int((u,v) in ((a,b),(x,y))) for u in range(3) for v in range(3) if (u==a)==(v==b))
+    print("Appendix ACL: every choice of a synchronized cell and an opposite cell")
+
+
+def swiftjay():
+    from itertools import product
+    for n in range(4):
+        rows=[(a,b,x) for a,b,x in product(range(3),range(3),range(-2,3)) if x or n]*n
+        vals=[sum(y for u,v,y in rows if (u,v)==(a,b)) for a,b in product(range(3),repeat=2)]
+        assert sum(vals)==sum(t[-1] for t in rows)
+        assert sum(sum(1 for u,v,y in rows if (u,v)==(a,b)) for a,b in product(range(3),repeat=2))==len(rows)
+    print("Appendix ACK: cell sums and repeated occurrences")
+
+
+def scarletjay():
+    from itertools import product
+    for f in product(range(-2,3),repeat=3):
+        for c,g in product(range(-3,4),range(3)):
+            z=list(f)
+            z[g]+=c-sum(z)
+            assert sum(z)==c
+            for i in range(3):
+                if i!=g: assert z[i]==f[i] and sum(z)-z[i]==c-f[i]
+    print("Appendix ACJ: signed interpolation with all three choices of the missing tag")
+
+
+def cometjay():
+    for d in range(11):
+        for k in range(1,10):
+            c=3**d
+            assert (6**d+(k-1)*c)==(2**d+k-1)*c
+            for n in range(2*k):
+                upper=2*k*c-n*c
+                assert upper>=c
+    print("Appendix ACI: divisible upper sums and the frozen surplus through dimension ten")
+
+
+def mosslark():
+    from itertools import product
+    for d in range(1,5):
+        for r in product(range(4),repeat=d):
+            s=3**r.count(0)
+            H=J=0
+            for mask in product(range(2),repeat=d):
+                a=b=1
+                for t,u in zip(r,mask):
+                    if t:
+                        x=int((t==1)==bool(u))
+                        a*=x
+                        b*=x
+                    else:
+                        a*=1+u
+                        b*=3*(1-u)
+                H+=a; J+=b
+            assert H+J==2*s
+    print("Appendix ACH: the uniform identity on full binary partitions through dimension four")
+
+
+def reedfin():
+    from itertools import product
+    for i,j,a,b in product((1,-1),(1,-1),range(-3,4),range(-3,4)):
+        t=[(i,j,a),(-i,j,a),(i,-j,b),(-i,-j,b)]
+        for s in (1,-1):
+            assert sum(s*x*s*y*w for x,y,w in t)==0
+    print("Appendix ACG: signed lists with two outside weights")
+
+
+def tanglejay():
+    for r in range(4):
+        for upper in (0,1):
+            for a in range(3):
+                if r==0:
+                    u,v=(2,1) if upper else (0,3)
+                    assert (u-1,v-2)==((1,-1) if upper else (-1,1))
+                else:
+                    u,v=int(r-1==a),int(r-1!=a)
+                assert u+v==(3 if r==0 else 1)
+    print("Appendix ACF: the complementary totals and slopes of all uniform prices")
+
+
+def pearlwing():
+    from itertools import product
+    for a,b,c,d in product(range(-2,3),repeat=4):
+        f=[a,b,c,d]
+        g=[c,d,a,b]
+        p=[[x*y for y in g] for x in f]
+        h=[v[0]-sum(v[1:]) for v in p]
+        assert h[0]-sum(h[1:])==(f[0]-sum(f[1:]))*(g[0]-sum(g[1:]))
+    print("Appendix ACE: products of signed local tests including zero factors")
+
+
+def lakejay():
+    from itertools import product
+    for x in product(range(4),repeat=4):
+        for i in range(4):
+            if x[i]: continue
+            for a in range(1,4):
+                y=x[:i]+(a,)+x[i+1:]
+                assert y.count(0)+1==x.count(0)
+    print("Appendix ACD: all one-letter freezes of four-coordinate queries")
+
+
 def ospreyjay():
     from itertools import product,combinations
     for d in range(2,7):
@@ -18993,6 +19176,22 @@ if __name__ == "__main__":
     gulljay()
     cinderjay()
     ospreyjay()
+    lakejay()
+    pearlwing()
+    tanglejay()
+    reedfin()
+    mosslark()
+    cometjay()
+    scarletjay()
+    swiftjay()
+    darkjay()
+    wrenjay()
+    glassjay()
+    nightfinch()
+    reefjay()
+    wavejay()
+    flowjay()
+    cedarjay()
     linnet()
     kestrel()
     sora()

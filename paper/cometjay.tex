@@ -1,0 +1,25 @@
+\clearpage
+\section{One obstruction must defeat both tests}\label{app:cometjay}
+
+\begin{theorem}\label{thm:cometjay}
+Under Theorem~\ref{thm:mosslark}, if $k\ge1$ then
+$m\ge2^d+k-1$. Thus in every double cover of size at
+most $2^d$ there are two coordinates on which no good
+matrix exists and (N) fails.
+\end{theorem}
+\begin{proof}
+For an individual query the lower sum is a multiple of
+$S$ and the upper sum is positive, since a box hits
+the distinguished point. The reflection identity makes
+the upper sum a multiple of $S$ as well. On words with
+no open coordinate the upper sum is $kS$.
+Summing as in Theorem~\ref{thm:limejay} gives the bound:
+each occurrence costs $3^d$, the sum of levels is $6^d$,
+and the sum of entirely frozen levels is $3^d$.
+Negating the pair hypothesis gives both obstructions on
+the same pair of coordinates.
+\end{proof}
+
+Failure of an ordinary transport matrix alone thus need
+not cause any loss. The next sections give a way to
+force (N) at small size without guessing any prices.

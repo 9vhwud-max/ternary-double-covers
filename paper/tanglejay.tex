@@ -1,0 +1,33 @@
+\clearpage
+\section{The error in the uniform reflection identity}\label{app:tanglejay}
+
+Use weights $1,1,1$ in Lemma~\ref{lem:woodjay}. Thus the open
+level is three, the upper price $u$ is two for a singleton
+and one for a pair, and the lower price $v$ is zero for a
+singleton and three for a pair. Freezing at $a$ gives level
+one and price $\ind_{a\in B}$ in both cases.
+
+\begin{lemma}\label{lem:tanglejay}
+The local level has slope zero. For each side $B$ the
+local upper and lower slopes are respectively $\sigma(B)$
+and $-\sigma(B)$. For any fixed query, either price
+function $f$ on sides satisfies
+\[
+              f(\{a\})+f(\A\setminus\{a\})=c
+                 \quad\text{independently of }a .       \tag{C}
+\]
+\end{lemma}
+\begin{proof}
+The three frozen prices sum to $|B|$. Subtract from
+the two open prices. In (C), $c$ equals the local
+level, for both choices of price.
+\end{proof}
+
+Write $S(r)$ for the product of the levels, and $U_r,V_r$
+for the products of the two prices. Our function in
+Lemma~\ref{lem:lakejay} will be the error
+\[
+ R(r)=\sum_{b\in L} U_r(b)+\sum_{b\in L} V_r(b)-2kS(r).
+\]
+This definition of $R$ does not presuppose the existence
+of any transport matrices.

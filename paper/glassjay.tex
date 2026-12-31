@@ -1,0 +1,29 @@
+\clearpage
+\section{Replacing a signed test by its mass}\label{app:glassjay}
+
+For exterior $l$, write $z[l:w]$ for the weights with
+$w$ used on that coordinate.
+
+\begin{lemma}\label{lem:glassjay}
+Under the hypotheses of Lemma~\ref{lem:wrenjay},
+\[
+ K_{ab}(z[l:w])=\left(\sum_t w_t\right)
+                      K_{ab}(z[l:\delta_0]).
+\]
+\end{lemma}
+\begin{proof}
+In an individual occurrence take the $l$-factor out
+of the product on the remaining coordinates. It is
+$\sum_t w_t\ind_{t\in b_l}$. Distributing the product
+and summing the occurrences in the cell gives the
+identity
+\[
+ K_{ab}(z[l:w])=\sum_t w_t K_{ab}(z[l:\delta_t]).
+\]
+Now the three coefficients in this sum agree by
+Lemma~\ref{lem:wrenjay}.
+\end{proof}
+
+This is valid for negative entries of $w$, and if its
+total mass vanishes it forces cancellation without any
+further condition on the other weights.

@@ -1,0 +1,29 @@
+\clearpage
+\section{Separation by two fixed tags}\label{app:wrenjay}
+
+For each exterior coordinate $l$ require two allowed
+cells that force two different tags at $l$. A cell
+forces a tag if every occurrence in it has that tag.
+The witnesses may depend on $l$. We call this condition
+\emph{separation}. An empty cell causes no difficulty,
+as all coefficients then vanish.
+
+\begin{lemma}\label{lem:wrenjay}
+In a separated locked projection of an exact cover,
+hold all weights except $z_l$ fixed. Then $K_{ab}(z)$
+has the same value for $z_l=\delta_t$ at all three
+letters $t$.
+\end{lemma}
+\begin{proof}
+A cell forcing tag $u$ reads $t$ only through the test
+$t=u$: the local side is $\{u\}$ or its complement.
+Its coefficient is constant off $u$. By
+Lemma~\ref{lem:darkjay} the central coefficient has
+that constancy too. A second cell gives constancy off
+a different tag $v$. The two sets intersect at the
+third letter and cover the alphabet.
+\end{proof}
+
+Unlike a requirement of one fixed global word in each
+cell, separation asks for only two single-column
+witnesses at a time.

@@ -1,0 +1,30 @@
+\clearpage
+\section{A dichotomy for the five synchronized cells}\label{app:wavejay}
+
+Call a projection \emph{separated and sparse} here if it
+has a locked cell, satisfies the separation condition of
+Appendix~\ref{app:wrenjay}, and in each cell at most two
+tags occur in any exterior column. The four forbidden cells
+are empty, so the last requirement need only be checked
+on the five allowed ones.
+
+\begin{lemma}\label{lem:wavejay}
+In an exact cover, for such a projection either $\gamma=0$
+and the pair is null, or $\gamma\ne0$ and each of the
+five allowed cells has size at least $2^d/4$.
+\end{lemma}
+\begin{proof}
+When $\gamma=0$, Theorem~\ref{thm:nightfinch} gives
+zero on every allowed cell for every signed test.
+The forbidden cells contribute nothing. Use
+Lemma~\ref{lem:swiftjay}. Otherwise $|\gamma|\ge1$ by
+integrality. In any allowed cell choose its own test
+from Lemma~\ref{lem:reefjay} and apply the same formula:
+\[
+       4|L_{uv}|\ \ge\ 4|K_{uv}(z)|
+                    = 2^d|\gamma|\ \ge\ 2^d.
+\]
+\end{proof}
+
+In the second case the five cells must all be occupied.
+No common choice of their binary tests is needed.

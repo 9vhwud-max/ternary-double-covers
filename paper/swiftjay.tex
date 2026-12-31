@@ -1,0 +1,29 @@
+\clearpage
+\section{Cell coefficients of an actual projection}\label{app:swiftjay}
+
+Fix $i<j$. Write $L_{uv}$ for the list with tag pair
+$(u,v)$, retaining each occurrence. On an exterior
+coordinate $l$ put integer weights $z_l$ on the three
+letters and write $z_l(B)$ for their sum over $B$.
+Define
+\[
+ K_{uv}(z)=\sum_{b\in L_{uv}}\sigma(b_i)\sigma(b_j)
+                       \prod_{l\ne i,j}z_l(b_l).
+\]
+The two omitted weights are immaterial.
+
+\begin{lemma}\label{lem:swiftjay}
+Suppose each of the nine cells omits some tag in each
+exterior column. If $K_{uv}(z)=0$ for every cell and
+all integer $z$, the pair is null.
+\end{lemma}
+\begin{proof}
+Take the prices of (N). For each cell apply
+Lemma~\ref{lem:scarletjay} separately. Its contribution
+is a value of its own coefficient, hence zero. Sum over
+the nine disjoint lists.
+\end{proof}
+
+This step does not assume that a cell has a single tag
+word. It also does not require a common choice of $z$
+across the nine cancellations.

@@ -1,0 +1,28 @@
+\clearpage
+\section{The two-coordinate difference of a product}\label{app:pearlwing}
+
+Let $g_l$ be integer functions of the local query.
+Write $\lambda(g)=g(*)-\sum_a g(a)$, using $*$ for
+the open query and $a$ for the query frozen at $a$.
+
+\begin{lemma}\label{lem:pearlwing}
+If $P(r)=\prod_l g_l(r_l)$, and $i,j$ are distinct
+open coordinates, then
+\[
+ D_jD_iP(r)=\lambda(g_i)\lambda(g_j)
+                        \prod_{l\ne i,j} g_l(r_l).
+\]
+The same operation on a finite sum of products can be
+performed term by term.
+\end{lemma}
+\begin{proof}
+Factor out the unaffected coordinates. With the second
+query set to $b$, applying $D_i$ leaves
+$\lambda(g_i)g_j(b)$ times that exterior product.
+Subtract the three frozen values of this expression from
+its open value. The sum assertion follows by linearity
+of both differences.
+\end{proof}
+
+There is no division by $g_i$ or $g_j$. This matters
+when the lower price of a singleton is zero.

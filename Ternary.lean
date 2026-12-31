@@ -827,10 +827,42 @@ import Ternary.CopperjayCriterion
 import Ternary.GulljayObstruction
 import Ternary.CinderjayMatching
 import Ternary.OspreyjayDistinction
+import Ternary.LakejayInduct
+import Ternary.PearlwingMixed
+import Ternary.TanglejayResidue
+import Ternary.ReedfinClear
+import Ternary.MosslarkGlobal
+import Ternary.CometjayCriterion
+import Ternary.ScarletjayExterior
+import Ternary.SwiftjayCoefficients
+import Ternary.DarkjayContrast
+import Ternary.WrenjayForce
+import Ternary.GlassjayReplace
+import Ternary.NightfinchNormalize
+import Ternary.ReefjayCost
+import Ternary.WavejayDichotomy
+import Ternary.FlowjayThreshold
+import Ternary.CedarjayWitness
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cedarjay.full_cost`: the integral minimum of the two thresholds
+* `Ternary.Flowjay.test`: every five-cell mask and the sharp arithmetic of its sum
+* `Ternary.Wavejay.large`: nonzero signed coefficients through dimension ten
+* `Ternary.Reefjay.binary`: binary tests with all missing letters through four exterior coordinates
+* `Ternary.Nightfinch.normalize`: integer product normalization through four exterior coordinates
+* `Ternary.Glassjay.replace`: multilinear expansion for signed ternary weights
+* `Ternary.Wrenjay.line`: two distinct forced letters with five possible signed values
+* `Ternary.Darkjay.contrast`: every choice of a synchronized cell and an opposite cell
+* `Ternary.Swiftjay.clear`: cell sums and repeated occurrences
+* `Ternary.Scarletjay.interpolate`: signed interpolation with all three choices of the missing tag
+* `Ternary.Cometjay.obstruction`: divisible upper sums and the frozen surplus through dimension ten
+* `Ternary.Mosslark.identity`: the uniform identity on full binary partitions through dimension four
+* `Ternary.Reedfin.freeze_pair`: signed lists with two outside weights
+* `Ternary.Tanglejay.exact_iff`: the complementary totals and slopes of all uniform prices
+* `Ternary.Pearlwing.sum`: products of signed local tests including zero factors
+* `Ternary.Lakejay.linear`: all one-letter freezes of four-coordinate queries
 * `Ternary.Ospreyjay.still_balanced`: a locked profile with no path choice starting at three axes
 * `Ternary.Cinderjay.matched`: every doubled letter and every matching that preserves it
 * `Ternary.Gulljay.obstruction`: binary potentials on all signed checkerboard supports

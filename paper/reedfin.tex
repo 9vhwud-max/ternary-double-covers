@@ -1,0 +1,28 @@
+\clearpage
+\section{Cancellation on the list, not on individual boxes}\label{app:reedfin}
+
+Call a pair $i,j$ \emph{null} if for every assignment
+of integer functions $f_l$ satisfying (C) to the remaining
+coordinates,
+\[
+  \sum_{b\in L}\sigma(b_i)\sigma(b_j)
+               \prod_{l\ne i,j} f_l(b_l)=0 .                \tag{N}
+\]
+Each function may have a different complementary sum.
+
+\begin{lemma}\label{lem:reedfin}
+For a null pair one has $D_jD_iR(r)=0$ whenever both
+coordinates are open.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:pearlwing} separately to the three
+parts of $R$. The product of the two slopes is
+$\sigma(b_i)\sigma(b_j)$ for either choice of price by
+Lemma~\ref{lem:tanglejay}. Each exterior product therefore
+gives zero when summed over the list by (N). The level
+term has zero slope at both coordinates.
+\end{proof}
+
+Nullity is a constraint on a signed sum with multiplicity.
+It need not be witnessed by one matrix fitting every
+occurrence separately.

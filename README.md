@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[五格联合抵消与 5/4 门槛](Ternary/CedarjayJoint.lean)**：每个轴对可以有传递矩阵，也可以使用以下结构。若一个标记对的两个取值总是同时出现或同时不出现，则投影至多有五格。在每个外轴上，各格至多使用两种标记，且有两格分别固定为不同的标记。此时[五个格子的联合混合项只由一个整数决定](Ternary/NightfinchNormalize.lean)：要么恒为零，要么 $4m≥5·2^d$。若每对都能使用上述一种检验，双覆盖严格超过 $2^d$。
+
 **[全部投影共同选权](Ternary/CopperjayCriterion.lean)**：在各轴分配三个正整数权重，每个至多占一半。若每个投影的缺失图中，各连通分量的归一化行、列质量相等，则任意维精确 $k$ 重覆盖满足 $m≥2^d+k-1$（$k≥1$）。[矩阵判据的充要条件](Ternary/GulljayObstruction.lean)和[三维起与单路径判据的区别](Ternary/OspreyjayDistinction.lean)都已形式化。该条件仍非无条件下界。
 
 **[缺失标记对的路径判据](Ternary/BayjayWall.lean)**：若能选一串 $e$，使每对坐标的缺失标记图中所选行列都连通，则双覆盖满足 $m≥2^d+2^r$，$r$ 是命中 $e$ 的两个盒子中较小的单元素侧数。[精确盈余公式](Ternary/MossjayExcess.lean)来自各盒相加后的混合差抵消。[示例](Ternary/BayjayFringe.lean)允许全部二元串再加上仅一个位置取 2、其余全零的串，共 $2^d+d$ 种。满九格投影仍可阻断全部选择。
@@ -99,6 +101,70 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同一轴对必须同时突破三道限制（[附录 ACS](paper/cedarjay.tex)）
+
+[逐对混用矩阵和五格判据](Ternary/CedarjayJoint.lean)就能保证双覆盖严格超过门槛；小覆盖必须有[同一对坐标同时避开两种判据和整体抵消](Ternary/CedarjayWitness.lean)。一般投影仍可能不满足这些条件。
+
+## 单个投影给出 5/4 门槛（[附录 ACR](paper/flowjay.tex)）
+
+[五个位置](Ternary/FlowjayMask.lean)彼此不重叠。所以只要不满足整体抵消，[盒数就至少为 $5\cdot2^d/4$](Ternary/FlowjayThreshold.lean)。没有把不同投影的费用相加。
+
+## 零系数与五格重负担的二择一（[附录 ACQ](paper/wavejay.tex)）
+
+[禁止格没有盒子](Ternary/WavejaySupport.lean)。若中心整数为零就整体抵消；否则[五个允许格各至少有四分之一门槛的盒数](Ternary/WavejayDichotomy.lean)。
+
+## 每格可用不同的二元测试（[附录 ACP](paper/reefjay.tex)）
+
+对每格单独给未使用的字母权重零，其余两个权重一。[外部总质量](Ternary/ReefjayMass.lean)为 $2^{d-2}$，[每个盒子贡献正一或负一](Ternary/ReefjayCost.lean)，总和绝对值不超过该格盒数。
+
+## 一个整数确定五格的全部系数（[附录 ACO](paper/nightfinch.tex)）
+
+逐轴抽出[外部总质量](Ternary/NightfinchVolume.lean)，就只剩中心系数在全零点的值。于是[任意带符号测试都有精确公式](Ternary/NightfinchNormalize.lean)，即使各格选择不同的权重也能相互比较。
+
+## 从单点测试推广到任意整数权重（[附录 ACN](paper/glassjay.tex)）
+
+[对外轴逐项展开](Ternary/GlassjayLinear.lean)，再利用三个单点值相等，把它们[替换成总质量乘同一项](Ternary/GlassjayReplace.lean)。总质量为零时无须做除法。
+
+## 每个外轴单独找两个见证（[附录 ACM](paper/wrenjay.tex)）
+
+两个允许格只要在该外轴上[各自固定一种标记](Ternary/WrenjayOutside.lean)，且标记不同，就能迫使中心系数[沿三元线恒定](Ternary/WrenjayForce.lean)。换轴可以更换见证。
+
+## 同一项迫使四个对角位置响应（[附录 ACL](paper/darkjay.tex)）
+
+[带符号四格](Ternary/DarkjayCorners.lean)中的两个负位置因为同步条件被排除。于是[每个对角格的系数都是中心系数的相反数](Ternary/DarkjayContrast.lean)，对同一组任意有符号外部权重成立。
+
+## 把抵消条件拆成九个格子的系数（[附录 ACK](paper/swiftjay.tex)）
+
+先按两个标记[划分全部盒子](Ternary/SwiftjayCells.lean)，再在每格独立选权。所有格的带符号系数恒为零，就能[恢复整张表的抵消](Ternary/SwiftjayCoefficients.lean)。
+
+## 分组后再插值（[附录 ACJ](paper/scarletjay.tex)）
+
+任一坐标[少用一种标记](Ternary/ScarletjayMissing.lean)时，互补价格和恒定就足以把价格写成字母权重之和。[逐轴选择](Ternary/ScarletjayExterior.lean)允许不同分组在同一坐标上缺失不同标记。
+
+## 同一对坐标必须同时失败（[附录 ACI](paper/cometjay.tex)）
+
+由[整体反射恒等式](Ternary/CometjayFromIdentity.lean)即可求和。若双覆盖不超过 $2^d$，[同一个轴对](Ternary/CometjayCriterion.lean)必须既没有传递矩阵又不满足整体抵消。
+
+## 两种检验可在同一覆盖中混用（[附录 ACH](paper/mosslark.tex)）
+
+只要[还开放的坐标对](Ternary/MosslarkResolve.lean)都有矩阵，就能直接用反射定理。对没有矩阵的坐标对应用整体抵消，[恢复所有查询的反射恒等式](Ternary/MosslarkGlobal.lean)。
+
+## 按实际重数整体抵消（[附录 ACG](paper/reedfin.tex)）
+
+[共同外部测试下的带符号总和](Ternary/ReedfinTerms.lean)为零就能[消去反射误差的二阶差分](Ternary/ReedfinClear.lean)，不要求单个盒子本身的混合项为零。
+
+## 把反射误差写成整数函数（[附录 ACF](paper/tanglejay.tex)）
+
+[均匀权重](Ternary/TanglejayUniform.lean)给出一对相反的斜率。对同一实际列表定义[总误差](Ternary/TanglejayResidue.lean)，此时还不需要任何局部矩阵。
+
+## 冻结差分的乘积公式（[附录 ACE](paper/pearlwing.tex)）
+
+[把两轴从乘积中取出](Ternary/PearlwingFactors.lean)，再[对盒子列表逐项求和](Ternary/PearlwingMixed.lean)。局部价格为零时也成立。
+
+## 用冻结运算消去一对坐标（[附录 ACD](paper/lakejay.tex)）
+
+当一对开放轴没有局部矩阵时，用[冻结差分](Ternary/LakejayFreeze.lean)把这个查询化成开放轴更少的查询。[归纳](Ternary/LakejayInduct.lean)允许不同例外轴对共享坐标。
 
 ## 允许所有二元串再加一条全 2 串（[附录 ACC](paper/ospreyjay.tex)）
 
@@ -4265,7 +4331,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19061 个声明的公理依赖。16101 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，645 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1340 个仅用 `propext`，12 个仅用 `Quot.sound`，703 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19144 个声明的公理依赖。16158 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，659 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1350 个仅用 `propext`，12 个仅用 `Quot.sound`，704 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4292,6 +4358,38 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ACS](paper/cedarjay.tex) proves [the joint criterion](Ternary/CedarjayJoint.lean) and [forces a simultaneous obstruction in a small cover](Ternary/CedarjayWitness.lean).
+
+[Appendix ACR](paper/flowjay.tex) counts [the five allowed cells](Ternary/FlowjayMask.lean) and [derives the five-quarter threshold](Ternary/FlowjayThreshold.lean).
+
+[Appendix ACQ](paper/wavejay.tex) discards [forbidden positions](Ternary/WavejaySupport.lean) and [uses integrality in the five allowed cells](Ternary/WavejayDichotomy.lean).
+
+[Appendix ACP](paper/reefjay.tex) normalizes [a product of binary tests](Ternary/ReefjayMass.lean) and [counts its signed terms](Ternary/ReefjayCost.lean).
+
+[Appendix ACO](paper/nightfinch.tex) factors [the exterior volume](Ternary/NightfinchVolume.lean) and [all signed tests at once](Ternary/NightfinchNormalize.lean).
+
+[Appendix ACN](paper/glassjay.tex) uses [multilinearity](Ternary/GlassjayLinear.lean) to [factor the mass of a signed test](Ternary/GlassjayReplace.lean).
+
+[Appendix ACM](paper/wrenjay.tex) uses [the equality test within a cell](Ternary/WrenjayOutside.lean) to [force a constant on a whole line](Ternary/WrenjayForce.lean).
+
+[Appendix ACL](paper/darkjay.tex) restricts [a centered square](Ternary/DarkjayCorners.lean) to [the two positive positions](Ternary/DarkjayContrast.lean).
+
+[Appendix ACK](paper/swiftjay.tex) partitions [the occurrence sum](Ternary/SwiftjayCells.lean) and [uses interpolation in each cell](Ternary/SwiftjayCoefficients.lean).
+
+[Appendix ACJ](paper/scarletjay.tex) chooses [one unused tag](Ternary/ScarletjayMissing.lean) at each place to [interpolate an exterior product](Ternary/ScarletjayExterior.lean).
+
+[Appendix ACI](paper/cometjay.tex) uses [only the aggregate identity](Ternary/CometjayFromIdentity.lean) to [force a simultaneous failure](Ternary/CometjayCriterion.lean).
+
+[Appendix ACH](paper/mosslark.tex) checks [the still open pairs](Ternary/MosslarkResolve.lean) and [extends reflection to the whole list](Ternary/MosslarkGlobal.lean).
+
+[Appendix ACG](paper/reedfin.tex) formulates [nullity on a list](Ternary/ReedfinTerms.lean) and [applies it to the error](Ternary/ReedfinClear.lean).
+
+[Appendix ACF](paper/tanglejay.tex) specifies [the uniform menu](Ternary/TanglejayUniform.lean) and [its aggregate error](Ternary/TanglejayResidue.lean).
+
+[Appendix ACE](paper/pearlwing.tex) factors [two local tests](Ternary/PearlwingFactors.lean) and [sums their differences](Ternary/PearlwingMixed.lean).
+
+[Appendix ACD](paper/lakejay.tex) uses [a freezing difference](Ternary/LakejayFreeze.lean) to [propagate an identity](Ternary/LakejayInduct.lean).
 
 [Appendix ACC](paper/ospreyjay.tex) allows [different tests on different pairs](Ternary/OspreyjayJoint.lean) and [separates two criteria on an exponential profile](Ternary/OspreyjayDistinction.lean).
 

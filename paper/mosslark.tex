@@ -1,0 +1,32 @@
+\clearpage
+\section{Reflection with two kinds of projection tests}\label{app:mosslark}
+
+For this section call $i<j$ good if there is an integer
+matrix $Q$ with zero column sums and
+\[
+  \sum_{x\in b_j}Q_{\tau(b_i),x}=\sigma(b_j)\qquad(b\in L).
+\]
+This is the open test (W) for uniform weights. It suffices
+to have zero row and column sums and entry one on the
+observed tag pairs.
+
+\begin{theorem}\label{thm:mosslark}
+For an exact $k$-fold cover suppose that every pair
+is good or null. Then
+\[
+                 \sum_{b\in L}(U_r(b)+V_r(b))=2kS(r)
+                 \quad\text{for every }r.
+\]
+\end{theorem}
+\begin{proof}
+If every open pair in $r$ is good, take those matrices
+for the open pairs and the zero matrix whenever one
+coordinate is frozen. Theorem~\ref{thm:mistjay} gives
+$R(r)=0$. For any pair not declared good, nullity
+gives the other hypothesis of Lemma~\ref{lem:lakejay}
+by Lemma~\ref{lem:reedfin}. This proves the identity.
+\end{proof}
+
+The second case uses cancellation only on the original
+list. After a freeze the list stays fixed, and the
+exterior functions in (N) change.

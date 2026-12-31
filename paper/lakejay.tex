@@ -1,0 +1,32 @@
+\clearpage
+\section{Freezing one coordinate of an exceptional pair}\label{app:lakejay}
+
+The next extension uses different proofs for different
+pairs of columns in a single list. For a query word $r$,
+call $i$ open if $r_i$ is the open query. Write $r[i:a]$
+for freezing that coordinate at $a$. For any integer
+function $F$ of query words put
+\[
+ D_i F(r)=F(r)-\sum_{a\in\A}F(r[i:a]).
+\]
+
+\begin{lemma}\label{lem:lakejay}
+Fix any set of good pairs $i<j$. Suppose $F(r)=0$
+whenever every pair of open coordinates in $r$ is good.
+For each remaining pair suppose $D_jD_i F(r)=0$ when
+$i,j$ are open. Then $F$ vanishes identically.
+\end{lemma}
+\begin{proof}
+Induct on the number of open coordinates. Unless the
+first hypothesis applies, take an open pair not declared
+good. Expanding its second difference gives
+\[
+ F(r)=\sum_a F(r[i:a])+\sum_b F(r[j:b])
+      -\sum_{a,b} F(r[i:a][j:b]).
+\]
+Every term on the right has fewer open coordinates.
+\end{proof}
+
+In particular, different exceptional pairs may share a
+coordinate. They do not have to be ordered or separated
+into independent blocks.

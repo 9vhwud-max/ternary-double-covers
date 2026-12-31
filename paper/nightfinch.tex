@@ -1,0 +1,29 @@
+\clearpage
+\section{One integer determines all the exterior coefficients}\label{app:nightfinch}
+
+Let $z^0$ assign the point mass at zero to every coordinate,
+and put
+\[
+          \gamma=K_{ab}(z^0),\qquad
+          V(z)=\prod_{l\ne i,j}\left(\sum_t z_l(t)\right).
+\]
+
+\begin{theorem}\label{thm:nightfinch}
+In a separated locked projection of an exact cover,
+\[
+          K_{ab}(z)=V(z)\gamma,\qquad
+          K_{xy}(z)=-V(z)\gamma\quad(x\ne a,\ y\ne b).
+\]
+\end{theorem}
+\begin{proof}
+Replace one coordinate at a time by the point mass at
+zero. Each replacement factors out the same integer
+from $K_{ab}$ and $V$ by Lemma~\ref{lem:glassjay}.
+At $i,j$ nothing changes and the factor is one. At the
+end $V(z^0)=1$. This proves the first equality; the
+second follows from Lemma~\ref{lem:darkjay}.
+\end{proof}
+
+The \emph{same} integer works even when the five cells
+are later evaluated at different products. That freedom
+will give lower bounds on all five cell sizes.

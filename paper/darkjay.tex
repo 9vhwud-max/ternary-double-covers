@@ -1,0 +1,28 @@
+\clearpage
+\section{A synchronized cell and its four opposite cells}\label{app:darkjay}
+
+Suppose $(a,b)$ is locked, so every observed cell $(u,v)$
+satisfies $u=a$ if and only if $v=b$. The five allowed
+cells are $(a,b)$ and the four cells $(x,y)$ with $x\ne a$
+and $y\ne b$. A cell is allowed even if it is empty.
+
+\begin{lemma}\label{lem:darkjay}
+For every exact cover of constant multiplicity, every
+opposite cell and every signed exterior test,
+\[
+                            K_{ab}(z)+K_{xy}(z)=0 .
+\]
+\end{lemma}
+\begin{proof}
+Use the matrix
+$(\delta_a-\delta_x)(\delta_b-\delta_y)^{\mathsf T}$.
+Its margins are zero. Of the four nonzero entries,
+the two negative positions are forbidden by locking.
+The positive positions contribute precisely the two
+terms displayed. Apply the cancellation identity of
+Appendix~\ref{app:inkbird}.
+\end{proof}
+
+The conclusion holds for the same four cells at all
+exterior settings. In particular, if any allowed cell
+is empty, all five coefficients vanish identically.
