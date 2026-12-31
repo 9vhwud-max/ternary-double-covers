@@ -110,7 +110,10 @@ the omitted letter in a pair. A column is full if all three
 tags occur. Without a symmetry assumption, at most four
 distinct tag pairs on each pair of full columns already gives
 $m\ge2^d+k-1$ at any exact multiplicity $k\ge1$
-(Appendix~\ref{app:cliffwing}).
+(Appendix~\ref{app:cliffwing}). For a double cover, even
+five distinct global tag words cannot attain $m\le2^d$:
+a nonzero mixed difference forces four different partners
+(Appendix~\ref{app:goldjay}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2161,6 +2164,20 @@ Appendix~\ref{app:waterjay} chooses absent tags and reads pairs of arbitrary coo
 Appendix~\ref{app:leafjay} forces a two-column obstruction for all covers at or below the threshold.
 Appendix~\ref{app:limetail} exhibits a permutation avoiding at most four forbidden entries of a full projection.
 Appendix~\ref{app:cliffwing} proves the strict double-cover bound for at most four tag pairs per full projection.
+Appendix~\ref{app:marshjay} sets up sums on the Boolean cube with independent bit translations.
+Appendix~\ref{app:larkjay} lifts invariance under a single edit to an entire fibre.
+Appendix~\ref{app:fernjay} proves the opposite-vertex inequality under vanishing mixed differences.
+Appendix~\ref{app:rainjay} formulates exact coverage using five labeled binary tables.
+Appendix~\ref{app:reedjay} selects a rare letter in each column and describes the resulting observations.
+Appendix~\ref{app:juniperjay} charges the omitted point as well as the avoiding subcube and forces a nonzero interaction.
+Appendix~\ref{app:skyjay} recovers a signed mixed difference from four points of one cover.
+Appendix~\ref{app:fawnjay} forces the four complementary label pairs and a pointwise identity for each partner.
+Appendix~\ref{app:rosejay} propagates a single interaction to every context using two different letter tests.
+Appendix~\ref{app:sandjay} counts the occupied squares to obtain a strict bound when the columns vary.
+Appendix~\ref{app:kitejay} pins exactly the constant columns and recovers total cost by averaging.
+Appendix~\ref{app:sunjay} averages the uniform integer bounds and counts a point table.
+Appendix~\ref{app:snowjay} converts membership in one actual box to a point-table lookup.
+Appendix~\ref{app:goldjay} excludes equality as well as a deficit for double covers using at most five tag words.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2494,5 +2511,22 @@ Appendix~\ref{app:cliffwing} proves the strict double-cover bound for at most fo
 \input{leafjay.tex}
 \input{limetail.tex}
 \input{cliffwing.tex}
+\input{marshjay.tex}
+\input{larkjay.tex}
+\input{fernjay.tex}
+\input{rainjay.tex}
+\input{reedjay.tex}
+\input{juniperjay.tex}
+\input{skyjay.tex}
+\input{fawnjay.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AB\Alph{section}}
+\renewcommand{\theHsection}{extAB.\arabic{section}}
+\input{rosejay.tex}
+\input{sandjay.tex}
+\input{kitejay.tex}
+\input{sunjay.tex}
+\input{snowjay.tex}
+\input{goldjay.tex}
 \input{verification.tex}
 \end{document}

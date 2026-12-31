@@ -1,0 +1,35 @@
+\clearpage
+\section{Strictness from the omitted point}\label{app:juniperjay}
+
+\begin{lemma}\label{lem:juniperjay}
+Suppose the five tables satisfy the equations at level
+$k$. For any exclusion word $e$, if each $g_t$ is flat on
+$E_t=\{i:w_{ti}=e_i\}$, then
+\[
+                         2m\ge kT+k .
+\]
+Consequently a double cover with $m\le T$ must have a
+nonzero mixed difference in some table on a pair of its
+selected coordinates, for every choice of $e$.
+\end{lemma}
+\begin{proof}
+Use the equality in Lemma~\ref{lem:fernjay} rather than
+only its inequality. When $x$ ranges over all binary
+assignments the second term on the right includes the
+value $g_t(\ind_{E_t})$ obtained at the all-zero word.
+All other terms are nonnegative. By
+Lemma~\ref{lem:reedjay}, after translation the two
+contributions therefore give
+\[
+             2I(g_t)\ge \sum_y g_t(X_t(x(y)))+g_t(X_t(e)).
+\]
+Sum over $t$. The first term gives $kT$ from the avoiding
+subcube; the last point $e$ supplies the additional $k$.
+For $k=2$ this rules out $m\le T$. Negate the definition
+of flatness to get a pair of distinct selected coordinates
+and a binary assignment with nonzero mixed difference.
+\end{proof}
+
+This argument uses the same ternary point for the five
+additional contributions. No rarity requirement on $e$
+is needed until the next part.

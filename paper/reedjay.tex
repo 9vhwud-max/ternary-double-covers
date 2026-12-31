@@ -1,0 +1,34 @@
+\clearpage
+\section{Omitting a rare letter in every column}\label{app:reedjay}
+
+For each coordinate $i$ choose a letter $e_i$ occurring
+at most once among $w_{0i},\ldots,w_{4i}$. Such a letter
+exists, since three counts of at least two would sum
+to at least six. Define
+\[
+                       E_t=\{i:w_{ti}=e_i\}.
+\]
+These sets are disjoint, and an absent letter puts the
+coordinate in none of them.
+
+\begin{lemma}\label{lem:reedjay}
+The subcube avoiding $e_i$ in coordinate $i$ admits a
+parametrization $x(y)$ by $y\in\mathcal B$ such that
+for each $t$ a fixed bit translation $a_t$ gives
+\[
+                X_t(x(y))=(y\mathbin{\mathrm{xor}}a_t)_{E_t}^0.
+\]
+Moreover $X_t(e)$ is exactly the indicator of $E_t$.
+\end{lemma}
+\begin{proof}
+Read the bit $y_i$ as one of the two alternatives to $e_i$.
+For $i\in E_t$ the observed bit is always zero. Otherwise
+the two alternatives contain $w_{ti}$ exactly once. This
+bit is either $y_i$ or its negation according to their
+order. For the point $e$ itself, the claim follows from
+the definition of $E_t$.
+\end{proof}
+
+The exclusion word $e$ is the same for all five tables.
+It is not the assertion that some tag is absent from
+each column.

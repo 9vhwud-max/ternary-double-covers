@@ -1,0 +1,34 @@
+\clearpage
+\section{At least six tag words at or below the conjectured size}\label{app:goldjay}
+
+\begin{theorem}\label{thm:goldjay}
+Let $L$ be a list of proper ternary boxes, with
+multiplicities, of size $m$. Suppose there is a list of
+at most five ternary words containing the tag word of
+every occurrence. If $L$ is an exact double cover then
+\[
+                            m>2^d .
+\]
+For an exact $k$-fold cover with $k\ge3$ one has
+$4m\ge5\cdot 2^d$. In particular, an exact double cover
+with $m\le2^d$ must use at least six distinct tag words.
+\end{theorem}
+\begin{proof}
+Pad the list of labels to five slots using arbitrary
+words. For each box occurrence choose a matching slot
+and insert its point table as in Lemma~\ref{lem:snowjay}.
+Starting from zero tables, addition increases the total
+cost by one and increases the value at each ternary
+point by precisely its hit. Induction on the occurrence
+list therefore gives five tables of cost $m$ satisfying
+the cover equations at the same level. Apply
+Theorem~\ref{thm:sunjay}. The last statement is the
+contrapositive at level two.
+\end{proof}
+
+This restricts global tag words, not the number of
+different side shapes or the size of the occurrence
+list. There is no permutation invariance assumption.
+The proof of unique partners uses all four remaining
+slots; it does not bound the number of words in a
+general cover.

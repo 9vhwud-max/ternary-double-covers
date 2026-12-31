@@ -1436,6 +1436,159 @@ def _line_grid():
         return t
     return sheets,score
 
+def goldjay():
+    from itertools import combinations_with_replacement,product
+    for d in range(3):
+        X=list(product(range(3),repeat=d))
+        B=list(product(range(6),repeat=d))
+        F=[tuple(int(all((a==s if s<3 else a!=s-3) for s,a in zip(b,x))) for x in X) for b in B]
+        for m in range(1,(1<<d)+1):
+            for L in combinations_with_replacement(range(len(B)),m):
+                assert any(sum(F[t][i] for t in L)!=2 for i in range(len(X)))
+    print("Appendix ABF: exclusion at or below the threshold through dimension two")
+
+
+def snowjay():
+    from itertools import product
+    for d in range(4):
+        for b in product(range(6),repeat=d):
+            w=tuple(s%3 for s in b)
+            f=tuple(s<3 for s in b)
+            for x in product(range(3),repeat=d):
+                h=all((a==s if s<3 else a!=s-3) for a,s in zip(x,b))
+                assert h==(tuple(a==v for a,v in zip(x,w))==f)
+    print("Appendix ABE: all box and point lookups through dimension three")
+
+
+def sunjay():
+    for d in range(12):
+        T=1<<d
+        for k in range(2,8):
+            cap=min((k*(T+1)+1)//2,(5*T+3)//4)
+            assert (cap>=T+1 if k==2 else 4*cap>=5*T)
+        for z in range(min(T,25)):
+            assert sum(x==z for x in range(T))==1
+    print("Appendix ABD: uniform integer thresholds and point tables through eleven bits")
+
+
+def kitejay():
+    for d in range(6):
+        T=1<<d
+        for M in range(T):
+            c=[0]*T
+            for x in range(T):
+                for y in range(T):
+                    c[(x&~M)|(y&M)]+=1
+            assert c==[T]*T
+    print("Appendix ABC: all pin masks through five bits")
+
+
+def sandjay():
+    from itertools import product
+    for a in product(range(4),repeat=5):
+        rows=[sum(1<<(4*j+(r+j)%4) for j in range(4)) for r in a]
+        for r in rows:
+            assert all((r>>(4*j))&15 for j in range(4))
+        assert 4*sum(r.bit_count() for r in rows)==5*16
+    print("Appendix ABB: five four-bit tables with one occupied entry in each square")
+
+
+def rosejay():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a==b: continue
+        for f in product(range(-2,3),repeat=3):
+            if all(len({f[j] for j in range(3) if j!=i})==1 for i in (a,b)):
+                assert len(set(f))==1
+    print("Appendix ABA: constancy under two distinct ternary equality tests")
+
+
+def fawnjay():
+    from itertools import product
+    ok=0
+    for p in product(range(4),repeat=4):
+        if len(set(p))<4: continue
+        ok+=1
+        for r in range(-2,3):
+            q=[-r for _ in p]
+            for a in range(4):
+                assert r+sum(w for j,w in zip(p,q) if j==a)==0
+            assert all(p.count(j)==1 for j in p)
+    assert ok==24
+    print("Appendix AAZ: the twenty-four bijections of the four partner positions")
+
+
+def skyjay():
+    from itertools import product
+    for f in product(range(3),repeat=4):
+        d=f[3]-f[2]-f[1]+f[0]
+        for a,c,b,h in product(range(3),repeat=4):
+            if a==c or b==h: continue
+            for u,v in product(range(3),repeat=2):
+                g=lambda x,y:f[2*(u==x)+(v==y)]
+                assert g(a,b)+g(c,h)-g(a,h)-g(c,b)==d*((a==u)-(c==u))*((b==v)-(h==v))
+    print("Appendix AAY: all orientations on ternary-valued binary squares")
+
+
+def juniperjay():
+    from itertools import product
+    for w in product(range(-2,3),repeat=3):
+        f=lambda x:sum((q if (x>>i)&1 else 0)-min(q,0) for i,q in enumerate(w))
+        for e in range(8):
+            assert sum(f(x&~e) for x in range(8))+f(e)<=2*sum(f(x) for x in range(8))
+    print("Appendix AAX: the retained endpoint inequality on three-bit tables")
+
+
+def reedjay():
+    from itertools import product
+    for col in product(range(3),repeat=5):
+        e=min(range(3),key=col.count)
+        assert col.count(e)<=1
+        a,b=[i for i in range(3) if i!=e]
+        for t in col:
+            assert int(t==a)+int(t==b)==int(t!=e)
+    print("Appendix AAW: the rare letter and its two alternatives for all 243 columns")
+
+
+def rainjay():
+    from itertools import product
+    for d in range(5):
+        for w in product(range(3),repeat=d):
+            for z in product(range(2),repeat=d):
+                x=tuple(a if b else (a+1)%3 for a,b in zip(w,z))
+                assert tuple(int(i==j) for i,j in zip(w,x))==z
+    print("Appendix AAV: surjectivity of every individual observation through dimension four")
+
+
+def fernjay():
+    from itertools import product
+    for w in product(range(-1,2),repeat=5):
+        f=lambda x:sum((k if x>>j&1 else 0)-min(k,0) for j,k in enumerate(w))
+        for e in range(32):
+            assert all(f(x)+f(x^e)==f(x&~e)+f(x|e) for x in range(32))
+            assert sum(f(x&~e) for x in range(32))<=2*sum(map(f,range(32)))
+    print("Appendix AAU: opposite vertex pairs for all five-bit signed unit slopes")
+
+
+def larkjay():
+    from itertools import product
+    X=list(product(range(3),repeat=3))
+    for x in X:
+        for y in X:
+            path=[y[:i]+x[i:] for i in range(4)]
+            assert path[0]==x and path[-1]==y
+            assert all(sum(i!=j for i,j in zip(p,q))<=1 for p,q in zip(path,path[1:]))
+    print("Appendix AAT: single-coordinate paths on the three-dimensional ternary cube")
+
+
+def marshjay():
+    for d in range(7):
+        T=1<<d
+        f=lambda x:(x*x+3*x+1)%13
+        assert all(sum(f(a^x) for x in range(T))==sum(map(f,range(T))) for a in range(T))
+    print("Appendix AAS: bit translations through dimension six")
+
+
 def cliffwing():
     from itertools import combinations,product,permutations
     E=list(product(range(3),repeat=2))
@@ -18500,6 +18653,20 @@ if __name__ == "__main__":
     leafjay()
     limetail()
     cliffwing()
+    marshjay()
+    larkjay()
+    fernjay()
+    rainjay()
+    reedjay()
+    juniperjay()
+    skyjay()
+    fawnjay()
+    rosejay()
+    sandjay()
+    kitejay()
+    sunjay()
+    snowjay()
+    goldjay()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,33 @@
+\clearpage
+\section{Counting the five occupied squares}\label{app:sandjay}
+
+\begin{theorem}\label{prop:sandjay}
+For five tables with varying columns satisfying the
+cover equations at level $k$, one has
+\[
+                 2m\ge k(T+1)\qquad\text{or}\qquad
+                 4m\ge 5T .
+\]
+In particular $m>T$ at level two.
+\end{theorem}
+\begin{proof}
+Choose a rare exclusion word. If all five tables are
+flat on their respective selected coordinates, use
+Lemma~\ref{lem:juniperjay}. Otherwise fix a nonzero
+interaction as in Lemma~\ref{lem:fawnjay}. By
+Lemma~\ref{lem:rosejay} every slot has nonzero
+mixed difference at every binary assignment.
+
+For a nonnegative integer table $f$, put
+$A_i f(x)=f(x_{i\gets 0})+f(x_{i\gets 1})$. The two
+inputs are $x$ and its translate by a single bit, in
+some order. Hence $I(A_i f)=2I(f)$. Since a nonzero
+mixed difference requires at least one occurrence in
+the square, $A_j A_i g_u\ge 1$ pointwise for each slot.
+Summing gives $4I(g_u)\ge T$ and then $4m\ge5T$.
+Both alternatives give strictness for $k=2$.
+\end{proof}
+
+This is a count of table entries with multiplicity.
+There is no division by the size of the ternary
+realization of an entry, which need not be uniform.

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[达到或低于门槛至少需要六种标记串](Ternary/GoldjayStrict.lean)**：任意维精确双覆盖，只要所有盒子的标记串合计至多五种，就有 $m>2^d$。证明将[四个替代位置同时占满](Ternary/FawnjayPartners.lean)与[每张表每个四格都有盒子](Ternary/RosejayEverywhere.lean)结合，再通过[固定全同列](paper/kitejay.tex)去掉对列的额外限制。允许重盒，不要求坐标对称。
+
 **[每对满列至多四种标记对](Ternary/CliffwingFew.lean)**：若一列出现全部三种标记，就称它为满列。只需任意两满列的联合标记至多四种，精确 $k$ 重覆盖就有 $m≥2^d+k-1$（$k≥1$）。更一般地，若满列之间通过[整数矩阵检验](paper/nightsun.tex)，其余有 $h$ 列，则[反射恒等式](Ternary/FirelarkReflection.lean)给出[下界](Ternary/ArchwingLower.lean) $2^d+(k-1)2^h$。不限制全局标记串总数。
 
 **[任意重数的同标记覆盖：完整盒数谱](Ternary/LimebirdSpectrum.lean)**：在固定字母编号下，若每个盒子各侧的标记都相同，精确 $k$ 重覆盖的盒数恰可取 $2^{d-1}c$，其中 $d≥1$，整数 $c$ 满足 $\lceil 3k/2\rceil≤c≤3k$。不要求坐标置换对称。[唯一标准形](Ternary/GreywingClassification.lean)恢复每个盒子的重数；[一轴构造](paper/limebird.tex)能取到区间中每一种大小。
@@ -93,6 +95,62 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 达到或低于猜想门槛至少要六种标记串（[附录 ABF](paper/goldjay.tex)）
+
+[逐盒保留费用和逐点重数](Ternary/GoldjayLedger.lean)后，得到[实际双覆盖的严格下界](Ternary/GoldjayStrict.lean)：至多五种标记串时 $m>2^d$，允许重盒，不要求对称。没有把五种标记串的假设推广到任意覆盖。
+
+## 把原项目的盒子逐个插入表中（[附录 ABE](paper/snowjay.tex)）
+
+[命中等价于观测比特串等于单元素侧位置串](Ternary/SnowjayRead.lean)。一个实际盒子只插入一个匹配槽，[费用恰为一](Ternary/SnowjayInsert.lean)；重复出现的盒子按次数计算。
+
+## 五张表的严格下界（[附录 ABD](paper/sunjay.tex)）
+
+每个固定结果可以走不同分支，但[统一的整数下界](Ternary/SunjayTable.lean)可以直接平均：双覆盖至少 $2^d+1$，更高重数时至少 $5·2^d/4$。另验证[单点表的费用为一](Ternary/SunjayPoint.lean)。
+
+## 同时固定所有全同列（[附录 ABC](paper/kitejay.tex)）
+
+把全同列的观测固定到任一比特串，再修改这些列的标记。[同一个三元点](Ternary/KitejaySeparate.lean)就可实现五张新表的读取，[固定后费用的平均](Ternary/KitejayFibre.lean)等于原费用。
+
+## 每张表的每个四格至少一个盒子（[附录 ABB](paper/sandjay.tex)）
+
+有非零差时，[逐个四格计数](Ternary/SandjayCount.lean)给出 $4m≥5·2^d$；否则 $2m≥k(2^d+1)$。[两种情形](Ternary/SandjayBound.lean)在双覆盖时都严格超过原门槛，暂要求没有全同列。
+
+## 两个不同的相等性测试迫使差值恒定（[附录 ABA](paper/rosejay.tex)）
+
+若每列都非常列，同一差值可从[两个不同字母的测试](Ternary/RosejayRigid.lean)读出。第三个字母让两组取值接上，因而[每张表的每个四格都有非零差](Ternary/RosejayEverywhere.lean)。
+
+## 四个替代位置恰好占满（[附录 AAZ](paper/fawnjay.tex)）
+
+一个非零差就迫使另外四串占据四个替代位置。[没有重复余地](Ternary/FawnjayBijection.lean)，所以[每个伙伴的混合差](Ternary/FawnjayPartners.lean)在每个三元点上都恰与原差相反。
+
+## 同一覆盖上的四点差（[附录 AAY](paper/skyjay.tex)）
+
+[四点的交替和](Ternary/SkyjayCorners.lean)在五张表上[合计为零](Ternary/SkyjayConservation.lean)。其余坐标固定在同一个三元点上；两列同时反向时符号不变。
+
+## 把统一避开的点也计入（[附录 AAX](paper/juniperjay.tex)）
+
+若每张表在自己的选中位置上都平坦，则[对面子立方体和被避开的点共同计数](Ternary/JuniperjayAverage.lean)给出 $2m≥k(2^d+1)$。双覆盖满足 $m≤2^d$ 时，[任意避开方案都必有非零混合差](Ternary/JuniperjayInteraction.lean)。
+
+## 每列选一个低频字母（[附录 AAW](paper/reedjay.tex)）
+
+每列五个位置中必有[出现至多一次的字母](Ternary/ReedjayRare.lean)。统一避开它们后，每张表看到的是[经过固定翻转并在指定位置清零的比特串](Ternary/ReedjaySample.lean)。
+
+## 五张带标记的二元表（[附录 AAV](paper/rainjay.tex)）
+
+每个标记串用[一张表](Ternary/RainjaySlots.lean)记录盒子的出现次数。每个三元点在五张表上[各读出一项](Ternary/RainjayRead.lean)，五项和等于覆盖次数。同一张表的任意比特串都可实现，但五张表不能任意独立取值。
+
+## 相对顶点的不等式（[附录 AAU](paper/fernjay.tex)）
+
+如果指定位置集内部任意两个不同位置的[二阶混合差均为零](Ternary/FernjaySquares.lean)，那么把这些位置全部清零后，[表值之和至多翻倍](Ternary/FernjayMirror.lean)。其他位置不受平坦性限制。
+
+## 单步编辑与整条纤维（[附录 AAT](paper/larkjay.tex)）
+
+[每一步只替换一个坐标](Ternary/LarkjayPath.lean)。若在指定位置集上每次编辑都保持函数值，就能[从任意起点走到同一纤维的任意终点](Ternary/LarkjayBridge.lean)。
+
+## 固定标记串上的二元积分（[附录 AAS](paper/marshjay.tex)）
+
+[把每个盒子写成单元素位置的比特串](Ternary/MarshjayBits.lean)，在真值表上求和。[按位翻转及交换两次求和](Ternary/MarshjayTranslation.lean)不改变总量。
 
 ## 只需每对满列至多四种标记对（[附录 AAR](paper/cliffwing.tex)）
 
@@ -4111,7 +4169,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18828 个声明的公理依赖。15957 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，614 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1287 个仅用 `propext`，12 个仅用 `Quot.sound`，698 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18924 个声明的公理依赖。16015 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，635 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1302 个仅用 `propext`，12 个仅用 `Quot.sound`，700 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4138,6 +4196,34 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ABF](paper/goldjay.tex) passes through [the occurrence list](Ternary/GoldjayLedger.lean) to [the strict five-word theorem](Ternary/GoldjayStrict.lean).
+
+[Appendix ABE](paper/snowjay.tex) identifies [the observation giving a hit](Ternary/SnowjayRead.lean) and [the cost of one insertion](Ternary/SnowjayInsert.lean).
+
+[Appendix ABD](paper/sunjay.tex) proves [the strict table theorem](Ternary/SunjayTable.lean) and counts [a point mass](Ternary/SunjayPoint.lean).
+
+[Appendix ABC](paper/kitejay.tex) proves [the sum over pinned tables](Ternary/KitejayFibre.lean) and [simultaneous realization](Ternary/KitejaySeparate.lean).
+
+[Appendix ABB](paper/sandjay.tex) counts [occurrences per square](Ternary/SandjayCount.lean) and proves the [varying-column dichotomy](Ternary/SandjayBound.lean).
+
+[Appendix ABA](paper/rosejay.tex) uses [two distinct equality tests](Ternary/RosejayRigid.lean) to force [nonzero differences everywhere](Ternary/RosejayEverywhere.lean).
+
+[Appendix AAZ](paper/fawnjay.tex) proves [uniqueness by counting slots](Ternary/FawnjayBijection.lean) and the [partner identities](Ternary/FawnjayPartners.lean).
+
+[Appendix AAY](paper/skyjay.tex) identifies the [surviving orientations](Ternary/SkyjayCorners.lean) and [conserves the sum](Ternary/SkyjayConservation.lean).
+
+[Appendix AAX](paper/juniperjay.tex) retains [the contribution at the excluded point](Ternary/JuniperjayAverage.lean) to [force a nonzero mixed difference](Ternary/JuniperjayInteraction.lean).
+
+[Appendix AAW](paper/reedjay.tex) chooses [a letter used by at most one slot](Ternary/ReedjayRare.lean) and [parametrizes the avoiding subcube](Ternary/ReedjaySample.lean).
+
+[Appendix AAV](paper/rainjay.tex) defines [the five slots](Ternary/RainjaySlots.lean) and [their observations at a common point](Ternary/RainjayRead.lean).
+
+[Appendix AAU](paper/fernjay.tex) uses [constancy of each slope](Ternary/FernjaySquares.lean) to prove [a bound after setting bits to zero](Ternary/FernjayMirror.lean).
+
+[Appendix AAT](paper/larkjay.tex) defines [single edits](Ternary/LarkjayPath.lean) and proves [the fibre lemma](Ternary/LarkjayBridge.lean).
+
+[Appendix AAS](paper/marshjay.tex) builds [Boolean finite sums](Ternary/MarshjayBits.lean) with [translation and interchange](Ternary/MarshjayTranslation.lean).
 
 [Appendix AAR](paper/cliffwing.tex) reduces [the tag list](Ternary/CliffwingEdges.lean) to [a four-pair certificate](Ternary/CliffwingFew.lean) and [the global template corollary](Ternary/CliffwingTemplates.lean).
 

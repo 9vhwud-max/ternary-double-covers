@@ -1,0 +1,34 @@
+\clearpage
+\section{Binary coordinates on a fixed tag word}\label{app:marshjay}
+
+A template is a word of $d$ tags. With the template fixed,
+a box is specified by $d$ bits, true for a singleton and
+false for a pair. We write $\mathcal B=\{0,1\}^d$ and
+$T=2^d$. For a function on the bits put
+\[
+                         I(f)=\sum_{x\in\mathcal B} f(x).
+\]
+The Lean implementation uses functions on $\mathrm{Fin}\,d$
+for the bit coordinates, and a recursive sum, splitting off
+the first bit. This makes single-coordinate edits and
+interchange of sums available without a choice of ordering
+of the boxes.
+
+\begin{lemma}\label{lem:marshjay}
+The integral is additive and monotone, $I(c)=Tc$ on
+constants, and
+\[
+                 I_x f(a\mathbin{\mathrm{xor}}x)=I(f).
+\]
+Two such integrals may be interchanged.
+\end{lemma}
+\begin{proof}
+In dimension zero there is one empty assignment. In
+positive dimension split into the two values of the
+first bit. For translation, the first bit of $a$ either
+keeps or exchanges these two summands; apply the statement
+for the remaining bits to each. The other statements follow
+by addition and induction. For interchange it suffices to
+perform the first split in the outer sum and then distribute
+the inner sum over that split.
+\end{proof}

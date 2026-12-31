@@ -1,0 +1,36 @@
+\clearpage
+\section{Strictness for five multiplicity tables}\label{app:sunjay}
+
+\begin{theorem}\label{thm:sunjay}
+For any five labeled binary tables satisfying the
+cover equations, in every dimension,
+\[
+            k=2\ \Longrightarrow\ m\ge T+1,\qquad
+            k\ge3\ \Longrightarrow\ 4m\ge5T .
+\]
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{prop:sandjay} after pinning as
+in Lemma~\ref{lem:kitejay}. At level two each pinned
+cost is an integer strictly above $T$, so is at least
+$T+1$. For $k\ge3$ even the first alternative gives
+$4m(g^y)\ge 2k(T+1)\ge5T$. Sum these uniform bounds
+over $y$ and cancel the positive factor $T$.
+\end{proof}
+
+For the passage to actual boxes let $\delta_z(x)$ be one
+if $x=z$ and zero otherwise, for $x,z\in\mathcal B$.
+
+\begin{lemma}\label{lem:sunjay}
+For every $z$ we have $I(\delta_z)=1$.
+\end{lemma}
+\begin{proof}
+In dimension zero the empty assignment is unique.
+Otherwise split off the first bit. The branch with a
+different first bit vanishes, and the other branch is
+the point table of the tail. Induction finishes.
+\end{proof}
+
+The uniform conclusions are averaged, not a choice
+between the two alternatives made before pinning.
+Different pinned tables can satisfy different branches.

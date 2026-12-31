@@ -1,0 +1,33 @@
+\clearpage
+\section{The opposite-vertex inequality for a binary table}\label{app:fernjay}
+
+Write $\Delta_i f$ for the value at bit $i=1$ minus that
+at $i=0$, holding the other bits fixed. Call a table $f$
+flat on $E$ if all mixed differences $\Delta_j\Delta_i f$
+for distinct $i,j\in E$ vanish identically. Let $x_E^0$
+denote $x$ with all bits in $E$ set to zero.
+
+\begin{lemma}\label{lem:fernjay}
+If $f:\mathcal B\to\mathbb N$ is flat on $E$, then
+\[
+ f(x)+f(x\mathbin{\mathrm{xor}} E)=
+ f(x_E^0)+f(x_E^0\mathbin{\mathrm{xor}}E),\qquad
+ \sum_x f((x\mathbin{\mathrm{xor}}a)_E^0)\le 2I(f)
+\]
+for every bit string $a$. Here a set in an xor denotes
+its indicator vector.
+\end{lemma}
+\begin{proof}
+For $i\in E$ the first difference $\Delta_i f$ is
+independent of every bit in $E$: for bit $i$ this is
+automatic, and for the others it is the flatness hypothesis.
+Apply Lemma~\ref{lem:larkjay}. Flipping one bit of $x$
+in $E$ changes the two summands on the left in opposite
+directions by the same amount. By the same lemma we may
+replace $x$ by $x_E^0$ in their sum. Drop the second
+nonnegative term on the right and sum, using translation
+invariance from Lemma~\ref{lem:marshjay}.
+\end{proof}
+
+Flatness restricts only pairs inside $E$. There may be
+arbitrary dependence on all the exterior bits.

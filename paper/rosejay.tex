@@ -1,0 +1,34 @@
+\clearpage
+\section{Two different tests force constancy}\label{app:rosejay}
+
+Call the columns varying if no column has the same
+letter in all five slots.
+
+\begin{lemma}\label{lem:rosejay}
+Under the hypotheses of Lemma~\ref{lem:fawnjay}, if the
+columns vary, $D_t$ is constant and nonzero. Every
+mixed difference $\Delta_j\Delta_i g_u$ is nonzero on
+every binary assignment.
+\end{lemma}
+\begin{proof}
+Fix one ternary coordinate $\ell$ and all letters
+outside it. As a function of $x_\ell$, $D_t$ is constant
+off the letter $w_{t\ell}$, since its input there is a
+single equality test. Choose $u$ with
+$w_{u\ell}\ne w_{t\ell}$. By the partner identity
+$D_t=-D_u$, the same function is also constant off
+$w_{u\ell}$. The third letter belongs to both sets;
+their union is the full alphabet. Hence the function
+is constant on this line. The argument covers $\ell=i,j$
+as well. Changing one coordinate at a time gives global
+constancy by Lemma~\ref{lem:larkjay}.
+
+The original witness makes this constant nonzero. For
+each other slot the difference equals its negative at
+every ternary point. Finally every binary assignment of
+a given slot is realized by a ternary point.
+\end{proof}
+
+Thus it is not enough to put the interaction in a single
+small fibre of one table. In this setting the four other
+tables force it to be present throughout the cube.

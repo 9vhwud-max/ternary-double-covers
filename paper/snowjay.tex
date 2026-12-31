@@ -1,0 +1,34 @@
+\clearpage
+\section{Reading and inserting a box occurrence}\label{app:snowjay}
+
+For a native box $b$ let $w(b)$ be its tag word and
+$z(b)$ the bit vector of its singleton sides. The
+native point corresponding to $x$ reads its letters
+in order. Write $X_w(x)$ for the equality bits with
+respect to $w$.
+
+\begin{lemma}\label{lem:snowjay}
+The hit of $b$ at $x$ equals
+$\delta_{z(b)}(X_{w(b)}(x))$.
+Inserting $\delta_{z(b)}$ in any one slot with label
+$w(b)$, leaving the other four slots zero, therefore
+gives cost one and exactly this hit at every point.
+\end{lemma}
+\begin{proof}
+A singleton side contains the input precisely if the
+input is its tag. A pair contains the input precisely
+if it is not its tag. Thus at each coordinate a hit
+means equality between the observed and stored bits.
+Taking products over the coordinates proves the first
+claim, since the factors are zero or one. This includes
+the empty product in dimension zero.
+
+In the sum over five slots only the specified slot can
+contribute. Its cost is one by Lemma~\ref{lem:sunjay}
+and its contribution at each point is the hit just
+computed.
+\end{proof}
+
+An occurrence is inserted once even if its word is
+represented by several slots. Repeated occurrences
+are not identified.

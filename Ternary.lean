@@ -790,10 +790,38 @@ import Ternary.WaterjayPlan
 import Ternary.LeafjayLocal
 import Ternary.LimetailAssignments
 import Ternary.CliffwingTemplates
+import Ternary.MarshjayTranslation
+import Ternary.LarkjayBridge
+import Ternary.FernjayMirror
+import Ternary.RainjayRead
+import Ternary.ReedjaySample
+import Ternary.JuniperjayInteraction
+import Ternary.SkyjayConservation
+import Ternary.FawnjayPartners
+import Ternary.RosejayEverywhere
+import Ternary.SandjayBound
+import Ternary.KitejaySeparate
+import Ternary.SunjayPoint
+import Ternary.SnowjayInsert
+import Ternary.GoldjayStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Goldjay.six_required`: exclusion at or below the threshold through dimension two
+* `Ternary.Snowjay.counted`: all box and point lookups through dimension three
+* `Ternary.Sunjay.beam`: uniform integer thresholds and point tables through eleven bits
+* `Ternary.Kitejay.cover_pin`: all pin masks through five bits
+* `Ternary.Sandjay.variable_strict`: five four-bit tables with one occupied entry in each square
+* `Ternary.Rosejay.contrast_count`: constancy under two distinct ternary equality tests
+* `Ternary.Fawnjay.linked`: the twenty-four bijections of the four partner positions
+* `Ternary.Skyjay.primary`: all orientations on ternary-valued binary squares
+* `Ternary.Juniperjay.necessary`: the retained endpoint inequality on three-bit tables
+* `Ternary.Reedjay.read_sample`: the rare letter and its two alternatives for all 243 columns
+* `Ternary.Rainjay.see_edit`: surjectivity of every individual observation through dimension four
+* `Ternary.Fernjay.estimate`: opposite vertex pairs for all five-bit signed unit slopes
+* `Ternary.Larkjay.everywhere`: single-coordinate paths on the three-dimensional ternary cube
+* `Ternary.Marshjay.commute`: bit translations through dimension six
 * `Ternary.Cliffwing.at_least_five`: all full two-column supports of size at most four
 * `Ternary.Limetail.inject`: all 243 assignments to four forbidden slots with fullness checked
 * `Ternary.Leafjay.failure`: pair tests for the 36 normalized triples of permutation columns

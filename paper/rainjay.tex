@@ -1,0 +1,36 @@
+\clearpage
+\section{Five labeled binary tables}\label{app:rainjay}
+
+Use five slots $t=0,\ldots,4$, with tag words $w_t$ and
+multiplicity tables $g_t:\mathcal B\to\mathbb N$.
+A slot may be empty, and different slots need not have
+different labels. The binary observation of a point $x$ is
+\[
+             X_t(x)_i=\ind_{x_i=w_{ti}}.
+\]
+The table equations at level $k$ and their total cost are
+\[
+          \sum_t g_t(X_t(x))=k\quad\text{for every }x,
+          \qquad m=\sum_t I(g_t).
+\]
+The conversion from the original occurrence lists is
+given at the end of this argument.
+
+\begin{lemma}\label{lem:rainjay}
+For every slot its observation map is onto. A change of
+$x_i$ alters only the observed bit in that coordinate.
+A signed sum over the slots with at most two specified
+nonzero entries is the sum of those entries.
+\end{lemma}
+\begin{proof}
+To realize a bit word, at a true bit take the label; at a
+false bit take the first of the two other letters in a
+fixed ordering. This gives a point realizing all the bits
+at once. The assertion about edits follows coordinate by
+coordinate. The sum identity is obtained by expanding the
+five slots and retaining the two designated indices.
+\end{proof}
+
+Surjectivity here concerns each slot separately. The five
+observations at a common point cannot in general be set
+independently.

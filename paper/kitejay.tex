@@ -1,0 +1,35 @@
+\clearpage
+\section{Pinning all constant columns simultaneously}\label{app:kitejay}
+
+Let $M$ be the set of columns in which every slot uses
+the same letter. Put $P_y(x)_i=y_i$ on $M$ and $x_i$
+elsewhere, and $g^y_t=g_t\circ P_y$. In the label array
+change just the columns in $M$, putting letter zero in
+slot zero and letter one in the other four slots.
+
+\begin{lemma}\label{lem:kitejay}
+With the changed labels, the columns vary and the
+tables $g^y$ still satisfy the equations at level $k$
+for every $y\in\mathcal B$. Their costs satisfy
+\[
+                  \sum_y m(g^y)=T m(g).
+\]
+\end{lemma}
+\begin{proof}
+In a changed column replace the ternary input by the old
+common letter if $y_i=1$, and by a different letter if
+$y_i=0$. The old observation of the resulting point is
+exactly the pinned new observation, simultaneously in
+all slots. This proves the cover equation. Unchanged
+columns already varied and changed columns do so by
+construction.
+
+For the sum identity translate $x$ by $y$ in the inner
+sum. The word $P_y(x\mathbin{\mathrm{xor}} y)$ is $y$
+translated by the word obtained from $x$ by zeroing $M$.
+Exchange the two sums and use translation invariance
+in $y$. This gives $T I(g_t)$ in each slot, as required.
+\end{proof}
+
+Keeping the ambient dimension fixed allows the identical
+normalization in all these tests.

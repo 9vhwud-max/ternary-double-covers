@@ -1,0 +1,28 @@
+\clearpage
+\section{From one edit to a whole fibre}\label{app:larkjay}
+
+For a word $x$ with arbitrary alphabet write $x[i:=a]$
+for replacement of coordinate $i$ by $a$. Two successive
+edits at the same coordinate retain the second letter,
+and edits at distinct coordinates commute.
+
+\begin{lemma}\label{lem:larkjay}
+Let $E$ be a set of coordinates. If $F$ has equal values
+at $x[i:=a]$ and $x[i:=b]$ for every $i\in E$ and every
+choice of $x,a,b$, it has equal values on any two words
+agreeing outside $E$. In particular, when all coordinates
+are allowed, $F$ is constant.
+\end{lemma}
+\begin{proof}
+Interpolate from $x$ to $y$ by replacing the first $n$
+coordinates of $x$ by those of $y$. Consecutive words of
+this path either agree or differ in just one allowed
+coordinate. Equality propagates along the path, whose
+endpoints occur at $n=0,d$.
+\end{proof}
+
+We use the statement for two different domains. In a
+binary multiplicity table it will apply to differences
+of adjacent values. On ternary points it will instead
+apply to a common value extracted from several different
+templates.

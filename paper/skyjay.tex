@@ -1,0 +1,32 @@
+\clearpage
+\section{A signed square in an actual cover}\label{app:skyjay}
+
+For distinct columns $i,j$ put
+\[
+ D_t(x)=\Delta_j\Delta_i g_t(X_t(x)).
+\]
+Thus the other bits come from one ternary point, not
+from five independently chosen contexts.
+For letters $a\ne c$, $b\ne h$ write $C_t$ for the sum of
+the values of slot $t$ on $(a,b),(c,h)$ minus its values on
+$(a,h),(c,b)$, replacing coordinates $i,j$ in $x$.
+
+\begin{lemma}\label{lem:skyjay}
+At every $x$ we have $\sum_t C_t=0$. A slot with tag
+pair $(a,b)$ or $(c,h)$ contributes $D_t(x)$. A slot
+matching neither $a$ nor $b$ in the respective columns
+and not having pair $(c,h)$ contributes zero.
+\end{lemma}
+\begin{proof}
+Summing the contrasts first over slots gives $k+k-k-k$.
+At $(a,b)$ the two matching bits test the first letter
+of each pair of alternatives, so the definition gives
+the indicated mixed difference. At $(c,h)$ both orders
+reverse and the sign is unchanged. Under the last
+hypothesis one of the two bits is zero on both its
+alternatives, and the two differences cancel.
+\end{proof}
+
+Only the last case and the two positive orientations
+will be needed: the two remaining orientations are
+excluded by rarity in the next argument.
