@@ -1,0 +1,24 @@
+\clearpage
+\section{Three disjoint pairs from a missing permutation}\label{app:tagassign}
+
+Suppose the projection misses all $(a,\pi(a))$ for
+a permutation $\pi$ of the letters. Define $G_a$
+to consist of slots outside row $a$ and column
+$\pi(a)$.
+
+\begin{lemma}\label{lem:tagassign}
+The $G_a$ partition the six slots into three pairs.
+If $r,t$ are the two letters other than $a$, the
+slots of $G_a$ lie at $(r,\pi(t))$ or $(t,\pi(r))$.
+\end{lemma}
+\begin{proof}
+The pair size follows from Lemma~\ref{lem:tagpairs}.
+For each slot at $(x,y)$, the two letters $x$ and
+$\pi^{-1}(y)$ are different. It belongs to the group
+indexed by the unique third letter. The two indicated
+cells are the only ones left off the permutation in
+the restricted square.
+\end{proof}
+
+The two slots can be in the same cell. No assumption
+of distinct projected words enters the partition.

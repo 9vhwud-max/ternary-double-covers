@@ -1,0 +1,25 @@
+\clearpage
+\section{The common-input table}\label{app:tagmass}
+
+Use the integer-valued table $P(y)=\sum_s g_s(y)$.
+Its mass is $m$, and
+\[
+ \Delta_j\Delta_i P(y)=\sum_s\Delta_j\Delta_i g_s(y).
+\]
+
+\begin{lemma}\label{lem:tagmass}
+Under the missing permutation condition for $i,j$,
+$\Delta_j\Delta_i P$ is identically zero.
+\end{lemma}
+\begin{proof}
+Each $G_a$ has two slots. Lemma~\ref{lem:tagtally}
+shows that their square differences sum to zero
+at all actual readings. Apply Lemma~\ref{lem:tagsplit}
+to that pair of integer functions to see that they
+sum to zero at a common Boolean argument. Sum the
+three equations using the disjoint partition.
+\end{proof}
+
+This transfer is performed separately for each pair.
+It need not hold for an arbitrary relation on all
+six slots.

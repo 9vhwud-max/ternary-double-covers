@@ -1,0 +1,24 @@
+\clearpage
+\section{Two slots outside a missing row and column}\label{app:tagpairs}
+
+Assume that each letter occurs in two of the six
+slots in every column. This balance concerns the
+specified array, not the number of boxes using a
+particular word. Fix two columns $i,j$.
+
+\begin{lemma}\label{lem:tagpairs}
+The projection of the array is thin. It avoids a
+permutation of three cells, or it contains a full
+two-by-two square. If $(a,b)$ is missing, exactly
+two slots lie outside both row $a$ and column $b$.
+\end{lemma}
+\begin{proof}
+A row has two slots and therefore omits some column;
+similarly for columns. Apply the three-row alternative
+from Appendix~\ref{app:clayjay}. For a missing cell
+the two row slots and two column slots are disjoint.
+Removing them leaves exactly two slots.
+\end{proof}
+
+Missing cells in this test are determined by the
+array, including any unused slots.

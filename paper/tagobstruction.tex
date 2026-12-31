@@ -1,0 +1,24 @@
+\clearpage
+\section{A single integer for the square}\label{app:tagobstruction}
+
+\begin{lemma}\label{lem:tagobstruction}
+For the square of Lemma~\ref{lem:tagflat} there is
+an integer $k$ such that at every Boolean argument
+the mixed differences at $u,v$ sum to $k$, and
+each of the other four is $-k$.
+\end{lemma}
+\begin{proof}
+First consider $F_u+F_v$ on ternary points. Each
+of the four single slots reads its negative.
+On any exterior axis two of them must have distinct
+letters, since only two slots may use a given letter.
+On each line the function is constant off either of
+those letters, hence constant everywhere. Moving one
+coordinate at a time makes $F_u+F_v$ a constant $k$.
+Now transfer the sum on $u,v$ by
+Lemma~\ref{lem:tagsplit}. For each other slot use
+the surjectivity of its own observation map.
+\end{proof}
+
+Neither of the two repeated-slot mixed differences
+is claimed to be individually constant.

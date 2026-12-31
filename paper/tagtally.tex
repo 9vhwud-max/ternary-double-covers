@@ -1,0 +1,27 @@
+\clearpage
+\section{Cancellation at actual readings}\label{app:tagtally}
+
+Let $F_s(x)=(\Delta_j\Delta_i g_s)(o_s(x))$ as
+before, now without a unique anchor. Assume the
+tables are exact.
+
+\begin{lemma}\label{lem:tagtally}
+For every $a$ and ternary point $x$ in the missing
+permutation case,
+\[
+ \sum_{s\in G_a}F_s(x)=0.
+\]
+\end{lemma}
+\begin{proof}
+Take the two rows $r,t$ complementary to $a$ and
+the columns $\pi(t),\pi(r)$ in that order. Take
+the alternating sum at the four resulting ternary
+points, leaving all exterior letters fixed at $x$.
+The total vanishes by exactness. A slot outside
+$G_a$ is constant in at least one of the two comparisons.
+For slots inside, the only occupied cells of this
+submatrix are on its displayed main diagonal by
+Lemma~\ref{lem:tagassign}. The first gives $F_s$;
+the second reverses both differences, also giving
+$F_s$.
+\end{proof}

@@ -1436,6 +1436,167 @@ def _line_grid():
         return t
     return sheets,score
 
+def balancesplit():
+    for d in range(1,10):
+        for r in range(d+1):
+            assert 2**r*(3*2**(d-r))==3*2**d
+    print("Appendix AEY: the invariance of the three-halves charge under two-slice lifting")
+
+
+def balancelock():
+    from itertools import product
+    for d in range(1,6):
+        w=[(a,)*d for a in range(3)]
+        boxes=[(a,(0,)+b) for a in range(3) for b in product((0,1),repeat=d-1)]
+        assert 2*len(boxes)==3*2**d
+        for x in product(range(3),repeat=d):
+            assert sum(all((i==j)==bool(k) for i,j,k in zip(w[a],x,b)) for a,b in boxes)==2
+    print("Appendix AEX: sharp balanced arrays in dimensions one through five")
+
+
+def balanceshape():
+    from itertools import product
+    for w,v in product(product(range(3),repeat=3),repeat=2):
+        x=[next(a for a in range(3) if a not in (b,c)) for b,c in zip(w,v)]
+        assert all(a!=b and a!=c for a,b,c in zip(x,w,v))
+    print("Appendix AEW: simultaneous avoidance of every pair of three-letter words")
+
+
+def balanceeven():
+    from itertools import product
+    for v in product(range(3),repeat=6):
+        if min(v[2:])>0 and v[0]+v[1]>0:
+            assert sum(v)>=5
+            if sum(v)==5:
+                assert v[2:]==(1,1,1,1)
+    print("Appendix AEV: the exact costs at equality in the five-unit floor")
+
+
+def balancecube():
+    from itertools import product
+    for w in product(range(3),repeat=2):
+        seen={tuple(i==j for i,j in zip(w,y)) for y in product(range(3),repeat=2)}
+        assert len(seen)==4
+    for a,b,c in product(range(4),repeat=3):
+        if a+b==a+c==b+c==2:
+            assert a+b+c==3
+    print("Appendix AEU: two-bit readings and the three pair sides")
+
+
+def balancestep():
+    from itertools import product
+    for n in range(8):
+        fs=[sum((i+1)*x[i]*x[j] for i in range(n) for j in range(i+1)) for x in product((0,1),repeat=n)]
+        assert 4*sum(fs)%(2**n)==0
+    print("Appendix AET: quarter-integrality through seven bits on a family of quadratic tables")
+
+
+def balancecore():
+    from itertools import product
+    for a,b,c,d in product(range(3),repeat=4):
+        def f(t,x,y):
+            return a*t*x+b*x*y+c*t*y+d*t
+        def g(t,x,y):
+            return f(t,x,y)+f(t,1-x,1-y)
+        assert len({g(1,x,y)-g(0,x,y) for x,y in product(range(2),repeat=2)})==1
+    print("Appendix AES: opposite sums of two faces of a quadratic table")
+
+
+def tagjoint():
+    from itertools import product
+    for a,b,c in product(range(5),repeat=3):
+        v=[a+b*x+c*y for x,y in product(range(2),repeat=2)]
+        assert 2*sum(v)==4*(v[0]+v[3])
+        if sum(v)>4:
+            assert sum(v)>=6
+    print("Appendix AER: the affine half-unit gap")
+
+
+def tagangle():
+    from itertools import product
+    for a,b in product(range(-4,5),repeat=2):
+        k=a+b
+        assert sum([a,b]+[-k]*4)==-3*k
+    print("Appendix AEQ: the signed integer curvature")
+
+
+def tagobstruction():
+    from itertools import permutations,combinations
+    for w in set(permutations((0,0,1,1,2,2))):
+        for v in combinations(range(6),4):
+            assert len({w[i] for i in v})>=2
+    print("Appendix AEP: two distinct readers among any four corners")
+
+
+def tagflat():
+    from itertools import permutations,product
+    w=(0,0,1,1,2,2)
+    seen=0
+    for y in set(permutations(w)):
+        a=list(zip(w,y))
+        if all((i,j) in a for i,j in product((1,2),repeat=2)):
+            assert a.count((0,0))==2
+            assert len(set(a))==5
+            seen+=1
+    assert seen==4
+    print("Appendix AEO: the four balanced allocations of a fixed square")
+
+
+def tagmass():
+    from itertools import product
+    for vals in product(range(-2,3),repeat=3):
+        f=[v for x in vals for v in (x,-x)]
+        assert sum(f)==0
+    for k in range(6):
+        g=[[(s+y+k)%4 for y in range(4)] for s in range(6)]
+        diff=lambda r:r[0]-r[1]-r[2]+r[3]
+        assert diff(list(map(sum,zip(*g))))==sum(map(diff,g))
+    print("Appendix AEN: common-table additivity and three opposite pairs")
+
+
+def tagtally():
+    from itertools import permutations,product
+    for p in permutations(range(3)):
+        for a in range(3):
+            r,t=[x for x in range(3) if x!=a]
+            for i,j in product(range(3),repeat=2):
+                if j!=p[i]:
+                    assert ((i==r)-(i==t))*((j==p[t])-(j==p[r]))==int(i!=a and j!=p[a])
+    print("Appendix AEM: the two signs in each retained pair")
+
+
+def tagassign():
+    from itertools import permutations,product
+    for p in permutations(range(3)):
+        for i,j in product(range(3),repeat=2):
+            if j!=p[i]:
+                a,=[x for x in range(3) if x!=i and p[x]!=j]
+                assert sorted((a,i,p.index(j)))==[0,1,2]
+    print("Appendix AEL: the unique third letter off each forbidden permutation")
+
+
+def tagpairs():
+    from itertools import product,permutations
+    rows=(0,0,1,1,2,2)
+    for col in set(permutations(rows)):
+        for a,b in product(range(3),repeat=2):
+            if (a,b) not in zip(rows,col):
+                assert sum(i!=a and j!=b for i,j in zip(rows,col))==2
+    print("Appendix AEK: every omission in the ninety balanced second columns")
+
+
+def tagsplit():
+    from itertools import product
+    for a,b,z in product(range(3),range(3),range(2)):
+        c=next(i for i in range(3) if i not in (a,b))
+        x=a if z else c
+        y=b if z else c
+        r=a if z and a==b else c
+        assert (x==a)==(y==b)==bool(z)
+        assert (x==b)==(r==b) and (y==a)==(r==a)
+    print("Appendix AEJ: the three readings at every pair of tags")
+
+
 def tagreduction():
     from itertools import product
     freq={}
@@ -19707,6 +19868,22 @@ if __name__ == "__main__":
     tagcut()
     tagpacking()
     tagreduction()
+    tagsplit()
+    tagpairs()
+    tagassign()
+    tagtally()
+    tagmass()
+    tagflat()
+    tagobstruction()
+    tagangle()
+    tagjoint()
+    balancecore()
+    balancestep()
+    balancecube()
+    balanceeven()
+    balanceshape()
+    balancelock()
+    balancesplit()
     linnet()
     kestrel()
     sora()

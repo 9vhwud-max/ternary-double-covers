@@ -1,0 +1,20 @@
+\clearpage
+\section{Half-integrality in the affine case}\label{app:tagjoint}
+
+\begin{lemma}\label{lem:tagjoint}
+If $P$ is affine in the balanced six-slot problem,
+then $2m\ge3T$.
+\end{lemma}
+\begin{proof}
+Realize the tables as in Lemma~\ref{lem:tagcounting}.
+Each emitted box has exactly the prescribed word, by
+induction over its coordinates. Thus the earlier
+strict balanced bound applies, giving $m>T$.
+Opposite Boolean points have the same sum of $P$,
+by the mirror identity on all bits. Hence
+\[
+ 2m=T\big(P(\mathbf 0)+P(\mathbf 1)\big).
+\]
+The integer in parentheses exceeds two, and therefore
+is at least three.
+\end{proof}

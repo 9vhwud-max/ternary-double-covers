@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[平衡六串的锐下界提高到 3/2](Ternary/BalanceSplitCore.lean)**：若只看满列可用六个槽位描述，且每个满列三个字母各占两个槽位，则 $2m≥3·2^d$。把六张表在同一布尔输入上相加，得到[二次整数表](Ternary/TagAngleQuadratic.lean)，均值只能按四分之一跳变。再在[同一实际点避开两串](Ternary/BalanceShapeStrict.lean)，排除恰好五个四分之一。[一维三个双元素侧](Ternary/BalanceLockSharpness.lean)说明这个常数不能再提高。
+
 **[六串在每个满列都不平衡时的严格下界](Ternary/TagPackingBonus.lean)**：只看满列上的六种标记串，若每列都有一个字母只在其中一串出现，则指定 $r$ 个非满列时仍有 $m≥2^d+2^r$。证明将二阶差分的变化转化为[六张表上同时非零的三阶差分](Ternary/TagRankLocked.lean)，再把同一切片的十一份局部费用与六份镜像保底相加，得到[十七份对十六份的矛盾](Ternary/TagCutSeventeen.lean)。结合平衡情形，六串若有反例，必须[同时有两种不同类型的满列](Ternary/TagReductionMixed.lean)。
 
 **[两个方块要求不同权重时，反而能证明抵消](Ternary/TagDensityCost.lean)**：若所有双轴投影都没有满行满列，共用一轴的两个二乘二方块在该轴排除不同字母，则在 $4m<5·2^d$ 时两对混合项都为零。故只需检查[两端都刚性的方块](Ternary/TagFibreRigid.lean)。另有一个 [36 盒的四维实际双覆盖](paper/tagexample.tex)能用平衡六串判据，却同时过不了[原来的三种检验](Ternary/TagLinksSeparation.lean)。
@@ -107,6 +109,70 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 只看满列仍有 3/2 下界（[附录 AEY](paper/balancesplit.tex)）
+
+[删除非满列时两切片都继承平衡条件](Ternary/BalanceSplitDescent.lean)。因此不论删除了多少列，[仍有 $2m≥3·2^d$](Ternary/BalanceSplitCore.lean)。
+
+## 六槽位平衡阵列的最优常数是 3/2（[附录 AEX](paper/balancelock.tex)）
+
+仿射和非仿射两种情形都达到[至少一份半](Ternary/BalanceLockThreeHalves.lean)。[一维三个双元素侧](Ternary/BalanceLockSharpness.lean)取等；允许指定槽位为空。
+
+## 同时避开两串，排除五份取等（[附录 AEW](paper/balanceshape.tex)）
+
+若总数取等，则[每个公共输入都必须取等](Ternary/BalanceShapeEquality.lean)。找一个逐列避开两串的三元点，使仅有的两个可变项同时读零，[这与实际切片至少六份矛盾](Ternary/BalanceShapeStrict.lean)。
+
+## 同一布尔输入先保底五份（[附录 AEV](paper/balanceeven.tex)）
+
+[四角各一份，对面两项合付一份](Ternary/BalanceEvenFive.lean)。如果恰好五份，则[四角各自都只能付一份](Ternary/BalanceEvenEquality.lean)。
+
+## 实际二维切片至少需要六份（[附录 AEU](paper/balancecube.tex)）
+
+[两位代入](Ternary/BalanceCubeSquare.lean)保留双覆盖，再用[二维下界证书](Ternary/BalanceCubePrice.lean)。这里固定的是同一个三元点，不能直接代换成同一布尔输入。
+
+## 二次整数表的均值是四分之一的倍数（[附录 AET](paper/balancestep.tex)）
+
+[逐维归纳](Ternary/BalanceStepQuarters.lean)证明归一化总费用的分母整除四。因此只要严格超过五个四分之一，[便至少达到三个二分之一](Ternary/BalanceStepJump.lean)。
+
+## 平行切片的对角和之差不变（[附录 AES](paper/balancecore.tex)）
+
+[固定第一位](Ternary/BalanceCoreFace.lean)以后，两张切片的一阶差分只差常数。因此[两张切片的对角和之差](Ternary/BalanceCoreOpposites.lean)处处相同。
+
+## 仿射总表的费用只能以半份增加（[附录 AER](paper/tagjoint.tex)）
+
+[还原后的标记串不变](Ternary/TagJointTags.lean)，故原严格下界适用。再用[对角和恒定](Ternary/TagJointHalf.lean)，便能从严格超过一份直接提升到至少一份半。
+
+## 总表的二阶差分是三的倍数且不变（[附录 AEQ](paper/tagangle.tex)）
+
+缺失排列给出零。方块给出[一正四负的合计](Ternary/TagAngleScale.lean)。故[整个总表是二次的](Ternary/TagAngleQuadratic.lean)，不要求每张表都是二次的。
+
+## 四角共读一个整数（[附录 AEP](paper/tagobstruction.tex)）
+
+每列至多两个槽位使用同一字母，所以四角中总能找到两个不同的读法。[逐列不变](Ternary/TagObstructionConstancy.lean)给出[适用于所有公共输入的等式](Ternary/TagObstructionPattern.lean)。
+
+## 四个单格的对面恰有两个槽位（[附录 AEO](paper/tagflat.tex)）
+
+方块的两行两列各已用满，[剩下两项只能落在对面](Ternary/TagFlatSquare.lean)。[每个角](Ternary/TagFlatEquations.lean)都与这同一对槽位比较。
+
+## 同一输入上的总表（[附录 AEN](paper/tagmass.tex)）
+
+把六张表按同一个布尔输入相加得到[总表](Ternary/TagMassDifference.lean)。若该轴对避开一个排列，[总表的混合差分恒为零](Ternary/TagMassMissing.lean)。
+
+## 在三元点上逐对抵消（[附录 AEM](paper/tagtally.tex)）
+
+[四点作差](Ternary/TagTallyContrast.lean)时组外槽位消去，组内的两个可能位置[都给正号](Ternary/TagTallyObserved.lean)，两项合计必须为零。
+
+## 一个缺失排列给出三组配对（[附录 AEL](paper/tagassign.tex)）
+
+每个槽位的两个字母避开排列，故自动归入[第三个字母对应的组](Ternary/TagAssignCross.lean)，[三组恰好分完六项](Ternary/TagAssignPartition.lean)。
+
+## 删掉一个空格的行列只剩两个槽位（[附录 AEK](paper/tagpairs.tex)）
+
+每行每列各两项，故[投影没有满行满列](Ternary/TagPairsThin.lean)。空格所在行列互不重合，[删去以后恰余两项](Ternary/TagPairsRemaining.lean)。
+
+## 三个实际点恢复同一布尔输入（[附录 AEJ](paper/tagsplit.tex)）
+
+同一个点未必能同时读出两张表的同一个输入。用[三个点](Ternary/TagSplitCorners.lean)的等式相加减，即可[转移两项定和关系](Ternary/TagSplitTransfer.lean)。
 
 ## 六串若有反例，必须同时出现两种列（[附录 AEI](paper/tagreduction.tex)）
 
@@ -4505,7 +4571,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19359 个声明的公理依赖。16316 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，681 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1379 个仅用 `propext`，12 个仅用 `Quot.sound`，710 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19427 个声明的公理依赖。16368 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，691 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1384 个仅用 `propext`，12 个仅用 `Quot.sound`，711 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4532,6 +4598,38 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AEY](paper/balancesplit.tex) restricts [the balanced description](Ternary/BalanceSplitDescent.lean) and proves [three halves on the full core](Ternary/BalanceSplitCore.lean).
+
+[Appendix AEX](paper/balancelock.tex) establishes [the stronger inequality](Ternary/BalanceLockThreeHalves.lean) and [a sharp witness](Ternary/BalanceLockSharpness.lean).
+
+[Appendix AEW](paper/balanceshape.tex) propagates [pointwise equality](Ternary/BalanceShapeEquality.lean) and derives [a contradiction on one square](Ternary/BalanceShapeStrict.lean).
+
+[Appendix AEV](paper/balanceeven.tex) counts [five required units](Ternary/BalanceEvenFive.lean) and determines [the tight single-slot charges](Ternary/BalanceEvenEquality.lean).
+
+[Appendix AEU](paper/balancecube.tex) checks [the two-bit substitution](Ternary/BalanceCubeSquare.lean) and [the six-unit price](Ternary/BalanceCubePrice.lean).
+
+[Appendix AET](paper/balancestep.tex) derives [the divisibility by induction](Ternary/BalanceStepQuarters.lean) and [the jump past five quarters](Ternary/BalanceStepJump.lean).
+
+[Appendix AES](paper/balancecore.tex) restricts [a quadratic table](Ternary/BalanceCoreFace.lean) and [compares opposite sums](Ternary/BalanceCoreOpposites.lean).
+
+[Appendix AER](paper/tagjoint.tex) checks [the words of all emitted boxes](Ternary/TagJointTags.lean) and [the affine mass identity](Ternary/TagJointHalf.lean).
+
+[Appendix AEQ](paper/tagangle.tex) computes [the multiple of three](Ternary/TagAngleScale.lean) and proves [quadraticity of the total](Ternary/TagAngleQuadratic.lean).
+
+[Appendix AEP](paper/tagobstruction.tex) proves [constancy of the sum](Ternary/TagObstructionConstancy.lean) and [the common square pattern](Ternary/TagObstructionPattern.lean).
+
+[Appendix AEO](paper/tagflat.tex) checks [the balanced square](Ternary/TagFlatSquare.lean) and [each corner equation](Ternary/TagFlatEquations.lean).
+
+[Appendix AEN](paper/tagmass.tex) defines [the common table](Ternary/TagMassDifference.lean) and proves [zero interaction at missing permutations](Ternary/TagMassMissing.lean).
+
+[Appendix AEM](paper/tagtally.tex) applies [the four-point contrast](Ternary/TagTallyContrast.lean) with [the two surviving signs](Ternary/TagTallyObserved.lean).
+
+[Appendix AEL](paper/tagassign.tex) locates [the two crossing cells](Ternary/TagAssignCross.lean) and [partitions all six slots](Ternary/TagAssignPartition.lean).
+
+[Appendix AEK](paper/tagpairs.tex) checks [thinness](Ternary/TagPairsThin.lean) and [the two remaining slots](Ternary/TagPairsRemaining.lean).
+
+[Appendix AEJ](paper/tagsplit.tex) constructs [three observations](Ternary/TagSplitCorners.lean) and [transfers their signed identity](Ternary/TagSplitTransfer.lean).
 
 [Appendix AEI](paper/tagreduction.tex) forces [a balanced full column](Ternary/TagReductionBalanced.lean) and [the simultaneous presence of both types](Ternary/TagReductionMixed.lean).
 

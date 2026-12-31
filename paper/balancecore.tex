@@ -1,0 +1,23 @@
+\clearpage
+\section{Comparing two parallel faces}\label{app:balancecore}
+
+Write $f_0,f_1$ for the faces obtained by fixing
+the first bit of a quadratic table to zero or one,
+and put $S(f,x)=f(x)+f(\overline{x})$, where
+$\overline{x}$ flips every bit.
+
+\begin{lemma}\label{lem:balancecore}
+The faces are quadratic and
+$S(f_1,x)-S(f_0,x)$ is independent of $x$.
+\end{lemma}
+\begin{proof}
+Taking a mixed difference on two remaining bits
+commutes with fixing the first bit. For each remaining
+bit $i$, the difference of the two first differences
+$\Delta_i f_1-\Delta_i f_0$ is a mixed difference of
+the original table, hence constant. Flipping bit $i$
+of $x$ and simultaneously the corresponding bit of
+$\overline{x}$ changes the two contributions to the
+claimed difference by opposite amounts. Use a path
+of such flips.
+\end{proof}

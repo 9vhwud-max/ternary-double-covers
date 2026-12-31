@@ -1,0 +1,24 @@
+\clearpage
+\section{Six units on an actual square}\label{app:balancecube}
+
+Set $Q_s=S_j S_i g_s$, the four-entry sum on
+coordinates $i,j$ evaluated at a Boolean word.
+As in the three-dimensional restriction,
+$\sum_s|Q_s|=4m$.
+
+\begin{lemma}\label{lem:balancecube}
+For each ternary point $x$,
+$\sum_s Q_s(o_s(x))\ge6$.
+\end{lemma}
+\begin{proof}
+Substitute the two varying letters into $x$. At
+slot $s$ insert the corresponding two match bits
+into $o_s(x)$. The resulting two-dimensional tables
+are exact, and their masses are $Q_s(o_s(x))$.
+Realize the tables by lists and apply the
+two-dimensional layer certificate with target six.
+\end{proof}
+
+This lower bound is on the sum of six different
+readings. In particular it does not directly imply
+the same bound at a common Boolean input.

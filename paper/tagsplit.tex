@@ -1,0 +1,29 @@
+\clearpage
+\section{Recovering sums at a common Boolean input}\label{app:tagsplit}
+
+We now strengthen the balanced case to a sharp factor
+of $3/2$. The proof uses the tables of
+Appendix~\ref{app:tagprojection}. There is a distinction
+between the sum at six readings of a common ternary
+point and the sum at one common Boolean input.
+The former is exactly two; the latter need not be.
+
+\begin{lemma}\label{lem:tagsplit}
+Let $o_w(x)$ record agreement with a word $w$.
+If $f(o_w(x))+g(o_t(x))=c$ for all ternary $x$,
+where $f,g$ are integer functions, then $f(y)+g(y)=c$
+for every Boolean $y$.
+\end{lemma}
+\begin{proof}
+Choose three words $x,x',r$. Where $y_i=0$, put a
+letter avoiding both tags in all three words. Where
+$y_i=1$ and the tags agree, put that common tag in
+all three. At the remaining positions put the first
+tag in $x$, the second in $x'$ and the third letter
+in $r$. Then $o_w(x)=o_t(x')=y$, whereas
+$o_t(x)=o_t(r)$ and $o_w(x')=o_w(r)$. Add the
+equations at $x,x'$ and subtract the one at $r$.
+\end{proof}
+
+One common ternary point realizing both copies of
+$y$ need not exist. This is why we use three points.

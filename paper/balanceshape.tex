@@ -1,0 +1,25 @@
+\clearpage
+\section{Excluding equality by avoiding two words}\label{app:balanceshape}
+
+\begin{theorem}\label{thm:balanceshape}
+In the situation of Lemma~\ref{lem:balanceeven},
+$4m>5T$.
+\end{theorem}
+\begin{proof}
+Otherwise $\sum_s |Q_s|\le5T$. The pointwise lower
+bound of five at a common Boolean input must be
+tight at \emph{every} input. Indeed, subtracting five
+leaves a nonnegative table of mass zero. Hence
+$Q_s$ is identically one at each single slot.
+
+Choose a ternary point $x$ avoiding both $W_u$ and
+$W_v$ in each coordinate. This is possible because
+there are three letters. Its readings at $u,v$ are
+both the zero word. Thus $\sum_s Q_s(o_s(x))$ is
+the sum at the common zero word: the other four
+summands are constant. This gives five in place of
+the six required by Lemma~\ref{lem:balancecube}.
+\end{proof}
+
+Only the two unrestricted summands have to be
+matched simultaneously.

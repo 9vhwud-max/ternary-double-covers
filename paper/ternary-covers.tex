@@ -149,6 +149,13 @@ six reflected lower floors in addition to a local
 three-dimensional bill. Thus a six-word core at or
 below the threshold must have both kinds of column
 (Corollary~\ref{cor:tagreduction}).
+\par\noindent\textbf{Sharp balanced bound.}
+For six slots balanced on the full columns, the
+common-input Boolean table is quadratic on an
+all-full core (Theorem~\ref{thm:tagangle}).
+The quarter-integral mean and a two-dimensional
+restriction give the stronger, sharp inequality
+$2m\ge3\cdot2^d$ (Theorem~\ref{thm:balancesplit}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2294,6 +2301,22 @@ Appendix~\ref{app:tagpolarity} adds all slot floors to the lower bound in the mi
 Appendix~\ref{app:tagcut} excludes every full six-slot array with a rare letter in each column.
 Appendix~\ref{app:tagpacking} lifts the strict bound with the exponential bonus on nonfull columns.
 Appendix~\ref{app:tagreduction} forces both a balanced and an unbalanced full column in a small six-word core.
+Appendix~\ref{app:tagsplit} moves a constant two-slot sum to a common Boolean input.
+Appendix~\ref{app:tagpairs} counts the two slots avoiding a missing row and column.
+Appendix~\ref{app:tagassign} partitions the array into pairs by the omitted letters.
+Appendix~\ref{app:tagtally} cancels each of the three pairs at actual ternary points.
+Appendix~\ref{app:tagmass} eliminates a mixed difference of the common table in the missing permutation case.
+Appendix~\ref{app:tagflat} identifies the repeated position opposite a square and its four equations.
+Appendix~\ref{app:tagobstruction} transfers the joint value at the repeated cell to all common inputs.
+Appendix~\ref{app:tagangle} proves quadraticity of the common table with curvature divisible by three.
+Appendix~\ref{app:tagjoint} turns strictness into a three-halves bound when the common table is affine.
+Appendix~\ref{app:balancecore} compares sums at opposite points on parallel faces of a quadratic table.
+Appendix~\ref{app:balancestep} proves quarter-integrality of the mean of any nonnegative integer quadratic table.
+Appendix~\ref{app:balancecube} prices an actual square by the dimension-two certificate.
+Appendix~\ref{app:balanceeven} locates four forced units and a fifth unit shared by two slots.
+Appendix~\ref{app:balanceshape} excludes equality at five quarters using a point avoiding two tag words.
+Appendix~\ref{app:balancelock} obtains the sharp three-halves bound for balanced arrays.
+Appendix~\ref{app:balancesplit} lifts the sharp balanced bound from the full-column projection.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2734,5 +2757,21 @@ Appendix~\ref{app:tagreduction} forces both a balanced and an unbalanced full co
 \input{tagcut.tex}
 \input{tagpacking.tex}
 \input{tagreduction.tex}
+\input{tagsplit.tex}
+\input{tagpairs.tex}
+\input{tagassign.tex}
+\input{tagtally.tex}
+\input{tagmass.tex}
+\input{tagflat.tex}
+\input{tagobstruction.tex}
+\input{tagangle.tex}
+\input{tagjoint.tex}
+\input{balancecore.tex}
+\input{balancestep.tex}
+\input{balancecube.tex}
+\input{balanceeven.tex}
+\input{balanceshape.tex}
+\input{balancelock.tex}
+\input{balancesplit.tex}
 \input{verification.tex}
 \end{document}

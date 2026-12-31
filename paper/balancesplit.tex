@@ -1,0 +1,29 @@
+\clearpage
+\section{Three halves on full columns alone}\label{app:balancesplit}
+
+\begin{theorem}\label{thm:balancesplit}
+Suppose the words of a double cover, restricted
+to the full columns, are described by six slots in
+which each full column has two slots of each letter.
+Then $2m\ge3\cdot2^d$. A six-slot description with
+$2m<3\cdot2^d$ must have a rare letter in a full column.
+\end{theorem}
+\begin{proof}
+If every column is full, use
+Theorem~\ref{thm:balancelock}. Otherwise delete a
+nonfull column and take the two slices at the letters
+other than a missing tag. Each new full column was
+full originally, so both slices inherit balanced
+descriptions by deleting the corresponding letter
+from each slot. Their sizes add to $m$. Induct
+on dimension and add the two inequalities. In
+dimension zero the all-full case applies vacuously.
+
+If no rare letter occurs on the full columns then
+all three letters occur at least twice on the six
+slots, so every such column is balanced.
+\end{proof}
+
+The condition only involves slots after projection:
+there is no restriction on the number of different
+words before projection.

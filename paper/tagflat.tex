@@ -1,0 +1,24 @@
+\clearpage
+\section{A balanced square with two opposite slots}\label{app:tagflat}
+
+In the remaining alternative let the two-by-two
+square avoid row $a$ and column $b$.
+
+\begin{lemma}\label{lem:tagflat}
+There are two slots $u,v$ at $(a,b)$ and one in
+each of the other four occupied cells. For each
+corner slot $s$ and each ternary $x$,
+\[
+ F_u(x)+F_v(x)+F_s(x)=0.
+\]
+\end{lemma}
+\begin{proof}
+Every row other than $a$ has its two slots already
+assigned to the square. The same holds for each
+column other than $b$. Thus all four corners are
+single and the two remaining slots use both excluded
+letters. Compare $(a,b)$ with the cell of $s$ in the
+four-point equation. The other two cells of that
+comparison are empty, so both slots at $(a,b)$ and
+slot $s$ enter with the same sign.
+\end{proof}

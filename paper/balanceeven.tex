@@ -1,0 +1,20 @@
+\clearpage
+\section{Five units at a common input}\label{app:balanceeven}
+
+\begin{lemma}\label{lem:balanceeven}
+For a square with nonzero $k$ as in
+Lemma~\ref{lem:tagobstruction}, at each Boolean $y$,
+\[
+ Q_u(y)+Q_v(y)\ge1,\qquad Q_s(y)\ge1\quad(s\ne u,v).
+\]
+In particular $\sum_s Q_s(y)\ge5$, with equality
+only if each of the four single-slot terms equals one.
+\end{lemma}
+\begin{proof}
+A signed sum of nonnegative counts has magnitude at
+most their unsigned sum. Apply this to the combined
+square differences of $u,v$, and separately to each
+of the four others. If any single-slot value exceeds
+one, subtract one from it: the five lower floors would
+still hold, so the original total was at least six.
+\end{proof}

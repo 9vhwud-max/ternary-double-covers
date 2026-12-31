@@ -1,0 +1,23 @@
+\clearpage
+\section{Quarter-integrality of the mean}\label{app:balancestep}
+
+\begin{lemma}\label{lem:balancestep}
+If $f$ is a nonnegative integer-valued quadratic
+table in $n$ bits, then $2^n$ divides $4|f|$.
+Consequently, in the balanced six-slot problem
+$4m>5T$ implies $2m\ge3T$.
+\end{lemma}
+\begin{proof}
+Induct on $n$, the case of zero bits being immediate.
+For $n=d+1$, let $T=2^d$. Sum
+Lemma~\ref{lem:balancecore} over all $d$-bit words.
+At any one fixed word $x$ we obtain
+\[
+ 2|f_1|-2|f_0|=T\big(S(f_1,x)-S(f_0,x)\big).
+\]
+By induction $4|f_0|$ is divisible by $T$, hence so
+is $2|f|=4|f_0|+2|f_1|-2|f_0|$. Doubling gives
+the claim. Apply this to the table in
+Theorem~\ref{thm:tagangle}; a multiple of $T$ strictly
+larger than $5T$ is at least $6T$.
+\end{proof}

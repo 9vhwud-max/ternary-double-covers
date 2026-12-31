@@ -885,10 +885,42 @@ import Ternary.TagPolarityAggregate
 import Ternary.TagCutStrict
 import Ternary.TagPackingBonus
 import Ternary.TagReductionMixed
+import Ternary.TagSplitTransfer
+import Ternary.TagPairsRemaining
+import Ternary.TagAssignPartition
+import Ternary.TagTallyObserved
+import Ternary.TagMassMissing
+import Ternary.TagFlatEquations
+import Ternary.TagObstructionPattern
+import Ternary.TagAngleQuadratic
+import Ternary.TagJointHalf
+import Ternary.BalanceCoreOpposites
+import Ternary.BalanceStepJump
+import Ternary.BalanceCubePrice
+import Ternary.BalanceEvenEquality
+import Ternary.BalanceShapeStrict
+import Ternary.BalanceLockSharpness
+import Ternary.BalanceSplitCore
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.BalanceSplit.sparse_impossible`: the invariance of the three-halves charge under two-slice lifting
+* `Ternary.BalanceLock.attainment`: sharp balanced arrays in dimensions one through five
+* `Ternary.BalanceShape.strict`: simultaneous avoidance of every pair of three-letter words
+* `Ternary.BalanceEven.tight`: the exact costs at equality in the five-unit floor
+* `Ternary.BalanceCube.mass`: two-bit readings and the three pair sides
+* `Ternary.BalanceStep.balanced_jump`: quarter-integrality through seven bits on a family of quadratic tables
+* `Ternary.BalanceCore.same_sum`: opposite sums of two faces of a quadratic table
+* `Ternary.TagJoint.linear_bound`: the affine half-unit gap
+* `Ternary.TagAngle.alternative`: the signed integer curvature
+* `Ternary.TagObstruction.pattern`: two distinct readers among any four corners
+* `Ternary.TagFlat.equation`: the four balanced allocations of a fixed square
+* `Ternary.TagMass.missing`: common-table additivity and three opposite pairs
+* `Ternary.TagTally.observed`: the two signs in each retained pair
+* `Ternary.TagAssign.gather`: the unique third letter off each forbidden permutation
+* `Ternary.TagPairs.other_two`: every omission in the ninety balanced second columns
+* `Ternary.TagSplit.single`: the three readings at every pair of tags
 * `Ternary.TagReduction.necessary`: the three possible profiles of a full column in six slots
 * `Ternary.TagPacking.strict`: all 450 unbalanced full columns and every surviving subset
 * `Ternary.TagCut.rare_bound`: the contradiction between the local floors and the small budget
