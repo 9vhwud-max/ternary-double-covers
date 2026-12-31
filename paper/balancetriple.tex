@@ -1,0 +1,30 @@
+\clearpage
+\section{An exponential surplus for mixed columns}\label{app:balancetriple}
+
+\begin{theorem}\label{thm:balancetriple}
+Suppose the tag words restricted to the full
+columns of a double cover admit six slots such
+that each such column has multiplicities
+$(2,2,2)$ or $(4,1,1)$ up to permutation.
+If $r$ columns are nonfull, then
+\[
+ m\ge2^d+2^r .
+\]
+\end{theorem}
+\begin{proof}
+When every column is full, assign each occurrence
+to a matching slot and form its Boolean multiplicity
+table. All letters occur in every column, and
+Theorem~\ref{thm:balancemixed} gives the integral
+surplus one. For a nonfull column take the two
+slices at the letters other than a missing tag.
+A column full in a slice was already full before
+slicing. Deleting the sliced coordinate in all
+six words therefore gives the required description
+in both slices. The two sizes add to the original
+size. Apply the two-slice lifting lemma to the
+$r$ original nonfull columns.
+\end{proof}
+
+No bound on the number of different words before
+restriction to the full columns is needed.

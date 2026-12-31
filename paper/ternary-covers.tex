@@ -156,6 +156,13 @@ all-full core (Theorem~\ref{thm:tagangle}).
 The quarter-integral mean and a two-dimensional
 restriction give the stronger, sharp inequality
 $2m\ge3\cdot2^d$ (Theorem~\ref{thm:balancesplit}).
+\par\noindent\textbf{Two forced full columns.}
+In a six-slot description, allow any mixture of
+balanced and $(4,1,1)$ full columns. Two sampled
+faces and a parity obstruction give
+$m\ge2^d+2^r$ for $r$ nonfull columns. Below this
+threshold one needs both a balanced and a
+$(3,2,1)$ column (Corollary~\ref{cor:balancesums}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2317,6 +2324,20 @@ Appendix~\ref{app:balanceeven} locates four forced units and a fifth unit shared
 Appendix~\ref{app:balanceshape} excludes equality at five quarters using a point avoiding two tag words.
 Appendix~\ref{app:balancelock} obtains the sharp three-halves bound for balanced arrays.
 Appendix~\ref{app:balancesplit} lifts the sharp balanced bound from the full-column projection.
+Appendix~\ref{app:balanceweight} freezes any complement of a balanced subarray.
+Appendix~\ref{app:balancefloor} identifies a two-letter sample with a Boolean face sum.
+Appendix~\ref{app:balancecharge} prices two simultaneous samples on the exceptional columns.
+Appendix~\ref{app:balancecost} balances two disjoint erasures against an upper face.
+Appendix~\ref{app:balancesupport} relates the joint sample cost to the all-one reserve.
+Appendix~\ref{app:balanceparity} records the directional sums and their unit property.
+Appendix~\ref{app:balanceedges} extracts a nonnegative coefficient on every marked edge.
+Appendix~\ref{app:balancelift} decomposes an exhausted system into directional charges.
+Appendix~\ref{app:balancetotal} proves line conservation at two selected colors.
+Appendix~\ref{app:balancehalf} forces even directional charges at the third color.
+Appendix~\ref{app:balancerare} rules out an exhausted reserve by a single odd charge.
+Appendix~\ref{app:balancemixed} handles all mixtures of balanced and doubly rare columns.
+Appendix~\ref{app:balancetriple} lifts the mixed criterion with an exponential surplus.
+Appendix~\ref{app:balancesums} requires balance and a unique rare letter simultaneously.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2773,5 +2794,22 @@ Appendix~\ref{app:balancesplit} lifts the sharp balanced bound from the full-col
 \input{balanceshape.tex}
 \input{balancelock.tex}
 \input{balancesplit.tex}
+\input{balanceweight.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AF\Alph{section}}
+\renewcommand{\theHsection}{extAF.\arabic{section}}
+\input{balancefloor.tex}
+\input{balancecharge.tex}
+\input{balancecost.tex}
+\input{balancesupport.tex}
+\input{balanceparity.tex}
+\input{balanceedges.tex}
+\input{balancelift.tex}
+\input{balancetotal.tex}
+\input{balancehalf.tex}
+\input{balancerare.tex}
+\input{balancemixed.tex}
+\input{balancetriple.tex}
+\input{balancesums.tex}
 \input{verification.tex}
 \end{document}

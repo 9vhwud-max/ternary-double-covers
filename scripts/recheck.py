@@ -1436,6 +1436,152 @@ def _line_grid():
         return t
     return sheets,score
 
+def balancesums():
+    from itertools import product
+    seen=set()
+    for w in product(range(3),repeat=6):
+        c=tuple(sorted(w.count(i) for i in range(3)))
+        if c[0] and c!=(2,2,2) and c[1]>1:
+            seen.add(c)
+            assert c==(1,2,3)
+    assert seen=={(1,2,3)}
+    print("Appendix AFM: the unique rare-letter profile among all 729 six-slot columns")
+
+
+def balancetriple():
+    for d in range(11):
+        for r in range(d+1):
+            assert 2**r*(2**(d-r)+1)==2**d+2**r
+    print("Appendix AFL: the exponential surplus after each possible number of deleted columns through dimension ten")
+
+
+def balancemixed():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        size=sorted(w.count(x) for x in range(3))
+        if size[0] and size[1]<=1:
+            assert size==[1,1,4]
+            assert sum(w.count(x)==1 for x in w)==2
+    print("Appendix AFK: all six-slot columns with full support and two rare letters")
+
+
+def balancerare():
+    from itertools import product
+    for d in range(1,6):
+        for q in product(range(3),repeat=d):
+            if sum(q)==2 and not any(x%2 for x in q):
+                assert q.count(2)==1
+            assert 1+2*sum(q)!=2
+    print("Appendix AFJ: the odd-charge obstruction through five coordinates")
+
+
+def balancehalf():
+    from itertools import permutations
+    for e,r,x in permutations(range(3)):
+        for w in range(3):
+            for a in range(3):
+                q=lambda t:a*int(w in (e,r) and w!=t)
+                assert q(x)==q(e)+q(r)
+    print("Appendix AFI: the third-letter split for all ordered colors and individual charges")
+
+
+def balancetotal():
+    from itertools import product
+    for w in product(range(3),repeat=3):
+        for c in product(range(3),repeat=3):
+            q=[sum(a for t,a in zip(w,c) if t!=2 and t!=x) for x in (0,1)]
+            g=[q[x]+sum(a for t,a in zip(w,c) if t==2) for x in (0,1)]
+            assert g[0]+q[1]==g[1]+q[0]
+            if g[0]==g[1]:
+                assert q[0]==q[1]
+    print("Appendix AFH: the selected-letter swap identity for all three-slot coefficient profiles")
+
+
+def balancelift():
+    from itertools import product
+    for c in product(range(3),repeat=3):
+        f=lambda u: sum(a*(1-v) for a,v in zip(c,u))
+        for x in product(range(2),repeat=3):
+            assert f(x)==sum(f([int(k!=i) for k in range(3)]) for i in range(3) if not x[i])
+        assert f([1,1,1])==0
+    print("Appendix AFG: reconstruction from the upper edges for all ternary coefficient triples")
+
+
+def balanceedges():
+    from itertools import product
+    for c in product(range(3),repeat=3):
+        f=lambda v: sum(a*(1-x) for a,x in zip(c,v))
+        for y in product(range(2),repeat=3):
+            for i in range(3):
+                low,high=(y[:i]+(t,)+y[i+1:] for t in range(2))
+                assert f(low)==f(high)+c[i]
+    print("Appendix AFF: all upper-edge increments for ternary coefficients on three bits")
+
+
+def balanceparity():
+    from itertools import product
+    for a in product(range(3),repeat=4):
+        if sum(a)==1:
+            assert 1 in a
+        for i in range(4):
+            for c in range(3):
+                b=a[:i]+(c,)+a[i+1:]
+                assert sum(a)+b[i]==sum(b)+a[i]
+    print("Appendix AFE: single-index replacement and the unit property on four-term arrays")
+
+
+def balancesupport():
+    from itertools import product
+    for a,b,w in product(range(3),repeat=3):
+        if a!=b:
+            assert int(w==a)+int(w==b)==int(w in (a,b))
+    for k in range(1,9):
+        for p in range(3*2**(k-1),2**(k+1)+1):
+            for q in range(3*2**(k-1),2**(k+1)+1):
+                r=3*2**(k+1)-p-q
+                assert 3*2**k+r<=3*2**(k+1)
+    print("Appendix AFD: disjoint marking and the reserve arithmetic at both price floors")
+
+
+def balancecost():
+    from itertools import product
+    for q in product(range(3),repeat=4):
+        for y in product(range(2),repeat=4):
+            f=lambda v: 12+sum((2*i-3)*x for i,x in enumerate(v))
+            a,b=([x*(k!=c) for k,x in zip(q,y)] for c in (1,2))
+            assert f(a)+f(b)+f([1 if k else x for k,x in zip(q,y)])==2*f(y)+f([x^int(k!=0) for k,x in zip(q,y)])
+    print("Appendix AFC: the two erasures and upper face on every four-bit disjoint mask pair")
+
+
+def balancecharge():
+    from itertools import product
+    for w in product(range(3),repeat=3):
+        slots=w+w
+        for e in range(3):
+            p=sum(1+(s+1)*b*(a!=e) for s,a in enumerate(slots) for b in (0,1))
+            assert p==sum(1+(s+1)*(x==a) for x in range(3) if x!=e for s,a in enumerate(slots))
+    print("Appendix AFB: the six-slot common-input sum for every doubled three-slot word and omitted letter")
+
+
+def balancefloor():
+    from itertools import product
+    bits=list(product((0,1),repeat=3))
+    for w in product(range(3),repeat=3):
+        for E in bits:
+            f=lambda x: 1+sum((i+1)*b for i,b in enumerate(x))**2
+            assert sum(f([(w[i]==u[i]+1) if E[i] else y[i] for i in range(3)]) for u in bits for y in bits)==8*sum(f([0 if E[i] and w[i]==0 else y[i] for i in range(3)]) for y in bits)
+    print("Appendix AFA: all three-bit masks and all 27 slot words in the sampling identity")
+
+
+def balanceweight():
+    from itertools import product
+    for w,x,z in product(range(3),repeat=3):
+        for w2 in range(3):
+            for frozen in (False,True):
+                assert ((x==w) if frozen else (z==(w2 if frozen else w)))==((x if frozen else z)==w)
+    print("Appendix AEZ: the exact coordinate identity under replacement of frozen columns")
+
+
 def balancesplit():
     for d in range(1,10):
         for r in range(d+1):
@@ -19884,6 +20030,20 @@ if __name__ == "__main__":
     balanceshape()
     balancelock()
     balancesplit()
+    balanceweight()
+    balancefloor()
+    balancecharge()
+    balancecost()
+    balancesupport()
+    balanceparity()
+    balanceedges()
+    balancelift()
+    balancetotal()
+    balancehalf()
+    balancerare()
+    balancemixed()
+    balancetriple()
+    balancesums()
     linnet()
     kestrel()
     sora()

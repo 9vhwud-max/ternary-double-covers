@@ -1,0 +1,28 @@
+\clearpage
+\section{An identity for two disjoint erasures}\label{app:balancecost}
+
+Let $A,B$ be disjoint sets of bits, $D=A\cup B$,
+and let $U_D$ set all bits of $D$ to one. Write
+$\tau_D$ for the flip on $D$.
+
+\begin{lemma}\label{lem:balancecost}
+If $f$ is affine on $D$ for each fixed exterior
+(all mixed second differences there vanish), then
+\[
+ f(Z_A y)+f(Z_B y)+f(U_D y)=2f(y)+f(\tau_D y).
+\]
+In particular the sum of the three left-hand masses
+is three times the original mass.
+\end{lemma}
+\begin{proof}
+For the bits of $D$ where $y$ is one, the first
+two inputs form an opposite pair. Reflection on
+that subcube gives their sum as $f(y)+f(Z_D y)$.
+Reflection on all of $D$ gives
+$f(Z_D y)+f(U_D y)=f(y)+f(\tau_D y)$.
+Add and cancel. Summing over $y$ uses that
+$\tau_D$ is a permutation.
+\end{proof}
+
+No mixed difference involving an exterior
+coordinate is constrained.

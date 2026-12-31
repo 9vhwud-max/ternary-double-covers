@@ -1,0 +1,30 @@
+\clearpage
+\section{A reserve in the marked coordinates}\label{app:balancesupport}
+
+Choose two letters $e_i\ne r_i$ on each $i\in E$.
+Mark coordinate $i$ in slot $s$ when $i\in E$ and
+$W_{si}\in\{e_i,r_i\}$. Write $D_s=A_s\cup B_s$
+for its marked set and define
+\[
+ R=\sum_{s,y}g_s(U_{D_s}y).
+\]
+
+\begin{theorem}\label{thm:balancesupport}
+Suppose the system is exact, each column outside
+$E$ is balanced, and each $g_s$ is affine in its
+marked coordinates with the others fixed. Then
+\[
+ 3T+R\ \le\ P_e+P_r+R=3m.
+\]
+\end{theorem}
+\begin{proof}
+For a given slot the two erasures are disjoint,
+since the letters are different on $E$.
+Apply Lemma~\ref{lem:balancecost} in each slot
+and sum. Use Lemma~\ref{lem:balancecharge}
+for the inequality.
+\end{proof}
+
+Even $R=1$ suffices to give a strict bound.
+The next step rules out $R=0$ by using the
+integer charges on actual ternary lines.

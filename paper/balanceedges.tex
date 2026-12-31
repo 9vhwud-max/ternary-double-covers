@@ -1,0 +1,28 @@
+\clearpage
+\section{Reading coefficients along the upper edges}\label{app:balanceedges}
+
+Fix a marked set $D$ and a table $f$ satisfying
+$f(U_D y)=0$ for all $y$. For $i\in D$ put
+$c_i(y)=f((U_D y)_{i\gets0})$ and set
+$a_i(y)=c_i(y)[y_i=0]$. Put $a_i=0$ outside $D$.
+
+\begin{lemma}\label{lem:balanceedges}
+If $f$ is affine on $D$, then for $i\in D$
+\[
+ f(y_{i\gets0})=f(y_{i\gets1})+c_i(y).
+\]
+The same increment holds for $\sum_j a_j$.
+\end{lemma}
+\begin{proof}
+The vanishing mixed differences give independence
+of the $i$-slope from every other marked bit.
+Read the slope with all those bits at one and
+use the zero upper face. Each $c_j$ ignores
+the whole marked set. Therefore changing $i$
+leaves every other charge unchanged and adds
+$c_i$ to the $i$-charge. Use
+Lemma~\ref{lem:balanceparity}.
+\end{proof}
+
+The coefficients are actual table entries and
+hence nonnegative.

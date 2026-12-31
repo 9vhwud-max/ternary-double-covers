@@ -1,0 +1,25 @@
+\clearpage
+\section{Two simultaneous sample prices}\label{app:balancecharge}
+
+Put $A_s=\{i\in E:W_{si}=e_i\}$ and
+$P_e=\sum_{s,y}g_s(Z_{A_s}y)$.
+For another word $r$ define $B_s$ and $P_r$
+in the same way.
+
+\begin{lemma}\label{lem:balancecharge}
+If all columns outside $E$ are balanced and the
+system is exact, then $2P_e\ge3T$ for every $e$,
+and $P_e+P_r\ge3T$ for any $e,r$.
+\end{lemma}
+\begin{proof}
+Fix the \emph{same} ternary point $x_e(u)$ on $E$
+for all six slots. By Lemma~\ref{lem:balanceweight}
+the frozen cost is at least $3T/2$ for each $u$.
+Summing the costs over $u$ gives $TP_e$ by
+Lemma~\ref{lem:balancefloor} applied separately
+to each slot. Cancel $T>0$, repeat for $r$, and add.
+\end{proof}
+
+Averaging is performed only after the exact
+frozen system has supplied a pointwise inequality.
+The slots need not have equal costs.

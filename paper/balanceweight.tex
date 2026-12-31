@@ -1,0 +1,30 @@
+\clearpage
+\section{Freezing an arbitrary complement of balanced columns}\label{app:balanceweight}
+
+We work with the six-slot array $W$, Boolean
+multiplicity tables $g_s$ and exactness
+at every ternary $x$:
+\[
+\sum_s g_s(o_s(x))=2,
+\]
+where $o_s(x)_i=[x_i=W_{si}]$. Put $T=2^d$ and
+$m=\sum_{s,y}g_s(y)$. Write $[x,y]_E$ for $x$ on
+$E$ and $y$ elsewhere.
+
+\begin{lemma}\label{lem:balanceweight}
+Suppose the columns outside $E$ are balanced.
+For every ternary $x$, the tables
+$h_s(y)=g_s([o_s(x),y]_E)$ satisfy
+$2\sum_{s,y}h_s(y)\ge3T$.
+\end{lemma}
+\begin{proof}
+In the array replace the columns of $E$ by any
+balanced columns. At a ternary input $z$, evaluating
+the new tables on this array gives the old
+evaluations at $[x,z]_E$, since the new readings
+on $E$ are ignored. Thus the new system is exact
+and balanced. Apply Theorem~\ref{thm:balancelock}.
+\end{proof}
+
+This keeps the original dimension: all ignored
+Boolean coordinates are still summed over.

@@ -1,0 +1,26 @@
+\clearpage
+\section{Reading a random letter that avoids one prescribed value}\label{app:balancefloor}
+
+For a set $A$, let $Z_A$ set the bits on $A$
+to zero. Let $x_e(u)$ use a fair choice of the
+two letters different from $e_i$ at each $i$,
+with $u$ the string of choice bits.
+
+\begin{lemma}\label{lem:balancefloor}
+For a slot with word $w$, write $A=\{i\in E:w_i=e_i\}$
+and $o_w(x)_i=[x_i=w_i]$. For any table $f$,
+\[
+ \sum_{u,y} f([o_w(x_e(u)),y]_E)
+ =T\sum_z f(Z_A z).
+\]
+\end{lemma}
+\begin{proof}
+On $A$ the reading is zero. On $E\setminus A$
+it is the choice bit or its complement according
+to which alternative is $w_i$. Outside $E$ the
+bit comes from $y$. Thus each bit of $z$ before
+zeroing can be read from one member of $(u_i,y_i)$,
+up to a fixed flip, leaving $T$ choices overall
+for the unused bits. The formal count uses Boolean
+translations to sum the mixed input.
+\end{proof}

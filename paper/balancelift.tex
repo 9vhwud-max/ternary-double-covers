@@ -1,0 +1,30 @@
+\clearpage
+\section{Decomposition of an exhausted system}\label{app:balancelift}
+
+Call a system exhausted if every upper face in
+the reserve is identically zero.
+
+\begin{lemma}\label{lem:balancelift}
+Under the hypotheses of Theorem~\ref{thm:balancesupport},
+$m\le T$ implies exhaustion. For an exhausted
+system with marked affineness, at any ternary $x$
+the directional charges
+\[
+ L_i(x)=\sum_s a_{si}(o_s(x))
+\]
+satisfy $\sum_i L_i(x)=2$, where $a_{si}$ is the
+charge of Lemma~\ref{lem:balanceedges} for slot $s$.
+\end{lemma}
+\begin{proof}
+In the first assertion $R=0$ by the reserve bound,
+and each summand is nonnegative. In the second,
+$g_s-\sum_i a_{si}$ is unchanged under each
+marked edit by Lemma~\ref{lem:balanceedges}.
+It vanishes at the upper face, so it vanishes
+everywhere by changing one bit at a time.
+Evaluate at the six actual readings and exchange
+the slot and coordinate sums. Exactness gives two.
+\end{proof}
+
+No assumption about the number of slots carrying
+a particular marked letter is made.

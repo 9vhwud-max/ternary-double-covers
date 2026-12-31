@@ -1,0 +1,28 @@
+\clearpage
+\section{Two rare letters suffice on the unbalanced columns}\label{app:balancemixed}
+
+A letter is rare if it occurs at most once among
+the six slots in the column.
+
+\begin{theorem}\label{thm:balancemixed}
+Let $W$ use every letter in every column. If each
+column is balanced or has two distinct rare letters,
+then every exact system on $W$ satisfies $m>T$.
+\end{theorem}
+\begin{proof}
+On the unbalanced columns $E$ choose the two rare
+letters. Each marked slot is unique in its letter
+at that column. If its table has a nonzero mixed
+difference on two marked coordinates, these form
+a link. The occupied-square argument for a link
+forces its slot to be the only slot unique in
+its letter at either endpoint: each other row
+must occupy both alternative columns, and conversely.
+But each endpoint has two different singleton
+letters since all letters occur. Thus the tables
+are affine on their marked coordinates. Apply
+Theorem~\ref{thm:balancerare}.
+\end{proof}
+
+The balanced and unbalanced columns can be mixed
+in any order and in arbitrary numbers.

@@ -1,0 +1,28 @@
+\clearpage
+\section{Summing nonnegative directional charges}\label{app:balanceparity}
+
+We will exchange the six-slot sum with a sum
+over the coordinates. All charges in that exchange
+are natural numbers.
+
+\begin{lemma}\label{lem:balanceparity}
+If two arrays of charges $a,b$ on the coordinates
+agree except possibly at $i$, then
+\[
+ \sum_j a_j+b_i=\sum_j b_j+a_i.
+\]
+If $\sum_j a_j=1$, some coordinate has $a_i=1$.
+\end{lemma}
+\begin{proof}
+Add the charge $b_i$ supported at $i$ to $a$ and
+the charge $a_i$ supported at $i$ to $b$. The
+results agree pointwise. For the second claim,
+remove the first entry; it is either one or zero,
+and in the latter case the remaining sum is one.
+The empty sum cannot equal one.
+\end{proof}
+
+These elementary identities allow the argument to
+use total charges without subtracting natural
+numbers or choosing a preferred order on the six
+slots.

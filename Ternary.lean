@@ -901,10 +901,38 @@ import Ternary.BalanceEvenEquality
 import Ternary.BalanceShapeStrict
 import Ternary.BalanceLockSharpness
 import Ternary.BalanceSplitCore
+import Ternary.BalanceWeightLower
+import Ternary.BalanceFloorSample
+import Ternary.BalanceChargeLower
+import Ternary.BalanceCostTriple
+import Ternary.BalanceSupportReserve
+import Ternary.BalanceParitySingle
+import Ternary.BalanceEdgesDifference
+import Ternary.BalanceLiftBalance
+import Ternary.BalanceTotalEqual
+import Ternary.BalanceHalfEven
+import Ternary.BalanceRarePositive
+import Ternary.BalanceMixedAffine
+import Ternary.BalanceTripleSurplus
+import Ternary.BalanceSumsNecessary
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.BalanceSums.necessary`: the unique rare-letter profile among all 729 six-slot columns
+* `Ternary.BalanceTriple.strict`: the exponential surplus after each possible number of deleted columns through dimension ten
+* `Ternary.BalanceMixed.strict`: all six-slot columns with full support and two rare letters
+* `Ternary.BalanceRare.strict`: the odd-charge obstruction through five coordinates
+* `Ternary.BalanceHalf.even`: the third-letter split for all ordered colors and individual charges
+* `Ternary.BalanceTotal.same_line`: the selected-letter swap identity for all three-slot coefficient profiles
+* `Ternary.BalanceLift.balance`: reconstruction from the upper edges for all ternary coefficient triples
+* `Ternary.BalanceEdges.step`: all upper-edge increments for ternary coefficients on three bits
+* `Ternary.BalanceParity.positive`: single-index replacement and the unit property on four-term arrays
+* `Ternary.BalanceSupport.inequality`: disjoint marking and the reserve arithmetic at both price floors
+* `Ternary.BalanceCost.bill_eq`: the two erasures and upper face on every four-bit disjoint mask pair
+* `Ternary.BalanceCharge.both`: the six-slot common-input sum for every doubled three-slot word and omitted letter
+* `Ternary.BalanceFloor.price`: all three-bit masks and all 27 slot words in the sampling identity
+* `Ternary.BalanceWeight.fixed_cost`: the exact coordinate identity under replacement of frozen columns
 * `Ternary.BalanceSplit.sparse_impossible`: the invariance of the three-halves charge under two-slice lifting
 * `Ternary.BalanceLock.attainment`: sharp balanced arrays in dimensions one through five
 * `Ternary.BalanceShape.strict`: simultaneous avoidance of every pair of three-letter words

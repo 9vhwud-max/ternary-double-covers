@@ -1,0 +1,26 @@
+\clearpage
+\section{A forced odd line and a positive reserve}\label{app:balancerare}
+
+\begin{theorem}\label{thm:balancerare}
+Every exact six-slot system with distinct selected
+letters on $E$ and marked affineness has $R>0$.
+In particular, if the columns outside $E$ are
+balanced then $m>T$.
+\end{theorem}
+\begin{proof}
+Assume $R=0$. The tables are nonnegative, so the
+system is exhausted. Choose $x$ avoiding both
+selected values in every coordinate. All directional
+charges are even, by Lemma~\ref{lem:balancehalf},
+and they sum to two by Lemma~\ref{lem:balancelift}.
+One direction $i$ therefore has charge two.
+Change only $x_i$ to $e_i$. Its charge becomes one,
+while every other charge remains even, though
+its value may change. The new sum cannot be two.
+This proves positivity; the strict inequality now
+follows from Theorem~\ref{thm:balancesupport}.
+\end{proof}
+
+The contradiction needs integer multiplicities.
+The balanced-column hypothesis is used for pricing
+and not for positivity.
