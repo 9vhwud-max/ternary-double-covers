@@ -1,0 +1,18 @@
+\section{Transporting two lists through one replacement}\label{app:forkroutes}
+
+Keep a list $U$ of seats waiting for substitution and
+a list $W$ of completed seats. Denote pairing with the
+single root cell $b$ by a superscript $b$.
+
+\begin{lemma}\label{lem:forkroutes}
+Suppose $s$ is modular on $p$ and $U$, good on $W$,
+and $t$ is good on a child list $V$ and rooted at $b$.
+The signal $s+r(p)t$ is modular on $U^b$ and good on
+$W^b\,\Vert\,(\{p\}\times V)$, where $\Vert$ denotes
+concatenation. The new completed list has length
+$|W|+|V|$ and weight $w(W)+r(p)w(V)$.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:forkregion} treats both parts.
+Use Lemma~\ref{lem:forktrail} for their counts and weights.
+\end{proof}

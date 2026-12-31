@@ -1,0 +1,16 @@
+\clearpage
+\section{Selecting a prescribed number of light outputs}\label{app:forkunit}
+
+\begin{lemma}\label{lem:forkunit}
+Suppose $2k\le |U|$ and $2w(U)\le(R+1)|U|$.
+The seat list can be permuted into $A\,\Vert\,B$
+with $|A|=k$ and every rank in $A$ at most $R$.
+The tally of the live boxes is unchanged.
+\end{lemma}
+\begin{proof}
+Each rank above $R$ costs at least $R+1$, so their
+number is at most $|U|/2$. Move the first $k$ remaining
+occurrences to the front and retain all others.
+Permutation preserves the sum of indicators, including
+when different occurrences have equal boxes.
+\end{proof}

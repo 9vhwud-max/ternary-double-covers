@@ -1,0 +1,26 @@
+\clearpage
+\section{Exact retessellations on the five zones}\label{app:forkkernel}
+
+\begin{lemma}\label{lem:forkkernel}
+The outputs of Lemma~\ref{lem:forkblend} are seats
+of ranks $3,6,4,5,5$, respectively.
+\end{lemma}
+\begin{proof}
+Each middle entry lists individual keys, starting at zero.
+The last entry gives the remainder after extraction.
+\[
+\begin{array}{c|c|l}
+ p & Z_p & \text{remainder}\\ \hline
+536&026&346,\ 236\\
+553&012467&154,\ 126,\ 253,\ 654,\ 626\\
+355&0124&352,\ 326,\ 451\\
+635&02456&136,\ 346,\ 632,\ 641\\
+663&04567&166,\ 611,\ 664,\ 416
+\end{array}
+\]
+In each row the zone cells have the same tally as the
+first and last entries taken together. This is checked
+pointwise; the remainder has one fewer entry than the
+number of keys. In particular the bound is not inferred
+just by counting cells that touch the output.
+\end{proof}

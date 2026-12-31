@@ -1,0 +1,24 @@
+\section{A trade with labelled outputs}\label{app:forkchart}
+
+For a distinguished box $a$, input list $E$ and
+output list $S$, a trade is witnessed by a mask list
+$M$ satisfying
+\[
+ [a]+2[E]=[S]+2[M],\qquad 1+|E|=|S|+|M|.
+\]
+Unlike a numerical gain, the list $S$ specifies the
+individual boxes available for substitution.
+
+\begin{lemma}\label{lem:forkchart}
+For $|S|=1+k$ such a trade gives a continuation
+of gain $k$, and every such continuation yields a
+trade. One can replace $S$ by an equally long list
+with the same tally, or tensor the entire identity
+with a fixed box.
+\end{lemma}
+\begin{proof}
+Rearrange the two size equations in the definition
+of a continuation. The replacements preserve the
+identity, in the last case by multiplication by
+the indicator of the fixed box.
+\end{proof}

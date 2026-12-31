@@ -1,0 +1,22 @@
+\section{Boards of minimum size}\label{app:forkboard}
+
+A \emph{board} is a partition of the cube in $t$ coordinates
+into $2^t$ proper boxes $B_x$ indexed by a complete finite
+list of keys. This list has no duplicate by the partition
+identity and nonemptiness. No product structure of the
+partition within a board is assumed.
+
+\begin{lemma}\label{lem:forkboard}
+On disjoint coordinate blocks the product of boards
+is a board. The empty coordinate block has a one-cell
+board.
+\end{lemma}
+\begin{proof}
+Write $[U]$ for the sum of the indicators of the
+occurrences in $U$. For a fixed first box, summation
+in the second variable factors out its indicator.
+Summing over rows gives $[U\times V](x,y)=[U](x)[V](y)$.
+For boards both factors are one; the sizes multiply
+by Lemma~\ref{lem:forkcells}. In zero coordinates use
+the unique empty product.
+\end{proof}

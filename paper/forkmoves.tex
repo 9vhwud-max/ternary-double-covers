@@ -1,0 +1,24 @@
+\clearpage
+\section{The mask list for a graft}\label{app:forkmoves}
+
+\begin{lemma}\label{lem:forkmoves}
+Suppose closed continuations have roots $a,b$,
+live lists $(p)\,\Vert\,L$ and $V$, and mask lists
+$M,N$. If $p$ is a seat, there is a closed continuation
+rooted at $a\times b$ with live list
+\[
+         (L\times\{b\})\,\Vert\,(\{p\}\times V).
+\]
+\end{lemma}
+\begin{proof}
+Complete $p$ and $b$ to minimum partitions with
+remainders $I,J$, respectively. Use masks
+$M\times\{b\}$, $\{p\}\times N$ and $I\times J$.
+Writing $p,b$ also for their indicators, the total
+including the new root is
+\[
+        (2-p)b+p(2-b)+2(1-p)(1-b)=2.
+\]
+For board sizes $X,Y$ the live and mask lists together
+have $(X-1)+Y+(X-1)(Y-1)=XY$ entries, as required.
+\end{proof}

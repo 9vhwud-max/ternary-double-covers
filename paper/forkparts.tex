@@ -1,0 +1,23 @@
+\section{One labelling for all levels}\label{app:forkparts}
+
+\begin{theorem}\label{thm:forkparts}
+For every $h\ge0$ there is a closed substitution with
+$5^h$ live seats, total weight $23^h$, and one rooted
+signal good on all the seats. In particular the
+weight is strictly below the square of the number
+of outputs for $h>0$.
+\end{theorem}
+\begin{proof}
+In key order take the single signal
+\[
+                        0,5,2,1,3,6,4,7.
+\]
+The residues on the five rows of Lemma~\ref{lem:forkkernel},
+in the displayed order of keys, are
+$(0,2,1)$, $(0,5,2,3,4,1)$, $(0,1,2,3)$,
+$(0,2,3,1,4)$ and $(0,3,1,4,2)$.
+The signal is rooted at zero; $7+4\le4\cdot3$
+suffices for the size bound. The modular seed therefore
+has weight $3+6+4+5+5=23$. Apply
+Theorem~\ref{thm:forkadd} and $23<5^2$.
+\end{proof}

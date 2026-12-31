@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[五叉替换的总权重为 $23^h$](Ternary/ForkPartsIteration.lean)**：给出[三维八格板](Ternary/ForkBlendEight.lean)与五个活盒的[等数重铺证书](Ternary/ForkKernelZones.lean)，支撑区大小依次为 $3,6,4,5,5$。同一套标号能在五个区分别解码。迭代后有 $5^h$ 个活盒，支撑区总大小严格小于活盒数的平方（$h>0$）。选取较小的区域，得到[整数幂分离](Ternary/ForkSolutionBlock.lean) $(8kF)^{51}\le(k/2)^{100}$。这是指定根上的构造，不是一般下界。
+
 **[只差一个盒子也必须发生的共同超支](Ternary/MaskPressNecessary.lean)**：对每个参考串，按实际盒对计算负担。一个宽低盒不论匹配轴有多少，[至多两个二进制点能免去全部费用](Ternary/MaskFreeWide.lean)。因此若 $m<2^d$，每个参考串上都必须有一次负担至少八，或两次不同的出现各至少六。负担由[逐坐标相遇判据](Ternary/MaskChargeMeet.lean)与[共同匹配轴数](Ternary/MaskPathWeight.lean)直接计算。若有一次选择使[总超支不大于未用预算和预留](Ternary/MaskValueAccount.lean)，则 $m\ge 2^d$；一般情形仍待解决。
 
 **[满列上的单现标签不再限制串数](Ternary/MaskSplitSparse.lean)**：若每个满列都有一个字母只出现在一种投影标签串中，串数任意，仍有 $m\ge 2^d+2^r$。更一般地，[只需检验三个满列上的侧关系](Ternary/MaskStrictBonus.lean)。证明不枚举列型：选参考串 $e$，按标签匹配的位置集合分组，证明[对所有覆盖都成立的费用式](Ternary/MaskWordAccount.lean) $2\cdot 2^d+H(e)\le 2m+D(e)$。$H$ 数的是从未省去对应参考字母的盒子，$D$ 只在同一外部取值下出现[一对实际冲突盒子](Ternary/MaskListClash.lean)时收费。一般情形的 $D$ 仍待控制。
@@ -119,6 +121,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 一个严格的整数幂分离（[附录 AJU](paper/forksolution.tex)）
+
+取 $h=512$，得到[明确参数](Ternary/ForkSolutionParameters.lean) $k=2A$ 和 $F$，满足 $(8kF)^{51}\le A^{100}$。[构造](Ternary/ForkSolutionBlock.lean)在一个指定根上成立，尚须处理多根同时使用的问题。
+
+## 保留全部活盒，只截短信号（[附录 AJT](paper/forkproof.tex)）
+
+把[信号截断](Ternary/ForkProofClip.lean)到 $4R$，保留唯一零点和选中区域上的全部数值。[未入选的活盒](Ternary/ForkProofRoom.lean)仍参加闭合式。
+
+## 按出现次数选出足量轻盒（[附录 AJS](paper/forkunit.tex)）
+
+由[重盒数上界](Ternary/ForkUnitLight.lean)选出指定长度的[轻盒前缀](Ternary/ForkUnitQuota.lean)，其余盒子保留，重数不变。
+
+## 五叉替换的总权重严格低于活盒数的平方（[附录 AJR](paper/forkparts.tex)）
+
+利用[同一个标号](Ternary/ForkPartsResidues.lean)，在所有层同时得到 $5^h$ 个活盒、总权重 $23^h$ 和[逐区域单射的信号](Ternary/ForkPartsIteration.lean)。这不是原猜想的下界。
+
+## 五个支撑区的实际重铺证书（[附录 AJQ](paper/forkkernel.tex)）
+
+给出[逐点重铺等式](Ternary/ForkKernelSplit.lean)的所有余盒，得到[五个区域](Ternary/ForkKernelZones.lean)的大小依次为 $3,6,4,5,5$。
+
+## 三维八格板与五个子盒（[附录 AJP](paper/forkblend.tex)）
+
+固定[八格分割](Ternary/ForkBlendEight.lean)，第零格作根。五个活盒与三个单点掩码形成[闭合式](Ternary/ForkBlendFive.lean)，全部 27 个点逐一验证。
+
+## 从一层推广到任意层（[附录 AJO](paper/forkadd.tex)）
+
+对[等待表长度归纳](Ternary/ForkAddClose.lean)，再对层数归纳。得到活盒数和总权重分别为[初始值的幂](Ternary/ForkAddMultiply.lean)，不需要不同区域互斥。
+
+## 板的维数随替换变化（[附录 AJN](paper/forkstocks.tex)）
+
+把根、信号、等待表、完成表和闭合式[一起记录](Ternary/ForkStocksStage.lean)，证明每一步在新板上[维持全部不变量](Ternary/ForkStocksStep.lean)。
+
+## 替换时守恒的两个量（[附录 AJM](paper/forkbudget.tex)）
+
+[盒子表的顺序](Ternary/ForkBudgetGraft.lean)与实际填充一致。每替换一项，待处理数减一，[预期最终长度与总权重](Ternary/ForkBudgetInvariant.lean)都不变。
+
+## 一次嫁接所需的实际掩码（[附录 AJL](paper/forkmoves.tex)）
+
+把父活盒和子根格分别补成分割。[三组新掩码](Ternary/ForkMovesReplace.lean)使[每个点的总重数](Ternary/ForkMovesArithmetic.lean)仍为二，且总费用准确。
+
+## 每次只扩展一个活盒（[附录 AJK](paper/forkroutes.tex)）
+
+剩余队列和已经完成的部分[配上根格](Ternary/ForkRoutesFlat.lean)。[新的一行](Ternary/ForkRoutesExpand.lean)只需追加到完成表末尾。
+
+## 在给定区域内恢复两个键（[附录 AJJ](paper/forkregion.tex)）
+
+[先取余、再相消](Ternary/ForkRegionDecode.lean)，即可恢复父子两个键。其余活盒只配上根格，原有性质[全部保留](Ternary/ForkRegionFixed.lean)。
+
+## 共用的整数信号（[附录 AJI](paper/forkletters.tex)）
+
+各活盒使用同一个[信号函数](Ternary/ForkLettersPitch.lean)，只要求它在各自支撑区内单射。对子板信号乘父区域大小后相加，[数值上界](Ternary/ForkLettersAppend.lean)在替换下保持。
+
+## 支撑区总权重（[附录 AJH](paper/forktrail.tex)）
+
+把各区域大小相加为[总权重](Ternary/ForkTrailWeights.lean)。活盒数和总权重在有序积下[分别相乘](Ternary/ForkTrailTensor.lean)。
+
+## 补上未使用的部分（[附录 AJG](paper/forkoffer.tex)）
+
+单个活盒能[补成一整块板](Ternary/ForkOfferFull.lean)。给定根和其他格子，便可把[闭合式](Ternary/ForkOfferClosed.lean)改写成等价交换。
+
+## 保留实际输出的等价交换（[附录 AJF](paper/forkchart.tex)）
+
+把[增益条件](Ternary/ForkChartTrade.lean)写成带有活盒表和掩码表的等式；整套等式能[乘上一个固定盒](Ternary/ForkChartExtend.lean)。
+
+## 活盒及其支撑区（[附录 AJE](paper/forkseat.tex)）
+
+每个活盒记录自己能等数重铺取出的[格子区域](Ternary/ForkSeatZone.lean)。[成对取积](Ternary/ForkSeatPair.lean)保持这个性质，不要求同一板上不同活盒的区域互斥。
+
+## 等数重铺后取出一个指定盒（[附录 AJD](paper/forkcut.tex)）
+
+不要求指定盒[原先就在表中](Ternary/ForkCutExtract.lean)。两次等数重铺可以[在直积中同时实现](Ternary/ForkCutProduct.lean)。
+
+## 恰好有指数个格子的分割（[附录 AJC](paper/forkboard.tex)）
+
+把有 $2^t$ 个盒子的分割称为板。由[积上重数相乘](Ternary/ForkBoardTally.lean)，两块板的积[仍是板](Ternary/ForkBoardTiles.lean)，不要求板内各轴独立。
+
+## 五叉替换的有序积（[附录 AJB](paper/forkcells.tex)）
+
+用[有序积](Ternary/ForkCellsProduct.lean)保存盒子的出现次数；两个无重复表的积[仍无重复](Ternary/ForkCellsSeparate.lean)。
 
 ## 少一个盒子也必须有一次八单位或两次六单位的超支结构（[附录 AJA](paper/maskpress.tex)）
 
@@ -5005,7 +5087,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19861 个声明的公理依赖。16687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，770 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1413 个仅用 `propext`，12 个仅用 `Quot.sound`，718 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19960 个声明的公理依赖。16741 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，778 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1434 个仅用 `propext`，12 个仅用 `Quot.sound`，734 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5032,6 +5114,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AJU](paper/forksolution.tex) verifies [integer parameters](Ternary/ForkSolutionParameters.lean) and constructs [a separated room](Ternary/ForkSolutionBlock.lean).
+
+[Appendix AJT](paper/forkproof.tex) uses [clipping](Ternary/ForkProofClip.lean) to build a [room with terminal boxes](Ternary/ForkProofRoom.lean).
+
+[Appendix AJS](paper/forkunit.tex) uses [the total weight](Ternary/ForkUnitLight.lean) to select a [permuted prefix](Ternary/ForkUnitQuota.lean).
+
+[Appendix AJR](paper/forkparts.tex) verifies [the common residues](Ternary/ForkPartsResidues.lean) and [the strict power inequality](Ternary/ForkPartsIteration.lean).
+
+[Appendix AJQ](paper/forkkernel.tex) constructs [extraction certificates](Ternary/ForkKernelSplit.lean) for [the five zones](Ternary/ForkKernelZones.lean).
+
+[Appendix AJP](paper/forkblend.tex) checks [all eight cells](Ternary/ForkBlendEight.lean) and the [five children with masks](Ternary/ForkBlendFive.lean).
+
+[Appendix AJO](paper/forkadd.tex) uses [queue induction](Ternary/ForkAddClose.lean) to obtain [all powers](Ternary/ForkAddMultiply.lean).
+
+[Appendix AJN](paper/forkstocks.tex) introduces [stages](Ternary/ForkStocksStage.lean) and verifies the [one-seat transition](Ternary/ForkStocksStep.lean).
+
+[Appendix AJM](paper/forkbudget.tex) identifies the [box list](Ternary/ForkBudgetGraft.lean) and proves [budget invariance](Ternary/ForkBudgetInvariant.lean).
+
+[Appendix AJL](paper/forkmoves.tex) checks [local multiplicity](Ternary/ForkMovesArithmetic.lean) and constructs the [replacement](Ternary/ForkMovesReplace.lean).
+
+[Appendix AJK](paper/forkroutes.tex) keeps [fixed rows](Ternary/ForkRoutesFlat.lean) and appends the [expanded row](Ternary/ForkRoutesExpand.lean).
+
+[Appendix AJJ](paper/forkregion.tex) proves [decodability](Ternary/ForkRegionDecode.lean) and [inheritance at a fixed cell](Ternary/ForkRegionFixed.lean).
+
+[Appendix AJI](paper/forkletters.tex) pairs [zone signals](Ternary/ForkLettersPitch.lean) by a [variable radix](Ternary/ForkLettersAppend.lean).
+
+[Appendix AJH](paper/forktrail.tex) defines the [rank sum](Ternary/ForkTrailWeights.lean) and proves [multiplicativity](Ternary/ForkTrailTensor.lean).
+
+[Appendix AJG](paper/forkoffer.tex) uses [completion of a seat](Ternary/ForkOfferFull.lean) to interpret a [closed continuation](Ternary/ForkOfferClosed.lean).
+
+[Appendix AJF](paper/forkchart.tex) connects [trades](Ternary/ForkChartTrade.lean) to continuations and verifies [transport](Ternary/ForkChartExtend.lean).
+
+[Appendix AJE](paper/forkseat.tex) forms [product zones](Ternary/ForkSeatZone.lean) and [lists of paired seats](Ternary/ForkSeatPair.lean).
+
+[Appendix AJD](paper/forkcut.tex) combines [extraction of an occurrence](Ternary/ForkCutExtract.lean) with [two-factor extraction](Ternary/ForkCutProduct.lean).
+
+[Appendix AJC](paper/forkboard.tex) combines the [tally identity](Ternary/ForkBoardTally.lean) with [indexed partitions](Ternary/ForkBoardTiles.lean).
+
+[Appendix AJB](paper/forkcells.tex) uses [ordered rows](Ternary/ForkCellsProduct.lean) and [disjointness](Ternary/ForkCellsSeparate.lean).
 
 [Appendix AJA](paper/maskpress.tex) counts [overloaded occurrences](Ternary/MaskPressLoad.lean) and [rules out a lone cost of six](Ternary/MaskPressNecessary.lean).
 

@@ -1,0 +1,18 @@
+\section{Extraction without a change in size}\label{app:forkcut}
+
+Call $p$ extractable from $L$ if one can write
+$[L]=[p]+[R]$ with $1+|R|=|L|$. Thus $p$ need
+not appear in the original list.
+
+\begin{lemma}\label{lem:forkcut}
+An occurrence is extractable from its own list. If
+$p,q$ are extractable from $L,H$, respectively,
+then $p\times q$ is extractable from $L\times H$.
+\end{lemma}
+\begin{proof}
+Remove the occurrence in the first claim. For the
+second, let $R,S$ be the two remainders. Use
+$R\times H$ and $\{p\}\times S$ as the new remainder.
+The indicator identity follows by expansion; the size
+is $(|L|-1)|H|+|H|-1$.
+\end{proof}

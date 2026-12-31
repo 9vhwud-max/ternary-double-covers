@@ -1,0 +1,20 @@
+\section{Closing the unused part of the board}\label{app:forkoffer}
+
+A closed continuation in dimension $t$ satisfies
+\[
+  [a]+[S]+2[M]=2,\qquad |S|+|M|=2^t.
+\]
+We call $a$ its root. Here $[a]$ is one additional
+occurrence, not a mask.
+
+\begin{lemma}\label{lem:forkoffer}
+Every seat $p$ extends to a partition with $2^t$ cells.
+For any partition $\{a\}\cup E$ of that size,
+a closed continuation rooted at $a$ gives a trade
+with inputs $E$.
+\end{lemma}
+\begin{proof}
+Retile the zone of $p$ and retain all other cells.
+For the second claim substitute $[a]+[E]=1$
+and $1+|E|=2^t$ into the closed identity.
+\end{proof}

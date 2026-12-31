@@ -1,0 +1,21 @@
+\section{Conserved count and weight}\label{app:forkbudget}
+
+\begin{lemma}\label{lem:forkbudget}
+With child list $V$ fixed, the transformation
+\[
+ ((p)\,\Vert\,U,W)\longmapsto
+ (U^b,W^b\,\Vert\,(\{p\}\times V))
+\]
+preserves closedness on the enlarged board and leaves
+the two budgets
+$|W|+|\text{waiting}|\,|V|$ and
+$w(W)+w(\text{waiting})w(V)$ unchanged, using the
+current completed list for $W$. The waiting length
+decreases by one.
+\end{lemma}
+\begin{proof}
+Pairing with a fixed cell distributes over concatenation,
+so the box list is exactly that of Lemma~\ref{lem:forkmoves}.
+Substitute the length and weight from
+Lemma~\ref{lem:forkroutes} and cancel the removed head.
+\end{proof}

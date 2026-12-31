@@ -1,0 +1,27 @@
+\section{A numerical separation for the substitution}\label{app:forksolution}
+
+\begin{theorem}\label{thm:forksolution}
+There are positive integers $A,k,F$, with $k=2A$ and
+$A\ge2$, and a room of parameters $(k,F)$ such that
+\[
+                         (8kF)^{51}\le A^{100}.
+\]
+\end{theorem}
+\begin{proof}
+Take $h=512$ in Theorem~\ref{thm:forkparts} and put
+\[
+ k=\lfloor 5^h/2\rfloor,\quad
+ R=1+\lfloor 2\cdot23^h/5^h\rfloor,\quad
+ F=4R+1,\quad A=k/2 .
+\]
+Here $5^h\equiv1\bmod 4$, so $A$ is integral.
+The hypotheses of Lemma~\ref{lem:forkunit} hold.
+Lemma~\ref{lem:forkproof} supplies the room, and
+substitution of the displayed integers verifies the
+power inequality by exact integer comparison.
+\end{proof}
+
+The statement concerns a single root. To use this
+separation for an upper bound one still needs many
+roots, simultaneous disjointness and control of the
+dimension. It is not a lower bound for arbitrary covers.

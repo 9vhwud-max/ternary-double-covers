@@ -1436,6 +1436,202 @@ def _line_grid():
         return t
     return sheets,score
 
+def forksolution():
+    k=5**512//2
+    r=2*23**512//5**512+1
+    f=4*r+1
+    a=k//2
+    assert 2*a==k and a>=2 and 2*k<=5**512
+    assert 2*23**512<=(r+1)*5**512
+    assert (8*k*f)**51<=a**100
+    print("Appendix AJU: the exact separated integer parameters at depth five hundred twelve")
+
+
+def forkproof():
+    for r in range(1,40):
+        for x in range(211):
+            y=min(x,4*r)
+            assert y<4*r+1 and (x==0)==(y==0)
+            if x+4<=4*r: assert x==y
+    print("Appendix AJT: clipping for thirty-nine thresholds")
+
+
+def forkunit():
+    from itertools import product
+    for n in range(6):
+        for s in product(range(1,6),repeat=n):
+            for r in range(1,7):
+                if 2*sum(s)<=(r+1)*n:
+                    assert 2*sum(t<=r for t in s)>=n
+    print("Appendix AJS: all rank lists of length at most five over five ranks")
+
+
+def forkparts():
+    zones=[[0,2,6],[0,1,2,4,6,7],[0,1,2,4],[0,2,4,5,6],[0,4,5,6,7]]
+    label=[0,5,2,1,3,6,4,7]
+    assert label[0]==0 and 0 not in label[1:]
+    for z in zones:
+        assert sorted(label[i]%len(z) for i in z)==list(range(len(z)))
+        assert max(label[i] for i in z)+4<=4*len(z)
+    assert sum(map(len,zones))==23<5**2
+    print("Appendix AJR: common modular labels and total rank twenty-three")
+
+
+def forkkernel():
+    from itertools import product
+    cells=[[3,6,6],[1,5,1],[3,1,6],[1,2,1],[6,5,1],[6,2,1],[4,3,6],[4,4,6]]
+    live=[[5,3,6],[5,5,3],[3,5,5],[6,3,5],[6,6,3]]
+    spare=[[1,2,1],[2,1,2],[4,4,4]]
+    def total(v,x):
+        return sum(all(s&(1<<a) for s,a in zip(b,x)) for b in v)
+    zones=[[0,2,6],[0,1,2,4,6,7],[0,1,2,4],[0,2,4,5,6],[0,4,5,6,7]]
+    remainder=[[[3,4,6],[2,3,6]],[[1,5,4],[1,2,6],[2,5,3],[6,5,4],[6,2,6]],[[3,5,2],[3,2,6],[4,5,1]],[[1,3,6],[3,4,6],[6,3,2],[6,4,1]],[[1,6,6],[6,1,1],[6,6,4],[4,1,6]]]
+    for p,Z,R in zip(live,zones,remainder):
+        assert len(Z)==len(set(Z))==len(R)+1
+        for x in product(range(3),repeat=3):
+            assert total([cells[i] for i in Z],x)==total([p]+R,x)
+    print("Appendix AJQ: one hundred thirty-five pointwise retiling equalities")
+
+
+def forkblend():
+    from itertools import product
+    cells=[[3,6,6],[1,5,1],[3,1,6],[1,2,1],[6,5,1],[6,2,1],[4,3,6],[4,4,6]]
+    live=[[5,3,6],[5,5,3],[3,5,5],[6,3,5],[6,6,3]]
+    spare=[[1,2,1],[2,1,2],[4,4,4]]
+    def total(v,x):
+        return sum(all(s&(1<<a) for s,a in zip(b,x)) for b in v)
+    for x in product(range(3),repeat=3):
+        assert total(cells,x)==1
+        assert total([cells[0]]+live,x)+2*total(spare,x)==2
+    assert len(live)+len(spare)==8
+    print("Appendix AJP: all twenty-seven board and closed-fork tallies")
+
+
+def forkadd():
+    a=b=1
+    for h in range(14):
+        assert a==5**h and b==23**h
+        a=sum(a for _ in range(5))
+        b=sum(x*b for x in (3,6,4,5,5))
+    print("Appendix AJO: fourteen levels of the two multiplicative recurrences")
+
+
+def forkstocks():
+    for k in range(10):
+        for d in range(10):
+            a=k
+            n=0
+            while a:
+                a-=1
+                n+=d
+            assert n==d*k and a==0
+    print("Appendix AJN: dimension accounting through nine successive grafts")
+
+
+def forkbudget():
+    for c in range(6):
+        for m in range(7):
+            for a in range(8):
+                for r in range(1,7):
+                    assert c+(a+r)*m==(c+r*m)+a*m
+    print("Appendix AJM: conservation of the weighted budget in finite queues")
+
+
+def forkmoves():
+    from itertools import product
+    for p,b in product(range(2),repeat=2):
+        assert (2-p)*b+p*(2-b)+2*(1-p)*(1-b)==2
+    for x,y in product(range(1,18),repeat=2):
+        assert x-1+y+(x-1)*(y-1)==x*y
+    print("Appendix AJL: all four graft states and partition sizes through seventeen")
+
+
+def forkroutes():
+    from itertools import product
+    for r,i,j in product(range(1,8),range(6),range(6)):
+        w=list(range(1,i+1))
+        v=list(range(1,j+1))
+        x=w+[r*t for t in v]
+        assert (len(x),sum(x))==(i+j,sum(w)+r*sum(v))
+    print("Appendix AJK: completed-row budgets for ranks through seven")
+
+
+def forkregion():
+    from itertools import product
+    for r in range(1,12):
+        labels=[i+r*(i%2) for i in range(r)]
+        vals=[x+r*y for x,y in product(labels,range(11))]
+        assert len(vals)==len(set(vals))
+    print("Appendix AJJ: two-stage decoding for ranks one through eleven")
+
+
+def forkletters():
+    for r in range(1,10):
+        for t in range(1,10):
+            for x in range(4*r-3):
+                y=4*t-4
+                assert x+r*y+4<=4*r*t and (x+r*y)%r==x%r
+    print("Appendix AJI: radix and size bounds up to rank nine")
+
+
+def forktrail():
+    from itertools import product
+    v=[3,6,4,5,5]
+    for i,j in product(range(6),repeat=2):
+        assert sum(a*b for a in v[:i] for b in v[:j])==sum(v[:i])*sum(v[:j])
+    print("Appendix AJH: zone weights on all pairs of initial segments")
+
+
+def forkoffer():
+    from itertools import product
+    for a,s,m in product(range(2),range(3),range(2)):
+        if a+s+2*m==2:
+            assert s+2*m==a+2*(1-a)
+    print("Appendix AJG: closed-to-trade identities for all pointwise counts")
+
+
+def forkchart():
+    for e in range(21):
+        for k in range(e+1):
+            m=e-k
+            assert 1+e==1+k+m and m+k==e
+    print("Appendix AJF: gain and trade counts with at most twenty inputs")
+
+
+def forkseat():
+    from itertools import product
+    zones=[[0,2,6],[0,1,2,4,6,7],[0,1,2,4],[0,2,4,5,6],[0,4,5,6,7]]
+    for a,b in product(zones,repeat=2):
+        assert len(set(product(a,b)))==len(a)*len(b)
+    print("Appendix AJE: all twenty-five pairs of the five support zones")
+
+
+def forkcut():
+    for a in range(1,15):
+        for b in range(1,15):
+            assert (a-1)*b+b-1==a*b-1
+    print("Appendix AJD: product remainder counts up to fourteen cells per factor")
+
+
+def forkboard():
+    from itertools import product
+    for t in range(5):
+        cells=list(product(({0},{1,2}),repeat=t))
+        assert len(cells)==2**t
+        for x in product(range(3),repeat=t):
+            assert sum(all(i in s for i,s in zip(x,b)) for b in cells)==1
+    print("Appendix AJC: product boards through dimension four")
+
+
+def forkcells():
+    from itertools import product
+    for m,n in product(range(7),repeat=2):
+        z=list(product(range(m),range(n)))
+        assert len(z)==len(set(z))==m*n
+        assert [(x%2,2*y) for x,y in z]==list(product([i%2 for i in range(m)],range(0,2*n,2)))
+    print("Appendix AJB: ordered rectangles of side lengths zero through six")
+
+
 def maskpress():
     from itertools import product
     for s in product(range(0,12,2),repeat=5):
@@ -21079,6 +21275,26 @@ if __name__ == "__main__":
     maskcharge()
     maskpath()
     maskpress()
+    forkcells()
+    forkboard()
+    forkcut()
+    forkseat()
+    forkchart()
+    forkoffer()
+    forktrail()
+    forkletters()
+    forkregion()
+    forkroutes()
+    forkmoves()
+    forkbudget()
+    forkstocks()
+    forkadd()
+    forkblend()
+    forkkernel()
+    forkparts()
+    forkunit()
+    forkproof()
+    forksolution()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,23 @@
+\section{An eight-cell board and five children}\label{app:forkblend}
+
+Encode a side $S$ by $\sum_{i\in S}2^i$ and concatenate
+the three codes to denote a box.
+
+\begin{lemma}\label{lem:forkblend}
+In order of keys $0,\ldots,7$, the following is a board:
+\[
+        366,\ 151,\ 316,\ 121,\ 651,\ 621,\ 436,\ 446 .
+\]
+At root $366$ a closed continuation has outputs
+$536,553,355,635,663$ and masks $121,212,444$.
+\end{lemma}
+\begin{proof}
+On the slice with last letter $0$, the first two
+coordinates are partitioned by $15,12,65,62$.
+On each remaining slice the partition is
+$36,31,43,44$. For the second claim, add the indicators
+of the six large boxes including the root. The sum
+is two except at $(0,1,0),(1,0,1),(2,2,2)$, where it
+is zero, as verified on all $27$ points. The three
+masks are exactly those points and $5+3=8$.
+\end{proof}

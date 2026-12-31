@@ -1,0 +1,22 @@
+\clearpage
+\section{Cartesian lists for a five-way substitution}\label{app:forkcells}
+
+We now return to the upper bound. The aim is to replace
+one live box by five, then repeat the replacement on
+independent coordinates. What matters is not only the
+number of outputs, but also how many cells must be made
+available around each output for a later replacement.
+We first keep the cells ordered, so that a repeated output
+does not silently disappear.
+
+\begin{lemma}\label{lem:forkcells}
+The row-by-row product $U\times V$ has $|U|\,|V|$
+entries, is repetition-free if both lists are, and
+commutes with applying a separate map in each coordinate.
+\end{lemma}
+\begin{proof}
+Each row has length $|V|$; distinct rows have distinct
+first coordinates when $U$ has no repetitions.
+Within a row the second coordinate runs through $V$
+in order, before or after the maps.
+\end{proof}

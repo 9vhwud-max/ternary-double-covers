@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16687
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16741
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3195,8 +3195,53 @@ jobs:
           grep -Fxq "'Ternary.MaskWeight.increase' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.MaskWeight.mul' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.MaskWeight.point' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19861
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19861
+          grep -Fxq "'Ternary.ForkAdd.base' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkBlend.tile' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBlend.fork' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBlend.centre' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBoard.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBoard.chart' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBoard.row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkBoard.amount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkCells.cons' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkCells.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkCells.member' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkCells.image' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkCells.distinct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkCells.single' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkCells.places' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkChart.exchange' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkChart.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkChart.idle' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkCut.single' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkCut.outside' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkLetters.origin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkLetters.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkLetters.single' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkLetters.same' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkOffer.exchange' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkParts.strict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkProof.bound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkSeat.lists' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkSeat.count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkSeat.one' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.size' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.cost' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.twice' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.ample' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkSolution.gap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkStocks.finish' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkStocks.idle' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkStocks.start' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.ForkTrail.zero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ForkTrail.step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkTrail.plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkTrail.one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkUnit.portion' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ForkUnit.cost' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 19960
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19960
 
   independent-checks:
     runs-on: ubuntu-latest

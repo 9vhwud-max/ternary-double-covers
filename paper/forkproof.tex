@@ -1,0 +1,20 @@
+\section{A short signal for continuing seats}\label{app:forkproof}
+
+Call a board with a closed continuation a
+\emph{room of parameters $(k,F)$} if it distinguishes
+$k$ continuing seats and carries a rooted signal
+with values in $[0,F)$ good on these seats. The other
+live boxes are terminal outputs.
+
+\begin{lemma}\label{lem:forkproof}
+A completed stage satisfying Lemma~\ref{lem:forkunit}
+with $R>0$ gives a room of parameters $(k,4R+1)$,
+without changing the total number of live boxes.
+\end{lemma}
+\begin{proof}
+Choose the prefix given there. Replace $s$ by
+$\min(s,4R)$ on the entire board. This preserves
+its unique zero and leaves values on all selected
+zones unchanged, since there $s+4\le4R$. Retain
+the remaining outputs in the closed identity.
+\end{proof}

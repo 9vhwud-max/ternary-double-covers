@@ -1,0 +1,22 @@
+\clearpage
+\section{Seats and their zones}\label{app:forkseat}
+
+A \emph{seat} consists of a live box $p$ and a
+repetition-free list $Z_p$ of board keys, called its
+zone, such that $p$ can be extracted from the cells
+of $Z_p$. A cell is itself a seat with a singleton zone.
+
+\begin{lemma}\label{lem:forkseat}
+Two seats can be paired with live box $p\times q$
+and zone $Z_p\times Z_q$. Forming a rectangle of
+seat lists gives exactly the ordered product of their
+live-box lists.
+\end{lemma}
+\begin{proof}
+Apply Lemmas~\ref{lem:forkcells} and~\ref{lem:forkcut}
+to each pair. The map taking a seat to its live box
+acts separately on the two coordinates.
+\end{proof}
+
+Zones of \emph{different} seats may intersect.
+At this point no joint disjointness is asserted.

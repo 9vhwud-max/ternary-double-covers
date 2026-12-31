@@ -1,0 +1,19 @@
+\section{Combining two integer signals}\label{app:forkletters}
+
+A signal $s$ on board keys is rooted at $a$ if it
+vanishes exactly there. It is \emph{good} on seat $p$
+if it is injective on $Z_p$ and $s(x)+4\le4r(p)$
+there. It is \emph{modular} on $p$ if it is good there
+and its residues modulo $r(p)$ are also injective there.
+These are local conditions on a common function.
+
+\begin{lemma}\label{lem:forkletters}
+For signals $s,t$ rooted at $a,b$, set
+$u(x,y)=s(x)+r(p)t(y)$. Then $u$ is rooted at $(a,b)$.
+If $s,t$ are good on $p,q$, respectively, then
+$u+4\le4r(p)r(q)$ on $Z_p\times Z_q$.
+\end{lemma}
+\begin{proof}
+Use $r(p)>0$ and nonnegativity for the zero set.
+Add the bound for $s$ to $r(p)t(y)\le4r(p)r(q)-4r(p)$.
+\end{proof}

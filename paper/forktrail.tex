@@ -1,0 +1,17 @@
+\clearpage
+\section{The total weight of a list of seats}\label{app:forktrail}
+
+Write $r(p)=|Z_p|$ and $w(U)=\sum_{p\in U}r(p)$.
+This counts keys with multiplicity across zones.
+
+\begin{lemma}\label{lem:forktrail}
+Each rank $r(p)$ is positive. For lists of seats
+the number of entries and the total weight both
+multiply under the ordered product.
+\end{lemma}
+\begin{proof}
+Extraction leaves $r(p)-1$ cells, proving positivity.
+Each pair has rank $r(p)r(q)$ by its zone description.
+Sum first over $q$ and then over $p$; the same calculation
+with unit weights gives the count.
+\end{proof}

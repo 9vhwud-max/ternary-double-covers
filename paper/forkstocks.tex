@@ -1,0 +1,21 @@
+\section{A substitution invariant with a changing board}\label{app:forkstocks}
+
+A stage consists of a board, a root and a rooted signal,
+together with a modular waiting list and a good completed
+list. Their concatenation must form a closed continuation
+at the root.
+
+\begin{lemma}\label{lem:forkstocks}
+Given a completed child stage, any stage with nonempty
+waiting list advances to a stage with one fewer waiting
+seat. There is a completed stage in dimension zero
+with one seat of rank one.
+\end{lemma}
+\begin{proof}
+Tensor the boards and pair their roots. The signal
+has this unique zero by Lemma~\ref{lem:forkletters}.
+The other stage conditions are
+Lemmas~\ref{lem:forkroutes} and~\ref{lem:forkbudget}.
+On the one-cell board take signal zero and the cell
+itself as the only output, with no masks.
+\end{proof}

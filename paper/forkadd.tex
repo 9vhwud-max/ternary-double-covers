@@ -1,0 +1,21 @@
+\clearpage
+\section{Arbitrarily many levels from one modular seed}\label{app:forkadd}
+
+\begin{theorem}\label{thm:forkadd}
+A stage with only a waiting list of length $k$ and
+weight $w$ gives, for every $h\ge0$, a completed
+stage of length $k^h$ and weight $w^h$.
+\end{theorem}
+\begin{proof}
+Use the zero-dimensional stage for $h=0$. Given a
+completed child, advance the initial stage until the
+waiting list is empty. Induct on its length, allowing
+the board, root, signal and both lists to change.
+By Lemma~\ref{lem:forkbudget} the final length and
+weight are the child values multiplied by $k,w$,
+respectively. Repeat by induction on $h$.
+\end{proof}
+
+This construction allocates independent coordinates
+at every substitution. It makes no assumption about
+disjointness between the original seat zones.
