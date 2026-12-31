@@ -1100,10 +1100,52 @@ import Ternary.DeltaGraftInduct
 import Ternary.DeltaScoreRate
 import Ternary.DeltaPatchGap
 import Ternary.DeltaBookCovers
+import Ternary.TraceLineParity
+import Ternary.TraceTurnDistance
+import Ternary.TraceMeetIntersection
+import Ternary.TraceCrossPoint
+import Ternary.TraceBandThird
+import Ternary.TracePairSwitch
+import Ternary.TracePathLinks
+import Ternary.TraceSealShrink
+import Ternary.TraceSideThird
+import Ternary.TraceTestRim
+import Ternary.TraceMoveActive
+import Ternary.TraceGateTriangle
+import Ternary.TraceFaceSingle
+import Ternary.TraceSplitParity
+import Ternary.TraceDefectOne
+import Ternary.TraceChordCases
+import Ternary.TraceBreakErrors
+import Ternary.TraceTriangleRepresent
+import Ternary.TraceLabelSpan
+import Ternary.TraceCutTwins
+import Ternary.TraceEvenBasis
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TraceEven.read`: rooted coordinates for every nonempty planar multiset of multiplicity at most two
+* `Ternary.TraceCut.onlyTwins`: all cut fibers on at most six vertices
+* `Ternary.TraceLabel.absent`: the full sealed span for every repetition-free planar family of multiplicity at most two
+* `Ternary.TraceTriangle.represent`: the disjoint-error dichotomy on all triples of plane fields
+* `Ternary.TraceBreak.disjoint`: the two complementary proposals on zero, one or two owners
+* `Ternary.TraceChord.void`: two-index sums on lists through eight indices
+* `Ternary.TraceDefect.one`: single and empty evaluations on lists through seven indices
+* `Ternary.TraceSplit.combine`: indicator parity for all three-dimensional pair boxes
+* `Ternary.TraceFace.zero`: all rooted cuts on five occurrences
+* `Ternary.TraceGate.law`: the strict two-triangle descent on all triples of the nine-word example
+* `Ternary.TraceMove.active`: all sixty-four six-edge labelings
+* `Ternary.TraceTest.edge`: the three physical intersections for all orders of the omissions
+* `Ternary.TraceSide.third`: a nonzero neighbor and the forced third omission
+* `Ternary.TraceSeal.shrink`: coordinate exclusions for the two smaller triangles
+* `Ternary.TracePath.swap`: common-face paths for all pairs of three-dimensional omission words
+* `Ternary.TracePair.edge`: the third position and line-even equality on each ordered letter pair
+* `Ternary.TraceBand.atMost`: separation and entry for every ordered triple of plane boxes
+* `Ternary.TraceCross.noThird`: the common-point rule on twenty-seven letter triples
+* `Ternary.TraceMeet.intersect`: all pairs of the fifteen nonempty line-even sets on a ternary square
+* `Ternary.TraceTurn.toward`: distance descent for ordered pairs of ternary three-letter words
+* `Ternary.TraceLine.every`: the six orders of all eight Boolean triples
 * `Ternary.DeltaBook.near`: the subunit exponent inequalities including ninety-nine hundredths
 * `Ternary.DeltaPatch.gap`: power separation on two hundred fifty-six exponents and eight direct large integers
 * `Ternary.DeltaScore.rate`: the full-arity room parameters through depth two hundred fifty-seven

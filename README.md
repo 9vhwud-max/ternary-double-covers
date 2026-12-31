@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[双重区上全部线偶函数的显式基](Ternary/TraceEvenBasis.lean)**：取任意非空的全双元素侧盒族，逐点重数至多二，允许单重点。设有 $s$ 个盒子完全落在双重区。把双重区外的函数值补零后，每条三元线上异或为零的函数空间，维数恰为 $s$（有单重点）或 $s-1$（无单重点）。[即使三个交叠不在同一条线上](Ternary/TraceGateTriangle.lean)，边值仍满足三角方程。再用[两种候选的错误集不交](Ternary/TraceBreakErrors.lean)，证明[每个函数都由实际盒指标生成](Ternary/TraceLabelSpan.lean)。这不是对所有混合盒族的计数下界。
+
 **[对任意固定 $\varepsilon>0$，上界改进为 $2^n(1+O_\varepsilon(n^{-1+\varepsilon}))$](Ternary/DeltaBookCovers.lean)**。新坐标的两片[采用不同的分割](Ternary/DeltaUnitsFloor.lean)，每次分枝[只增加一个支撑格](Ternary/DeltaEntryPair.lean)。因此 $2^h$ 个输出共用[仅有 $h+1$ 个值的信号](Ternary/DeltaScoreRoom.lean)。Lean 证明对任意整数 $0\le p<q$，存在常数 $C_{p,q}>0$，使每个维数 $n$ 都有一份 $2^n+e$ 盒的精确双覆盖，满足 $n^p e^q\le C_{p,q}(2^n)^q$。[论文](paper/deltabook.tex)中的常数依赖指数，不包含端点 $1$，也不是最小盒数的下界。
 
 **[任意维上界：相对超额为 $O(n^{-87/170})$](Ternary/ReefLadderUpper.lean)**。存在固定常数 $C>0$，每个维数 $n$ 都有一份恰含 $2^n+e$ 个盒子的精确双覆盖，满足 $n^{87}e^{170}\le C(2^n)^{170}$。指数 $87/170>1/2$。由[五叉重铺](Ternary/ForkKernelZones.lean)、[多根匹配](Ternary/GroveRuleHalf.lean)和[不交着色](Ternary/ReefPairTree.lean)选出同一混合覆盖，在每次升阶时[反复使用](Ternary/ReefNoticeImprove.lean)，填满[全部维数](Ternary/ReefMatrixLadder.lean)。常数很大，原显式 $125/\sqrt n$ 界仍有用途。这个存在性结论不蕴含原下界。
@@ -131,6 +133,90 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 双重区线偶空间的显式基（[附录 ANK](paper/traceeven.tex)）
+
+若有单重盒就[从中取根](Ternary/TraceEvenAnchor.lean)，否则任取一个根。除根以外完全位于双重区的盒指标[恰好构成一组基](Ternary/TraceEvenBasis.lean)，系数直接在各盒与根的交点读取。
+
+## 全部不唯一性只来自整体取反（[附录 ANJ](paper/tracecut.tex)）
+
+若有单重点，则[权值唯一](Ternary/TraceCutUnique.lean)。没有单重点时，[整体取反是唯一可能的另一组权值](Ternary/TraceCutTwins.lean)。
+
+## 双重区的线偶空间恰由内部盒生成（[附录 ANI](paper/tracelabel.tex)）
+
+[有单重点的盒子必须取零权](Ternary/TraceLabelAllowed.lean)。因此[全部支撑在双重区的线偶函数](Ternary/TraceLabelSpan.lean)恰是完全位于双重区的盒指标的异或。
+
+## 一次选择适用于所有点（[附录 ANH](paper/tracetriangle.tex)）
+
+若两种候选都在某处失败，[两个非空线偶错误集应相交](Ternary/TraceTriangleDichotomy.lean)。这与不交矛盾，故[存在统一有效的标号](Ternary/TraceTriangleRepresent.lean)。
+
+## 两种标号的错误位置不相交（[附录 ANG](paper/tracebreak.tex)）
+
+[把全部顶点的位同时取反](Ternary/TraceBreakOpposite.lean)，双重区上的值不变。单重区上两种候选恰有一个正确，故[错误集互不相交](Ternary/TraceBreakErrors.lean)。
+
+## 重复盒也按出现编号求值（[附录 ANF](paper/tracechord.tex)）
+
+[两个不同编号可以任意排序](Ternary/TraceChordTwo.lean)，即使盒子相同也分别计算。[双重点的值是两位异或](Ternary/TraceChordCases.lean)。
+
+## 盒指标的二进制组合（[附录 ANE](paper/tracedefect.tex)）
+
+[每个出现只列一次](Ternary/TraceDefectSum.lean)，空点的权值为零，[单重点只读唯一的标号](Ternary/TraceDefectOne.lean)。
+
+## 生成元的线方程（[附录 AND](paper/tracesplit.tex)）
+
+[全双元素侧盒子](Ternary/TraceSplitCells.lean)在每条线命中零点或两点。两个线偶函数[异或后仍然线偶](Ternary/TraceSplitParity.lean)。
+
+## 固定一个根读取边值（[附录 ANC](paper/traceface.tex)）
+
+与根的边值作为顶点的[二进制标号](Ternary/TraceFaceRoot.lean)。在双重区取两位异或；[单重区的函数值为零](Ternary/TraceFaceSingle.lean)。
+
+## 全部三角形满足同一个方程（[附录 ANB](paper/tracegate.tex)）
+
+用[非零边轮换](Ternary/TraceGateRotate.lean)和严格下降证明[任意三个出现的盒对值异或为零](Ternary/TraceGateTriangle.lean)，不再要求三个交叠位于同一条线。
+
+## 消去三条内部边（[附录 ANA](paper/tracemove.tex)）
+
+[三个三角方程相加](Ternary/TraceMoveJoin.lean)，每条内部边恰好出现两次，得出[带非零边的三角形判据](Ternary/TraceMoveActive.lean)。
+
+## 沿同一条线读出三个交叠值（[附录 AMZ](paper/tracetest.tex)）
+
+[额外出现](Ternary/TraceTestPatch.lean)可以就是第三个原盒。因为这一条线对应三条边，[三条边的异或为零](Ternary/TraceTestRim.lean)。
+
+## 从非零边找到第三盒（[附录 AMY](paper/traceside.tex)）
+
+另外两点中恰好一点非零，[它还需一个盒子](Ternary/TraceSideEntry.lean)。这盒子必须避开原点，[同时经过其余两点](Ternary/TraceSideThird.lean)。
+
+## 三角形的下降量（[附录 AMX](paper/traceseal.tex)）
+
+[统计三个遗漏字用齐三个字母的位置](Ternary/TraceSealMeasure.lean)。在选中的交点旁补入新盒后，[两个新三角的统计量都严格减少](Ternary/TraceSealShrink.lean)。
+
+## 共有面的值只依赖盒对（[附录 AMW](paper/tracepath.tex)）
+
+[在交集中一次改变一位](Ternary/TracePathFaces.lean)，函数值不变。因此可以给每对不同出现[标一个与取点无关的值](Ternary/TracePathLinks.lean)。
+
+## 共有两点时第三点为空（[附录 AMV](paper/tracepair.tex)）
+
+[第三点若有盒子就会引入三重交点](Ternary/TracePairEmpty.lean)，所以函数在第三点为零，[另外两点值相等](Ternary/TracePairSwitch.lean)。
+
+## 上限为二的两个推论（[附录 AMU](paper/traceband.tex)）
+
+[按出现编号排除三重交点](Ternary/TraceBandThin.lean)。每个三元组都在某列用齐三种遗漏；从相邻位置进入的第三盒[必须遗漏原点的字母](Ternary/TraceBandThird.lean)。
+
+## 尽量兼容第三盒的交点（[附录 AMT](paper/tracecross.tex)）
+
+[每个坐标优先选未被遗漏的字母](Ternary/TraceCrossChoice.lean)，构造[前两盒的交点](Ternary/TraceCrossPoint.lean)。只有三种遗漏全异时才不得不撞上第三盒的遗漏。
+
+## 任意两个非空线偶集相交（[附录 AMS](paper/tracemeet.tex)）
+
+取最近的一对点；若某一位不同，[两条对应线上的两对字母相交](Ternary/TraceMeetLetters.lean)，可严格减小距离，得到[全局交点](Ternary/TraceMeetIntersection.lean)。
+
+## 修改一位就能严格下降（[附录 AMR](paper/traceturn.tex)）
+
+用[有限坐标集合的严格包含](Ternary/TraceTurnCounting.lean)验证[两点同步改到同一字母后的距离下降](Ternary/TraceTurnDistance.lean)。
+
+## 双重区中的线偶函数（[附录 AMQ](paper/traceline.tex)）
+
+[用坐标函数表示点和遗漏字](Ternary/TraceLinePoints.lean)，取每条线上的异或都为零的[布尔函数](Ternary/TraceLineParity.lean)。以下结果允许没有覆盖或只覆盖一次的点。
 
 ## 相对超额的指数可以任意接近一（[附录 AMP](paper/deltabook.tex)）
 
@@ -5389,7 +5475,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20273 个声明的公理依赖。16924 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，835 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1474 个仅用 `propext`，12 个仅用 `Quot.sound`，750 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20356 个声明的公理依赖。16983 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，839 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1484 个仅用 `propext`，12 个仅用 `Quot.sound`，760 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5416,6 +5502,48 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ANK](paper/traceeven.tex) normalizes [the distinguished root](Ternary/TraceEvenAnchor.lean) and [gives mutually inverse binary coordinates](Ternary/TraceEvenBasis.lean).
+
+[Appendix ANJ](paper/tracecut.tex) proves [uniqueness in the presence of a single point](Ternary/TraceCutUnique.lean) and [the other case up to complementation](Ternary/TraceCutTwins.lean).
+
+[Appendix ANI](paper/tracelabel.tex) characterizes [allowed weights](Ternary/TraceLabelAllowed.lean) and [the space generated by sealed boxes](Ternary/TraceLabelSpan.lean).
+
+[Appendix ANH](paper/tracetriangle.tex) intersects [two putative nonzero errors](Ternary/TraceTriangleDichotomy.lean) to give [one global representation](Ternary/TraceTriangleRepresent.lean).
+
+[Appendix ANG](paper/tracebreak.tex) uses [complementary weights](Ternary/TraceBreakOpposite.lean) to obtain [two disjoint error sets](Ternary/TraceBreakErrors.lean).
+
+[Appendix ANF](paper/tracechord.tex) checks [both index orders](Ternary/TraceChordTwo.lean) to [evaluate the sum at every multiplicity](Ternary/TraceChordCases.lean).
+
+[Appendix ANE](paper/tracedefect.tex) forms [a weighted sum](Ternary/TraceDefectSum.lean) and [evaluates the first two cases](Ternary/TraceDefectOne.lean).
+
+[Appendix AND](paper/tracesplit.tex) checks [one all-pair box](Ternary/TraceSplitCells.lean) and [closure under addition](Ternary/TraceSplitParity.lean).
+
+[Appendix ANC](paper/traceface.tex) reads [a rooted cut](Ternary/TraceFaceRoot.lean) on double points and [zero on single points](Ternary/TraceFaceSingle.lean).
+
+[Appendix ANB](paper/tracegate.tex) rotates [a true edge into place](Ternary/TraceGateRotate.lean) and [proves the law on every triangle](Ternary/TraceGateTriangle.lean).
+
+[Appendix ANA](paper/tracemove.tex) cancels [three internal edges](Ternary/TraceMoveJoin.lean) to [handle a marked triangle](Ternary/TraceMoveActive.lean).
+
+[Appendix AMZ](paper/tracetest.tex) constructs [the neighboring occurrence](Ternary/TraceTestPatch.lean) and [reads the three edge values](Ternary/TraceTestRim.lean).
+
+[Appendix AMY](paper/traceside.tex) uses [entry at a neighbor](Ternary/TraceSideEntry.lean) to [find a joint third occurrence](Ternary/TraceSideThird.lean).
+
+[Appendix AMX](paper/traceseal.tex) counts [three-letter coordinates](Ternary/TraceSealMeasure.lean) and [decreases both new measures](Ternary/TraceSealShrink.lean).
+
+[Appendix AMW](paper/tracepath.tex) proves [constancy on the whole intersection](Ternary/TracePathFaces.lean) and [defines the symmetric edge labels](Ternary/TracePathLinks.lean).
+
+[Appendix AMV](paper/tracepair.tex) finds [an empty position](Ternary/TracePairEmpty.lean) and [compares two values on the same line](Ternary/TracePairSwitch.lean).
+
+[Appendix AMU](paper/traceband.tex) imposes [the multiplicity cap](Ternary/TraceBandThin.lean) and [forces an omission on entry](Ternary/TraceBandThird.lean).
+
+[Appendix AMT](paper/tracecross.tex) chooses [one letter at a time](Ternary/TraceCrossChoice.lean) to [minimize the conflicts with a third word](Ternary/TraceCrossPoint.lean).
+
+[Appendix AMS](paper/tracemeet.tex) combines [an intersection in one coordinate](Ternary/TraceMeetLetters.lean) with [minimum distance](Ternary/TraceMeetIntersection.lean).
+
+[Appendix AMR](paper/traceturn.tex) uses [strict inclusion of index sets](Ternary/TraceTurnCounting.lean) to [reduce Hamming distance](Ternary/TraceTurnDistance.lean).
+
+[Appendix AMQ](paper/traceline.tex) introduces [indexed ternary points](Ternary/TraceLinePoints.lean) and [line-even functions](Ternary/TraceLineParity.lean).
 
 [Appendix AMP](paper/deltabook.tex) proves [all subunit powers](Ternary/DeltaBookPowers.lean) with [actual covers in every dimension](Ternary/DeltaBookCovers.lean).
 

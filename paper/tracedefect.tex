@@ -1,0 +1,14 @@
+\section{Weighted indicator sums}\label{app:tracedefect}
+
+\begin{lemma}\label{lem:tracedefect}
+For any bit vector $u$ on the finite occurrence set,
+$H(u)=\sum_i u_i\,\mathbf 1_{B_i}$ is line-even.
+On empty points it vanishes; on a point owned only by
+$i$ it equals $u_i$.
+\end{lemma}
+\begin{proof}
+Sum over a list enumerating the indices once each.
+Each term is zero or line-even by the preceding
+appendix. At a singly covered point delete the zero
+terms before and after the unique contributing index.
+\end{proof}

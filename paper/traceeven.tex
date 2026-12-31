@@ -1,0 +1,25 @@
+\section{An explicit basis on the double locus}\label{app:traceeven}
+
+\begin{theorem}\label{thm:traceeven}
+For a nonempty finite family let $s$ be the number
+of sealed occurrences. Choose a root $r$ which is not
+sealed if possible. The sealed indicators other than
+the root form a basis of $Z(D_2)$. The coordinates of
+$F$ in that basis are the edge values $c_{ir}$.
+In particular
+\[
+    \dim Z(D_2)=s-\mathbf 1_{\{D_1=\varnothing\}} .
+\]
+\end{theorem}
+\begin{proof}
+If there is a single point at the root, the rooted
+proposal is zero there; its complement is not. If all
+boxes are sealed we can choose the root bit to be zero.
+In either case the rooted proposal is correct, and
+Appendix~\ref{app:tracecut} gives uniqueness.
+Conversely every assignment on the indicated generators
+gives a member by Theorem~\ref{thm:tracelabel}, and the
+rooted reading recovers the assignment.
+\end{proof}
+
+The Lean statement is the explicit bijection, without a dimension library.

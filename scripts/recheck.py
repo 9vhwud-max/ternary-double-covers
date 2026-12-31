@@ -1436,6 +1436,246 @@ def _line_grid():
         return t
     return sheets,score
 
+def traceeven():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[sum(1<<i for i,x in enumerate(P) if all(a!=b for a,b in zip(w,x))) for w in P]
+    lines=[sum(1<<i for i,x in enumerate(P) if x[j]==k) for j in range(2) for k in range(3)]
+    E=[v for v in range(512) if all(not ((v&l).bit_count()%2) for l in lines)]
+    for k in range(1,5):
+        for C in combinations_with_replacement(A,k):
+            m=[sum(b>>i&1 for b in C) for i in range(9)]
+            if max(m)>2:continue
+            d=sum(1<<i for i,v in enumerate(m) if v==2)
+            r=next((i for i,b in enumerate(C) if b&~d),0)
+            ids=[i for i,b in enumerate(C) if i!=r and not b&~d]
+            fields=[v for v in E if not v&~d]
+            assert len(fields)==2**len(ids)
+            for f in fields:
+                h=0
+                for i in ids:
+                    meet=C[i]&C[r]
+                    assert meet and (meet&f) in (0,meet)
+                    if meet&f:h^=C[i]
+                assert f==h
+    print("Appendix ANK: rooted coordinates for every nonempty planar multiset of multiplicity at most two")
+
+
+def tracecut():
+    from itertools import product,combinations
+    for n in range(1,7):
+        seen={}
+        for u in product((0,1),repeat=n):
+            key=tuple(u[i]^u[j] for i,j in combinations(range(n),2))
+            if key in seen:assert all(a+b==1 for a,b in zip(u,seen[key]))
+            seen[key]=u
+        assert len(seen)==2**(n-1)
+    print("Appendix ANJ: all cut fibers on at most six vertices")
+
+
+def tracelabel():
+    from itertools import product,combinations
+    P=list(product(range(3),repeat=2))
+    A=[sum(1<<i for i,x in enumerate(P) if all(u!=v for u,v in zip(w,x))) for w in P]
+    lines=[sum(1<<i for i,x in enumerate(P) if x[j]==k) for j in range(2) for k in range(3)]
+    E={v for v in range(512) if all(not ((v&l).bit_count()%2) for l in lines)}
+    for k in range(5):
+        for C in combinations(A,k):
+            m=[sum(b>>i&1 for b in C) for i in range(9)]
+            if max(m)>2:continue
+            d=sum(1<<i for i,v in enumerate(m) if v==2)
+            S={0}
+            for b in C:
+                if not b&~d:S|={u^b for u in S}
+            assert S=={v for v in E if not v&~d}
+    print("Appendix ANI: the full sealed span for every repetition-free planar family of multiplicity at most two")
+
+
+def tracetriangle():
+    L=[0b111,0b111000,0b111000000,0b1001001,0b10010010,0b100100100]
+    E=[v for v in range(512) if all((v&l).bit_count()%2==0 for l in L)]
+    assert len(E)==16
+    for f in E:
+        for g in E:
+            for h in E:
+                if not ((f^g)&(f^h)):assert f==g or f==h
+    print("Appendix ANH: the disjoint-error dichotomy on all triples of plane fields")
+
+
+def tracebreak():
+    from itertools import product
+    for k in range(3):
+        for u in product((0,1),repeat=k):
+            h=sum(u)%2
+            v=(k-sum(u))%2
+            f=h if k==2 else 0
+            assert (f^h)*(f^v)==0
+    print("Appendix ANG: the two complementary proposals on zero, one or two owners")
+
+
+def tracechord():
+    from itertools import product,combinations
+    for n in range(2,9):
+        for v in product((0,1),repeat=n):
+            for i,j in combinations(range(n),2):
+                assert sum(v[k] for k in (i,j))%2==v[i]^v[j]
+    print("Appendix ANF: two-index sums on lists through eight indices")
+
+
+def tracedefect():
+    from itertools import product
+    for n in range(8):
+        for u in product((0,1),repeat=n):
+            for j in range(n+1):
+                assert sum(t*(i==j) for i,t in enumerate(u))%2==(0 if j==n else u[j])
+    print("Appendix ANE: single and empty evaluations on lists through seven indices")
+
+
+def tracesplit():
+    from itertools import product
+    W=list(product(range(3),repeat=3))
+    for a in W:
+        for i in range(3):
+            for b in W:
+                t=sum(all((p if j!=i else x)!=q for j,(p,q) in enumerate(zip(b,a))) for x in range(3))
+                assert t in (0,2)
+    print("Appendix AND: indicator parity for all three-dimensional pair boxes")
+
+
+def traceface():
+    from itertools import product
+    for u in product((0,1),repeat=5):
+        for r in range(5):
+            v=[i^u[r] for i in u]
+            assert not v[r] and all(v[i]^v[j]==u[i]^u[j] for i in range(5) for j in range(5))
+    print("Appendix ANC: all rooted cuts on five occurrences")
+
+
+def tracegate():
+    from itertools import combinations,product
+    words=['1110','0011','2000','1201','2121','0220','0102','2212','1022']
+    pts=list(product('012',repeat=4))
+    boxes=[{x for x in pts if all(a!=b for a,b in zip(x,w))} for w in words]
+    assert all(sum(x in b for b in boxes) in (0,2) for x in pts)
+    def dist(i,j,k):return sum(len(set(t))==3 for t in zip(words[i],words[j],words[k]))
+    assert max(dist(*t) for t in combinations(range(9),3))>1
+    for i,j,k in combinations(range(9),3):
+        x=next(x for x in boxes[i]&boxes[j] if sum(u==v for u,v in zip(x,words[k]))==dist(i,j,k))
+        t=next(t for t in range(4) if x[t]==words[k][t])
+        y=x[:t]+(words[j][t],)+x[t+1:]
+        z=x[:t]+(words[i][t],)+x[t+1:]
+        l=next(l for l in range(9) if y in boxes[l] and z in boxes[l])
+        assert max(dist(i,k,l),dist(j,k,l))<dist(i,j,k)
+    print("Appendix ANB: the strict two-triangle descent on all triples of the nine-word example")
+
+
+def tracemove():
+    from itertools import product
+    for a,b,c,d,e,f in product((0,1),repeat=6):
+        assert (a^d^e)^(b^d^f)^(c^e^f)==a^b^c
+    print("Appendix ANA: all sixty-four six-edge labelings")
+
+
+def tracetest():
+    from itertools import permutations
+    for a,b,c in permutations(range(3)):
+        pairs=[{0,1,2}-{z} for z in (a,b,c)]
+        assert [pairs[i]&pairs[j] for i,j in ((0,1),(0,2),(1,2))]==[{c},{b},{a}]
+    print("Appendix AMZ: the three physical intersections for all orders of the omissions")
+
+
+def traceside():
+    from itertools import product
+    for a,b,c,x in product(range(3),repeat=4):
+        if len({a,b,x})!=3 or c!=x:continue
+        for t in ((1,0),(0,1)):
+            assert t[0]^t[1]==1 and c not in (a,b)
+    print("Appendix AMY: a nonzero neighbor and the forced third omission")
+
+
+def traceseal():
+    from itertools import product
+    for i,j,k,l,x in product(range(3),repeat=5):
+        if x not in (i,j,k,l):assert len({i,k,l})<3 and len({j,k,l})<3
+        if len({i,j,k})==3 and l==k:assert len({i,k,l})<3 and len({j,k,l})<3
+    print("Appendix AMX: coordinate exclusions for the two smaller triangles")
+
+
+def tracepath():
+    from itertools import product
+    P=list(product(range(3),repeat=3))
+    for a,b in product(P,repeat=2):
+        I={x for x in P if all(u!=v and u!=w for u,v,w in zip(x,a,b))}
+        assert I
+        x=next(iter(I))
+        for y in I:
+            for k in range(4):assert y[:k]+x[k:] in I
+    print("Appendix AMW: common-face paths for all pairs of three-dimensional omission words")
+
+
+def tracepair():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a==b:continue
+        c=3-a-b
+        assert all(({a,b}&({0,1,2}-{i})) for i in range(3) if i!=c)
+        for f in product((0,1),repeat=3):
+            if sum(f)%2==0 and not f[c]:assert f[a]==f[b]
+    print("Appendix AMV: the third position and line-even equality on each ordered letter pair")
+
+
+def traceband():
+    from itertools import product
+    W=list(product(range(3),repeat=2))
+    H={w:{x for x in W if all(i!=j for i,j in zip(x,w))} for w in W}
+    for a,b,c in product(W,repeat=3):
+        triple=H[a]&H[b]&H[c]
+        assert bool(triple)==all(len(set(t))<3 for t in zip(a,b,c))
+        if triple:continue
+        for x in H[a]&H[b]:
+            for y in H[c]:
+                s=[i for i in range(2) if x[i]!=y[i]]
+                if len(s)==1:assert c[s[0]]==x[s[0]]
+    print("Appendix AMU: separation and entry for every ordered triple of plane boxes")
+
+
+def tracecross():
+    from itertools import product
+    for a,b,c in product(range(3),repeat=3):
+        x=min({0,1,2}-{a,b,c},default=c)
+        assert x!=a and x!=b and (x==c)==(len({a,b,c})==3)
+    print("Appendix AMT: the common-point rule on twenty-seven letter triples")
+
+
+def tracemeet():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    lines=[sum(1<<i for i,p in enumerate(pts) if p[j]==a) for j in (0,1) for a in range(3)]
+    sets=[f for f in range(1,512) if all((f&l).bit_count()%2==0 for l in lines)]
+    assert len(sets)==15 and all(f&g for f in sets for g in sets)
+    print("Appendix AMS: all pairs of the fifteen nonempty line-even sets on a ternary square")
+
+
+def traceturn():
+    from itertools import product
+    def dist(a,b):return sum(x!=y for x,y in zip(a,b))
+    for a,b in product(product(range(3),repeat=3),repeat=2):
+        for j in range(3):
+            if a[j]!=b[j]:
+                for t in range(3):
+                    def put(x):return x[:j]+(t,)+x[j+1:]
+                    assert dist(put(a),put(b))==dist(a,b)-1
+    print("Appendix AMR: distance descent for ordered pairs of ternary three-letter words")
+
+
+def traceline():
+    from itertools import product, permutations
+    for x in product(range(2),repeat=3):
+        for p in permutations(x):
+            assert p[0]^p[1]^p[2]==sum(x)%2
+    print("Appendix AMQ: the six orders of all eight Boolean triples")
+
+
 def deltabook():
     for p in (0,1,2,17,51,87,99,999):
         h=2**(p+5)
@@ -22081,6 +22321,27 @@ if __name__ == "__main__":
     deltascore()
     deltapatch()
     deltabook()
+    traceline()
+    traceturn()
+    tracemeet()
+    tracecross()
+    traceband()
+    tracepair()
+    tracepath()
+    traceseal()
+    traceside()
+    tracetest()
+    tracemove()
+    tracegate()
+    traceface()
+    tracesplit()
+    tracedefect()
+    tracechord()
+    tracebreak()
+    tracetriangle()
+    tracelabel()
+    tracecut()
+    traceeven()
     linnet()
     kestrel()
     sora()

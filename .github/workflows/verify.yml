@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16924
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16983
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3370,8 +3370,32 @@ jobs:
           grep -Fxq "'Ternary.DeltaUnits.rows' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.DeltaUnits.distinct' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.DeltaUnits.clash' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20273
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20273
+          grep -Fxq "'Ternary.TraceBand.locked' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceBand.atMost' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceCross.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceCross.across' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceCross.two' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceCross.exclude' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceCross.left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceCross.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceCross.endAt' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceCross.noThird' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceFace.zero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceLine.reorder' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceLine.every' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceLine.there' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceLine.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceMeet.onLine' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TraceMeet.meet' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceMeet.agree' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TracePair.blank' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TracePair.edge' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TraceSeal.miss' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceSplit.combine' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TraceTest.top' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TraceTest.avoid' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20356
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20356
 
   independent-checks:
     runs-on: ubuntu-latest

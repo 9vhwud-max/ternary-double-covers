@@ -1,0 +1,21 @@
+\section{All triangles obey the line law}\label{app:tracegate}
+
+\begin{theorem}\label{thm:tracegate}
+In an indexed family of all-pair boxes of multiplicity
+at most two, every $F\in Z(D_2)$ satisfies
+\[
+                c_{ij}+c_{ik}+c_{jk}=0
+\]
+over $\mathbb F_2$ for \emph{every} triple. It is not
+necessary that the three pair intersections be visible
+on one ternary line.
+\end{theorem}
+\begin{proof}
+Induct strongly on $s(i,j,k)$. Repeated indices
+use symmetry and zero diagonal. The all-zero case
+is automatic. Otherwise rotate a nonzero edge to
+the first two positions, preserving the count.
+Appendices~\ref{app:tracetest} and~\ref{app:tracemove}
+apply the induction hypothesis to two strictly
+smaller counts.
+\end{proof}
