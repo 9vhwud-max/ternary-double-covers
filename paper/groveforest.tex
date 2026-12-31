@@ -1,0 +1,16 @@
+\section{Multiplication of spare sets}\label{app:groveforest}
+
+\begin{lemma}\label{lem:groveforest}
+With the preceding construction let $Y$ be the
+unused keys of column $z$ of $L$. Then $X\times Y$
+is a valid spare list for the enlarged stack. If
+$|Q|=q$, $|P|=p$, $|T|=t$ and $|L|=l$, its tail
+board has size $qp$ and its row count is $tp+ql$.
+\end{lemma}
+\begin{proof}
+At the diagonal position the earlier rows avoid
+$X$ in the first coordinate; rows with the new label
+avoid $Y$ in the second. The counts and signal
+conditions follow from Lemmas~\ref{lem:grovelive}
+and~\ref{lem:groveecho}.
+\end{proof}

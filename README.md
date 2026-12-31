@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[至少一半的键能同时作根](Ternary/GroveRuleHalf.lean)**：给定任意有限分割和整数信号，在更大的分割上构造切片族。每个固定字母的像互不重复，而且信号增量保持不变。这使[同编号的支撑区可以恢复来源](Ternary/GroveStageAligned.lean)，并在[同一块板上保留整数幂分离](Ternary/GroveMacroParameters.lean)。不同列之间仍可能重叠，不能直接把所有行的增益相加。
+
 **[五叉替换的总权重为 $23^h$](Ternary/ForkPartsIteration.lean)**：给出[三维八格板](Ternary/ForkBlendEight.lean)与五个活盒的[等数重铺证书](Ternary/ForkKernelZones.lean)，支撑区大小依次为 $3,6,4,5,5$。同一套标号能在五个区分别解码。迭代后有 $5^h$ 个活盒，支撑区总大小严格小于活盒数的平方（$h>0$）。选取较小的区域，得到[整数幂分离](Ternary/ForkSolutionBlock.lean) $(8kF)^{51}\le(k/2)^{100}$。这是指定根上的构造，不是一般下界。
 
 **[只差一个盒子也必须发生的共同超支](Ternary/MaskPressNecessary.lean)**：对每个参考串，按实际盒对计算负担。一个宽低盒不论匹配轴有多少，[至多两个二进制点能免去全部费用](Ternary/MaskFreeWide.lean)。因此若 $m<2^d$，每个参考串上都必须有一次负担至少八，或两次不同的出现各至少六。负担由[逐坐标相遇判据](Ternary/MaskChargeMeet.lean)与[共同匹配轴数](Ternary/MaskPathWeight.lean)直接计算。若有一次选择使[总超支不大于未用预算和预留](Ternary/MaskValueAccount.lean)，则 $m\ge 2^d$；一般情形仍待解决。
@@ -121,6 +123,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 整数幂分离与多根条件同时成立（[附录 AKO](paper/grovemacro.tex)）
+
+[编号信号](Ternary/GroveMacroCode.lean)的范围固定。证明[存在同一块板](Ternary/GroveMacroParameters.lean)，满足半数覆盖、同编号联合解码、平均位置数至少 $A$，且 $(8kF)^{51}\le A^{100}$。不同编号区域间的冲突仍需处理。
+
+## 从一个固定根推广到很多可用根（[附录 AKN](paper/grovebulk.tex)）
+
+把逐列匹配、实际盒子、信号和平均位置数[合并验证](Ternary/GroveBulkPortal.lean)。只需[一个给定根上的构造](Ternary/GroveBulkBuild.lean)。
+
+## 平均待续位置数有保证（[附录 AKM](paper/groveready.tex)）
+
+[只计算根列](Ternary/GroveReadyCount.lean)就足以证明：匹配密度达到一半，且 $k=2A$ 时，[平均位置数至少为 $A$](Ternary/GroveReadyMean.lean)。
+
+## 不同根的同编号支撑区可以联合解码（[附录 AKL](paper/grovestage.tex)）
+
+每次移动都产生[小于字母表大小的增量](Ternary/GroveStageShort.lean)。在[相同编号的支撑区](Ternary/GroveStageAligned.lean)内，公共目的键加上相同的起始信号就能确定根。
+
+## 按根列分配每个位置的状态（[附录 AKK](paper/groveclass.tex)）
+
+根列成员取[对应切片](Ternary/GroveClassCases.lean)，其余不用。证明[位置数恰好为指定值](Ternary/GroveClassChoose.lean)。
+
+## 把活跃和空闲两种根统一起来（[附录 AKJ](paper/grovepath.tex)）
+
+[空闲根](Ternary/GrovePathEntry.lean)返回自身；[活跃根](Ternary/GrovePathRealize.lean)保留 $k$ 个待续位置和全部终止盒。
+
+## 整条线是允许使用的区域（[附录 AKI](paper/grovejoin.tex)）
+
+把根格[移到第一位](Ternary/GroveJoinTail.lean)，剩下的格子作输入。各支撑区都落在[这条线](Ternary/GroveJoinLine.lean)上。
+
+## 把实际的重铺证书搬到大板上（[附录 AKH](paper/grovesum.tex)）
+
+切片保留[区域的无重复性](Ternary/GroveSumSeat.lean)，也把重铺等式和[交换等式](Ternary/GroveSumTrade.lean)整体搬过去。
+
+## 至少一半的键可同时作根（[附录 AKG](paper/groverule.tex)）
+
+对任意有限板和信号构造[密度至少一半的匹配](Ternary/GroveRuleHalf.lean)。给定公共区域、目的键和根信号，可[确定唯一来源](Ternary/GroveRuleDecode.lean)。
+
+## 每一步有统一的密度增量（[附录 AKF](paper/groveextend.tex)）
+
+若字母表大小为 $b$，密度低于一半时，能在更大的板上[至少提高](Ternary/GroveExtendDensity.lean) $1/(b2^b)$。[所需步数有限](Ternary/GroveExtendNext.lean)。
+
+## 把预留的空位变成新线（[附录 AKE](paper/grovepoint.tex)）
+
+把[各层的标签](Ternary/GrovePointVertical.lean)当成第一个坐标。每个空余尾键补[一条横线](Ternary/GrovePointHorizontal.lean)，在每一列都不冲突。
+
+## 逐层保存的两条密度估计（[附录 AKD](paper/groveinsert.tex)）
+
+一条[控制剩余空位](Ternary/GroveInsertBounds.lean)，另一条控制总行数。对不同标签[逐一扩展](Ternary/GroveInsertInduct.lean)，无需假设原匹配的各列独立。
+
+## 各层的空位取积（[附录 AKC](paper/groveforest.tex)）
+
+在对角列，旧层避开第一因子的预留键，新层避开第二因子的预留键。[预留集相乘](Ternary/GroveForestVacant.lean)就能[继续扩展](Ternary/GroveForestMerge.lean)。
+
+## 用独立的新块增加一层（[附录 AKB](paper/groveecho.tex)）
+
+[新层](Ternary/GroveEchoLayer.lean)固定旧尾键，在新增坐标上使用匹配。新旧标签互异，所以[合并后仍逐列单射](Ternary/GroveEchoColumn.lean)。
+
+## 把已有层搬到新板上（[附录 AKA](paper/grovelive.tex)）
+
+给[每个旧行](Ternary/GroveLivePrior.lean)配上全部新增键，改变括号次序[不产生重复](Ternary/GroveLiveSeparate.lean)。
+
+## 把各列的空位放在同一张表上（[附录 AJZ](paper/groveread.tex)）
+
+[带标签的切片表](Ternary/GroveReadTagged.lean)只在标签对应的列禁用预留键。[初态](Ternary/GroveReadEmpty.lean)使用零维的唯一格。
+
+## 指定信号增量的逐列匹配（[附录 AJY](paper/grovelabels.tex)）
+
+每个切片都保持[同一套差值](Ternary/GroveLabelsShift.lean)。要求每个固定字母的像分别[无重复](Ternary/GroveLabelsMatch.lean)，不要求不同字母的像不交。
+
+## 保留未命中的格子（[附录 AJX](paper/grovespine.tex)）
+
+一列像无重复就能[恢复来源](Ternary/GroveSpineImage.lean)。在完整分割上，把命中的格子移到前面即可得到[无重复补集](Ternary/GroveSpineRest.lean)。
+
+## 固定左右两侧的格子（[附录 AJW](paper/groveroot.tex)）
+
+分别验证[左边固定](Ternary/GroveRootLeft.lean)和[右边固定](Ternary/GroveRootRight.lean)时的盒子乘积与键映射。
+
+## 保持真实盒子的切片（[附录 AJV](paper/groveseed.tex)）
+
+[物理切片](Ternary/GroveSeedSlice.lean)同时映射格子和盒子，逐点的重数等式可[复合](Ternary/GroveSeedCompose.lean)。
 
 ## 一个严格的整数幂分离（[附录 AJU](paper/forksolution.tex)）
 
@@ -5087,7 +5169,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19960 个声明的公理依赖。16741 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，778 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1434 个仅用 `propext`，12 个仅用 `Quot.sound`，734 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20046 个声明的公理依赖。16774 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，812 个仅用 `propext` 和 `Quot.sound`，264 个仅用 `propext` 和 `Classical.choice`，1444 个仅用 `propext`，12 个仅用 `Quot.sound`，740 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5114,6 +5196,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AKO](paper/grovemacro.tex) combines [fixed key labels](Ternary/GroveMacroCode.lean) and [the separated many-root construction](Ternary/GroveMacroParameters.lean).
+
+[Appendix AKN](paper/grovebulk.tex) assembles [the simultaneous entry conditions](Ternary/GroveBulkPortal.lean) from [one room](Ternary/GroveBulkBuild.lean).
+
+[Appendix AKM](paper/groveready.tex) counts [a sublist of keys](Ternary/GroveReadyCount.lean) to establish [the mean branching bound](Ternary/GroveReadyMean.lean).
+
+[Appendix AKL](paper/grovestage.tex) obtains [short increments](Ternary/GroveStageShort.lean) and [alignment at each slot](Ternary/GroveStageAligned.lean).
+
+[Appendix AKK](paper/groveclass.tex) chooses [the row type](Ternary/GroveClassCases.lean) and bounds [the slot count](Ternary/GroveClassChoose.lean).
+
+[Appendix AKJ](paper/grovepath.tex) distinguishes [idle entries](Ternary/GrovePathEntry.lean) and [active entries](Ternary/GrovePathRealize.lean).
+
+[Appendix AKI](paper/grovejoin.tex) isolates [the nonroot inputs](Ternary/GroveJoinTail.lean) and gives [a trade along the line](Ternary/GroveJoinLine.lean).
+
+[Appendix AKH](paper/grovesum.tex) transports both [the zone certificates](Ternary/GroveSumSeat.lean) and [the trade identities](Ternary/GroveSumTrade.lean).
+
+[Appendix AKG](paper/groverule.tex) proves [half-density matching](Ternary/GroveRuleHalf.lean) and [recovery in a common zone](Ternary/GroveRuleDecode.lean).
+
+[Appendix AKF](paper/groveextend.tex) proves [an absolute density increment](Ternary/GroveExtendDensity.lean) and [a finite iteration](Ternary/GroveExtendNext.lean).
+
+[Appendix AKE](paper/grovepoint.tex) merges [labelled slices](Ternary/GrovePointVertical.lean) with [transverse lines](Ternary/GrovePointHorizontal.lean).
+
+[Appendix AKD](paper/groveinsert.tex) bounds [both budgets](Ternary/GroveInsertBounds.lean) and [iterates over the labels](Ternary/GroveInsertInduct.lean).
+
+[Appendix AKC](paper/groveforest.tex) multiplies [the spare sets](Ternary/GroveForestVacant.lean) and counts [the new stack](Ternary/GroveForestMerge.lean).
+
+[Appendix AKB](paper/groveecho.tex) adds [a separate layer](Ternary/GroveEchoLayer.lean) and checks [all columns together](Ternary/GroveEchoColumn.lean).
+
+[Appendix AKA](paper/grovelive.tex) lifts [the old rows](Ternary/GroveLivePrior.lean) with [injective reassociation](Ternary/GroveLiveSeparate.lean).
+
+[Appendix AJZ](paper/groveread.tex) specifies [diagonal exclusion](Ternary/GroveReadTagged.lean) and [the empty stack](Ternary/GroveReadEmpty.lean).
+
+[Appendix AJY](paper/grovelabels.tex) combines [common increments](Ternary/GroveLabelsShift.lean) with [columnwise injectivity](Ternary/GroveLabelsMatch.lean).
+
+[Appendix AJX](paper/grovespine.tex) proves [image uniqueness](Ternary/GroveSpineImage.lean) and [complement counting](Ternary/GroveSpineRest.lean).
+
+[Appendix AJW](paper/groveroot.tex) extends a slice by [a left key](Ternary/GroveRootLeft.lean) or [a right key](Ternary/GroveRootRight.lean).
+
+[Appendix AJV](paper/groveseed.tex) defines [physical slices](Ternary/GroveSeedSlice.lean) and proves [composition](Ternary/GroveSeedCompose.lean).
 
 [Appendix AJU](paper/forksolution.tex) verifies [integer parameters](Ternary/ForkSolutionParameters.lean) and constructs [a separated room](Ternary/ForkSolutionBlock.lean).
 

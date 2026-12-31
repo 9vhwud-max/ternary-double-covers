@@ -1,0 +1,17 @@
+\section{Alignment at a common slot}\label{app:grovestage}
+
+\begin{lemma}\label{lem:grovestage}
+For every move $x\to y$ there is a digit $0\le t<F$
+with $f(y)=f(x)+t$, and $t=0$ exactly for $y=x$.
+If slot number $j$ in two rows admits a common
+destination and the root signals agree, the rows have
+the same root.
+\end{lemma}
+\begin{proof}
+In an active row the digit is the signal at the
+corresponding original letter. It vanishes only at
+the root. An idle row admits only the zero move.
+Matching slot numbers in active rows pull back to
+one and the same seat, so apply the second part of
+Theorem~\ref{thm:groverule}.
+\end{proof}

@@ -1,0 +1,16 @@
+\clearpage
+\section{Lifting the existing layers}\label{app:grovelive}
+
+\begin{lemma}\label{lem:grovelive}
+For a fresh factor $P$ with signal $f$, replace
+each stack row $(z,e)$ by all rows
+$(z,i\mapsto(e(i),b))$ for $b\in P$. These rows
+respect the sum signal and have repetition-free
+columns. Their number is $|T|\,|P|$ for stack list $T$.
+\end{lemma}
+\begin{proof}
+Each column is the product of the old column with
+all keys of $P$, reassociated from $((z,e(i)),b)$
+to $(z,(e(i),b))$. This reassociation is injective.
+Use Lemma~\ref{lem:grovelabels} for the signal.
+\end{proof}

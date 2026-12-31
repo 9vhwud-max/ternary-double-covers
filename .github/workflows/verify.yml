@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16741
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16774
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3240,8 +3240,61 @@ jobs:
           grep -Fxq "'Ternary.ForkTrail.one' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.ForkUnit.portion' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.ForkUnit.cost' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19960
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19960
+          grep -Fxq "'Ternary.GroveBulk.fit' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GroveBulk.positive' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GroveClass.cap' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveClass.opens' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveEcho.count' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveEcho.find' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveEcho.lift' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveExtend.advance' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveForest.length' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveForest.cells' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveForest.disjoint' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveInsert.vacancies' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GroveInsert.rows' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveJoin.split' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveJoin.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveLabels.unique' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveLabels.tagLeft' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveLive.count' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveLive.find' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveLive.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveMacro.slope' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GroveMacro.small' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GrovePath.silent' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GrovePath.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GrovePath.size' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GrovePoint.count' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GrovePoint.fresh' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GrovePoint.projected' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GrovePoint.correct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveRead.forbidden' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveReady.cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveReady.constant' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveReady.portion' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveReady.lower' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveReady.mean' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveRoot.lkey' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveRoot.rkey' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveRule.motion' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GroveRule.decode' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveRule.nonempty' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GroveRule.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GroveSeed.act' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveSeed.cells' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSeed.amount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveSpine.inject' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSpine.unique' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSpine.complement' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GroveStage.nonzero' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.GroveStage.short' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSum.list' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSum.zone' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSum.transport' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.GroveSum.output' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20046
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20046
 
   independent-checks:
     runs-on: ubuntu-latest

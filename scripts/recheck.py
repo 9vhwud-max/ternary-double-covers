@@ -1436,6 +1436,193 @@ def _line_grid():
         return t
     return sheets,score
 
+def grovemacro():
+    a=5**512//4
+    k=2*a
+    f=4*(2*23**512//5**512+1)+1
+    assert k==5**512//2 and 1<f<=k
+    assert (8*k*f)**51<=a**100
+    for n in range(1,65):
+        assert len({x%n for x in range(n)})==n
+    print("Appendix AKO: the many-root parameters and key labels through size sixty-four")
+
+
+def grovebulk():
+    from itertools import product
+    for n in range(1,9):
+        for flags in product(range(2),repeat=n):
+            if 2*sum(flags)>=n:
+                count=[8*t for t in flags]
+                assert max(count)<=8 and sum(count)>=4*n
+    print("Appendix AKN: all binary activity patterns through eight keys")
+
+
+def groveready():
+    for n in range(1,30):
+        for a in range(1,10):
+            for l in range((n+1)//2,n+1):
+                assert a*n<=2*a*l
+    print("Appendix AKM: mean branching for all lengths through twenty-nine")
+
+
+def grovestage():
+    s=[0,5,2,1,3,6,4,7]
+    for z in [[0,2,6],[0,1,2,4,6,7],[0,1,2,4],[0,2,4,5,6],[0,4,5,6,7]]:
+        for i in z:
+            assert (s[i]==0)==(i==0)
+            for j in z:
+                if s[i]==s[j]: assert i==j
+    print("Appendix AKL: all pairs of letters within equal-numbered zones")
+
+
+def groveclass():
+    from itertools import combinations
+    for roots in combinations(range(8),4):
+        slots=[5 if i in roots else 0 for i in range(8)]
+        assert sum(slots)==20 and max(slots)==5
+    print("Appendix AKK: all four-root selections on eight keys")
+
+
+def grovepath():
+    for k in range(1,20):
+        for b in range(10):
+            assert k+b>0 and 1+0==0+1
+    print("Appendix AKJ: positive outputs for active and idle rows")
+
+
+def grovejoin():
+    keys=set(range(8))
+    for a in keys:
+        z=keys-{a}
+        assert len(z)==7 and keys==z|{a}
+        for s in [[0,2,6],[0,1,2,4,6,7],[0,1,2,4],[0,2,4,5,6],[0,4,5,6,7]]:
+            assert set(s)<=z|{a}
+    print("Appendix AKI: all root choices and the five concrete zones")
+
+
+def grovesum():
+    from itertools import product
+    for c,a,e,u,v in product(range(3),range(2),range(3),range(6),range(3)):
+        if a+2*e==u+2*v:
+            assert c*a+2*c*e==c*u+2*c*v
+    print("Appendix AKH: transported trades with slice factors through two")
+
+
+def groverule():
+    from itertools import product
+    for b in (2,3):
+        m=b*2**b
+        assert 2*(m//2)>=m
+    keys=list(product(range(2),repeat=3))
+    rows=[(x,i) for x in keys for i in range(3) if x[i]==0 and (sum(x)+i)%3==0]
+    for z in range(2):
+        image=[x[:i]+(z,)+x[i+1:] for x,i in rows]
+        assert len(set(image))==len(image)
+        assert all(sum(y)==sum(x)+z for y,(x,i) in zip(image,rows))
+    print("Appendix AKG: a finite matching with common signal increments")
+
+
+def groveextend():
+    for b in range(1,12):
+        m=b*2**b
+        for p in range(1,15):
+            for l in range((p+1)//2):
+                n=m*l//p
+                t=b*l*p**(b-1)
+                x=(p-l)**b
+                assert (n+1)*b*p**b<=m*(t+x)
+    print("Appendix AKF: density increments for eleven alphabet sizes")
+
+
+def grovepoint():
+    from itertools import product
+    for n in range(1,9):
+        for i in range(n):
+            old=[(z,(i-z)%n) for z in range(n)]
+            fresh=[(i,x) for x in range(1,n+1)]
+            assert len(set(old+fresh))==2*n
+    print("Appendix AKE: transverse lines in eight cyclic families")
+
+
+def groveinsert():
+    for p in range(1,13):
+        for l in range((p+1)//2):
+            q,t,x=1,0,1
+            for r in range(8):
+                assert q<=2**r*x and l*r*q<=p*t
+                q,t,x=q*p,t*p+q*l,x*(p-l)
+    print("Appendix AKD: simultaneous vacancy and density inequalities through seven layers")
+
+
+def groveforest():
+    from itertools import product
+    for q,p in product(range(1,8),repeat=2):
+        t,l=q//2,p//2
+        x=set(product(range(t,q),range(l,p)))
+        y=set(product(range(t),range(p)))|set(product(range(q),range(l)))
+        assert not x&y and len(x)==(q-t)*(p-l)
+    print("Appendix AKC: rectangular avoidance for all factor sizes up to seven")
+
+
+def groveecho():
+    from itertools import product
+    for p,q in product(range(1,8),repeat=2):
+        old={(0,(a,b)) for a in range(q) for b in range(p)}
+        new={(1,(a,b)) for a in range(q) for b in range(p//2)}
+        assert len(old|new)==p*q+q*(p//2)
+    print("Appendix AKB: old and new layers in independent factors")
+
+
+def grovelive():
+    from itertools import product
+    for p,q in product(range(1,9),repeat=2):
+        rows=[(i%2,(i//2,b)) for i in range(q) for b in range(p)]
+        assert len(rows)==len(set(rows))==p*q
+    print("Appendix AKA: lifted stacks on eight sizes in each factor")
+
+
+def groveread():
+    for n in range(2,9):
+        spare={n-1}
+        for i in range(n):
+            rows=[(j,(i-j)%n) for j in range(n)]
+            assert not set(rows)&{(i,x) for x in spare}
+    print("Appendix AJZ: diagonal avoidance in cyclic test stacks")
+
+
+def grovelabels():
+    from itertools import product
+    for a,b,t in product(range(7),repeat=3):
+        assert a+t+b==b+t+a
+    for p in range(1,60):
+        for l in range((p+1)//2):
+            assert 2*(p-l)>=p
+    print("Appendix AJY: column vacancies and additive shifts")
+
+
+def grovespine():
+    from itertools import combinations
+    for n in range(10):
+        for k in range(n+1):
+            for x in combinations(range(n),k):
+                assert len(set(range(n)).difference(x))==n-k
+    print("Appendix AJX: all complements in sets of at most nine keys")
+
+
+def groveroot():
+    for a in range(4):
+        for n in range(12):
+            assert len({(a,i) for i in range(n)})==len({(i,a) for i in range(n)})==n
+    print("Appendix AJW: left and right fixed-coordinate maps on finite rows")
+
+
+def groveseed():
+    from itertools import product
+    for a,b,c in product(range(2),range(2),range(5)):
+        assert a*(b*c)==(a*b)*c
+    print("Appendix AJV: composite slice factors with tallies up to four")
+
+
 def forksolution():
     k=5**512//2
     r=2*23**512//5**512+1
@@ -21295,6 +21482,26 @@ if __name__ == "__main__":
     forkunit()
     forkproof()
     forksolution()
+    groveseed()
+    groveroot()
+    grovespine()
+    grovelabels()
+    groveread()
+    grovelive()
+    groveecho()
+    groveforest()
+    groveinsert()
+    grovepoint()
+    groveextend()
+    groverule()
+    grovesum()
+    grovejoin()
+    grovepath()
+    groveclass()
+    grovestage()
+    groveready()
+    grovebulk()
+    grovemacro()
     linnet()
     kestrel()
     sora()

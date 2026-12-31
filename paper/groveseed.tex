@@ -1,0 +1,23 @@
+\clearpage
+\section{Physical slices of a board}\label{app:groveseed}
+
+A single privileged cell can be very rare. We next
+place copies of the room so that many keys can be roots,
+while the image of each fixed letter determines the copy.
+
+A \emph{slice} maps keys injectively and maps boxes to
+boxes, consistently on the board cells. It comes with
+a projection $\pi_e$ of points and a factor $c_e$
+satisfying $[eb](y)=c_e(y)[b](\pi_e y)$ for every box $b$.
+
+\begin{lemma}\label{lem:groveseed}
+For a slice $e:R\to P$ and any box list $U$ on $R$,
+the transported list has tally
+$[eU](y)=c_e(y)[U](\pi_e y)$. Slices compose.
+\end{lemma}
+\begin{proof}
+Sum the defining equation over the occurrences.
+For a composite multiply the two factors, evaluating
+the inner one at the projected point. The key maps
+compose injectively.
+\end{proof}

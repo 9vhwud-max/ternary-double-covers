@@ -1027,10 +1027,50 @@ import Ternary.ForkPartsIteration
 import Ternary.ForkUnitQuota
 import Ternary.ForkProofRoom
 import Ternary.ForkSolutionBlock
+import Ternary.GroveSeedCompose
+import Ternary.GroveRootRight
+import Ternary.GroveSpineRest
+import Ternary.GroveLabelsMatch
+import Ternary.GroveReadEmpty
+import Ternary.GroveLiveSeparate
+import Ternary.GroveEchoColumn
+import Ternary.GroveForestMerge
+import Ternary.GroveInsertInduct
+import Ternary.GrovePointHorizontal
+import Ternary.GroveExtendNext
+import Ternary.GroveRuleDecode
+import Ternary.GroveSumTrade
+import Ternary.GroveJoinLine
+import Ternary.GrovePathRealize
+import Ternary.GroveClassChoose
+import Ternary.GroveStageAligned
+import Ternary.GroveReadyMean
+import Ternary.GroveBulkBuild
+import Ternary.GroveMacroParameters
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.GroveMacro.separated`: the many-root parameters and key labels through size sixty-four
+* `Ternary.GroveBulk.use_room`: all binary activity patterns through eight keys
+* `Ternary.GroveReady.mean`: mean branching for all lengths through twenty-nine
+* `Ternary.GroveStage.aligned`: all pairs of letters within equal-numbered zones
+* `Ternary.GroveClass.opens`: all four-root selections on eight keys
+* `Ternary.GrovePath.sound`: positive outputs for active and idle rows
+* `Ternary.GroveJoin.line`: all root choices and the five concrete zones
+* `Ternary.GroveSum.output`: transported trades with slice factors through two
+* `Ternary.GroveRule.decode`: a finite matching with common signal increments
+* `Ternary.GroveExtend.iterate`: density increments for eleven alphabet sizes
+* `Ternary.GrovePoint.matched`: transverse lines in eight cyclic families
+* `Ternary.GroveInsert.fill`: simultaneous vacancy and density inequalities through seven layers
+* `Ternary.GroveForest.cells`: rectangular avoidance for all factor sizes up to seven
+* `Ternary.GroveEcho.joint`: old and new layers in independent factors
+* `Ternary.GroveLive.distinct`: lifted stacks on eight sizes in each factor
+* `Ternary.GroveRead.start`: diagonal avoidance in cyclic test stacks
+* `Ternary.GroveLabels.unique`: column vacancies and additive shifts
+* `Ternary.GroveSpine.leftover`: all complements in sets of at most nine keys
+* `Ternary.GroveRoot.rkey`: left and right fixed-coordinate maps on finite rows
+* `Ternary.GroveSeed.cells`: composite slice factors with tallies up to four
 * `Ternary.ForkSolution.separation`: the exact separated integer parameters at depth five hundred twelve
 * `Ternary.ForkProof.room`: clipping for thirty-nine thresholds
 * `Ternary.ForkUnit.cost`: all rank lists of length at most five over five ranks

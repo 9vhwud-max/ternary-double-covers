@@ -1,0 +1,20 @@
+\clearpage
+\section{Density and vacancies throughout the stack}\label{app:groveinsert}
+
+\begin{lemma}\label{lem:groveinsert}
+Suppose $2l<p$ and $np\le ml$. For any list of
+$r$ distinct labels there is a stack with tail size
+$q$, row count $t$ and spare count $x$ satisfying
+\[
+                         q\le2^r x,\qquad nrq\le mt .
+\]
+\end{lemma}
+\begin{proof}
+Induct on the label list from the empty stack. By
+Lemma~\ref{lem:grovelabels} the next column leaves
+$y$ unused keys with $p\le2y$. Thus
+$qp\le2^{r+1}xy$. Also
+$n(r+1)qp\le m(tp+ql)$ by multiplying the two
+available bounds by $p$ and $q$, respectively.
+Apply Lemma~\ref{lem:groveforest}.
+\end{proof}

@@ -1,0 +1,23 @@
+\section{Power separation with many available roots}\label{app:grovemacro}
+
+\begin{theorem}\label{thm:grovemacro}
+There are integers $k=2A$, $2\le A$, $1<F\le k$,
+and a finite board with the family of entries of
+Lemma~\ref{lem:grovebulk}, for which
+\[
+                        (8kF)^{51}\le A^{100}.
+\]
+The board keys can additionally be distinguished by
+a fixed auxiliary signal modulo the board size.
+\end{theorem}
+\begin{proof}
+Use the explicit parameters of
+Theorem~\ref{thm:forksolution}, checking $1<F\le k$
+by integer comparison. Lemma~\ref{lem:grovebulk}
+preserves the parameters. For the auxiliary signal
+number the keys from zero, so reduction modulo
+the board size loses nothing.
+\end{proof}
+
+The rows need not have disjoint reserves. A bound on
+the cost of selecting disjoint rows is a separate issue.

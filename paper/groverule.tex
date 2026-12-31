@@ -1,0 +1,23 @@
+\clearpage
+\section{Half the board can serve as roots}\label{app:groverule}
+
+\begin{theorem}\label{thm:groverule}
+For any finite board $R$ and signal $s$, some
+board $P$ supports a matching $L$ with $2|L|\ge |P|$.
+If $s$ is rooted at $a$ and good on a seat $p$,
+then a common destination $e(i)=e'(j)$ with
+$i,j\in Z_p$ and equal root signals
+$f(e(a))=f(e'(a))$ forces $i=j$ and $e=e'$.
+\end{theorem}
+\begin{proof}
+Start with an empty matching on one cell. If the
+threshold is never reached, $m$ applications of
+Lemma~\ref{lem:groveextend} give density at least one,
+a contradiction. For the second assertion, subtract
+the equal root signals at the destination to get
+$s(i)=s(j)$. Goodness gives $i=j$ and column
+injectivity then gives $e=e'$.
+\end{proof}
+
+The conclusion concerns separate columns; it does
+not say that the entire lines are disjoint.

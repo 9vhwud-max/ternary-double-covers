@@ -1,0 +1,15 @@
+\clearpage
+\section{A guaranteed mean number of slots}\label{app:groveready}
+
+\begin{lemma}\label{lem:groveready}
+If $k=2A$ and the matching covers at least half
+the keys in its root column, then
+\[
+         \sum_{x\in P}\#\mathrm{slots}(x)\ \ge\ A|P|.
+\]
+\end{lemma}
+\begin{proof}
+The root column has $|L|$ distinct entries, each
+contributing $k$. Its complement contributes a
+nonnegative sum, so the total is at least $2A|L|$.
+\end{proof}

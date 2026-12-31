@@ -1,0 +1,20 @@
+\section{A stack of labelled layers}\label{app:groveread}
+
+A stack on a tail board $Q$ consists of rows $(z,e)$
+with labels in a list $D$ of letters of $R$ and slices
+$e:R\to Q$ satisfying the signal condition for a common
+tail signal. Each column $(z,e(i))$ must be repetition-free.
+Keep a repetition-free list $X$ of spare tail keys with
+$e(z)\notin X$ for every row. This is the diagonal exclusion.
+
+\begin{lemma}\label{lem:groveread}
+A stack with no labels can be started with one
+tail key, all of it spare, and no rows. For any
+stack the pair $(i,x)$ for a spare key $x$ is absent
+from its column $i$.
+\end{lemma}
+\begin{proof}
+Use the zero-dimensional tail to start. Any row
+with image $(i,x)$ in column $i$ would have label
+$i$ and hence violate the diagonal exclusion.
+\end{proof}

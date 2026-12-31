@@ -1,0 +1,24 @@
+\clearpage
+\section{A matching with prescribed signal differences}\label{app:grovelabels}
+
+Let $s$ be the signal on $R$. A \emph{matching} into
+a board $P$ with signal $f$ is a list $L$ of slices
+such that for each letter $i$ of $R$ the column
+$(e(i):e\in L)$ has no repetition, and for every
+$e\in L$ and $i,j$,
+\[
+                    f(e(i))+s(j)=f(e(j))+s(i).
+\]
+Different columns are allowed to intersect.
+
+\begin{lemma}\label{lem:grovelabels}
+For a matching of length $l$ on a board with $p$
+keys, if $2l<p$ every column leaves at least $p/2$
+keys unused. Fixing an extra coordinate preserves
+the signal condition when signals add across factors.
+\end{lemma}
+\begin{proof}
+The column is a list of $l$ distinct keys, so apply
+Lemma~\ref{lem:grovespine}. The contribution of the
+fixed coordinate cancels between the two sides.
+\end{proof}

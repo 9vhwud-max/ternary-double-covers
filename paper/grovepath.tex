@@ -1,0 +1,21 @@
+\clearpage
+\section{A trade at every key}\label{app:grovepath}
+
+An entry at $x$ has extra input keys $E_x$, continuing
+seats called slots, and terminal outputs. It gives a
+trade with a nonempty output list. The reserve
+$(x)\,\Vert\,E_x$ has no repetition and contains the
+zone of each slot. A move from $x$ is a choice of
+any destination in this reserve, including $x$.
+
+\begin{lemma}\label{lem:grovepath}
+An active slice of a room with $k>0$ supplies an
+entry with $k$ slots. At every other key there is
+a valid entry with no slots, no extra inputs and just
+the cell itself as terminal output.
+\end{lemma}
+\begin{proof}
+Use Lemma~\ref{lem:grovejoin} for an active slice.
+For the other keys both sides of the trade are the
+same single indicator and the lists cost one each.
+\end{proof}

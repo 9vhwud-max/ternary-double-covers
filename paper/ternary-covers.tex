@@ -207,6 +207,13 @@ injective inside each supporting zone
 (Theorem~\ref{thm:forkparts}). Selecting light outputs
 gives a strict integer power separation
 (Theorem~\ref{thm:forksolution}).
+\par\noindent\textbf{Many possible roots.}
+For every signal on a board, one can embed the board
+in a larger one so that at least half the keys are
+possible roots. Each fixed letter has distinct images
+(Theorem~\ref{thm:groverule}). This gives a family of
+trades with the required mean branching and signal
+separation (Theorem~\ref{thm:grovemacro}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2494,6 +2501,26 @@ Appendix~\ref{app:forkparts} gives a five-way substitution of total weight twent
 Appendix~\ref{app:forkunit} extracts an exact quota of light occurrences.
 Appendix~\ref{app:forkproof} limits the common signal without losing any output.
 Appendix~\ref{app:forksolution} proves an exact power separation for a single rooted room.
+Appendix~\ref{app:groveseed} defines physical slices and proves composition.
+Appendix~\ref{app:groveroot} extends a slice by a left key or a right key.
+Appendix~\ref{app:grovespine} proves image uniqueness and complement counting.
+Appendix~\ref{app:grovelabels} combines common increments with columnwise injectivity.
+Appendix~\ref{app:groveread} specifies diagonal exclusion and the empty stack.
+Appendix~\ref{app:grovelive} lifts the old rows with injective reassociation.
+Appendix~\ref{app:groveecho} adds a separate layer and checks all columns together.
+Appendix~\ref{app:groveforest} multiplies the spare sets and counts the new stack.
+Appendix~\ref{app:groveinsert} bounds both budgets and iterates over the labels.
+Appendix~\ref{app:grovepoint} merges labelled slices with transverse lines.
+Appendix~\ref{app:groveextend} proves an absolute density increment and a finite iteration.
+Appendix~\ref{app:groverule} proves half-density matching and recovery in a common zone.
+Appendix~\ref{app:grovesum} transports both the zone certificates and the trade identities.
+Appendix~\ref{app:grovejoin} isolates the nonroot inputs and gives a trade along the line.
+Appendix~\ref{app:grovepath} distinguishes idle entries and active entries.
+Appendix~\ref{app:groveclass} chooses the row type and bounds the slot count.
+Appendix~\ref{app:grovestage} obtains short increments and alignment at each slot.
+Appendix~\ref{app:groveready} counts a sublist of keys to establish the mean branching bound.
+Appendix~\ref{app:grovebulk} assembles the simultaneous entry conditions from one room.
+Appendix~\ref{app:grovemacro} combines fixed key labels and the separated many-root construction.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3091,5 +3118,28 @@ Appendix~\ref{app:forksolution} proves an exact power separation for a single ro
 \input{forkunit.tex}
 \input{forkproof.tex}
 \input{forksolution.tex}
+\input{groveseed.tex}
+\input{groveroot.tex}
+\input{grovespine.tex}
+\input{grovelabels.tex}
+\input{groveread.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AK\Alph{section}}
+\renewcommand{\theHsection}{extAK.\arabic{section}}
+\input{grovelive.tex}
+\input{groveecho.tex}
+\input{groveforest.tex}
+\input{groveinsert.tex}
+\input{grovepoint.tex}
+\input{groveextend.tex}
+\input{groverule.tex}
+\input{grovesum.tex}
+\input{grovejoin.tex}
+\input{grovepath.tex}
+\input{groveclass.tex}
+\input{grovestage.tex}
+\input{groveready.tex}
+\input{grovebulk.tex}
+\input{grovemacro.tex}
 \input{verification.tex}
 \end{document}
