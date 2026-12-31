@@ -1,0 +1,32 @@
+\clearpage
+\section{A six-vertex test with no matrix search}\label{app:stonjay}
+
+\begin{theorem}\label{thm:stonjay}
+For each $E,a,b$ the zero-margin matrix of
+Lemma~\ref{lem:pinejay} exists if and only if row $a$
+and column $b$ are connected in the graph of missing
+cells. In particular, a word $e$ is isolated precisely
+when each pair of its letters passes this connectivity
+test in the corresponding projection.
+\end{theorem}
+\begin{proof}
+Only necessity remains. Let $A_u,B_v\in\{0,1\}$ be
+binary potentials agreeing across all missing cells.
+For a witness $Q$, the two zero margins give
+\[
+              \sum_{u,v}Q_{uv}(A_u-B_v)=0 .
+\]
+Off $E$ the difference vanishes, and on $E$ the matrix
+agrees with the prescribed point mass. Thus this sum
+is $A_a-B_b$, also when $(a,b)$ is missing.
+Hence the two potentials agree at the specified
+vertices. Apply this equivalence to each pair of
+coordinates to conclude.
+\end{proof}
+
+For an independent finite check we compare reachability
+with the rank test for the four-dimensional space of
+zero-margin matrices, over the rationals, on all
+$512$ possible supports and nine selected cells per
+support. The integer construction above does not rely
+on this check.

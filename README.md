@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[缺失标记对的路径判据](Ternary/BayjayWall.lean)**：若能选一串 $e$，使每对坐标的缺失标记图中所选行列都连通，则双覆盖满足 $m≥2^d+2^r$，$r$ 是命中 $e$ 的两个盒子中较小的单元素侧数。[精确盈余公式](Ternary/MossjayExcess.lean)来自各盒相加后的混合差抵消。[示例](Ternary/BayjayFringe.lean)允许全部二元串再加上仅一个位置取 2、其余全零的串，共 $2^d+d$ 种。满九格投影仍可阻断全部选择。
+
 **[达到或低于门槛至少需要六种标记串](Ternary/GoldjayStrict.lean)**：任意维精确双覆盖，只要所有盒子的标记串合计至多五种，就有 $m>2^d$。证明将[四个替代位置同时占满](Ternary/FawnjayPartners.lean)与[每张表每个四格都有盒子](Ternary/RosejayEverywhere.lean)结合，再通过[固定全同列](paper/kitejay.tex)去掉对列的额外限制。允许重盒，不要求坐标对称。
 
 **[每对满列至多四种标记对](Ternary/CliffwingFew.lean)**：若一列出现全部三种标记，就称它为满列。只需任意两满列的联合标记至多四种，精确 $k$ 重覆盖就有 $m≥2^d+k-1$（$k≥1$）。更一般地，若满列之间通过[整数矩阵检验](paper/nightsun.tex)，其余有 $h$ 列，则[反射恒等式](Ternary/FirelarkReflection.lean)给出[下界](Ternary/ArchwingLower.lean) $2^d+(k-1)2^h$。不限制全局标记串总数。
@@ -95,6 +97,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 若盒数不超过猜想门槛，每个三元串都要被某一对坐标阻断（[附录 ABP](paper/bayjay.tex)）
+
+[任意选定标记串都必须有分离它的投影](Ternary/BayjayWall.lean)。允许所有二元串，再允许仅一个位置为 2、其余全零的串，虽然共允许 $2^d+d$ 种，却有[同一个短路径证书](Ternary/BayjayFringe.lean)。该条件仍不能处理任意满投影。
+
+## 六个顶点的连通性恰好等价于矩阵检验（[附录 ABO](paper/stonjay.tex)）
+
+[用二元势函数的差检验零行列和矩阵](Ternary/StonjayPotential.lean)，证明缺失图连通不只是充分条件，也是[精确的判别条件](Ternary/StonjayCriterion.lean)。另对全部 512 张支撑图和每张图的九个格子独立核对。
+
+## 沿未出现的格子连通（[附录 ABN](paper/pinejay.tex)）
+
+把没有出现的标记对画成三行三列之间的边。[矩形增补](Ternary/PinejayEdges.lean)保持行列和为零，因而[只要所选行列在缺失图中连通](Ternary/PinejayRoute.lean)就能构造隔离矩阵。
+
+## 严格下界与指数加项（[附录 ABM](paper/mossjay.tex)）
+
+若同一个标记串在每一对坐标上都能被隔离，[实际覆盖的费用等式](Ternary/MossjayExcess.lean)立即给出 $2m≥k(2^d+1)$。双覆盖在所选点命中的两个盒子若都至少有 $r$ 个单元素侧，则[至少需要 $2^d+2^r$ 个盒子](Ternary/MossjayReward.lean)。
+
+## 被避开的点保留单元素侧权重（[附录 ABL](paper/cloudjay.tex)）
+
+[全零端恰为 $k·2^d$](Ternary/CloudjayLeft.lean)。全一端中，每个命中所选三元点的盒子按其单元素侧数 $r$ [贡献 $2^r$](Ternary/CloudjayRight.lean)。这两端的单独估计无条件成立。
+
+## 先合计再消去混合差（[附录 ABK](paper/dustjay.tex)）
+
+[把所有实际盒子相加](Ternary/DustjayPool.lean)后，各自可能非零的混合差才互相抵消，得到[精确等式 $F(0)+F(1)=2m$](Ternary/DustjayBalance.lean)。不限全局标记串数量。
+
+## 每个盒子对应一个二元乘积（[附录 ABJ](paper/windjay.tex)）
+
+[单盒价格之和恒为 $2^d$](Ternary/WindjayTicket.lean)。取二阶混合差后，只需在第一个标记匹配的盒子上[同时实现其余坐标的价格](Ternary/WindjayMixed.lean)，不用在所有盒子上做插值。
+
+## 选中格的矩阵迫使同一行有空位（[附录 ABI](paper/amberjay.tex)）
+
+要求每对坐标都能用零行和、零列和矩阵在已出现的标记对中选出一个格子。这[迫使选中行有缺失标记](Ternary/AmberjayGaps.lean)，从而可在缺失处[放置负权重](Ternary/AmberjayPrices.lean)，不改变实际盒子的读数。
+
+## 双轴零和矩阵与任意外部权重（[附录 ABH](paper/inkbird.tex)）
+
+[矩阵在两个侧上的限制](Ternary/InkbirdRows.lean)等于标记处的矩阵元乘两个符号。每次固定一对坐标，允许它们使用自己的外部权重，但须[对整个覆盖使用同一组权重](Ternary/InkbirdCancel.lean)。
+
+## 在乘积中单独保留两个坐标（[附录 ABG](paper/greenjay.tex)）
+
+不再限制标记串数量。[拆出两个坐标](Ternary/GreenjayProduct.lean)后，利用[带符号的乘积权重](Ternary/GreenjayMeasure.lean)检验任意精确覆盖；不需要除以可能为零的因子。
 
 ## 达到或低于猜想门槛至少要六种标记串（[附录 ABF](paper/goldjay.tex)）
 
@@ -4169,7 +4211,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18924 个声明的公理依赖。16015 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，635 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1302 个仅用 `propext`，12 个仅用 `Quot.sound`，700 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18995 个声明的公理依赖。16057 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，645 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1318 个仅用 `propext`，12 个仅用 `Quot.sound`，703 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4196,6 +4238,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ABP](paper/bayjay.tex) derives [a necessary cut for every word](Ternary/BayjayWall.lean) and treats [an exponential set of permitted words](Ternary/BayjayFringe.lean).
+
+[Appendix ABO](paper/stonjay.tex) uses [potential differences](Ternary/StonjayPotential.lean) to prove [the converse and equivalence](Ternary/StonjayCriterion.lean).
+
+[Appendix ABN](paper/pinejay.tex) adds [signed rectangles](Ternary/PinejayEdges.lean) along [paths through missing cells](Ternary/PinejayRoute.lean).
+
+[Appendix ABM](paper/mossjay.tex) derives [the exact surplus identity](Ternary/MossjayExcess.lean) and [an exponential improvement for narrow hits](Ternary/MossjayReward.lean).
+
+[Appendix ABL](paper/cloudjay.tex) evaluates [the avoiding cube](Ternary/CloudjayLeft.lean) and retains [the weighted hits at its opposite point](Ternary/CloudjayRight.lean).
+
+[Appendix ABK](paper/dustjay.tex) adds [the occurrence prices](Ternary/DustjayPool.lean) before proving [flatness and endpoint balance](Ternary/DustjayBalance.lean).
+
+[Appendix ABJ](paper/windjay.tex) normalizes [the product price](Ternary/WindjayTicket.lean) and realizes [the exterior factors](Ternary/WindjayMixed.lean).
+
+[Appendix ABI](paper/amberjay.tex) constructs [a signed extension of binary prices](Ternary/AmberjayPrices.lean) using [a vacancy on the selected row](Ternary/AmberjayGaps.lean).
+
+[Appendix ABH](paper/inkbird.tex) computes [two side restrictions](Ternary/InkbirdRows.lean) and [cancels their signed sum](Ternary/InkbirdCancel.lean).
+
+[Appendix ABG](paper/greenjay.tex) separates [two factors](Ternary/GreenjayProduct.lean) from [a product of signed measures](Ternary/GreenjayMeasure.lean).
 
 [Appendix ABF](paper/goldjay.tex) passes through [the occurrence list](Ternary/GoldjayLedger.lean) to [the strict five-word theorem](Ternary/GoldjayStrict.lean).
 

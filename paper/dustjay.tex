@@ -1,0 +1,32 @@
+\clearpage
+\section{Flatness of the sum rather than its summands}\label{app:dustjay}
+
+Set $F(x)=\sum_{b\in L}P_b(x)$. Write $\mathbf0$ and
+$\mathbf1$ for the constant bit words.
+
+\begin{theorem}\label{thm:dustjay}
+If $L$ is an exact $k$-fold cover and $e$ is isolated,
+then $F$ is flat on the entire binary cube and
+\[
+                   F(\mathbf0)+F(\mathbf1)=2m .
+\]
+\end{theorem}
+\begin{proof}
+Fix $i\ne j$ and $x$. Take a matrix as in (I) in
+Appendix~\ref{app:amberjay}. On the list its entry at
+the two tags, times the two signs, equals $s_i(b)s_j(b)$.
+Apply Lemma~\ref{lem:windjay} with its common exterior
+weights. The mixed difference of $F$ is therefore four
+times the sum in Lemma~\ref{lem:inkbird}, hence zero.
+
+By Lemma~\ref{lem:fernjay}, $F(x)+F(\mathbf1-x)$ is
+independent of $x$ and equals the sum at the two
+constant words. Sum over $x$: the left side gives
+$2I(F)=2Tm$ by the product normalization, and the
+right side gives $T$ times the endpoint sum.
+Cancel $T>0$.
+\end{proof}
+
+No bound on the number of distinct tag words, and
+no flatness hypothesis on any one of their tables,
+is needed for this argument.

@@ -1,0 +1,36 @@
+\clearpage
+\section{One binary product per occurrence}\label{app:windjay}
+
+Use the prices of Lemma~\ref{lem:amberjay}. For a box
+$b$ define
+\[
+ P_b(x)=\prod_\ell p_{e_\ell}(b_\ell,x_\ell),
+ \qquad s_i(b)=\sigma(b_i)\ind_{\tau(b_i)=e_i}.
+\]
+These are binary inputs $x\in\mathcal B$, not ternary
+points. Each local price sums to two over its bit,
+so $I(P_b)=T$.
+
+\begin{lemma}\label{lem:windjay}
+For each pair $i\ne j$,
+\[
+ \Delta_j\Delta_i P_b(x)=4s_i(b)s_j(b)
+                  \prod_{\ell\ne i,j}p_{e_\ell}(b_\ell,x_\ell).
+\]
+If $e$ is isolated, the exterior product may be
+replaced in this formula by $R_{ij}(z,b)$ for a
+common choice of $z$ depending on $i,j,x$.
+\end{lemma}
+\begin{proof}
+The difference between the prices at one and zero in
+coordinate $i$ is $2s_i(b)$. Taking two differences
+gives the first identity. For each exterior coordinate
+choose an absent tag in the group $\tau(b_i)=e_i$ by
+Lemma~\ref{lem:amberjay}, and use its signed extension
+at $x_\ell$. All factors agree on this group. Outside
+the group both expressions vanish because $s_i(b)=0$.
+\end{proof}
+
+One need not interpolate an arbitrary binary input on
+every box of the list. It suffices to interpolate after
+the first selected tag is fixed.

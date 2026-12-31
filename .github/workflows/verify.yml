@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16015
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16057
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -2930,8 +2930,37 @@ jobs:
           grep -Fxq "'Ternary.Snowjay.side' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Snowjay.full_iff' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.Snowjay.binary' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 18924
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18924
+          grep -Fxq "'Ternary.Amberjay.both' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Amberjay.change' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Amberjay.skip_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberjay.skip_use' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberjay.signed_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Amberjay.signed_use' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cloudjay.all_twos' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cloudjay.leave_mass' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Cloudjay.side_bonus' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.Cloudjay.bonus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Cloudjay.reserve_bounds' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dustjay.pool_cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Dustjay.compare' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenjay.factor_mass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Greenjay.insert_factor' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenjay.has_zero' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenjay.two_factors' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Greenjay.rest_eq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Inkbird.read_point' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Inkbird.install' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Pinejay.stripe_zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Stonjay.just_one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Stonjay.pairing' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Windjay.represent' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Windjay.lift_cell' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Windjay.integral' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.Windjay.edit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Windjay.cell' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.Windjay.uniform' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 18995
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 18995
 
   independent-checks:
     runs-on: ubuntu-latest

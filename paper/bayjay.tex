@@ -1,0 +1,36 @@
+\clearpage
+\section{A separating projection for every word}\label{app:bayjay}
+
+\begin{theorem}\label{thm:bayjay}
+In any exact double cover with $m\le2^d$, for every
+ternary word $e$ there are distinct coordinates $i,j$
+and binary labels $A_u,B_v$ on the three rows and
+three columns with
+\[
+ A_{e_i}\ne B_{e_j},\qquad
+ A_u\ne B_v\ \Longrightarrow\
+ \text{some box has tags }(u,v)\text{ on }i,j .
+\]
+Conversely, if a word has no such obstruction then
+$m\ge 2^d+2^r$ where $r$ is the smaller singleton
+count of its two hits.
+\end{theorem}
+\begin{proof}
+A separating pair of potentials agrees on all missing
+cells. Its existence is precisely failure of connectivity.
+Apply Theorems~\ref{thm:stonjay} and~\ref{thm:mossjay}.
+\end{proof}
+
+For example, allow every word in $\{0,1\}^d$ as well as
+all words with one $2$ and zeros elsewhere. This allows
+$2^d+d$ distinct templates, and the permitted projections
+have six cells when $d\ge2$. Choose $e$ all ones. In
+each projection the cells $(1,2),(2,2),(2,1)$ are missing;
+they give a path from row one to column one. Thus the
+strict bound holds for every double cover obeying this
+rule, regardless of which of the permitted words occur.
+
+The obstruction is necessary for a small cover, not
+sufficient. In particular a full nine-cell projection
+can separate every choice on that pair. This explains
+why the test does not prove the unrestricted conjecture.

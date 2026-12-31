@@ -1,0 +1,35 @@
+\clearpage
+\section{Paths through unobserved tag pairs}\label{app:pinejay}
+
+For a set $E\subseteq\mathcal A^2$ of observed cells,
+form the bipartite graph on three rows and three columns
+with edge set $\mathcal A^2\setminus E$. Call two
+vertices connected if all binary potentials constant
+along each edge agree at the two vertices. This is
+equivalent to membership in the same connected component:
+a component indicator separates different components.
+
+\begin{lemma}\label{lem:pinejay}
+If row $a$ and column $b$ are connected, there is
+a zero-margin integer matrix agreeing with the point
+mass at $(a,b)$ on $E$.
+\end{lemma}
+\begin{proof}
+Write $D(a,b)$ for existence of such a matrix. It holds
+for every missing cell, using the zero matrix. Also
+\[
+ D(a,r),\ D(c,b),\ D(c,r)\ \Longrightarrow\ D(a,b).
+\]
+Indeed take the first two witnesses minus the third and
+add $(\delta_a-\delta_c)(\delta_b-\delta_r)^{\mathsf T}$.
+This corrects precisely the required entries and preserves
+both zero margins.
+
+Fix $a$ and mark a column $v$ if $D(a,v)$ holds. Mark
+row $a$ and each row $u$ such that $D(u,r)$ for some
+marked column $r$. On any missing edge $(u,v)$, we
+have $D(u,v)$, so a marked column marks its row. A
+marked row marks its column by the displayed implication
+or by $u=a$. These marks give compatible binary
+potentials. Connectivity therefore marks $b$.
+\end{proof}

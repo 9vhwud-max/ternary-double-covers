@@ -1,0 +1,34 @@
+\clearpage
+\section{A matrix identity with arbitrary exterior weights}\label{app:inkbird}
+
+Let $\tau(s)$ be the tag of a side $s$, and let
+$\sigma(s)$ be $1$ for a singleton and $-1$ for a pair.
+
+\begin{lemma}\label{lem:inkbird}
+Let $Q$ be an integer three by three matrix with all
+row and column sums zero. For any two distinct columns,
+any integer weights $z$ on the other coordinates and
+any list $L$ giving an exact cover of constant
+multiplicity, one has
+\[
+ \sum_{b\in L}\sigma(b_i)\sigma(b_j)
+ Q_{\tau(b_i),\tau(b_j)} R_{ij}(z,b)=0 .
+\]
+\end{lemma}
+\begin{proof}
+For each row $a$, use point mass at $a$ in column $i$
+and the row $Q_{a,\cdot}$ in column $j$. The total mass
+is zero by Lemma~\ref{lem:greenjay}. Each such test
+therefore gives zero on the list.
+
+Summing the three restrictions gives the sum of $Q$
+over $b_i\times b_j$, times $R_{ij}(z,b)$. On a
+singleton we read the indicated entry. On a pair we
+read the negative of the missing entry since the row
+or column sum is zero. Applying this in the two
+coordinates proves the identity.
+\end{proof}
+
+The exterior weights are common to all occurrences in
+this calculation. They may change when the tested pair
+of columns changes.

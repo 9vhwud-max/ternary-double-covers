@@ -1,0 +1,39 @@
+\clearpage
+\section{Products with two coordinates reserved}\label{app:greenjay}
+
+We now allow an arbitrary number of tag words. We seek
+a word $e$ for which one binary table, formed by adding
+the contributions of \emph{all} boxes, is flat. Individual
+boxes need not be flat. We continue to write $T=2^d$.
+
+For integer weights $z_\ell$ on the three letters put
+\[
+ w(x)=\prod_\ell z_\ell(x_\ell),\qquad
+ z_\ell(s)=\sum_{a\in s} z_\ell(a).
+\]
+For distinct $i,j$ write $R_{ij}(z,b)$ for
+$\prod_{\ell\ne i,j}z_\ell(b_\ell)$, with empty product one.
+
+\begin{lemma}\label{lem:greenjay}
+In the notation of Appendix~\ref{app:emberjay},
+\[
+ M(w)=\prod_\ell\sum_a z_\ell(a),\qquad
+ K(w,b)=\prod_\ell z_\ell(b_\ell).
+\]
+Consequently if one factor has letter sum zero, the
+second product sums to zero over every exact cover.
+\end{lemma}
+\begin{proof}
+Splitting at the first coordinate separates its letter
+sum, or its sum over the first side of the box, from the
+product for the tail. Induction gives both formulas.
+The last assertion follows by summing the restriction
+against the constant covering multiplicity. To reserve
+two coordinates, replace their factors by ones and
+multiply the result by the two original factors. This
+does not require division even if some factors vanish.
+\end{proof}
+
+These formulas allow negative weights on the letters.
+Only the binary prices used for counting will require
+nonnegativity.

@@ -804,10 +804,30 @@ import Ternary.KitejaySeparate
 import Ternary.SunjayPoint
 import Ternary.SnowjayInsert
 import Ternary.GoldjayStrict
+import Ternary.GreenjayMeasure
+import Ternary.InkbirdCancel
+import Ternary.AmberjayGaps
+import Ternary.WindjayMixed
+import Ternary.DustjayBalance
+import Ternary.CloudjayRight
+import Ternary.MossjayReward
+import Ternary.PinejayRoute
+import Ternary.StonjayCriterion
+import Ternary.BayjayFringe
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Bayjay.fringe`: the family with two to the d plus d permitted words through eight axes
+* `Ternary.Stonjay.equivalence`: all 4608 missing-graph tests against independent rational ranks
+* `Ternary.Pinejay.route`: the signed rectangle identity including coinciding indices
+* `Ternary.Mossjay.scaled`: the weighted lower bound for repeated binary partitions through six axes
+* `Ternary.Cloudjay.reserve_bounds`: endpoint contributions for all boxes and selected words in three dimensions
+* `Ternary.Dustjay.exact_balance`: the exact endpoint formula on five-bit affine tables
+* `Ternary.Windjay.lift_cell`: all four-bit products of binary side prices
+* `Ternary.Amberjay.gaps`: all eighteen signed interpolations on admissible sides
+* `Ternary.Inkbird.cancel`: all side restrictions of eighty-one centered matrices
+* `Ternary.Greenjay.balanced_sum`: products of signed factors with two designated positions
 * `Ternary.Goldjay.six_required`: exclusion at or below the threshold through dimension two
 * `Ternary.Snowjay.counted`: all box and point lookups through dimension three
 * `Ternary.Sunjay.beam`: uniform integer thresholds and point tables through eleven bits

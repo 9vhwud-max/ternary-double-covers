@@ -1,0 +1,41 @@
+\clearpage
+\section{Isolating a selected cell forces a missing letter}\label{app:amberjay}
+
+Fix a word $e\in\mathcal A^d$. In the projection on $i,j$
+we ask for a zero-margin integer matrix $Q$ such that
+on all \emph{observed} tag pairs
+\[
+                  Q_{uv}=\ind_{u=e_i,\ v=e_j}.                 \tag{I}
+\]
+Call $e$ isolated if this holds for every distinct $i,j$.
+An unobserved selected cell allows $Q=0$.
+
+\begin{lemma}\label{lem:amberjay}
+For isolated $e$, the boxes with $\tau(b_i)=e_i$ omit at
+least one tag in each column $\ell\ne i$. For a bit $x$
+and a selected letter $a$ give side $s$ price
+\[
+ p_a(s,x)=
+ \begin{cases}
+ 1&\tau(s)\ne a,\\
+ 2&\tau(s)=a,\ x=\ind_{|s|=1},\\
+ 0&\text{otherwise}.
+ \end{cases}
+\]
+On all sides avoiding any specified tag $g$, this price
+is the restriction of one integer letter weight of mass two.
+\end{lemma}
+\begin{proof}
+If all tags occurred in the indicated group in column
+$\ell$, row $e_i$ in (I) for $i,\ell$ would sum to one.
+For the second assertion, if $g=a$ take weight zero
+at $a$ and one elsewhere. Otherwise take weight $2x$
+at $a$, $1-2x$ at $g$ and one at the third letter.
+Singletons read their own weight, pairs read two minus
+the weight of the missing letter. This gives the
+prescribed prices.
+\end{proof}
+
+For $x=0$, weights zero at $a$ and one elsewhere
+work even without an absent tag. For $x=1$ the weight
+at a different absent tag can be negative.

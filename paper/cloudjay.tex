@@ -1,0 +1,35 @@
+\clearpage
+\section{The two endpoint prices}\label{app:cloudjay}
+
+Let $r(b)$ count the singleton sides of $b$. Define
+\[
+                       J(e)=\sum_{b\ni e}2^{r(b)},
+\]
+counting occurrences. The selected word $e$ is also a
+ternary point in the original cube.
+
+\begin{lemma}\label{lem:cloudjay}
+For an exact $k$-fold cover and any $e$,
+\[
+ F(\mathbf0)=kT,\qquad F(\mathbf1)\ge J(e)\ge k.
+\]
+\end{lemma}
+\begin{proof}
+At bit zero the price is the sum on the side of the
+letter weights zero at the selected letter and one
+at the other two. The product of these weights is the
+indicator of the ternary subcube avoiding $e$ in every
+coordinate. Its mass is $T$; evaluating it on the
+cover gives $kT$.
+
+At bit one a singleton containing the selected letter
+has price two and a pair containing that letter has
+price one. Thus every box containing $e$ contributes
+precisely $2^{r(b)}$. The remaining contributions are
+nonnegative. There are $k$ hits, each worth at least
+one.
+\end{proof}
+
+These endpoint bounds are unconditional. It is the
+identity adding them to twice the size that requires
+a separate argument.

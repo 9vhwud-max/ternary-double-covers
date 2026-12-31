@@ -1436,6 +1436,151 @@ def _line_grid():
         return t
     return sheets,score
 
+def bayjay():
+    from itertools import product
+    for d in range(2,9):
+        W=set(product(range(2),repeat=d))
+        W.update(tuple(2 if i==j else 0 for i in range(d)) for j in range(d))
+        assert len(W)==2**d+d
+        for i in range(d):
+            for j in range(i):
+                E={(w[i],w[j]) for w in W}
+                assert len(E)==6 and E.isdisjoint({(1,2),(2,2),(2,1)})
+    print("Appendix ABP: the family with two to the d plus d permitted words through eight axes")
+
+
+def stonjay():
+    from fractions import Fraction
+    def rank(rows):
+        rows=[list(map(Fraction,r)) for r in rows]
+        d=0
+        for j in range(4):
+            a=next((i for i in range(d,len(rows)) if rows[i][j]),None)
+            if a is None: continue
+            rows[d],rows[a]=rows[a],rows[d]
+            u=rows[d]
+            for i in range(d+1,len(rows)):
+                if rows[i][j]:
+                    t=rows[i][j]/u[j]
+                    rows[i]=[v-t*w for v,w in zip(rows[i],u)]
+            d+=1
+        return d
+    V=((1,0),(0,1),(-1,-1))
+    R=[[a*b for a in V[i//3] for b in V[i%3]] for i in range(9)]
+    for mask in range(512):
+        rows=[i for i in range(9) if mask>>i&1]
+        r=rank([R[i] for i in rows])
+        for s in range(9):
+            v={s//3}
+            for _ in range(5):
+                for i in range(9):
+                    if i not in rows and (i//3 in v or 3+i%3 in v):
+                        v.update([i//3,3+i%3])
+            good=s not in rows or rank([R[i] for i in rows if i!=s])<r
+            assert good==(3+s%3 in v)
+    print("Appendix ABO: all 4608 missing-graph tests against independent rational ranks")
+
+
+def pinejay():
+    from itertools import product
+    for a,b,c,r in product(range(3),repeat=4):
+        q=lambda u,v:((a==u)-(c==u))*((b==v)-(r==v))
+        for u in range(3):
+            assert sum(q(u,v) for v in range(3))==0
+            assert sum(q(v,u) for v in range(3))==0
+            for v in range(3):
+                assert q(u,v)+(u==a and v==r)+(u==c and v==b)-(u==c and v==r)==(u==a and v==b)
+    print("Appendix ABN: the signed rectangle identity including coinciding indices")
+
+
+def mossjay():
+    from itertools import product
+    for d in range(7):
+        for w in product(range(3),repeat=d):
+            # One fixed-tag partition, taken twice. Select the zero word.
+            f=2*(1<<d)
+            z=0
+            for x in product(range(2),repeat=d):
+                a=2
+                for u,t in zip(w,x):
+                    if u==0: a*=2*t
+                z+=a
+            assert z==f and f>=(1<<d)+(1<<w.count(0))
+    print("Appendix ABM: the weighted lower bound for repeated binary partitions through six axes")
+
+
+def cloudjay():
+    from itertools import product
+    from math import prod
+    for b in product(range(6),repeat=3):
+        for e in product(range(3),repeat=3):
+            good=all((u==a if u<3 else a!=u-3) for u,a in zip(b,e))
+            left=prod((0 if u<3 else 2) if u%3==a else 1 for u,a in zip(b,e))
+            right=prod((2 if u<3 else 0) if u%3==a else 1 for u,a in zip(b,e))
+            sides=[set(a for a in range(3) if (u==a if u<3 else a!=u-3)) for u in b]
+            assert left==prod(len(s-{a}) for s,a in zip(sides,e))
+            assert right>=good*2**sum(u<3 for u in b)
+    print("Appendix ABL: endpoint contributions for all boxes and selected words in three dimensions")
+
+
+def dustjay():
+    from itertools import product
+    for a in product(range(-2,3),repeat=5):
+        f=lambda x:sum(t*((x>>i)&1)-min(0,t) for i,t in enumerate(a))
+        assert all(f(x)+f(31-x)==f(0)+f(31) for x in range(32))
+        assert 2*sum(map(f,range(32)))==32*(f(0)+f(31))
+    print("Appendix ABK: the exact endpoint formula on five-bit affine tables")
+
+
+def windjay():
+    from itertools import product
+    for a in product((-1,0,1),repeat=4):
+        def f(x):
+            from math import prod
+            return prod(1+t*(2*((x>>i)&1)-1) for i,t in enumerate(a))
+        assert sum(map(f,range(16)))==16
+        for x in range(0,16,4):
+            assert f(x+3)-f(x+2)-f(x+1)+f(x)==a[0]*a[1]*sum(f(x+r) for r in range(4))
+    print("Appendix ABJ: all four-bit products of binary side prices")
+
+
+def amberjay():
+    from itertools import product
+    for a,g,x in product(range(3),range(3),range(2)):
+        w=[int(t!=a) if a==g else (2*x if t==a else 1-2*x if t==g else 1) for t in range(3)]
+        assert sum(w)==2
+        for c in range(3):
+            if c==g: continue
+            assert w[c]==(2*x if c==a else 1)
+            assert 2-w[c]==(2-2*x if c==a else 1)
+    print("Appendix ABI: all eighteen signed interpolations on admissible sides")
+
+
+def inkbird():
+    from itertools import product
+    for a,b,c,d in product(range(-1,2),repeat=4):
+        Q=((a,b,-a-b),(c,d,-c-d),(-a-c,-b-d,a+b+c+d))
+        for s,t in product(range(6),repeat=2):
+            S=[x for x in range(3) if (x==s%3)==(s<3)]
+            U=[x for x in range(3) if (x==t%3)==(t<3)]
+            assert sum(Q[x][y] for x in S for y in U)==(-1)**((s>=3)+(t>=3))*Q[s%3][t%3]
+    print("Appendix ABH: all side restrictions of eighty-one centered matrices")
+
+
+def greenjay():
+    from itertools import product
+    from math import prod
+    for d in range(5):
+        Z=[(-1,i,1-i) for i in range(d)]
+        assert sum(prod(z[a] for z,a in zip(Z,x)) for x in product(range(3),repeat=d))==prod(map(sum,Z))
+        for v in product(range(-2,3),repeat=d):
+            for i in range(d):
+                for j in range(d):
+                    if i!=j:
+                        assert prod(v)==v[i]*v[j]*prod(u for k,u in enumerate(v) if k not in (i,j))
+    print("Appendix ABG: products of signed factors with two designated positions")
+
+
 def goldjay():
     from itertools import combinations_with_replacement,product
     for d in range(3):
@@ -18667,6 +18812,16 @@ if __name__ == "__main__":
     sunjay()
     snowjay()
     goldjay()
+    greenjay()
+    inkbird()
+    amberjay()
+    windjay()
+    dustjay()
+    cloudjay()
+    mossjay()
+    pinejay()
+    stonjay()
+    bayjay()
     linnet()
     kestrel()
     sora()
