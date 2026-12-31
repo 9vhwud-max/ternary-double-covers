@@ -1,0 +1,33 @@
+\clearpage
+\section{Positive letter weights, including equality at one half}\label{app:woodjay}
+
+On one axis assign the three letters positive integer
+weights $w_a$ of sum $M$, subject to $2w_a\le M$.
+At most one letter has equality, by positivity of the
+third weight. Take that letter as the pivot if it exists,
+and otherwise take any letter. Put $r_a=M-2w_a$.
+Then $r_a\ge0$ and $\sum_a r_a=M$.
+
+\begin{lemma}\label{lem:woodjay}
+The following open query has level $M$ and $z=h=w$:
+\[
+\begin{array}{c|cc}
+ B & u(B)&v(B)\\ \hline
+ \{a\} & 2w_a & 0\\
+ \A\setminus\{a\} & r_a & M
+\end{array}
+\]
+For the query frozen at $a$, take level $r_a$,
+$z=r_a\ind_{\{a\}}$, $h=0$ and
+$u(B)=v(B)=r_a\ind_{a\in B}$.
+These queries meet the individual requirements of
+Appendix~\ref{app:firejay}.
+\end{lemma}
+\begin{proof}
+The formulas for the open prices follow by adding or
+subtracting the signed tag weight from the weight of
+$B$. Every singleton has positive high price; a pair
+of zero high price omits the pivot. For a frozen query
+use $a$ itself as the distinguished point. Divisibility
+holds even for $r_a=0$ since then both frozen prices vanish.
+\end{proof}

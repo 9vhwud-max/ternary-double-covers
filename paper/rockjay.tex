@@ -1,0 +1,27 @@
+\clearpage
+\section{Signed transport on the missing graph}\label{app:rockjay}
+
+\begin{lemma}\label{lem:rockjay}
+Under Lemma~\ref{lem:grayjay} there is an integer
+matrix $W$ supported on missing pairs, with row sums
+$p$ and column sums $q$.
+\end{lemma}
+\begin{proof}
+For connected $u,v$ there is a matrix supported on missing
+pairs with unit margins at row $u$ and column $v$:
+subtract the zero-margin extension of the single mark in
+Appendix~\ref{app:pinejay} from that mark. Write $D_u$ for
+such a matrix linking $u$ to $Y_u$, and $F_v$ for one
+linking $X_v$ to $v$. Use
+\[
+ W=\sum_u p_u D_u+\sum_v q_v(F_v-D_{X_v}).
+\]
+The row sums of each difference vanish. In column $y$,
+the first and the negative terms cancel by (B) with
+$A_u=\ind_{Y_u=y}$ and $B_v=\ind_{Y_{X_v}=y}$.
+The remaining term supplies $q_y$.
+\end{proof}
+
+The construction uses integers, not necessarily
+nonnegative integers. No inequality for a neighbourhood
+of rows is required.

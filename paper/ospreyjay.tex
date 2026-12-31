@@ -1,0 +1,26 @@
+\clearpage
+\section{Compatible choices beyond the single-path test}\label{app:ospreyjay}
+
+\begin{corollary}\label{cor:ospreyjay}
+Suppose a single word $e$ makes every projection either
+locked or matched in the sense of Appendix~\ref{app:cinderjay},
+using $a=e_i,b=e_j$. Then $m\ge2^d+k-1$ at exact multiplicity
+$k\ge1$. This applies, in particular, when every tag word is
+either $e$ or differs from $e$ at every coordinate.
+\end{corollary}
+\begin{proof}
+Double the weight of each $e_i$. By Lemma~\ref{lem:cinderjay}
+all pairs satisfy the hypotheses of Theorem~\ref{thm:copperjay}.
+The last example uses only locked projections.
+\end{proof}
+
+To see the distinction, allow all binary words together with
+the constant word of twos. On the full allowed profile every
+projection consists of the binary square and $(2,2)$.
+Missing edges switch the predicate of being two. So does
+any path from a row to a column, since its length is odd.
+If $d\ge3$ no word can satisfy the single-path test on
+this profile: three Boolean values cannot be pairwise
+different. The new test still works. This comparison is
+between tests on allowed cells; shrinking the set of
+observed cells can make the earlier test succeed too.

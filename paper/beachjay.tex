@@ -1,0 +1,23 @@
+\clearpage
+\section{One open condition per pair}\label{app:beachjay}
+
+\begin{lemma}\label{lem:beachjay}
+The preceding queries form a menu of unit $M$.
+For two axes it suffices to verify (W) for their two
+open queries. Thus if each coordinate has weights as in
+Lemma~\ref{lem:woodjay} and every pair passes this test,
+$m\ge2^d+k-1$ for $k\ge1$.
+\end{lemma}
+\begin{proof}
+For a singleton $\{a\}$ the total cost is $2w_a+r_a=M$.
+For a pair omitting $a$ it is $r_a+(M-r_a)=M$.
+The levels of the frozen tests sum to $M$ and the
+open level is $M$. A frozen test has zero multiplier,
+so the zero matrix suffices whenever either query is frozen.
+Now apply Theorem~\ref{thm:limejay}.
+\end{proof}
+
+The remaining question is how to meet the open conditions.
+We give a criterion on the graphs of missing pairs. It
+checks only the tags, without inspecting which of the two
+types of side carries each tag.

@@ -1,0 +1,29 @@
+\clearpage
+\section{A dual obstruction to every choice of weights}\label{app:gulljay}
+
+\begin{theorem}\label{thm:gulljay}
+For fixed weights and one projection, balance is
+equivalent to the existence of a zero-margin integer
+matrix agreeing with the product $w_{ia}w_{jb}$ on the
+observed cells. Consequently if a double cover has
+$m\le 2^d$, then for \emph{every} choice of capped
+positive weights there is some pair with integer
+potentials violating (B).
+\end{theorem}
+\begin{proof}
+One direction was proved in Appendix~\ref{app:copperjay}.
+Conversely subtract the matrix from the product. The
+difference $W$ is supported on missing pairs and has
+the prescribed margins. On those pairs $A_a=B_b$, so
+\[
+       \sum_a p_a A_a=\sum_{a,b}W_{ab} A_a
+                 =\sum_{a,b}W_{ab} B_b=\sum_b q_b B_b .
+\]
+The second assertion follows by contraposition of
+Theorem~\ref{thm:copperjay}.
+\end{proof}
+
+This characterizes the zero-margin matrix test, not the
+truth of the lower bound. For instance a full row of
+observed cells isolates a vertex of positive mass and
+blocks the test, regardless of multiplicities.

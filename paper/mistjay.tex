@@ -1,0 +1,37 @@
+\clearpage
+\section{Reflection with a tag-dependent multiplier}\label{app:mistjay}
+
+\begin{theorem}\label{thm:mistjay}
+If (W) holds for a query word and $L$ is an exact
+$k$-fold cover, then
+\[
+                    \sum_{b\in L}\bigl(U(b)+V(b)\bigr)=2kS .
+\]
+\end{theorem}
+\begin{proof}
+Induct on the dimension for both tests of
+Appendix~\ref{app:dawnjay}. The empty suffix was treated
+there. For the leading axis let $z,h$ be its weights and
+multiplier, and let $E$ denote the even suffix weight.
+Use the first construction of Appendix~\ref{app:treejay},
+with coefficient one and the odd suffix weights marked
+by the first tag with multiplier $h$. The odd weights
+sum to zero, so the mass is $2S$. On a side $B$ and
+a tail with prices $U',V'$ this gives
+\[
+ z(B)(U'+V')+\sigma(B)h(\tau(B))(U'-V')=U+V.
+\]
+
+For an external multiplier $g$ and mark $a$, take the odd
+suffix weights $w_a$ with the same external multiplier.
+Use $z_x w_a+Q_{ax}E$ at first letter $x$, where $Q$
+links the mark to this coordinate. The column sums
+ensure balance, and (W) gives the restriction
+\[
+ g(a)\bigl(z(B)(U'-V')+\sigma(B)h(\tau(B))(U'+V')\bigr)
+                  = g(a)(U-V).
+\]
+Lemma~\ref{lem:dawnjay} justifies both suffix applications.
+Evaluate the even test on the cover by
+Lemma~\ref{lem:emberjay}.
+\end{proof}

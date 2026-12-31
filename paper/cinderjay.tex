@@ -1,0 +1,29 @@
+\clearpage
+\section{Two ways to pass a projection at weights two, one, one}\label{app:cinderjay}
+
+Select letters $a,b$ on the two axes, giving each selected
+letter weight two and every other letter weight one. Call
+the projection \emph{locked} when on every observed pair
+$(x,y)$ one has $x=a$ if and only if $y=b$.
+Call it \emph{matched} if the rows can be paired bijectively
+with columns in the same missing component, pairing $a$
+with $b$.
+
+\begin{lemma}\label{lem:cinderjay}
+Either property implies balance for these weights.
+\end{lemma}
+\begin{proof}
+For the first, let $v_a$ be $-2$ at $a$ and $1$
+elsewhere, and define $v_b$ similarly. The outer product
+$v_a v_b^{\mathsf T}$ has zero margins. On observed pairs
+the signs agree, giving the required product of positive
+weights. Use Theorem~\ref{thm:gulljay}.
+
+For the second, potentials agreeing on missing pairs agree
+along the connecting paths. The three matched masses are
+$8,4,4$ on both sides and therefore satisfy (B).
+\end{proof}
+
+The selected row and column in a locked projection may
+lie in different missing components. In particular the
+two hypotheses need not hold on the same projection.

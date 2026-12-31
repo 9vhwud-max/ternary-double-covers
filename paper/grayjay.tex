@@ -1,0 +1,29 @@
+\clearpage
+\section{Integer potentials and representatives}\label{app:grayjay}
+
+Let $E$ be a $3$-by-$3$ tag projection, with its
+\emph{missing graph} as in Appendix~\ref{app:pinejay}.
+Give its rows and columns nonzero integer masses $p_u,q_v$.
+Call the masses balanced if for all integer potentials
+$A,B$ one has
+\[
+ \left(A_u=B_v\text{ whenever }(u,v)\notin E\right)
+ \quad\Longrightarrow\quad
+ \sum_u p_u A_u=\sum_v q_v B_v .                          \tag{B}
+\]
+This asks for equality of the two masses on each component:
+potentials are constant on components, and one may in
+particular test their indicators.
+
+\begin{lemma}\label{lem:grayjay}
+If (B) holds, one can choose a row $X_v$ connected to
+each column $v$ and a column $Y_u$ connected to each
+row $u$, with $Y_u=Y_{X_v}$ on every missing pair.
+\end{lemma}
+\begin{proof}
+There is no isolated vertex: its indicator would violate
+(B). Choose $X_v$ arbitrarily in its component. For $Y_u$
+choose a representative depending only on the set of
+columns connected to $u$. On a missing pair, $u$ and $X_v$
+have identical sets of reachable columns.
+\end{proof}

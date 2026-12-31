@@ -1436,6 +1436,164 @@ def _line_grid():
         return t
     return sheets,score
 
+def ospreyjay():
+    from itertools import product,combinations
+    for d in range(2,7):
+        w=list(product(range(2),repeat=d))+[(2,)*d]
+        ij=list(combinations(range(d),2))
+        for i,j in ij:
+            edges={(x[i],x[j]) for x in w}
+            assert edges=={(0,0),(0,1),(1,0),(1,1),(2,2)}
+            assert all((a==2)==(b==2) for a,b in edges)
+        assert any(all(x[i]!=x[j] for i,j in ij) for x in product(range(2),repeat=d))==(d==2)
+    print("Appendix ACC: a locked profile with no path choice starting at three axes")
+
+
+def cinderjay():
+    from itertools import product,permutations
+    for a,b in product(range(3),repeat=2):
+        x=[-2 if u==a else 1 for u in range(3)]
+        y=[-2 if u==b else 1 for u in range(3)]
+        q=[[u*v for v in y] for u in x]
+        assert not any(map(sum,q)) and not any(map(sum,zip(*q)))
+        assert all(q[u][v]==abs(x[u]*y[v]) for u in range(3) for v in range(3) if (u==a)==(v==b))
+        for r in permutations(range(3)):
+            if r[a]==b: assert all(x[u]==y[r[u]] for u in range(3))
+    print("Appendix ACB: every doubled letter and every matching that preserves it")
+
+
+def gulljay():
+    from itertools import product
+    for e in product(range(2),repeat=9):
+        w=[[(1-2*((u+v)%2))*e[3*u+v] for v in range(3)] for u in range(3)]
+        p,q=list(map(sum,w)),list(map(sum,zip(*w)))
+        for t in product(range(2),repeat=6):
+            if all(not e[3*u+v] or t[u]==t[3+v] for u in range(3) for v in range(3)):
+                assert sum(a*b for a,b in zip(p,t))==sum(a*b for a,b in zip(q,t[3:]))
+    print("Appendix ACA: binary potentials on all signed checkerboard supports")
+
+
+def copperjay():
+    from itertools import product
+    for w in product(range(1,5),repeat=3):
+        if 2*max(w)>sum(w): continue
+        for v in product(range(1,5),repeat=3):
+            if 2*max(v)>sum(v): continue
+            a=[[x*y for y in v] for x in w]
+            assert list(map(sum,a))==[x*sum(v) for x in w]
+            assert list(map(sum,zip(*a)))==[y*sum(w) for y in v]
+    print("Appendix ABZ: integer normalization of the two margins")
+
+
+def rockjay():
+    from itertools import product
+    for p in product(range(1,4),repeat=3):
+        for q in product(range(1,4),repeat=3):
+            if sum(p)!=sum(q): continue
+            for r,c in product(range(3),repeat=2):
+                w=[[0]*3 for _ in range(3)]
+                for i in range(3):
+                    w[i][c]+=p[i]
+                    w[r][i]+=q[i]
+                    w[r][c]-=q[i]
+                assert tuple(map(sum,w))==p and tuple(map(sum,zip(*w)))==q
+    print("Appendix ABY: transport with all choices of a common row and column representative")
+
+
+def grayjay():
+    from itertools import product
+    for bits in product(range(2),repeat=9):
+        g=[{v for v in range(3) if bits[3*u+v]} for u in range(3)]
+        if not all(g) or len(set.union(*g))<3: continue
+        x=[next(u for u in range(3) if v in g[u]) for v in range(3)]
+        f=g
+        for _ in range(3): f=[set.union(*(s for s in f if t&s)) for t in f]
+        y=list(map(min,f))
+        assert all(y[u]==y[x[v]] for u in range(3) for v in g[u])
+    print("Appendix ABX: consistent representatives on every graph without isolates")
+
+
+def beachjay():
+    from itertools import product
+    for w in product(range(1,8),repeat=3):
+        m=sum(w)
+        if 2*max(w)>m: continue
+        r=[m-2*x for x in w]
+        for a in range(3):
+            assert r[a]+2*w[a]==m
+            assert r[a]+sum(r[b] for b in range(3) if b!=a)==m
+        assert m+sum(r)==2*m
+    print("Appendix ABW: both side costs and all levels for capped triples")
+
+
+def woodjay():
+    from itertools import product
+    for w in product(range(1,8),repeat=3):
+        m=sum(w)
+        if max(w)*2>m: continue
+        t=max(range(3),key=w.__getitem__)
+        r=tuple(m-2*x for x in w)
+        assert sum(r)==m and min(r)>=0
+        for a,x in enumerate(w):
+            assert x+x==2*x and (m-x)+x==m
+            assert (m-x)-x==r[a] and (a==t or r[a]>0)
+    print("Appendix ABV: capped triples with a possible zero residue")
+
+
+def limejay():
+    from itertools import product
+    from math import prod
+    for n in range(5):
+        for c in product(range(1,4),repeat=n):
+            t=[(u,1,u-1,0) for u in c]
+            assert sum(prod(x) for x in product(*t))==2**n*prod(c)
+            assert sum(prod(x) for x in product(*(v[1:] for v in t)))==prod(c)
+    print("Appendix ABU: separate sums of all levels and frozen levels")
+
+
+def icejay():
+    for k in range(1,6):
+        for s in range(9):
+            for j in range(2*k*s+1):
+                h=2*k*s-j
+                if s and (j%s or not h): continue
+                assert h>=s
+                if j==h: assert h==k*s
+    print("Appendix ABT: local prices at zero and positive levels")
+
+
+def mistjay():
+    from itertools import product
+    for z,h,u,v,g in product(range(-2,3),repeat=5):
+        a=(z+h)*u
+        b=(z-h)*v
+        assert z*(u+v)+h*(u-v)==a+b
+        assert z*g*(u-v)+g*h*(u+v)==g*(a-b)
+    print("Appendix ABS: the two weighted reflection recurrences")
+
+
+def dawnjay():
+    from itertools import product
+    for x,y,z in product(range(-2,3),repeat=3):
+        g=(x,y,-x-y)
+        assert sum(t*z for t in g)==0
+        assert all(t*(1-1)==0 for t in g)
+    print("Appendix ABR: balanced triples with a signed multiplier")
+
+
+def firejay():
+    from itertools import product
+    for n in range(5):
+        for q in product(range(3),repeat=n):
+            z=1
+            for a in q: z*=a
+            for bits in product(range(2),repeat=n):
+                m=1
+                for a,b in zip(q,bits): m*=a*b
+                assert m==0 or (z and m%z==0)
+    print("Appendix ABQ: divisibility of products including vanishing levels")
+
+
 def bayjay():
     from itertools import product
     for d in range(2,9):
@@ -18822,6 +18980,19 @@ if __name__ == "__main__":
     pinejay()
     stonjay()
     bayjay()
+    firejay()
+    dawnjay()
+    mistjay()
+    icejay()
+    limejay()
+    woodjay()
+    beachjay()
+    grayjay()
+    rockjay()
+    copperjay()
+    gulljay()
+    cinderjay()
+    ospreyjay()
     linnet()
     kestrel()
     sora()

@@ -814,10 +814,36 @@ import Ternary.MossjayReward
 import Ternary.PinejayRoute
 import Ternary.StonjayCriterion
 import Ternary.BayjayFringe
+import Ternary.FirejayBook
+import Ternary.DawnjayTargets
+import Ternary.MistjayIdentity
+import Ternary.IcejayLocal
+import Ternary.LimejayLower
+import Ternary.WoodjayTests
+import Ternary.BeachjayBound
+import Ternary.GrayjayRepresentatives
+import Ternary.RockjayFlow
+import Ternary.CopperjayCriterion
+import Ternary.GulljayObstruction
+import Ternary.CinderjayMatching
+import Ternary.OspreyjayDistinction
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Ospreyjay.still_balanced`: a locked profile with no path choice starting at three axes
+* `Ternary.Cinderjay.matched`: every doubled letter and every matching that preserves it
+* `Ternary.Gulljay.obstruction`: binary potentials on all signed checkerboard supports
+* `Ternary.Copperjay.strict`: integer normalization of the two margins
+* `Ternary.Rockjay.send`: transport with all choices of a common row and column representative
+* `Ternary.Grayjay.reps`: consistent representatives on every graph without isolates
+* `Ternary.Beachjay.strict`: both side costs and all levels for capped triples
+* `Ternary.Woodjay.hit_price`: capped triples with a possible zero residue
+* `Ternary.Limejay.strict`: separate sums of all levels and frozen levels
+* `Ternary.Icejay.local_bound`: local prices at zero and positive levels
+* `Ternary.Mistjay.reflection`: the two weighted reflection recurrences
+* `Ternary.Dawnjay.idle`: balanced triples with a signed multiplier
+* `Ternary.Firejay.low`: divisibility of products including vanishing levels
 * `Ternary.Bayjay.fringe`: the family with two to the d plus d permitted words through eight axes
 * `Ternary.Stonjay.equivalence`: all 4608 missing-graph tests against independent rational ranks
 * `Ternary.Pinejay.route`: the signed rectangle identity including coinciding indices

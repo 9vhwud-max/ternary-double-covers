@@ -1,0 +1,23 @@
+\clearpage
+\section{Summing the weighted inequalities}\label{app:limejay}
+
+\begin{theorem}\label{thm:limejay}
+Take a menu as in Appendix~\ref{app:firejay} for each
+coordinate. If (W) holds for every word of queries, an
+exact $k$-fold cover with $k\ge1$ has
+\[
+                       m\ge 2^d+k-1 .
+\]
+\end{theorem}
+\begin{proof}
+Write $C=\prod_i c_i>0$. In the sum over all query words
+every occurrence has high price $C$ by the side cost
+condition. Likewise the sum of $S$ is $2^d C$, and the
+sum of $S_0$ is $C$ by the frozen part of the level
+condition. Sum Lemma~\ref{lem:icejay} and divide by $C$.
+\end{proof}
+
+There is no assumption that the menus are identical or
+that the matrices used at distinct pairs agree on shared
+rows or columns. The local prices and multipliers at a
+given coordinate are, however, used consistently throughout.

@@ -117,7 +117,11 @@ a nonzero mixed difference forces four different partners
 of missing tag pairs and works with arbitrarily many
 words. It gives an exponential bonus in the smaller
 singleton count of the two boxes at the selected point
-(Appendix~\ref{app:bayjay}).
+(Appendix~\ref{app:bayjay}). Alternatively one can assign
+positive weights at each axis so that all missing graphs
+simultaneously balance (Theorem~\ref{thm:copperjay}).
+This also covers profiles on which no single word
+passes the path test (Appendix~\ref{app:ospreyjay}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2192,6 +2196,19 @@ Appendix~\ref{app:mossjay} proves a weighted excess bound when one word is isola
 Appendix~\ref{app:pinejay} constructs a local matrix from connectivity through missing cells.
 Appendix~\ref{app:stonjay} characterizes cell isolation by connectivity of a six-vertex graph.
 Appendix~\ref{app:bayjay} forces a separating projection at every word of a putative small double cover.
+Appendix~\ref{app:firejay} defines integer tests using a distinguished positive point instead of common price support.
+Appendix~\ref{app:dawnjay} sets the weighted pair condition and its two inductive tests.
+Appendix~\ref{app:mistjay} derives the exact reflection identity with an arbitrary tag multiplier.
+Appendix~\ref{app:icejay} bounds the high price for each query word by divisibility and a covered point.
+Appendix~\ref{app:limejay} proves the strict bound from compatible menus of integer tests.
+Appendix~\ref{app:woodjay} constructs the tests from three positive letter weights, allowing equality in the half-mass bound.
+Appendix~\ref{app:beachjay} reduces compatibility to one open test per pair of axes.
+Appendix~\ref{app:grayjay} selects consistent representatives in the graph of missing pairs.
+Appendix~\ref{app:rockjay} constructs signed integer transports with the prescribed margins.
+Appendix~\ref{app:copperjay} gives a simultaneous balance criterion for all two-column projections.
+Appendix~\ref{app:gulljay} characterizes the matrix test and gives a potential obstruction to each set of weights.
+Appendix~\ref{app:cinderjay} allows either synchronization of a letter or a matching inside missing components.
+Appendix~\ref{app:ospreyjay} combines the two types on different pairs and separates this criterion from the single-path test.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2552,5 +2569,21 @@ Appendix~\ref{app:bayjay} forces a separating projection at every word of a puta
 \input{pinejay.tex}
 \input{stonjay.tex}
 \input{bayjay.tex}
+\input{firejay.tex}
+\input{dawnjay.tex}
+\input{mistjay.tex}
+\input{icejay.tex}
+\input{limejay.tex}
+\input{woodjay.tex}
+\input{beachjay.tex}
+\input{grayjay.tex}
+\input{rockjay.tex}
+\input{copperjay.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AC\Alph{section}}
+\renewcommand{\theHsection}{extAC.\arabic{section}}
+\input{gulljay.tex}
+\input{cinderjay.tex}
+\input{ospreyjay.tex}
 \input{verification.tex}
 \end{document}

@@ -1,0 +1,36 @@
+\clearpage
+\section{Weighted coordinate tests and a positive point}\label{app:firejay}
+
+The next sufficient condition permits different weights
+for the three letters in each coordinate. We first give
+the test in a form independent of the choice of weights.
+As in Appendix~\ref{app:dawnfinch} use one open and three
+frozen queries per axis. A local query has level $s$,
+nonnegative integer prices $u,v$, integer letter weights
+$z$, an integer function $h$ on tags and a letter $a$.
+Require
+\[
+ \sum_t z_t=s,\qquad s\mid v(B),\qquad
+ u(B),v(B)=z(B)\ \mathbin{\pm}\ \sigma(B)h(\tau(B)),
+\]
+respectively, where $z(B)$ is the sum over the side $B$.
+If $s>0$, require $u(B)>0$ whenever $a\in B$.
+A coordinate has a positive unit $c$. Over its four queries
+each side has total $u$-price $c$; the levels sum to $2c$,
+of which $c$ comes from frozen queries. At a frozen query
+the two prices agree.
+
+\begin{lemma}\label{lem:firejay}
+For a word of queries write $S,U(b),V(b)$ for the
+products of the levels and prices. Then $S\mid V(b)$.
+If $S>0$, every box containing the word of distinguished
+letters has $U(b)>0$.
+\end{lemma}
+\begin{proof}
+Multiply the local divisibilities. When $S>0$ each
+local level is positive, so every factor for a box
+containing that word is positive.
+\end{proof}
+
+We do not impose $u(B)=0\Rightarrow v(B)=0$.
+The common positive point will replace that hypothesis.

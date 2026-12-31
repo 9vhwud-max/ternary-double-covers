@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[全部投影共同选权](Ternary/CopperjayCriterion.lean)**：在各轴分配三个正整数权重，每个至多占一半。若每个投影的缺失图中，各连通分量的归一化行、列质量相等，则任意维精确 $k$ 重覆盖满足 $m≥2^d+k-1$（$k≥1$）。[矩阵判据的充要条件](Ternary/GulljayObstruction.lean)和[三维起与单路径判据的区别](Ternary/OspreyjayDistinction.lean)都已形式化。该条件仍非无条件下界。
+
 **[缺失标记对的路径判据](Ternary/BayjayWall.lean)**：若能选一串 $e$，使每对坐标的缺失标记图中所选行列都连通，则双覆盖满足 $m≥2^d+2^r$，$r$ 是命中 $e$ 的两个盒子中较小的单元素侧数。[精确盈余公式](Ternary/MossjayExcess.lean)来自各盒相加后的混合差抵消。[示例](Ternary/BayjayFringe.lean)允许全部二元串再加上仅一个位置取 2、其余全零的串，共 $2^d+d$ 种。满九格投影仍可阻断全部选择。
 
 **[达到或低于门槛至少需要六种标记串](Ternary/GoldjayStrict.lean)**：任意维精确双覆盖，只要所有盒子的标记串合计至多五种，就有 $m>2^d$。证明将[四个替代位置同时占满](Ternary/FawnjayPartners.lean)与[每张表每个四格都有盒子](Ternary/RosejayEverywhere.lean)结合，再通过[固定全同列](paper/kitejay.tex)去掉对列的额外限制。允许重盒，不要求坐标对称。
@@ -97,6 +99,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 允许所有二元串再加一条全 2 串（[附录 ACC](paper/ospreyjay.tex)）
+
+[允许每个投影选择不同的检验](Ternary/OspreyjayJoint.lean)，但全局指定字母保持一致。所有二元串加上全 2 串产生的投影均能通过；在三维及以上，这个完整的允许集合[不能通过单路径判据](Ternary/OspreyjayDistinction.lean)。
+
+## 同一组权重允许两种局部结构（[附录 ACB](paper/cinderjay.tex)）
+
+给指定字母权重 2，其余各为 1。每个投影可以是[两列同时取指定字母或同时不取](Ternary/CinderjayLocked.lean)，也可以是[按缺失路径配对](Ternary/CinderjayMatching.lean)，后者要把两个指定字母配在一起。
+
+## 判据本身的充要条件（[附录 ACA](paper/gulljay.tex)）
+
+[零行列和矩阵必然给出质量平衡](Ternary/GulljayDual.lean)。所以小覆盖在每组允许的权重下都要有[一个阻断投影](Ternary/GulljayObstruction.lean)。这不是原猜想成立的必要条件。
+
+## 全部坐标共同选择三个权重（[附录 ABZ](paper/copperjay.tex)）
+
+[在每个连通分量上比较归一化行列质量](Ternary/CopperjayBalance.lean)。若同一组权重同时适用于所有坐标对，就有[任意维严格下界](Ternary/CopperjayCriterion.lean)。不允许在不同投影中随意更换同一坐标的权重。
+
+## 从分量平衡到整数矩阵（[附录 ABY](paper/rockjay.tex)）
+
+把[两端各有一个单位的路径](Ternary/RockjayPaths.lean)组合成[在已出现格上为零的矩阵](Ternary/RockjayFlow.lean)。允许负数，所以无需额外的非负运输条件。
+
+## 缺失图上的质量平衡（[附录 ABX](paper/grayjay.tex)）
+
+用[在缺失边两端相等的整数函数](Ternary/GrayjayMass.lean)检验行列质量。平衡且顶点质量非零时没有孤立点，可以[为同一分量选取一致的代表](Ternary/GrayjayRepresentatives.lean)。
+
+## 一对坐标只检查一次（[附录 ABW](paper/beachjay.tex)）
+
+[四个查询的总价](Ternary/BeachjayMenu.lean)相同。只要有一轴冻结就可以用零矩阵，因此[只检验两轴都开放的情形](Ternary/BeachjayBound.lean)。
+
+## 权重允许达到总量的一半（[附录 ABV](paper/woodjay.tex)）
+
+[三个正权重](Ternary/WoodjayBias.lean)中至多一个能达到总量的一半。将它选为指定字母，就能[允许某种双元素侧的上价格为零](Ternary/WoodjayTests.lean)，不必把边界情形排除在外。
+
+## 带权查询的总账（[附录 ABU](paper/limejay.tex)）
+
+[所有查询的总价](Ternary/LimejaySum.lean)与标记无关。求和得到[精确 $k$ 重覆盖的下界](Ternary/LimejayLower.lean) $2^d+k-1$，允许各坐标采用不同的权重。
+
+## 局部下界只需要一个公共点（[附录 ABT](paper/icejay.tex)）
+
+[指定点的覆盖](Ternary/IcejayPoint.lean)保证上价格总和为正，结合整除性得到[单个查询串的下界](Ternary/IcejayLocal.lean)。全冻结的查询额外保留重数带来的盈余。
+
+## 标记权重不恒定的反射恒等式（[附录 ABS](paper/mistjay.tex)）
+
+[同时归纳和与差](Ternary/MistjayTransport.lean)，得到[带权反射恒等式](Ternary/MistjayIdentity.lean)。每个坐标可以有不同的整数权重，不要求各标记的权重相等。
+
+## 在两个坐标之间传递权重（[附录 ABR](paper/dawnjay.tex)）
+
+[有序轴对的矩阵条件](Ternary/DawnjayLinks.lean)只检查实际出现的两个侧。去掉首轴后，[差值检验](Ternary/DawnjayTargets.lean)还要携带该轴的标记权重。
+
+## 允许上下价格有不同零点（[附录 ABQ](paper/firejay.tex)）
+
+每轴有一组[带指定字母的价格](Ternary/FirejayQuery.lean)，只要求命中该字母时上价格为正。把这些字母拼成[同一三元点](Ternary/FirejayBook.lean)，便能用覆盖性保证总上价格为正。
 
 ## 若盒数不超过猜想门槛，每个三元串都要被某一对坐标阻断（[附录 ABP](paper/bayjay.tex)）
 
@@ -4211,7 +4265,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18995 个声明的公理依赖。16057 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，645 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1318 个仅用 `propext`，12 个仅用 `Quot.sound`，703 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19061 个声明的公理依赖。16101 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，645 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1340 个仅用 `propext`，12 个仅用 `Quot.sound`，703 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4238,6 +4292,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ACC](paper/ospreyjay.tex) allows [different tests on different pairs](Ternary/OspreyjayJoint.lean) and [separates two criteria on an exponential profile](Ternary/OspreyjayDistinction.lean).
+
+[Appendix ACB](paper/cinderjay.tex) checks [synchronized letters](Ternary/CinderjayLocked.lean) and [pairings by paths](Ternary/CinderjayMatching.lean) at the same weights.
+
+[Appendix ACA](paper/gulljay.tex) proves [necessity of balance for the matrix](Ternary/GulljayDual.lean) and [a dual obstruction at small size](Ternary/GulljayObstruction.lean).
+
+[Appendix ABZ](paper/copperjay.tex) uses [normalized masses on each projection](Ternary/CopperjayBalance.lean) in [a simultaneous strict criterion](Ternary/CopperjayCriterion.lean).
+
+[Appendix ABY](paper/rockjay.tex) uses [unit routes on missing pairs](Ternary/RockjayPaths.lean) to [realize the balanced margins](Ternary/RockjayFlow.lean).
+
+[Appendix ABX](paper/grayjay.tex) formulates [balance on components](Ternary/GrayjayMass.lean) and [chooses representatives](Ternary/GrayjayRepresentatives.lean).
+
+[Appendix ABW](paper/beachjay.tex) combines [the four queries](Ternary/BeachjayMenu.lean) and [reduces the check to open pairs](Ternary/BeachjayBound.lean).
+
+[Appendix ABV](paper/woodjay.tex) derives [the prices from capped weights](Ternary/WoodjayBias.lean) and [allows a zero residual weight](Ternary/WoodjayTests.lean).
+
+[Appendix ABU](paper/limejay.tex) combines [the four sums](Ternary/LimejaySum.lean) into [a strict bound](Ternary/LimejayLower.lean) for double covers.
+
+[Appendix ABT](paper/icejay.tex) uses [the common point](Ternary/IcejayPoint.lean) to obtain [the local lower bound](Ternary/IcejayLocal.lean).
+
+[Appendix ABS](paper/mistjay.tex) combines [even and odd tests](Ternary/MistjayTransport.lean) to prove [weighted reflection](Ternary/MistjayIdentity.lean).
+
+[Appendix ABR](paper/dawnjay.tex) transports [the local matrices](Ternary/DawnjayLinks.lean) and formulates [the two tests on tails](Ternary/DawnjayTargets.lean).
+
+[Appendix ABQ](paper/firejay.tex) specifies [a menu of local tests](Ternary/FirejayQuery.lean) and [products with a common positive point](Ternary/FirejayBook.lean).
 
 [Appendix ABP](paper/bayjay.tex) derives [a necessary cut for every word](Ternary/BayjayWall.lean) and treats [an exponential set of permitted words](Ternary/BayjayFringe.lean).
 

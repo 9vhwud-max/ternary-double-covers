@@ -1,0 +1,24 @@
+\clearpage
+\section{A divisibility bound for one word of queries}\label{app:icejay}
+
+Let $S_0=S$ when every coordinate is frozen and let
+$S_0=0$ otherwise. Write $H=\sum_b U(b)$ and $J=\sum_b V(b)$.
+
+\begin{lemma}\label{lem:icejay}
+Under Theorem~\ref{thm:mistjay}, if $k\ge1$ then
+\[
+                     H\ge S+(k-1)S_0.
+\]
+\end{lemma}
+\begin{proof}
+If every coordinate is frozen, $H=J$ so the identity
+gives $H=kS$. Otherwise the assertion is immediate for
+$S=0$. For $S>0$, Lemma~\ref{lem:firejay} implies $S\mid J$.
+Thus $S\mid H$ by the identity. At least one occurrence
+covers the distinguished point, giving a strictly positive
+term of $H$. Hence $H\ge S$.
+\end{proof}
+
+This last step depends on having the same distinguished
+point for every occurrence in the list. No condition on
+the sign of the individual differences $U(b)-V(b)$ is used.

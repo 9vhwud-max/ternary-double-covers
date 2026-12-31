@@ -1,0 +1,34 @@
+\clearpage
+\section{Transport between two menus}\label{app:dawnjay}
+
+Fix a query word. For each pair of coordinates $i<j$
+ask for an integer matrix $Q$ with zero column sums and
+\[
+ \sum_{x\in b_j} Q_{\tau(b_i),x}
+   =h_i(\tau(b_i))\,\sigma(b_j)h_j(\tau(b_j))
+                   \qquad (b\in L).                      \tag{W}
+\]
+Here $h_i,h_j$ belong to the chosen queries. A different
+matrix may be used for each pair and choice of queries.
+
+\begin{lemma}\label{lem:dawnjay}
+Condition (W) descends to tails. Also, marking each tail
+by the first tag gives a marked family for which the
+initial function $h_1$ can be used as an external
+multiplier in (W) at every later coordinate.
+\end{lemma}
+\begin{proof}
+A tail in the family has at least one original extension.
+For two later coordinates the original matrix works on
+any such extension. When an external tag is retained,
+choose an extension giving that tag. The same reasoning
+applies if intervening sides are first forgotten.
+\end{proof}
+
+For clarity, the even test on a suffix asks for an
+integer point weight of mass $2S$ giving $U(b)+V(b)$.
+The odd test carries an external function $g$ and asks
+for three weights summing to zero pointwise, the one
+indexed by $a$ giving $g(a)(U(b)-V(b))$ on tails
+marked by $a$. In dimension zero take the weight two
+and three zero weights respectively.

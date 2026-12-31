@@ -1,0 +1,28 @@
+\clearpage
+\section{A common system of weights for all projections}\label{app:copperjay}
+
+\begin{theorem}\label{thm:copperjay}
+Write $w_{ia}$ for positive integers of sum $M_i$ at
+axis $i$ with $2w_{ia}\le M_i$. Suppose on every
+pair $i<j$ the missing graph is balanced for the masses
+\[
+                  p_a=w_{ia} M_j,\qquad q_b=M_i w_{jb}.
+\]
+Then every exact $k$-fold cover with these projections,
+$k\ge1$, satisfies $m\ge2^d+k-1$.
+\end{theorem}
+\begin{proof}
+Take the transport $W$ from Lemma~\ref{lem:rockjay}.
+The matrix $Q_{ab}=w_{ia}w_{jb}-W_{ab}$ has both margins
+zero and agrees with the weight product on observed
+cells. The sum of row $a$ over any side of tag $b$ is
+the signed entry $\sigma(B)Q_{ab}$ by the zero row sum.
+Thus (W) holds for the open tests. Use
+Lemma~\ref{lem:beachjay}.
+\end{proof}
+
+Equivalently, the normalized masses on the two sides of
+each component must agree. Rescaling one axis by a positive
+integer does not affect this test. It is a single choice
+of weights for the whole list, not a separate feasibility
+test on each pair.
