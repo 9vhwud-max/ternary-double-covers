@@ -1,0 +1,37 @@
+\clearpage
+\section{Passing a letter through a signed test}\label{app:treejay}
+
+Call a triple of suffix weights $w_0,w_1,w_2$ balanced if
+$\sum_i w_i(x)=0$ at every suffix $x$. Write $\tau(s)$ for
+the tag of a side. A balanced triple satisfies
+\[
+           \sum_{i\in s}w_i(x)=\sigma(s)w_{\tau(s)}(x).
+\]
+For a singleton this reads off the chosen letter. For a pair
+it subtracts the missing letter from zero.
+
+\begin{lemma}\label{lem:treejay}
+Let $V$ be a suffix weight, $w$ a balanced triple,
+$z$ a weight on letters and $\epsilon$ an integer.
+The weight $F(i,x)=z_i V(x)+\epsilon w_i(x)$ has mass
+$(\sum_i z_i)M(V)$ and
+\[
+ K(F,s\times b)=z(s)K(V,b)+\epsilon\sigma(s)K(w_{\tau(s)},b).
+\]
+If $Q$ is an integer matrix with zero column sums, the triple
+$G_a(i,x)=z_iw_a(x)+Q_{ai}V(x)$ is balanced, and
+\[
+ K(G_a,s\times b)=z(s)K(w_a,b)+
+                 \left(\sum_{i\in s}Q_{ai}\right)K(V,b).
+\]
+\end{lemma}
+\begin{proof}
+The first mass formula uses pointwise cancellation of the
+triple. Summing the second construction over $a$ gives zero
+by the column condition. In both evaluations distribute the
+sum on the first side as in Lemma~\ref{lem:emberjay}, then
+apply the displayed balanced identity to the first construction.
+\end{proof}
+
+These are signed point tests, not assumptions that the
+original cover decomposes into separate covers.

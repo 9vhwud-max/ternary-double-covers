@@ -34,25 +34,35 @@ for ternary double covers\par}
 \noindent\rule{\textwidth}{.45pt}
 
 \begin{abstract}
-Let $f(d)$ be the minimum number of products of nonempty proper
-subsets of $\{0,1,2\}$ that cover each point of the $d$-cube exactly
-twice, counting repetitions. We prove $f(8)\ge277$ and $f(9)\ge519$.
-In particular $f(d)>2^d$ for $1\le d\le9$.
-In the other direction we construct double covers giving
-$f(d)\le(1+125/\sqrt d)\,2^d$ for every $d\ge1$.
+How many products of nonempty proper subsets of $\{0,1,2\}$
+are needed to cover every point of the $d$-cube exactly twice,
+counting repetitions? Write $f(d)$ for the minimum. We prove
+$f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
+in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
+\[
+ \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
+ \qquad f(d)\le (1+125/\sqrt d)\,2^d\quad(d\ge1).
+\]
+The upper bound uses a branching construction with disjoint
+reserved cells. We also classify the minimizers invariant under
+all coordinate permutations for $d\ge6$ and give a two-column
+test that implies the strict lower bound in every dimension.
+The proofs, including the finite cases, are formalized in Lean~4.
+The unrestricted inequality $f(d)\ge2^d$ remains open.
+\end{abstract}
+
+\section*{Guide to the results}
+\paragraph{Constructions and finite dimensions.}
 We grow two branches from one ordinary box and use two residues
 to keep the cells needed by different trees disjoint. For
 $d\ge2^{26}$ this improves strictly on every variable-width
-cycle schedule considered here. The proofs, including the
-finite cases, are formalized in Lean~4.
-
-We obtain $f(4)=21$, $f(5)=41$ and lower bounds
+cycle schedule considered here. We obtain $f(4)=21$, $f(5)=41$ and lower bounds
 $79,148,277,519,974,1832,3454$ in dimensions six through twelve.
 There are fourteen equivalence classes of four-dimensional
 optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
-In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
+\paragraph{General lower bounds.} In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
 and $\liminf_{d\to\infty}d f(d)/2^d\ge177/7$.
 Two product walks control how far marking boxes can differ.
 A three-axis count compares the masses of two pages
@@ -62,6 +72,7 @@ point each and set $M=2^d m$. We obtain $m=\Omega(2^d/d^{4/5})$
 if $H=O(M/d)$. Counting common columns of three openings
 gives $4^d\le7d^{3/4}M+d^{9/4}H$, hence $m=\Omega(2^d/d^{3/4})$
 if $H=O(M/d^{3/2})$.
+\paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
 at width five under one-sided containment on overlaps.
@@ -88,13 +99,18 @@ three, five or seven edges across neighbouring windows.
 This suffices at average degree five, rising to eight
 when no edge between different pair supports shares
 an identical pair side.
+\paragraph{Symmetry and tags.}
 For covers invariant under all coordinate permutations, the
 first two sizes are $2^{d+1}$ and $2^{d+1}+d$ for $d\ge6$;
 all optimizers are sums of two fixed-label binary partitions.
 Without symmetry we classify all covers of any constant integral
 multiplicity in which every box uses only one tag.
-The general conjecture remains open.
-\end{abstract}
+For a side, the tag is the unique letter in a singleton or
+the omitted letter in a pair. A column is full if all three
+tags occur. Without a symmetry assumption, at most four
+distinct tag pairs on each pair of full columns already gives
+$m\ge2^d+k-1$ at any exact multiplicity $k\ge1$
+(Appendix~\ref{app:cliffwing}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2133,6 +2149,18 @@ Appendix~\ref{app:frostbird} constructs the multiset by a binary traversal and d
 Appendix~\ref{app:starjay} proves pointwise coverage and recovers the actual list up to permutation.
 Appendix~\ref{app:greywing} gives the unique normal form on the original box type and the exact surplus.
 Appendix~\ref{app:limebird} determines all attainable sizes at every integral multiplicity.
+Appendix~\ref{app:dawnfinch} introduces integral paired prices for four queries in each coordinate.
+Appendix~\ref{app:emberjay} sets up integer point tests on occurrence lists.
+Appendix~\ref{app:treejay} propagates a balanced triple of tests past an additional coordinate.
+Appendix~\ref{app:nightsun} states an active pair condition with independently chosen integer matrices.
+Appendix~\ref{app:firelark} proves the reflection law on all queries by simultaneous induction.
+Appendix~\ref{app:nightjay} uses divisibility and positive support to price every query.
+Appendix~\ref{app:thistlejay} evaluates the total charge, total level and bonus over all queries.
+Appendix~\ref{app:archwing} deduces a strict lower bound from the pair condition, with a bonus for absent tags.
+Appendix~\ref{app:waterjay} chooses absent tags and reads pairs of arbitrary coordinates.
+Appendix~\ref{app:leafjay} forces a two-column obstruction for all covers at or below the threshold.
+Appendix~\ref{app:limetail} exhibits a permutation avoiding at most four forbidden entries of a full projection.
+Appendix~\ref{app:cliffwing} proves the strict double-cover bound for at most four tag pairs per full projection.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2454,5 +2482,17 @@ Appendix~\ref{app:limebird} determines all attainable sizes at every integral mu
 \input{starjay.tex}
 \input{greywing.tex}
 \input{limebird.tex}
+\input{dawnfinch.tex}
+\input{emberjay.tex}
+\input{treejay.tex}
+\input{nightsun.tex}
+\input{firelark.tex}
+\input{nightjay.tex}
+\input{thistlejay.tex}
+\input{archwing.tex}
+\input{waterjay.tex}
+\input{leafjay.tex}
+\input{limetail.tex}
+\input{cliffwing.tex}
 \input{verification.tex}
 \end{document}

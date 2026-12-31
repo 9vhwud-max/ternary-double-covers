@@ -1,0 +1,44 @@
+\clearpage
+\section{Four queries per coordinate}\label{app:dawnfinch}
+
+For each coordinate we either use all three side tags, or
+designate a letter $m$ absent from the tags in that coordinate.
+Call the former coordinates \emph{active}. A query is open
+($*$) or frozen at one of the three letters $t$. Its level
+is respectively $3$ or $1$. Write $h_i(s)$ for membership of
+$i$ in the side $s$. Use these two nonnegative prices:
+\[
+\begin{array}{llcc}
+\toprule
+ &\text{query}&u(s)&v(s)\\
+\midrule
+\text{active}&* &3-|s|&3(|s|-1)\\
+\text{active}&t &h_t(s)& h_t(s)\\
+\text{missing }m&* &3(1-h_m(s))&3(1-h_m(s))\\
+\text{missing }m&t &h_m(s)&h_m(s)\\
+\bottomrule
+\end{array}
+\]
+An absent tag is a property of the entire list, not a
+choice depending on the box. The three frozen queries
+remain distinct even if they have the same prices.
+
+\begin{lemma}\label{lem:dawnfinch}
+The four $u$-prices sum to $3$ on each side. Each $v$-price
+is divisible by its level, and vanishes if $u=0$.
+Let $\sigma(s)$ equal $1$ on a singleton and $-1$ on a
+pair, and $\epsilon$ indicate an active open query.
+There is a signed weight $z$ on the letters summing to the
+level, with
+\[
+ u(s)=z(s)+\epsilon\sigma(s),\qquad
+ v(s)=z(s)-\epsilon\sigma(s),\quad z(s)=\sum_{i\in s}z_i .
+\]
+\end{lemma}
+\begin{proof}
+In table order take the all-ones vector, the unit vector
+at $t$, the vector $3\mathbf1-6e_m$, and $e_m$.
+In the third row a permitted singleton misses $m$ and a
+permitted pair contains it. The other claims follow by
+inspection.
+\end{proof}

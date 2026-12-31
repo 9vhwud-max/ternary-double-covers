@@ -1,0 +1,34 @@
+\clearpage
+\section{A two-coordinate obstruction for every small cover}\label{app:leafjay}
+
+\begin{theorem}\label{thm:leafjay}
+If the family of an exact $k$-fold cover passes the local
+test of Appendix~\ref{app:waterjay} and $k\ge1$, then
+\[
+                         m\ge2^d+k-1.
+\]
+In particular, in any exact double cover with $m\le2^d$
+there are two full axes $i<j$ whose projected sides admit
+no integer matrix satisfying (AP) with zero column sums.
+\end{theorem}
+\begin{proof}
+Choose the chart in Lemma~\ref{lem:waterjay}. When its
+first coordinate is full, mark the tails by the tag of
+that coordinate. At every later active coordinate use the
+matrix for that pair from the local test. The preceding
+sides that have been forgotten cause no problem: the
+existence of a marked tail means that some original box
+realizes it, and the matrix works on the entire family.
+If the first axis is not full, no such marks are required.
+
+Repeating on the tails proves the recursive condition of
+Appendix~\ref{app:nightsun}. Apply
+Theorem~\ref{thm:archwing} and use $2^h\ge1$.
+For $k=2$ the claim about a pair is the contrapositive.
+\end{proof}
+
+This reduces a necessary condition for a counterexample to
+a matrix obstruction on a projection of the original boxes.
+It is important here to use a single pair of columns across
+all the boxes, rather than to select the columns separately
+for each occurrence.

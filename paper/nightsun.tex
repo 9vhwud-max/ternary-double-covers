@@ -1,0 +1,39 @@
+\clearpage
+\section{The active pair condition}\label{app:nightsun}
+
+For each pair of active coordinates $i<j$, seek an integer
+matrix $Q$ with zero column sums such that for every
+occurrence $b$,
+\[
+          \sum_{t\in b_j} Q_{\tau(b_i),t}=\sigma(b_j).
+          \tag{AP}
+\]
+The matrix can be different for every pair. For example,
+a permutation $\pi$ with $\tau(b_j)\ne\pi(\tau(b_i))$ on
+all occurrences permits $Q_{at}=1-3\ind_{t=\pi(a)}$.
+This example has zero row sums as well. The condition
+itself makes no such additional demand.
+
+The Lean predicate \texttt{Admissible} checks the designated
+missing tags and (AP) recursively. A family is a predicate
+on boxes. When the first axis is active, retain its tag
+$a$ on each tail box. The predicate \texttt{Links} checks
+a matrix at every active later axis against this marked
+family, forgetting intermediate sides by existential
+projection. Then repeat on the unmarked tails. Thus every
+pair is checked against all the occurrences, without a
+choice of one preferred representative of a projection.
+
+For a query word $r$ write $S$ for the product of its
+levels and $U(b),D(b)$ for the products of $u,v$ from
+Lemma~\ref{lem:dawnfinch}. The two tests to be constructed are:
+\begin{itemize}
+\item an even test $V$ with $M(V)=2S$ and
+$K(V,b)=U(b)+D(b)$ on the family;
+\item for a subfamily marked by an external letter $a$
+and satisfying its own links, a balanced triple $w$ with
+$K(w_a,b)=U(b)-D(b)$ on marked boxes.
+\end{itemize}
+In dimension zero the constant $2$ and the zero triple work.
+The marked family need not contain every box for every
+letter.

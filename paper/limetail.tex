@@ -1,0 +1,36 @@
+\clearpage
+\section{Avoiding four forbidden positions in a square}\label{app:limetail}
+
+\begin{lemma}\label{lem:limetail}
+Let $E\subseteq\mathcal A^2$ have at most four elements
+and both projections equal to $\mathcal A$. There is a
+permutation $\pi$ of $\mathcal A$ with
+$(a,\pi(a))\notin E$ for each $a$.
+The matrix $Q_{at}=1-3\ind_{t=\pi(a)}$ has zero column sums
+and satisfies (AP) for any two sides whose tags lie in $E$.
+\end{lemma}
+\begin{proof}
+Choose one edge from each first-coordinate class. There
+is room for at most one more. Repeating an edge if necessary,
+write the four slots as
+\[
+               (0,x),\quad(1,y),\quad(2,z),\quad(a,b).
+\]
+The values $x,y,z,b$ include every letter. In these slots
+the first projection is already full. In the second projection
+no column can appear three times. If some row has two
+distinct entries, assign it the only remaining column. The
+two other rows each forbid at most one of the two columns
+left. Their forbidden letters cannot agree in one of those
+columns since it already occurs in the first row. Thus they
+can be assigned different columns. With at most one entry
+per row the forbidden entries form a permutation and a
+cyclic shift avoids them.
+
+The formal proof checks the six permutations on the
+$3^5$ assignments to the five slots, imposing fullness
+of the second projection as a premise. Each matrix row
+and column sums to zero. Its entry at an observed tag
+pair is $1$, so summing over the later side gives $1$
+for a singleton and $-1$ for a pair.
+\end{proof}

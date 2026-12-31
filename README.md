@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[每对满列至多四种标记对](Ternary/CliffwingFew.lean)**：若一列出现全部三种标记，就称它为满列。只需任意两满列的联合标记至多四种，精确 $k$ 重覆盖就有 $m≥2^d+k-1$（$k≥1$）。更一般地，若满列之间通过[整数矩阵检验](paper/nightsun.tex)，其余有 $h$ 列，则[反射恒等式](Ternary/FirelarkReflection.lean)给出[下界](Ternary/ArchwingLower.lean) $2^d+(k-1)2^h$。不限制全局标记串总数。
+
 **[任意重数的同标记覆盖：完整盒数谱](Ternary/LimebirdSpectrum.lean)**：在固定字母编号下，若每个盒子各侧的标记都相同，精确 $k$ 重覆盖的盒数恰可取 $2^{d-1}c$，其中 $d≥1$，整数 $c$ 满足 $\lceil 3k/2\rceil≤c≤3k$。不要求坐标置换对称。[唯一标准形](Ternary/GreywingClassification.lean)恢复每个盒子的重数；[一轴构造](paper/limebird.tex)能取到区间中每一种大小。
 
 **[极值分类与精确次小值](Ternary/OceanbirdSpectrum.lean)**：六维起，坐标置换不变的精确双覆盖的头两个可取盒数是 $2^{d+1}$ 与 $2^{d+1}+d$。[每个最优解](Ternary/FinchletGap.lean)都是两套按单一字母分割的二元划分之和，允许字母相同。次小值可用[一次整轨道替换](paper/oceanbird.tex)达到；没有声称分类全部次小解。
@@ -91,6 +93,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 只需每对满列至多四种标记对（[附录 AAR](paper/cliffwing.tex)）
+
+每对满列上的[标记对种类至多四种](Ternary/CliffwingFew.lean)，则任意精确 $k$ 重覆盖（$k≥1$）的盒数至少为 $2^d+k-1$。这包括[全局只有四种标记串](Ternary/CliffwingTemplates.lean)的情形；不限制每串使用多少盒。证明先从实际投影中[逐项取出三个不同首标记](Ternary/CliffwingEdges.lean)。
+
+## 满投影中避开四个禁位（[附录 AAQ](paper/limetail.tex)）
+
+若两列都出现三种标记，联合出现的标记对至多四种，则能找到一个置换避开全部已出现的位置。[六种置换的内核判定](Ternary/LimetailAssignments.lean)给出[显式整数矩阵](Ternary/LimetailMatrix.lean)。
+
+## 小覆盖必有一对矩阵检验失败的满列（[附录 AAP](paper/leafjay.tex)）
+
+[任意坐标对的矩阵可以传给各个后缀](Ternary/LeafjayTransport.lean)。若盒数不超过 $2^d$，[一定能找出两个满列](Ternary/LeafjayLocal.lean)，使所有实际盒子在这两列上没有共同的列和为零的整数矩阵见证。
+
+## 只检验三种标记都出现的坐标（[附录 AAO](paper/waterjay.tex)）
+
+[任取一对坐标读出标记](Ternary/WaterjayAxes.lean)。对缺标记的列逐一选一个缺失字母，[其余列上的矩阵检验在投影后保持](Ternary/WaterjayPlan.lean)。
+
+## 双轴矩阵判据给出的严格下界（[附录 AAN](paper/archwing.tex)）
+
+有 $h$ 个坐标各缺少一种标记，其余坐标逐对满足矩阵条件时，精确 $k$ 重覆盖的[盒数至少为 $2^d+(k-1)2^h$](Ternary/ArchwingLower.lean)。[所有轴均缺标记时取等](Ternary/ArchwingExtremes.lean)。不需要置换对称性，也不要求各坐标对使用同一个矩阵。
+
+## 全部查询的准确计数（[附录 AAM](paper/thistlejay.tex)）
+
+[每个盒子在所有查询上贡献 $3^d$](Ternary/ThistlejaySum.lean)，而[等级之和为 $6^d$](Ternary/ThistlejayPrices.lean)。有 $h$ 个坐标缺少标记时，不开放活跃轴的查询额外贡献 $(k-1)3^d2^h$。
+
+## 整除性迫使每个查询有正的最低费用（[附录 AAL](paper/nightjay.tex)）
+
+第二种价格按盒[能被查询等级乘积整除](Ternary/NightjayDivisibility.lean)。反射恒等式将整除性传给第一种总价，从而[每个查询的第一种总价至少为 $S$](Ternary/NightjayThreshold.lean)。没有开放活跃轴时恰为 $kS$。
+
+## 不依赖坐标对称性的反射恒等式（[附录 AAK](paper/firelark.tex)）
+
+[两个带符号的测试同时归纳](Ternary/FirelarkInduction.lean)。若实际盒子共同满足矩阵条件，精确 $k$ 重覆盖在每个查询上都满足[两种总价之和恰为 $2kS$](Ternary/FirelarkReflection.lean)，其中 $S$ 是各轴等级的乘积。
+
+## 活跃坐标对的矩阵条件（[附录 AAJ](paper/nightsun.tex)）
+
+对每对活跃坐标独立选[一个列和为零的整数矩阵](Ternary/NightsunLinks.lean)，同一对坐标的全部盒子必须共同满足条件。通过向后投影来定义[同时递推的两种测试](Ternary/NightsunTests.lean)。
+
+## 把一个外部字母带入后缀（[附录 AAI](paper/treejay.tex)）
+
+[三个权之和为零](Ternary/TreejayFold.lean)时，在双元素侧求和等于减去缺失字母的权。利用[列和为零的矩阵](Ternary/TreejayPass.lean)可在下一轴保留这一性质。
+
+## 带符号点权（[附录 AAH](paper/emberjay.tex)）
+
+[沿首轴拆开点权](Ternary/EmberjayMeasure.lean)，再[对多重覆盖计算盒内点权之和](Ternary/EmberjayCoverage.lean)。每个出现次数都进入求和，不要求盒子互异。
+
+## 每个坐标的四种查询（[附录 AAG](paper/dawnfinch.tex)）
+
+一个坐标可开放，也可固定在某个字母。已知某标记在整列缺失时，单独处理。[两套整数价格](Ternary/DawnfinchTables.lean)满足[单侧的整除、支撑与总价关系](Ternary/DawnfinchPrices.lean)。
 
 ## 所有重数的精确盒数谱（[附录 AAF](paper/limebird.tex)）
 
@@ -4061,7 +4111,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18751 个声明的公理依赖。15914 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，613 个仅用 `propext` 和 `Quot.sound`，251 个仅用 `propext` 和 `Classical.choice`，1265 个仅用 `propext`，12 个仅用 `Quot.sound`，696 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18828 个声明的公理依赖。15957 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，614 个仅用 `propext` 和 `Quot.sound`，260 个仅用 `propext` 和 `Classical.choice`，1287 个仅用 `propext`，12 个仅用 `Quot.sound`，698 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4088,6 +4138,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AAR](paper/cliffwing.tex) reduces [the tag list](Ternary/CliffwingEdges.lean) to [a four-pair certificate](Ternary/CliffwingFew.lean) and [the global template corollary](Ternary/CliffwingTemplates.lean).
+
+[Appendix AAQ](paper/limetail.tex) builds [a centered matrix](Ternary/LimetailMatrix.lean) by [checking six permutations](Ternary/LimetailAssignments.lean).
+
+[Appendix AAP](paper/leafjay.tex) derives [the suffix links](Ternary/LeafjayTransport.lean) and [a specific obstructed pair in a small cover](Ternary/LeafjayLocal.lean).
+
+[Appendix AAO](paper/waterjay.tex) checks [coordinate access](Ternary/WaterjayAxes.lean) and [the choice of a chart](Ternary/WaterjayPlan.lean).
+
+[Appendix AAN](paper/archwing.tex) sums [the reflection prices](Ternary/ArchwingLower.lean) and proves [strictness and the inactive equality](Ternary/ArchwingExtremes.lean).
+
+[Appendix AAM](paper/thistlejay.tex) sums [all queries of a box](Ternary/ThistlejaySum.lean) and [the levels and bonuses](Ternary/ThistlejayPrices.lean).
+
+[Appendix AAL](paper/nightjay.tex) proves [divisibility and support](Ternary/NightjayDivisibility.lean) and [a positive charge](Ternary/NightjayThreshold.lean).
+
+[Appendix AAK](paper/firelark.tex) combines [two signed tests](Ternary/FirelarkInduction.lean) and proves [the reflection identity](Ternary/FirelarkReflection.lean).
+
+[Appendix AAJ](paper/nightsun.tex) introduces [the active pair condition](Ternary/NightsunLinks.lean) and [two simultaneous tests](Ternary/NightsunTests.lean).
+
+[Appendix AAI](paper/treejay.tex) checks [contraction against a balanced triple](Ternary/TreejayFold.lean) and [transport of a letter](Ternary/TreejayPass.lean).
+
+[Appendix AAH](paper/emberjay.tex) proves [linearity and the first-coordinate split](Ternary/EmberjayMeasure.lean) and [evaluation on exact covers](Ternary/EmberjayCoverage.lean).
+
+[Appendix AAG](paper/dawnfinch.tex) defines [the two prices](Ternary/DawnfinchTables.lean) and proves [their arithmetic properties](Ternary/DawnfinchPrices.lean).
 
 [Appendix AAF](paper/limebird.tex) builds [one-coordinate examples](Ternary/LimebirdBuild.lean) realizing [every admissible size](Ternary/LimebirdSpectrum.lean).
 

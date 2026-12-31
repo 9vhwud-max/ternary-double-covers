@@ -778,10 +778,34 @@ import Ternary.FrostbirdMatch
 import Ternary.StarjayRecover
 import Ternary.GreywingSurplus
 import Ternary.LimebirdSpectrum
+import Ternary.DawnfinchPrices
+import Ternary.EmberjayCoverage
+import Ternary.TreejayPass
+import Ternary.NightsunTests
+import Ternary.FirelarkReflection
+import Ternary.NightjayThreshold
+import Ternary.ThistlejayPrices
+import Ternary.ArchwingExtremes
+import Ternary.WaterjayPlan
+import Ternary.LeafjayLocal
+import Ternary.LimetailAssignments
+import Ternary.CliffwingTemplates
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Cliffwing.at_least_five`: all full two-column supports of size at most four
+* `Ternary.Limetail.inject`: all 243 assignments to four forbidden slots with fullness checked
+* `Ternary.Leafjay.failure`: pair tests for the 36 normalized triples of permutation columns
+* `Ternary.Waterjay.local_tail`: all tag families of up to three rows in three columns
+* `Ternary.Archwing.inactive`: exact total query floor for four levels through dimension six
+* `Ternary.Thistlejay.total_charge`: all query levels and bonuses through dimension six
+* `Ternary.Nightjay.priced`: integrality threshold through ten layers and four open axes
+* `Ternary.Firelark.reflect`: reflection on every query of the canonical extremizers through dimension five
+* `Ternary.Nightsun.factor`: six permutation witnesses on every allowed side
+* `Ternary.Treejay.pass_value`: balanced row transport on bounded signed inputs
+* `Ternary.Emberjay.constant`: signed test evaluation through dimension four
+* `Ternary.Dawnfinch.select`: all admissible one-axis prices and their integral representations
 * `Ternary.Limebird.four`: all possible coefficients for levels zero to forty
 * `Ternary.Greywing.double_equality`: the exact surplus and its equality criterion over bounded coefficient totals
 * `Ternary.Starjay.recover`: exact incidence and entry recovery in dimensions one to four

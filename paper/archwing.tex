@@ -1,0 +1,31 @@
+\clearpage
+\section{A strict lower bound from independent pair matrices}\label{app:archwing}
+
+\begin{theorem}\label{thm:archwing}
+Let $L$ be a proper-box exact $k$-fold cover, $k\ge1$.
+If $h$ coordinates have designated absent tags and the other
+coordinates satisfy the active pair condition, then
+\[
+                   |L|\ \ge\ 2^d+(k-1)2^h .
+\]
+In particular every double cover satisfying the condition
+has strictly more than $2^d$ members. When $h=d$ the
+cardinality is exactly $k2^d$.
+\end{theorem}
+\begin{proof}
+Apply Lemma~\ref{lem:nightjay} to the identity given by
+Theorem~\ref{thm:firelark} and sum over all queries.
+By Lemma~\ref{lem:thistlejay} the result is
+\[
+             3^d |L| \ \ge\ 6^d+(k-1)3^d 2^h .
+\]
+Cancel $3^d$. If $h=d$, no active coordinate can be open,
+so equality holds in every query and hence in this sum.
+\end{proof}
+
+The criterion uses only side projections on pairs of
+coordinates after the absent tags are chosen. Neither
+invariance under coordinate permutations nor a prescribed
+order on the occurrences is required. Failure of a proposed
+choice of matrices is not evidence of a small cover: the
+criterion is sufficient, not asserted necessary.

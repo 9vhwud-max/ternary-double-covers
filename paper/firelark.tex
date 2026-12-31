@@ -1,0 +1,43 @@
+\clearpage
+\section{A reflection law with no coordinate symmetry}\label{app:firelark}
+
+\begin{theorem}\label{thm:firelark}
+Under the active pair condition of Appendix~\ref{app:nightsun},
+every exact $k$-fold cover $L$ satisfies, at every query,
+\[
+                     \sum_{b\in L}(U(b)+D(b))=2kS .
+\]
+\end{theorem}
+\begin{proof}
+Induct on the dimension for the two tests in
+Appendix~\ref{app:nightsun} simultaneously. The empty
+dimension is already settled. Denote the two suffix
+products on a tail box $b$ by $U',D'$ and use the leading
+letter weights $z,\epsilon$ of Lemma~\ref{lem:dawnfinch}.
+
+For the even test, take the even suffix weight $V$ and
+the odd suffix triple marked by the first tag when the first
+axis is active. For an inactive axis use empty marks.
+Apply the first construction of Lemma~\ref{lem:treejay}.
+Its mass is $2S$, and its value on $s\times b$ is
+\[
+ z(s)(U'+D')+\epsilon\sigma(s)(U'-D')=U+D.
+\]
+When the first axis is inactive the term using the mark is
+zero, so no knowledge of that odd value is required.
+
+For an external mark $a$, use the odd suffix triple with
+that mark. When $\epsilon=1$, choose the matrix linking
+the mark to this axis; otherwise take the zero matrix.
+The second construction of Lemma~\ref{lem:treejay} is
+balanced. On marked boxes its value is
+\[
+ z(s)(U'-D')+\epsilon\sigma(s)(U'+D')=U-D.
+\]
+The suffix links hold by projection, completing the induction.
+Evaluate the even test by Lemma~\ref{lem:emberjay}.
+\end{proof}
+
+The two terms on the left need not be equal individually.
+The common matrix for a pair is the step that uses joint
+compatibility across different boxes.

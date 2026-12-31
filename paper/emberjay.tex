@@ -1,0 +1,32 @@
+\clearpage
+\section{Integer tests on actual occurrences}\label{app:emberjay}
+
+Let $w:\mathcal A^d\to\mathbb Z$. Write
+$M(w)=\sum_x w(x)$ and $K(w,b)=\sum_{x\in b}w(x)$.
+In particular the signed weights may be negative even when
+the resulting prices are nonnegative.
+
+\begin{lemma}\label{lem:emberjay}
+For any exact $k$-fold cover $L$,
+\[
+                   \sum_{b\in L}K(w,b)=k M(w).
+\]
+For a side $s$ and a suffix box $b$,
+\[
+ K(w,s\times b)=\sum_{i\in s}K(w(i,\cdot),b).
+\]
+Both $K$ and $M$ are linear over the integers.
+\end{lemma}
+\begin{proof}
+Sum by occurrences first and then by points. The coefficient
+of $w(x)$ is precisely the tally at $x$, including repetitions.
+For the second formula split the sum over the first letter,
+leaving the same suffix box in each summand.
+Linearity follows by distributivity.
+\end{proof}
+
+The formal development recurses on the dimension for the
+signed mass. It proves the first identity through the
+intermediate sum $\sum_x w(x)N_L(x)$ before using exact
+coverage. Thus the evaluations below do not require $L$
+to be a set or the box weights to be probabilities.

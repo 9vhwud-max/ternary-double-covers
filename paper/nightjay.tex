@@ -1,0 +1,31 @@
+\clearpage
+\section{A positive integral charge in each query}\label{app:nightjay}
+
+\begin{lemma}\label{lem:nightjay}
+Suppose $k\ge1$ and the reflection identity of
+Theorem~\ref{thm:firelark} holds at a query $r$. Set $B(r)=S$
+if no active coordinate is open, and $B(r)=0$ otherwise.
+Then
+\[
+                     \sum_{b\in L}U(b)\ge S+(k-1)B(r).
+\]
+\end{lemma}
+\begin{proof}
+Every $D(b)$ is divisible by $S$ since the side prices
+are divisible by their own levels. Hence the reflection
+identity gives the same divisibility for $\sum_b U(b)$.
+All prices are nonnegative. If that sum were zero, each
+box would have a zero $u$-factor and hence also a zero
+$v$-factor by Lemma~\ref{lem:dawnfinch}. Then the other sum
+would also vanish, contradicting $2kS>0$. Thus $\sum_b U(b)$
+is at least $S$.
+
+If no active coordinate is open, the two prices coincide
+on every side, even on the coordinates with a missing tag.
+Each of the two totals is therefore exactly $kS$.
+\end{proof}
+
+In particular it is not necessary to show a lower bound
+for each individual box or to restrict the number of
+simultaneously open coordinates. Integrality is used only
+after summing over the given multiset.

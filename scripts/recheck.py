@@ -1436,6 +1436,167 @@ def _line_grid():
         return t
     return sheets,score
 
+def cliffwing():
+    from itertools import combinations,product,permutations
+    E=list(product(range(3),repeat=2))
+    count=0
+    for n in range(1,5):
+        for S in combinations(E,n):
+            if any(len(set(v))<3 for v in zip(*S)):
+                continue
+            count+=1
+            assert any(all(p[i]!=j for i,j in S) for p in permutations(range(3)))
+    assert count==51
+    print("Appendix AAR: all full two-column supports of size at most four")
+
+
+def limetail():
+    from itertools import permutations,product
+    C=range(3)
+    for x,y,z,a,b in product(C,repeat=5):
+        if len({x,y,z,b})<3:
+            continue
+        W={(0,x),(1,y),(2,z),(a,b)}
+        p=next(p for p in permutations(C) if all(p[i]!=j for i,j in W))
+        Q=[[1-3*int(p[i]==j) for j in C] for i in C]
+        assert all(sum(s)==0 for s in zip(*Q))
+        assert all(Q[i][j]==1 and sum(Q[i])-Q[i][j]==-1 for i,j in W)
+    print("Appendix AAQ: all 243 assignments to four forbidden slots with fullness checked")
+
+
+def leafjay():
+    from itertools import product,permutations
+    C=range(3)
+    for a in permutations(C):
+        for b in permutations(C):
+            W=list(zip(C,a,b))
+            for i,j in ((0,1),(0,2),(1,2)):
+                assert any(all(row[j]!=p[row[i]] for row in W) for p in permutations(C))
+    print("Appendix AAP: pair tests for the 36 normalized triples of permutation columns")
+
+
+def waterjay():
+    from itertools import product,combinations
+    X=list(product(range(3),repeat=3))
+    for size in (1,2,3):
+        for rows in combinations(X,size):
+            p={x[1:] for x in rows}
+            flags=[set(range(3))-{x[i] for x in rows} for i in range(3)]
+            assert flags[1:]==[set(range(3))-{x[i] for x in p} for i in range(2)]
+            assert all(((a,b) in p)==any(x[1]==a and x[2]==b for x in rows) for a,b in product(range(3),repeat=2))
+    print("Appendix AAO: all tag families of up to three rows in three columns")
+
+
+def archwing():
+    from itertools import product
+    for d in range(1,7):
+        for h in range(d+1):
+            for k in range(1,5):
+                total=0
+                for r in product(range(-1,3),repeat=d):
+                    total+=(k if -1 not in r[h:] else 1)*3**r.count(-1)
+                assert total==3**d*(2**d+(k-1)*2**h)
+                if h==d:
+                    assert total==k*6**d
+    print("Appendix AAN: exact total query floor for four levels through dimension six")
+
+
+def thistlejay():
+    from itertools import product
+    for d in range(7):
+        for h in range(d+1):
+            rows=list(product(range(-1,3),repeat=d))
+            assert sum(3**r.count(-1) for r in rows)==6**d
+            assert sum(3**r.count(-1) for r in rows if -1 not in r[h:])==3**d*2**h
+            assert sum(0 if -1 in r[:h] else 1 for r in rows)==3**h*4**(d-h)
+    print("Appendix AAM: all query levels and bonuses through dimension six")
+
+
+def nightjay():
+    for S in (1,3,9,27,81):
+        for k in range(1,11):
+            for d in range(2*k+1):
+                D=d*S
+                U=2*k*S-D
+                if not U and D:
+                    continue
+                assert U%S==0 and U>=S
+                if U==D:
+                    assert U==k*S
+    print("Appendix AAL: integrality threshold through ten layers and four open axes")
+
+
+def firelark():
+    from itertools import product
+    from math import prod
+    for d in range(1,6):
+        two=[(a,z) for a in range(3) for z in product(range(2),repeat=d) if z[0]]
+        for r in product(range(-1,3),repeat=d):
+            got=0
+            for a,z in two:
+                got+=sum(prod((3*b if v else 2-b) if i<0 else int((i==a)!=bool(b)) for b,i in zip(z,r)) for v in (0,1))
+            assert got==4*3**r.count(-1)
+    print("Appendix AAK: reflection on every query of the canonical extremizers through dimension five")
+
+
+def nightsun():
+    from itertools import permutations,product
+    C=range(3)
+    for p in permutations(C):
+        Q=[[1-3*int(p[a]==i) for i in C] for a in C]
+        assert all(sum(v)==0 for v in zip(*Q))
+        for a,i in product(C,repeat=2):
+            if i!=p[a]:
+                assert Q[a][i]==1 and sum(Q[a])-Q[a][i]==-1
+    print("Appendix AAJ: six permutation witnesses on every allowed side")
+
+
+def treejay():
+    from itertools import product
+    C=range(3)
+    Q=[[1-3*int(i==j) for j in C] for i in C]
+    for x,y,v,e in product(range(-2,3),repeat=4):
+        w=(x,y,-x-y)
+        z=(3,-3,3)
+        F=[z[i]*v+e*w[i] for i in C]
+        G=[[z[i]*w[a]+Q[a][i]*v for i in C] for a in C]
+        assert sum(F)==sum(z)*v and all(sum(g)==0 for g in zip(*G))
+        for j in C:
+            assert sum(F)-F[j]==(sum(z)-z[j])*v-e*w[j]
+            assert all(sum(G[a])-G[a][j]==(sum(z)-z[j])*w[a]-Q[a][j]*v for a in C)
+    print("Appendix AAI: balanced row transport on bounded signed inputs")
+
+
+def emberjay():
+    from itertools import product
+    for d in range(5):
+        X=list(product(range(3),repeat=d))
+        w={x:i%9-4 for i,x in enumerate(X)}
+        for k in range(1,5):
+            total=sum(sum(w[x] for x in X if all((i==a%3)==bool(b) for i,b in zip(x,bits))) for a in range(k) for bits in product(range(2),repeat=d))
+            assert total==k*sum(w.values())
+    print("Appendix AAH: signed test evaluation through dimension four")
+
+
+def dawnfinch():
+    from itertools import product
+    for m,r,a,b in product(range(-1,3),range(-1,3),range(3),range(2)):
+        if a==m:
+            continue
+        h=lambda i:int((i==a)!=bool(b))
+        if m<0:
+            z=[1 if r<0 else int(i==r) for i in range(3)]
+            u,v=(2-b,3*b) if r<0 else (h(r),h(r))
+        else:
+            z=[3-6*int(i==m) if r<0 else int(i==m) for i in range(3)]
+            u=v=3*(1-h(m)) if r<0 else h(m)
+        s=sum(z[i]*h(i) for i in range(3))
+        t=(1-2*b)*int(m==r==-1)
+        assert (u,v)==(s+t,s-t) and sum(z)==(3 if r<0 else 1)
+        assert v%sum(z)==0 and (u or not v)
+    print("Appendix AAG: all admissible one-axis prices and their integral representations")
+
+
 def limebird():
     for k in range(41):
         sizes={2*b+3*u+3*v for v in range(k//2+1) for u in range(k-2*v+1) for b in [k-u-2*v]}
@@ -18327,6 +18488,18 @@ if __name__ == "__main__":
     starjay()
     greywing()
     limebird()
+    dawnfinch()
+    emberjay()
+    treejay()
+    nightsun()
+    firelark()
+    nightjay()
+    thistlejay()
+    archwing()
+    waterjay()
+    leafjay()
+    limetail()
+    cliffwing()
     linnet()
     kestrel()
     sora()

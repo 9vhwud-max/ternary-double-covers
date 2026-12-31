@@ -1,0 +1,30 @@
+\clearpage
+\section{Summing all queries without overcounting boxes}\label{app:thistlejay}
+
+\begin{lemma}\label{lem:thistlejay}
+Write $h$ for the number of coordinates with a designated
+missing tag. Then
+\[
+ \sum_r S(r)=6^d,\qquad
+ \sum_r B(r)=3^d2^h,\qquad
+ \sum_r\sum_{b\in L}U_r(b)=3^d |L|.
+\]
+\end{lemma}
+\begin{proof}
+Each coordinate gives one open query of level three and
+three frozen queries of level one. Thus the total level
+multiplies by six at every step. In the bonus sum the open
+query is forbidden on active coordinates, so there the
+factor is only three.
+
+For the prices of a single box the factor is three in both
+cases, by Lemma~\ref{lem:dawnfinch}. Summing over occurrences
+gives the last equality. All three quantities start at one
+for a single empty box in dimension zero.
+\end{proof}
+
+This count uses four choices on each coordinate, not a
+distribution of total mass one. In particular a query
+containing several open positions is counted only once,
+regardless of which matrix witnesses made the reflection
+identity possible.

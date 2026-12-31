@@ -1,0 +1,30 @@
+\clearpage
+\section{Reading arbitrary pairs of columns}\label{app:waterjay}
+
+Call a coordinate \emph{full} if all three tags occur in it.
+For each pair $i<j$ of full coordinates, require an integer
+matrix of zero column sums satisfying (AP) on the projection
+of the family to $i,j$. No condition is made on pairs
+involving a nonfull coordinate. Call this the local test.
+
+\begin{lemma}\label{lem:waterjay}
+There is a chart of active and designated coordinates whose
+active coordinates are exactly the full ones and whose
+designated letters are absent tags. The local test descends
+to the family of tails after removing the first side.
+\end{lemma}
+\begin{proof}
+Read a full coordinate as active. In every other coordinate
+choose a missing tag, which exists by the definition of
+fullness. Removing the first side preserves the set of tags
+at every later coordinate: each tail has some extension,
+and every original box gives a tail. Therefore the same
+chart, restricted to the remaining axes, is valid.
+For any two remaining full columns their joint projection
+is unchanged as well. The original matrix on those two
+columns still works.
+\end{proof}
+
+The choice uses only the underlying family. Repetition of
+a box has no effect on the test but still matters when one
+evaluates the covering multiplicities.

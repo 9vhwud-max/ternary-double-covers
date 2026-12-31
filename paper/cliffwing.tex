@@ -1,0 +1,39 @@
+\clearpage
+\section{Four tag pairs suffice on every full projection}\label{app:cliffwing}
+
+\begin{theorem}\label{thm:cliffwing}
+Suppose that on every pair of full coordinates an exact
+$k$-fold cover, $k\ge1$, uses at most four distinct ordered
+pairs of side tags. Then
+\[
+                        m\ge2^d+k-1 .
+\]
+In particular the inequality holds if there are at most
+four distinct tag words in the entire cover, regardless
+of how many boxes use each word or where their pair sides
+are. Any double cover at or below $2^d$ must have a
+projection on two full columns with at least five distinct
+tag pairs.
+\end{theorem}
+\begin{proof}
+For each pair of full columns take a list of at most four
+tag pairs containing its projection. Pick one entry for
+each first tag, removing it before picking the next.
+These three are distinct, so at most one entry is left.
+If none is left we may add an arbitrary fourth entry to
+the three selected slots. The second projection remains
+full. Lemma~\ref{lem:limetail} supplies a valid matrix for
+all boxes on this pair. Apply Theorem~\ref{thm:leafjay}.
+
+If a global list of four tag words exists, project the
+list onto the chosen columns to obtain the required local
+lists. Finally use the obstructed pair of
+Theorem~\ref{thm:leafjay}: its projection cannot be
+contained in any list of length at most four.
+\end{proof}
+
+For example, a tag word specifies the letter of a singleton
+or the missing letter of a pair independently at each
+axis. Thus the four-word statement is not a hypothesis of
+at most four boxes. Nor is a global list required by the
+stronger local criterion.
