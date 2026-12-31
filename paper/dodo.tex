@@ -1,0 +1,42 @@
+\clearpage
+\section{Four incompatible profile orbits}\label{app:dodo}
+
+Set $G(r)=(g_0(r),g_1(r),g_2(r))$. Under the hypothesis $p\le1$ of Lemma~\ref{lem:blossomwing}, a word with counts
+$r,d-r,0$ in any order gives
+\[
+             g_a(r)+g_b(d-r)\le1\qquad(a\ne b)
+\]
+since the missing letter contributes one. Thus every $G(r)$
+is binary.
+
+Say three rows $A,B,C$ are saturated if assigning the rows
+to the three letters in any order gives sum two, e.g.,
+$A_0+B_1+C_2=2$.
+
+\begin{lemma}\label{lem:dodo}
+Let $k,c,h,h'$ be counts with $h+h'=d$. The following
+four profiles cannot all be saturated in every order:
+\[
+ (k,k,c),\quad(c,c,d-2c),\quad
+ (k,h,d-k-h),\quad(k,h',d-k-h').
+\]
+Here and below a displayed profile is required to have
+nonnegative entries summing to $d$.
+\end{lemma}
+\begin{proof}
+If $G(k)$ is constant, the first profile forces it to be all
+ones and $G(c)$ all zeros. The second is then impossible.
+So $G(k)$ contains both digits.
+
+If $A,B,C$ are saturated, swapping $A,B$ while keeping the
+third letter fixed shows $A_i-B_i=A_j-B_j$ for all $i,j$.
+When $A$ contains both digits and $B$ is binary the common
+difference must vanish. The first, third and fourth profiles
+therefore give
+\[
+                G(c)=G(k)=G(h)=G(h').
+\]
+The common row has sum two by the first profile. Take distinct
+letters at which it is one: the complementary-count inequality
+for $h,h'$ fails.
+\end{proof}

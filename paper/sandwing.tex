@@ -1,0 +1,27 @@
+\clearpage
+\section{The three canonical choices at a point}\label{app:sandwing}
+
+For a point $x$ and label $a$, form $B(a,x)$ by putting the side
+$\{a\}$ wherever $x$ has letter $a$, and the side $P_a$
+elsewhere. Let $n_a(x)$ be the number of $a$'s in $x$.
+Define $g_a(r)$ as the multiplicity of the \emph{one} box with
+$r$ copies of $\{a\}$ followed by $d-r$ copies of $P_a$.
+
+\begin{lemma}\label{lem:sandwing}
+The box $B(a,x)$ contains $x$. Every canonical box containing
+$x$ is of this form, and for $d>0$ these three choices are
+distinct. In an invariant list the multiplicity of $B(a,x)$
+is $g_a(n_a(x))$.
+\end{lemma}
+\begin{proof}
+Of the two sides with label $a$ exactly one contains the
+letter at a given position. Thus every choice is forced.
+The label can be recovered from the very first side when
+$d>0$. Moving the singleton sides to the front preserves the
+histogram and hence the multiplicity.
+\end{proof}
+
+In particular $g_a(0)$ is the multiplicity of the all-pair box
+$P_a^d$ and $g_a(d)$ is that of the single point $t_a$.
+There is no binomial coefficient in either the definition of
+$g_a$ or the contribution at a fixed point.

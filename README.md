@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[坐标置换不变时的精确解](Ternary/WaterdoveOptimum.lean)**：对所有 $d≥6$，要求覆盖作为多重集在任意坐标置换下不变时，最少盒数恰为 $2^{d+1}$。若没有单色点盒，[更强的下界](Ternary/CloudlarkBarrier.lean) 为 $10m≥(15+8·3^{\lfloor d/12\rfloor})2^d$。关键是[同一计数类不能复用见证](paper/cloudwing.tex) 和[四种计数轨道的矛盾](paper/dodo.tex)。这是一个特殊类的精确结果；平均任意覆盖可能产生非整数重数，不能去掉对称性假设。
+
 **[同标记盒与薄盒的精确极值](Ternary/GliderwingSharp.lean)**：在同一套字母编号下，单元素侧标记其唯一字母，双元素侧标记它缺的字母。若每个盒子要么各侧标记都相同，要么至多有一个双元素侧，则每个 $d≥1$ 的最小盒数恰为 $3·2^{d-1}$。[三个二元面与三个角点](paper/rustywing.tex) 还给出[一般覆盖的亏损门槛](Ternary/NightbirdBalance.lean)：若盒数小于 $2^d$，在任何编号下总亏损都至少为 $2·2^d+4$。尚不能保证存在低亏损编号。
 
 **[任意维上界：相对超额降至平方根倒数](Ternary/JackbirdUpper.lean)**：对每个 $d≥1$ 都有 $f(d)≤(1+125/\sqrt d)2^d$。[两个余数](paper/harlequin.tex) 使整组树的[预留格不相交](Ternary/QueenbirdOrigins.lean)。由此得到的构造在 $d≥2^{26}$ 时[严格优于全部旧循环方案](Ternary/LongtailedCompare.lean)，即使旧方案允许逐步改变宽度。另有[七轴实例](paper/woodnymph.tex)和[逐点验证](scripts/recheck.py)。这是上界，原猜想的任意维下界仍未解决。
@@ -85,6 +87,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 六维起完全坐标对称情形的精确解（[附录 ZN](paper/waterdove.tex)）
+
+如果作为多重集的覆盖在所有坐标置换下不变，最少盒数恰为 $2^{d+1}$。[上界构造](Ternary/WaterdoveOrbit.lean) 用任意两份固定标记的二分划，允许两份相同。[精确极值定理](Ternary/WaterdoveOptimum.lean) 不能通过简单平均推广到一般覆盖，因为平均可能产生非整数重数。
+
+## 对称覆盖的下界与避开单色点盒的代价（[附录 ZM](paper/cloudlark.tex)）
+
+每个 $d\ge6$ 的坐标置换不变双覆盖都有 [至少 $2\cdot2^d$ 个盒子](Ternary/CloudlarkLower.lean)。若单色点盒至多一个，则[更强的下界](Ternary/CloudlarkBarrier.lean) 为 $10m\ge (15+8\cdot3^{\lfloor d/12\rfloor})2^d$。少于 $2\cdot2^d+d$ 个盒子时，单色点盒恰有两次出现。
+
+## 十二步递推给出四个大计数类（[附录 ZL](paper/ladybird.tex)）
+
+[初始十二个维数](Ternary/LadybirdTwelve.lean) 由内核直接计算。每增加十二个坐标，四个计数类的词数都[至少乘以 12,288](Ternary/LadybirdProfiles.lean)，从而多得到 $3^{\lfloor d/12\rfloor}$ 因子。
+
+## 四个计数类的共同门槛（[附录 ZK](paper/goldwing.tex)）
+
+[拼接不等式](Ternary/GoldwingCount.lean) 给出词数的乘法下界。若单色点盒至多一个，则[特殊盒至少要有四个计数类中最小的词数](Ternary/GoldwingJoint.lean)，不假设四类见证彼此不相交。
+
+## 固定计数的无重复词表（[附录 ZJ](paper/stonebird.tex)）
+
+[按首字母递推](Ternary/StonebirdWords.lean) 生成指定计数的词；[无重复性](Ternary/StonebirdDistinct.lean) 保证该列表的长度可以用于见证计数。
+
+## 四种计数轨道不能同时取等（[附录 ZI](paper/dodo.tex)）
+
+从双色词得到[互补次数不等式](Ternary/DodoRows.lean)。混合的二进制重数行一旦与另一个次数行在全部排列下共同取等，两行就必须相同。[四轨道矛盾](Ternary/DodoObstruction.lean) 将这种相等传递到一对互补次数上。
+
+## 单色点盒至多一个时的取等门槛（[附录 ZH](paper/blossomwing.tex)）
+
+在五维及以上的置换不变覆盖中，若单色点盒至多一个，则[三种常值双元素盒各恰有一个](Ternary/BlossomwingCorners.lean)，且没有单色点盒。只要三色均有、至少两色重复且具有该计数的词比特殊盒还多，[同标记盒已占满两次覆盖](Ternary/BlossomwingThreshold.lean)。
+
+## 同一有序计数中的见证不可复用（[附录 ZG](paper/cloudwing.tex)）
+
+两个不同的词若字母计数逐项相等，就不能只相差一个位置。因此，[至多一个双元素侧的盒](Ternary/CloudwingThin.lean) 不能在该计数的两个词处重复补缺。[逐次移除见证](Ternary/CloudwingDistinct.lean) 给出所需特殊盒的下界。
+
+## 两类字母计数的刚性（[附录 ZF](paper/dryad.tex)）
+
+结合[命中不等式](Ternary/DryadHistogram.lean) 与盒形分类可知，单色点仅由同标记盒覆盖；若三色都有且至少两色各出现两次，则[任何非同标记命中盒](Ternary/DryadRich.lean) 都必须具备全部三种单元素侧。
+
+## 缺额必须由实际盒子填补（[附录 ZE](paper/windhover.tex)）
+
+[三个标记的贡献](Ternary/WindhoverTest.lean) 之和不超过二。只要一个有序字母计数出现缺额，每个具有该计数的实际点都需要一个[非同标记盒](Ternary/WindhoverScore.lean)。
+
+## 规范盒在一个点上的重数（[附录 ZD](paper/sandwing.tex)）
+
+固定标记和实际点后，[恰有一个可能的同标记盒](Ternary/SandwingPaint.lean)。在置换不变的覆盖中，[出现重数](Ternary/SandwingOrder.lean) 仅取决于这个点有几次命中该标记，而不是整个轨道的大小。
+
+## 五维起对称覆盖的盒形限制（[附录 ZC](paper/rosetail.tex)）
+
+若覆盖作为多重集在任意坐标置换下不变，[重复双元素侧](Ternary/RosetailOverlap.lean) 强制所有标记相同。[盒形分类](Ternary/RosetailShapes.lean) 进一步表明，非同标记盒至多有一个双元素侧，且与其相交的单元素侧各至多出现一次。
+
+## 同一盒内的三位置轮换（[附录 ZB](paper/emutail.tex)）
+
+若覆盖在坐标置换下不变，同一盒中有公共字母的三条侧必须完全相同。否则，[三次轮换](Ternary/EmutailRotate.lean) 产生三个不同的盒，命中同一个实际点。[重数限制](Ternary/EmutailExtract.lean) 由此得到。
 
 ## 同标记盒的精确极值（[附录 ZA](paper/gliderwing.tex)）
 
@@ -3931,7 +3985,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18536 个声明的公理依赖。15749 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，600 个仅用 `propext` 和 `Quot.sound`，246 个仅用 `propext` 和 `Classical.choice`，1242 个仅用 `propext`，12 个仅用 `Quot.sound`，687 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18640 个声明的公理依赖。15827 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，607 个仅用 `propext` 和 `Quot.sound`，250 个仅用 `propext` 和 `Classical.choice`，1251 个仅用 `propext`，12 个仅用 `Quot.sound`，693 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -3958,6 +4012,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ZN](paper/waterdove.tex) verifies [partition multiplicities](Ternary/WaterdoveOrbit.lean) and [the exact invariant minimum](Ternary/WaterdoveOptimum.lean).
+
+[Appendix ZM](paper/cloudlark.tex) proves [an exponential penalty](Ternary/CloudlarkBarrier.lean) and [the lower bound with a near-minimum corner condition](Ternary/CloudlarkLower.lean).
+
+[Appendix ZL](paper/ladybird.tex) uses [twelve finite checks](Ternary/LadybirdTwelve.lean) and [an induction in blocks of twelve](Ternary/LadybirdProfiles.lean).
+
+[Appendix ZK](paper/goldwing.tex) proves [concatenation](Ternary/GoldwingCount.lean) and [the simultaneous threshold](Ternary/GoldwingJoint.lean).
+
+[Appendix ZJ](paper/stonebird.tex) builds [profile lists](Ternary/StonebirdWords.lean) and proves [distinctness and the saturation test](Ternary/StonebirdDistinct.lean).
+
+[Appendix ZI](paper/dodo.tex) uses [complementary counts](Ternary/DodoRows.lean) to [exclude four simultaneous profile orbits](Ternary/DodoObstruction.lean).
+
+[Appendix ZH](paper/blossomwing.tex) derives [corner frequencies](Ternary/BlossomwingCorners.lean) and [a saturation threshold](Ternary/BlossomwingThreshold.lean).
+
+[Appendix ZG](paper/cloudwing.tex) proves [injectivity at thin boxes](Ternary/CloudwingThin.lean) and [the distinct witness count](Ternary/CloudwingDistinct.lean).
+
+[Appendix ZF](paper/dryad.tex) uses [letter counts at actual hits](Ternary/DryadHistogram.lean) for [two rigid kinds of profile](Ternary/DryadRich.lean).
+
+[Appendix ZE](paper/windhover.tex) counts [canonical hits](Ternary/WindhoverTest.lean) and [produces a witness at a deficient point](Ternary/WindhoverScore.lean).
+
+[Appendix ZD](paper/sandwing.tex) proves [uniqueness at a given label](Ternary/SandwingPaint.lean) and [the frequency formula](Ternary/SandwingOrder.lean).
+
+[Appendix ZC](paper/rosetail.tex) uses [overlapping side types](Ternary/RosetailOverlap.lean) to [classify box shapes](Ternary/RosetailShapes.lean).
+
+[Appendix ZB](paper/emutail.tex) excludes a [three-box collision](Ternary/EmutailRotate.lean) and [extracts the side restrictions](Ternary/EmutailExtract.lean).
 
 [Appendix ZA](paper/gliderwing.tex) constructs [binary partitions](Ternary/GliderwingCuts.lean) and [a sharp example](Ternary/GliderwingSharp.lean).
 

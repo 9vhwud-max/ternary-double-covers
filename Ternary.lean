@@ -747,10 +747,36 @@ import Ternary.AmberwingTips
 import Ternary.GreenbrowThin
 import Ternary.NightbirdBalance
 import Ternary.GliderwingSharp
+import Ternary.EmutailExtract
+import Ternary.RosetailShapes
+import Ternary.SandwingOrder
+import Ternary.WindhoverScore
+import Ternary.DryadRich
+import Ternary.CloudwingDistinct
+import Ternary.BlossomwingThreshold
+import Ternary.DodoObstruction
+import Ternary.StonebirdDistinct
+import Ternary.GoldwingJoint
+import Ternary.LadybirdProfiles
+import Ternary.CloudlarkLower
+import Ternary.WaterdoveOptimum
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Waterdove.optimum`: all six pairs of invariant partitions through dimension six
+* `Ternary.Cloudlark.close_corners`: integer corner gaps through dimension 199
+* `Ternary.Ladybird.profiles`: independent multinomial and growth checks through base dimension 120
+* `Ternary.Goldwing.four`: all pairs of profiles of lengths at most six
+* `Ternary.Stonebird.equation`: first-letter counts against all words through dimension eight
+* `Ternary.Dodo.obstruction`: all 512 binary row triples and their saturation constraints
+* `Ternary.Blossomwing.rich_eq`: unique corner solution under the strict budget
+* `Ternary.Cloudwing.at_most_once`: all one-letter changes through dimension six
+* `Ternary.Dryad.rich`: rigid profiles on admissible shapes through dimension nine
+* `Ternary.Windhover.saturated`: canonical membership indicators through dimension four
+* `Ternary.Sandwing.frequency`: canonical choices at all words through dimension six
+* `Ternary.Rosetail.shape`: invariant shape restrictions on all histograms in dimensions five through ten
+* `Ternary.Emutail.third_side`: three-position collisions over the six side types
 * `Ternary.Gliderwing.sharp`: sharp constructions checked point by point through dimension seven
 * `Ternary.Nightbird.counter`: pointwise surplus and defect tests through dimension five
 * `Ternary.Greenbrow.simple_safe`: canonical or thin inequality through dimension five

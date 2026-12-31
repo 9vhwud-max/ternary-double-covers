@@ -1,0 +1,28 @@
+\clearpage
+\section{A shortage is witnessed by an actual box}\label{app:windhover}
+
+Give a point $x$ the score
+\[
+           S(x)=g_0(n_0(x))+g_1(n_1(x))+g_2(n_2(x)).
+\]
+This depends only on the ordered letter histogram, not on the
+positions of the letters.
+
+\begin{lemma}\label{lem:windhover}
+For $d\ge1$ in a permutation-invariant exact double cover,
+$S(x)\le2$. If $S(x)<2$, some noncanonical box in the list
+contains $x$. In particular $S(x)=2$ whenever all boxes
+containing $x$ are canonical.
+\end{lemma}
+\begin{proof}
+For each box occurrence sum the three indicators of equality
+with $B(a,x)$ over $a$. By Lemma~\ref{lem:sandwing}, this is
+zero or one and is at most the actual hit indicator.
+Summing gives the score on the left and two on the right.
+Strict inequality requires an occurrence with a strict local
+inequality, which is necessarily a noncanonical hit.
+\end{proof}
+
+The witness is required at \emph{every} word of a deficient
+histogram. We next restrict the possible use of one witness
+at two different words of that histogram.

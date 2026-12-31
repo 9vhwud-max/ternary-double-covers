@@ -1,0 +1,31 @@
+\clearpage
+\section{Three positions in the same box}\label{app:emutail}
+
+Assume now that the multiset of boxes is invariant under all
+permutations of the coordinates. We first record a restriction
+which uses only the occurrence of the permuted boxes, not equality
+of their multiplicities.
+
+\begin{lemma}\label{lem:emutail}
+If three different positions of one box have a letter in
+common, the three sides are identical. In particular, if two
+distinct side types both occur and intersect, each occurs
+exactly once. No third side can contain a letter they share.
+\end{lemma}
+\begin{proof}
+Bring the three positions to the front and denote the sides by
+$A,B,C$. If $A\ne B$, the following three boxes are distinct:
+\[
+  (A,B,C,R),\qquad (B,C,A,R),\qquad (C,A,B,R),
+\]
+where $R$ is the unchanged list of all remaining sides. Each
+box occurs in the cover. Use the common letter three times and
+complete arbitrarily within $R$. The resulting point has
+multiplicity at least three, a contradiction. Reorder the sides
+to put any distinct two first. The two further assertions follow
+by using a second copy or a third side as the remaining entry.
+\end{proof}
+
+The argument is about positions in a single box. It does not
+assert that permuting axes separately in the different boxes
+preserves an arbitrary cover.

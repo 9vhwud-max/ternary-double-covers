@@ -1,0 +1,30 @@
+\clearpage
+\section{A penalty for avoiding monochromatic point boxes}\label{app:cloudlark}
+
+\begin{theorem}\label{thm:cloudlark}
+Let $d\ge6$. Every permutation-invariant exact double cover
+has $m\ge2T$. If it has at most one monochromatic point box,
+then
+\[
+  5s\ge 4T\,3^{\lfloor d/12\rfloor},\qquad
+  10m\ge15T+8T\,3^{\lfloor d/12\rfloor}.
+\]
+Further, $m<2T+d$ forces exactly two monochromatic point
+occurrences, counting multiplicity.
+\end{theorem}
+\begin{proof}
+If $p\le1$, apply the joint threshold in
+Appendix~\ref{app:goldwing} to the four profiles in
+Lemma~\ref{lem:ladybird}. This proves the first inequality;
+substitution in $6T+Tp+4s\le4m$ proves the second. In particular
+$m\ge23T/10>2T+d$, since $8d\le T$ for $d\ge6$
+by induction.
+
+If $p\ge2$, the same face bound gives $m\ge2T$ directly.
+If $p\ge3$, it even gives $4m\ge9T$, precluding $m<2T+d$.
+Together these cases give the claims.
+\end{proof}
+
+The penalty is for forbidding the three specified monochromatic
+point boxes, not for a scarcity of arbitrary small boxes. It is
+conditional on permutation invariance.

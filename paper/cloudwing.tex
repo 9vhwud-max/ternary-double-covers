@@ -1,0 +1,26 @@
+\clearpage
+\section{Distinct witnesses within one histogram}\label{app:cloudwing}
+
+Let $X$ be any set of words of one fixed ordered histogram.
+Different permutations of the histogram parameters need not
+be combined.
+
+\begin{lemma}\label{lem:cloudwing}
+A thin box contains at most one word of $X$. If every word
+of $X$ belongs to at least one special thin box in a given
+list, then the number of special occurrences is at least $|X|$.
+\end{lemma}
+\begin{proof}
+Two words in a thin box agree off at most one position.
+Changing just one letter changes its count; the ordered
+histogram rules this out. Now take any word of $X$ and remove
+one special thin occurrence witnessing its membership. All
+remaining words retain witnesses. Induction proves the count,
+without assuming distinctness of the original list of boxes.
+\end{proof}
+
+For the covers of Lemma~\ref{lem:rosetail}, if a rich profile
+has score less than two, Lemmas~\ref{lem:windhover}
+and~\ref{lem:dryad} supply the hypotheses. Reuse of the
+same box across two \emph{different} histograms is not excluded;
+we will always apply the estimate separately.

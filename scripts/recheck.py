@@ -1436,6 +1436,177 @@ def _line_grid():
         return t
     return sheets,score
 
+def waterdove():
+    from itertools import product,combinations_with_replacement
+    from collections import Counter
+    for d in range(1,7):
+        for a,b in combinations_with_replacement((1,2,4),2):
+            L=[B for i in (a,b) for B in product((i,7-i),repeat=d)]
+            c=Counter(L)
+            assert len(L)==2**(d+1)
+            for B,k in c.items():
+                for j in range(d-1):
+                    assert c[B[:j]+(B[j+1],B[j])+B[j+2:]]==k
+            for x in product((1,2,4),repeat=d):
+                assert sum(all(s&v for s,v in zip(B,x)) for B in L)==2
+    print("Appendix ZN: all six pairs of invariant partitions through dimension six")
+
+
+def cloudlark():
+    for d in range(6,200):
+        T=2**d
+        assert 8*d<=T
+        assert 15*T+8*T*3**(d//12)>10*(2*T+d)
+        assert 9*T>4*(2*T+d)
+    print("Appendix ZM: integer corner gaps through dimension 199")
+
+
+def ladybird():
+    from math import factorial
+    def counts(d):
+        a=(d+1)//3
+        b=d-2*a
+        h=d//2
+        for i,j in ((a,a),(b,b),(a,h),(a,d-h)):
+            k=d-i-j
+            u=sorted((i,j,k))
+            assert u[0]>0 and u[1]>1
+            M=factorial(d)//(factorial(i)*factorial(j)*factorial(k))
+            assert 5*M>=4*2**d*3**(d//12)
+            yield M
+    assert [min(counts(d)) for d in range(6,18)]==[60,105,280,504,2520,2310,13860,25740,72072,135135,720720,680680]
+    for d in range(6,121):
+        for m,n in zip(counts(d),counts(d+12)):
+            assert m*12288<=n
+    print("Appendix ZL: independent multinomial and growth checks through base dimension 120")
+
+
+def goldwing():
+    from math import factorial
+    def M(t):
+        i,j,k=t
+        return factorial(i+j+k)//(factorial(i)*factorial(j)*factorial(k))
+    Q=[(i,j,k) for i in range(7) for j in range(7-i) for k in range(7-i-j)]
+    for a in Q:
+        for b in Q:
+            assert M(a)*M(b)<=M(tuple(i+j for i,j in zip(a,b)))
+    print("Appendix ZK: all pairs of profiles of lengths at most six")
+
+
+def stonebird():
+    from itertools import product
+    from collections import Counter
+    counts={(0,0,0):1}
+    for d in range(9):
+        observed=Counter(tuple(x.count(i) for i in range(3)) for x in product(range(3),repeat=d))
+        assert counts==observed
+        nxt=Counter()
+        for p,n in counts.items():
+            for i in range(3):
+                nxt[tuple(c+int(j==i) for j,c in enumerate(p))]+=n
+        counts=nxt
+    print("Appendix ZJ: first-letter counts against all words through dimension eight")
+
+
+def dodo():
+    from itertools import product,permutations
+    rows=list(product(range(2),repeat=3))
+    def sat(a,b,c):
+        return all(p[0][0]+p[1][1]+p[2][2]==2 for p in permutations((a,b,c)))
+    for a,b,c in product(rows,repeat=3):
+        if sat(a,b,c) and len(set(a))==2: assert a==b
+        if sat(a,a,b) and sat(b,b,c):
+            assert len(set(a))==2 and sum(a)==2 and a==b
+            assert any(a[i]+a[j]>1 for i,j in permutations(range(3),2))
+    print("Appendix ZI: all 512 binary row triples and their saturation constraints")
+
+
+def blossomwing():
+    from itertools import product
+    solutions=[]
+    for p0,p1,p2,v0,v1,v2 in product(range(3),repeat=6):
+        if p0+p1+p2<2 and p0+v1+v2==p1+v0+v2==p2+v0+v1==2:
+            solutions.append((p0,p1,p2,v0,v1,v2))
+    assert solutions==[(0,0,0,1,1,1)]
+    print("Appendix ZH: unique corner solution under the strict budget")
+
+
+def cloudwing():
+    from itertools import product
+    for d in range(1,7):
+        for x in product(range(3),repeat=d):
+            for j in range(d):
+                for a in range(3):
+                    if a!=x[j]:
+                        y=x[:j]+(a,)+x[j+1:]
+                        assert y.count(a)==x.count(a)+1
+    print("Appendix ZG: all one-letter changes through dimension six")
+
+
+def dryad():
+    from itertools import product,combinations_with_replacement
+    for d in range(5,10):
+        for B in combinations_with_replacement(range(1,7),d):
+            if len({min(s,7-s) for s in B})<=1: continue
+            P=[s for s in B if s.bit_count()==2]
+            if len(P)>1 or any(B.count(i)>1 and any(a&i for a in P) for i in (1,2,4)): continue
+            for x in product(*[[i for i in (1,2,4) if a&i] for a in B]):
+                u=sorted(x.count(i) for i in (1,2,4))
+                assert u[-1]<d
+                if u[0] and u[1]>=2:
+                    assert all(i in B for i in (1,2,4))
+    print("Appendix ZF: rigid profiles on admissible shapes through dimension nine")
+
+
+def windhover():
+    from itertools import product
+    for d in range(1,5):
+        for x in product((1,2,4),repeat=d):
+            painted={tuple(i if a==i else 7-i for a in x) for i in (1,2,4)}
+            for B in product(range(1,7),repeat=d):
+                canonical=len({min(s,7-s) for s in B})==1
+                assert (B in painted)==(canonical and all(s&a for s,a in zip(B,x)))
+    print("Appendix ZE: canonical membership indicators through dimension four")
+
+
+def sandwing():
+    from itertools import product
+    for d in range(1,7):
+        for x in product((1,2,4),repeat=d):
+            L=[tuple(i if a==i else 7-i for a in x) for i in (1,2,4)]
+            assert len(set(L))==3
+            for i,B in zip((1,2,4),L):
+                assert B.count(i)==x.count(i)
+                assert all(s&a for s,a in zip(B,x))
+    print("Appendix ZD: canonical choices at all words through dimension six")
+
+
+def rosetail():
+    from itertools import combinations_with_replacement,combinations
+    for d in range(5,11):
+        for B in combinations_with_replacement(range(1,7),d):
+            if any(a&b&c and not a==b==c for a,b,c in combinations(B,3)):
+                continue
+            tags={min(s,7-s) for s in B}
+            if len(tags)>1:
+                P=[s for s in B if s.bit_count()==2]
+                assert len(P)<=1
+                if P:
+                    assert all(B.count(i)<=1 for i in (1,2,4) if i&P[0])
+    print("Appendix ZC: invariant shape restrictions on all histograms in dimensions five through ten")
+
+
+def emutail():
+    from itertools import product
+    for a,b,c in product(range(1,7),repeat=3):
+        if a!=b and a&b&c:
+            orbit={(a,b,c),(b,c,a),(c,a,b)}
+            assert len(orbit)==3
+            i=(a&b&c)&-(a&b&c)
+            assert all(all(s&i for s in B) for B in orbit)
+    print("Appendix ZB: three-position collisions over the six side types")
+
+
 def gliderwing():
     from itertools import product
     for d in range(1,8):
@@ -17915,6 +18086,19 @@ if __name__ == "__main__":
     greenbrow()
     nightbird()
     gliderwing()
+    emutail()
+    rosetail()
+    sandwing()
+    windhover()
+    dryad()
+    cloudwing()
+    blossomwing()
+    dodo()
+    stonebird()
+    goldwing()
+    ladybird()
+    cloudlark()
+    waterdove()
     linnet()
     kestrel()
     sora()

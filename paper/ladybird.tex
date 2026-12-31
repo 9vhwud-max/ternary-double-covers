@@ -1,0 +1,40 @@
+\clearpage
+\section{Four large profiles in every dimension from six}\label{app:ladybird}
+
+For $d\ge6$ set
+\[
+ a=\lfloor (d+1)/3\rfloor,\quad b=d-2a,\quad c=d-2b,\qquad
+ h=\lfloor d/2\rfloor,\quad j=d-h.
+\]
+Put $e=d-a-h$ and $f=d-a-j$.
+
+\begin{lemma}\label{lem:ladybird}
+The four profiles
+$(a,a,b),(b,b,c),(a,h,e),(a,j,f)$ are rich and valid, and
+each satisfies
+\[
+                5M_d\ \ge\ 4\cdot 2^d\,3^{\lfloor d/12\rfloor}.
+\]
+\end{lemma}
+\begin{proof}
+For $6\le d\le17$ the minima of the four counts, obtained
+by the first-letter recurrence, are as follows.
+\[
+\begin{array}{c|rrrrrr}
+d&6&7&8&9&10&11\\\hline
+\min M_d&60&105&280&504&2520&2310\\[2pt]
+d&12&13&14&15&16&17\\\hline
+\min M_d&13860&25740&72072&135135&720720&680680
+\end{array}
+\]
+The richness and bounds in these twelve cases are checked by
+kernel reduction. Increasing $d$ by twelve adds $(4,4,4)$ to
+the first two profiles and $(4,6,2)$ to the last two.
+Both operations preserve richness. Their respective counts are
+$34650$ and $13860$, each at least $12288=3\cdot2^{12}$.
+Lemma~\ref{lem:goldwing} proves the induction step.
+\end{proof}
+
+The extra power of three is not needed just to exceed $T/2$.
+It will give a separate bound when monochromatic point boxes
+are absent.

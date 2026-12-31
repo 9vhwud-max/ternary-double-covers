@@ -1,0 +1,29 @@
+\clearpage
+\section{Possible shapes of invariant boxes}\label{app:rosetail}
+
+\begin{lemma}\label{lem:rosetail}
+Let $d\ge5$. In a permutation-invariant exact double cover,
+every box is canonical or has at most one pair side.
+In the latter case, if there is a pair $P_a$, each type of
+singleton $\{i\}$ with $i\ne a$ occurs at most once.
+\end{lemma}
+\begin{proof}
+Two different pair types always intersect. A singleton of
+label different from $a$ intersects $P_a$. By
+Lemma~\ref{lem:emutail}, repeating any pair type therefore
+forces the whole box to be canonical. The stated restriction
+on singletons follows from the same lemma.
+
+Suppose now that no pair type is repeated. If two distinct
+types occur, each singleton type intersects at least one
+of them, so can occur at most once. The singleton at their
+common letter cannot occur at all. If there are just two
+pair types, the number of positions is thus at most $2+2=4$.
+With all three pair types, every singleton is forbidden, giving
+at most three positions. This excludes both cases.
+\end{proof}
+
+It follows from Theorem~\ref{thm:nightbird} that
+$6T+Tp+4s\le4m$ in this setting. To improve the leading term
+we will use equality of the multiplicities within each orbit,
+in addition to the restriction on individual boxes.

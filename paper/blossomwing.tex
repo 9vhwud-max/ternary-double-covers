@@ -1,0 +1,33 @@
+\clearpage
+\section{Thresholds for few monochromatic point boxes}\label{app:blossomwing}
+
+Consider an invariant exact double cover in dimension $d\ge5$.
+Write $S(i,j,k)=g_0(i)+g_1(j)+g_2(k)$ for $i+j+k=d$.
+The face bound gives $Tp+4s<2T$ if $m<2T$; in particular
+$p\le1$ and $2s<T$ in that case. We retain only the first
+condition and use the actual count $s$.
+
+\begin{lemma}\label{lem:blossomwing}
+If $p\le1$, then $g_a(0)=1$ and $g_a(d)=0$ for every
+letter $a$. Also $S(i,j,k)\le2$ for every profile, with equality
+at every rich profile represented by more than $s$ distinct words.
+\end{lemma}
+\begin{proof}
+Since only canonical boxes can cover a monochromatic point,
+the three corner equations are
+\[
+    g_a(d)+\sum_{b\ne a}g_b(0)=2,\qquad a\in\A .
+\]
+Their sum makes $p=\sum_a g_a(d)$ even, so $p=0$. Solving
+gives $g_a(0)=1$ for each $a$.
+
+The upper bound on $S$ follows by taking a word of the specified
+profile in Lemma~\ref{lem:windhover}. If the profile is rich
+and the inequality strict, each word needs a special thin box by
+Lemma~\ref{lem:dryad}. Lemma~\ref{lem:cloudwing} bounds
+the number of words by $s$.
+\end{proof}
+
+No choice of a unique witness for the entire cover is needed.
+In particular the same estimate applies anew to each permutation
+of a rich profile of sufficient size.

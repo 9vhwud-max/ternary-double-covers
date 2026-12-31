@@ -1,0 +1,33 @@
+\clearpage
+\section{Distinct words of a prescribed profile}\label{app:stonebird}
+
+For $i+j+k=d$ write $M_d(i,j,k)$ for the number of words
+with that ordered profile. We only need a certified supply of
+that many different words, not a division by factorials. Set
+$M_0(0,0,0)=1$ and use the recurrence
+\[
+\begin{split}
+ M_{d+1}(i,j,k)={}&[i>0]M_d(i-1,j,k)\\
+                 &+[j>0]M_d(i,j-1,k)\\
+                 &+[k>0]M_d(i,j,k-1).
+\end{split}
+\]
+A summand with a false guard is omitted altogether.
+
+\begin{lemma}\label{lem:stonebird}
+For any valid profile there are at least $M_d(i,j,k)$ distinct
+words with that profile. In the setting of
+Lemma~\ref{lem:blossomwing}, a rich profile with $M_d(i,j,k)>s$
+is saturated at that ordering.
+\end{lemma}
+\begin{proof}
+Start with the list containing just the empty word. For each
+positive count, reduce it by one, generate the corresponding
+list in the previous dimension, and put the chosen letter at
+the front. The three lists are disjoint by their first letters,
+and each is free of repetitions by induction. Lengths add as
+in the displayed recurrence. Apply the threshold lemma.
+\end{proof}
+
+In fact the construction lists all such words, as seen by
+removing the first letter. The lower estimate suffices throughout.

@@ -1,0 +1,32 @@
+\clearpage
+\section{Concatenation and a simultaneous threshold}\label{app:goldwing}
+
+\begin{lemma}\label{lem:goldwing}
+The certified count $M_d$ is invariant under permutations of
+its three arguments. For valid profiles in dimensions $n,d$,
+\[
+ M_{n+d}(i+a,j+b,k+c)\ge M_n(i,j,k)M_d(a,b,c).
+\]
+\end{lemma}
+\begin{proof}
+Swapping adjacent arguments preserves the recurrence after
+reordering its summands. Concatenating two words gives the
+inequality, since the length of the first part is fixed.
+Equivalently, induct on $n$. In each nonzero first-letter
+branch of the first factor, the combined count has the same
+branch available. Apply induction and add the three inequalities.
+\end{proof}
+
+Suppose now $p\le1$. For any four valid rich profiles
+\[
+ (a,a,b),\quad(b,b,c),\quad(a,h,e),\quad(a,j,f)
+             \qquad(h+j=d),
+\]
+the number $s$ of special occurrences satisfies
+\[
+ s\ge\min\{M_d(a,a,b), M_d(b,b,c), M_d(a,h,e), M_d(a,j,f)\}.
+\]
+Indeed, otherwise every ordering of all four profiles exceeds
+the saturation threshold, contradicting Lemma~\ref{lem:dodo}.
+The minimum, not the sum, is used because the deficient profile
+is not known in advance.

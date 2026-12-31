@@ -1,0 +1,33 @@
+\clearpage
+\section{Two kinds of rigid profiles}\label{app:dryad}
+
+Call an ordered triple of counts \emph{rich} if all are
+positive and at least two are at least two. Call a box
+\emph{special} if all three types of singleton sides occur;
+these were counted by $s$ in Theorem~\ref{thm:nightbird}.
+
+\begin{lemma}\label{lem:dryad}
+For $d\ge5$ in an invariant exact double cover:
+\begin{enumerate}
+\item Every box containing a monochromatic point is canonical.
+\item Every noncanonical box containing a point with a rich
+profile is special.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+At any hit $x\in B$ the letter counts satisfy
+$u_i\le n_i(x)$ and $n_i(x)+v_i\le d$. Moreover
+$\sum_i(n_i(x)-u_i)=r$. For a noncanonical box,
+Lemma~\ref{lem:rosetail} gives $r\le1$.
+
+To contain $t_a$ a noncanonical box would have to use at least
+$d-1$ copies of the singleton $\{a\}$. Any pair containing $a$
+can coexist with at most one such copy, so all sides would have
+to be singletons of label $a$, a contradiction.
+
+Now suppose a rich point is hit but some singleton type is absent.
+Its positive count must use the only pair, so is one. The other
+two counts are at least two, supplied entirely by singleton sides.
+At least one of those two singleton types intersects the pair,
+contradicting Lemma~\ref{lem:rosetail}.
+\end{proof}

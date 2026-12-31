@@ -1,0 +1,27 @@
+\clearpage
+\section{The exact permutation-invariant minimum}\label{app:waterdove}
+
+\begin{theorem}\label{thm:waterdove}
+For every $d\ge6$, among exact double covers of the ternary
+cube invariant as multisets under all coordinate permutations,
+the minimum number of boxes is exactly
+\[
+                          2^{d+1}.
+\]
+\end{theorem}
+\begin{proof}
+The lower bound is Theorem~\ref{thm:cloudlark}. For any
+$a\in\A$, denote by $\mathcal P_a$ the partition whose members
+make either choice $\{a\},P_a$ independently in every
+coordinate. A side word occurs exactly once in this partition
+if it has length $d$ and every side has label $a$, and otherwise
+not at all. The condition depends only on its six side counts,
+so the partition is invariant. Taking $\mathcal P_a$ and
+$\mathcal P_b$ together, allowing $a=b$, gives a double cover
+of size $2\cdot2^d$ with the required invariance.
+\end{proof}
+
+The symmetry here belongs to the actual multiset, not to the
+ambient cube. Averaging an arbitrary cover over all permutations
+need not retain integral multiplicities at level two. The result
+therefore does not imply the unrestricted conjecture.

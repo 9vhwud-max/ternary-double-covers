@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 30 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 31 December 2026}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -88,7 +88,9 @@ three, five or seven edges across neighbouring windows.
 This suffices at average degree five, rising to eight
 when no edge between different pair supports shares
 an identical pair side.
-The general conjecture remains open.
+For covers invariant under all coordinate permutations, the
+exact minimum is $2^{d+1}$ for $d\ge6$. The general conjecture
+remains open.
 \end{abstract}
 
 \section{The two thresholds}
@@ -2097,6 +2099,19 @@ Appendix~\ref{app:amberwing} computes the face contributions from the six side c
 Appendix~\ref{app:greenbrow} gives a common local inequality for canonical and thin boxes.
 Appendix~\ref{app:nightbird} bounds the size in terms of face defects and two explicit surplus counts.
 Appendix~\ref{app:gliderwing} attains the lower bound by a canonical construction in every positive dimension.
+Appendix~\ref{app:emutail} excludes a nonconstant triple of sides at a common letter by cyclic rotation.
+Appendix~\ref{app:rosetail} classifies the possible box shapes under permutation invariance for dimension at least five.
+Appendix~\ref{app:sandwing} identifies the three canonical choices at a point and their multiplicities.
+Appendix~\ref{app:windhover} turns a shortage in three canonical frequencies into a noncanonical hit.
+Appendix~\ref{app:dryad} identifies the compulsory types of hits at monochromatic and rich profiles.
+Appendix~\ref{app:cloudwing} rules out reusing a thin box at distinct words of the same ordered profile.
+Appendix~\ref{app:blossomwing} fixes the corner multiplicities and saturates all sufficiently large rich profiles.
+Appendix~\ref{app:dodo} excludes four simultaneous orbits of saturated profiles by binary row rigidity.
+Appendix~\ref{app:stonebird} builds certified lists of distinct words by a first-letter recurrence.
+Appendix~\ref{app:goldwing} combines a concatenation inequality with a simultaneous four-profile threshold.
+Appendix~\ref{app:ladybird} proves an exponentially growing profile size by an induction with twelve initial cases.
+Appendix~\ref{app:cloudlark} proves the invariant lower bound and an exponential penalty for avoiding the three monochromatic point boxes.
+Appendix~\ref{app:waterdove} attains the exact permutation-invariant minimum in every dimension at least six.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2384,5 +2399,18 @@ Appendix~\ref{app:gliderwing} attains the lower bound by a canonical constructio
 \renewcommand{\thesection}{Z\Alph{section}}
 \renewcommand{\theHsection}{extZ.\arabic{section}}
 \input{gliderwing.tex}
+\input{emutail.tex}
+\input{rosetail.tex}
+\input{sandwing.tex}
+\input{windhover.tex}
+\input{dryad.tex}
+\input{cloudwing.tex}
+\input{blossomwing.tex}
+\input{dodo.tex}
+\input{stonebird.tex}
+\input{goldwing.tex}
+\input{ladybird.tex}
+\input{cloudlark.tex}
+\input{waterdove.tex}
 \input{verification.tex}
 \end{document}
