@@ -269,6 +269,15 @@ gives a quadratic bound on the distinct joint contacts
 of two families (Theorem~\ref{thm:traceexchange}) and
 a common-gap bound in the original model
 (Theorem~\ref{thm:tracemarginal}).
+\par\noindent\textbf{An unrestricted support estimate.}
+For every nonempty ternary point set $X$, twice the
+number of even-star windows meeting $X$ oddly is at least
+$2^n(1+\dim Z(X))$ (Theorem~\ref{thm:ibisstrict}).
+Here $Z(X)$ is the space of line-even binary fields
+supported in $X$. This statement is independent of
+coverings. Its proof compares the two star parities
+with the observation rank of the complement
+(Theorem~\ref{thm:ibisproper}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2691,6 +2700,31 @@ Appendix~\ref{app:traceoracle} bounds each column by two and retains unused capa
 Appendix~\ref{app:tracetwin} tracks two pairs of owners at once and lower bounds every sealed row.
 Appendix~\ref{app:traceexchange} prices a compressed list of joint contacts and imposes both directional inequalities.
 Appendix~\ref{app:tracemarginal} relates two residual ranks to common missed points and forces a full rank in the absence of gaps.
+Appendix~\ref{app:ibisregion} allows arbitrary binary regions and defines rank by basis size.
+Appendix~\ref{app:ibisprice} compares rank with independent and determining lists and detects rank loss by a field.
+Appendix~\ref{app:ibisorder} compares the two sets with their union and rules out simultaneous rank loss in a cover.
+Appendix~\ref{app:ibisaugment} extends any fixed free tail to a basis of a union.
+Appendix~\ref{app:ibisunion} glues two lists at their common tail and proves the three-set rank inequality.
+Appendix~\ref{app:ibiscarry} commutes tail restriction with coordinate updates and lifts a field to two layers.
+Appendix~\ref{app:ibishead} allows a different head on each query and retains independent witnesses on a fixed layer.
+Appendix~\ref{app:ibislift} chooses a layer where each point occurs and prices a slice together with the other union.
+Appendix~\ref{app:ibisthree} defines the actual and parity projections and controls their ranks with all three slices.
+Appendix~\ref{app:ibisrange} forces every pair union to span and gains one unit at a full parity projection.
+Appendix~\ref{app:ibisslice} tracks complementary slices and the effect on the parity projection.
+Appendix~\ref{app:ibiswide} uses the four-branch weight recurrence and evaluates both endpoints.
+Appendix~\ref{app:ibissettle} reads individual ternary windows and moves a star to the projected data.
+Appendix~\ref{app:ibiswindow} enumerates the four possible window heads and sums their exact charges.
+Appendix~\ref{app:ibiscount} checks distinct windows and recovers the recursive weights.
+Appendix~\ref{app:ibisparity} compares individual parity bits and sums over either class separately.
+Appendix~\ref{app:ibiscomplement} partitions the window totals and reserves one unit in the odd ceiling.
+Appendix~\ref{app:ibisnonzero} finds a nonempty ordinary slice and splits according to a second one.
+Appendix~\ref{app:ibisminimum} bounds both minimum weights and saves a unit off the whole cube.
+Appendix~\ref{app:ibislimit} records the two target inequalities and scales the available gains.
+Appendix~\ref{app:ibisjoint} settles the ordinary cases and pays for the exceptional even contribution in the odd sum.
+Appendix~\ref{app:ibislayers} allows only one full layer below full rank and uses the union budget on the odd term.
+Appendix~\ref{app:ibisproper} closes the even induction and proves three rank bounds for arbitrary regions.
+Appendix~\ref{app:ibisfour} identifies independence over a complementary basis and exhibits a supported basis.
+Appendix~\ref{app:ibisstrict} duals the two star-parity estimates and obtains a strict integer obstruction.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3438,5 +3472,33 @@ Appendix~\ref{app:tracemarginal} relates two residual ranks to common missed poi
 \input{tracetwin.tex}
 \input{traceexchange.tex}
 \input{tracemarginal.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AP\Alph{section}}
+\renewcommand{\theHsection}{extAP.\arabic{section}}
+\input{ibisregion.tex}
+\input{ibisprice.tex}
+\input{ibisorder.tex}
+\input{ibisaugment.tex}
+\input{ibisunion.tex}
+\input{ibiscarry.tex}
+\input{ibishead.tex}
+\input{ibislift.tex}
+\input{ibisthree.tex}
+\input{ibisrange.tex}
+\input{ibisslice.tex}
+\input{ibiswide.tex}
+\input{ibissettle.tex}
+\input{ibiswindow.tex}
+\input{ibiscount.tex}
+\input{ibisparity.tex}
+\input{ibiscomplement.tex}
+\input{ibisnonzero.tex}
+\input{ibisminimum.tex}
+\input{ibislimit.tex}
+\input{ibisjoint.tex}
+\input{ibislayers.tex}
+\input{ibisproper.tex}
+\input{ibisfour.tex}
+\input{ibisstrict.tex}
 \input{verification.tex}
 \end{document}

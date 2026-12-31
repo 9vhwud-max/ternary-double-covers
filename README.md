@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[不依赖任何覆盖结构的严格支撑不等式](Ternary/IbisStrictIntegral.lean)**：给定非空三元点集 $X$，设 $k$ 为支撑在 $X$ 上的线偶函数空间维数。与 $X$ 交于奇数点的偶星窗口数 $E(X)$ 满足 $2E(X)\ge 2^n(k+1)$。对偶地，任意真子集的[双倍偶星权重和双倍奇星权重均不超过 $2^n$ 乘观测秩](Ternary/IbisProperEstimates.lean)。关键是[三片秩与奇偶投影秩的联合约束](Ternary/IbisThreeCombined.lean)以及[投影取满时的一单位增益](Ternary/IbisRangeStrict.lean)。此处控制的是窗口权重；一般双覆盖的盒数下界仍然开放。
+
 **[任意增量观测的图秩公式](Ternary/TraceAddedExtrema.lean)**：把未封闭的盒子连为一组，每个新增双重点连接它的两个所有者。非空全双元素侧盒族上，外部连同新增点的观测秩恰为 $2^n+1-c$，其中 $c$ 是连通分量数。新增双重点的值[可预测当且仅当两端已连通](Ternary/TraceMarkerCriterion.lean)。[任意全双元素侧测试盒内都能选出一棵生成树](Ternary/TraceResidualTree.lean)。用于两份不同的实际覆盖，若余下列表的秩为 $q,z$，则[共同漏点数至少是 $(2^n-q)(2^n-z)/2$](Ternary/TraceMarginalIntersection.lean)，甚至[把相同两对所有者的接触只计一次也有二次下界](Ternary/TraceExchangeSymmetry.lean)。
 
 **[原始盒数缺口的精确观测公式](Ternary/TraceRankOriginal.lean)**：从任意精确双覆盖分出全部全双元素侧盒，余下列表为 $R$。设 $u$ 为碰到剩余并集的分出盒数，$\delta$ 在分出族非空且 $u=0$ 时为一，否则为零。在三元线上异或为零的函数中，确定剩余并集所需的[最少点读数](Ternary/TraceVolumeExact.lean)为 $q$。则 $m+q=2^n+|R|+u+\delta$。允许在并集外读取也不能降低最少数；[存在完全在并集内的独立最优方案](Ternary/TraceSpaceMinimum.lean)。[双重区扩大而修正后的封闭盒数不变时，封闭盒并集逐点不变](Ternary/TraceResultHull.lean)。还未证明 $q\le |R|+u+\delta$。
@@ -137,6 +139,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 非空支撑的严格窗口不等式（[附录 APY](paper/ibisstrict.tex)）
+
+[对补集应用秩估计](Ternary/IbisStrictLower.lean)。若 $k$ 是支撑空间维数，则偶星且奇命中的窗口数至少为 $2^{n-1}(k+1)$。[多出的一单位是严格的](Ternary/IbisStrictIntegral.lean)，不能由总窗口权重单独得到。
+
+## 用补集的秩计算支撑空间维数（[附录 APX](paper/ibisfour.tex)）
+
+先选补集的一组基，[在它之前加入观测](Ternary/IbisFourCodimension.lean)。加入项的见证恰为在补集上消失的线偶函数，故[新增项数正是支撑维数](Ternary/IbisFourExtrema.lean)。
+
+## 任意点集的两类窗口权重都受秩约束（[附录 APW](paper/ibisproper.tex)）
+
+[合并偶星归纳的全部情况](Ternary/IbisProperStep.lean)。奇星权重的两倍以及总权重[都不超过 $2^n$ 乘观测秩](Ternary/IbisProperEstimates.lean)，偶星双倍权重只在全空间例外。
+
+## 偶星归纳：满片只可能有一片（[附录 APV](paper/ibislayers.tex)）
+
+[低于满秩时不可能有两个满片](Ternary/IbisLayersOne.lean)。一片取满已让并集满秩，[奇星上限相对并集预算的节省刚好抵消额外费用](Ternary/IbisLayersEven.lean)。
+
+## 奇星归纳：补偿满投影的额外费用（[附录 APU](paper/ibisjoint.tex)）
+
+[通常直接相加](Ternary/IbisJointOrdinary.lean)。若奇偶投影为全空间，[用满秩片的奇星节省，或三片都亏秩时的严格余量](Ternary/IbisJointOdd.lean)。
+
+## 把秩的余量换成整数权重（[附录 APT](paper/ibislimit.tex)）
+
+[偶星与奇星分别定价](Ternary/IbisLimitPrices.lean)，将四项秩约束[乘以同一个切片尺度](Ternary/IbisLimitScale.lean)，避免取整损失。
+
+## 少一个点就能降低偶星上限（[附录 APS](paper/ibisminimum.tex)）
+
+[同时归纳总权重与偶星权重的最小值](Ternary/IbisMinimumNonempty.lean)。取补后得到[真子集的偶星权重上限](Ternary/IbisMinimumProper.lean)。
+
+## 非空集合的切片二择一（[附录 APR](paper/ibisnonzero.tex)）
+
+[一个实际点给出非空切片](Ternary/IbisNonzeroLive.lean)。要么[两个切片都非空](Ternary/IbisNonzeroBranches.lean)，要么唯一非空切片等于奇偶投影。
+
+## 补集总和与奇星上限（[附录 APQ](paper/ibiscomplement.tex)）
+
+[每个窗口只给一侧贡献](Ternary/IbisComplementPartition.lean)。奇星项总量[比满秩对应的价格少一个单位](Ternary/IbisComplementCeiling.lean)。
+
+## 两类权重各自次可加（[附录 APP](paper/ibisparity.tex)）
+
+[异或为一时恰有一项为一](Ternary/IbisParityOdd.lean)，可在任意一类窗口[直接求和](Ternary/IbisParitySum.lean)。
+
+## 窗口统计不带重复（[附录 APO](paper/ibiscount.tex)）
+
+[层间首字母不同，层内尾部不同](Ternary/IbisCountUnique.lean)。对实际列表求和[正好得到递推权重](Ternary/IbisCountWeights.lean)。
+
+## 实际窗口列表与费用（[附录 APN](paper/ibiswindow.tex)）
+
+[在每个尾部之前依次添加四种符号](Ternary/IbisWindowEnumerate.lean)，并证明[费用按分支严格相加](Ternary/IbisWindowCharge.lean)。
+
+## 逐个窗口读取奇偶位（[附录 APM](paper/ibissettle.tex)）
+
+[固定字母取一片，星号取三片之和](Ternary/IbisSettleWindows.lean)，这与把[星号先投影到尾部](Ternary/IbisSettleRead.lean)得到同一个值。
+
+## 把命中奇数点的窗口分为两类（[附录 APL](paper/ibiswide.tex)）
+
+固定首字母取对应片，星号取奇偶投影并[交换两类窗口](Ternary/IbisWideWeights.lean)。由此也[算出空集和全空间的权重](Ternary/IbisWideStep.lean)。
+
+## 取补集与奇偶投影相容（[附录 APK](paper/ibisslice.tex)）
+
+[逐片取补](Ternary/IbisSliceBoolean.lean)后再异或等于[先异或再取补](Ternary/IbisSliceTrace.lean)，因为共三片。
+
+## 奇偶投影为全空间时多出的一单位（[附录 APJ](paper/ibisrange.tex)）
+
+若三片都亏秩，则[任意两片的并集必须满秩](Ternary/IbisRangeComplete.lean)。最大单片秩至少比满秩小一，[由此获得所需的严格余量](Ternary/IbisRangeStrict.lean)。
+
+## 同时计入切片与奇偶投影（[附录 API](paper/ibisthree.tex)）
+
+[奇偶投影包含在实际投影内](Ternary/IbisThreeLayers.lean)。选两次不同的单片下界再合并，[三片与投影的秩之和不超过两倍总秩](Ternary/IbisThreeCombined.lean)。
+
+## 一片的秩加上另两片并集的秩（[附录 APH](paper/ibislift.tex)）
+
+在另两片并集的一组基上[逐点选一个实际出现的层](Ternary/IbisLiftAssign.lean)，再接上第一片的基，得到[整个区域秩的下界](Ternary/IbisLiftPrice.lean)。
+
+## 每个观测都能独立选择首字母（[附录 APG](paper/ibishead.tex)）
+
+前一列表的见证在目标层为零，所以[另外两层可逐点任选](Ternary/IbisHeadVary.lean)。再[接上目标层内的独立列表](Ternary/IbisHeadFree.lean)仍然独立。
+
+## 把线偶函数送到三个切片中的两个（[附录 APF](paper/ibiscarry.tex)）
+
+[删首坐标与尾部更新相容](Ternary/IbisCarrySplit.lean)，所以一片取零、另外两片复制原函数[仍满足线偶性](Ternary/IbisCarryField.lean)。
+
+## 合并时只需支付一次公共部分（[附录 APE](paper/ibisunion.tex)）
+
+两次扩张[共用同一个表尾](Ternary/IbisUnionGlue.lean)，把新增项一起列出即可[推出三集合的秩不等式](Ternary/IbisUnionRank.lean)。
+
+## 固定原有基再扩张（[附录 APD](paper/ibisaugment.tex)）
+
+[保留已有观测作表尾](Ternary/IbisAugmentGreedy.lean)，然后从新增点逆向选取独立项，得到[并集的一组基](Ternary/IbisAugmentBasis.lean)。
+
+## 两个亏秩点集不可能覆盖全空间（[附录 APC](paper/ibisorder.tex)）
+
+若[两点集之并为全空间](Ternary/IbisOrderCover.lean)且同时亏秩，两个非零见证的支撑就会不交，[这与线偶支撑的相交性矛盾](Ternary/IbisOrderIntersection.lean)。
+
+## 亏秩必有非零见证（[附录 APB](paper/ibisprice.tex)）
+
+[任意独立观测给下界，任意确定列表给上界](Ternary/IbisPriceBounds.lean)，全空间秩为 $2^n$。[秩小于它时有非零线偶函数在该集合上全零](Ternary/IbisPriceWhole.lean)。
+
+## 任意点集的二元观测秩（[附录 APA](paper/ibisregion.tex)）
+
+[不要求点集来自某种补全](Ternary/IbisRegionReadings.lean)。通过在点集内筛选独立观测并证明长度唯一，[定义秩](Ternary/IbisRegionBasis.lean)。
 
 ## 两个真实补全的共同缺口（[附录 AOZ](paper/tracemarginal.tex)）
 
@@ -5643,7 +5745,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20534 个声明的公理依赖。17104 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，854 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1514 个仅用 `propext`，13 个仅用 `Quot.sound`，771 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20659 个声明的公理依赖。17176 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，877 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1540 个仅用 `propext`，15 个仅用 `Quot.sound`，773 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5670,6 +5772,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix APY](paper/ibisstrict.tex) duals [the two star-parity estimates](Ternary/IbisStrictLower.lean) and [obtains a strict integer obstruction](Ternary/IbisStrictIntegral.lean).
+
+[Appendix APX](paper/ibisfour.tex) identifies [independence over a complementary basis](Ternary/IbisFourCodimension.lean) and [exhibits a supported basis](Ternary/IbisFourExtrema.lean).
+
+[Appendix APW](paper/ibisproper.tex) closes [the even induction](Ternary/IbisProperStep.lean) and [proves three rank bounds for arbitrary regions](Ternary/IbisProperEstimates.lean).
+
+[Appendix APV](paper/ibislayers.tex) allows [only one full layer below full rank](Ternary/IbisLayersOne.lean) and [uses the union budget on the odd term](Ternary/IbisLayersEven.lean).
+
+[Appendix APU](paper/ibisjoint.tex) settles [the ordinary cases](Ternary/IbisJointOrdinary.lean) and [pays for the exceptional even contribution in the odd sum](Ternary/IbisJointOdd.lean).
+
+[Appendix APT](paper/ibislimit.tex) records [the two target inequalities](Ternary/IbisLimitPrices.lean) and [scales the available gains](Ternary/IbisLimitScale.lean).
+
+[Appendix APS](paper/ibisminimum.tex) bounds [both minimum weights](Ternary/IbisMinimumNonempty.lean) and [saves a unit off the whole cube](Ternary/IbisMinimumProper.lean).
+
+[Appendix APR](paper/ibisnonzero.tex) finds [a nonempty ordinary slice](Ternary/IbisNonzeroLive.lean) and [splits according to a second one](Ternary/IbisNonzeroBranches.lean).
+
+[Appendix APQ](paper/ibiscomplement.tex) partitions [the window totals](Ternary/IbisComplementPartition.lean) and [reserves one unit in the odd ceiling](Ternary/IbisComplementCeiling.lean).
+
+[Appendix APP](paper/ibisparity.tex) compares [individual parity bits](Ternary/IbisParityOdd.lean) and [sums over either class separately](Ternary/IbisParitySum.lean).
+
+[Appendix APO](paper/ibiscount.tex) checks [distinct windows](Ternary/IbisCountUnique.lean) and [recovers the recursive weights](Ternary/IbisCountWeights.lean).
+
+[Appendix APN](paper/ibiswindow.tex) enumerates [the four possible window heads](Ternary/IbisWindowEnumerate.lean) and [sums their exact charges](Ternary/IbisWindowCharge.lean).
+
+[Appendix APM](paper/ibissettle.tex) reads [individual ternary windows](Ternary/IbisSettleWindows.lean) and [moves a star to the projected data](Ternary/IbisSettleRead.lean).
+
+[Appendix APL](paper/ibiswide.tex) uses [the four-branch weight recurrence](Ternary/IbisWideWeights.lean) and [evaluates both endpoints](Ternary/IbisWideStep.lean).
+
+[Appendix APK](paper/ibisslice.tex) tracks [complementary slices](Ternary/IbisSliceBoolean.lean) and [the effect on the parity projection](Ternary/IbisSliceTrace.lean).
+
+[Appendix APJ](paper/ibisrange.tex) forces [every pair union to span](Ternary/IbisRangeComplete.lean) and [gains one unit at a full parity projection](Ternary/IbisRangeStrict.lean).
+
+[Appendix API](paper/ibisthree.tex) defines [the actual and parity projections](Ternary/IbisThreeLayers.lean) and [controls their ranks with all three slices](Ternary/IbisThreeCombined.lean).
+
+[Appendix APH](paper/ibislift.tex) chooses [a layer where each point occurs](Ternary/IbisLiftAssign.lean) and [prices a slice together with the other union](Ternary/IbisLiftPrice.lean).
+
+[Appendix APG](paper/ibishead.tex) allows [a different head on each query](Ternary/IbisHeadVary.lean) and [retains independent witnesses on a fixed layer](Ternary/IbisHeadFree.lean).
+
+[Appendix APF](paper/ibiscarry.tex) commutes [tail restriction with coordinate updates](Ternary/IbisCarrySplit.lean) and [lifts a field to two layers](Ternary/IbisCarryField.lean).
+
+[Appendix APE](paper/ibisunion.tex) glues [two lists at their common tail](Ternary/IbisUnionGlue.lean) and [proves the three-set rank inequality](Ternary/IbisUnionRank.lean).
+
+[Appendix APD](paper/ibisaugment.tex) extends [any fixed free tail](Ternary/IbisAugmentGreedy.lean) to [a basis of a union](Ternary/IbisAugmentBasis.lean).
+
+[Appendix APC](paper/ibisorder.tex) compares [the two sets with their union](Ternary/IbisOrderCover.lean) and [rules out simultaneous rank loss in a cover](Ternary/IbisOrderIntersection.lean).
+
+[Appendix APB](paper/ibisprice.tex) compares rank with [independent and determining lists](Ternary/IbisPriceBounds.lean) and [detects rank loss by a field](Ternary/IbisPriceWhole.lean).
+
+[Appendix APA](paper/ibisregion.tex) allows [arbitrary binary regions](Ternary/IbisRegionReadings.lean) and [defines rank by basis size](Ternary/IbisRegionBasis.lean).
 
 [Appendix AOZ](paper/tracemarginal.tex) relates [two residual ranks to common missed points](Ternary/TraceMarginalIntersection.lean) and [forces a full rank in the absence of gaps](Ternary/TraceMarginalTogether.lean).
 

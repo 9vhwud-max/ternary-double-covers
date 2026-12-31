@@ -1,0 +1,17 @@
+\section{The missing unit at a full parity projection}\label{app:ibisrange}
+
+\begin{lemma}\label{lem:ibisrange}
+If $D=\A^n$ but each slice has rank less than
+$t=2^n$, then
+\[
+                \sum_i r(P_i)+t+1\le 2r(P).
+\]
+\end{lemma}
+\begin{proof}
+Each pair of slices together covers the complement
+of the remaining slice, so the pair union has full
+rank by Appendix~\ref{app:ibisorder}. Hence
+$r(P)\ge t+\max_i r(P_i)$. Writing $m$ for this
+maximum, we have $\sum_i r(P_i)\le3m$ and $m+1\le t$.
+This yields the extra unit.
+\end{proof}

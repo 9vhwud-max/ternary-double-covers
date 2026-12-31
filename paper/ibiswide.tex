@@ -1,0 +1,20 @@
+\section{Separating the star parities}\label{app:ibiswide}
+
+\begin{lemma}\label{lem:ibiswide}
+Let $E(X)$ and $O(X)$ count windows meeting $X$
+oddly and having respectively an even and an odd
+number of stars. With the previous slice notation,
+\[
+ E(P)=\sum_i E(P_i)+O(D),\qquad
+ O(P)=\sum_i O(P_i)+E(D).
+\]
+For the whole cube, $2E=T^2+T$ and $2O=T^2-T$.
+\end{lemma}
+\begin{proof}
+A fixed head selects its slice; a star takes the
+parity projection and reverses star parity.
+In dimension zero only the even class can contribute.
+Iterating the identities on the full set gives the two
+totals. We next check that the recursive counts are
+the actual window counts.
+\end{proof}

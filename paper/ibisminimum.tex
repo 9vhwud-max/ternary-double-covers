@@ -1,0 +1,16 @@
+\section{The cost of one missing point}\label{app:ibisminimum}
+
+\begin{lemma}\label{lem:ibisminimum}
+For $X\ne\varnothing$ we have $E(X)+O(X)\ge T$
+and $2E(X)\ge T$. Hence every proper subset $Y$
+satisfies $2E(Y)\le T^2$.
+\end{lemma}
+\begin{proof}
+Induct simultaneously, starting at the empty
+word. With two nonempty slices use both inductive
+bounds on those slices. With just one, its contribution
+to $E$ together with the star branch is its total
+weight. Its total weight contributes twice to the
+new total. Now apply the even bound to the nonempty
+complement of $Y$.
+\end{proof}

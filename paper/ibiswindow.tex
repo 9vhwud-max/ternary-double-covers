@@ -1,0 +1,15 @@
+\section{Enumerating and charging windows}\label{app:ibiswindow}
+
+\begin{lemma}\label{lem:ibiswindow}
+The recursive window list contains every allowed
+window and has length $4^n$. Charging one for a
+specified star parity and an odd intersection adds
+over concatenation; the star branch takes the opposite
+parity on $D$.
+\end{lemma}
+\begin{proof}
+Prefix each shorter window by each of the four
+possible heads. A fixed head preserves the parity;
+for the last branch combine the previous reading
+identity with the change of star parity.
+\end{proof}

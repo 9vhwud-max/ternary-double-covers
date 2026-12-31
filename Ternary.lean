@@ -1162,10 +1162,60 @@ import Ternary.TraceOracleRefund
 import Ternary.TraceTwinRows
 import Ternary.TraceExchangeSymmetry
 import Ternary.TraceMarginalTogether
+import Ternary.IbisRegionBasis
+import Ternary.IbisPriceWhole
+import Ternary.IbisOrderIntersection
+import Ternary.IbisAugmentBasis
+import Ternary.IbisUnionRank
+import Ternary.IbisCarryField
+import Ternary.IbisHeadFree
+import Ternary.IbisLiftPrice
+import Ternary.IbisThreeCombined
+import Ternary.IbisRangeStrict
+import Ternary.IbisSliceTrace
+import Ternary.IbisWideStep
+import Ternary.IbisSettleRead
+import Ternary.IbisWindowCharge
+import Ternary.IbisCountWeights
+import Ternary.IbisParitySum
+import Ternary.IbisComplementCeiling
+import Ternary.IbisNonzeroBranches
+import Ternary.IbisMinimumProper
+import Ternary.IbisLimitScale
+import Ternary.IbisJointOdd
+import Ternary.IbisLayersEven
+import Ternary.IbisProperEstimates
+import Ternary.IbisFourExtrema
+import Ternary.IbisStrictIntegral
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.IbisStrict.integer`: strict support and combined bounds against independently computed ranks
+* `Ternary.IbisFour.upper`: support dimension by direct counting of line-even fields
+* `Ternary.IbisProper.combined`: all three estimates and the unique exception for every planar set
+* `Ternary.IbisLayers.exceptional`: the exceptional full-layer even inequality across three axes
+* `Ternary.IbisJoint.odd`: odd price and the even estimate without full slices
+* `Ternary.IbisLimit.bonus`: scaled four-rank price including the strict bonus
+* `Ternary.IbisMinimum.boundary`: minimum and complementary caps on the three-axis slice grid
+* `Ternary.IbisNonzero.split`: nonzero-slice rule on all planar regions
+* `Ternary.IbisComplement.cap`: the two complementary totals on all planar regions
+* `Ternary.IbisParity.sub`: separate subadditivity over all ordered pairs of planar regions
+* `Ternary.IbisCount.odd`: all 64 windows on each three-axis test set
+* `Ternary.IbisWindow.star`: head-first construction of all windows up to five coordinates
+* `Ternary.IbisSettle.star`: linearity of actual window hits for every planar input
+* `Ternary.IbisWide.whole`: even and odd totals by explicit windows through six axes
+* `Ternary.IbisSlice.compComp`: linearity and complementation for all three pairs of two-bit slices
+* `Ternary.IbisRange.alternative`: every full parity projection from three deficient planar slices
+* `Ternary.IbisThree.pairs`: four simultaneous ranks and both projections on a slice grid
+* `Ternary.IbisLift.price`: one-layer inequality on a three-axis slice grid
+* `Ternary.IbisHead.both`: adaptive head assignments for all independent planar sets
+* `Ternary.IbisCarry.even`: all two-layer lifts of one-axis line-even functions
+* `Ternary.IbisUnion.two`: submodularity on every pair of planar sets
+* `Ternary.IbisAugment.diff`: greedy extensions over every fixed planar region
+* `Ternary.IbisOrder.gap`: no covering pair of rank-deficient planar sets
+* `Ternary.IbisPrice.short`: vanishing fields and one-point monotonicity on every planar subset
+* `Ternary.IbisRegion.size`: rank from the two sides of every planar evaluation matrix
 * `Ternary.TraceMarginal.noGap`: common-gap inequality for every admissible pair in two dimensions
 * `Ternary.TraceExchange.plain`: both quadratic bounds with exact refunds on shortest planar lists
 * `Ternary.TraceTwin.score`: each row still represents all tested contacts after merging joint duplicates

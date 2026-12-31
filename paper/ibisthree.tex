@@ -1,0 +1,17 @@
+\section{Simultaneous slice and trace ranks}\label{app:ibisthree}
+
+\begin{lemma}\label{lem:ibisthree}
+Put $U=P_0\cup P_1\cup P_2$ and
+$D=P_0\mathbin{\triangle}P_1\mathbin{\triangle}P_2$.
+Then
+\[
+     r(P_0)+r(P_1)+r(P_2)+r(D)
+       \le \sum_i r(P_i)+r(U)\le 2r(P).
+\]
+\end{lemma}
+\begin{proof}
+Use Appendix~\ref{app:ibislift} once with slice one
+and once with slice two. On the two union terms use
+Appendix~\ref{app:ibisunion} with common slice zero.
+Finally $D\subseteq U$.
+\end{proof}

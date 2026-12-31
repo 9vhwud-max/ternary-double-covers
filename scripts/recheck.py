@@ -1436,6 +1436,570 @@ def _line_grid():
         return t
     return sheets,score
 
+def ibisstrict():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    for a,b,c in product(S,repeat=3):
+        k=8-big(511^a,511^b,511^c)
+        e,o=tri(a,b,c)
+        assert 8*k<=e+o and 8*k<=2*o+8
+        if a|b|c:assert 8*(k+1)<=2*e
+    print("Appendix APY: strict support and combined bounds against independently computed ranks")
+
+
+def ibisfour():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    for x in range(512):
+        f=[u for u in range(16) if all(x>>i&1 or not (u&v).bit_count()%2 for i,v in enumerate(V))]
+        assert len(f)==1<<(4-r[511^x])
+    print("Appendix APX: support dimension by direct counting of line-even fields")
+
+
+def ibisproper():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    for x,(e,o) in enumerate(H):
+        assert 2*o<=4*r[x] and e+o<=4*r[x]
+        assert (2*e>4*r[x])==(x==511)
+    print("Appendix APW: all three estimates and the unique exception for every planar set")
+
+
+def ibislayers():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    for a,b,c in product(S,repeat=3):
+        R=big(a,b,c)
+        if R<8 and 511 in (a,b,c):
+            assert (a,b,c).count(511)==1 and 2*tri(a,b,c)[0]<=8*R
+    print("Appendix APV: the exceptional full-layer even inequality across three axes")
+
+
+def ibisjoint():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    for a,b,c in product(S,repeat=3):
+        e,o=tri(a,b,c)
+        R=big(a,b,c)
+        assert 2*o<=8*R
+        if 511 not in (a,b,c):assert 2*e<=8*R
+    print("Appendix APU: odd price and the even estimate without full slices")
+
+
+def ibislimit():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    for a,b,c in product(S,repeat=3):
+        d=a^b^c
+        bonus=int(d==511 and max(r[a],r[b],r[c])<4)
+        assert 4*(r[a]+r[b]+r[c]+r[d]+bonus)<=8*big(a,b,c)
+    print("Appendix APT: scaled four-rank price including the strict bonus")
+
+
+def ibisminimum():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    for a,b,c in product(S,repeat=3):
+        e,o=tri(a,b,c)
+        if a|b|c:assert e+o>=8 and 2*e>=8
+        if (a&b&c)!=511:assert 2*e<=64
+    print("Appendix APS: minimum and complementary caps on the three-axis slice grid")
+
+
+def ibisnonzero():
+    from itertools import product
+    for a,b,c in product(range(8),repeat=3):
+        if a|b|c:
+            live=[x for x in (a,b,c) if x]
+            assert len(live)>=2 or live[0]==a^b^c
+    print("Appendix APR: nonzero-slice rule on all planar regions")
+
+
+def ibiscomplement():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    for x,(e,o) in enumerate(H):
+        assert e+H[x^511][0]==10 and o+H[x^511][1]==6
+    print("Appendix APQ: the two complementary totals on all planar regions")
+
+
+def ibisparity():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    for x in range(512):
+        for y in range(512):
+            assert H[x^y][0]<=H[x][0]+H[y][0] and H[x^y][1]<=H[x][1]+H[y][1]
+    print("Appendix APP: separate subadditivity over all ordered pairs of planar regions")
+
+
+def ibiscount():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    W3=[(a,)+w for a in range(4) for w in W]
+    assert len(set(W3))==64
+    for a,b,c in product(S,repeat=3):
+        u=[0,0]
+        for d,w in enumerate(W3):
+            mask=M[d%16]
+            x=(a,b,c,a^b^c)[w[0]]
+            u[w.count(3)%2]+=(x&mask).bit_count()%2
+        assert tuple(u)==tri(a,b,c)
+    print("Appendix APO: all 64 windows on each three-axis test set")
+
+
+def ibiswindow():
+    from itertools import product
+    W=[()]
+    for n in range(6):
+        assert W==list(product(range(4),repeat=n)) and len(W)==4**n
+        W=[(a,)+w for a in range(4) for w in W]
+    print("Appendix APN: head-first construction of all windows up to five coordinates")
+
+
+def ibissettle():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    for a in range(512):
+        for b in (0,7,28,53,142,511):
+            for m in M:
+                assert (((a^b)&m).bit_count()%2)==(((a&m).bit_count()^(b&m).bit_count())%2)
+    print("Appendix APM: linearity of actual window hits for every planar input")
+
+
+def ibiswide():
+    from itertools import product
+    for n in range(7):
+        E=sum(w.count(3)%2==0 for w in product(range(4),repeat=n))
+        assert 2*E==4**n+2**n and 2*(4**n-E)==4**n-2**n
+    print("Appendix APL: even and odd totals by explicit windows through six axes")
+
+
+def ibisslice():
+    from itertools import product
+    for a,b,c,d,e,f in product(range(4),repeat=6):
+        assert ((a^d)^(b^e)^(c^f))==((a^b^c)^(d^e^f))
+        assert ((a^3)^(b^3)^(c^3))==((a^b^c)^3)
+    print("Appendix APK: linearity and complementation for all three pairs of two-bit slices")
+
+
+def ibisrange():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    D=[x for x in range(512) if r[x]<4]
+    for a,b in product(D,repeat=2):
+        c=a^b^511
+        if r[c]<4:
+            assert r[b|c]==r[a|c]==r[a|b]==4
+            assert r[a]+r[b]+r[c]+5<=2*big(a,b,c)
+    print("Appendix APJ: every full parity projection from three deficient planar slices")
+
+
+def ibisthree():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    for a,b,c in product(S,repeat=3):
+        assert r[a^b^c]<=r[a|b|c]
+        assert r[a]+r[b]+r[c]+r[a|b|c]<=2*big(a,b,c)
+    print("Appendix API: four simultaneous ranks and both projections on a slice grid")
+
+
+def ibislift():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    for a,b,c in product(S,repeat=3):
+        assert big(a,b,c)>=r[a]+r[b|c]
+    print("Appendix APH: one-layer inequality on a three-axis slice grid")
+
+
+def ibishead():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    for X in range(512):
+        if r[X]!=X.bit_count():continue
+        for z in range(1<<r[X]):
+            a=sum(1<<j for i,j in enumerate(k for k in range(9) if X>>k&1) if z>>i&1)
+            assert big(a,X^a,27)==r[X]+4
+    print("Appendix APG: adaptive head assignments for all independent planar sets")
+
+
+def ibiscarry():
+    from itertools import product
+    for a in range(3):
+        for f in ((0,0,0),(1,0,1),(0,1,1),(1,1,0)):
+            g=[[0 if i==a else f[j] for j in range(3)] for i in range(3)]
+            assert all(sum(t)%2==0 for t in g+list(zip(*g)))
+    print("Appendix APF: all two-layer lifts of one-axis line-even functions")
+
+
+def ibisunion():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    for a in range(512):
+        for b in range(512):
+            assert r[a&b]+r[a|b]<=r[a]+r[b]
+    print("Appendix APE: submodularity on every pair of planar sets")
+
+
+def ibisaugment():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    for X in range(512):
+        for Y in (0,1,19,83,231,511):
+            H=span(X)
+            k=0
+            for j,v in enumerate(V):
+                if Y>>j&1 and v not in H:
+                    H|={u^v for u in H}
+                    k+=1
+            assert r[X]+k==r[X|Y]
+    print("Appendix APD: greedy extensions over every fixed planar region")
+
+
+def ibisorder():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    D=[x for x in range(512) if r[x]<4]
+    assert all(a|b!=511 for a in D for b in D)
+    print("Appendix APC: no covering pair of rank-deficient planar sets")
+
+
+def ibisprice():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    for X in range(512):
+        null=[u for u in range(16) if all(not ((u&v).bit_count()%2) for i,v in enumerate(V) if X>>i&1)]
+        assert len(null)==1<<(4-r[X])
+        assert all(r[X]<=r[X|1<<j] for j in range(9))
+    print("Appendix APB: vanishing fields and one-point monotonicity on every planar subset")
+
+
+def ibisregion():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    for X in range(512):
+        assert len(span(X))==1<<r[X]
+        assert len({sum(((u&v).bit_count()%2)<<j for j,v in enumerate(V) if X>>j&1) for u in range(16)})==1<<r[X]
+    print("Appendix APA: rank from the two sides of every planar evaluation matrix")
+
+
 def tracemarginal():
     from itertools import combinations_with_replacement,product
     P=list(product(range(3),repeat=2))
@@ -23310,6 +23874,31 @@ if __name__ == "__main__":
     tracetwin()
     traceexchange()
     tracemarginal()
+    ibisregion()
+    ibisprice()
+    ibisorder()
+    ibisaugment()
+    ibisunion()
+    ibiscarry()
+    ibishead()
+    ibislift()
+    ibisthree()
+    ibisrange()
+    ibisslice()
+    ibiswide()
+    ibissettle()
+    ibiswindow()
+    ibiscount()
+    ibisparity()
+    ibiscomplement()
+    ibisnonzero()
+    ibisminimum()
+    ibislimit()
+    ibisjoint()
+    ibislayers()
+    ibisproper()
+    ibisfour()
+    ibisstrict()
     linnet()
     kestrel()
     sora()

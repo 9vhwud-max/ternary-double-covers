@@ -1,0 +1,26 @@
+\clearpage
+\section{A strict support inequality from even windows}\label{app:ibisstrict}
+
+\begin{theorem}\label{thm:ibisstrict}
+For every nonempty $X\subseteq\A^n$,
+\[
+ \boxed{\ T(k(X)+1)\le 2E(X)\ },\quad
+ T k(X)\le 2O(X)+T,\quad
+ T k(X)\le E(X)+O(X)\le T r(X).
+\]
+Consequently any integral upper estimate $2E(X)\le mT$
+forces $k(X)+1\le m$.
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:ibisproper} to the
+complement, which is proper even when $X$ is the
+whole cube. Subtract from the exact complementary
+totals in Appendix~\ref{app:ibiscomplement} and
+use $k(X)+r(\bar X)=T$. Division by $T>0$ gives the
+last assertion.
+\end{proof}
+
+These estimates do not assume any covering structure.
+They give a lower bound on a window count, not an
+upper bound on its price in terms of arbitrary double
+cover occurrences.

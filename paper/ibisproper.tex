@@ -1,0 +1,18 @@
+\section{Window weights versus binary observation rank}\label{app:ibisproper}
+
+\begin{theorem}\label{thm:ibisproper}
+For every subset $X\subseteq\A^n$ with $T=2^n$,
+\[
+  2O(X)\le T r(X),\qquad E(X)+O(X)\le T r(X).
+\]
+For every $X\ne\A^n$ we also have $2E(X)\le T r(X)$.
+The exception is necessary: $2E(\A^n)=T(T+1)$.
+\end{theorem}
+\begin{proof}
+Start in dimension zero and use
+Appendices~\ref{app:ibisjoint} and~\ref{app:ibislayers}
+for the induction. For proper sets of full rank use
+Appendix~\ref{app:ibisminimum}. Add the two estimates
+for the combined claim on proper sets; the full set
+has total weight $T^2$.
+\end{proof}
