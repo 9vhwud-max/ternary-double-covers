@@ -1,0 +1,26 @@
+\clearpage
+\section{The two endpoint prices of an affine aggregate}\label{app:pricefix}
+
+\begin{lemma}\label{lem:pricefix}
+If all mixed differences of $P$ on distinct bits
+vanish, then
+\[
+ 2P(\mathbf0)+P(\mathbf1)=6.
+\]
+\end{lemma}
+\begin{proof}
+For each ternary $x$, partition the coordinates
+by their letters. The three part indicators
+are the readings of the three constant words.
+For an affine function the sum at these
+indicators is $2P(\mathbf0)+P(\mathbf1)$:
+the constant is taken three times, every slope
+once. Equivalently apply the opposite-corner
+identity first to the union of the first two
+parts, then to the whole cube.
+Sum over $x$, apply Lemma~\ref{lem:pricegrid}
+to each word and cancel $3^d$.
+\end{proof}
+
+We require affineness of the sum, not of each
+summand.

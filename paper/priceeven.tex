@@ -1,0 +1,28 @@
+\clearpage
+\section{Closing the six-slot budget}\label{app:priceeven}
+
+\begin{theorem}\label{thm:priceeven}
+An exact six-slot array using all three letters
+on every column cannot have bill $m\le T$.
+\end{theorem}
+\begin{proof}
+Suppose it has such a bill. The preceding
+lemmas apply. Sum Lemma~\ref{lem:priceedge}
+and use Lemma~\ref{lem:priceproof}:
+\[
+ Q\le2J,\qquad Q+2J\le3T,\qquad 2Q\le3T.
+\]
+At each vertex the endpoint identity gives
+\[
+ 6=2L_0+L_1\le L_0+R_0+L_1+R_1+q .
+\]
+Summing the last inequality and applying
+Lemma~\ref{lem:pricetemplate} gives
+$6T\le4m+Q$, hence $9T\le8m$. This contradicts
+$m\le T$ since $T>0$.
+\end{proof}
+
+The two cancellations used here were proved
+under the small-bill hypothesis. Thus this
+argument by itself gives strictness, not an
+unconditional factor $9/8$.

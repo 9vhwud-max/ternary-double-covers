@@ -1,0 +1,23 @@
+\clearpage
+\section{Common inputs on the balanced complement}\label{app:pricelayout}
+
+\begin{lemma}\label{lem:pricelayout}
+Write $m_b=\sum_{s,y}g_s^b(y)$, still summing
+over all $d$ bits. Then $m_0+m_1=2m$.
+\end{lemma}
+\begin{proof}
+This time fix the same Boolean bits on $E$
+for all slots. The original aggregate $P$
+is affine on $B$ by Theorem~\ref{thm:priceorder}.
+For any $y$ let $\bar y$ flip just the bits in
+$B$. Then
+\[
+ P(y)+P(\bar y)=\sum_s(g_s^0(y)+g_s^1(y)).
+\]
+Sum over $y$ and use that the flip is a
+bijection.
+\end{proof}
+
+This identity and Lemma~\ref{lem:priceshape}
+use different restrictions of the same array.
+They need not hold slot by slot.

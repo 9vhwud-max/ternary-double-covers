@@ -1,0 +1,23 @@
+\clearpage
+\section{The local cost and capacity of a vertex}\label{app:priceedge}
+
+\begin{lemma}\label{lem:priceedge}
+At every vertex,
+\[
+ q\le L_0\le R_0+q,\qquad q+2\ell\le3.
+\]
+\end{lemma}
+\begin{proof}
+For each slot a positive contribution to
+$L_0-R_0$ is exactly one by
+Lemma~\ref{lem:priceshift}. All other slots
+have a nonpositive difference. This gives
+the first inequalities. Also $L_0\le3$ by
+$2L_0+L_1=6$. If $q=1$ the second inequality
+is an equality since $\ell=1$. Otherwise
+$\ell=0$ and $q\le3$ suffices.
+\end{proof}
+
+Thus the same charges that bound losses
+leave less room at a vertex that can receive
+a charge.

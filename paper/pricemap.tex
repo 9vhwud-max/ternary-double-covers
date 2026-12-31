@@ -1,0 +1,28 @@
+\clearpage
+\section{Four clean lines at a crossing}\label{app:pricemap}
+
+\begin{lemma}\label{lem:pricemap}
+Suppose distinct slots $s,t$ drop on different
+columns $i,j$ at the same point, missing their
+respective tags. Relabel the point as $(0,0)$
+and the two unique tags as $2$ on their own
+axes. Then $s,t$ have projected tags $21,12$.
+Rows with second letter $0,2$ are clean in
+direction $i$, and columns with first letter
+$0,2$ are clean in direction $j$.
+\end{lemma}
+\begin{proof}
+Both slots are active. At $(0,0)$ neither
+can have tag zero in either column, by
+Lemma~\ref{lem:priceend}. The two tags $2$
+are unique, giving $21,12$. Changing the
+second letter from zero to two misses the
+second tag of $s$ in either case. Thus the
+first drop persists and gives another clean
+row. Transpose for the additional column.
+\end{proof}
+
+For each slot its contribution is unchanged
+between any two letters both missing its tag
+when the other coordinate is fixed.
+This uses actual readings, not just line sums.

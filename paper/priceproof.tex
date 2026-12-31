@@ -1,0 +1,29 @@
+\clearpage
+\section{Charging to degree-one vertices}\label{app:priceproof}
+
+Set $t_s(y)=[L_s^0(y)>R_s^0(y)]$,
+$q(y)=\sum_s t_s(y)$,
+$\ell_s(y)=t_s(y)[q(y)=1]$ and
+$\ell(y)=\sum_s\ell_s(y)$. Write
+$Q=\sum_y q(y)$ and $J=\sum_y\ell(y)$.
+
+\begin{lemma}\label{lem:priceproof}
+We have $Q\le2J$.
+\end{lemma}
+\begin{proof}
+For each $s,y$, Lemma~\ref{lem:priceshift}
+gives
+\[
+ t_s(y)\le\ell_s(y)+\ell_s(F_s y).
+\]
+For a fixed $s$ the map $F_s$ permutes all
+vertices, so summing over $y$ counts the
+isolated incidences of $s$ twice. Sum over
+$s$ last.
+\end{proof}
+
+Equivalently, draw an edge in slot $s$ between
+the two vertices of each profitable orbit.
+Every edge has at least one endpoint of degree
+one. The charging estimate counts incidences,
+not distinct physical points.

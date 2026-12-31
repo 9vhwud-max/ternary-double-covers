@@ -1,0 +1,33 @@
+\clearpage
+\section{Physical freezing and a six-unit budget}\label{app:priceshape}
+
+Assume through Appendix~\ref{app:priceeven} that
+each column of $W$ uses all three letters and
+$m\le T=2^d$. Put the unbalanced columns in $E$
+and the balanced ones in $B$. Choose a letter
+$e_i$ occurring only once on each $i\in E$
+and any letter on $B$. Let $g_s^b(y)$ retain
+$y$ on $E$ and set all $B$ inputs of $g_s$
+to $b$.
+
+\begin{lemma}\label{lem:priceshape}
+For any physical word $x$ set
+$A_b(x)=\sum_s g_s^b(o_s(x))$. Then
+$2A_0(x)+A_1(x)=6$.
+\end{lemma}
+\begin{proof}
+Freeze $E$ to $x$ in the physical system.
+The resulting tables ignore those input bits
+and still give an exact system. Silence of
+each pair on $B$ follows from
+Theorem~\ref{thm:priceorder} and persists
+under physical freezing. The aggregate on the
+remaining common bits is affine by
+Lemma~\ref{lem:balancepolar}. Apply
+Lemma~\ref{lem:pricefix}; its endpoints are
+precisely $A_0(x),A_1(x)$.
+\end{proof}
+
+Freezing the physical letters on $E$ does
+not generally set the same Boolean bits in
+different slots.

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[满列上的六个标签串保证指数盈余](Ternary/PriceSplitSurplus.lean)**：每个单元素侧用自身、每个双元素侧用缺失的字母作标签。删去所有 $r$ 个未用齐三种标签的列后，如果剩余标签串至多六种，就有 $m\ge 2^d+2^r$；不再限制各列所属的类型。[交叉下降](Ternary/PriceOffsetRich.lean)迫使第三个字母出现至少三次，故每条盈利边有[孤立端](Ternary/PriceShiftAlone.lean)。按槽位分别翻转求和，把平均盈利槽位数压到 $3/2$，从而[排除小费用](Ternary/PriceEvenCost.lean)。标签串任意多的一般情形仍未解决。
+
 **[不限制其他列，也能同时消去两类相互作用](Ternary/PriceOrderSilent.lean)**：在每列都用齐三色的六槽位系统里，若 $m≤2^d$，则[单现标签之间无活跃连边](Ternary/PriceOrderNoLink.lean)，平衡列对在公共输入上的总二阶差分也为零。两种违反都会把任意维数的系统压到[四十八个非负数和三十四条不等式](Ternary/BalanceExtendCompact.lean)上。四份整数证书的下界均严格超过预算；Lean 直接核验，不依赖数值求解器。
 
 **[平衡列与 4+1+1 列任意混合仍有指数盈余](Ternary/BalanceTripleSurplus.lean)**：选两种颜色，对被标记的位置作[两次清零、一次置一](Ternary/BalanceCostTriple.lean)。在标记仿射条件下，置一预留量不可能为零，否则只改一个三元字母就会让总覆盖数变奇。若有 $r$ 个非满列，且满列上的六槽位描述满足 $m<2^d+2^r$，则[必须同时有 2+2+2 和 3+2+1 两种满列](Ternary/BalanceSumsNecessary.lean)。
@@ -113,6 +115,94 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 满列上的六个标签串保证指数盈余（[附录 AHJ](paper/pricesplit.tex)）
+
+若去掉 r 个非满列后至多有六种标签串，则[盒数至少为 2^d + 2^r](Ternary/PriceSplitSurplus.lean)。低于门槛时[任意指定六串都漏掉某个实际盒子](Ternary/PriceSplitEscape.lean)。不限满列类型；一般猜想尚未解决。
+
+## 从槽位表回到实际盒族（[附录 AHI](paper/pricemass.tex)）
+
+按标签串和单双元素侧向量记录每个盒子，得到[全满列情形严格下界](Ternary/PriceMassStrict.lean)。切片只会减少可用标签，故[六串条件保持](Ternary/PriceMassStable.lean)。
+
+## 六槽位任意列型的费用矛盾（[附录 AHH](paper/priceeven.tex)）
+
+[平均盈利槽数不超过 3/2](Ternary/PriceEvenPay.lean)，再把端点六单位预算和四价式合并，得到[小费用假设下的矛盾](Ternary/PriceEvenCost.lean)。不能把反证中的 9/8 当成无条件因子。
+
+## 损失与接收能力联合定价（[附录 AHG](paper/priceedge.tex)）
+
+[每次正降幅恰为一](Ternary/PriceEdgeComparison.lean)。结合端点预算，逐顶点得到[盈利槽数加两倍孤立指示量不超过三](Ternary/PriceEdgeBound.lean)。
+
+## 孤立端计数（[附录 AHF](paper/priceproof.tex)）
+
+按槽位记录[盈利与孤立指示量](Ternary/PriceProofToken.lean)，先按顶点再按槽位求和。每条盈利边有孤立端，所以[总关联数不超过孤立端数的两倍](Ternary/PriceProofCharge.lean)。
+
+## 每条盈利边至少有一个孤立端（[附录 AHE](paper/priceshift.tex)）
+
+每个盈利槽位的[实际降幅恰为一](Ternary/PriceShiftUnit.lean)。若翻转前后都能找到同伴，哪怕同伴不同，中心字母也不能改变，故[一端只能有原槽位盈利](Ternary/PriceShiftAlone.lean)。
+
+## 两个布尔触发可以共同实现（[附录 AHD](paper/pricebound.tex)）
+
+在平衡列逐列避开两个槽位的标签，便能[同时恢复两个实际下降](Ternary/PriceBoundLift.lean)，使[第三个字母出现至少三次](Ternary/PriceBoundCrowded.lean)。没有把三槽位共同实现当成假设。
+
+## 交叉的中心字母不能变化（[附录 AHC](paper/pricebalance.tex)）
+
+两个备选字母若各有[三个不同槽位](Ternary/PriceBalanceUnique.lean)，加上触发者就需要七个槽位。因此固定触发方向后[中心字母唯一](Ternary/PriceBalanceExclusive.lean)，与另一触发槽位的身份无关。
+
+## 剩余对角点迫使第三个同标签槽位（[附录 AHB](paper/priceoffset.tex)）
+
+用[跨点读数不变](Ternary/PriceOffsetVacant.lean)排除 11 点上任一坐标标签不为 1 的槽位，得到投影分别为 12、10、11 的[三个不同槽位](Ternary/PriceOffsetRich.lean)。
+
+## 双稀有角的两个强制槽位（[附录 AHA](paper/priceaffine.tex)）
+
+起点已由[两个不同槽位用尽](Ternary/PriceAffineCount.lean)，不能再有 11 同时支撑该点与对角。由此[对角只能是 10 和 01](Ternary/PriceAffineCorner.lean)。
+
+## 交叉下降产生四条刚性线（[附录 AGZ](paper/pricemap.tex)）
+
+在[二坐标平面](Ternary/PriceMapPlane.lean)上把初始点记为 00，唯一标签记为 2。[实际读数的稳定性](Ternary/PriceMapActual.lean)迫使两个槽位标签为 21 和 12，并再产生两条刚性线。
+
+## 整条线的支撑与稳定性（[附录 AGY](paper/priceend.tex)）
+
+[下降槽位的实际贡献](Ternary/PriceEndOwner.lean)恰为一，沿线每点的[活跃支撑](Ternary/PriceEndClean.lean)正好来自另外两种标签。
+
+## 下降触发整条线刚性（[附录 AGX](paper/priceterm.tex)）
+
+由[三点的精确二重覆盖](Ternary/PriceTermLine.lean)可知，只要唯一标签所在槽位有下降，就[三组未命中各为一、命中全为零](Ternary/PriceTermRigid.lean)。
+
+## 按当前列标签分组（[附录 AGW](paper/priceorigin.tex)）
+
+分成[三组求和](Ternary/PriceOriginGroups.lean)，从总数恰为一的组中[提取实际槽位](Ternary/PriceOriginMember.lean)。
+
+## 翻转后同一触发位仍然有效（[附录 AGV](paper/priceblock.tex)）
+
+[翻转标记位](Ternary/PriceBlockTranslation.lean)改变相应实点字母，但原槽位的[读数、利润和下降见证](Ternary/PriceBlockTrigger.lean)不变。
+
+## 从端点降幅找单步下降（[附录 AGU](paper/pricesample.tex)）
+
+沿[逐位翻转路径](Ternary/PriceSampleMonotone.lean)，只要低端费用较大，就能找到[单个下降位](Ternary/PriceSampleWitness.lean)。
+
+## 四价恒等式（[附录 AGT](paper/pricetemplate.tex)）
+
+对[单槽位的两个对角读数](Ternary/PriceTemplateOpposite.lean)求和，再将两个端点合并，得到[总费用四倍](Ternary/PriceTemplateBill.lean)。
+
+## 逐槽位的标记仿射性（[附录 AGS](paper/priceform.tex)）
+
+[固定与修改位的关系](Ternary/PriceFormEdits.lean)将单现连边的排除转化为[标记面上的仿射性](Ternary/PriceFormSparse.lean)。
+
+## 按公共布尔输入反射（[附录 AGR](paper/pricelayout.tex)）
+
+利用[平衡列掩码](Ternary/PriceLayoutComplement.lean)对总表翻转求和，[两张端点表的费用之和](Ternary/PriceLayoutBill.lean)恰为总费用两倍。
+
+## 先按实点固定非平衡列（[附录 AGQ](paper/priceshape.tex)）
+
+在每个非平衡列[选一个单现标签](Ternary/PriceShapeSelect.lean)，再证明任意固定下的[端点预算](Ternary/PriceShapePhysical.lean)。
+
+## 仿射总表的端点公式（[附录 AGP](paper/pricefix.tex)）
+
+用[三个互补指示向量](Ternary/PriceFixPartition.lean)证明[零端点的两倍加一端点恒为六](Ternary/PriceFixFormula.lean)，无需逐项仿射。
+
+## 统一读数的偏置分布（[附录 AGO](paper/pricegrid.tex)）
+
+按每个零位的两种选择数[求三元总和](Ternary/PriceGridWorld.lean)，得到任意模板下的[同一偏置公式](Ternary/PriceGridBias.lean)。
 
 ## 两类活跃结构同时排除，无需限制其他列（[附录 AGN](paper/priceorder.tex)）
 
@@ -4739,7 +4829,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19606 个声明的公理依赖。16505 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，719 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1395 个仅用 `propext`，12 个仅用 `Quot.sound`，714 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19691 个声明的公理依赖。16565 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，738 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1401 个仅用 `propext`，12 个仅用 `Quot.sound`，714 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4766,6 +4856,50 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AHJ](paper/pricesplit.tex) lifts [the strict bound](Ternary/PriceSplitSurplus.lean) and shows that [every six words miss a box](Ternary/PriceSplitEscape.lean) below the threshold.
+
+[Appendix AHI](paper/pricemass.tex) proves [strictness on the full core](Ternary/PriceMassStrict.lean) and [heredity](Ternary/PriceMassStable.lean).
+
+[Appendix AHH](paper/priceeven.tex) bounds the [average degree](Ternary/PriceEvenPay.lean) and derives the [price contradiction](Ternary/PriceEvenCost.lean).
+
+[Appendix AHG](paper/priceedge.tex) compares [profits with actual costs](Ternary/PriceEdgeComparison.lean) and bounds [local degree](Ternary/PriceEdgeBound.lean).
+
+[Appendix AHF](paper/priceproof.tex) defines [the leaf indicator](Ternary/PriceProofToken.lean) and sums [over slot-specific flips](Ternary/PriceProofCharge.lean).
+
+[Appendix AHE](paper/priceshift.tex) proves the [unit charge](Ternary/PriceShiftUnit.lean) and [translated isolation](Ternary/PriceShiftAlone.lean).
+
+[Appendix AHD](paper/pricebound.tex) lifts [one Boolean trigger](Ternary/PriceBoundLift.lean) and obtains [a rich alternative](Ternary/PriceBoundCrowded.lean) for two.
+
+[Appendix AHC](paper/pricebalance.tex) counts [disjoint triples](Ternary/PriceBalanceUnique.lean) and proves [uniqueness of the center letter](Ternary/PriceBalanceExclusive.lean).
+
+[Appendix AHB](paper/priceoffset.tex) rules out the [vacant tag](Ternary/PriceOffsetVacant.lean) and extracts [three distinct slots](Ternary/PriceOffsetRich.lean).
+
+[Appendix AHA](paper/priceaffine.tex) uses [exhaustion at multiplicity two](Ternary/PriceAffineCount.lean) to force [both corner tags](Ternary/PriceAffineCorner.lean).
+
+[Appendix AGZ](paper/pricemap.tex) specifies a [two-coordinate plane](Ternary/PriceMapPlane.lean) and realizes it from [actual readings](Ternary/PriceMapActual.lean).
+
+[Appendix AGY](paper/priceend.tex) tracks [the dropping slot](Ternary/PriceEndOwner.lean) and proves [line cleanliness](Ternary/PriceEndClean.lean).
+
+[Appendix AGX](paper/priceterm.tex) compares [the three line equations](Ternary/PriceTermLine.lean) to force the [rigid profile](Ternary/PriceTermRigid.lean).
+
+[Appendix AGW](paper/priceorigin.tex) forms the [tag groups](Ternary/PriceOriginGroups.lean) and extracts a [unit member](Ternary/PriceOriginMember.lean).
+
+[Appendix AGV](paper/priceblock.tex) uses a [slot-dependent flip](Ternary/PriceBlockTranslation.lean) to preserve the [trigger](Ternary/PriceBlockTrigger.lean).
+
+[Appendix AGU](paper/pricesample.tex) orders the [individual changes](Ternary/PriceSampleMonotone.lean) to find a [decreasing witness](Ternary/PriceSampleWitness.lean).
+
+[Appendix AGT](paper/pricetemplate.tex) reflects [one slot](Ternary/PriceTemplateOpposite.lean) and obtains the [four-price identity](Ternary/PriceTemplateBill.lean).
+
+[Appendix AGS](paper/priceform.tex) commutes [bit edits](Ternary/PriceFormEdits.lean) and excludes [mixed differences on the marks](Ternary/PriceFormSparse.lean).
+
+[Appendix AGR](paper/pricelayout.tex) defines the [complementary mask](Ternary/PriceLayoutComplement.lean) and sums the [opposite faces](Ternary/PriceLayoutBill.lean).
+
+[Appendix AGQ](paper/priceshape.tex) selects [rare letters](Ternary/PriceShapeSelect.lean) and proves the [physical budget](Ternary/PriceShapePhysical.lean).
+
+[Appendix AGP](paper/pricefix.tex) partitions the [three readings](Ternary/PriceFixPartition.lean) to derive the [endpoint law](Ternary/PriceFixFormula.lean).
+
+[Appendix AGO](paper/pricegrid.tex) counts [ternary inputs](Ternary/PriceGridWorld.lean) using the [Boolean bias](Ternary/PriceGridBias.lean).
 
 [Appendix AGN](paper/priceorder.tex) eliminates [all singleton links](Ternary/PriceOrderNoLink.lean) and [all nonsilent balanced squares](Ternary/PriceOrderSilent.lean).
 

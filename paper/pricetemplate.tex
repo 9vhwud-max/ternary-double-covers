@@ -1,0 +1,30 @@
+\clearpage
+\section{Four sample prices for the original bill}\label{app:pricetemplate}
+
+For $y\in\{0,1\}^d$ take $x=x(y)$ by using
+$y_i$ to choose one of the two letters other
+than $e_i$ in each column. Define
+\[
+ L_s^b(y)=g_s^b(o_s(x)),\qquad
+ R_s^b(y)=g_s^b(o_s(x)\oplus M_s).
+\]
+Here $\oplus$ flips the specified bits. Write
+$L_b,R_b$ for the sums over slots.
+
+\begin{lemma}\label{lem:pricetemplate}
+We have $2L_0(y)+L_1(y)=6$ and
+\[
+ \sum_y\bigl(L_0(y)+R_0(y)+L_1(y)+R_1(y)\bigr)=4m.
+\]
+\end{lemma}
+\begin{proof}
+The first claim is Lemma~\ref{lem:priceshape}.
+For each slot the unmarked bits of its reading
+are $y_i$ or their complements. The marked bits
+are all zero. For fixed unmarked bits, the two
+opposite values sum to twice the average over
+the marks by Lemma~\ref{lem:priceform}. Thus the
+sum of the two prices over $y$ is twice the bill
+for that slot in the endpoint table. Sum over
+slots and use Lemma~\ref{lem:pricelayout}.
+\end{proof}

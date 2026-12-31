@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16505
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16565
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3122,8 +3122,33 @@ jobs:
           grep -Fxq "'Ternary.BalancePairs.unchanged' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.BalanceSlice.frozen' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.BalanceZero.exclusive' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19606
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19606
+          grep -Fxq "'Ternary.PriceAffine.transpose' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceBlock.left' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceBlock.right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceBlock.changed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceBlock.stays' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceBlock.gain' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceBound.reads' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceBound.away_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceBound.drop' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceEnd.stable' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceForm.active' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceForm.ignore' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceForm.internal' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceGrid.split' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceLayout.off' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceLayout.onFace' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceMap.unchanged' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceMass.hereditary' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceOrigin.one' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceProof.yes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceProof.no' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceProof.one' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceSample.marked' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PriceShape.read_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PriceTerm.read' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 19691
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19691
 
   independent-checks:
     runs-on: ubuntu-latest

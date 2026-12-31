@@ -1,0 +1,28 @@
+\clearpage
+\section{At least one endpoint of each profitable edge is isolated}\label{app:priceshift}
+
+Call a profitable incidence isolated when it
+is the only profitable slot at its vertex.
+
+\begin{lemma}\label{lem:priceshift}
+For a profitable $(s,y)$ one has
+$L_s^0(y)=1$ and $R_s^0(y)=0$. At least one
+of $(s,y),(s,F_s y)$ is isolated.
+\end{lemma}
+\begin{proof}
+Realize a trigger of $s$ by avoiding its tag
+on $B$ as in Lemma~\ref{lem:pricebound}. Its
+unit charge follows from Lemma~\ref{lem:priceend};
+the lower of two unequal nonnegative integers
+with maximum one is zero.
+
+By Lemma~\ref{lem:priceblock} the same trigger
+works at both vertices. If each vertex had
+another profitable slot, choose a trigger
+for that slot independently at each vertex.
+Lemma~\ref{lem:pricebound} then applies twice.
+By Lemma~\ref{lem:pricebalance} the physical
+letter at the fixed trigger of $s$ is the
+same at both vertices. But the flip changes
+this letter. This contradiction proves isolation.
+\end{proof}

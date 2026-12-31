@@ -1,0 +1,28 @@
+\clearpage
+\section{From tables back to the full columns}\label{app:pricemass}
+
+For a list $L$ of proper ternary boxes, a
+singleton side has its own letter as tag; a
+two-letter side has its omitted letter as tag.
+Call a column full if all three tags occur
+among the boxes. Suppose that the tag words
+restricted to the full columns take at most
+six values. Pad a shorter list of words to
+six slots, permitting empty slots.
+
+\begin{lemma}\label{lem:pricemass}
+If all columns are full and $L$ is a double
+cover, then $|L|>2^d$. The six-word condition
+on the full columns passes to every slice.
+\end{lemma}
+\begin{proof}
+Assign each occurrence to one slot of matching
+word. Enter it at the bit vector of its side
+types, one for a singleton and zero for a
+pair. The resulting tables have bill $|L|$
+and are exact, so Theorem~\ref{thm:priceeven}
+applies. For heredity, every full column of
+a slice was full before slicing, with the
+selected coordinate removed. Thus removing
+that coordinate from the six words suffices.
+\end{proof}

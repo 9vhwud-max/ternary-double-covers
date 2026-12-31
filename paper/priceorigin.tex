@@ -1,0 +1,25 @@
+\clearpage
+\section{Accounting by the tag of a column}\label{app:priceorigin}
+
+At a fixed physical point and on a selected
+column, let $w_s$ be the tag of slot $s$ there.
+For any six nonnegative integer entries $f_s$
+let $G_a(f)=\sum_{w_s=a} f_s$.
+
+\begin{lemma}\label{lem:priceorigin}
+The three groups partition the sum, and each
+entry is at most its group sum. A singleton
+group is the entry itself. If $G_a(f)=1$
+some slot of tag $a$ contributes one.
+\end{lemma}
+\begin{proof}
+Expand the indicators of membership. Each
+slot is counted once and the omitted terms
+are nonnegative. A positive group has a
+positive integer entry, which must be one
+if the sum is one.
+\end{proof}
+
+The next line calculation uses groups of two
+different vectors at the same point, according
+as the selected bit is forced to zero or one.

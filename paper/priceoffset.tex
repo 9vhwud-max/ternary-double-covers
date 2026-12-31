@@ -1,0 +1,26 @@
+\clearpage
+\section{The opposite point forces a third tag}\label{app:priceoffset}
+
+\begin{lemma}\label{lem:priceoffset}
+At $(1,1)$ every active slot has projected
+tag $11$. In particular there are at least
+three slots with first tag one.
+\end{lemma}
+\begin{proof}
+Let a slot be active at $(1,1)$. If its first
+tag is two, it is $s$ and would still be active
+at $(0,1)$, impossible by cleanliness in the
+second direction since its second tag is one.
+If its first tag is zero, it remains active at
+$(2,1)$, so its second tag is not one. It is
+not two either: the unique such slot is $t$,
+of first tag one. But a slot of tag $00$ would
+then be active at $(2,2)$, contradicting
+Lemma~\ref{lem:priceaffine}. Thus the first
+tag is one. Transpose to get the second.
+The slots with tags $12,10,11$ are distinct;
+the last exists by exact coverage.
+\end{proof}
+
+There need not be two distinct slots of tag
+$11$: one slot may carry multiplicity two.

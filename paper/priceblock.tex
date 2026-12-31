@@ -1,0 +1,25 @@
+\clearpage
+\section{One flip preserves the profit and its witness}\label{app:priceblock}
+
+Call $(s,y)$ profitable if $L_s^0(y)>R_s^0(y)$.
+A trigger is a decreasing bit as in
+Lemma~\ref{lem:pricesample}. Put
+$F_s y=y\oplus M_s$.
+
+\begin{lemma}\label{lem:priceblock}
+Every profitable incidence has a trigger in
+$E$. The incidence $(s,F_s y)$ is profitable
+with the same trigger $i$. The physical
+letters $x_i(y),x_i(F_s y)$ are different
+and both differ from $W_{si}$.
+\end{lemma}
+\begin{proof}
+A bit in $B$ cannot decrease an endpoint
+table. At a marked bit, either choice of the
+sample bit gives reading zero in slot $s$;
+unmarked bits are not flipped. Thus the entire
+reading, its opposite and every decreasing
+move are preserved. But on a marked bit the
+flip exchanges the two letters other than
+$e_i=W_{si}$.
+\end{proof}

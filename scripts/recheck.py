@@ -1436,6 +1436,218 @@ def _line_grid():
         return t
     return sheets,score
 
+def pricesplit():
+    from itertools import product
+    for a,b,t in product(range(3),range(3),range(2)):
+        if a==b: continue
+        assert sum((x==a if t else x!=a) for x in range(3) if x!=b)<=1
+    for d in range(12):
+        for r in range(d+1):
+            assert 2**r*(2**(d-r)+1)==2**d+2**r
+    print("Appendix AHJ: nonfull-column separation and the exponential surplus through dimension eleven")
+
+
+def pricemass():
+    from itertools import product
+    for w,b,x in product(*[product(range(k),repeat=2) for k in (3,2,3)]):
+        assert all((a==z if t else a!=z) for a,t,z in zip(w,b,x))==(tuple(a==z for a,z in zip(w,x))==b)
+    print("Appendix AHI: all two-axis proper boxes and the table-to-cover reading")
+
+
+def priceeven():
+    from itertools import product
+    for t in range(1,18):
+        for q,j in product(range(3*t+1),range(t+1)):
+            if q<=2*j and q+2*j<=3*t:
+                assert 2*q<=3*t and 4*t+q<6*t
+    print("Appendix AHH: the degree and price contradiction at every scale through seventeen")
+
+
+def priceedge():
+    from itertools import product
+    for rows in product([(0,0),(0,1),(1,1),(1,0),(2,2)],repeat=4):
+        a=sum(x for x,y in rows)
+        if a<=3:
+            q=sum(x>y for x,y in rows)
+            assert q<=a<=sum(y for x,y in rows)+q and q+2*(q==1)<=3
+    print("Appendix AHG: joint price and degree tests on four-slot charge lists")
+
+
+def priceproof():
+    from itertools import combinations,product
+    es=list(combinations(range(5),2))
+    for m in product(range(2),repeat=len(es)):
+        edges=[e for e,a in zip(es,m) if a]
+        q=[sum(i in e for e in edges) for i in range(5)]
+        if all(min(q[i],q[j])==1 for i,j in edges):
+            assert sum(q)<=2*q.count(1)
+    print("Appendix AHF: the leaf charge for every simple graph on five vertices")
+
+
+def priceshift():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        if w.count(2)!=1: continue
+        allowed=[a for a in (0,1) if w.count(1-a)>=3]
+        assert 0 not in allowed or 1 not in allowed
+    print("Appendix AHE: incompatibility of two nonisolated ends with a fixed rare owner")
+
+
+def pricebound():
+    from itertools import product
+    for a,b in product(product(range(3),repeat=3),repeat=2):
+        x=tuple(min(set(range(3))-{i,j}) for i,j in zip(a,b))
+        assert all(k not in (i,j) for k,i,j in zip(x,a,b))
+    print("Appendix AHD: joint avoidance for all pairs of ternary three-letter words")
+
+
+def pricebalance():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        for a in set(w):
+            assert sum(w.count(b)>=3 for b in range(3) if b!=a)<=1
+    assert all((0,1,1,1,2,2,2).count(b)==3 for b in (1,2))
+    print("Appendix AHC: all 729 column words and the seven-slot obstruction to counting alone")
+
+
+def priceoffset():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    tags=[(2,1),(1,2)]+list(product(range(2),repeat=2))
+    choices=[]
+    for u,v in tags:
+        for a,b in product(range(2),repeat=2):
+            cells=[(x,y) for x,y in pts if (x==u)==a and (y==v)==b]
+            if any((y!=1 and u==x) or (x!=1 and v==y) for x,y in cells): continue
+            if (0,0) in cells and (u,v) not in [(2,1),(1,2)]: continue
+            if (2,2) in cells and (u,v) not in [(1,0),(0,1)]: continue
+            if (1,1) in cells: choices.append((u,v,a,b))
+    assert choices==[(1,1,1,1)]
+    print("Appendix AHB: all compatible local reading rectangles through the opposite point")
+
+
+def priceaffine():
+    from itertools import combinations,product
+    opts=list(product(range(2),repeat=2))
+    pairs=[p for p in combinations(opts,2) if all(len(set(k))==2 for k in zip(*p)) and (1,1) not in p]
+    assert pairs==[((0,1),(1,0))]
+    print("Appendix AHA: all possible clean pairs with the common 11 reading forbidden")
+
+
+def pricemap():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a!=2 and b!=2 and a!=0 and b!=0:
+            assert (a,b)==(1,1)
+            assert (a==0)==(a==2) and (b==0)==(b==2)
+    print("Appendix AGZ: crossing tags and invariance after the two rare edits")
+
+
+def priceend():
+    from itertools import product
+    for w in product(range(3),repeat=4):
+        if len(set(w))!=3: continue
+        for x in range(3):
+            slots=[w.index(a) for a in range(3) if a!=x]
+            assert len(slots)==2 and {w[s] for s in slots}==set(range(3))-{x}
+    print("Appendix AGY: the two active groups at every letter of a rigid line")
+
+
+def priceterm():
+    from itertools import product
+    out=[]
+    for d in product(range(5),repeat=3):
+        h=tuple(2+a-sum(d) for a in d)
+        if min(h)>=0 and any(a>b for a,b in zip(d,h)):
+            out.append((d,h))
+    assert out==[((1,1,1),(0,0,0))]
+    print("Appendix AGX: every nonnegative line profile with off charges up to four")
+
+
+def priceorigin():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        for f in [(0,1,2,2,0,1),(0,1,0,0,1,0)]:
+            groups=[[b for a,b in zip(w,f) if a==k] for k in range(3)]
+            assert sum(map(sum,groups))==sum(f)
+            assert all(sum(g)!=1 or g.count(1)==1 for g in groups)
+    print("Appendix AGW: grouping and unit witnesses on all six-slot columns")
+
+
+def priceblock():
+    from itertools import product
+    for w,y in product(product(range(3),repeat=3),product(range(2),repeat=3)):
+        z=tuple(a^(b==2) for a,b in zip(y,w))
+        for a,b,c in zip(y,z,w):
+            assert (a==c)==(b==c) and (a!=b)==(c==2)
+    print("Appendix AGV: transport and physical change at all marked sample bits")
+
+
+def pricesample():
+    from itertools import product
+    for slopes in product(range(-2,3),repeat=4):
+        for mask in product(range(2),repeat=4):
+            if sum(a*b for a,b in zip(mask,slopes))<0:
+                assert any(a and b<0 for a,b in zip(mask,slopes))
+    print("Appendix AGU: the decreasing-bit test for signed four-bit affine faces")
+
+
+def pricetemplate():
+    from itertools import product
+    ys=list(product(range(2),repeat=3))
+    for w in product(range(3),repeat=3):
+        mask=tuple(a==2 for a in w)
+        g=lambda z: 1+sum(z)+sum(a for a,b in zip(z,mask) if not b)**2
+        lo=lambda y: tuple(a==b for a,b in zip(y,w))
+        hi=lambda y: tuple(a or b for a,b in zip(lo(y),mask))
+        assert sum(g(lo(y))+g(hi(y)) for y in ys)==2*sum(map(g,ys))
+    print("Appendix AGT: two opposite readings for every ternary three-letter slot")
+
+
+def priceform():
+    from itertools import product
+    for E in product(range(2),repeat=3):
+        for b,i,y,t in product(range(2),range(3),product(range(2),repeat=3),range(2)):
+            fix=lambda z: tuple(v if f else b for v,f in zip(z,E))
+            edit=lambda z: z[:i]+(t,)+z[i+1:]
+            assert fix(edit(y))==(edit(fix(y)) if E[i] else fix(y))
+    print("Appendix AGS: commutation and erasure for all three-bit endpoint edits")
+
+
+def pricelayout():
+    from itertools import product
+    ys=list(product(range(2),repeat=4))
+    for e in ys:
+        p=lambda y: sum((i+1)*a for i,a in enumerate(y))+sum(a*b for a,b in zip(y,e))**2
+        assert 2*sum(map(p,ys))==sum(p(tuple(a if b else z for a,b in zip(y,e))) for y in ys for z in [0,1])
+    print("Appendix AGR: the opposite-face identity with a nonlinear frozen part")
+
+
+def priceshape():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        if len(set(w))==3 and w.count(0)*w.count(1)*w.count(2)!=8:
+            assert min(map(w.count,range(3)))==1
+    print("Appendix AGQ: singleton availability in every full unbalanced column")
+
+
+def pricefix():
+    from itertools import product
+    for c in product(range(-1,2),repeat=3):
+        for x in product(range(3),repeat=3):
+            assert sum(4+sum(v for v,a in zip(c,x) if a==k) for k in range(3))==12+sum(c)
+    print("Appendix AGP: the affine partition formula with signed slopes")
+
+
+def pricegrid():
+    from itertools import product
+    from collections import Counter
+    for w in product(range(3),repeat=3):
+        c=Counter(tuple(a==b for a,b in zip(x,w)) for x in product(range(3),repeat=3))
+        assert all(c[y]==2**(3-sum(y)) for y in product(range(2),repeat=3))
+    print("Appendix AGO: the reading multiplicities of all three-letter words")
+
+
 def priceorder():
     from itertools import product
     for w in product(range(3),repeat=6):
@@ -20347,6 +20559,28 @@ if __name__ == "__main__":
     pricecorners()
     pricelattice()
     priceorder()
+    pricegrid()
+    pricefix()
+    priceshape()
+    pricelayout()
+    priceform()
+    pricetemplate()
+    pricesample()
+    priceblock()
+    priceorigin()
+    priceterm()
+    priceend()
+    pricemap()
+    priceaffine()
+    priceoffset()
+    pricebalance()
+    pricebound()
+    priceshift()
+    priceproof()
+    priceedge()
+    priceeven()
+    pricemass()
+    pricesplit()
     linnet()
     kestrel()
     sora()

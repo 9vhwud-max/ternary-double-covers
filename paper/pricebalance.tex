@@ -1,0 +1,24 @@
+\clearpage
+\section{At most one crowded alternative in a six-slot column}\label{app:pricebalance}
+
+\begin{lemma}\label{lem:pricebalance}
+Fix a slot $s$ and a direction $i$ of its
+drop. Whenever it meets a different dropping
+slot as in Lemma~\ref{lem:pricemap}, the current
+letter on $i$ is determined by the tag column
+and $s$, independently of the second slot.
+\end{lemma}
+\begin{proof}
+Call a letter rich if it occurs on at least
+three slots. At most one of the two letters
+other than $W_{si}$ can be rich: two disjoint
+triples and $s$ would require seven slots.
+By Lemma~\ref{lem:priceoffset} the letter
+different from both $W_{si}$ and the current
+letter is rich. This determines the current
+letter.
+\end{proof}
+
+The count is in slots, not in the number of
+boxes sharing one tag word. This is where the
+six-slot cap enters the crossing argument.

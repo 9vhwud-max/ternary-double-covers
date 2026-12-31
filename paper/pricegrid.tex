@@ -1,0 +1,26 @@
+\clearpage
+\section{The ternary law of a Boolean reading}\label{app:pricegrid}
+
+Consider an exact array with six slots $s$,
+tag words $W_s$ and nonnegative integer tables
+$g_s$ on $\{0,1\}^d$. We write
+$o_s(x)_i=[x_i=W_{si}]$ and $o_w$ for the
+same reading with an arbitrary word $w$.
+The aggregate is $P=\sum_s g_s$ at a common input;
+the bill $m=\sum_y P(y)$ counts occurrences.
+
+\begin{lemma}\label{lem:pricegrid}
+For every $w$,
+$\sum_{x\in\{0,1,2\}^d}P(o_w(x))=2\cdot3^d$.
+\end{lemma}
+\begin{proof}
+A reading $y$ with $j$ ones has exactly
+$2^{d-j}$ preimages under any one word:
+a zero allows two letters, a one just one.
+Thus in the sum of each $g_s(o_w(x))$ we may
+use $W_s$ in place of $w$. Exactness now gives
+the claim.
+\end{proof}
+
+The equality is one of sums, not a pointwise
+identity for the common reading.

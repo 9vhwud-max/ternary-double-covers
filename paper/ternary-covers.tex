@@ -169,6 +169,18 @@ has neither active singleton links nor nonsilent
 balanced squares (Theorem~\ref{thm:priceorder}).
 Four integer certificates exclude the resulting
 forty-eight-entry price systems.
+\par\noindent\textbf{All six-word projections.}
+The cancellations suffice even when balanced
+and unbalanced coordinates interact. At a
+crossing of two profitable slots, an alternative
+letter must occur at least three times in a
+single column. Hence a suitable bit flip
+takes a slot at a multiple crossing to a
+vertex where it is the only profitable slot.
+Counting these vertices proves
+$m\ge2^d+2^r$ whenever at most six tag words
+remain after deleting the $r$ nonfull columns
+(Theorem~\ref{thm:pricesplit}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2371,6 +2383,28 @@ Appendix~\ref{app:priceweights} extracts the orientations of the actual moving c
 Appendix~\ref{app:pricecorners} identifies the actual projection of a moving singleton link.
 Appendix~\ref{app:pricelattice} identifies the actual projection of a moving balanced square.
 Appendix~\ref{app:priceorder} excludes links and active balanced squares for all column mixtures.
+Appendix~\ref{app:pricegrid} transfers exactness to a biased common input.
+Appendix~\ref{app:pricefix} identifies a weighted sum at the two Boolean endpoints.
+Appendix~\ref{app:priceshape} prices the two balanced endpoints after a physical restriction.
+Appendix~\ref{app:pricelayout} recovers twice the bill by flipping just the balanced bits.
+Appendix~\ref{app:priceform} retains an affine marked face in every endpoint table.
+Appendix~\ref{app:pricetemplate} prices the bill by four samples at each vertex.
+Appendix~\ref{app:pricesample} finds a decreasing bit whenever the low sample wins.
+Appendix~\ref{app:priceblock} transports a profitable incidence without changing its witness.
+Appendix~\ref{app:priceorigin} collects the slot charges into three tag groups.
+Appendix~\ref{app:priceterm} turns one isolated drop into three unit charges.
+Appendix~\ref{app:priceend} identifies the active slots along a triggered line.
+Appendix~\ref{app:pricemap} finds four clean lines through two simultaneous drops.
+Appendix~\ref{app:priceaffine} locates two forced tags at the double-rare corner.
+Appendix~\ref{app:priceoffset} forces a three-member group on the alternative letter.
+Appendix~\ref{app:pricebalance} makes one physical letter independent of the crossing partner.
+Appendix~\ref{app:pricebound} realizes any two triggers on one physical point.
+Appendix~\ref{app:priceshift} finds a single profitable incidence at one end of every profitable edge.
+Appendix~\ref{app:priceproof} charges all profitable incidences to degree-one vertices.
+Appendix~\ref{app:priceedge} bounds the loss and the receiver capacity together.
+Appendix~\ref{app:priceeven} closes the budget for any mixture of six-slot column profiles.
+Appendix~\ref{app:pricemass} returns from exact arrays to a hereditary condition on actual lists.
+Appendix~\ref{app:pricesplit} gives an exponential surplus for all covers with six projected words.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2874,5 +2908,30 @@ Appendix~\ref{app:priceorder} excludes links and active balanced squares for all
 \input{pricecorners.tex}
 \input{pricelattice.tex}
 \input{priceorder.tex}
+\input{pricegrid.tex}
+\input{pricefix.tex}
+\input{priceshape.tex}
+\input{pricelayout.tex}
+\input{priceform.tex}
+\input{pricetemplate.tex}
+\input{pricesample.tex}
+\input{priceblock.tex}
+\input{priceorigin.tex}
+\input{priceterm.tex}
+\input{priceend.tex}
+\input{pricemap.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AH\Alph{section}}
+\renewcommand{\theHsection}{extAH.\arabic{section}}
+\input{priceaffine.tex}
+\input{priceoffset.tex}
+\input{pricebalance.tex}
+\input{pricebound.tex}
+\input{priceshift.tex}
+\input{priceproof.tex}
+\input{priceedge.tex}
+\input{priceeven.tex}
+\input{pricemass.tex}
+\input{pricesplit.tex}
 \input{verification.tex}
 \end{document}

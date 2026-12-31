@@ -1,0 +1,25 @@
+\clearpage
+\section{Clean points and stability of a drop}\label{app:priceend}
+
+Call a point clean in direction $i$ if no
+active slot has tag equal to its current
+letter there, and each other tag occurs
+among the active slots. A slot is active
+if its value there is positive.
+
+\begin{lemma}\label{lem:priceend}
+A drop makes the entire line clean. At a
+point missing its own tag the dropping slot
+contributes exactly one. A change in another
+coordinate that preserves the dropping slot's
+reading preserves the drop.
+\end{lemma}
+\begin{proof}
+By Lemma~\ref{lem:priceterm}, a hit gives no
+charge and each missed group gives a unit.
+Apply Lemma~\ref{lem:priceorigin} to get actual
+active slots. The singleton group gives its
+unit to its only member. The last assertion
+holds because the two edited readings defining
+the drop have not changed.
+\end{proof}

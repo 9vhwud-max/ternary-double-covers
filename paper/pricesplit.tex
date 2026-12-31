@@ -1,0 +1,36 @@
+\clearpage
+\section{Six projected tag words give an exponential surplus}\label{app:pricesplit}
+
+\begin{theorem}\label{thm:pricesplit}
+Let $L$ double-cover the ternary $d$-cube by
+proper boxes. Let $r$ be the number of nonfull
+columns. If at most six distinct tag words
+occur after these columns are deleted, then
+\[
+                   |L|\ge 2^d+2^r .
+\]
+Equivalently, below this threshold every choice
+of six words misses some box on the full
+columns.
+\end{theorem}
+\begin{proof}
+Use the promotion argument of
+Appendix~\ref{app:taglift} with the hereditary
+strict inequality of Lemma~\ref{lem:pricemass}.
+In a nonfull column two slices can be chosen
+whose sizes sum to at most the original size.
+Indeed choose the two letters other than a
+missing tag. A pair containing both would have
+the missing tag and no singleton contains
+both. All remaining nonfull columns are still
+nonfull. Each split therefore doubles the
+additive unit guaranteed on a full core.
+The formal statement allows any chosen subset
+of the nonfull columns. The last assertion
+follows by contraposition.
+\end{proof}
+
+No restriction on the proportions or order
+of the three full-column profiles is needed.
+More than six projected words remain outside
+this theorem.

@@ -1,0 +1,27 @@
+\clearpage
+\section{Realizing two Boolean triggers at a common point}\label{app:pricebound}
+
+\begin{lemma}\label{lem:pricebound}
+Suppose $s\ne t$ have triggers at the same $y$.
+If the trigger of $s$ is $i$, the third letter
+other than $W_{si}$ and $x_i(y)$ is rich.
+\end{lemma}
+\begin{proof}
+Let $j$ be the other trigger. The indices differ
+since each has a unique slot of its selected
+letter. Take a point $z$ agreeing with $x(y)$
+on $E$. On each coordinate of $B$, choose any
+letter missing both tags of $s,t$; one always
+exists. Both slots now have their low endpoint
+readings. Setting the trigger bit to one in
+the endpoint table is the same as doing so
+in the actual reading, since the bit is in $E$.
+Thus both drops hold at $z$, and the dropping
+slots miss their respective tags.
+Apply Lemmas~\ref{lem:pricemap}
+and~\ref{lem:priceoffset}.
+\end{proof}
+
+No common point for three or more triggers is
+needed. In particular one must not infer that
+the low endpoint sum is at most two.

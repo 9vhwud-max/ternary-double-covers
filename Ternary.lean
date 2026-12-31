@@ -942,10 +942,54 @@ import Ternary.PriceWeightsOrder
 import Ternary.PriceCornersLocate
 import Ternary.PriceLatticeLocate
 import Ternary.PriceOrderSilent
+import Ternary.PriceGridBias
+import Ternary.PriceFixFormula
+import Ternary.PriceShapePhysical
+import Ternary.PriceLayoutBill
+import Ternary.PriceFormSparse
+import Ternary.PriceTemplateBill
+import Ternary.PriceSampleWitness
+import Ternary.PriceBlockTrigger
+import Ternary.PriceOriginMember
+import Ternary.PriceTermRigid
+import Ternary.PriceEndClean
+import Ternary.PriceMapActual
+import Ternary.PriceAffineCorner
+import Ternary.PriceOffsetRich
+import Ternary.PriceBalanceExclusive
+import Ternary.PriceBoundCrowded
+import Ternary.PriceShiftAlone
+import Ternary.PriceProofCharge
+import Ternary.PriceEdgeBound
+import Ternary.PriceEvenCost
+import Ternary.PriceMassStable
+import Ternary.PriceSplitEscape
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PriceSplit.escape`: nonfull-column separation and the exponential surplus through dimension eleven
+* `Ternary.PriceMass.stable`: all two-axis proper boxes and the table-to-cover reading
+* `Ternary.PriceEven.impossible`: the degree and price contradiction at every scale through seventeen
+* `Ternary.PriceEdge.bound`: joint price and degree tests on four-slot charge lists
+* `Ternary.PriceProof.twice`: the leaf charge for every simple graph on five vertices
+* `Ternary.PriceShift.isolate`: incompatibility of two nonisolated ends with a fixed rare owner
+* `Ternary.PriceBound.pair`: joint avoidance for all pairs of ternary three-letter words
+* `Ternary.PriceBalance.crowded`: all 729 column words and the seven-slot obstruction to counting alone
+* `Ternary.PriceOffset.rich`: all compatible local reading rectangles through the opposite point
+* `Ternary.PriceAffine.alternative`: all possible clean pairs with the common 11 reading forbidden
+* `Ternary.PriceMap.actual`: crossing tags and invariance after the two rare edits
+* `Ternary.PriceEnd.here`: the two active groups at every letter of a rigid line
+* `Ternary.PriceTerm.rigid`: every nonnegative line profile with off charges up to four
+* `Ternary.PriceOrigin.active`: grouping and unit witnesses on all six-slot columns
+* `Ternary.PriceBlock.gain`: transport and physical change at all marked sample bits
+* `Ternary.PriceSample.witness`: the decreasing-bit test for signed four-bit affine faces
+* `Ternary.PriceTemplate.four`: two opposite readings for every ternary three-letter slot
+* `Ternary.PriceForm.affine`: commutation and erasure for all three-bit endpoint edits
+* `Ternary.PriceLayout.reflect`: the opposite-face identity with a nonlinear frozen part
+* `Ternary.PriceShape.price`: singleton availability in every full unbalanced column
+* `Ternary.PriceFix.formula`: the affine partition formula with signed slopes
+* `Ternary.PriceGrid.balanced_sum`: the reading multiplicities of all three-letter words
 * `Ternary.PriceOrder.flat`: full slot profiles and separation of singleton and balanced endpoints
 * `Ternary.PriceLattice.locate`: the two balanced columns and moving-column counts of a square
 * `Ternary.PriceCorners.locate`: the three column profiles of the link projection
