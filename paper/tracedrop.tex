@@ -1,0 +1,20 @@
+\section{The exact gain from a batch}\label{app:tracedrop}
+
+\begin{lemma}\label{lem:tracedrop}
+Replacing $Z$ by a selected forest $B$ as above
+preserves the connected components of the final
+graph. For nonempty families
+\[
+                   |B|=c(Y)-c(Y\cup Z).
+\]
+Any relative forest adds at most $c(Y)-1$ readings.
+\end{lemma}
+\begin{proof}
+Apply the path test to a common point of each
+pair of occurrences. The two zero tests agree there,
+so the component relations agree. Prepend $B$ to
+a relative basis for $Y$ to obtain a basis for the
+enlarged region. Subtract the counts of
+Theorem~\ref{thm:traceadded}. For the last assertion,
+an arbitrary relative forest still gives a free list.
+\end{proof}

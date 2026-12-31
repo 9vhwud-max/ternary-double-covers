@@ -261,6 +261,14 @@ union (Theorem~\ref{thm:traceresult}).
 Theorem~\ref{thm:tracerank} translates back to the original
 lists and gives a precise residual measurement budget,
 not a proof that it suffices.
+After reading the exterior, all remaining dependencies
+are paths in an explicit graph
+(Theorems~\ref{thm:tracemarker} and~\ref{thm:traceadded}).
+Every all-pair test box sees a spanning tree. This
+gives a quadratic bound on the distinct joint contacts
+of two families (Theorem~\ref{thm:traceexchange}) and
+a common-gap bound in the original model
+(Theorem~\ref{thm:tracemarginal}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2664,6 +2672,25 @@ Appendix~\ref{app:tracebind} deduces the thinness hypothesis and identifies the 
 Appendix~\ref{app:tracestar} separates the list without deletion and assigns an index to each occurrence.
 Appendix~\ref{app:tracevolume} defines a residual measurement number and evaluates it in the completed cover.
 Appendix~\ref{app:tracerank} derives an exact budget for residual observations and transfers it to unrestricted original covers.
+Appendix~\ref{app:tracegraph} builds the observation graph and identifies the null conditions on its labels.
+Appendix~\ref{app:tracepathway} describes the relative nullspace and marks a single component.
+Appendix~\ref{app:tracemarker} constructs a separating component bit and proves both directions of the path test.
+Appendix~\ref{app:tracereach} tests a fresh observation and defines forests by successive joins.
+Appendix~\ref{app:traceforest} converts determination into a nullspace test and identifies exactly the free extensions.
+Appendix~\ref{app:tracerooted} selects a free determining sample and compares lengths under local implication.
+Appendix~\ref{app:traceclass} selects the nonroot representatives and propagates their values.
+Appendix~\ref{app:tracechart} completes all relative data by a star of independent contacts.
+Appendix~\ref{app:traceadded} counts the independent completing sites and evaluates the rank of every enlarged region.
+Appendix~\ref{app:tracejoint} characterizes totality by connectivity and forces connectivity on each test box.
+Appendix~\ref{app:tracegrowth} relates forests to relative fields and prunes the supplied list.
+Appendix~\ref{app:tracedrop} preserves all connectivity relations and counts the rank gain.
+Appendix~\ref{app:traceresidual} bounds every forest over the exterior and attains the bound on every test box.
+Appendix~\ref{app:tracejoin} permits one representative per physical contact and counts only represented pairs.
+Appendix~\ref{app:traceplane} counts rows of actual incidences and inserts a column at a time.
+Appendix~\ref{app:traceoracle} bounds each column by two and retains unused capacity.
+Appendix~\ref{app:tracetwin} tracks two pairs of owners at once and lower bounds every sealed row.
+Appendix~\ref{app:traceexchange} prices a compressed list of joint contacts and imposes both directional inequalities.
+Appendix~\ref{app:tracemarginal} relates two residual ranks to common missed points and forces a full rank in the absence of gaps.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3392,5 +3419,24 @@ Appendix~\ref{app:tracerank} derives an exact budget for residual observations a
 \input{tracestar.tex}
 \input{tracevolume.tex}
 \input{tracerank.tex}
+\input{tracegraph.tex}
+\input{tracepathway.tex}
+\input{tracemarker.tex}
+\input{tracereach.tex}
+\input{traceforest.tex}
+\input{tracerooted.tex}
+\input{traceclass.tex}
+\input{tracechart.tex}
+\input{traceadded.tex}
+\input{tracejoint.tex}
+\input{tracegrowth.tex}
+\input{tracedrop.tex}
+\input{traceresidual.tex}
+\input{tracejoin.tex}
+\input{traceplane.tex}
+\input{traceoracle.tex}
+\input{tracetwin.tex}
+\input{traceexchange.tex}
+\input{tracemarginal.tex}
 \input{verification.tex}
 \end{document}

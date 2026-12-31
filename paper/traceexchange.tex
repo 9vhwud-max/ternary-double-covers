@@ -1,0 +1,21 @@
+\section{A quadratic price for joint types}\label{app:traceexchange}
+
+\begin{theorem}\label{thm:traceexchange}
+Let $r_W,r_V$ be the unused capacities counting
+only sealed occurrences of the indicated family.
+For every joint representative list $Y$,
+\[
+ 2|Y|\ \ge\ \max\big\{
+ s_W(s_V-\delta_V)+r_W(Y),\
+ s_V(s_W-\delta_W)+r_V(Y)\big\}.
+\]
+In particular this applies to a shortest list, whose
+length is the number of distinct realized joint types.
+\end{theorem}
+\begin{proof}
+Sum the previous row estimate over the sealed
+occurrences of $W$. Add the unused capacity to
+obtain the first bound. Exchange the two families
+on exactly the same representative list to get the
+second. One point cannot represent two different types.
+\end{proof}

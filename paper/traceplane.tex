@@ -1,0 +1,14 @@
+\section{A two-way incidence count}\label{app:traceplane}
+
+\begin{lemma}\label{lem:traceplane}
+For a list $I$ of selected occurrences and a point
+list $Y$, let $H(I,Y)$ count incidences with both
+multiplicities. If each row receives at least $b$
+hits, then $H(I,Y)\ge |I|b$. A new point adds the
+number of its owners in $I$.
+\end{lemma}
+\begin{proof}
+Filter the point list by each occurrence and sum
+the lengths. Adding a point contributes one to just
+its incident rows. Sum the row bounds.
+\end{proof}

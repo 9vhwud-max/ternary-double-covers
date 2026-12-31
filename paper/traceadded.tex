@@ -1,0 +1,24 @@
+\section{The simultaneous component formula}\label{app:traceadded}
+
+\begin{theorem}\label{thm:traceadded}
+For a nonempty family let $c(Y)$ denote the number
+of components of $G_Y$, including isolated vertices.
+The minimum number of readings determining $E\cup Y$,
+even allowing measurements elsewhere, is
+\[
+           \rho(E\cup Y)=2^n+1-c(Y).
+\]
+A free sample of this length exists in $E\cup Y$.
+In particular, connectivity suffices for totality.
+\end{theorem}
+\begin{proof}
+Complete a relative basis by the preceding forest.
+The resulting free total list has length $2^n$.
+We added exactly $c(Y)-1$ entries. The relative
+comparison proves minimality and also bounds the size
+of any other free sample in the same region.
+\end{proof}
+
+For the empty family the exterior is already the
+whole cube. The nonempty hypothesis avoids counting
+a nonexistent root component.

@@ -1,0 +1,18 @@
+\clearpage
+\section{Counting represented contacts instead of points}\label{app:tracejoin}
+
+\begin{lemma}\label{lem:tracejoin}
+Fix a test box $Q$ with all sides of size two.
+Suppose a list $Y$ represents every pair of distinct
+owners met together on $Q$, meaning that $Y$ contains
+a point with those owners, not necessarily in $Q$.
+Then $|Y|+\delta\ge s$.
+\end{lemma}
+\begin{proof}
+If a field vanishes on the exterior and on $Y$,
+its constancy on each contact face gives zero on $Q$.
+The intersection principle now gives zero everywhere.
+Apply the tree selection and compare lengths. Thus
+multiple points on a single contact need not be charged
+separately.
+\end{proof}

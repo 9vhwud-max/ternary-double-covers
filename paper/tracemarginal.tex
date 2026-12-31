@@ -1,0 +1,30 @@
+\section{Common gaps in two actual completions}\label{app:tracemarginal}
+
+\begin{theorem}\label{thm:tracemarginal}
+Take any two original exact covers of the same
+dimension. In each, separate any all-pair sublist and
+let $R,P$ denote the two residuals. Write $q,z$ for
+their respective measurement numbers. If $Y$ lists
+all points missed by both residuals and $T=2^n$, then
+\[
+             2|Y|\ge(T-q+\delta_W)(T-z)
+\]
+and also the reversed bound. In particular, if the
+residuals together cover the cube, one has measurement
+number $T$.
+\end{theorem}
+\begin{proof}
+Each residual misses exactly its associated double
+locus. Thus $Y$ represents every joint type.
+Substitute $s_W=T-q+\delta_W$ and
+$s_V-\delta_V=T-z$ from Appendix~\ref{app:tracevolume}
+in Theorem~\ref{thm:traceexchange}, discarding the
+nonnegative refund. The full binary grid determines
+either region, so $q,z\le T$. If $Y$ is empty the
+product vanishes.
+\end{proof}
+
+The two covers may, for instance, be different
+parallel slices of the same higher-dimensional cover.
+The simultaneous constraint does not bound the
+measurement number of a general residual from above.

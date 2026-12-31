@@ -1143,10 +1143,48 @@ import Ternary.TraceBindRest
 import Ternary.TraceStarEnumerate
 import Ternary.TraceVolumeExact
 import Ternary.TraceRankOriginal
+import Ternary.TraceGraphLabels
+import Ternary.TracePathwayMark
+import Ternary.TraceMarkerCriterion
+import Ternary.TraceReachJoin
+import Ternary.TraceForestIndependence
+import Ternary.TraceRootedSize
+import Ternary.TraceClassChart
+import Ternary.TraceChartIndependent
+import Ternary.TraceAddedExtrema
+import Ternary.TraceJointGrid
+import Ternary.TraceGrowthSelection
+import Ternary.TraceDropCount
+import Ternary.TraceResidualTree
+import Ternary.TraceJoinFace
+import Ternary.TracePlaneCount
+import Ternary.TraceOracleRefund
+import Ternary.TraceTwinRows
+import Ternary.TraceExchangeSymmetry
+import Ternary.TraceMarginalTogether
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TraceMarginal.noGap`: common-gap inequality for every admissible pair in two dimensions
+* `Ternary.TraceExchange.plain`: both quadratic bounds with exact refunds on shortest planar lists
+* `Ternary.TraceTwin.score`: each row still represents all tested contacts after merging joint duplicates
+* `Ternary.TraceOracle.bill`: unused incidences on representative lists for planar family pairs
+* `Ternary.TracePlane.lower`: both orders of counting sealed incidences on compressed planar contacts
+* `Ternary.TraceJoin.allHits`: distinct contact pairs seen on all planar pair boxes
+* `Ternary.TraceResidual.onBox`: tree size on every planar all-pair test box
+* `Ternary.TraceDrop.bound`: gain from each planar subset equals the exact drop in components
+* `Ternary.TraceGrowth.same`: selection restricted to the newly supplied readings
+* `Ternary.TraceJoint.box`: connectivity of all planar contact graphs on all-pair test boxes
+* `Ternary.TraceAdded.connected`: rank versus component count for every planar multiset and every added contact set
+* `Ternary.TraceChart.forest`: completion by a star in the original geometric intersections
+* `Ternary.TraceClass.determine`: representatives of every nonroot component
+* `Ternary.TraceRooted.compare`: opposite greedy orders for every planar measurement region
+* `Ternary.TraceForest.forest`: all planar extensions classified by their successful component merges
+* `Ternary.TraceReach.nodup`: no measured double point remains fresh
+* `Ternary.TraceMarker.criterion`: binary point span agrees with connectivity for every planar family and contact subset
+* `Ternary.TracePathway.allowed`: off-root components give valid null fields in every planar graph
+* `Ternary.TraceGraph.null`: component constraints against all allowed labelings on planar observation graphs
 * `Ternary.TraceRank.deficit`: deficit identity on all point and paired-edge completions in two axes
 * `Ternary.TraceVolume.sealedIff`: residual rank and the geometric sealing test in every generated completion
 * `Ternary.TraceStar.actual`: separation and repeated shapes in all generated planar completions

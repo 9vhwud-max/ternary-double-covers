@@ -1,0 +1,21 @@
+\clearpage
+\section{A graph for simultaneous extra measurements}\label{app:tracegraph}
+
+Retain the exterior $E$ and add an arbitrary list $Y$
+of points. The graph $G_Y$ has one vertex per occurrence.
+Join all unsealed vertices to one another. For each
+$x\in Y\cap D_2$, join its two owners. Points outside
+$D_2$ add no constraint; repeated edges are harmless.
+
+\begin{lemma}\label{lem:tracegraph}
+For a labeling allowed by Appendix~\ref{app:tracelabel},
+the associated field vanishes on $Y$ if and only if
+the labeling is constant on each component of $G_Y$.
+\end{lemma}
+\begin{proof}
+Unsealed vertices have label zero. At every new
+double point the value is the sum of the two owner
+labels. A zero value forces equality, which propagates
+along paths. Conversely these equalities suffice on
+double points, and the field already vanishes elsewhere.
+\end{proof}

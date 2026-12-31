@@ -1,0 +1,17 @@
+\section{Independent edge additions}\label{app:tracereach}
+
+\begin{lemma}\label{lem:tracereach}
+A fresh reading, one that can distinguish two fields
+agreeing on all current data, must be at a double
+point joining distinct components. This condition
+suffices. Call a list a relative forest if, read from
+right to left, each entry is fresh after all later ones.
+Such a list has no repetition.
+\end{lemma}
+\begin{proof}
+Apply Theorem~\ref{thm:tracemarker} at double points.
+Any other point is already exterior. An observation
+that has previously occurred already connects its
+endpoints. The recursive definition also shows that
+a concatenation can be processed in its two blocks.
+\end{proof}

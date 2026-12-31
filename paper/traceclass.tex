@@ -1,0 +1,15 @@
+\section{Choosing component representatives}\label{app:traceclass}
+
+\begin{lemma}\label{lem:traceclass}
+There is a repetition-free list $C$ with one
+representative of every component other than the root
+component. A component-constant labeling agreeing
+with the root on $C$ is constant everywhere.
+\end{lemma}
+\begin{proof}
+Scan the occurrence indices and skip each one
+reachable from the root or a previous representative.
+Every skipped index is accounted for; a newly added
+index is unrelated to all retained ones. Propagate
+agreement along the witnessing paths.
+\end{proof}

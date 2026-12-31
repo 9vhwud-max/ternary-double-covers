@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意增量观测的图秩公式](Ternary/TraceAddedExtrema.lean)**：把未封闭的盒子连为一组，每个新增双重点连接它的两个所有者。非空全双元素侧盒族上，外部连同新增点的观测秩恰为 $2^n+1-c$，其中 $c$ 是连通分量数。新增双重点的值[可预测当且仅当两端已连通](Ternary/TraceMarkerCriterion.lean)。[任意全双元素侧测试盒内都能选出一棵生成树](Ternary/TraceResidualTree.lean)。用于两份不同的实际覆盖，若余下列表的秩为 $q,z$，则[共同漏点数至少是 $(2^n-q)(2^n-z)/2$](Ternary/TraceMarginalIntersection.lean)，甚至[把相同两对所有者的接触只计一次也有二次下界](Ternary/TraceExchangeSymmetry.lean)。
+
 **[原始盒数缺口的精确观测公式](Ternary/TraceRankOriginal.lean)**：从任意精确双覆盖分出全部全双元素侧盒，余下列表为 $R$。设 $u$ 为碰到剩余并集的分出盒数，$\delta$ 在分出族非空且 $u=0$ 时为一，否则为零。在三元线上异或为零的函数中，确定剩余并集所需的[最少点读数](Ternary/TraceVolumeExact.lean)为 $q$。则 $m+q=2^n+|R|+u+\delta$。允许在并集外读取也不能降低最少数；[存在完全在并集内的独立最优方案](Ternary/TraceSpaceMinimum.lean)。[双重区扩大而修正后的封闭盒数不变时，封闭盒并集逐点不变](Ternary/TraceResultHull.lean)。还未证明 $q\le |R|+u+\delta$。
 
 **[双重区上全部线偶函数的显式基](Ternary/TraceEvenBasis.lean)**：取任意非空的全双元素侧盒族，逐点重数至多二，允许单重点。设有 $s$ 个盒子完全落在双重区。把双重区外的函数值补零后，每条三元线上异或为零的函数空间，维数恰为 $s$（有单重点）或 $s-1$（无单重点）。[即使三个交叠不在同一条线上](Ternary/TraceGateTriangle.lean)，边值仍满足三角方程。再用[两种候选的错误集不交](Ternary/TraceBreakErrors.lean)，证明[每个函数都由实际盒指标生成](Ternary/TraceLabelSpan.lean)。这不是对所有混合盒族的计数下界。
@@ -135,6 +137,82 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两个真实补全的共同缺口（[附录 AOZ](paper/tracemarginal.tex)）
+
+[两份剩余支撑的观测秩共同限制其同时漏掉的点数](Ternary/TraceMarginalIntersection.lean)。如果合起来已覆盖全空间，则[至少一份的观测秩必须为满秩](Ternary/TraceMarginalTogether.lean)。
+
+## 两族共同接触类型数的二次下界（[附录 AOY](paper/traceexchange.tex)）
+
+[第一族每个封闭盒都要付第二族的树大小](Ternary/TraceExchangePrice.lean)。逐点扣回未用容量，并且[交换两族后的不等式同时成立](Ternary/TraceExchangeSymmetry.lean)，不要求两族相同或独立。
+
+## 两份不同盒族在同一坐标上的联合接触（[附录 AOX](paper/tracetwin.tex)）
+
+[每个实际出现的两对所有者组合只留一个代表](Ternary/TraceTwinJoint.lean)，每个第一族封闭盒内[仍保留第二族所需的接触](Ternary/TraceTwinRows.lean)。
+
+## 保留每列未用的容量（[附录 AOW](paper/traceoracle.tex)）
+
+[选中的不同编号在一点至多命中两次](Ternary/TraceOracleCap.lean)。不把上界直接取满，而是[逐列保留未命中的差](Ternary/TraceOracleRefund.lean)。
+
+## 按行与按列计数（[附录 AOV](paper/traceplane.tex)）
+
+[每个选中出现筛出命中点](Ternary/TracePlaneRows.lean)，同一个总数也可[逐点加上所有者数](Ternary/TracePlaneCount.lean)，两端均保留重数。
+
+## 相同接触面只计一次（[附录 AOU](paper/tracejoin.tex)）
+
+只要[每个同时碰到测试盒的盒对都有一个代表点](Ternary/TraceJoinRead.lean)，就能读出相应的全部值。[不同盒对数量](Ternary/TraceJoinFace.lean)至少为修正后的封闭盒数。
+
+## 任意测试盒内都能选满一棵树（[附录 AOT](paper/traceresidual.tex)）
+
+[外部之上的森林至多有封闭盒数减修正项条边](Ternary/TraceResidualBase.lean)。[任意全双元素侧测试盒中都可以选满](Ternary/TraceResidualTree.lean)，且边来自互不重复的实际双重点。
+
+## 整批读数增秩恰为分量减少数（[附录 AOS](paper/tracedrop.tex)）
+
+在每对盒子的交点用路径判据，[所有连通关系都保留](Ternary/TraceDropClasses.lean)。比较前后两个最优列表，[新增项数正好等于消失的分量数](Ternary/TraceDropCount.lean)。
+
+## 只从给定候选点中选取森林（[附录 AOR](paper/tracegrowth.tex)）
+
+[森林条件等价于相对独立](Ternary/TraceGrowthRelation.lean)，所以[只保留给定点的一部分](Ternary/TraceGrowthSelection.lean)仍能确定全部新增读数。
+
+## 每个全双元素侧测试盒都迫使连通（[附录 AOQ](paper/tracejoint.tex)）
+
+外部与新增观测[联合完备当且仅当图连通](Ternary/TraceJointConnection.lean)。只要新增集合包含一个非空线偶支撑，例如[任意全双元素侧盒](Ternary/TraceJointGrid.lean)，就必然连通。
+
+## 一次求出任意附加观测的精确秩（[附录 AOP](paper/traceadded.tex)）
+
+[补入非根分量数个交点](Ternary/TraceAddedDimension.lean)后恰有 $2^n$ 项。所以外部连同任意 $Y$ 的[最小读数为 $2^n+1-c(Y)$](Ternary/TraceAddedExtrema.lean)，其中 $c(Y)$ 包括孤立分量。
+
+## 用真实交点补成星形树（[附录 AOO](paper/tracechart.tex)）
+
+[根分别连接每个非根分量即可确定全场](Ternary/TraceChartFinish.lean)。标记一个分量得到在其他交点为零的见证，故[这些新增点相互独立](Ternary/TraceChartIndependent.lean)。
+
+## 每个非根分量恰选一个代表（[附录 AON](paper/traceclass.tex)）
+
+[逐个跳过已有代表的编号](Ternary/TraceClassSelect.lean)，保证不重不漏。[分量常值标签只需与根逐个比较](Ternary/TraceClassChart.lean)。
+
+## 相对观测基的存在与长度（[附录 AOM](paper/tracerooted.tex)）
+
+[从外部与已有数据中反向筛选](Ternary/TraceRootedPrune.lean)。[用局部零值蕴含比较长度](Ternary/TraceRootedSize.lean)，无需先给出完整的全空间观测。
+
+## 整组新增读数的独立性判据（[附录 AOL](paper/traceforest.tex)）
+
+[选取能确定外部及已有观测的内部样本](Ternary/TraceForestReadings.lean)。在它前面加入若干读数，[整表独立当且仅当样本独立且新读数构成相对森林](Ternary/TraceForestIndependence.lean)。
+
+## 按逆序逐项合并分量（[附录 AOK](paper/tracereach.tex)）
+
+[一个新点必须且只须连通此前断开的两端](Ternary/TraceReachFresh.lean)。[逆向每步都增秩的列表](Ternary/TraceReachJoin.lean)就是相对森林，不能有重复。
+
+## 某个双重点是否已经可以预测（[附录 AOJ](paper/tracemarker.tex)）
+
+若两端断开，[只标记一个非根分量](Ternary/TraceMarkerBit.lean)即给出相同数据、不同答案。[可预测当且仅当两端连通](Ternary/TraceMarkerCriterion.lean)。
+
+## 相对零空间与单分量见证（[附录 AOI](paper/tracepathway.tex)）
+
+[同时在外部和新增读数上为零](Ternary/TracePathwaySpace.lean)的线偶函数正是分量常值标签产生的函数。[标记一个非根分量](Ternary/TracePathwayMark.lean)就给出一个允许的标签。
+
+## 增加任意观测后的图（[附录 AOH](paper/tracegraph.tex)）
+
+把[未封闭的顶点相互连通](Ternary/TraceGraphEdges.lean)，给每个新增双重点的两个所有者连边。[标签在每个连通分量上恒定](Ternary/TraceGraphLabels.lean)，恰好等价于这些读数全为零。
 
 ## 原始盒数缺口等于剩余观测的超支（[附录 AOG](paper/tracerank.tex)）
 
@@ -5565,7 +5643,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20456 个声明的公理依赖。17044 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，852 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1506 个仅用 `propext`，13 个仅用 `Quot.sound`，763 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20534 个声明的公理依赖。17104 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，854 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1514 个仅用 `propext`，13 个仅用 `Quot.sound`，771 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5592,6 +5670,44 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AOZ](paper/tracemarginal.tex) relates [two residual ranks to common missed points](Ternary/TraceMarginalIntersection.lean) and [forces a full rank in the absence of gaps](Ternary/TraceMarginalTogether.lean).
+
+[Appendix AOY](paper/traceexchange.tex) prices [a compressed list of joint contacts](Ternary/TraceExchangePrice.lean) and [imposes both directional inequalities](Ternary/TraceExchangeSymmetry.lean).
+
+[Appendix AOX](paper/tracetwin.tex) tracks [two pairs of owners at once](Ternary/TraceTwinJoint.lean) and [lower bounds every sealed row](Ternary/TraceTwinRows.lean).
+
+[Appendix AOW](paper/traceoracle.tex) bounds [each column by two](Ternary/TraceOracleCap.lean) and [retains unused capacity](Ternary/TraceOracleRefund.lean).
+
+[Appendix AOV](paper/traceplane.tex) counts [rows of actual incidences](Ternary/TracePlaneRows.lean) and [inserts a column at a time](Ternary/TracePlaneCount.lean).
+
+[Appendix AOU](paper/tracejoin.tex) permits [one representative per physical contact](Ternary/TraceJoinRead.lean) and [counts only represented pairs](Ternary/TraceJoinFace.lean).
+
+[Appendix AOT](paper/traceresidual.tex) bounds [every forest over the exterior](Ternary/TraceResidualBase.lean) and [attains the bound on every test box](Ternary/TraceResidualTree.lean).
+
+[Appendix AOS](paper/tracedrop.tex) preserves [all connectivity relations](Ternary/TraceDropClasses.lean) and [counts the rank gain](Ternary/TraceDropCount.lean).
+
+[Appendix AOR](paper/tracegrowth.tex) relates [forests to relative fields](Ternary/TraceGrowthRelation.lean) and [prunes the supplied list](Ternary/TraceGrowthSelection.lean).
+
+[Appendix AOQ](paper/tracejoint.tex) characterizes [totality by connectivity](Ternary/TraceJointConnection.lean) and [forces connectivity on each test box](Ternary/TraceJointGrid.lean).
+
+[Appendix AOP](paper/traceadded.tex) counts [the independent completing sites](Ternary/TraceAddedDimension.lean) and [evaluates the rank of every enlarged region](Ternary/TraceAddedExtrema.lean).
+
+[Appendix AOO](paper/tracechart.tex) completes [all relative data](Ternary/TraceChartFinish.lean) by [a star of independent contacts](Ternary/TraceChartIndependent.lean).
+
+[Appendix AON](paper/traceclass.tex) selects [the nonroot representatives](Ternary/TraceClassSelect.lean) and [propagates their values](Ternary/TraceClassChart.lean).
+
+[Appendix AOM](paper/tracerooted.tex) selects [a free determining sample](Ternary/TraceRootedPrune.lean) and [compares lengths under local implication](Ternary/TraceRootedSize.lean).
+
+[Appendix AOL](paper/traceforest.tex) converts [determination into a nullspace test](Ternary/TraceForestReadings.lean) and [identifies exactly the free extensions](Ternary/TraceForestIndependence.lean).
+
+[Appendix AOK](paper/tracereach.tex) tests [a fresh observation](Ternary/TraceReachFresh.lean) and [defines forests by successive joins](Ternary/TraceReachJoin.lean).
+
+[Appendix AOJ](paper/tracemarker.tex) constructs [a separating component bit](Ternary/TraceMarkerBit.lean) and [proves both directions of the path test](Ternary/TraceMarkerCriterion.lean).
+
+[Appendix AOI](paper/tracepathway.tex) describes [the relative nullspace](Ternary/TracePathwaySpace.lean) and [marks a single component](Ternary/TracePathwayMark.lean).
+
+[Appendix AOH](paper/tracegraph.tex) builds [the observation graph](Ternary/TraceGraphEdges.lean) and [identifies the null conditions on its labels](Ternary/TraceGraphLabels.lean).
 
 [Appendix AOG](paper/tracerank.tex) derives [an exact budget for residual observations](Ternary/TraceRankBudget.lean) and [transfers it to unrestricted original covers](Ternary/TraceRankOriginal.lean).
 

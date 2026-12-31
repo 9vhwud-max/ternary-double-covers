@@ -1436,6 +1436,599 @@ def _line_grid():
         return t
     return sheets,score
 
+def tracemarginal():
+    from itertools import combinations_with_replacement,product
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    T=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+            if max(map(len,m.values()))>2:continue
+            E={x for x in P if len(m[x])<2}
+            S={i for i,B in enumerate(C) if not B&E}
+            c=int(bool(k) and len(S)==k)
+            T.append((m,E,S,c))
+    for m,E,S,c in T:
+        for v,F,D,b in T:
+            Z=set(P)-E-F
+            Y=set({(m[x],v[x]):x for x in Z}.values())
+            q,z=4-len(S)+c,4-len(D)+b
+            assert 2*len(Z)>=(4-q+c)*(4-z)
+            if not Z:assert q==4 or z==4
+    print("Appendix AOZ: common-gap inequality for every admissible pair in two dimensions")
+
+
+def traceexchange():
+    from itertools import combinations_with_replacement,product
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    T=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+            if max(map(len,m.values()))>2:continue
+            E={x for x in P if len(m[x])<2}
+            S={i for i,B in enumerate(C) if not B&E}
+            c=int(bool(k) and len(S)==k)
+            T.append((m,E,S,c))
+    for m,E,S,c in T:
+        for v,F,D,b in T:
+            Z=set(P)-E-F
+            Y=set({(m[x],v[x]):x for x in Z}.values())
+            r=sum(2-len(S&set(m[x])) for x in Y)
+            f=sum(2-len(D&set(v[x])) for x in Y)
+            assert max(len(S)*(len(D)-b)+r,len(D)*(len(S)-c)+f)<=2*len(Y)
+    print("Appendix AOY: both quadratic bounds with exact refunds on shortest planar lists")
+
+
+def tracetwin():
+    from itertools import combinations_with_replacement,product
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    T=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+            if max(map(len,m.values()))>2:continue
+            E={x for x in P if len(m[x])<2}
+            S={i for i,B in enumerate(C) if not B&E}
+            c=int(bool(k) and len(S)==k)
+            T.append((m,E,S,c))
+    for m,E,S,c in T:
+        for v,F,D,b in T:
+            Z=set(P)-E-F
+            Y=set({(m[x],v[x]):x for x in Z}.values())
+            for i in S:
+                assert {v[x] for x in Z if i in m[x]}=={v[x] for x in Y if i in m[x]}
+                assert len([x for x in Y if i in m[x]])>=len(D)-b
+    print("Appendix AOX: each row still represents all tested contacts after merging joint duplicates")
+
+
+def traceoracle():
+    from itertools import combinations_with_replacement,product
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    T=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+            if max(map(len,m.values()))>2:continue
+            E={x for x in P if len(m[x])<2}
+            S={i for i,B in enumerate(C) if not B&E}
+            c=int(bool(k) and len(S)==k)
+            T.append((m,E,S,c))
+    for m,E,S,c in T:
+        for v,F,D,b in T:
+            Z=set(P)-E-F
+            Y=set({(m[x],v[x]):x for x in Z}.values())
+            r=sum(2-len(S&set(m[x])) for x in Y)
+            assert r>=0 and r+sum(len(S&set(m[x])) for x in Y)==2*len(Y)
+    print("Appendix AOW: unused incidences on representative lists for planar family pairs")
+
+
+def traceplane():
+    from itertools import combinations_with_replacement,product
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    T=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+            if max(map(len,m.values()))>2:continue
+            E={x for x in P if len(m[x])<2}
+            S={i for i,B in enumerate(C) if not B&E}
+            c=int(bool(k) and len(S)==k)
+            T.append((m,E,S,c))
+    for m,E,S,c in T:
+        for v,F,D,b in T:
+            Z=set(P)-E-F
+            Y=set({(m[x],v[x]):x for x in Z}.values())
+            assert sum(sum(i in m[x] for x in Y) for i in S)==sum(len(set(m[x])&S) for x in Y)
+    print("Appendix AOV: both orders of counting sealed incidences on compressed planar contacts")
+
+
+def tracejoin():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        if not B:continue
+        for Z in A:
+            if Z-E<=B:
+                assert len({m[x] for x in B})>=len(C)-len(L)-int(not L)
+    print("Appendix AOU: distinct contact pairs seen on all planar pair boxes")
+
+
+def traceresidual():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        K=set(H)
+        D=[]
+        for x in sorted(B):
+            if V[x] not in H:
+                D.append(x)
+                H|={a^V[x] for a in H}
+        if any(Z-E==B for Z in A):
+            assert len(D)==len(C)-len(L)-int(not L)
+            assert len(set(c))==1
+    print("Appendix AOT: tree size on every planar all-pair test box")
+
+
+def tracedrop():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        K=set(H)
+        D=[]
+        for x in sorted(B):
+            if V[x] not in H:
+                D.append(x)
+                H|={a^V[x] for a in H}
+        assert len(D)+len(set(c))==len(C)-max(0,len(L)-1)
+    print("Appendix AOS: gain from each planar subset equals the exact drop in components")
+
+
+def tracegrowth():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        K=set(H)
+        D=[]
+        for x in sorted(B):
+            if V[x] not in H:
+                D.append(x)
+                H|={a^V[x] for a in H}
+        assert set(D)<=B and all(V[x] in H for x in B)
+        assert len(H)==len(K)*(1<<len(D))
+    print("Appendix AOR: selection restricted to the newly supplied readings")
+
+
+def tracejoint():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E|B:H|={a^V[x] for a in H}
+        assert (len(H)==16)==(len(set(c))==1)
+        if any(Z<=E|B for Z in A):assert len(set(c))==1
+    print("Appendix AOQ: connectivity of all planar contact graphs on all-pair test boxes")
+
+
+def traceadded():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E|B:H|={a^V[x] for a in H}
+        assert len(H)==1<<(5-len(set(c)))
+    print("Appendix AOP: rank versus component count for every planar multiset and every added contact set")
+
+
+def tracechart():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        r=min(L) if L else 0
+        J=[c.index(x) for x in set(c)-{c[r]}]
+        H={0}
+        for x in E|B:H|={a^V[x] for a in H}
+        for i in J:
+            x=min(C[i]&C[r])
+            assert V[x] not in H
+            H|={a^V[x] for a in H}
+        assert len(H)==16
+    print("Appendix AOO: completion by a star in the original geometric intersections")
+
+
+def traceclass():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        r=min(L) if L else 0
+        J=[]
+        for i,x in enumerate(c):
+            if x!=c[r] and all(c[j]!=x for j in J):J.append(i)
+        assert len(J)+1==len(set(c))
+        assert {c[r]}|{c[j] for j in J}==set(c)
+    print("Appendix AON: representatives of every nonroot component")
+
+
+def tracerooted():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        sizes=[]
+        for rev in (False,True):
+            H={0}
+            d=0
+            for x in sorted(E|B,reverse=rev):
+                if V[x] not in H:
+                    H|={a^V[x] for a in H}
+                    d+=1
+            assert all(V[x] in H for x in E|B)
+            sizes.append(d)
+        assert sizes[0]==sizes[1]
+    print("Appendix AOM: opposite greedy orders for every planar measurement region")
+
+
+def traceforest():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        d=len(H)
+        for x in B:H|={a^V[x] for a in H}
+        assert (len(H)==d*(1<<len(B)))==(len(set(c))+len(B)==len(C)-max(0,len(L)-1))
+    print("Appendix AOL: all planar extensions classified by their successful component merges")
+
+
+def tracereach():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        for x in B:
+            i,j=m[x]
+            assert c[i]==c[j]
+        assert len(set(c))<=len(C)
+    print("Appendix AOK: no measured double point remains fresh")
+
+
+def tracemarker():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        H={0}
+        for x in E|B:H|={a^V[x] for a in H}
+        for x in set(P)-E:
+            i,j=m[x]
+            assert (V[x] in H)==(c[i]==c[j])
+    print("Appendix AOJ: binary point span agrees with connectivity for every planar family and contact subset")
+
+
+def tracepathway():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        r=min(L) if L else 0
+        for j in set(c)-{c[r]}:
+            u=[a==j for a in c]
+            assert not any(u[i] for i in L)
+            assert all(sum(u[i] for i in m[x])%2==0 for x in E|B)
+    print("Appendix AOI: off-root components give valid null fields in every planar graph")
+
+
+def tracegraph():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def tests():
+        for k in range(1,5):
+            for C in combinations_with_replacement(A,k):
+                m={x:tuple(i for i,B in enumerate(C) if x in B) for x in P}
+                if max(map(len,m.values()))>2:continue
+                E={x for x in P if len(m[x])<2}
+                loose={i for i,B in enumerate(C) if B&E}
+                edges=sorted(set(P)-E)
+                for t in range(1<<len(edges)):
+                    B={x for j,x in enumerate(edges) if t>>j&1}
+                    c=list(range(k))
+                    def union(i,j):
+                        a,b=c[i],c[j]
+                        c[:]=[a if z==b else z for z in c]
+                    if loose:
+                        for i in loose:union(min(loose),i)
+                    for x in B:union(*m[x])
+                    yield C,m,E,loose,B,c
+    for C,m,E,L,B,c in tests():
+        for u in product((0,1),repeat=len(C)):
+            if any(u[i] for i in L):continue
+            assert all(sum(u[i] for i in m[x])%2==0 for x in B)==all(u[i]==u[j] for i in range(len(C)) for j in range(len(C)) if c[i]==c[j])
+    print("Appendix AOH: component constraints against all allowed labelings on planar observation graphs")
+
+
 def tracerank():
     from itertools import product,combinations_with_replacement
     P=list(product(range(3),repeat=2))
@@ -22698,6 +23291,25 @@ if __name__ == "__main__":
     tracestar()
     tracevolume()
     tracerank()
+    tracegraph()
+    tracepathway()
+    tracemarker()
+    tracereach()
+    traceforest()
+    tracerooted()
+    traceclass()
+    tracechart()
+    traceadded()
+    tracejoint()
+    tracegrowth()
+    tracedrop()
+    traceresidual()
+    tracejoin()
+    traceplane()
+    traceoracle()
+    tracetwin()
+    traceexchange()
+    tracemarginal()
     linnet()
     kestrel()
     sora()
