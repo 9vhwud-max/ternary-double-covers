@@ -1,0 +1,32 @@
+\clearpage
+\section{Next to a corner: singleton witnesses and paired scores}\label{app:antwing}
+
+\begin{lemma}\label{lem:antwing}
+In a close cover a noncanonical occurrence meeting a word with
+$d-1$ copies of $a$ must be a point box. The scores of the
+two profiles with $d-1$ copies of $a$ and one copy of another
+letter are equal.
+\end{lemma}
+\begin{proof}
+At any hit,
+\[
+               n_a(x)+v_a\le u_a+r.
+\]
+Indeed the positions contributing an $a$ are singletons
+$\{a\}$ or pairs whose label is not $a$.
+A noncanonical hit has $r\le1$, whence $u_a\ge d-2$.
+A pair with label different from $a$ is thus impossible by
+Lemma~\ref{lem:rosetail}. If there is one pair it is $P_a$,
+forcing $u_a\ge d-1$ by the displayed inequality. This
+would be a canonical box, a contradiction.
+
+For the scores denote the other letters by $b,c$.
+All permutations of $(2,1,d-3)$ and $(3,0,d-3)$ have score
+two by Lemma~\ref{lem:skyrunner}. Holding the third count
+fixed and subtracting gives
+\[
+       g_b(1)-g_b(0)=g_a(3)-g_a(2)=g_c(1)-g_c(0).
+\]
+This is exactly the desired equality upon adding the common
+term $g_a(d-1)$ and rearranging.
+\end{proof}

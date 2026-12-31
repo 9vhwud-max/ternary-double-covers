@@ -1,0 +1,27 @@
+\clearpage
+\section{An occurrence budget forces exact scores}\label{app:skyrunner}
+
+Call an invariant cover \emph{close} for this argument if $d\ge6$
+and $I<2d$. Lemma~\ref{lem:chinwing} gives this property whenever
+$m<2T+d$.
+
+\begin{lemma}\label{lem:skyrunner}
+In a close cover every profile with $i+j+k=d$ and
+$\max(i,j,k)\le d-2$ has $S(i,j,k)=2$.
+\end{lemma}
+\begin{proof}
+If its score were smaller than two, every word of that profile
+would require a noncanonical occurrence, by
+Lemma~\ref{lem:windhover}. These occurrences are thin,
+and none can be used at two different words of this profile.
+Remove witnesses one at a time as in
+Lemma~\ref{lem:cloudwing}, this time counting all noncanonical
+occurrences, not just the special ones.
+Thus $I\ge M_d(i,j,k)\ge 2d$ by Lemma~\ref{lem:plumelet},
+a contradiction.
+\end{proof}
+
+The removal argument works on any set of test words, including
+a union of profiles, provided the chosen occurrence hits
+only one word of the set. This extra condition matters because
+a two-point box generally meets two different profiles.

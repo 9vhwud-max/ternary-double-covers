@@ -1,0 +1,35 @@
+\clearpage
+\section{All optimizers and the first gap}\label{app:finchlet}
+
+\begin{theorem}\label{thm:finchlet}
+Let $d\ge6$. In a permutation-invariant exact double cover
+with $I<2d$, the multiset of occurrences is exactly
+$\mathcal P_a+\mathcal P_b$ for two letters $a,b$, which may
+coincide. In particular, every invariant cover is either such
+an optimizer of size $2^{d+1}$, or has size at least
+\[
+                            2^{d+1}+d.
+\]
+\end{theorem}
+\begin{proof}
+In a close cover set $c_i=g_i(0)$. By Lemmas~\ref{lem:pipette}
+and~\ref{lem:goldbird}, $c_0+c_1+c_2=2$. Hence the three
+numbers are the multiplicities of three letters in a list of
+two, say $a,b$.
+
+Every canonical box of label $i$ occurs $c_i$ times. Indeed,
+select one of its points; the box equals the canonical choice
+for that point and label, whose multiplicity is constant.
+This is exactly its multiplicity in the two indicated
+partitions; different labels give disjoint lists of boxes
+since the dimension is positive. Neither list contains any
+noncanonical box. Equality of all occurrence counts gives a
+permutation of the lists.
+
+Finally $m<2T+d$ implies $I<2d$ by Lemma~\ref{lem:chinwing}.
+Conversely the two-partition covers have size $2T$.
+\end{proof}
+
+There are six possible unordered label pairs. In particular a
+gap in the number of noncanonical occurrences has produced a
+gap in the total number of boxes.

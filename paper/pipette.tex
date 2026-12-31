@@ -1,0 +1,24 @@
+\clearpage
+\section{Saturation at every word}\label{app:pipette}
+
+\begin{lemma}\label{lem:pipette}
+Every profile in a close cover has score two.
+\end{lemma}
+\begin{proof}
+For a fixed dominant letter $a$ consider the two nearest
+profiles having $d-1$ copies of $a$. If one has a shortage,
+both do, by Lemma~\ref{lem:antwing}. Their word sets are
+disjoint, each containing at least $d$ words by
+Lemma~\ref{lem:plumelet}. All noncanonical witnesses are
+point boxes and hence cannot be reused even across these
+two profiles. The union therefore requires at least $2d$
+noncanonical occurrences, contrary to closeness.
+
+At a corner all hits are canonical by Lemma~\ref{lem:dryad},
+so the score is two there as well. The remaining profiles are
+covered by Lemma~\ref{lem:skyrunner}.
+\end{proof}
+
+The strict threshold in $I<2d$ is essential to this argument:
+one deficient pair of nearest profiles by itself requires
+exactly $2d$ point witnesses if each score is one.

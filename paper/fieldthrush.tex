@@ -1,0 +1,27 @@
+\clearpage
+\section{An exchange lemma for occurrence lists}\label{app:fieldthrush}
+
+\begin{lemma}\label{lem:fieldthrush}
+Let $A,B,C$ be invariant box multisets in the same dimension.
+Suppose $B$ is a double cover, $A$ is a submultiset of $B$,
+and $N_A(x)=N_C(x)$ at every point $x$.
+There is an invariant double cover $L$ with
+\[
+                        |L|+|A|=|B|+|C|.
+\]
+\end{lemma}
+\begin{proof}
+Remove one occurrence of $B$ for each occurrence in $A$.
+The submultiset inequality ensures availability at each step.
+Let $R$ be the remaining list; its multiplicity on each box is
+the difference of two invariant multiplicities and is thus
+invariant itself. Take $L=C+R$. The equality of the pointwise
+multiplicities gives
+$N_L=N_C+N_R=N_A+N_R=N_B$, and the counts give the stated
+size identity.
+\end{proof}
+
+In Lean the box type is the native length-indexed type, while
+the submultiset test compares the lists of its sides. The proof
+retains actual occurrences of $B$ for the remainder; nonnegative
+formal differences alone are not returned as a cover.

@@ -1,0 +1,28 @@
+\clearpage
+\section{No remaining freedom within a label}\label{app:goldbird}
+
+\begin{lemma}\label{lem:goldbird}
+Every occurrence of a close cover is canonical, and for each
+$a$ the function $g_a(r)$ is constant on $0\le r\le d$.
+\end{lemma}
+\begin{proof}
+At every word the three equality indicators used in
+Lemma~\ref{lem:windhover} sum over the list to the actual
+multiplicity, by Lemma~\ref{lem:pipette}. Their occurrence-wise
+upper bounds by hit indicators must therefore all be tight.
+Choose any point of an occurrence. At least one of its three
+equality indicators is one, proving canonicity.
+
+For distinct letters $a,b,c$ compare the two profiles assigning
+counts $(r+1,0,d-r-1)$ and $(r,1,d-r-1)$ to $a,b,c$, for
+$0\le r<d$. Both scores are two, so
+\[
+            g_a(r+1)-g_a(r)=g_b(1)-g_b(0).
+\]
+The right side is an integer independent of $r$. Both endpoints
+of $g_a$ are between zero and two. Since $d>2$, the common
+difference must be zero.
+\end{proof}
+
+Constancy uses integrality. A fractional cover can have a
+nonzero slope even with all these score equations.

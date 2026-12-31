@@ -1436,6 +1436,117 @@ def _line_grid():
         return t
     return sheets,score
 
+def oceanbird():
+    from itertools import product
+    from collections import Counter
+    for d in range(1,7):
+        B=list(product((1,6),repeat=d))
+        A=[x for x in B if x.count(6)==1]
+        L=B+[x for x in B if x not in A]+[tuple(t if a==6 else a for a in x) for x in A for t in (2,4)]
+        assert len(L)==2**(d+1)+d
+        c=Counter(L)
+        for x,n in c.items():
+            for j in range(d-1):
+                assert c[x[:j]+(x[j+1],x[j])+x[j+2:]]==n
+        for x in product((1,2,4),repeat=d):
+            assert sum(all(s&a for s,a in zip(b,x)) for b in L)==2
+    print("Appendix ZX: second-size covers checked pointwise and under adjacent swaps through dimension six")
+
+
+def fieldthrush():
+    from collections import Counter
+    from itertools import product
+    for d in range(1,7):
+        B=Counter(product((1,6),repeat=d))
+        B.update(B.copy())
+        A=Counter(x for x in B if x.count(6)==1)
+        assert all(B[x]>=A[x] for x in A)
+        R=B-A
+        assert R+A==B and sum(R.values())+d==2**(d+1)
+    print("Appendix ZW: occurrence subtraction on doubled partitions through dimension six")
+
+
+def coppersong():
+    from itertools import product
+    for d in range(1,8):
+        def orbit(t):
+            return [(1,)*i+(t,)+(1,)*(d-i-1) for i in range(d)]
+        for x in product((1,2,4),repeat=d):
+            def hits(t): return sum(all(s&a for s,a in zip(B,x)) for B in orbit(t))
+            assert hits(6)==hits(2)+hits(4)
+    print("Appendix ZV: pointwise one-exception splits through dimension seven")
+
+
+def finchlet():
+    from itertools import combinations_with_replacement,product
+    D={tuple(p.count(i) for i in range(3)) for p in combinations_with_replacement(range(3),2)}
+    assert D=={v for v in product(range(3),repeat=3) if sum(v)==2}
+    assert len(D)==6
+    print("Appendix ZU: the six possible optimal multiplicity vectors")
+
+
+def goldbird():
+    from itertools import product
+    for d in range(3,9):
+        for row in product(range(3),repeat=d+1):
+            steps={b-a for a,b in zip(row,row[1:])}
+            if len(steps)==1:
+                assert steps=={0}
+    print("Appendix ZT: all bounded integer affine rows through dimension eight")
+
+
+def pipette():
+    from itertools import product
+    for d in range(6,10):
+        for a in range(3):
+            W=[x for x in product(range(3),repeat=d) if x.count(a)==d-1]
+            assert len(W)==len(set(W))==2*d
+    print("Appendix ZS: paired nearest sets of actual words through dimension nine")
+
+
+def antwing():
+    from itertools import product
+    for g in product(range(3),repeat=8):
+        a2,a3,b0,b1,c0,c1,bx,cx=g
+        if a2+b1+cx==a3+b0+cx==a2+bx+c1==a3+bx+c0==2:
+            assert b1+c0==b0+c1
+    print("Appendix ZR: all bounded paired-score identities")
+
+
+def skyrunner():
+    from collections import Counter
+    from itertools import product
+    for d in range(6,10):
+        counts=Counter(tuple(x.count(i) for i in range(3)) for x in product(range(3),repeat=d))
+        assert all(n>=2*d or max(p)>=d-1 for p,n in counts.items())
+    print("Appendix ZQ: interior witness thresholds on actual words through dimension nine")
+
+
+def plumelet():
+    from math import comb
+    for d in range(2,61):
+        for i in range(d+1):
+            for j in range(d+1-i):
+                k=d-i-j
+                M=comb(d,i)*comb(d-i,j)
+                if max(i,j,k)<d: assert M>=d
+                if d>=5 and max(i,j,k)<=d-2: assert M>=2*d
+    print("Appendix ZP: linear multinomial bounds through dimension sixty")
+
+
+def chinwing():
+    from itertools import combinations_with_replacement
+    from math import prod
+    for d in range(5,11):
+        for B in combinations_with_replacement(range(1,7),d):
+            if len({min(s,7-s) for s in B})<=1: continue
+            P=[s for s in B if s.bit_count()==2]
+            if len(P)>1 or any(B.count(i)>1 and any(a&i for a in P) for i in (1,2,4)): continue
+            F=sum(prod((s&p).bit_count() for s in B) for p in (3,5,6))
+            assert F<=1 and F+all(i in B for i in (1,2,4))<=1
+    print("Appendix ZO: strict face inequality for admissible noncanonical shapes through dimension ten")
+
+
 def waterdove():
     from itertools import product,combinations_with_replacement
     from collections import Counter
@@ -18099,6 +18210,16 @@ if __name__ == "__main__":
     ladybird()
     cloudlark()
     waterdove()
+    chinwing()
+    plumelet()
+    skyrunner()
+    antwing()
+    pipette()
+    goldbird()
+    finchlet()
+    coppersong()
+    fieldthrush()
+    oceanbird()
     linnet()
     kestrel()
     sora()

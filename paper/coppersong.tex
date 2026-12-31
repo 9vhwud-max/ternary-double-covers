@@ -1,0 +1,29 @@
+\clearpage
+\section{The one-exception orbit}\label{app:coppersong}
+
+For a side $U\ne\{0\}$, let $\mathcal O(U)$ contain the
+$d$ side words with one entry $U$ and all other entries
+$\{0\}$. It is a list with one occurrence for each exceptional
+position. For a list $A$, write $N_A(x)$ for its multiplicity
+at $x$.
+
+\begin{lemma}\label{lem:coppersong}
+The list $\mathcal O(U)$ is invariant and has length $d$.
+Moreover
+\[
+ N_{\mathcal O(P_0)}(x)=N_{\mathcal O(\{1\})}(x)
+                        +N_{\mathcal O(\{2\})}(x).
+\]
+\end{lemma}
+\begin{proof}
+A side word occurs once if it has length $d$, exactly one
+side $U$ and $d-1$ copies of $\{0\}$, and otherwise not at
+all. These conditions use only its histogram. The multiplicity
+identity follows by splitting the exceptional side $P_0$ into
+its two singletons, separately in each position.
+\end{proof}
+
+The formal list construction either puts the exceptional side
+first or passes its placement to the tail. In particular the
+two point families on the right are not being obtained by
+rounding an orbit average.

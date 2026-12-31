@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[极值分类与精确次小值](Ternary/OceanbirdSpectrum.lean)**：六维起，坐标置换不变的精确双覆盖的头两个可取盒数是 $2^{d+1}$ 与 $2^{d+1}+d$。[每个最优解](Ternary/FinchletGap.lean)都是两套按单一字母分割的二元划分之和，允许字母相同。次小值可用[一次整轨道替换](paper/oceanbird.tex)达到；没有声称分类全部次小解。
+
 **[坐标置换不变时的精确解](Ternary/WaterdoveOptimum.lean)**：对所有 $d≥6$，要求覆盖作为多重集在任意坐标置换下不变时，最少盒数恰为 $2^{d+1}$。若没有单色点盒，[更强的下界](Ternary/CloudlarkBarrier.lean) 为 $10m≥(15+8·3^{\lfloor d/12\rfloor})2^d$。关键是[同一计数类不能复用见证](paper/cloudwing.tex) 和[四种计数轨道的矛盾](paper/dodo.tex)。这是一个特殊类的精确结果；平均任意覆盖可能产生非整数重数，不能去掉对称性假设。
 
 **[同标记盒与薄盒的精确极值](Ternary/GliderwingSharp.lean)**：在同一套字母编号下，单元素侧标记其唯一字母，双元素侧标记它缺的字母。若每个盒子要么各侧标记都相同，要么至多有一个双元素侧，则每个 $d≥1$ 的最小盒数恰为 $3·2^{d-1}$。[三个二元面与三个角点](paper/rustywing.tex) 还给出[一般覆盖的亏损门槛](Ternary/NightbirdBalance.lean)：若盒数小于 $2^d$，在任何编号下总亏损都至少为 $2·2^d+4$。尚不能保证存在低亏损编号。
@@ -87,6 +89,46 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 坐标置换不变时的最小与次小盒数（[附录 ZX](paper/oceanbird.tex)）
+
+对所有 $d\ge6$，[前两个不同的可取盒数](Ternary/OceanbirdSpectrum.lean) 恰为 $2^{d+1}$ 和 $2^{d+1}+d$。[次小构造](Ternary/OceanbirdSplit.lean) 将一份二分划中恰有一个双元素侧的 $d$ 个盒子换成 $2d$ 个点盒。
+
+## 实际盒子的多重集替换（[附录 ZW](paper/fieldthrush.tex)）
+
+[逐个扣除指定的盒子](Ternary/FieldthrushRemainder.lean)，然后[换入逐点重数完全相同的盒族](Ternary/FieldthrushExchange.lean)。这个操作保留精确覆盖和置换不变性，允许原始覆盖含重复盒子。
+
+## 只有一条侧例外的轨道（[附录 ZV](paper/coppersong.tex)）
+
+把 $d$ 个盒子中各自唯一的缺零双元素侧[拆成两个单元素侧](Ternary/CoppersongSpike.lean)。[计数证明](Ternary/CoppersongOrbit.lean) 保证位置轮换后每个盒子的出现次数保持不变。
+
+## 极值族完全分类与长度空档（[附录 ZU](paper/finchlet.tex)）
+
+六维起，坐标置换不变的覆盖若非同标记盒少于 $2d$，则恰为[两个标记对应的二分划](Ternary/FinchletLabels.lean) 之和，标记允许相同。由此[排除盒数严格介于 $2^{d+1}$ 与 $2^{d+1}+d$ 之间的所有情形](Ternary/FinchletGap.lean)。
+
+## 每个标记的所有重数都相同（[附录 ZT](paper/goldbird.tex)）
+
+所有词上的缺额均为零，因此[每个盒子都必须同标记](Ternary/GoldbirdTight.lean)。在两个字母间移动一次计数，证明[各标记的重数函数是整数仿射函数](Ternary/GoldbirdConstant.lean)，端点界进一步迫使斜率为零。
+
+## 近极值时所有字母计数类取等（[附录 ZS](paper/pipette.tex)）
+
+[同一主色下两个计数类的词表不相交](Ternary/PipetteTwin.lean)，且只能用点盒补缺，合计至少需要 $2d$ 个非同标记盒。因此在严格门槛内，[所有计数类的得分均为二](Ternary/PipetteComplete.lean)。
+
+## 紧邻单色点的两个计数类必须同时补缺（[附录 ZR](paper/antwing.tex)）
+
+[非同标记盒若命中某个字母出现 $d-1$ 次的词，就只能是点盒](Ternary/AntwingFixed.lean)。在少于 $2d$ 个非同标记盒时，同一主色的[两个相邻计数类的得分相同](Ternary/AntwingPaired.lean)。
+
+## 所有内部计数类均无缺额（[附录 ZQ](paper/skyrunner.tex)）
+
+只要六维及以上的置换不变覆盖中非同标记盒少于 $2d$，就能用[不可复用的实际见证](Ternary/SkyrunnerCharge.lean) 证明[全部内部计数类取等](Ternary/SkyrunnerMiddle.lean)，这里内部指最大字母出现次数不超过 $d-2$。
+
+## 两类计数的线性下界（[附录 ZP](paper/plumelet.tex)）
+
+[非常值词的计数类](Ternary/PlumeletGrow.lean) 至少有 $d$ 个不同的词。若任一字母出现次数均不超过 $d-2$，则从五维开始[至少有 $2d$ 个词](Ternary/PlumeletInterior.lean)。
+
+## 近极值时的不同标记盒数量（[附录 ZO](paper/chinwing.tex)）
+
+在置换不变的覆盖中，[每个非同标记盒在三个二元面上的命中总数至多为一](Ternary/ChinwingStrict.lean)。[加强的费用式](Ternary/ChinwingStability.lean) 表明，六维起若总数少于 $2^{d+1}+d$，非同标记盒就少于 $2d$ 个。
 
 ## 六维起完全坐标对称情形的精确解（[附录 ZN](paper/waterdove.tex)）
 
@@ -3985,7 +4027,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18640 个声明的公理依赖。15827 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，607 个仅用 `propext` 和 `Quot.sound`，250 个仅用 `propext` 和 `Classical.choice`，1251 个仅用 `propext`，12 个仅用 `Quot.sound`，693 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18700 个声明的公理依赖。15877 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，611 个仅用 `propext` 和 `Quot.sound`，250 个仅用 `propext` 和 `Classical.choice`，1256 个仅用 `propext`，12 个仅用 `Quot.sound`，694 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4012,6 +4054,26 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ZX](paper/oceanbird.tex) realizes [the split orbit](Ternary/OceanbirdSplit.lean) and [the first two invariant sizes](Ternary/OceanbirdSpectrum.lean).
+
+[Appendix ZW](paper/fieldthrush.tex) removes [a submultiset](Ternary/FieldthrushRemainder.lean) and verifies [the invariant exchange](Ternary/FieldthrushExchange.lean).
+
+[Appendix ZV](paper/coppersong.tex) splits [a distinguished pair side](Ternary/CoppersongSpike.lean) and checks [the entire position orbit](Ternary/CoppersongOrbit.lean).
+
+[Appendix ZU](paper/finchlet.tex) recovers [two labels](Ternary/FinchletLabels.lean) and proves [the multiset classification and gap](Ternary/FinchletGap.lean).
+
+[Appendix ZT](paper/goldbird.tex) deduces [canonicity](Ternary/GoldbirdTight.lean) and [constancy of the multiplicities](Ternary/GoldbirdConstant.lean).
+
+[Appendix ZS](paper/pipette.tex) uses [the two profiles jointly](Ternary/PipetteTwin.lean) to [saturate all counts](Ternary/PipetteComplete.lean).
+
+[Appendix ZR](paper/antwing.tex) restricts [hits one step from a corner](Ternary/AntwingFixed.lean) and [pairs their scores](Ternary/AntwingPaired.lean).
+
+[Appendix ZQ](paper/skyrunner.tex) extends [the injection argument](Ternary/SkyrunnerCharge.lean) to obtain [exact interior scores](Ternary/SkyrunnerMiddle.lean).
+
+[Appendix ZP](paper/plumelet.tex) proves [the nonconstant threshold](Ternary/PlumeletGrow.lean) and [the interior threshold](Ternary/PlumeletInterior.lean).
+
+[Appendix ZO](paper/chinwing.tex) gives [a strict face inequality](Ternary/ChinwingStrict.lean) and [a stability bound](Ternary/ChinwingStability.lean).
 
 [Appendix ZN](paper/waterdove.tex) verifies [partition multiplicities](Ternary/WaterdoveOrbit.lean) and [the exact invariant minimum](Ternary/WaterdoveOptimum.lean).
 

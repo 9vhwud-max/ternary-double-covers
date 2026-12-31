@@ -760,10 +760,30 @@ import Ternary.GoldwingJoint
 import Ternary.LadybirdProfiles
 import Ternary.CloudlarkLower
 import Ternary.WaterdoveOptimum
+import Ternary.ChinwingStability
+import Ternary.PlumeletInterior
+import Ternary.SkyrunnerMiddle
+import Ternary.AntwingPaired
+import Ternary.PipetteComplete
+import Ternary.GoldbirdConstant
+import Ternary.FinchletGap
+import Ternary.CoppersongOrbit
+import Ternary.FieldthrushExchange
+import Ternary.OceanbirdSpectrum
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Oceanbird.first_two`: second-size covers checked pointwise and under adjacent swaps through dimension six
+* `Ternary.Fieldthrush.exchange`: occurrence subtraction on doubled partitions through dimension six
+* `Ternary.Coppersong.permuted`: pointwise one-exception splits through dimension seven
+* `Ternary.Finchlet.gap`: the six possible optimal multiplicity vectors
+* `Ternary.Goldbird.uniform_freq`: all bounded integer affine rows through dimension eight
+* `Ternary.Pipette.every`: paired nearest sets of actual words through dimension nine
+* `Ternary.Antwing.pairs_equal`: all bounded paired-score identities
+* `Ternary.Skyrunner.middle`: interior witness thresholds on actual words through dimension nine
+* `Ternary.Plumelet.interior`: linear multinomial bounds through dimension sixty
+* `Ternary.Chinwing.near`: strict face inequality for admissible noncanonical shapes through dimension ten
 * `Ternary.Waterdove.optimum`: all six pairs of invariant partitions through dimension six
 * `Ternary.Cloudlark.close_corners`: integer corner gaps through dimension 199
 * `Ternary.Ladybird.profiles`: independent multinomial and growth checks through base dimension 120

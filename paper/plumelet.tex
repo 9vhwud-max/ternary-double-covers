@@ -1,0 +1,28 @@
+\clearpage
+\section{Two elementary profile estimates}\label{app:plumelet}
+
+\begin{lemma}\label{lem:plumelet}
+If every count is at most $d-1$, then $M_d(i,j,k)\ge d$.
+If $d\ge5$ and every count is at most $d-2$, then
+$M_d(i,j,k)\ge2d$.
+\end{lemma}
+\begin{proof}
+Every valid profile has count at least one, by the recurrence.
+Order the counts as $u\ge v\ge w$. In the first assertion
+$v>0$. Taking the largest letter first, the remaining profile
+is still nonconstant if $d\ge3$: the other two counts were
+at most $\lfloor d/2\rfloor\le d-2$. This branch gives at
+least $d-1$ words by induction. Beginning with the second
+letter gives one more. For $d=2$ both branches give one.
+
+For the second assertion use induction starting with $d=5$.
+For that base, checking the counts $0,\ldots,3$ gives the
+minimum ten. For $d\ge6$, decreasing $u$ leaves all counts at
+most $d-3$; this branch contributes at least $2(d-1)$.
+Decreasing $v$ leaves a nonconstant profile, contributing
+at least $d-1$ by the first assertion. The sum suffices.
+\end{proof}
+
+Thus below $2d$ available noncanonical occurrences only
+profiles at a corner or one step from a corner can still be
+deficient.
