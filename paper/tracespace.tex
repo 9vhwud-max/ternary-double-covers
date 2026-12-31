@@ -1,0 +1,26 @@
+\section{Exact observation rank outside a partial double locus}\label{app:tracespace}
+
+\begin{theorem}\label{thm:tracespace}
+For any finite indexed family of all-pair boxes of
+multiplicity at most two, let $\rho(E)$ be the least
+number of readings determining the exterior $E$.
+Allow readings anywhere in the cube. Then
+\[
+              \rho(E)+s=2^n+\delta .
+\]
+The same minimum is attained entirely in $E$ and
+equals the maximum length of a free list in $E$.
+\end{theorem}
+\begin{proof}
+Choose a free exterior list that reads the exterior
+by Appendix~\ref{app:tracespan}. Use it for both
+lists in Appendix~\ref{app:tracelink}. Both inequalities
+become equalities, and comparison with arbitrary
+lists proves both extrema.
+\end{proof}
+
+Equivalently this is the binary rank of the evaluation
+tensors $\bigotimes_i v_{x_i}$ for $x\in E$, where
+$v_0,v_1$ are the two coordinate vectors and $v_2=v_0+v_1$.
+The Lean proof uses triangular witnesses and lists, not a
+dimension oracle.

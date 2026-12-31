@@ -1,0 +1,21 @@
+\clearpage
+\section{Triangular certificates for observation lists}\label{app:tracelist}
+
+Call a list $B$ of points \emph{total} if every member
+of $U$ vanishing on it vanishes everywhere. Call it
+\emph{free} if each entry has a witness in $U$ that is
+one there and zero at all later entries. Repetitions count.
+
+\begin{lemma}\label{lem:tracelist}
+Let $U$ be a class of binary functions on $X$, closed
+under addition. After requiring the value at $x$ to be
+zero, the class is still closed under addition.
+If $(x,B)$ is total for $U$, then $B$ is total for this
+smaller class. If a witness at $x$ vanishes on $B$, then
+independence of $B$ survives the restriction.
+\end{lemma}
+\begin{proof}
+For totality use both sets of zeroes. For independence
+add the witness at $x$ to each triangular witness
+that is one at $x$. This preserves every entry on $B$.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{The cost of one zero constraint}\label{app:tracefield}
+
+\begin{lemma}\label{lem:tracefield}
+Restriction at one point loses at most one entry of
+a free list. In particular, any free list is at most
+as long as any total list for the same additive class.
+\end{lemma}
+\begin{proof}
+Inspect the first witness. If it vanishes at the
+extra point, retain the head and recurse on the tail.
+Otherwise delete the head and use its witness to
+adjust the entire tail by Appendix~\ref{app:tracelist}.
+Now impose the entries of a total list one by one;
+at the end no nonempty free list can remain.
+\end{proof}

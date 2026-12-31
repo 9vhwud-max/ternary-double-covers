@@ -1,0 +1,25 @@
+\section{The original deficit as a residual measurement excess}\label{app:tracerank}
+
+\begin{theorem}\label{thm:tracerank}
+For any exact double cover with $m$ occurrences,
+separate \emph{all} its all-pair boxes and call the
+remaining list $R$. Let $u$ count the separated
+occurrences touching the union of $R$. Then
+\[
+        m+q(R)=2^n+\delta+u+|R|.
+\]
+Thus $m\ge 2^n$ is equivalent to the existence of a
+list of at most $|R|+u+\delta$ readings determining
+that union. For $m+j=2^n$ there is a free determining
+list \emph{in the union} of length $|R|+u+\delta+j$.
+\end{theorem}
+\begin{proof}
+By the permutation in Appendix~\ref{app:tracestar}
+we have $m=s+u+|R|$. Substitute the preceding count.
+The minimal determining set can be taken free and in
+the union by Theorem~\ref{thm:tracespace}.
+\end{proof}
+
+This identity reformulates the missing bound; it does
+not assert that the indicated budget suffices. In
+particular, a residual box is not a single reading.

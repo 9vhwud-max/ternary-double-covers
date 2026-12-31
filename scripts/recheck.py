@@ -1436,6 +1436,340 @@ def _line_grid():
         return t
     return sheets,score
 
+def tracerank():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def trials():
+        for k in range(5):
+            for C in combinations_with_replacement(A,k):
+                m={x:sum(x in B for B in C) for x in P}
+                if max(m.values())>2:continue
+                R=[{x} for x in P for _ in range(2-m[x])]
+                yield C,R,m
+                for j in range(2):
+                    R=[{x} for x in P for _ in range(2-m[x])]
+                    for x,y in combinations_with_replacement(P,2):
+                        if x!=y and x[j]==y[j] and {x} in R and {y} in R:
+                            R.remove({x});R.remove({y});R.append({x,y})
+                    yield C,R,m
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    for C,R,m in trials():
+        E=set().union(*R)
+        u=sum(bool(B&E) for B in C)
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        q=len(H).bit_length()-1
+        c=int(len(C)>0 and u==0)
+        m0=len(C)+len(R)
+        assert m0+q==4+u+len(R)+c
+        assert (m0>=4)==(q<=u+len(R)+c)
+    print("Appendix AOG: deficit identity on all point and paired-edge completions in two axes")
+
+
+def tracevolume():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def trials():
+        for k in range(5):
+            for C in combinations_with_replacement(A,k):
+                m={x:sum(x in B for B in C) for x in P}
+                if max(m.values())>2:continue
+                R=[{x} for x in P for _ in range(2-m[x])]
+                yield C,R,m
+                for j in range(2):
+                    R=[{x} for x in P for _ in range(2-m[x])]
+                    for x,y in combinations_with_replacement(P,2):
+                        if x!=y and x[j]==y[j] and {x} in R and {y} in R:
+                            R.remove({x});R.remove({y});R.append({x,y})
+                    yield C,R,m
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    for C,R,m in trials():
+        E=set().union(*R)
+        u=sum(bool(B&E) for B in C)
+        H={0}
+        for x in E:H|={a^V[x] for a in H}
+        q=len(H).bit_length()-1
+        c=int(len(C)>0 and u==0)
+        assert q+len(C)-u==4+c
+        assert all((not B&E)==all(m[x]==2 for x in B) for B in C)
+    print("Appendix AOF: residual rank and the geometric sealing test in every generated completion")
+
+
+def tracestar():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def trials():
+        for k in range(5):
+            for C in combinations_with_replacement(A,k):
+                m={x:sum(x in B for B in C) for x in P}
+                if max(m.values())>2:continue
+                R=[{x} for x in P for _ in range(2-m[x])]
+                yield C,R,m
+                for j in range(2):
+                    R=[{x} for x in P for _ in range(2-m[x])]
+                    for x,y in combinations_with_replacement(P,2):
+                        if x!=y and x[j]==y[j] and {x} in R and {y} in R:
+                            R.remove({x});R.remove({y});R.append({x,y})
+                    yield C,R,m
+    for C,R,m in trials():
+        P0=list(reversed(R+list(C)))
+        assert [B for B in P0 if len(B)==4]==list(reversed(C))
+        assert [B for B in P0 if len(B)<4]==list(reversed(R))
+        assert len(P0)==len(C)+len(R)
+    print("Appendix AOE: separation and repeated shapes in all generated planar completions")
+
+
+def tracebind():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    def trials():
+        for k in range(5):
+            for C in combinations_with_replacement(A,k):
+                m={x:sum(x in B for B in C) for x in P}
+                if max(m.values())>2:continue
+                R=[{x} for x in P for _ in range(2-m[x])]
+                yield C,R,m
+                for j in range(2):
+                    R=[{x} for x in P for _ in range(2-m[x])]
+                    for x,y in combinations_with_replacement(P,2):
+                        if x!=y and x[j]==y[j] and {x} in R and {y} in R:
+                            R.remove({x});R.remove({y});R.append({x,y})
+                    yield C,R,m
+    for C,R,m in trials():
+        assert all(m[x]+sum(x in B for B in R)==2 for x in P)
+        assert set().union(*R)=={x for x in P if m[x]<2}
+    print("Appendix AOD: planar point and edge completions with exact multiplicity two")
+
+
+def traceslot():
+    from itertools import product
+    for n in range(8):
+        for v in product((0,1),repeat=n):
+            J=[i for i,u in enumerate(v) if u]
+            assert len(J)==sum(v)
+            if len(J)<=2:
+                for a,b in product(J,repeat=2):
+                    if a!=b:assert set(J)=={a,b}
+    print("Appendix AOC: ownership lists with and without repeated hits")
+
+
+def tracepoint():
+    from itertools import product
+    from math import prod
+    for n in range(5):
+        for w in product(range(3),repeat=n):
+            for x in product(range(3),repeat=n):
+                assert prod(int(a!=b) for a,b in zip(w,x))==all(a!=b for a,b in zip(w,x))
+    print("Appendix AOB: coordinate product and hit agreement through four axes")
+
+
+def traceresult():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    H=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:sum(x in B for B in C) for x in P}
+            if max(m.values())>2:continue
+            D={x for x in P if m[x]==2}
+            Z=[B for B in C if B<=D]
+            H.append((D,len(Z)-int(k>0 and k==len(Z)),set().union(*Z)))
+    for D,r,B in H:
+        for U,s,C in H:
+            if D<=U and r==s:assert B==C
+    print("Appendix AOA: geometric equality for every nested planar pair with equal corrected counts")
+
+
+def traceboard():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    H=[]
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:sum(x in B for B in C) for x in P}
+            if max(m.values())>2:continue
+            D={x for x in P if m[x]==2}
+            Z=[B for B in C if B<=D]
+            H.append((D,len(Z)-int(k>0 and k==len(Z)),set().union(*Z)))
+    for D,r,_ in H:
+        for U,s,_ in H:
+            if D<=U:assert r<=s
+    print("Appendix ANZ: monotonicity over every nested pair of admissible planar multisets")
+
+
+def tracespace():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V={x:sum(1<<i for i,u in enumerate(G) if all(a==2 or a==b for a,b in zip(x,u))) for x in P}
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    cases=0
+    for k in range(5):
+        for C in combinations_with_replacement(A,k):
+            m={x:sum(x in B for B in C) for x in P}
+            if max(m.values())>2:continue
+            E={x for x in P if m[x]<2}
+            s=sum(not B&E for B in C)
+            H={0}
+            for x in E:H|={a^V[x] for a in H}
+            assert (1<<s)*len(H)==1<<(4+int(k>0 and s==k))
+            cases+=1
+    assert cases>50
+    print("Appendix ANY: exact binary span on every admissible planar multiset including the empty one")
+
+
+def tracelink():
+    for n in range(7):
+        for s in range(2**n+2):
+            for c in (0,1):
+                for d in range(2**n+1):
+                    if d+s>2**n+c or s<c:continue
+                    assert d<=2**n-(s-c) and d+(s-c)<=2**n
+    print("Appendix ANX: agreement of the two integer prices through six axes")
+
+
+def tracecount():
+    from itertools import product
+    for n in range(10):
+        for flags in product((0,1),repeat=n):
+            r=next((i for i,b in enumerate(flags) if not b),0)
+            assert sum(flags)==sum(b for i,b in enumerate(flags) if i!=r)+int(n>0 and all(flags))
+    print("Appendix ANW: correction for all sealing patterns of length at most nine")
+
+
+def tracecases():
+    from itertools import product,combinations_with_replacement
+    P=list(product(range(3),repeat=2))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    for k in range(1,5):
+        for C in combinations_with_replacement(A,k):
+            m={x:sum(x in B for B in C) for x in P}
+            if max(m.values())>2:continue
+            E={x for x in P if m[x]<2}
+            for r in range(k):
+                keys=[i for i in range(k) if i!=r and not C[i]&E]
+                pts=[min(C[i]&C[r]) for i in keys]
+                for i in keys:
+                    assert set(pts)&C[i]=={min(C[i]&C[r])} and not E&C[i]
+    print("Appendix ANV: identity pivot block at every planar root with at most four occurrences")
+
+
+def traceweights():
+    from itertools import product
+    for m in range(1,8):
+        for u in product((0,1),repeat=m-1):
+            v=(0,)+u
+            assert all((i^v[0])==0 for i in v)==all((i^j)==0 for i in v for j in v)
+    print("Appendix ANU: rooted values determine all edges up to seven occurrences")
+
+
+def tracebasis():
+    from itertools import product,combinations
+    P=list(product(range(3),repeat=3))
+    A=[{x for x in P if all(i!=j for i,j in zip(w,x))} for w in P]
+    for a,b,c in combinations(A,3):
+        if not a&b&c:
+            for x,y,z in ((a,b,c),(a,c,b),(b,c,a)):
+                assert x&y and (x&y).isdisjoint(z)
+    print("Appendix ANT: all distinct triples of three-axis pair boxes without a common point")
+
+
+def tracespan():
+    from itertools import product
+    G=list(product(range(2),repeat=2))
+    P=list(product(range(3),repeat=2))
+    v=[sum(1<<j for j,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    for z in range(512):
+        H={0}
+        d=0
+        for i,a in enumerate(v):
+            if z>>i&1 and a not in H:
+                H|={x^a for x in H}
+                d+=1
+        assert len(H)==2**d and d<=4 and all(a in H for i,a in enumerate(v) if z>>i&1)
+        if z==511:assert d==4
+    print("Appendix ANS: independent determining lists for all 512 planar point sets")
+
+
+def tracecode():
+    from itertools import product
+    G=list(product(range(2),repeat=3))
+    P=list(product(range(3),repeat=3))
+    for u in range(256):
+        v={x:sum(u>>j&1 for j,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b)))%2 for x in P}
+        assert all(v[x]==u>>j&1 for j,x in enumerate(G))
+        assert all(v[x]==v[x[:k]+(0,)+x[k+1:]]^v[x[:k]+(1,)+x[k+1:]] for x in P for k in range(3) if x[k]==2)
+    print("Appendix ANR: all 256 binary data sets on the three-axis grid")
+
+
+def traceedge():
+    from itertools import product
+    for n in range(7):
+        G=list(product(range(2),repeat=n))
+        for x in G:
+            h=tuple(1-i for i in x)
+            assert [y for y in G if all(i!=j for i,j in zip(h,y))]==[x]
+    print("Appendix ANQ: single-box duals of the whole binary grid")
+
+
+def tracering():
+    from itertools import product
+    for n in range(7):
+        P=list(product(range(3),repeat=n))
+        assert len(P)==3**n and [x for x in P if 2 not in x]==list(product(range(2),repeat=n))
+    print("Appendix ANP: binary filter of the full ternary enumeration")
+
+
+def traceshell():
+    G=[()]
+    for n in range(10):
+        assert len(G)==len(set(G))==2**n
+        G=[(i,)+x for i in (0,1) for x in G]
+    print("Appendix ANO: length and distinctness of the head-first grid")
+
+
+def tracelone():
+    from itertools import product
+    for L in product(range(4),repeat=5):
+        for U in [list(range(16)),[0,3,5,6,9,10,12,15],[0,5,10,15]]:
+            D=[]
+            for x in reversed(L):
+                if any((u>>x&1) and all(not (u>>j&1) for j in D) for u in U):D.append(x)
+            assert len(set(D))==len(D)
+            assert all(any(u>>j&1 for j in D)==any(u>>j&1 for j in L) for u in U)
+    print("Appendix ANN: backward pruning on all five-entry words over four sites")
+
+
+def tracefield():
+    for m in range(8):
+        cols=[(1<<i) for i in range(m)]
+        X=list(range(1<<m))
+        for a in range(1<<m):
+            kernel=[x for x in X if (a&x).bit_count()%2==0]
+            assert len(kernel)>=len(X)//2
+            assert len(kernel)==1<<(m-int(a!=0))
+    print("Appendix ANM: kernel size for every linear equation in up to seven variables")
+
+
+def tracelist():
+    for n in range(1,7):
+        for x in range(n):
+            for u in range(1<<n):
+                if not (u>>x&1):continue
+                for v in range(1<<n):
+                    z=v^u if (v>>x&1) else v
+                    assert not (z>>x&1) and not ((z^v)&~u)
+    print("Appendix ANL: binary elimination preserving every zero of the pivot")
+
+
 def traceeven():
     from itertools import product,combinations_with_replacement
     P=list(product(range(3),repeat=2))
@@ -22342,6 +22676,28 @@ if __name__ == "__main__":
     tracelabel()
     tracecut()
     traceeven()
+    tracelist()
+    tracefield()
+    tracelone()
+    traceshell()
+    tracering()
+    traceedge()
+    tracecode()
+    tracespan()
+    tracebasis()
+    traceweights()
+    tracecases()
+    tracecount()
+    tracelink()
+    tracespace()
+    traceboard()
+    traceresult()
+    tracepoint()
+    traceslot()
+    tracebind()
+    tracestar()
+    tracevolume()
+    tracerank()
     linnet()
     kestrel()
     sora()

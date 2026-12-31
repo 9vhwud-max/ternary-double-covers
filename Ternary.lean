@@ -1121,10 +1121,54 @@ import Ternary.TraceTriangleRepresent
 import Ternary.TraceLabelSpan
 import Ternary.TraceCutTwins
 import Ternary.TraceEvenBasis
+import Ternary.TraceListRestrict
+import Ternary.TraceFieldComparison
+import Ternary.TraceLoneOrder
+import Ternary.TraceShellDistinct
+import Ternary.TraceRingFull
+import Ternary.TraceEdgeFree
+import Ternary.TraceCodeRecover
+import Ternary.TraceSpanOutside
+import Ternary.TraceBasisSites
+import Ternary.TraceWeightsTotal
+import Ternary.TraceCasesFree
+import Ternary.TraceCountBoundary
+import Ternary.TraceLinkSupply
+import Ternary.TraceSpaceMinimum
+import Ternary.TraceBoardTariff
+import Ternary.TraceResultHull
+import Ternary.TracePointHit
+import Ternary.TraceSlotTwo
+import Ternary.TraceBindRest
+import Ternary.TraceStarEnumerate
+import Ternary.TraceVolumeExact
+import Ternary.TraceRankOriginal
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TraceRank.deficit`: deficit identity on all point and paired-edge completions in two axes
+* `Ternary.TraceVolume.sealedIff`: residual rank and the geometric sealing test in every generated completion
+* `Ternary.TraceStar.actual`: separation and repeated shapes in all generated planar completions
+* `Ternary.TraceBind.positive`: planar point and edge completions with exact multiplicity two
+* `Ternary.TraceSlot.only`: ownership lists with and without repeated hits
+* `Ternary.TracePoint.miss`: coordinate product and hit agreement through four axes
+* `Ternary.TraceResult.hull`: geometric equality for every nested planar pair with equal corrected counts
+* `Ternary.TraceBoard.invariant`: monotonicity over every nested pair of admissible planar multisets
+* `Ternary.TraceSpace.cost`: exact binary span on every admissible planar multiset including the empty one
+* `Ternary.TraceLink.compare`: agreement of the two integer prices through six axes
+* `Ternary.TraceCount.empty`: correction for all sealing patterns of length at most nine
+* `Ternary.TraceCases.upper`: identity pivot block at every planar root with at most four occurrences
+* `Ternary.TraceWeights.lower`: rooted values determine all edges up to seven occurrences
+* `Ternary.TraceBasis.reading`: all distinct triples of three-axis pair boxes without a common point
+* `Ternary.TraceSpan.prune`: independent determining lists for all 512 planar point sets
+* `Ternary.TraceCode.linear`: all 256 binary data sets on the three-axis grid
+* `Ternary.TraceEdge.free`: single-box duals of the whole binary grid
+* `Ternary.TraceRing.size`: binary filter of the full ternary enumeration
+* `Ternary.TraceShell.distinct`: length and distinctness of the head-first grid
+* `Ternary.TraceLone.nodup`: backward pruning on all five-entry words over four sites
+* `Ternary.TraceField.same`: kernel size for every linear equation in up to seven variables
+* `Ternary.TraceList.cut`: binary elimination preserving every zero of the pivot
 * `Ternary.TraceEven.read`: rooted coordinates for every nonempty planar multiset of multiplicity at most two
 * `Ternary.TraceCut.onlyTwins`: all cut fibers on at most six vertices
 * `Ternary.TraceLabel.absent`: the full sealed span for every repetition-free planar family of multiplicity at most two

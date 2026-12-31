@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[原始盒数缺口的精确观测公式](Ternary/TraceRankOriginal.lean)**：从任意精确双覆盖分出全部全双元素侧盒，余下列表为 $R$。设 $u$ 为碰到剩余并集的分出盒数，$\delta$ 在分出族非空且 $u=0$ 时为一，否则为零。在三元线上异或为零的函数中，确定剩余并集所需的[最少点读数](Ternary/TraceVolumeExact.lean)为 $q$。则 $m+q=2^n+|R|+u+\delta$。允许在并集外读取也不能降低最少数；[存在完全在并集内的独立最优方案](Ternary/TraceSpaceMinimum.lean)。[双重区扩大而修正后的封闭盒数不变时，封闭盒并集逐点不变](Ternary/TraceResultHull.lean)。还未证明 $q\le |R|+u+\delta$。
+
 **[双重区上全部线偶函数的显式基](Ternary/TraceEvenBasis.lean)**：取任意非空的全双元素侧盒族，逐点重数至多二，允许单重点。设有 $s$ 个盒子完全落在双重区。把双重区外的函数值补零后，每条三元线上异或为零的函数空间，维数恰为 $s$（有单重点）或 $s-1$（无单重点）。[即使三个交叠不在同一条线上](Ternary/TraceGateTriangle.lean)，边值仍满足三角方程。再用[两种候选的错误集不交](Ternary/TraceBreakErrors.lean)，证明[每个函数都由实际盒指标生成](Ternary/TraceLabelSpan.lean)。这不是对所有混合盒族的计数下界。
 
 **[对任意固定 $\varepsilon>0$，上界改进为 $2^n(1+O_\varepsilon(n^{-1+\varepsilon}))$](Ternary/DeltaBookCovers.lean)**。新坐标的两片[采用不同的分割](Ternary/DeltaUnitsFloor.lean)，每次分枝[只增加一个支撑格](Ternary/DeltaEntryPair.lean)。因此 $2^h$ 个输出共用[仅有 $h+1$ 个值的信号](Ternary/DeltaScoreRoom.lean)。Lean 证明对任意整数 $0\le p<q$，存在常数 $C_{p,q}>0$，使每个维数 $n$ 都有一份 $2^n+e$ 盒的精确双覆盖，满足 $n^p e^q\le C_{p,q}(2^n)^q$。[论文](paper/deltabook.tex)中的常数依赖指数，不包含端点 $1$，也不是最小盒数的下界。
@@ -133,6 +135,94 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 原始盒数缺口等于剩余观测的超支（[附录 AOG](paper/tracerank.tex)）
+
+设 $R$ 为剩余列表，$u$ 为碰到其并集的全双元素侧盒数。[预算为 $|R|+u+\delta$](Ternary/TraceRankBudget.lean)。[任意原始双覆盖](Ternary/TraceRankOriginal.lean)若少 $j$ 个盒，剩余并集中就有超过预算恰好 $j$ 项的独立完备观测。
+
+## 只由剩余支撑决定的观测数（[附录 AOF](paper/tracevolume.tex)）
+
+[不借助补全定义剩余支撑上的最少读数](Ternary/TraceVolumeRegion.lean)，然后在实际覆盖中[由封闭盒数给出精确公式](Ternary/TraceVolumeExact.lean)。
+
+## 分出所有全双元素侧盒（[附录 AOE](paper/tracestar.tex)）
+
+[只重排列，不去重](Ternary/TraceStarSplit.lean)，剩余列表中再无全双元素侧盒。按位置[给每个出现单独编号](Ternary/TraceStarEnumerate.lean)。
+
+## 任意实际补全的支撑恰为外部（[附录 AOD](paper/tracebind.tex)）
+
+[总重数二保证无三重交](Ternary/TraceBindIndex.lean)。剩余盒族有正贡献的点[恰好不在双重区](Ternary/TraceBindRest.lean)。
+
+## 同形盒子仍按出现次数计数（[附录 AOC](paper/traceslot.tex)）
+
+[筛出所有命中的编号](Ternary/TraceSlotOwners.lean)就得到重数；重数至多二时，[两个不同编号已穷尽命中者](Ternary/TraceSlotTwo.lean)。
+
+## 从函数坐标回到原始盒子（[附录 AOB](paper/tracepoint.tex)）
+
+[首字母和尾部递归转换](Ternary/TracePointWords.lean)，并证明逐坐标避开漏字与[原始命中值为一](Ternary/TracePointHit.lean)等价。
+
+## 取等时封闭盒的并集逐点相同（[附录 AOA](paper/traceresult.tex)）
+
+若新增一点有非零线偶见证，就会[严格增加一个独立观测](Ternary/TraceResultStrict.lean)。因此数值取等强制[全部封闭盒的并集一致](Ternary/TraceResultHull.lean)。
+
+## 双重区扩大时，修正后的封闭盒数不减（[附录 ANZ](paper/traceboard.tex)）
+
+[两个盒族不必共用编号](Ternary/TraceBoardNested.lean)。只比较双重区的包含，就能[比较封闭盒数减修正项](Ternary/TraceBoardTariff.lean)。
+
+## 双重区外部的精确观测秩（[附录 ANY](paper/tracespace.tex)）
+
+[最少读数加封闭盒数等于 $2^n+\delta$](Ternary/TraceSpaceRank.lean)。即便允许在双重区内部测量也不会更少；[同一组外部点同时达到最小完备数和最大独立数](Ternary/TraceSpaceMinimum.lean)。
+
+## 外部读数的双侧界（[附录 ANX](paper/tracelink.tex)）
+
+[任意内外选点，只要能恢复外部](Ternary/TraceLinkNeed.lean)，长度至少为修正后的差。[外部独立点数](Ternary/TraceLinkSupply.lean)不超过同一个差。
+
+## 只在非空且全封闭时修正一（[附录 ANW](paper/tracecount.tex)）
+
+[从封闭列表删根](Ternary/TraceCountCardCount.lean)，只有非空且全封闭时才少一个。[空族的外部是全空间](Ternary/TraceCountBoundary.lean)，不减一。
+
+## 补入交点仍保持独立（[附录 ANV](paper/tracecases.tex)）
+
+[封闭盒指标](Ternary/TraceCasesSeparation.lean)在其他根交点和外部均为零。新观测放在表头，[不必改变原有三角见证](Ternary/TraceCasesFree.lean)。
+
+## 把任意外部观测补成完备列表（[附录 ANU](paper/traceweights.tex)）
+
+外部读数归零时，[每个剩余未知系数](Ternary/TraceWeightsLabels.lean)对应一个实际交点。补上这些点就能[恢复整个空间的读数](Ternary/TraceWeightsTotal.lean)。
+
+## 把根系数读成实际交点上的值（[附录 ANT](paper/tracebasis.tex)）
+
+[列出除根以外的封闭盒](Ternary/TraceBasisKeys.lean)。在各盒与根的交面上取一点，[该点不可能再命中其他盒](Ternary/TraceBasisSites.lean)。
+
+## 全空间规模与外部读数（[附录 ANS](paper/tracespan.tex)）
+
+[独立观测至多有 $2^n$ 项，完备观测至少有这么多项](Ternary/TraceSpanBounds.lean)。双重区外[总可筛出独立且足以确定外部的点](Ternary/TraceSpanOutside.lean)。
+
+## 由二元子网格恢复全场（[附录 ANR](paper/tracecode.tex)）
+
+选一个值为二的坐标，改成零和一。[两次替换都严格减少二的个数](Ternary/TraceCodeLower.lean)，所以[零值由网格传到全空间](Ternary/TraceCodeRecover.lean)。
+
+## 用全双元素侧盒隔离每个二元读数（[附录 ANQ](paper/traceedge.tex)）
+
+在各轴漏掉[与目标相反的字母](Ternary/TraceEdgeIsolate.lean)，使一个盒子在二元网格[只命中自己的目标点](Ternary/TraceEdgeFree.lean)。
+
+## 刻画二元网格并列举全空间（[附录 ANP](paper/tracering.tex)）
+
+[坐标全不取二](Ternary/TraceRingBinary.lean)当且仅当属于二元网格。再补上[第三个首字母层](Ternary/TraceRingFull.lean)即可列举全空间。
+
+## 两层起始网格（[附录 ANO](paper/traceshell.tex)）
+
+[逐层添上首字母零和一](Ternary/TraceShellGrow.lean)产生 $2^n$ 个观测点。[层间首字母不同，层内尾部不同](Ternary/TraceShellDistinct.lean)。
+
+## 反向筛出无冗余观测（[附录 ANN](paper/tracelone.tex)）
+
+[从末尾向前](Ternary/TraceLonePrune.lean)，只有不能从已有零值推出的观测才保留。[替换以后仍可确定](Ternary/TraceLoneOrder.lean)原来的全部读数。
+
+## 每次归零只损失一项（[附录 ANM](paper/tracefield.tex)）
+
+从头检查见证，[至多删除一项](Ternary/TraceFieldLoss.lean)即可保留独立性。因此[自由列表不长于任何确定列表](Ternary/TraceFieldComparison.lean)。
+
+## 观测列表的三角证书（[附录 ANL](paper/tracelist.tex)）
+
+把[逐项可区分](Ternary/TraceListSignals.lean)与唯一确定分开。在列表外加一个零值约束时，若该点有局部见证，就能[修正原列表的全部见证](Ternary/TraceListRestrict.lean)。
 
 ## 双重区线偶空间的显式基（[附录 ANK](paper/traceeven.tex)）
 
@@ -5475,7 +5565,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20356 个声明的公理依赖。16983 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，839 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1484 个仅用 `propext`，12 个仅用 `Quot.sound`，760 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20456 个声明的公理依赖。17044 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，852 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1506 个仅用 `propext`，13 个仅用 `Quot.sound`，763 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5502,6 +5592,50 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AOG](paper/tracerank.tex) derives [an exact budget for residual observations](Ternary/TraceRankBudget.lean) and [transfers it to unrestricted original covers](Ternary/TraceRankOriginal.lean).
+
+[Appendix AOF](paper/tracevolume.tex) defines [a residual measurement number](Ternary/TraceVolumeRegion.lean) and [evaluates it in the completed cover](Ternary/TraceVolumeExact.lean).
+
+[Appendix AOE](paper/tracestar.tex) separates [the list without deletion](Ternary/TraceStarSplit.lean) and [assigns an index to each occurrence](Ternary/TraceStarEnumerate.lean).
+
+[Appendix AOD](paper/tracebind.tex) deduces [the thinness hypothesis](Ternary/TraceBindIndex.lean) and [identifies the actual residual support](Ternary/TraceBindRest.lean).
+
+[Appendix AOC](paper/traceslot.tex) counts [individual owners with their indices](Ternary/TraceSlotOwners.lean) and [uses the two-entry bound](Ternary/TraceSlotTwo.lean).
+
+[Appendix AOB](paper/tracepoint.tex) converts [function coordinates to words](Ternary/TracePointWords.lean) and [matches actual hit values](Ternary/TracePointHit.lean).
+
+[Appendix AOA](paper/traceresult.tex) uses [an extra observation as a strict witness](Ternary/TraceResultStrict.lean) to [recover the sealed union](Ternary/TraceResultHull.lean).
+
+[Appendix ANZ](paper/traceboard.tex) compares [two unrelated index sets](Ternary/TraceBoardNested.lean) and [obtains a support invariant](Ternary/TraceBoardTariff.lean).
+
+[Appendix ANY](paper/tracespace.tex) attains [the exact exterior count](Ternary/TraceSpaceRank.lean) and [both measurement extrema simultaneously](Ternary/TraceSpaceMinimum.lean).
+
+[Appendix ANX](paper/tracelink.tex) prices [every scheme reading the exterior](Ternary/TraceLinkNeed.lean) against [every independent exterior list](Ternary/TraceLinkSupply.lean).
+
+[Appendix ANW](paper/tracecount.tex) counts [the erased key](Ternary/TraceCountCardCount.lean) and [separates out the empty case](Ternary/TraceCountBoundary.lean).
+
+[Appendix ANV](paper/tracecases.tex) exhibits [a separate pivot at each site](Ternary/TraceCasesSeparation.lean) and [keeps all original witnesses valid](Ternary/TraceCasesFree.lean).
+
+[Appendix ANU](paper/traceweights.tex) zeros [every rooted coefficient](Ternary/TraceWeightsLabels.lean) and [completes any exterior scheme](Ternary/TraceWeightsTotal.lean).
+
+[Appendix ANT](paper/tracebasis.tex) filters [the nonroot sealed indices](Ternary/TraceBasisKeys.lean) and [assigns an actual measuring point to each](Ternary/TraceBasisSites.lean).
+
+[Appendix ANS](paper/tracespan.tex) establishes [the ambient measurement count](Ternary/TraceSpanBounds.lean) and [selects free exterior readings](Ternary/TraceSpanOutside.lean).
+
+[Appendix ANR](paper/tracecode.tex) reduces [the number of third letters](Ternary/TraceCodeLower.lean) to [recover the entire field](Ternary/TraceCodeRecover.lean).
+
+[Appendix ANQ](paper/traceedge.tex) uses [a single pair box](Ternary/TraceEdgeIsolate.lean) to [isolate each binary measurement](Ternary/TraceEdgeFree.lean).
+
+[Appendix ANP](paper/tracering.tex) identifies [the binary points](Ternary/TraceRingBinary.lean) and [retains a full enumeration for selection](Ternary/TraceRingFull.lean).
+
+[Appendix ANO](paper/traceshell.tex) builds [the binary seed](Ternary/TraceShellGrow.lean) and [checks distinctness after each extension](Ternary/TraceShellDistinct.lean).
+
+[Appendix ANN](paper/tracelone.tex) uses [backward selection](Ternary/TraceLonePrune.lean) to [shorten a total collection](Ternary/TraceLoneOrder.lean).
+
+[Appendix ANM](paper/tracefield.tex) bounds [the loss at one point](Ternary/TraceFieldLoss.lean) and [compares any two certificates](Ternary/TraceFieldComparison.lean).
+
+[Appendix ANL](paper/tracelist.tex) introduces [triangular witnesses](Ternary/TraceListSignals.lean) and [adjusts them under restriction](Ternary/TraceListRestrict.lean).
 
 [Appendix ANK](paper/traceeven.tex) normalizes [the distinguished root](Ternary/TraceEvenAnchor.lean) and [gives mutually inverse binary coordinates](Ternary/TraceEvenBasis.lean).
 
