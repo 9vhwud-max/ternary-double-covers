@@ -1059,10 +1059,48 @@ import Ternary.BraidKeysAverage
 import Ternary.BraidLocalFinish
 import Ternary.BraidPlyExpand
 import Ternary.BraidHoldDimension
+import Ternary.BraidDeepRead
+import Ternary.BraidCoverCertificate
+import Ternary.BraidSplitTrace
+import Ternary.BraidCountShort
+import Ternary.BraidLoopReady
+import Ternary.BraidPlanPending
+import Ternary.BraidSupplyIncrements
+import Ternary.BraidFlowMove
+import Ternary.ReefSlotsCommon
+import Ternary.ReefPulseMixed
+import Ternary.ReefPackChild
+import Ternary.ReefExpandPass
+import Ternary.ReefMoveResidue
+import Ternary.ReefLocalLimit
+import Ternary.ReefPairTree
+import Ternary.ReefLabelsValid
+import Ternary.ReefQuotaClass
+import Ternary.ReefNumberYield
+import Ternary.ReefPiecesCovers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.ReefPieces.feasible`: palette factorization through height eight
+* `Ternary.ReefNumber.priced`: all assignments of four nonuniform gains to four small palettes
+* `Ternary.ReefQuota.choose`: mixed cover sizes with up to five selected roots
+* `Ternary.ReefLabels.valid`: input costs and the gain offset for twenty-five lengths
+* `Ternary.ReefPair.packed`: disjoint residue classes of interval reserves
+* `Ternary.ReefLocal.separate`: three-digit color encoding in all small radices
+* `Ternary.ReefMove.exactReads`: origin recovery for twenty-four increment ranges
+* `Ternary.ReefExpand.series`: complete successive index partitions for small layers
+* `Ternary.ReefPack.both`: radix and index recovery in all slots for nine or fewer children
+* `Ternary.ReefPulse.mixed`: stationary versus moving comparisons in eight slots
+* `Ternary.ReefSlots.resolve`: residue cancellation for eleven positive moduli
+* `Ternary.BraidFlow.flow`: index intervals through sixteen possible heights
+* `Ternary.BraidSupply.enter`: joint increments with seven possible branch indices
+* `Ternary.BraidPlan.recover`: single-board numbering and fixed-child increments
+* `Ternary.BraidLoop.done`: both power ceilings for small radix pairs
+* `Ternary.BraidCount.strict`: synchronization and index intervals in six radices
+* `Ternary.BraidSplit.widen`: uniqueness of digit and quotient through radix fifteen
+* `Ternary.BraidCover.empty`: index limits for heights through three
+* `Ternary.BraidDeep.fixed`: common endpoint cancellation for small increments
 * `Ternary.BraidHold.family`: ten levels of branching and exact dimension accounting
 * `Ternary.BraidPly.bound`: dimension and queue recurrences for ten stages
 * `Ternary.BraidLocal.unit`: starting and terminal credit for seventy choices

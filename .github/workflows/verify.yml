@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16818
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16879
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3309,8 +3309,24 @@ jobs:
           grep -Fxq "'Ternary.BraidLocal.empty' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.BraidTree.gain_eq' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.BraidTree.positive' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20106
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20106
+          grep -Fxq "'Ternary.BraidDeep.idle' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.BraidDeep.equal' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.BraidPlan.recover' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.BraidSplit.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidSplit.widen' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ReefNumber.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefNumber.both' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefPair.disjoint' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ReefPieces.positive' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefPieces.factor' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.ReefQuota.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefSlots.append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefSlots.cancel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefSlots.left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.ReefSlots.reverse' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.ReefSlots.resolve' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20183
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20183
 
   independent-checks:
     runs-on: ubuntu-latest

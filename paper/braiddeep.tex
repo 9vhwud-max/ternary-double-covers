@@ -1,0 +1,26 @@
+\clearpage
+\section{Four potentials, three transmitted residues}\label{app:braiddeep}
+
+It remains to select disjoint reserves without paying
+for the largest possible conflict list. We color the
+\emph{origins} and prove that the destination together
+with the color determines the origin.
+
+Use four nonnegative integer potentials $f,a,b,c$.
+For a move, the first three have nonnegative increments
+$D,H,J$. Call the system synchronized when equal $D$
+implies equal $H$ for any two moves, even with unrelated
+destinations. Only $f,b,c$ will be transmitted.
+
+\begin{lemma}\label{lem:braiddeep}
+Two moves to the same destination from origins
+with equal $f,b$ have equal increments of $f,b$.
+With synchronization, equal $f$ at those origins
+also forces equal $a$.
+\end{lemma}
+\begin{proof}
+Cancel the common starting values from the two
+expressions for the destination. Synchronization
+gives equality of the two increments of $a$;
+now cancel these from the common final value.
+\end{proof}

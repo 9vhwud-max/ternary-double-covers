@@ -1,0 +1,17 @@
+\section{Closing the trace at the last slot}\label{app:braidloop}
+
+\begin{lemma}\label{lem:braidloop}
+Suppose $0<F\le k$, the child family has a
+height-$h$ certificate, and every move admits a trace
+at $j=k$, with $D=0$ exactly on identity moves.
+If the origins are recoverable from the destination
+and $(f,b,c\bmod N)$, the new family has a
+height-$(h+1)$ certificate.
+\end{lemma}
+\begin{proof}
+The radix equation gives $D<F^{h+1}$ and
+$H<k^{h+1}$ since $t<F\le k$. The two increments
+vanish together by child certification. For $H'>0$,
+$J<kH'\le H$; for $H'=0$, $J=0$. Synchronization
+is Lemma~\ref{lem:braidcount}.
+\end{proof}

@@ -1,0 +1,17 @@
+\section{Each color gives an actual mixed cover}\label{app:reefquota}
+
+\begin{lemma}\label{lem:reefquota}
+For a color class of $b$ keys whose output counts
+sum to $r$, there exists a mixed cover of the whole
+board in dimension $d$ with $b+r$ ordinary boxes
+and $2^d-r$ masks.
+\end{lemma}
+\begin{proof}
+Add one ordinary copy of each selected root to its
+trade. This gives the double tally on its full reserve.
+The reserves are disjoint, so take every unused cell
+as a mask. Summing the trade costs gives the stated
+counts. For the formal packing interface, colors in
+$[0,M)$ remain distinguishable modulo $2^M$ since
+$M<2^M$; this does not change the number of classes.
+\end{proof}

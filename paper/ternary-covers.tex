@@ -220,6 +220,14 @@ zone and preserves the exact input list. After
 $h$ levels, the mean number of outputs is at least
 $A^h$ in at most $d_0(k^h-1)$ coordinates
 (Theorem~\ref{thm:braidhold}).
+\par\noindent\textbf{Disjoint color classes.}
+The first signal increment determines a second one.
+This puts moves through successive children into
+disjoint intervals at any common destination. Three
+residues suffice to recover the origin, giving
+$N(kF)^h$ colors (Theorem~\ref{thm:reefpair}) and
+one mixed cover meeting both operating bounds
+(Theorem~\ref{thm:reefpieces}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2539,6 +2547,25 @@ Appendix~\ref{app:braidkeys} defines credit for pending slots and proves monoton
 Appendix~\ref{app:braidlocal} compares the initial credit to the realized gain.
 Appendix~\ref{app:braidply} iterates families of valid rows and bounds the remaining queue.
 Appendix~\ref{app:braidhold} constructs exponential mean gain and verifies the dimension budget.
+Appendix~\ref{app:braiddeep} defines four potentials and synchronized increments.
+Appendix~\ref{app:braidcover} specifies the two power limits and the full certificate.
+Appendix~\ref{app:braidsplit} checks the radix step and the partial trace.
+Appendix~\ref{app:braidcount} derives synchronization and the sharp index interval.
+Appendix~\ref{app:braidloop} bounds the new increments and closes a full layer.
+Appendix~\ref{app:braidplan} sets the initial potentials and proves the pending move rule.
+Appendix~\ref{app:braidsupply} defines joint potentials and derives the movement equations.
+Appendix~\ref{app:braidflow} proves the new index interval and propagates the trace.
+Appendix~\ref{app:reefslots} proves residue cancellation and the equal-arrival rule.
+Appendix~\ref{app:reefpulse} decodes stationary arrivals and excludes mixed arrivals.
+Appendix~\ref{app:reefpack} recovers the parent key before the child key.
+Appendix~\ref{app:reefexpand} combines the arrival cases and iterates all invariants.
+Appendix~\ref{app:reefmove} proves certification at all heights and short residue recovery.
+Appendix~\ref{app:reeflocal} encodes the three residues and proves the palette size.
+Appendix~\ref{app:reefpair} gives conflict-free color classes with the same mean and dimension bounds.
+Appendix~\ref{app:reeflabels} maps the colored family to valid packing data.
+Appendix~\ref{app:reefquota} proves compatibility with the packing test and realizability of each class.
+Appendix~\ref{app:reefnumber} selects one class by its net gain and obtains two simultaneous prices.
+Appendix~\ref{app:reefpieces} factors the palette bound to obtain an actual mixed cover at every height.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3174,5 +3201,24 @@ Appendix~\ref{app:braidhold} constructs exponential mean gain and verifies the d
 \renewcommand{\thesection}{AL\Alph{section}}
 \renewcommand{\theHsection}{extAL.\arabic{section}}
 \input{braidhold.tex}
+\input{braiddeep.tex}
+\input{braidcover.tex}
+\input{braidsplit.tex}
+\input{braidcount.tex}
+\input{braidloop.tex}
+\input{braidplan.tex}
+\input{braidsupply.tex}
+\input{braidflow.tex}
+\input{reefslots.tex}
+\input{reefpulse.tex}
+\input{reefpack.tex}
+\input{reefexpand.tex}
+\input{reefmove.tex}
+\input{reeflocal.tex}
+\input{reefpair.tex}
+\input{reeflabels.tex}
+\input{reefquota.tex}
+\input{reefnumber.tex}
+\input{reefpieces.tex}
 \input{verification.tex}
 \end{document}

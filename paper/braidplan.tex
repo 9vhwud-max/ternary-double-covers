@@ -1,0 +1,20 @@
+\section{Initializing the layer and reading a pending zone}\label{app:braidplan}
+
+\begin{lemma}\label{lem:braidplan}
+At $j=0$ set $f=a$ equal to the matched-board
+signal, $b=0$, and let $c$ number its keys modulo
+its size $N$. This gives traces, exact detection of
+identity by $D$, and origin recovery. At any partial
+stage with these properties and the pending-zone
+conditions of Lemma~\ref{lem:braidsites}, moving in
+the first pending zone has increments $(t,t,0)$,
+$t<F$.
+\end{lemma}
+\begin{proof}
+At the start use the trace of an identity child move;
+the auxiliary label identifies the root. At a later
+stage a pending-zone change is a reserve move, and its
+first increment is short. Apply Lemma~\ref{lem:braidcount}.
+The common-slot condition still recovers the parent
+from the destination and equal starting signals.
+\end{proof}

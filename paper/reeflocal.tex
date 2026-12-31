@@ -1,0 +1,17 @@
+\section{One color for the three residues}\label{app:reeflocal}
+
+\begin{lemma}\label{lem:reeflocal}
+For a height-$h$ certificate and positive $N,F,k$,
+assign to each key the color
+\[
+ (f\bmod F^h)+F^h\big((b\bmod k^h)+k^h(c\bmod N)\big).
+\]
+It is less than $N(kF)^h$, and equal colors at
+origins reaching the same destination force equality
+of the origins.
+\end{lemma}
+\begin{proof}
+Apply the radix uniqueness and range calculation
+twice. This recovers all three residues and hence
+the origin by Theorem~\ref{thm:reefmove}.
+\end{proof}

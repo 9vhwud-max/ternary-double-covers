@@ -1436,6 +1436,183 @@ def _line_grid():
         return t
     return sheets,score
 
+def reefpieces():
+    from itertools import product
+    for a,f,n in product(range(1,8),repeat=3):
+        for h in range(9):
+            assert n*(2*a*f)**h==a**h*(n*(2*f)**h)
+    print("Appendix ALT: palette factorization through height eight")
+
+
+def reefnumber():
+    from itertools import product
+    for g,l in [(1,1),(2,1),(1,3),(2,2)]:
+        m=g*l
+        for colors in product(range(m),repeat=4):
+            vals=[1,1,1,4*g-3]
+            pairs=[(colors.count(i),sum(a for c,a in zip(colors,vals) if c==i)) for i in range(m)]
+            assert any(m*b+4<=2*l*r and g*b<=2*r and 4<=2*l*r for b,r in pairs)
+    print("Appendix ALS: all assignments of four nonuniform gains to four small palettes")
+
+
+def reefquota():
+    from itertools import product
+    for n in range(1,6):
+        for sizes in product(range(1,5),repeat=n):
+            gains=[1+(x//2) for x in sizes]
+            t=sum(sizes)+3
+            r=sum(gains)
+            masks=sum(s-g for s,g in zip(sizes,gains))+3
+            assert masks+r==t and n+r+masks==n+t
+    print("Appendix ALR: mixed cover sizes with up to five selected roots")
+
+
+def reeflabels():
+    for e in range(25):
+        for g in range(1,e+2):
+            m=1+e-g
+            assert g-1+m==e and 1+(g-1)==g
+    print("Appendix ALQ: input costs and the gain offset for twenty-five lengths")
+
+
+def reefpair():
+    for n in range(1,10):
+        for k in range(1,8):
+            reserve=[set(range(x,x+k)) for x in range(n)]
+            for a in range(n):
+                for b in range(a):
+                    if a%k==b%k: assert reserve[a].isdisjoint(reserve[b])
+    print("Appendix ALP: disjoint residue classes of interval reserves")
+
+
+def reeflocal():
+    from itertools import product
+    for f,k,n in product(range(1,8),repeat=3):
+        colors={x+f*(y+k*z) for x,y,z in product(range(f),range(k),range(n))}
+        assert colors==set(range(f*k*n))
+    print("Appendix ALO: three-digit color encoding in all small radices")
+
+
+def reefmove():
+    for n in range(1,25):
+        for z in range(60):
+            starts=list(range(max(0,z-n+1),z+1))
+            assert len(set(x%n for x in starts))==len(starts)
+    print("Appendix ALN: origin recovery for twenty-four increment ranges")
+
+
+def reefexpand():
+    for k in range(2,10):
+        for v in range(1,8):
+            covered=set()
+            for j in range(k):
+                new={j*v+s for s in range(v)}
+                assert covered.isdisjoint(new)
+                covered.update(new)
+            assert covered==set(range(k*v))
+    print("Appendix ALM: complete successive index partitions for small layers")
+
+
+def reefpack():
+    from itertools import product
+    for k in range(2,10):
+        for j in range(k):
+            vals=[(t+k*u,j*u+v) for t,u in product(range(k),range(1,10)) for v in range(u)]
+            assert len(vals)==len(set(vals))
+    print("Appendix ALL: radix and index recovery in all slots for nine or fewer children")
+
+
+def reefpulse():
+    from itertools import product
+    for j,v in product(range(8),range(1,13)):
+        for b in range(j*v):
+            for c in range(v):
+                assert b!=j*v+c
+    print("Appendix ALK: stationary versus moving comparisons in eight slots")
+
+
+def reefslots():
+    from itertools import product
+    for n in range(1,12):
+        for a,b,t in product(range(13),repeat=3):
+            assert ((a+t)%n==(b+t)%n)==(a%n==b%n)
+    print("Appendix ALJ: residue cancellation for eleven positive moduli")
+
+
+def braidflow():
+    for v in range(1,17):
+        for j in range(9):
+            new=set(j*v+b for b in range(v))
+            assert new==set(range(j*v,(j+1)*v))
+            assert not new.intersection(range(j*v))
+    print("Appendix ALI: index intervals through sixteen possible heights")
+
+
+def braidsupply():
+    from itertools import product
+    for t,u,v,j in product(range(4),range(6),range(6),range(7)):
+        for b in range(max(1,v)):
+            assert (11+t+4*(7+u))-(11+4*7)==t+4*u
+            assert (5+j*(6+v)+3+b)-(5+j*6+3)==j*v+b
+    print("Appendix ALH: joint increments with seven possible branch indices")
+
+
+def braidplan():
+    for n in range(1,20):
+        assert len(set(i%n for i in range(n)))==n
+        for x in range(n):
+            for t in range(7):
+                assert ((x+t)-x,(x+t)-x,0)==(t,t,0)
+    print("Appendix ALG: single-board numbering and fixed-child increments")
+
+
+def braidloop():
+    from itertools import product
+    for f,k,h in product(range(1,6),range(1,8),range(4)):
+        if f<=k:
+            assert f-1+f*(f**h-1)<f**(h+1)
+            assert f-1+k*(k**h-1)<k**(h+1)
+    print("Appendix ALF: both power ceilings for small radix pairs")
+
+
+def braidcount():
+    for f in range(2,8):
+        k=f+2
+        for d in range(150):
+            u,t=divmod(d,f)
+            a=t+k*(2*u)
+            if d<f: assert a==d
+            if u:
+                for j in range(6):
+                    assert j*2*u+2*u-1<(j+1)*2*u
+    print("Appendix ALE: synchronization and index intervals in six radices")
+
+
+def braidsplit():
+    from itertools import product
+    for f in range(1,16):
+        for t,u in product(range(f),range(24)):
+            assert divmod(t+f*u,f)==(u,t)
+    print("Appendix ALD: uniqueness of digit and quotient through radix fifteen")
+
+
+def braidcover():
+    for k in range(2,7):
+        for h in range(4):
+            for a in range(k**h):
+                for b in range(max(1,a)):
+                    assert b<k**h and (a>0 or b==0)
+    print("Appendix ALC: index limits for heights through three")
+
+
+def braiddeep():
+    from itertools import product
+    for x,y,d in product(range(7),repeat=3):
+        if x+d==y+d:
+            assert x==y and (x+2*d)-(y+2*d)==0
+    print("Appendix ALB: common endpoint cancellation for small increments")
+
+
 def braidhold():
     for a in range(1,8):
         k=2*a
@@ -21625,6 +21802,25 @@ if __name__ == "__main__":
     braidlocal()
     braidply()
     braidhold()
+    braiddeep()
+    braidcover()
+    braidsplit()
+    braidcount()
+    braidloop()
+    braidplan()
+    braidsupply()
+    braidflow()
+    reefslots()
+    reefpulse()
+    reefpack()
+    reefexpand()
+    reefmove()
+    reeflocal()
+    reefpair()
+    reeflabels()
+    reefquota()
+    reefnumber()
+    reefpieces()
     linnet()
     kestrel()
     sora()

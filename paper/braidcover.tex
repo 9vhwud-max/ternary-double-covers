@@ -1,0 +1,23 @@
+\section{The certificate at one height}\label{app:braidcover}
+
+Fix an auxiliary modulus $N$. A certificate consists of
+synchronization, recovery of the origin from a destination
+and $(f,b,c\bmod N)$, and the bounds
+\[
+      D<F^h,\qquad H<k^h,\qquad
+      (H=J=0)\ \text{or}\ J<H,
+\]
+where $D$ and $H$ each vanish exactly on identity moves.
+
+\begin{lemma}\label{lem:braidcover}
+In a certificate of height $h$ the increment $J$
+is less than $k^h$. For a nonidentity move
+$D,H$ are positive and $J<H$. A certificate exists
+on the height-zero family for every positive
+$k,F,N$.
+\end{lemma}
+\begin{proof}
+The bounds follow directly from the two cases.
+At height zero take all four potentials to be zero,
+since there is only one key.
+\end{proof}

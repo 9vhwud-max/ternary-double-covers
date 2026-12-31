@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[不同根的冲突可用三个余数排除](Ternary/ReefPairTree.lean)**：第一增量能确定辅助高度增量，故[不同子块的编号区间互不相交](Ternary/ReefPulseMixed.lean)。只需 $N(kF)^h$ 色就能使同色根的预留区全部不交，其中 $N$ 与层数无关。选一个颜色类，[同一实际混合覆盖](Ternary/ReefPiecesCovers.lean)的普通盒数为 $b+r$、掩码数为 $2^d-r$，并且 $A^h b\le 2r$、$2^d\le 2N(2F)^h r$。
+
 **[平均输出与维数的联合估计](Ternary/BraidHoldDimension.lean)**：在已有交换中替换一个活盒，[只需它的支撑区](Ternary/BraidRoomOpen.lean)，不必预留整个板。每个待续位置按下一层的平均输出计值，[逐次接入独立块](Ternary/BraidKeysAverage.lean)时平均计值不降。$h$ 层后实际平均输出至少为 $A^h$，所需维数至多 $d_0(k^h-1)$。不同根之间尚须另选不交子族。
 
 **[至少一半的键能同时作根](Ternary/GroveRuleHalf.lean)**：给定任意有限分割和整数信号，在更大的分割上构造切片族。每个固定字母的像互不重复，而且信号增量保持不变。这使[同编号的支撑区可以恢复来源](Ternary/GroveStageAligned.lean)，并在[同一块板上保留整数幂分离](Ternary/GroveMacroParameters.lean)。不同列之间仍可能重叠，不能直接把所有行的增益相加。
@@ -125,6 +127,82 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 每个高度都有实际混合覆盖（[附录 ALT](paper/reefpieces.tex)）
+
+把[颜色数上界分解](Ternary/ReefPiecesPrice.lean)为 $A^h N(2F)^h$。得到[同一个混合覆盖](Ternary/ReefPiecesCovers.lean)，同时满足 $A^h b\le 2r$ 和 $2^d\le 2N(2F)^h r$。
+
+## 只选一个颜色类，同时满足两个费用条件（[附录 ALS](paper/reefnumber.tex)）
+
+把空颜色也纳入平均。[同一个颜色类](Ternary/ReefNumberNet.lean)同时保证 $Gb\le2r$ 和 $2^d\le2Lr$，[无须分别优化](Ternary/ReefNumberYield.lean)。
+
+## 把整个颜色类实现为混合覆盖（[附录 ALR](paper/reefquota.tex)）
+
+给每个选中根增加一次普通出现。[同色预留区不交](Ternary/ReefQuotaSafe.lean)，未用格作掩码，得到[普通盒数 $b+r$、掩码数 $2^d-r$](Ternary/ReefQuotaClass.lean)。
+
+## 把行族转成实际装填数据（[附录 ALQ](paper/reeflabels.tex)）
+
+每行至少一个活盒。把[输出数减一](Ternary/ReefLabelsPlan.lean)作为延续增益，加入额外根后正好得到[所需计数](Ternary/ReefLabelsValid.lean)。
+
+## 不交着色、平均输出和维数在同一个构造上成立（[附录 ALP](paper/reefpair.tex)）
+
+[同色不同根的预留区互不相交](Ternary/ReefPairColor.lean)。颜色数、维数和平均活盒数同时受控，[不是三个分别存在的构造](Ternary/ReefPairTree.lean)。
+
+## 三个余数合成一个颜色（[附录 ALO](paper/reeflocal.tex)）
+
+用[两次混合进制编码](Ternary/ReefLocalShade.lean)把颜色数控制在 $N(kF)^h$ 以内。相同颜色且到达同一个键就[必为同一来源](Ternary/ReefLocalLimit.lean)。
+
+## 所有层都能压缩为有限读数（[附录 ALN](paper/reefmove.tex)）
+
+对树高归纳得到[任意高度的证书](Ternary/ReefMoveCert.lean)。增量严格小于模数，所以共同目的地下[只需读余数](Ternary/ReefMoveResidue.lean)。
+
+## 对所有位置重复联合解码（[附录 ALM](paper/reefexpand.tex)）
+
+[三种到达情况](Ternary/ReefExpandRead.lean)覆盖全部可能。将增量、解码与对齐同时纳入归纳，[按位置顺序推进](Ternary/ReefExpandPass.lean)。
+
+## 两个子键都移动时分两步恢复（[附录 ALL](paper/reefpack.tex)）
+
+先由同一数字和区域对齐[确定父键](Ternary/ReefPackParent.lean)，再由子高度同步性消去分支项，[确定子键](Ternary/ReefPackChild.lean)。
+
+## 只有一个子键移动时无法相撞（[附录 ALK](paper/reefpulse.tex)）
+
+都不移动时[消去子坐标](Ternary/ReefPulseStill.lean)即可。若一方移动，第一增量会锁定相同的子高度增量，导致[两个编号区间不相交](Ternary/ReefPulseMixed.lean)。
+
+## 消去公共加数（[附录 ALJ](paper/reefslots.tex)）
+
+终端编号只按模数相等，但仍[可以消去固定分量](Ternary/ReefSlotsCancel.lean)。两次到达的起点读数相同时，[对应的两个增量相等](Ternary/ReefSlotsCommon.lean)。
+
+## 新增区间不占用旧区间（[附录 ALI](paper/braidflow.tex)）
+
+子移动非平凡时，编号增量落在[左闭右开区间](Ternary/BraidFlowBand.lean)。不移动子键时旧记录仍满足[放宽的上界](Ternary/BraidFlowMove.lean)。
+
+## 新增第 $j$ 个子块（[附录 ALH](paper/braidsupply.tex)）
+
+给出[四个量的更新公式](Ternary/BraidSupplyJoin.lean)。只有经过首个待续位置时，才会产生[新的编号区间](Ternary/BraidSupplyIncrements.lean)。
+
+## 初始化及尚未使用的支撑区（[附录 ALG](paper/braidplan.tex)）
+
+[初始辅助编号](Ternary/BraidPlanInitial.lean)只占固定大小的字母表。经过任意多次接入，尚未使用的支撑区只允许[形如 $(t,t,0)$ 的变化](Ternary/BraidPlanPending.lean)。
+
+## 最后一个位置处理完时封闭归纳（[附录 ALF](paper/braidloop.tex)）
+
+本层数字同时小于两个基数，故[指数上界升一层](Ternary/BraidLoopCeiling.lean)。一旦恢复来源，即可[得到下一层证书](Ternary/BraidLoopReady.lean)。
+
+## 处理到一半时仍同步（[附录 ALE](paper/braidcount.tex)）
+
+[相同第一增量](Ternary/BraidCountSync.lean)决定相同高度增量。若第一增量不足一个基数，则分支增量为零；非平凡子移动则给出[严格区间](Ternary/BraidCountShort.lean)。
+
+## 用一个子移动记录整层变化（[附录 ALD](paper/braidsplit.tex)）
+
+第一增量[取余确定本层数字](Ternary/BraidSplitRadix.lean)。[记录](Ternary/BraidSplitTrace.lean)只保留一个子移动和已处理位置数，允许子移动为空。
+
+## 树高与增量界（[附录 ALC](paper/braidcover.tex)）
+
+[两个指数界](Ternary/BraidCoverBounds.lean)分别控制第一增量和辅助高度。再加同步性和共同目的键下的唯一性，就得到[逐层证书](Ternary/BraidCoverCertificate.lean)。
+
+## 四个量只需传三个余数（[附录 ALB](paper/braiddeep.tex)）
+
+记录[第一信号、辅助高度、分支编号和终端编号](Ternary/BraidDeepMeter.lean)。若第一增量决定高度增量，则同目的键下[高度能由第一信号恢复](Ternary/BraidDeepRead.lean)。
 
 ## 实际平均活盒数按层指数增长（[附录 ALA](paper/braidhold.tex)）
 
@@ -5219,7 +5297,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20106 个声明的公理依赖。16818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，265 个仅用 `propext` 和 `Classical.choice`，1453 个仅用 `propext`，12 个仅用 `Quot.sound`，741 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20183 个声明的公理依赖。16879 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，268 个仅用 `propext` 和 `Classical.choice`，1460 个仅用 `propext`，12 个仅用 `Quot.sound`，747 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5246,6 +5324,44 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ALT](paper/reefpieces.tex) factors [the palette bound](Ternary/ReefPiecesPrice.lean) to obtain [an actual mixed cover at every height](Ternary/ReefPiecesCovers.lean).
+
+[Appendix ALS](paper/reefnumber.tex) selects [one class by its net gain](Ternary/ReefNumberNet.lean) and obtains [two simultaneous prices](Ternary/ReefNumberYield.lean).
+
+[Appendix ALR](paper/reefquota.tex) proves [compatibility with the packing test](Ternary/ReefQuotaSafe.lean) and [realizability of each class](Ternary/ReefQuotaClass.lean).
+
+[Appendix ALQ](paper/reeflabels.tex) maps [the colored family](Ternary/ReefLabelsPlan.lean) to [valid packing data](Ternary/ReefLabelsValid.lean).
+
+[Appendix ALP](paper/reefpair.tex) gives [conflict-free color classes](Ternary/ReefPairColor.lean) with [the same mean and dimension bounds](Ternary/ReefPairTree.lean).
+
+[Appendix ALO](paper/reeflocal.tex) encodes [the three residues](Ternary/ReefLocalShade.lean) and proves [the palette size](Ternary/ReefLocalLimit.lean).
+
+[Appendix ALN](paper/reefmove.tex) proves [certification at all heights](Ternary/ReefMoveCert.lean) and [short residue recovery](Ternary/ReefMoveResidue.lean).
+
+[Appendix ALM](paper/reefexpand.tex) combines [the arrival cases](Ternary/ReefExpandRead.lean) and [iterates all invariants](Ternary/ReefExpandPass.lean).
+
+[Appendix ALL](paper/reefpack.tex) recovers [the parent key](Ternary/ReefPackParent.lean) before [the child key](Ternary/ReefPackChild.lean).
+
+[Appendix ALK](paper/reefpulse.tex) decodes [stationary arrivals](Ternary/ReefPulseStill.lean) and excludes [mixed arrivals](Ternary/ReefPulseMixed.lean).
+
+[Appendix ALJ](paper/reefslots.tex) proves [residue cancellation](Ternary/ReefSlotsCancel.lean) and [the equal-arrival rule](Ternary/ReefSlotsCommon.lean).
+
+[Appendix ALI](paper/braidflow.tex) proves [the new index interval](Ternary/BraidFlowBand.lean) and [propagates the trace](Ternary/BraidFlowMove.lean).
+
+[Appendix ALH](paper/braidsupply.tex) defines [joint potentials](Ternary/BraidSupplyJoin.lean) and derives [the movement equations](Ternary/BraidSupplyIncrements.lean).
+
+[Appendix ALG](paper/braidplan.tex) sets [the initial potentials](Ternary/BraidPlanInitial.lean) and proves [the pending move rule](Ternary/BraidPlanPending.lean).
+
+[Appendix ALF](paper/braidloop.tex) bounds [the new increments](Ternary/BraidLoopCeiling.lean) and [closes a full layer](Ternary/BraidLoopReady.lean).
+
+[Appendix ALE](paper/braidcount.tex) derives [synchronization](Ternary/BraidCountSync.lean) and [the sharp index interval](Ternary/BraidCountShort.lean).
+
+[Appendix ALD](paper/braidsplit.tex) checks [the radix step](Ternary/BraidSplitRadix.lean) and [the partial trace](Ternary/BraidSplitTrace.lean).
+
+[Appendix ALC](paper/braidcover.tex) specifies [the two power limits](Ternary/BraidCoverBounds.lean) and [the full certificate](Ternary/BraidCoverCertificate.lean).
+
+[Appendix ALB](paper/braiddeep.tex) defines [four potentials](Ternary/BraidDeepMeter.lean) and [synchronized increments](Ternary/BraidDeepRead.lean).
 
 [Appendix ALA](paper/braidhold.tex) constructs [exponential mean gain](Ternary/BraidHoldTree.lean) and verifies [the dimension budget](Ternary/BraidHoldDimension.lean).
 

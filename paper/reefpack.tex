@@ -1,0 +1,22 @@
+\section{Recovering two moving origins}\label{app:reefpack}
+
+\begin{lemma}\label{lem:reefpack}
+Under the same hypotheses, if both arrivals
+move the child key, their parent keys and their
+child keys coincide.
+\end{lemma}
+\begin{proof}
+Equality of $D$ determines the same digit $t$ in
+both movements. The common parent destination
+therefore gives equal parent starting signals. Both
+use the first pending slot; alignment identifies the
+parent key.
+
+Cancel its contribution to $f+Ff'$ and use $F>0$
+to obtain equal child starting signals $f'$. By child
+synchronization and the shared child destination,
+the starting values $a'$ are also equal. Now cancel
+$b+ja'$ and cancel the common parent summand modulo
+$N$ in the auxiliary signal. This supplies all three
+child readouts, so the child decoder applies.
+\end{proof}

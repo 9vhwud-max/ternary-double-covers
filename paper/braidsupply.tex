@@ -1,0 +1,28 @@
+\clearpage
+\section{Adding child number j}\label{app:braidsupply}
+
+Number the children starting from zero. For a parent
+key $x$ and an independent child key $y$, define the
+new potentials by the following rule, using primes for
+child potentials and suppressing the arguments:
+\[
+             f+Ff',\qquad a+ka',\qquad b+ja'+b',
+             \qquad c+c'.
+\]
+The last potential is only read modulo $N$.
+
+\begin{lemma}\label{lem:braidsupply}
+For a stationary move all three increments stay
+unchanged. For a move through the first pending slot
+with local digit $t$ and a nonidentity child move
+of increments $D',H',J'$, the new increments are
+\[
+                   t+FD',\quad t+kH',\quad jH'+J'.
+\]
+\end{lemma}
+\begin{proof}
+Subtract the displayed starting potentials from the
+ending ones. In the stationary case all child
+contributions cancel. In the other case use
+Lemma~\ref{lem:braidplan} for the parent part.
+\end{proof}

@@ -1,0 +1,19 @@
+\clearpage
+\section{Excluding a stationary and a moving arrival}\label{app:reefpulse}
+
+\begin{lemma}\label{lem:reefpulse}
+Suppose two origins with equal new readouts
+$(f,b,c\bmod N)$ reach the same destination after
+attachment. If both arrivals fix the child key, the
+origins agree. Exactly one arrival moving the child
+key is impossible.
+\end{lemma}
+\begin{proof}
+When both fix it, cancel the common child terms
+and use the old decoder. Otherwise the increments
+$D,J$ agree. The moving arrival has a nonidentity
+child move with height increment $H'>0$. By
+Lemma~\ref{lem:braidcount} the stationary trace has
+$J<jH'$, whereas Lemma~\ref{lem:braidflow} requires
+$J\ge jH'$ for the moving arrival.
+\end{proof}

@@ -1,0 +1,25 @@
+\clearpage
+\section{An unconditional mixed cover at each height}\label{app:reefpieces}
+
+\begin{theorem}\label{thm:reefpieces}
+Fix a matched board as in Theorem~\ref{thm:grovemacro},
+of dimension $d_0$ and size $N$. At every height
+$h$ there is a dimension $d\le d_0(k^h-1)$ and
+a mixed cover with $b+r$ ordinary boxes and
+$2^d-r$ masks such that
+\[
+                 A^h b\le 2r,\qquad
+                 2^d\le2N(2F)^h r.
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:reefpair}. Since $k=2A$,
+the palette bound factors as $N(kF)^h=A^h N(2F)^h$.
+Apply Lemma~\ref{lem:reefnumber} with $G=A^h$ and
+$L=N(2F)^h$ on this same board.
+\end{proof}
+
+The two inequalities control different quantities:
+overhead per replaced mask, and the fraction of masks
+replaced. No assumption on a minimum counterexample is
+used.

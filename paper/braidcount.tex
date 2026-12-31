@@ -1,0 +1,18 @@
+\clearpage
+\section{Synchronization before the layer is complete}\label{app:braidcount}
+
+\begin{lemma}\label{lem:braidcount}
+Suppose the child family is certified.
+Traces with the same $D$ have equal $H$. If $D<F$,
+then $H=D$ and $J=0$. If instead a nonidentity
+child move with first increment $D'$ fits the same
+radix equation, then every trace at $j$ with this
+$D$ satisfies $J<jH'$ for the height increment of
+that child move.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{lem:braidsplit} fixes $t,D'$; the child
+certificate then fixes $H'$. For a short move $D'=0$
+and hence $H'=0$. For a nonidentity child $H'>0$,
+so the zero alternative is impossible.
+\end{proof}

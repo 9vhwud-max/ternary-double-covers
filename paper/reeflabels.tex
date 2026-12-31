@@ -1,0 +1,17 @@
+\clearpage
+\section{Interpreting the family as a packing}\label{app:reeflabels}
+
+\begin{lemma}\label{lem:reeflabels}
+At each key with $g$ live outputs the entry
+realizes a continuation of gain $g-1$. Including
+the additional root occurrence gives the gain
+parameter $g$ of the packing procedure.
+\end{lemma}
+\begin{proof}
+Use the reserve without its root as the extra input
+list. The full reserve is repetition-free and all
+its cells belong to the board. A live output exists,
+so $g=1+(g-1)$; Lemma~\ref{lem:forkchart} supplies
+the continuation. The board supplies the required
+partition of minimum size.
+\end{proof}

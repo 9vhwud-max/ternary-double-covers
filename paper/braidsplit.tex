@@ -1,0 +1,25 @@
+\section{A trace through a partial layer}\label{app:braidsplit}
+
+During the sequential construction of the next layer
+let $j$ be the number of child blocks attached so far.
+A \emph{trace} consists of one digit $0\le t<F$
+and one child move with increments $D',H',J'$
+such that
+\[
+ D=t+FD',\qquad H=t+kH',\qquad
+ (H'=J=0)\ \text{or}\ J<jH'.
+\]
+This only bounds $J$; there is no need to record a
+list of movements in all $j$ children.
+
+\begin{lemma}\label{lem:braidsplit}
+The pair $(t,D')$ is uniquely determined by $D$.
+A trace at $j$ remains valid with $j+1$ in place of
+$j$. For a move with $(D,H,J)=(t,t,0)$, $0\le t<F$,
+a trace at $j=0$ exists.
+\end{lemma}
+\begin{proof}
+Reduce modulo $F$ and divide after subtraction.
+The index limit can only increase. In the last case
+use an identity move of the child family.
+\end{proof}

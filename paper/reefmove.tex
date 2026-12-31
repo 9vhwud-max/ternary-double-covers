@@ -1,0 +1,21 @@
+\clearpage
+\section{Certificates at every height}\label{app:reefmove}
+
+\begin{theorem}\label{thm:reefmove}
+Fix the board of Theorem~\ref{thm:grovemacro}
+and $N$ equal to its number of keys. For the
+families of Theorem~\ref{thm:braidhold} there are
+certificates of height $h$ for every $h\ge0$.
+Moreover, when the destination is given it suffices
+to know $f\bmod F^h$ and $b\bmod k^h$ in place of
+their exact values.
+\end{theorem}
+\begin{proof}
+Induct on height. Use Lemma~\ref{lem:braidcover}
+at zero and Lemmas~\ref{lem:reefexpand}
+and~\ref{lem:braidloop} for the step. For two possible
+origins, equality of the residues implies congruence
+of the increments since the destination is common.
+By the strict power bounds the increments agree as
+integers. Subtract them from the final values.
+\end{proof}
