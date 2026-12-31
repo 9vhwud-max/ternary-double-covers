@@ -987,10 +987,50 @@ import Ternary.MaskLinkLinked
 import Ternary.MaskChoiceHereditary
 import Ternary.MaskStrictBonus
 import Ternary.MaskSplitSparse
+import Ternary.MaskWeightIntegrate
+import Ternary.MaskShareFlip
+import Ternary.MaskFlowApex
+import Ternary.MaskQueryCharge
+import Ternary.MaskProbeExchange
+import Ternary.MaskGridCompanion
+import Ternary.MaskRuleForce
+import Ternary.MaskFreeWide
+import Ternary.MaskLiftThin
+import Ternary.MaskEdgeGlobal
+import Ternary.MaskCriterionPositive
+import Ternary.MaskValueAccount
+import Ternary.MaskEchoExterior
+import Ternary.MaskBalanceObstruction
+import Ternary.MaskBridgeSwitch
+import Ternary.MaskLayoutFace
+import Ternary.MaskQuietFormula
+import Ternary.MaskChargeMeet
+import Ternary.MaskPathEven
+import Ternary.MaskPressNecessary
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.MaskPress.sufficient`: all five-entry even cost lists through ten units
+* `Ternary.MaskPath.even_cost`: even weights for up to six contacts with up to five common axes
+* `Ternary.MaskCharge.meet`: both directions and every ordered pair of proper boxes in two axes
+* `Ternary.MaskQuiet.formula`: joint-face sums including a repeated spanning product
+* `Ternary.MaskLayout.face`: all nonempty intersections of two binary faces in dimension three
+* `Ternary.MaskBridge.switch`: all one-bit transports of ternary boxes in three dimensions
+* `Ternary.MaskBalance.obstruction`: all edge multiplicities on activation faces with at most three matched pairs
+* `Ternary.MaskEcho.exterior`: every pinned activation face in three coordinates
+* `Ternary.MaskValue.balanced`: four-occurrence allowance identities through sixteen units
+* `Ternary.MaskCriterion.harmless`: the possible activation direction of each three-dimensional product
+* `Ternary.MaskEdge.global`: empty-mask and low counts for two product partitions up to five axes
+* `Ternary.MaskLift.thin`: all pinned binary faces in four axes
+* `Ternary.MaskFree.wide`: pairs of three-dimensional tip witnesses, including repetitions
+* `Ternary.MaskRule.force`: all four-dimensional partner boxes through a fixed upper tip
+* `Ternary.MaskGrid.lower`: all dominated binary sums on six slots with exactly two hits
+* `Ternary.MaskProbe.exchange`: oriented exchange over all twelve edges of a Boolean three-cube
+* `Ternary.MaskQuery.charge`: all integer crossing profiles within the exact two-hit budget
+* `Ternary.MaskFlow.single`: all seven allowed line traces including the empty one
+* `Ternary.MaskShare.reindex`: the two orientations of every edge of a five-cube
+* `Ternary.MaskWeight.point`: all binary traces of two constant-label partitions in up to four axes
 * `Ternary.MaskSplit.sparse`: all five-word subfamilies in two columns and all choices of isolated labels
 * `Ternary.MaskStrict.strict`: successive surplus doubling through fifteen axes
 * `Ternary.MaskChoice.hereditary`: all coordinate deletions through seven dimensions

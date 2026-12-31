@@ -1,0 +1,21 @@
+\section{A forced pair of overloads or one larger overload}\label{app:maskpress}
+
+\begin{theorem}\label{thm:maskpress}
+If $m<2^d$, then for every $e$ either some $D_c\ge8$
+or two distinct occurrences have $D_c\ge6$ each.
+Consequently a single reference allowing at most one
+occurrence of cost six and all others of cost at most four
+proves $m\ge2^d$.
+\end{theorem}
+\begin{proof}
+Even a unit deficit requires $R(e)\ge4+G(e)\ge4$
+by Theorem~\ref{thm:maskvalue}. If no cost reaches
+eight, every positive excess is exactly two by
+Theorem~\ref{thm:maskpath}. Remove the first such
+occurrence. Positive excess remains on a different
+occurrence.
+\end{proof}
+
+This leaves a concrete obstruction rather than an
+assumption on the number of words. It does not rule out
+the simultaneous overloads for all reference words.

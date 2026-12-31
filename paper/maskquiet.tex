@@ -1,0 +1,16 @@
+\section{Counting a payer by its partners}\label{app:maskquiet}
+
+\begin{lemma}\label{lem:maskquiet}
+If $S_c=\{i\}$ then
+\[
+        \Delta_c=\sum_{b:\ (b,c)\text{ meets in }i}
+                       2^{|M_b\cap M_c|}.
+\]
+\end{lemma}
+\begin{proof}
+Expand $w$ in Lemma~\ref{lem:maskecho} and interchange
+the vertex and occurrence sums. A nonmeeting pair
+contributes nothing. A meeting pair contributes the
+full face size from Lemma~\ref{lem:masklayout}; this
+already counts both orientations.
+\end{proof}

@@ -1,0 +1,24 @@
+\clearpage
+\section{Charging physical edges instead of exposed masks}\label{app:maskweight}
+
+The previous test charges a whole exposed class. We now count
+individual contacts and give a criterion that allows some of
+them to be present. We work on all columns, with no bound on the
+number of tag words. Let $T=2^d$, fix $e\in\A^d$, and put
+\[
+ V=\prod_i(\A\setminus\{e_i\}),\qquad
+ M_b=\{i:\text{the tag of }b_i\text{ is }e_i\}.
+\]
+Write $S_b=\{i:b_i=\{e_i\}\}$ and $P_b=M_b\setminus S_b$.
+Call $b$ \emph{low} if it meets $V$, equivalently $S_b$ is
+empty. Call $b$ \emph{wide} if $|M_b|\ge2$. Box sums always
+count occurrences.
+
+\begin{lemma}\label{lem:maskweight}
+Sums over occurrences commute with sums over the axes and
+over $V$. In particular $\sum_b|b\cap V|=2T$.
+\end{lemma}
+\begin{proof}
+Expand the finite sums and transpose. The inner multiplicity
+at each vertex of $V$ is two.
+\end{proof}

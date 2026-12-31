@@ -1,0 +1,21 @@
+\section{A profile on a physical line}\label{app:maskflow}
+
+Let $X_b,Y_b,Z_b$ be the membership indicators at
+$x,x^i,x^{*i}$, respectively, and put
+$V_b=Z_b[\,X_b=Y_b=0\,]$ on this line.
+
+\begin{lemma}\label{lem:maskflow}
+If $X_b=1$, then $Y_b=1$ exactly when $i\in M_b$.
+We have
+\[
+ X_bY_b+X_bZ_b\le X_b,\qquad X_bZ_b+Y_bZ_b+V_b=Z_b.
+\]
+If $V_b=1$, the side $b_i$ is the singleton $\{e_i\}$.
+\end{lemma}
+\begin{proof}
+A side through both endpoints omits $e_i$; a matching
+singleton cannot contain $x$. The profile is either empty or
+a nonempty proper subset of the three letters. If it contains
+the third point it therefore contains at most one endpoint,
+giving the identity and the singleton assertion.
+\end{proof}

@@ -1,0 +1,14 @@
+\section{Pinning a binary face}\label{app:masklift}
+
+\begin{lemma}\label{lem:masklift}
+A nonnegative function on $V$, bounded by $K$ and supported
+on points agreeing off $M$ with one fixed vertex, has sum
+at most $K2^{|M|}$. Thus if $b$ is low and not wide,
+$|b\cap V|\le2$. If $M_b=\varnothing$, the bound is one.
+\end{lemma}
+\begin{proof}
+The indicator of the face is a product of one-bit indicators
+with respective sums two on $M$ and one off $M$. Multiply
+by $K$ and sum. Apply this to $b$ using agreement off its
+mask.
+\end{proof}

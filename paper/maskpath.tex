@@ -1,0 +1,23 @@
+\clearpage
+\section{An even cost computed from the sides}\label{app:maskpath}
+
+For $S_c=\{i\}$ define
+\[
+                D_c=\sum_{b\to_i c}2^{|M_b\cap M_c|}.
+\]
+Set $D_c=0$ otherwise.
+
+\begin{theorem}\label{thm:maskpath}
+For every occurrence $c$ we have $\Delta_c=D_c$, and
+this is an even integer.
+\end{theorem}
+\begin{proof}
+Combine Lemmas~\ref{lem:maskcriterion}, \ref{lem:maskquiet}
+and~\ref{lem:maskcharge}. Every positive summand includes
+the axis $i$ in the intersection and hence has a factor
+of two.
+\end{proof}
+
+In particular the test in Theorem~\ref{thm:maskvalue}
+can use these side comparisons, without enumerating the
+$2^d$ vertices for a chosen reference.

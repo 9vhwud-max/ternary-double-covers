@@ -1,0 +1,22 @@
+\section{A four-unit allowance for each occurrence}\label{app:maskvalue}
+
+Set $[r]_+=\max(r,0)$ and define
+\[
+ G(e)=2n_0+\sum_{c\text{ not low}}[4-\Delta_c]_+,\qquad
+ R(e)=\sum_c[\Delta_c-4]_+ .
+\]
+
+\begin{theorem}\label{thm:maskvalue}
+For all $e$ one has $4T+G(e)\le4m+R(e)$.
+Consequently $R(e)\le G(e)$ for one choice suffices for
+$m\ge T$, strictly if the comparison is strict. In
+particular $m\ge T$ if every occurrence with one matched
+singleton pays at most four.
+\end{theorem}
+\begin{proof}
+For an occurrence that is not low, add $[4-\Delta_c]_+$
+to its cost to obtain $4+[\Delta_c-4]_+$. Low occurrences
+already supply four units and have zero cost by
+Lemma~\ref{lem:maskcriterion}. Use Theorem~\ref{thm:maskedge}.
+The last assertion follows by setting $R(e)=0$.
+\end{proof}

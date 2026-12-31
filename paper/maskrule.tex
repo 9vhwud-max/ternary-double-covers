@@ -1,0 +1,22 @@
+\clearpage
+\section{The common tip}\label{app:maskrule}
+
+For a low $b$, all points in $b\cap V$ agree off $M_b$:
+each such side allows only one of the alternatives. Replace
+the letters on $M_b$ by their reference letters to obtain
+a single point $t_b$, the \emph{tip}.
+
+\begin{lemma}\label{lem:maskrule}
+If $b$ is wide and $x$ is free for $b$, the companion
+through $x$ also contains $t_b$. A fixed box through $t_b$
+can contain at most one point of $b\cap V$.
+\end{lemma}
+\begin{proof}
+For $i\in M_b$, the box $b$ spans the edge but misses the
+third point. As $x$ is free, $a(x,i)>0$. By
+Lemma~\ref{lem:maskgrid} its companion must reach that
+third point. This holds simultaneously, so the product
+structure puts the tip in the companion. Two distinct points
+of $b\cap V$ differ on some $i\in M_b$. A side containing
+both and the corresponding tip letter would not be proper.
+\end{proof}

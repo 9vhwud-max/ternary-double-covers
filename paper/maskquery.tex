@@ -1,0 +1,23 @@
+\clearpage
+\section{Wide spans and crossings}\label{app:maskquery}
+
+On the same edge put
+\[
+ w=\sum_{b\text{ wide}} X_bY_b,\quad
+ a=\sum_b X_bZ_b,\quad a'=\sum_b Y_bZ_b,\quad
+ v=\sum_b V_b .
+\]
+All sums are on the original list. In particular $a$ and $a'$
+are not restricted to wide boxes.
+
+\begin{lemma}\label{lem:maskquery}
+We have $w+a,w+a'\le2$, $a+a'+v=2$, and
+\[
+             w[a=0]+w[a'=0]=wv .
+\]
+\end{lemma}
+\begin{proof}
+Sum Lemma~\ref{lem:maskflow} and its reversal.
+If $w=0$ both sides vanish. Otherwise $a,a'$ are bits,
+and $v=(1-a)+(1-a')$.
+\end{proof}

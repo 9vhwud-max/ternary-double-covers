@@ -1,0 +1,21 @@
+\section{Only two vertices can escape all charges}\label{app:maskfree}
+
+\begin{theorem}\label{thm:maskfree}
+For every wide low occurrence $b$ at most two points of
+$b\cap V$ are free for $b$. In particular
+\[
+                       |b\cap V|\le 2+I_b .
+\]
+\end{theorem}
+\begin{proof}
+Sum the indicator of $x\in b\cap c\cap V$ and $t_b\in c$
+over $c$ and $x$. For each $c$ the inner sum over $x$
+is at most $[t_b\in c]$ by Lemma~\ref{lem:maskrule}. The
+resulting total is at most two by exactness at $t_b$.
+Every free point contributes at least once, and each
+remaining point contributes at least one unit to $I_b$.
+\end{proof}
+
+The constant two is independent of $|M_b|$. Counting
+separate partners for different axes instead would not
+give this conclusion.

@@ -1,0 +1,19 @@
+\section{One companion for all directions}\label{app:maskgrid}
+
+Fix an occurrence $b$ and $x\in b\cap V$. Say that $x$
+is free for $b$ if $g_i(b,x)=0$ for every $i$.
+
+\begin{lemma}\label{lem:maskgrid}
+There is a single companion occurrence $c$ through $x$
+such that every sum over occurrences of a nonnegative
+integer function bounded by membership at $x$ is the sum
+of its values on $b,c$. In particular this holds for every
+crossing count $a(x,i)$ at once.
+\end{lemma}
+\begin{proof}
+Delete the chosen occurrence of $b$. Exactly one hit remains.
+Delete that occurrence $c$; the remaining membership sum is zero.
+A dominated nonnegative summand therefore vanishes on the
+remaining list. This argument does not assume $b$ and $c$
+are different as products.
+\end{proof}

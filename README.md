@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[只差一个盒子也必须发生的共同超支](Ternary/MaskPressNecessary.lean)**：对每个参考串，按实际盒对计算负担。一个宽低盒不论匹配轴有多少，[至多两个二进制点能免去全部费用](Ternary/MaskFreeWide.lean)。因此若 $m<2^d$，每个参考串上都必须有一次负担至少八，或两次不同的出现各至少六。负担由[逐坐标相遇判据](Ternary/MaskChargeMeet.lean)与[共同匹配轴数](Ternary/MaskPathWeight.lean)直接计算。若有一次选择使[总超支不大于未用预算和预留](Ternary/MaskValueAccount.lean)，则 $m\ge 2^d$；一般情形仍待解决。
+
 **[满列上的单现标签不再限制串数](Ternary/MaskSplitSparse.lean)**：若每个满列都有一个字母只出现在一种投影标签串中，串数任意，仍有 $m\ge 2^d+2^r$。更一般地，[只需检验三个满列上的侧关系](Ternary/MaskStrictBonus.lean)。证明不枚举列型：选参考串 $e$，按标签匹配的位置集合分组，证明[对所有覆盖都成立的费用式](Ternary/MaskWordAccount.lean) $2\cdot 2^d+H(e)\le 2m+D(e)$。$H$ 数的是从未省去对应参考字母的盒子，$D$ 只在同一外部取值下出现[一对实际冲突盒子](Ternary/MaskListClash.lean)时收费。一般情形的 $D$ 仍待控制。
 
 **[满列上的六个标签串保证指数盈余](Ternary/PriceSplitSurplus.lean)**：每个单元素侧用自身、每个双元素侧用缺失的字母作标签。删去所有 $r$ 个未用齐三种标签的列后，如果剩余标签串至多六种，就有 $m\ge 2^d+2^r$；不再限制各列所属的类型。[交叉下降](Ternary/PriceOffsetRich.lean)迫使第三个字母出现至少三次，故每条盈利边有[孤立端](Ternary/PriceShiftAlone.lean)。按槽位分别翻转求和，把平均盈利槽位数压到 $3/2$，从而[排除小费用](Ternary/PriceEvenCost.lean)。标签串任意多的一般情形仍未解决。
@@ -117,6 +119,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 少一个盒子也必须有一次八单位或两次六单位的超支结构（[附录 AJA](paper/maskpress.tex)）
+
+若盒数不足，则每个参考串上，要么有盒子负担至少八，要么有[两次不同的出现](Ternary/MaskPressLoad.lean)负担各至少六。因此[允许恰好一个盒子付六](Ternary/MaskPressNecessary.lean)，其余不超过四，仍足以证明原下界。
+
+## 实际盒对费用一定是偶数（[附录 AIZ](paper/maskpath.tex)）
+
+对给定参考串，用[侧集合直接计算](Ternary/MaskPathWeight.lean)每个激活盒的负担。共同匹配集包含激活轴，所以非零项[必为偶数](Ternary/MaskPathEven.lean)。
+
+## 只看各坐标即可判定两个盒子是否相遇（[附录 AIY](paper/maskcharge.tex)）
+
+在一轴是互补双元素侧和单元素侧，其他轴均有共同的非参考字母，且跨边盒足够宽。[这些侧条件必要](Ternary/MaskChargeTouch.lean)，也[足以构造真实的共同支撑边](Ternary/MaskChargeMeet.lean)。
+
+## 按实际伙伴求和，而不枚举顶点（[附录 AIX](paper/maskquiet.tex)）
+
+[每个相遇盒对](Ternary/MaskQuietMass.lean)的贡献是二的幂，指数为共同匹配轴数，包含发生激活的那一轴。对所有出现次数[精确求和](Ternary/MaskQuietFormula.lean)即为该盒的负担。
+
+## 共同支撑恰好是一个完整的面（[附录 AIW](paper/masklayout.tex)）
+
+既能跨边又能激活的顶点集合非空时，任意改变[两个匹配集交集内的位](Ternary/MaskLayoutCommon.lean)都保留条件，且不能改动其他位，因此[没有缺失的顶点](Ternary/MaskLayoutFace.lean)。
+
+## 跨边与激活分别在各自面内保持（[附录 AIV](paper/maskbridge.tex)）
+
+对[跨边的宽盒](Ternary/MaskBridgeCarry.lean)，翻转任意匹配位仍会跨边。对[在第三点激活的盒子](Ternary/MaskBridgeSwitch.lean)，同样的操作在它自己的匹配集内保持激活。
+
+## 亏损必有第三个匹配或两宽盒共用边（[附录 AIU](paper/maskbalance.tex)）
+
+若 $m<2^d$，每个参考串上必有单匹配单元素侧盒子超支。[复用上限](Ternary/MaskBalanceCap.lean)迫使它至少还有一个匹配双元素侧；若恰好一个，就有[一条激活边同时被两个宽低盒跨越](Ternary/MaskBalanceObstruction.lean)。
+
+## 支付同一盒子的边具有固定外部（[附录 AIT](paper/maskecho.tex)）
+
+先把全部费用缩到[唯一的一条轴](Ternary/MaskEchoFocus.lean)，再固定匹配集以外每个坐标的替代字母，得到[同一二进制面](Ternary/MaskEchoExterior.lean)。
+
+## 每次出现有四单位预算（[附录 AIS](paper/maskvalue.tex)）
+
+将[每盒未用预算与超支](Ternary/MaskValueUnit.lean)分别求和，记空匹配集预留和未用预算之和为 $G$、超支为 $R$。[任意参考串](Ternary/MaskValueAccount.lean)均有 $4\cdot2^d+G\le4m+R$，因此只需有一串使 $R\le G$。
+
+## 支付费用的盒子恰有一个匹配单元素侧（[附录 AIR](paper/maskcriterion.tex)）
+
+被收费的盒子在[一条轴上只能取参考字母](Ternary/MaskCriterionSingle.lean)，其余轴同时避开参考字母。故[匹配单元素侧必须唯一](Ternary/MaskCriterionPositive.lean)，而且它确定了支付方向。
+
+## 无条件的实际边费用不等式（[附录 AIQ](paper/maskedge.tex)）
+
+记低盒数为 $n$，空匹配集盒数为 $n_0$。把[逐盒上界](Ternary/MaskEdgeCredit.lean)求和，得到[任意参考串的全局估计](Ternary/MaskEdgeGlobal.lean) $4\cdot2^d+2n_0\le4n+\sum_c\Delta_c$。
+
+## 固定外部位后的面大小（[附录 AIP](paper/masklift.tex)）
+
+用[逐坐标乘积](Ternary/MaskLiftCell.lean)数出固定外部后的全部二进制点，再得[有界函数的求和上界](Ternary/MaskLiftThin.lean)。没有匹配坐标时最多命中一个点。
+
+## 任意宽度的低盒至多两个顶点免于全部费用（[附录 AIO](paper/maskfree.tex)）
+
+伙伴经过共同顶点后，至多再经过原盒的一个二进制顶点。利用[共同顶点恰好双覆盖](Ternary/MaskFreeWitness.lean)，每个宽低盒的[免收费顶点至多两个](Ternary/MaskFreeWide.lean)，与匹配轴数无关。
+
+## 所有未收费顶点共用一个顶点（[附录 AIN](paper/maskrule.tex)）
+
+把宽盒匹配轴全部改成参考字母，得到[唯一的顶点](Ternary/MaskRuleTip.lean)。若该盒在一个二进制点没有被收费，伙伴要在所有匹配轴上延伸，所以[同时命中这个顶点](Ternary/MaskRuleForce.lean)。
+
+## 同一顶点各方向使用同一伙伴（[附录 AIM](paper/maskgrid.tex)）
+
+[删除选定的一次出现](Ternary/MaskGridDetach.lean)以后，恰好剩下一个命中。这[同一个伙伴](Ternary/MaskGridCompanion.lean)必须同时解释所有延伸，哪怕它与原盒作为集合相同。
+
+## 全部方向的费用交换（[附录 AIL](paper/maskprobe.tex)）
+
+每个方向[成对比较](Ternary/MaskProbePaired.lean)，再对全部二进制顶点求和。每笔端点费用恰好被计两次，得到[全局交换恒等式](Ternary/MaskProbeExchange.lean)。
+
+## 宽跨边与延伸次数（[附录 AIK](paper/maskquery.tex)）
+
+[跨边的宽盒数](Ternary/MaskQueryCross.lean)只要不为零，两个端点各自延伸到第三点的次数就只能为零或一，进而得到[两端费用恒等式](Ternary/MaskQueryCharge.lean)。
+
+## 实际三点直线上的剖面（[附录 AIJ](paper/maskflow.tex)）
+
+在已经命中一个端点时，标签匹配等价于[同时命中另一端](Ternary/MaskFlowMatching.lean)。只在[第三点出现](Ternary/MaskFlowApex.lean)的盒子在该轴必用参考字母单元素侧。
+
+## 一条边的两个端点与第三点（[附录 AII](paper/maskshare.tex)）
+
+[逐侧判断命中](Ternary/MaskShareContact.lean)后，把一个二进制位[翻转](Ternary/MaskShareFlip.lean)，两个端点交换，换成参考字母所得的第三点则不动。
+
+## 从暴露类别改为逐条实际边计费（[附录 AIH](paper/maskweight.tex)）
+
+固定参考串。逐列避开参考字母得到一个二进制立方体。按[实际出现次数](Ternary/MaskWeightGather.lean)计数，每个顶点恰好有两个命中，故[所有盒子在其中的迹大小之和](Ternary/MaskWeightIntegrate.lean)为 $2\cdot 2^d$。
 
 ## 单现标签情形取消标签串数量限制（[附录 AIG](paper/masksplit.tex)）
 
@@ -4923,7 +5005,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19769 个声明的公理依赖。16618 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，756 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1406 个仅用 `propext`，12 个仅用 `Quot.sound`，716 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19861 个声明的公理依赖。16687 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，770 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1413 个仅用 `propext`，12 个仅用 `Quot.sound`，718 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4950,6 +5032,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AJA](paper/maskpress.tex) counts [overloaded occurrences](Ternary/MaskPressLoad.lean) and [rules out a lone cost of six](Ternary/MaskPressNecessary.lean).
+
+[Appendix AIZ](paper/maskpath.tex) uses [the side-based weight](Ternary/MaskPathWeight.lean) to prove [evenness](Ternary/MaskPathEven.lean) for every payer.
+
+[Appendix AIY](paper/maskcharge.tex) derives [the side conditions](Ternary/MaskChargeTouch.lean) and [reconstructs an edge](Ternary/MaskChargeMeet.lean) from them.
+
+[Appendix AIX](paper/maskquiet.tex) counts [one meeting face](Ternary/MaskQuietMass.lean) and [sums over every partner](Ternary/MaskQuietFormula.lean).
+
+[Appendix AIW](paper/masklayout.tex) uses [common-bit transport](Ternary/MaskLayoutCommon.lean) and [the reverse inclusion](Ternary/MaskLayoutFace.lean).
+
+[Appendix AIV](paper/maskbridge.tex) transports [the span](Ternary/MaskBridgeCarry.lean) and [the singleton activation](Ternary/MaskBridgeSwitch.lean) separately.
+
+[Appendix AIU](paper/maskbalance.tex) uses [reuse capacity](Ternary/MaskBalanceCap.lean) for [a necessary competition pattern](Ternary/MaskBalanceObstruction.lean).
+
+[Appendix AIT](paper/maskecho.tex) reduces to [one axis](Ternary/MaskEchoFocus.lean) and [a fixed exterior](Ternary/MaskEchoExterior.lean).
+
+[Appendix AIS](paper/maskvalue.tex) balances [individual allowances](Ternary/MaskValueUnit.lean) in [a universal profit and risk test](Ternary/MaskValueAccount.lean).
+
+[Appendix AIR](paper/maskcriterion.tex) uses [one-axis separation](Ternary/MaskCriterionSingle.lean) to [exclude any other payer](Ternary/MaskCriterionPositive.lean).
+
+[Appendix AIQ](paper/maskedge.tex) combines [per-occurrence credit](Ternary/MaskEdgeCredit.lean) into [the edge inequality](Ternary/MaskEdgeGlobal.lean).
+
+[Appendix AIP](paper/masklift.tex) uses [the exact face size](Ternary/MaskLiftCell.lean) for [thin masks and bounded sums](Ternary/MaskLiftThin.lean).
+
+[Appendix AIO](paper/maskfree.tex) counts [witnesses at the common tip](Ternary/MaskFreeWitness.lean) to [bound a whole wide footprint](Ternary/MaskFreeWide.lean).
+
+[Appendix AIN](paper/maskrule.tex) identifies [a unique tip](Ternary/MaskRuleTip.lean) and proves [simultaneous extension to it](Ternary/MaskRuleForce.lean).
+
+[Appendix AIM](paper/maskgrid.tex) uses [occurrence deletion](Ternary/MaskGridDetach.lean) to find a [simultaneous companion](Ternary/MaskGridCompanion.lean).
+
+[Appendix AIL](paper/maskprobe.tex) uses the [paired identity](Ternary/MaskProbePaired.lean) to [sum all charges](Ternary/MaskProbeExchange.lean) without choosing a matching.
+
+[Appendix AIK](paper/maskquery.tex) bounds [wide spans](Ternary/MaskQueryCross.lean) and gives the [exact two-end charge](Ternary/MaskQueryCharge.lean).
+
+[Appendix AIJ](paper/maskflow.tex) identifies [spanning sides](Ternary/MaskFlowMatching.lean) and [third-point-only hits](Ternary/MaskFlowApex.lean).
+
+[Appendix AII](paper/maskshare.tex) combines [side tests](Ternary/MaskShareContact.lean) and [bit flips](Ternary/MaskShareFlip.lean) through the same third point.
+
+[Appendix AIH](paper/maskweight.tex) uses [occurrence sums](Ternary/MaskWeightGather.lean) and [binary integration](Ternary/MaskWeightIntegrate.lean) for the edge count.
 
 [Appendix AIG](paper/masksplit.tex) proves [the equal-or-disjoint test](Ternary/MaskSplitBlocks.lean) and its [isolated-label corollary](Ternary/MaskSplitSparse.lean).
 

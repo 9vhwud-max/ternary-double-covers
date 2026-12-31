@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16618
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16687
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3172,8 +3172,31 @@ jobs:
           grep -Fxq "'Ternary.MaskSpot.integrate' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.MaskSpot.index' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.MaskSpot.missing' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19769
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19769
+          grep -Fxq "'Ternary.MaskBridge.carry' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskCharge.activate' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskCriterion.none' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.MaskFlow.matching' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskFlow.missed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskLift.count' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskLift.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskLift.small' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskRule.exterior' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskRule.stable' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskRule.unique' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.test' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.distinct' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.move' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.turn' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.still' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.twice' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskShare.reindex' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MaskWeight.increase' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.MaskWeight.mul' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MaskWeight.point' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 19861
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19861
 
   independent-checks:
     runs-on: ubuntu-latest

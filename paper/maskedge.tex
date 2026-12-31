@@ -1,0 +1,21 @@
+\clearpage
+\section{An unconditional edge inequality}\label{app:maskedge}
+
+Write $n$ for the number of low occurrences, $n_0$ for
+those with empty mask.
+
+\begin{theorem}\label{thm:maskedge}
+For every reference $e$ in every exact double cover,
+\[
+                 4T+2n_0\le4n+\sum_c\Delta_c .
+\]
+\end{theorem}
+\begin{proof}
+Each low occurrence contributes at most $2+I_b$ binary
+points by Theorem~\ref{thm:maskfree} and
+Lemma~\ref{lem:masklift}; an empty mask saves one more
+unit. An occurrence that is not low has empty binary
+trace. Hence $2T+n_0\le 2n+\sum_b I_b$ by
+Lemma~\ref{lem:maskweight}. Double the estimate and apply
+Lemma~\ref{lem:maskprobe}.
+\end{proof}

@@ -191,6 +191,15 @@ word gives a quantitative comparison between
 the deficit and the occurrences exposed to a
 second box at a common exterior
 (Theorem~\ref{thm:maskword}).
+\par\noindent\textbf{Physical edge costs.}
+For a fixed reference, every wide low occurrence
+has at most two uncharged binary vertices
+(Theorem~\ref{thm:maskfree}). The cost of a
+payer can be computed by side comparisons only
+(Theorem~\ref{thm:maskpath}). Even a unit shortfall
+requires one cost of at least eight or two of at
+least six, for every reference
+(Theorem~\ref{thm:maskpress}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2438,6 +2447,26 @@ Appendix~\ref{app:masklink} tests the obstruction using only three full columns 
 Appendix~\ref{app:maskchoice} preserves the linked-word test through every section.
 Appendix~\ref{app:maskstrict} lifts the linked-word bound across nonfull columns.
 Appendix~\ref{app:masksplit} removes the word-count restriction for isolated projected labels.
+Appendix~\ref{app:maskweight} sets up an occurrence count on the binary vertices opposite a reference.
+Appendix~\ref{app:maskshare} pairs the two directed versions of one binary edge.
+Appendix~\ref{app:maskflow} computes the contribution of each side on a physical line.
+Appendix~\ref{app:maskquery} evaluates both crossing counts in the same two-hit budget.
+Appendix~\ref{app:maskprobe} transfers all endpoint charges to actual third-point occurrences.
+Appendix~\ref{app:maskgrid} keeps a single companion through every crossing at a vertex.
+Appendix~\ref{app:maskrule} forces the companion of a free vertex through a common tip.
+Appendix~\ref{app:maskfree} bounds the number of entirely uncharged vertices of one wide occurrence.
+Appendix~\ref{app:masklift} controls sums on a face with prescribed exterior bits.
+Appendix~\ref{app:maskedge} proves a universal bound using only physical edge activations.
+Appendix~\ref{app:maskcriterion} restricts positive edge costs to one matched singleton.
+Appendix~\ref{app:maskvalue} retains unused edge allowances in a four-unit global comparison.
+Appendix~\ref{app:maskecho} pins every contributing vertex off the mask of its payer.
+Appendix~\ref{app:maskbalance} forces a third match or a two-span collision at every deficient reference.
+Appendix~\ref{app:maskbridge} proves invariance on each of two physically meeting faces.
+Appendix~\ref{app:masklayout} identifies the exact joint face, not just its enclosing masks.
+Appendix~\ref{app:maskquiet} evaluates reuse by a sum over pairs of actual occurrences.
+Appendix~\ref{app:maskcharge} tests the meeting relation directly from the actual side sets.
+Appendix~\ref{app:maskpath} proves parity and an exact coordinate formula for every occurrence cost.
+Appendix~\ref{app:maskpress} forces cost eight or two costs of at least six at a unit shortfall.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2992,5 +3021,28 @@ Appendix~\ref{app:masksplit} removes the word-count restriction for isolated pro
 \input{maskchoice.tex}
 \input{maskstrict.tex}
 \input{masksplit.tex}
+\input{maskweight.tex}
+\input{maskshare.tex}
+\input{maskflow.tex}
+\input{maskquery.tex}
+\input{maskprobe.tex}
+\input{maskgrid.tex}
+\input{maskrule.tex}
+\input{maskfree.tex}
+\input{masklift.tex}
+\input{maskedge.tex}
+\input{maskcriterion.tex}
+\input{maskvalue.tex}
+\input{maskecho.tex}
+\input{maskbalance.tex}
+\input{maskbridge.tex}
+\input{masklayout.tex}
+\input{maskquiet.tex}
+\input{maskcharge.tex}
+\input{maskpath.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AJ\Alph{section}}
+\renewcommand{\theHsection}{extAJ.\arabic{section}}
+\input{maskpress.tex}
 \input{verification.tex}
 \end{document}

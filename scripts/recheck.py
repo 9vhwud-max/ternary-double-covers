@@ -1436,6 +1436,229 @@ def _line_grid():
         return t
     return sheets,score
 
+def maskpress():
+    from itertools import product
+    for s in product(range(0,12,2),repeat=5):
+        if sum(max(0,t-4) for t in s)>=4:
+            assert max(s)>=8 or sum(t>=6 for t in s)>=2
+    print("Appendix AJA: all five-entry even cost lists through ten units")
+
+
+def maskpath():
+    from itertools import product
+    for r in range(1,7):
+        for s in product(range(1,6),repeat=r):
+            d=sum(1<<k for k in s)
+            assert d%2==0 and d>=2*r
+    print("Appendix AIZ: even weights for up to six contacts with up to five common axes")
+
+
+def maskcharge():
+    from itertools import product
+    B=list(product(range(1,7),repeat=2))
+    for b,c in product(B,repeat=2):
+        for i in range(2):
+            j=1-i
+            wide=sum(v in (3,4) for v in b)>=2
+            cond=wide and b[i]==3 and c[i]==4 and bool(b[j]&c[j]&3)
+            def hit(t,x): return all(r&(1<<v) for r,v in zip(t,x))
+            def put(x,k): return x[:i]+(k,)+x[i+1:]
+            meet=wide and any(hit(b,put(x,0)) and hit(b,put(x,1)) and hit(c,put(x,2)) and not hit(c,put(x,0)) and not hit(c,put(x,1)) for x in product((0,1),repeat=2))
+            assert cond==meet
+    print("Appendix AIY: both directions and every ordered pair of proper boxes in two axes")
+
+
+def maskquiet():
+    from itertools import product
+    V=list(product((0,1),repeat=4))
+    for p in product((0,1,2),repeat=3):
+        F=lambda x,m:all(a==2 or a==b for a,b in zip(m,x))
+        c=(2,)+p
+        spans=[(2,2,0,1),(2,0,1,2),(2,0,1,2)]
+        left=sum(sum(F(x,b) for b in spans) for x in V if F(x,c))
+        right=sum(2**sum(a==r==2 for a,r in zip(b,c)) for b in spans
+                  if any(F(x,b) and F(x,c) for x in V))
+        assert left==right
+    print("Appendix AIX: joint-face sums including a repeated spanning product")
+
+
+def masklayout():
+    from itertools import product
+    F=list(product((0,1,2),repeat=3))
+    V=list(product((0,1),repeat=3))
+    def face(m): return {v for v in V if all(x==2 or x==b for x,b in zip(m,v))}
+    for m,n in product(F,repeat=2):
+        s=face(m)&face(n)
+        if s: assert len(s)==2**sum(a==b==2 for a,b in zip(m,n))
+    print("Appendix AIW: all nonempty intersections of two binary faces in dimension three")
+
+
+def maskbridge():
+    from itertools import product
+    for b in product(range(1,7),repeat=3):
+        for x in product(range(2),repeat=3):
+            for j,a in enumerate(b):
+                if a not in (3,4): continue
+                z=tuple(1-q if k==j else q for k,q in enumerate(x))
+                def hit(y): return all(r&(1<<q) for r,q in zip(b,y))
+                assert hit(x)==hit(z)
+                for i in range(3):
+                    star=lambda y:y[:i]+(2,)+y[i+1:]
+                    assert hit(star(x))==hit(star(z))
+    print("Appendix AIV: all one-bit transports of ternary boxes in three dimensions")
+
+
+def maskbalance():
+    from itertools import product
+    for p in range(4):
+        for edges in product(range(3),repeat=2**p):
+            delta=2*sum(edges)
+            assert delta<=2**(p+2)
+            if delta>4: assert p>=2 or (p==1 and 2 in edges)
+    print("Appendix AIU: all edge multiplicities on activation faces with at most three matched pairs")
+
+
+def maskecho():
+    from itertools import product
+    for c in product(range(1,7),repeat=3):
+        if c.count(4)!=1: continue
+        i=c.index(4)
+        U=[x for x in product(range(2),repeat=3) if all(j==i or a&(1<<r) for j,(a,r) in enumerate(zip(c,x)))]
+        for j,a in enumerate(c):
+            if a not in (3,4): assert len({x[j] for x in U})==1
+    print("Appendix AIT: every pinned activation face in three coordinates")
+
+
+def maskvalue():
+    from itertools import product
+    states=[(1,0)]+[(0,t) for t in range(0,18,2)]
+    for rows in product(states,repeat=4):
+        p=sum(max(0,4-4*l-t) for l,t in rows)
+        r=sum(max(0,t-4) for _,t in rows)
+        assert sum(4*l+t for l,t in rows)+p==16+r
+    print("Appendix AIS: four-occurrence allowance identities through sixteen units")
+
+
+def maskcriterion():
+    from itertools import product
+    for b in product(range(1,7),repeat=3):
+        S={j for j,x in enumerate(b) if x==4}
+        for i in range(3):
+            for y in product(range(2),repeat=3):
+                if b[i]==4 and all(j==i or r&(1<<v) for j,(r,v) in enumerate(zip(b,y))):
+                    assert S=={i}
+    print("Appendix AIR: the possible activation direction of each three-dimensional product")
+
+
+def maskedge():
+    from itertools import product
+    for n in range(6):
+        for e in product(range(3),repeat=n):
+            low=blank=0
+            for s in (0,1):
+                k=e.count(s)
+                low+=2**(n-k)
+                blank+=(k==0)*2**n
+            # A match in one partition is blocked exactly when the other
+            # partition uses a singleton at that endpoint.
+            V=product(*[[x for x in range(3) if x!=t] for t in e])
+            I=sum(1 for x in V for i,s in enumerate(e)
+                  if s in (0,1) and e.count(s)>=2 and x[i]==1-s)
+            assert 4*2**n+2*blank<=4*low+2*I
+    print("Appendix AIQ: empty-mask and low counts for two product partitions up to five axes")
+
+
+def masklift():
+    from itertools import product
+    V=list(product(range(2),repeat=4))
+    for m in V:
+        for y in V:
+            inside=lambda z:all(a or b==c for a,b,c in zip(m,y,z))
+            assert sum(inside(z) for z in V)==2**sum(m)
+            assert sum(sum(z) for z in V if inside(z))<=4*2**sum(m)
+    print("Appendix AIP: all pinned binary faces in four axes")
+
+
+def maskfree():
+    from itertools import product,combinations_with_replacement
+    v=list(product(range(2),repeat=3))
+    sets=[]
+    for s in product([4,5,6],repeat=3):
+        sets.append({x for x in v if all(a&(1<<t) for a,t in zip(s,x))})
+    assert max(len(a|b) for a,b in combinations_with_replacement(sets,2))==2
+    print("Appendix AIO: pairs of three-dimensional tip witnesses, including repetitions")
+
+
+def maskrule():
+    from itertools import product
+    sides=[s for s in range(1,7)]
+    for s in product(sides,repeat=4):
+        if all(a&4 for a in s):
+            assert sum(all(a&(1<<u) for a,u in zip(s,x)) for x in product(range(2),repeat=4))<=1
+    print("Appendix AIN: all four-dimensional partner boxes through a fixed upper tip")
+
+
+def maskgrid():
+    from itertools import combinations,product
+    for i,j in combinations(range(6),2):
+        m=[int(x==i or x==j) for x in range(6)]
+        for u in product(range(2),repeat=6):
+            f=[x*y for x,y in zip(m,u)]
+            assert sum(f)==f[i]+f[j]
+    print("Appendix AIM: all dominated binary sums on six slots with exactly two hits")
+
+
+def maskprobe():
+    from itertools import product
+    V=list(product(range(2),repeat=3))
+    def val(x,i): return (sum(x)+2*i)%2
+    def rev(x,i): return x[:i]+(1-x[i],)+x[i+1:]
+    def w(x,i): return int(sum(x[:i]+x[i+1:])!=1)
+    I=sum(w(x,i)*(1-val(x,i)) for x in V for i in range(3))
+    assert 2*I==sum(w(x,i)*(2-val(x,i)-val(rev(x,i),i)) for x in V for i in range(3))
+    print("Appendix AIL: oriented exchange over all twelve edges of a Boolean three-cube")
+
+
+def maskquery():
+    from itertools import product
+    seen=set()
+    for w,a,b,v in product(range(3),repeat=4):
+        if max(w+a,w+b)>2 or a+b+v!=2: continue
+        assert w*((a==0)+(b==0))==w*v
+        seen.add(w)
+    assert seen=={0,1,2}
+    print("Appendix AIK: all integer crossing profiles within the exact two-hit budget")
+
+
+def maskflow():
+    from itertools import product
+    for x,y,z in product(range(2),repeat=3):
+        if x+y+z==3: continue
+        assert x*y+x*z<=x
+        assert x*z+y*z+z*(not x and not y)==z
+    print("Appendix AIJ: all seven allowed line traces including the empty one")
+
+
+def maskshare():
+    from itertools import product
+    for v in product(range(2),repeat=5):
+        for i in range(5):
+            flip=lambda x:x[:i]+(1-x[i],)+x[i+1:]
+            star=lambda x:x[:i]+(2,)+x[i+1:]
+            assert flip(flip(v))==v and star(flip(v))==star(v)
+    print("Appendix AII: the two orientations of every edge of a five-cube")
+
+
+def maskweight():
+    from itertools import product
+    for n in range(5):
+        for t in product(range(3),repeat=n):
+            V=list(product(*[[a for a in range(3) if a!=b] for b in t]))
+            lists=[(s,x) for s in range(2) for x in product(range(2),repeat=n)]
+            assert sum(sum(all((a==s)==bool(k) for a,k in zip(v,x)) for v in V) for s,x in lists)==2**(n+1)
+    print("Appendix AIH: all binary traces of two constant-label partitions in up to four axes")
+
+
 def masksplit():
     from itertools import product,combinations
     words=list(product(range(3),repeat=2))
@@ -20836,6 +21059,26 @@ if __name__ == "__main__":
     maskchoice()
     maskstrict()
     masksplit()
+    maskweight()
+    maskshare()
+    maskflow()
+    maskquery()
+    maskprobe()
+    maskgrid()
+    maskrule()
+    maskfree()
+    masklift()
+    maskedge()
+    maskcriterion()
+    maskvalue()
+    maskecho()
+    maskbalance()
+    maskbridge()
+    masklayout()
+    maskquiet()
+    maskcharge()
+    maskpath()
+    maskpress()
     linnet()
     kestrel()
     sora()

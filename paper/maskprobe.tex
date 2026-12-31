@@ -1,0 +1,21 @@
+\section{The global edge exchange}\label{app:maskprobe}
+
+At the directed endpoint $(x,i)$ charge $b$ one unit if
+it is wide, contains both endpoints and $a=0$. Denote this
+bit by $g_i(b,x)$. Put
+\[
+ I_b=\sum_{x\in V,i}g_i(b,x),\qquad
+ \Delta_c=\sum_{x\in V,i}w(x,i)V_c(x,i).
+\]
+The cost $\Delta_c$ uses both orientations of every edge.
+
+\begin{lemma}\label{lem:maskprobe}
+We have $2\sum_b I_b=\sum_c\Delta_c$.
+\end{lemma}
+\begin{proof}
+For each $x,i$, summing charges at both endpoints over $b$
+gives $wv$ by Lemma~\ref{lem:maskquery}. This is the sum
+of $wV_c$ over $c$. Now sum over $x,i$ and use the
+translation in Lemma~\ref{lem:maskshare}. Each original
+directed charge has been counted twice.
+\end{proof}

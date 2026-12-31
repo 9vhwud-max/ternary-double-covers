@@ -1,0 +1,22 @@
+\section{Forced joint competition at a deficient reference}\label{app:maskbalance}
+
+\begin{theorem}\label{thm:maskbalance}
+Suppose $m<T$. For every $e$ some occurrence $c$ with
+$S_c=\{i\}$ has $\Delta_c>4$ and $|P_c|\ge1$.
+If $|P_c|=1$, some edge in its activation face is
+spanned by two wide occurrences.
+\end{theorem}
+\begin{proof}
+Take an occurrence contributing to $R(e)>0$. By
+Lemmas~\ref{lem:masklift} and~\ref{lem:maskecho},
+a bound $w\le K$ on $U_c$ gives
+$\Delta_c\le K2^{|M_c|}$. Taking $K=2$ rules out
+$|P_c|=0$. For $|P_c|=1$, taking $K=1$ would again
+give at most four, proving the claim.
+\end{proof}
+
+Thus it suffices that every one-singleton payer
+has at most one other match and, when it has one,
+no edge of its activation face has two wide spans.
+Neither the widths of the low occurrences nor the
+number of words are bounded.

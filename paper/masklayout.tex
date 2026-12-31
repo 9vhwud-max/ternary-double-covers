@@ -1,0 +1,18 @@
+\clearpage
+\section{The whole intersection face}\label{app:masklayout}
+
+Say that $(b,c)$ meets in direction $i$ if at some $x\in V$
+the wide occurrence $b$ spans $(x,x^i)$ and $V_c(x,i)=1$.
+
+\begin{lemma}\label{lem:masklayout}
+For a meeting pair, the set of all such $x$ is a single
+face with free positions exactly $M_b\cap M_c$.
+This intersection contains $i$.
+\end{lemma}
+\begin{proof}
+Any two such vertices agree off $M_b$ and off $M_c$,
+so they agree off the intersection. Conversely one may
+change any combination of bits in the intersection by
+Lemma~\ref{lem:maskbridge}. The spanning pair and the
+activating singleton both carry the reference tag at $i$.
+\end{proof}
