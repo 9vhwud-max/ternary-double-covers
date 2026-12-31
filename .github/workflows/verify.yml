@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16774
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16818
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3293,8 +3293,24 @@ jobs:
           grep -Fxq "'Ternary.GroveSum.zone' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.GroveSum.transport' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.GroveSum.output' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20046
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20046
+          grep -Fxq "'Ternary.BraidBox.concat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidBox.passive' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BraidBranch.rectSum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidBranch.lower' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BraidBranch.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidBranch.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidKeys.step' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.BraidLine.full' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BraidLine.stationary' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BraidLine.keyList' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BraidLocal.finish' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidLocal.unit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidLocal.start' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.BraidLocal.empty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidTree.gain_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BraidTree.positive' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20106
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20106
 
   independent-checks:
     runs-on: ubuntu-latest

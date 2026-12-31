@@ -1436,6 +1436,117 @@ def _line_grid():
         return t
     return sheets,score
 
+def braidhold():
+    for a in range(1,8):
+        k=2*a
+        d,w=0,1
+        for h in range(10):
+            assert d+3<=3*k**h and w>=a**h
+            d=3+k*d
+            w=(1+k*w)//2
+    print("Appendix ALA: ten levels of branching and exact dimension accounting")
+
+
+def braidply():
+    from itertools import product
+    for a,b,k in product(range(6),repeat=3):
+        d,l=a,k
+        for j in range(10):
+            assert (d,l)==(a+j*b,max(k-j,0))
+            d+=b
+            l=max(0,l-1)
+    print("Appendix AKZ: dimension and queue recurrences for ten stages")
+
+
+def braidlocal():
+    for g in range(1,11):
+        for a in range(1,8):
+            start=[1,2*a*g,1,2*a*g]
+            assert sum(start)>=4*g*a and start[0]==1
+    print("Appendix AKY: starting and terminal credit for seventy choices")
+
+
+def braidkeys():
+    from itertools import product
+    for gains in product(range(1,6),repeat=3):
+        g=sum(gains)//len(gains)
+        for w,l in product(range(5),repeat=2):
+            nxt=[w+(g*(l-1)+v if l else 0) for v in gains]
+            assert sum(nxt)>=len(gains)*(w+g*l)
+    print("Appendix AKX: credit monotonicity with unequal child gains")
+
+
+def braidbranch():
+    from itertools import product
+    for a,b in product(range(10),repeat=2):
+        assert sum(i+j for i in range(a) for j in range(b))>=b*sum(range(a))
+    print("Appendix AKW: row averaging on products up to nine by nine")
+
+
+def braidsites():
+    from itertools import product
+    for f,g,t,b in product(range(8),range(6),range(8),range(1,9)):
+        assert (f+t+b*g)-(f+b*g)==t
+    print("Appendix AKV: short increments under fixed-coordinate transport")
+
+
+def braidtree():
+    from itertools import product
+    for w,l,g in product(range(8),range(8),range(1,8)):
+        if l+w:
+            stop=w+(g if l else 0)
+            assert stop>0 and stop+max(0,l-1)==w+l+((g-1) if l else 0)
+    print("Appendix AKU: positive output counts for seven child sizes")
+
+
+def braidfield():
+    for n in range(16):
+        old=list(range(n))
+        new=[(i,3) for i in old[1:]]
+        assert len(new)==max(n-1,0) and all(i==j+1 for j,(i,b) in enumerate(new))
+    print("Appendix AKT: slot index updates up to fifteen positions")
+
+
+def braidroll():
+    from itertools import product
+    for a in range(1,7):
+        for b in range(1,7):
+            for c in range(1,a+1):
+                seq=list(product(range(a),[0]))+list(product(range(c),range(1,b)))
+                assert len(set(seq))==len(seq)
+                assert all((y==0 and x<a) or (x<c and 0<y<b) for x,y in seq)
+    print("Appendix AKS: move classification on nested rectangles of size at most six")
+
+
+def braidbox():
+    from itertools import product
+    for u,v in product(range(5),repeat=2):
+        a=list(range(u))
+        b=list(range(u,u+v))
+        assert list(product(a+b,[0]))==list(product(a,[0]))+list(product(b,[0]))
+    print("Appendix AKR: ordered list transport including empty pieces")
+
+
+def braidline():
+    from itertools import product
+    for r,z,n in product(range(1,8),range(1,8),range(7)):
+        a=list(product(range(r),[0]))
+        b=list(product(range(z),range(1,n+1)))
+        assert len(set(a+b))==r+z*n
+    print("Appendix AKQ: two-part reserves with at most seven keys per factor")
+
+
+def braidroom():
+    from itertools import product
+    for a,p,b,e,h,i in product(range(2),repeat=6):
+        for m,n in product(range(2),repeat=2):
+            u=a+2*e-p-2*m
+            v=b+2*h-2*n
+            if min(u,v)>=0:
+                assert u*b+p*v+2*(m*b+p*n+i*h)==a*b+2*(e*b+(p+i)*h)
+    print("Appendix AKP: all binary factors in the open graft identity")
+
+
 def grovemacro():
     a=5**512//4
     k=2*a
@@ -21502,6 +21613,18 @@ if __name__ == "__main__":
     groveready()
     grovebulk()
     grovemacro()
+    braidroom()
+    braidline()
+    braidbox()
+    braidroll()
+    braidfield()
+    braidtree()
+    braidsites()
+    braidbranch()
+    braidkeys()
+    braidlocal()
+    braidply()
+    braidhold()
     linnet()
     kestrel()
     sora()

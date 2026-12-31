@@ -1,0 +1,15 @@
+\section{Credit for a pending row}\label{app:braidkeys}
+
+\begin{lemma}\label{lem:braidkeys}
+Assign a row with $w$ terminal outputs and $l$ slots
+the credit $w+Gl$. If the mean child gain is at least
+$G$, the mean credit does not decrease when one child
+board is attached.
+\end{lemma}
+\begin{proof}
+For $l=0$ credit stays fixed. Otherwise the new
+credit is $w+G(l-1)+g'$ with $g'$ the actual child
+gain, by Lemma~\ref{lem:braidtree}. Averaging over the
+independent child key restores at least $G$. Apply
+Lemma~\ref{lem:braidbranch} to sum over parent keys.
+\end{proof}

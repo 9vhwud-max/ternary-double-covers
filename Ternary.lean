@@ -1047,10 +1047,34 @@ import Ternary.GroveStageAligned
 import Ternary.GroveReadyMean
 import Ternary.GroveBulkBuild
 import Ternary.GroveMacroParameters
+import Ternary.BraidRoomOpen
+import Ternary.BraidLineBranch
+import Ternary.BraidBoxPay
+import Ternary.BraidRollClassify
+import Ternary.BraidFieldLocate
+import Ternary.BraidTreeValid
+import Ternary.BraidSitesAlign
+import Ternary.BraidBranchGrid
+import Ternary.BraidKeysAverage
+import Ternary.BraidLocalFinish
+import Ternary.BraidPlyExpand
+import Ternary.BraidHoldDimension
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.BraidHold.family`: ten levels of branching and exact dimension accounting
+* `Ternary.BraidPly.bound`: dimension and queue recurrences for ten stages
+* `Ternary.BraidLocal.unit`: starting and terminal credit for seventy choices
+* `Ternary.BraidKeys.advance`: credit monotonicity with unequal child gains
+* `Ternary.BraidBranch.lower`: row averaging on products up to nine by nine
+* `Ternary.BraidSites.reduced`: short increments under fixed-coordinate transport
+* `Ternary.BraidTree.applies`: positive output counts for seven child sizes
+* `Ternary.BraidField.inside`: slot index updates up to fifteen positions
+* `Ternary.BraidRoll.classify`: move classification on nested rectangles of size at most six
+* `Ternary.BraidBox.pay`: ordered list transport including empty pieces
+* `Ternary.BraidLine.reserve`: two-part reserves with at most seven keys per factor
+* `Ternary.BraidRoom.graft`: all binary factors in the open graft identity
 * `Ternary.GroveMacro.separated`: the many-root parameters and key labels through size sixty-four
 * `Ternary.GroveBulk.use_room`: all binary activity patterns through eight keys
 * `Ternary.GroveReady.mean`: mean branching for all lengths through twenty-nine

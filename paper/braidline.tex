@@ -1,0 +1,19 @@
+\section{Two kinds of row extension}\label{app:braidline}
+
+\begin{lemma}\label{lem:braidline}
+Attach a child row at key $y$ to a parent row at
+$x$. If there is no slot, the new reserve is
+$R_x\times\{y\}$, where $R_x=(x)\,\Vert\,E_x$.
+If the first slot is $p$, it is
+\[
+     (R_x\times\{y\})\,\Vert\,(Z_p\times E_y).
+\]
+Here $Z_p$ denotes the zone keys and $E_y$ excludes
+the child root.
+\end{lemma}
+\begin{proof}
+With no slot, pair all boxes with the fixed cell $y$.
+Otherwise use Lemma~\ref{lem:braidroom} with inputs
+$E_x,E_y$ interpreted as cell lists. Prefixing the
+product root gives exactly the two displayed parts.
+\end{proof}

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[平均输出与维数的联合估计](Ternary/BraidHoldDimension.lean)**：在已有交换中替换一个活盒，[只需它的支撑区](Ternary/BraidRoomOpen.lean)，不必预留整个板。每个待续位置按下一层的平均输出计值，[逐次接入独立块](Ternary/BraidKeysAverage.lean)时平均计值不降。$h$ 层后实际平均输出至少为 $A^h$，所需维数至多 $d_0(k^h-1)$。不同根之间尚须另选不交子族。
+
 **[至少一半的键能同时作根](Ternary/GroveRuleHalf.lean)**：给定任意有限分割和整数信号，在更大的分割上构造切片族。每个固定字母的像互不重复，而且信号增量保持不变。这使[同编号的支撑区可以恢复来源](Ternary/GroveStageAligned.lean)，并在[同一块板上保留整数幂分离](Ternary/GroveMacroParameters.lean)。不同列之间仍可能重叠，不能直接把所有行的增益相加。
 
 **[五叉替换的总权重为 $23^h$](Ternary/ForkPartsIteration.lean)**：给出[三维八格板](Ternary/ForkBlendEight.lean)与五个活盒的[等数重铺证书](Ternary/ForkKernelZones.lean)，支撑区大小依次为 $3,6,4,5,5$。同一套标号能在五个区分别解码。迭代后有 $5^h$ 个活盒，支撑区总大小严格小于活盒数的平方（$h>0$）。选取较小的区域，得到[整数幂分离](Ternary/ForkSolutionBlock.lean) $(8kF)^{51}\le(k/2)^{100}$。这是指定根上的构造，不是一般下界。
@@ -123,6 +125,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 实际平均活盒数按层指数增长（[附录 ALA](paper/braidhold.tex)）
+
+给出任意层数的[真实盒子交换族](Ternary/BraidHoldTree.lean)，平均输出至少为 $A^h$，所需[维数不超过 $d_0(k^h-1)$](Ternary/BraidHoldDimension.lean)。平均输出还不能直接算成可同时实现的覆盖增益。
+
+## 任意多个独立子板依次接入（[附录 AKZ](paper/braidply.tex)）
+
+从[完整行族](Ternary/BraidPlyFamily.lean)开始，每接入一个子板，维数相加，等待数减一至零，[平均计值下界保持](Ternary/BraidPlyExpand.lean)。
+
+## 从平均位置数到实际平均活盒数（[附录 AKY](paper/braidlocal.tex)）
+
+初始平均计值[至少为 $GA$](Ternary/BraidLocalStart.lean)。处理完所有位置后，[计值就是实际输出数](Ternary/BraidLocalFinish.lean)。
+
+## 给待续位置预记平均增益（[附录 AKX](paper/braidkeys.tex)）
+
+把[每个位置计作子行平均增益下界](Ternary/BraidKeysValue.lean)。逐行展开独立的子板后，[平均计值不减](Ternary/BraidKeysAverage.lean)，无须每行都达到均值。
+
+## 在独立的新坐标上取平均（[附录 AKW](paper/braidbranch.tex)）
+
+先证明[有限和的单调性](Ternary/BraidBranchSum.lean)，再把逐行估计相加，得到[乘积板上的总量估计](Ternary/BraidBranchGrid.lean)。
+
+## 联合解码在逐次替换后保留（[附录 AKV](paper/braidsites.tex)）
+
+剩余区域固定子键，所以[小增量保持不变](Ternary/BraidSitesSignals.lean)。两个相同编号的区域有公共目的地时子键相同，故[仍可解码](Ternary/BraidSitesAlign.lean)。
+
+## 替换得到的每个新行都有效（[附录 AKU](paper/braidtree.tex)）
+
+有位置时[子行的全部输出变为终止盒](Ternary/BraidTreeStop.lean)。无位置时旧终止盒数已为正。结合逐点填充与无重复性，得到[完整有效性](Ternary/BraidTreeValid.lean)。
+
+## 剩余待续位置的编号（[附录 AKT](paper/braidfield.tex)）
+
+[删除首项](Ternary/BraidFieldTail.lean)后，新编号加一就是[原位置](Ternary/BraidFieldLocate.lean)。支撑区的子键固定，因而仍含在新预留区内。
+
+## 按子坐标是否移动精确分类（[附录 AKS](paper/braidroll.tex)）
+
+两部分[内部无重复且互不相交](Ternary/BraidRollDisjoint.lean)。每次移动要么固定子坐标，要么[经过第一个支撑区](Ternary/BraidRollClassify.lean)并实际移动子坐标。
+
+## 核对实际乘积顺序（[附录 AKR](paper/braidbox.tex)）
+
+[剩余位置和两组终止盒](Ternary/BraidBoxLists.lean)按次序连接。两种情况下都满足[交换等式](Ternary/BraidBoxPay.lean)。
+
+## 新根预留区的两种形式（[附录 AKQ](paper/braidline.tex)）
+
+没有待续盒时[固定子格](Ternary/BraidLineQuiet.lean)。有待续盒时，只需添加[首个支撑区与子额外输入的积](Ternary/BraidLineBranch.lean)。
+
+## 把另一次交换施加在一个待续盒上（[附录 AKP](paper/braidroom.tex)）
+
+证明[逐点等式和费用等式](Ternary/BraidRoomIdentity.lean)，列出[新输入、输出、掩码](Ternary/BraidRoomOpen.lean)的实际盒子。不必使用整个父板。
 
 ## 整数幂分离与多根条件同时成立（[附录 AKO](paper/grovemacro.tex)）
 
@@ -5169,7 +5219,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20046 个声明的公理依赖。16774 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，812 个仅用 `propext` 和 `Quot.sound`，264 个仅用 `propext` 和 `Classical.choice`，1444 个仅用 `propext`，12 个仅用 `Quot.sound`，740 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20106 个声明的公理依赖。16818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，817 个仅用 `propext` 和 `Quot.sound`，265 个仅用 `propext` 和 `Classical.choice`，1453 个仅用 `propext`，12 个仅用 `Quot.sound`，741 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5196,6 +5246,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ALA](paper/braidhold.tex) constructs [exponential mean gain](Ternary/BraidHoldTree.lean) and verifies [the dimension budget](Ternary/BraidHoldDimension.lean).
+
+[Appendix AKZ](paper/braidply.tex) iterates [families of valid rows](Ternary/BraidPlyFamily.lean) and bounds [the remaining queue](Ternary/BraidPlyExpand.lean).
+
+[Appendix AKY](paper/braidlocal.tex) compares [the initial credit](Ternary/BraidLocalStart.lean) to [the realized gain](Ternary/BraidLocalFinish.lean).
+
+[Appendix AKX](paper/braidkeys.tex) defines [credit for pending slots](Ternary/BraidKeysValue.lean) and proves [monotonicity in the mean](Ternary/BraidKeysAverage.lean).
+
+[Appendix AKW](paper/braidbranch.tex) uses [monotonicity of sums](Ternary/BraidBranchSum.lean) to prove [the product average bound](Ternary/BraidBranchGrid.lean).
+
+[Appendix AKV](paper/braidsites.tex) proves [preservation of short moves](Ternary/BraidSitesSignals.lean) and [alignment of surviving slots](Ternary/BraidSitesAlign.lean).
+
+[Appendix AKU](paper/braidtree.tex) counts [new terminal outputs](Ternary/BraidTreeStop.lean) and certifies [the product family](Ternary/BraidTreeValid.lean).
+
+[Appendix AKT](paper/braidfield.tex) tracks [the shorter queue](Ternary/BraidFieldTail.lean) and [the original slot index](Ternary/BraidFieldLocate.lean).
+
+[Appendix AKS](paper/braidroll.tex) proves [reserve disjointness](Ternary/BraidRollDisjoint.lean) and [a move dichotomy](Ternary/BraidRollClassify.lean).
+
+[Appendix AKR](paper/braidbox.tex) verifies [the ordered product lists](Ternary/BraidBoxLists.lean) and [the trade equation](Ternary/BraidBoxPay.lean).
+
+[Appendix AKQ](paper/braidline.tex) describes [the stationary case](Ternary/BraidLineQuiet.lean) and [the expanded reserve](Ternary/BraidLineBranch.lean).
+
+[Appendix AKP](paper/braidroom.tex) proves [the local identity](Ternary/BraidRoomIdentity.lean) and [an open trade substitution](Ternary/BraidRoomOpen.lean).
 
 [Appendix AKO](paper/grovemacro.tex) combines [fixed key labels](Ternary/GroveMacroCode.lean) and [the separated many-root construction](Ternary/GroveMacroParameters.lean).
 

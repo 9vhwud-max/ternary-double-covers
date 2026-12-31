@@ -1,0 +1,30 @@
+\clearpage
+\section{Substituting inside a trade}\label{app:braidroom}
+
+The earlier closed construction paid for every cell of
+a board. To iterate the family of rows we must instead
+preserve the exact list of inputs, paying only for the
+zone of the slot used to enter a child.
+
+\begin{lemma}\label{lem:braidroom}
+Suppose the two trades have identities
+\[
+ p+[U]+2[M]=a+2[E],\qquad [V]+2[N]=b+2[H],
+\]
+where single letters also denote indicators. If $p$
+is a slot with zone cells $Z$ and remainder $I$, so
+$[Z]=p+[I]$, the following gives a trade at $a\times b$:
+\[
+\begin{aligned}
+ \text{inputs:}\ & E\times b,\ Z\times H;\\
+ \text{outputs:}\ & U\times b,\ p\times V;\\
+ \text{masks:}\ & M\times b,\ p\times N,\ I\times H .
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+Multiply the first identity by $b$ and the second by
+$p$. Substitute for $pb$, adding $2[I][H]$ to both
+sides. The cost follows from $|U|+|M|=|E|$,
+$|V|+|N|=1+|H|$ and $|I|+1=|Z|$.
+\end{proof}

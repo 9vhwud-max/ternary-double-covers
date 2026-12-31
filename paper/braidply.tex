@@ -1,0 +1,16 @@
+\section{Attaching an arbitrary number of copies}\label{app:braidply}
+
+\begin{lemma}\label{lem:braidply}
+Starting with a family $X$, attach $j$ fresh copies
+of $Y$ in sequence. The resulting board has dimension
+$d_X+jd_Y$. If initially each row had at most $k$
+slots, the new maximum is at most $\max(k-j,0)$.
+If $Y$ has mean gain at least $G$, any initial lower
+bound on mean credit remains valid.
+\end{lemma}
+\begin{proof}
+Induct on $j$. Each step adds one independent block
+of dimension $d_Y$. The slot list loses its head if
+nonempty. Apply Lemma~\ref{lem:braidkeys} once in
+each step for the mean.
+\end{proof}

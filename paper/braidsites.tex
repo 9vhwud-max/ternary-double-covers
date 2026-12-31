@@ -1,0 +1,17 @@
+\clearpage
+\section{Alignment survives attachment}\label{app:braidsites}
+
+\begin{lemma}\label{lem:braidsites}
+Suppose the parent signal $f$ has short increments
+on all pending zones and alignment at every slot as
+in Lemma~\ref{lem:grovestage}. For any child signal $g$,
+the signal $(x,y)\mapsto f(x)+Fg(y)$ has both properties
+on the new pending zones.
+\end{lemma}
+\begin{proof}
+A pending-zone move fixes $y$, so the increment is
+unchanged. At a common destination the two child keys
+must be equal, so equal signals imply equal parent
+signals. Both old indices are shifted by the same
+amount. Apply the parent alignment property.
+\end{proof}

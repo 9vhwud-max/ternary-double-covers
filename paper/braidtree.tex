@@ -1,0 +1,16 @@
+\section{Validity after one attachment}\label{app:braidtree}
+
+\begin{lemma}\label{lem:braidtree}
+Write $g$ for the number of live outputs of a
+row, including its slots. A row with $w$ terminal
+outputs after which a child of gain $g'$ is attached
+has $w+g'$ terminal outputs if a slot was used, and
+$w$ otherwise. In both cases the entry is valid.
+\end{lemma}
+\begin{proof}
+In the first case every child output is now terminal.
+The count is positive because $g'>0$. In the second
+case the parent already had a positive terminal count.
+Apply Lemmas~\ref{lem:braidbox}, \ref{lem:braidroll}
+and~\ref{lem:braidfield} to the remaining conditions.
+\end{proof}

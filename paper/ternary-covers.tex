@@ -214,6 +214,12 @@ possible roots. Each fixed letter has distinct images
 (Theorem~\ref{thm:groverule}). This gives a family of
 trades with the required mean branching and signal
 separation (Theorem~\ref{thm:grovemacro}).
+\par\noindent\textbf{Substitutions on independent blocks.}
+A replacement uses just one specified supporting
+zone and preserves the exact input list. After
+$h$ levels, the mean number of outputs is at least
+$A^h$ in at most $d_0(k^h-1)$ coordinates
+(Theorem~\ref{thm:braidhold}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2521,6 +2527,18 @@ Appendix~\ref{app:grovestage} obtains short increments and alignment at each slo
 Appendix~\ref{app:groveready} counts a sublist of keys to establish the mean branching bound.
 Appendix~\ref{app:grovebulk} assembles the simultaneous entry conditions from one room.
 Appendix~\ref{app:grovemacro} combines fixed key labels and the separated many-root construction.
+Appendix~\ref{app:braidroom} proves the local identity and an open trade substitution.
+Appendix~\ref{app:braidline} describes the stationary case and the expanded reserve.
+Appendix~\ref{app:braidbox} verifies the ordered product lists and the trade equation.
+Appendix~\ref{app:braidroll} proves reserve disjointness and a move dichotomy.
+Appendix~\ref{app:braidfield} tracks the shorter queue and the original slot index.
+Appendix~\ref{app:braidtree} counts new terminal outputs and certifies the product family.
+Appendix~\ref{app:braidsites} proves preservation of short moves and alignment of surviving slots.
+Appendix~\ref{app:braidbranch} uses monotonicity of sums to prove the product average bound.
+Appendix~\ref{app:braidkeys} defines credit for pending slots and proves monotonicity in the mean.
+Appendix~\ref{app:braidlocal} compares the initial credit to the realized gain.
+Appendix~\ref{app:braidply} iterates families of valid rows and bounds the remaining queue.
+Appendix~\ref{app:braidhold} constructs exponential mean gain and verifies the dimension budget.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3141,5 +3159,20 @@ Appendix~\ref{app:grovemacro} combines fixed key labels and the separated many-r
 \input{groveready.tex}
 \input{grovebulk.tex}
 \input{grovemacro.tex}
+\input{braidroom.tex}
+\input{braidline.tex}
+\input{braidbox.tex}
+\input{braidroll.tex}
+\input{braidfield.tex}
+\input{braidtree.tex}
+\input{braidsites.tex}
+\input{braidbranch.tex}
+\input{braidkeys.tex}
+\input{braidlocal.tex}
+\input{braidply.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AL\Alph{section}}
+\renewcommand{\theHsection}{extAL.\arabic{section}}
+\input{braidhold.tex}
 \input{verification.tex}
 \end{document}

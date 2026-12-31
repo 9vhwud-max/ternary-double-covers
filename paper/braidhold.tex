@@ -1,0 +1,26 @@
+\section{Exponential mean output with a geometric dimension budget}\label{app:braidhold}
+
+\begin{theorem}\label{thm:braidhold}
+Fix a matched board with parameters $k,F,A$ as
+in Theorem~\ref{thm:grovemacro}. Write $d_0$ for
+its dimension. For every $h\ge0$ there is a family
+of actual trades with mean live output at least $A^h$
+on a board of dimension $D_h$ satisfying
+\[
+          D_0=0,\quad D_{h+1}=d_0+kD_h,\qquad
+          D_h+d_0\le d_0 k^h .
+\]
+\end{theorem}
+\begin{proof}
+At height zero use the idle entry in zero dimensions.
+At height $h+1$ start from the matched board and attach
+$k$ copies of the height-$h$ family. Every slot has
+then been used. Lemmas~\ref{lem:braidlocal} and
+\ref{lem:braidply} with $G=A^h$ give the new mean
+and exact dimension recurrence. For the last bound
+induct using $2d_0\le kd_0$.
+\end{proof}
+
+The mean counts alternatives before any conflict
+test between reserves. It cannot be used as an
+additive saving until a disjoint class is selected.
