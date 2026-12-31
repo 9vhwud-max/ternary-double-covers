@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意重数的同标记覆盖：完整盒数谱](Ternary/LimebirdSpectrum.lean)**：在固定字母编号下，若每个盒子各侧的标记都相同，精确 $k$ 重覆盖的盒数恰可取 $2^{d-1}c$，其中 $d≥1$，整数 $c$ 满足 $\lceil 3k/2\rceil≤c≤3k$。不要求坐标置换对称。[唯一标准形](Ternary/GreywingClassification.lean)恢复每个盒子的重数；[一轴构造](paper/limebird.tex)能取到区间中每一种大小。
+
 **[极值分类与精确次小值](Ternary/OceanbirdSpectrum.lean)**：六维起，坐标置换不变的精确双覆盖的头两个可取盒数是 $2^{d+1}$ 与 $2^{d+1}+d$。[每个最优解](Ternary/FinchletGap.lean)都是两套按单一字母分割的二元划分之和，允许字母相同。次小值可用[一次整轨道替换](paper/oceanbird.tex)达到；没有声称分类全部次小解。
 
 **[坐标置换不变时的精确解](Ternary/WaterdoveOptimum.lean)**：对所有 $d≥6$，要求覆盖作为多重集在任意坐标置换下不变时，最少盒数恰为 $2^{d+1}$。若没有单色点盒，[更强的下界](Ternary/CloudlarkBarrier.lean) 为 $10m≥(15+8·3^{\lfloor d/12\rfloor})2^d$。关键是[同一计数类不能复用见证](paper/cloudwing.tex) 和[四种计数轨道的矛盾](paper/dodo.tex)。这是一个特殊类的精确结果；平均任意覆盖可能产生非整数重数，不能去掉对称性假设。
@@ -89,6 +91,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 所有重数的精确盒数谱（[附录 AAF](paper/limebird.tex)）
+
+正维 $d$ 中，同标记精确 $k$ 重覆盖的[全部可取盒数](Ternary/LimebirdSpectrum.lean)正是 $2^{d-1}c$，其中整数 $c$ 从 $⌈3k/2⌉$ 到 $3k$。[只在一轴安排系数](Ternary/LimebirdBuild.lean)就能逐个取到。双覆盖恰有四种大小。
+
+## 任意重数同标记覆盖的标准形（[附录 AAE](paper/greywing.tex)）
+
+固定编号，不假设坐标置换对称。每个同标记精确 $k$ 重覆盖都由[唯一一组非负整数](Ternary/GreywingClassification.lean)给出，且[精确盈余](Ternary/GreywingSurplus.lean)为 $4m-3k·2^d=2^d(b+3U)$。双覆盖取等时只有一轴的负向系数为一。
+
+## 逐点验证与恢复原覆盖（[附录 AAD](paper/starjay.tex)）
+
+在正维中，[首侧区分不同标记](Ternary/StarjayEntries.lean)。[构造逐点精确覆盖，反向恢复每个盒子的重数](Ternary/StarjayRecover.lean)，而非仅恢复点的覆盖次数。
+
+## 从系数构造实际盒族（[附录 AAC](paper/frostbird.tex)）
+
+[逐轴二叉分支](Ternary/FrostbirdBook.lean)在叶子输出指定重数，不作去重。[与点匹配的路径](Ternary/FrostbirdMatch.lean)给出对应标记的重数；总盒数满足 $2m=2^d(2b+3U+3V)$。
+
+## 各轴费用的唯一性（[附录 AAB](paper/firewing.tex)）
+
+对一个轴分别计算命中和不命中时的差，即可[恢复该轴唯一的非负约化系数](Ternary/FirewingUnique.lean)。逐轴还原得到[同标记覆盖的唯一标准形](Ternary/FirewingEquivalence.lean)，无须假设坐标置换不变。
+
+## 任意重数下的整数标准形（[附录 AAA](paper/riverlark.tex)）
+
+[标准形](Ternary/RiverlarkNormal.lean) 将每个重数写成固定标记费用、各位置命中费用和未命中费用之和，每个位置至多收取一种费用。[逆向验证](Ternary/RiverlarkLayer.lean) 说明所得表的总覆盖重数正是 $\sum B+\sum u+2\sum v$。
+
+## 去掉一轴的精确费用（[附录 ZZ](paper/icewing.tex)）
+
+选择较小的重数作为剩余层，令命中和未命中的增量为 $u,v$，两者至少一个为零。[逐轴分解](Ternary/IcewingPeel.lean) 完全非负，且[覆盖重数恰减少 $u+2v$](Ternary/IcewingBudget.lean)。
+
+## 去掉坐标对称性：单轴增量与背景无关（[附录 ZY](paper/moonlark.tex)）
+
+对于全部盒子同标记的任意整数重覆盖，令 $G_a(x)$ 为点 $x$ 对应的标记 $a$ 盒子的出现次数。[逐点恒等式](Ternary/MoonlarkTables.lean) 迫使一次命中与一次不命中的重数之差[既不依赖标记，也不依赖其他坐标](Ternary/MoonlarkStep.lean)。
 
 ## 坐标置换不变时的最小与次小盒数（[附录 ZX](paper/oceanbird.tex)）
 
@@ -4027,7 +4061,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18700 个声明的公理依赖。15877 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，611 个仅用 `propext` 和 `Quot.sound`，250 个仅用 `propext` 和 `Classical.choice`，1256 个仅用 `propext`，12 个仅用 `Quot.sound`，694 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 18751 个声明的公理依赖。15914 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，613 个仅用 `propext` 和 `Quot.sound`，251 个仅用 `propext` 和 `Classical.choice`，1265 个仅用 `propext`，12 个仅用 `Quot.sound`，696 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4054,6 +4088,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AAF](paper/limebird.tex) builds [one-coordinate examples](Ternary/LimebirdBuild.lean) realizing [every admissible size](Ternary/LimebirdSpectrum.lean).
+
+[Appendix AAE](paper/greywing.tex) gives [list-level uniqueness](Ternary/GreywingClassification.lean) and [an exact cardinality identity](Ternary/GreywingSurplus.lean).
+
+[Appendix AAD](paper/starjay.tex) verifies [separation of labels](Ternary/StarjayEntries.lean) and [recovery of native lists](Ternary/StarjayRecover.lean).
+
+[Appendix AAC](paper/frostbird.tex) implements [the multiplicity tree](Ternary/FrostbirdBook.lean) and [the path count](Ternary/FrostbirdMatch.lean).
+
+[Appendix AAB](paper/firewing.tex) recovers [the reduced coefficients](Ternary/FirewingUnique.lean) and [applies the characterization to canonical covers](Ternary/FirewingEquivalence.lean).
+
+[Appendix AAA](paper/riverlark.tex) proves [the additive formula](Ternary/RiverlarkNormal.lean) and [its converse](Ternary/RiverlarkLayer.lean).
+
+[Appendix ZZ](paper/icewing.tex) constructs [the nonnegative split](Ternary/IcewingPeel.lean) and [computes its charge](Ternary/IcewingBudget.lean).
+
+[Appendix ZY](paper/moonlark.tex) passes to [match tables](Ternary/MoonlarkTables.lean) and proves [a context-independent increment](Ternary/MoonlarkStep.lean).
 
 [Appendix ZX](paper/oceanbird.tex) realizes [the split orbit](Ternary/OceanbirdSplit.lean) and [the first two invariant sizes](Ternary/OceanbirdSpectrum.lean).
 

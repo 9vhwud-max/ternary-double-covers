@@ -1,0 +1,32 @@
+\clearpage
+\section{Uniqueness of the reduced coefficients}\label{app:firewing}
+
+\begin{theorem}\label{thm:firewing}
+For fixed $d$, the reduced data in
+Theorem~\ref{thm:riverlark} are unique. Thus for $d\ge1$
+they determine, and are determined by, a canonical integral
+cover of the given multiplicity in a fixed frame, considered
+as a multiset.
+\end{theorem}
+\begin{proof}
+Compare two representations. Holding the tail fixed, the
+difference between a match and a nonmatch in the first position
+is $u_1-v_1$. Both representations give the same difference.
+Nonnegativity and $u_1v_1=0$ recover the two coefficients
+separately. Subtract their common contribution at a fixed
+first letter and induct on the tail. The empty word determines
+the constant vector.
+
+To interpret this for boxes, the multiplicity assigned to a
+canonical box of label $a$ is the formula for $G_a$ evaluated
+at any one of its points. All such points have the same set of
+matches to $a$. Conversely every subset of positions is a
+possible match set. Since labels are unique in positive
+dimension, the table therefore specifies the complete multiset.
+The constant-sum identity gives the required multiplicity at
+each word.
+\end{proof}
+
+The reduction convention is necessary. For example a pair
+$(1,1)$ would add one regardless of a match, which can instead
+be included in every entry of $B$.

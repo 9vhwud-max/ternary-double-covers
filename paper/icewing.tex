@@ -1,0 +1,32 @@
+\clearpage
+\section{Peeling a position at its exact cost}\label{app:icewing}
+
+\begin{lemma}\label{lem:icewing}
+For a layer $G$ of weight $k$ in dimension $d+1$ there are
+a layer $R$ of weight $n$ in dimension $d$ and nonnegative
+integers $u,v$ with $uv=0$ such that
+\[
+   G_a(ix)=R_a(x)+
+   \begin{cases}
+      u & i=a,\\
+      v & i\ne a ,
+   \end{cases}
+   \qquad k=n+u+2v.
+\]
+\end{lemma}
+\begin{proof}
+Write $\delta$ for the common difference in
+Lemma~\ref{lem:moonlark}. For $\delta\ge0$ take
+$R_a=O_a$, $u=\delta$ and $v=0$. Otherwise take
+$R_a=D_a$, $u=0$ and $v=-\delta$. Either choice preserves
+the dependence on matching positions of the tail.
+At any first letter, one summand uses $u$ and the other
+two use $v$. Consequently $\sum_a R_a(x)=k-u-2v$,
+which is constant and nonnegative.
+\end{proof}
+
+This explains the asymmetry of signs: a unit attached to a
+match consumes one unit of the original cover multiplicity,
+while a unit attached to a nonmatch consumes two. Conversely,
+adding these constants to a layer on the tail gives exactly
+the indicated total on every word.

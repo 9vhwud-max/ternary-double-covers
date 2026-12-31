@@ -1436,6 +1436,105 @@ def _line_grid():
         return t
     return sheets,score
 
+def limebird():
+    for k in range(41):
+        sizes={2*b+3*u+3*v for v in range(k//2+1) for u in range(k-2*v+1) for b in [k-u-2*v]}
+        assert sizes==set(range((3*k+1)//2,3*k+1))
+        for c in sizes:
+            b,u,v=(3*k-c,c-2*k,0) if c>=2*k else (2*c-3*k,0,2*k-c)
+            assert min(b,u,v)>=0 and not u*v and b+u+2*v==k and 2*b+3*u+3*v==c
+    print("Appendix AAF: all possible coefficients for levels zero to forty")
+
+
+def greywing():
+    from itertools import product
+    for d in range(1,6):
+        for b,u,v in product(range(6),repeat=3):
+            k=b+u+2*v
+            m=(1<<(d-1))*(2*b+3*u+3*v)
+            assert 4*m-(1<<d)*3*k==(1<<d)*(b+3*u)
+            assert (4*m==(1<<d)*3*k)==(b==u==0)
+            if k==2:
+                assert (2*m==3*(1<<d))==(v==1)
+    print("Appendix AAE: the exact surplus and its equality criterion over bounded coefficient totals")
+
+
+def starjay():
+    from itertools import product
+    for d in range(1,5):
+        ws=[(1,0) if i%2 else (0,2) for i in range(d)]
+        B=(1,0,0)
+        data={(a,s):B[a]+sum(z[j] for z,j in zip(ws,s)) for a in range(3) for s in product(range(2),repeat=d)}
+        rebuilt={}
+        for x in product(range(3),repeat=d):
+            keys=[(a,tuple(int(j!=a) for j in x)) for a in range(3)]
+            assert sum(data[k] for k in keys)==sum(B)+sum(u+2*v for u,v in ws)
+            for k in keys:
+                rebuilt[k]=data[k]
+        assert rebuilt==data
+    print("Appendix AAD: exact incidence and entry recovery in dimensions one to four")
+
+
+def frostbird():
+    from itertools import product
+    for d in range(1,7):
+        W=[(i%3,(d-i)%4) for i in range(d)]
+        B=(2,1,0)
+        m=sum(B[a]+sum(s[e] for s,e in zip(W,bits)) for a in range(3) for bits in product(range(2),repeat=d))
+        assert 2*m==(1<<d)*(2*sum(B)+3*sum(u+v for u,v in W))
+    print("Appendix AAC: direct leaf counts through dimension six")
+
+
+def firewing():
+    from itertools import product
+    T=((0,0),(0,1),(1,0),(0,2),(2,0))
+    words=list(product(range(3),repeat=2))
+    seen=set()
+    for B in product(range(3),repeat=3):
+        for ws in product(T,repeat=2):
+            f=tuple(B[a]+sum(u if i==a else v for (u,v),i in zip(ws,x)) for a in range(3) for x in words)
+            assert f not in seen
+            seen.add(f)
+    assert len(seen)==675
+    print("Appendix AAB: 675 distinct reduced coefficient tables in two dimensions")
+
+
+def riverlark():
+    from itertools import product
+    for w in product(((0,0),(0,1),(1,0),(2,0),(0,2)),repeat=3):
+        for x in product(range(3),repeat=3):
+            g=[a+sum(u if i==a else v for (u,v),i in zip(w,x)) for a in range(3)]
+            assert sum(g)==3+sum(u+2*v for u,v in w)
+    print("Appendix AAA: reduced additive representation at all three-letter inputs")
+
+
+def icewing():
+    from itertools import product
+    for os in product(range(5),repeat=3):
+        for step in range(-min(os),6):
+            u,v=max(step,0),max(-step,0)
+            r=[n-v for n in os]
+            assert min(r)>=0 and u*v==0 and sum(r)+u+2*v==sum(os)+step
+            for i in range(3):
+                assert sum(t+(u if i==j else v) for j,t in enumerate(r))==sum(os)+step
+    print("Appendix ZZ: head decomposition for bounded off-diagonal tables")
+
+
+def moonlark():
+    from itertools import product
+    for d in range(1,7):
+        for x in product(range(3),repeat=d):
+            washed=tuple(int(i!=0) for i in x)
+            assert [i==0 for i in x]==[i==0 for i in washed]
+            assert not any(i==2 for i in washed)
+    for ds in product(range(4),repeat=3):
+        for os in product(range(4),repeat=3):
+            levels=[sum(os)+ds[i]-os[i] for i in range(3)]
+            if len(set(levels))==1:
+                assert len({a-b for a,b in zip(ds,os)})==1
+    print("Appendix ZY: equal increments at a fixed tail and the two changes of tail")
+
+
 def oceanbird():
     from itertools import product
     from collections import Counter
@@ -18220,6 +18319,14 @@ if __name__ == "__main__":
     coppersong()
     fieldthrush()
     oceanbird()
+    moonlark()
+    icewing()
+    riverlark()
+    firewing()
+    frostbird()
+    starjay()
+    greywing()
+    limebird()
     linnet()
     kestrel()
     sora()

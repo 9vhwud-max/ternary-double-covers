@@ -1,0 +1,30 @@
+\clearpage
+\section{An integral normal form at every level}\label{app:riverlark}
+
+Let $B_0,B_1,B_2$ be nonnegative integers and let each
+position $r$ have a pair of nonnegative coefficients $(u_r,v_r)$.
+Call the data reduced when $u_rv_r=0$ in each position.
+
+\begin{theorem}\label{thm:riverlark}
+Every layer has a reduced representation
+\[
+  G_a(x)=B_a+\sum_{r:x_r=a}u_r+\sum_{r:x_r\ne a}v_r,\qquad
+  k=\sum_a B_a+\sum_r u_r+2\sum_r v_r .
+\]
+Conversely any such nonnegative data, reduced or not, give a
+layer of the displayed weight.
+\end{theorem}
+\begin{proof}
+With no positions, take the three values on the empty word
+as $B$. Otherwise apply Lemma~\ref{lem:icewing} to the first
+position and then induct on the residual layer. This constructs
+the reduced coefficients and adds the exact charge at each
+step. Conversely the formula depends only on matches to $a$,
+and summing over $a$ counts every $u_r$ once and every $v_r$
+twice.
+\end{proof}
+
+This describes the multiplicity of a specific box in a canonical
+cover: the sets in the two sums are its singleton and pair
+positions. The identity is integral before any summation over
+the boxes.

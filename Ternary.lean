@@ -770,10 +770,26 @@ import Ternary.FinchletGap
 import Ternary.CoppersongOrbit
 import Ternary.FieldthrushExchange
 import Ternary.OceanbirdSpectrum
+import Ternary.MoonlarkStep
+import Ternary.IcewingBudget
+import Ternary.RiverlarkLayer
+import Ternary.FirewingEquivalence
+import Ternary.FrostbirdMatch
+import Ternary.StarjayRecover
+import Ternary.GreywingSurplus
+import Ternary.LimebirdSpectrum
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.Limebird.four`: all possible coefficients for levels zero to forty
+* `Ternary.Greywing.double_equality`: the exact surplus and its equality criterion over bounded coefficient totals
+* `Ternary.Starjay.recover`: exact incidence and entry recovery in dimensions one to four
+* `Ternary.Frostbird.own`: direct leaf counts through dimension six
+* `Ternary.Firewing.canonical_table`: 675 distinct reduced coefficient tables in two dimensions
+* `Ternary.Riverlark.valid`: reduced additive representation at all three-letter inputs
+* `Ternary.Icewing.join`: head decomposition for bounded off-diagonal tables
+* `Ternary.Moonlark.uniform_step`: equal increments at a fixed tail and the two changes of tail
 * `Ternary.Oceanbird.first_two`: second-size covers checked pointwise and under adjacent swaps through dimension six
 * `Ternary.Fieldthrush.exchange`: occurrence subtraction on doubled partitions through dimension six
 * `Ternary.Coppersong.permuted`: pointwise one-exception splits through dimension seven

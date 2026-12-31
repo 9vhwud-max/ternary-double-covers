@@ -1,0 +1,30 @@
+\clearpage
+\section{Constructing the multiset and counting its boxes}\label{app:frostbird}
+
+\begin{lemma}\label{lem:frostbird}
+Given $B$ and the $d$ pairs $(u_i,v_i)$ from
+Theorem~\ref{thm:riverlark}, one can construct the actual
+multiset with
+\[
+  2m=2^d(2b+3U+3V),\qquad
+  b=\sum_a B_a,\quad U=\sum_i u_i,\quad V=\sum_i v_i .
+\]
+This count also holds without the reduction convention.
+\end{lemma}
+\begin{proof}
+For each label $a$ traverse the full binary tree of depth $d$.
+Start the accumulator at $B_a$. At step $i$ either prepend the
+singleton of label $a$ and add $u_i$ to the accumulator passed
+to the subtree, or prepend its complement and add $v_i$.
+At a leaf emit as many copies as the accumulator specifies.
+This gives only boxes of the required label. Each initial unit
+is counted at all leaves, and each increment at exactly half
+the leaves when $d>0$. The empty tree has no increments.
+Adding over the three labels gives the formula.
+
+For a word $x$ there is precisely one path matching $x$ at
+every step. Its terminal accumulator is $G_a(x)$.
+The Lean proof computes this multiplicity by list counts,
+including zero accumulators rather than deleting branches
+in advance.
+\end{proof}

@@ -1,0 +1,29 @@
+\clearpage
+\section{Exact coverage and recovery on native box lists}\label{app:starjay}
+
+\begin{theorem}\label{thm:starjay}
+For $d>0$ the construction in Lemma~\ref{lem:frostbird}
+has exact multiplicity $b+U+2V$. If its reduced table was
+obtained from a canonical cover, it recovers that cover up
+to permutation of occurrences.
+\end{theorem}
+\begin{proof}
+At positive length two different labels cannot specify the
+same box: the first side alone determines its label.
+Consequently the other two traversals do not change the
+count of the matching box of label $a$. Summing the three
+counts gives the multiplicity. At each axis the point
+selects one singleton increment and two complement increments.
+
+For recovery, every proper box has a point $x$.
+If the box is canonical with label $a$, it is the matching
+box for $(a,x)$. Therefore equality of all table entries
+implies equality of every canonical box count. Boxes outside
+this class or of a different length have count zero in both
+lists. Equality of counts gives the required permutation,
+not just equality of the two coverage functions.
+\end{proof}
+
+The statements use the original dependent box type and the
+pointwise tally. Conversion to list words preserves incidences
+and length.

@@ -1,0 +1,37 @@
+\clearpage
+\section{Canonical covers without coordinate symmetry}\label{app:moonlark}
+
+We drop coordinate invariance entirely. For a fixed frame
+we study covers consisting of canonical boxes. Allow
+an arbitrary nonnegative integral multiplicity $k$.
+For $d\ge1$ let $G_a(x)$ be the multiplicity of $B(a,x)$.
+By Lemma~\ref{lem:sandwing}, we have
+\[
+       \sum_{a\in\A}G_a(x)=k .
+\]
+Here $G_a$ depends only on the set of positions at which
+$x$ equals $a$. Call any triple of nonnegative integer functions
+with these two properties a layer of weight $k$.
+
+\begin{lemma}\label{lem:moonlark}
+For a layer in dimension $d+1$, write $D_a(x)=G_a(ax)$,
+and $O_a(x)=G_a(ix)$ for any $i\ne a$. Then the integer
+$D_a(x)-O_a(x)$ is independent of $a$ and of the tail $x$.
+\end{lemma}
+\begin{proof}
+The off-diagonal value is well defined by the dependence on
+matches. At a fixed tail, the sum equation at $ax$ says
+\[
+      D_a(x)-O_a(x)=k-\sum_i O_i(x).
+\]
+In particular all three differences are the same.
+Compute the difference using letter zero. Replace every
+nonzero tail letter by one, preserving the zero positions.
+Now compute it using letter two. Since the new tail has
+no twos, it can be replaced by the all-zero tail. This gives
+the same value for every starting tail.
+\end{proof}
+
+The argument uses no equality between different coordinate
+positions. It is valid for a single axis and its entire
+set of contexts.

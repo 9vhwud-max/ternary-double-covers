@@ -1,0 +1,34 @@
+\clearpage
+\section{A unique normal form for all canonical integral covers}\label{app:greywing}
+
+\begin{theorem}\label{thm:greywing}
+In a fixed frame, for every $d\ge1$ and every nonnegative
+integer $k$, the canonical exact $k$-fold covers up to
+permutation of occurrences correspond bijectively to
+\[
+ B\in\mathbb N^3,\quad (u_i,v_i)\in\mathbb N^2,\quad
+ u_i v_i=0,\qquad b+U+2V=k.
+\]
+Here $b,U,V$ are as in Lemma~\ref{lem:frostbird}.
+For each such cover
+\[
+ 4m=2^d(3k+b+3U).
+\]
+In particular $4m\ge 3k\,2^d$, with equality precisely when
+$b=U=0$. For $k=2$ equality requires exactly one unit
+of $V$.
+\end{theorem}
+\begin{proof}
+Pass to the three match tables. Theorem~\ref{thm:firewing}
+gives the unique reduced data. Theorem~\ref{thm:starjay}
+reconstructs the list, and reading the counts of a reconstructed
+list returns its table, proving uniqueness at the list level.
+Conversely every tuple in the statement gives a cover by
+the same construction. By Lemma~\ref{lem:frostbird},
+$4m=2^d(4b+6U+6V)$. Subtract $3k\,2^d$ to obtain the
+identity and use nonnegativity.
+\end{proof}
+
+Neither coordinate symmetry nor simplicity is assumed.
+The coordinates and the three letters remain named; the
+bijection does not quotient by changes of frame.

@@ -1,0 +1,30 @@
+\clearpage
+\section{The complete cardinality spectrum at each multiplicity}\label{app:limebird}
+
+\begin{theorem}\label{thm:limebird}
+For $d\ge1$ and any $k\ge0$, the possible sizes of canonical
+exact $k$-fold covers in a fixed frame are precisely
+\[
+ \left\{2^{d-1}c:
+     c\in\mathbb Z,\quad \lceil 3k/2\rceil\le c\le 3k\right\}.
+\]
+For double covers the four sizes are
+$3,4,5,6$ times $2^{d-1}$.
+\end{theorem}
+\begin{proof}
+By Theorem~\ref{thm:greywing} and Lemma~\ref{lem:frostbird},
+$c=2b+3U+3V=2k+U-V$, with $b+U+2V=k$. Thus $c$ is
+integral and in the stated interval.
+
+For $c\ge2k$ take $(b,U,V)=(3k-c,c-2k,0)$. Otherwise take
+$(b,U,V)=(2c-3k,0,2k-c)$. The bounds on $c$ give nonnegative
+integers in both cases. Put all of $b$ in the label zero,
+assign $(U,V)$ to the first coordinate, and leave every
+other pair zero. These data are reduced. The construction of
+Theorem~\ref{thm:starjay} realizes the size and multiplicity.
+\end{proof}
+
+In particular the minimum is $2^{d-1}\lceil 3k/2\rceil$,
+including for odd $k$. The statement is about the spectrum
+within the canonical class; neither its divisibility nor
+its lower endpoint is imposed on unrestricted covers.
