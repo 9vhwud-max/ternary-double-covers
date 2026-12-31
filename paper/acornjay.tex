@@ -1,0 +1,25 @@
+\clearpage
+\section{A strict inequality from two words per letter}\label{app:acornjay}
+
+\begin{theorem}\label{thm:acornjay}
+Under (F) every exact $k$-fold cover with $k\ge1$
+satisfies
+\[
+             m\ge 2^d+k-1\qquad\text{or}\qquad
+             4m\ge 5\cdot 2^d .
+\]
+In particular a double cover with $m\le2^d$
+has three boxes with pairwise distinct tag words
+that agree at some coordinate.
+\end{theorem}
+\begin{proof}
+Apply Lemmas~\ref{lem:rushjay} and~\ref{lem:shalejay}.
+Every pair has a missing matching or a separated
+square. As in Lemma~\ref{lem:birchjay}, the former
+gives a good matrix and the latter a separated and
+sparse lock. Now apply Theorem~\ref{thm:cedarjay}.
+Both bounds are strict for $k=2$. Failure of (F)
+at a fixed letter gives the three boxes by choosing
+a first word, a different word and then a word
+outside those two.
+\end{proof}

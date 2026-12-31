@@ -843,10 +843,36 @@ import Ternary.ReefjayCost
 import Ternary.WavejayDichotomy
 import Ternary.FlowjayThreshold
 import Ternary.CedarjayWitness
+import Ternary.ClayjaySquare
+import Ternary.BirchjayObstruction
+import Ternary.RushjayUnique
+import Ternary.ShalejaySeparate
+import Ternary.AcornjayTriple
+import Ternary.BronzejayBalanced
+import Ternary.SuncrestColumns
+import Ternary.TagRemovalDescent
+import Ternary.TagCoreHereditary
+import Ternary.TagLiftInduction
+import Ternary.TagCrowdThree
+import Ternary.TagSixRare
+import Ternary.TagPatternSurplus
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TagPattern.escapes`: the five-slot escape property on a nine-word alphabet
+* `Ternary.TagSix.unique`: all possible occupancy profiles in a full six-slot column
+* `Ternary.TagCrowd.three`: the exponential bonus including the empty selection
+* `Ternary.TagLift.promote`: the lifting recurrence on every short selection mask
+* `Ternary.TagCore.endpoint`: heredity on small lists of projected words
+* `Ternary.TagRemoval.minimal_full`: the exact two-slice identity for every allowed side
+* `Ternary.Suncrest.absent`: the surviving-coordinate formula after deletion
+* `Ternary.Bronzejay.strict`: all ninety balanced assignments of six slots
+* `Ternary.Acornjay.three`: the triple witness over all subsets of the two-column alphabet
+* `Ternary.Shalejay.all_squares`: separation on every triple from a capped four-position column
+* `Ternary.Rushjay.unique`: the two-word bound and singleton cells on short fibres
+* `Ternary.Birchjay.witness`: the exact allowed extensions of every occupied square
+* `Ternary.Clayjay.alternative`: the square alternative over all thin subrelations of nine cells
 * `Ternary.Cedarjay.full_cost`: the integral minimum of the two thresholds
 * `Ternary.Flowjay.test`: every five-cell mask and the sharp arithmetic of its sum
 * `Ternary.Wavejay.large`: nonzero signed coefficients through dimension ten

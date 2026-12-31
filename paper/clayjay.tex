@@ -1,0 +1,31 @@
+\clearpage
+\section{A two-by-two alternative for a thin projection}\label{app:clayjay}
+
+For a relation $E$ on two three-letter sets call $E$
+\emph{thin} if no row or column is full.
+We say that $(a,b)$ is opposite an occupied square if
+\[
+                 x\ne a,\quad y\ne b\quad\Longrightarrow
+                 \quad (x,y)\in E .
+\]
+We do not yet require $(a,b)$ itself to be occupied.
+
+\begin{lemma}\label{lem:clayjay}
+If $E$ is thin, then its complement contains a matching
+of size three or there is an occupied square.
+\end{lemma}
+\begin{proof}
+If the missing cells have no perfect matching, some
+set of rows has fewer neighbours than rows among
+the missing cells. Each single row has a neighbour,
+and the three rows together have three neighbours by
+thinness of the columns. So two rows have just one
+neighbour in total. The other two columns give the
+square. In the formal proof the same three-by-three
+argument is checked directly on the nine propositions
+by ruling out the six permutations and the nine
+possible squares simultaneously.
+\end{proof}
+
+The alternatives are disjoint: two rows of a square
+cannot receive distinct missing partners.

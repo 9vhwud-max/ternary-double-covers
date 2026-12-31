@@ -129,6 +129,14 @@ or cancellation after summing over the actual boxes.
 A separated five-cell projection either contributes zero
 to the mixed tests or already forces $4m\ge5\cdot2^d$.
 
+\paragraph{Counting words on full columns only.}
+Discard the $r$ nonfull columns when comparing tag words.
+If at most five words remain, or if at most two words
+remain per fixed letter at every full column, then
+$m\ge 2^d+2^r$ for a double cover
+(Theorems~\ref{thm:tagpattern} and~\ref{thm:tagcrowd}).
+This includes six slots balanced on the full columns.
+
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
 nonempty proper subsets of $\A$; an \emph{all-pair} box has two letters
@@ -2231,6 +2239,19 @@ Appendix~\ref{app:reefjay} bounds a coefficient by its own cell size at a binary
 Appendix~\ref{app:wavejay} forces nullity or a quarter of the target size in each of five different cells.
 Appendix~\ref{app:flowjay} obtains a five-quarter threshold by counting all cells in one projection.
 Appendix~\ref{app:cedarjay} combines transport and the five-quarter threshold on different pairs in one exact cover.
+Appendix~\ref{app:clayjay} classifies a thin projection by its missing matching or its occupied square.
+Appendix~\ref{app:birchjay} forces a non-null unseparated lock in any small pairwise thin double cover.
+Appendix~\ref{app:rushjay} uses a cap on distinct words, not on the number of boxes.
+Appendix~\ref{app:shalejay} separates every occupied square by using three of its positions.
+Appendix~\ref{app:acornjay} forces a triple of differing words at a common letter in every small double cover.
+Appendix~\ref{app:bronzejay} obtains strictness for any six allowed words balanced by column.
+Appendix~\ref{app:suncrest} identifies full columns surviving arbitrary coordinate slices.
+Appendix~\ref{app:tagremoval} accounts for every occurrence exactly once in the two selected slices.
+Appendix~\ref{app:tagcore} shows that the two-word condition on the full columns passes to all slices.
+Appendix~\ref{app:taglift} lifts any hereditary strict bound to an exponential surplus.
+Appendix~\ref{app:tagcrowd} forces three different core words to meet at one letter of a full column.
+Appendix~\ref{app:tagsix} forces a uniquely occurring letter in every six-slot description of a small core.
+Appendix~\ref{app:tagpattern} removes the nonfull columns from the five-word test and adds the exponential bonus.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2623,5 +2644,21 @@ Appendix~\ref{app:cedarjay} combines transport and the five-quarter threshold on
 \input{wavejay.tex}
 \input{flowjay.tex}
 \input{cedarjay.tex}
+\input{clayjay.tex}
+\input{birchjay.tex}
+\input{rushjay.tex}
+\input{shalejay.tex}
+\input{acornjay.tex}
+\input{bronzejay.tex}
+\input{suncrest.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AD\Alph{section}}
+\renewcommand{\theHsection}{extAD.\arabic{section}}
+\input{tagremoval.tex}
+\input{tagcore.tex}
+\input{taglift.tex}
+\input{tagcrowd.tex}
+\input{tagsix.tex}
+\input{tagpattern.tex}
 \input{verification.tex}
 \end{document}

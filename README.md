@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[只比较满列上的标记串](Ternary/TagCrowdExcess.lean)**：删除 $r$ 个没有用齐三种标记的列后，若至多剩[五种不同的串](Ternary/TagPatternSurplus.lean)，或者每个满列中的每个字母至多对应两种不同的截短串，则精确双覆盖有 $m≥2^d+2^r$。所以当 $m≤2^d$ 时，至少要有六种截短串；恰有六种时，必须在某个满列上有[只出现一次的字母](Ternary/TagSixRare.lean)，不是每个字母各占两种。这里的次数不计串的重复。
+
 **[五格联合抵消与 5/4 门槛](Ternary/CedarjayJoint.lean)**：每个轴对可以有传递矩阵，也可以使用以下结构。若一个标记对的两个取值总是同时出现或同时不出现，则投影至多有五格。在每个外轴上，各格至多使用两种标记，且有两格分别固定为不同的标记。此时[五个格子的联合混合项只由一个整数决定](Ternary/NightfinchNormalize.lean)：要么恒为零，要么 $4m≥5·2^d$。若每对都能使用上述一种检验，双覆盖严格超过 $2^d$。
 
 **[全部投影共同选权](Ternary/CopperjayCriterion.lean)**：在各轴分配三个正整数权重，每个至多占一半。若每个投影的缺失图中，各连通分量的归一化行、列质量相等，则任意维精确 $k$ 重覆盖满足 $m≥2^d+k-1$（$k≥1$）。[矩阵判据的充要条件](Ternary/GulljayObstruction.lean)和[三维起与单路径判据的区别](Ternary/OspreyjayDistinction.lean)都已形式化。该条件仍非无条件下界。
@@ -101,6 +103,58 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 至多五种截短串也有指数盈余（[附录 ADF](paper/tagpattern.tex)）
+
+[五种串的限制只需要在满列上成立](Ternary/TagPatternFive.lean)，可允许其他列任意变化。若原盒数不超过门槛，则任选五个候选串，都有[某个盒子能在满列上逐一与它们区分](Ternary/TagPatternSurplus.lean)。
+
+## 六种截短串的稀有字母（[附录 ADE](paper/tagsix.tex)）
+
+若六个候选串只在满列上平衡，仍有[同样的指数盈余](Ternary/TagSixProjected.lean)。达到或低于门槛时，任何六槽描述都必须有[某个满列的某字母只占一个槽](Ternary/TagSixRare.lean)。
+
+## 三个不同的截短串必须在满列相遇（[附录 ADD](paper/tagcrowd.tex)）
+
+[满列上逐字母至多两种截短串](Ternary/TagCrowdExcess.lean)时得到指数盈余。反过来，小覆盖迫使[三个实际盒子在一满列取相同标记](Ternary/TagCrowdThree.lean)，且任意两个都能在某满列区分。
+
+## 严格下界带来的指数盈余（[附录 ADC](paper/taglift.tex)）
+
+对在非满列切片下封闭的性质，只要能在全满列情形严格超过门槛，则[每指定一个非满列](Ternary/TagLiftBonus.lean)就能使保证的[加性盈余翻一倍](Ternary/TagLiftInduction.lean)。
+
+## 只在满列上比较标记串（[附录 ADB](paper/tagcore.tex)）
+
+[忽略所有不满列](Ternary/TagCoreCompare.lean)以后，每个满列中的每个字母至多对应两种截短串的条件，在[任意切片中仍然成立](Ternary/TagCoreHereditary.lean)。
+
+## 没有重复费用的双切片（[附录 ADA](paper/tagremoval.tex)）
+
+在缺少某个标记的轴上，按另外两个字母切片，[两片盒数之和恰为原盒数](Ternary/TagRemovalSum.lean)。因此[最低维的小覆盖只能有满列](Ternary/TagRemovalDescent.lean)。
+
+## 删轴后满列有原像（[附录 ACZ](paper/suncrest.tex)）
+
+[删除任意一轴](Ternary/SuncrestSurvivors.lean)之后，切片里出现的[每个满列原先也一定是满列](Ternary/SuncrestColumns.lean)，反向不一定成立。
+
+## 六个候选串的平衡情形（[附录 ACY](paper/bronzejay.tex)）
+
+每列三种字母若各占至少两个[候选位置](Ternary/BronzejaySlots.lean)，则实际双覆盖[严格超过门槛](Ternary/BronzejayBalanced.lean)。不要求六种串在实际盒族中的出现次数平衡。
+
+## 必须有三个不同的串在一列相同（[附录 ACX](paper/acornjay.tex)）
+
+[一般重数的二选一下界](Ternary/AcornjayCriterion.lean)推出，小双覆盖一定能[找到三个实际盒子](Ternary/AcornjayTriple.lean)，标记串两两不同却在同一列取同一字母。
+
+## 方块中只看三格（[附录 ACW](paper/shalejay.tex)）
+
+方块中的每格都[固定一整串字母](Ternary/ShalejayRead.lean)。任取三格，在每个外轴都能[找到两格固定不同的字母](Ternary/ShalejaySeparate.lean)，不要求见证格与外轴无关。
+
+## 每个字母至多两种标记串（[附录 ACV](paper/rushjay.tex)）
+
+不限制盒子的重复次数。[每个字母至多对应两种不同标记串](Ternary/RushjayCap.lean)就能保证：一行占据两格时，[每格都只有一种串](Ternary/RushjayUnique.lean)。
+
+## 薄投影中的同步与分离（[附录 ACU](paper/birchjay.tex)）
+
+没有满行满列保证[方块外只能有一个对角格](Ternary/BirchjaySparse.lean)。小双覆盖必须出现[不抵消、且不能分离的同步方块](Ternary/BirchjayObstruction.lean)。
+
+## 无满行满列时的二选一（[附录 ACT](paper/clayjay.tex)）
+
+[三阶投影](Ternary/ClayjayHall.lean)若无满行满列，要么缺失格包含完美匹配，要么出现[完整的二乘二方块](Ternary/ClayjaySquare.lean)。
 
 ## 同一轴对必须同时突破三道限制（[附录 ACS](paper/cedarjay.tex)）
 
@@ -4331,7 +4385,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19144 个声明的公理依赖。16158 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，659 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1350 个仅用 `propext`，12 个仅用 `Quot.sound`，704 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19212 个声明的公理依赖。16203 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，669 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1362 个仅用 `propext`，12 个仅用 `Quot.sound`，705 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4358,6 +4412,32 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ADF](paper/tagpattern.tex) proves [stability with five slots](Ternary/TagPatternFive.lean) and [the surplus and escape statements](Ternary/TagPatternSurplus.lean).
+
+[Appendix ADE](paper/tagsix.tex) checks [projected balance](Ternary/TagSixProjected.lean) and [the unique-slot obstruction](Ternary/TagSixRare.lean).
+
+[Appendix ADD](paper/tagcrowd.tex) derives [the exponential bonus](Ternary/TagCrowdExcess.lean) and [three different core words](Ternary/TagCrowdThree.lean).
+
+[Appendix ADC](paper/taglift.tex) tracks [the selected positions](Ternary/TagLiftBonus.lean) and [lifts the bound by induction](Ternary/TagLiftInduction.lean).
+
+[Appendix ADB](paper/tagcore.tex) defines [agreement on full columns](Ternary/TagCoreCompare.lean) and [proves heredity](Ternary/TagCoreHereditary.lean).
+
+[Appendix ADA](paper/tagremoval.tex) derives [the exact sum](Ternary/TagRemovalSum.lean) and [the dimension reduction](Ternary/TagRemovalDescent.lean).
+
+[Appendix ACZ](paper/suncrest.tex) tracks [indices after deletion](Ternary/SuncrestSurvivors.lean) and [preimages in the old list](Ternary/SuncrestColumns.lean).
+
+[Appendix ACY](paper/bronzejay.tex) checks [six slots](Ternary/BronzejaySlots.lean) and [applies balance to the actual list](Ternary/BronzejayBalanced.lean).
+
+[Appendix ACX](paper/acornjay.tex) proves [the multiplicity dichotomy](Ternary/AcornjayCriterion.lean) and [extracts an actual triple](Ternary/AcornjayTriple.lean).
+
+[Appendix ACW](paper/shalejay.tex) explains [how a cell forces a letter](Ternary/ShalejayRead.lean) and [how three positions suffice](Ternary/ShalejaySeparate.lean).
+
+[Appendix ACV](paper/rushjay.tex) proves [pairwise thinness](Ternary/RushjayCap.lean) and [uniqueness at branching rows](Ternary/RushjayUnique.lean).
+
+[Appendix ACU](paper/birchjay.tex) deduces [the lock](Ternary/BirchjaySparse.lean) and [the simultaneous obstruction](Ternary/BirchjayObstruction.lean).
+
+[Appendix ACT](paper/clayjay.tex) gives [the finite implication](Ternary/ClayjayHall.lean) and [the square alternative](Ternary/ClayjaySquare.lean).
 
 [Appendix ACS](paper/cedarjay.tex) proves [the joint criterion](Ternary/CedarjayJoint.lean) and [forces a simultaneous obstruction in a small cover](Ternary/CedarjayWitness.lean).
 

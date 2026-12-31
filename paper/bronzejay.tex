@@ -1,0 +1,25 @@
+\clearpage
+\section{The balanced six-word case}\label{app:bronzejay}
+
+An atlas is a list of six slots, each containing a tag
+word. It need only contain the words actually used:
+slots need not all occur in $L$, and distinct slots
+need not have different words. Balance means that
+each of the three letters occurs in at least two
+slots at every coordinate.
+
+\begin{corollary}\label{cor:bronzejay}
+Every double cover whose tag words belong to a
+balanced atlas satisfies $m>2^d$.
+\end{corollary}
+\begin{proof}
+A letter occurring three times at some coordinate
+would require at least $3+2+2=7$ slots there.
+Thus each letter occurs in exactly two slots,
+which give two representatives for (F).
+Apply Theorem~\ref{thm:acornjay}.
+\end{proof}
+
+The number six counts slots, not occurrences
+of boxes. Balance of the multiplicities of the actual
+boxes is not needed.

@@ -1,0 +1,27 @@
+\clearpage
+\section{Comparing words on the full columns only}\label{app:tagcore}
+
+The \emph{core} of a word is its restriction to
+the full columns of $L$. Thus two words may agree
+on the core without being equal. Consider the weaker
+condition
+\[
+ \#\{w(b)|_{\rm full}:b\in L,\ w(b)_i=a\}\le2
+             \qquad\text{for all full } i \text{ and all } a. \tag{FC}
+\]
+
+\begin{lemma}\label{lem:tagcore}
+Condition (FC) passes to every slice $L_i^x$,
+even if the deleted column was full. When all columns
+are full, (FC) implies (F).
+\end{lemma}
+\begin{proof}
+Take the two old representative words at the old
+position of the new full column. Delete position $i$
+in each. For each box in the slice a preimage agrees
+with one of the two representatives at all old full
+columns, which include all positions corresponding to
+the new full columns by Lemma~\ref{lem:suncrest}.
+If every column is full then agreement on the core
+is equality.
+\end{proof}

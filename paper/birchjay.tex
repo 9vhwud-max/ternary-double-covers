@@ -1,0 +1,33 @@
+\clearpage
+\section{Synchronization forced by a square}\label{app:birchjay}
+
+For an actual list $L$, its projections record
+$(\tau(b_i),\tau(b_j))$ for $b\in L$. Call $L$
+\emph{pairwise thin} if every projection is thin.
+A repeated coordinate gives only diagonal cells.
+
+\begin{lemma}\label{lem:birchjay}
+Suppose a pairwise thin list is a double cover with
+$m\le 2^d$. Some $i<j$ has an occupied square opposite
+$(a,b)$, is locked at $(a,b)$, is not null, and fails
+the separation condition of Appendix~\ref{app:wrenjay}
+for this choice.
+\end{lemma}
+\begin{proof}
+Use the obstructing pair of Appendix~\ref{app:cedarjay}.
+A missing matching would give a good matrix: put
+$-2$ at each matched position and $1$ elsewhere.
+Each row and column sums to zero and the matched
+positions never occur. Thus there is a square by
+Lemma~\ref{lem:clayjay}. Each row and each column of
+the square already contains two entries and cannot
+take a third. This gives the lock. For every cell
+and exterior coordinate $l$, its row tag alone
+excludes at least one tag at $l$. So the sparsity
+condition within cells is automatic. The obstruction
+must therefore fail separation.
+\end{proof}
+
+In particular separation at all occupied squares is
+sufficient for strictness, without any bound on
+the number of distinct words.

@@ -1,0 +1,26 @@
+\clearpage
+\section{What survives after slicing}\label{app:suncrest}
+
+Call a coordinate \emph{full} if its column of tags in
+the actual list contains all three letters. For an
+axis $i$ and value $x$, let $L^x_i$ keep exactly the
+occurrences with $x\in b_i$ and delete that coordinate.
+Write $\iota_i$ for the increasing inclusion of the
+remaining positions into the old positions.
+
+\begin{lemma}\label{lem:suncrest}
+Every box in $L^x_i$ comes from a box of $L$, with
+tag word restricted along $\iota_i$. If $j$ is
+full in $L^x_i$, then $\iota_i(j)$ was full in $L$.
+\end{lemma}
+\begin{proof}
+Deletion at the head shifts all indices by one.
+Deletion in the tail leaves the head fixed and uses
+the shorter inclusion on the tail. This proves
+the coordinate formula by induction, and taking
+tags preserves it. Choose preimages of the three
+witnesses in the slice to get fullness in the old list.
+\end{proof}
+
+A full column can cease to be full. We only use
+the stated implication, including in successive slices.

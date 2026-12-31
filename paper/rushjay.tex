@@ -1,0 +1,25 @@
+\clearpage
+\section{Two words per fixed letter}\label{app:rushjay}
+
+Write $w(b)=(\tau(b_i))_i$. Consider the condition
+\[
+ \#\{w(b):b\in L,\ w(b)_i=a\}\le2
+                      \qquad\text{for all }i,a. \tag{F}
+\]
+This counts distinct words, not occurrences. It
+does not assume that words have the same multiplicity
+or that all letters are used.
+
+\begin{lemma}\label{lem:rushjay}
+Under (F) every projection is thin. Every occupied
+cell in a row with another occupied cell has just one
+distinct word.
+\end{lemma}
+\begin{proof}
+With a row fixed, its two possible words give at
+most two letters in any other column. Interchange
+the two coordinates to obtain column thinness. Two
+distinct words in the same cell, together with a
+word from a second cell in the same row, would
+supply three different words for a fixed letter.
+\end{proof}

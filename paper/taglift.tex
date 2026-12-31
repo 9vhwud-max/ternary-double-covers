@@ -1,0 +1,28 @@
+\clearpage
+\section{Lifting a strict inequality with a quantitative bonus}\label{app:taglift}
+
+\begin{lemma}\label{lem:taglift}
+Let $P$ be a property of lists in every dimension.
+Suppose it survives slicing at nonfull coordinates,
+and implies $m>2^d$ for double covers with all columns
+full. If a double cover satisfies $P$ and $r$ designated
+coordinates are nonfull, then
+\[
+                       m\ge2^d+2^r .
+\]
+\end{lemma}
+\begin{proof}
+Induct on $d$. If every coordinate is full, including
+the empty set of coordinates, then $r=0$ and the
+strict bound suffices. Otherwise choose any nonfull
+coordinate $i$, and take the two slices in
+Lemma~\ref{lem:tagremoval}. Every surviving designated
+coordinate remains nonfull by Lemma~\ref{lem:suncrest}.
+In each slice the inductive bonus is at least
+$2^{r-1}$ if $i$ was designated, and $2^r$ otherwise.
+Add the two bounds using the exact sum.
+\end{proof}
+
+The formal proof represents the designation by
+Boolean flags; the bonus is a product with factor
+two at each selected coordinate and one elsewhere.

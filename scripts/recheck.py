@@ -1436,6 +1436,144 @@ def _line_grid():
         return t
     return sheets,score
 
+def tagpattern():
+    from itertools import combinations,product
+    w=list(product(range(3),repeat=2))
+    for v in combinations(w,5):
+        for p in combinations(w,6):
+            assert any(all(any(x!=y for x,y in zip(b,t)) for t in v) for b in p)
+    print("Appendix ADF: the five-slot escape property on a nine-word alphabet")
+
+
+def tagsix():
+    from itertools import product
+    for r in product(range(3),repeat=6):
+        if len(set(r))<3:
+            continue
+        a=sorted(r.count(t) for t in range(3))
+        assert a in ([2,2,2],[1,2,3],[1,1,4])
+        if a[-1]>2:
+            assert a[0]==1
+    print("Appendix ADE: all possible occupancy profiles in a full six-slot column")
+
+
+def tagcrowd():
+    from itertools import product
+    from math import prod
+    for n in range(9):
+        for bits in product(range(2),repeat=n):
+            assert prod(1+b for b in bits)==2**sum(bits)
+            assert 2**n+2**sum(bits)>2**n
+    print("Appendix ADD: the exponential bonus including the empty selection")
+
+
+def taglift():
+    from itertools import product
+    for n in range(1,8):
+        for bits in product(range(2),repeat=n):
+            for i in range(n):
+                r=sum(bits)
+                b=2**(r-bits[i])
+                assert 2*(2**(n-1)+b)>=2**n+2**r
+                assert b*(1+bits[i])==2**r
+    print("Appendix ADC: the lifting recurrence on every short selection mask")
+
+
+def tagcore():
+    from itertools import product,combinations
+    def cap(u):
+        f=[i for i in range(3) if len({w[i] for w in u})==3]
+        return all(len({tuple(w[j] for j in f) for w in u if w[i]==a})<=2 for i in f for a in range(3))
+    for u in combinations(list(product(range(3),repeat=3)),4):
+        if cap(u):
+            assert all(cap(v) for v in combinations(u,3))
+    print("Appendix ADB: heredity on small lists of projected words")
+
+
+def tagremoval():
+    ts=set(range(3))
+    for a in ts:
+        for t in ts-{a}:
+            for side in [{t},ts-{t}]:
+                assert len(side & (ts-{a}))==1
+    print("Appendix ADA: the exact two-slice identity for every allowed side")
+
+
+def suncrest():
+    from itertools import product
+    for n in range(1,5):
+        for w in product(range(3),repeat=n):
+            for i in range(n):
+                u=w[:i]+w[i+1:]
+                assert all(u[j]==w[j+(j>=i)] for j in range(n-1))
+    print("Appendix ACZ: the surviving-coordinate formula after deletion")
+
+
+def bronzejay():
+    from itertools import product
+    s=[v for v in product(range(3),repeat=6) if all(v.count(a)>=2 for a in range(3))]
+    assert len(s)==90
+    assert all(all(v.count(a)==2 for a in range(3)) for v in s)
+    print("Appendix ACY: all ninety balanced assignments of six slots")
+
+
+def acornjay():
+    from itertools import combinations,product
+    w=list(product(range(3),repeat=2))
+    for k in range(10):
+        for s in combinations(w,k):
+            busy=any(sum(r[i]==a for r in s)>2 for i in range(2) for a in range(3))
+            assert busy==any(x[i]==y[i]==z[i] for x,y,z in combinations(s,3) for i in range(2))
+    print("Appendix ACX: the triple witness over all subsets of the two-column alphabet")
+
+
+def shalejay():
+    from itertools import product
+    for row in product(range(3),repeat=4):
+        if max(row.count(x) for x in range(3))<=2:
+            for t in range(4):
+                r=row[:t]+row[t+1:]
+                assert r[0]!=r[1] or r[0]!=r[2]
+    print("Appendix ACW: separation on every triple from a capped four-position column")
+
+
+def rushjay():
+    from itertools import combinations, product
+    w=list(product(range(3),repeat=3))
+    for count in range(3):
+        for pair in combinations(w,count):
+            for j in range(3):
+                assert len({b[j] for b in pair})<=2
+                if len({b[j] for b in pair})==2:
+                    assert all(sum(c[j]==b[j] for c in pair)==1 for b in pair)
+    print("Appendix ACV: the two-word bound and singleton cells on short fibres")
+
+
+def birchjay():
+    from itertools import product
+    ts=range(3)
+    for a,b in product(ts,repeat=2):
+        q={(x,y) for x,y in product(ts,repeat=2) if x!=a and y!=b}
+        for x,y in product(ts,repeat=2):
+            e=q|{(x,y)}
+            ok=all(sum(z==v for z,_ in e)<3 and sum(z==v for _,z in e)<3 for v in ts)
+            assert ok==((x==a)==(y==b))
+    print("Appendix ACU: the exact allowed extensions of every occupied square")
+
+
+def clayjay():
+    from itertools import permutations, product
+    ts=range(3)
+    for mask in range(512):
+        e={(x,y) for x,y in product(ts,repeat=2) if (mask>>(3*x+y))&1}
+        if any(all((x,y) in e for y in ts) or all((y,x) in e for y in ts) for x in ts):
+            continue
+        miss=any(all((x,p[x]) not in e for x in ts) for p in permutations(ts))
+        square=any(all((x,y) in e for x,y in product(ts,repeat=2) if x!=a and y!=b) for a,b in product(ts,repeat=2))
+        assert miss!=square
+    print("Appendix ACT: the square alternative over all thin subrelations of nine cells")
+
+
 def cedarjay():
     for d in range(18):
         for k in range(1,18):
@@ -19192,6 +19330,19 @@ if __name__ == "__main__":
     wavejay()
     flowjay()
     cedarjay()
+    clayjay()
+    birchjay()
+    rushjay()
+    shalejay()
+    acornjay()
+    bronzejay()
+    suncrest()
+    tagremoval()
+    tagcore()
+    taglift()
+    tagcrowd()
+    tagsix()
+    tagpattern()
     linnet()
     kestrel()
     sora()
