@@ -1,0 +1,35 @@
+\clearpage
+\section{A four-dimensional realization with six balanced words}\label{app:tagexample}
+
+A mask is an integer from 0 to 15 written with four
+bits, most significant bit first. On a word $w$ use
+a singleton at bit zero and the pair omitting the
+letter at bit one. Use one occurrence per entry in the
+following table, with the last row expanded separately
+for each listed word.
+\[
+\begin{array}{c|l}
+  w &\text{masks}\\ \hline
+ 2220&0,1,2,3,6,7,8,9\\
+ 2221&0,1,2,3,8,9,10,11,12,13,14,15\\
+ 0000,\ 0111,\ 1012,\ 1102&4,5,10,11
+\end{array}
+\]
+
+\begin{lemma}\label{lem:tagexample}
+These 36 occurrences form an exact double cover.
+The six listed words are balanced in every column.
+\end{lemma}
+\begin{proof}
+At point $x$, the only possible mask for $w$ has
+bit $\ind_{x_i\ne w_i}$ at $i$. Adding its membership
+indicators in the six rows gives two at all 81 points.
+This finite tally and the three counts in each of
+the four columns are checked by kernel reduction.
+The independent check enumerates the boxes and their
+points. The size is $8+12+4\cdot4$.
+\end{proof}
+
+The strict inequality here also follows directly
+from Corollary~\ref{cor:bronzejay}; no optimality of
+this realization is intended.

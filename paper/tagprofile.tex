@@ -1,0 +1,26 @@
+\clearpage
+\section{One column certifies all exterior columns}\label{app:tagprofile}
+
+Say an occupied square \emph{reads} column $k$ if,
+for every letter $z$, some corner forces $z$ at $k$.
+
+\begin{lemma}\label{lem:tagprofile}
+In a pairwise thin list, a square reading one column
+is separated at every exterior column. In an exact
+cover of constant multiplicity the corresponding
+projection is then null or $4m\ge5\cdot2^d$.
+\end{lemma}
+\begin{proof}
+If separation failed at $l$, take $t$ from
+Lemma~\ref{lem:tagwords}. In the projection onto
+$l,k$, row $t$ would see every letter: for each $z$
+use the occurrence with letter $t$ in a corner
+forcing $z$. This contradicts thinness. The lock and
+the omission of a letter within each cell follow
+as in Lemma~\ref{lem:birchjay}. Apply
+Theorem~\ref{thm:flowjay}.
+\end{proof}
+
+Thus if each occupied square can read some column,
+the strict double-cover conclusion follows. There
+is no restriction on the number of words in a cell.

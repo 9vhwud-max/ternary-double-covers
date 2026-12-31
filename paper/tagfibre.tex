@@ -1,0 +1,29 @@
+\clearpage
+\section{The remaining square has two rigid ends}\label{app:tagfibre}
+
+Call $(i,a)$ rigid if every occupied square using
+axis $i$ omits row $a$ in that coordinate. This
+refers to the two rows of the square, not to absence
+of $a$ from the entire list.
+
+\begin{theorem}\label{thm:tagfibre}
+In a pairwise thin double cover it suffices to check
+separation just at those occupied squares opposite
+$(a,b)$ for which both $(i,a)$ and $(j,b)$ are
+rigid. If all these checks succeed then $m>2^d$.
+\end{theorem}
+\begin{proof}
+Transposing the projection preserves occupied
+squares and the two witnesses for separation.
+A failure of rigidity at either end gives a second
+square with a different excluded letter there.
+Apply Theorem~\ref{thm:tagdensity} and
+Lemma~\ref{lem:tagprofile}. Thus the hypothesis
+gives separation on all occupied squares. Apply
+Lemma~\ref{lem:birchjay}.
+\end{proof}
+
+In particular the smaller family of checks can be
+empty. A single synchronized class repeated on several
+axes need not supply a conflicting square, so this is
+not a proof of the unrestricted bound.

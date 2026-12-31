@@ -1,0 +1,31 @@
+\clearpage
+\section{Conflicting weight requirements force cancellation}\label{app:tagdensity}
+
+\begin{theorem}\label{thm:tagdensity}
+Suppose all projections are thin. Suppose $i,j$ has
+an occupied square opposite $(a,b)$ and $i,k$ one
+opposite $(c,e)$, with $a\ne c$. Then the first
+square reads $k$ and the second reads $j$.
+For a double cover with $4m<5\cdot2^d$ both
+projections are null.
+\end{theorem}
+\begin{proof}
+By the locks, the events $i=a$ and $j=b$ coincide,
+as do $i=c$ and $k=e$. Here these are tag events.
+In the first square the row $i=c$ forces $k=e$.
+Let $x$ be the third letter besides $a,c$. For any
+$z\ne e$ the second square supplies an occurrence with
+$i=x$ and $k=z$. Its letter $y$ at $j$ is not $b$.
+The row $j=y$ also sees $k=e$ from the corner
+$(c,y)$ of the first square. Thus it can see no
+letter at $k$ other than $e,z$. On the corner
+$(x,y)$ the second lock excludes $e$, so this
+corner forces $z$. This proves the reading claim;
+exchange the squares for the other direction.
+Apply Lemma~\ref{lem:tagprofile}.
+\end{proof}
+
+The very conflict that defeats common capped weights
+in Lemma~\ref{lem:tagcomparison} can therefore certify
+aggregate cancellation. The thinness of the other
+projections is used in both parts of the argument.

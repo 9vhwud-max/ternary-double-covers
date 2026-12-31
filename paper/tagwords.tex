@@ -1,0 +1,30 @@
+\clearpage
+\section{A common letter on the four corners}\label{app:tagwords}
+
+We return to pairwise thin lists. Fix an occupied
+square on axes $i,j$, opposite $(a,b)$, and a column
+$l$. Say the column fails separation here if no two
+allowed cells force different letters at $l$.
+
+\begin{lemma}\label{lem:tagwords}
+If separation fails at $l$, there is a letter $t$
+at $l$ that occurs in \emph{each} of the four cells
+of the occupied square.
+\end{lemma}
+\begin{proof}
+If a corner forces a letter, choose this letter for
+$t$. All corners forcing a letter then force $t$.
+If none do, choose any letter occurring in one
+corner. In both cases start at a corner containing
+$t$ and move to a corner in the same row. Some
+letter $g$ is missing in the whole row at $l$,
+by thinness on $i,l$. In particular $g\ne t$.
+If the next corner did not contain $t$, all its
+occurrences would have the unique third letter,
+a contradiction. This reaches the other column.
+Repeat down each column, using thinness on $j,l$.
+\end{proof}
+
+It is essential to start with a forced letter
+\emph{of a corner} if one exists. The isolated cell
+alone need not carry the common letter.

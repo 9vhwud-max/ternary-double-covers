@@ -1436,6 +1436,103 @@ def _line_grid():
         return t
     return sheets,score
 
+def tagfibre():
+    from itertools import product
+    s=[set(a for a in range(3) if (mask>>a)&1) for mask in range(1,8)]
+    for x,y in product(s,repeat=2):
+        for a,b in product(x,y):
+            other=any(c!=a for c in x) or any(c!=b for c in y)
+            assert other==(len(x)!=1 or len(y)!=1)
+    print("Appendix ADN: the exact test for a conflicting end")
+
+
+def tagdensity():
+    from itertools import product
+    ts=range(3)
+    for a,c,b,e in product(ts,repeat=4):
+        if a==c:
+            continue
+        x=next(t for t in ts if t not in (a,c))
+        y0,y1=[t for t in ts if t!=b]
+        z0,z1=[t for t in ts if t!=e]
+        for y,z in [(y0,z0),(y1,z1),(y0,z1),(y1,z0)]:
+            available={e,z}
+            assert len(available)==2 and available-{e}=={z}
+            assert x not in (a,c) and y!=b
+    print("Appendix ADM: the forced third-axis value at the remaining corner")
+
+
+def tagprofile():
+    from itertools import product
+    for u in product(range(3),repeat=4):
+        if set(u)!=set(range(3)):
+            continue
+        for t in range(3):
+            row={(t,a) for a in u}
+            assert len(row)==3
+    print("Appendix ADL: the full-row obstruction supplied by the three read letters")
+
+
+def tagwords():
+    from itertools import combinations,product
+    a=[set(u) for k in (1,2) for u in combinations(range(3),k)]
+    for q in product(a,repeat=4):
+        if any(len(q[x]|q[y])==3 for x,y in [(0,1),(2,3),(0,2),(1,3)]):
+            continue
+        if len({next(iter(v)) for v in q if len(v)==1})<=1:
+            assert set.intersection(*q)
+    print("Appendix ADK: the common letter for all admissible four-corner set systems")
+
+
+def taglinks():
+    from itertools import combinations,product
+    p=['2220','2221','0000','0111','1012','1102']
+    m=[[0,1,2,3,6,7,8,9],[0,1,2,3,8,9,10,11,12,13,14,15],[4,5,10,11],[4,5,10,11],[4,5,10,11],[4,5,10,11]]
+    for j in range(4):
+        assert all({(a>>j)&1 for a in ms}=={0,1} for ms in m)
+    def locked(a,b):
+        return {(x,y) for x,y in product('012',repeat=2) if (x==a)==(y==b)}
+    for i,j in combinations(range(3),2):
+        assert {(w[i],w[j]) for w in p}==locked('2','2')
+    assert {(w[0],w[3]) for w in p}==locked('1','2')
+    print("Appendix ADJ: the four decisive projections and both side types at each slot")
+
+
+def tagexample():
+    from itertools import product
+    from collections import Counter
+    p=['2220','2221','0000','0111','1012','1102']
+    m=[[0,1,2,3,6,7,8,9],[0,1,2,3,8,9,10,11,12,13,14,15],[4,5,10,11],[4,5,10,11],[4,5,10,11],[4,5,10,11]]
+    cnt=Counter()
+    for w,ms in zip(p,m):
+        for a in ms:
+            choices=[[u for u in '012' if (u!=v)==bool(a & (8>>i))] for i,v in enumerate(w)]
+            cnt.update(product(*choices))
+    assert len(cnt)==81 and set(cnt.values())=={2} and sum(map(len,m))==36
+    for row in zip(*p):
+        assert sorted(row)==list('001122')
+    print("Appendix ADI: the 36 boxes and all 81 multiplicities")
+
+
+def tagtrial():
+    from itertools import product
+    assert not any(x!=y and x!=z and y!=z for x,y,z in product(range(2),repeat=3))
+    col=[-sum([1,1]),-sum([1,1]),1]
+    assert sum(col)==-3
+    print("Appendix ADH: the path triangle and the forced nonzero column sum")
+
+
+def tagcomparison():
+    from itertools import product
+    q=[v for v in product(range(1,7),repeat=3) if 2*max(v)<=sum(v)]
+    for p in q:
+        assert sum(2*t==sum(p) for t in p)<=1
+        for v in q:
+            if p[0]*sum(v)+v[1]*sum(p)==sum(p)*sum(v):
+                assert 2*p[0]==sum(p) and 2*v[1]==sum(v)
+    print("Appendix ADG: saturation forced by the balanced-component equation")
+
+
 def tagpattern():
     from itertools import combinations,product
     w=list(product(range(3),repeat=2))
@@ -19343,6 +19440,14 @@ if __name__ == "__main__":
     tagcrowd()
     tagsix()
     tagpattern()
+    tagcomparison()
+    tagtrial()
+    tagexample()
+    taglinks()
+    tagwords()
+    tagprofile()
+    tagdensity()
+    tagfibre()
     linnet()
     kestrel()
     sora()

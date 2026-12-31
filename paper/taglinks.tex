@@ -1,0 +1,27 @@
+\clearpage
+\section{Separation of criteria on a single exact cover}\label{app:taglinks}
+
+\begin{theorem}\label{thm:taglinks}
+The double cover in Lemma~\ref{lem:tagexample}
+passes the balanced six-word test, but passes none of
+the following: the path test, the common positive
+capped weight test, or the good-matrix test on
+all full pairs.
+\end{theorem}
+\begin{proof}
+Number the columns $0,1,2,3$. The table has both side
+types for each of the 24 choices of word and position:
+at each bit some listed mask has zero and another
+has one. Every pair among the first three columns
+has all five cells of $K(2,2)$. The pair $0,3$
+has all five cells of $K(1,2)$. Apply
+Lemma~\ref{lem:tagcomparison} on pairs $0,1$ and
+$0,3$ for the conflicting weights. Apply
+Lemma~\ref{lem:tagtrial} on the first three columns
+and on the pair $0,1$ for the other two tests.
+All columns are full.
+\end{proof}
+
+Thus the new hypothesis is useful on actual lists,
+not just on allowed profiles which might lose cells
+when realized.

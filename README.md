@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[两个方块要求不同权重时，反而能证明抵消](Ternary/TagDensityCost.lean)**：若所有双轴投影都没有满行满列，共用一轴的两个二乘二方块在该轴排除不同字母，则在 $4m<5·2^d$ 时两对混合项都为零。故只需检查[两端都刚性的方块](Ternary/TagFibreRigid.lean)。另有一个 [36 盒的四维实际双覆盖](paper/tagexample.tex)能用平衡六串判据，却同时过不了[原来的三种检验](Ternary/TagLinksSeparation.lean)。
+
 **[只比较满列上的标记串](Ternary/TagCrowdExcess.lean)**：删除 $r$ 个没有用齐三种标记的列后，若至多剩[五种不同的串](Ternary/TagPatternSurplus.lean)，或者每个满列中的每个字母至多对应两种不同的截短串，则精确双覆盖有 $m≥2^d+2^r$。所以当 $m≤2^d$ 时，至少要有六种截短串；恰有六种时，必须在某个满列上有[只出现一次的字母](Ternary/TagSixRare.lean)，不是每个字母各占两种。这里的次数不计串的重复。
 
 **[五格联合抵消与 5/4 门槛](Ternary/CedarjayJoint.lean)**：每个轴对可以有传递矩阵，也可以使用以下结构。若一个标记对的两个取值总是同时出现或同时不出现，则投影至多有五格。在每个外轴上，各格至多使用两种标记，且有两格分别固定为不同的标记。此时[五个格子的联合混合项只由一个整数决定](Ternary/NightfinchNormalize.lean)：要么恒为零，要么 $4m≥5·2^d$。若每对都能使用上述一种检验，双覆盖严格超过 $2^d$。
@@ -103,6 +105,38 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 只需检查两端都刚性的方块（[附录 ADN](paper/tagfibre.tex)）
+
+[交换行列方向](Ternary/TagFibreSwap.lean)后可在任一端使用冲突定理。每个投影都薄时，只要[两端都只能排除一个字母的方块](Ternary/TagFibreRigid.lean)均可分离，双覆盖便严格超过门槛。
+
+## 共同权重的冲突反而迫使抵消（[附录 ADM](paper/tagdensity.tex)）
+
+两个方块共用一轴却排除不同字母时，分别[能读出另一方的第三轴](Ternary/TagDensityWitness.lean)。在各投影都薄、盒数低于 5/4 门槛时，[两对混合项都必然抵消](Ternary/TagDensityCost.lean)。
+
+## 读出一列就能保证所有外列均可分离（[附录 ADL](paper/tagprofile.tex)）
+
+若四格中对某列的三种字母都能各找一格固定该字母，则[任意外列都能分离](Ternary/TagProfileReading.lean)。因此该投影[要么整体抵消，要么强制盒数至少为门槛的 5/4](Ternary/TagProfileCriterion.lean)。
+
+## 不能分离时四格必有共同字母（[附录 ADK](paper/tagwords.tex)）
+
+只要各投影都没有满行满列，就能[沿一行或一列传递字母](Ternary/TagWordsCorner.lean)。如果某外轴无法分离，则[方块的四格在该轴必有同一个字母出现](Ternary/TagWordsCommon.lean)，而非各自任取一个。
+
+## 同一实际覆盖中三种旧检验同时失效（[附录 ADJ](paper/taglinks.tex)）
+
+上述平衡实例的[六个串与四个位置均实际出现两种侧](Ternary/TagLinksCells.lean)。它能应用六串定理，却[过不了路径、共同选权和逐盒矩阵检验](Ternary/TagLinksSeparation.lean)。
+
+## 四维的实际六串实例（[附录 ADI](paper/tagexample.tex)）
+
+[六个标记串与 36 个掩码](Ternary/TagExampleRows.lean)组成一个平衡实例，在 81 个点的覆盖重数都[经 Lean 内核算出恰为二](Ternary/TagExampleExact.lean)，不声称这个实例最优。
+
+## 路径检验和实际侧矩阵也可能失效（[附录 ADH](paper/tagtrial.tex)）
+
+三个投影包含相同的同步五格就能[排除路径检验](Ternary/TagTrialTriangle.lean)。在五格中均能见到两种第二侧时，[逐盒矩阵的列和也会矛盾](Ternary/TagTrialSides.lean)。
+
+## 五个格子迫使两个权重恰为一半（[附录 ADG](paper/tagcomparison.tex)）
+
+只要投影包含同步五格，分量平衡就强迫[两个指定字母都占一半权重](Ternary/TagComparisonBalance.lean)。两个投影若在同一轴指定不同字母，[无法共同选权](Ternary/TagComparisonConflict.lean)。
 
 ## 至多五种截短串也有指数盈余（[附录 ADF](paper/tagpattern.tex)）
 
@@ -4385,7 +4419,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19212 个声明的公理依赖。16203 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，669 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1362 个仅用 `propext`，12 个仅用 `Quot.sound`，705 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19260 个声明的公理依赖。16233 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，674 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1374 个仅用 `propext`，12 个仅用 `Quot.sound`，706 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4412,6 +4446,22 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ADN](paper/tagfibre.tex) verifies [reversal of the projection](Ternary/TagFibreSwap.lean) and [the two rigid ends criterion](Ternary/TagFibreRigid.lean).
+
+[Appendix ADM](paper/tagdensity.tex) finds [the three reading corners](Ternary/TagDensityWitness.lean) and [forces cancellation below five quarters](Ternary/TagDensityCost.lean).
+
+[Appendix ADL](paper/tagprofile.tex) proves [separation from three forced letters](Ternary/TagProfileReading.lean) and [the resulting criterion](Ternary/TagProfileCriterion.lean).
+
+[Appendix ADK](paper/tagwords.tex) proves [a one-step implication](Ternary/TagWordsCorner.lean) and [the common-letter lemma](Ternary/TagWordsCommon.lean).
+
+[Appendix ADJ](paper/taglinks.tex) checks [all the actual cells](Ternary/TagLinksCells.lean) and [the simultaneous failure of the earlier tests](Ternary/TagLinksSeparation.lean).
+
+[Appendix ADI](paper/tagexample.tex) defines [the mask table](Ternary/TagExampleRows.lean) and [checks the full cover in the kernel](Ternary/TagExampleExact.lean).
+
+[Appendix ADH](paper/tagtrial.tex) rules out [a triangle of paths](Ternary/TagTrialTriangle.lean) and [a matrix using actual sides](Ternary/TagTrialSides.lean).
+
+[Appendix ADG](paper/tagcomparison.tex) calculates [the balance equation](Ternary/TagComparisonBalance.lean) and [the obstruction on a shared axis](Ternary/TagComparisonConflict.lean).
 
 [Appendix ADF](paper/tagpattern.tex) proves [stability with five slots](Ternary/TagPatternFive.lean) and [the surplus and escape statements](Ternary/TagPatternSurplus.lean).
 

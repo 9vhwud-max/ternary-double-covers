@@ -136,6 +136,11 @@ remain per fixed letter at every full column, then
 $m\ge 2^d+2^r$ for a double cover
 (Theorems~\ref{thm:tagpattern} and~\ref{thm:tagcrowd}).
 This includes six slots balanced on the full columns.
+The example in Theorem~\ref{thm:taglinks} distinguishes
+this criterion from three earlier tests on a single
+exact cover. In a list with no full row or column in
+any projection, conflicting demands on one weight
+force separation instead (Theorem~\ref{thm:tagdensity}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2252,6 +2257,14 @@ Appendix~\ref{app:taglift} lifts any hereditary strict bound to an exponential s
 Appendix~\ref{app:tagcrowd} forces three different core words to meet at one letter of a full column.
 Appendix~\ref{app:tagsix} forces a uniquely occurring letter in every six-slot description of a small core.
 Appendix~\ref{app:tagpattern} removes the nonfull columns from the five-word test and adds the exponential bonus.
+Appendix~\ref{app:tagcomparison} shows that five specified cells force saturation of both distinguished weights.
+Appendix~\ref{app:tagtrial} gives obstructions to both routing and the side-sensitive matrix test.
+Appendix~\ref{app:tagexample} gives an explicit four-dimensional double cover using six balanced words.
+Appendix~\ref{app:taglinks} separates the balanced-atlas criterion from three earlier tests on one exact list.
+Appendix~\ref{app:tagwords} propagates a single exterior tag through the square when separation fails.
+Appendix~\ref{app:tagprofile} uses one column read by the square to certify separation everywhere.
+Appendix~\ref{app:tagdensity} turns incompatible excluded letters into a positive cancellation criterion.
+Appendix~\ref{app:tagfibre} reduces the separation checks to squares with two rigid ends.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -2660,5 +2673,13 @@ Appendix~\ref{app:tagpattern} removes the nonfull columns from the five-word tes
 \input{tagcrowd.tex}
 \input{tagsix.tex}
 \input{tagpattern.tex}
+\input{tagcomparison.tex}
+\input{tagtrial.tex}
+\input{tagexample.tex}
+\input{taglinks.tex}
+\input{tagwords.tex}
+\input{tagprofile.tex}
+\input{tagdensity.tex}
+\input{tagfibre.tex}
 \input{verification.tex}
 \end{document}

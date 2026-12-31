@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16203
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16233
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3030,8 +3030,26 @@ jobs:
           grep -Fxq "'Ternary.TagPattern.hereditary' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.TagRemoval.two' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TagRemoval.card' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19212
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19212
+          grep -Fxq "'Ternary.TagDensity.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagDensity.fixed_row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagExample.count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagExample.cover' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagExample.belongs' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TagExample.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagExample.tags' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TagExample.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TagExample.balanced' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TagFibre.transpose' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagFibre.reflect' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagFibre.reverse_sep' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagLinks.profile' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TagProfile.opposite' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagTrial.path' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagTrial.triangle' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagWords.sees' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TagWords.same_third' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 19260
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19260
 
   independent-checks:
     runs-on: ubuntu-latest

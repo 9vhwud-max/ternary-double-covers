@@ -856,10 +856,26 @@ import Ternary.TagLiftInduction
 import Ternary.TagCrowdThree
 import Ternary.TagSixRare
 import Ternary.TagPatternSurplus
+import Ternary.TagComparisonConflict
+import Ternary.TagTrialSides
+import Ternary.TagExampleExact
+import Ternary.TagLinksSeparation
+import Ternary.TagWordsCommon
+import Ternary.TagProfileCriterion
+import Ternary.TagDensityCost
+import Ternary.TagFibreRigid
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TagFibre.strict`: the exact test for a conflicting end
+* `Ternary.TagDensity.neutral`: the forced third-axis value at the remaining corner
+* `Ternary.TagProfile.stable`: the full-row obstruction supplied by the three read letters
+* `Ternary.TagWords.common`: the common letter for all admissible four-corner set systems
+* `Ternary.TagLinks.separation`: the four decisive projections and both side types at each slot
+* `Ternary.TagExample.certificate`: the 36 boxes and all 81 multiplicities
+* `Ternary.TagTrial.impossible`: the path triangle and the forced nonzero column sum
+* `Ternary.TagComparison.uniform`: saturation forced by the balanced-component equation
 * `Ternary.TagPattern.escapes`: the five-slot escape property on a nine-word alphabet
 * `Ternary.TagSix.unique`: all possible occupancy profiles in a full six-slot column
 * `Ternary.TagCrowd.three`: the exponential bonus including the empty selection
