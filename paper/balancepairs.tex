@@ -1,0 +1,28 @@
+\clearpage
+\section{Five extra units at the upper face}\label{app:balancepairs}
+
+Let $L=\sum_{s,y}R_s(Z_{A_s}y)$ and
+$H=\sum_{s,y}R_s(U_{A_s}y)$.
+
+\begin{lemma}\label{lem:balancepairs}
+Under the hypotheses of Lemma~\ref{lem:balanceend},
+$L+H=16m$ and $H\ge6T+5$. If the total frozen
+eight-entry cost is at least $10T$ at every
+physical assignment on $E$, then $L\ge10T$.
+\end{lemma}
+\begin{proof}
+Reflect $R_s$ on $A_s$ and sum over the cube.
+The unrestricted mass is $8m$ by the triple sum,
+giving the equality. Every $R_s$ has floor one.
+In each upper table retain the actual entry at
+$o_s(e)$: it is unchanged since all selected bits
+are already one. These six entries at a common
+physical point sum to at least eleven by the
+three-dimensional double-cover bound. The other
+entries contribute at least $6(T-1)$. This proves
+the additional five units. Finally average the
+frozen costs over the samples avoiding $e$ on $E$.
+Lemma~\ref{lem:balancefloor} gives $L$ as that
+average, since freezing and summing the triple
+commute.
+\end{proof}

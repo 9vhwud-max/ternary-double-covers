@@ -1,0 +1,33 @@
+\clearpage
+\section{Two balanced columns among arbitrary others}\label{app:balanceexterior}
+
+The next argument works on an exact six-slot
+system $W,g$ with all three letters present in
+each column. The slots may be repeated or empty.
+Put $T=2^d$ and $m=\sum_{s,y}g_s(y)$. We will
+exclude both a link between two singleton letters
+and a nonzero square interaction on two balanced
+columns when $m\le T$. Unlike the earlier separate
+arguments, this permits all column profiles in
+the \emph{same} array.
+
+\begin{lemma}\label{lem:balanceexterior}
+Take two balanced columns $i,j$. Either their
+projection avoids a permutation, or it consists
+of a fully occupied two-by-two square, with one
+slot in each cell, and two slots at the opposite
+cell. For any missing pair $(a,b)$ there are
+exactly two slots outside row $a$ and column $b$.
+\end{lemma}
+\begin{proof}
+Replace all other columns by balanced ones. This
+does not change the projection, so the dichotomy
+and the count from Appendix~\ref{app:tagpairs}
+apply. In the square case each occupied row of the
+square and each occupied column of the square
+already accounts for both its slots. The two
+remaining slots must occupy the opposite cell.
+\end{proof}
+
+Only the pattern of labels is transported here,
+not the multiplicity tables.

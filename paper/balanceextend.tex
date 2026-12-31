@@ -1,0 +1,30 @@
+\clearpage
+\section{A finite price obstruction independent of dimension}\label{app:balanceextend}
+
+\begin{theorem}\label{thm:balanceextend}
+Suppose $m\le T$ and the system has a locked
+triple with label triples $w_s$ and signs
+$\sigma_s$. There must exist six nonnegative
+integer grids on $\{0,1\}^3$ satisfying
+\[
+ \begin{split}
+ \sum_s M_s &\le 9T,\\
+ \sigma_s\sum_b\epsilon(b) F_s(b)&\ge T
+     \qquad\text{for each slot $s$},\\
+ 2\sum_s F_s(b(w_s,x))&\ge3T
+     \qquad\text{for each ternary triple $x$}.
+ \end{split}
+\]
+\end{theorem}
+\begin{proof}
+Use the frozen system in
+Theorem~\ref{thm:balanceequality}.
+Lemma~\ref{lem:balancerigid} gives the grids
+with the required signs. For the last inequality
+apply Lemma~\ref{lem:balancematch} without
+changing the system.
+\end{proof}
+
+The number of inequalities and unknowns no longer
+depends on the original dimension. The next four
+certificates work at every positive scale $T$.

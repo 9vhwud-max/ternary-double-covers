@@ -1,0 +1,39 @@
+\clearpage
+\section{Simultaneous exclusion of links and active balanced squares}\label{app:priceorder}
+
+\begin{theorem}\label{thm:priceorder}
+Let $W$ be a six-slot array with every column
+using all three letters and $g$ an exact system.
+If $m\le2^d$, the following hold simultaneously.
+\begin{enumerate}
+\item For each slot, its Boolean table has zero
+mixed difference between any distinct coordinates
+where its label occurs only once.
+\item Every pair of distinct balanced columns is
+silent. The total table $\sum_s g_s(y)$ has zero
+mixed difference on each such pair.
+\end{enumerate}
+No condition is imposed on the mixture of
+column profiles.
+\end{theorem}
+\begin{proof}
+A failure in the first assertion gives a link.
+The four single slots and the additional double
+cell force movement as in Appendix~\ref{app:tagmap}.
+This gives a locked triple with the orientation of
+Lemma~\ref{lem:priceweights} and layout of
+Lemma~\ref{lem:pricecorners}, contradicting
+Theorem~\ref{thm:balancefinal}.
+
+For the second assertion nonsilence forces a
+locked triple by Lemma~\ref{lem:balancedual}.
+Apply Lemmas~\ref{lem:priceweights}
+and~\ref{lem:pricelattice} and the same price
+contradiction. The aggregate cancellation now
+follows from Lemma~\ref{lem:balancepolar}.
+\end{proof}
+
+The result does not exclude mixed differences
+between a singleton endpoint and a balanced
+column. Thus it is a structural theorem about
+small systems, not yet a proof of the conjecture.

@@ -1,0 +1,31 @@
+\clearpage
+\section{The local test for square cancellation}\label{app:balancepolar}
+
+At a common physical point $x$ write
+$Y_s(x)=\Delta_j\Delta_i g_s(o_s(x))$.
+Call the pair \emph{silent} if for every occupied
+square of Lemma~\ref{lem:balanceexterior} the
+opposite pair $u,v$ satisfies $Y_u+Y_v=0$
+identically.
+
+\begin{lemma}\label{lem:balancepolar}
+If $i,j$ are balanced, the four single slots in a
+square obey $Y_s+Y_u+Y_v=0$. If the pair of columns
+is silent then
+$\Delta_j\Delta_i\sum_s g_s(y)=0$ at every
+common Boolean input $y$.
+\end{lemma}
+\begin{proof}
+Contrast the letters of the single cell against
+those of the opposite cell. Only these three slots
+survive and all have the same sign. In a silent
+square every single difference vanishes, and the
+sum for the two opposite slots transfers to a
+common input by Lemma~\ref{lem:tagsplit}. In the
+missing permutation case the pairwise transfer in
+Lemma~\ref{lem:tagmass} needs only the two-slot
+counts of Lemma~\ref{lem:balanceexterior}.
+\end{proof}
+
+Silence does not assert that the two opposite
+slots have individually vanishing differences.

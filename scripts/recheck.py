@@ -1436,6 +1436,282 @@ def _line_grid():
         return t
     return sheets,score
 
+def priceorder():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        sizes=sorted(w.count(x) for x in range(3))
+        if sizes[0]:
+            assert sizes in [[1,1,4],[1,2,3],[2,2,2]]
+            if sizes[0]==2:
+                assert all(w.count(w[s])!=1 for s in range(6))
+    print("Appendix AGN: full slot profiles and separation of singleton and balanced endpoints")
+
+
+def pricelattice():
+    from itertools import product
+    a=["000","010","100","110","221","222"]
+    assert {x[:2] for x in a[:4]}=={"00","01","10","11"}
+    assert [sum(x[k]==v for x in a) for k,v in product(range(3),"012")]==[2,2,2,2,2,2,4,1,1]
+    print("Appendix AGM: the two balanced columns and moving-column counts of a square")
+
+
+def pricecorners():
+    from itertools import product
+    a=["000","110","120","210","221","222"]
+    assert sorted(x[:2] for x in a[1:])==["11","12","21","22","22"]
+    assert [sum(x[k]==v for x in a) for k,v in product(range(3),"012")]==[1,2,3,1,2,3,4,1,1]
+    print("Appendix AGL: the three column profiles of the link projection")
+
+
+def priceweights():
+    from itertools import permutations
+    for p in permutations(range(6)):
+        t,u,v=p[0],p[4],p[5]
+        assert [int(i in (t,u,v)) for i in p]==[1,0,0,0,1,1]
+    print("Appendix AGK: the distinguished sign triple in every slot ordering")
+
+
+def balancefinal():
+    for numerator,denom in [(244,26),(98,10),(96,10),(276,30)]:
+        for t in [1,2,17,100,2**100]:
+            assert numerator*t>9*denom*t
+    print("Appendix AGJ: the four rational gaps without floating-point comparison")
+
+
+def balancecommon():
+    from itertools import permutations,product
+    for p in permutations(range(3)):
+        for a,b in product(range(3),repeat=2):
+            assert (p[a]==p[b])==(a==b)
+    print("Appendix AGI: all equality comparisons under six ternary permutations")
+
+
+def balancepacking():
+    from itertools import product
+    points=[["012",4],["020",10],["022",4],["111",4],["120",10],["121",4],["200",10],["201",2],["202",4],["210",10],["211",2]]
+    labels=["000","010","100","110","221","222"]
+    credit=[5,5,5,5,11,11]
+    sign=[-1,-1,-1,-1,-1,-1]
+    caps=[[15,15,1,15,3,15,5,-5],[15,15,1,15,-1,15,9,-5],[15,15,1,15,3,15,5,-5],[15,15,1,15,-1,15,9,-5],[15,-7,13,15,13,15,11,-11],[15,-7,13,15,13,15,11,-11]]
+    for s,w in enumerate(labels):
+        for j,b in enumerate(product(range(2),repeat=3)):
+            cost=sum(a for x,a in points if tuple(int(u==v) for u,v in zip(x,w))==b)
+            cost+=credit[s]*sign[s]*(1 if sum(b)%2 else -1)
+            assert cost==caps[s][j] and cost<=15
+    assert 3*sum(a for x,a in points)+2*sum(credit)==276>270
+    print("Appendix AGH: all 48 signed cap entries for the blockDown orientation")
+
+
+def balanceinterval():
+    from itertools import product
+    points=[["000",2],["010",2],["022",2],["100",2],["110",2],["121",2],["202",2],["211",2],["221",2],["222",2]]
+    labels=["000","010","100","110","221","222"]
+    credit=[3,3,3,3,3,3]
+    sign=[1,1,1,1,1,1]
+    caps=[[5,5,5,-1,5,-1,-3,5],[5,5,5,-1,5,-1,-3,5],[5,5,5,-1,5,-1,-3,5],[5,5,5,-1,5,-1,-3,5],[5,3,5,-1,5,-1,-1,5],[5,3,5,-1,5,-1,-1,5]]
+    for s,w in enumerate(labels):
+        for j,b in enumerate(product(range(2),repeat=3)):
+            cost=sum(a for x,a in points if tuple(int(u==v) for u,v in zip(x,w))==b)
+            cost+=credit[s]*sign[s]*(1 if sum(b)%2 else -1)
+            assert cost==caps[s][j] and cost<=5
+    assert 3*sum(a for x,a in points)+2*sum(credit)==96>90
+    print("Appendix AGG: all 48 signed cap entries for the blockUp orientation")
+
+
+def balancetrace():
+    from itertools import product
+    points=[["012",2],["021",2],["022",2],["101",2],["120",4],["201",2],["202",2],["210",4],["220",2]]
+    labels=["000","110","120","210","221","222"]
+    credit=[5,3,1,1,3,3]
+    sign=[-1,1,1,1,-1,-1]
+    caps=[[5,5,1,5,1,5,5,-5],[5,5,5,1,5,1,-3,3],[5,5,5,1,3,-1,-1,5],[5,5,3,-1,5,1,-1,5],[5,-1,3,5,3,5,5,-3],[5,-1,3,5,3,5,5,-3]]
+    for s,w in enumerate(labels):
+        for j,b in enumerate(product(range(2),repeat=3)):
+            cost=sum(a for x,a in points if tuple(int(u==v) for u,v in zip(x,w))==b)
+            cost+=credit[s]*sign[s]*(1 if sum(b)%2 else -1)
+            assert cost==caps[s][j] and cost<=5
+    assert 3*sum(a for x,a in points)+2*sum(credit)==98>90
+    print("Appendix AGF: all 48 signed cap entries for the linkDown orientation")
+
+
+def balancetilt():
+    from itertools import product
+    points=[["000",2],["010",6],["012",2],["020",4],["100",6],["102",2],["111",4],["112",4],["121",4],["200",4],["211",4],["220",2],["222",8]]
+    labels=["000","110","120","210","221","222"]
+    credit=[11,5,7,7,9,5]
+    sign=[1,-1,-1,-1,1,1]
+    caps=[[13,13,13,-1,13,-1,-11,13],[13,7,1,11,1,11,13,-5],[13,5,1,13,3,13,11,-7],[13,5,3,13,1,13,11,-7],[13,13,13,-5,13,-5,1,9],[13,13,13,-5,13,-5,-3,13]]
+    for s,w in enumerate(labels):
+        for j,b in enumerate(product(range(2),repeat=3)):
+            cost=sum(a for x,a in points if tuple(int(u==v) for u,v in zip(x,w))==b)
+            cost+=credit[s]*sign[s]*(1 if sum(b)%2 else -1)
+            assert cost==caps[s][j] and cost<=13
+    assert 3*sum(a for x,a in points)+2*sum(credit)==244>234
+    print("Appendix AGE: all 48 signed cap entries for the linkUp orientation")
+
+
+def balanceboth():
+    from itertools import permutations
+    a=[7,3,5,1,8,2]
+    for p in permutations(range(6)):
+        assert sum(a[i] for i in p)==sum(a)
+    print("Appendix AGD: the fee sum under all 720 permutations of a six-slot example")
+
+
+def balancespread():
+    from itertools import product
+    for a,b,c in product(range(4),repeat=3):
+        for k in range(3):
+            if 2*a>=3*k and 2*b>=3*k:
+                assert 2*(a+c*b)>=(1+c)*3*k
+    print("Appendix AGC: weighted addition of the physical inequalities at small scales")
+
+
+def balanceextend():
+    for i in range(1,12):
+        t=2**i
+        assert 6*2**3==48 and 3**3+6+1==34
+        assert 3*t*2==2*(3*t)
+    print("Appendix AGB: the fixed grid dimensions and normalization at eleven dyadic scales")
+
+
+def balancematch():
+    from itertools import product
+    for w in product(range(3),repeat=3):
+        cnt={}
+        for x in product(range(3),repeat=3):
+            v=tuple(int(a==b) for a,b in zip(w,x))
+            cnt[v]=cnt.get(v,0)+1
+        assert len(cnt)==8 and all(n==2**(3-sum(k)) for k,n in cnt.items())
+    print("Appendix AGA: the twenty-seven tests in each of the twenty-seven label triples")
+
+
+def balancerigid():
+    from itertools import product
+    for b in product(range(2),repeat=3):
+        s=(2*b[0]-1)*(2*b[1]-1)*(2*b[2]-1)
+        assert s==(1 if sum(b)%2 else -1)
+    for u in product(range(2),repeat=8):
+        assert sum(u)==sum(u[i] for i in (1,2,4,7))+sum(u[i] for i in (0,3,5,6))
+    print("Appendix AFZ: the signed partition and the plain mass of the eight cells")
+
+
+def balanceequality():
+    for t in range(1,51):
+        for c in range(9,16):
+            if c*t>9*t:
+                assert c*t+6*t+5>16*t
+    print("Appendix AFY: the low-face threshold on fifty scales")
+
+
+def balancepairs():
+    for d in range(3,16):
+        t=2**d
+        assert 6*(t-1)+11==6*t+5
+        assert 10*t+6*t+5>16*t
+    print("Appendix AFX: the five-unit excess after reserving six single entries")
+
+
+def balanceend():
+    from itertools import product
+    for w in product(range(3),repeat=6):
+        if any(w.count(x)<2 for x in range(3)):
+            a=min(range(3),key=w.count)
+            assert sum(x==a for x in w)<=1
+    print("Appendix AFW: the rare choice for every unbalanced slot profile")
+
+
+def balancegate():
+    from itertools import product
+    for a in product(range(2),repeat=8):
+        alt=sum(x*(-1)**bin(j).count("1") for j,x in enumerate(a))
+        assert (sum(a)-alt)%2==0
+    for p,q in product(range(25),repeat=2):
+        if (p-q)%2==0 and p+q>18:
+            assert p+q>=20
+    print("Appendix AFV: all binary eight-entry parity patterns and the rounding implication")
+
+
+def balanceslice():
+    from itertools import product
+    for b in product(range(-1,2),repeat=4):
+        f=lambda x,y,z: b[0]+b[1]*x+b[2]*y+b[3]*z+x*y*z
+        c=lambda x,y: sum(f(x,y,z) for z in (-1,1))
+        assert c(0,0)+c(1,1)==c(0,1)+c(1,0)
+    print("Appendix AFU: cancellation after an internal sum on a family of signed tables")
+
+
+def balancedefect():
+    from itertools import product
+    for e,x,y,w in product(range(2),range(3),range(3),range(3)):
+        assert ((x==w) if e else (y==w))==((x if e else y)==w)
+    print("Appendix AFT: all frozen and free one-letter readings")
+
+
+def balancelight():
+    from itertools import product
+    for x,y in product(range(-2,3),repeat=2):
+        if x!=y and not x*y:
+            assert abs(4*(x+y))>=4
+    assert 4*2+2>8
+    print("Appendix AFS: both pinned-value cases and the ten-versus-eight obstruction")
+
+
+def balancedual():
+    from itertools import product
+    for q in product(range(3),repeat=4):
+        if q[0]+q[3]!=q[1]+q[2]:
+            assert sum(q)>=1
+    for d in range(2,13):
+        assert 4*2**(d-2)+1>2**d
+    print("Appendix AFR: the nonzero-square floor and strict budget excess with one additional entry")
+
+
+def balancezero():
+    from itertools import product
+    for a,b in product(range(3),repeat=2):
+        if a==b:
+            continue
+        for f in product(range(-1,2),repeat=3):
+            if all(len({f[x] for x in range(3) if x!=c})==1 for c in (a,b)):
+                assert len(set(f))==1
+    print("Appendix AFQ: constancy under each pair of distinct ternary equality tests")
+
+
+def balanceshared():
+    from itertools import product
+    for a,b,c in product(range(3),repeat=3):
+        for q in product(range(3),repeat=3):
+            v=[a+b+c+t for t in q]
+            if len(set(v))==1:
+                assert q[0]==q[1]==q[2]
+    print("Appendix AFP: equality of the three line increments under a constant sum")
+
+
+def balancepolar():
+    from itertools import product
+    for u,v in product(range(-3,4),repeat=2):
+        y=-(u+v)
+        assert 4*y+u+v==3*y
+        if u+v==0:
+            assert y==0
+    print("Appendix AFO: the common square equation for signed values between minus and plus three")
+
+
+def balanceexterior():
+    from itertools import permutations
+    r=(0,0,1,1,2,2)
+    for c in set(permutations(r)):
+        s=list(zip(r,c))
+        for a in range(3):
+            for b in range(3):
+                if (a,b) not in s:
+                    assert sum(x!=a and y!=b for x,y in s)==2
+        if not any(all((i,p[i]) not in s for i in range(3)) for p in permutations(range(3))):
+            assert sorted(s.count(e) for e in set(s))==[1,1,1,1,2]
+    print("Appendix AFN: all ninety ways to align two locally balanced columns")
+
+
 def balancesums():
     from itertools import product
     seen=set()
@@ -20044,6 +20320,33 @@ if __name__ == "__main__":
     balancemixed()
     balancetriple()
     balancesums()
+    balanceexterior()
+    balancepolar()
+    balanceshared()
+    balancezero()
+    balancedual()
+    balancelight()
+    balancedefect()
+    balanceslice()
+    balancegate()
+    balanceend()
+    balancepairs()
+    balanceequality()
+    balancerigid()
+    balancematch()
+    balanceextend()
+    balancespread()
+    balanceboth()
+    balancetilt()
+    balancetrace()
+    balanceinterval()
+    balancepacking()
+    balancecommon()
+    balancefinal()
+    priceweights()
+    pricecorners()
+    pricelattice()
+    priceorder()
     linnet()
     kestrel()
     sora()

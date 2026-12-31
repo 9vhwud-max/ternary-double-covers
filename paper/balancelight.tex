@@ -1,0 +1,28 @@
+\clearpage
+\section{Balanced pairs outside a locked triple}\label{app:balancelight}
+
+\begin{theorem}\label{thm:balancelight}
+Let $(i,j,\ell)$ be a locked triple as in
+Lemma~\ref{lem:balancedual} or the link construction.
+If $m\le T$, every balanced pair of distinct
+coordinates disjoint from the triple is silent.
+\end{theorem}
+\begin{proof}
+Otherwise obtain a second moving square.
+Its moving coordinate cannot equal $i$ or $j$:
+a moving column has two singleton letters, unlike
+these endpoints. If it lies outside the triple,
+Theorem~\ref{thm:tagcritical} contradicts the
+budget. Thus the only possible change occurs
+at $\ell$. Every single-slot square difference
+is determined by that one reading. For each
+such slot the two-value estimate in
+Theorem~\ref{thm:taggeometry} charges at least
+$2T/8$: if both differences are nonzero, charge
+the ordinary square; otherwise the nonzero value
+gives a difference of magnitude at least four
+after summing the first triple. The latter table
+has floor one, so its average is at least two.
+Each of the other two slots still costs $T/8$.
+This would require $8m\ge10T$.
+\end{proof}

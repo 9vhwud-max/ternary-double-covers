@@ -1,0 +1,29 @@
+\clearpage
+\section{Affineness after summing the eight entries}\label{app:balanceslice}
+
+Let $D=\{i,j,\ell\}$ be a locked triple. Freeze
+an exterior set $E$ leaving only balanced columns
+outside $D\cup E$. Let $C_s(y)$ be the sum of the
+eight entries of $h_s$ obtained by varying $D$.
+All three bits in $D$ are still present in the
+argument of $C_s$ but are ignored.
+
+\begin{lemma}\label{lem:balanceslice}
+If $m\le T$, then $P(y)=\sum_s C_s(y)$ is affine
+on the entire Boolean cube for each fixed exterior
+physical point.
+\end{lemma}
+\begin{proof}
+The sum over the triple commutes with the sum over
+slots. For two bits outside $D\cup E$ the mixed
+difference of $\sum_s h_s$ vanishes by
+Theorem~\ref{thm:balancelight} and
+Lemmas~\ref{lem:balancedefect} and~\ref{lem:balancepolar}.
+Such differences commute with summation on $D$.
+If either bit is in $D$ or $E$, the resulting
+table ignores it.
+\end{proof}
+
+Only the sum of the six Boolean tables has been
+shown affine. It would be stronger to assume the
+six tables separately affine.

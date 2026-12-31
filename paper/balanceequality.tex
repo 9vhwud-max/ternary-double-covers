@@ -1,0 +1,28 @@
+\clearpage
+\section{A cheap face with only three exceptional axes}\label{app:balanceequality}
+
+\begin{theorem}\label{thm:balanceequality}
+For any locked triple in a system with $m\le T$,
+one can freeze all unbalanced exterior columns at
+a single physical assignment so that
+\[
+ \sum_{s,y} C_s(y)\le9T.
+\]
+The new system can be given balanced labels on
+every column outside the triple, preserving
+exactness and the original three labels in each
+slot.
+\end{theorem}
+\begin{proof}
+If no such assignment exists, then every frozen
+cost exceeds $9T$ and hence is at least $10T$ by
+Lemma~\ref{lem:balancegate}. By
+Lemma~\ref{lem:balancepairs} this would imply
+$16m\ge16T+5$, a contradiction. Replace the
+frozen labels as in Lemma~\ref{lem:balanceweight};
+the frozen tables ignore them.
+\end{proof}
+
+The inequality is about the sum over all Boolean
+inputs of the eight-entry costs. In particular
+its normalization uses $2^d$ and not $2^{d-3}$.

@@ -1,0 +1,30 @@
+\clearpage
+\section{Compressing each table to eight nonnegative entries}\label{app:balancerigid}
+
+Use the cheap frozen system $h$ of
+Theorem~\ref{thm:balanceequality}. In the order
+$i,j,\ell$, write
+\[
+ F_s(b)=\sum_y h_s(y_{D\gets b}),\qquad
+ \epsilon(b)=\prod_{k=1}^3(2b_k-1)
+ \quad (b\in\{0,1\}^3).
+\]
+Here $y_{D\gets b}$ edits the indicated three
+bits of $y$. The original values of those bits
+are still counted.
+
+\begin{lemma}\label{lem:balancerigid}
+The mass $M_s=\sum_b F_s(b)$ equals $\sum_y C_s(y)$.
+If the locked third difference of slot $s$ has
+sign $\sigma_s\in\{1,-1\}$, then
+\[
+ \sigma_s\sum_b\epsilon(b)F_s(b)\ge T.
+\]
+\end{lemma}
+\begin{proof}
+Exchange the sums over $y$ and $b$. Without signs
+the inner sum is $C_s(y)$. With signs it is the
+third difference at $y$, whose magnitude is at
+least one by integrality. The sign is constant
+and survives freezing by disjointness.
+\end{proof}

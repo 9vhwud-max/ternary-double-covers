@@ -1,0 +1,27 @@
+\clearpage
+\section{An active balanced square gives a locked triple}\label{app:balancedual}
+
+\begin{lemma}\label{lem:balancedual}
+If $m\le T$, distinct balanced columns failing
+silence produce a triple $(i,j,\ell)$ with a
+nonzero constant third difference for every slot.
+The first two columns have at most one singleton
+letter each and the last has two.
+\end{lemma}
+\begin{proof}
+Some physical reading has $Y_u+Y_v\ne0$.
+If the common single value never moves, then
+it is everywhere nonzero. Each single slot costs
+at least $T/4$ by the four-entry difference test.
+At least one of $u,v$ also has a positive entry,
+contradicting $m\le T$. There is therefore a
+moving coordinate. Apply
+Lemmas~\ref{lem:balanceshared} and~\ref{lem:balancezero}.
+The two original columns have no singleton
+letters. The moving column has counts $(4,1,1)$.
+\end{proof}
+
+We will use the same notion of a locked triple
+for a moving link and a moving square. The actual
+sign patterns will matter only at the finite
+price test.

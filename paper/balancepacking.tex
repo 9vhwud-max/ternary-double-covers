@@ -1,0 +1,38 @@
+\clearpage
+\section{A negative square certificate}\label{app:balancepacking}
+
+\begin{lemma}\label{lem:balancepacking}
+Pattern $K$ with orientation $-$ violates
+the nine-unit budget.
+\end{lemma}
+\begin{proof}
+Use $Q=15$ and $k=(5,5,5,5,11,11)$. In the
+notation $x:\lambda_x$, use the weights
+\[
+ \begin{gathered}
+ 012:4\quad 020:10\quad 022:4\quad 111:4\quad 120:10 \\
+ 121:4\quad 200:10\quad 201:2\quad 202:4\quad 210:10 \\
+ 211:2
+ \end{gathered}
+\]
+The left sides of the eight cap checks in
+Appendix~\ref{app:balancespread} are as follows,
+in increasing binary order within each slot:
+\[
+\begin{array}{c|rrrrrrrr}
+s &000&001&010&011&100&101&110&111\\ \hline
+0&15&15&1&15&3&15&5&-5\\
+1&15&15&1&15&-1&15&9&-5\\
+2&15&15&1&15&3&15&5&-5\\
+3&15&15&1&15&-1&15&9&-5\\
+4&15&-7&13&15&13&15&11&-11\\
+5&15&-7&13&15&13&15&11&-11
+\end{array}
+\]
+All entries are at most $15$. The weight sum is
+$64$ and the six credits sum to $42$. Thus
+\[
+ 3\cdot64+2\cdot42=276>270=18\cdot15.
+\]
+Apply Lemma~\ref{lem:balancespread}.
+\end{proof}

@@ -1,0 +1,26 @@
+\clearpage
+\section{Freezing the exterior without changing labels}\label{app:balancedefect}
+
+For a set $E$ and a physical point $x$ let
+$h_s(y)=g_s([o_s(x),y]_E)$ as in
+Lemma~\ref{lem:balanceweight}. Now keep the
+original labels, including on $E$.
+
+\begin{lemma}\label{lem:balancedefect}
+The system $W,h$ is exact. A silent pair outside
+$E$ remains silent. The sum of the six new tables
+ignores every input bit of $E$.
+\end{lemma}
+\begin{proof}
+At physical point $z$ this system gives the old
+readings at $[x,z]_E$. For axes outside $E$ the
+Boolean edits commute with mixing the inputs, so
+the same substitution applies to the mixed
+differences. The projection of the pair is
+unchanged. Inside $E$, no table uses the varying
+argument.
+\end{proof}
+
+This version of freezing retains the original
+slot description for all mixed differences that
+will still be needed.

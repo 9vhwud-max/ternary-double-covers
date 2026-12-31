@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16408
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 16505
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3097,8 +3097,33 @@ jobs:
           grep -Fxq "'Ternary.BalanceWeight.balanced' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.BalanceWeight.aligned' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.BalanceWeight.preserved' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 19484
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19484
+          grep -Fxq "'Ternary.BalanceBoth.lookup' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceCommon.colors' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceCommon.preserve' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.reads' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.exact_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.edit' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.value_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.silent_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceDefect.zero' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceEnd.solo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceEquality.outside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceExtend.direct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceExterior.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceExterior.second' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.BalanceExterior.occupied' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceGate.cost_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceGate.third_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceGate.locked_faces' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceMatch.original' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceMatch.read_three' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceMatch.transform' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalancePairs.unchanged' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceSlice.frozen' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.BalanceZero.exclusive' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 19606
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 19606
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1,0 +1,31 @@
+\clearpage
+\section{A certificate by nonnegative point weights}\label{app:balancespread}
+
+\begin{lemma}\label{lem:balancespread}
+Assign integer weights $\lambda_x\ge0$ to physical
+points and write $L=\sum_x\lambda_x$. Suppose
+that for a positive integer $Q$ and nonnegative
+integers $k_s$, every slot satisfies
+\[
+ \sum_x\lambda_x F_s(b(w_s,x))+k_s T\le Q M_s.
+\]
+If $3L+2\sum_s k_s>18Q$, the grid system of
+Theorem~\ref{thm:balanceextend} is impossible.
+\end{lemma}
+\begin{proof}
+Twice the sum of the point charges is at least
+$3LT$ by the physical tests. Summing the slot
+caps and using the budget gives
+$(3L+2\sum_s k_s)T\le18QT$, a contradiction.
+\end{proof}
+
+To check a cap, it is enough to check, for each
+of its eight bit patterns $b$,
+\[
+ \sum_{x:\ b(w_s,x)=b}\lambda_x+
+    k_s\sigma_s\epsilon(b)\le Q.
+\]
+Multiply by the nonnegative entry $F_s(b)$,
+sum, and apply the signed floor. This description
+makes the small integer certificates reproducible
+without any optimization software.

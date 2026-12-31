@@ -1,0 +1,28 @@
+\clearpage
+\section{One rare letter per exterior unbalanced column}\label{app:balanceend}
+
+From now on choose $E$ to consist exactly of the
+unbalanced columns outside the triple. In each
+such column choose a rare letter $e_i$.
+Put $A_s=\{i\in E:W_{si}=e_i\}$ and let
+$R_s$ be the eight-entry cost of the original
+$g_s$, before freezing.
+
+\begin{lemma}\label{lem:balanceend}
+If $m\le T$, each $R_s$ is affine on its set
+$A_s$ with the exterior fixed.
+\end{lemma}
+\begin{proof}
+A nonzero mixed difference of $g_s$ between two
+such coordinates gives a link since both labels
+are singleton letters. This is excluded by
+Theorem~\ref{thm:taggeometry}. Hence the same
+differences of $R_s$ vanish by commutation with
+summation over the triple.
+\end{proof}
+
+These are different affine statements: the
+common sum in Lemma~\ref{lem:balanceslice} handles
+balanced columns after freezing, while the
+individual statements here handle selected bits
+of the unbalanced columns before freezing.

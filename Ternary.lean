@@ -915,10 +915,64 @@ import Ternary.BalanceRarePositive
 import Ternary.BalanceMixedAffine
 import Ternary.BalanceTripleSurplus
 import Ternary.BalanceSumsNecessary
+import Ternary.BalanceExteriorPair
+import Ternary.BalancePolarQuiet
+import Ternary.BalanceSharedSplit
+import Ternary.BalanceZeroLocked
+import Ternary.BalanceDualCapture
+import Ternary.BalanceLightSilent
+import Ternary.BalanceDefectQuiet
+import Ternary.BalanceSliceLinear
+import Ternary.BalanceGateRound
+import Ternary.BalanceEndRegular
+import Ternary.BalancePairsCredit
+import Ternary.BalanceEqualityReduced
+import Ternary.BalanceRigidSigned
+import Ternary.BalanceMatchPrice
+import Ternary.BalanceExtendReduce
+import Ternary.BalanceSpreadTest
+import Ternary.BalanceBothRemap
+import Ternary.BalanceTiltExclude
+import Ternary.BalanceTraceExclude
+import Ternary.BalanceIntervalExclude
+import Ternary.BalancePackingExclude
+import Ternary.BalanceCommonTransport
+import Ternary.BalanceFinalReject
+import Ternary.PriceWeightsOrder
+import Ternary.PriceCornersLocate
+import Ternary.PriceLatticeLocate
+import Ternary.PriceOrderSilent
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PriceOrder.flat`: full slot profiles and separation of singleton and balanced endpoints
+* `Ternary.PriceLattice.locate`: the two balanced columns and moving-column counts of a square
+* `Ternary.PriceCorners.locate`: the three column profiles of the link projection
+* `Ternary.PriceWeights.four`: the distinguished sign triple in every slot ordering
+* `Ternary.BalanceFinal.reject`: the four rational gaps without floating-point comparison
+* `Ternary.BalanceCommon.biject`: all equality comparisons under six ternary permutations
+* `Ternary.BalancePacking.impossible`: all 48 signed cap entries for the blockDown orientation
+* `Ternary.BalanceInterval.impossible`: all 48 signed cap entries for the blockUp orientation
+* `Ternary.BalanceTrace.impossible`: all 48 signed cap entries for the linkDown orientation
+* `Ternary.BalanceTilt.impossible`: all 48 signed cap entries for the linkUp orientation
+* `Ternary.BalanceBoth.remap`: the fee sum under all 720 permutations of a six-slot example
+* `Ternary.BalanceSpread.refute`: weighted addition of the physical inequalities at small scales
+* `Ternary.BalanceExtend.reduction`: the fixed grid dimensions and normalization at eleven dyadic scales
+* `Ternary.BalanceMatch.original`: the twenty-seven tests in each of the twenty-seven label triples
+* `Ternary.BalanceRigid.convert_sign`: the signed partition and the plain mass of the eight cells
+* `Ternary.BalanceEquality.outside`: the low-face threshold on fifty scales
+* `Ternary.BalancePairs.reserve`: the five-unit excess after reserving six single entries
+* `Ternary.BalanceEnd.regular`: the rare choice for every unbalanced slot profile
+* `Ternary.BalanceGate.round`: all binary eight-entry parity patterns and the rounding implication
+* `Ternary.BalanceSlice.linear`: cancellation after an internal sum on a family of signed tables
+* `Ternary.BalanceDefect.zero`: all frozen and free one-letter readings
+* `Ternary.BalanceLight.quiet`: both pinned-value cases and the ten-versus-eight obstruction
+* `Ternary.BalanceDual.capture`: the nonzero-square floor and strict budget excess with one additional entry
+* `Ternary.BalanceZero.exclusive`: constancy under each pair of distinct ternary equality tests
+* `Ternary.BalanceShared.duo`: equality of the three line increments under a constant sum
+* `Ternary.BalancePolar.quiet`: the common square equation for signed values between minus and plus three
+* `Ternary.BalanceExterior.lone`: all ninety ways to align two locally balanced columns
 * `Ternary.BalanceSums.necessary`: the unique rare-letter profile among all 729 six-slot columns
 * `Ternary.BalanceTriple.strict`: the exponential surplus after each possible number of deleted columns through dimension ten
 * `Ternary.BalanceMixed.strict`: all six-slot columns with full support and two rare letters

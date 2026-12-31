@@ -1,0 +1,29 @@
+\clearpage
+\section{Four equal corners force a common label}\label{app:balanceshared}
+
+Fix a balanced square and a reference single slot
+$t$. Its difference is the same as that at each
+other single slot. Say this common value moves at
+$\ell$ if changing only the physical letter there
+can change the value.
+
+\begin{lemma}\label{lem:balanceshared}
+At a moving coordinate $\ell$ the four single slots
+have a common letter. Slots $u,v$ use the two
+other letters. Their Boolean third differences
+in $i,j,\ell$, read at the respective slots of
+any physical point, equal the third difference
+at $t$.
+\end{lemma}
+\begin{proof}
+The common value on a line depends only on whether
+the physical letter equals the label of $t$, and
+also only on whether it equals the label of any
+other single. Different labels force a constant
+by comparing each to the third letter. Fullness
+gives the two remaining letters at $u,v$.
+In $Y_t+Y_u+Y_v=0$, compare the letters of $t$
+and $u$ on the line. Slot $v$ sees a fixed bit,
+and the other two bits change oppositely, giving
+equal differences. Repeat with $u,v$ exchanged.
+\end{proof}

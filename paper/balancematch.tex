@@ -1,0 +1,25 @@
+\clearpage
+\section{Twenty-seven physical tests on the compressed grids}\label{app:balancematch}
+
+Let $w_s=(W_{si},W_{sj},W_{s\ell})$ and
+$b(w,x)_k=[w_k=x_k]$ for a triple of letters $x$.
+
+\begin{lemma}\label{lem:balancematch}
+Every one of the $27$ physical inputs $x$ satisfies
+\[
+  2\sum_s F_s(b(w_s,x))\ge3T.
+\]
+\end{lemma}
+\begin{proof}
+Fix the physical letters of $D$ to $x$, keeping
+all exterior Boolean arguments in the price.
+The cost for slot $s$ is exactly the indicated
+entry of $F_s$. The columns outside $D$ are now
+balanced, so Lemma~\ref{lem:balanceweight}
+gives the bound. The original labels on $D$
+were not changed.
+\end{proof}
+
+All twenty-seven inequalities refer to a single
+collection of forty-eight entries, not to a
+different choice of tables at each test point.

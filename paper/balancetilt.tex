@@ -1,0 +1,38 @@
+\clearpage
+\section{A positive link certificate}\label{app:balancetilt}
+
+\begin{lemma}\label{lem:balancetilt}
+Pattern $L$ with orientation $+$ violates
+the nine-unit budget.
+\end{lemma}
+\begin{proof}
+Use $Q=13$ and $k=(11,5,7,7,9,5)$. In the
+notation $x:\lambda_x$, use the weights
+\[
+ \begin{gathered}
+ 000:2\quad 010:6\quad 012:2\quad 020:4\quad 100:6 \\
+ 102:2\quad 111:4\quad 112:4\quad 121:4\quad 200:4 \\
+ 211:4\quad 220:2\quad 222:8
+ \end{gathered}
+\]
+The left sides of the eight cap checks in
+Appendix~\ref{app:balancespread} are as follows,
+in increasing binary order within each slot:
+\[
+\begin{array}{c|rrrrrrrr}
+s &000&001&010&011&100&101&110&111\\ \hline
+0&13&13&13&-1&13&-1&-11&13\\
+1&13&7&1&11&1&11&13&-5\\
+2&13&5&1&13&3&13&11&-7\\
+3&13&5&3&13&1&13&11&-7\\
+4&13&13&13&-5&13&-5&1&9\\
+5&13&13&13&-5&13&-5&-3&13
+\end{array}
+\]
+All entries are at most $13$. The weight sum is
+$52$ and the six credits sum to $44$. Thus
+\[
+ 3\cdot52+2\cdot44=244>234=18\cdot13.
+\]
+Apply Lemma~\ref{lem:balancespread}.
+\end{proof}

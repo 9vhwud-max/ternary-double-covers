@@ -1,0 +1,31 @@
+\clearpage
+\section{Two ordered triple patterns}\label{app:balanceboth}
+
+Write a label triple as a three-digit string.
+The two ordered lists to be tested are
+\[
+ \begin{array}{c|cccccc}
+  &0&1&2&3&4&5\\ \hline
+  L&000&110&120&210&221&222\\
+  K&000&010&100&110&221&222
+ \end{array}
+\]
+For orientation $+$ the signs for $L$ are
+$(+,-,-,-,+,+)$; those for $K$ are all positive.
+Orientation $-$ reverses all six signs.
+
+\begin{lemma}\label{lem:balanceboth}
+Reordering all slots by a list of six distinct
+indices preserves the sum of any slot charges.
+\end{lemma}
+\begin{proof}
+Each original slot occurs once since there are
+only six available indices. Expand each charge
+as a sum supported at its index, then exchange
+the two sums.
+\end{proof}
+
+The symbols $L$ and $K$ here name patterns, not
+weight totals. In each of the next certificates
+the omitted point weights are zero. Columns of
+the two arrays may be relabeled independently.

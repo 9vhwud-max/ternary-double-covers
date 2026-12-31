@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[不限制其他列，也能同时消去两类相互作用](Ternary/PriceOrderSilent.lean)**：在每列都用齐三色的六槽位系统里，若 $m≤2^d$，则[单现标签之间无活跃连边](Ternary/PriceOrderNoLink.lean)，平衡列对在公共输入上的总二阶差分也为零。两种违反都会把任意维数的系统压到[四十八个非负数和三十四条不等式](Ternary/BalanceExtendCompact.lean)上。四份整数证书的下界均严格超过预算；Lean 直接核验，不依赖数值求解器。
+
 **[平衡列与 4+1+1 列任意混合仍有指数盈余](Ternary/BalanceTripleSurplus.lean)**：选两种颜色，对被标记的位置作[两次清零、一次置一](Ternary/BalanceCostTriple.lean)。在标记仿射条件下，置一预留量不可能为零，否则只改一个三元字母就会让总覆盖数变奇。若有 $r$ 个非满列，且满列上的六槽位描述满足 $m<2^d+2^r$，则[必须同时有 2+2+2 和 3+2+1 两种满列](Ternary/BalanceSumsNecessary.lean)。
 
 **[平衡六串的锐下界提高到 3/2](Ternary/BalanceSplitCore.lean)**：若只看满列可用六个槽位描述，且每个满列三个字母各占两个槽位，则 $2m≥3·2^d$。把六张表在同一布尔输入上相加，得到[二次整数表](Ternary/TagAngleQuadratic.lean)，均值只能按四分之一跳变。再在[同一实际点避开两串](Ternary/BalanceShapeStrict.lean)，排除恰好五个四分之一。[一维三个双元素侧](Ternary/BalanceLockSharpness.lean)说明这个常数不能再提高。
@@ -111,6 +113,114 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两类活跃结构同时排除，无需限制其他列（[附录 AGN](paper/priceorder.tex)）
+
+在所有列都用齐三色的六槽位系统中，若 $m≤2^d$，则[单现标签之间不可能有活跃连边](Ternary/PriceOrderNoLink.lean)，且[任意两根平衡轴上的共同输入总差分为零](Ternary/PriceOrderSilent.lean)。两类结论可同时使用；单现标签与平衡轴之间的混合差分还未排除。
+
+## 从平衡方块读出第二种标准投影（[附录 AGM](paper/pricelattice.tex)）
+
+[固定参考单格和对角双格](Ternary/PriceLatticePick.lean)，另三个角由方块占用条件给出，排出[方块型的六个三元标签](Ternary/PriceLatticeLocate.lean)。
+
+## 从连边读出第一种标准投影（[附录 AGL](paper/pricecorners.tex)）
+
+[取出双格之外的另外三个补方格](Ternary/PriceCornersPick.lean)，在第三轴上区分两种剩余颜色，就得到[连边型的六个三元标签](Ternary/PriceCornersLocate.lean)。
+
+## 符号不是任意指定的（[附录 AGK](paper/priceweights.tex)）
+
+[沿用真实表中的三阶差分符号](Ternary/PriceWeightsSigns.lean)。连边型是第一个和最后两个位置与其余位置反号，方块型全部同号。[排好序后的前四个槽位同色](Ternary/PriceWeightsOrder.lean)。
+
+## 四份证书覆盖任意正尺度（[附录 AGJ](paper/balancefinal.tex)）
+
+[每种投影的两个符号方向](Ternary/BalanceFinalOrient.lean)都被精确整数不等式排除。由此[原系统中的相应锁定三元组也不可能存在](Ternary/BalanceFinalReject.lean)。
+
+## 实际投影如何搬到标准顺序（[附录 AGI](paper/balancecommon.tex)）
+
+三根轴可分别[重命名字母](Ternary/BalanceCommonRelabel.lean)，但各自必须一致用于六个槽位。这样[既保留所有读数，也保留总预算](Ternary/BalanceCommonTransport.lean)。
+
+## 方块型反向：整数费用证书（[附录 AGH](paper/balancepacking.tex)）
+
+[前三个槽位](Ternary/BalancePackingPrice.lean)与[后三个槽位](Ternary/BalancePackingExclude.lean)逐项验证，公共下界 276 高于预算 270。
+
+## 方块型正向：整数费用证书（[附录 AGG](paper/balanceinterval.tex)）
+
+[前三个槽位](Ternary/BalanceIntervalPrice.lean)与[后三个槽位](Ternary/BalanceIntervalExclude.lean)逐项验证，公共下界 96 高于预算 90。
+
+## 连边型反向：整数费用证书（[附录 AGF](paper/balancetrace.tex)）
+
+[前三个槽位](Ternary/BalanceTracePrice.lean)与[后三个槽位](Ternary/BalanceTraceExclude.lean)逐项验证，公共下界 98 高于预算 90。
+
+## 连边型正向：整数费用证书（[附录 AGE](paper/balancetilt.tex)）
+
+[前三个槽位](Ternary/BalanceTiltPrice.lean)与[后三个槽位](Ternary/BalanceTiltExclude.lean)逐项验证，公共下界 244 高于预算 234。
+
+## 两个标准投影及其四种方向（[附录 AGD](paper/balanceboth.tex)）
+
+[连边型和方块型各有正反两个符号方向](Ternary/BalanceBothTypes.lean)。[同步排列六个槽位不改变任何总费用](Ternary/BalanceBothRemap.lean)。
+
+## 无需信任优化器的整数证书（[附录 AGC](paper/balancespread.tex)）
+
+给[实际点非负权重](Ternary/BalanceSpreadWeights.lean)，再用六个槽位的交错和分别扣费。[若加权下界高于总预算就得到矛盾](Ternary/BalanceSpreadTest.lean)。
+
+## 得到与原维数无关的费用系统（[附录 AGB](paper/balanceextend.tex)）
+
+[二十七个下界、六个符号条件和一个总预算](Ternary/BalanceExtendCompact.lean)同时压在[四十八个非负数](Ternary/BalanceExtendReduce.lean)上。后续证书不按维数枚举。
+
+## 二十七个测试共用四十八个数（[附录 AGA](paper/balancematch.tex)）
+
+[按原顺序读取三个物理字母](Ternary/BalanceMatchRead.lean)，在每个三元点对同一组六张表[使用平衡下界](Ternary/BalanceMatchPrice.lean)。
+
+## 每张表压缩为八个非负数（[附录 AFZ](paper/balancerigid.tex)）
+
+按三根轴的比特[汇总为八项](Ternary/BalanceRigidGrid.lean)，不删去原来被覆盖的输入位。锁定的整数差分使[有向交错和至少为 $2^d$](Ternary/BalanceRigidSigned.lean)。
+
+## 找到八项费用不超过九倍的切片（[附录 AFY](paper/balanceequality.tex)）
+
+如果每个切片都超过九份，取整与额外五份合起来就会超支，因此[存在一张廉价切片](Ternary/BalanceEqualitySmall.lean)，其[三元组以外的列可全部改为平衡](Ternary/BalanceEqualityReduced.lean)。
+
+## 在置一面多保留五份（[附录 AFX](paper/balancepairs.tex)）
+
+[清零费用与置一费用之和等于 $16m$](Ternary/BalancePairsReflection.lean)。每个槽位先留一份，再[保留同一实际点上的三维覆盖](Ternary/BalancePairsCredit.lean)，使置一费用至少为 $6·2^d+5$。
+
+## 两种仿射性用在不同位置（[附录 AFW](paper/balanceend.tex)）
+
+在三元组以外每根不平衡轴上[选一个稀有标签](Ternary/BalanceEndPick.lean)。已有的外部连边排除定理给出[每个槽位在命中位上的仿射性](Ternary/BalanceEndRegular.lean)。
+
+## 严格大于九就至少为十（[附录 AFV](paper/balancegate.tex)）
+
+冻结没有碰到锁定的三根轴，[八项和与交错和同奇偶](Ternary/BalanceGatePreserve.lean)。再用[仿射表对顶点和恒定](Ternary/BalanceGateRound.lean)，平均值只能是整数。
+
+## 对八个顶点求和后总表仿射（[附录 AFU](paper/balanceslice.tex)）
+
+[外部剩余的二阶差分全部抵消](Ternary/BalanceSliceOuter.lean)，与三轴求和交换后，[六张费用表之和在整个布尔立方体上仿射](Ternary/BalanceSliceLinear.lean)。
+
+## 保留原标签的冻结（[附录 AFT](paper/balancedefect.tex)）
+
+[冻结与外部坐标修改可以交换](Ternary/BalanceDefectFixed.lean)，因此[不改变剩余坐标上的消去关系](Ternary/BalanceDefectQuiet.lean)。
+
+## 锁定三元组外的平衡列对（[附录 AFS](paper/balancelight.tex)）
+
+另一个方块若活跃，[只能沿原来的第三轴变化](Ternary/BalanceLightPin.lean)。这仍使四个单格各至少付两份，双格至少再付两份，[合计十份超过八份预算](Ternary/BalanceLightSilent.lean)。
+
+## 活跃平衡方块必然引出锁定三元组（[附录 AFR](paper/balancedual.tex)）
+
+若单格差分恒非零，[四个单格已经花光预算，双格还需额外付费](Ternary/BalanceDualCost.lean)。所以[必有一根变化轴](Ternary/BalanceDualCapture.lean)。
+
+## 平衡方块锁定六个同号的三阶差分（[附录 AFQ](paper/balancezero.tex)）
+
+[双格和四个单格都传递同一个差分](Ternary/BalanceZeroCommon.lean)。任取一轴都有两个不同标签，故[六个差分实际上是同一个非零整数](Ternary/BalanceZeroLocked.lean)。
+
+## 四个单格的变化迫使双格分色（[附录 AFP](paper/balanceshared.tex)）
+
+[四个相同的函数](Ternary/BalanceSharedCorner.lean)在变化轴上必读同一标签。[双格只好各用剩下的一种颜色](Ternary/BalanceSharedSplit.lean)，且两者的三阶差分均跟随单格。
+
+## 局部无相互作用的判据（[附录 AFO](paper/balancepolar.tex)）
+
+[缺失排列用两两传递](Ternary/BalancePolarMissing.lean)；有方块时，[只要对角双格的差分和为零，公共输入上的总差分就为零](Ternary/BalancePolarQuiet.lean)。
+
+## 只要求指定的两列平衡（[附录 AFN](paper/balanceexterior.tex)）
+
+[其余列暂换成平衡标签](Ternary/BalanceExteriorLocal.lean)而不改双列投影。若没有缺失排列，就必有[四个单格和一个双格](Ternary/BalanceExteriorPair.lean)。
 
 ## 两类满列必须同时出现（[附录 AFM](paper/balancesums.tex)）
 
@@ -4629,7 +4739,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19484 个声明的公理依赖。16408 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，701 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1389 个仅用 `propext`，12 个仅用 `Quot.sound`，713 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 19606 个声明的公理依赖。16505 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，719 个仅用 `propext` 和 `Quot.sound`，261 个仅用 `propext` 和 `Classical.choice`，1395 个仅用 `propext`，12 个仅用 `Quot.sound`，714 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -4656,6 +4766,60 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AGN](paper/priceorder.tex) eliminates [all singleton links](Ternary/PriceOrderNoLink.lean) and [all nonsilent balanced squares](Ternary/PriceOrderSilent.lean).
+
+[Appendix AGM](paper/pricelattice.tex) chooses [four different corners](Ternary/PriceLatticePick.lean) and realizes [the balanced square layout](Ternary/PriceLatticeLocate.lean).
+
+[Appendix AGL](paper/pricecorners.tex) chooses [three complementary cells](Ternary/PriceCornersPick.lean) and realizes [the link layout](Ternary/PriceCornersLocate.lean).
+
+[Appendix AGK](paper/priceweights.tex) reads [the signs of the locked integer](Ternary/PriceWeightsSigns.lean) and [puts them in order](Ternary/PriceWeightsOrder.lean).
+
+[Appendix AGJ](paper/balancefinal.tex) checks [both orientations](Ternary/BalanceFinalOrient.lean) and [applies the prices to locked triples](Ternary/BalanceFinalReject.lean).
+
+[Appendix AGI](paper/balancecommon.tex) preserves [three independent letter tests](Ternary/BalanceCommonRelabel.lean) and [the joint budget](Ternary/BalanceCommonTransport.lean).
+
+[Appendix AGH](paper/balancepacking.tex) checks [the first three slot caps](Ternary/BalancePackingPrice.lean) and [the final three and the contradiction](Ternary/BalancePackingExclude.lean).
+
+[Appendix AGG](paper/balanceinterval.tex) checks [the first three slot caps](Ternary/BalanceIntervalPrice.lean) and [the final three and the contradiction](Ternary/BalanceIntervalExclude.lean).
+
+[Appendix AGF](paper/balancetrace.tex) checks [the first three slot caps](Ternary/BalanceTracePrice.lean) and [the final three and the contradiction](Ternary/BalanceTraceExclude.lean).
+
+[Appendix AGE](paper/balancetilt.tex) checks [the first three slot caps](Ternary/BalanceTiltPrice.lean) and [the final three and the contradiction](Ternary/BalanceTiltExclude.lean).
+
+[Appendix AGD](paper/balanceboth.tex) defines [two ordered layouts](Ternary/BalanceBothTypes.lean) and proves [invariance under slot permutation](Ternary/BalanceBothRemap.lean).
+
+[Appendix AGC](paper/balancespread.tex) sums [nonnegative physical weights](Ternary/BalanceSpreadWeights.lean) and [refutes the budget by six caps](Ternary/BalanceSpreadTest.lean).
+
+[Appendix AGB](paper/balanceextend.tex) combines [the signs, price and budget](Ternary/BalanceExtendCompact.lean) in [one finite test](Ternary/BalanceExtendReduce.lean).
+
+[Appendix AGA](paper/balancematch.tex) reads [the original triple in order](Ternary/BalanceMatchRead.lean) and [applies the three-halves price](Ternary/BalanceMatchPrice.lean).
+
+[Appendix AFZ](paper/balancerigid.tex) sums [the eight entries](Ternary/BalanceRigidGrid.lean) while preserving [a signed unit floor](Ternary/BalanceRigidSigned.lean).
+
+[Appendix AFY](paper/balanceequality.tex) forces [a cost at most nine](Ternary/BalanceEqualitySmall.lean) and [balances the frozen columns](Ternary/BalanceEqualityReduced.lean).
+
+[Appendix AFX](paper/balancepairs.tex) reflects [the selected exterior bits](Ternary/BalancePairsReflection.lean) and keeps [one common physical point](Ternary/BalancePairsCredit.lean).
+
+[Appendix AFW](paper/balanceend.tex) selects [one rare label](Ternary/BalanceEndPick.lean) and excludes [all links among the selected bits](Ternary/BalanceEndRegular.lean).
+
+[Appendix AFV](paper/balancegate.tex) preserves [the eight-entry sums under freezing](Ternary/BalanceGatePreserve.lean) and obtains [an integral mean](Ternary/BalanceGateRound.lean).
+
+[Appendix AFU](paper/balanceslice.tex) annuls [the exterior mixed differences](Ternary/BalanceSliceOuter.lean) and [commutes them past the triple sum](Ternary/BalanceSliceLinear.lean).
+
+[Appendix AFT](paper/balancedefect.tex) commutes [freezing with a bit edit](Ternary/BalanceDefectFixed.lean) and [transports silent pairs](Ternary/BalanceDefectQuiet.lean).
+
+[Appendix AFS](paper/balancelight.tex) forces [the only possible moving coordinate](Ternary/BalanceLightPin.lean) and obtains [silence outside the triple](Ternary/BalanceLightSilent.lean).
+
+[Appendix AFR](paper/balancedual.tex) counts [four full square costs and an extra occurrence](Ternary/BalanceDualCost.lean) to force [a moving coordinate](Ternary/BalanceDualCapture.lean).
+
+[Appendix AFQ](paper/balancezero.tex) passes [one sign to the six slots](Ternary/BalanceZeroCommon.lean) and [locks its value](Ternary/BalanceZeroLocked.lean).
+
+[Appendix AFP](paper/balanceshared.tex) synchronizes [the four single slots](Ternary/BalanceSharedCorner.lean) and forces [the remaining two letters](Ternary/BalanceSharedSplit.lean).
+
+[Appendix AFO](paper/balancepolar.tex) transfers [the missing-permutation equations](Ternary/BalancePolarMissing.lean) and applies [the square test](Ternary/BalancePolarQuiet.lean).
+
+[Appendix AFN](paper/balanceexterior.tex) keeps [two designated columns](Ternary/BalanceExteriorLocal.lean) and identifies [the opposite pair](Ternary/BalanceExteriorPair.lean).
 
 [Appendix AFM](paper/balancesums.tex) finds [a uniquely rare full column](Ternary/BalanceSumsUnique.lean) and [a distinct balanced column](Ternary/BalanceSumsNecessary.lean).
 

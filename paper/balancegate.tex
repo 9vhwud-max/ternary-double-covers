@@ -1,0 +1,25 @@
+\clearpage
+\section{Rounding a strict nine-unit price}\label{app:balancegate}
+
+\begin{lemma}\label{lem:balancegate}
+In Lemma~\ref{lem:balanceslice}, if
+$\sum_y P(y)>9T$ then $\sum_y P(y)\ge10T$.
+\end{lemma}
+\begin{proof}
+The triple is disjoint from the frozen set, so
+its signed differences are preserved. The sum of
+the eight entries at a slot has the parity of its
+alternating sum. The latter is constant by the
+lock. Thus $P(y)$ has the same parity at all $y$.
+By affineness the sum of opposite values is
+$P(0)+P(1)$, where $0,1$ denote the two constant
+words. It follows that
+\[
+ 2\sum_y P(y)=T(P(0)+P(1)).
+\]
+The parenthesis is even, so exceeding eighteen
+forces at least twenty.
+\end{proof}
+
+The six individual third differences need not be
+equal for this rounding step.
