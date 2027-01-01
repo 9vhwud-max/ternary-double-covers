@@ -1,0 +1,20 @@
+\clearpage
+\section{Thirty-two local differentials}\label{app:hemlockgraph}
+
+We now work on the whole window cube, not on the physical
+cube. All linear operations in this part are over $\mathbb F_2$.
+The tests below involve no search over possible box lists.
+
+\begin{lemma}\label{lem:hemlockgraph}
+Take five bits $a,b,c,l,r$. In the order $0,1,2,*$ set
+\[
+ v=(a,b,c,1),\quad u=(1,l,r,a+bl+cr)^{\mathsf T}.
+\]
+The rank-one map $x\mapsto u(vx)$ on four entries is linear
+and square-zero. There are $32$ choices.
+\end{lemma}
+\begin{proof}
+The normalization makes both factors nonzero and recovers
+$v$ from row zero and $u$ from the last column. They satisfy
+$vu=0$.
+\end{proof}

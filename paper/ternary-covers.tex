@@ -340,6 +340,13 @@ their counts on the test set agree modulo two.
 The exact cost of this requirement is a local rank gap of
 at least two (Theorems~\ref{thm:hemlockforce}
 and~\ref{thm:hemlockbound}).
+\par\noindent\textbf{Cycles on the entire window cube.}
+On each axis choose any of $32$ local square-zero maps.
+If $m\le 2^n-k$ with $k\ge1$, every resulting differential
+leaves at least $(k+1)2^{n-1}+E/2$ independent observations
+on boundaries supported in dark windows, where $E$ is the
+excess above two marks. Their primitives may avoid the first
+two star layers (Theorem~\ref{thm:hemlocklower}).
 \par\noindent\textbf{Conditional high-arity gates.}
 For upper bounds, a new family has $2^h$ slots on a strict
 majority of the keys, $h(h+1)+1$ possible signal increments
@@ -2997,6 +3004,22 @@ Appendix~\ref{app:hemlockcode} defines the three labels and detects a rainbow by
 Appendix~\ref{app:hemlockpayment} balances the selected colors and forces a three-color witness.
 Appendix~\ref{app:hemlockbudget} finds two sites on a three-color line and certifies rank two.
 Appendix~\ref{app:hemlockbound} equates balanced three-color lines and nullity two or more and proves the all-mask criterion.
+Appendix~\ref{app:hemlockgraph} defines the normalized gate and proves local linearity and cancellation.
+Appendix~\ref{app:hemlocktrack} implements the window operator and its binary linearity.
+Appendix~\ref{app:hemlockedge} commutes head and tail to prove the square-zero identity.
+Appendix~\ref{app:hemlocksplit} constructs four-channel synthesis and proves uniqueness.
+Appendix~\ref{app:hemlockring} reads the free channel and the two tail channels.
+Appendix~\ref{app:hemlockpeak} tests zero output and gives the recursive cycle decomposition.
+Appendix~\ref{app:hemlockturn} introduces star depth and the one-level gain.
+Appendix~\ref{app:hemlocklifted} constructs a primitive and proves exactness with star depth.
+Appendix~\ref{app:hemlockstart} separates different leading letters in the common pivot list.
+Appendix~\ref{app:hemlockcolors} counts the common pivots and interpolates them.
+Appendix~\ref{app:hemlockpress} constructs triangular witnesses and proves uniqueness of interpolation.
+Appendix~\ref{app:hemlockfixed} determines the cycle dimension and keeps independent readings after deletions.
+Appendix~\ref{app:hemlockproject} evaluates physical readings and obtains deep primitives for dark cycles.
+Appendix~\ref{app:hemlocktheta} counts the heavy surplus and the exact cost of bright observations.
+Appendix~\ref{app:hemlockloose} extracts a triangular family and identifies its space with deep boundaries.
+Appendix~\ref{app:hemlocklower} forces the surplus-sensitive dimension and gives a sufficient test for the original bound.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4001,5 +4024,24 @@ Appendix~\ref{app:hemlockbound} equates balanced three-color lines and nullity t
 \input{hemlockpayment.tex}
 \input{hemlockbudget.tex}
 \input{hemlockbound.tex}
+\input{hemlockgraph.tex}
+\input{hemlocktrack.tex}
+\input{hemlockedge.tex}
+\input{hemlocksplit.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AY\Alph{section}}
+\renewcommand{\theHsection}{extAY.\arabic{section}}
+\input{hemlockring.tex}
+\input{hemlockpeak.tex}
+\input{hemlockturn.tex}
+\input{hemlocklifted.tex}
+\input{hemlockstart.tex}
+\input{hemlockcolors.tex}
+\input{hemlockpress.tex}
+\input{hemlockfixed.tex}
+\input{hemlockproject.tex}
+\input{hemlocktheta.tex}
+\input{hemlockloose.tex}
+\input{hemlocklower.tex}
 \input{verification.tex}
 \end{document}

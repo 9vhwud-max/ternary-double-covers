@@ -1,0 +1,12 @@
+\section{Arbitrary interpolation on the pivots}\label{app:hemlockcolors}
+
+\begin{lemma}\label{lem:hemlockcolors}
+One has $2|I_n|=4^n+2^n$. Arbitrary binary values on $I_n$
+extend to a cycle for every sequence of gates.
+\end{lemma}
+\begin{proof}
+Use $|I_{n+1}|=4^n+2|I_n|$. For interpolation, prescribe
+the free channel $g$ by the first block. Subtract its known
+contribution from rows one and two, interpolate $h,k$
+recursively and synthesize the cycle.
+\end{proof}

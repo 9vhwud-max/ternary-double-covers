@@ -1392,10 +1392,42 @@ import Ternary.HemlockCodeDetect
 import Ternary.HemlockPaymentWitness
 import Ternary.HemlockBudgetRank
 import Ternary.HemlockBoundCuts
+import Ternary.HemlockGraphLinear
+import Ternary.HemlockTrackAdd
+import Ternary.HemlockEdgeSquare
+import Ternary.HemlockSplitRecover
+import Ternary.HemlockRingAction
+import Ternary.HemlockPeakClosed
+import Ternary.HemlockTurnRaise
+import Ternary.HemlockLiftedPrimitive
+import Ternary.HemlockStartPivots
+import Ternary.HemlockColorsExtend
+import Ternary.HemlockPressUnique
+import Ternary.HemlockFixedTrim
+import Ternary.HemlockProjectMarks
+import Ternary.HemlockThetaBudget
+import Ternary.HemlockLooseLift
+import Ternary.HemlockLowerTest
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.HemlockLower.sufficient`: direct matrix check of the surplus-sensitive inequality
+* `Ternary.HemlockLoose.characterize`: rank of dark boundaries from the image and from the kernel
+* `Ternary.HemlockTheta.supported`: bright rows and all heavy contributions add to the exact budget
+* `Ternary.HemlockProject.exact`: two marks on every physical point of the test doubles
+* `Ternary.HemlockFixed.trim`: dimension after erasing arbitrary prefixes of the input coordinates
+* `Ternary.HemlockPress.unique`: independent nonpivot columns for 128 two-coordinate maps
+* `Ternary.HemlockColors.interpolate`: nonpivot columns span the image on sample gates
+* `Ternary.HemlockStart.clean`: window pivot lists through dimension five
+* `Ternary.HemlockLifted.primitive`: exactness of each positive-depth subspace on sample gates
+* `Ternary.HemlockTurn.lift`: each nonzero boundary entry lowers star depth by at most one
+* `Ternary.HemlockPeak.assemble`: the cycle rank recurrence from explicit binary matrices
+* `Ternary.HemlockRing.carry`: componentwise action in the new coordinates
+* `Ternary.HemlockSplit.separate`: invertibility of all four-channel coordinate changes
+* `Ternary.HemlockEdge.mix`: the square of every two-axis operator
+* `Ternary.HemlockTrack.linear`: linearity on alternating and period-three input patterns
+* `Ternary.HemlockGraph.noReturn`: all thirty-two square-zero rank-one maps
 * `Ternary.HemlockBound.sufficient`: all incidence spaces on a ternary line and all test masks
 * `Ternary.HemlockBudget.linear`: independence of the two observations on every rainbow line
 * `Ternary.HemlockPayment.realize`: all three color parities vs two independent box checks

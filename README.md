@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[暗窗支撑的边界空间](Ternary/HemlockLowerForce.lean)**：每轴任选 32 种局部秩一算子之一，求和得平方为零的算子。若盒数至多 $2^n-k$，则支撑在暗窗上的边界至少有 $(2^n(k+1)+E)/2$ 个独立读数，$E$ 为所有窗口标记数超过二的部分之和。原链[可在零星、单星两层同时消失](Ternary/HemlockLiftedPrimitive.lean)。若少一个盒子，任意[追加少于 $2^n+E/2$ 次测试](Ternary/HemlockLowerTest.lean)仍有非零边界。这是对反例的必要条件，并未排除所有反例。
+
 **[所有掩码上的三色线判据](Ternary/HemlockBoundCuts.lean)**：若精确双覆盖少于 $2^d$ 个盒子，则任取点集 $A$，都能找到两个线偶函数，使某条三点线上出现 $10,01,11$，但在每个实际盒子的 $A$ 部分中，三色计数的奇偶性都相同。标号可以随 $A$ 改变。[最优掩码留下的核维数](Ternary/HemlockForceOptimal.lean)恰为 $\max_Y(k(Y)-\rho_L(Y))$，其中 $\rho_L$ 是实际盒子指示函数在 $Y$ 上的二元秩。只需找到一个[排除平衡三色线的掩码](Ternary/HemlockBoundThreshold.lean)即可证明该覆盖的下界；尚未证明每个覆盖都有这种掩码。
 
 **[上界推进到 $2^d(1+2^{O((\log\log d)^3)}/d)$](Ternary/CitrineLeafCovers.lean)**。对 $d\le 2^{2^s}$，存在 $2^d+e$ 个盒子的精确双覆盖，$e\ge0$ 且 $d e\le 2^{7+3(2s+11)(s+4)(s+1)}2^d$。[不同分枝数的层可以嵌套](Ternary/CitrineJointFold.lean)，[两项余数](Ternary/CitrineEnterColors.lean)足以给实际支撑着色，再[逐层提高分枝数](Ternary/CitrineStartInduction.lean)。取最小可用的 $s$，超过了每个固定 $\varepsilon>0$ 时的 $O_\varepsilon(d^{-1+\varepsilon})$ 相对超额估计。这不是 $O(1/d)$ 端点，也不是原下界。
@@ -157,6 +159,70 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意选算子、任意追加测试都要留下边界（[附录 AYL](paper/hemlocklower.tex)）
+
+若盒数至多为 $2^n-k$，则[不可见边界维数至少为 $(2^n(k+1)+E)/2-|B|$](Ternary/HemlockLowerForce.lean)。只需[一个算子和一组小测试排除所有非零边界](Ternary/HemlockLowerTest.lean)，即可证明该覆盖的原下界。
+
+## 同一组支点见证暗窗边界的维数（[附录 AYK](paper/hemlockloose.tex)）
+
+[扣除明窗与额外测试的费用](Ternary/HemlockLooseReserve.lean)，[剩下的空间恰为指定支撑的深层边界](Ternary/HemlockLooseLift.lean)。
+
+## 把重窗盈余计入秩（[附录 AYJ](paper/hemlocktheta.tex)）
+
+[重窗盈余](Ternary/HemlockThetaCost.lean)精确减少[可用于观测闭链的窗口数](Ternary/HemlockThetaBudget.lean)。
+
+## 暗窗闭链是两层以下的边界（[附录 AYI](paper/hemlockproject.tex)）
+
+[无星窗口恰有两个标记](Ternary/HemlockProjectPoint.lean)，因此[原链可在零星和单星两层同时消失](Ternary/HemlockProjectMarks.lean)。
+
+## 加上任意观测条件后的维数（[附录 AYH](paper/hemlockfixed.tex)）
+
+[闭链维数的精确公式](Ternary/HemlockFixedOptimal.lean)与[额外观测使独立读数损失至多同样多项](Ternary/HemlockFixedTrim.lean)。
+
+## 独立性与唯一性（[附录 AYG](paper/hemlockpress.tex)）
+
+[用插值得到独立见证](Ternary/HemlockPressFree.lean)，[用两个尾部通道得到唯一性](Ternary/HemlockPressUnique.lean)。
+
+## 任意指定支点上的值（[附录 AYF](paper/hemlockcolors.tex)）
+
+[读数个数](Ternary/HemlockColorsCount.lean)为 $(4^n+2^n)/2$，并可[逐层插值](Ternary/HemlockColorsExtend.lean)。
+
+## 所有算子共用一组读数（[附录 AYE](paper/hemlockstart.tex)）
+
+[不同首字母保证不交](Ternary/HemlockStartDistinct.lean)，得到[无重复的读数位置表](Ternary/HemlockStartPivots.lean)。
+
+## 正深度闭链一定有原链（[附录 AYD](paper/hemlocklifted.tex)）
+
+由[低维原链合成](Ternary/HemlockLiftedBuild.lean)，证明[原链还能再多避开一层](Ternary/HemlockLiftedPrimitive.lean)。
+
+## 按星号数过滤（[附录 AYC](paper/hemlockturn.tex)）
+
+[深度的定义与降维](Ternary/HemlockTurnDepth.lean)，以及[重新组装时增加一层深度](Ternary/HemlockTurnRaise.lean)。
+
+## 闭链的递归分解（[附录 AYB](paper/hemlockpeak.tex)）
+
+[零输出的判定](Ternary/HemlockPeakEmpty.lean)把[闭链分成一张任意表和两条低维闭链](Ternary/HemlockPeakClosed.lean)。
+
+## 微分在新坐标中的表达式（[附录 AYA](paper/hemlockring.tex)）
+
+[第一项](Ternary/HemlockRingFirst.lean)出现一个额外的自由通道，[另外两项](Ternary/HemlockRingAction.lean)仅受尾部微分影响。
+
+## 首字母的四个通道（[附录 AXZ](paper/hemlocksplit.tex)）
+
+[四个通道可独立指定](Ternary/HemlockSplitForm.lean)，也[唯一决定原函数](Ternary/HemlockSplitRecover.lean)。
+
+## 任意维平方为零（[附录 AXY](paper/hemlockedge.tex)）
+
+[头部与尾部的交换律](Ternary/HemlockEdgeSwap.lean)推出[每个边界都是闭链](Ternary/HemlockEdgeSquare.lean)。
+
+## 四字母窗口空间上的微分（[附录 AXX](paper/hemlocktrack.tex)）
+
+[逐轴相加](Ternary/HemlockTrackWindow.lean)得到[线性算子](Ternary/HemlockTrackAdd.lean)，核中的函数称为闭链。
+
+## 每个方向可用的 32 种局部算子（[附录 AXW](paper/hemlockgraph.tex)）
+
+[五位参数](Ternary/HemlockGraphGate.lean)确定一个秩一矩阵；[平方为零](Ternary/HemlockGraphLinear.lean)。
 
 ## 所有掩码均有平衡三色线的充要条件（[附录 AXV](paper/hemlockbound.tex)）
 
@@ -6583,7 +6649,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21522 个声明的公理依赖。17775 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，962 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1662 个仅用 `propext`，21 个仅用 `Quot.sound`，809 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21579 个声明的公理依赖。17797 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，990 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1668 个仅用 `propext`，21 个仅用 `Quot.sound`，810 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6610,6 +6676,38 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AYL](paper/hemlocklower.tex) forces [the surplus-sensitive dimension](Ternary/HemlockLowerForce.lean) and gives [a sufficient test for the original bound](Ternary/HemlockLowerTest.lean).
+
+[Appendix AYK](paper/hemlockloose.tex) extracts [a triangular family](Ternary/HemlockLooseReserve.lean) and [identifies its space with deep boundaries](Ternary/HemlockLooseLift.lean).
+
+[Appendix AYJ](paper/hemlocktheta.tex) counts [the heavy surplus](Ternary/HemlockThetaCost.lean) and [the exact cost of bright observations](Ternary/HemlockThetaBudget.lean).
+
+[Appendix AYI](paper/hemlockproject.tex) evaluates [physical readings](Ternary/HemlockProjectPoint.lean) and obtains [deep primitives for dark cycles](Ternary/HemlockProjectMarks.lean).
+
+[Appendix AYH](paper/hemlockfixed.tex) determines [the cycle dimension](Ternary/HemlockFixedOptimal.lean) and [keeps independent readings after deletions](Ternary/HemlockFixedTrim.lean).
+
+[Appendix AYG](paper/hemlockpress.tex) constructs [triangular witnesses](Ternary/HemlockPressFree.lean) and proves [uniqueness of interpolation](Ternary/HemlockPressUnique.lean).
+
+[Appendix AYF](paper/hemlockcolors.tex) counts [the common pivots](Ternary/HemlockColorsCount.lean) and [interpolates them](Ternary/HemlockColorsExtend.lean).
+
+[Appendix AYE](paper/hemlockstart.tex) separates [different leading letters](Ternary/HemlockStartDistinct.lean) in [the common pivot list](Ternary/HemlockStartPivots.lean).
+
+[Appendix AYD](paper/hemlocklifted.tex) constructs [a primitive](Ternary/HemlockLiftedBuild.lean) and proves [exactness with star depth](Ternary/HemlockLiftedPrimitive.lean).
+
+[Appendix AYC](paper/hemlockturn.tex) introduces [star depth](Ternary/HemlockTurnDepth.lean) and [the one-level gain](Ternary/HemlockTurnRaise.lean).
+
+[Appendix AYB](paper/hemlockpeak.tex) tests [zero output](Ternary/HemlockPeakEmpty.lean) and gives [the recursive cycle decomposition](Ternary/HemlockPeakClosed.lean).
+
+[Appendix AYA](paper/hemlockring.tex) reads [the free channel](Ternary/HemlockRingFirst.lean) and [the two tail channels](Ternary/HemlockRingAction.lean).
+
+[Appendix AXZ](paper/hemlocksplit.tex) constructs [four-channel synthesis](Ternary/HemlockSplitForm.lean) and proves [uniqueness](Ternary/HemlockSplitRecover.lean).
+
+[Appendix AXY](paper/hemlockedge.tex) commutes [head and tail](Ternary/HemlockEdgeSwap.lean) to prove [the square-zero identity](Ternary/HemlockEdgeSquare.lean).
+
+[Appendix AXX](paper/hemlocktrack.tex) implements [the window operator](Ternary/HemlockTrackWindow.lean) and [its binary linearity](Ternary/HemlockTrackAdd.lean).
+
+[Appendix AXW](paper/hemlockgraph.tex) defines [the normalized gate](Ternary/HemlockGraphGate.lean) and proves [local linearity and cancellation](Ternary/HemlockGraphLinear.lean).
 
 [Appendix AXV](paper/hemlockbound.tex) equates [balanced three-color lines and nullity two or more](Ternary/HemlockBoundThreshold.lean) and proves [the all-mask criterion](Ternary/HemlockBoundCuts.lean).
 

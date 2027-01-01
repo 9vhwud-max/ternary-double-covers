@@ -1,0 +1,14 @@
+\section{Loss under additional checks}\label{app:hemlockfixed}
+
+\begin{lemma}\label{lem:hemlockfixed}
+The cycle dimension is exactly $(4^n+2^n)/2$.
+Forcing zero values on a list of $s$ windows leaves a sublist
+of the independent readings with at most $s$ losses, now
+independent on the constrained space.
+\end{lemma}
+\begin{proof}
+Compare the independent list to the determining list.
+To impose a check, either every current witness vanishes
+there or eliminate one witness and use it to clear the check
+from the others. Iterate, retaining the original indices.
+\end{proof}
