@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[小覆盖必有指数多个非空单元素侧标记](Ternary/SorrelCutoffMany.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若 $m\le2^n$，每当 $r+3\le J(\lfloor7n/12\rfloor)$ 时，必有至少 $2^r$ 种不同的非空单元素侧轴集合，且[亮、暗空间的额外维数](Ternary/SorrelCutoffAvoid.lean)也能显式估计。另当 $2r+j+5\le J(\lfloor n/6\rfloor)$ 时，可以[依次选出 $2^r+1$ 个不同点](Ternary/SorrelBridgeSetEscape.lean)，两位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，且在任意两位旧覆盖者的单元素侧集合之并以外都有超过 $j$ 个。这是必要条件，尚未排除小覆盖。
+
 **[整张切片共同排除稀疏盒](Ternary/SorrelFamilySection.lean)**：在任意精确双覆盖中，指定 $r$ 个保留方向，设 $k=n-r$，$J(k)=\lfloor k/43200000000\rfloor$。若 $24r\le41m$ 且 $j+m+2\le J(k)$，则能固定另外 $k$ 个坐标，使整张切片无论哪一点的两位覆盖者都各有超过 $j$ 个单元素侧。[逐面体积尾界](Ternary/SorrelSliceIntegral.lean)和[异质乘积估计](Ternary/SorrelConstantTensor.lean)还给出[多张切片同时成立](Ternary/SorrelJointMany.lean)的充分条件。不要求切片独立，未假设反例。
 
 **[分离族的显式指数上界](Ternary/SorrelSignalsExponential.lean)**：任意三个不同编号的词都能在某一坐标取齐三色时，词数 $M<6(3/2)^n(17/20)^{\lfloor n/300000000\rfloor}$，对所有 $n$ 成立。[实际覆盖在共同映射下支配的二元子盒族](Ternary/SorrelEnvelopePhysical.lean)同样满足此界。指数改进本身归于 [Girardi 等](https://arxiv.org/abs/2612.20309)；这里给出[有限参数证明](Ternary/SorrelProductSumStrict.lean)，不依赖其数值结论，不声称最优。这不是总盒数的下界。
@@ -173,6 +175,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 小覆盖必须带有指数多个非空标记（[附录 BGM](paper/sorrelcutoff.tex)）
+
+把[非空标记数下界](Ternary/SorrelCutoffMany.lean)代入[暗窗额外测试界](Ternary/SorrelCutoffAvoid.lean)。
+
+## 按非空标记压缩（[附录 BGL](paper/sorrelmeasure.tex)）
+
+将[正整数标记扫描](Ternary/SorrelMeasureCollect.lean)压成[单向覆盖列表](Ternary/SorrelMeasureCompress.lean)。
+
+## 单向覆盖数下界（[附录 BGK](paper/sorrelhidden.tex)）
+
+从[对角测试](Ternary/SorrelHiddenBlocks.lean)推出[指定半径下的覆盖数下界](Ternary/SorrelHiddenRadius.lean)。
+
+## 直接读取单元素侧坐标（[附录 BGJ](paper/sorreltwinblock.tex)）
+
+[零标记与最低位](Ternary/SorrelTwinBlockZero.lean)给出[对角掩码恒等式](Ternary/SorrelTwinBlockMatch.lean)。
+
+## 阈值下的有序族（[附录 BGI](paper/sorrelbridgeset.tex)）
+
+用[取整参数](Ternary/SorrelBridgeSetNumbers.lean)得到[两位覆盖者均逃逸的长序列](Ternary/SorrelBridgeSetEscape.lean)。
+
+## 指数长度的双覆盖者序列（[附录 BGH](paper/sorrellargehit.tex)）
+
+从[单步增长](Ternary/SorrelLargeHitStep.lean)迭代到[完整序列](Ternary/SorrelLargeHitMany.lean)。
+
+## 按时间排序的证书（[附录 BGG](paper/sorreltotals.tex)）
+
+由[逐步联合条件](Ternary/SorrelTotalsTrail.lean)得到[点互异](Ternary/SorrelTotalsSimple.lean)。
+
+## 历史保留双重出现（[附录 BGF](paper/sorrelpatchword.tex)）
+
+[连接各点的列表](Ternary/SorrelPatchWordPast.lean)，保持[重数与来源](Ternary/SorrelPatchWordLabels.lean)。
+
+## 按出现次数保留两位覆盖者（[附录 BGE](paper/sorrelsmallbody.tex)）
+
+先[按命中筛选](Ternary/SorrelSmallBodyOwn.lean)，再[计算精确重数](Ternary/SorrelSmallBodyTwo.lean)。
+
+## 逐对逃逸（[附录 BGD](paper/sorrelallface.tex)）
+
+[有序平方测试](Ternary/SorrelAllFaceAvoid.lean)保证[每个新覆盖者都不是旧盒子](Ternary/SorrelAllFaceFresh.lean)。
+
+## 保留对角线的有序对（[附录 BGC](paper/sorrelshiftloss.tex)）
+
+列出[全部有序对](Ternary/SorrelShiftLossPairs.lean)，并计算[预算](Ternary/SorrelShiftLossCapacity.lean)。
+
+## 两只实际盒子的共同方向（[附录 BGB](paper/sorreldemandset.tex)）
+
+在[共同掩码](Ternary/SorrelDemandSetMask.lean)上用严格阈值得到[大小下界](Ternary/SorrelDemandSetWide.lean)。
+
+## 两个更低的有理阈值（[附录 BGA](paper/sorrelpacked.tex)）
+
+用[整数幂比较](Ternary/SorrelPackedGeneral.lean)证明[两个有理阈值](Ternary/SorrelPackedFractions.lean)。
+
+## 统一预算（[附录 BFZ](paper/sorrelmix.tex)）
+
+将[每项上界](Ternary/SorrelMixThreshold.lean)相加，得到[共同选择](Ternary/SorrelMixJoint.lean)。
+
+## 同一个点的联合选择（[附录 BFY](paper/sorrelsafe.tex)）
+
+在[同一份预算](Ternary/SorrelSafeMidpoint.lean)下找到[两位覆盖者均合格的点](Ternary/SorrelSafeOwners.lean)。
+
+## 两个逐点的排除条件（[附录 BFX](paper/sorrelbroad.tex)）
+
+[加权测试](Ternary/SorrelBroadUpper.lean)排除过大总数，[方向测试](Ternary/SorrelBroadLower.lean)排除局部不足。
+
+## 排除单元素侧过多的盒子（[附录 BFW](paper/sorrelrare.tex)）
+
+由[矩估计](Ternary/SorrelRareUpper.lean)给出[初步阈值](Ternary/SorrelRareCutoff.lean)。
+
+## 两个尾部共用同一测度（[附录 BFV](paper/sorrelmany.tex)）
+
+把[低计数平均](Ternary/SorrelManyPaid.lean)和[反向精确矩](Ternary/SorrelManyEnergy.lean)都换成点上的平均。
+
+## 全空间的低计数（[附录 BFU](paper/sorrelcounted.tex)）
+
+[直接计数](Ternary/SorrelCountedBad.lean)等于[面上的计数](Ternary/SorrelCountedLift.lean)，保留重复出现的盒子。
+
+## 随机化固定的三元符号（[附录 BFT](paper/sorrelscreen.tex)）
+
+用[重标记](Ternary/SorrelScreenRelabel.lean)和[两次平均](Ternary/SorrelScreenFubini.lean)从一个面回到整个立方体。
 
 ## 多张完整切片的联合回避（[附录 BFS](paper/sorreljoint.tex)）
 
@@ -7419,7 +7501,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22343 个声明的公理依赖。18487 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1019 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1696 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22408 个声明的公理依赖。18539 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1706 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7446,6 +7528,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BGM](paper/sorrelcutoff.tex) uses [the profile census bound](Ternary/SorrelCutoffMany.lean) to establish [the additional dark tests](Ternary/SorrelCutoffAvoid.lean).
+
+[Appendix BGL](paper/sorrelmeasure.tex) uses [the positive-profile scan](Ternary/SorrelMeasureCollect.lean) to establish [the resulting shielding list](Ternary/SorrelMeasureCompress.lean).
+
+[Appendix BGK](paper/sorrelhidden.tex) uses [the diagonal test](Ternary/SorrelHiddenBlocks.lean) to establish [the explicit radius bound](Ternary/SorrelHiddenRadius.lean).
+
+[Appendix BGJ](paper/sorreltwinblock.tex) uses [the sentinel and the low bit](Ternary/SorrelTwinBlockZero.lean) to establish [the diagonal identities](Ternary/SorrelTwinBlockMatch.lean).
+
+[Appendix BGI](paper/sorrelbridgeset.tex) uses [the rounded parameters](Ternary/SorrelBridgeSetNumbers.lean) to establish [the two-owner family](Ternary/SorrelBridgeSetEscape.lean).
+
+[Appendix BGH](paper/sorrellargehit.tex) uses [one extension](Ternary/SorrelLargeHitStep.lean) to establish [the entire sequence](Ternary/SorrelLargeHitMany.lean).
+
+[Appendix BGG](paper/sorreltotals.tex) uses [the chronological predicate](Ternary/SorrelTotalsTrail.lean) to establish [distinctness of the points](Ternary/SorrelTotalsSimple.lean).
+
+[Appendix BGF](paper/sorrelpatchword.tex) uses [the concatenation](Ternary/SorrelPatchWordPast.lean) to establish [its multiplicity and support](Ternary/SorrelPatchWordLabels.lean).
+
+[Appendix BGE](paper/sorrelsmallbody.tex) uses [the membership filter](Ternary/SorrelSmallBodyOwn.lean) to establish [the exact multiplicity](Ternary/SorrelSmallBodyTwo.lean).
+
+[Appendix BGD](paper/sorrelallface.tex) uses [the ordered square test](Ternary/SorrelAllFaceAvoid.lean) to establish [exclusion of every old occurrence](Ternary/SorrelAllFaceFresh.lean).
+
+[Appendix BGC](paper/sorrelshiftloss.tex) uses [all ordered pairs](Ternary/SorrelShiftLossPairs.lean) to establish [their budget](Ternary/SorrelShiftLossCapacity.lean).
+
+[Appendix BGB](paper/sorreldemandset.tex) uses [the joint mask](Ternary/SorrelDemandSetMask.lean) to establish [its minimum size](Ternary/SorrelDemandSetWide.lean).
+
+[Appendix BGA](paper/sorrelpacked.tex) uses [a power comparison](Ternary/SorrelPackedGeneral.lean) to establish [two explicit specializations](Ternary/SorrelPackedFractions.lean).
+
+[Appendix BFZ](paper/sorrelmix.tex) uses [the dyadic price](Ternary/SorrelMixThreshold.lean) to establish [the resulting joint choice](Ternary/SorrelMixJoint.lean).
+
+[Appendix BFY](paper/sorrelsafe.tex) uses [the common budget](Ternary/SorrelSafeMidpoint.lean) to establish [the simultaneous point](Ternary/SorrelSafeOwners.lean).
+
+[Appendix BFX](paper/sorrelbroad.tex) uses [the weighted test](Ternary/SorrelBroadUpper.lean) to establish [the direction test](Ternary/SorrelBroadLower.lean).
+
+[Appendix BFW](paper/sorrelrare.tex) uses [the moment estimate](Ternary/SorrelRareUpper.lean) to establish [an initial cutoff](Ternary/SorrelRareCutoff.lean).
+
+[Appendix BFV](paper/sorrelmany.tex) uses [the low-count mean](Ternary/SorrelManyPaid.lean) to establish [the opposite moment](Ternary/SorrelManyEnergy.lean).
+
+[Appendix BFU](paper/sorrelcounted.tex) uses [the physical hit test](Ternary/SorrelCountedBad.lean) to establish [its face representation](Ternary/SorrelCountedLift.lean).
+
+[Appendix BFT](paper/sorrelscreen.tex) uses [relabeling](Ternary/SorrelScreenRelabel.lean) to establish [the two-word average](Ternary/SorrelScreenFubini.lean).
 
 [Appendix BFS](paper/sorreljoint.tex) uses [the cost of one entire section](Ternary/SorrelJointCharge.lean) to establish [a common word protecting all selected sections](Ternary/SorrelJointMany.lean).
 

@@ -1597,10 +1597,50 @@ import Ternary.SorrelRangeEndCube
 import Ternary.SorrelPowersPay
 import Ternary.SorrelFamilyInside
 import Ternary.SorrelJointMany
+import Ternary.SorrelScreenFubini
+import Ternary.SorrelCountedLift
+import Ternary.SorrelManyEnergy
+import Ternary.SorrelRareCutoff
+import Ternary.SorrelBroadLower
+import Ternary.SorrelSafeOwners
+import Ternary.SorrelMixJoint
+import Ternary.SorrelPackedFractions
+import Ternary.SorrelDemandSetWide
+import Ternary.SorrelShiftLossCapacity
+import Ternary.SorrelAllFaceFresh
+import Ternary.SorrelSmallBodyTwo
+import Ternary.SorrelPatchWordLabels
+import Ternary.SorrelTotalsSimple
+import Ternary.SorrelLargeHitMany
+import Ternary.SorrelBridgeSetEscape
+import Ternary.SorrelTwinBlockMatch
+import Ternary.SorrelHiddenRadius
+import Ternary.SorrelMeasureCompress
+import Ternary.SorrelCutoffAvoid
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelCutoff.avoid`: rounding the lower bound without loss of one
+* `Ternary.SorrelMeasure.compress`: explicit representatives for the narrow profiles
+* `Ternary.SorrelHidden.wide`: directed distances and diagonal cost
+* `Ternary.SorrelTwinBlock.full`: equality of integer profiles
+* `Ternary.SorrelBridgeSet.family`: cutoffs in every residue class
+* `Ternary.SorrelLargeHit.long`: all cross-point and within-point tests
+* `Ternary.SorrelTotals.first`: nonvacuous short sequences
+* `Ternary.SorrelPatchWord.existsOwner`: both occurrences even on repeated points
+* `Ternary.SorrelSmallBody.two`: a repeated box remains two entries
+* `Ternary.SorrelAllFace.positive`: the entire square at the cutoff
+* `Ternary.SorrelShiftLoss.stagesMono`: including diagonal pairs
+* `Ternary.SorrelDemandSet.fits`: masks with overlapping singleton sets
+* `Ternary.SorrelPacked.twelve`: both integral base cases
+* `Ternary.SorrelMix.owners`: the factor of two reserved for heavy owners
+* `Ternary.SorrelSafe.point`: additivity without independence
+* `Ternary.SorrelBroad.enough`: the strict inequalities
+* `Ternary.SorrelRare.cheap`: the squared cutoff
+* `Ternary.SorrelMany.identity`: energy accounting with repetitions
+* `Ternary.SorrelCounted.mean`: two versions of the same test
+* `Ternary.SorrelScreen.average`: equal fiber sizes
 * `Ternary.SorrelJoint.sections`: overlap of projected tests and the aggregate budget
 * `Ternary.SorrelFamily.inside`: the additional cutoff for counting only fixed directions
 * `Ternary.SorrelPowers.pay`: integer interpolation through two full batches

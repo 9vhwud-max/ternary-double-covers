@@ -1,0 +1,14 @@
+\section{Escape from every earlier pair}\label{app:sorrelallface}
+
+\begin{lemma}\label{lem:sorrelallface}
+Suppose $L_m$, $k+2m\le n+2$ and $2r+j+5\le J(k)$.
+For any list $L$ of at most $2\cdot 2^r$ boxes with $s<m$,
+there is a point all of whose owners $b$ satisfy $s(b)<m$
+and $\delta(u,v;b)>j$ for every $u,v\in L$. Each such
+owner is new to $L$.
+\end{lemma}
+\begin{proof}
+Use the uniform list budget with $2r+2$ in place of $r$
+on all masks $I(u,v)$. Repeating an old owner would fail
+the test using it twice.
+\end{proof}

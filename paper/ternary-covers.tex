@@ -101,6 +101,13 @@ has more than $j$ singleton sides in total
 (Theorem~\ref{thm:sorrelfamily}). The joint version
 (Theorem~\ref{thm:sorreljoint}) uses one common word
 to fix many sections.
+If $m\le2^n$, then $r+3\le J(\lfloor7n/12\rfloor)$ forces
+at least $2^r$ distinct nonempty singleton profiles
+(Theorem~\ref{thm:sorrelcutoff}). When
+$2r+j+5\le J(\lfloor n/6\rfloor)$, one may choose
+$2^r+1$ points in sequence: each new owner has more than
+$j$ singleton directions outside the combined profiles of
+any two earlier owners (Theorem~\ref{thm:sorrelbridgeset}).
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3253,6 +3260,26 @@ Appendix~\ref{app:sorrelrangeend} uses the cost of a single offending occurrence
 Appendix~\ref{app:sorrelpowers} uses power comparison at exponent forty-one to establish an integer feasibility test.
 Appendix~\ref{app:sorrelfamily} uses the full-section estimate to establish a bound on just the fixed directions.
 Appendix~\ref{app:sorreljoint} uses the cost of one entire section to establish a common word protecting all selected sections.
+Appendix~\ref{app:sorrelscreen} uses relabeling to establish the two-word average.
+Appendix~\ref{app:sorrelcounted} uses the physical hit test to establish its face representation.
+Appendix~\ref{app:sorrelmany} uses the low-count mean to establish the opposite moment.
+Appendix~\ref{app:sorrelrare} uses the moment estimate to establish an initial cutoff.
+Appendix~\ref{app:sorrelbroad} uses the weighted test to establish the direction test.
+Appendix~\ref{app:sorrelsafe} uses the common budget to establish the simultaneous point.
+Appendix~\ref{app:sorrelmix} uses the dyadic price to establish the resulting joint choice.
+Appendix~\ref{app:sorrelpacked} uses a power comparison to establish two explicit specializations.
+Appendix~\ref{app:sorreldemandset} uses the joint mask to establish its minimum size.
+Appendix~\ref{app:sorrelshiftloss} uses all ordered pairs to establish their budget.
+Appendix~\ref{app:sorrelallface} uses the ordered square test to establish exclusion of every old occurrence.
+Appendix~\ref{app:sorrelsmallbody} uses the membership filter to establish the exact multiplicity.
+Appendix~\ref{app:sorrelpatchword} uses the concatenation to establish its multiplicity and support.
+Appendix~\ref{app:sorreltotals} uses the chronological predicate to establish distinctness of the points.
+Appendix~\ref{app:sorrellargehit} uses one extension to establish the entire sequence.
+Appendix~\ref{app:sorrelbridgeset} uses the rounded parameters to establish the two-owner family.
+Appendix~\ref{app:sorreltwinblock} uses the sentinel and the low bit to establish the diagonal identities.
+Appendix~\ref{app:sorrelhidden} uses the diagonal test to establish the explicit radius bound.
+Appendix~\ref{app:sorrelmeasure} uses the positive-profile scan to establish the resulting shielding list.
+Appendix~\ref{app:sorrelcutoff} uses the profile census bound to establish the additional dark tests.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4486,5 +4513,28 @@ Appendix~\ref{app:sorreljoint} uses the cost of one entire section to establish 
 \input{sorrelpowers.tex}
 \input{sorrelfamily.tex}
 \input{sorreljoint.tex}
+\input{sorrelscreen.tex}
+\input{sorrelcounted.tex}
+\input{sorrelmany.tex}
+\input{sorrelrare.tex}
+\input{sorrelbroad.tex}
+\input{sorrelsafe.tex}
+\input{sorrelmix.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BG\Alph{section}}
+\renewcommand{\theHsection}{extBG.\arabic{section}}
+\input{sorrelpacked.tex}
+\input{sorreldemandset.tex}
+\input{sorrelshiftloss.tex}
+\input{sorrelallface.tex}
+\input{sorrelsmallbody.tex}
+\input{sorrelpatchword.tex}
+\input{sorreltotals.tex}
+\input{sorrellargehit.tex}
+\input{sorrelbridgeset.tex}
+\input{sorreltwinblock.tex}
+\input{sorrelhidden.tex}
+\input{sorrelmeasure.tex}
+\input{sorrelcutoff.tex}
 \input{verification.tex}
 \end{document}

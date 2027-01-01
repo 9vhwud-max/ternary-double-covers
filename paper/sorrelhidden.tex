@@ -1,0 +1,18 @@
+\section{A lower bound for directed covering numbers}\label{app:sorrelhidden}
+
+\begin{theorem}\label{thm:sorrelhidden}
+Say $L$ shields the small boxes if every $b\in A$ with
+$s(b)<m$ satisfies $|S(b)\setminus S(u)|\le j$ for some
+$u\in L$. Require $s(u)<m$ throughout $L$.
+Under $L_m$, $k+m\le n+1$ and $r+j+3\le J(k)$,
+every such list has length greater than $2^r$.
+For $|A|\le2^n$ this applies with $m=\lceil5n/12\rceil$
+and $k=\lfloor7n/12\rfloor$.
+\end{theorem}
+\begin{proof}
+If at most $2^r$ entries suffice, apply the common
+point estimate on the diagonal masks $I(u,u)$, each of
+size at least $k$. Either owner at the resulting point is
+a small box missed by the list. The special case follows by
+rounding and the rational cutoff.
+\end{proof}

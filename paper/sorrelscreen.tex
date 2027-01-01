@@ -1,0 +1,20 @@
+\section{Randomizing the fixed trits}\label{app:sorrelscreen}
+
+We next seek many actual points, testing \emph{both} of
+their covering occurrences against masks chosen using the
+earlier points. Write $S(b)$ for the singleton directions of
+$b$, $s(b)=|S(b)|$, $J(k)=\lfloor k/43200000000\rfloor$
+and $\lambda_* = 1-1/21600000000$.
+
+\begin{lemma}\label{lem:sorrelscreen}
+For $S\subseteq[n]$ let $z[S\gets y]$ use $y$ on $S$
+and $z$ outside. Independent uniform $y,z$ give
+$\mathbb E_z\mathbb E_y f(z[S\gets y])=\mathbb E f$.
+The number $s_S(b)$ of singleton sides on $S$ does not depend
+on which trits are fixed off $S$.
+\end{lemma}
+\begin{proof}
+Split off one coordinate. Either its inner or its outer
+average is constant in the redundant trit. The other is an
+ordinary average of the three remaining functions. Iterate.
+\end{proof}
