@@ -1,0 +1,14 @@
+\section{Singleton profiles and star masks}\label{app:hemlockwidth}
+
+\begin{lemma}\label{lem:hemlockwidth}
+Encode a box's singleton axes by the integer $p(B)$
+whose bits indicate those axes, first axis least
+significant. Encode the stars of $w$ by $s(w)$ in the
+same way. Then $p(B)<2^n$, and one can select a window
+$w_B$ with $s(w_B)=p(B)$.
+\end{lemma}
+\begin{proof}
+At each singleton take a star; at an omitted colour take
+the first allowable trit. Check the bit recurrences.
+The zero mask means there is no star.
+\end{proof}

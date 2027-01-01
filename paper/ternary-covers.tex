@@ -347,6 +347,12 @@ leaves at least $(k+1)2^{n-1}+E/2$ independent observations
 on boundaries supported in dark windows, where $E$ is the
 excess above two marks. Their primitives may avoid the first
 two star layers (Theorem~\ref{thm:hemlocklower}).
+For the all-ones choice, let $a,b$ be the dimensions
+of cycles supported on bright and dark windows, respectively.
+Then $2b+2^n(m+1)=4^n+E+2a$, and $a\ge 2^n+P$, where
+$P$ counts distinct nonempty singleton-axis sets of
+the boxes (Theorems~\ref{thm:hemlockregion}
+and~\ref{thm:hemlockmaps}).
 \par\noindent\textbf{Conditional high-arity gates.}
 For upper bounds, a new family has $2^h$ slots on a strict
 majority of the keys, $h(h+1)+1$ possible signal increments
@@ -3020,6 +3026,31 @@ Appendix~\ref{app:hemlockproject} evaluates physical readings and obtains deep p
 Appendix~\ref{app:hemlocktheta} counts the heavy surplus and the exact cost of bright observations.
 Appendix~\ref{app:hemlockloose} extracts a triangular family and identifies its space with deep boundaries.
 Appendix~\ref{app:hemlocklower} forces the surplus-sensitive dimension and gives a sufficient test for the original bound.
+Appendix~\ref{app:hemlockcount} fixes a basis convention and its comparison rules.
+Appendix~\ref{app:hemlockdegree} checks the ambient basis and the cycle and test spaces.
+Appendix~\ref{app:hemlocklight} bounds the loss from above and attains it on every active test.
+Appendix~\ref{app:hemlockflow} forms the window pairing and its singleton evaluations.
+Appendix~\ref{app:hemlockwing} builds the relation space with the support rules.
+Appendix~\ref{app:hemlockleaf} eliminates one coordinate in a support-constrained representation.
+Appendix~\ref{app:hemlockclock} checks fresh readings against old combinations.
+Appendix~\ref{app:hemlockseal} shows no new relations at a fresh observation and a unit jump at a redundant one.
+Appendix~\ref{app:hemlockbeam} proves the exact local dimension identity and the determining-set specialization.
+Appendix~\ref{app:hemlockspan} defines inputs and outputs and their coupled dimension changes.
+Appendix~\ref{app:hemlockbridge} compares the two restricted spaces to find the boundary dimension.
+Appendix~\ref{app:hemlockvisual} identifies cycles off a bright superset with boundaries and computes their exact dimension.
+Appendix~\ref{app:hemlockregion} transforms the exact balance into a gate-independent comparison.
+Appendix~\ref{app:hemlockabsorb} splits the enumeration and the scalar product into four rows.
+Appendix~\ref{app:hemlockorth} expands the uniform differential in a paired row recurrence.
+Appendix~\ref{app:hemlocksigned} proves self-adjointness and identifies the bright space.
+Appendix~\ref{app:hemlockconnect} shows that reading a physical table produces a cycle and visibility gives its support condition.
+Appendix~\ref{app:hemlockfare} lifts independent readings to give a physical floor.
+Appendix~\ref{app:hemlocksignal} combines disjoint layers of witnesses into an additive bound.
+Appendix~\ref{app:hemlockwidth} encodes the singleton set and a matching window.
+Appendix~\ref{app:hemlocknight} factors box readings and finds an attained mask bound.
+Appendix~\ref{app:hemlockdawn} defines nested mask spaces and initializes their dimension.
+Appendix~\ref{app:hemlockdense} uses triangular concatenation to charge simultaneous readings.
+Appendix~\ref{app:hemlockteller} counts represented profiles to lower-bound the bright dimension.
+Appendix~\ref{app:hemlockmaps} combines the profile charge with avoidance of extra tests.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4043,5 +4074,33 @@ Appendix~\ref{app:hemlocklower} forces the surplus-sensitive dimension and gives
 \input{hemlocktheta.tex}
 \input{hemlockloose.tex}
 \input{hemlocklower.tex}
+\input{hemlockcount.tex}
+\input{hemlockdegree.tex}
+\input{hemlocklight.tex}
+\input{hemlockflow.tex}
+\input{hemlockwing.tex}
+\input{hemlockleaf.tex}
+\input{hemlockclock.tex}
+\input{hemlockseal.tex}
+\input{hemlockbeam.tex}
+\input{hemlockspan.tex}
+\input{hemlockbridge.tex}
+\input{hemlockvisual.tex}
+\input{hemlockregion.tex}
+\input{hemlockabsorb.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AZ\Alph{section}}
+\renewcommand{\theHsection}{extAZ.\arabic{section}}
+\input{hemlockorth.tex}
+\input{hemlocksigned.tex}
+\input{hemlockconnect.tex}
+\input{hemlockfare.tex}
+\input{hemlocksignal.tex}
+\input{hemlockwidth.tex}
+\input{hemlocknight.tex}
+\input{hemlockdawn.tex}
+\input{hemlockdense.tex}
+\input{hemlockteller.tex}
+\input{hemlockmaps.tex}
 \input{verification.tex}
 \end{document}

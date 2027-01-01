@@ -1436,6 +1436,1747 @@ def _line_grid():
         return t
     return sheets,score
 
+def hemlockmaps():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        p=len({pattern(b) for b in l}-{0})
+        assert 2*sup(u,d)+2**n*(len(l)-2**n)>=2**n+2*p+e
+        for t in (1,0xa,0xf):
+            assert sup(u,d&~t)+bin(t).count('1')>=sup(u,d)
+    print("Appendix AZK: unconditional form and retained dimensions after erasures")
+
+
+def hemlockteller():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        for j in range(2**n):
+            h=a&sum(1<<i for i in range(len(c)) if mask(i,n)<=j)
+            assert sup(u,a)>=sup(u,h)>=2**n+len({pattern(b) for b in l if 0<pattern(b)<=j})
+    print("Appendix AZJ: cumulative profile bound at every layer")
+
+
+def hemlockdense():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        h=a&sum(1<<i for i in range(len(c)) if not mask(i,n))
+        for j in range(1,2**n):
+            z=a&sum(1<<i for i in range(len(c)) if mask(i,n)==j)
+            s=rank([row(b)&z for b in l if pattern(b)==j])
+            assert sup(u,h)+s<=sup(u,h|z)
+            h|=z
+    print("Appendix AZI: joint observation ranks on successive masks")
+
+
+def hemlockdawn():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        z=a&sum(1<<i for i in range(len(c)) if not mask(i,n))
+        assert sup(u,z)>=2**n
+        for b in l:
+            v=row(b)
+            assert v&d==0 and not apply(u,v)
+            assert all(mask(i,n)<=pattern(b) for i in range(len(c)) if bit(v,i))
+    print("Appendix AZH: initial mask space and box membership")
+
+
+def hemlocknight():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        for b in l:
+            values={mask(i,n) for i in range(len(c)) if marked(b,i)}
+            assert max(values)==pattern(b)
+            assert all(j&~pattern(b)==0 for j in values)
+    print("Appendix AZG: maximum over the entire marked grid")
+
+
+def hemlockwidth():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    def pattern(b):
+        return sum(parity(t)<<i for i,t in enumerate(b))
+    def mask(z,n):
+        return sum((z//(4**i)%4==3)<<i for i in range(n))
+    def row(b):
+        return sum(1<<i for i in range(4**len(b)) if marked(b,i))
+    for n,c,l,e,a,d in data():
+        for b in l:
+            z=sum((3 if parity(t) else min(k for k in range(3) if bit(t,k)))*4**j for j,t in enumerate(b))
+            assert mask(z,n)==pattern(b)<2**n and marked(b,z)
+    print("Appendix AZF: canonical representative of every singleton profile")
+
+
+def hemlocksignal():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        phys=sum(1<<i for i in range(len(c)) if not stars(i,n))
+        s=sup(u,a)-sup(u,a&phys)
+        assert sup(u,a)>=2**n+s
+    print("Appendix AZE: additivity for the full starred restriction")
+
+
+def hemlockfare():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        x=[sum(1<<i for i in range(len(c)) if marked(b,i)) for b in product((3,5),repeat=n)]
+        assert all(not(z&d) and not apply(u,z) for z in x)
+        assert rank(x)==2**n<=sup(u,a)
+    print("Appendix AZD: physical basis embedded into bright cycles")
+
+
+def hemlockconnect():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        for b in l:
+            x=sum(1<<i for i in range(len(c)) if marked(b,i))
+            assert apply(u,x)==0 and x&d==0
+    print("Appendix AZC: actual box readings as bright cycles")
+
+
+def hemlocksigned():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        u=columns([31]*n)
+        assert transpose(u)==u
+        assert 2*sup(u,d)+2**n*(len(l)+1)==len(u)+e+2*sup(u,a)
+    print("Appendix AZB: direct symmetric matrix balance")
+
+
+def hemlockorth():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    assert gate(31)==(15,15)
+    for n,c,l,e,a,d in data():
+        if not n:continue
+        t=columns([31]*(n-1))
+        c=columns([31]*n)
+        def rows(x):return [sum(bit(x,k*4+j)<<k for k in range(len(t))) for j in range(4)]
+        for x in (a,d,a|9):
+            r=rows(x)
+            h=r[0]^r[1]^r[2]^r[3]
+            assert rows(apply(c,x))==[h^apply(t,z) for z in r]
+    print("Appendix AZA: uniform differential row recurrence")
+
+
+def hemlockabsorb():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        if n:
+            for x in (a,d,0x155&a):
+                for y in (a,d,a^d):
+                    assert parity(x&y)==sum(parity(x&y&sum(1<<k for k in range(j,len(c),4))) for j in range(4))%2
+    print("Appendix AYZ: row decomposition of bit products")
+
+
+def hemlockregion():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    diffs={}
+    for n,c,l,e,a,d in data():
+        u,v=sup(c,d),sup(transpose(c),a)
+        assert 2*u+2**n*(len(l)+1)==len(c)+e+2*v
+        assert (2*u==e+2*v)==(len(l)+1==2**n)
+        assert (2*u<e+2*v)==(len(l)>=2**n)
+        assert diffs.setdefault(tuple(l),u-v)==u-v
+    print("Appendix AYY: gate independence on the same box list")
+
+
+def hemlockvisual():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    # Sides encoded by nonzero proper three-bit masks.
+    def marked(b,z):
+        return all(bit(t,z//4**i%4) if z//4**i%4!=3 else parity(t) for i,t in enumerate(b))
+
+    def counts(l,n):
+        return [sum(marked(b,z) for b in l) for z in range(4**n)]
+    def covers(n):
+        if not n:yield [(),()];return
+        yield list(product((1,6),repeat=n))*2
+        yield list(product((1,6),repeat=n))+list(product((2,5),repeat=n))
+        yield list(product((1,2,4),repeat=n))*2
+        yield [(g,)+b for g in (3,5,6) for b in product((1,6),repeat=n-1)]
+    def data():
+        for G in sample:
+            n=len(G)
+            c=columns(G)
+            for l in covers(n):
+                q=counts(l,n)
+                a=sum(1<<i for i,x in enumerate(q) if x)
+                d=((1<<len(q))-1)^a
+                e=sum(max(x-2,0) for x in q)
+                yield n,c,l,e,a,d
+    for n,c,l,e,a,d in data():
+        for h in (d,d&0xaaa,d&0x55,0):
+            y=((1<<len(c))-1)^h
+            assert 2*sup(c,h)+2*bin(y).count('1')+2**n==len(c)+2*sup(transpose(c),y)
+    print("Appendix AYX: dimension on four dark restrictions per sample")
+
+
+def hemlockbridge():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    for G in sample:
+        m=columns(G)
+        assert 2*rank(m)+2**len(G)==len(m)
+    print("Appendix AYW: binary rank from the actual boundary matrices")
+
+
+def hemlockspan():
+    # Little endian: 0,1,2 are trits, 3 is the star.
+    from itertools import product
+    def bit(x,i):
+        return (x>>i)&1
+
+    def parity(x):
+        return bin(x).count('1')%2
+
+    def gate(g):
+        # input covector and output column
+        a=(g&7)|8
+        y=1|((g>>3)<<1)
+        return a,y|(parity(a&y)<<3)
+
+    def single(g,x):
+        p,q=gate(g)
+        return parity(p&x)*q
+
+    def columns(G):
+        out=[]
+        for z in range(4**len(G)):
+            u=0
+            for i,g in enumerate(G):
+                s=4**i
+                j=z//s%4
+                y=single(g,1<<j)
+                for k in range(4):
+                    if bit(y,k):u^=1<<(z+(k-j)*s)
+            out.append(u)
+        return out
+
+    def apply(c,x):
+        y=0
+        while x:
+            i=x&-x
+            y^=c[i.bit_length()-1]
+            x-=i
+        return y
+
+    def basis(c):
+        p={}
+        for y in c:
+            while y:
+                i=y.bit_length()-1
+                if i not in p:
+                    p[i]=y
+                    break
+                y^=p[i]
+        return list(p.values())
+
+    def rank(c):return len(basis(c))
+    def stars(i,n):
+        return sum(i//(4**j)%4==3 for j in range(n))
+    def pivot(i,n):
+        if not n:return True
+        return i%4==0 or i%4!=3 and pivot(i//4,n-1)
+
+    sample=[(),(0,),(31,),(17,),(2,31),(1,1),(7,20),(31,31),(11,21,31),(0,0,0),(31,31,31)]
+    def transpose(m):
+        return [sum(bit(x,j)<<i for i,x in enumerate(m)) for j in range(len(m))]
+    def sup(m,a):
+        return bin(a).count('1')-rank(x for i,x in enumerate(m) if bit(a,i))
+    for G in sample:
+        c=columns(G)
+        for s in range(len(c)+1):
+            t=(1<<s)-1
+            assert rank(x&t for x in c)==rank(x&t for x in basis(c))
+    print("Appendix AYV: same restriction rank from the image and from the full input system")
+
+
+def hemlockbeam():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        for a in W:
+            assert dim(null(u,a))+bin(a).count('1')==dim(u)+dim(ort(u,a))
+    print("Appendix AYU: dimension identity for every code and coordinate subset")
+
+
+def hemlockseal():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u,a,i in combos():
+        assert dim(ort(u,a|i))-dim(ort(u,a))==int(null(u,a|i)==null(u,a))
+    print("Appendix AYT: complementary jumps in the local relation space")
+
+
+def hemlockclock():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u,a,i in combos():
+        v=null(u,a)
+        e=any(x&i for x in v)
+        assert dim(v)-dim(null(u,a|i))==int(e)
+        assert e!=any((i^s) in ort(u,15) for s in sub(a))
+    print("Appendix AYS: every fresh or redundant coordinate distinguished by its null space")
+
+
+def hemlockleaf():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        for a in W:
+            for t in W:
+                if all(not parity(t&x) for x in null(u,a)):
+                    assert any(t^s in ort(u,15) for s in sub(a))
+    print("Appendix AYR: all redundant questions admit a supported representation")
+
+
+def hemlockwing():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        for y in W:
+            t=ort(u,y)
+            assert frozenset(t) in C
+            assert all(not z&x for z in t for x in null(u,y))
+    print("Appendix AYQ: all supported relation spaces and disjoint words")
+
+
+def hemlockflow():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for a in W:
+        for b in W:
+            for c in W:
+                assert parity((a^b)&c)==parity(a&c)^parity(b&c)
+        for i in range(4):assert parity(a&(1<<i))==(a>>i)&1
+    print("Appendix AYP: bilinearity and individual coordinate extraction")
+
+
+def hemlocklight():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        for t in W:
+            v={x for x in u if not parity(x&t)}
+            assert dim(u)-dim(v)==int(any(parity(x&t) for x in u))
+    print("Appendix AYO: exact loss for every linear test on every four-bit space")
+
+
+def hemlockdegree():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        for x in W:
+            assert frozenset(a for a in u if not parity(a&x)) in C
+    print("Appendix AYN: closure after restricting a four-bit code by any scalar test")
+
+
+def hemlockcount():
+    from itertools import combinations
+    def parity(a):return bin(a).count('1')%2
+    def span(s):
+        z={0}
+        for x in s:z|={a^x for a in z}
+        return frozenset(z)
+    W=range(16)
+    C={span(s) for i in range(5) for s in combinations(range(1,16),i)}
+    assert len(C)==67
+    def sub(x):
+        return [y for y in W if not y&~x]
+    def dim(u):return len(u).bit_length()-1
+    def null(u,t):return frozenset(x for x in u if not x&t)
+    def ort(u,t):return {v for v in sub(t) if all(not parity(v&x) for x in u)}
+    def seen(u,t):return {x&t for x in u}
+    def combos():
+        for u in C:
+            for a in W:
+                for i in (1,2,4,8):
+                    if not i&a:yield u,a,i
+    for u in C:
+        assert any(len(seen(u,a))==len(u)==2**bin(a).count('1') for a in W)
+        for a in W:
+            assert dim(seen(u,a))<=min(dim(u),bin(a).count('1'))
+    print("Appendix AYM: coordinate bases of all 67 four-bit linear spaces")
+
+
 def hemlocklower():
     # Little endian: 0,1,2 are trits, 3 is the star.
     from itertools import product
@@ -34007,6 +35748,31 @@ if __name__ == "__main__":
     hemlocktheta()
     hemlockloose()
     hemlocklower()
+    hemlockcount()
+    hemlockdegree()
+    hemlocklight()
+    hemlockflow()
+    hemlockwing()
+    hemlockleaf()
+    hemlockclock()
+    hemlockseal()
+    hemlockbeam()
+    hemlockspan()
+    hemlockbridge()
+    hemlockvisual()
+    hemlockregion()
+    hemlockabsorb()
+    hemlockorth()
+    hemlocksigned()
+    hemlockconnect()
+    hemlockfare()
+    hemlocksignal()
+    hemlockwidth()
+    hemlocknight()
+    hemlockdawn()
+    hemlockdense()
+    hemlockteller()
+    hemlockmaps()
     linnet()
     kestrel()
     sora()

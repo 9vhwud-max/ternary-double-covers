@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[亮暗循环的精确维数差](Ternary/HemlockRegionTie.lean)**：记 $T=2^n$，$E$ 为所有窗口超过两次的标记总量。在窗口上把各轴的四项模二和相加，核中支撑于亮窗、暗窗的两个空间维数分别为 $a,b$。有 $2b+T(m+1)=T^2+E+2a$。若实际盒子出现了 $P$ 种不同的非空单元素侧轴集合，则 [$a\ge T+P$](Ternary/HemlockTellerBound.lean)。一旦 $m<T$，任意[另禁少于 $T+P+E/2$ 个窗口](Ternary/HemlockMapsRobust.lean)，仍有非零暗窗边界。这是反例的必要条件，尚未证明 $2b<E+2a$。
+
 **[暗窗支撑的边界空间](Ternary/HemlockLowerForce.lean)**：每轴任选 32 种局部秩一算子之一，求和得平方为零的算子。若盒数至多 $2^n-k$，则支撑在暗窗上的边界至少有 $(2^n(k+1)+E)/2$ 个独立读数，$E$ 为所有窗口标记数超过二的部分之和。原链[可在零星、单星两层同时消失](Ternary/HemlockLiftedPrimitive.lean)。若少一个盒子，任意[追加少于 $2^n+E/2$ 次测试](Ternary/HemlockLowerTest.lean)仍有非零边界。这是对反例的必要条件，并未排除所有反例。
 
 **[所有掩码上的三色线判据](Ternary/HemlockBoundCuts.lean)**：若精确双覆盖少于 $2^d$ 个盒子，则任取点集 $A$，都能找到两个线偶函数，使某条三点线上出现 $10,01,11$，但在每个实际盒子的 $A$ 部分中，三色计数的奇偶性都相同。标号可以随 $A$ 改变。[最优掩码留下的核维数](Ternary/HemlockForceOptimal.lean)恰为 $\max_Y(k(Y)-\rho_L(Y))$，其中 $\rho_L$ 是实际盒子指示函数在 $Y$ 上的二元秩。只需找到一个[排除平衡三色线的掩码](Ternary/HemlockBoundThreshold.lean)即可证明该覆盖的下界；尚未证明每个覆盖都有这种掩码。
@@ -159,6 +161,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 单元素侧种类数增强暗窗回避定理（[附录 AZK](paper/hemlockmaps.tex)）
+
+若少 $k$ 盒，暗窗循环的两倍维数[至少为 $(k+1)2^n+2P+E$](Ternary/HemlockMapsCharge.lean)。若少一盒，任意[追加少于 $2^n+P+E/2$ 个测试](Ternary/HemlockMapsRobust.lean)仍能找到非零暗窗边界。
+
+## 每种非空单元素侧集合至少增加一维（[附录 AZJ](paper/hemlockteller.tex)）
+
+[只计实际出现的不同非零编码](Ternary/HemlockTellerCount.lean)，[逐层累计增量](Ternary/HemlockTellerBound.lean)，不重复使用同一层的维数。
+
+## 同一新掩码上的观测可同时计费（[附录 AZI](paper/hemlockdense.tex)）
+
+[连接三角见证](Ternary/HemlockDenseCore.lean)，得到[相邻两层维数差的下界](Ternary/HemlockDenseIncrement.lean)。
+
+## 亮窗循环的掩码过滤（[附录 AZH](paper/hemlockdawn.tex)）
+
+[只允许掩码不超过给定值](Ternary/HemlockDawnTop.lean)。[最低一层](Ternary/HemlockDawnLayer.lean)已经容纳整个线偶空间。
+
+## 每个实际盒子的最高掩码（[附录 AZG](paper/hemlocknight.tex)）
+
+[逐轴分解读数](Ternary/HemlockNightTable.lean)，证明[所标记窗口的最大掩码恰等于单元素侧编码](Ternary/HemlockNightBound.lean)。
+
+## 单元素侧的轴集合与星号掩码（[附录 AZF](paper/hemlockwidth.tex)）
+
+[按二进制编码](Ternary/HemlockWidthProfile.lean)，为每个盒子[取一个掩码恰好相同的窗口](Ternary/HemlockWidthMask.lean)。
+
+## 星号层的独立信息可以相加（[附录 AZE](paper/hemlocksignal.tex)）
+
+[线偶见证在所有有星窗口上消失](Ternary/HemlockSignalStar.lean)，故可将这些窗口的独立观测数[加到物理层的维数之上](Ternary/HemlockSignalBonus.lean)。
+
+## 保留物理层的全部独立信息（[附录 AZD](paper/hemlockfare.tex)）
+
+[把点观测变成无星窗口观测](Ternary/HemlockFareGrid.lean)，得到[亮窗循环至少有 $2^n$ 维](Ternary/HemlockFarePrice.lean)。
+
+## 实际点表诱导亮窗循环（[附录 AZC](paper/hemlockconnect.tex)）
+
+[任意点表的窗口读数都是循环](Ternary/HemlockConnectRead.lean)。[读数仅在亮窗上非零等价于可见](Ternary/HemlockConnectBright.lean)，包括实际盒和线偶表。
+
+## 同一个算子上的亮暗循环（[附录 AZB](paper/hemlocksigned.tex)）
+
+[归纳证明自伴](Ternary/HemlockSignedAdjoint.lean)，从而[可以直接比较同一算子的两个支撑子空间](Ternary/HemlockSignedThreshold.lean)。
+
+## 全一矩阵的逐轴求和（[附录 AZA](paper/hemlockorth.tex)）
+
+[所有方向选全一矩阵](Ternary/HemlockOrthUniform.lean)，写出[首轴项与尾轴项](Ternary/HemlockOrthHeads.lean)。
+
+## 窗口内积的四行分解（[附录 AYZ](paper/hemlockabsorb.tex)）
+
+[按首字母拆开枚举](Ternary/HemlockAbsorbSum.lean)，再[逐行计算内积](Ternary/HemlockAbsorbSplit.lean)。
+
+## 所有门选择共享的维数差（[附录 AYY](paper/hemlockregion.tex)）
+
+[代入实际标记总数](Ternary/HemlockRegionCompare.lean)，得到[少一盒的充要等式](Ternary/HemlockRegionTie.lean)：暗窗循环维数比亮窗转置循环维数多 $E/2$，差值不依赖各轴算子。
+
+## 暗窗支撑空间的精确维数（[附录 AYX](paper/hemlockvisual.tex)）
+
+在任意包含全部亮窗的 $Y$ 外，[循环全是边界](Ternary/HemlockVisualDual.lean)。[维数修正](Ternary/HemlockVisualBalance.lean)由支撑在 $Y$ 上的转置循环给出。
+
+## 边界空间的维数（[附录 AYW](paper/hemlockbridge.tex)）
+
+[同步限制给出秩与零度的关系](Ternary/HemlockBridgeRestriction.lean)，[边界维数](Ternary/HemlockBridgeImage.lean)为 $(4^n-2^n)/2$。
+
+## 限制输入和限制输出同步（[附录 AYV](paper/hemlockspan.tex)）
+
+[线性映射的两种限制](Ternary/HemlockSpanLinear.lean)有[相同的维数损失](Ternary/HemlockSpanJoint.lean)。
+
+## 观测中的精确冗余修正（[附录 AYU](paper/hemlockbeam.tex)）
+
+[局部维数恒等式](Ternary/HemlockBeamCount.lean)与[决定集情形](Ternary/HemlockBeamFull.lean)。
+
+## 冗余空间在相反的一侧跃迁（[附录 AYT](paper/hemlockseal.tex)）
+
+[新读数不增加关系](Ternary/HemlockSealOld.lean)，[冗余读数增加一维关系](Ternary/HemlockSealNew.lean)。
+
+## 新读数的两种情况（[附录 AYS](paper/hemlockclock.tex)）
+
+[提供一维新信息](Ternary/HemlockClockTest.lean)，或[由已有读数组合而成](Ternary/HemlockClockExisting.lean)。
+
+## 冗余线性问题可在原测试集内表示（[附录 AYR](paper/hemlockleaf.tex)）
+
+[消去一个坐标](Ternary/HemlockLeafCheck.lean)并[递归表示整个线性问题](Ternary/HemlockLeafSpan.lean)。
+
+## 指定支撑上的线性关系（[附录 AYQ](paper/hemlockwing.tex)）
+
+[关系空间](Ternary/HemlockWingCode.lean)与[相离支撑的配对为零](Ternary/HemlockWingSupport.lean)。
+
+## 窗口表上的配对（[附录 AYP](paper/hemlockflow.tex)）
+
+[二元内积](Ternary/HemlockFlowPair.lean)与[单点取值](Ternary/HemlockFlowSites.lean)。
+
+## 非零检验恰好损失一维（[附录 AYO](paper/hemlocklight.tex)）
+
+[上界](Ternary/HemlockLightCut.lean)与[逐个消元得到的严格损失](Ternary/HemlockLightStrict.lean)。
+
+## 全空间与单个线性检验（[附录 AYN](paper/hemlockdegree.tex)）
+
+[所有表的维数](Ternary/HemlockDegreeArena.lean)、[闭链维数及限制空间](Ternary/HemlockDegreeChannels.lean)。
+
+## 任意窗口子空间的维数（[附录 AYM](paper/hemlockcount.tex)）
+
+[取一组观测基](Ternary/HemlockCountBasis.lean)，用[独立表和决定表的比较](Ternary/HemlockCountCompare.lean)刻画维数。
 
 ## 任意选算子、任意追加测试都要留下边界（[附录 AYL](paper/hemlocklower.tex)）
 
@@ -6649,7 +6751,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21579 个声明的公理依赖。17797 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，990 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1668 个仅用 `propext`，21 个仅用 `Quot.sound`，810 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21689 个声明的公理依赖。17860 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1011 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1686 个仅用 `propext`，21 个仅用 `Quot.sound`，818 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6676,6 +6778,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AZK](paper/hemlockmaps.tex) combines [the profile charge](Ternary/HemlockMapsCharge.lean) with [avoidance of extra tests](Ternary/HemlockMapsRobust.lean).
+
+[Appendix AZJ](paper/hemlockteller.tex) counts [represented profiles](Ternary/HemlockTellerCount.lean) to [lower-bound the bright dimension](Ternary/HemlockTellerBound.lean).
+
+[Appendix AZI](paper/hemlockdense.tex) uses [triangular concatenation](Ternary/HemlockDenseCore.lean) to [charge simultaneous readings](Ternary/HemlockDenseIncrement.lean).
+
+[Appendix AZH](paper/hemlockdawn.tex) defines [nested mask spaces](Ternary/HemlockDawnTop.lean) and [initializes their dimension](Ternary/HemlockDawnLayer.lean).
+
+[Appendix AZG](paper/hemlocknight.tex) factors [box readings](Ternary/HemlockNightTable.lean) and [finds an attained mask bound](Ternary/HemlockNightBound.lean).
+
+[Appendix AZF](paper/hemlockwidth.tex) encodes [the singleton set](Ternary/HemlockWidthProfile.lean) and [a matching window](Ternary/HemlockWidthMask.lean).
+
+[Appendix AZE](paper/hemlocksignal.tex) combines [disjoint layers of witnesses](Ternary/HemlockSignalStar.lean) into [an additive bound](Ternary/HemlockSignalBonus.lean).
+
+[Appendix AZD](paper/hemlockfare.tex) lifts [independent readings](Ternary/HemlockFareGrid.lean) to give [a physical floor](Ternary/HemlockFarePrice.lean).
+
+[Appendix AZC](paper/hemlockconnect.tex) shows that [reading a physical table produces a cycle](Ternary/HemlockConnectRead.lean) and [visibility gives its support condition](Ternary/HemlockConnectBright.lean).
+
+[Appendix AZB](paper/hemlocksigned.tex) proves [self-adjointness](Ternary/HemlockSignedAdjoint.lean) and [identifies the bright space](Ternary/HemlockSignedThreshold.lean).
+
+[Appendix AZA](paper/hemlockorth.tex) expands [the uniform differential](Ternary/HemlockOrthUniform.lean) in [a paired row recurrence](Ternary/HemlockOrthHeads.lean).
+
+[Appendix AYZ](paper/hemlockabsorb.tex) splits [the enumeration](Ternary/HemlockAbsorbSum.lean) and [the scalar product](Ternary/HemlockAbsorbSplit.lean) into four rows.
+
+[Appendix AYY](paper/hemlockregion.tex) transforms [the exact balance](Ternary/HemlockRegionCompare.lean) into [a gate-independent comparison](Ternary/HemlockRegionTie.lean).
+
+[Appendix AYX](paper/hemlockvisual.tex) identifies [cycles off a bright superset](Ternary/HemlockVisualDual.lean) with boundaries and computes [their exact dimension](Ternary/HemlockVisualBalance.lean).
+
+[Appendix AYW](paper/hemlockbridge.tex) compares [the two restricted spaces](Ternary/HemlockBridgeRestriction.lean) to find [the boundary dimension](Ternary/HemlockBridgeImage.lean).
+
+[Appendix AYV](paper/hemlockspan.tex) defines [inputs and outputs](Ternary/HemlockSpanLinear.lean) and [their coupled dimension changes](Ternary/HemlockSpanJoint.lean).
+
+[Appendix AYU](paper/hemlockbeam.tex) proves [the exact local dimension identity](Ternary/HemlockBeamCount.lean) and [the determining-set specialization](Ternary/HemlockBeamFull.lean).
+
+[Appendix AYT](paper/hemlockseal.tex) shows [no new relations at a fresh observation](Ternary/HemlockSealOld.lean) and [a unit jump at a redundant one](Ternary/HemlockSealNew.lean).
+
+[Appendix AYS](paper/hemlockclock.tex) checks [fresh readings](Ternary/HemlockClockTest.lean) against [old combinations](Ternary/HemlockClockExisting.lean).
+
+[Appendix AYR](paper/hemlockleaf.tex) eliminates [one coordinate](Ternary/HemlockLeafCheck.lean) in [a support-constrained representation](Ternary/HemlockLeafSpan.lean).
+
+[Appendix AYQ](paper/hemlockwing.tex) builds [the relation space](Ternary/HemlockWingCode.lean) with [the support rules](Ternary/HemlockWingSupport.lean).
+
+[Appendix AYP](paper/hemlockflow.tex) forms [the window pairing](Ternary/HemlockFlowPair.lean) and [its singleton evaluations](Ternary/HemlockFlowSites.lean).
+
+[Appendix AYO](paper/hemlocklight.tex) bounds [the loss from above](Ternary/HemlockLightCut.lean) and [attains it on every active test](Ternary/HemlockLightStrict.lean).
+
+[Appendix AYN](paper/hemlockdegree.tex) checks [the ambient basis](Ternary/HemlockDegreeArena.lean) and [the cycle and test spaces](Ternary/HemlockDegreeChannels.lean).
+
+[Appendix AYM](paper/hemlockcount.tex) fixes [a basis convention](Ternary/HemlockCountBasis.lean) and [its comparison rules](Ternary/HemlockCountCompare.lean).
 
 [Appendix AYL](paper/hemlocklower.tex) forces [the surplus-sensitive dimension](Ternary/HemlockLowerForce.lean) and gives [a sufficient test for the original bound](Ternary/HemlockLowerTest.lean).
 

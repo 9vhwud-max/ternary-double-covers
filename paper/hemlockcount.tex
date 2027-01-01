@@ -1,0 +1,18 @@
+\clearpage
+\section{Measuring window subspaces}\label{app:hemlockcount}
+
+The lower estimate in Theorem~\ref{thm:hemlocklower}
+counted every bright observation, including redundant ones.
+We now compute the exact correction. The proof works directly
+with binary functions and lists, without a dimension oracle.
+
+\begin{lemma}\label{lem:hemlockcount}
+Every binary linear space on the window cube has a list
+of independent determining readings. Its length is the
+dimension: independent lists are no longer and determining
+lists no shorter.
+\end{lemma}
+\begin{proof}
+Prune the full window list, retaining its null space.
+Apply the triangular witness comparison in both directions.
+\end{proof}

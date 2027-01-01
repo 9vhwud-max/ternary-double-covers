@@ -1408,10 +1408,60 @@ import Ternary.HemlockProjectMarks
 import Ternary.HemlockThetaBudget
 import Ternary.HemlockLooseLift
 import Ternary.HemlockLowerTest
+import Ternary.HemlockCountCompare
+import Ternary.HemlockDegreeChannels
+import Ternary.HemlockLightStrict
+import Ternary.HemlockFlowSites
+import Ternary.HemlockWingSupport
+import Ternary.HemlockLeafSpan
+import Ternary.HemlockClockExisting
+import Ternary.HemlockSealNew
+import Ternary.HemlockBeamFull
+import Ternary.HemlockSpanJoint
+import Ternary.HemlockBridgeImage
+import Ternary.HemlockVisualBalance
+import Ternary.HemlockRegionTie
+import Ternary.HemlockAbsorbSplit
+import Ternary.HemlockOrthHeads
+import Ternary.HemlockSignedThreshold
+import Ternary.HemlockConnectBright
+import Ternary.HemlockFarePrice
+import Ternary.HemlockSignalBonus
+import Ternary.HemlockWidthMask
+import Ternary.HemlockNightBound
+import Ternary.HemlockDawnLayer
+import Ternary.HemlockDenseIncrement
+import Ternary.HemlockTellerBound
+import Ternary.HemlockMapsRobust
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.HemlockMaps.robust`: unconditional form and retained dimensions after erasures
+* `Ternary.HemlockTeller.support`: cumulative profile bound at every layer
+* `Ternary.HemlockDense.increment`: joint observation ranks on successive masks
+* `Ternary.HemlockDawn.linear`: initial mask space and box membership
+* `Ternary.HemlockNight.upper`: maximum over the entire marked grid
+* `Ternary.HemlockWidth.topMask`: canonical representative of every singleton profile
+* `Ternary.HemlockSignal.force`: additivity for the full starred restriction
+* `Ternary.HemlockFare.floor`: physical basis embedded into bright cycles
+* `Ternary.HemlockConnect.field`: actual box readings as bright cycles
+* `Ternary.HemlockSigned.threshold`: direct symmetric matrix balance
+* `Ternary.HemlockOrth.split`: uniform differential row recurrence
+* `Ternary.HemlockAbsorb.rightAdd`: row decomposition of bit products
+* `Ternary.HemlockRegion.invariant`: gate independence on the same box list
+* `Ternary.HemlockVisual.bright`: dimension on four dark restrictions per sample
+* `Ternary.HemlockBridge.image`: binary rank from the actual boundary matrices
+* `Ternary.HemlockSpan.inactive`: same restriction rank from the image and from the full input system
+* `Ternary.HemlockBeam.dual`: dimension identity for every code and coordinate subset
+* `Ternary.HemlockSeal.newCheck`: complementary jumps in the local relation space
+* `Ternary.HemlockClock.spans`: every fresh or redundant coordinate distinguished by its null space
+* `Ternary.HemlockLeaf.span`: all redundant questions admit a supported representation
+* `Ternary.HemlockWing.vanish`: all supported relation spaces and disjoint words
+* `Ternary.HemlockFlow.point`: bilinearity and individual coordinate extraction
+* `Ternary.HemlockLight.drop`: exact loss for every linear test on every four-bit space
+* `Ternary.HemlockDegree.check`: closure after restricting a four-bit code by any scalar test
+* `Ternary.HemlockCount.zero`: coordinate bases of all 67 four-bit linear spaces
 * `Ternary.HemlockLower.sufficient`: direct matrix check of the surplus-sensitive inequality
 * `Ternary.HemlockLoose.characterize`: rank of dark boundaries from the image and from the kernel
 * `Ternary.HemlockTheta.supported`: bright rows and all heavy contributions add to the exact budget
