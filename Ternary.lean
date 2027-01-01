@@ -1210,10 +1210,60 @@ import Ternary.IbisLevelDelete
 import Ternary.IbisBalanceWorst
 import Ternary.IbisGainUnit
 import Ternary.IbisGoalDouble
+import Ternary.SereinWordDetect
+import Ternary.SereinFormTranslations
+import Ternary.SereinAngleDouble
+import Ternary.SereinSliceKernel
+import Ternary.SereinEntryPrice
+import Ternary.SereinTailCollisions
+import Ternary.SereinDualImage
+import Ternary.SereinCountRetain
+import Ternary.SereinAveragePreserve
+import Ternary.SereinBalanceCounts
+import Ternary.SereinCountedLine
+import Ternary.SereinCleanNext
+import Ternary.SereinOrthProduct
+import Ternary.SereinPairPartner
+import Ternary.SereinSpreadFibres
+import Ternary.SereinRemoveAdjoint
+import Ternary.SereinChoiceFrame
+import Ternary.SereinTableRealize
+import Ternary.SereinDropDifference
+import Ternary.SereinSmallPeriod
+import Ternary.SereinDeltaThin
+import Ternary.SereinComboBook
+import Ternary.SereinGoodTail
+import Ternary.SereinTrapFraction
+import Ternary.SereinLinkPressure
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SereinLink.pressure`: full incidence and pressure in a smallest actual label class
+* `Ternary.SereinTrap.fraction`: strict rational bracketing of the discounted eleven-factor price
+* `Ternary.SereinGood.weaken`: exact rational comparisons through 80 factors
+* `Ternary.SereinCombo.light`: every actual omission class of the greedy width-three table
+* `Ternary.SereinDelta.apply_line`: projected rank against direct enumeration of all allowed completions
+* `Ternary.SereinSmall.period`: actual label periods on all lines of four tables
+* `Ternary.SereinDrop.first`: all difference bits from four distinct label tables
+* `Ternary.SereinTable.realize`: table reconstruction for all 4096 ordered pairs of rows
+* `Ternary.SereinChoice.frame`: partners zero on the omitted coordinate
+* `Ternary.SereinRemove.dual`: all three positions for deletion and its adjoint
+* `Ternary.SereinSpread.size`: four fibres per line and all nontrivial functionals
+* `Ternary.SereinPair.partner`: linear readings and witnesses for every line in width three
+* `Ternary.SereinOrth.construct`: a greedy full run including the empty frame
+* `Ternary.SereinClean.pick`: joint scores of every option at the first two steps
+* `Ternary.SereinCounted.line`: individual test bounds over all admissible first and second rows
+* `Ternary.SereinBalance.positive`: two scaled prices on all 27 directions and base words in width three
+* `Ternary.SereinAverage.survive`: independent isotropic extensions and the precise survival test
+* `Ternary.SereinCount.price`: admissible and surviving rows before averaging
+* `Ternary.SereinDual.clash`: distinct collision rows after projection
+* `Ternary.SereinTail.collisions`: projected collision counts on every surviving isotropic frame
+* `Ternary.SereinEntry.size`: orthogonal spaces of all isotropic frames with at most two rows in dimension six
+* `Ternary.SereinSlice.kernel`: weighted kernel counts through three simultaneous tests
+* `Ternary.SereinAngle.move`: nonconstant invariant weights for 63 flips
+* `Ternary.SereinForm.translate`: all triples of paired three-bit words
+* `Ternary.SereinWord.cancel`: bilinearity on all four-bit triples
 * `Ternary.IbisGoal.sufficient`: all 256 occurrence choices from a superposition of two planar partitions
 * `Ternary.IbisGain.removable`: single deletion on planar lists with two guaranteed pure boxes
 * `Ternary.IbisBalance.lost`: exact adversarial deletion threshold by enumeration

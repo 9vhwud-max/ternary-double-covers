@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17272
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17337
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3531,8 +3531,63 @@ jobs:
           grep -Fxq "'Ternary.IbisTilt.join' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.IbisTilt.absorb' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.IbisWhole.zero' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20782
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20782
+          grep -Fxq "'Ternary.SereinAngle.agree' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.bridge' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.linear' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.free' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.iso' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.frame' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinAverage.survive' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinBalance.ambient' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.SereinChoice.onto' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinChoice.probe' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinCount.eligible' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinDrop.drop' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinDrop.at_line' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinEntry.inj' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinEntry.fixed' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinEntry.same' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.alt' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.flip' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinForm.right' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinForm.left' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinForm.flat' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.addBase' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.addSelf' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.cancel' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinForm.translate' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinGood.factor' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinOrth.initial' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinPair.onto' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinPair.formJoin' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinPair.partner' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinPair.first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinPair.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinPair.add' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.adjoint' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.dual' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.start' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.undo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinRemove.add' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinSmall.swap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinSmall.pass' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinTable.zero' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinTable.merge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinTable.push_rows' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinTable.realize' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SereinTail.inj' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinWord.detector' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinWord.self' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinWord.cancel' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinWord.rightZero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinWord.comm' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinWord.leftZero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SereinWord.add' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SereinWord.addLeft' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20902
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20902
 
   independent-checks:
     runs-on: ubuntu-latest

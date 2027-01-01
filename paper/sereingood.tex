@@ -1,0 +1,14 @@
+\section{A monotone discounted product}\label{app:sereingood}
+
+\begin{lemma}\label{lem:sereingood}
+For every $n\ge0$,
+\[
+  (1-2^{-n})\rho_n
+  \ \le\ (1-2^{-(n+1)})\rho_{n+1}\ \le\ \rho_{n+1}.
+\]
+\end{lemma}
+\begin{proof}
+Set $a=2^{n+1}$. The first inequality follows from
+$(a-2)(4a^2-1)\le(a-1)4a(a-1)$, since
+$(a-2)a\le(a-1)^2$. The second just removes a discount.
+\end{proof}

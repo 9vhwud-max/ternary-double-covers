@@ -1,0 +1,18 @@
+\clearpage
+\section{Binary row tests}\label{app:sereinword}
+
+We return to the even grids of Appendix~\ref{app:lapwing}.
+Instead of choosing columns independently we build the rows
+of a binary label table successively. One extra constraint on
+each pair of rows will improve the fraction of good lines.
+
+\begin{lemma}\label{lem:sereinword}
+For $G_k=\mathbb F_2^k$ let $b\cdot y$ be the parity of the
+number of positions where both bits are one. The pairing is
+symmetric and additive in both variables. If $b\ne0$, some $y$
+has $b\cdot y=1$.
+\end{lemma}
+\begin{proof}
+Distribute each product over addition modulo two. To detect
+$b\ne0$, take the unit word at any one of its set bits.
+\end{proof}

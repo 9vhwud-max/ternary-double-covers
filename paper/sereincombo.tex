@@ -1,0 +1,19 @@
+\section{One table working in every label class}\label{app:sereincombo}
+
+\begin{theorem}\label{thm:sereincombo}
+Put $\rho_n=\prod_{r=1}^n C_r/D_r$. There exists one label
+table whose every class is an even grid with at least
+$\rho_n(n+1)3^n$ full lines. Some class also has
+$M\le 2\cdot3^{n+1}$.
+\end{theorem}
+\begin{proof}
+Use the constructed frame. As in Appendix~\ref{app:lapwing},
+a label class consists of all boxes whose omission labels sum
+to the specified target. On a passing line, every choice of
+the omission colour on the free axis admits exactly one
+completion, for every target. Thus the three counts are
+$1,1,1$. Evenness follows from the excess input bit at each
+point. The $2^n$ classes partition the $3^{n+1}$ omission
+words; a smallest class has the asserted mass because each box
+contributes $2^{n+1}$.
+\end{proof}

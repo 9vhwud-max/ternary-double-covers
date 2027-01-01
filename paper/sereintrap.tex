@@ -1,0 +1,15 @@
+\section{A uniform numerical guarantee}\label{app:sereintrap}
+
+\begin{lemma}\label{lem:sereintrap}
+For every $n\ge0$, $\rho_n\ge3145668/10^7$.
+\end{lemma}
+\begin{proof}
+For $n=0,\ldots,10$ compare the finite products directly.
+At $11$ the integer comparison is
+\[
+ 3145668\cdot2048\prod_{r=1}^{11}D_r
+ \le 10^7\cdot2047\prod_{r=1}^{11}C_r.
+\]
+Monotonicity of the discounted product covers every larger
+index. These comparisons are evaluated as natural numbers.
+\end{proof}

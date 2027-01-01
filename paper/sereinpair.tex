@@ -1,0 +1,14 @@
+\section{Three readings of a bit pair}\label{app:sereinpair}
+
+\begin{lemma}\label{lem:sereinpair}
+For $x\in\A^n$ let $R_x:V_n\to G_n$ read, at each
+position of $(a,b)$, the bit $b$, $a$, or $a+b$ according as
+$x$ is $0$, $1$, or $2$. This map is linear and onto. If
+$R_xy\ne0$ then there exists $z\in\ker R_x$ with $B(z,y)=1$.
+\end{lemma}
+\begin{proof}
+Each coordinate is linear and admits both output bits.
+Where the reading of $y$ is one, put respectively $(1,0)$,
+$(0,1)$, or $(1,1)$ into $z$, with all other entries zero.
+The reading of $z$ vanishes while the crossed pairing is one.
+\end{proof}

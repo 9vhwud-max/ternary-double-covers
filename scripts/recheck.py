@@ -1436,6 +1436,958 @@ def _line_grid():
         return t
     return sheets,score
 
+def sereinlink():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    def classes(L):
+        Y=[[] for _ in range(4)]
+        for u in product(range(3),repeat=3):
+            Y[L[0][u[0]]^L[1][u[1]]^L[2][u[2]]].append(u)
+        return Y
+    def line_test(B):
+        def q(x):return sum(all(u!=v for u,v in zip(y,x)) for y in B)
+        assert all(not q(x)%2 for x in product(range(3),repeat=3))
+        return sum(all(q(x[:i]+(a,)+x[i:])==2 for a in range(3)) for i in range(3) for x in product(range(3),repeat=2))
+    B=min(classes(A),key=len)
+    M=8*len(B)
+    F=line_test(B)
+    assert 0<M<=2*27
+    assert 6*F*10**7>=3145668*3*M
+    assert 6*F*room(1)*room(2)>=gain(1)*gain(2)*3*M
+    assert 3145668*16384>4725*10**7
+    print("Appendix ARU: full incidence and pressure in a smallest actual label class")
+
+
+def sereintrap():
+    from fractions import Fraction as Q
+    s=Q(1)
+    for n in range(1,12):
+        s*=Q(1-Q(1,2**n),1-Q(1,4**(n+1)))
+        assert s>=Q(3145668,10**7)
+    assert s*Q(2047,2048)>Q(3145668,10**7)
+    assert s*Q(2047,2048)<Q(31456681,10**8)
+    print("Appendix ART: strict rational bracketing of the discounted eleven-factor price")
+
+
+def sereingood():
+    from fractions import Fraction as Q
+    s=Q(1)
+    for n in range(80):
+        t=s*Q(1-Q(1,2**(n+1)),1-Q(1,4**(n+2)))
+        assert (1-Q(1,2**n))*s<=(1-Q(1,2**(n+1)))*t<=t
+        s=t
+    print("Appendix ARS: exact rational comparisons through 80 factors")
+
+
+def sereincombo():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    def classes(L):
+        Y=[[] for _ in range(4)]
+        for u in product(range(3),repeat=3):
+            Y[L[0][u[0]]^L[1][u[1]]^L[2][u[2]]].append(u)
+        return Y
+    def line_test(B):
+        def q(x):return sum(all(u!=v for u,v in zip(y,x)) for y in B)
+        assert all(not q(x)%2 for x in product(range(3),repeat=3))
+        return sum(all(q(x[:i]+(a,)+x[i:])==2 for a in range(3)) for i in range(3) for x in product(range(3),repeat=2))
+    Y=classes(A)
+    assert sum(map(len,Y))==27
+    assert all(room(1)*room(2)*line_test(B)>=gain(1)*gain(2)*27 for B in Y)
+    assert min(map(len,Y))*8<=54
+    print("Appendix ARR: every actual omission class of the greedy width-three table")
+
+
+def sereindelta():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    def classes(L):
+        Y=[[] for _ in range(4)]
+        for u in product(range(3),repeat=3):
+            Y[L[0][u[0]]^L[1][u[1]]^L[2][u[2]]].append(u)
+        return Y
+    def line_test(B):
+        def q(x):return sum(all(u!=v for u,v in zip(y,x)) for y in B)
+        assert all(not q(x)%2 for x in product(range(3),repeat=3))
+        return sum(all(q(x[:i]+(a,)+x[i:])==2 for a in range(3)) for i in range(3) for x in product(range(3),repeat=2))
+    for L in cases:
+        for i,w in product(range(3),product(range(3),repeat=2)):
+            J=trim(L,i)
+            B={test(i,w)(rows(L,b)) for b in range(4)}
+            assert (len(B)==4)==(dist(J,w)==[1]*4)
+    print("Appendix ARQ: projected rank against direct enumeration of all allowed completions")
+
+
+def sereinsmall():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    for L in cases:
+        for i,w in product(range(3),product(range(3),repeat=2)):
+            J=trim(L,i)
+            q=dist(J,w)
+            for z in diffs(J,w):assert all(q[y^z]==q[y] for y in range(4))
+    print("Appendix ARP: actual label periods on all lines of four tables")
+
+
+def sereindrop():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    for L in cases:
+        for i,w,b in product(range(3),product(range(3),repeat=2),range(4)):
+            D=diffs(trim(L,i),w)
+            assert test(i,w)(rows(L,b))==sum(dot(c,b)<<j for j,c in enumerate(D))
+    print("Appendix ARO: all difference bits from four distinct label tables")
+
+
+def sereintable():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    def table(u,v):
+        return [(a&1|((b&1)<<1), c&1|((d&1)<<1),0) for a,b,c,d in
+                [(u[0]>>i,v[0]>>i,u[1]>>i,v[1]>>i) for i in range(3)]]
+    def rows(L,b):
+        return tuple(sum(dot(a[h],b)<<j for j,a in enumerate(L)) for h in range(2))
+    def greedy():
+        H=Z
+        W=[]
+        for r in [2,1]:
+            v=max((v for v in guard(H) if v not in H),key=lambda v:value(advance(H,v)))
+            W.append(v)
+            H=advance(H,v)
+        return W
+    def trim(x,i):return x[:i]+x[i+1:]
+    def diffs(L,w):
+        return [a[(x+1)%3]^a[(x+2)%3] for a,x in zip(L,w)]
+    def dist(L,w):
+        z=[0]*4
+        for a,b in product(range(3),repeat=2):
+            if a!=w[0] and b!=w[1]:z[L[0][a]^L[1][b]]+=1
+        return z
+    A=table(*greedy())
+    cases=[A,table((1,3),(7,6)),table((2,3),(2,3)),table((7,0),(0,6))]
+    for u,v in product(V,repeat=2):
+        L=table(u,v)
+        assert [rows(L,b) for b in range(4)]==[(0,0),u,v,add(u,v)]
+    print("Appendix ARN: table reconstruction for all 4096 ordered pairs of rows")
+
+
+def sereinchoice():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for j,p in enumerate(T):
+        i=j//9
+        A={v for v in V if not p(v)}
+        assert len(A)==16
+        for v in V:
+            if p(v):assert any(not ((u[0]|u[1])>>i&1) and form(u,v) for u in A)
+    print("Appendix ARM: partners zero on the omitted coordinate")
+
+
+def sereinremove():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for i in range(3):
+        def pad(x):return x%(1<<i)+((x>>i)<<(i+1))
+        def drop(x):return x%(1<<i)+((x>>(i+1))<<i)
+        for u in product(range(4),repeat=2):
+            w=tuple(map(pad,u))
+            assert tuple(map(drop,w))==u
+            for v in V:assert form(w,v)==form(u,tuple(map(drop,v)))
+    print("Appendix ARL: all three positions for deletion and its adjoint")
+
+
+def sereinspread():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for p in T:
+        assert all(sum(p(v)==y for v in V)==16 for y in range(4))
+        for z in range(1,4):
+            assert sum(dot(z,p(v)) for v in V)==len(V)//2
+    print("Appendix ARK: four fibres per line and all nontrivial functionals")
+
+
+def sereinpair():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for j,p in enumerate(T):
+        A=[v for v in V if not p(v) and not ((v[0]|v[1])>>(j//9)&1)]
+        assert set(map(p,V))==set(range(4))
+        for z in V:
+            assert any(form(z,v) for v in A)==bool(p(z))
+            for y in V:assert p(add(z,y))==p(z)^p(y)
+    print("Appendix ARJ: linear readings and witnesses for every line in width three")
+
+
+def sereinorth():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    from math import prod
+    H=Z
+    for r in [2,1]:
+        H=max((advance(H,v) for v in guard(H) if v not in H),key=value)
+    assert len(H)==4 and H<=set(guard(H))
+    assert prod([room(1),room(2)])*value(H)>=len(T)*gain(1)*gain(2)
+    print("Appendix ARI: a greedy full run including the empty frame")
+
+
+def sereinclean():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for H,r in short():
+        L=[value(advance(H,v)) for v in guard(H) if v not in H]
+        assert room(r)*max(L)>=gain(r)*value(H)
+        assert room(r)*sum(L)>=len(L)*gain(r)*value(H)
+    print("Appendix ARH: joint scores of every option at the first two steps")
+
+
+def sereincounted():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for H,r in short():
+        A=set(guard(H))-H
+        for p in T:
+            assert room(r)*sum(good(p,advance(H,v)) for v in A)>=len(A)*gain(r)*good(p,H)
+    print("Appendix ARG: individual test bounds over all admissible first and second rows")
+
+
+def sereinbalance():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for H,r in short():
+        A=set(guard(H))-H
+        assert len(A)==len(H)*room(r)>0
+        for p in T:
+            if good(p,H):
+                assert sum(p(v) not in set(map(p,H)) for v in A)==len(H)*gain(r)
+    print("Appendix ARF: two scaled prices on all 27 directions and base words in width three")
+
+
+def sereinaverage():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    def test(i,w):
+        return lambda v:sum(((v[1]>>p&1) if x==0 else (v[0]>>p&1) if x==1 else ((v[0]^v[1])>>p&1))<<k for k,(p,x) in enumerate(zip([q for q in range(3) if q!=i],w)))
+    T=[test(i,w) for i in range(3) for w in product(range(3),repeat=2)]
+    def good(p,H):return len({p(v) for v in H})==len(H)
+    def value(H):return sum(good(p,H) for p in T)
+    def high(r):return 4*4**r
+    def gain(r):return high(r)-4*2**r
+    def room(r):return high(r)-1
+    def short():
+        yield Z,2
+        for a in V[1:]:yield advance(Z,a),1
+    for H,r in short():
+        for v in set(guard(H))-H:
+            L=advance(H,v)
+            assert len(L)==2*len(H) and L<=set(guard(L))
+            assert good(P,L)==(good(P,H) and P(v) not in set(map(P,H)))
+    print("Appendix ARE: independent isotropic extensions and the precise survival test")
+
+
+def sereincount():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for H in frames():
+        E=set(guard(H))
+        A=E-H
+        assert len(H)*len(A)+len(H)**2==64
+        J=set(map(P,H))
+        if len(J)==len(H):
+            C={v for v in E if P(v) not in J}
+            assert C<=A and len(H)*(len(C)+len(K))==64
+    print("Appendix ARD: admissible and surviving rows before averaging")
+
+
+def sereindual():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for H in frames():
+        assert sum(v in H for v in V)==len(H)
+        A=set(map(P,H))
+        if len(A)==len(H):
+            assert sum(P(v) in A for v in guard(H))==len(K)
+    print("Appendix ARC: distinct collision rows after projection")
+
+
+def sereintail():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    assert all(any(form(v,u) for u in K) for v in V if P(v))
+    for H in frames():
+        if len(set(map(P,H)))!=len(H):continue
+        E=set(guard(H))
+        assert len(E&K)*len(H)==len(K)
+        assert sum(P(v)==P(u) for v in E for u in H)==len(K)
+    print("Appendix ARB: projected collision counts on every surviving isotropic frame")
+
+
+def sereinentry():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for H in frames():
+        E=set(guard(H))
+        assert H<=E and len(H)*len(E)==len(V)
+    print("Appendix ARA: orthogonal spaces of all isotropic frames with at most two rows in dimension six")
+
+
+def sereinslice():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for k in range(4):
+        w={v:(1+v[1]) for v in V}
+        z=sum(w.values())
+        for b in range(1,2**k):
+            assert 2*sum(w[v] for v in V if not dot(b,v[0]))==z
+        assert 2**k*sum(w[v] for v in V if v[0]%2**k==0)==z
+    print("Appendix AQZ: weighted kernel counts through three simultaneous tests")
+
+
+def sereinangle():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for u in V[1:]:
+        z=next(v for v in V if form(v,u))
+        w={v:1+min(add(v,z)[0],v[0]) for v in V}
+        assert 2*sum(w[v] for v in V if not form(v,u))==sum(w.values())
+    print("Appendix AQY: nonconstant invariant weights for 63 flips")
+
+
+def sereinform():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for a in V:
+        assert not form(a,a) and {add(a,b) for b in V}==set(V)
+        assert sum(form(a,b) for b in V)==32*int(a!=(0,0))
+        for b,c in product(V,repeat=2):
+            assert form(a,b)==form(b,a)
+            assert form(a,add(b,c))==form(a,b)^form(a,c)
+    print("Appendix AQX: all triples of paired three-bit words")
+
+
+def sereinword():
+    from itertools import product
+    def dot(x,y):return (x&y).bit_count()%2
+    def form(x,y):return dot(x[0],y[1])^dot(x[1],y[0])
+    def add(x,y):return (x[0]^y[0],x[1]^y[1])
+    V=list(product(range(8),repeat=2))
+    def guard(H):return [v for v in V if all(form(v,u)==0 for u in H)]
+    def advance(H,v):return H|{add(u,v) for u in H}
+    Z={(0,0)}
+    def frames():
+        yield Z
+        for a in V[1:]:
+            H=advance(Z,a)
+            yield H
+            for b in guard(H):
+                if b not in H:yield advance(H,b)
+    def P(v):return v[0]&3
+    K={v for v in V if not P(v)}
+    for a,b,c in product(range(16),repeat=3):
+        assert dot(a,b)==dot(b,a)
+        assert dot(a,b^c)==dot(a,b)^dot(a,c)
+        if a:assert dot(a,a&-a)
+    print("Appendix AQW: bilinearity on all four-bit triples")
+
+
 def ibisgoal():
     from itertools import product
     P=list(product(range(3),repeat=2))
@@ -24976,6 +25928,31 @@ if __name__ == "__main__":
     ibisbalance()
     ibisgain()
     ibisgoal()
+    sereinword()
+    sereinform()
+    sereinangle()
+    sereinslice()
+    sereinentry()
+    sereintail()
+    sereindual()
+    sereincount()
+    sereinaverage()
+    sereinbalance()
+    sereincounted()
+    sereinclean()
+    sereinorth()
+    sereinpair()
+    sereinspread()
+    sereinremove()
+    sereinchoice()
+    sereintable()
+    sereindrop()
+    sereinsmall()
+    sereindelta()
+    sereincombo()
+    sereingood()
+    sereintrap()
+    sereinlink()
     linnet()
     kestrel()
     sora()

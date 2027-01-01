@@ -1,0 +1,14 @@
+\section{Weighted cancellation by translation}\label{app:sereinangle}
+
+\begin{lemma}\label{lem:sereinangle}
+If a permutation preserves nonnegative integer weights $w$ and
+flips a bit $f$, then $2\sum_x w(x)[f(x)=0]=\sum_xw(x)$.
+Also, if a table on $A\times C$ has doubled row sums
+$|C|w(a)+F(a)$ and doubled column sums $\sum_aw(a)+H(c)$,
+then $\sum_a F(a)=\sum_c H(c)$.
+\end{lemma}
+\begin{proof}
+Add the original and permuted sums: each weight contributes
+once. For the table sum in either order and cancel
+$|C|\sum_aw(a)$. These arguments apply to lists with repetitions.
+\end{proof}

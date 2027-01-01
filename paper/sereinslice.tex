@@ -1,0 +1,17 @@
+\section{Counting a weighted common kernel}\label{app:sereinslice}
+
+\begin{lemma}\label{lem:sereinslice}
+Let $f_a:G_k\to\mathbb F_2$ be linear for every $a$ in a
+weighted list. If for each $b\ne0$ exactly half the total
+weight has $f_a(b)=0$, then
+\[
+ 2^k\sum_{a:\,f_a=0}w(a)=\sum_a w(a).
+\]
+\end{lemma}
+\begin{proof}
+Use the table $w(a)[f_a(b)=0]$. A nonzero row functional
+is balanced by translating $b$ by a vector on which it is one.
+The extra term in a doubled row sum is thus $2^kw(a)[f_a=0]$;
+the only extra term in the doubled column sums is the total
+weight in column zero. Apply the two-way identity.
+\end{proof}

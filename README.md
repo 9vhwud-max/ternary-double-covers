@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[偶网格上的满线比例障碍提高到 0.3145668](Ternary/SereinLinkPressure.lean)**：每个宽度 $u=n+1$ 上，都能构造全双元素侧盒的偶重网格，总重 $0<M\le 2\cdot3^u$，三点重数都恰为二的线有 $F$ 条，且 $6F\ge0.3145668\,uM$。对标签表逐行施加交替型的正交约束，[精确计数会破坏投影独立性的行](Ternary/SereinTailCollisions.lean)，使[全部方向共同的通过率](Ternary/SereinOrthProduct.lean)比独立列的乘积界多一个分母修正。[同一张表的每个标签类都保留全部通过的线](Ternary/SereinComboBook.lean)。这是偶重网格定价的限制，**不是**原猜想的反例。
+
 **[奇覆盖区的独立代表点与抗删除定理](Ternary/IbisSupportTransversal.lean)**：任取一个盒族，再取覆盖次数为奇数的点所成区域的任意子集 $X$。支撑在 $X$ 上的线偶函数空间有一组点观测基，基中各点都在 $X$ 内并由不同盒子提供。全双元素侧盒的出现次数不等于一时，[任删一个盒子后仍能为原空间选出这样的基](Ternary/IbisGainUnit.lean)。一般删除预算有[充要判据](Ternary/IbisBalanceWorst.lean)。对于精确双覆盖，能选出全域观测基[等价于每个子列表双重区的支撑维数不超过子列表长度](Ternary/IbisGoalDouble.lean)。最后这个条件仍未在任意混合盒族中证明。
 
 **[不依赖任何覆盖结构的严格支撑不等式](Ternary/IbisStrictIntegral.lean)**：给定非空三元点集 $X$，设 $k$ 为支撑在 $X$ 上的线偶函数空间维数。与 $X$ 交于奇数点的偶星窗口数 $E(X)$ 满足 $2E(X)\ge 2^n(k+1)$。对偶地，任意真子集的[双倍偶星权重和双倍奇星权重均不超过 $2^n$ 乘观测秩](Ternary/IbisProperEstimates.lean)。关键是[三片秩与奇偶投影秩的联合约束](Ternary/IbisThreeCombined.lean)以及[投影取满时的一单位增益](Ternary/IbisRangeStrict.lean)。此处控制的是窗口权重；一般双覆盖的盒数下界仍然开放。
@@ -141,6 +143,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 偶网格满线压力的更强障碍（[附录 ARU](paper/sereinlink.tex)）
+
+[每个标签类都有足够多的实际满线](Ternary/SereinLinkClasses.lean)，取最小类得到[所有宽度上 $6F\ge0.3145668\,uM$ 的构造](Ternary/SereinLinkPressure.lean)。这是定价方法的限制，不是精确双覆盖的反例。
+
+## 统一数值常数（[附录 ART](paper/sereintrap.tex)）
+
+[前十一项做精确整数比较](Ternary/SereinTrapUniform.lean)，利用折扣乘积的单调性[推广到任意维数](Ternary/SereinTrapFraction.lean)。
+
+## 扣除尾项后乘积单调（[附录 ARS](paper/sereingood.tex)）
+
+[每个后续因子](Ternary/SereinGoodStep.lean)都足以[保持扣除尾项后的下界](Ternary/SereinGoodTail.lean)。
+
+## 一张表同时保证所有标签类（[附录 ARR](paper/sereincombo.tex)）
+
+从[联合行架得到实际标签表](Ternary/SereinComboScore.lean)。[每一类都保留这些满线](Ternary/SereinComboBook.lean)，取最小类即可另控总质量。
+
+## 通过检验就有唯一补全（[附录 ARQ](paper/sereindelta.tex)）
+
+[带权共同核公式给出每个标签的精确出现次数](Ternary/SereinDeltaBalanced.lean)，通过检验时[每个标签都恰好出现一次](Ternary/SereinDeltaThin.lean)。
+
+## 计数函数的真实周期（[附录 ARP](paper/sereinsmall.tex)）
+
+某列加上允许标签之差时[两项互换](Ternary/SereinSmallSwap.lean)，继续添加列不破坏周期。因此[每个非零投影都有能检出的周期](Ternary/SereinSmallPeriod.lean)。
+
+## 投影正好检验两种允许标签之差（[附录 ARO](paper/sereindrop.tex)）
+
+[求行组合与删除一列可交换](Ternary/SereinDropDelete.lean)，每个读数就是[该坐标允许的两种遗漏标签之差与行系数的内积](Ternary/SereinDropDifference.lean)。
+
+## 行架转成实际标签表（[附录 ARN](paper/sereintable.tex)）
+
+[以行系数分别与每列两种标签做内积](Ternary/SereinTableLabel.lean)。新行的两位分别加在两串标签之前，[每一步都能还原成同一张表](Ternary/SereinTableRealize.lean)。
+
+## 代入全部实际方向（[附录 ARM](paper/sereinchoice.tex)）
+
+对[每条三元线取相应投影](Ternary/SereinChoiceTest.lean)。逐项核对假设后，[得到同时控制所有方向的行架](Ternary/SereinChoiceFrame.lean)。
+
+## 删去自由坐标（[附录 ARL](paper/sereinremove.tex)）
+
+[自由坐标补零再删去](Ternary/SereinRemovePad.lean)不改变原字，二者[关于交替型互为伴随](Ternary/SereinRemoveAdjoint.lean)。
+
+## 核的精确大小（[附录 ARK](paper/sereinspread.tex)）
+
+[提升一个检测向量](Ternary/SereinSpreadEqual.lean)，借助保权翻转[求出满射的核大小](Ternary/SereinSpreadFibres.lean)。
+
+## 每列的三种读法（[附录 ARJ](paper/sereinpair.tex)）
+
+按底点字母[读右位、左位或二者的异或](Ternary/SereinPairStripe.lean)。在读到一的位置可[构造核中的检测向量](Ternary/SereinPairPartner.lean)。
+
+## 联合通过率的乘积界（[附录 ARI](paper/sereinorth.tex)）
+
+[空行架通过全部检验](Ternary/SereinOrthStart.lean)，逐行加入后得到[比独立列更大的统一乘积保证](Ternary/SereinOrthProduct.lean)。
+
+## 同一张表上的联合选择（[附录 ARH](paper/sereinclean.tex)）
+
+对[所有方向、所有底点合起来评分](Ternary/SereinCleanTests.lean)，[选择一行使总分达到平均值](Ternary/SereinCleanNext.lean)。
+
+## 受限平均（[附录 ARG](paper/sereincounted.tex)）
+
+[只在允许的扩展中取最大值](Ternary/SereinCountedPick.lean)，[每一项检验的存活总数都有统一下界](Ternary/SereinCountedLine.lean)。
+
+## 按剩余行数统一定价（[附录 ARF](paper/sereinbalance.tex)）
+
+[归一化价格](Ternary/SereinBalanceScale.lean)只取决于还差多少行，[各个良好检验对应的成功行数都相同](Ternary/SereinBalanceCounts.lean)。
+
+## 加入一行（[附录 ARE](paper/sereinaverage.tex)）
+
+[新行不在原行空间中](Ternary/SereinAverageAdjoin.lean)，与旧行正交，因此[保持各向同性以及未发生冲突的投影](Ternary/SereinAveragePreserve.lean)。
+
+## 两类可用行的数量（[附录 ARD](paper/sereincount.tex)）
+
+分别精确计算[可加入的行数](Ternary/SereinCountRows.lean)和[其中保持指定投影独立的行数](Ternary/SereinCountRetain.lean)。
+
+## 从带重求和到不同的冲突行（[附录 ARC](paper/sereindual.tex)）
+
+通过[单点质量](Ternary/SereinDualPoint.lean)和投影单射性，[消除冲突行计数中的重复](Ternary/SereinDualImage.lean)。
+
+## 投影冲突的精确费用（[附录 ARB](paper/sereintail.tex)）
+
+若投影仍保持行架独立，就可[在核中找到所需的翻转向量](Ternary/SereinTailProbe.lean)。[正交补中投影冲突总数恰为核大小](Ternary/SereinTailCollisions.lean)。
+
+## 各向同性行架（[附录 ARA](paper/sereinentry.tex)）
+
+[各向同性行架的行空间包含在其正交补内](Ternary/SereinEntryFrame.lean)，[正交补的大小为 $4^d/2^k$](Ternary/SereinEntryPrice.lean)。
+
+## 共同核的质量（[附录 AQZ](paper/sereinslice.tex)）
+
+[逐行计算线性检验的零值数](Ternary/SereinSliceRows.lean)。若每个非零输入均平分总权，则[共同核恰好保留总权的 $2^{-k}$](Ternary/SereinSliceKernel.lean)。
+
+## 带权翻转（[附录 AQY](paper/sereinangle.tex)）
+
+[保权翻转平分质量](Ternary/SereinAngleFlip.lean)，行列求和的[相同常数项可以消去](Ternary/SereinAngleDouble.lean)，全程只用自然数。
+
+## 交替双线性型（[附录 AQX](paper/sereinform.tex)）
+
+对两串二元字[交叉做内积再相加](Ternary/SereinFormBinary.lean)，得到非退化交替型。[行空间上平移不改变总和](Ternary/SereinFormTranslations.lean)。
+
+## 二元行检验（[附录 AQW](paper/sereinword.tex)）
+
+把[二元内积](Ternary/SereinWordInner.lean)作用于标签；[任一非零行可被单个坐标检出](Ternary/SereinWordDetect.lean)。
 
 ## 双覆盖的代表点判据（[附录 AQV](paper/ibisgoal.tex)）
 
@@ -5839,7 +5941,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20782 个声明的公理依赖。17272 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，890 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1552 个仅用 `propext`，15 个仅用 `Quot.sound`，775 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20902 个声明的公理依赖。17337 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，894 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1585 个仅用 `propext`，17 个仅用 `Quot.sound`，790 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5866,6 +5968,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ARU](paper/sereinlink.tex) passes from [triangles in every class](Ternary/SereinLinkClasses.lean) to [the uniform pressure obstruction in one light class](Ternary/SereinLinkPressure.lean).
+
+[Appendix ART](paper/sereintrap.tex) checks [eleven factors by integer arithmetic](Ternary/SereinTrapUniform.lean) and [removes the denominators](Ternary/SereinTrapFraction.lean).
+
+[Appendix ARS](paper/sereingood.tex) bounds [the next factor](Ternary/SereinGoodStep.lean) and [propagates a discounted product estimate](Ternary/SereinGoodTail.lean).
+
+[Appendix ARR](paper/sereincombo.tex) transfers [the frame score to a table](Ternary/SereinComboScore.lean) and [guarantees the same good lines in every class](Ternary/SereinComboBook.lean).
+
+[Appendix ARQ](paper/sereindelta.tex) converts [balanced periods](Ternary/SereinDeltaBalanced.lean) into [unit counts in the projected table](Ternary/SereinDeltaThin.lean).
+
+[Appendix ARP](paper/sereinsmall.tex) proves [the exchange of two summands](Ternary/SereinSmallSwap.lean) and [finds an actual period for every surviving combination](Ternary/SereinSmallPeriod.lean).
+
+[Appendix ARO](paper/sereindrop.tex) checks [deletion of a column](Ternary/SereinDropDelete.lean) and [identifies every projected bit with a label difference](Ternary/SereinDropDifference.lean).
+
+[Appendix ARN](paper/sereintable.tex) defines [the two label words](Ternary/SereinTableLabel.lean) and [realizes the successive frames by actual columns](Ternary/SereinTableRealize.lean).
+
+[Appendix ARM](paper/sereinchoice.tex) constructs [the projection on each line](Ternary/SereinChoiceTest.lean) and [applies the product theorem to the entire family](Ternary/SereinChoiceFrame.lean).
+
+[Appendix ARL](paper/sereinremove.tex) relates [deletion and zero insertion](Ternary/SereinRemovePad.lean) by [adjointness of the two operations](Ternary/SereinRemoveAdjoint.lean).
+
+[Appendix ARK](paper/sereinspread.tex) uses [a preimage translation](Ternary/SereinSpreadEqual.lean) to [compute the kernel size of a surjective test](Ternary/SereinSpreadFibres.lean).
+
+[Appendix ARJ](paper/sereinpair.tex) defines [three local readings](Ternary/SereinPairStripe.lean) and [constructs a detecting partner with zero reading](Ternary/SereinPairPartner.lean).
+
+[Appendix ARI](paper/sereinorth.tex) starts with [the empty frame](Ternary/SereinOrthStart.lean) and [iterates the simultaneous test bound](Ternary/SereinOrthProduct.lean).
+
+[Appendix ARH](paper/sereinclean.tex) defines [a single joint score](Ternary/SereinCleanTests.lean) and [selects the next row by averaging](Ternary/SereinCleanNext.lean).
+
+[Appendix ARG](paper/sereincounted.tex) restricts [averaging to the admissible rows](Ternary/SereinCountedPick.lean) and [bounds survival for each test](Ternary/SereinCountedLine.lean).
+
+[Appendix ARF](paper/sereinbalance.tex) introduces [the normalized prices](Ternary/SereinBalanceScale.lean) and [proves both counts at the common scale](Ternary/SereinBalanceCounts.lean).
+
+[Appendix ARE](paper/sereinaverage.tex) extends [an independent frame by one row](Ternary/SereinAverageAdjoin.lean) while [preserving isotropy and the surviving tests](Ternary/SereinAveragePreserve.lean).
+
+[Appendix ARD](paper/sereincount.tex) counts [independent extensions](Ternary/SereinCountRows.lean) and [extensions preserving a good test](Ternary/SereinCountRetain.lean).
+
+[Appendix ARC](paper/sereindual.tex) computes [point masses](Ternary/SereinDualPoint.lean) and [counts the two images without repetitions](Ternary/SereinDualImage.lean).
+
+[Appendix ARB](paper/sereintail.tex) uses [a partner in the kernel](Ternary/SereinTailProbe.lean) to [count all projected collisions](Ternary/SereinTailCollisions.lean).
+
+[Appendix ARA](paper/sereinentry.tex) takes [an isotropic frame](Ternary/SereinEntryFrame.lean) and [counts its allowed orthogonal space](Ternary/SereinEntryPrice.lean).
+
+[Appendix AQZ](paper/sereinslice.tex) compares [a single functional](Ternary/SereinSliceRows.lean) with [its weighted common kernel count](Ternary/SereinSliceKernel.lean).
+
+[Appendix AQY](paper/sereinangle.tex) proves [weighted bit cancellation](Ternary/SereinAngleFlip.lean) and [a two-way counting identity](Ternary/SereinAngleDouble.lean).
+
+[Appendix AQX](paper/sereinform.tex) constructs [an alternating pairing](Ternary/SereinFormBinary.lean) with [detection and translation rules](Ternary/SereinFormTranslations.lean).
+
+[Appendix AQW](paper/sereinword.tex) defines [binary row tests](Ternary/SereinWordInner.lean) and proves [separation by one bit](Ternary/SereinWordDetect.lean).
 
 [Appendix AQV](paper/ibisgoal.tex) forces [a unique all-pair box at positive equality](Ternary/IbisGoalUnique.lean) and [characterizes representative bases in a double cover](Ternary/IbisGoalDouble.lean).
 
