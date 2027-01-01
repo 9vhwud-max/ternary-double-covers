@@ -1,0 +1,20 @@
+\section{Propagating rejected moments}\label{app:sorrelprice}
+
+\begin{lemma}\label{lem:sorrelprice}
+Let $F_v$ be a signed array and $z_v$ a list of points.
+Write
+\[
+ M_j(F)=\sum_v z_v^j F_v,\qquad
+ H_{r,t,j}=\sum_v z_v^j(1-Q_{r,t}(z_v))F_v .
+\]
+Then $H_{0,t,j}=0$, $H_{r+1,0,j}=M_j(F)$ and
+\[
+ H_{r+1,t+1,j}=H_{r,t+1,j}-H_{r,t+1,j+1}+H_{r+1,t,j+1}.
+\]
+\end{lemma}
+\begin{proof}
+The boundary values follow by substitution. Multiply the
+loss recurrence by $z_v^j F_v$ and split the factor $1-z_v$
+before summing over $v$. The absolute value at each step
+therefore costs at most three times a common predecessor bound.
+\end{proof}

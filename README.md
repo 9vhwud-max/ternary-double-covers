@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[用两个对角取值控制分离族的盒对质量](Ternary/SorrelDecayBudget.lean)**：构造[偶次帕斯卡筛子](Ternary/SorrelRangePascal.lean)，不用在整个区间上逼近。只需控制 $R\le j\le 2R$ 的[中间矩](Ternary/SorrelTransferLift.lean)，扩大的误差不超过 $9^R$ 倍。将其用于[同一分离族的两个非负数组](Ternary/SorrelDecayTrap.lean)，得到有限必要条件。是否足够强取决于参数和族的大小。
+
 **[在同一排色条件下联合处理两条距离权重](Ternary/SorrelIdentityTransfer.lean)**：对 [Girardi 等的正系数多项式](https://arxiv.org/abs/2612.20309)，令 $b\ge1,\ p\ge0,\ bp\le1$。将逐项独立展开得到的系数代价 $(1+3(b-1))^{2n}$ 降至 $b^{2n}$。关键是[先固定缺失色](Ternary/SorrelLiftSplit.lean)，[仅在剩余两种颜色上同时展开](Ternary/SorrelContrastFlat.lean)。这控制了多项式之差，尚需提取空集系数。
 
 **[同一切片中的双向奇偶配额](Ternary/SorrelLineCover.lean)**：在任一 $n$ 轴面上，选取 $M\ge4(187/125)^n$ 个活跃且自由轴全为双元素侧的盒子。必有一对，使余下盒子中，补成三元组后**恰有奇数个轴的三个遗漏色互不相同**的至少占 $5/16$，偶数的也至少占 $5/16$。使用 [Girardi 等人的方法](https://arxiv.org/abs/2612.20309)，证明[有理数版的三元组抵消界](Ternary/SorrelScatterCancellation.lean)，并把[所有盒对的绝对偏差总量](Ternary/SorrelCancelCost.lean)换成[相对偏差](Ternary/SorrelSieveBalance.lean)。这是带盒数门槛的必要条件，不是任意维数的盒数下界。
@@ -167,6 +169,70 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 分离族的双取值判据（[附录 BDL](paper/sorreldecay.tex)）
+
+对[实际数组应用筛子](Ternary/SorrelDecayTrap.lean)，得到[两点取值控制盒对质量](Ternary/SorrelDecayBudget.lean)的必要条件。
+
+## 一段取值的可行条件（[附录 BDK](paper/sorrelmetrics.tex)）
+
+在每个[可行取值](Ternary/SorrelMetricsEvaluation.lean)上按同一标准估计，得到[整段矩的误差](Ternary/SorrelMetricsInterval.lean)。
+
+## 吸收距离权重（[附录 BDJ](paper/sorrelsupply.tex)）
+
+通过[标量条件](Ternary/SorrelSupplyAbsorb.lean)把按矩变化的代价变成[共同上界](Ternary/SorrelSupplyPrice.lean)。
+
+## 带符号矩控制空集项（[附录 BDI](paper/sorrelcombined.tex)）
+
+利用[两数组之差](Ternary/SorrelCombinedDifference.lean)，得到[两个取值加中间带误差](Ternary/SorrelCombinedTrap.lean)的比较定理。
+
+## 两次取值的费用（[附录 BDH](paper/sorrelreduction.tex)）
+
+把[两项幂次上界](Ternary/SorrelReductionMoments.lean)汇总成[对角费用](Ternary/SorrelReductionBill.lean)。
+
+## 合并两个尾界（[附录 BDG](paper/sorrelvalue.tex)）
+
+将[正负幂的尾部](Ternary/SorrelValueTails.lean)合并成[非负上界](Ternary/SorrelValueBoth.lean)。
+
+## 生成函数取值（[附录 BDF](paper/sorreldemand.tex)）
+
+由[整数幂次交换](Ternary/SorrelDemandPowers.lean)把正负两个方向的矩写成[生成函数取值](Ternary/SorrelDemandEvaluation.lean)。
+
+## 保留空集系数（[附录 BDE](paper/sorrelorigin.tex)）
+
+选择[按基数等比排列的点](Ternary/SorrelOriginWeight.lean)，证明[空集项至少保留一半](Ternary/SorrelOriginRetain.lean)。
+
+## 只需中间一段的矩（[附录 BDD](paper/sorreltransfer.tex)）
+
+在[三角区域](Ternary/SorrelTransferBand.lean)内归纳，给出[有符号筛选误差](Ternary/SorrelTransferLift.lean)。
+
+## 拒绝矩的递推（[附录 BDC](paper/sorrelprice.tex)）
+
+将[边界矩](Ternary/SorrelPriceRejected.lean)按[三项递推](Ternary/SorrelPriceStep.lean)向内传递。
+
+## 外侧尾界（[附录 BDB](paper/sorrelseparate.tex)）
+
+使用[三次多项式不等式](Ternary/SorrelSeparatePeak.lean)，得到[外侧尾界](Ternary/SorrelSeparateRight.lean)。
+
+## 内侧尾界（[附录 BDA](paper/sorrelsigned.tex)）
+
+分段估计[抛物线](Ternary/SorrelSignedPeak.lean)，得到[内侧尾界](Ternary/SorrelSignedLeft.lean)。
+
+## 原点与中点（[附录 BCZ](paper/sorrelsample.tex)）
+
+给出[原点附近的保留率](Ternary/SorrelSampleOrigin.lean)及[中点以外的系数界](Ternary/SorrelSampleEnvelope.lean)。
+
+## 单位区间损失（[附录 BCY](paper/sorrelrestriction.tex)）
+
+利用[凸组合](Ternary/SorrelRestrictionCeiling.lean)，证明[拒绝权重](Ternary/SorrelRestrictionRemainder.lean)不超过 $2^{r+t}z^t$。
+
+## 帕斯卡筛子（[附录 BCX](paper/sorrelrange.tex)）
+
+将[筛选函数](Ternary/SorrelRangePascal.lean)写成非负系数多项式乘以偶次幂，得到[超出单位区间仍非负](Ternary/SorrelRangePositive.lean)。
+
+## 有理数幂次（[附录 BCW](paper/sorrelcolumn.tex)）
+
+从[幂次比较](Ternary/SorrelColumnMonotone.lean)得到后续所需的[倒数比较](Ternary/SorrelColumnInverse.lean)。
 
 ## 多项式差的改进估计（[附录 BCV](paper/sorrelidentity.tex)）
 
@@ -7113,7 +7179,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22088 个声明的公理依赖。18235 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1018 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1694 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22148 个声明的公理依赖。18295 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1018 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1694 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7140,6 +7206,38 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BDL](paper/sorreldecay.tex) uses [the filter on the actual arrays](Ternary/SorrelDecayTrap.lean) to establish [a necessary pair-mass inequality](Ternary/SorrelDecayBudget.lean).
+
+[Appendix BDK](paper/sorrelmetrics.tex) uses [one admissible evaluation](Ternary/SorrelMetricsEvaluation.lean) to establish [the uniform band for a separated family](Ternary/SorrelMetricsInterval.lean).
+
+[Appendix BDJ](paper/sorrelsupply.tex) uses [the scalar comparison](Ternary/SorrelSupplyAbsorb.lean) to establish [a uniform error after rescaling](Ternary/SorrelSupplyPrice.lean).
+
+[Appendix BDI](paper/sorrelcombined.tex) uses [a difference of filtered arrays](Ternary/SorrelCombinedDifference.lean) to establish [an empty-coefficient bound](Ternary/SorrelCombinedTrap.lean).
+
+[Appendix BDH](paper/sorrelreduction.tex) uses [summed moment costs](Ternary/SorrelReductionMoments.lean) to establish [a two-evaluation bill](Ternary/SorrelReductionBill.lean).
+
+[Appendix BDG](paper/sorrelvalue.tex) uses [the two separate tails](Ternary/SorrelValueTails.lean) to establish [the sum majorant](Ternary/SorrelValueBoth.lean).
+
+[Appendix BDF](paper/sorreldemand.tex) uses [power and inverse identities](Ternary/SorrelDemandPowers.lean) to establish [two evaluations of the generating polynomial](Ternary/SorrelDemandEvaluation.lean).
+
+[Appendix BDE](paper/sorrelorigin.tex) uses [the geometric evaluation points](Ternary/SorrelOriginWeight.lean) to establish [retention of the constant coefficient](Ternary/SorrelOriginRetain.lean).
+
+[Appendix BDD](paper/sorreltransfer.tex) uses [the invariant triangular region](Ternary/SorrelTransferBand.lean) to establish [a signed filter bound](Ternary/SorrelTransferLift.lean).
+
+[Appendix BDC](paper/sorrelprice.tex) uses [the boundary moments](Ternary/SorrelPriceRejected.lean) to establish [the signed three-term recurrence](Ternary/SorrelPriceStep.lean).
+
+[Appendix BDB](paper/sorrelseparate.tex) uses [the outer polynomial inequality](Ternary/SorrelSeparatePeak.lean) to establish [the extended tail estimate](Ternary/SorrelSeparateRight.lean).
+
+[Appendix BDA](paper/sorrelsigned.tex) uses [the binary parabola](Ternary/SorrelSignedPeak.lean) to establish [the inner tail estimate](Ternary/SorrelSignedLeft.lean).
+
+[Appendix BCZ](paper/sorrelsample.tex) uses [retention near zero](Ternary/SorrelSampleOrigin.lean) to establish [a majorant from the midpoint onward](Ternary/SorrelSampleEnvelope.lean).
+
+[Appendix BCY](paper/sorrelrestriction.tex) uses [a pointwise ceiling](Ternary/SorrelRestrictionCeiling.lean) to establish [a geometric estimate of the rejected part](Ternary/SorrelRestrictionRemainder.lean).
+
+[Appendix BCX](paper/sorrelrange.tex) uses [the two recurrences](Ternary/SorrelRangePascal.lean) to establish [positivity on the extended domain](Ternary/SorrelRangePositive.lean).
+
+[Appendix BCW](paper/sorrelcolumn.tex) uses [monotonicity and even powers](Ternary/SorrelColumnMonotone.lean) to establish [inverse estimates](Ternary/SorrelColumnInverse.lean).
 
 [Appendix BCV](paper/sorrelidentity.tex) uses [the signed product bound](Ternary/SorrelIdentityControl.lean) to establish [the resulting polynomial comparison](Ternary/SorrelIdentityTransfer.lean).
 

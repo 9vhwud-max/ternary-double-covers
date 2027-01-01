@@ -1,0 +1,18 @@
+\section{A Pascal filter}\label{app:sorrelrange}
+
+\begin{lemma}\label{lem:sorrelrange}
+Set $A_{0,t}=1$, $A_{r,0}=0$ for $r>0$ and
+$A_{r,t}=A_{r-1,t}+z A_{r,t-1}$ for $r,t>0$.
+Then $Q_{r,t}(z)=(1-z)^r A_{r,t}(z)$ has the same
+boundary values and the recurrence
+\[
+ Q_{r,t}=(1-z) Q_{r-1,t}+z Q_{r,t-1}.
+\]
+It is nonnegative for $0\le z\le1$, and for all
+$z\ge0$ if $r$ is even.
+\end{lemma}
+\begin{proof}
+Move one factor $1-z$ outside the first summand.
+Every $A_{r,t}$ is nonnegative for $z\ge0$ by induction
+on $r+t$. The remaining factor has the asserted signs.
+\end{proof}

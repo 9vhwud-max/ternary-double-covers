@@ -1522,10 +1522,42 @@ import Ternary.SorrelGramOff
 import Ternary.SorrelSquareGap
 import Ternary.SorrelFactorMass
 import Ternary.SorrelIdentityTransfer
+import Ternary.SorrelColumnInverse
+import Ternary.SorrelRangePositive
+import Ternary.SorrelRestrictionRemainder
+import Ternary.SorrelSampleEnvelope
+import Ternary.SorrelSignedLeft
+import Ternary.SorrelSeparateRight
+import Ternary.SorrelPriceStep
+import Ternary.SorrelTransferLift
+import Ternary.SorrelOriginRetain
+import Ternary.SorrelDemandEvaluation
+import Ternary.SorrelValueBoth
+import Ternary.SorrelReductionBill
+import Ternary.SorrelCombinedTrap
+import Ternary.SorrelSupplyPrice
+import Ternary.SorrelMetricsInterval
+import Ternary.SorrelDecayBudget
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelDecay.necessity`: the mass and both diagonal evaluations on finite lists
+* `Ternary.SorrelMetrics.interval`: admissible small tilts on separated lists
+* `Ternary.SorrelSupply.priced`: rescaled error throughout a sample band
+* `Ternary.SorrelCombined.filter`: the full signed band at the first block
+* `Ternary.SorrelReduction.evaluations`: direct calculation of both billed evaluations
+* `Ternary.SorrelValue.both`: combined tails including points on either side of one
+* `Ternary.SorrelDemand.negative`: geometric moment identities in both directions
+* `Ternary.SorrelOrigin.keep`: the all-zero weight and the sign of other weights
+* `Ternary.SorrelTransfer.lift`: error propagation on two-point differences
+* `Ternary.SorrelPrice.three`: signed loss moments near and outside the unit interval
+* `Ternary.SorrelSeparate.high`: nonnegativity and the full outer tail
+* `Ternary.SorrelSigned.low`: the full inner tail for four block counts
+* `Ternary.SorrelSample.middle`: retention and the upper envelope
+* `Ternary.SorrelRestriction.loss`: uniform rejection estimate including both boundaries
+* `Ternary.SorrelRange.unit`: recursion versus an independent binomial sum
+* `Ternary.SorrelColumn.cancelInv`: ordered powers and reciprocals
 * `Ternary.SorrelIdentity.transfer`: the comparison including the endpoint of the permitted tilt
 * `Ternary.SorrelFactor.equal`: zeroth moment matching at three tilts
 * `Ternary.SorrelSquare.difference`: the triple identity for lists not assumed separated

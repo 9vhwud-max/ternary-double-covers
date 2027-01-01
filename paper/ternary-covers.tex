@@ -79,6 +79,9 @@ surviving letters handles both distance weights at once:
 the resulting tilt factor is $b^{2n}$ rather than
 $(1+3(b-1))^{2n}$ when $b\ge1$ and $0\le bp\le1$
 (Theorem~\ref{thm:sorrelidentity}).
+An even Pascal filter then extracts the constant coefficient
+using two diagonal evaluations and a band of signed moments
+(Theorem~\ref{thm:sorreldecay}).
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3156,6 +3159,22 @@ Appendix~\ref{app:sorrelgram} uses the removed row diagonal to establish the coe
 Appendix~\ref{app:sorrelsquare} uses transport through the triple sum to establish a polynomial identity at every parameter.
 Appendix~\ref{app:sorrelfactor} uses a separating-axis zero to establish equality of the two total masses.
 Appendix~\ref{app:sorrelidentity} uses the signed product bound to establish the resulting polynomial comparison.
+Appendix~\ref{app:sorrelcolumn} uses monotonicity and even powers to establish inverse estimates.
+Appendix~\ref{app:sorrelrange} uses the two recurrences to establish positivity on the extended domain.
+Appendix~\ref{app:sorrelrestriction} uses a pointwise ceiling to establish a geometric estimate of the rejected part.
+Appendix~\ref{app:sorrelsample} uses retention near zero to establish a majorant from the midpoint onward.
+Appendix~\ref{app:sorrelsigned} uses the binary parabola to establish the inner tail estimate.
+Appendix~\ref{app:sorrelseparate} uses the outer polynomial inequality to establish the extended tail estimate.
+Appendix~\ref{app:sorrelprice} uses the boundary moments to establish the signed three-term recurrence.
+Appendix~\ref{app:sorreltransfer} uses the invariant triangular region to establish a signed filter bound.
+Appendix~\ref{app:sorrelorigin} uses the geometric evaluation points to establish retention of the constant coefficient.
+Appendix~\ref{app:sorreldemand} uses power and inverse identities to establish two evaluations of the generating polynomial.
+Appendix~\ref{app:sorrelvalue} uses the two separate tails to establish the sum majorant.
+Appendix~\ref{app:sorrelreduction} uses summed moment costs to establish a two-evaluation bill.
+Appendix~\ref{app:sorrelcombined} uses a difference of filtered arrays to establish an empty-coefficient bound.
+Appendix~\ref{app:sorrelsupply} uses the scalar comparison to establish a uniform error after rescaling.
+Appendix~\ref{app:sorrelmetrics} uses one admissible evaluation to establish the uniform band for a separated family.
+Appendix~\ref{app:sorreldecay} uses the filter on the actual arrays to establish a necessary pair-mass inequality.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4305,5 +4324,24 @@ Appendix~\ref{app:sorrelidentity} uses the signed product bound to establish the
 \input{sorrelsquare.tex}
 \input{sorrelfactor.tex}
 \input{sorrelidentity.tex}
+\input{sorrelcolumn.tex}
+\input{sorrelrange.tex}
+\input{sorrelrestriction.tex}
+\input{sorrelsample.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BD\Alph{section}}
+\renewcommand{\theHsection}{extBD.\arabic{section}}
+\input{sorrelsigned.tex}
+\input{sorrelseparate.tex}
+\input{sorrelprice.tex}
+\input{sorreltransfer.tex}
+\input{sorrelorigin.tex}
+\input{sorreldemand.tex}
+\input{sorrelvalue.tex}
+\input{sorrelreduction.tex}
+\input{sorrelcombined.tex}
+\input{sorrelsupply.tex}
+\input{sorrelmetrics.tex}
+\input{sorreldecay.tex}
 \input{verification.tex}
 \end{document}

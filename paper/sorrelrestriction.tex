@@ -1,0 +1,16 @@
+\section{Loss on the unit interval}\label{app:sorrelrestriction}
+
+\begin{lemma}\label{lem:sorrelrestriction}
+For $0\le z\le1$,
+\[
+ 0\le1-Q_{r,t}(z)\le 2^{r+t}z^t.
+\]
+\end{lemma}
+\begin{proof}
+The recurrence is a convex combination, so $Q\le1$.
+The loss obeys the same recurrence. At $r=0$ it vanishes;
+at $t=0$ it is at most one. For a positive pair of indices,
+apply the bounds for the predecessors, using $1-z\le1$
+and retaining the factor $z$ on the second predecessor.
+Each contribution is at most half the proposed bound.
+\end{proof}

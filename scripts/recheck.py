@@ -1436,6 +1436,455 @@ def _line_grid():
         return t
     return sheets,score
 
+def sorreldecay():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    for C in sep(2):
+        for b in (F(1),F(5,4)):
+            P0,D0=pd(C,b,(0,0))
+            p,d=moments(C,b,F(1))
+            assert p==d and mass(C,b/2)**2<=len(C)*P0
+            for s in (b**(-4),b**4):
+                assert moments(C,b,s)[1]==mass(C,(b/2)**2*(1+s))
+    print("Appendix BDL: the mass and both diagonal evaluations on finite lists")
+
+
+def sorrelmetrics():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    for C in sep(2):
+        for b,Y in [(F(1),F(1)),(F(1000001,1000000),F(10001,10000))]:
+            assert b*(Y**4-1)<=2 and b**3*(1+F(121,500)*(Y**4-1))<=Y
+            assert abs(bill(C,b,Y**4)/Y**2)<=9*(F(3,2)/b)**2
+    print("Appendix BDK: admissible small tilts on separated lists")
+
+
+def sorrelsupply():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for n,j in product(range(7),range(96,193,12)):
+        b=F(2000001,2000000)
+        Y=b**j
+        T=1+F(121,500)*(Y**4-1)
+        assert b**3*T<=Y and (F(3,2)*b*b*T/Y)**n<=(F(3,2)/b)**n
+    print("Appendix BDJ: rescaled error throughout a sample band")
+
+
+def sorrelcombined():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    u=F(3)
+    Z=[u**(4*i-2) for i in range(3)]
+    for f in ([1,0,-1],[1,-2,1],[0,0,0]):
+        E=max(abs(sum(x*z**j for x,z in zip(f,Z))) for j in range(96,193))
+        assert abs(sum(x*Q(96,96,z) for x,z in zip(f,Z)))<=9**96*E
+    print("Appendix BDI: the full signed band at the first block")
+
+
+def sorrelreduction():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for n,u in product(range(4),[F(8,7),F(7,8)]):
+        Z=list(product((0,1),repeat=n))
+        def val(y): return sum(y**sum(v)*(1+sum(v)) for v in Z)
+        X=u**384
+        rhs=c*u**n*val(u**(-4))+c**96*X**(-n)*val(X**4)
+        assert sum(Q(96,96,u**(4*sum(v)-n))*(1+sum(v)) for v in Z)<=rhs
+    print("Appendix BDH: direct calculation of both billed evaluations")
+
+
+def sorrelvalue():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for z in G[1:]:
+        for m in (1,2):
+            r=96*m
+            assert Q(r,r,z)<=c**m/z**m+c**r*z**(4*r)
+    print("Appendix BDG: combined tails including points on either side of one")
+
+
+def sorreldemand():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for n,j,u in product(range(4),range(4),[F(5,4),F(4,5)]):
+        Z=list(product((0,1),repeat=n))
+        Y=u**j
+        assert sum((u**(4*sum(v)-n))**j*(n-sum(v)) for v in Z)==\
+            Y**(-n)*sum(Y**(4*sum(v))*(n-sum(v)) for v in Z)
+    print("Appendix BDF: geometric moment identities in both directions")
+
+
+def sorrelorigin():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for n in range(3,6):
+        for v in product((0,1),repeat=n):
+            z=F(16**sum(v),2**n)
+            if not sum(v): assert Q(96,96,z)>=F(1,2)
+            assert Q(4,4,z)>=0
+    print("Appendix BDE: the all-zero weight and the sign of other weights")
+
+
+def sorreltransfer():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for r in range(1,6):
+        for x,y in product(G[::4],repeat=2):
+            err=max(abs(x**j-y**j) for j in range(r,2*r+1))
+            assert abs(Q(r,r,x)-Q(r,r,y))<=9**r*err
+    print("Appendix BDD: error propagation on two-point differences")
+
+
+def sorrelprice():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    def H(r,t,j):
+        return sum(z**j*(1-Q(r,t,z))*(2*z-3) for z in G)
+    for r,t,j in product(range(5),repeat=3):
+        assert H(r+1,t+1,j)==H(r,t+1,j)-H(r,t+1,j+1)+H(r+1,t,j+1)
+    print("Appendix BDC: signed loss moments near and outside the unit interval")
+
+
+def sorrelseparate():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for m,z in product(range(4),G[12:]+[F(10)]):
+        r=96*m
+        assert 4*(z-1)<=c*z**3 and 0<=Q(r,r,z)<=c**r*z**(4*r)
+    print("Appendix BDB: nonnegativity and the full outer tail")
+
+
+def sorrelsigned():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    assert F(24,25)**16<c
+    for m,z in product(range(4),G[:13]):
+        assert z**m*Q(96*m,96*m,z)<=c**m
+    print("Appendix BDA: the full inner tail for four block counts")
+
+
+def sorrelsample():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for r in range(1,8):
+        for i in range(9):
+            assert Q(r,r,F(i,64))>=F(1,2)
+        for t,z in product(range(8),G[6:]):
+            assert sum(comb(r+i-1,i)*z**i for i in range(t))<=2**(r+t)*z**t
+    print("Appendix BCZ: retention and the upper envelope")
+
+
+def sorrelrestriction():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for r,t,z in product(range(9),range(9),G[:13]):
+        assert 0<=1-Q(r,t,z)<=2**(r+t)*z**t
+    print("Appendix BCY: uniform rejection estimate including both boundaries")
+
+
+def sorrelrange():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for r,t,z in product(range(7),range(7),G):
+        v=Q(r,t,z)
+        assert v==passage(r,t,z)
+        if r%2==0 or z<=1: assert v>=0
+    print("Appendix BCX: recursion versus an independent binomial sum")
+
+
+def sorrelcolumn():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import comb
+    def Q(r,t,z):
+        if not r: return F(1)
+        return (1-z)**r*sum(comb(r+i-1,i)*z**i for i in range(t))
+    def passage(r,t,z):
+        a=[F(1)]*(t+1)
+        for i in range(r):
+            a[0]=F(0)
+            for j in range(1,t+1):
+                a[j]=(1-z)*a[j]+z*a[j-1]
+        return a[t]
+    c=F(3,5)
+    G=[F(x,12) for x in range(25)]
+    for u,v in product(G[1:],repeat=2):
+        if u<=v: assert 1/u>=1/v
+        for j in range(6):
+            if u<=1: assert u**j>=u**(j+2)
+            assert (1/u)**j==1/u**j and (-v)**(2*j)==v**(2*j)
+    print("Appendix BCW: ordered powers and reciprocals")
+
+
 def sorrelidentity():
     from itertools import product, permutations, combinations
     from fractions import Fraction as F
@@ -38287,6 +38736,22 @@ if __name__ == "__main__":
     sorrelsquare()
     sorrelfactor()
     sorrelidentity()
+    sorrelcolumn()
+    sorrelrange()
+    sorrelrestriction()
+    sorrelsample()
+    sorrelsigned()
+    sorrelseparate()
+    sorrelprice()
+    sorreltransfer()
+    sorrelorigin()
+    sorreldemand()
+    sorrelvalue()
+    sorrelreduction()
+    sorrelcombined()
+    sorrelsupply()
+    sorrelmetrics()
+    sorreldecay()
     linnet()
     kestrel()
     sora()

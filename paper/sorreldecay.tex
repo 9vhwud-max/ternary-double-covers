@@ -1,0 +1,24 @@
+\section{A finite two-evaluation test for separation}\label{app:sorreldecay}
+
+\begin{theorem}\label{thm:sorreldecay}
+Let $m\ge1$, $u\ge1$, $u^n\ge 8$, $b=u^m$, $R=96m$.
+Suppose $u^j$ is admissible for $b$ whenever $R\le j\le2R$.
+For a separated family of $M$ occurrences and pair mass
+$Z_{b/2}=\sum_{x\ne y}(b/2)^{d(x,y)}$,
+\[
+ \tfrac12 Z_{b/2}^2
+ \le\tfrac M2 P_\varnothing
+ \le M\bigl(\mathcal B(D)+9^R E_b\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Separation gives $P(1)=D(1)$ and the admissibility
+test gives the required moment band. Both arrays are
+nonnegative. Apply the coefficient comparison, multiply
+by $M$, and use Cauchy--Schwarz for the row sums at
+the empty subset.
+\end{proof}
+
+The bound tests separation of the selected occurrences.
+It is not a lower bound for a general double cover: in
+particular, the size of that selection still matters.

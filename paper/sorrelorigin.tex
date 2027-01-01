@@ -1,0 +1,15 @@
+\section{Isolating the empty set}\label{app:sorrelorigin}
+
+\begin{lemma}\label{lem:sorrelorigin}
+For a bitset $v$ of length $n$ put $z_v=(u^4)^{|v|}/u^n$,
+where $u>0$, $u^n\ge8$. For $m\ge1$, $R=96m$, and a
+nonnegative array $U$ on these bitsets,
+\[
+ \tfrac12 U_\varnothing\le \sum_v Q_{R,R}(z_v)U_v .
+\]
+\end{lemma}
+\begin{proof}
+The all-zero bitset occurs in the list, and its point
+is at most $1/8$. Keep that term and use nonnegativity at
+all other points, even those above one.
+\end{proof}
