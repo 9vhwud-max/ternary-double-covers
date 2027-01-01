@@ -1340,10 +1340,60 @@ import Ternary.MyrrhTotalsOutputs
 import Ternary.MyrrhFractionMoves
 import Ternary.MyrrhSizeRecovery
 import Ternary.MyrrhBloomHalf
+import Ternary.CitrineRangeBounds
+import Ternary.CitrineTallSync
+import Ternary.CitrineBoostUnit
+import Ternary.CitrineRoomLevel
+import Ternary.CitrineTraceGap
+import Ternary.CitrineGuideFull
+import Ternary.CitrineAdmitPending
+import Ternary.CitrineExpandPast
+import Ternary.CitrineCenterAll
+import Ternary.CitrineFillFixed
+import Ternary.CitrineSplitMoving
+import Ternary.CitrinePackAdd
+import Ternary.CitrinePrefixStart
+import Ternary.CitrineJointMean
+import Ternary.CitrineEnterColors
+import Ternary.CitrineBranchYield
+import Ternary.CitrineMixedBudget
+import Ternary.CitrineWalkBinary
+import Ternary.CitrineCarryPrice
+import Ternary.CitrineReadInterval
+import Ternary.CitrineStartInduction
+import Ternary.CitrineFullCost
+import Ternary.CitrineLiftAdvance
+import Ternary.CitrineWeightPrice
+import Ternary.CitrineLeafCovers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.CitrineLeaf.near`: the explicit excess factor and all constants at 34 scales
+* `Ternary.CitrineWeight.price`: interpolation on both sides of each dyadic threshold
+* `Ternary.CitrineLift.reach`: exact dimension accounting at the worst permitted step
+* `Ternary.CitrineFull.costEq`: the closed budget formula at 26 scales
+* `Ternary.CitrineStart.stages`: all stages and intermediate admissibility tests up to scale fifteen
+* `Ternary.CitrineRead.extend`: every possible partial final step through scale six
+* `Ternary.CitrineCarry.axes`: gate costs at the smallest admissible incoming gain through scale eight
+* `Ternary.CitrineWalk.step`: the gain exponents at eighteen independent layer heights
+* `Ternary.CitrineMixed.signal`: the two largest expenditures in the full small budget table
+* `Ternary.CitrineBranch.yieldAt`: joint width and palette accounting through gain fifteen
+* `Ternary.CitrineEnter.distinct`: the entire two-residue palette through moduli nine
+* `Ternary.CitrineJoint.mean`: all toy compositions including an idle child at every slot
+* `Ternary.CitrinePrefix.start`: admissible gate increments at the initial step
+* `Ternary.CitrinePack.add`: consecutive disjoint address bands through nine steps
+* `Ternary.CitrineSplit.moving`: recovering the child offsets with synchronized height
+* `Ternary.CitrineFill.fixed`: old and new arrival sets for every tested slot
+* `Ternary.CitrineCenter.all`: direct subtraction of the product potentials
+* `Ternary.CitrineExpand.positive`: every local offset in seven arities for moving children
+* `Ternary.CitrineAdmit.viaMove`: short increments in every tested radix including one
+* `Ternary.CitrineGuide.via`: queue sizes and total signal bounds up to radix eight
+* `Ternary.CitrineTrace.complete`: both endpoints of each final address band
+* `Ternary.CitrineRoom.sync`: radix uniqueness and height synchronization with unrelated radices
+* `Ternary.CitrineBoost.empty`: stationarity of the unit family for every tested padding
+* `Ternary.CitrineTall.sync`: address slack after twelve different paddings
+* `Ternary.CitrineRange.bounded`: the two bounded readings for small signal and height alphabets
 * `Ternary.MyrrhBloom.half`: the gate parameter table through height 64
 * `Ternary.MyrrhSize.aligned`: zero signal separation at 40 destination values
 * `Ternary.MyrrhFraction.increments`: the rounded mean constraint at both even and odd arities

@@ -1,0 +1,17 @@
+\section{One bound for the three costs}\label{app:citrinemixed}
+
+\begin{lemma}\label{lem:citrinemixed}
+Take a child with gain $n$ and budget $J$.
+Attach it to a gate with $k=2m$ slots and mean at
+least $m$. Suppose the gate dimension and arity are
+at most $nM$ and its signal range at most $M$, for
+positive $n,J,m,M$. Then $8MJ$ is a sufficient
+new budget for gain $nm$.
+\end{lemma}
+\begin{proof}
+The dimension is at most $nM+2mnJ$ and the
+signal range at most $MJ$. In the height formula
+$k(F+A+kG)$ each term in parentheses is at most
+$nMJ$. Thus the height is at most $6mnMJ$, within
+the claimed budget.
+\end{proof}

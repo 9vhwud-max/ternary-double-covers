@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17640
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17705
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3715,8 +3715,28 @@ jobs:
           grep -Fxq "'Ternary.MyrrhTrace.swap' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.MyrrhWidth.wChange' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.MyrrhWidth.eChange' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21334
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21334
+          grep -Fxq "'Ternary.CitrineAdmit.viaMove' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.CitrineBoost.empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.CitrineBranch.one' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.CitrineBranch.moreRoom' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineBranch.palette' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.CitrineCarry.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineFull.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineGuide.via' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.CitrineGuide.trace' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineLift.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineLift.bill' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.CitrineMixed.big' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineRange.limit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineRange.changes' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineRange.unique' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineRoom.widen' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineRoom.base' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineStart.payment' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.CitrineTrace.strictMul' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.CitrineWeight.multiply' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21419
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21419
 
   independent-checks:
     runs-on: ubuntu-latest

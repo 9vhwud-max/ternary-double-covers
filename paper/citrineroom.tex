@@ -1,0 +1,20 @@
+\section{Following just one child}\label{app:citrineroom}
+
+\begin{lemma}\label{lem:citrineroom}
+Fix a padded child family. After $j$ of the $k$
+slots have been processed, the intended trace has a local
+digit $t<F$ and a single child rise $(u,v,w)$, with
+\[
+ d=t+Fu,\qquad a=kt+kv .
+\]
+For $u=0$ require $b<k$ and $t=0\Rightarrow b=0$.
+For $u>0$ require $b<jv$. The trace at $j=0$ may use
+an idle child. Existing traces remain valid when $j$
+increases, and equal signals give equal heights.
+\end{lemma}
+\begin{proof}
+For the initial slot take any child key with no move.
+For monotonicity use $jv\le(j+1)v$. Division of $d$
+by $F$ fixes $t,u$; synchronization at the child
+then fixes $v$.
+\end{proof}

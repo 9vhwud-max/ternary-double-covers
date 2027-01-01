@@ -1,0 +1,14 @@
+\section{Sizing each gate}\label{app:citrinecarry}
+
+\begin{lemma}\label{lem:citrinecarry}
+Fix $s\ge0$ and write $R=s+4$, $M=2^{2R}$,
+$L=8M$. For $h\le2^s$ and $Rh\le H+R$, the
+gate at height $h+1$ has signal range at most $M$
+and dimension at most $2^H M$.
+\end{lemma}
+\begin{proof}
+Since $3(h+2)\le2^R$, the signal range
+$(h+1)(h+2)+1$ is at most $2^{2R}$. Its dimension
+is bounded by $(3(h+2))^{h+1}\le2^{R(h+1)}$
+and $R(h+1)\le H+2R$.
+\end{proof}

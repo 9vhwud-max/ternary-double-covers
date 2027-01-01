@@ -1,0 +1,21 @@
+\section{Composition at arbitrary arities}\label{app:citrinejoint}
+
+\begin{theorem}\label{thm:citrinejoint}
+Let a gate of arity $k>0$ and signal range
+$F$ have mean at least $m$ and dimension $D$.
+Let a child of dimension $d$ and mean at least $n$
+have a rule at $(G,A,1)$. There is a product family
+with dimension $D+kd$, mean at least $nm$ and
+a rule at
+\[
+ \bigl(FG,\ kF+k(A+kG),\ 1\bigr).
+\]
+\end{theorem}
+\begin{proof}
+Pad the child once for this level and use the
+queue argument $k$ times. The last-slot calculation
+applies with $A'=A+kG$. The mean credit of one
+unfilled slot is $n$; it does not decrease on average
+under an attachment, and all slots are filled after
+$k$ steps. The product uses $k$ separate child floors.
+\end{proof}

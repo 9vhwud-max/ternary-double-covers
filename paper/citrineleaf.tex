@@ -1,0 +1,27 @@
+\section{An explicit near-inverse upper bound}\label{app:citrineleaf}
+
+\begin{theorem}\label{thm:citrineleaf}
+Let $s,n$ be nonnegative integers with $n\le
+2^{2^s}$. There is an exact double cover by proper
+boxes, of length $2^n+e$ with $e\ge0$, such that
+\[
+ ne\le 2^{\,7+3(2s+11)(s+4)(s+1)}\,2^n .
+\]
+\end{theorem}
+\begin{proof}
+Apply the preceding interpolation at $H=2^s$ and
+$J=J_s$ using Theorem~\ref{thm:citrinefull}.
+The resulting integer bound is exactly $128J_s^3 2^n$.
+Unpack the realized cover to obtain a list of actual boxes.
+\end{proof}
+
+Choose $s$ least with $n\le 2^{2^s}$. As $n$ tends to
+infinity, this gives
+\[
+ f(n)\le 2^n\left(1+
+ \frac{2^{O((\log\log n)^3)}}{n}\right).
+\]
+The exponent in the numerator is $o(\log n)$, so this
+single estimate improves on every fixed exponent below
+one. It is neither an $O(1/n)$ relative error bound nor
+a lower bound on the size of an arbitrary cover.

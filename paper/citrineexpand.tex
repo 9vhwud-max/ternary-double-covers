@@ -1,0 +1,19 @@
+\section{Where a new child enters}\label{app:citrineexpand}
+
+\begin{lemma}\label{lem:citrineexpand}
+For a nonstationary child with rise $(u,v,w)$
+attached via the next slot, write $b_0$ for the latter's
+local address increment. Then
+\[
+ jv\le b_0+jv+w<(j+1)v.
+\]
+Every previous trace of the same signal has address
+increment strictly below $jv$.
+\end{lemma}
+\begin{proof}
+The inequalities use $b_0<k$ and $w+k<v$.
+A previous trace splits the same signal into the
+same local digit and the same positive child
+increment $u$. The child synchronization forces
+the same $v$, so the previous bound is $b<jv$.
+\end{proof}

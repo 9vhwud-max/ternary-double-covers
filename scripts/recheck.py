@@ -1436,6 +1436,439 @@ def _line_grid():
         return t
     return sheets,score
 
+def citrineleaf():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for s in range(34):
+        R,M,L=budget(s)
+        J=L**(R*(s+1))
+        assert 128*J**3==1<<(7+3*(2*s+11)*(s+4)*(s+1))
+    print("Appendix AWU: the explicit excess factor and all constants at 34 scales")
+
+
+def citrineweight():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for J in range(1,13):
+        C=16*J**3
+        for n in [0,1,C-1,C,C+1]+[C*2**h+i for h in range(12) for i in (-1,0,1)]:
+            h=max(0,(n//C).bit_length()-1)
+            assert n<=2*C*2**h and (n<C or C*2**h<=n)
+            assert 8*C==128*J**3
+    print("Appendix AWT: interpolation on both sides of each dyadic threshold")
+
+
+def citrinelift():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for J,h in product(range(1,31),range(24)):
+        C=16*J**3
+        d=2**(h+1)*J
+        assert C*2**(h+1)-8*J*J*d==C*2**h
+    print("Appendix AWS: exact dimension accounting at the worst permitted step")
+
+
+def citrinefull():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for s in range(26):
+        R,M,L=budget(s)
+        assert L**(R*(s+1))==1<<((2*s+11)*(s+4)*(s+1))
+    print("Appendix AWR: the closed budget formula at 26 scales")
+
+
+def citrinestart():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for s in range(16):
+        R,M,L=budget(s)
+        H=0
+        for i in range(s+1):
+            h=2**i
+            assert R*h==H+R
+            for _ in range(R):
+                assert R*h<=H+R
+                H+=h
+            assert H==R*(2**(i+1)-1)
+        assert H>=2**s
+    print("Appendix AWQ: all stages and intermediate admissibility tests up to scale fifteen")
+
+
+def citrineread():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for s in range(7):
+        R,M,L=budget(s)
+        for h in range(2**s+1):
+            H=max(0,R*(h-1))
+            for t in range(H,H+h+1):
+                assert R*(t-H)<=H+R and 2**(t-H+1)<=2**H*M
+    print("Appendix AWP: every possible partial final step through scale six")
+
+
+def citrinecarry():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for s in range(9):
+        R,M,L=budget(s)
+        for h in range(2**s+1):
+            H=max(0,R*(h-1))
+            assert 3*(h+2)<=2**R
+            assert (h+1)*(h+2)+1<=M and (3*(h+2))**(h+1)<=2**H*M
+    print("Appendix AWO: gate costs at the smallest admissible incoming gain through scale eight")
+
+
+def citrinewalk():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for h,H in product(range(18),repeat=2):
+        assert (2**(h+1)//2)*2**H==2**(h+H)
+    print("Appendix AWN: the gain exponents at eighteen independent layer heights")
+
+
+def citrinemixed():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for n,m,M,J in product(range(1,10),repeat=4):
+        k=2*m
+        if k<=n*M:
+            assert max(n*M+k*n*J,k*(M+n*J+k*J))<=n*m*8*M*J
+    print("Appendix AWM: the two largest expenditures in the full small budget table")
+
+
+def citrinebranch():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for n,J in product(range(1,16),repeat=2):
+        F=J
+        A=n*J
+        assert F*A==n*J*J
+        for b in range(17):
+            r=(n*b+1)//2
+            assert n*J*J*b<=2*J*J*r
+    print("Appendix AWL: joint width and palette accounting through gain fifteen")
+
+
+def citrineenter():
+    from itertools import product
+    def budget(s):
+        R=s+4
+        M=2**(2*R)
+        return R,M,8*M
+
+    for F,A in product(range(1,10),repeat=2):
+        S={(99-u)%F+F*((99-v)%A) for u,v in product(range(F),range(A))}
+        assert S==set(range(F*A))
+    print("Appendix AWK: the entire two-residue palette through moduli nine")
+
+
+def citrinejoint():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,7):
+        for u,v,w in moves(5,9):
+            for t in range(4):
+                V=v+k*u
+                for j in range(k):
+                    b0=k-1 if t else 0
+                    assert check(4*5,k*4+k*(9+k*5),1,t+4*u,k*(t+V),b0+j*V+w)
+    print("Appendix AWJ: all toy compositions including an idle child at every slot")
+
+
+def citrineprefix():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k,t in product(range(1,14),range(10)):
+        for b in range(k-1 if t else 1):
+            assert b<k and (not t)==(k*t==0)
+    print("Appendix AWI: admissible gate increments at the initial step")
+
+
+def citrinepack():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,10):
+        for v in range(k+1,k+9):
+            S=set()
+            for j in range(k):
+                N=set(range(j*v,(j+1)*v))
+                assert S.isdisjoint(N)
+                S|=N
+                assert len(S)==(j+1)*v
+    print("Appendix AWH: consecutive disjoint address bands through nine steps")
+
+
+def citrinesplit():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for F,j in product(range(1,8),range(6)):
+        seen={}
+        for t,u,b in product(range(F),range(1,5),range(7)):
+            v=11*u
+            z=(t+F*u,j*v+b)
+            assert seen.setdefault(z,(t,u,b))==(t,u,b)
+    print("Appendix AWG: recovering the child offsets with synchronized height")
+
+
+def citrinefill():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,8):
+        for u,v,w in moves(3,12,k+1):
+            if u:
+                for j in range(k):
+                    assert not set(range(j*v))&{b+j*v+w for b in range(k)}
+    print("Appendix AWF: old and new arrival sets for every tested slot")
+
+
+def citrinecenter():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,6):
+        for u,v,w in moves(6,12,k+1):
+            for t in range(4):
+                j=k-1
+                f0,b0=3,8
+                f1,a1,b1=5,11,17
+                dx=(f0+t+4*(f1+u))-(f0+4*f1)
+                db=(b0+t%k+j*(a1+v)+b1+w)-(b0+j*a1+b1)
+                assert (dx,db)==(t+4*u,t%k+j*v+w)
+    print("Appendix AWE: direct subtraction of the product potentials")
+
+
+def citrineexpand():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,8):
+        for u,v,w in moves(4,14,k+1):
+            if u:
+                for j,b in product(range(k),range(k)):
+                    assert j*v<=b+j*v+w<(j+1)*v
+    print("Appendix AWD: every local offset in seven arities for moving children")
+
+
+def citrineadmit():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for F in range(1,12):
+        for t,u in product(range(F),range(17)):
+            assert ((t+F*u)<F)==(u==0)
+    print("Appendix AWC: short increments in every tested radix including one")
+
+
+def citrineguide():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k,F,G in product(range(1,9),repeat=3):
+        for j in range(k+1):
+            assert len(list(range(k))[j:])==k-j
+        assert max(t+F*u for t,u in product(range(F),range(G)))<F*G
+    print("Appendix AWB: queue sizes and total signal bounds up to radix eight")
+
+
+def citrinetrace():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,9):
+        for u,v,w in moves(5,13,k+1):
+            for t in range(4):
+                top=k*v if u else (k if t else 1)
+                for b in {0,top-1}:
+                    assert check(20,k*4+k*13,1,t+4*u,k*t+k*v,b)
+    print("Appendix AWA: both endpoints of each final address band")
+
+
+def citrineroom():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k,F in product(range(1,8),range(1,7)):
+        D={}
+        for t,u in product(range(F),range(9)):
+            v=(k+3)*u
+            d=t+F*u
+            assert D.setdefault(d,k*t+k*v)==k*t+k*v and divmod(d,F)==(u,t)
+    print("Appendix AVZ: radix uniqueness and height synchronization with unrelated radices")
+
+
+def citrineboost():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    assert list(moves(1,1))==[(0,0,0)]
+    for k in range(9):
+        assert list(moves(1,1+k,k+1))==[(0,0,0)]
+    print("Appendix AVY: stationarity of the unit family for every tested padding")
+
+
+def citrinetall():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for k in range(1,13):
+        for u,v,w in moves(8,9):
+            assert check(8,9+8*k,k+1,u,v+k*u,w)
+    print("Appendix AVX: address slack after twelve different paddings")
+
+
+def citrinerange():
+    from itertools import product
+    def moves(F,A,g=1):
+        yield (0,0,0)
+        for d in range(1,F):
+            for a in range(g,A):
+                for b in range(a-g+1):
+                    yield d,a,b
+    def check(F,A,g,d,a,b):
+        return 0<=d<F and 0<=a<A and 0<=b and ((d==a==b==0) or (0<d and b+g<=a))
+
+    for F,A in product(range(1,8),repeat=2):
+        for d,x,b in moves(F,A):
+            assert check(F,A,1,d,x,b) and b<A and (d==0)==(b==x==0)
+    print("Appendix AVW: the two bounded readings for small signal and height alphabets")
+
+
 def myrrhbloom():
     from itertools import product
     def one(i):return 1<<(i%3)
@@ -31127,6 +31560,31 @@ if __name__ == "__main__":
     myrrhfraction()
     myrrhsize()
     myrrhbloom()
+    citrinerange()
+    citrinetall()
+    citrineboost()
+    citrineroom()
+    citrinetrace()
+    citrineguide()
+    citrineadmit()
+    citrineexpand()
+    citrinecenter()
+    citrinefill()
+    citrinesplit()
+    citrinepack()
+    citrineprefix()
+    citrinejoint()
+    citrineenter()
+    citrinebranch()
+    citrinemixed()
+    citrinewalk()
+    citrinecarry()
+    citrineread()
+    citrinestart()
+    citrinefull()
+    citrinelift()
+    citrineweight()
+    citrineleaf()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,28 @@
+\clearpage
+\section{A variable-size reserve code}\label{app:citrinerange}
+
+We now stack gates of different arities. The purpose
+is to keep the final palette small without paying for
+a separate label for every key on a gate floor.
+
+\begin{lemma}\label{lem:citrinerange}
+On a family of rows, consider moves from $x$ to
+$y$ in the reserve at $x$. Track three nonnegative
+increments $(d,a,b)$ of potentials $(f,\alpha,\beta)$.
+Call a rule valid at $(F,A,g)$ if $d<F$, $a<A$,
+$d=0$ exactly on the stationary move, and
+\[
+ (d,a,b)=(0,0,0)\quad\text{or}\quad d>0,\ b+g\le a .
+\]
+Require also that $d$ determines $a$ across all moves,
+and that a destination and the two initial readings
+$f,\beta$ determine the source. At $g=1$, necessarily
+$b<A$ on every move.
+\end{lemma}
+\begin{proof}
+Each increment is unique by cancellation in
+the defining equality for its potential. Thus the
+bounds apply to every witness for a move. In the
+nonstationary case use $b<a$; in the stationary case
+$b=a=0$.
+\end{proof}

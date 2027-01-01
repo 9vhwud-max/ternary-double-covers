@@ -1,0 +1,17 @@
+\section{An increasing dyadic schedule}\label{app:citrinestart}
+
+\begin{lemma}\label{lem:citrinestart}
+For $0\le i\le s+1$ the reachable interval
+satisfies
+\[
+ \mathcal R\bigl(R(2^i-1),\, L^{Ri}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+Start at gain one. At stage $i\le s$ choose
+$h=2^i$. Its initial cost test holds with equality
+since $Rh=R(2^i-1)+R$. Repeat this layer $R$ times.
+The incoming gain exponent can only grow, so the
+test remains true. The endpoint increases by
+$R2^i$ and the budget gains a factor $L^R$.
+\end{proof}

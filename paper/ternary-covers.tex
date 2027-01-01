@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 31 December 2026}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 1 January 2027}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -41,13 +41,12 @@ $f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
 in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
 \[
  \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
- \qquad f(d)\le 2^d\big(1+O_\varepsilon(d^{-1+\varepsilon})\big)
+ \qquad f(d)\le 2^d\left(1+\frac{2^{O((\log\log d)^3)}}{d}\right).
 \]
-for each fixed $\varepsilon>0$. For the upper bound we
-let the two slices use different partitions. This
-makes the support cost of one more split additive.
-A matching of slices and three simultaneous residues
-then let us use many disjoint trades at once.
+The construction uses different partitions on neighbouring
+slices. A first-zero rule supplies high arity on a majority
+of keys. Varying that arity by level, we need only two
+residues to select disjoint trades.
 We also classify the minimizers invariant under
 all coordinate permutations for $d\ge6$ and give a two-column
 test that implies the strict lower bound in every dimension.
@@ -57,6 +56,13 @@ The unrestricted inequality $f(d)\ge2^d$ remains open.
 
 \section*{Guide to the results}
 \paragraph{Constructions and finite dimensions.}
+For $d\le 2^{2^s}$, Theorem~\ref{thm:citrineleaf} constructs
+a list of length $2^d+e$ with $e\ge0$ and
+\[
+ d e\le 2^{7+3(2s+11)(s+4)(s+1)}\,2^d .
+\]
+The new feature is that a single explicit estimate
+controls all scales, not just a fixed power.
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -2931,6 +2937,31 @@ Appendix~\ref{app:myrrhtotals} obtains a strict live majority and the full sound
 Appendix~\ref{app:myrrhfraction} proves the mean slot estimate and the increment test outside the anchor.
 Appendix~\ref{app:myrrhsize} handles stationary versus moving rows and the joint address and slot rules.
 Appendix~\ref{app:myrrhbloom} packages both readings into one gate with an explicit exponential arity and polynomial signal alphabet.
+Appendix~\ref{app:citrinerange} introduces a three-increment rule with a finite address range.
+Appendix~\ref{app:citrinetall} creates room by raising the height and preserves synchronization.
+Appendix~\ref{app:citrineboost} obtains a padded child law from the unit base by iteration with the subsequent composition.
+Appendix~\ref{app:citrineroom} records one child in the trace and synchronizes the total height.
+Appendix~\ref{app:citrinetrace} derives the mixed product bounds and the final strict height test.
+Appendix~\ref{app:citrineguide} defines the queue invariant and its terminal form.
+Appendix~\ref{app:citrineadmit} forces an idle child for a pending slot.
+Appendix~\ref{app:citrineexpand} places the new address strictly outside every old interval at the same signal.
+Appendix~\ref{app:citrinecenter} distinguishes an idle or changing child and carries all traces forward.
+Appendix~\ref{app:citrinefill} excludes a mixed collision and cancels unchanged children.
+Appendix~\ref{app:citrinesplit} recovers the old origin and child height before decoding both active children.
+Appendix~\ref{app:citrinepack} combines the three recovery cases into the next queue state.
+Appendix~\ref{app:citrineprefix} initializes the height and address without a key-sized alphabet.
+Appendix~\ref{app:citrinejoint} proves the composition rule with the dimension and mean of the same family.
+Appendix~\ref{app:citrineenter} uses two short residues to obtain a reserve-disjoint colouring.
+Appendix~\ref{app:citrinebranch} budgets the two readings and width and extracts simultaneous mixed-cover inequalities.
+Appendix~\ref{app:citrinemixed} controls the height cost together with the dimension and signal range.
+Appendix~\ref{app:citrinewalk} constructs an actual enlargement at the prescribed binary gain.
+Appendix~\ref{app:citrinecarry} introduces a global scale and charges the gate to the preceding gain.
+Appendix~\ref{app:citrineread} checks the arity threshold and reaches every intervening exponent.
+Appendix~\ref{app:citrinestart} batches a fixed exponent increment into a schedule of increasing arities.
+Appendix~\ref{app:citrinefull} gets one budget for an entire range and prices every mixed family it requires.
+Appendix~\ref{app:citrinelift} bounds the dimension bill and raises the target at every scale.
+Appendix~\ref{app:citrineweight} chooses one height by interpolation and bounds the excess for every dimension under the cap.
+Appendix~\ref{app:citrineleaf} proves the explicit exponent for witness lists in all dimensions.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3877,5 +3908,33 @@ Appendix~\ref{app:myrrhbloom} packages both readings into one gate with an expli
 \input{myrrhfraction.tex}
 \input{myrrhsize.tex}
 \input{myrrhbloom.tex}
+\input{citrinerange.tex}
+\input{citrinetall.tex}
+\input{citrineboost.tex}
+\input{citrineroom.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AW\Alph{section}}
+\renewcommand{\theHsection}{extAW.\arabic{section}}
+\input{citrinetrace.tex}
+\input{citrineguide.tex}
+\input{citrineadmit.tex}
+\input{citrineexpand.tex}
+\input{citrinecenter.tex}
+\input{citrinefill.tex}
+\input{citrinesplit.tex}
+\input{citrinepack.tex}
+\input{citrineprefix.tex}
+\input{citrinejoint.tex}
+\input{citrineenter.tex}
+\input{citrinebranch.tex}
+\input{citrinemixed.tex}
+\input{citrinewalk.tex}
+\input{citrinecarry.tex}
+\input{citrineread.tex}
+\input{citrinestart.tex}
+\input{citrinefull.tex}
+\input{citrinelift.tex}
+\input{citrineweight.tex}
+\input{citrineleaf.tex}
 \input{verification.tex}
 \end{document}

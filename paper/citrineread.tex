@@ -1,0 +1,17 @@
+\section{Covering every intermediate exponent}\label{app:citrineread}
+
+\begin{lemma}\label{lem:citrineread}
+Write $\mathcal R(H,J)$ if all gains $2^t$,
+$0\le t\le H$, have budget $J$. Under $h\le2^s$
+and $Rh\le H+R$,
+\[
+ \mathcal R(H,J)\ \Longrightarrow\ \mathcal R(H+h,LJ).
+\]
+\end{lemma}
+\begin{proof}
+The arity also satisfies $2^{h+1}\le2^HM$.
+For $H<t\le H+h$ use the same check with $t-H$
+in place of $h$ and start at gain $2^H$. For
+smaller $t$ retain the old construction and enlarge
+the budget.
+\end{proof}

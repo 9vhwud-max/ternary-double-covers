@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[上界推进到 $2^d(1+2^{O((\log\log d)^3)}/d)$](Ternary/CitrineLeafCovers.lean)**。对 $d\le 2^{2^s}$，存在 $2^d+e$ 个盒子的精确双覆盖，$e\ge0$ 且 $d e\le 2^{7+3(2s+11)(s+4)(s+1)}2^d$。[不同分枝数的层可以嵌套](Ternary/CitrineJointFold.lean)，[两项余数](Ternary/CitrineEnterColors.lean)足以给实际支撑着色，再[逐层提高分枝数](Ternary/CitrineStartInduction.lean)。取最小可用的 $s$，超过了每个固定 $\varepsilon>0$ 时的 $O_\varepsilon(d^{-1+\varepsilon})$ 相对超额估计。这不是 $O(1/d)$ 端点，也不是原下界。
+
 **[半数以上的键同时提供指数个分枝](Ternary/MyrrhBloomHalf.lean)**：对每个正整数 $h$，可在 $d+1\le(3(h+1))^h$ 的实际分割上，使[严格超过半数的键](Ternary/MyrrhTotalsMajority.lean)各自提供 $2^h$ 个槽位，所有移动的信号增量只取 $h(h+1)+1$ 个可能值。对同一个终点，已知起点信号，再给定[共同的槽位编号或起点地址](Ternary/MyrrhSizeRecovery.lean)，就能唯一恢复起点。证明用[首个零位决定候选](Ternary/MyrrhChainStep.lean)，并且[精确计算整个栈的成功比例](Ternary/MyrrhPrefixExistence.lean)。这是上界构造，不是原下界的证明。
 
 **[同一个区域内的单位亏损与全方向回避](Ternary/TwinstarLowerLocate.lean)**：若精确双覆盖少于 $2^n$ 盒，则存在一个区域 $X$，支撑维数恰比接触它的盒数多一。能[先指定任意非零线性读数](Ternary/TwinstarKernelSeparate.lean)，再给每个接触盒各选一个点，与指定读数一起构成观测基。剩下的非零函数 $F$ 满足[同时擦除判据](Ternary/TwinstarCriterionZeroCost.lean)：对任意 $W$，擦去 $W\cup F$ 后失去的盒数不超过单独擦去 $W$ 损失的维数。同一 $X$ 内[暗窗严格过半](Ternary/TwinstarMajorityDark.lean)，击中全部暗窗还要满足[严格的局部秩下界](Ternary/TwinstarBlockerRank.lean)。尚未排除这些条件共存。
@@ -153,6 +155,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意维数的显式近反比上界（[附录 AWU](paper/citrineleaf.tex)）
+
+[三次指数的明确常数](Ternary/CitrineLeafExponent.lean)和[每一维中的实际精确双覆盖](Ternary/CitrineLeafCovers.lean)。
+
+## 消去最后的目标尺度（[附录 AWT](paper/citrineweight.tex)）
+
+[按维数定位](Ternary/CitrineWeightLocate.lean)，[得到整段维数上的定量界](Ternary/CitrineWeightPrice.lean)。
+
+## 在物理维数中倍增目标（[附录 AWS](paper/citrinelift.tex)）
+
+[每一步的维数费用](Ternary/CitrineLiftCapital.lean)不超过[归纳留给前一级的维数](Ternary/CitrineLiftAdvance.lean)。
+
+## 所有尺度使用同一个预算（[附录 AWR](paper/citrinefull.tex)）
+
+[整段指数同时可达](Ternary/CitrineFullRoof.lean)，[逐个给出满足两条不等式的混合构造](Ternary/CitrineFullCost.lean)。
+
+## 逐步放大分枝数（[附录 AWQ](paper/citrinestart.tex)）
+
+[一个尺度重复多层](Ternary/CitrineStartBatch.lean)，[再升到下一个二进制尺度](Ternary/CitrineStartInduction.lean)。
+
+## 填满中间的全部增益指数（[附录 AWP](paper/citrineread.tex)）
+
+[分枝数也在预算内](Ternary/CitrineReadAdmissible.lean)，[末层允许任意截断](Ternary/CitrineReadInterval.lean)。
+
+## 按尺度控制分枝门的大小（[附录 AWO](paper/citrinecarry.tex)）
+
+[定义每层因子](Ternary/CitrineCarryScale.lean)，[用已有产出支付新维数](Ternary/CitrineCarryPrice.lean)。
+
+## 按指定指数增加产出（[附录 AWN](paper/citrinewalk.tex)）
+
+[把预算用于实际分割](Ternary/CitrineWalkExtend.lean)，[达到选择的二进制倍率](Ternary/CitrineWalkBinary.lean)。
+
+## 维数、信号、高度共用一个预算（[附录 AWM](paper/citrinemixed.tex)）
+
+[高度代价](Ternary/CitrineMixedHeight.lean)与[维数和信号代价](Ternary/CitrineMixedBudget.lean)只需一个统一因子。
+
+## 给维数与颜色数分配共同预算（[附录 AWL](paper/citrinebranch.tex)）
+
+[单位初始情形与单调性](Ternary/CitrineBranchRate.lean)，[同一混合构造满足两条费用约束](Ternary/CitrineBranchYield.lean)。
+
+## 只需要两个余数（[附录 AWK](paper/citrineenter.tex)）
+
+[共同终点可以还原两个起点读数](Ternary/CitrineEnterDigits.lean)，[同色支撑互不相交](Ternary/CitrineEnterColors.lean)。
+
+## 任意分枝数的组合定理（[附录 AWJ](paper/citrinejoint.tex)）
+
+[一次合成所有读数上界](Ternary/CitrineJointFold.lean)和[同一族的维数及平均产出](Ternary/CitrineJointMean.lean)。
+
+## 从已有分枝门启动（[附录 AWI](paper/citrineprefix.tex)）
+
+[初始高度和地址](Ternary/CitrinePrefixSeed.lean)直接提供[不依赖总键数的还原法则](Ternary/CitrinePrefixStart.lean)。
+
+## 接入一个子包后保持不变量（[附录 AWH](paper/citrinepack.tex)）
+
+[合并所有还原分支](Ternary/CitrinePackRead.lean)，[剩余槽位继续满足条件](Ternary/CitrinePackAdd.lean)。
+
+## 两个子区都移动（[附录 AWG](paper/citrinesplit.tex)）
+
+[先确定父起点和子高度](Ternary/CitrineSplitDigits.lean)，[再用子区还原性质](Ternary/CitrineSplitMoving.lean)。
+
+## 一动一静不能伪装（[附录 AWF](paper/citrinefill.tex)）
+
+[一动一静落入互斥区间](Ternary/CitrineFillSeparate.lean)，[同时静止可以消去](Ternary/CitrineFillFixed.lean)。
+
+## 实际乘积上的三种读数（[附录 AWE](paper/citrinecenter.tex)）
+
+[区分子区静止与移动](Ternary/CitrineCenterTwo.lean)，[合并实际移动的轨迹](Ternary/CitrineCenterAll.lean)。
+
+## 新移动进入单独的地址区间（[附录 AWD](paper/citrineexpand.tex)）
+
+[新地址区间](Ternary/CitrineExpandRegion.lean)与[同信号的旧地址](Ternary/CitrineExpandPast.lean)不交。
+
+## 待处理槽位的地址（[附录 AWC](paper/citrineadmit.tex)）
+
+[子移动只能静止](Ternary/CitrineAdmitLocal.lean)，所以[根部地址小于分枝数](Ternary/CitrineAdmitPending.lean)。
+
+## 对未用槽位保留局部性质（[附录 AWB](paper/citrineguide.tex)）
+
+[队列不变量](Ternary/CitrineGuideGuide.lean)一直保持到[最后一个槽位](Ternary/CitrineGuideFull.lean)。
+
+## 合上最后一个区间（[附录 AWA](paper/citrinetrace.tex)）
+
+[信号与高度的联合上限](Ternary/CitrineTraceBounds.lean)以及[完成后的严格地址界](Ternary/CitrineTraceGap.lean)。
+
+## 单个子包的轨迹（[附录 AVZ](paper/citrineroom.tex)）
+
+[信号拆成局部数字与子信号](Ternary/CitrineRoomTrack.lean)，[高度随之确定](Ternary/CitrineRoomLevel.lean)。
+
+## 不增加额外读数（[附录 AVY](paper/citrineboost.tex)）
+
+[扩展后的有效性](Ternary/CitrineBoostRule.lean)与[单位分割的初始法则](Ternary/CitrineBoostUnit.lean)。
+
+## 给父层地址留空（[附录 AVX](paper/citrinetall.tex)）
+
+[高度加上若干倍信号](Ternary/CitrineTallPad.lean)，[相同信号增量仍决定相同高度增量](Ternary/CitrineTallSync.lean)。
+
+## 允许每层使用不同的进制（[附录 AVW](paper/citrinerange.tex)）
+
+[三种增量只需读取两项](Ternary/CitrineRangeRule.lean)，[第三个增量控制地址范围](Ternary/CitrineRangeBounds.lean)。
 
 ## 指数分枝与多项式信号数（[附录 AVV](paper/myrrhbloom.tex)）
 
@@ -6371,7 +6473,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21334 个声明的公理依赖。17640 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，946 个仅用 `propext` 和 `Quot.sound`，288 个仅用 `propext` 和 `Classical.choice`，1644 个仅用 `propext`，19 个仅用 `Quot.sound`，797 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21419 个声明的公理依赖。17705 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，948 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1650 个仅用 `propext`，19 个仅用 `Quot.sound`，804 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6398,6 +6500,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AWU](paper/citrineleaf.tex) proves [the explicit exponent](Ternary/CitrineLeafExponent.lean) for [witness lists in all dimensions](Ternary/CitrineLeafCovers.lean).
+
+[Appendix AWT](paper/citrineweight.tex) chooses [one height by interpolation](Ternary/CitrineWeightLocate.lean) and [bounds the excess for every dimension under the cap](Ternary/CitrineWeightPrice.lean).
+
+[Appendix AWS](paper/citrinelift.tex) bounds [the dimension bill](Ternary/CitrineLiftCapital.lean) and [raises the target at every scale](Ternary/CitrineLiftAdvance.lean).
+
+[Appendix AWR](paper/citrinefull.tex) gets [one budget for an entire range](Ternary/CitrineFullRoof.lean) and [prices every mixed family it requires](Ternary/CitrineFullCost.lean).
+
+[Appendix AWQ](paper/citrinestart.tex) batches [a fixed exponent increment](Ternary/CitrineStartBatch.lean) into [a schedule of increasing arities](Ternary/CitrineStartInduction.lean).
+
+[Appendix AWP](paper/citrineread.tex) checks [the arity threshold](Ternary/CitrineReadAdmissible.lean) and [reaches every intervening exponent](Ternary/CitrineReadInterval.lean).
+
+[Appendix AWO](paper/citrinecarry.tex) introduces [a global scale](Ternary/CitrineCarryScale.lean) and [charges the gate to the preceding gain](Ternary/CitrineCarryPrice.lean).
+
+[Appendix AWN](paper/citrinewalk.tex) constructs [an actual enlargement](Ternary/CitrineWalkExtend.lean) at [the prescribed binary gain](Ternary/CitrineWalkBinary.lean).
+
+[Appendix AWM](paper/citrinemixed.tex) controls [the height cost](Ternary/CitrineMixedHeight.lean) together with [the dimension and signal range](Ternary/CitrineMixedBudget.lean).
+
+[Appendix AWL](paper/citrinebranch.tex) budgets [the two readings and width](Ternary/CitrineBranchRate.lean) and [extracts simultaneous mixed-cover inequalities](Ternary/CitrineBranchYield.lean).
+
+[Appendix AWK](paper/citrineenter.tex) uses [two short residues](Ternary/CitrineEnterDigits.lean) to obtain [a reserve-disjoint colouring](Ternary/CitrineEnterColors.lean).
+
+[Appendix AWJ](paper/citrinejoint.tex) proves [the composition rule](Ternary/CitrineJointFold.lean) with [the dimension and mean of the same family](Ternary/CitrineJointMean.lean).
+
+[Appendix AWI](paper/citrineprefix.tex) initializes [the height and address](Ternary/CitrinePrefixSeed.lean) without [a key-sized alphabet](Ternary/CitrinePrefixStart.lean).
+
+[Appendix AWH](paper/citrinepack.tex) combines [the three recovery cases](Ternary/CitrinePackRead.lean) into [the next queue state](Ternary/CitrinePackAdd.lean).
+
+[Appendix AWG](paper/citrinesplit.tex) recovers [the old origin and child height](Ternary/CitrineSplitDigits.lean) before [decoding both active children](Ternary/CitrineSplitMoving.lean).
+
+[Appendix AWF](paper/citrinefill.tex) excludes [a mixed collision](Ternary/CitrineFillSeparate.lean) and [cancels unchanged children](Ternary/CitrineFillFixed.lean).
+
+[Appendix AWE](paper/citrinecenter.tex) distinguishes [an idle or changing child](Ternary/CitrineCenterTwo.lean) and [carries all traces forward](Ternary/CitrineCenterAll.lean).
+
+[Appendix AWD](paper/citrineexpand.tex) places [the new address](Ternary/CitrineExpandRegion.lean) strictly outside [every old interval at the same signal](Ternary/CitrineExpandPast.lean).
+
+[Appendix AWC](paper/citrineadmit.tex) forces [an idle child](Ternary/CitrineAdmitLocal.lean) for [a pending slot](Ternary/CitrineAdmitPending.lean).
+
+[Appendix AWB](paper/citrineguide.tex) defines [the queue invariant](Ternary/CitrineGuideGuide.lean) and [its terminal form](Ternary/CitrineGuideFull.lean).
+
+[Appendix AWA](paper/citrinetrace.tex) derives [the mixed product bounds](Ternary/CitrineTraceBounds.lean) and [the final strict height test](Ternary/CitrineTraceGap.lean).
+
+[Appendix AVZ](paper/citrineroom.tex) records [one child in the trace](Ternary/CitrineRoomTrack.lean) and [synchronizes the total height](Ternary/CitrineRoomLevel.lean).
+
+[Appendix AVY](paper/citrineboost.tex) obtains [a padded child law](Ternary/CitrineBoostRule.lean) from [the unit base](Ternary/CitrineBoostUnit.lean) by iteration with the subsequent composition.
+
+[Appendix AVX](paper/citrinetall.tex) creates [room by raising the height](Ternary/CitrineTallPad.lean) and [preserves synchronization](Ternary/CitrineTallSync.lean).
+
+[Appendix AVW](paper/citrinerange.tex) introduces [a three-increment rule](Ternary/CitrineRangeRule.lean) with [a finite address range](Ternary/CitrineRangeBounds.lean).
 
 [Appendix AVV](paper/myrrhbloom.tex) packages [both readings into one gate](Ternary/MyrrhBloomGate.lean) with [an explicit exponential arity and polynomial signal alphabet](Ternary/MyrrhBloomHalf.lean).
 

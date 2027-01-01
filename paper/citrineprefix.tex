@@ -1,0 +1,14 @@
+\section{Starting from a gate}\label{app:citrineprefix}
+
+\begin{lemma}\label{lem:citrineprefix}
+Use the gate signal $f$ and address $\beta$,
+and initialize $\alpha=kf$. This satisfies the queue
+invariant at zero on any gate with $k>0$.
+\end{lemma}
+\begin{proof}
+A moving address increases by at most $k-2$.
+An idle row has zero increments. Thus take an idle
+child in the trace. Recovery on the entire reserve is
+already part of the gate and does not require a label
+for every key.
+\end{proof}
