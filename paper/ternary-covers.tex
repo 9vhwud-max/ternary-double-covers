@@ -326,6 +326,11 @@ to each of those suppliers. The remaining field passes an erasure
 test against every patch. In that same region more than half of
 the contained windows are dark (Theorem~\ref{thm:twinstarlower}).
 These conditions have not been excluded.
+\par\noindent\textbf{Conditional high-arity gates.}
+For upper bounds, a new family has $2^h$ slots on a strict
+majority of the keys, $h(h+1)+1$ possible signal increments
+and dimension $d+1\le (3(h+1))^h$ (Theorem~\ref{thm:myrrhbloom}).
+A second reading resolves moves even when no slot is given.
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2897,6 +2902,35 @@ Appendix~\ref{app:twinstarassign} keeps the touching list intact and distinguish
 Appendix~\ref{app:twinstarmajority} forces strict local dark majority and joint price and rank payment after erasure.
 Appendix~\ref{app:twinstarblocker} finds a surviving dark window unless the local blocker rank is large.
 Appendix~\ref{app:twinstarlower} locates one simultaneous obstruction in the original problem and characterizes failure of a full representative basis.
+Appendix~\ref{app:myrrhseed} uses anchored rows to supply sound entries.
+Appendix~\ref{app:myrrhplace} transports the anchored rows and reflects their addresses.
+Appendix~\ref{app:myrrhcolor} allows key-dependent labels and proves the rotated pair identity.
+Appendix~\ref{app:myrrhbase} uses complementary sides to rechart a zone at no extra cost.
+Appendix~\ref{app:myrrhatlas} supplies the extractable region for each new slot.
+Appendix~\ref{app:myrrhtilt} adds two lifted trades to make one trade on actual keys.
+Appendix~\ref{app:myrrhseal} keeps a common anchor in twice as many slots.
+Appendix~\ref{app:myrrhmates} distinguishes a singleton move from the two arms at a specified index.
+Appendix~\ref{app:myrrhcrown} uses two disjoint copies with a trit label to construct the full two-child packet.
+Appendix~\ref{app:myrrharms} projects a slot of the tensor and forces its half when a child changes.
+Appendix~\ref{app:myrrhsignal} specifies the alternative decoding channels and the head counters.
+Appendix~\ref{app:myrrhflow} computes both child increments and the full bounds at double arity.
+Appendix~\ref{app:myrrhtrace} rules out opposite arms with either clue and recovers the source in a common arm.
+Appendix~\ref{app:myrrhcode} combines all pairs of moves under the exact activation rule.
+Appendix~\ref{app:myrrhguess} records the two signal bands and the conditional doubling theorem.
+Appendix~\ref{app:myrrhwidth} adds product counters while preserving all ranges and projections.
+Appendix~\ref{app:myrrhcake} defines priority without a fallback and recovers equal-side choices.
+Appendix~\ref{app:myrrhstack} specifies the signal gap and excludes opposite selections.
+Appendix~\ref{app:myrrhcrowned} proves joint decoding for the new stack with a one-step larger band.
+Appendix~\ref{app:myrrhchain} applies the top-bit rule to the product of one candidate and its suffix.
+Appendix~\ref{app:myrrhshelf} counts live keys and live ordered pairs.
+Appendix~\ref{app:myrrhtraceback} counts replicated rows in both directions and evaluates the exact recurrence.
+Appendix~\ref{app:myrrhprefix} establishes the exact geometric identity and constructs the entire stack.
+Appendix~\ref{app:myrrhread} charges the two-child loss and the extra stack failure.
+Appendix~\ref{app:myrrhmix} propagates width and failure numerators in one simultaneous construction.
+Appendix~\ref{app:myrrhtotals} obtains a strict live majority and the full sound row family.
+Appendix~\ref{app:myrrhfraction} proves the mean slot estimate and the increment test outside the anchor.
+Appendix~\ref{app:myrrhsize} handles stationary versus moving rows and the joint address and slot rules.
+Appendix~\ref{app:myrrhbloom} packages both readings into one gate with an explicit exponential arity and polynomial signal alphabet.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3811,5 +3845,37 @@ Appendix~\ref{app:twinstarlower} locates one simultaneous obstruction in the ori
 \input{twinstarmajority.tex}
 \input{twinstarblocker.tex}
 \input{twinstarlower.tex}
+\input{myrrhseed.tex}
+\input{myrrhplace.tex}
+\input{myrrhcolor.tex}
+\input{myrrhbase.tex}
+\input{myrrhatlas.tex}
+\input{myrrhtilt.tex}
+\input{myrrhseal.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AV\Alph{section}}
+\renewcommand{\theHsection}{extAV.\arabic{section}}
+\input{myrrhmates.tex}
+\input{myrrhcrown.tex}
+\input{myrrharms.tex}
+\input{myrrhsignal.tex}
+\input{myrrhflow.tex}
+\input{myrrhtrace.tex}
+\input{myrrhcode.tex}
+\input{myrrhguess.tex}
+\input{myrrhwidth.tex}
+\input{myrrhcake.tex}
+\input{myrrhstack.tex}
+\input{myrrhcrowned.tex}
+\input{myrrhchain.tex}
+\input{myrrhshelf.tex}
+\input{myrrhtraceback.tex}
+\input{myrrhprefix.tex}
+\input{myrrhread.tex}
+\input{myrrhmix.tex}
+\input{myrrhtotals.tex}
+\input{myrrhfraction.tex}
+\input{myrrhsize.tex}
+\input{myrrhbloom.tex}
 \input{verification.tex}
 \end{document}

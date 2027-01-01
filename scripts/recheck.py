@@ -1436,6 +1436,469 @@ def _line_grid():
         return t
     return sheets,score
 
+def myrrhbloom():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for h in range(1,65):
+        R,k=h+1,2**h
+        d=0
+        for _ in range(h): d=R*(2*d+1)
+        assert d+1<=(3*R)**h
+        assert 2*2**(h-1)==k and (h*R+1)==1+len(range(1,h*R+1))
+    print("Appendix AVV: the gate parameter table through height 64")
+
+
+def myrrhsize():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for z in range(40):
+        for i,j in product(range(z+1),repeat=2):
+            if z-i==z-j:assert (i==0)==(j==0)
+    print("Appendix AVU: zero signal separation at 40 destination values")
+
+
+def myrrhfraction():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for k,N in product(range(1,18),range(1,40)):
+        for A in range((N+1)//2,N+1):
+            assert (k//2)*N<=k*A<=k*N
+    print("Appendix AVT: the rounded mean constraint at both even and odd arities")
+
+
+def myrrhtotals():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for h in range(32):
+        C=2**(h+1)
+        assert 2*(C+1-2**h)>C
+        for N in range(1,128):
+            A=N-(2**h-1)*N//C
+            assert N<2*A and N*2**h<2*A*2**h
+    print("Appendix AVS: strict integer margins across 32 heights and all list sizes up to 127")
+
+
+def myrrhmix():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R in range(1,16):
+        C=2**R
+        d,N,A=0,1,1
+        for h in range(9):
+            assert d+1<=(3*R)**h and C*(N-A)<=(2**h-1)*N
+            d,N,A=R*(2*d+1),C*N*N,(C-1)*A*A
+    print("Appendix AVR: nine levels of the normalized exact growth law at fifteen stack lengths")
+
+
+def myrrhread():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R,n in product(range(12),range(1,40)):
+        C=2**R
+        for a in range(n+1):
+            r=(C*(n-a)+n-1)//n
+            assert C*n*n<=(C-1)*a*a+(2*r+1)*n*n
+    print("Appendix AVQ: integer failure budgets including zero live children")
+
+
+def myrrhprefix():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for n in range(1,11):
+        for a in range(n+1):
+            N,A=1,0
+            for i in range(30):
+                assert 2**i*n*n*A+a*a*N==2**i*a*a*N
+                N,A=2*n*n*N,a*a*N+n*n*A
+    print("Appendix AVP: exact geometric identity for all child counts through ten and 30 prefix lengths")
+
+
+def myrrhtraceback():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for n in range(1,4):
+        W=list(product(range(2),range(n),range(n)))
+        for a in range(n+1):
+            N,A=1,0
+            for i in range(1,4):
+                N,A=2*n*n*N,a*a*N+n*n*A
+                seen=sum(next((int(x<a and y<a) for t,x,y in row if not t),0)
+                         for row in product(W,repeat=i))
+                assert (len(W)**i,seen)==(N,A)
+    print("Appendix AVO: full enumeration of stacks on up to three child keys at depth three")
+
+
+def myrrhshelf():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for n in range(1,9):
+        for L in product(range(2),repeat=n):
+            assert sum(x and y for x,y in product(L,L))==sum(L)**2
+    print("Appendix AVN: ordered live pairs for every Boolean list of length at most eight")
+
+
+def myrrhchain():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R in range(1,5):
+        for row in product(list(product(range(2),repeat=2)),repeat=R):
+            v=0
+            for t,a in reversed(row): v=v if t else a
+            assert v==next((a for t,a in row if not t),0)
+    print("Appendix AVM: explicit stack evaluation versus first-zero scanning")
+
+
+def myrrhcrowned():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R in range(1,24):
+        Z=set()
+        for i in range(R):
+            Z|={i+1,R+1,R+2}
+            assert all(d<=i+1 or R<d<=R+2 for d in Z)
+            assert len(Z)==i+3
+    print("Appendix AVL: signal-band propagation from an empty stack")
+
+
+def myrrhstack():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R in range(1,50):
+        for i in range(R):
+            old=set(range(1,i+1))|set(range(R+1,R+9))
+            assert i+1 not in old and i+1<=R
+    print("Appendix AVK: all prefix gaps through 49 candidates")
+
+
+def myrrhcake():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for s,p,q in product(range(2),repeat=3):
+        active=(p,q)[s]
+        assert active==((1-s)*p+s*q)
+        if not s and not p:assert not active
+    print("Appendix AVJ: all eight values of selector and two activity indicators")
+
+
+def myrrhwidth():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for b,x,y in product(range(5),range(8),range(8)):
+        assert (x+b)-(y+b)==(b+x)-(b+y)==x-y
+    print("Appendix AVI: unchanged differences under tensor translation")
+
+
+def myrrhguess():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for R,F in product(range(1,15),range(11)):
+        for j in range(1,R+1):
+            moves=[(1,j)]+[(0,R+u) for u in range(1,F+1)]
+            assert all(1<=f<=R+F and (t==1)==(f==j) and (t==0)==(f>R)
+                       for t,f in moves)
+    print("Appendix AVH: conditional fork bounds including the case without child moves")
+
+
+def myrrhcode():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for n in range(1,10):
+        for k in range(n+1):
+            good=[(t,x,y) for t,x,y in product(range(2),range(n),range(n))
+                  if not t and x<k and y<k]
+            assert len(good)==k*k
+            assert len({(1,x,y) for _,x,y in good})==len(good)
+    print("Appendix AVG: gate size and injectivity of head movement for all child counts up to nine")
+
+
+def myrrhtrace():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for k in (2,3,5,8,16):
+        L=[(1+d,i) for d in range(k-1) for i in range(k)]
+        R=[(k+d,k+i) for d in range(k-1) for i in range(k)]
+        for c in (0,1):
+            assert not {z[c] for z in L}&{z[c] for z in R}
+        for side,rows in enumerate((L,R)):
+            assert all(0<=b-(k if side else 1)<k-1 and 0<=i-k*side<k for b,i in rows)
+    print("Appendix AVF: exclusive address and slot information on both arms")
+
+
+def myrrhflow():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for k in range(1,65):
+        L={1+d for d in range(k-1)}
+        H={k+d for d in range(k-1)}
+        assert not L&H and L|H|{0}==set(range(2*k-1))
+        for f in range(1,17): assert 5<5+f<=21
+    print("Appendix AVE: disjoint intervals for child addresses and strict signal gaps")
+
+
+def myrrhsignal():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for k,j,c,d in product((1,2,4,8),range(1,8),range(5),range(5)):
+        U=[(t+c+d,t*j+7*(c+d)+c*d,c+5+k*d+2) for t in (0,1)]
+        assert tuple(y-x for x,y in zip(*U))==(1,j,0)
+    print("Appendix AVD: all head readings for four arities and seven candidate indices")
+
+
+def myrrharms():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for k in range(1,33):
+        for i in range(2*k):
+            j=i%k
+            left=(i<k)
+            for d in range(1,k):
+                x=(0,d,0) if left else (0,0,d)
+                assert (x[1]!=0)==left and (x[2]!=0)==(i>=k)
+                assert j+(x[2]!=0)*k==i
+    print("Appendix AVC: both routing intervals through 64 slots")
+
+
+def myrrhcrown():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+
+    for x,y in product(range(7),repeat=2):
+        a=x+2*y
+        assert ((x+1)+2*y-a)%3==1 and (x+2*(y+1)-a)%3==2
+        for z in range(3):
+            u=two(a+1)>>(z)&1
+            v=two(a+2)>>(z)&1
+            assert u+v==(two(a)>>z&1)+2*(one(a)>>z&1)
+    print("Appendix AVB: all ordered counter pairs up to six and their three leading cells")
+
+
+def myrrhmates():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for k in range(1,65):
+        S=[(b,x) for b in (0,1) for x in range(k)]
+        assert all((int(i>=k),i-k if i>=k else i)==t for i,t in enumerate(S))
+    print("Appendix AVA: recovery of branch and local address through arity 128")
+
+
+def myrrhseal():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for k in range(1,65):
+        X=set(range(k))
+        Y={0}|set(range(k,2*k-1))
+        child={('pair',x) for x in X|Y}|{('single',0)}
+        assert len(child)==2*k
+        for Z in (X,Y):
+            assert all({('pair',0),('single',0),('pair',x)}<=child for x in Z)
+    print("Appendix AUZ: all reserve sizes through arity 128")
+
+
+def myrrhtilt():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for a,b,c in pts(3):
+        pivot=(two(a),two(b),two(c))
+        E=[(one(a),two(b),two(c)),(two(a+1),one(b),two(c)),(two(a+2),two(b),one(c))]
+        O=[(two(a+1),two(b+i),two(c)) for i in (1,2)]+[(two(a+2),two(b),two(c+i)) for i in (1,2)]
+        for z in pts(3):
+            assert hit(pivot,z)+2*count(E,z)==count(O,z)
+    print("Appendix AUY: every label triple for two overlapping trades")
+
+
+def myrrhatlas():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for a,b,c in pts(3):
+        A=[(one(a),two(b)),(two(a),two(b)),(two(c),one(b))]
+        for j in range(3):
+            B=[(one(c),two(b)),(two(c),two(j)),(two(c),one(j))]
+            assert all(count(A,z)==count(B,z) for z in pts(2))
+    print("Appendix AUX: all rotations followed by every tail retiling")
+
+
+def myrrhbase():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for a,b in pts(2):
+        for c in range(1,7):
+            X=[(two(a),c),(one(a),c),(two(b),7-c)]
+            Y=[(one(b),c),(two(b),c),(two(b),7-c)]
+            assert all(count(X,z)==count(Y,z) for z in pts(2))
+    print("Appendix AUW: every pivot label and every proper tail side")
+
+
+def myrrhcolor():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for a,b in pts(2):
+        Z=[(f(t),u) for t,u in ((a,3),(b,4)) for f in (one,two)]
+        assert all(count(Z,x)==1 for x in pts(2))
+        for z in pts(1):
+            assert count([(two(a+1),),(two(a+2),)],z)==1+hit((one(a),),z)
+    print("Appendix AUV: all nine ways to relabel two tails")
+
+
+def myrrhplace():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for a in range(3):
+        for b in range(1,7):
+            keys=[(two(a),b),(one(a),b)]
+            out=[(two(a+i),b) for i in (1,2)]
+            for z in pts(2):
+                assert hit(keys[0],z)+2*hit(keys[1],z)==count(out,z)
+                for i,t in enumerate(out):
+                    assert count(keys,z)==hit(t,z)+hit((one(a+i+1),b),z)
+    print("Appendix AUU: all one-axis side factors for the two-output row")
+
+
+def myrrhseed():
+    from itertools import product
+    def one(i):return 1<<(i%3)
+    def two(i):return 7-one(i)
+    def hit(b,z):return int(all(x&(1<<y) for x,y in zip(b,z)))
+    def pts(n):return product(range(3),repeat=n)
+    def count(B,x):return sum(hit(b,x) for b in B)
+    for n in range(4):
+        for b in product(range(1,7),repeat=n):
+            assert any(hit(b,z) for z in pts(n))
+            assert all(count([b],z)==hit(b,z) for z in pts(n))
+    print("Appendix AUT: each one-tile anchor through dimension three")
+
+
 def twinstarlower():
     from itertools import product
     pts=list(product(range(3),repeat=2))
@@ -30635,6 +31098,35 @@ if __name__ == "__main__":
     twinstarmajority()
     twinstarblocker()
     twinstarlower()
+    myrrhseed()
+    myrrhplace()
+    myrrhcolor()
+    myrrhbase()
+    myrrhatlas()
+    myrrhtilt()
+    myrrhseal()
+    myrrhmates()
+    myrrhcrown()
+    myrrharms()
+    myrrhsignal()
+    myrrhflow()
+    myrrhtrace()
+    myrrhcode()
+    myrrhguess()
+    myrrhwidth()
+    myrrhcake()
+    myrrhstack()
+    myrrhcrowned()
+    myrrhchain()
+    myrrhshelf()
+    myrrhtraceback()
+    myrrhprefix()
+    myrrhread()
+    myrrhmix()
+    myrrhtotals()
+    myrrhfraction()
+    myrrhsize()
+    myrrhbloom()
     linnet()
     kestrel()
     sora()

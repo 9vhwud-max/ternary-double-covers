@@ -1,0 +1,26 @@
+\section{Half-mean gates with short common signals}\label{app:myrrhbloom}
+
+\begin{theorem}\label{thm:myrrhbloom}
+For every integer $h\ge1$ there is a portal with
+\[
+  k=2^h,\qquad m=2^{h-1},\qquad
+  F=h(h+1)+1,\qquad d+1\le(3(h+1))^h .
+\]
+Here $m$ lower bounds the mean number of slots,
+and $F$ is the number of allowed signal increments,
+including zero. In addition to recovery with a slot
+index, there is recovery on the entire reserve given
+the same destination, initial signal and initial address.
+Each nonstationary move increases $c$ by one and
+has address increment in $[0,k-2]$.
+\end{theorem}
+\begin{proof}
+Use the strict majority construction. The soundness,
+mean, digit range and slot recovery give the portal
+axioms of Appendix~\ref{app:grovebulk}. Keep the other
+two counters and apply the full-reserve recovery
+result. The choice $2m=k$ gives the stated mean.
+\end{proof}
+
+This is a construction for upper bounds. It does not
+supply a lower bound on the length of an arbitrary cover.

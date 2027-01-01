@@ -1,0 +1,25 @@
+\clearpage
+\section{Anchored rows in an actual tiling}\label{app:myrrhseed}
+
+We return to upper bounds to quantify the cost of
+achieving large arity. Rather than demand one rare word for
+the whole tree, we give each branching point several candidates.
+
+\begin{lemma}\label{lem:myrrhseed}
+Consider a floor (a partition into $2^d$ proper boxes $P_x$).
+At $x$ an anchored row has extra keys $E$ not including $x$,
+$k>0$ output boxes and a list of masks $M$, with
+\[
+P_x+2\sum_{y\in E}P_y=\sum_j B_j+2\sum M,\qquad k+|M|=1+|E|.
+\]
+Boxes stand for their indicators. Each slot $B_j$ has a key
+zone containing $x$, within the reserve $\{x\}\cup E$,
+admitting a retiling of the same length with $B_j$ as one tile.
+Every key admits a length-one row. Any anchored row gives a
+sound entry as in Appendix~\ref{app:grovepath}.
+\end{lemma}
+\begin{proof}
+Use $B_1=P_x$ and no extras or masks. For the second
+claim take all the slots and no stopped outputs; the reserve
+and pointwise conditions are unchanged.
+\end{proof}

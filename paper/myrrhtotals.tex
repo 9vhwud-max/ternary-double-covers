@@ -1,0 +1,14 @@
+\section{More than half the keys branch}\label{app:myrrhtotals}
+
+\begin{lemma}\label{lem:myrrhtotals}
+At $R=h+1$ the stack yields $A$ live keys
+among $N$ with $N<2A$. Use the row at each live key
+and a stopped entry at every other key. The resulting
+entries are sound and the exact total slot count is $2^h A$.
+\end{lemma}
+\begin{proof}
+The failure bound is
+$(2^h-1)/2^{h+1}<1/2$. The two types of entries have
+respectively $2^h$ and zero slots. The stopped entry
+returns its unaltered tile.
+\end{proof}

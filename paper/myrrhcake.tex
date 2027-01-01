@@ -1,0 +1,15 @@
+\section{A switch controlled by the first key}\label{app:myrrhcake}
+
+\begin{lemma}\label{lem:myrrhcake}
+Let a bit $S(x)$ on the first factor select the
+first row at zero and the second row at one. A key
+is live exactly when the selected row is live. Joint
+recovery with either clue holds for moves which select
+the same factor.
+\end{lemma}
+\begin{proof}
+The stationary factor is known from the common
+destination. Cancel its signal and, when used, its
+address. A shared slot projects to a shared slot. The
+selected factor then reconstructs the moving key.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{A stack of conditional forks}\label{app:myrrhchain}
+
+\begin{lemma}\label{lem:myrrhchain}
+Put a candidate of index $i+1$ in front of the
+previous $i$ candidates. Read the first pivot bit. A
+zero requires two live children; a one delegates to the
+suffix. The law and prefix invariant hold with ceiling
+$R+F$.
+\end{lemma}
+\begin{proof}
+Use the head-bit function as $S$. The candidate
+signal bounds give the required split, so the switch
+theorem applies. An inactive child at a zero bit stops
+the entire selection; it is not treated as a one bit.
+\end{proof}

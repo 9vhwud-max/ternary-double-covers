@@ -1,0 +1,19 @@
+\section{The exact geometric factor}\label{app:myrrhprefix}
+
+\begin{lemma}\label{lem:myrrhprefix}
+For every $0\le i\le R$ a stack exists in
+$i(2d+1)$ dimensions, with the two-channel law,
+the prefix invariant and
+\[
+ 2^i n^2 A_i+a^2 N_i=2^i a^2 N_i .
+\]
+In particular the active fraction is
+$(1-2^{-i})(a/n)^2$.
+\end{lemma}
+\begin{proof}
+Start with the unit floor, no live key and no
+candidates. Insert a fresh factor by the top-bit rule.
+The recurrence preserves the displayed equality: after
+cancelling $2n^2$, the new left side is
+$2^ia^2N_i+(2^i n^2 A_i+a^2N_i)$.
+\end{proof}

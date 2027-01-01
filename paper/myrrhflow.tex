@@ -1,0 +1,21 @@
+\section{Disjoint signal and address bands}\label{app:myrrhflow}
+
+\begin{lemma}\label{lem:myrrhflow}
+For $1\le j\le R$ the two-child row obeys
+the increment bounds at arity $2k$ and ceiling $R+F$.
+More precisely a child move satisfies
+\[
+ \Delta f'=R+\Delta f,\qquad
+ \Delta b'=\begin{cases}
+ 1+\Delta b&\text{on the left},\\
+ k+\Delta b&\text{on the right}.
+ \end{cases}
+\]
+\end{lemma}
+\begin{proof}
+The unchanged child cancels from all three
+differences. The changing child advances $c$ by one.
+Thus a child signal is strictly above $R$ and the
+address lies in $[1,k-1]$ or $[k,2k-2]$. The head
+signal lies at most at $R$ with address zero.
+\end{proof}

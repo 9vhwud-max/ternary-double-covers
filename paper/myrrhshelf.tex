@@ -1,0 +1,13 @@
+\section{How many keys are active?}\label{app:myrrhshelf}
+
+\begin{lemma}\label{lem:myrrhshelf}
+For an issue with $a$ live keys among $n$,
+exactly $a^2$ ordered child pairs are simultaneously
+live. An empty stack has zero live keys.
+\end{lemma}
+\begin{proof}
+Sum the product of the two Boolean indicators over
+the Cartesian list. On adding a bit, its two levels
+are disjoint copies of the underlying list, so the
+two sums add.
+\end{proof}

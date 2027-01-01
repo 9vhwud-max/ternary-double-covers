@@ -1311,10 +1311,68 @@ import Ternary.TwinstarAssignSeparate
 import Ternary.TwinstarMajorityErase
 import Ternary.TwinstarBlockerRank
 import Ternary.TwinstarLowerCriterion
+import Ternary.MyrrhSeedRoutes
+import Ternary.MyrrhPlaceReflect
+import Ternary.MyrrhColorRotation
+import Ternary.MyrrhBaseTurn
+import Ternary.MyrrhAtlasChart
+import Ternary.MyrrhTiltUnion
+import Ternary.MyrrhSealCombine
+import Ternary.MyrrhMatesRange
+import Ternary.MyrrhCrownTree
+import Ternary.MyrrhArmsChoice
+import Ternary.MyrrhSignalDial
+import Ternary.MyrrhFlowBand
+import Ternary.MyrrhTraceMirror
+import Ternary.MyrrhCodeGate
+import Ternary.MyrrhGuessLaw
+import Ternary.MyrrhWidthRanges
+import Ternary.MyrrhCakeEqual
+import Ternary.MyrrhStackMixed
+import Ternary.MyrrhCrownedPrepend
+import Ternary.MyrrhChainStep
+import Ternary.MyrrhShelfPair
+import Ternary.MyrrhTracebackRecurrence
+import Ternary.MyrrhPrefixExistence
+import Ternary.MyrrhReadLoss
+import Ternary.MyrrhMixHeight
+import Ternary.MyrrhTotalsOutputs
+import Ternary.MyrrhFractionMoves
+import Ternary.MyrrhSizeRecovery
+import Ternary.MyrrhBloomHalf
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.MyrrhBloom.half`: the gate parameter table through height 64
+* `Ternary.MyrrhSize.aligned`: zero signal separation at 40 destination values
+* `Ternary.MyrrhFraction.increments`: the rounded mean constraint at both even and odd arities
+* `Ternary.MyrrhTotals.total`: strict integer margins across 32 heights and all list sizes up to 127
+* `Ternary.MyrrhMix.height`: nine levels of the normalized exact growth law at fifteen stack lengths
+* `Ternary.MyrrhRead.loss`: integer failure budgets including zero live children
+* `Ternary.MyrrhPrefix.series`: exact geometric identity for all child counts through ten and 30 prefix lengths
+* `Ternary.MyrrhTraceback.count`: full enumeration of stacks on up to three child keys at depth three
+* `Ternary.MyrrhShelf.rows`: ordered live pairs for every Boolean list of length at most eight
+* `Ternary.MyrrhChain.on`: explicit stack evaluation versus first-zero scanning
+* `Ternary.MyrrhCrowned.prepend`: signal-band propagation from an empty stack
+* `Ternary.MyrrhStack.cross`: all prefix gaps through 49 candidates
+* `Ternary.MyrrhCake.eastEq`: all eight values of selector and two activity indicators
+* `Ternary.MyrrhWidth.eRange`: unchanged differences under tensor translation
+* `Ternary.MyrrhGuess.law`: conditional fork bounds including the case without child moves
+* `Ternary.MyrrhCode.packet`: gate size and injectivity of head movement for all child counts up to nine
+* `Ternary.MyrrhTrace.right`: exclusive address and slot information on both arms
+* `Ternary.MyrrhFlow.span`: disjoint intervals for child addresses and strict signal gaps
+* `Ternary.MyrrhSignal.crown`: all head readings for four arities and seven candidate indices
+* `Ternary.MyrrhArms.second`: both routing intervals through 64 slots
+* `Ternary.MyrrhCrown.moves`: all ordered counter pairs up to six and their three leading cells
+* `Ternary.MyrrhMates.branch`: recovery of branch and local address through arity 128
+* `Ternary.MyrrhSeal.inside`: all reserve sizes through arity 128
+* `Ternary.MyrrhTilt.unionClean`: every label triple for two overlapping trades
+* `Ternary.MyrrhAtlas.live`: all rotations followed by every tail retiling
+* `Ternary.MyrrhBase.rotate`: every pivot label and every proper tail side
+* `Ternary.MyrrhColor.rotation`: all nine ways to relabel two tails
+* `Ternary.MyrrhPlace.limit`: all one-axis side factors for the two-output row
+* `Ternary.MyrrhSeed.reach`: each one-tile anchor through dimension three
 * `Ternary.TwinstarLower.lower`: all cuts and exact retained incidence in three planar double covers
 * `Ternary.TwinstarBlocker.outside`: all hitting and non-hitting patches of paired planar critical regions
 * `Ternary.TwinstarMajority.patch`: dark-window counts before and after all deletions in paired fixtures

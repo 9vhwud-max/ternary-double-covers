@@ -1,0 +1,27 @@
+\section{Two interchangeable readings of a move}\label{app:myrrhsignal}
+
+\begin{lemma}\label{lem:myrrhsignal}
+Write $c,f,b$ for three counters on all keys. Each
+live key provides a row. Impose the following law:
+\[
+ \Delta c=1,\qquad 0<\Delta f\le F,\qquad
+ 0\le\Delta b,\quad \Delta b+2\le k
+\]
+on moves to extras. For two moves ending together,
+equality of initial $f$ must determine the source if either
+the initial $b$ values agree or the same slot contains the
+destination in both rows. The unit floor satisfies this law
+with $F=0$, $k=1$. At a fork with index $j$ use
+\[
+\begin{aligned}
+ c'&=t+c(x)+c(y),\\
+ f'&=jt+R(c(x)+c(y))+f(x)+f(y),\\
+ b'&=c(x)+b(x)+k c(y)+b(y).
+\end{aligned}
+\]
+The head move has increments $(1,j,0)$.
+\end{lemma}
+\begin{proof}
+The unit row has no extras. Only $t$ changes on
+a head move.
+\end{proof}

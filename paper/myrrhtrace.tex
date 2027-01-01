@@ -1,0 +1,19 @@
+\section{Excluding a change of arm}\label{app:myrrhtrace}
+
+\begin{lemma}\label{lem:myrrhtrace}
+Suppose two off-head moves end at the same key.
+If the two $b'$ origins agree or the moves share a
+slot index, the changing arms agree. In a common arm,
+equal $f'$ origins and either of these clues determine
+the entire origin.
+\end{lemma}
+\begin{proof}
+For opposite arms the address increments belong to
+disjoint intervals, and the allowed index sets are also
+disjoint. In a common arm the sibling is fixed at its
+destination. Cancel the common addition $R$ in the
+signal; this recovers equality of child $f$ origins.
+Equal parent addresses similarly give equal child $b$
+origins, and the same slot projects to a common child
+slot. Apply the child law.
+\end{proof}

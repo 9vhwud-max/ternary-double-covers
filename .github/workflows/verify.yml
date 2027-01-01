@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17571
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17640
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3684,8 +3684,39 @@ jobs:
           grep -Fxq "'Ternary.TwinstarSplit.recover' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TwinstarSplit.total' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TwinstarTrim.cancel' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21234
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21234
+          grep -Fxq "'Ternary.MyrrhBase.two' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhCake.casesOf' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhCode.readyI' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhColor.head' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.MyrrhColor.sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhCrown.apart' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhFraction.inner' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhFraction.increments' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhPlace.liftExtra' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhPlace.limit' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhPrefix.nextCount' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhRead.fuse' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhRead.square' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhRead.mass' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.MyrrhSeed.sound' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhSeed.away' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhSeed.reach' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhShelf.empty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhShelf.pair' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhShelf.rows' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhSignal.base' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhStack.vacant' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTilt.lift' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTotals.real' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTotals.length' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTotals.total' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTraceback.across' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTraceback.along' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhTrace.swap' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.MyrrhWidth.wChange' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.MyrrhWidth.eChange' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21334
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21334
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1,0 +1,19 @@
+\section{A fork on two copies with variable leading colour}\label{app:myrrhcrown}
+
+\begin{lemma}\label{lem:myrrhcrown}
+Let the counter $c$ rise by one on every extra of
+a row. Two length-$k$ rows at $x,y$ can be combined at
+$(0,x,y)$ on a floor of dimension $1+2d$. The only
+destinations off the anchor are
+\[
+ (1,x,y),\qquad (0,l,y)\quad (l\in E_x),\qquad
+ (0,x,r)\quad (r\in E_y).
+\]
+\end{lemma}
+\begin{proof}
+Take copies in separate coordinates, holding the sibling
+fixed. Their extra lists are disjoint since an extra cannot
+be an anchor of its own row. Put $g(x,y)=c(x)+2c(y)$.
+Modulo three the two lists advance $g$ by one and two,
+respectively. Apply the preceding construction.
+\end{proof}

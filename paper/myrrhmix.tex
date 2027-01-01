@@ -1,0 +1,18 @@
+\section{Repeated doubling with a common stack length}\label{app:myrrhmix}
+
+\begin{theorem}\label{thm:myrrhmix}
+For all $h\ge0$ and $R\ge1$ there is a floor
+of dimension $d$ with arity $2^h$, signal increments at
+most $hR$ and both decoding channels, satisfying
+\[
+ d+1\le (3R)^h,\qquad
+ \Pr(\text{inactive})\le(2^h-1)2^{-R}.
+\]
+\end{theorem}
+\begin{proof}
+Start with one live key in dimension zero. Use the
+stack construction with $R$ candidates at every level. The
+new dimension $R(2d+1)$ satisfies $R(2d+1)+1\le3R(d+1)$.
+The signal ceiling increases by $R$. The inactive numerator
+starts at zero and is replaced by twice itself plus one.
+\end{proof}

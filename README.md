@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[半数以上的键同时提供指数个分枝](Ternary/MyrrhBloomHalf.lean)**：对每个正整数 $h$，可在 $d+1\le(3(h+1))^h$ 的实际分割上，使[严格超过半数的键](Ternary/MyrrhTotalsMajority.lean)各自提供 $2^h$ 个槽位，所有移动的信号增量只取 $h(h+1)+1$ 个可能值。对同一个终点，已知起点信号，再给定[共同的槽位编号或起点地址](Ternary/MyrrhSizeRecovery.lean)，就能唯一恢复起点。证明用[首个零位决定候选](Ternary/MyrrhChainStep.lean)，并且[精确计算整个栈的成功比例](Ternary/MyrrhPrefixExistence.lean)。这是上界构造，不是原下界的证明。
+
 **[同一个区域内的单位亏损与全方向回避](Ternary/TwinstarLowerLocate.lean)**：若精确双覆盖少于 $2^n$ 盒，则存在一个区域 $X$，支撑维数恰比接触它的盒数多一。能[先指定任意非零线性读数](Ternary/TwinstarKernelSeparate.lean)，再给每个接触盒各选一个点，与指定读数一起构成观测基。剩下的非零函数 $F$ 满足[同时擦除判据](Ternary/TwinstarCriterionZeroCost.lean)：对任意 $W$，擦去 $W\cup F$ 后失去的盒数不超过单独擦去 $W$ 损失的维数。同一 $X$ 内[暗窗严格过半](Ternary/TwinstarMajorityDark.lean)，击中全部暗窗还要满足[严格的局部秩下界](Ternary/TwinstarBlockerRank.lean)。尚未排除这些条件共存。
 
 **[无暗窗区域的两组代表基](Ternary/TwinstarDirectVisible.lean)**：偶重族上，若 $X$ 不包含完整暗窗，则能给支撑在 $X$ 上的线偶空间同时选出两组观测基。每个读数由一个包含该点的实际盒子提供，同一次出现不能重复使用，跨组也不能。一般情形有[任意删除预算的充要条件](Ternary/TwinstarLiftWorst.lean)。连通覆盖且 $X$ 为真子集时，[任删一个出现项仍足够](Ternary/TwinstarTwinsRobust.lean)。不连通时，单删能破坏两组基当且仅当存在[取等的封闭子区域](Ternary/TwinstarCutEquivalence.lean)。
@@ -151,6 +153,122 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 指数分枝与多项式信号数（[附录 AVV](paper/myrrhbloom.tex)）
+
+[两条还原渠道合成同一个门](Ternary/MyrrhBloomGate.lean)，[给出任意正高度的存在定理](Ternary/MyrrhBloomHalf.lean)。
+
+## 补入原地不动的情况（[附录 AVU](paper/myrrhsize.tex)）
+
+[零信号唯一识别不动](Ternary/MyrrhSizeShort.lean)，[两个还原判据仍然有效](Ternary/MyrrhSizeRecovery.lean)。
+
+## 平均输出与非平凡移动（[附录 AVT](paper/myrrhfraction.tex)）
+
+[平均槽位数的显式下界](Ternary/MyrrhFractionMean.lean)和[附加格增量](Ternary/MyrrhFractionMoves.lean)在同一族上成立。
+
+## 超过半数的键可分枝（[附录 AVS](paper/myrrhtotals.tex)）
+
+[代入候选数](Ternary/MyrrhTotalsMajority.lean)后，[活跃键输出全部槽位，其他键原样停下](Ternary/MyrrhTotalsOutputs.lean)。
+
+## 按统一候选数反复倍增（[附录 AVR](paper/myrrhmix.tex)）
+
+[维数和失败概率的分子](Ternary/MyrrhMixParameters.lean)与[两路还原性质一起归纳](Ternary/MyrrhMixHeight.lean)。
+
+## 控制不活跃比例（[附录 AVQ](paper/myrrhread.tex)）
+
+[两个子区的损失至多加倍](Ternary/MyrrhReadSquare.lean)，[再加所有位为一的概率](Ternary/MyrrhReadLoss.lean)。
+
+## 精确的几何因子（[附录 AVP](paper/myrrhprefix.tex)）
+
+[无除法的计数恒等式](Ternary/MyrrhPrefixIdentity.lean)与[完整候选栈的存在性](Ternary/MyrrhPrefixExistence.lean)同时成立。
+
+## 候选数的精确递推（[附录 AVO](paper/myrrhtraceback.tex)）
+
+[两方向的重复次数](Ternary/MyrrhTracebackSize.lean)给出[实际键数与活跃键数的等式](Ternary/MyrrhTracebackRecurrence.lean)。
+
+## 统计启用的键（[附录 AVN](paper/myrrhshelf.tex)）
+
+[活跃总数](Ternary/MyrrhShelfCount.lean)的平方等于[两个子键同时活跃的有序对数](Ternary/MyrrhShelfPair.lean)。
+
+## 候选包按位排队（[附录 AVM](paper/myrrhchain.tex)）
+
+[用顶位控制](Ternary/MyrrhChainBit.lean)，[首个零位决定选择结果](Ternary/MyrrhChainStep.lean)。
+
+## 维持前缀不变量（[附录 AVL](paper/myrrhcrowned.tex)）
+
+[合并还原结果](Ternary/MyrrhCrownedRecovery.lean)，[小信号区间向前扩大一格](Ternary/MyrrhCrownedPrepend.lean)。
+
+## 从信号缺口识别新增候选（[附录 AVK](paper/myrrhstack.tex)）
+
+[先前各层留下空档](Ternary/MyrrhStackVacant.lean)，[另一侧即使没有地址也不能混同](Ternary/MyrrhStackMixed.lean)。
+
+## 首位控制的选择（[附录 AVJ](paper/myrrhcake.tex)）
+
+[被选中但没有启用时不再重选](Ternary/MyrrhCakeRows.lean)，[同一侧的移动可以联合还原](Ternary/MyrrhCakeEqual.lean)。
+
+## 加入不参与移动的因子（[附录 AVI](paper/myrrhwidth.tex)）
+
+[读数相加](Ternary/MyrrhWidthJoint.lean)时，[投影保留槽位编号和各增量](Ternary/MyrrhWidthRanges.lean)。
+
+## 有条件的倍增定理（[附录 AVH](paper/myrrhguess.tex)）
+
+[用增量分开根部和子区](Ternary/MyrrhGuessSpan.lean)，[在同一个门控包上同时证明两种还原规则](Ternary/MyrrhGuessLaw.lean)。
+
+## 单个候选的启用条件（[附录 AVG](paper/myrrhcode.tex)）
+
+[合并移动的全部配对](Ternary/MyrrhCodeMerge.lean)，[要求位为零且两个子包都活跃](Ternary/MyrrhCodeGate.lean)。
+
+## 排除异侧冲突（[附录 AVF](paper/myrrhtrace.tex)）
+
+[任一线索都排除异侧](Ternary/MyrrhTraceSplit.lean)，[同侧交给子包还原起点](Ternary/MyrrhTraceMirror.lean)。
+
+## 信号分层与地址分段（[附录 AVE](paper/myrrhflow.tex)）
+
+[算出两侧增量](Ternary/MyrrhFlowChild.lean)，[给出新包的统一上界](Ternary/MyrrhFlowBand.lean)。
+
+## 用两条不同渠道还原起点（[附录 AVD](paper/myrrhsignal.tex)）
+
+[规定信号与两类线索](Ternary/MyrrhSignalLaw.lean)，[根部翻位的增量为一、编号、零](Ternary/MyrrhSignalDial.lean)。
+
+## 移动一侧决定槽位区间（[附录 AVC](paper/myrrharms.tex)）
+
+[投影到子包](Ternary/MyrrhArmsPair.lean)，[排除错误的半区](Ternary/MyrrhArmsChoice.lean)。
+
+## 按计数器分开两个子包（[附录 AVB](paper/myrrhcrown.tex)）
+
+[两份拷贝的附加格互不相交](Ternary/MyrrhCrownLabel.lean)，[新包只有三种移动](Ternary/MyrrhCrownTree.lean)。
+
+## 按编号还原分支（[附录 AVA](paper/myrrhmates.tex)）
+
+[区分补格和旧格](Ternary/MyrrhMatesRead.lean)后，[从叶序号恢复子区及其下标](Ternary/MyrrhMatesRange.lean)。
+
+## 两排输出共用根格（[附录 AUZ](paper/myrrhseal.tex)）
+
+[两个子区都保有根格](Ternary/MyrrhSealAnchors.lean)，[输出数加倍](Ternary/MyrrhSealCombine.lean)。
+
+## 旋转后合并两笔交换（[附录 AUY](paper/myrrhtilt.tex)）
+
+[相加两支交换](Ternary/MyrrhTiltCount.lean)，用[同一个补格](Ternary/MyrrhTiltUnion.lean)支付根格变化。
+
+## 保留所有可重铺区域（[附录 AUX](paper/myrrhatlas.tex)）
+
+[新区域恰多一个格子](Ternary/MyrrhAtlasLocal.lean)，[所有输出叶](Ternary/MyrrhAtlasChart.lean)仍能单独提取。
+
+## 只补一个格子（[附录 AUW](paper/myrrhbase.tex)）
+
+[重分根格上方的线](Ternary/MyrrhBaseExchange.lean)，就能让[整个区域的首轴统一](Ternary/MyrrhBaseTurn.lean)。
+
+## 首轴标签随格子变化（[附录 AUV](paper/myrrhcolor.tex)）
+
+[逐格指定标签](Ternary/MyrrhColorHead.lean)仍给出最小分割，并有[旋转双元素侧等式](Ternary/MyrrhColorRotation.lean)。
+
+## 保持分枝编号的嵌入（[附录 AUU](paper/myrrhplace.tex)）
+
+把[锚定行嵌入乘积](Ternary/MyrrhPlacePush.lean)后，可沿[原编号反查来源](Ternary/MyrrhPlaceReflect.lean)。
+
+## 从一叶起步（[附录 AUT](paper/myrrhseed.tex)）
+
+[每个格子都能作为起点](Ternary/MyrrhSeedPacket.lean)，锚定行[可传给原拼接定理](Ternary/MyrrhSeedRoutes.lean)。
 
 ## 原始精确双覆盖反例中的同一障碍（[附录 AUS](paper/twinstarlower.tex)）
 
@@ -6253,7 +6371,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21234 个声明的公理依赖。17571 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，937 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1633 个仅用 `propext`，19 个仅用 `Quot.sound`，795 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21334 个声明的公理依赖。17640 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，946 个仅用 `propext` 和 `Quot.sound`，288 个仅用 `propext` 和 `Classical.choice`，1644 个仅用 `propext`，19 个仅用 `Quot.sound`，797 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6280,6 +6398,64 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AVV](paper/myrrhbloom.tex) packages [both readings into one gate](Ternary/MyrrhBloomGate.lean) with [an explicit exponential arity and polynomial signal alphabet](Ternary/MyrrhBloomHalf.lean).
+
+[Appendix AVU](paper/myrrhsize.tex) handles [stationary versus moving rows](Ternary/MyrrhSizeShort.lean) and [the joint address and slot rules](Ternary/MyrrhSizeRecovery.lean).
+
+[Appendix AVT](paper/myrrhfraction.tex) proves [the mean slot estimate](Ternary/MyrrhFractionMean.lean) and [the increment test outside the anchor](Ternary/MyrrhFractionMoves.lean).
+
+[Appendix AVS](paper/myrrhtotals.tex) obtains [a strict live majority](Ternary/MyrrhTotalsMajority.lean) and [the full sound row family](Ternary/MyrrhTotalsOutputs.lean).
+
+[Appendix AVR](paper/myrrhmix.tex) propagates [width and failure numerators](Ternary/MyrrhMixParameters.lean) in [one simultaneous construction](Ternary/MyrrhMixHeight.lean).
+
+[Appendix AVQ](paper/myrrhread.tex) charges [the two-child loss](Ternary/MyrrhReadSquare.lean) and [the extra stack failure](Ternary/MyrrhReadLoss.lean).
+
+[Appendix AVP](paper/myrrhprefix.tex) establishes [the exact geometric identity](Ternary/MyrrhPrefixIdentity.lean) and [constructs the entire stack](Ternary/MyrrhPrefixExistence.lean).
+
+[Appendix AVO](paper/myrrhtraceback.tex) counts [replicated rows in both directions](Ternary/MyrrhTracebackSize.lean) and [evaluates the exact recurrence](Ternary/MyrrhTracebackRecurrence.lean).
+
+[Appendix AVN](paper/myrrhshelf.tex) counts [live keys](Ternary/MyrrhShelfCount.lean) and [live ordered pairs](Ternary/MyrrhShelfPair.lean).
+
+[Appendix AVM](paper/myrrhchain.tex) applies [the top-bit rule](Ternary/MyrrhChainBit.lean) to [the product of one candidate and its suffix](Ternary/MyrrhChainStep.lean).
+
+[Appendix AVL](paper/myrrhcrowned.tex) proves [joint decoding for the new stack](Ternary/MyrrhCrownedRecovery.lean) with [a one-step larger band](Ternary/MyrrhCrownedPrepend.lean).
+
+[Appendix AVK](paper/myrrhstack.tex) specifies [the signal gap](Ternary/MyrrhStackVacant.lean) and [excludes opposite selections](Ternary/MyrrhStackMixed.lean).
+
+[Appendix AVJ](paper/myrrhcake.tex) defines [priority without a fallback](Ternary/MyrrhCakeRows.lean) and [recovers equal-side choices](Ternary/MyrrhCakeEqual.lean).
+
+[Appendix AVI](paper/myrrhwidth.tex) adds [product counters](Ternary/MyrrhWidthJoint.lean) while preserving [all ranges and projections](Ternary/MyrrhWidthRanges.lean).
+
+[Appendix AVH](paper/myrrhguess.tex) records [the two signal bands](Ternary/MyrrhGuessSpan.lean) and [the conditional doubling theorem](Ternary/MyrrhGuessLaw.lean).
+
+[Appendix AVG](paper/myrrhcode.tex) combines [all pairs of moves](Ternary/MyrrhCodeMerge.lean) under [the exact activation rule](Ternary/MyrrhCodeGate.lean).
+
+[Appendix AVF](paper/myrrhtrace.tex) rules out [opposite arms with either clue](Ternary/MyrrhTraceSplit.lean) and [recovers the source in a common arm](Ternary/MyrrhTraceMirror.lean).
+
+[Appendix AVE](paper/myrrhflow.tex) computes [both child increments](Ternary/MyrrhFlowChild.lean) and [the full bounds at double arity](Ternary/MyrrhFlowBand.lean).
+
+[Appendix AVD](paper/myrrhsignal.tex) specifies [the alternative decoding channels](Ternary/MyrrhSignalLaw.lean) and [the head counters](Ternary/MyrrhSignalDial.lean).
+
+[Appendix AVC](paper/myrrharms.tex) projects [a slot of the tensor](Ternary/MyrrhArmsPair.lean) and [forces its half when a child changes](Ternary/MyrrhArmsChoice.lean).
+
+[Appendix AVB](paper/myrrhcrown.tex) uses [two disjoint copies with a trit label](Ternary/MyrrhCrownLabel.lean) to construct [the full two-child packet](Ternary/MyrrhCrownTree.lean).
+
+[Appendix AVA](paper/myrrhmates.tex) distinguishes [a singleton move](Ternary/MyrrhMatesRead.lean) from [the two arms](Ternary/MyrrhMatesRange.lean) at a specified index.
+
+[Appendix AUZ](paper/myrrhseal.tex) keeps [a common anchor](Ternary/MyrrhSealAnchors.lean) in [twice as many slots](Ternary/MyrrhSealCombine.lean).
+
+[Appendix AUY](paper/myrrhtilt.tex) adds [two lifted trades](Ternary/MyrrhTiltCount.lean) to make [one trade on actual keys](Ternary/MyrrhTiltUnion.lean).
+
+[Appendix AUX](paper/myrrhatlas.tex) supplies [the extractable region](Ternary/MyrrhAtlasLocal.lean) for [each new slot](Ternary/MyrrhAtlasChart.lean).
+
+[Appendix AUW](paper/myrrhbase.tex) uses [complementary sides](Ternary/MyrrhBaseExchange.lean) to [rechart a zone](Ternary/MyrrhBaseTurn.lean) at no extra cost.
+
+[Appendix AUV](paper/myrrhcolor.tex) allows [key-dependent labels](Ternary/MyrrhColorHead.lean) and proves [the rotated pair identity](Ternary/MyrrhColorRotation.lean).
+
+[Appendix AUU](paper/myrrhplace.tex) transports [the anchored rows](Ternary/MyrrhPlacePush.lean) and [reflects their addresses](Ternary/MyrrhPlaceReflect.lean).
+
+[Appendix AUT](paper/myrrhseed.tex) uses [anchored rows](Ternary/MyrrhSeedPacket.lean) to supply [sound entries](Ternary/MyrrhSeedRoutes.lean).
 
 [Appendix AUS](paper/twinstarlower.tex) locates [one simultaneous obstruction in the original problem](Ternary/TwinstarLowerLocate.lean) and [characterizes failure of a full representative basis](Ternary/TwinstarLowerCriterion.lean).
 

@@ -1,0 +1,16 @@
+\section{One conditional doubling step}\label{app:myrrhguess}
+
+\begin{theorem}\label{thm:myrrhguess}
+A floor supporting the two-channel law at $(k,F)$
+yields a floor in twice the dimension plus one supporting
+it at $(2k,R+F)$, for each $1\le j\le R$. For a move
+to a destination whose bit is one the signal increment is
+exactly $j$. Otherwise it exceeds $R$.
+\end{theorem}
+\begin{proof}
+Use the gated row and the three counters above.
+The two signal bands and the bounds for an individual
+move are those of Lemma~\ref{lem:myrrhflow}. Joint
+recovery is Lemma~\ref{lem:myrrhcode}. Both apply only
+at live keys; counters still exist on all keys.
+\end{proof}

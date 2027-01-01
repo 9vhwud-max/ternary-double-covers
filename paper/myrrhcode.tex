@@ -1,0 +1,14 @@
+\section{The live predicate for one pivot}\label{app:myrrhcode}
+
+\begin{lemma}\label{lem:myrrhcode}
+A candidate at $(t,x,y)$ is live exactly when
+$t=0$ and both children are live. If two such rows move
+to the same extra with equal initial signal and either
+clue, the two initial keys coincide.
+\end{lemma}
+\begin{proof}
+Read the destination bit. If it is one, the move
+was a head move and both children are unchanged, so the
+original bit zero determines the source. If the bit is
+zero, both moves use a child. The preceding lemma applies.
+\end{proof}

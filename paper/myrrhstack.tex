@@ -1,0 +1,17 @@
+\section{Identifying the newly added candidate}\label{app:myrrhstack}
+
+\begin{lemma}\label{lem:myrrhstack}
+Suppose $i<R$ earlier candidates can only move
+by a signal at most $i$ or strictly above $R$. In the
+new first factor, require increment $i+1$ on arrival at
+$S=1$, and increment above $R$ on arrival at $S=0$.
+Then equal initial signals and a common destination
+exclude selecting different factors.
+\end{lemma}
+\begin{proof}
+If a move selects the second factor, its final first
+bit is one, so the competing first-factor move must have
+increment $i+1$. This falls into the gap of the second
+factor. The initial stack with no live key vacuously has
+the required gap.
+\end{proof}

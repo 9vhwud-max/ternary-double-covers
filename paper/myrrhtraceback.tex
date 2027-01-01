@@ -1,0 +1,15 @@
+\section{An exact recurrence for the active count}\label{app:myrrhtraceback}
+
+\begin{lemma}\label{lem:myrrhtraceback}
+With $n$ child keys of which $a$ are live, let
+$N_i,A_i$ be the total and live counts for a stack of
+$i$ candidates. Then
+\[
+ N_{i+1}=2n^2 N_i,\qquad A_{i+1}=a^2 N_i+n^2 A_i .
+\]
+\end{lemma}
+\begin{proof}
+A zero bit allows the $a^2$ live pairs and any
+suffix. A one bit allows all $n^2$ pairs but requires a
+live suffix. Multiplication counts actual product keys.
+\end{proof}

@@ -1,0 +1,13 @@
+\section{Budgeting the inactive fraction}\label{app:myrrhread}
+
+\begin{lemma}\label{lem:myrrhread}
+If the child inactive fraction is at most
+$r/2^R$, the stack of $R$ candidates has inactive
+fraction at most $(2r+1)/2^R$.
+\end{lemma}
+\begin{proof}
+Writing $p=a/n$, two independent children lose
+$1-p^2\le 2(1-p)$. The geometric factor loses only a
+further $p^2/2^R\le 2^{-R}$. All counts are integral,
+and the denominator $n$ is positive by the floor axiom.
+\end{proof}

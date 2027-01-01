@@ -1,0 +1,13 @@
+\section{Separating the two arms by position}\label{app:myrrhmates}
+
+\begin{lemma}\label{lem:myrrhmates}
+At zero-based slot $i$ a destination other than
+$(1,x)$ lies at bit zero. Its tail is in the zone of slot
+$i$ of the left row if $i<k$ and of slot $i-k$ of the
+right row otherwise.
+\end{lemma}
+\begin{proof}
+Each image list has length $k$. Read their concatenation.
+Apart from the one added key the zone is the image of the
+child zone, giving the claimed preimage.
+\end{proof}

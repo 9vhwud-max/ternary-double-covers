@@ -1,0 +1,15 @@
+\section{A single additional key in a zone}\label{app:myrrhbase}
+
+\begin{lemma}\label{lem:myrrhbase}
+Let $x\in Z$ and suppose the leading pair above all other
+keys of $Z$ is $D$. Take both keys over $x$ and the pair key
+over every other member. The resulting region is exactly
+\[
+(D^c\times P_x)\ \sqcup\ \Big(D\times\bigcup_{z\in Z}P_z\Big).
+\]
+\end{lemma}
+\begin{proof}
+Combine the two keys over $x$ into the full line times $P_x$,
+then split that line into $D$ and its complement. The rest
+already uses $D$.
+\end{proof}
