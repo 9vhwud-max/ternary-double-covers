@@ -1,0 +1,17 @@
+\section{A band with controlled endpoints}\label{app:sorrelflat}
+
+\begin{lemma}\label{lem:sorrelflat}
+Assume $m\ge1$ and $300000000m\le n\le350000000m$.
+Write $u=k^{192}$, $b=u^m$, $X=b^{384}$, and let
+\[
+ U_*=\frac{1500001}{1500000},\qquad V_*=\frac{4001}{4000}.
+\]
+Then $u^n\ge2^{192}$, $1\le b\le U_*$, $X\le V_*$,
+and $b^{96}\le u^j\le V_*$ for $96m\le j\le192m$.
+\end{lemma}
+\begin{proof}
+Commute the powers in $u^n$. Apply the short-power
+bound using $1500001\cdot192\le300000000$ and
+$4001\cdot192\cdot384\le300000000$. Monotonicity
+in the exponent bounds the intermediate evaluations.
+\end{proof}

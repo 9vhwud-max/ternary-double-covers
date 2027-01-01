@@ -1538,10 +1538,52 @@ import Ternary.SorrelCombinedTrap
 import Ternary.SorrelSupplyPrice
 import Ternary.SorrelMetricsInterval
 import Ternary.SorrelDecayBudget
+import Ternary.SorrelBoundsBlock
+import Ternary.SorrelCostShort
+import Ternary.SorrelFlatInterval
+import Ternary.SorrelFilterPrice
+import Ternary.SorrelShiftInterval
+import Ternary.SorrelPolynomialRegime
+import Ternary.SorrelSmoothRight
+import Ternary.SorrelStoneLarge
+import Ternary.SorrelLeverageForward
+import Ternary.SorrelGapSecond
+import Ternary.SorrelShiftedPascal
+import Ternary.SorrelClipCharge
+import Ternary.SorrelRootTogether
+import Ternary.SorrelLayoutCeiling
+import Ternary.SorrelBlockMean
+import Ternary.SorrelWindowStart
+import Ternary.SorrelInsertIsolate
+import Ternary.SorrelRangeSumImpossible
+import Ternary.SorrelProductSumStrict
+import Ternary.SorrelSignalsExponential
+import Ternary.SorrelEnvelopeThin
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelEnvelope.thin`: the physical no-triple condition, including repeated pairs
+* `Ternary.SorrelSignals.trifferent`: the block boundaries and finite ternary families
+* `Ternary.SorrelProductSum.strict`: the tilted pair lower bound with the actual empty coefficient
+* `Ternary.SorrelRangeSum.exclude`: the strict gap even for an empty block range
+* `Ternary.SorrelInsert.isolate`: elimination with equality in the two outer scalar conditions
+* `Ternary.SorrelWindow.start`: the positive margin at each of the first nine block counts
+* `Ternary.SorrelBlock.scale`: the squared rate and the cubic margin
+* `Ternary.SorrelLayout.top`: the ordinary box bound as used in the coefficient ceiling
+* `Ternary.SorrelRoot.filter`: joint scalar budget with variable list size
+* `Ternary.SorrelClip.charge`: cancellation at the minimum amplification
+* `Ternary.SorrelShifted.cover`: exact powers in the reserve inequality
+* `Ternary.SorrelGap.right`: both normalization identities on a small exact grid
+* `Ternary.SorrelLeverage.right`: both weighted pair sums on ternary lists of length two
+* `Ternary.SorrelStone.payRight`: long-power block conditions without constructing giant powers
+* `Ternary.SorrelSmooth.right`: normalized diagonal costs up to both endpoints
+* `Ternary.SorrelPolynomial.lowerRight`: two exact quadratic identities and both radii
+* `Ternary.SorrelShift.family`: all moment orders in a sample block
+* `Ternary.SorrelFilter.fitPrice`: secants and the cubic margin over a grid
+* `Ternary.SorrelFlat.sandwiched`: both endpoint multipliers and the band ordering
+* `Ternary.SorrelCost.small`: root power and shorter integer steps
+* `Ternary.SorrelBounds.block`: both Bernoulli bounds and the block estimate
 * `Ternary.SorrelDecay.necessity`: the mass and both diagonal evaluations on finite lists
 * `Ternary.SorrelMetrics.interval`: admissible small tilts on separated lists
 * `Ternary.SorrelSupply.priced`: rescaled error throughout a sample band

@@ -1436,6 +1436,729 @@ def _line_grid():
         return t
     return sheets,score
 
+def sorrelenvelope():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    for n in range(3):
+        for C in sep(n):
+            for v in product(T,repeat=n):
+                assert sum(all(x!=y for x,y in zip(v,w)) for w in C)<=2
+    print("Appendix BEG: the physical no-triple condition, including repeated pairs")
+
+
+def sorrelsignals():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def tariff(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for m in range(22):
+        for n in (m*N,(m+1)*N-1):
+            if m>=7: assert N*m<=n<=350000000*m
+            else: assert 2<6*decay**m
+    for n in range(3):
+        for C in sep(n):
+            assert len(C)<6*bulk**n*decay**(n//N)
+    print("Appendix BEF: the block boundaries and finite ternary families")
+
+
+def sorrelproductsum():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def tariff(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for C in sep(2):
+        for b in (F(1),U):
+            M=len(C)
+            P0=pd(C,b,(0,0))[0]
+            if M*tilt(b)**2>=1:
+                assert (M*(M*tilt(b)**2-1))**2<=M*P0
+    print("Appendix BEE: the tilted pair lower bound with the actual empty coefficient")
+
+
+def sorrelrangesum():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for n,m in product(range(9),range(17)):
+        B=bulk**n
+        assert 136*B**3*pace**m<(6*B*decay**m)**3
+    print("Appendix BED: the strict gap even for an empty block range")
+
+
+def sorrelinsert():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for M,a,B in product(range(1,21),sample(F(2)),sample(F(2))):
+        if M*a<2: continue
+        C=M*(M*a-1)**2
+        v=B**2*a**2
+        x=C/(34*B*v)
+        assert M**3*a*a<=4*C and M**3<=136*B**3*x
+    print("Appendix BEC: elimination with equality in the two outer scalar conditions")
+
+
+def sorrelwindow():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    assert 2**192*decay**2>=1
+    for m in range(9):
+        v=2**(192*m)
+        assert v*decay**(2*m)>=1 and 36*v*decay**(2*m)>=4
+    print("Appendix BEB: the positive margin at each of the first nine block counts")
+
+
+def sorrelblock():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    assert pace<decay**3
+    for b,n in product(sample(F(5,3)),range(11)):
+        assert b**n<=bulk**(2*n)*tilt(b)**(2*n)
+    print("Appendix BEA: the squared rate and the cubic margin")
+
+
+def sorrellayout():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    for n in range(3):
+        B=F(3,2)**n
+        for C in sep(n):
+            assert len(C)<=2*B and 4*len(C)+9*B<=17*B
+    print("Appendix BDZ: the ordinary box bound as used in the coefficient ceiling")
+
+
+def sorrelroot():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for M,m,n in product(range(9),range(1,4),range(5)):
+        B=bulk**n
+        v=2**(192*m)
+        assert 4*M*v*pace**m+9**(96*m)*9*B/v<=(4*M+9*B)*v*pace**m
+    print("Appendix BDY: joint scalar budget with variable list size")
+
+
+def sorrelclip():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for m in range(6):
+        v=2**(192*m)
+        for n in range(6):
+            assert 9**(96*m)*9*bulk**n/v<=9*bulk**n*v*pace**m
+    print("Appendix BDX: cancellation at the minimum amplification")
+
+
+def sorrelshifted():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for m in range(9):
+        assert 16**(96*m)==2**(384*m)
+        assert 9**(96*m)<=16**(96*m)*pace**m
+    print("Appendix BDW: exact powers in the reserve inequality")
+
+
+def sorrelgap():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for m,n,b,x in product(range(1,4),range(9),sample(U,2),sample(V,2)):
+        assert c**m*b**n*L**n<=b**n*pace**m
+        assert c**(96*m)*x**(-n)*(b*x*H)**n<=b**n*pace**m
+    print("Appendix BDV: both normalization identities on a small exact grid")
+
+
+def sorrelleverage():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    def xi(t,x): return 1 if x==(t+1)%3 else -1
+    def eta(x,y): return 0 if x==y else xi(x,y)
+    def local(b,s,x,y,z):
+        return (b/2)**((x!=y)+(x!=z))*(1+s*eta(x,y)*eta(x,z))
+    def binary(b,r,t,x,y,z):
+        return b-r+(y==z)*((b-1)**2/2-(b*b-1)*xi(t,x)*xi(t,y)/2)
+    def bridge(b,p,x,y,z):
+        r=b*b*p
+        rich=r*F(1,2)**(y!=z)*(-1)**(len({x,y,z})==3)
+        funds=sum(binary(b,r,t,x,y,z) for t in T if t not in (x,y,z))
+        return rich+funds*F(1,2)
+    def flux(b,p):
+        return b*b*(F(3,2)*(1-p)+F(1113,500)*p)
+    def bill(C,b,s):
+        return sum(prod(local(b,s,x,y,z) for x,y,z in zip(C[i],C[j],C[k]))
+                   for i,j,k in permutations(range(len(C)),3))
+    def score(x,y,v,b):
+        return ker(x,y,b/2)*prod(eta(u,t) for u,t,a in zip(x,y,v) if a)
+    def pd(C,b,v):
+        rows=[[score(x,y,v,b) for j,y in enumerate(C) if i!=j] for i,x in enumerate(C)]
+        return sum(sum(z)**2 for z in rows),sum(c*c for z in rows for c in z)
+    def moments(C,b,s,n=2):
+        vals={v:pd(C,b,v) for v in product((0,1),repeat=n)}
+        return tuple(sum(s**sum(v)*z[k] for v,z in vals.items()) for k in (0,1))
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def tariff(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for C in sep(2):
+        b,x=U,V
+        assert mass(C,diag(b,b**(-4)))<=2*len(C)*L**2
+        assert mass(C,diag(b,x**4))<=2*len(C)*(H*b*x)**2
+    print("Appendix BDU: both weighted pair sums on ternary lists of length two")
+
+
+def sorrelstone():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    x=F(101,100)
+    assert x*350000000*(L-1)<=x-1 and c*x<=pace
+    y=F(551,500)
+    assert y*920000*(H-1)<=y-1
+    assert 350000000<=920000*4*96 and y**4<=bulk
+    assert (bulk*c)**96<=pace
+    print("Appendix BDT: long-power block conditions without constructing giant powers")
+
+
+def sorrelsmooth():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    assert 2*(U*V-1)**2+(U*(V*V-1))**2<=4*(H-1)
+    for b,x in product(sample(U,20),sample(V,20)):
+        assert diag(b,b**(-4))+F(1,2)<=L
+        assert diag(b,x**4)+F(1,2)<=H*b*x
+    print("Appendix BDS: normalized diagonal costs up to both endpoints")
+
+
+def sorrelpolynomial():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for b,x in product(sample(F(4,3)),sample(F(5,3))):
+        assert 4*diag(b,b**(-4))+2==4+(b-1/b)**2
+        assert 4*diag(b,x**4)+2==4*b*x+2*(b*x-1)**2+(b*(x*x-1))**2
+        assert min(diag(b,b**(-4)),diag(b,x**4))>=F(1,2)
+    print("Appendix BDR: two exact quadratic identities and both radii")
+
+
+def sorrelshift():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    assert U*(V**4-1)<=2
+    for b in sample(U):
+        for j in range(96,193):
+            y=b**j
+            assert 96*(b-1)<=y-1 and y<=V and b**3*T(y)<=y
+    print("Appendix BDQ: all moment orders in a sample block")
+
+
+def sorrelfilter():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    s=F(121,500)*(1+V+V**2+V**3)
+    mu=(1+U+U**2)*T(V)
+    assert s<=1 and mu<=96*(1-s)
+    for b,y in product(sample(U,14),sample(V,21)):
+        assert T(y)-1<=s*(y-1) and (b**3-1)*T(y)<=mu*(b-1)
+        if 96*(b-1)<=y-1: assert b**3*T(y)<=y
+    print("Appendix BDP: secants and the cubic margin over a grid")
+
+
+def sorrelflat():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    assert 1500001*192<=N and 4001*192*384<=N
+    assert (U-1)*1500001==U and (V-1)*4001==V
+    for m in range(1,10):
+        for j in (96*m,144*m,192*m):
+            assert 96*m<=j<=384*m
+    print("Appendix BDO: both endpoint multipliers and the band ordering")
+
+
+def sorrelcost():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for n in range(1,25):
+        k=1+F(1,n)
+        assert k**n>=2
+        for r in range(2,10):
+            assert k**(n//r)<=F(r,r-1)
+    print("Appendix BDN: root power and shorter integer steps")
+
+
+def sorrelbounds():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for a,j in product(sample(V),range(31)):
+        assert 1+j*(a-1)<=a**j and a**j*(1-j*(a-1))<=1
+        for x in sample(F(21,20)):
+            if x*j*(a-1)<=x-1: assert a**j<=x
+    print("Appendix BDM: both Bernoulli bounds and the block estimate")
+
+
 def sorreldecay():
     from itertools import product, permutations, combinations
     from fractions import Fraction as F
@@ -38752,6 +39475,27 @@ if __name__ == "__main__":
     sorrelsupply()
     sorrelmetrics()
     sorreldecay()
+    sorrelbounds()
+    sorrelcost()
+    sorrelflat()
+    sorrelfilter()
+    sorrelshift()
+    sorrelpolynomial()
+    sorrelsmooth()
+    sorrelstone()
+    sorrelleverage()
+    sorrelgap()
+    sorrelshifted()
+    sorrelclip()
+    sorrelroot()
+    sorrellayout()
+    sorrelblock()
+    sorrelwindow()
+    sorrelinsert()
+    sorrelrangesum()
+    sorrelproductsum()
+    sorrelsignals()
+    sorrelenvelope()
     linnet()
     kestrel()
     sora()

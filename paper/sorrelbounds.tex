@@ -1,0 +1,22 @@
+\section{Rational estimates for long powers}\label{app:sorrelbounds}
+
+We now set explicit parameters for the finite filter.
+Only rational inequalities are needed. In this part $n$
+counts the coordinates of a separated list and $m$ counts
+blocks of coordinates, not boxes.
+
+\begin{lemma}\label{lem:sorrelbounds}
+For $a\ge1$ and integers $j\ge0$,
+\[
+ 1+j(a-1)\le a^j,\qquad a^j(1-j(a-1))\le1 .
+\]
+In particular, if $x\ge1$, $xr(a-1)\le x-1$ and $n\le rm$,
+then $a^n\le x^m$.
+\end{lemma}
+\begin{proof}
+Induct on $j$. For the first estimate the new slack term
+is $j(a-1)^2$. For the second, multiplying out the next
+factor subtracts $a^j(j+1)(a-1)^2$ from the previous
+left side. Now $x(1-r(a-1))\ge1$ gives $a^r\le x$
+without extracting any root. Raise this to $m$.
+\end{proof}

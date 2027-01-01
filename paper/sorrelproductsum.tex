@@ -1,0 +1,18 @@
+\section{Strict improvement in the long block range}\label{app:sorrelproductsum}
+
+\begin{theorem}\label{thm:sorrelproductsum}
+Let $m\ge1$, $300000000m\le n\le350000000m$.
+Every separated list satisfies $M<6B\delta^m$.
+\end{theorem}
+\begin{proof}
+Suppose instead $M\ge6B\delta^m$. Then $M>0$ and
+$M\tau^n\ge2$. Since $0\le b/2\le1$, the distance lower
+estimate and row Cauchy--Schwarz give
+\[
+ (M(M\tau^n-1))^2\le M P_\varnothing .
+\]
+Use the cancellation lemma with $A=\tau^n$, $v=b^n$,
+$C=P_\varnothing$ and $x=\theta^m$. Its hypotheses follow
+from the squared scale and uniform coefficient estimates.
+This contradicts the strict cubic gap.
+\end{proof}

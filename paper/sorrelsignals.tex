@@ -1,0 +1,27 @@
+\section{An explicit finite exponential bound for trifference}\label{app:sorrelsignals}
+
+\begin{theorem}\label{thm:sorrelsignals}
+Let a list of $M$ distinct occurrence labels carry ternary
+words on $n$ coordinates. Suppose every three distinct
+labels take all three letters at some coordinate. Then
+\[
+ M < 6\left(\frac32\right)^n
+     \left(\frac{17}{20}\right)^{\lfloor n/300000000\rfloor}.
+\]
+\end{theorem}
+\begin{proof}
+Set $m=\lfloor n/300000000\rfloor$. For $m\ge7$ we
+have $300000000m\le n\le350000000m$, so the preceding
+theorem applies. For $m\le6$ use $M\le2B$ and
+$2<6(17/20)^6$. This includes $n=0$ and lists of size at
+most two, even when the two words coincide.
+\end{proof}
+
+The strict exponential separation itself is due to
+Girardi et al.~\cite{GFLD}. Their Theorem~2 gives a
+sufficiently-large-length estimate with exponential penalty
+$10^{-10}$; their first footnote announces a substantially
+larger penalty of $0.000042831$. We do not use either estimate
+as a premise or claim a record. Our stated finite inequality
+uses a joint two-letter expansion and an even Pascal filter.
+The formal proof uses no real exponential or logarithm.

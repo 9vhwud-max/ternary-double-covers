@@ -82,6 +82,15 @@ $(1+3(b-1))^{2n}$ when $b\ge1$ and $0\le bp\le1$
 An even Pascal filter then extracts the constant coefficient
 using two diagonal evaluations and a band of signed moments
 (Theorem~\ref{thm:sorreldecay}).
+For $n$ coordinates the resulting finite bound on a
+separated list of $M$ occurrences is
+\[
+ M < 6(3/2)^n (17/20)^{\lfloor n/300000000\rfloor}
+\]
+(Theorem~\ref{thm:sorrelsignals}). This applies to any
+selection of actual boxes admitting the common map of
+Theorem~\ref{thm:sorrelenvelope}. It bounds the selected
+part, not the size of a full double cover from below.
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3175,6 +3184,27 @@ Appendix~\ref{app:sorrelcombined} uses a difference of filtered arrays to establ
 Appendix~\ref{app:sorrelsupply} uses the scalar comparison to establish a uniform error after rescaling.
 Appendix~\ref{app:sorrelmetrics} uses one admissible evaluation to establish the uniform band for a separated family.
 Appendix~\ref{app:sorreldecay} uses the filter on the actual arrays to establish a necessary pair-mass inequality.
+Appendix~\ref{app:sorrelbounds} uses two Bernoulli estimates to establish the block power bound.
+Appendix~\ref{app:sorrelcost} uses one full-length power to establish a bound for shorter powers.
+Appendix~\ref{app:sorrelflat} uses the amplified base to establish both band endpoints.
+Appendix~\ref{app:sorrelfilter} uses the endpoint secants to establish payment of the cubic factor.
+Appendix~\ref{app:sorrelshift} uses admissibility on the interval to establish simultaneous control for every required index.
+Appendix~\ref{app:sorrelpolynomial} uses two square identities to establish eligibility for the upper distance estimate.
+Appendix~\ref{app:sorrelsmooth} uses the inverse-radius estimate to establish the forward-radius estimate.
+Appendix~\ref{app:sorrelstone} uses the slow growth of the inverse term to establish absorption of the forward term.
+Appendix~\ref{app:sorrelleverage} uses an inverse distance sum to establish the corresponding forward sum.
+Appendix~\ref{app:sorrelgap} uses the paid inverse term to establish the paid forward term.
+Appendix~\ref{app:sorrelshifted} uses the reserve from the rational tilt to establish coverage of the amplification.
+Appendix~\ref{app:sorrelclip} uses exact cancellation against the denominator to establish the signed band bill.
+Appendix~\ref{app:sorrelroot} uses the two diagonal payments to establish the joint estimate retaining the list size.
+Appendix~\ref{app:sorrellayout} uses the ordinary box count to establish a uniform bound for the constant coefficient.
+Appendix~\ref{app:sorrelblock} uses the tilted row mean to establish the squared scale estimate.
+Appendix~\ref{app:sorrelwindow} uses a positive margin after tilting to establish the diagonal subtraction threshold.
+Appendix~\ref{app:sorrelinsert} uses a cubic lower term to establish elimination of the common positive scale.
+Appendix~\ref{app:sorrelrangesum} uses strictness of the cubic comparison to establish exclusion at the proposed threshold.
+Appendix~\ref{app:sorrelproductsum} uses the cubic comparison on the actual list to establish strict exclusion throughout the block interval.
+Appendix~\ref{app:sorrelsignals} uses the short-length comparison to establish the all-length estimate.
+Appendix~\ref{app:sorrelenvelope} uses the common-map formulation to establish the thin-family specialization.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4343,5 +4373,29 @@ Appendix~\ref{app:sorreldecay} uses the filter on the actual arrays to establish
 \input{sorrelsupply.tex}
 \input{sorrelmetrics.tex}
 \input{sorreldecay.tex}
+\input{sorrelbounds.tex}
+\input{sorrelcost.tex}
+\input{sorrelflat.tex}
+\input{sorrelfilter.tex}
+\input{sorrelshift.tex}
+\input{sorrelpolynomial.tex}
+\input{sorrelsmooth.tex}
+\input{sorrelstone.tex}
+\input{sorrelleverage.tex}
+\input{sorrelgap.tex}
+\input{sorrelshifted.tex}
+\input{sorrelclip.tex}
+\input{sorrelroot.tex}
+\input{sorrellayout.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BE\Alph{section}}
+\renewcommand{\theHsection}{extBE.\arabic{section}}
+\input{sorrelblock.tex}
+\input{sorrelwindow.tex}
+\input{sorrelinsert.tex}
+\input{sorrelrangesum.tex}
+\input{sorrelproductsum.tex}
+\input{sorrelsignals.tex}
+\input{sorrelenvelope.tex}
 \input{verification.tex}
 \end{document}
