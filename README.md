@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[所有掩码上的三色线判据](Ternary/HemlockBoundCuts.lean)**：若精确双覆盖少于 $2^d$ 个盒子，则任取点集 $A$，都能找到两个线偶函数，使某条三点线上出现 $10,01,11$，但在每个实际盒子的 $A$ 部分中，三色计数的奇偶性都相同。标号可以随 $A$ 改变。[最优掩码留下的核维数](Ternary/HemlockForceOptimal.lean)恰为 $\max_Y(k(Y)-\rho_L(Y))$，其中 $\rho_L$ 是实际盒子指示函数在 $Y$ 上的二元秩。只需找到一个[排除平衡三色线的掩码](Ternary/HemlockBoundThreshold.lean)即可证明该覆盖的下界；尚未证明每个覆盖都有这种掩码。
+
 **[上界推进到 $2^d(1+2^{O((\log\log d)^3)}/d)$](Ternary/CitrineLeafCovers.lean)**。对 $d\le 2^{2^s}$，存在 $2^d+e$ 个盒子的精确双覆盖，$e\ge0$ 且 $d e\le 2^{7+3(2s+11)(s+4)(s+1)}2^d$。[不同分枝数的层可以嵌套](Ternary/CitrineJointFold.lean)，[两项余数](Ternary/CitrineEnterColors.lean)足以给实际支撑着色，再[逐层提高分枝数](Ternary/CitrineStartInduction.lean)。取最小可用的 $s$，超过了每个固定 $\varepsilon>0$ 时的 $O_\varepsilon(d^{-1+\varepsilon})$ 相对超额估计。这不是 $O(1/d)$ 端点，也不是原下界。
 
 **[半数以上的键同时提供指数个分枝](Ternary/MyrrhBloomHalf.lean)**：对每个正整数 $h$，可在 $d+1\le(3(h+1))^h$ 的实际分割上，使[严格超过半数的键](Ternary/MyrrhTotalsMajority.lean)各自提供 $2^h$ 个槽位，所有移动的信号增量只取 $h(h+1)+1$ 个可能值。对同一个终点，已知起点信号，再给定[共同的槽位编号或起点地址](Ternary/MyrrhSizeRecovery.lean)，就能唯一恢复起点。证明用[首个零位决定候选](Ternary/MyrrhChainStep.lean)，并且[精确计算整个栈的成功比例](Ternary/MyrrhPrefixExistence.lean)。这是上界构造，不是原下界的证明。
@@ -155,6 +157,114 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 所有掩码均有平衡三色线的充要条件（[附录 AXV](paper/hemlockbound.tex)）
+
+[固定掩码等价于核维数至少二](Ternary/HemlockBoundThreshold.lean)；[所有掩码同时成立等价于某个子区域的实际秩差至少二](Ternary/HemlockBoundCuts.lean)。
+
+## 一条三色线恢复两个独立读数（[附录 AXU](paper/hemlockbudget.tex)）
+
+[红、绿两点](Ternary/HemlockBudgetRead.lean)直接[给出秩至少二的证明](Ternary/HemlockBudgetRank.lean)。
+
+## 实际盒子中的三色奇偶同步（[附录 AXT](paper/hemlockpayment.tex)）
+
+[红、绿两个指示函数的表达式](Ternary/HemlockPaymentParity.lean)给出[每个掩码下同时平衡的三色见证](Ternary/HemlockPaymentWitness.lean)。
+
+## 交集的奇线就是三色线（[附录 AXS](paper/hemlockcode.tex)）
+
+[二位标号](Ternary/HemlockCodeColors.lean)给出三个非零颜色；[交集的奇偶性精确检测三色线](Ternary/HemlockCodeDetect.lean)。
+
+## 两个不可见函数必须相互作用（[附录 AXR](paper/hemlockshadow.tex)）
+
+[取两个三角形见证](Ternary/HemlockShadowTwo.lean)，证明[支撑交集不再线偶](Ternary/HemlockShadowBroken.lean)。
+
+## 一个公共掩码同时达到两个最优值（[附录 AXQ](paper/hemlockforce.tex)）
+
+[最小不可见维数等于最大局部秩差](Ternary/HemlockForceOptimal.lean)；对每个掩码，[不可见维数加盒数至少为 $2^n+1$](Ternary/HemlockForceCost.lean)。
+
+## 从原始接触数改用实际观测秩（[附录 AXP](paper/hemlockknot.tex)）
+
+用[所有二元函数](Ternary/HemlockKnotAll.lean)得到[实际秩不超过截断后的接触数减一](Ternary/HemlockKnotCap.lean)。
+
+## 精确双覆盖的局部节省（[附录 AXO](paper/hemlocktrial.tex)）
+
+[比较缩短后的空间](Ternary/HemlockTrialEqual.lean)，证明[局部最多损失接触数减一维](Ternary/HemlockTrialAllowance.lean)，空区域截断为零。
+
+## 忽略不相交的盒子，再少验一个（[附录 AXN](paper/hemlockoracle.tex)）
+
+[过滤实际出现项](Ternary/HemlockOracleFilter.lean)后，[偶重性保证任意一项冗余](Ternary/HemlockOracleSave.lean)。
+
+## 所有实际盒子的逐项奇偶检验（[附录 AXM](paper/hemlockscale.tex)）
+
+[用生成元检验整个空间](Ternary/HemlockScaleList.lean)，[添加一个盒子增加一个方程](Ternary/HemlockScaleAppend.lean)。
+
+## 实际盒子的观测空间（[附录 AXL](paper/hemlockkern.tex)）
+
+[逐项生成](Ternary/HemlockKernCode.lean)与[区域上的观测秩](Ternary/HemlockKernSpace.lean)。
+
+## 两种极值共享同一个最优解（[附录 AXK](paper/hemlockalign.tex)）
+
+[掩码核维数与读数个数的恒等式](Ternary/HemlockAlignBalance.lean)，以及[最大共同独立集和最小核的同步取等](Ternary/HemlockAlignMinmax.lean)。
+
+## 任意掩码都不能越过局部障碍（[附录 AXJ](paper/hemlockweighted.tex)）
+
+[任意测试的必要界](Ternary/HemlockWeightedBound.lean)和[核维数门槛的充要条件](Ternary/HemlockWeightedCriterion.lean)。
+
+## 消去一个测试方向（[附录 AXI](paper/hemlocklinear.tex)）
+
+[单个方程的维数费用](Ternary/HemlockLinearLoss.lean)与[移除一个检测方向](Ternary/HemlockLinearPivot.lean)。
+
+## 掩码检验的核（[附录 AXH](paper/hemlockpair.tex)）
+
+[配对的核空间](Ternary/HemlockPairKernel.lean)可[达到给定的剩余维数门槛](Ternary/HemlockPairNullity.lean)。
+
+## 带掩码的乘积（[附录 AXG](paper/hemlockread.tex)）
+
+[二元配对](Ternary/HemlockReadProduct.lean)可以通过[三角形消元](Ternary/HemlockReadTest.lean)还原逐点条件。
+
+## 两个空间的共同匹配公式（[附录 AXF](paper/hemlockbounds.tex)）
+
+[共同独立的判据](Ternary/HemlockBoundsSharp.lean)以及[点集与割同时取等](Ternary/HemlockBoundsOptimum.lean)。
+
+## 同一列点两侧都独立（[附录 AXE](paper/hemlockprune.tex)）
+
+[按原顺序删减](Ternary/HemlockPruneThin.lean)，保留[两侧共同独立性](Ternary/HemlockPruneCommon.lean)。
+
+## 独立读数的精确收益（[附录 AXD](paper/hemlockmeasure.tex)）
+
+[把两组读数拼成三角形](Ternary/HemlockMeasurePatch.lean)，从而[精确计算维数下降](Ternary/HemlockMeasureSize.lean)。
+
+## 支撑损失的充要判据（[附录 AXC](paper/hemlockmatch.tex)）
+
+[逐点擦除费用](Ternary/HemlockMatchCost.lean)给出[所有局部不等式的逆向证明](Ternary/HemlockMatchEquivalence.lean)。
+
+## 提取独立测试点（[附录 AXB](paper/hemlockstep.tex)）
+
+[收缩保留全部不等式](Ternary/HemlockStepContract.lean)，随后[递归选出测试点](Ternary/HemlockStepExtract.lean)。
+
+## 一个点处理全部取等集（[附录 AXA](paper/hemlockcross.tex)）
+
+[严格增秩](Ternary/HemlockCrossPay.lean)允许[一次选点同时处理所有限制](Ternary/HemlockCrossSelect.lean)。
+
+## 取等区域的交集（[附录 AWZ](paper/hemlocktight.tex)）
+
+[两个取等式同时解开](Ternary/HemlockTightUncross.lean)，可见[极小正秩取等集与其他取等集的交秩限制](Ternary/HemlockTightLeast.lean)。
+
+## 收缩和恢复（[附录 AWY](paper/hemlocklift.tex)）
+
+先跟踪[秩的变化](Ternary/HemlockLiftShift.lean)，再把[收缩掉的点放在末位](Ternary/HemlockLiftReturn.lean)。
+
+## 一个坐标的费用（[附录 AWX](paper/hemlockresidue.tex)）
+
+[新增一维的条件](Ternary/HemlockResidueCost.lean)和[两种缩短的等价性](Ternary/HemlockResidueCut.lean)。
+
+## 区域内的观测基（[附录 AWW](paper/hemlockpoint.tex)）
+
+[拼接外部读数](Ternary/HemlockPointFree.lean)给出[内部观测基的精确大小](Ternary/HemlockPointRead.lean)。
+
+## 两个二元函数空间（[附录 AWV](paper/hemlockrate.tex)）
+
+从[支撑维数的差](Ternary/HemlockRateBalance.lean)得到[观测秩的次模性](Ternary/HemlockRateSubmodular.lean)。
 
 ## 任意维数的显式近反比上界（[附录 AWU](paper/citrineleaf.tex)）
 
@@ -6473,7 +6583,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21419 个声明的公理依赖。17705 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，948 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1650 个仅用 `propext`，19 个仅用 `Quot.sound`，804 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21522 个声明的公理依赖。17775 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，962 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1662 个仅用 `propext`，21 个仅用 `Quot.sound`，809 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6500,6 +6610,60 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AXV](paper/hemlockbound.tex) equates [balanced three-color lines and nullity two or more](Ternary/HemlockBoundThreshold.lean) and proves [the all-mask criterion](Ternary/HemlockBoundCuts.lean).
+
+[Appendix AXU](paper/hemlockbudget.tex) finds [two sites on a three-color line](Ternary/HemlockBudgetRead.lean) and [certifies rank two](Ternary/HemlockBudgetRank.lean).
+
+[Appendix AXT](paper/hemlockpayment.tex) balances [the selected colors](Ternary/HemlockPaymentParity.lean) and forces [a three-color witness](Ternary/HemlockPaymentWitness.lean).
+
+[Appendix AXS](paper/hemlockcode.tex) defines [the three labels](Ternary/HemlockCodeColors.lean) and [detects a rainbow by one parity](Ternary/HemlockCodeDetect.lean).
+
+[Appendix AXR](paper/hemlockshadow.tex) extracts [two independent survivors](Ternary/HemlockShadowTwo.lean) with [non-even intersection](Ternary/HemlockShadowBroken.lean).
+
+[Appendix AXQ](paper/hemlockforce.tex) identifies [an optimizing mask](Ternary/HemlockForceOptimal.lean) and bounds [the invisible dimension](Ternary/HemlockForceCost.lean).
+
+[Appendix AXP](paper/hemlockknot.tex) uses [all ambient words](Ternary/HemlockKnotAll.lean) to bound [the incidence rank](Ternary/HemlockKnotCap.lean).
+
+[Appendix AXO](paper/hemlocktrial.tex) transfers [shortened-space equality](Ternary/HemlockTrialEqual.lean) to [a one-test saving](Ternary/HemlockTrialAllowance.lean).
+
+[Appendix AXN](paper/hemlockoracle.tex) filters [the testing list](Ternary/HemlockOracleFilter.lean) and deletes [a redundant equation](Ternary/HemlockOracleSave.lean).
+
+[Appendix AXM](paper/hemlockscale.tex) relates [the incidence tests](Ternary/HemlockScaleList.lean) to [prepending an occurrence](Ternary/HemlockScaleAppend.lean).
+
+[Appendix AXL](paper/hemlockkern.tex) builds [the span of box indicators](Ternary/HemlockKernCode.lean) and [its observation rank](Ternary/HemlockKernSpace.lean).
+
+[Appendix AXK](paper/hemlockalign.tex) balances [masked nullity](Ternary/HemlockAlignBalance.lean) and [both attained extrema](Ternary/HemlockAlignMinmax.lean).
+
+[Appendix AXJ](paper/hemlockweighted.tex) bounds [every masked test](Ternary/HemlockWeightedBound.lean) and proves [the exact equivalence](Ternary/HemlockWeightedCriterion.lean).
+
+[Appendix AXI](paper/hemlocklinear.tex) proves [one-bit loss](Ternary/HemlockLinearLoss.lean) and [eliminates a testing direction](Ternary/HemlockLinearPivot.lean).
+
+[Appendix AXH](paper/hemlockpair.tex) defines [a masked kernel](Ternary/HemlockPairKernel.lean) and realizes [the required nullity](Ternary/HemlockPairNullity.lean).
+
+[Appendix AXG](paper/hemlockread.tex) tests [a masked product](Ternary/HemlockReadProduct.lean) by [triangular elimination](Ternary/HemlockReadTest.lean).
+
+[Appendix AXF](paper/hemlockbounds.tex) proves [the common-list criterion](Ternary/HemlockBoundsSharp.lean) and [attainment of the matching bound](Ternary/HemlockBoundsOptimum.lean).
+
+[Appendix AXE](paper/hemlockprune.tex) constructs [an order-preserving pruning](Ternary/HemlockPruneThin.lean) that [retains both independences](Ternary/HemlockPruneCommon.lean).
+
+[Appendix AXD](paper/hemlockmeasure.tex) joins [two triangular lists](Ternary/HemlockMeasurePatch.lean) to count [the exact dimension drop](Ternary/HemlockMeasureSize.lean).
+
+[Appendix AXC](paper/hemlockmatch.tex) bounds [the cost of erasing the list](Ternary/HemlockMatchCost.lean) and gives [the equivalence](Ternary/HemlockMatchEquivalence.lean).
+
+[Appendix AXB](paper/hemlockstep.tex) proves [preservation under contraction](Ternary/HemlockStepContract.lean) and [finite extraction](Ternary/HemlockStepExtract.lean).
+
+[Appendix AXA](paper/hemlockcross.tex) uses [the strict increase](Ternary/HemlockCrossPay.lean) to [choose one pivot simultaneously](Ternary/HemlockCrossSelect.lean).
+
+[Appendix AWZ](paper/hemlocktight.tex) proves [uncrossing with equality](Ternary/HemlockTightUncross.lean) and [the zero intersection rank rule](Ternary/HemlockTightLeast.lean).
+
+[Appendix AWY](paper/hemlocklift.tex) tracks [the rank shift](Ternary/HemlockLiftShift.lean) and [restores the contracted coordinate](Ternary/HemlockLiftReturn.lean).
+
+[Appendix AWX](paper/hemlockresidue.tex) prices [one point](Ternary/HemlockResidueCost.lean) and identifies [the joint zero conditions](Ternary/HemlockResidueCut.lean).
+
+[Appendix AWW](paper/hemlockpoint.tex) combines [outside measurements](Ternary/HemlockPointFree.lean) with [a basis on the region](Ternary/HemlockPointRead.lean).
+
+[Appendix AWV](paper/hemlockrate.tex) defines [the two counts](Ternary/HemlockRateBalance.lean) and proves [submodularity and detection](Ternary/HemlockRateSubmodular.lean).
 
 [Appendix AWU](paper/citrineleaf.tex) proves [the explicit exponent](Ternary/CitrineLeafExponent.lean) for [witness lists in all dimensions](Ternary/CitrineLeafCovers.lean).
 

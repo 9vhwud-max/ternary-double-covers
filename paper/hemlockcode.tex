@@ -1,0 +1,14 @@
+\section{Detecting a three-color line}\label{app:hemlockcode}
+
+\begin{lemma}\label{lem:hemlockcode}
+Label a point by $(F(x),G(x))$, leaving $00$ blank and
+coloring $10,01,11$ red, green and blue. For $F,G\in Z$,
+a line contains all three colors if and only if it meets
+$F\cap G$ oddly.
+\end{lemma}
+\begin{proof}
+Each bit has even sum on the line. Its three labels thus sum
+to zero in $\mathbb F_2^2$. Either one is zero and the other
+two agree, or all three are different and nonzero. Only in
+the second case is the blue count odd.
+\end{proof}

@@ -1,0 +1,24 @@
+\section{An exact local criterion for all masks}\label{app:hemlockbound}
+
+\begin{theorem}\label{thm:hemlockbound}
+Let $\mathcal P(X,A)$ mean there are $F,G\in Z[X]$
+balanced for $A$ with at least one three-color line. Then
+\[
+ \begin{aligned}
+ \mathcal P(X,A)&\iff k_{R_A}(X)\ge2,\\
+ (\forall A\;\mathcal P(X,A))
+   &\iff \exists Y\subseteq X:\ k(Y)\ge\rho_L(Y)+2.
+ \end{aligned}
+\]
+For a double cover, a single mask with no such coloring on
+$\Omega$ suffices to prove $m\ge 2^n$.
+\end{theorem}
+\begin{proof}
+The previous three arguments apply in the shortened space
+$R_A[X]$ without any change. Minimize over $A$ using
+Theorem~\ref{thm:hemlockforce} and apply its global bound.
+\end{proof}
+
+This is a necessary condition for a counterexample, not its
+converse. The two words may depend on the mask; balance
+requires equality of the three parities, not that they vanish.

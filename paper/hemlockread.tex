@@ -1,0 +1,14 @@
+\section{Masked products}\label{app:hemlockread}
+
+\begin{lemma}\label{lem:hemlockread}
+For a point list $A$ write
+$[F,G]_A=\sum_{x\in A}F(x)G(x)$ over $\mathbb F_2$.
+This symmetric bilinear form depends only on point parities.
+If $A$ is independent for $V$, then $[F,G]_A=0$ for every
+$G\in V$ exactly when $F$ vanishes on $A$.
+\end{lemma}
+\begin{proof}
+Expand the sum. Test with a first triangular witness for $V$:
+the first bit of $F$ must vanish. Repeat on the shorter list.
+The converse is termwise.
+\end{proof}

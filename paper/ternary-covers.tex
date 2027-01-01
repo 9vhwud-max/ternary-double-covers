@@ -332,6 +332,14 @@ to each of those suppliers. The remaining field passes an erasure
 test against every patch. In that same region more than half of
 the contained windows are dark (Theorem~\ref{thm:twinstarlower}).
 These conditions have not been excluded.
+\par\noindent\textbf{A second obstruction using joint incidences.}
+In any counterexample, for every chosen set of test points
+one can label the whole cube by two line-even bits. Some line
+uses all three nonzero labels, yet within each actual box
+their counts on the test set agree modulo two.
+The exact cost of this requirement is a local rank gap of
+at least two (Theorems~\ref{thm:hemlockforce}
+and~\ref{thm:hemlockbound}).
 \par\noindent\textbf{Conditional high-arity gates.}
 For upper bounds, a new family has $2^h$ slots on a strict
 majority of the keys, $h(h+1)+1$ possible signal increments
@@ -2962,6 +2970,33 @@ Appendix~\ref{app:citrinefull} gets one budget for an entire range and prices ev
 Appendix~\ref{app:citrinelift} bounds the dimension bill and raises the target at every scale.
 Appendix~\ref{app:citrineweight} chooses one height by interpolation and bounds the excess for every dimension under the cap.
 Appendix~\ref{app:citrineleaf} proves the explicit exponent for witness lists in all dimensions.
+Appendix~\ref{app:hemlockrate} defines the two counts and proves submodularity and detection.
+Appendix~\ref{app:hemlockpoint} combines outside measurements with a basis on the region.
+Appendix~\ref{app:hemlockresidue} prices one point and identifies the joint zero conditions.
+Appendix~\ref{app:hemlocklift} tracks the rank shift and restores the contracted coordinate.
+Appendix~\ref{app:hemlocktight} proves uncrossing with equality and the zero intersection rank rule.
+Appendix~\ref{app:hemlockcross} uses the strict increase to choose one pivot simultaneously.
+Appendix~\ref{app:hemlockstep} proves preservation under contraction and finite extraction.
+Appendix~\ref{app:hemlockmatch} bounds the cost of erasing the list and gives the equivalence.
+Appendix~\ref{app:hemlockmeasure} joins two triangular lists to count the exact dimension drop.
+Appendix~\ref{app:hemlockprune} constructs an order-preserving pruning that retains both independences.
+Appendix~\ref{app:hemlockbounds} proves the common-list criterion and attainment of the matching bound.
+Appendix~\ref{app:hemlockread} tests a masked product by triangular elimination.
+Appendix~\ref{app:hemlockpair} defines a masked kernel and realizes the required nullity.
+Appendix~\ref{app:hemlocklinear} proves one-bit loss and eliminates a testing direction.
+Appendix~\ref{app:hemlockweighted} bounds every masked test and proves the exact equivalence.
+Appendix~\ref{app:hemlockalign} balances masked nullity and both attained extrema.
+Appendix~\ref{app:hemlockkern} builds the span of box indicators and its observation rank.
+Appendix~\ref{app:hemlockscale} relates the incidence tests to prepending an occurrence.
+Appendix~\ref{app:hemlockoracle} filters the testing list and deletes a redundant equation.
+Appendix~\ref{app:hemlocktrial} transfers shortened-space equality to a one-test saving.
+Appendix~\ref{app:hemlockknot} uses all ambient words to bound the incidence rank.
+Appendix~\ref{app:hemlockforce} identifies an optimizing mask and bounds the invisible dimension.
+Appendix~\ref{app:hemlockshadow} extracts two independent survivors with non-even intersection.
+Appendix~\ref{app:hemlockcode} defines the three labels and detects a rainbow by one parity.
+Appendix~\ref{app:hemlockpayment} balances the selected colors and forces a three-color witness.
+Appendix~\ref{app:hemlockbudget} finds two sites on a three-color line and certifies rank two.
+Appendix~\ref{app:hemlockbound} equates balanced three-color lines and nullity two or more and proves the all-mask criterion.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3936,5 +3971,35 @@ Appendix~\ref{app:citrineleaf} proves the explicit exponent for witness lists in
 \input{citrinelift.tex}
 \input{citrineweight.tex}
 \input{citrineleaf.tex}
+\input{hemlockrate.tex}
+\input{hemlockpoint.tex}
+\input{hemlockresidue.tex}
+\input{hemlocklift.tex}
+\input{hemlocktight.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AX\Alph{section}}
+\renewcommand{\theHsection}{extAX.\arabic{section}}
+\input{hemlockcross.tex}
+\input{hemlockstep.tex}
+\input{hemlockmatch.tex}
+\input{hemlockmeasure.tex}
+\input{hemlockprune.tex}
+\input{hemlockbounds.tex}
+\input{hemlockread.tex}
+\input{hemlockpair.tex}
+\input{hemlocklinear.tex}
+\input{hemlockweighted.tex}
+\input{hemlockalign.tex}
+\input{hemlockkern.tex}
+\input{hemlockscale.tex}
+\input{hemlockoracle.tex}
+\input{hemlocktrial.tex}
+\input{hemlockknot.tex}
+\input{hemlockforce.tex}
+\input{hemlockshadow.tex}
+\input{hemlockcode.tex}
+\input{hemlockpayment.tex}
+\input{hemlockbudget.tex}
+\input{hemlockbound.tex}
 \input{verification.tex}
 \end{document}

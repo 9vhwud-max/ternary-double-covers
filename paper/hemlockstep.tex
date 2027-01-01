@@ -1,0 +1,13 @@
+\clearpage
+\section{Extracting an independent test list}\label{app:hemlockstep}
+
+\begin{lemma}\label{lem:hemlockstep}
+If $k_U(Y)\le r_V(Y)+d$ throughout $X$, there is a list $A$
+in $X$ independent for $V$ with $k_U(X\setminus A)\le d$.
+\end{lemma}
+\begin{proof}
+Stop if the empty list works. Otherwise take the preceding pivot.
+On $X\setminus\{x\}$ replace $V$ by $V_x$. No rank is lost
+on a tight set; elsewhere a loss of one is affordable.
+Recurse with the same $d$ and append $x$.
+\end{proof}

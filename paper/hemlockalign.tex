@@ -1,0 +1,21 @@
+\section{A common optimizer for tests and measurements}\label{app:hemlockalign}
+
+\begin{theorem}\label{thm:hemlockalign}
+There are a common independent list $A$ and a cut $Y\subseteq X$
+such that
+\[
+ \begin{aligned}
+ \min_B k_{N_B(U,V)}(X)
+   &= k_{N_A(U,V)}(X) = k_U(X)-|A|\\
+   &= k_U(Y)-r_V(Y)
+    = \max_{Z\subseteq X}\big(k_U(Z)-r_V(Z)\big).
+ \end{aligned}
+\]
+The same $A$ has maximum common independent size.
+\end{theorem}
+\begin{proof}
+Apply the two-space formula to get $A,Y$.
+Independence for $V$ turns the masked kernel into ordinary
+shortening, and independence on $U[X]$ gives its dimension.
+The local inequality for arbitrary $B$ proves optimality.
+\end{proof}

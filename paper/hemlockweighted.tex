@@ -1,0 +1,18 @@
+\section{No mask beats a local obstruction}\label{app:hemlockweighted}
+
+\begin{lemma}\label{lem:hemlockweighted}
+For any point list $B$, even with repetitions or points outside
+$X$, and any $Y\subseteq X$,
+\[
+ k_U(Y)\le r_V(Y)+k_{N_B(U,V)}(X).
+\]
+Hence $k_U(Y)\le r_V(Y)+d$ throughout $X$ if and only if
+some mask leaves nullity at most $d$.
+\end{lemma}
+\begin{proof}
+First use $Y$ on both sides. With zero test rank every product
+vanishes termwise. Otherwise eliminate one testing direction at a
+detected point of $Y$. This lowers its test rank by one, and the
+extra check costs at most one dimension. Induct, then enlarge the
+region on the right. The converse uses Appendix~\ref{app:hemlockpair}.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{Eliminating a testing direction}\label{app:hemlocklinear}
+
+\begin{lemma}\label{lem:hemlocklinear}
+Adding one linear check costs at most one dimension. If
+$G\in V$ detects $x$, passing from tests by $V_x$ to tests
+by $V$ amounts to adding just $[F,G]_A=0$.
+\end{lemma}
+\begin{proof}
+Take a determining basis for the kernel of the check.
+If these readings do not suffice without the check, a nonzero
+function left over must take check value one. Testing at one of
+its support points suffices: two survivors would cancel on the
+check. For the second assertion subtract $G$ whenever the
+test function is nonzero at $x$.
+\end{proof}

@@ -1,0 +1,13 @@
+\section{All losses are detected by cuts}\label{app:hemlockmatch}
+
+\begin{lemma}\label{lem:hemlockmatch}
+The inequalities $k_U(Y)\le r_V(Y)+d$ for $Y\subseteq X$
+are equivalent to the existence of a $V$-independent test list
+$A\subseteq X$ with $k_U(X\setminus A)\le d$.
+\end{lemma}
+\begin{proof}
+It remains to prove necessity. Removing $A\cap Y$ from $Y$
+costs at most the number of removed points. These observations
+remain independent in $V$, so their number is at most $r_V(Y)$.
+The remaining support is contained in $X\setminus A$.
+\end{proof}

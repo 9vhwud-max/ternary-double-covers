@@ -1365,10 +1365,64 @@ import Ternary.CitrineFullCost
 import Ternary.CitrineLiftAdvance
 import Ternary.CitrineWeightPrice
 import Ternary.CitrineLeafCovers
+import Ternary.HemlockRateSubmodular
+import Ternary.HemlockPointRead
+import Ternary.HemlockResidueCut
+import Ternary.HemlockLiftReturn
+import Ternary.HemlockTightLeast
+import Ternary.HemlockCrossSelect
+import Ternary.HemlockStepExtract
+import Ternary.HemlockMatchEquivalence
+import Ternary.HemlockMeasureSize
+import Ternary.HemlockPruneCommon
+import Ternary.HemlockBoundsOptimum
+import Ternary.HemlockReadTest
+import Ternary.HemlockPairNullity
+import Ternary.HemlockLinearPivot
+import Ternary.HemlockWeightedCriterion
+import Ternary.HemlockAlignMinmax
+import Ternary.HemlockKernSpace
+import Ternary.HemlockScaleAppend
+import Ternary.HemlockOracleSave
+import Ternary.HemlockTrialAllowance
+import Ternary.HemlockKnotCap
+import Ternary.HemlockForceCost
+import Ternary.HemlockShadowBroken
+import Ternary.HemlockCodeDetect
+import Ternary.HemlockPaymentWitness
+import Ternary.HemlockBudgetRank
+import Ternary.HemlockBoundCuts
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.HemlockBound.sufficient`: all incidence spaces on a ternary line and all test masks
+* `Ternary.HemlockBudget.linear`: independence of the two observations on every rainbow line
+* `Ternary.HemlockPayment.realize`: all three color parities vs two independent box checks
+* `Ternary.HemlockCode.existsLine`: rainbow detection on every line for every pair on the square
+* `Ternary.HemlockShadow.pair`: all distinct nonzero line-even pairs on the square
+* `Ternary.HemlockForce.total`: incidence min-max and mandatory nullity for ternary-line double covers
+* `Ternary.HemlockKnot.allowance`: local incidence rank can be strictly cheaper than contact minus one
+* `Ternary.HemlockTrial.improve`: one-test saving on every binary linear space of length three
+* `Ternary.HemlockOracle.cover`: removal of any single surviving occurrence
+* `Ternary.HemlockScale.unaffected`: adjoining one occurrence to the parity test list
+* `Ternary.HemlockKern.monotone`: rank monotonicity for actual box lists on the ternary line
+* `Ternary.HemlockAlign.minmax`: maximum common independence and minimum masked nullity achieved together
+* `Ternary.HemlockWeighted.principle`: all possible masks including tests outside the chosen region
+* `Ternary.HemlockLinear.pivot`: individual tester pivots and their dimensions
+* `Ternary.HemlockPair.certified`: minimum nullity with an independent test list
+* `Ternary.HemlockRead.free`: pointwise vanishing versus masked orthogonality
+* `Ternary.HemlockBounds.optimum`: the maximum common independent size for all line instances
+* `Ternary.HemlockPrune.joint`: pruning every optimal test list to a common independent list
+* `Ternary.HemlockMeasure.inside`: shortening by every independent point set
+* `Ternary.HemlockMatch.criterion`: necessity of every region test for every admissible mask
+* `Ternary.HemlockStep.extract`: direct extraction and all contracted tests on three coordinates
+* `Ternary.HemlockCross.choose`: simultaneous pivots for all nontrivial line instances
+* `Ternary.HemlockTight.capZero`: uncrossing all tight pairs in all 256 pairs of binary spaces on a line
+* `Ternary.HemlockLift.exchange`: contraction and reinsertion for every live coordinate
+* `Ternary.HemlockResidue.size`: the two descriptions of shortening after one pivot
+* `Ternary.HemlockPoint.basis`: independent determining subsets of every one-line region
+* `Ternary.HemlockRate.peak`: rank and complementary dimension for all binary spaces on one line
 * `Ternary.CitrineLeaf.near`: the explicit excess factor and all constants at 34 scales
 * `Ternary.CitrineWeight.price`: interpolation on both sides of each dyadic threshold
 * `Ternary.CitrineLift.reach`: exact dimension accounting at the worst permitted step

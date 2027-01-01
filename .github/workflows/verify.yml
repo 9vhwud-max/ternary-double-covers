@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17705
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17775
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3735,8 +3735,41 @@ jobs:
           grep -Fxq "'Ternary.CitrineStart.payment' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.CitrineTrace.strictMul' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.CitrineWeight.multiply' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21419
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21419
+          grep -Fxq "'Ternary.HemlockBudget.linear' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockBudget.choose' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockBudget.hit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockCode.table' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HemlockCode.detect' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockForce.same' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockKern.empty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockKern.basic' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockKern.closed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockKnot.linear' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HemlockLift.back' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockLinear.pivot' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockMatch.sublist' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HemlockMeasure.inside' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockOracle.filtered' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockOracle.cover' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockPair.linear' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HemlockPayment.difference' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockPayment.other' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockPayment.together' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockPoint.patch' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockRate.whole' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.add' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.apart' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.null' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockRead.free' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockScale.addBox' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockScale.unaffected' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockScale.extendsTo' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HemlockScale.iffTest' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HemlockTrial.keepEq' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21522
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21522
 
   independent-checks:
     runs-on: ubuntu-latest

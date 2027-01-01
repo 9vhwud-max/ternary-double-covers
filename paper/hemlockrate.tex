@@ -1,0 +1,23 @@
+\clearpage
+\section{Two binary spaces on the same points}\label{app:hemlockrate}
+
+Contact counting forgets which observations the suppliers can
+distinguish. We replace the count by a second linear space. The
+following finite proof of the two-linear-matroid intersection formula
+also returns a single mask for simultaneous parity tests.
+
+\begin{lemma}\label{lem:hemlockrate}
+Let $U,V$ be binary linear spaces of functions on the ternary cube
+$\Omega$. Write $k_U(Y)$ for the dimension supported in $Y$ and
+$r_V(Y)$ for the dimension observed on $Y$. Then
+\[
+ r_V(Y)+k_V(\Omega\setminus Y)=k_V(\Omega).
+\]
+The first term is increasing and submodular. A region of positive
+observation rank contains a coordinate detected by $V$.
+\end{lemma}
+\begin{proof}
+Use the displayed difference as the definition. Apply
+supermodularity of $k_V$ to the two complements. If no coordinate
+is detected, every function of $V$ is supported on the complement.
+\end{proof}

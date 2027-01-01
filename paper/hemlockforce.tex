@@ -1,0 +1,21 @@
+\section{Exact loss for a common mask}\label{app:hemlockforce}
+
+\begin{theorem}\label{thm:hemlockforce}
+Write $Z$ for the line-even space, $k=k_Z$ and
+$R_A=N_A(Z,V_L)$. Then
+\[
+ \min_A k_{R_A}(X)=
+ \max_{Y\subseteq X}\big(k(Y)-\rho_L(Y)\big).
+\]
+One optimizing mask is independent on both $Z[X]$ and $V_L$.
+For an exact double cover of length $m$, every mask satisfies
+\[
+ k_{R_A}(\Omega)+m\ge 2^n+1.
+\]
+\end{theorem}
+\begin{proof}
+Apply Theorem~\ref{thm:hemlockalign} to the two indicated
+spaces. For the last inequality apply
+Appendix~\ref{app:hemlocktrial} on the whole cube. Its even
+dimension is $2^n$ and a double cover cannot be empty.
+\end{proof}

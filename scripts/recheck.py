@@ -1436,6 +1436,1256 @@ def _line_grid():
         return t
     return sheets,score
 
+def hemlockbound():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for v in codes:
+        for x in W:
+            good=[]
+            for a in W:
+                s=kernel(even,v,x,a)
+                yes=any(f&~g and g&~f and f&g for f in s for g in s)
+                assert yes==(dim(s)>=2)
+                good.append(yes)
+            assert all(good)==any(k[even][y]>=r[v][y]+2 for y in sub(x))
+    print("Appendix AXV: all incidence spaces on a ternary line and all test masks")
+
+
+def hemlockbudget():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    # Binary line-even words on the 3 by 3 square.
+    lines=[7<<(3*i) for i in range(3)]+[73<<i for i in range(3)]
+    def odd(x):
+        return bin(x).count('1')%2
+
+    plane=[f for f in range(512) if all(not odd(f&i) for i in lines)]
+    assert len(plane)==16
+
+    def rainbow(f,g,i):
+        return all(c&i for c in (f&~g,g&~f,f&g))
+    for f in plane:
+        for g in plane:
+            for i in lines:
+                if rainbow(f,g,i):
+                    assert dim(span((f&i,g&i)))==2
+    print("Appendix AXU: independence of the two observations on every rainbow line")
+
+
+def hemlockpayment():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for a in W:
+        for f in W:
+            for g in W:
+                for b in range(1,7):
+                    t={dot(a,c,b) for c in (f&~g,g&~f,f&g)}
+                    assert (len(t)==1)==(not dot(a,f,b) and not dot(a,g,b))
+    print("Appendix AXT: all three color parities vs two independent box checks")
+
+
+def hemlockcode():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    # Binary line-even words on the 3 by 3 square.
+    lines=[7<<(3*i) for i in range(3)]+[73<<i for i in range(3)]
+    def odd(x):
+        return bin(x).count('1')%2
+
+    plane=[f for f in range(512) if all(not odd(f&i) for i in lines)]
+    assert len(plane)==16
+
+    def rainbow(f,g,i):
+        return all(c&i for c in (f&~g,g&~f,f&g))
+    for f in plane:
+        for g in plane:
+            assert all(rainbow(f,g,i)==bool(odd(f&g&i)) for i in lines)
+    print("Appendix AXS: rainbow detection on every line for every pair on the square")
+
+
+def hemlockshadow():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    # Binary line-even words on the 3 by 3 square.
+    lines=[7<<(3*i) for i in range(3)]+[73<<i for i in range(3)]
+    def odd(x):
+        return bin(x).count('1')%2
+
+    plane=[f for f in range(512) if all(not odd(f&i) for i in lines)]
+    assert len(plane)==16
+
+    def rainbow(f,g,i):
+        return all(c&i for c in (f&~g,g&~f,f&g))
+    for f in plane:
+        for g in plane:
+            if f and g and f!=g:
+                assert f&g and (f&g) not in plane
+    print("Appendix AXR: all distinct nonzero line-even pairs on the square")
+
+
+def hemlockforce():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for l in lists:
+        v=span(l)
+        for x in W:
+            assert min(dim(kernel(even,v,x,a)) for a in W)==max(k[even][y]-r[v][y] for y in sub(x))
+        assert all(dim(kernel(even,v,7,a))+len(l)>=3 for a in W)
+    print("Appendix AXQ: incidence min-max and mandatory nullity for ternary-line double covers")
+
+
+def hemlockknot():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    strict=0
+    for l in lists:
+        v=span(l)
+        for x in W:
+            assert r[v][x]<=max(price(l,x)-1,0)
+            strict+=r[v][x]<max(price(l,x)-1,0)
+    assert strict
+    print("Appendix AXP: local incidence rank can be strictly cheaper than contact minus one")
+
+
+def hemlocktrial():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for l in lists:
+        v=span(l)
+        for x in W:
+            for u in codes:
+                assert all(k[u][x]<=max(price(l,x)-1,0)+dim(kernel(u,v,x,a)) for a in W)
+    print("Appendix AXO: one-test saving on every binary linear space of length three")
+
+
+def hemlockoracle():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for l in lists:
+        for x in W:
+            c=[g for g in l if x&g]
+            for a in W:
+                s=kernel(even,span(l),x,a)
+                assert s==kernel(even,span(c),x,a)
+                for i in range(len(c)):
+                    assert s==kernel(even,span(c[:i]+c[i+1:]),x,a)
+                assert dim(s)+len(c)>=k[even][x]
+    print("Appendix AXN: removal of any single surviving occurrence")
+
+
+def hemlockscale():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for l in lists:
+        v=span(l)
+        for x in W:
+            for a in W:
+                s=kernel(even,v,x,a)
+                assert s=={f for f in keep(even,x) if all(not dot(a,f,g) for g in l)}
+                t=kernel(even,span(l[1:]),x,a)
+                assert s=={f for f in t if not dot(a,f,l[0])}
+    print("Appendix AXM: adjoining one occurrence to the parity test list")
+
+
+def hemlockkern():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    from itertools import combinations_with_replacement
+    def price(l,x):
+        return sum(bool(g&x) for g in l)
+
+    def twice(l):
+        return all(sum(bool(g&i) for g in l)==2 for i in bits)
+
+    lists=[l for m in range(3,7) for l in combinations_with_replacement(range(1,7),m) if twice(l)]
+    even=span((3,5))
+    assert len(lists)==11 and len(even)==4
+    for l in lists:
+        v=span(l)
+        s=0
+        for g in l:s^=g
+        assert not s and s in v and set(l)<=v
+        for x in W:
+            assert all(r[v][y]<=r[v][x] for y in sub(x))
+    print("Appendix AXL: rank monotonicity for actual box lists on the ternary line")
+
+
+def hemlockalign():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    for u,v,x,d in data():
+        s=min(dim(kernel(u,v,x,a)) for a in W)
+        b=[a for a in sub(x) if bin(a).count('1')==r[v][a]==r[keep(u,x)][a]]
+        z=max(bin(a).count('1') for a in b)
+        assert k[u][x]-z==s==d
+        assert all(dim(kernel(u,v,x,a))==s for a in b if bin(a).count('1')==z)
+    print("Appendix AXK: maximum common independence and minimum masked nullity achieved together")
+
+
+def hemlockweighted():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    for u,v,x,d in data():
+        s=[dim(kernel(u,v,x,a)) for a in W]
+        assert min(s)==d
+        assert all(k[u][y]<=r[v][y]+j for y in sub(x) for j in s)
+    print("Appendix AXJ: all possible masks including tests outside the chosen region")
+
+
+def hemlocklinear():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    for v in codes:
+        for a in W:
+            for b in bits:
+                z=keep(v,7^b)
+                for g in v-z:
+                    h=kernel(W,z,7,a)
+                    t=kernel(W,v,7,a)
+                    assert t=={f for f in h if not dot(a,f,g)}
+                    assert dim(h)<=1+dim(t)
+    print("Appendix AXI: individual tester pivots and their dimensions")
+
+
+def hemlockpair():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    for u,v,x,d in data():
+        opt=[]
+        for a in sub(x):
+            if r[v][a]!=bin(a).count('1'):continue
+            w=kernel(u,v,x,a)
+            assert w==keep(u,x^a)
+            opt.append(dim(w))
+        assert min(opt)==d
+    print("Appendix AXH: minimum nullity with an independent test list")
+
+
+def hemlockread():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def dot(a,f,g):
+        return bin(a&f&g).count('1')%2
+
+    def kernel(u,v,x,a):
+        return frozenset(f for f in keep(u,x) if all(not dot(a,f,g) for g in v))
+
+    for v in codes:
+        for a in W:
+            if r[v][a]!=bin(a).count('1'):continue
+            for f in W:
+                assert (not f&a)==all(not dot(a,f,g) for g in v)
+    print("Appendix AXG: pointwise vanishing versus masked orthogonality")
+
+
+def hemlockbounds():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        m=max(bin(a).count('1') for a in sub(x)
+              if bin(a).count('1')==r[v][a]==r[keep(u,x)][a])
+        assert m+d==k[u][x]
+    print("Appendix AXF: the maximum common independent size for all line instances")
+
+
+def hemlockprune():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        for a in sub(x):
+            if r[v][a]!=bin(a).count('1') or k[u][x^a]!=d:continue
+            assert any(bin(b).count('1')==r[v][b]==r[keep(u,x)][b]==k[u][x]-d
+                       for b in sub(a))
+    print("Appendix AXE: pruning every optimal test list to a common independent list")
+
+
+def hemlockmeasure():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        for a in sub(x):
+            if r[keep(u,x)][a]==bin(a).count('1'):
+                assert k[u][x]==k[u][x^a]+bin(a).count('1')
+    print("Appendix AXD: shortening by every independent point set")
+
+
+def hemlockmatch():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        for a in sub(x):
+            if r[v][a]!=bin(a).count('1'):continue
+            assert d<=k[u][x^a]
+            assert all(k[u][y]-k[u][x^a]<=r[v][y] for y in sub(x))
+    print("Appendix AXC: necessity of every region test for every admissible mask")
+
+
+def hemlockstep():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        assert any(r[v][z]==bin(z).count('1') and k[u][x^z]<=d for z in sub(x))
+        if k[u][x]==d:continue
+        assert any(r[v][a] and a&x and all(k[u][y]<=d+r[keep(v,7^a)][y]
+                   for y in sub(x^a)) for a in bits)
+    print("Appendix AXB: direct extraction and all contracted tests on three coordinates")
+
+
+def hemlockcross():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        if k[u][x]<=d:continue
+        tight=[z for z in sub(x) if k[u][z]==r[v][z]+d]
+        assert any(not a&~x and r[v][a] and all(z&a or r[v][z|a]>r[v][z]
+                   for z in tight) for a in bits)
+    print("Appendix AXA: simultaneous pivots for all nontrivial line instances")
+
+
+def hemlocktight():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    def data():
+        for u in codes:
+            for v in codes:
+                for x in W:
+                    d=max(k[u][y]-r[v][y] for y in sub(x))
+                    yield u,v,x,d
+
+    for u,v,x,d in data():
+        tight=[z for z in sub(x) if k[u][z]==r[v][z]+d]
+        for y in tight:
+            for z in tight:
+                assert y&z in tight and y|z in tight
+                assert r[v][z]+r[v][y]==r[v][y&z]+r[v][y|z]
+                if z&~y and not any(w!=z and not w&~z and r[v][w] for w in tight):
+                    assert r[v][y&z]==0
+    print("Appendix AWZ: uncrossing all tight pairs in all 256 pairs of binary spaces on a line")
+
+
+def hemlocklift():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    for v in codes:
+        for a in bits:
+            if not r[v][a]:continue
+            z=keep(v,7^a)
+            for y in W:
+                assert 1+r[z][y]==r[v][y|a]
+                if r[z][y]==bin(y).count('1'):
+                    assert r[v][y|a]==1+bin(y).count('1')
+    print("Appendix AWY: contraction and reinsertion for every live coordinate")
+
+
+def hemlockresidue():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    for v in codes:
+        for a in bits:
+            z=keep(v,7^a)
+            for y in W:
+                assert 0<=r[v][y|a]-r[v][y]<=r[v][a]<=1
+                assert keep(z,7^y)==keep(v,7^(y|a))
+    print("Appendix AWX: the two descriptions of shortening after one pivot")
+
+
+def hemlockpoint():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    for v in codes:
+        for y in W:
+            good=[z for z in sub(y) if (1<<r[v][z])==1<<bin(z).count('1')]
+            assert max(r[v][z] for z in good)==r[v][y]
+            assert any(keep(v,7^z)==keep(v,7^y) for z in good)
+    print("Appendix AWW: independent determining subsets of every one-line region")
+
+
+def hemlockrate():
+    from itertools import combinations
+    def span(s):
+        W={0}
+        for a in s:W|={b^a for b in W}
+        return frozenset(W)
+
+    W=range(8)
+    codes={span(s) for k in range(4) for s in combinations(range(1,8),k)}
+    assert len(codes)==16
+    bits=[1,2,4]
+    def sub(x):
+        return [y for y in W if not y&~x]
+
+    def dim(s):
+        return len(s).bit_length()-1
+
+    def keep(c,x):
+        return frozenset(a for a in c if not a&~x)
+
+    def rank(c,x):
+        return dim({a&x for a in c})
+
+    r={v:[rank(v,x) for x in W] for v in codes}
+    k={u:[dim(keep(u,x)) for x in W] for u in codes}
+
+    for v in codes:
+        for y in W:
+            assert r[v][y]+k[v][7^y]==dim(v)
+            assert bool(r[v][y])==any(g&y for g in v)
+            for z in W:
+                assert r[v][y|z]+r[v][y&z]<=r[v][y]+r[v][z]
+    print("Appendix AWV: rank and complementary dimension for all binary spaces on one line")
+
+
 def citrineleaf():
     from itertools import product
     def budget(s):
@@ -31585,6 +32835,33 @@ if __name__ == "__main__":
     citrinelift()
     citrineweight()
     citrineleaf()
+    hemlockrate()
+    hemlockpoint()
+    hemlockresidue()
+    hemlocklift()
+    hemlocktight()
+    hemlockcross()
+    hemlockstep()
+    hemlockmatch()
+    hemlockmeasure()
+    hemlockprune()
+    hemlockbounds()
+    hemlockread()
+    hemlockpair()
+    hemlocklinear()
+    hemlockweighted()
+    hemlockalign()
+    hemlockkern()
+    hemlockscale()
+    hemlockoracle()
+    hemlocktrial()
+    hemlockknot()
+    hemlockforce()
+    hemlockshadow()
+    hemlockcode()
+    hemlockpayment()
+    hemlockbudget()
+    hemlockbound()
     linnet()
     kestrel()
     sora()
