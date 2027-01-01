@@ -1,0 +1,26 @@
+\section{From repeated signatures to compatible cubes}\label{app:freesiapairs}
+
+Appendices~\ref{app:freesiapairs}--\ref{app:freesiacube}
+replace the wide complete grids in the fixed-tail argument
+by arrays with just two columns. Merely shrinking a complete
+grid would be invalid: the omitted letters of the actual boxes
+need not agree. We instead count grids on which they do agree,
+by fixing a table before selecting the first two entries.
+We count ordered draws with replacement throughout.
+Only later do we charge the draws with repeated axes.
+
+\begin{lemma}\label{lem:freesiapairs}
+For a word $x$ and a nonnegative integer cost $g$, put
+\[
+ P_g(x)=\sum_{i<j}g(x_i,x_j).
+\]
+If $x$ has more positions than there are possible signatures,
+and a pair with equal signatures costs at least one, then
+$P_g(x)\ge1$.
+\end{lemma}
+\begin{proof}
+A zero sum would make the signature list injective on
+positions: its first entry is absent from the tail, which
+is itself injective by induction. This contradicts the length
+bound. No distinctness of the letters is assumed.
+\end{proof}

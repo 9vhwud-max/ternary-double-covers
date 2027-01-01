@@ -1,0 +1,19 @@
+\section{Counting aligned arrays at fixed targets}\label{app:freesiawitness}
+
+\begin{lemma}\label{lem:freesiawitness}
+Let $T_r(y)$ be the number of ready words and $G_r(y)$
+the number of aligned binary arrays at $y$. A clean
+array with distinct entries forces a window counted by
+$H_r$ within its $2r$ positions. Moreover, writing
+$Q=Q_r(2)$, $C=C_r(2)$, for $d\ge1$ we have
+\[
+ d^{2r}\sum_y T_r(y)^Q\le (d^r)^Q C\sum_y G_r(y).
+\]
+\end{lemma}
+\begin{proof}
+For the first claim change only the indicated axes
+to the preceding target. For the second, sum
+Theorem~\ref{thm:freesiacube} over the windows.
+The count on the right still includes repeated and
+non-clean arrays.
+\end{proof}

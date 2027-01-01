@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[实际盒的二元阵列一致性定理](Ternary/FreesiaCubeCount.lean)**：先固定每个冲突词的一个实际见证，再用同色签名补回首行。[轴互异且洁净的两列一致就绪阵列可迫使同一个窗口有 $2^r$ 个互异标记](Ternary/FreesiaPaidCommon.lean)，无需假设整张大表同色。设 $H_r$ 为至少有 $2^r$ 个标记的窗口数，$M=2^dm$。[无条件权衡式](Ternary/FreesiaLimitUniform.lean)给出精确尾部代价。若 $dH_3=O(M)$（特别是每窗至多六个标记），[可取 $p=1752346656870$](Ternary/FreesiaGainSix.lean)，得到 $m=\Omega(2^d/d^{1-1/p})$。增益虽小，但常数与维数无关；尚未去掉稀疏尾条件。
+
 **[无条件渐近下界提高到 $51/2$](Ternary/LobeliaLimitBound.lean)**：对任意三元立方体精确双覆盖，$\liminf_{d\to\infty}d f(d)/2^d\ge51/2$，比 $177/7$ 提高 $3/14$。不限制重窗或缺失字母。[在同一个格子读取横向线的奇偶性](paper/lobeliaprofile.tex)，再将[三方向的共同计费](Ternary/LobeliaAcceptAll.lean)与[逐线平方恒等式](Ternary/LobeliaRebatePool.lean)结合。47 组剩余层长度由 Lean 内核而非外部求解器判定。另有[显式有限维不等式](paper/lobelialimit.tex)。这是 $2^d/d$ 阶的下界，还不是 $2^d$。
 
 **[正向覆盖的三分之二指数下界](Ternary/AsphodelCircuitryUniform.lean)**：若每个窗口至多有两个标记，且每条恰有三个亮点的四字母线都在星号处缺失，则 $27(2^{d+1}-m)_+^3\le 8d^2m^3$。当 $d\ge1$ 时，[直接得到](Ternary/AsphodelCircuitryExponent.lean) $m\ge 2^d/d^{2/3}$。证明利用[两个源窗共用同一实际第三盒](Ternary/AsphodelLedgeRestore.lean)，在一个目的窗中[排除两列同时出现在三行](Ternary/AsphodelPathsPairExcluded.lean)，再以[活跃列节省的费用](Ternary/AsphodelLabelsLocal.lean)吸收对角项。这两个附加条件尚未对任意覆盖去掉。
@@ -189,6 +191,162 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 逆线性价格迫使每档重窗达到正比例（[附录 BPC](paper/freesiaenvelope.tex)）
+
+用[长度条件转总质量条件](Ternary/FreesiaEnvelopeMass.lean)证明[任意固定门槛的强制重窗数](Ternary/FreesiaEnvelopeTail.lean)。
+
+## 逆线性尺度的费用消元（[附录 BPB](paper/freesiatailcost.tex)）
+
+用[费用归一化](Ternary/FreesiaTailCostPrice.lean)证明[独立提取重窗项](Ternary/FreesiaTailCostIsolate.lean)。
+
+## 八标记重窗的具体指数（[附录 BPA](paper/freesiagain.tex)）
+
+用[第三档精确指数](Ternary/FreesiaGainValues.lean)证明[至多六标记的下界](Ternary/FreesiaGainSix.lean)。
+
+## 固定重数尾条件下的长度下界（[附录 BOZ](paper/freesiaexact.tex)）
+
+用[约去指数公共因子](Ternary/FreesiaExactScale.lean)证明[标记数有界时的下界](Ternary/FreesiaExactCap.lean)。
+
+## 任意重数门槛的无条件权衡式（[附录 BOY](paper/freesialimit.tex)）
+
+用[两种情形合并](Ternary/FreesiaLimitUniform.lean)证明[消去总质量后的尾部系数](Ternary/FreesiaLimitCut.lean)。
+
+## 短缺量同五倍窗口总数的比较（[附录 BOX](paper/freesiaindex.tex)）
+
+用[重窗充足情形](Ternary/FreesiaIndexLarge.lean)证明[重窗较少时的五倍比较](Ternary/FreesiaIndexSmall.lean)。
+
+## 短缺量较小时的保底估计（[附录 BOW](paper/freesiabound.tex)）
+
+用[调色板费用正性](Ternary/FreesiaBoundPositive.lean)证明[两项外部费用的预留](Ternary/FreesiaBoundReserve.lean)。
+
+## 完整保留短缺量的无条件幂不等式（[附录 BOV](paper/freesiademand.tex)）
+
+用[短缺量幂估计](Ternary/FreesiaDemandResidual.lean)证明[窗口总数与总质量比较](Ternary/FreesiaDemandSize.lean)。
+
+## 两次取矩不再多出二次幂（[附录 BOU](paper/freesiatrim.tex)）
+
+用[标记支撑上的就绪词矩](Ternary/FreesiaTrimCount.lean)证明[只用两指数乘积的估计](Ternary/FreesiaTrimPower.lean)。
+
+## 扣除重窗后直接搬运短缺量（[附录 BOT](paper/freesiaslice.tex)）
+
+用[剩余直径矩](Ternary/FreesiaSliceShortfall.lean)证明[多轴切换到就绪词](Ternary/FreesiaSliceMove.lean)。
+
+## 重窗按个数而不是标记数收费（[附录 BOS](paper/freesiagate.tex)）
+
+用[逐重窗截断收费](Ternary/FreesiaGateClamp.lean)证明[全局请求分解](Ternary/FreesiaGateTotal.lean)。
+
+## 全部位置对同时分离带来的二倍改进（[附录 BOR](paper/freesiaspread.tex)）
+
+用[成对因子的约去](Ternary/FreesiaSpreadCancel.lean)证明[两倍请求数的直径上界](Ternary/FreesiaSpreadDistance.lean)。
+
+## 在同一实际列表累加所有分离盒对（[附录 BOQ](paper/freesiajoint.tex)）
+
+用[活跃方向的遗漏割](Ternary/FreesiaJointAxis.lean)证明[单窗联合直径界](Ternary/FreesiaJointWindow.lean)。
+
+## 非常数标号至少切开全部位置数减一对（[附录 BOP](paper/freesiacut.tex)）
+
+用[非平凡割的大小](Ternary/FreesiaCutEdges.lean)证明[位置对与方向求和交换](Ternary/FreesiaCutSum.lean)。
+
+## 两列阵列的就绪词矩上界（[附录 BOO](paper/freesiasupply.tex)）
+
+用[二元阵列总预算](Ternary/FreesiaSupplyTotal.lean)证明[就绪词的矩估计](Ternary/FreesiaSupplyCompare.lean)。
+
+## 三类收费覆盖所有一致阵列（[附录 BON](paper/freesiainvoice.tex)）
+
+用[重复、非洁净及重窗三分](Ternary/FreesiaInvoiceCharge.lean)证明[固定阵列的总费用](Ternary/FreesiaInvoiceTally.lean)。
+
+## 每个目的窗独立计阵列再求和（[附录 BOM](paper/freesiawitness.tex)）
+
+用[洁净面板实际支撑](Ternary/FreesiaWitnessForce.lean)证明[按窗口求和的阵列不等式](Ternary/FreesiaWitnessVolume.lean)。
+
+## 路径的基准位保证盒子互异（[附录 BOL](paper/freesiapaid.tex)）
+
+用[基准遗漏色判别](Ternary/FreesiaPaidSeparate.lean)证明[实际盒注入同一标记列表](Ternary/FreesiaPaidCommon.lean)。
+
+## 构造单个共同目标窗口（[附录 BOK](paper/freesiachoose.tex)）
+
+用[三色解码](Ternary/FreesiaChooseDecode.lean)证明[所有路径共用的目标赋值](Ternary/FreesiaChooseSelect.lean)。
+
+## 每个词只选一次实际冲突盒（[附录 BOJ](paper/freesiasame.tex)）
+
+用[按词选定实际冲突盒](Ternary/FreesiaSameRecord.lean)证明[避点颜色同步](Ternary/FreesiaSameRead.lean)。
+
+## 用一个比特编码非基准遗漏色（[附录 BOI](paper/freesiabinary.tex)）
+
+用[遗漏色二进制编码](Ternary/FreesiaBinaryColour.lean)证明[二元路径互异性](Ternary/FreesiaBinaryWords.lean)。
+
+## 有限关系的一致二元阵列定量定理（[附录 BOH](paper/freesiacube.tex)）
+
+用[一致二元阵列计数](Ternary/FreesiaCubeCount.lean)证明[前三个精确指数](Ternary/FreesiaCubeSmall.lean)。
+
+## 颜色类型变化的全高度归纳（[附录 BOG](paper/freesiapower.tex)）
+
+用[向量颜色的递推步骤](Ternary/FreesiaPowerRecursion.lean)证明[任意高度的归纳定理](Ternary/FreesiaPowerBase.lean)。
+
+## 两次归一化的精确消元（[附录 BOF](paper/freesiaquotient.tex)）
+
+用[首项词总量约去](Ternary/FreesiaQuotientRow.lean)证明[尾词总量约去](Ternary/FreesiaQuotientTail.lean)。
+
+## 只在真实抽样列表上取矩（[附录 BOE](paper/freesiamix.tex)）
+
+用[抽样支撑上的矩估计](Ternary/FreesiaMixSupport.lean)证明[平均补全费用界](Ternary/FreesiaMixAverage.lean)。
+
+## 允许不同首项词选择不同颜色类（[附录 BOD](paper/freesiatail.tex)）
+
+用[限制损失的乘幂](Ternary/FreesiaTailLift.lean)证明[固定首项词的归纳估计](Ternary/FreesiaTailApply.lean)。
+
+## 颜色数变化时的指数递推（[附录 BOC](paper/freesiarank.tex)）
+
+用[调色板递推](Ternary/FreesiaRankWeight.lean)证明[最后一行免除表损失](Ternary/FreesiaRankDiscount.lean)。
+
+## 先求首项位置对和再消元（[附录 BOB](paper/freesiacount.tex)）
+
+用[首行求和](Ternary/FreesiaCountFactor.lean)证明[消去辅助首项词的恒等式](Ternary/FreesiaCountSum.lean)。
+
+## 每个成功尾阵列有一对可补首项（[附录 BOA](paper/freesiamatched.tex)）
+
+用[匹配首项的位置对](Ternary/FreesiaMatchedPayment.lean)证明[全部尾阵列的收费上界](Ternary/FreesiaMatchedAggregate.lean)。
+
+## 补回一行保持一致性（[附录 BNZ](paper/freesiaattach.tex)）
+
+用[两类避点比较](Ternary/FreesiaAttachOff.lean)证明[补回整行后的联合支撑条件](Ternary/FreesiaAttachRestore.lean)。
+
+## 签名相同的两个首项可以合用（[附录 BNY](paper/freesiatwins.tex)）
+
+用[两个可选首项](Ternary/FreesiaTwinsHead.lean)证明[跨首项避点一致性](Ternary/FreesiaTwinsTail.lean)。
+
+## 尾部签名只随顶点数增长（[附录 BNX](paper/freesiarecord.tex)）
+
+用[避点路径](Ternary/FreesiaRecordDefault.lean)证明[每个尾位置一位的短签名](Ternary/FreesiaRecordSignature.lean)。
+
+## 把各首项的尾部颜色打包（[附录 BNW](paper/freesiavector.tex)）
+
+用[积颜色表](Ternary/FreesiaVectorPack.lean)证明[所有首项的同步一致性](Ternary/FreesiaVectorUnpack.lean)。
+
+## 先固定首项表再选两个首项（[附录 BNV](paper/freesiatable.tex)）
+
+用[有序首项表](Ternary/FreesiaTableEntries.lean)证明[所有尾词共用的子关系](Ternary/FreesiaTableCut.lean)。
+
+## 保留一个最大颜色类（[附录 BNU](paper/freesiamajority.tex)）
+
+用[按色求和](Ternary/FreesiaMajorityBudget.lean)证明[最大颜色类的下界](Ternary/FreesiaMajoritySelect.lean)。
+
+## 只对没有选中顶点的路径比较颜色（[附录 BNT](paper/freesiapaint.tex)）
+
+用[向量标签投影](Ternary/FreesiaPaintPalette.lean)证明[空阵列与避点一致性约定](Ternary/FreesiaPaintAligned.lean)。
+
+## 多个首项共同接受的尾词（[附录 BNS](paper/freesiadraw.tex)）
+
+用[首项选择数](Ternary/FreesiaDrawExtend.lean)证明[共同纤维矩不等式](Ternary/FreesiaDrawMoment.lean)。
+
+## 有放回抽样的双位置系数（[附录 BNR](paper/freesiascale.tex)）
+
+用[单个指定位置计数](Ternary/FreesiaScaleFirst.lean)证明[双位置精确系数](Ternary/FreesiaScaleSecond.lean)。
+
+## 重复签名给出一对位置（[附录 BNQ](paper/freesiapairs.tex)）
+
+用[前向位置对和](Ternary/FreesiaPairsForward.lean)证明[重复签名判据](Ternary/FreesiaPairsPigeonhole.lean)。
 
 ## 无条件渐近系数达到二十五点五（[附录 BNP](paper/lobelialimit.tex)）
 
@@ -8255,7 +8413,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23023 个声明的公理依赖。18965 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1034 个仅用 `propext` 和 `Quot.sound`，433 个仅用 `propext` 和 `Classical.choice`，1731 个仅用 `propext`，21 个仅用 `Quot.sound`，839 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23129 个声明的公理依赖。19038 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1041 个仅用 `propext` 和 `Quot.sound`，442 个仅用 `propext` 和 `Classical.choice`，1744 个仅用 `propext`，21 个仅用 `Quot.sound`，843 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8282,6 +8440,84 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BPC](paper/freesiaenvelope.tex) uses [the length-to-mass conversion](Ternary/FreesiaEnvelopeMass.lean) to establish [forced multiplicity counts](Ternary/FreesiaEnvelopeTail.lean).
+
+[Appendix BPB](paper/freesiatailcost.tex) uses [normalization of the price](Ternary/FreesiaTailCostPrice.lean) to establish [isolation of the high-window term](Ternary/FreesiaTailCostIsolate.lean).
+
+[Appendix BPA](paper/freesiagain.tex) uses [the exact third power](Ternary/FreesiaGainValues.lean) to establish [the six-mark result](Ternary/FreesiaGainSix.lean).
+
+[Appendix BOZ](paper/freesiaexact.tex) uses [rescaling to lengths](Ternary/FreesiaExactScale.lean) to establish [the bounded-mark corollary](Ternary/FreesiaExactCap.lean).
+
+[Appendix BOY](paper/freesialimit.tex) uses [the two cases together](Ternary/FreesiaLimitUniform.lean) to establish [the tail coefficient after cancellation](Ternary/FreesiaLimitCut.lean).
+
+[Appendix BOX](paper/freesiaindex.tex) uses [the ample-tail case](Ternary/FreesiaIndexLarge.lean) to establish [the small-tail comparison](Ternary/FreesiaIndexSmall.lean).
+
+[Appendix BOW](paper/freesiabound.tex) uses [positive palette costs](Ternary/FreesiaBoundPositive.lean) to establish [a reserve covering both discarded terms](Ternary/FreesiaBoundReserve.lean).
+
+[Appendix BOV](paper/freesiademand.tex) uses [the residual power estimate](Ternary/FreesiaDemandResidual.lean) to establish [the elementary mass comparison](Ternary/FreesiaDemandSize.lean).
+
+[Appendix BOU](paper/freesiatrim.tex) uses [the supported ticket moment](Ternary/FreesiaTrimCount.lean) to establish [a product rather than twice the product of powers](Ternary/FreesiaTrimPower.lean).
+
+[Appendix BOT](paper/freesiaslice.tex) uses [the residual diameter moment](Ternary/FreesiaSliceShortfall.lean) to establish [transport to ready words](Ternary/FreesiaSliceMove.lean).
+
+[Appendix BOS](paper/freesiagate.tex) uses [one capped charge per high window](Ternary/FreesiaGateClamp.lean) to establish [the global request split](Ternary/FreesiaGateTotal.lean).
+
+[Appendix BOR](paper/freesiaspread.tex) uses [cancellation of the pair factor](Ternary/FreesiaSpreadCancel.lean) to establish [twice the request bound](Ternary/FreesiaSpreadDistance.lean).
+
+[Appendix BOQ](paper/freesiajoint.tex) uses [the active-direction cut](Ternary/FreesiaJointAxis.lean) to establish [one joint diameter bound](Ternary/FreesiaJointWindow.lean).
+
+[Appendix BOP](paper/freesiacut.tex) uses [a nonconstant cut](Ternary/FreesiaCutEdges.lean) to establish [exchange of position and direction sums](Ternary/FreesiaCutSum.lean).
+
+[Appendix BOO](paper/freesiasupply.tex) uses [the binary-array budget](Ternary/FreesiaSupplyTotal.lean) to establish [the ticket moment inequality](Ternary/FreesiaSupplyCompare.lean).
+
+[Appendix BON](paper/freesiainvoice.tex) uses [the repeat, dirt and high-window split](Ternary/FreesiaInvoiceCharge.lean) to establish [its sum over base windows](Ternary/FreesiaInvoiceTally.lean).
+
+[Appendix BOM](paper/freesiawitness.tex) uses [the clean-panel witness](Ternary/FreesiaWitnessForce.lean) to establish [the summed cube inequality](Ternary/FreesiaWitnessVolume.lean).
+
+[Appendix BOL](paper/freesiapaid.tex) uses [the base-letter test](Ternary/FreesiaPaidSeparate.lean) to establish [injection into one marked list](Ternary/FreesiaPaidCommon.lean).
+
+[Appendix BOK](paper/freesiachoose.tex) uses [the ternary decoder](Ternary/FreesiaChooseDecode.lean) to establish [a simultaneous choice on all paths](Ternary/FreesiaChooseSelect.lean).
+
+[Appendix BOJ](paper/freesiasame.tex) uses [one conflict witness per word](Ternary/FreesiaSameRecord.lean) to establish [a shared off-path bit](Ternary/FreesiaSameRead.lean).
+
+[Appendix BOI](paper/freesiabinary.tex) uses [binary encoding of an omission](Ternary/FreesiaBinaryColour.lean) to establish [distinct binary paths](Ternary/FreesiaBinaryWords.lean).
+
+[Appendix BOH](paper/freesiacube.tex) uses [aligned cube supersaturation](Ternary/FreesiaCubeCount.lean) to establish [the first exact exponents](Ternary/FreesiaCubeSmall.lean).
+
+[Appendix BOG](paper/freesiapower.tex) uses [one step with vector colours](Ternary/FreesiaPowerRecursion.lean) to establish [the all-height induction](Ternary/FreesiaPowerBase.lean).
+
+[Appendix BOF](paper/freesiaquotient.tex) uses [cancellation of the word count](Ternary/FreesiaQuotientRow.lean) to establish [cancellation of the tail count](Ternary/FreesiaQuotientTail.lean).
+
+[Appendix BOE](paper/freesiamix.tex) uses [the restricted moment inequality](Ternary/FreesiaMixSupport.lean) to establish [the averaged charge](Ternary/FreesiaMixAverage.lean).
+
+[Appendix BOD](paper/freesiatail.tex) uses [the loss in a power](Ternary/FreesiaTailLift.lean) to establish [a pointwise inductive estimate](Ternary/FreesiaTailApply.lean).
+
+[Appendix BOC](paper/freesiarank.tex) uses [the palette recurrence](Ternary/FreesiaRankWeight.lean) to establish [the lossless last row](Ternary/FreesiaRankDiscount.lean).
+
+[Appendix BOB](paper/freesiacount.tex) uses [the first row sum](Ternary/FreesiaCountFactor.lean) to establish [elimination of the leading word](Ternary/FreesiaCountSum.lean).
+
+[Appendix BOA](paper/freesiamatched.tex) uses [a completion charge](Ternary/FreesiaMatchedPayment.lean) to establish [the bound summed over tails](Ternary/FreesiaMatchedAggregate.lean).
+
+[Appendix BNZ](paper/freesiaattach.tex) uses [the two omission cases](Ternary/FreesiaAttachOff.lean) to establish [restoration of a whole row](Ternary/FreesiaAttachRestore.lean).
+
+[Appendix BNY](paper/freesiatwins.tex) uses [the two possible heads](Ternary/FreesiaTwinsHead.lean) to establish [agreement across heads](Ternary/FreesiaTwinsTail.lean).
+
+[Appendix BNX](paper/freesiarecord.tex) uses [an avoiding path](Ternary/FreesiaRecordDefault.lean) to establish [a short signature](Ternary/FreesiaRecordSignature.lean).
+
+[Appendix BNW](paper/freesiavector.tex) uses [the product palette](Ternary/FreesiaVectorPack.lean) to establish [simultaneous agreement for every head](Ternary/FreesiaVectorUnpack.lean).
+
+[Appendix BNV](paper/freesiatable.tex) uses [the head table](Ternary/FreesiaTableEntries.lean) to establish [one common subrelation](Ternary/FreesiaTableCut.lean).
+
+[Appendix BNU](paper/freesiamajority.tex) uses [the sum over colours](Ternary/FreesiaMajorityBudget.lean) to establish [a largest class](Ternary/FreesiaMajoritySelect.lean).
+
+[Appendix BNT](paper/freesiapaint.tex) uses [vector labels](Ternary/FreesiaPaintPalette.lean) to establish [the omitted-vertex convention](Ternary/FreesiaPaintAligned.lean).
+
+[Appendix BNS](paper/freesiadraw.tex) uses [the leading-entry count](Ternary/FreesiaDrawExtend.lean) to establish [the common-fibre moment](Ternary/FreesiaDrawMoment.lean).
+
+[Appendix BNR](paper/freesiascale.tex) uses [a single marked draw](Ternary/FreesiaScaleFirst.lean) to establish [the exact pair factor](Ternary/FreesiaScaleSecond.lean).
+
+[Appendix BNQ](paper/freesiapairs.tex) uses [a positional pair count](Ternary/FreesiaPairsForward.lean) to establish [the signature test](Ternary/FreesiaPairsPigeonhole.lean).
 
 [Appendix BNP](paper/lobelialimit.tex) uses [explicit finite inequality](Ternary/LobeliaLimitTransfer.lean) to establish [unrestricted rational limit](Ternary/LobeliaLimitBound.lean).
 

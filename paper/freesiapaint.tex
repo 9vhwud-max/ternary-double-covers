@@ -1,0 +1,20 @@
+\section{Agreement on omitted vertices}\label{app:freesiapaint}
+
+\begin{lemma}\label{lem:freesiapaint}
+Let $A$ have $r$ binary rows (ordered pairs). Its paths
+choose one entry per row. Call $A$ aligned for $(P,f)$ if
+all paths satisfy $P$ and, at each entry $b$ of $A$,
+\[
+  b\notin t,\ b\notin u
+  \quad\Longrightarrow\quad f(t,b)=f(u,b)
+\]
+for any two paths $t,u$. At $r=0$ this just means
+$P(\varnothing)$. A list of $j$ labels from a palette of
+size $c$ takes at most $c^j$ values.
+\end{lemma}
+\begin{proof}
+The empty array has one empty path. For the label count,
+map the positions to an ordered word over the palette.
+Equality of two such words implies equality at every
+position, including all occurrences of each repeated entry.
+\end{proof}

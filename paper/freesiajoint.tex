@@ -1,0 +1,18 @@
+\section{All separating pairs in one marked list}\label{app:freesiajoint}
+
+\begin{lemma}\label{lem:freesiajoint}
+At a window write $N$ for its mark count, $A$ for its
+number of requested directions, and $D$ for the largest
+number of requested directions on which two marks have
+different omissions (zero for an empty list). Then
+\[
+                         NA\le\binom N2D+A .
+\]
+\end{lemma}
+\begin{proof}
+At each requested direction a mark with opposite
+omission exists by the odd-tag test. Thus the cut of
+the marked list is nonconstant. Count at least $N-1$
+pairs per request, and at most $D$ requests per pair.
+The empty list has no requests.
+\end{proof}

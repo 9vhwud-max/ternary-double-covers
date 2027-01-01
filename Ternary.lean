@@ -1802,10 +1802,88 @@ import Ternary.LobeliaMoneyFour
 import Ternary.LobeliaCylinderAt
 import Ternary.LobeliaCompleteCertificate
 import Ternary.LobeliaLimitBound
+import Ternary.FreesiaPairsPigeonhole
+import Ternary.FreesiaScaleSecond
+import Ternary.FreesiaDrawMoment
+import Ternary.FreesiaPaintAligned
+import Ternary.FreesiaMajoritySelect
+import Ternary.FreesiaTableCut
+import Ternary.FreesiaVectorUnpack
+import Ternary.FreesiaRecordSignature
+import Ternary.FreesiaTwinsTail
+import Ternary.FreesiaAttachRestore
+import Ternary.FreesiaMatchedAggregate
+import Ternary.FreesiaCountSum
+import Ternary.FreesiaRankDiscount
+import Ternary.FreesiaTailApply
+import Ternary.FreesiaMixAverage
+import Ternary.FreesiaQuotientTail
+import Ternary.FreesiaPowerBase
+import Ternary.FreesiaCubeSmall
+import Ternary.FreesiaBinaryWords
+import Ternary.FreesiaSameRead
+import Ternary.FreesiaChooseSelect
+import Ternary.FreesiaPaidCommon
+import Ternary.FreesiaWitnessVolume
+import Ternary.FreesiaInvoiceTally
+import Ternary.FreesiaSupplyCompare
+import Ternary.FreesiaCutSum
+import Ternary.FreesiaJointWindow
+import Ternary.FreesiaSpreadDistance
+import Ternary.FreesiaGateTotal
+import Ternary.FreesiaSliceMove
+import Ternary.FreesiaTrimPower
+import Ternary.FreesiaDemandSize
+import Ternary.FreesiaBoundReserve
+import Ternary.FreesiaIndexSmall
+import Ternary.FreesiaLimitCut
+import Ternary.FreesiaExactCap
+import Ternary.FreesiaGainSix
+import Ternary.FreesiaTailCostIsolate
+import Ternary.FreesiaEnvelopeTail
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.FreesiaEnvelope.forced`: inverse-linear normalization and threshold
+* `Ternary.FreesiaTailCost.isolate`: threshold for absorbing half the left side
+* `Ternary.FreesiaGain.six`: explicit power at eight marks
+* `Ternary.FreesiaExact.capped`: rescaling both powers
+* `Ternary.FreesiaLimit.limited`: uniform multiplicity coefficient
+* `Ternary.FreesiaIndex.short_tail`: comparison at the two endpoints
+* `Ternary.FreesiaBound.reserve`: positivity and the two-term reserve
+* `Ternary.FreesiaDemand.cover_mass`: the elementary mass comparison
+* `Ternary.FreesiaTrim.pay_power`: clearing the two moments
+* `Ternary.FreesiaSlice.transfer`: diameter moment on a counted support
+* `Ternary.FreesiaGate.total_clamp`: finite high and low degree split
+* `Ternary.FreesiaSpread.even_gate`: cut cancellation and the even gate
+* `Ternary.FreesiaJoint.window_cut`: joint cuts in all short binary tables
+* `Ternary.FreesiaCut.cap_pairs`: minimum nonconstant cut on three colours
+* `Ternary.FreesiaSupply.account`: flattening binary rows and the six-axis fee
+* `Ternary.FreesiaInvoice.expense`: panel resampling multiplicities
+* `Ternary.FreesiaWitness.mass_grid`: summed one-row equality
+* `Ternary.FreesiaPaid.simultaneous`: distinct actual omission profiles
+* `Ternary.FreesiaChoose.select_all`: simultaneous acceptance on four axes
+* `Ternary.FreesiaSame.consistent`: one shared bit at each excluded position
+* `Ternary.FreesiaBinary.simple_paths`: ternary decoder and binary paths
+* `Ternary.FreesiaCube.first_values`: closed exponents and all two-letter relations with one colour
+* `Ternary.FreesiaPower.every_row`: normalization with changing palette
+* `Ternary.FreesiaQuotient.remove_tail`: both normalizers
+* `Ternary.FreesiaMix.mixed`: finite support power means
+* `Ternary.FreesiaTail.apply_tail`: lifting a table cost to a power
+* `Ternary.FreesiaRank.row_one`: last-row discount and two-row cost
+* `Ternary.FreesiaCount.charges_sum`: total completion charge
+* `Ternary.FreesiaMatched.charge_bound`: completion multiplicities for small signature alphabets
+* `Ternary.FreesiaAttach.restore`: overlapping head and tail alphabets
+* `Ternary.FreesiaTwins.by_record`: two-head alternatives
+* `Ternary.FreesiaRecord.read_off`: avoiding paths including the default case
+* `Ternary.FreesiaVector.unpack`: projection of finite colour words
+* `Ternary.FreesiaTable.freeze`: ordered tables on repeated heads
+* `Ternary.FreesiaMajority.choose_class`: largest fibres with duplicate colours
+* `Ternary.FreesiaPaint.aligned_nil`: empty paths and repeated entries
+* `Ternary.FreesiaDraw.common_empty`: all ternary relations on two letters
+* `Ternary.FreesiaScale.two_draws`: exact multiplicity for asymmetric costs
+* `Ternary.FreesiaPairs.constant_pair`: pair counts on words with repetitions
 * `Ternary.LobeliaLimit.comparison`: exact rational improvement and explicit finite margin
 * `Ternary.LobeliaComplete.line_certificate`: doubling and cancellation of the positive squared length
 * `Ternary.LobeliaCylinder.at_position`: pointwise summation with fixed transverse data

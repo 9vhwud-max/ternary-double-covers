@@ -1,0 +1,16 @@
+\section{One signature entry per tail vertex}\label{app:freesiarecord}
+
+\begin{lemma}\label{lem:freesiarecord}
+For each tail entry $b$ choose a path $t_b$ avoiding $b$
+if one exists, and use the empty word otherwise.
+The signature of $a$ is the word of values $f(at_b,b)$
+indexed by the $2k$ tail positions. There are at most
+$c^{2k}$ signatures. On an aligned tail each required
+off-path value is exactly the corresponding entry.
+\end{lemma}
+\begin{proof}
+If a path $t$ avoids $b$, a valid $t_b$ exists. Apply
+the preceding projection to $t$ and $t_b$. If none exists
+there is no comparison to make, and the default still lies
+in the palette.
+\end{proof}

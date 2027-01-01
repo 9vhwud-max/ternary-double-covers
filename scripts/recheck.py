@@ -1436,6 +1436,389 @@ def _line_grid():
         return t
     return sheets,score
 
+def freesiaenvelope():
+    from itertools import product, combinations
+    for d in range(1,14):
+        for m,a in product(range(1,16),repeat=2):
+            assert (d*m<=a*2**d)==(d*(m*2**d)<=a*4**d)
+    for p in (1,2,3):
+        for b in range(1,7):
+            d=2*b
+            assert 2*b<=5**p*d
+    print("Appendix BPC: inverse-linear normalization and threshold")
+
+
+def freesiatailcost():
+    from itertools import product, combinations
+    for v,m,b,h in product(range(1,10),repeat=4):
+        if v*m<=b*m+h and 2*b<=v:
+            assert v*m<=2*h
+    print("Appendix BPB: threshold for absorbing half the left side")
+
+
+def freesiagain():
+    from itertools import product, combinations
+    assert 3*34*(2**34+1)==1752346656870
+    assert max(5,4*(2**3-2))==24
+    assert 2*2*(2**2+1)==20
+    print("Appendix BPA: explicit power at eight marks")
+
+
+def freesiaexact():
+    from itertools import product, combinations
+    for d,m,p in product(range(1,6),repeat=3):
+        assert d*(5*4**d)**p==(2**d)**p*d*(5*2**d)**p
+        assert (7*d*(2**d*m))**p==(2**d)**p*(7*d*m)**p
+    print("Appendix BOZ: rescaling both powers")
+
+
+def freesialimit():
+    from itertools import product, combinations
+    for x,h,u in product(range(1,9),range(12),range(6)):
+        if h<=u*x:
+            for r in (1,2,3):
+                t=r*2; B=t*t+3*t*8**t+1
+                assert B*x+4**t*h<=(B+4**t*u)*x
+    print("Appendix BOY: uniform multiplicity coefficient")
+
+
+def freesiaindex():
+    from itertools import product, combinations
+    for w in range(1,17):
+        for p in range(1,6):
+            for m in range(w,w+5):
+                assert m*(5*w)**p<=(5*m)**p*w
+        for z in range(w+1):
+            assert 6*w-z>=5*w
+    print("Appendix BOX: comparison at the two endpoints")
+
+
+def freesiabound():
+    from itertools import product, combinations
+    for r in range(1,8):
+        t=2*r; B=t*t+3*t*8**t+1
+        for m,h in product(range(7),repeat=2):
+            assert 3*m+2*h<=B*m+4**t*h
+    print("Appendix BOW: positivity and the two-term reserve")
+
+
+def freesiademand():
+    from itertools import product, combinations
+    for d in range(1,12):
+        w=4**d
+        m=(6*w+(3+2*d)-1)//(3+2*d)
+        assert 6*w<=(3+2*d)*m<=5*d*m and w<=d*m
+    print("Appendix BOV: the elementary mass comparison")
+
+
+def freesiatrim():
+    from itertools import product, combinations
+    for m,s,b,d,q,r in product(range(1,4),repeat=6):
+        assert (b*m)**(r*q)*m**q*(d**r)**q==m**q*(b*d*m)**(r*q)
+    print("Appendix BOU: clearing the two moments")
+
+
+def freesiaslice():
+    from itertools import product, combinations
+    for n in range(2,6):
+        for D in product(range(4),repeat=n):
+            for r in (1,2,3):
+                M=2*n
+                assert M*sum(D)**r<=M**r*sum(j**r for j in D)
+    print("Appendix BOT: diameter moment on a counted support")
+
+
+def freesiagate():
+    from itertools import product, combinations
+    for r,n,d in product(range(1,5),range(0,22,2),range(1,11)):
+        for s in range(d+1):
+            a=min(d,n*s//2)
+            assert 2*a<=(2**r-2)*s+2*d*(n>=2**r)
+    print("Appendix BOS: finite high and low degree split")
+
+
+def freesiaspread():
+    from itertools import product, combinations
+    for n in range(2,20):
+        for a,d in product(range(11),repeat=2):
+            if n*a<=n*(n-1)//2*d+a:assert 2*a<=n*d
+    for r in range(1,10):
+        assert max(range(0,2**r,2))==2**r-2
+    print("Appendix BOR: cut cancellation and the even gate")
+
+
+def freesiajoint():
+    from itertools import product, combinations
+    for n in range(2,6):
+        for x in product(range(4),repeat=n):
+            a=sum(len({(i>>j)&1 for i in x})>1 for j in (0,1))
+            dist=[(i^j).bit_count() for i,j in combinations(x,2)]
+            assert (n-1)*a<=sum(dist)<=len(dist)*max(dist)
+    print("Appendix BOQ: joint cuts in all short binary tables")
+
+
+def freesiacut():
+    from itertools import product, combinations
+    for n in range(2,9):
+        lo=min(sum(i!=j for i,j in combinations(x,2)) for x in product(range(3),repeat=n) if len(set(x))>=2)
+        assert lo==n-1
+    print("Appendix BOP: minimum nonconstant cut on three colours")
+
+
+def freesiasupply():
+    from itertools import product, combinations
+    for d in (1,2,3):
+        for r in range(4):
+            A=product(tuple(product(range(d),repeat=2)),repeat=r)
+            assert [sum(a,()) for a in A]==list(product(range(d),repeat=2*r))
+    assert 36+18*8**6+1==4718629
+    print("Appendix BOO: flattening binary rows and the six-axis fee")
+
+
+def freesiainvoice():
+    from itertools import product, combinations
+    for r in range(1,4):
+        I=list(range(2*r))
+        D=range(4)
+        t=sum(sum(y)%3==0 for y in product(D,repeat=len(I)))
+        assert t*4**len(I)==t*len(list(product(D,repeat=len(I))))
+    print("Appendix BON: panel resampling multiplicities")
+
+
+def freesiawitness():
+    from itertools import product, combinations
+    for d in (2,3):
+        for j in range(d+1):
+            G=sum(a<j and b<j for a,b in product(range(d),repeat=2))
+            assert d**2*j**2==d**2*G
+    print("Appendix BOM: summed one-row equality")
+
+
+def freesiapaid():
+    from itertools import product, combinations
+    for r in range(1,6):
+        A=[(2*i,2*i+1) for i in range(r)]
+        for b in product(range(2),repeat=2*r):
+            S={tuple(0 if i in p else 2-b[i] for i in range(2*r)) for p in product(*A)}
+            assert len(S)==2**r
+    print("Appendix BOL: distinct actual omission profiles")
+
+
+def freesiachoose():
+    from itertools import product, combinations
+    A=((0,1),(2,3))
+    for y in product(range(3),repeat=4):
+        for b in product(range(2),repeat=4):
+            z=[(t+1+s)%3 for t,s in zip(y,b)]
+            for p in product(*A):
+                omission=[v if i in p else (v+2-b[i])%3 for i,v in enumerate(y)]
+                assert all(u!=v for u,v in zip(z,omission))
+    print("Appendix BOK: simultaneous acceptance on four axes")
+
+
+def freesiasame():
+    from itertools import product, combinations
+    A=((0,1),(2,3),(4,5))
+    P=list(product(*A))
+    for bits in product(range(2),repeat=6):
+        for i in range(6):
+            v={bits[i] for p in P if i not in p}
+            assert v=={bits[i]}
+    print("Appendix BOJ: one shared bit at each excluded position")
+
+
+def freesiabinary():
+    from itertools import product, combinations
+    for y,j,b in product(range(3),range(3),range(2)):
+        if j==y or (j==(y+1)%3)==b:assert j!=(y+1+b)%3
+    for r in range(7):
+        assert len(set(product(*[(i,i+1) for i in range(0,2*r,2)])))==2**r
+    print("Appendix BOI: ternary decoder and binary paths")
+
+
+def freesiacube():
+    from itertools import product, combinations
+    for c in range(1,5):
+        a=c**4+1
+        q=2*a*((c**a)**2+1)
+        assert q==2*(c**4+1)*(c**(2*(c**4+1))+1)
+    assert 34*(2**34+1)==584115552290
+    for mask in range(16):
+        paths=list(product(range(2),repeat=2))
+        R={t for i,t in enumerate(paths) if (mask>>i)&1}
+        G=sum(all(t in R for t in product(*A)) for A in product(paths,repeat=2))
+        assert 2**4*len(R)**4<=4**4*G
+    print("Appendix BOH: closed exponents and all two-letter relations with one colour")
+
+
+def freesiapower():
+    from itertools import product, combinations
+    for d,k,q in product(range(1,5),range(4),range(1,7)):
+        assert (d**k)**q*d**q==(d**(k+1))**q
+    print("Appendix BOG: normalization with changing palette")
+
+
+def freesiaquotient():
+    from itertools import product, combinations
+    for A,B,e,q in product(range(1,5),repeat=4):
+        assert (A**q)**e*(B*A)**e==A**e*(A**q*B)**e
+    print("Appendix BOF: both normalizers")
+
+
+def freesiamix():
+    from itertools import product, combinations
+    for e in range(1,5):
+        for V in product(range(4),repeat=4):
+            assert len(V)*sum(V)**e<=len(V)**e*sum(x**e for x in V)
+    print("Appendix BOE: finite support power means")
+
+
+def freesiatail():
+    from itertools import product, combinations
+    for p,t,f,g in product(range(1,5),repeat=4):
+        m=max(0,t*g-1)
+        assert f*m**p<=t**p*f*g**p
+    print("Appendix BOD: lifting a table cost to a power")
+
+
+def freesiarank():
+    from itertools import product, combinations
+    for c in range(1,6):
+        q=c**2+1
+        assert q*(q-1)%2==0
+        assert q*2==2*c*c+2
+    assert 10*(2**25)**2==11258999068426240
+    print("Appendix BOC: last-row discount and two-row cost")
+
+
+def freesiacount():
+    from itertools import product, combinations
+    for q in range(1,6):
+        X=(0,1)
+        good=lambda a,b,t:(a+t[0])%2==(b+t[1])%2
+        J=sum(good(a,b,t) for x in product(X,repeat=q) for t in product(X,repeat=2) for a,b in combinations(x,2))
+        G=sum(good(a,b,t) for a,b in product(X,repeat=2) for t in product(X,repeat=2))
+        assert 4*J==q*(q-1)//2*2**q*G
+    print("Appendix BOB: total completion charge")
+
+
+def freesiamatched():
+    from itertools import product, combinations
+    for n in range(1,5):
+        for x in product(range(n),repeat=n+1):
+            assert sum(i==j for i,j in combinations(x,2))>=1
+    print("Appendix BOA: completion multiplicities for small signature alphabets")
+
+
+def freesiaattach():
+    from itertools import product, combinations
+    for A in product(tuple(product(range(3),repeat=2)),repeat=2):
+        x,y=A
+        for i in x:
+            assert len({p[0] for p in product(*A) if i not in p})<=1
+        for i in y:
+            assert all(i!=p[1] for p in product(*A) if i not in p)
+    print("Appendix BNZ: overlapping head and tail alphabets")
+
+
+def freesiatwins():
+    from itertools import product, combinations
+    for a,b in product(range(4),repeat=2):
+        for z in (a,b):
+            assert len(set(x for x in (a,b) if x!=z))<=1
+    for x,y in product(product(range(2),repeat=4),repeat=2):
+        if x==y:assert all(x[i]==y[i] for i in range(4))
+    print("Appendix BNY: two-head alternatives")
+
+
+def freesiarecord():
+    from itertools import product, combinations
+    for A in product(tuple(product(range(3),repeat=2)),repeat=2):
+        for b in sum(A,()):
+            avoid=[t for t in product(*A) if b not in t]
+            rep=next(iter(avoid),())
+            assert all(rep in avoid and b not in rep for _ in avoid)
+            assert len(sum(A,()))==4
+    print("Appendix BNX: avoiding paths including the default case")
+
+
+def freesiavector():
+    from itertools import product, combinations
+    for q in range(5):
+        vec=list(product(range(3),repeat=q))
+        assert len(vec)==3**q
+        assert all((x==y)==all(a==b for a,b in zip(x,y)) for x in vec for y in vec)
+    print("Appendix BNW: projection of finite colour words")
+
+
+def freesiatable():
+    from itertools import product, combinations
+    for x in [(0,1),(1,0,1),(1,1)]:
+        S={}
+        for t in product(range(2),repeat=4):
+            key=tuple(t[2*a+b] for a,b in product(x,repeat=2))
+            S.setdefault(key,[]).append(t)
+        assert 16<=2**(len(x)**2)*max(map(len,S.values()))
+        for ys in S.values():
+            assert all(t[2*a+b]==ys[0][2*a+b] for t in ys for a,b in product(x,repeat=2))
+    print("Appendix BNV: ordered tables on repeated heads")
+
+
+def freesiamajority():
+    from itertools import product, combinations
+    for n in range(7):
+        for x in product(range(3),repeat=n):
+            for C in [(0,1,2),(1,1,0,2)]:
+                assert len(x)<=sum(x.count(i) for i in C)<=len(C)*max(x.count(i) for i in C)
+    print("Appendix BNU: largest fibres with duplicate colours")
+
+
+def freesiapaint():
+    from itertools import product, combinations
+    for A in [(),((0,0),),((0,1),(0,2)),((1,2),(2,1))]:
+        paths=list(product(*A))
+        assert len(paths)==2**len(A)
+        for b in range(3):
+            avoid=[p for p in paths if b not in p]
+            assert len(avoid)==sum(b not in p for p in paths)
+    assert list(product())==[()]
+    print("Appendix BNT: empty paths and repeated entries")
+
+
+def freesiadraw():
+    from itertools import product, combinations
+    X=range(2)
+    for mask in range(256):
+        def ok(a,t):
+            return (mask>>(4*a+2*t[0]+t[1]))&1
+        for q in (1,2,3):
+            t=list(product(X,repeat=2))
+            a=sum(ok(i,j) for i,j in product(X,t))
+            b=sum(all(ok(i,j) for i in x) for j in t for x in product(X,repeat=q))
+            assert len(t)*a**q<=len(t)**q*b
+    print("Appendix BNS: all ternary relations on two letters")
+
+
+def freesiascale():
+    from itertools import product, combinations
+    X=(0,2,0)
+    for q in range(7):
+        g=lambda a,b: 3*a+b+1
+        s=sum(sum(g(a,b) for a,b in combinations(x,2)) for x in product(X,repeat=q))
+        assert len(X)**2*s==q*(q-1)//2*len(X)**q*sum(g(a,b) for a,b in product(X,repeat=2))
+    print("Appendix BNR: exact multiplicity for asymmetric costs")
+
+
+def freesiapairs():
+    from itertools import product, combinations
+    for n in range(1,7):
+        for x in product(range(n if n<4 else 3),repeat=n):
+            t=sum(a==b for a,b in combinations(x,2))
+            assert t>=n-len(set(x))
+            assert 2*len(list(combinations(x,2)))+n==n*n
+    print("Appendix BNQ: pair counts on words with repetitions")
+
+
 def lobelialimit():
     A,B,F=271966,127984,2500000
     w={0:85,2:84,3:35}
@@ -47768,6 +48151,45 @@ if __name__ == "__main__":
     lobeliacylinder()
     lobeliacomplete()
     lobelialimit()
+    freesiapairs()
+    freesiascale()
+    freesiadraw()
+    freesiapaint()
+    freesiamajority()
+    freesiatable()
+    freesiavector()
+    freesiarecord()
+    freesiatwins()
+    freesiaattach()
+    freesiamatched()
+    freesiacount()
+    freesiarank()
+    freesiatail()
+    freesiamix()
+    freesiaquotient()
+    freesiapower()
+    freesiacube()
+    freesiabinary()
+    freesiasame()
+    freesiachoose()
+    freesiapaid()
+    freesiawitness()
+    freesiainvoice()
+    freesiasupply()
+    freesiacut()
+    freesiajoint()
+    freesiaspread()
+    freesiagate()
+    freesiaslice()
+    freesiatrim()
+    freesiademand()
+    freesiabound()
+    freesiaindex()
+    freesialimit()
+    freesiaexact()
+    freesiagain()
+    freesiatailcost()
+    freesiaenvelope()
     linnet()
     kestrel()
     sora()

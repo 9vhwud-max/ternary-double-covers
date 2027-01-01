@@ -1,0 +1,18 @@
+\section{Fixing actual witnesses before sampling}\label{app:freesiasame}
+
+\begin{lemma}\label{lem:freesiasame}
+For each window $y$ and each word $t$ having a conflict,
+fix one witness $B_t$. Use the bit of its omission at $i$
+relative to the base trit $y_i$ as $f(t,i)$.
+On an aligned array of ready words, there is one bit
+per position $i$ that agrees with the bits of every
+path omitting $i$.
+\end{lemma}
+\begin{proof}
+Use the value on an avoiding path, as in
+Appendix~\ref{app:freesiarecord}. At stars the base
+trit may be set to zero; on an array of ready words
+every position occurs on some path, so its base letter
+is already a trit. Use an arbitrary bit on words with no
+conflict. No choices depend on the other paths in the array.
+\end{proof}

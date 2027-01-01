@@ -1,0 +1,22 @@
+\section{Applying the induction to a fixed word}\label{app:freesiatail}
+
+\begin{lemma}\label{lem:freesiatail}
+Assume for $k$ rows the estimate
+\[
+ D^{2k}m_k(R)^{Q_k(b)}
+ \le (D^k)^{Q_k(b)} C_k(b)G_k(R,F)
+\]
+for colours in a palette of size $b=c^q$.
+For $x\in X^q$ we then have
+\[
+ D^{2k}m_k(P_x)^e\le (D^k)^e L J(x),
+ \qquad L=T^e C_k(c^q).
+\]
+\end{lemma}
+\begin{proof}
+Freeze one table for this $x$ and raise the cost of
+the restriction to the power $e$. Apply the hypothesis to
+the bundled colours on $R$, then replace $G_k(R,F_x)$
+by the completion charge. Different $x$ may use different
+tables.
+\end{proof}

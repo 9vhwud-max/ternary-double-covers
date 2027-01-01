@@ -1,0 +1,19 @@
+\section{The three charges for an aligned array}\label{app:freesiainvoice}
+
+\begin{lemma}\label{lem:freesiainvoice}
+For a fixed binary array let $I$ be its flattened list
+of $2r$ axes. The number of windows accepting the
+array is at most
+\[
+  [I\text{ repeats}]M+\sum_{i\in I}D(I,i)+4^{2r}H_r,
+\]
+where $D(I,i)$ counts panels based at windows at which
+$i$ is not clean but is requested somewhere in the panel.
+\end{lemma}
+\begin{proof}
+Every accepting window is marked. If a direction is
+not clean, take a path through it and the simultaneous
+request source from readiness. Otherwise, on distinct
+axes, use the preceding forced window. Summing the
+resampling charge over base windows gives $4^{2r}H_r$.
+\end{proof}

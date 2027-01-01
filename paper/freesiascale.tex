@@ -1,0 +1,18 @@
+\section{Exact multiplicity of a marked pair}\label{app:freesiascale}
+
+\begin{lemma}\label{lem:freesiascale}
+Write $D=|X|$ and let $x$ range over words of length $q$
+sampled from the list $X$. Counting positions throughout,
+\[
+ D^2\sum_x P_g(x)=\binom q2 D^q
+                      \sum_{a,b\in X}g(a,b).
+\]
+\end{lemma}
+\begin{proof}
+The identity for one marked position has factor $qD^q$
+after multiplication by $D$. On adding a first position to a
+word of length $q$, its pairs with later positions contribute
+the one-position sum. The old pairs are replicated $D$ times;
+the new coefficient is $q+\binom q2$. This also proves the
+formula at lengths zero and one without negative exponents.
+\end{proof}

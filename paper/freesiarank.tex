@@ -1,0 +1,21 @@
+\section{A palette-dependent exponent}\label{app:freesiarank}
+
+\begin{lemma}\label{lem:freesiarank}
+Set $Q_0(c)=C_0(c)=1$. For a step from $k$ to $k+1$ define
+\[
+\begin{aligned}
+ q&=c^{2k}+1,\qquad e=Q_k(c^q),\\
+ T&=\begin{cases}1& k=0,\\ c^{q^2}& k>0,\end{cases}\\
+ Q_{k+1}(c)&=qe,\qquad
+ C_{k+1}(c)=\binom q2 T^e C_k(c^q).
+\end{aligned}
+\]
+The fixed-table step loses at most $T$. In particular
+$Q_1(c)=2$ and $C_1(c)=1$.
+\end{lemma}
+\begin{proof}
+For positive $k$ use Appendix~\ref{app:freesiatable}.
+For $k=0$ intersect $P_x$ with the singleton containing
+the empty word. This does not change its mass at length
+zero, and every label is then fixed. Now $q=2$.
+\end{proof}

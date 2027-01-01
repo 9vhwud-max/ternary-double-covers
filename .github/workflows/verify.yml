@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18965
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19038
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4079,8 +4079,41 @@ jobs:
           grep -Fxq "'Ternary.LobeliaTwins.set_134_4' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.LobeliaTwins.set_134_5' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.LobeliaTwins.set_134_6' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23023
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23023
+          grep -Fxq "'Ternary.FreesiaBinary.other_safe' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaBinary.in_palette' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaBinary.double_paths' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaBinary.simple_paths' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaCount.double_draw' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaCube.two' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaCube.three' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaCube.first_values' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaDemand.exponent_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FreesiaDraw.common_empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaExact.rescale' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaGain.by_rank' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FreesiaGain.powers' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaGain.weights' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FreesiaIndex.ample_tail' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaLimit.limited' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaMajority.sum_peak' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaPaint.aligned_nil' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaPaint.paint' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaPaint.read_vec' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaQuotient.remove_row' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaQuotient.remove_tail' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaRank.row_one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaRank.rank_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FreesiaSlice.low_power' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaTable.fix_table' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaTailCost.ratio' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaTail.raise_cost' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaTrim.pay_power' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FreesiaTwins.both' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaVector.packed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.FreesiaVector.palette_size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FreesiaVector.unpack' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23129
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23129
 
   independent-checks:
     runs-on: ubuntu-latest

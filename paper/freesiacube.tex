@@ -1,0 +1,22 @@
+\section{Quantitative alignment of binary cubes}\label{app:freesiacube}
+
+\begin{theorem}\label{thm:freesiacube}
+For every nonempty finite list $X$, every relation $P$
+on length-$r$ words, and every label map $f$ with
+$c\ge1$ colours,
+\[
+ \boxed{\displaystyle
+   \frac{G_r(P,f)}{D^{2r}}\ \ge\
+   \frac1{C_r(c)}\left(\frac{m_r(P)}{D^r}\right)^{Q_r(c)}.}
+\]
+For two colours the first three positive exponents
+are $2,10,584115552290$.
+\end{theorem}
+\begin{proof}
+This is the preceding induction after clearing the
+positive denominators. The recurrence gives
+$Q_2(c)=2(c^2+1)$ and
+$Q_3(c)=2(c^4+1)(c^{2(c^4+1)}+1)$.
+In particular $Q_3(2)=34(2^{34}+1)$. Only the exponent,
+not the large coefficient $C_3(2)$, must be evaluated.
+\end{proof}

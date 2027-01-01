@@ -1,0 +1,19 @@
+\section{A length bound for every fixed tail}\label{app:freesiaexact}
+
+\begin{theorem}\label{thm:freesiaexact}
+Let $r\ge1$ and use the constants above. If $dH_r\le uM$,
+the cover length $m$ satisfies
+\[
+         d(5\cdot2^d)^p\le (Jdm)^p L_r(u).
+\]
+A strict cap $N<2^r$ permits $u=0$. Thus for fixed
+$r,u$ the lower bound is of order at least
+$2^d/d^{1-1/p}$.
+\end{theorem}
+\begin{proof}
+Cancel $M$ in the last estimate and use
+$W=2^d2^d$ and $M=2^dm$. Cancel $(2^d)^p$.
+Under a strict cap the high-window indicator vanishes.
+The order statement follows by taking $p$th roots;
+Lean checks the finite integer inequality.
+\end{proof}

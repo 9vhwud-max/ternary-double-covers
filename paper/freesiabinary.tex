@@ -1,0 +1,22 @@
+\section{Two colours for off-path omissions}\label{app:freesiabinary}
+
+We now return to the actual boxes. As in the fixed-tail
+argument, $N(y)$ counts the marks at a window $y$,
+$M=\sum_y N(y)=2^dm$ and $H_r$ counts windows with
+$N(y)\ge 2^r$. Use the same relation of ready words:
+$y$ is marked, there is a conflict box on the word,
+and a single source obtained by changing only those
+axes requests every axis of the word.
+
+\begin{lemma}\label{lem:freesiabinary}
+For trits $y,j$ set $b_y(j)=[j=y+1]$, with arithmetic
+modulo three. Given a bit $b$, take $z=y+2$ if $b=1$
+and $z=y+1$ otherwise. Then $j\ne z$ whenever
+$j=y$ or $b_y(j)=b$. Further, if the $2r$ entries of
+a binary array are distinct, it has $2^r$ distinct paths.
+\end{lemma}
+\begin{proof}
+Check the three possible differences $j-y$. For the
+second assertion prefix the two distinct leading entries
+to the tail paths, obtaining two disjoint copies.
+\end{proof}

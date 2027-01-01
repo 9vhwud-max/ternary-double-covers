@@ -1,0 +1,15 @@
+\section{Averaging only on the sampling support}\label{app:freesiamix}
+
+\begin{lemma}\label{lem:freesiamix}
+Put $A=D^k$, $B=D^q$, $V=\sum_x m_k(P_x)$ and
+$S=\sum_x J(x)$. Then
+\[
+             B D^{2k} V^e\le (BA)^e L S.
+\]
+\end{lemma}
+\begin{proof}
+Use $BV^e\le B^e\sum_x m_k(P_x)^e$ on the
+list of sampled words of length $q$. The pointwise
+estimate is needed only on this list. Sum it and
+multiply by $B^e$.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{Induction with changing colour type}\label{app:freesiapower}
+
+\begin{lemma}\label{lem:freesiapower}
+The estimate of Appendix~\ref{app:freesiatail} holds
+for every number of rows, including the empty array.
+\end{lemma}
+\begin{proof}
+At height zero both sides equal the indicator of
+$P(\varnothing)$. For the step, the induction hypothesis
+must allow a list of colours in place of one colour.
+Apply the last lemma with $A^q B=(D^{k+1})^q$,
+$qe=Q_{k+1}(c)$, and $\binom q2 L=C_{k+1}(c)$.
+This closes the induction without any minimum size
+assumption on $X$ other than $D>0$.
+\end{proof}

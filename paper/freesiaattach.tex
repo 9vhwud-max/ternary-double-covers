@@ -1,0 +1,15 @@
+\section{Reattaching a binary row}\label{app:freesiaattach}
+
+\begin{lemma}\label{lem:freesiaattach}
+Assume $R$ is the fixed-table subrelation of $P_x$.
+If $A$ is aligned for $(R,F_x)$ and $a,a'$ are two
+entries of $x$ of the same signature, then prepending
+$(a,a')$ to $A$ gives an aligned array for $(P,f)$.
+\end{lemma}
+\begin{proof}
+All paths satisfy $P$ by definition of $P_x$. At an omitted
+leading value, the two paths have equal leading values;
+use their common table. At a tail value, use
+Appendix~\ref{app:freesiatwins}. Either argument is
+valid at a value occurring in both parts.
+\end{proof}

@@ -1,0 +1,16 @@
+\section{Common fibres of leading words}\label{app:freesiadraw}
+
+\begin{lemma}\label{lem:freesiadraw}
+For a relation on words let $m_k(R)$ count the words of length
+$k$ in $R$. For $q\ge1$, set $P_x(t)=\bigwedge_{a\in x}P(at)$.
+Then
+\[
+ D^k m_{k+1}(P)^q\le (D^k)^q\sum_{x\in X^q}m_k(P_x).
+\]
+\end{lemma}
+\begin{proof}
+For fixed tail $t$, let $b(t)$ count the leading entries
+$a$ for which $P(at)$ holds. The sum on the right is
+$\sum_t b(t)^q$, and $\sum_t b(t)=m_{k+1}(P)$. Apply
+the finite power-mean inequality.
+\end{proof}

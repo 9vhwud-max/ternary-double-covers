@@ -1,0 +1,14 @@
+\section{Paying the high-window region only once}\label{app:freesiagate}
+
+\begin{lemma}\label{lem:freesiagate}
+With $W=4^d$ and $b=2^r-2$,
+\[
+           6W\le3M+b\sum_yD(y)+2dH_r.
+\]
+\end{lemma}
+\begin{proof}
+For $N<2^r$, use $2A\le bD$. On the remaining
+windows use $2A\le2d$, not a multiple of $N$.
+Sum and apply the transferred request count
+$6W\le3M+2\sum_y A(y)$.
+\end{proof}
