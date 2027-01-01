@@ -148,6 +148,13 @@ for positive integers $t$ with $d^3\le t^4$ and
 $d^5H\le t^5M$ (Theorem~\ref{thm:asphodelindex}).
 In particular the $3/4$ exponent holds already for
 $H=O(M/d^{5/4})$ (Theorem~\ref{thm:asphodelsample}).
+A two-column trace improves the tradeoff for denser
+heavy sets: $2^d\le66tm$ for $t\ge1$ integral with
+$d^4\le t^5$ and $d^4H\le t^4M$
+(Theorem~\ref{thm:asphodelcombine}). Thus for
+$H=O(M/d^\delta)$ and $0\le\delta\le4/5$ the
+denominator exponent is $1-\delta/4$
+(Theorem~\ref{thm:asphodelsummed}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3386,6 +3393,38 @@ Appendix~\ref{app:asphodelindex} uses the full window mass to establish the rela
 Appendix~\ref{app:asphodelradius} uses fourth powers to establish fifth powers.
 Appendix~\ref{app:asphodelsample} uses the saving parameter to establish the tradeoff for all dimensions.
 Appendix~\ref{app:asphodelcover} uses the exact fourth-power endpoint to establish the necessary concentration.
+Appendix~\ref{app:asphodeltrace3} uses the two classes to establish the paired count.
+Appendix~\ref{app:asphodelpair} uses the majority count to establish reconstruction at a gap.
+Appendix~\ref{app:asphodelaxis} uses a common destination to establish the simultaneous entry.
+Appendix~\ref{app:asphodelouter} uses simultaneous pickup to establish the three possible failures.
+Appendix~\ref{app:asphodelflow} uses the unused factor to establish the cubic source bound.
+Appendix~\ref{app:asphodeltotal} uses the trace expansion to establish the fixed-index cost.
+Appendix~\ref{app:asphodeldock} uses summing the pickups to establish the three-trace estimate.
+Appendix~\ref{app:asphodelcount} uses a zero bill to establish a same-label collision.
+Appendix~\ref{app:asphodeldepth} uses four-term Cauchy to establish label distribution.
+Appendix~\ref{app:asphodelerror} uses the same-label identity to establish the four-class estimate.
+Appendix~\ref{app:asphodelzones} uses a compatible orientation to establish existence of a label.
+Appendix~\ref{app:asphodelpoints} uses a single row assignment to establish the bill for occupied sites.
+Appendix~\ref{app:asphodelterms} uses support of a nonzero width to establish the unrestricted square estimate.
+Appendix~\ref{app:asphodelpending} uses squared widths and marking mass to establish Cauchy on the trace.
+Appendix~\ref{app:asphodelpull} uses a row-column exchange to establish the reversed column order.
+Appendix~\ref{app:asphodelwindow} uses two degree cutoffs to establish the pair term at one window.
+Appendix~\ref{app:asphodeltrade} uses summation of pair costs to establish the split budget.
+Appendix~\ref{app:asphodelcash} uses one free column to establish the defect budget.
+Appendix~\ref{app:asphodeldemand} uses the two orders and path costs to establish exact splitting of the bill.
+Appendix~\ref{app:asphodelsource} uses the full account to establish the unscaled trace inequality.
+Appendix~\ref{app:asphodelsweep} uses the scale conditions to establish the price of source pairs.
+Appendix~\ref{app:asphodelbill} uses the ordinary term to establish the companion heavy estimate.
+Appendix~\ref{app:asphodelclean} uses the scalar inequality to establish one source letter.
+Appendix~\ref{app:asphodelsteady} uses the sum over source letters to establish linear growth of the third moment.
+Appendix~\ref{app:asphodelmixed} uses a nonnegative cubic to establish payment at a threshold.
+Appendix~\ref{app:asphodelremainder} uses a local cubic charge to establish comparison between two cutoffs.
+Appendix~\ref{app:asphodelmoment} uses the numeric contraction to establish one descending step.
+Appendix~\ref{app:asphodelcollect} uses finite descending induction to establish all original tails.
+Appendix~\ref{app:asphodelboundary} uses initializing the tail to establish the window bound.
+Appendix~\ref{app:asphodelcombine} uses removing the dimension cap to establish the fourth-power bound.
+Appendix~\ref{app:asphodelabsorb} uses a fifth-power comparison to establish the integer saving criterion.
+Appendix~\ref{app:asphodelsummed} uses a fourth-power saving to establish the converse threshold and exact fifth powers.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4740,5 +4779,43 @@ Appendix~\ref{app:asphodelcover} uses the exact fourth-power endpoint to establi
 \input{asphodelradius.tex}
 \input{asphodelsample.tex}
 \input{asphodelcover.tex}
+\input{asphodeltrace3.tex}
+\input{asphodelpair.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BK\Alph{section}}
+\renewcommand{\theHsection}{extBK.\arabic{section}}
+\input{asphodelaxis.tex}
+\input{asphodelouter.tex}
+\input{asphodelflow.tex}
+\input{asphodeltotal.tex}
+\input{asphodeldock.tex}
+\input{asphodelcount.tex}
+\input{asphodeldepth.tex}
+\input{asphodelerror.tex}
+\input{asphodelzones.tex}
+\input{asphodelpoints.tex}
+\input{asphodelterms.tex}
+\input{asphodelpending.tex}
+\input{asphodelpull.tex}
+\input{asphodelwindow.tex}
+\input{asphodeltrade.tex}
+\input{asphodelcash.tex}
+\input{asphodeldemand.tex}
+\input{asphodelsource.tex}
+\input{asphodelsweep.tex}
+\input{asphodelbill.tex}
+\input{asphodelclean.tex}
+\input{asphodelsteady.tex}
+\input{asphodelmixed.tex}
+\input{asphodelremainder.tex}
+\input{asphodelmoment.tex}
+\input{asphodelcollect.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BL\Alph{section}}
+\renewcommand{\theHsection}{extBL.\arabic{section}}
+\input{asphodelboundary.tex}
+\input{asphodelcombine.tex}
+\input{asphodelabsorb.tex}
+\input{asphodelsummed.tex}
 \input{verification.tex}
 \end{document}

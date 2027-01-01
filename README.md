@@ -6,7 +6,9 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
-**[三分之四指数所需的重窗稀疏条件放宽至 $d^{-5/4}$](Ternary/AsphodelIndexRelative.lean)**：令 $M=2^d m$，$H$ 为至少有四个标记的窗口数。对正整数 $t$，若 $d^3\le t^4$、$d^5H\le t^5 M$，则 $2^d\le13000tm$。证明先得到[选线二阶矩的全尺度估计](Ternary/AsphodelOrderEnergy.lean)，再从空尾部[反向归纳](Ternary/AsphodelPriceTail.lean)。所以 $H=O(M/d^\delta)$、$0\le\delta\le5/4$ 时有 $m=\Omega(2^d/d^{1-\delta/5})$，端点此前要求 $H=O(M/d^{3/2})$。仍是有条件结果，常数较大。
+**[两列共同计数得到四次幂重窗界](Ternary/AsphodelCombineFourth.lean)**：对正整数 $t$，若 $d^4\le t^5$、$d^4 H\le t^4 M$，则 $2^d\le66tm$，其中 $M=2^dm$、$H$ 是至少有四个标记的窗口数。证明[在同一目的窗对行分四类](Ternary/AsphodelPointsCharge.lean)，控制[选线三阶矩](Ternary/AsphodelSteadyThird.lean)，再逆推[未截断的度数尾部](Ternary/AsphodelCollectAll.lean)。若 $0\le\delta\le4/5$ 且 $H=O(M/d^\delta)$，则下界中的分母指数由 $1-\delta/5$ 降至 $1-\delta/4$。[整数版](Ternary/AsphodelSummedGain.lean)不含渐近记号。尚未证明一般覆盖满足所需的重窗稀疏条件。
+
+**[四分之三指数所需的重窗稀疏条件放宽至 $d^{-5/4}$](Ternary/AsphodelIndexRelative.lean)**：令 $M=2^d m$，$H$ 为至少有四个标记的窗口数。对正整数 $t$，若 $d^3\le t^4$、$d^5H\le t^5 M$，则 $2^d\le13000tm$。证明先得到[选线二阶矩的全尺度估计](Ternary/AsphodelOrderEnergy.lean)，再从空尾部[反向归纳](Ternary/AsphodelPriceTail.lean)。所以 $H=O(M/d^\delta)$、$0\le\delta\le5/4$ 时有 $m=\Omega(2^d/d^{1-\delta/5})$，端点此前要求 $H=O(M/d^{3/2})$。仍是有条件结果，常数较大。
 
 **[两次沿保留线重采样得到二阶矩估计](Ternary/AsphodelShelfEnergy.lean)**：只保留三个子窗口的收据度均不超过 $R$ 的请求线。先在移动轴、再在开口轴重采样，[重窗费用](Ternary/AsphodelSpillGlobal.lean)中出现的是 $(R+1)^2d^2H$，而不是 $d^4H$。[依实际覆盖者分色](Ternary/AsphodelReverseSplit.lean)，保留每个窗口的[真实度数](Ternary/AsphodelPathsCount.lean)，并[吸收高阶项](Ternary/AsphodelSerialSelected.lean)。
 
@@ -183,6 +185,134 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 反向的重窗数量门槛（[附录 BLD](paper/asphodelsummed.tex)）
+
+用[四次幂增益](Ternary/AsphodelSummedGain.lean)证明[必要重窗数与整五次幂情形](Ternary/AsphodelSummedNecessary.lean)。
+
+## 以重窗密度换取下界增益（[附录 BLC](paper/asphodelabsorb.tex)）
+
+用[五次幂比较](Ternary/AsphodelAbsorbPower.lean)证明[整数增益判据](Ternary/AsphodelAbsorbExact.lean)。
+
+## 对实际覆盖的四次幂下界（[附录 BLB](paper/asphodelcombine.tex)）
+
+用[移除维数上限](Ternary/AsphodelCombineLarge.lean)证明[四次幂下界](Ternary/AsphodelCombineFourth.lean)。
+
+## 平衡截断下的显式常数（[附录 BLA](paper/asphodelboundary.tex)）
+
+用[初始尾部估计](Ternary/AsphodelBoundaryInitial.lean)证明[全窗估计](Ternary/AsphodelBoundaryWindows.lean)。
+
+## 无需截断假设的尾界（[附录 BKZ](paper/asphodelcollect.tex)）
+
+用[有限逆向归纳](Ternary/AsphodelCollectDescending.lean)证明[任意原始尾部的控制](Ternary/AsphodelCollectAll.lean)。
+
+## 九倍截断的逆推（[附录 BKY](paper/asphodelmoment.tex)）
+
+用[常数收缩关系](Ternary/AsphodelMomentContract.lean)证明[单步逆推](Ternary/AsphodelMomentStep.lean)。
+
+## 直接比较三阶矩和原始尾部（[附录 BKX](paper/asphodelremainder.tex)）
+
+用[逐窗三次支付](Ternary/AsphodelRemainderPoint.lean)证明[两个截断之间的比较](Ternary/AsphodelRemainderTails.lean)。
+
+## 三次式支付尾部（[附录 BKW](paper/asphodelmixed.tex)）
+
+用[非负三次式](Ternary/AsphodelMixedSquare.lean)证明[尾部逐点支付](Ternary/AsphodelMixedThreshold.lean)。
+
+## 选线三阶矩随截断线性增长（[附录 BKV](paper/asphodelsteady.tex)）
+
+用[三个源字母之和](Ternary/AsphodelSteadyAll.lean)证明[三阶矩的线性增长](Ternary/AsphodelSteadyThird.lean)。
+
+## 单字母迹的显式常数（[附录 BKU](paper/asphodelclean.tex)）
+
+用[标量比较](Ternary/AsphodelCleanNumeric.lean)证明[单个源字母的迹](Ternary/AsphodelCleanTrace.lean)。
+
+## 两项同时配平（[附录 BKT](paper/asphodelbill.tex)）
+
+用[普通项的归一化](Ternary/AsphodelBillOrdinary.lean)证明[重窗项的归一化](Ternary/AsphodelBillHeavy.lean)。
+
+## 四次幂条件下的源窗费用（[附录 BKS](paper/asphodelsweep.tex)）
+
+用[尺度条件](Ternary/AsphodelSweepDimension.lean)证明[源窗成对费用](Ternary/AsphodelSweepPairs.lean)。
+
+## 以重窗数控制迹（[附录 BKR](paper/asphodelsource.tex)）
+
+用[总费用](Ternary/AsphodelSourceAccount.lean)证明[未归一化的迹不等式](Ternary/AsphodelSourceTrace.lean)。
+
+## 双路径和反序三轴费用（[附录 BKQ](paper/asphodeldemand.tex)）
+
+用[两种次序与路径费用](Ternary/AsphodelDemandPaths.lean)证明[总账的精确拆分](Ternary/AsphodelDemandSplit.lean)。
+
+## 对三轴缺陷只多付一个因子（[附录 BKP](paper/asphodelcash.tex)）
+
+用[自由列的界](Ternary/AsphodelCashColumn.lean)证明[三轴缺陷总费用](Ternary/AsphodelCashBoth.lean)。
+
+## 对两种损失分别选截断（[附录 BKO](paper/asphodeltrade.tex)）
+
+用[成对费用求和](Ternary/AsphodelTradeSelect.lean)证明[分开的两项上界](Ternary/AsphodelTradeBudget.lean)。
+
+## 同时利用维数和截断（[附录 BKN](paper/asphodelwindow.tex)）
+
+用[两种度数上界](Ternary/AsphodelWindowCeilings.lean)证明[单窗成对费用](Ternary/AsphodelWindowPair.lean)。
+
+## 把列求和移入行求和内（[附录 BKM](paper/asphodelpull.tex)）
+
+用[行列换序](Ternary/AsphodelPullExchange.lean)证明[列对反序](Ternary/AsphodelPullReverse.lean)。
+
+## 按真实标记总量控制迹（[附录 BKL](paper/asphodelpending.tex)）
+
+用[宽度平方与标记总量](Ternary/AsphodelPendingMass.lean)证明[迹的柯西估计](Ternary/AsphodelPendingCauchy.lean)。
+
+## 只在恰有两个标记处计宽度（[附录 BKK](paper/asphodelterms.tex)）
+
+用[非零宽度的支撑](Ternary/AsphodelTermsSupport.lean)证明[无例外的平方估计](Ternary/AsphodelTermsWidth.lean)。
+
+## 两列宽度的平方（[附录 BKJ](paper/asphodelpoints.tex)）
+
+用[每行一次选类](Ternary/AsphodelPointsChoose.lean)证明[有标记位置的费用](Ternary/AsphodelPointsCharge.lean)。
+
+## 先确定保留盒再选方向（[附录 BKI](paper/asphodelzones.tex)）
+
+用[共同方向](Ternary/AsphodelZonesOrient.lean)证明[四标签的存在性](Ternary/AsphodelZonesFour.lean)。
+
+## 只收取同类的费用（[附录 BKH](paper/asphodelerror.tex)）
+
+用[同类乘积恒等式](Ternary/AsphodelErrorCoincidence.lean)证明[四类平方界](Ternary/AsphodelErrorCauchy.lean)。
+
+## 不重复分配行权（[附录 BKG](paper/asphodeldepth.tex)）
+
+用[四项平方界](Ternary/AsphodelDepthFour.lean)证明[四类分配计数](Ternary/AsphodelDepthMass.lean)。
+
+## 同标签行对的费用（[附录 BKF](paper/asphodelcount.tex)）
+
+用[零费用检验](Ternary/AsphodelCountQuiet.lean)证明[同标签冲突](Ternary/AsphodelCountClass.lean)。
+
+## 保留三阶矩只需控制三个迹（[附录 BKE](paper/asphodeldock.tex)）
+
+用[回收量总和](Ternary/AsphodelDockSum.lean)证明[三迹估计](Ternary/AsphodelDockThird.lean)。
+
+## 把每对列的行数单独计数（[附录 BKD](paper/asphodeltotal.tex)）
+
+用[迹展开](Ternary/AsphodelTotalExpand.lean)证明[固定指标费用](Ternary/AsphodelTotalAxis.lean)。
+
+## 按实际度数计入三种失败（[附录 BKC](paper/asphodelflow.tex)）
+
+用[剩余因子](Ternary/AsphodelFlowLost.lean)证明[来源三次矩上界](Ternary/AsphodelFlowCubic.lean)。
+
+## 每个失败项带第三个收据（[附录 BKB](paper/asphodelouter.tex)）
+
+用[共同回收](Ternary/AsphodelOuterSource.lean)证明[三种失败费用](Ternary/AsphodelOuterCharge.lean)。
+
+## 两列共用同一个实际去向（[附录 BKA](paper/asphodelaxis.tex)）
+
+用[共同去向](Ternary/AsphodelAxisCommon.lean)证明[双列表项](Ternary/AsphodelAxisLink.lean)。
+
+## 至少一半三元组颜色一致（[附录 BJZ](paper/asphodelpair.tex)）
+
+用[多数计数](Ternary/AsphodelPairMajority.lean)证明[按缺口重建射线](Ternary/AsphodelPairRays.lean)。
+
+## 先数列对，再数行（[附录 BJY](paper/asphodeltrace3.tex)）
+
+用[两个分组](Ternary/AsphodelTrace3Bins.lean)证明[同组列对总数](Ternary/AsphodelTrace3Count.lean)。
 
 ## 四次幂端点和逆向集中条件（[附录 BJX](paper/asphodelcover.tex)）
 
@@ -7865,7 +7995,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22631 个声明的公理依赖。18739 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，830 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22702 个声明的公理依赖。18808 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1024 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，830 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7892,6 +8022,70 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BLD](paper/asphodelsummed.tex) uses [a fourth-power saving](Ternary/AsphodelSummedGain.lean) to establish [the converse threshold and exact fifth powers](Ternary/AsphodelSummedNecessary.lean).
+
+[Appendix BLC](paper/asphodelabsorb.tex) uses [a fifth-power comparison](Ternary/AsphodelAbsorbPower.lean) to establish [the integer saving criterion](Ternary/AsphodelAbsorbExact.lean).
+
+[Appendix BLB](paper/asphodelcombine.tex) uses [removing the dimension cap](Ternary/AsphodelCombineLarge.lean) to establish [the fourth-power bound](Ternary/AsphodelCombineFourth.lean).
+
+[Appendix BLA](paper/asphodelboundary.tex) uses [initializing the tail](Ternary/AsphodelBoundaryInitial.lean) to establish [the window bound](Ternary/AsphodelBoundaryWindows.lean).
+
+[Appendix BKZ](paper/asphodelcollect.tex) uses [finite descending induction](Ternary/AsphodelCollectDescending.lean) to establish [all original tails](Ternary/AsphodelCollectAll.lean).
+
+[Appendix BKY](paper/asphodelmoment.tex) uses [the numeric contraction](Ternary/AsphodelMomentContract.lean) to establish [one descending step](Ternary/AsphodelMomentStep.lean).
+
+[Appendix BKX](paper/asphodelremainder.tex) uses [a local cubic charge](Ternary/AsphodelRemainderPoint.lean) to establish [comparison between two cutoffs](Ternary/AsphodelRemainderTails.lean).
+
+[Appendix BKW](paper/asphodelmixed.tex) uses [a nonnegative cubic](Ternary/AsphodelMixedSquare.lean) to establish [payment at a threshold](Ternary/AsphodelMixedThreshold.lean).
+
+[Appendix BKV](paper/asphodelsteady.tex) uses [the sum over source letters](Ternary/AsphodelSteadyAll.lean) to establish [linear growth of the third moment](Ternary/AsphodelSteadyThird.lean).
+
+[Appendix BKU](paper/asphodelclean.tex) uses [the scalar inequality](Ternary/AsphodelCleanNumeric.lean) to establish [one source letter](Ternary/AsphodelCleanTrace.lean).
+
+[Appendix BKT](paper/asphodelbill.tex) uses [the ordinary term](Ternary/AsphodelBillOrdinary.lean) to establish [the companion heavy estimate](Ternary/AsphodelBillHeavy.lean).
+
+[Appendix BKS](paper/asphodelsweep.tex) uses [the scale conditions](Ternary/AsphodelSweepDimension.lean) to establish [the price of source pairs](Ternary/AsphodelSweepPairs.lean).
+
+[Appendix BKR](paper/asphodelsource.tex) uses [the full account](Ternary/AsphodelSourceAccount.lean) to establish [the unscaled trace inequality](Ternary/AsphodelSourceTrace.lean).
+
+[Appendix BKQ](paper/asphodeldemand.tex) uses [the two orders and path costs](Ternary/AsphodelDemandPaths.lean) to establish [exact splitting of the bill](Ternary/AsphodelDemandSplit.lean).
+
+[Appendix BKP](paper/asphodelcash.tex) uses [one free column](Ternary/AsphodelCashColumn.lean) to establish [the defect budget](Ternary/AsphodelCashBoth.lean).
+
+[Appendix BKO](paper/asphodeltrade.tex) uses [summation of pair costs](Ternary/AsphodelTradeSelect.lean) to establish [the split budget](Ternary/AsphodelTradeBudget.lean).
+
+[Appendix BKN](paper/asphodelwindow.tex) uses [two degree cutoffs](Ternary/AsphodelWindowCeilings.lean) to establish [the pair term at one window](Ternary/AsphodelWindowPair.lean).
+
+[Appendix BKM](paper/asphodelpull.tex) uses [a row-column exchange](Ternary/AsphodelPullExchange.lean) to establish [the reversed column order](Ternary/AsphodelPullReverse.lean).
+
+[Appendix BKL](paper/asphodelpending.tex) uses [squared widths and marking mass](Ternary/AsphodelPendingMass.lean) to establish [Cauchy on the trace](Ternary/AsphodelPendingCauchy.lean).
+
+[Appendix BKK](paper/asphodelterms.tex) uses [support of a nonzero width](Ternary/AsphodelTermsSupport.lean) to establish [the unrestricted square estimate](Ternary/AsphodelTermsWidth.lean).
+
+[Appendix BKJ](paper/asphodelpoints.tex) uses [a single row assignment](Ternary/AsphodelPointsChoose.lean) to establish [the bill for occupied sites](Ternary/AsphodelPointsCharge.lean).
+
+[Appendix BKI](paper/asphodelzones.tex) uses [a compatible orientation](Ternary/AsphodelZonesOrient.lean) to establish [existence of a label](Ternary/AsphodelZonesFour.lean).
+
+[Appendix BKH](paper/asphodelerror.tex) uses [the same-label identity](Ternary/AsphodelErrorCoincidence.lean) to establish [the four-class estimate](Ternary/AsphodelErrorCauchy.lean).
+
+[Appendix BKG](paper/asphodeldepth.tex) uses [four-term Cauchy](Ternary/AsphodelDepthFour.lean) to establish [label distribution](Ternary/AsphodelDepthMass.lean).
+
+[Appendix BKF](paper/asphodelcount.tex) uses [a zero bill](Ternary/AsphodelCountQuiet.lean) to establish [a same-label collision](Ternary/AsphodelCountClass.lean).
+
+[Appendix BKE](paper/asphodeldock.tex) uses [summing the pickups](Ternary/AsphodelDockSum.lean) to establish [the three-trace estimate](Ternary/AsphodelDockThird.lean).
+
+[Appendix BKD](paper/asphodeltotal.tex) uses [the trace expansion](Ternary/AsphodelTotalExpand.lean) to establish [the fixed-index cost](Ternary/AsphodelTotalAxis.lean).
+
+[Appendix BKC](paper/asphodelflow.tex) uses [the unused factor](Ternary/AsphodelFlowLost.lean) to establish [the cubic source bound](Ternary/AsphodelFlowCubic.lean).
+
+[Appendix BKB](paper/asphodelouter.tex) uses [simultaneous pickup](Ternary/AsphodelOuterSource.lean) to establish [the three possible failures](Ternary/AsphodelOuterCharge.lean).
+
+[Appendix BKA](paper/asphodelaxis.tex) uses [a common destination](Ternary/AsphodelAxisCommon.lean) to establish [the simultaneous entry](Ternary/AsphodelAxisLink.lean).
+
+[Appendix BJZ](paper/asphodelpair.tex) uses [the majority count](Ternary/AsphodelPairMajority.lean) to establish [reconstruction at a gap](Ternary/AsphodelPairRays.lean).
+
+[Appendix BJY](paper/asphodeltrace3.tex) uses [the two classes](Ternary/AsphodelTrace3Bins.lean) to establish [the paired count](Ternary/AsphodelTrace3Count.lean).
 
 [Appendix BJX](paper/asphodelcover.tex) uses [the exact fourth-power endpoint](Ternary/AsphodelCoverSharpScale.lean) to establish [the necessary concentration](Ternary/AsphodelCoverForced.lean).
 

@@ -1436,6 +1436,598 @@ def _line_grid():
         return t
     return sheets,score
 
+def asphodelsummed():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for q in range(1,200):
+        for d in (q**5,q**5+q-1,7*q**5):
+            t=(d+q-1)//q
+            assert d<=q*t<=2*d
+            if d==q**5:assert t==q**4
+    print("Appendix BLD: rounding the saving scale and the exact endpoint")
+
+
+def asphodelabsorb():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for q in range(1,100):
+        for d in (q**5,q**5+1,3*q**5+7):
+            t=(d+q-1)//q
+            assert d**4<=t**5 and d**4<=t**4*q**4
+    print("Appendix BLC: boundary cases around fifth powers")
+
+
+def asphodelcombine():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d in range(80):
+        for t in (d+1,d+23):
+            assert 3+t<=6*66*t
+            m=(2**d+66*t-1)//(66*t)
+            assert 66*t*(m-1)*2**d<4**d<=66*t*m*2**d
+    print("Appendix BLB: large cutoffs and exact integer cancellation")
+
+
+def asphodelboundary():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        T=19008*t*t*M//(195*t)
+        assert 390*T<=38016*t*M
+        assert (3+195*t)*M+2*T<=6*66*t*M
+    print("Appendix BLA: coefficient after balancing the initial tail")
+
+
+def asphodelcollect():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d in range(1,100):
+        C=19008*d*d
+        B={}
+        for R in reversed(range(1,d+1)):
+            B[R]=(C+9*R*B.get(9*R,0))//(2*R)
+            assert R*B[R]<=C
+    print("Appendix BKZ: backward recursion from empty tails")
+
+
+def asphodelmoment():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        C=19008*t*t*M
+        assert 4*528*9*R*t*t*M+9*R*R*(C//(9*R))<=2*R*C
+    print("Appendix BKY: one-step inequality at the budget ceiling")
+
+
+def asphodelremainder():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for a in product(range(5),repeat=3):
+        for b in product(*(range(x+1) for x in a)):
+            for R in range(6):
+                T=(sum(a)-sum(b)+2)//3
+                assert 2*R**2*sum(x for x in a if x>=R)<=4*sum(x**3 for x in b)+9*R*R*T
+    print("Appendix BKX: summation with the smallest admissible loss budget")
+
+
+def asphodelmixed():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for B,C,R in product(range(35),repeat=3):
+        A=B+C
+        assert 4*B**3+R**3-3*R*R*B==(2*B-R)**2*(B+R)
+        assert 2*R*R*(A>=R)*A<=4*B**3+3*R*R*C
+    print("Appendix BKW: factorization and both threshold cases")
+
+
+def asphodelsteady():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert 2*3*65*R*t*t*M+6*R*F<=528*R*t*t*M
+    print("Appendix BKV: three traces and three failed pairs")
+
+
+def asphodelclean():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert 4*d*d*M*D<=2*(65*R*t*t*M)**2
+    print("Appendix BKU: checking the coefficient before taking a square root")
+
+
+def asphodelbill():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert max(d*d*M*R*d*d*M,d*d*M*R*R*d*d*H)<=(R*t*t*M)**2
+    print("Appendix BKT: both normalized terms at multiple cutoffs")
+
+
+def asphodelsweep():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert d<=t*t and d*d*H<=t*t*M and F<=23*t*t*M
+    print("Appendix BKS: fourth-power range at the largest allowed heavy mass")
+
+
+def asphodelsource():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert 31*R*d*d*M+(16*R**2+512*(R+1)**2)*d*d*H<=D
+    print("Appendix BKR: reducing the path coefficient at positive cutoffs")
+
+
+def asphodeldemand():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        u=12*R*d*d*M
+        pair=7*R*d*d*M+16*R*R*d*d*H
+        paths=512*(R+1)**2*d*d*H
+        assert paths+pair+u+u==31*R*d*d*M+(16*R*R+512*(R+1)**2)*d*d*H
+    print("Appendix BKQ: separate path, pair and column charges")
+
+
+def asphodelcash():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d in range(1,9):
+        for b in product(range(2),repeat=d):
+            R=max(1,sum(b))
+            assert sum(x*(i+1) for x in b for i in range(d))<=R*sum(range(1,d+1))
+    print("Appendix BKP: one independent column factor")
+
+
+def asphodeltrade():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d,t,R,M,H,F,D in samples():
+        assert min(R*d,R*R)*F<=7*R*d*d*M+16*R*R*d*d*H
+    print("Appendix BKO: charging the two parts of the pair bound")
+
+
+def asphodelwindow():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d in range(1,8):
+        for b in product(range(2),repeat=d):
+            for R in range(sum(b),d+5):
+                assert sum(i*j for i in b for j in b)<=min(R*d,R*R)
+    print("Appendix BKN: two degree caps for all small bit vectors")
+
+
+def asphodelpull():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for d in range(1,6):
+        K=range(d)
+        w=lambda i,j,k,l:(2*i+3*j+5*k+7*l)**3
+        assert sum(w(i,j,k,l) for i,j,k,l in product(K,repeat=4))==sum(w(i,j,k,l) for k,l,j,i in product(K,repeat=4))
+    print("Appendix BKM: order of summation on a nonsymmetric tensor")
+
+
+def asphodelpending():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for b in product(range(6),repeat=4):
+        M=sum(2*(x>0) for x in b)
+        D=sum((x*x+3)//4 for x in b)
+        assert 2*sum(b)**2<=4*M*D
+    print("Appendix BKL: trace inequality on four sites")
+
+
+def asphodelterms():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for N,n in product(range(0,18,2),range(12)):
+        if N!=2:n=0
+        assert 2*(n>0)<=N and n*n<=4*((n*n+3)//4)
+    print("Appendix BKK: support-weight reduction at even counts")
+
+
+def asphodelpoints():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for n in range(1,81):
+        b=[(n+j)//4 for j in range(4)]
+        assert sum(b)==n and n*n<=4*sum(c*c for c in b)
+    print("Appendix BKJ: balanced occupancies through eighty rows")
+
+
+def asphodelzones():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for p,f in product(range(2),repeat=2):
+        u=2*p+f
+        assert u<4 and u//2==p and u%2==f
+    print("Appendix BKI: the four position-order labels")
+
+
+def asphodelerror():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for x in product(range(3),repeat=3):
+        for p in product(range(4),repeat=3):
+            bill=sum(x[k]*x[l] for k,l in product(range(3),repeat=2) if p[k]==p[l])
+            assert sum(x)**2<=4*bill
+    print("Appendix BKH: all length-three label maps with small weights")
+
+
+def asphodeldepth():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for x in product(range(7),repeat=4):
+        assert sum(x)**2<=4*sum(z*z for z in x)
+        for p in product((0,1,2,3),repeat=2):
+            assert sum(x[k] for u in range(4) for k in range(2) if p[k]==u)==x[0]+x[1]
+    print("Appendix BKG: four weights and a two-entry assignment")
+
+
+def asphodelcount():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for u,v in product((0,1),repeat=2):
+        for x,y,z,p in product(range(3),repeat=4):
+            fee=p+u*v*x+v*y+u*z
+            if u*v and fee==0:assert x+y+z+p==0
+    print("Appendix BKF: the four-term bill including the two selection bits")
+
+
+def asphodeldock():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for a,b,c,R,f in product(range(4),repeat=5):
+        assert 2*sum((a,b,c))+6*R*f==2*(a+b+c+3*R*f)
+    print("Appendix BKE: the aggregate third-moment coefficients")
+
+
+def asphodeltotal():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for v in product(range(2),repeat=12):
+        assert sum(v[4*i+j] for i in range(3) for j in range(3))<=sum(v)
+    print("Appendix BKD: the three recoverable letter slices")
+
+
+def asphodelflow():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for a in product((0,1),repeat=4):
+        h=lambda i,j:(i+3*j)%7
+        I=range(4)
+        p=sum(h(i,j)*a[k]+h(i,k)*a[j]+h(j,k)*a[i] for i,j,k in product(I,repeat=3))
+        assert p==3*sum(a)*sum(h(i,j) for i,j in product(I,repeat=2))
+    print("Appendix BKC: three ordered error sums")
+
+
+def asphodelouter():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for i,j,k in product((0,1),repeat=3):
+        for x,y,z in product(range(3),repeat=3):
+            hit=i*j*k*(x+y+z==0)
+            assert i*j*k<=hit+x*k+y*j+z*i
+    print("Appendix BKB: three failed pairs and unused bits")
+
+
+def asphodelaxis():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for v in range(3):
+        off=[x for x in range(3) if x!=v]
+        for i,j in product(off,repeat=2):
+            assert (off.index(i)==off.index(j))==(i==j)
+    print("Appendix BKA: two possible destinations under each fixed source letter")
+
+
+def asphodelpair():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for u,w in product(range(24),repeat=2):
+        assert (u+w)**3<=2*(u+w)*(u*u+w*w)
+    print("Appendix BJZ: ordered triples and equal colours")
+
+
+def asphodeltrace3():
+    from itertools import product
+    def samples():
+        for d in range(1,51):
+            for t in range(1,d+1):
+                if d**4>t**5:continue
+                for R in (t,2*t,9*t,195*t):
+                    M=d**4
+                    H=t**4
+                    F=7*d*M+16*d*d*H
+                    D=31*R*d*d*M+2064*R*R*d*d*H
+                    yield d,t,R,M,H,F,D
+    for f in product(range(3),repeat=5):
+        a=[x for x in f if x]
+        assert sum(i==j for i,j in product(a,repeat=2))==a.count(1)**2+a.count(2)**2
+    print("Appendix BJY: all five-column assignments to two classes or deletion")
+
+
 def asphodelcover():
     from itertools import product
     D=range(4)
@@ -44864,6 +45456,38 @@ if __name__ == "__main__":
     asphodelradius()
     asphodelsample()
     asphodelcover()
+    asphodeltrace3()
+    asphodelpair()
+    asphodelaxis()
+    asphodelouter()
+    asphodelflow()
+    asphodeltotal()
+    asphodeldock()
+    asphodelcount()
+    asphodeldepth()
+    asphodelerror()
+    asphodelzones()
+    asphodelpoints()
+    asphodelterms()
+    asphodelpending()
+    asphodelpull()
+    asphodelwindow()
+    asphodeltrade()
+    asphodelcash()
+    asphodeldemand()
+    asphodelsource()
+    asphodelsweep()
+    asphodelbill()
+    asphodelclean()
+    asphodelsteady()
+    asphodelmixed()
+    asphodelremainder()
+    asphodelmoment()
+    asphodelcollect()
+    asphodelboundary()
+    asphodelcombine()
+    asphodelabsorb()
+    asphodelsummed()
     linnet()
     kestrel()
     sora()

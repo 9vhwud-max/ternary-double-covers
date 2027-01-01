@@ -1,0 +1,27 @@
+\section{Counting pairs of columns before rows}\label{app:asphodeltrace3}
+
+We change the order of counting in the preceding argument.
+A pair of columns will be followed together all the way
+from the source. We do not discard a column when its row
+cost exceeds a threshold. This gives a different tradeoff
+for less sparse heavy windows.
+
+Continue to use whole-line selection at cutoff $R$,
+bits $a_i(v)$, degree $A_R(v)$ and costs $h,U,T,F$
+from Appendices~\ref{app:asphodellow}--\ref{app:asphodelshelf}.
+Here $T_{ij;kl}(z)$ denotes the two-path cost; $T(R)$
+with just one argument is the original degree tail.
+
+\begin{lemma}\label{lem:asphodeltrace3}
+At a window $v$ fix a moving axis $k$. Divide the
+selected columns into two classes according to the two
+possible destination letters along $k$, using the colour
+of Appendix~\ref{app:auk} even when a test fails. For
+class sizes $u,w$ one has $u+w=A_R(v)$, and the number
+of ordered pairs in the same class is $u^2+w^2$.
+\end{lemma}
+\begin{proof}
+For each column its bit occurs in exactly one class.
+Expand each square as the product of two sums; a pair
+with equal indices is included.
+\end{proof}

@@ -1706,10 +1706,74 @@ import Ternary.AsphodelIndexRelative
 import Ternary.AsphodelRadiusRare
 import Ternary.AsphodelSampleTradeoff
 import Ternary.AsphodelCoverForced
+import Ternary.AsphodelTrace3Count
+import Ternary.AsphodelPairRays
+import Ternary.AsphodelAxisLink
+import Ternary.AsphodelOuterCharge
+import Ternary.AsphodelFlowCubic
+import Ternary.AsphodelTotalAxis
+import Ternary.AsphodelDockThird
+import Ternary.AsphodelCountClass
+import Ternary.AsphodelDepthMass
+import Ternary.AsphodelErrorCauchy
+import Ternary.AsphodelZonesFour
+import Ternary.AsphodelPointsCharge
+import Ternary.AsphodelTermsWidth
+import Ternary.AsphodelPendingCauchy
+import Ternary.AsphodelPullReverse
+import Ternary.AsphodelWindowPair
+import Ternary.AsphodelTradeBudget
+import Ternary.AsphodelCashBoth
+import Ternary.AsphodelDemandSplit
+import Ternary.AsphodelSourceTrace
+import Ternary.AsphodelSweepPairs
+import Ternary.AsphodelBillHeavy
+import Ternary.AsphodelCleanTrace
+import Ternary.AsphodelSteadyThird
+import Ternary.AsphodelMixedThreshold
+import Ternary.AsphodelRemainderTails
+import Ternary.AsphodelMomentStep
+import Ternary.AsphodelCollectAll
+import Ternary.AsphodelBoundaryWindows
+import Ternary.AsphodelCombineFourth
+import Ternary.AsphodelAbsorbExact
+import Ternary.AsphodelSummedNecessary
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.AsphodelSummed.at_fifth`: rounding the saving scale and the exact endpoint
+* `Ternary.AsphodelAbsorb.precise`: boundary cases around fifth powers
+* `Ternary.AsphodelCombine.fourth`: large cutoffs and exact integer cancellation
+* `Ternary.AsphodelBoundary.all_windows`: coefficient after balancing the initial tail
+* `Ternary.AsphodelCollect.inverse_tail`: backward recursion from empty tails
+* `Ternary.AsphodelMoment.iterate`: one-step inequality at the budget ceiling
+* `Ternary.AsphodelRemainder.cubic_tails`: summation with the smallest admissible loss budget
+* `Ternary.AsphodelMixed.cubic_payment`: factorization and both threshold cases
+* `Ternary.AsphodelSteady.linear_third`: three traces and three failed pairs
+* `Ternary.AsphodelClean.one_trace`: checking the coefficient before taking a square root
+* `Ternary.AsphodelBill.second_term`: both normalized terms at multiple cutoffs
+* `Ternary.AsphodelSweep.pair_price`: fourth-power range at the largest allowed heavy mass
+* `Ternary.AsphodelSource.trace_square`: reducing the path coefficient at positive cutoffs
+* `Ternary.AsphodelDemand.all_parts`: separate path, pair and column charges
+* `Ternary.AsphodelCash.two_orders`: one independent column factor
+* `Ternary.AsphodelTrade.pair_budget`: charging the two parts of the pair bound
+* `Ternary.AsphodelWindow.bill_at`: two degree caps for all small bit vectors
+* `Ternary.AsphodelPull.last_two`: order of summation on a nonsymmetric tensor
+* `Ternary.AsphodelPending.pair_square`: trace inequality on four sites
+* `Ternary.AsphodelTerms.square_bound`: support-weight reduction at even counts
+* `Ternary.AsphodelPoints.occupied`: balanced occupancies through eighty rows
+* `Ternary.AsphodelZones.exists_colour`: the four position-order labels
+* `Ternary.AsphodelError.four_classes`: all length-three label maps with small weights
+* `Ternary.AsphodelDepth.distribute`: four weights and a two-entry assignment
+* `Ternary.AsphodelCount.colour_cost`: the four-term bill including the two selection bits
+* `Ternary.AsphodelDock.third_bound`: the aggregate third-moment coefficients
+* `Ternary.AsphodelTotal.capture_axis`: the three recoverable letter slices
+* `Ternary.AsphodelFlow.cubic_local`: three ordered error sums
+* `Ternary.AsphodelOuter.each_triple`: three failed pairs and unused bits
+* `Ternary.AsphodelAxis.link_at`: two possible destinations under each fixed source letter
+* `Ternary.AsphodelPair.to_gap`: ordered triples and equal colours
+* `Ternary.AsphodelTrace3.sum_cells`: all five-column assignments to two classes or deletion
 * `Ternary.AsphodelCover.forced_heavy`: the exact endpoint
 * `Ternary.AsphodelSample.tradeoff`: finite integer interpolation
 * `Ternary.AsphodelRadius.enough_rare`: the two cleared powers
