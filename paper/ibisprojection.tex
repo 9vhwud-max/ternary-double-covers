@@ -1,0 +1,17 @@
+\clearpage
+\section{A dimension certificate for the odd region}\label{app:ibisprojection}
+
+\begin{theorem}\label{thm:ibisprojection}
+For every list $L$ of $m$ boxes put $X=X(L)$. Then
+$k(X)\le m$. If $m>0$ and $k(X)=m$, the list contains
+an all-pair box and $E(X)+O(X)=mT$. Every suffix still
+has full total cost.
+\end{theorem}
+\begin{proof}
+Combine the preceding upper bounds with
+Theorem~\ref{thm:ibisstrict}. When $X$ is empty the
+total weight vanishes, forbidding positive equality.
+Otherwise the absence of all-pair boxes would give
+$k(X)+1\le m$. Any strict loss in a suffix would persist
+when adding back the other boxes by subadditivity.
+\end{proof}

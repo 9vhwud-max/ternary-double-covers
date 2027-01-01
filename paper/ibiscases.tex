@@ -1,0 +1,14 @@
+\clearpage
+\section{Selecting occurrences without increasing the target}\label{app:ibiscases}
+
+\begin{lemma}\label{lem:ibiscases}
+A choice uses at most one point from each occurrence
+of $L$, allowing a skip. If $s(L,X)\ge d$ for all
+$X\supseteq Y$, there is a choice $A$ with $r(Y\cup A)\ge d$.
+\end{lemma}
+\begin{proof}
+Induct on $L$. With no occurrence, use $X=Y$.
+Otherwise skip the first box if possible. If not, take the
+point just constructed. Every superset of $Y$ enlarged
+by this point now meets the target on the remaining list.
+\end{proof}

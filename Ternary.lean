@@ -1187,10 +1187,56 @@ import Ternary.IbisLayersEven
 import Ternary.IbisProperEstimates
 import Ternary.IbisFourExtrema
 import Ternary.IbisStrictIntegral
+import Ternary.IbisBoundBranch
+import Ternary.IbisSpanWeights
+import Ternary.IbisExteriorEqual
+import Ternary.IbisWholeCost
+import Ternary.IbisProjectionEquality
+import Ternary.IbisCylinderSeparation
+import Ternary.IbisPartitionPoint
+import Ternary.IbisTiltSubmodular
+import Ternary.IbisMasksUncross
+import Ternary.IbisCriterionAvoid
+import Ternary.IbisCasesChoices
+import Ternary.IbisEqualMinimax
+import Ternary.IbisSharpThin
+import Ternary.IbisPointBasis
+import Ternary.IbisSumRestriction
+import Ternary.IbisSupportTransversal
+import Ternary.IbisContractCharge
+import Ternary.IbisMixtureSupplement
+import Ternary.IbisTotalPrice
+import Ternary.IbisLevelDelete
+import Ternary.IbisBalanceWorst
+import Ternary.IbisGainUnit
+import Ternary.IbisGoalDouble
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.IbisGoal.sufficient`: all 256 occurrence choices from a superposition of two planar partitions
+* `Ternary.IbisGain.removable`: single deletion on planar lists with two guaranteed pure boxes
+* `Ternary.IbisBalance.lost`: exact adversarial deletion threshold by enumeration
+* `Ternary.IbisLevel.robust`: joint reserves tested against arbitrary deletion positions
+* `Ternary.IbisTotal.positive`: all-pair unavoidability and every two-occurrence saving
+* `Ternary.IbisMixture.saving`: residual rank and strict overlap savings in the plane
+* `Ternary.IbisContract.rate`: joint price of omitted lists against every planar subregion
+* `Ternary.IbisSupport.restrictive`: location of representatives and positive tight cuts
+* `Ternary.IbisSum.count`: all planar contact filters and pointwise tallies for the sample lists
+* `Ternary.IbisPoint.unconditioned`: the support criterion against enumeration of choices
+* `Ternary.IbisSharp.thin`: independent thinnings over every initial planar region
+* `Ternary.IbisEqual.tight`: the two extrema for every initial planar observation set
+* `Ternary.IbisCases.sufficient`: choosing distinct occurrences with preassigned observations
+* `Ternary.IbisCriterion.avoids`: a common point avoiding every deficient tail cut
+* `Ternary.IbisMasks.uncross`: occurrence and observation prices under uncrossing
+* `Ternary.IbisTilt.dimMono`: uncrossing on every pair of planar regions
+* `Ternary.IbisPartition.partition`: absence of repeated marks for every tight planar triple
+* `Ternary.IbisCylinder.peel`: cancellation for every planar set against every planar box
+* `Ternary.IbisProjection.tailCost`: dimension and equality tests on all ordered planar triples
+* `Ternary.IbisWhole.balanced`: odd regions for all ordered planar triples with repetitions
+* `Ternary.IbisExterior.eitherCost`: total weight and parity split for all planar boxes
+* `Ternary.IbisSpan.two`: singleton and pair transitions on planar tail boxes
+* `Ternary.IbisBound.split`: all planar rectangle indicator slices
 * `Ternary.IbisStrict.integer`: strict support and combined bounds against independently computed ranks
 * `Ternary.IbisFour.upper`: support dimension by direct counting of line-even fields
 * `Ternary.IbisProper.combined`: all three estimates and the unique exception for every planar set

@@ -1,0 +1,11 @@
+\section{Restriction to occurrences meeting the test set}\label{app:ibissum}
+
+\begin{lemma}\label{lem:ibissum}
+If $H\subseteq X(L)$, then $k(H)\le b(L,H)$.
+\end{lemma}
+\begin{proof}
+Discard every occurrence missing $H$. The new list
+has length $b(L,H)$ and its tally is unchanged on $H$.
+Its odd region still contains $H$. Apply monotonicity of
+$k$ and Theorem~\ref{thm:ibisprojection}.
+\end{proof}

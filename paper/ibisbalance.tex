@@ -1,0 +1,13 @@
+\section{The deletion criterion is sharp}\label{app:ibisbalance}
+
+\begin{lemma}\label{lem:ibisbalance}
+For every $X,L,d$, surviving every deletion of at most
+$d$ occurrences is equivalent to reserve $d$ on $X$.
+No parity or covering condition is needed.
+\end{lemma}
+\begin{proof}
+For necessity take any $H\subseteq X$ with $k(H)>0$.
+Delete $\min(d,b(L,H))$ occurrences meeting $H$.
+If the reserve fails, fewer than $k(H)$ such occurrences
+remain, so the support test fails. Sufficiency was just proved.
+\end{proof}

@@ -1,0 +1,17 @@
+\section{An exact cancellation identity}\label{app:ibiscylinder}
+
+\begin{lemma}\label{lem:ibiscylinder}
+Let $W(X)=E(X)+O(X)$, and $J(X,Y)$ count windows meeting
+both regions oddly. Then
+\[
+ W(X\mathbin{\triangle}Y)+2J(X,Y)=W(X)+W(Y).
+\]
+If a list attains full total cost, the first box and
+the odd region of its tail cannot share a marked window.
+\end{lemma}
+\begin{proof}
+On each window the exclusive-or of the two bits is
+their sum less twice their product. A common mark gives
+a positive debit, impossible by the full cost of the list
+and the price of the tail.
+\end{proof}

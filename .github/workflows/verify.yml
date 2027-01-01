@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17176
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17272
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3504,8 +3504,35 @@ jobs:
           grep -Fxq "'Ternary.IbisWindow.fixed' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.IbisWindow.star' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.IbisWindow.all' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20659
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20659
+          grep -Fxq "'Ternary.IbisBalance.split' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.test' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.pairTest' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.head' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.present' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.absent' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisBound.split' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisContract.same' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisPartition.pinned' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisPartition.value' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisPoint.count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisPoint.flip' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisSharp.linear' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisSum.contact' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisSum.miss' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisSum.tallyEq' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisSum.localOdd' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisSupport.within' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.inside' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.refl' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.trans' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.both' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.IbisTilt.absorb' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.IbisWhole.zero' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20782
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20782
 
   independent-checks:
     runs-on: ubuntu-latest

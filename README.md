@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[奇覆盖区的独立代表点与抗删除定理](Ternary/IbisSupportTransversal.lean)**：任取一个盒族，再取覆盖次数为奇数的点所成区域的任意子集 $X$。支撑在 $X$ 上的线偶函数空间有一组点观测基，基中各点都在 $X$ 内并由不同盒子提供。全双元素侧盒的出现次数不等于一时，[任删一个盒子后仍能为原空间选出这样的基](Ternary/IbisGainUnit.lean)。一般删除预算有[充要判据](Ternary/IbisBalanceWorst.lean)。对于精确双覆盖，能选出全域观测基[等价于每个子列表双重区的支撑维数不超过子列表长度](Ternary/IbisGoalDouble.lean)。最后这个条件仍未在任意混合盒族中证明。
+
 **[不依赖任何覆盖结构的严格支撑不等式](Ternary/IbisStrictIntegral.lean)**：给定非空三元点集 $X$，设 $k$ 为支撑在 $X$ 上的线偶函数空间维数。与 $X$ 交于奇数点的偶星窗口数 $E(X)$ 满足 $2E(X)\ge 2^n(k+1)$。对偶地，任意真子集的[双倍偶星权重和双倍奇星权重均不超过 $2^n$ 乘观测秩](Ternary/IbisProperEstimates.lean)。关键是[三片秩与奇偶投影秩的联合约束](Ternary/IbisThreeCombined.lean)以及[投影取满时的一单位增益](Ternary/IbisRangeStrict.lean)。此处控制的是窗口权重；一般双覆盖的盒数下界仍然开放。
 
 **[任意增量观测的图秩公式](Ternary/TraceAddedExtrema.lean)**：把未封闭的盒子连为一组，每个新增双重点连接它的两个所有者。非空全双元素侧盒族上，外部连同新增点的观测秩恰为 $2^n+1-c$，其中 $c$ 是连通分量数。新增双重点的值[可预测当且仅当两端已连通](Ternary/TraceMarkerCriterion.lean)。[任意全双元素侧测试盒内都能选出一棵生成树](Ternary/TraceResidualTree.lean)。用于两份不同的实际覆盖，若余下列表的秩为 $q,z$，则[共同漏点数至少是 $(2^n-q)(2^n-z)/2$](Ternary/TraceMarginalIntersection.lean)，甚至[把相同两对所有者的接触只计一次也有二次下界](Ternary/TraceExchangeSymmetry.lean)。
@@ -139,6 +141,98 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 双覆盖的代表点判据（[附录 AQV](paper/ibisgoal.tex)）
+
+[奇覆盖区正维取等时全双元素侧盒恰有一个](Ternary/IbisGoalUnique.lean)。对精确双覆盖，能从不同盒子选出全域观测基，当且仅当[每个子列表的双重区支撑维数不超过其盒数](Ternary/IbisGoalDouble.lean)。
+
+## 唯一可能失去单次删除余量的情形（[附录 AQU](paper/ibisgain.tex)）
+
+[全双元素侧盒组的余量](Ternary/IbisGainMargin.lean)不要求从组内删除。其个数不等于一时，[任删一个仍能选基](Ternary/IbisGainUnit.lean)。
+
+## 抗删除能力的充要判据（[附录 AQT](paper/ibisbalance.tex)）
+
+对任意列表，[从接触数不足的区域中选取删除目标](Ternary/IbisBalanceRemoval.lean)，得到[最坏删除下的精确门槛](Ternary/IbisBalanceWorst.lean)。
+
+## 整组节约可抵消任意位置的删除（[附录 AQS](paper/ibislevel.tex)）
+
+[每个正维支撑区域都有同样的预留量](Ternary/IbisLevelSlack.lean)。因此[删除不必落在带来节约的盒组中](Ternary/IbisLevelDelete.lean)，仍能从余下列表选出观测基。
+
+## 每个正维支撑区域都碰到的盒子（[附录 AQR](paper/ibistotal.tex)）
+
+全双元素侧盒的指示函数是非零线偶函数，因而[碰到每个正维支撑区域](Ternary/IbisTotalUniversal.lean)。这样的盒子有两个就[能节约至少一维](Ternary/IbisTotalPrice.lean)。
+
+## 剩余代表点需要补的维数（[附录 AQQ](paper/ibismixture.tex)）
+
+[整组费用向下取整](Ternary/IbisMixtureBudget.lean)。被删组中只要有两个盒子相交，[至多还缺删去盒数减一维](Ternary/IbisMixtureSupplement.lean)。
+
+## 整组定价（[附录 AQP](paper/ibiscontract.tex)）
+
+[排列不影响奇覆盖区](Ternary/IbisContractAppend.lean)。从可用列表中拿掉一批盒子后，[按整批盒子的奇覆盖权重付费](Ternary/IbisContractCharge.lean)，保留盒间抵消。
+
+## 奇覆盖区上总能从不同盒子选出独立代表（[附录 AQO](paper/ibissupport.tex)）
+
+任意子区域上的支撑函数都能用[区域内互异的点](Ternary/IbisSupportInside.lean)确定，每个点来自不同盒子。[全域奇覆盖可选出 $2^n$ 个这样的独立点](Ternary/IbisSupportTransversal.lean)。
+
+## 只保留碰到测试区域的盒子（[附录 AQN](paper/ibissum.tex)）
+
+[按实际命中过滤](Ternary/IbisSumMeeting.lean)，不会改变[测试区域内的覆盖次数](Ternary/IbisSumRestriction.lean)，所以奇覆盖区的每个子集都通过判据。
+
+## 不同盒子的代表点能否构成基（[附录 AQM](paper/ibispoint.tex)）
+
+把[每个割取补集](Ternary/IbisPointDual.lean)。支撑在 $X$ 上的线偶函数空间有这样的[观测基](Ternary/IbisPointBasis.lean)，当且仅当对每个 $H\subseteq X$，碰到 $H$ 的盒数都不小于支撑在 $H$ 上的维数。
+
+## 删除冗余观测（[附录 AQL](paper/ibissharp.tex)）
+
+[外部点连同代表点满秩](Ternary/IbisSharpDetermine.lean)等价于能确定全部支撑函数。逆序[去掉冗余位置](Ternary/IbisSharpThin.lean)，保留来自不同盒子的独立读数。
+
+## 代表点的最大秩等于最小割价（[附录 AQK](paper/ibisequal.tex)）
+
+每次选择[至多增加一维](Ternary/IbisEqualUpper.lean)。反向用最小价格作为目标，[同时得到最优选点和最优割](Ternary/IbisEqualMinimax.lean)。
+
+## 逐盒选择或跳过（[附录 AQJ](paper/ibiscases.tex)）
+
+可以跳过首盒时就跳过；否则[固定一个实际点](Ternary/IbisCasesOne.lean)，在余下列表上[维持原来的目标秩](Ternary/IbisCasesChoices.lean)。
+
+## 同时避开全部不足的割（[附录 AQI](paper/ibiscriterion.tex)）
+
+去掉首盒后价格不足的区域[对并集封闭](Ternary/IbisCriterionGate.lean)。因此[有一个首盒中的点同时在所有这些区域之外](Ternary/IbisCriterionAvoid.lean)。
+
+## 割的价格（[附录 AQH](paper/ibismasks.tex)）
+
+[每个没有完全落在区域内的盒子记一](Ternary/IbisMasksPrice.lean)。[加上区域秩仍然次模](Ternary/IbisMasksUncross.lean)。
+
+## 交叉区域的秩不等式（[附录 AQG](paper/ibistilt.tex)）
+
+把[两个区域的交集](Ternary/IbisTiltCuts.lean)作为共同初始区域，得到[秩的次模不等式](Ternary/IbisTiltSubmodular.lean)。
+
+## 取等时连星号窗口也不重复（[附录 AQF](paper/ibispartition.tex)）
+
+若维数等于盒数，每个窗口[至多被一个盒子标记](Ternary/IbisPartitionMarks.lean)，特别地[盒子两两不交](Ternary/IbisPartitionPoint.lean)。
+
+## 交叠扣费恒等式（[附录 AQE](paper/ibiscylinder.tex)）
+
+两个点集同时奇命中的每个窗口[恰好抵消两次](Ternary/IbisCylinderEntry.lean)。[总权重取等](Ternary/IbisCylinderSeparation.lean)时首盒与尾列表的奇覆盖区没有共同标记。
+
+## 支撑维数不超过出现次数（[附录 AQD](paper/ibisprojection.tex)）
+
+对任意盒族，奇覆盖区支撑的线偶空间[维数不超过盒数](Ternary/IbisProjectionBound.lean)。非空列表若取等，则[必有全双元素侧盒](Ternary/IbisProjectionEquality.lean)。
+
+## 任意重叠盒族的奇覆盖区（[附录 AQC](paper/ibiswhole.tex)）
+
+无需假设不交。[逐点取覆盖次数的奇偶](Ternary/IbisWholeParity.lean)，再[逐盒累计两个上界](Ternary/IbisWholeCost.lean)。
+
+## 单盒的精确成本（[附录 AQB](paper/ibisexterior.tex)）
+
+[总权重恒为 $2^n$](Ternary/IbisExteriorTotal.lean)。若存在单元素侧，[两类窗口平分总权重](Ternary/IbisExteriorEqual.lean)；否则全在偶星窗口上。
+
+## 单元素侧和双元素侧的权重递推（[附录 AQA](paper/ibisspan.tex)）
+
+[星号投影](Ternary/IbisSpanShape.lean)使单元素侧交换奇偶后再相加，双元素侧则[两项分别加倍](Ternary/IbisSpanWeights.lean)。
+
+## 实际盒子的布尔指示函数（[附录 APZ](paper/ibisbound.tex)）
+
+[盒子命中测试](Ternary/IbisBoundBoxes.lean)按[首坐标分片](Ternary/IbisBoundBranch.lean)，每片或为尾盒或为空。
 
 ## 非空支撑的严格窗口不等式（[附录 APY](paper/ibisstrict.tex)）
 
@@ -5745,7 +5839,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20659 个声明的公理依赖。17176 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，877 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1540 个仅用 `propext`，15 个仅用 `Quot.sound`，773 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20782 个声明的公理依赖。17272 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，890 个仅用 `propext` 和 `Quot.sound`，278 个仅用 `propext` 和 `Classical.choice`，1552 个仅用 `propext`，15 个仅用 `Quot.sound`，775 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5772,6 +5866,52 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AQV](paper/ibisgoal.tex) forces [a unique all-pair box at positive equality](Ternary/IbisGoalUnique.lean) and [characterizes representative bases in a double cover](Ternary/IbisGoalDouble.lean).
+
+[Appendix AQU](paper/ibisgain.tex) computes [the all-pair deletion margin](Ternary/IbisGainMargin.lean) and [isolates the one-occurrence exception](Ternary/IbisGainUnit.lean).
+
+[Appendix AQT](paper/ibisbalance.tex) constructs [a worst deletion](Ternary/IbisBalanceRemoval.lean) and [proves necessity as well as sufficiency](Ternary/IbisBalanceWorst.lean).
+
+[Appendix AQS](paper/ibislevel.tex) establishes [a simultaneous reserve](Ternary/IbisLevelSlack.lean) and [allows deletions at arbitrary positions](Ternary/IbisLevelDelete.lean).
+
+[Appendix AQR](paper/ibistotal.tex) proves [unavoidability for every all-pair box](Ternary/IbisTotalUniversal.lean) and [a strict joint saving](Ternary/IbisTotalPrice.lean).
+
+[Appendix AQQ](paper/ibismixture.tex) rounds [the support budget](Ternary/IbisMixtureBudget.lean) and [saves at least one reading when omitted boxes overlap](Ternary/IbisMixtureSupplement.lean).
+
+[Appendix AQP](paper/ibiscontract.tex) tracks [permutations and concatenation](Ternary/IbisContractAppend.lean) and [prices an omitted list together](Ternary/IbisContractCharge.lean).
+
+[Appendix AQO](paper/ibissupport.tex) locates [all the representatives inside the support](Ternary/IbisSupportInside.lean) and [constructs their basis for every odd region](Ternary/IbisSupportTransversal.lean).
+
+[Appendix AQN](paper/ibissum.tex) computes [the exact contact fee](Ternary/IbisSumMeeting.lean) and [preserves odd coverage under restriction](Ternary/IbisSumRestriction.lean).
+
+[Appendix AQM](paper/ibispoint.tex) passes [from cuts to supports](Ternary/IbisPointDual.lean) and [proves the exact basis criterion](Ternary/IbisPointBasis.lean).
+
+[Appendix AQL](paper/ibissharp.tex) relates [determination to full rank](Ternary/IbisSharpDetermine.lean) and [thins choices without reusing occurrences](Ternary/IbisSharpThin.lean).
+
+[Appendix AQK](paper/ibisequal.tex) bounds [each choice by every cut](Ternary/IbisEqualUpper.lean) and [attains equality with a minimizing cut](Ternary/IbisEqualMinimax.lean).
+
+[Appendix AQJ](paper/ibiscases.tex) gives [the one-occurrence decision](Ternary/IbisCasesOne.lean) and [inductively constructs a choice](Ternary/IbisCasesChoices.lean).
+
+[Appendix AQI](paper/ibiscriterion.tex) shows [deficient cuts are closed under union](Ternary/IbisCriterionGate.lean) and [chooses a common escape point](Ternary/IbisCriterionAvoid.lean).
+
+[Appendix AQH](paper/ibismasks.tex) prices [occurrences outside a cut](Ternary/IbisMasksPrice.lean) and [proves submodularity](Ternary/IbisMasksUncross.lean).
+
+[Appendix AQG](paper/ibistilt.tex) develops [the set operations](Ternary/IbisTiltCuts.lean) and [rank uncrossing](Ternary/IbisTiltSubmodular.lean).
+
+[Appendix AQF](paper/ibispartition.tex) proves [window rigidity](Ternary/IbisPartitionMarks.lean) and [the resulting partition property](Ternary/IbisPartitionPoint.lean).
+
+[Appendix AQE](paper/ibiscylinder.tex) counts [simultaneous marks exactly](Ternary/IbisCylinderEntry.lean) and [excludes cancellation at equality](Ternary/IbisCylinderSeparation.lean).
+
+[Appendix AQD](paper/ibisprojection.tex) proves [the dimension bound](Ternary/IbisProjectionBound.lean) and [necessary conditions for equality](Ternary/IbisProjectionEquality.lean).
+
+[Appendix AQC](paper/ibiswhole.tex) connects [odd coverage](Ternary/IbisWholeParity.lean) to [two list prices](Ternary/IbisWholeCost.lean).
+
+[Appendix AQB](paper/ibisexterior.tex) computes [the total cost](Ternary/IbisExteriorTotal.lean) and [characterizes the split](Ternary/IbisExteriorEqual.lean).
+
+[Appendix AQA](paper/ibisspan.tex) determines [the parity projection](Ternary/IbisSpanShape.lean) and [the two transitions](Ternary/IbisSpanWeights.lean).
+
+[Appendix APZ](paper/ibisbound.tex) introduces [Boolean box indicators](Ternary/IbisBoundBoxes.lean) and [splits them into slices](Ternary/IbisBoundBranch.lean).
 
 [Appendix APY](paper/ibisstrict.tex) duals [the two star-parity estimates](Ternary/IbisStrictLower.lean) and [obtains a strict integer obstruction](Ternary/IbisStrictIntegral.lean).
 

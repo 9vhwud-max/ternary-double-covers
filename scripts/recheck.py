@@ -1436,6 +1436,1060 @@ def _line_grid():
         return t
     return sheets,score
 
+def ibisgoal():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    L=[1,6,72,432,256,192,36,27]
+    assert all(sum(g>>j&1 for g in L)==2 for j in range(9))
+    for mask in range(256):
+        J=[g for i,g in enumerate(L) if mask>>i&1]
+        h=sum(1<<j for j in range(9) if sum(g>>j&1 for g in J)==2)
+        assert dim(h)<=len(J)
+    assert pick(L,0)==4
+    print("Appendix AQV: all 256 occurrence choices from a superposition of two planar partitions")
+
+
+def ibisgain():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    for g,h in product(B,repeat=2):
+        L=[g,h,B[21],B[28]]
+        if sum(b.bit_count()==4 for b in L)==1:continue
+        for j in range(4):
+            assert pick(L[:j]+L[j+1:],511^shade(L))==4
+    print("Appendix AQU: single deletion on planar lists with two guaranteed pure boxes")
+
+
+def ibisbalance():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    for L in tests:
+        for x in S:
+            k=margin(L,x)
+            z=min((mask.bit_count() for mask in range(1<<len(L))
+                   if pick([g for i,g in enumerate(L) if not mask>>i&1],511^x)<4),default=101)
+            assert max(0,k+1)==z
+    print("Appendix AQT: exact adversarial deletion threshold by enumeration")
+
+
+def ibislevel():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    for L in tests:
+        x=shade(L)
+        A=[b for b in L if b.bit_count()==4]
+        d=len(A)-sum(H[shade(A)])//4 if A else 1
+        assert margin(L,x)>=d
+        for mask in range(1<<len(L)):
+            if mask.bit_count()<=d:
+                assert pick([b for i,b in enumerate(L) if not mask>>i&1],511^x)==4
+    print("Appendix AQS: joint reserves tested against arbitrary deletion positions")
+
+
+def ibistotal():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    J=[g for g in B if g.bit_count()==4]
+    for g in J:
+        for z in range(512):
+            if dim(z):assert z&g
+        for h in J:assert sum(H[g^h])//4<2
+    print("Appendix AQR: all-pair unavoidability and every two-occurrence saving")
+
+
+def ibismixture():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    for L,M0 in product(tests,repeat=2):
+        q=sum(H[shade(M0)])//4
+        assert 4-pick(L,511^shade(L+M0))<=q<=len(M0)
+        if any(g&b for i,g in enumerate(M0) for b in M0[:i]):assert q<len(M0)
+    print("Appendix AQQ: residual rank and strict overlap savings in the plane")
+
+
+def ibiscontract():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    def shade(L):
+        z=0
+        for g in L:z^=g
+        return z
+    def dim(z):return 4-r[z^511]
+    def margin(L,x):
+        return min([fee(L,511^h)-dim(h) for h in range(512) if not h&~x and dim(h)] or [100])
+    for L,M0 in product(tests,repeat=2):
+        s=shade(L+M0)
+        assert s==shade(L)^shade(M0)
+        for h in range(512):
+            if not h&~s:assert 4*dim(h)<=4*fee(L,511^h)+sum(H[shade(M0)])
+    print("Appendix AQP: joint price of omitted lists against every planar subregion")
+
+
+def ibissupport():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        s=0
+        for g in L:s^=g
+        for h in range(512):
+            if h&~s:continue
+            assert pick([g&h for g in L],511^h)==4
+            J=[g for g in L if g&h]
+            if 0<4-r[511^h]==len(J):
+                assert any(g.bit_count()==4 for g in J)
+                assert len(set().union(*(mark(g) for g in J)))==4*len(J)
+    print("Appendix AQO: location of representatives and positive tight cuts")
+
+
+def ibissum():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        for h in range(512):
+            Z=[b for b in L if b&h]
+            assert fee(L,511^h)==len(Z)
+            for j in range(9):
+                if h>>j&1:
+                    assert sum(b>>j&1 for b in L)==sum(b>>j&1 for b in Z)
+    print("Appendix AQN: all planar contact filters and pointwise tallies for the sample lists")
+
+
+def ibispoint():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        for x in S:
+            good=all(4-r[511^z]<=sum(bool(b&z) for b in L)
+                     for z in range(512) if not z&~x)
+            assert good==(pick(L,511^x)==4)
+    print("Appendix AQM: the support criterion against enumeration of choices")
+
+
+def ibissharp():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for y in range(512):
+        z=y
+        picked=[]
+        for j in reversed(range(9)):
+            if r[z|(1<<j)]>r[z]:
+                z|=1<<j
+                picked.append(j)
+        assert r[z]==4 and len(picked)==4-r[y]
+    print("Appendix AQL: independent thinnings over every initial planar region")
+
+
+def ibisequal():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for y in range(512):
+        L=tests[y%len(tests)]
+        assert rankmin(L,y)==pick(L,y)
+    print("Appendix AQK: the two extrema for every initial planar observation set")
+
+
+def ibiscases():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        for y in S:
+            assert pick(L,y)>=rankmin(L,y)
+    print("Appendix AQJ: choosing distinct occurrences with preassigned observations")
+
+
+def ibiscriterion():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        for g in B:
+            d=rankmin([g]+L,0)
+            x=0
+            for z in range(512):
+                if score(L,z)<d:x|=z
+            assert g&~x
+    print("Appendix AQI: a common point avoiding every deficient tail cut")
+
+
+def ibismasks():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for L in tests:
+        for x,y in product(S,repeat=2):
+            for f in (fee,score):assert f(L,x&y)+f(L,x|y)<=f(L,x)+f(L,y)
+    print("Appendix AQH: occurrence and observation prices under uncrossing")
+
+
+def ibistilt():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    def fee(L,x):return sum(bool(g&~x) for g in L)
+    def score(L,x):return r[x]+fee(L,x)
+    def rankmin(L,y):return min(score(L,x) for x in range(512) if not y&~x)
+    def pick(L,y):
+        A={y}
+        for g in L:A={x|i for x in A for i in [0]+[1<<j for j in range(9) if (g>>j)&1]}
+        return max(r[x] for x in A)
+    tests=[[],[B[0]],[B[3],B[20]],B[2:7],[B[4],B[4],B[19],B[24]],[B[0],B[3],B[18],B[21]],B[-6:]]
+    for x,y in product(range(512),repeat=2):
+        assert r[x&y]+r[x|y]<=r[x]+r[y]
+        if not x&~y:assert 4-r[511^x]<=4-r[511^y]
+    print("Appendix AQG: uncrossing on every pair of planar regions")
+
+
+def ibispartition():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    F={b:mark(b) for b in B}
+    for a,b,c in product(B,repeat=3):
+        if 4-r[511^(a^b^c)]==3:
+            assert len(F[a]|F[b]|F[c])==12
+            assert not ((a&b)|(a&c)|(b&c))
+    print("Appendix AQF: absence of repeated marks for every tight planar triple")
+
+
+def ibiscylinder():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    F=[mark(x) for x in range(512)]
+    for x in range(512):
+        for z in B:
+            assert len(F[x^z])+2*len(F[x]&F[z])==len(F[x])+len(F[z])
+    print("Appendix AQE: cancellation for every planar set against every planar box")
+
+
+def ibisprojection():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    for a,b,c in product(B,repeat=3):
+        x=a^b^c
+        k=4-r[511^x]
+        assert k<=3
+        if k==3:
+            assert max(z.bit_count() for z in (a,b,c))==4
+            assert sum(H[x])==12 and sum(H[b^c])==8
+    print("Appendix AQD: dimension and equality tests on all ordered planar triples")
+
+
+def ibiswhole():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    for a,b,c in product(B,repeat=3):
+        e,o=H[a^b^c]
+        assert e+o<=12
+        if max(z.bit_count() for z in (a,b,c))<4:assert 2*e<=12
+    print("Appendix AQC: odd regions for all ordered planar triples with repetitions")
+
+
+def ibisexterior():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    for b in B:
+        assert H[b]==((4,0) if b.bit_count()==4 else (2,2))
+    print("Appendix AQB: total weight and parity split for all planar boxes")
+
+
+def ibisspan():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    for b in B:
+        e,o=H[b]
+        assert tri(b,0,0)==(e+o,e+o)
+        assert tri(b,b,0)==(2*e,2*o)
+    print("Appendix AQA: singleton and pair transitions on planar tail boxes")
+
+
+def ibisbound():
+    from itertools import product
+    P=list(product(range(3),repeat=2))
+    G=list(product(range(2),repeat=2))
+    V=[sum(1<<i for i,b in enumerate(G) if all(a==2 or a==c for a,c in zip(x,b))) for x in P]
+    def span(X,V=V):
+        H={0}
+        for i,x in enumerate(V):
+            if X>>i&1:H|={y^x for y in H}
+        return H
+    r=[len(span(x)).bit_length()-1 for x in range(512)]
+    V3=V+[x<<4 for x in V]+[x^(x<<4) for x in V]
+    def big(a,b,c):return len(span(a|(b<<9)|(c<<18),V3)).bit_length()-1
+    S=[0,1,3,7,9,17,45,83,135,219,292,448,503,511]
+    W=list(product(range(4),repeat=2))
+    M=[sum(1<<i for i,x in enumerate(P) if all(p==3 or p==q for p,q in zip(w,x))) for w in W]
+    def weights(x):
+        e=o=0
+        for w,m in zip(W,M):
+            a=(x&m).bit_count()%2
+            if w.count(3)%2:o+=a
+            else:e+=a
+        return e,o
+    H=[weights(x) for x in range(512)]
+    def tri(a,b,c):
+        u,v=H[a^b^c]
+        return (H[a][0]+H[b][0]+H[c][0]+v,H[a][1]+H[b][1]+H[c][1]+u)
+    sides=[{a} for a in range(3)]+[set(range(3))-{a} for a in range(3)]
+    B=[sum(1<<i for i,(u,v) in enumerate(P) if u in a and v in b) for a,b in product(sides,repeat=2)]
+    def mark(b):return {j for j,m in enumerate(M) if (b&m).bit_count()%2}
+    for (a,b),x in zip(product(sides,repeat=2),B):
+        for i in range(3):
+            assert ((x>>(3*i))&7)==(sum(1<<j for j in b) if i in a else 0)
+    print("Appendix APZ: all planar rectangle indicator slices")
+
+
 def ibisstrict():
     from itertools import product
     P=list(product(range(3),repeat=2))
@@ -23899,6 +24953,29 @@ if __name__ == "__main__":
     ibisproper()
     ibisfour()
     ibisstrict()
+    ibisbound()
+    ibisspan()
+    ibisexterior()
+    ibiswhole()
+    ibisprojection()
+    ibiscylinder()
+    ibispartition()
+    ibistilt()
+    ibismasks()
+    ibiscriterion()
+    ibiscases()
+    ibisequal()
+    ibissharp()
+    ibispoint()
+    ibissum()
+    ibissupport()
+    ibiscontract()
+    ibismixture()
+    ibistotal()
+    ibislevel()
+    ibisbalance()
+    ibisgain()
+    ibisgoal()
     linnet()
     kestrel()
     sora()

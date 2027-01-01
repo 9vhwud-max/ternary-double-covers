@@ -278,6 +278,17 @@ supported in $X$. This statement is independent of
 coverings. Its proof compares the two star parities
 with the observation rank of the complement
 (Theorem~\ref{thm:ibisproper}).
+\par\noindent\textbf{Independent representatives.}
+On any subset of the odd region of a box list, the
+supported line-even fields admit a basis of observations
+assigned to distinct covering occurrences
+(Theorem~\ref{thm:ibissupport}). The basis can still be
+chosen after arbitrary deletions up to the reserve
+(Theorem~\ref{thm:ibislevel}). For double covers, selecting a
+basis on the entire cube is equivalent to a dimension bound
+on the double locus of every sublist
+(Theorem~\ref{thm:ibisgoal}); the criterion is not a proof
+of the general conjecture.
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2725,6 +2736,29 @@ Appendix~\ref{app:ibislayers} allows only one full layer below full rank and use
 Appendix~\ref{app:ibisproper} closes the even induction and proves three rank bounds for arbitrary regions.
 Appendix~\ref{app:ibisfour} identifies independence over a complementary basis and exhibits a supported basis.
 Appendix~\ref{app:ibisstrict} duals the two star-parity estimates and obtains a strict integer obstruction.
+Appendix~\ref{app:ibisbound} introduces Boolean box indicators and splits them into slices.
+Appendix~\ref{app:ibisspan} determines the parity projection and the two transitions.
+Appendix~\ref{app:ibisexterior} computes the total cost and characterizes the split.
+Appendix~\ref{app:ibiswhole} connects odd coverage to two list prices.
+Appendix~\ref{app:ibisprojection} proves the dimension bound and necessary conditions for equality.
+Appendix~\ref{app:ibiscylinder} counts simultaneous marks exactly and excludes cancellation at equality.
+Appendix~\ref{app:ibispartition} proves window rigidity and the resulting partition property.
+Appendix~\ref{app:ibistilt} develops the set operations and rank uncrossing.
+Appendix~\ref{app:ibismasks} prices occurrences outside a cut and proves submodularity.
+Appendix~\ref{app:ibiscriterion} shows deficient cuts are closed under union and chooses a common escape point.
+Appendix~\ref{app:ibiscases} gives the one-occurrence decision and inductively constructs a choice.
+Appendix~\ref{app:ibisequal} bounds each choice by every cut and attains equality with a minimizing cut.
+Appendix~\ref{app:ibissharp} relates determination to full rank and thins choices without reusing occurrences.
+Appendix~\ref{app:ibispoint} passes from cuts to supports and proves the exact basis criterion.
+Appendix~\ref{app:ibissum} computes the exact contact fee and preserves odd coverage under restriction.
+Appendix~\ref{app:ibissupport} locates all the representatives inside the support and constructs their basis for every odd region.
+Appendix~\ref{app:ibiscontract} tracks permutations and concatenation and prices an omitted list together.
+Appendix~\ref{app:ibismixture} rounds the support budget and saves at least one reading when omitted boxes overlap.
+Appendix~\ref{app:ibistotal} proves unavoidability for every all-pair box and a strict joint saving.
+Appendix~\ref{app:ibislevel} establishes a simultaneous reserve and allows deletions at arbitrary positions.
+Appendix~\ref{app:ibisbalance} constructs a worst deletion and proves necessity as well as sufficiency.
+Appendix~\ref{app:ibisgain} computes the all-pair deletion margin and isolates the one-occurrence exception.
+Appendix~\ref{app:ibisgoal} forces a unique all-pair box at positive equality and characterizes representative bases in a double cover.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3500,5 +3534,31 @@ Appendix~\ref{app:ibisstrict} duals the two star-parity estimates and obtains a 
 \input{ibisproper.tex}
 \input{ibisfour.tex}
 \input{ibisstrict.tex}
+\input{ibisbound.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AQ\Alph{section}}
+\renewcommand{\theHsection}{extAQ.\arabic{section}}
+\input{ibisspan.tex}
+\input{ibisexterior.tex}
+\input{ibiswhole.tex}
+\input{ibisprojection.tex}
+\input{ibiscylinder.tex}
+\input{ibispartition.tex}
+\input{ibistilt.tex}
+\input{ibismasks.tex}
+\input{ibiscriterion.tex}
+\input{ibiscases.tex}
+\input{ibisequal.tex}
+\input{ibissharp.tex}
+\input{ibispoint.tex}
+\input{ibissum.tex}
+\input{ibissupport.tex}
+\input{ibiscontract.tex}
+\input{ibismixture.tex}
+\input{ibistotal.tex}
+\input{ibislevel.tex}
+\input{ibisbalance.tex}
+\input{ibisgain.tex}
+\input{ibisgoal.tex}
 \input{verification.tex}
 \end{document}

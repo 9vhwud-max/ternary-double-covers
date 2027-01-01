@@ -1,0 +1,22 @@
+\clearpage
+\section{A reserve survives arbitrary deletions}\label{app:ibislevel}
+
+\begin{theorem}\label{thm:ibislevel}
+Say $L$ has reserve $d$ on $X$ if
+$b(L,H)\ge k(H)+d$ for every $H\subseteq X$ of positive
+support dimension. For $X\subseteq X(L)$ and an unavoidable
+sublist $R$, the reserve is at least
+\[
+ |R|-\lfloor w(R)/T\rfloor .
+\]
+When $L$ contains no all-pair occurrence it has reserve
+one. Reserve $d$ guarantees a representative basis even
+after deleting any $d$ or fewer occurrences.
+\end{theorem}
+\begin{proof}
+Charge $R$ jointly and use $b(R,H)=|R|$.
+In the case without all-pair boxes apply the strict
+odd-region price to the retained sublist. Deletions reduce
+each contact count by at most their number. Use
+Theorem~\ref{thm:ibispoint}.
+\end{proof}

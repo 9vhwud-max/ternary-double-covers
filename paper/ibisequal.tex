@@ -1,0 +1,20 @@
+\section{An exact rank formula for representatives}\label{app:ibisequal}
+
+This is the rank version of the independent transversal
+principle, specialized to our observation space. We give
+a direct proof to keep occurrence multiplicities explicit.
+
+\begin{theorem}\label{thm:ibisequal}
+For any list $L$ and initial observations $Y$,
+\[
+ \max_{A\ {\rm chosen\ from}\ L} r(Y\cup A)
+ =\min_{X\supseteq Y}\{r(X)+p(L,X)\}.
+\]
+Both extrema are attained.
+\end{theorem}
+\begin{proof}
+Each chosen point outside $X$ costs one occurrence
+not contained in $X$ and raises rank by at most one. For
+the reverse inequality take the smallest attainable integer
+score as the target in the preceding lemma.
+\end{proof}

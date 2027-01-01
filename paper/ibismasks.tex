@@ -1,0 +1,14 @@
+\section{The price of an observation cut}\label{app:ibismasks}
+
+\begin{lemma}\label{lem:ibismasks}
+Put $p(L,X)=\#\{b\in L:b\not\subseteq X\}$, counting
+occurrences. Both $p(L,X)$ and $s(L,X)=r(X)+p(L,X)$
+are submodular in $X$.
+\end{lemma}
+\begin{proof}
+Consider a single occurrence. If both regions contain
+the box, both charges vanish also after uncrossing. If
+one contains it, their union is free; if neither does,
+the original charge is already two. Sum over the list
+and apply the preceding rank inequality.
+\end{proof}

@@ -1,0 +1,16 @@
+\section{One point avoids all deficient cuts}\label{app:ibiscriterion}
+
+\begin{lemma}\label{lem:ibiscriterion}
+Fix $Y$ and an integer target $d$. Suppose
+$s(b::L,X)\ge d$ for every $X\supseteq Y$.
+Call such a superset bad if $s(L,X)<d$.
+If there is a bad set, some point of $b$ lies outside
+every bad set.
+\end{lemma}
+\begin{proof}
+Every bad set has score $d-1$ on $L$ and misses part
+of $b$. Their pairwise intersections have score at least
+$d-1$ on $L$, so their unions are bad by submodularity.
+If every point of $b$ belonged to a bad set, taking
+a finite union would give a bad set containing $b$.
+\end{proof}
