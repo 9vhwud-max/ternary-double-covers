@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[在同一排色条件下联合处理两条距离权重](Ternary/SorrelIdentityTransfer.lean)**：对 [Girardi 等的正系数多项式](https://arxiv.org/abs/2612.20309)，令 $b\ge1,\ p\ge0,\ bp\le1$。将逐项独立展开得到的系数代价 $(1+3(b-1))^{2n}$ 降至 $b^{2n}$。关键是[先固定缺失色](Ternary/SorrelLiftSplit.lean)，[仅在剩余两种颜色上同时展开](Ternary/SorrelContrastFlat.lean)。这控制了多项式之差，尚需提取空集系数。
+
 **[同一切片中的双向奇偶配额](Ternary/SorrelLineCover.lean)**：在任一 $n$ 轴面上，选取 $M\ge4(187/125)^n$ 个活跃且自由轴全为双元素侧的盒子。必有一对，使余下盒子中，补成三元组后**恰有奇数个轴的三个遗漏色互不相同**的至少占 $5/16$，偶数的也至少占 $5/16$。使用 [Girardi 等人的方法](https://arxiv.org/abs/2612.20309)，证明[有理数版的三元组抵消界](Ternary/SorrelScatterCancellation.lean)，并把[所有盒对的绝对偏差总量](Ternary/SorrelCancelCost.lean)换成[相对偏差](Ternary/SorrelSieveBalance.lean)。这是带盒数门槛的必要条件，不是任意维数的盒数下界。
 
 **[把相对超额上界改进到 $2^{O((\log\log d)^2)}/d$](Ternary/NardAmplifyCovers.lean)**。当 $d\le 2^{2^s}$，存在 $2^d+e$ 个盒子的精确双覆盖，其中 $e\ge0$，$de\le 2^{7+3(15s+115)(s+1)}2^d$。[只根据当前段作粗筛](Ternary/NardGuessDecode.lean)，[重试不增加已经通过粗筛后的条件失败率](Ternary/NardChooseShared.lean)，从而能在[关于分枝数的多项式维数](Ternary/NardCacheGate.lean)内保持短信号。于是[每档只需五次拼接](Ternary/NardResultSchedule.lean)。这是上界；尚未证明 $O(1/d)$ 端点或任意维数的原下界。
@@ -165,6 +167,86 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 多项式差的改进估计（[附录 BCV](paper/sorrelidentity.tex)）
+
+使用[联合二色展开](Ternary/SorrelIdentityControl.lean)，将[两个距离权重的系数代价降到 $b^{2n}$](Ternary/SorrelIdentityTransfer.lean)。这是为正系数筛选准备的估计。
+
+## 两列系数的总和相等（[附录 BCU](paper/sorrelfactor.tex)）
+
+[每个三元组至少有一个零因子](Ternary/SorrelFactorZero.lean)，所以[两列系数总和严格相等](Ternary/SorrelFactorMass.lean)。
+
+## 多项式差的三元组表示（[附录 BCT](paper/sorrelsquare.tex)）
+
+[交换子集和与三元组和](Ternary/SorrelSquareTransport.lean)，得到[任意有理参数下的恒等式](Ternary/SorrelSquareGap.lean)，不要求三色分离。
+
+## 删去行对角项再展开（[附录 BCS](paper/sorrelgram.tex)）
+
+[先令行对角项为零](Ternary/SorrelGramMain.lean)，再得到[逐子集成立的三元组恒等式](Ternary/SorrelGramOff.lean)。
+
+## 对角多项式的距离参数（[附录 BCR](paper/sorreldiagonal.tex)）
+
+[取两个端点相同](Ternary/SorrelDiagonalKernel.lean)，[参数至少为一半时使用长距离界](Ternary/SorrelDiagonalEstimate.lean)。
+
+## 空集系数的下界（[附录 BCQ](paper/sorreloutput.tex)）
+
+[两个系数列均非负](Ternary/SorrelOutputPolynomials.lean)，[用非对角距离核给出空集系数下界](Ternary/SorrelOutputFloor.lean)。
+
+## 两个带标记行相乘（[附录 BCP](paper/sorrelgenerator.tex)）
+
+[只在选中的位置乘循环符号](Ternary/SorrelGeneratorScores.lean)，[按首位展开就得到目标核](Ternary/SorrelGeneratorExpansion.lean)。
+
+## 按子集记录系数（[附录 BCO](paper/sorrelcorner.tex)）
+
+用[布尔词表示子集](Ternary/SorrelCornerMasks.lean)，[在零点评价只取空集系数](Ternary/SorrelCornerLinear.lean)。
+
+## 只付一次二色耦合的代价（[附录 BCN](paper/sorrelframe.tex)）
+
+[令初始自由块为空](Ternary/SorrelFrameTransfer.lean)，得到[仍支持任意有界分离权重的转移估计](Ternary/SorrelFrameTests.lean)。
+
+## 按未处理轴归纳（[附录 BCM](paper/sorrelthin.tex)）
+
+[单步费用精确合并](Ternary/SorrelThinCombination.lean)，无论把轴移入自由块还是删去该轴并筛选，[都保留归纳条件](Ternary/SorrelThinInduction.lean)。
+
+## 两类核混合的乘积（[附录 BCL](paper/sorrelrim.tex)）
+
+[空块对应两个端点](Ternary/SorrelRimHybrid.lean)，[在任一块头部加一轴](Ternary/SorrelRimRecurrences.lean)就乘上对应的局部核。
+
+## 一个自由通道与三个排色通道（[附录 BCK](paper/sorrelanchor.tex)）
+
+按[自由项和三个排色项](Ternary/SorrelAnchorDecompose.lean)拆开，[一次计费而非分别放大两条距离](Ternary/SorrelAnchorPrice.lean)。
+
+## 先在限制后估计再返回原列表（[附录 BCJ](paper/sorrelcube.tex)）
+
+[先对过滤后的盒族估价](Ternary/SorrelCubeRestricted.lean)，[带上三个筛选条件返回原列表](Ternary/SorrelCubeActive.lean)。
+
+## 三项系数绝对值之和（[附录 BCI](paper/sorrelfiber.tex)）
+
+[系数总价恰为 $b^2-r$](Ternary/SorrelFiberFees.lean)，等色条件和第二个符号都能[放进同一盒对权重](Ternary/SorrelFiberTests.lean)。
+
+## 只在剩下的两种颜色上展开（[附录 BCH](paper/sorrelcontrast.tex)）
+
+[剩余两色赋相反符号](Ternary/SorrelContrastBinary.lean)，[三项分离展开](Ternary/SorrelContrastFlat.lean)同时处理两条距离权重。
+
+## 先分离单轴符号项（[附录 BCG](paper/sorrellift.tex)）
+
+用[循环符号表](Ternary/SorrelLiftLocal.lean)计算局部核，减去自由轴项后，[余项按缺失颜色数收费](Ternary/SorrelLiftSplit.lean)。
+
+## 未排色轴的符号费用（[附录 BCF](paper/sorrelwitness.tex)）
+
+[不受限轴的乘积](Ternary/SorrelWitnessFree.lean)正好是先前的带权符号，[每轴预算乘以 2.226](Ternary/SorrelWitnessGrowth.lean)。
+
+## 吸收额外的正负号（[附录 BCE](paper/sorreltests.tex)）
+
+[允许任意单索引与盒对权重](Ternary/SorrelTestsLinear.lean)，因此可[吸收更多有界的乘积因子](Ternary/SorrelTestsFilter.lean)。
+
+## 同时限制三个索引（[附录 BCD](paper/sorreltruncate.tex)）
+
+[三个索引用相同条件筛选](Ternary/SorrelTruncateRestrict.lean)，删掉已排色的一轴后[仍有三色分离](Ternary/SorrelTruncateSeparate.lean)。
+
+## 分开测试函数与三元组费用（[附录 BCC](paper/sorreltravel.tex)）
+
+[只对互异索引求和](Ternary/SorrelTravelForm.lean)，[两个顺序等价](Ternary/SorrelTravelExpansion.lean)。
 
 ## 同一切片中的双向奇偶配额（[附录 BCB](paper/sorrelline.tex)）
 
@@ -7031,7 +7113,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22008 个声明的公理依赖。18158 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1017 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1693 个仅用 `propext`，21 个仅用 `Quot.sound`，823 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22088 个声明的公理依赖。18235 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1018 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1694 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7058,6 +7140,46 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BCV](paper/sorrelidentity.tex) uses [the signed product bound](Ternary/SorrelIdentityControl.lean) to establish [the resulting polynomial comparison](Ternary/SorrelIdentityTransfer.lean).
+
+[Appendix BCU](paper/sorrelfactor.tex) uses [a separating-axis zero](Ternary/SorrelFactorZero.lean) to establish [equality of the two total masses](Ternary/SorrelFactorMass.lean).
+
+[Appendix BCT](paper/sorrelsquare.tex) uses [transport through the triple sum](Ternary/SorrelSquareTransport.lean) to establish [a polynomial identity at every parameter](Ternary/SorrelSquareGap.lean).
+
+[Appendix BCS](paper/sorrelgram.tex) uses [the removed row diagonal](Ternary/SorrelGramMain.lean) to establish [the coefficient-level triple identity](Ternary/SorrelGramOff.lean).
+
+[Appendix BCR](paper/sorreldiagonal.tex) uses [the kernel for equal endpoints](Ternary/SorrelDiagonalKernel.lean) to establish [the diagonal estimate](Ternary/SorrelDiagonalEstimate.lean).
+
+[Appendix BCQ](paper/sorreloutput.tex) uses [two nonnegative coefficient arrays](Ternary/SorrelOutputPolynomials.lean) to establish [a lower bound at zero](Ternary/SorrelOutputFloor.lean).
+
+[Appendix BCP](paper/sorrelgenerator.tex) uses [local marked rows](Ternary/SorrelGeneratorScores.lean) to establish [the triple product generating function](Ternary/SorrelGeneratorExpansion.lean).
+
+[Appendix BCO](paper/sorrelcorner.tex) uses [Boolean subset enumeration](Ternary/SorrelCornerMasks.lean) to establish [linear polynomial evaluation](Ternary/SorrelCornerLinear.lean).
+
+[Appendix BCN](paper/sorrelframe.tex) uses [the empty initial block](Ternary/SorrelFrameTransfer.lean) to establish [a uniform signed transfer estimate](Ternary/SorrelFrameTests.lean).
+
+[Appendix BCM](paper/sorrelthin.tex) uses [the exact scalar recurrence](Ternary/SorrelThinCombination.lean) to establish [the bound on every intermediate state](Ternary/SorrelThinInduction.lean).
+
+[Appendix BCL](paper/sorrelrim.tex) uses [the two endpoint products](Ternary/SorrelRimHybrid.lean) to establish [the mixed-product recurrences](Ternary/SorrelRimRecurrences.lean).
+
+[Appendix BCK](paper/sorrelanchor.tex) uses [the exact four-channel decomposition](Ternary/SorrelAnchorDecompose.lean) to establish [a one-step bound](Ternary/SorrelAnchorPrice.lean).
+
+[Appendix BCJ](paper/sorrelcube.tex) uses [the restricted price](Ternary/SorrelCubeRestricted.lean) to establish [a full-list estimate](Ternary/SorrelCubeActive.lean).
+
+[Appendix BCI](paper/sorrelfiber.tex) uses [the coefficient sum](Ternary/SorrelFiberFees.lean) to establish [separability of all three terms](Ternary/SorrelFiberTests.lean).
+
+[Appendix BCH](paper/sorrelcontrast.tex) uses [opposite signs on the surviving letters](Ternary/SorrelContrastBinary.lean) to establish [a three-term expansion](Ternary/SorrelContrastFlat.lean).
+
+[Appendix BCG](paper/sorrellift.tex) uses [the local cyclic sign](Ternary/SorrelLiftLocal.lean) to establish [the exact residual price](Ternary/SorrelLiftSplit.lean).
+
+[Appendix BCF](paper/sorrelwitness.tex) uses [the free-coordinate product](Ternary/SorrelWitnessFree.lean) to establish [its signed cost](Ternary/SorrelWitnessGrowth.lean).
+
+[Appendix BCE](paper/sorreltests.tex) uses [arbitrary separated tests](Ternary/SorrelTestsLinear.lean) to establish [absorption of bounded factors](Ternary/SorrelTestsFilter.lean).
+
+[Appendix BCD](paper/sorreltruncate.tex) uses [one filter on all three variables](Ternary/SorrelTruncateRestrict.lean) to establish [survivor separation](Ternary/SorrelTruncateSeparate.lean).
+
+[Appendix BCC](paper/sorreltravel.tex) uses [a linear triple sum](Ternary/SorrelTravelForm.lean) to establish [both orders of summation](Ternary/SorrelTravelExpansion.lean).
 
 [Appendix BCB](paper/sorrelline.tex) uses [both integer quotas](Ternary/SorrelLineThreshold.lean) to establish [a common-face obstruction for actual double covers](Ternary/SorrelLineCover.lean).
 

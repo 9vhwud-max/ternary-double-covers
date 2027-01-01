@@ -1,0 +1,14 @@
+\section{One common exclusion}\label{app:sorreltruncate}
+
+\begin{lemma}\label{lem:sorreltruncate}
+Imposing a common predicate on $x,y,z$ gives the triple sum
+on the filtered list. If the predicate excludes some letter
+$t$ at coordinate $i$, the surviving list remains separated
+on deleting that occurrence of $i$.
+\end{lemma}
+\begin{proof}
+The filter inserts the product of the three indicators.
+Three surviving indices cannot be separated at $i$:
+they use at most two letters there. Moving $i$ instead
+to the front of the list preserves separation as well.
+\end{proof}

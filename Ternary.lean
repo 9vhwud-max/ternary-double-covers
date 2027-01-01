@@ -1502,10 +1502,50 @@ import Ternary.SorrelSieveBalance
 import Ternary.SorrelSignsWitness
 import Ternary.SorrelMaskIdentity
 import Ternary.SorrelLineCover
+import Ternary.SorrelTravelExpansion
+import Ternary.SorrelTruncateSeparate
+import Ternary.SorrelTestsFilter
+import Ternary.SorrelWitnessGrowth
+import Ternary.SorrelLiftSplit
+import Ternary.SorrelContrastFlat
+import Ternary.SorrelFiberTests
+import Ternary.SorrelCubeActive
+import Ternary.SorrelAnchorPrice
+import Ternary.SorrelRimRecurrences
+import Ternary.SorrelThinInduction
+import Ternary.SorrelFrameTests
+import Ternary.SorrelCornerLinear
+import Ternary.SorrelGeneratorExpansion
+import Ternary.SorrelOutputFloor
+import Ternary.SorrelDiagonalEstimate
+import Ternary.SorrelGramOff
+import Ternary.SorrelSquareGap
+import Ternary.SorrelFactorMass
+import Ternary.SorrelIdentityTransfer
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelIdentity.transfer`: the comparison including the endpoint of the permitted tilt
+* `Ternary.SorrelFactor.equal`: zeroth moment matching at three tilts
+* `Ternary.SorrelSquare.difference`: the triple identity for lists not assumed separated
+* `Ternary.SorrelGram.split`: the off-diagonal identity before subset summation
+* `Ternary.SorrelDiagonal.upper`: diagonal evaluation at three sample points
+* `Ternary.SorrelOutput.floor`: empty selection and nonnegative row-square bounds
+* `Ternary.SorrelGenerator.generate`: the complete marked product identity for ternary square words
+* `Ternary.SorrelCorner.minus`: all Boolean subsets up to dimension seven
+* `Ternary.SorrelFrame.mixed`: transfer estimates on separated lists at three admissible parameter pairs
+* `Ternary.SorrelThin.bound`: inductive budgets over eight possible tail sizes
+* `Ternary.SorrelRim.peel`: both endpoints of all two-axis mixed products
+* `Ternary.SorrelAnchor.step`: the price of one free channel and three restricted channels
+* `Ternary.SorrelCube.active`: per-exclusion filters with the exact price
+* `Ternary.SorrelFiber.useFlip`: the full price at every twelfth between one and two
+* `Ternary.SorrelContrast.split`: all surviving two-colour cases of the binary expansion
+* `Ternary.SorrelLift.localSplit`: local decomposition in all 27 equality and colour cases
+* `Ternary.SorrelWitness.growth`: the free product on every ordered triple of square words
+* `Ternary.SorrelTests.absorb`: absorption of signed factors on three indices
+* `Ternary.SorrelTruncate.move`: surviving projections of all separated square lists
+* `Ternary.SorrelTravel.expand`: both traversal orders through six occurrences
 * `Ternary.SorrelLine.obstruction`: integer quotas and both types of pairs in a four-word example
 * `Ternary.SorrelMask.identity`: both signs counted after exact endpoint deletion
 * `Ternary.SorrelSigns.balanced`: positive averaging on a four-word family for every sign choice

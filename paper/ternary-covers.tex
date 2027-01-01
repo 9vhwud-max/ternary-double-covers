@@ -74,6 +74,11 @@ axes separating all three omitted letters, and at least
 $5/16$ give odd parity (Theorem~\ref{thm:sorrelline}).
 The proof uses a rational form of the signed estimate
 of Girardi et al.~\cite{GFLD}.
+For their positive polynomial, expanding on just the two
+surviving letters handles both distance weights at once:
+the resulting tilt factor is $b^{2n}$ rather than
+$(1+3(b-1))^{2n}$ when $b\ge1$ and $0\le bp\le1$
+(Theorem~\ref{thm:sorrelidentity}).
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3131,6 +3136,26 @@ Appendix~\ref{app:sorrelsieve} uses three explicit multiplicative margins to est
 Appendix~\ref{app:sorrelsigns} uses strict positive averaging to establish a witness for each bounded test.
 Appendix~\ref{app:sorrelmask} uses the two filtered sublists to establish exact integer sign counts.
 Appendix~\ref{app:sorrelline} uses both integer quotas to establish a common-face obstruction for actual double covers.
+Appendix~\ref{app:sorreltravel} uses a linear triple sum to establish both orders of summation.
+Appendix~\ref{app:sorreltruncate} uses one filter on all three variables to establish survivor separation.
+Appendix~\ref{app:sorreltests} uses arbitrary separated tests to establish absorption of bounded factors.
+Appendix~\ref{app:sorrelwitness} uses the free-coordinate product to establish its signed cost.
+Appendix~\ref{app:sorrellift} uses the local cyclic sign to establish the exact residual price.
+Appendix~\ref{app:sorrelcontrast} uses opposite signs on the surviving letters to establish a three-term expansion.
+Appendix~\ref{app:sorrelfiber} uses the coefficient sum to establish separability of all three terms.
+Appendix~\ref{app:sorrelcube} uses the restricted price to establish a full-list estimate.
+Appendix~\ref{app:sorrelanchor} uses the exact four-channel decomposition to establish a one-step bound.
+Appendix~\ref{app:sorrelrim} uses the two endpoint products to establish the mixed-product recurrences.
+Appendix~\ref{app:sorrelthin} uses the exact scalar recurrence to establish the bound on every intermediate state.
+Appendix~\ref{app:sorrelframe} uses the empty initial block to establish a uniform signed transfer estimate.
+Appendix~\ref{app:sorrelcorner} uses Boolean subset enumeration to establish linear polynomial evaluation.
+Appendix~\ref{app:sorrelgenerator} uses local marked rows to establish the triple product generating function.
+Appendix~\ref{app:sorreloutput} uses two nonnegative coefficient arrays to establish a lower bound at zero.
+Appendix~\ref{app:sorreldiagonal} uses the kernel for equal endpoints to establish the diagonal estimate.
+Appendix~\ref{app:sorrelgram} uses the removed row diagonal to establish the coefficient-level triple identity.
+Appendix~\ref{app:sorrelsquare} uses transport through the triple sum to establish a polynomial identity at every parameter.
+Appendix~\ref{app:sorrelfactor} uses a separating-axis zero to establish equality of the two total masses.
+Appendix~\ref{app:sorrelidentity} uses the signed product bound to establish the resulting polynomial comparison.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4260,5 +4285,25 @@ Appendix~\ref{app:sorrelline} uses both integer quotas to establish a common-fac
 \renewcommand{\theHsection}{extBC.\arabic{section}}
 \input{sorrelmask.tex}
 \input{sorrelline.tex}
+\input{sorreltravel.tex}
+\input{sorreltruncate.tex}
+\input{sorreltests.tex}
+\input{sorrelwitness.tex}
+\input{sorrellift.tex}
+\input{sorrelcontrast.tex}
+\input{sorrelfiber.tex}
+\input{sorrelcube.tex}
+\input{sorrelanchor.tex}
+\input{sorrelrim.tex}
+\input{sorrelthin.tex}
+\input{sorrelframe.tex}
+\input{sorrelcorner.tex}
+\input{sorrelgenerator.tex}
+\input{sorreloutput.tex}
+\input{sorreldiagonal.tex}
+\input{sorrelgram.tex}
+\input{sorrelsquare.tex}
+\input{sorrelfactor.tex}
+\input{sorrelidentity.tex}
 \input{verification.tex}
 \end{document}

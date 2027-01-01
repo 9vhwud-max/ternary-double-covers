@@ -1,0 +1,13 @@
+\section{Coefficient arrays on subsets}\label{app:sorrelcorner}
+
+\begin{lemma}\label{lem:sorrelcorner}
+Use a Boolean word $v$ of length $n$ for a subset, with
+$|v|$ its number of selected positions. For coefficients $a_v$
+let $a(s)=\sum_v s^{|v|}a_v$. This is linear and $a(0)$
+is the coefficient of the empty subset.
+\end{lemma}
+\begin{proof}
+Partition the Boolean words by their initial bit.
+The second sum carries one extra factor of $s$.
+At zero only the first branch remains at every step.
+\end{proof}
