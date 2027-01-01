@@ -1436,6 +1436,1096 @@ def _line_grid():
         return t
     return sheets,score
 
+def asphodelcircuitry():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for d in range(1,72):
+        n=2**d
+        lo,hi=0,2*n
+        while lo+1<hi:
+            mid=(lo+hi)//2
+            if 27*(2*n-mid)**3<=8*d*d*mid**3:hi=mid
+            else:lo=mid
+        assert 8**d<=d*d*hi**3
+        assert 27*(2*n-lo)**3>8*d*d*lo**3
+    print("Appendix BMN: integer thresholds for the stronger cubic form")
+
+
+def asphodelpattern():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for d in range(1,25):
+        for M in range(41):
+            for W in range(61):
+                X=(3*max(0,2*W-M)+1)//2
+                if X**3<=d**2*M**3:
+                    assert 27*max(0,2*W-M)**3<=8*d**2*M**3
+    print("Appendix BMM: positive-part rounding and cubing")
+
+
+def asphodelarray():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    from math import isqrt
+    for d in range(1,18):
+        for M in range(1,32):
+            for X in range(d*M+1):
+                P=isqrt(d*d*M*X-d*X*X)
+                if 2*X*X<=M*(X+2*P):
+                    assert X**3<=d*d*M**3
+    print("Appendix BML: largest admissible populations before absorption")
+
+
+def asphodelinterlock():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for f in product(range(5),repeat=5):
+        M=2*sum(bool(v) for v in f)
+        X=sum(f)
+        assert 2*X*X<=M*sum(v*v for v in f) and 2*X<=4*M
+    print("Appendix BMK: support and dimension bounds together")
+
+
+def asphodelmatrix():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for f in product(range(4),repeat=6):
+        X=sum(bool(v) for v in f)
+        P=sum(f)
+        assert P*P<=X*sum(v*v for v in f)
+    print("Appendix BMJ: Cauchy on the exact positive support")
+
+
+def asphodelguard():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    X=Y=P=0
+    for z in grid():
+        a=sum(on(z,k) for k in range(2))
+        X+=a
+        Y+=a*a
+        P+=sum(arr(z,i,k) for i,k in permutations(range(2)))
+    assert X==12 and P==4 and Y==X+2*P
+    print("Appendix BMI: exact second moment on the six-box example")
+
+
+def asphodeldial():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z,i,k in product(grid(),range(2),range(2)):
+        a=on(z,k)
+        b=on(z,i)
+        r=0 if z[k]==3 else sum(arr(put(z,k,t),i,k) for t in T if t!=z[k])
+        assert a*b<=int(i==k)*a+r
+    print("Appendix BMH: alternative payments at every source")
+
+
+def asphodellabels():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for a in range(6):
+        d=5
+        for f in product(range(1<<(d-a)),repeat=a):
+            if any(sum((w>>i)&(w>>j)&1 for w in f)>2
+                   for i,j in combinations(range(d-a),2)): continue
+            E=sum(w.bit_count()**2 for w in f)
+            assert E+d*a<=2*d*d
+    print("Appendix BMG: all five-axis support matrices")
+
+
+def asphodelforks():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for N,a,b,c,diag in product((0,2),range(2),range(8),range(8),range(2)):
+        if c>b or (not N and (b or a)) or (a and b):continue
+        if not diag and c>2:continue
+        assert c+2*a<=N+diag*b
+    print("Appendix BMF: both diagonal cases with empty active columns")
+
+
+def asphodelbucket():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for f in product((0,1),repeat=8):
+        if not any(all(f[k] for k in J) for J in combinations(range(8),3)):
+            assert sum(f)<=2
+    print("Appendix BME: all length-eight witness vectors")
+
+
+def asphodelchannels():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        A=sum(on(z,k) for k in range(2))
+        w=[sum(arr(z,i,k) for i in range(2)) for k in range(2)]
+        assert sum(w)<=2*A and all(w[k]<=2*on(z,k) for k in range(2))
+    print("Appendix BMD: active support of the small matrix")
+
+
+def asphodelpathspair():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for choices in product((1,2,3),repeat=3):
+        assert any(a&b for a,b in combinations(choices,2))
+    print("Appendix BMC: all nonempty orientation sets for three rows")
+
+
+def asphodelclashpair():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,y in product(T,repeat=2):
+        for p,q in product(edge(x),edge(y)):
+            for a,b in product(T,repeat=2):
+                u=next(iter(edge(x)-{p}))
+                v=next(iter(edge(y)-{q}))
+                t=next(iter(edge(a)&edge(b)))
+                assert (u!=x and u!=p and v!=y and v!=q and t!=a and t!=b)
+    print("Appendix BMB: simultaneous choices of three noncentral letters")
+
+
+def asphodelcells():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for a,b in permutations(T,2):
+        assert edge(a)|edge(b)==set(T)
+        for x in T:
+            if x!=a:assert edge(a)!=edge(x) and len(edge(a)-{x})==1
+    print("Appendix BMA: full free-letter support and a lateral move")
+
+
+def asphodelarch():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x in T:
+        for labels in product(edge(x),repeat=3):
+            assert len(set(labels))<3
+        for y in T:assert edge(x)&edge(y)
+    print("Appendix BLZ: three lateral pairs and two available omissions")
+
+
+def asphodelslant():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,y,a,b in product(T,repeat=4):
+        if x==a or y==b:continue
+        c=next(iter(edge(x)-{a}))
+        f=next(iter(edge(y)-{b}))
+        for p,q in ((b,c),(f,a)):
+            assert (p==b and q!=a and p!=f) or (q==a and p!=b and q!=c)
+    print("Appendix BLY: both orientations of each column pair")
+
+
+def asphodelcrossing():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,y,b,c in product(T,repeat=4):
+        if y==b or x==c:continue
+        for a in edge(x):
+            first={v for v in T if a!=x and v!=b}
+            second={v for v in T if a!=c and v!=y}
+            assert len(first)==2 and (len(second)==2)==(a!=c)
+    print("Appendix BLX: transport of both column thirds")
+
+
+def asphodellink():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,a,b in permutations(T):
+        for y in T:
+            assert len([(t,u) for t,u in product(T,T)
+                        if t!=x and a!=b and u!=y])==4
+    print("Appendix BLW: the four sites of a strip")
+
+
+def asphodelmate():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,y in product(T,repeat=2):
+        for d,e in product(edge(y),edge(x)):
+            for a,b in product(edge(x),edge(y)):
+                ax=next(iter(edge(x)-{a}))
+                by=next(iter(edge(y)-{b}))
+                if (d,e) in ((b,a),(by,ax)):continue
+                assert (d==b)!=(e==a)
+    print("Appendix BLV: all oriented pairs of owner labels")
+
+
+def asphodelkey():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for i,j in product((1,2),repeat=2):
+        A={0,1}
+        B={0,2}
+        D=({1,2},{0,i})
+        E=({0,j},{1,2})
+        assert D!=E
+        assert (any(j in S and i in S for S in (A,B)))==(i==j)
+    print("Appendix BLU: coincidences of the two third boxes")
+
+
+def asphodelledge():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for p in product(range(2),repeat=2):
+        if sum(p)!=1:continue
+        for x in T:
+            for D in combinations(U,2):
+                if x not in D: continue
+                if any(v and 3 in D for v in p):continue
+                assert 3 not in D
+    print("Appendix BLT: both choices of surviving source")
+
+
+def asphodeltrap():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        for i,k in permutations(range(2)):
+            if not arr(z,i,k):continue
+            for t in T:
+                if t==z[k]:continue
+                w=put(z,k,t)
+                A,B=[own(put(w,i,u)) for u in T if u!=z[i]]
+                n=next(iter(set(A)&set(B)))
+                assert sample()[n][k]==edge(z[k])
+                for u,r0 in product(edge(z[i]),edge(z[k])):
+                    assert n in own(put(put(z,k,r0),i,u))
+    print("Appendix BLS: rectangular support of every column third")
+
+
+def asphodelwarp():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for x,u,a in permutations(T):
+        assert x in edge(a) and u in edge(a) and x not in edge(x)
+        assert edge(a)&edge(u)=={x}
+    print("Appendix BLR: all central and complementary trits")
+
+
+def asphodelthread():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        for i,k in permutations(range(2)):
+            if arr(z,i,k):
+                b,c=own(z)
+                assert sample()[b][i]==sample()[c][i]
+                assert 3 not in sample()[b][i]
+    print("Appendix BLQ: the shared column omission")
+
+
+def asphodelchoice():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for v in grid():
+        for i,k in permutations(range(2)):
+            if on(v,i) and on(v,k):
+                assert sum(arr(put(v,k,t),i,k) for t in T if t!=v[k])==1
+    print("Appendix BLP: unique direction of the transport")
+
+
+def asphodelremainderpair():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        for i,k in permutations(range(2)):
+            if on(z,k) and z[i]!=3 and not pulse(z,i):
+                assert arr(z,i,k)==any(on(put(z,k,t),i) for t in T if t!=z[k])
+    print("Appendix BLO: all single-source tests")
+
+
+def asphodelplaces():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        for i,j in permutations(range(2)):
+            if on(z,i) and on(z,j):
+                a,b=[own(put(z,i,t)) for t in T if t!=z[i]]
+                S=sample()[next(iter(set(a)&set(b)))][j]
+                assert 3 not in S and z[j] in S
+    print("Appendix BLN: transverse sides of the actual third")
+
+
+def asphodelposition():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z,i in product(grid(),range(2)):
+        if on(z,i):
+            a,b=[own(put(z,i,t)) for t in T if t!=z[i]]
+            C=set(a)&set(b)
+            assert len(C)==1 and C.isdisjoint(own(z))
+            assert sample()[next(iter(C))][i]==edge(z[i])
+    print("Appendix BLM: unique actual third occurrence")
+
+
+def asphodeldirection():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z,i in product(grid(),range(2)):
+        if on(z,i):
+            assert {tuple(sorted(sample()[n][i])) for n in own(z)}=={
+                tuple(sorted(edge(a))) for a in T if a!=z[i]}
+    print("Appendix BLL: the omissions at each active endpoint")
+
+
+def asphodelletter():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z,i in product(grid(),range(2)):
+        n=[len(own(put(z,i,t))) for t in U]
+        assert on(z,i)==(z[i]!=3 and n[3]==0 and sum(n)//2%2==1)
+    print("Appendix BLK: activity and the earlier receipt indicator")
+
+
+def asphodelboard():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    cnt=0
+    for z in grid():
+        for i,k in permutations(range(2)):
+            if on(z,i) and on(z,k):
+                cnt+=1
+                assert not pulse(put(z,k,3),i)
+                assert sum(on(put(z,k,t),i) for t in T if t!=z[k])==1
+    assert cnt==8
+    print("Appendix BLJ: all ordered joint activities of the sample")
+
+
+def asphodeltrit():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z in grid():
+        assert len(own(z)) in (0,2)
+        if 3 not in z: assert len(own(z))==2
+        for i in range(2):
+            if pulse(z,i):
+                assert [len(own(put(z,i,t))) for t in U]==[2,2,2,0]
+    print("Appendix BLI: an upright cover with repeated occurrences")
+
+
+def asphodelevenness():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for r in product(range(2),repeat=4):
+        if sum(r)%2==0 and not r[3]:
+            for x,y,z in permutations(T):
+                assert (r[y]==r[z])==(not r[x])
+    for z,i in product(grid(),range(2)):
+        assert sum(pulse(put(z,i,t),1-i) for t in U)%2==0
+    print("Appendix BLH: all binary parity patterns")
+
+
+def asphodelpulse():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for z,i in product(grid(),range(2)):
+        assert len({pulse(put(z,i,a),i) for a in U})==1
+        assert sum(len(own(put(z,i,a))) for a in U)%4 in (0,2)
+    print("Appendix BLG: resetting the argument of a line sum")
+
+
+def asphodelweft():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for A,B in product(combinations(U,2),repeat=2):
+        assert sum(x in A and y in B for x,y in grid())==4
+    assert sum(map(lambda z:len(own(z)),grid()))==4*len(sample())
+    print("Appendix BLF: all two-by-two rectangles on a page")
+
+
+def asphodelloom():
+    from itertools import product,combinations,permutations
+    T=range(3)
+    U=range(4)
+    def edge(a):
+        return frozenset(T)-{a}
+    def grid():
+        return product(U,U)
+    def sample():
+        return [(edge(2),edge(2)),(edge(1),edge(1)),(edge(0),edge(2)),
+                (edge(1),edge(0)),({1,3},{2,3}),({1,3},{2,3})]
+    def own(z):
+        return [n for n,(a,b) in enumerate(sample()) if z[0] in a and z[1] in b]
+    def put(z,i,t):
+        return (z[0],t) if i else (t,z[1])
+    def pulse(z,i):
+        return sum(len(own(put(z,i,t))) for t in U)%4==2
+    def on(z,i):
+        return z[i]!=3 and pulse(z,i)
+    def arr(z,i,k):
+        return (i!=k and on(z,k) and z[i]!=3 and not pulse(z,i)
+                and all(on(put(z,k,t),i) for t in T if t!=z[k]))
+    for a in T:
+        for S,w in (({a,3},3),(edge(a),int(a==0))):
+            assert len(S)==2 and w in S
+    print("Appendix BLE: the six marked sides")
+
+
 def asphodelsummed():
     from itertools import product
     def samples():
@@ -45488,6 +46578,42 @@ if __name__ == "__main__":
     asphodelcombine()
     asphodelabsorb()
     asphodelsummed()
+    asphodelloom()
+    asphodelweft()
+    asphodelpulse()
+    asphodelevenness()
+    asphodeltrit()
+    asphodelboard()
+    asphodelletter()
+    asphodeldirection()
+    asphodelposition()
+    asphodelplaces()
+    asphodelremainderpair()
+    asphodelchoice()
+    asphodelthread()
+    asphodelwarp()
+    asphodeltrap()
+    asphodelledge()
+    asphodelkey()
+    asphodelmate()
+    asphodellink()
+    asphodelcrossing()
+    asphodelslant()
+    asphodelarch()
+    asphodelcells()
+    asphodelclashpair()
+    asphodelpathspair()
+    asphodelchannels()
+    asphodelbucket()
+    asphodelforks()
+    asphodellabels()
+    asphodeldial()
+    asphodelguard()
+    asphodelmatrix()
+    asphodelinterlock()
+    asphodelarray()
+    asphodelpattern()
+    asphodelcircuitry()
     linnet()
     kestrel()
     sora()

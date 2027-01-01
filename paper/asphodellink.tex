@@ -1,0 +1,23 @@
+\section{Three strips on a panel}\label{app:asphodellink}
+
+A \emph{strip} for $(i,j;k,a_i)$ is an actual box
+omitting $z_k$ on $k$, with a pair containing $z_l$
+on each other active row $l$, which marks
+$z[k:t,i:a_i,j:y]$ for both $t\ne z_k$ and
+all $y\ne o_j$ of the box. All variable letters
+in this definition are trits. A \emph{panel} comprises
+three distinct such boxes, the first two with different
+$j$-omissions.
+
+\begin{lemma}\label{lem:asphodellink}
+Fix distinct arriving columns $i,j$ on row $k$. The row
+third $C_k$ supplies a strip with fixed letter $a_i$
+and free axis $j$.
+\end{lemma}
+\begin{proof}
+It omits $z_k$ and has a pair containing $z_l$
+on each other active row $l$. On $i$ its omission
+differs from $a_i$, and on $j$ it has a pair.
+Changing $k$ to either alternative and testing those
+two column letters proves the strip property.
+\end{proof}

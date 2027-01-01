@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[正向覆盖的三分之二指数下界](Ternary/AsphodelCircuitryUniform.lean)**：若每个窗口至多有两个标记，且每条恰有三个亮点的四字母线都在星号处缺失，则 $27(2^{d+1}-m)_+^3\le 8d^2m^3$。当 $d\ge1$ 时，[直接得到](Ternary/AsphodelCircuitryExponent.lean) $m\ge 2^d/d^{2/3}$。证明利用[两个源窗共用同一实际第三盒](Ternary/AsphodelLedgeRestore.lean)，在一个目的窗中[排除两列同时出现在三行](Ternary/AsphodelPathsPairExcluded.lean)，再以[活跃列节省的费用](Ternary/AsphodelLabelsLocal.lean)吸收对角项。这两个附加条件尚未对任意覆盖去掉。
+
 **[两列共同计数得到四次幂重窗界](Ternary/AsphodelCombineFourth.lean)**：对正整数 $t$，若 $d^4\le t^5$、$d^4 H\le t^4 M$，则 $2^d\le66tm$，其中 $M=2^dm$、$H$ 是至少有四个标记的窗口数。证明[在同一目的窗对行分四类](Ternary/AsphodelPointsCharge.lean)，控制[选线三阶矩](Ternary/AsphodelSteadyThird.lean)，再逆推[未截断的度数尾部](Ternary/AsphodelCollectAll.lean)。若 $0\le\delta\le4/5$ 且 $H=O(M/d^\delta)$，则下界中的分母指数由 $1-\delta/5$ 降至 $1-\delta/4$。[整数版](Ternary/AsphodelSummedGain.lean)不含渐近记号。尚未证明一般覆盖满足所需的重窗稀疏条件。
 
 **[四分之三指数所需的重窗稀疏条件放宽至 $d^{-5/4}$](Ternary/AsphodelIndexRelative.lean)**：令 $M=2^d m$，$H$ 为至少有四个标记的窗口数。对正整数 $t$，若 $d^3\le t^4$、$d^5H\le t^5 M$，则 $2^d\le13000tm$。证明先得到[选线二阶矩的全尺度估计](Ternary/AsphodelOrderEnergy.lean)，再从空尾部[反向归纳](Ternary/AsphodelPriceTail.lean)。所以 $H=O(M/d^\delta)$、$0\le\delta\le5/4$ 时有 $m=\Omega(2^d/d^{1-\delta/5})$，端点此前要求 $H=O(M/d^{3/2})$。仍是有条件结果，常数较大。
@@ -185,6 +187,150 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 正向覆盖的三分之二指数下界（[附录 BMN](paper/asphodelcircuitry.tex)）
+
+用[约去共同幂次](Ternary/AsphodelCircuitryUniform.lean)证明[三分之二指数](Ternary/AsphodelCircuitryExponent.lean)。
+
+## 从活跃总量到窗口亏损（[附录 BMM](paper/asphodelpattern.tex)）
+
+用[全体活跃收据](Ternary/AsphodelPatternBudget.lean)证明[亏损的三次估计](Ternary/AsphodelPatternDeficit.lean)。
+
+## 活跃总量的三次上界（[附录 BML](paper/asphodelarray.tex)）
+
+用[吸收对角项](Ternary/AsphodelArrayCancel.lean)证明[三次估计](Ternary/AsphodelArrayCube.lean)。
+
+## 不超过半数标记的支撑（[附录 BMK](paper/asphodelinterlock.tex)）
+
+用[亮窗上的柯西估计](Ternary/AsphodelInterlockActive.lean)证明[活跃度容量](Ternary/AsphodelInterlockCap.lean)。
+
+## 窗口行对上的求和（[附录 BMJ](paper/asphodelmatrix.tex)）
+
+用[有支撑限制的柯西不等式](Ternary/AsphodelMatrixCauchy.lean)证明[联合二次估计](Ternary/AsphodelMatrixJoint.lean)。
+
+## 活跃度的二阶矩（[附录 BMI](paper/asphodelguard.tex)）
+
+用[单行搬运](Ternary/AsphodelGuardRow.lean)证明[全局活跃二阶矩](Ternary/AsphodelGuardSecond.lean)。
+
+## 源窗通过一条备选边计费（[附录 BMH](paper/asphodeldial.tex)）
+
+用[另一字母上的目的窗](Ternary/AsphodelDialMove.lean)证明[含对角项的计费](Ternary/AsphodelDialDiagonal.lean)。
+
+## 带节省项的局部二阶矩（[附录 BMG](paper/asphodellabels.tex)）
+
+用[三指标换序](Ternary/AsphodelLabelsRotate.lean)证明[局部平方和上界](Ternary/AsphodelLabelsLocal.lean)。
+
+## 活跃列节省的费用（[附录 BMF](paper/asphodelforks.tex)）
+
+用[活跃列的到达数为零](Ternary/AsphodelForksEmpty.lean)证明[保留对角修正的估计](Ternary/AsphodelForksPair.lean)。
+
+## 统计两列的共同行（[附录 BME](paper/asphodelbucket.tex)）
+
+用[两个见证位置](Ternary/AsphodelBucketTwo.lean)证明[非对角计数](Ternary/AsphodelBucketCodegree.lean)。
+
+## 行宽与活跃支撑（[附录 BMD](paper/asphodelchannels.tex)）
+
+用[单行宽度](Ternary/AsphodelChannelsWidth.lean)证明[共同支撑上界](Ternary/AsphodelChannelsTotal.lean)。
+
+## 不分色的两列三行排除（[附录 BMC](paper/asphodelpathspair.tex)）
+
+用[分叉排除](Ternary/AsphodelPathsPairFork.lean)证明[两列最多共用两行](Ternary/AsphodelPathsPairExcluded.lean)。
+
+## 同向面板不相容（[附录 BMB](paper/asphodelclashpair.tex)）
+
+用[实际三盒共同相交](Ternary/AsphodelClashPairParallel.lean)证明[两个面板必须反向](Ternary/AsphodelClashPairOpposed.lean)。
+
+## 在同一四轴位置放置条带（[附录 BMA](paper/asphodelcells.tex)）
+
+用[给定字母选择条带](Ternary/AsphodelCellsChoose.lean)证明[共同四轴位置](Ternary/AsphodelCellsLand.lean)。
+
+## 两条带在另一行同步移动（[附录 BLZ](paper/asphodelarch.tex)）
+
+用[三字母抽屉原理](Ternary/AsphodelArchRepeat.lean)证明[两条带省略同色](Ternary/AsphodelArchDouble.lean)。
+
+## 每对列必有一个方向（[附录 BLY](paper/asphodelslant.tex)）
+
+用[固定首列时的面板](Ternary/AsphodelSlantFacing.lean)证明[两个方向必居其一](Ternary/AsphodelSlantEither.lean)。
+
+## 两个列第三盒的横带（[附录 BLX](paper/asphodelcrossing.tex)）
+
+用[第一列的带](Ternary/AsphodelCrossingFirst.lean)证明[第二列的带](Ternary/AsphodelCrossingSecond.lean)。
+
+## 面板上的三条带（[附录 BLW](paper/asphodellink.tex)）
+
+用[条带的支撑条件](Ternary/AsphodelLinkStrip.lean)证明[行第三盒支撑的条带](Ternary/AsphodelLinkCore.lean)。
+
+## 交叉省略方向相反（[附录 BLV](paper/asphodelmate.tex)）
+
+用[至少有一个省略字母不同](Ternary/AsphodelMateOrder.lean)证明[另一个省略字母被强制](Ternary/AsphodelMateForce.lean)。
+
+## 同时改动两个字母的冲突（[附录 BLU](paper/asphodelkey.tex)）
+
+用[实际的两个第三盒](Ternary/AsphodelKeyReach.lean)证明[同点三重标记矛盾](Ternary/AsphodelKeyCollision.lean)。
+
+## 无需另设纯度条件的横向支撑（[附录 BLT](paper/asphodelledge.tex)）
+
+用[两个源窗共用同一第三盒](Ternary/AsphodelLedgeRestore.lean)证明[任意其他活跃行上必为双元素侧](Ternary/AsphodelLedgeCross.lean)。
+
+## 完整的非中心矩形（[附录 BLS](paper/asphodeltrap.tex)）
+
+用[排除回到中心](Ternary/AsphodelTrapBack.lean)证明[四个非中心位置全部得到支撑](Ternary/AsphodelTrapRectangle.lean)。
+
+## 列第三盒与返回障碍（[附录 BLR](paper/asphodelwarp.tex)）
+
+用[源窗内两轴同时活跃](Ternary/AsphodelWarpCorner.lean)证明[两位原覆盖者共同返回](Ternary/AsphodelWarpMates.lean)。
+
+## 目的窗两位覆盖者的共同缺口（[附录 BLQ](paper/asphodelthread.tex)）
+
+用[换字后保留原覆盖者](Ternary/AsphodelThreadJump.lean)证明[两位原覆盖者省略同色](Ternary/AsphodelThreadGap.lean)。
+
+## 从共同活跃点到目的窗（[附录 BLP](paper/asphodelchoice.tex)）
+
+用[反向换字](Ternary/AsphodelChoiceReturn.lean)证明[唯一目的窗](Ternary/AsphodelChoiceChoice.lean)。
+
+## 不带覆盖者颜色的到达关系（[附录 BLO](paper/asphodelremainderpair.tex)）
+
+用[不区分覆盖者的到达关系](Ternary/AsphodelRemainderPairRise.lean)证明[单源判据](Ternary/AsphodelRemainderPairStep.lean)。
+
+## 第三盒在其他活跃轴上的侧（[附录 BLN](paper/asphodelplaces.tex)）
+
+用[横向双元素侧](Ternary/AsphodelPlacesPair.lean)证明[不省略中心字母](Ternary/AsphodelPlacesOmit.lean)。
+
+## 活跃线上的第三个实际盒子（[附录 BLM](paper/asphodelposition.tex)）
+
+用[第三盒的支撑条件](Ternary/AsphodelPositionThird.lean)证明[实际存在性](Ternary/AsphodelPositionExists.lean)。
+
+## 读取两位覆盖者（[附录 BLL](paper/asphodeldirection.tex)）
+
+用[省略字母必异](Ternary/AsphodelDirectionApart.lean)证明[任意顺序读取两位覆盖者](Ternary/AsphodelDirectionPartners.lean)。
+
+## 全部活跃端点与收据（[附录 BLK](paper/asphodelletter.tex)）
+
+用[活跃线上的收据](Ternary/AsphodelLetterPine.lean)证明[从收据反推活跃](Ternary/AsphodelLetterExact.lean)。
+
+## 两条备选线的分裂（[附录 BLJ](paper/asphodelboard.tex)）
+
+用[星号处的暗窗](Ternary/AsphodelBoardTransverse.lean)证明[两个备选字母中恰保留一个](Ternary/AsphodelBoardSplit.lean)。
+
+## 正向覆盖与活跃轴（[附录 BLI](paper/asphodeltrit.tex)）
+
+用[活跃轴的定义](Ternary/AsphodelTritRegular.lean)证明[活跃端点的明暗取值](Ternary/AsphodelTritFaces.lean)。
+
+## 横向奇偶传递（[附录 BLH](paper/asphodelevenness.tex)）
+
+用[四条线的重排](Ternary/AsphodelEvennessReorder.lean)证明[跨轴奇偶传递](Ternary/AsphodelEvennessTransfer.lean)。
+
+## 奇线指标（[附录 BLG](paper/asphodelpulse.tex)）
+
+用[重复代入不变性](Ternary/AsphodelPulseOdd.lean)证明[线和的两种余数](Ternary/AsphodelPulseOptions.lean)。
+
+## 双轴页上的四倍数（[附录 BLF](paper/asphodelweft.tex)）
+
+用[单个盒子的页面贡献](Ternary/AsphodelWeftProduct.lean)证明[整份列表的整除性](Ternary/AsphodelWeftPages.lean)。
+
+## 四字母线上的奇偶性（[附录 BLE](paper/asphodelloom.tex)）
+
+用[每侧的代表字母](Ternary/AsphodelLoomLetter.lean)证明[四字母线总数](Ternary/AsphodelLoomCollapse.lean)。
 
 ## 反向的重窗数量门槛（[附录 BLD](paper/asphodelsummed.tex)）
 
@@ -7995,7 +8141,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22702 个声明的公理依赖。18808 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1024 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，830 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22803 个声明的公理依赖。18892 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1033 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1730 个仅用 `propext`，21 个仅用 `Quot.sound`，831 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8022,6 +8168,78 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BMN](paper/asphodelcircuitry.tex) uses [cancellation of the common power](Ternary/AsphodelCircuitryUniform.lean) to establish [the two-thirds exponent](Ternary/AsphodelCircuitryExponent.lean).
+
+[Appendix BMM](paper/asphodelpattern.tex) uses [all live receipts](Ternary/AsphodelPatternBudget.lean) to establish [a cubed deficit estimate](Ternary/AsphodelPatternDeficit.lean).
+
+[Appendix BML](paper/asphodelarray.tex) uses [absorbing the diagonal](Ternary/AsphodelArrayCancel.lean) to establish [the cubic estimate](Ternary/AsphodelArrayCube.lean).
+
+[Appendix BMK](paper/asphodelinterlock.tex) uses [Cauchy on bright windows](Ternary/AsphodelInterlockActive.lean) to establish [the activity cap](Ternary/AsphodelInterlockCap.lean).
+
+[Appendix BMJ](paper/asphodelmatrix.tex) uses [support-sensitive Cauchy on pairs](Ternary/AsphodelMatrixCauchy.lean) to establish [a joint quadratic bound](Ternary/AsphodelMatrixJoint.lean).
+
+[Appendix BMI](paper/asphodelguard.tex) uses [transport in a fixed row](Ternary/AsphodelGuardRow.lean) to establish [the global activity second moment](Ternary/AsphodelGuardSecond.lean).
+
+[Appendix BMH](paper/asphodeldial.tex) uses [an alternative destination](Ternary/AsphodelDialMove.lean) to establish [payment including the diagonal](Ternary/AsphodelDialDiagonal.lean).
+
+[Appendix BMG](paper/asphodellabels.tex) uses [rotation of the three indices](Ternary/AsphodelLabelsRotate.lean) to establish [the local square bound](Ternary/AsphodelLabelsLocal.lean).
+
+[Appendix BMF](paper/asphodelforks.tex) uses [zero active columns](Ternary/AsphodelForksEmpty.lean) to establish [the diagonal-corrected estimate](Ternary/AsphodelForksPair.lean).
+
+[Appendix BME](paper/asphodelbucket.tex) uses [two allowed witnesses](Ternary/AsphodelBucketTwo.lean) to establish [the off-diagonal count](Ternary/AsphodelBucketCodegree.lean).
+
+[Appendix BMD](paper/asphodelchannels.tex) uses [individual widths](Ternary/AsphodelChannelsWidth.lean) to establish [their common support bound](Ternary/AsphodelChannelsTotal.lean).
+
+[Appendix BMC](paper/asphodelpathspair.tex) uses [the fork obstruction](Ternary/AsphodelPathsPairFork.lean) to establish [no three common rows](Ternary/AsphodelPathsPairExcluded.lean).
+
+[Appendix BMB](paper/asphodelclashpair.tex) uses [a three-box intersection](Ternary/AsphodelClashPairParallel.lean) to establish [opposite orientations](Ternary/AsphodelClashPairOpposed.lean).
+
+[Appendix BMA](paper/asphodelcells.tex) uses [selection for a given trit](Ternary/AsphodelCellsChoose.lean) to establish [a common four-axis site](Ternary/AsphodelCellsLand.lean).
+
+[Appendix BLZ](paper/asphodelarch.tex) uses [the ternary pigeonhole facts](Ternary/AsphodelArchRepeat.lean) to establish [two strips with the same omission](Ternary/AsphodelArchDouble.lean).
+
+[Appendix BLY](paper/asphodelslant.tex) uses [the panel with a fixed first column](Ternary/AsphodelSlantFacing.lean) to establish [one of the two orders](Ternary/AsphodelSlantEither.lean).
+
+[Appendix BLX](paper/asphodelcrossing.tex) uses [the first column strip](Ternary/AsphodelCrossingFirst.lean) to establish [the second column strip](Ternary/AsphodelCrossingSecond.lean).
+
+[Appendix BLW](paper/asphodellink.tex) uses [a strip certificate](Ternary/AsphodelLinkStrip.lean) to establish [the strip of the row third](Ternary/AsphodelLinkCore.lean).
+
+[Appendix BLV](paper/asphodelmate.tex) uses [at least one different omission](Ternary/AsphodelMateOrder.lean) to establish [the forced opposite omission](Ternary/AsphodelMateForce.lean).
+
+[Appendix BLU](paper/asphodelkey.tex) uses [the two actual thirds](Ternary/AsphodelKeyReach.lean) to establish [a forbidden triple](Ternary/AsphodelKeyCollision.lean).
+
+[Appendix BLT](paper/asphodelledge.tex) uses [a third shared by both sources](Ternary/AsphodelLedgeRestore.lean) to establish [all active transverse rows](Ternary/AsphodelLedgeCross.lean).
+
+[Appendix BLS](paper/asphodeltrap.tex) uses [exclusion at the centre](Ternary/AsphodelTrapBack.lean) to establish [the four off-centre sites](Ternary/AsphodelTrapRectangle.lean).
+
+[Appendix BLR](paper/asphodelwarp.tex) uses [the two active axes at the source](Ternary/AsphodelWarpCorner.lean) to establish [the returning owners](Ternary/AsphodelWarpMates.lean).
+
+[Appendix BLQ](paper/asphodelthread.tex) uses [an owner surviving the move](Ternary/AsphodelThreadJump.lean) to establish [the common omitted trit](Ternary/AsphodelThreadGap.lean).
+
+[Appendix BLP](paper/asphodelchoice.tex) uses [the return move](Ternary/AsphodelChoiceReturn.lean) to establish [a unique destination](Ternary/AsphodelChoiceChoice.lean).
+
+[Appendix BLO](paper/asphodelremainderpair.tex) uses [an uncoloured arrival](Ternary/AsphodelRemainderPairRise.lean) to establish [the one-source test](Ternary/AsphodelRemainderPairStep.lean).
+
+[Appendix BLN](paper/asphodelplaces.tex) uses [transverse pair sides](Ternary/AsphodelPlacesPair.lean) to establish [admission of the central trit](Ternary/AsphodelPlacesOmit.lean).
+
+[Appendix BLM](paper/asphodelposition.tex) uses [the third-box specification](Ternary/AsphodelPositionThird.lean) to establish [its existence](Ternary/AsphodelPositionExists.lean).
+
+[Appendix BLL](paper/asphodeldirection.tex) uses [different omissions](Ternary/AsphodelDirectionApart.lean) to establish [both orders of the owners](Ternary/AsphodelDirectionPartners.lean).
+
+[Appendix BLK](paper/asphodelletter.tex) uses [live receipts on an active line](Ternary/AsphodelLetterPine.lean) to establish [the converse](Ternary/AsphodelLetterExact.lean).
+
+[Appendix BLJ](paper/asphodelboard.tex) uses [the dark star](Ternary/AsphodelBoardTransverse.lean) to establish [one surviving alternative](Ternary/AsphodelBoardSplit.lean).
+
+[Appendix BLI](paper/asphodeltrit.tex) uses [the activity predicate](Ternary/AsphodelTritRegular.lean) to establish [its two endpoint counts](Ternary/AsphodelTritFaces.lean).
+
+[Appendix BLH](paper/asphodelevenness.tex) uses [the four successive line sums](Ternary/AsphodelEvennessReorder.lean) to establish [the parity transfer](Ternary/AsphodelEvennessTransfer.lean).
+
+[Appendix BLG](paper/asphodelpulse.tex) uses [reset invariance](Ternary/AsphodelPulseOdd.lean) to establish [the two possible residues](Ternary/AsphodelPulseOptions.lean).
+
+[Appendix BLF](paper/asphodelweft.tex) uses [one box on a page](Ternary/AsphodelWeftProduct.lean) to establish [divisibility for the list](Ternary/AsphodelWeftPages.lean).
+
+[Appendix BLE](paper/asphodelloom.tex) uses [one representative per side](Ternary/AsphodelLoomLetter.lean) to establish [the full line count](Ternary/AsphodelLoomCollapse.lean).
 
 [Appendix BLD](paper/asphodelsummed.tex) uses [a fourth-power saving](Ternary/AsphodelSummedGain.lean) to establish [the converse threshold and exact fifth powers](Ternary/AsphodelSummedNecessary.lean).
 

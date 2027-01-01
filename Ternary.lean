@@ -1738,10 +1738,82 @@ import Ternary.AsphodelBoundaryWindows
 import Ternary.AsphodelCombineFourth
 import Ternary.AsphodelAbsorbExact
 import Ternary.AsphodelSummedNecessary
+import Ternary.AsphodelLoomCollapse
+import Ternary.AsphodelWeftPages
+import Ternary.AsphodelPulseOptions
+import Ternary.AsphodelEvennessTransfer
+import Ternary.AsphodelTritFaces
+import Ternary.AsphodelBoardSplit
+import Ternary.AsphodelLetterExact
+import Ternary.AsphodelDirectionPartners
+import Ternary.AsphodelPositionExists
+import Ternary.AsphodelPlacesOmit
+import Ternary.AsphodelRemainderPairStep
+import Ternary.AsphodelChoiceChoice
+import Ternary.AsphodelThreadGap
+import Ternary.AsphodelWarpMates
+import Ternary.AsphodelTrapRectangle
+import Ternary.AsphodelLedgeCross
+import Ternary.AsphodelKeyCollision
+import Ternary.AsphodelMateForce
+import Ternary.AsphodelLinkCore
+import Ternary.AsphodelCrossingSecond
+import Ternary.AsphodelSlantEither
+import Ternary.AsphodelArchDouble
+import Ternary.AsphodelCellsLand
+import Ternary.AsphodelClashPairOpposed
+import Ternary.AsphodelPathsPairExcluded
+import Ternary.AsphodelChannelsTotal
+import Ternary.AsphodelBucketCodegree
+import Ternary.AsphodelForksPair
+import Ternary.AsphodelLabelsLocal
+import Ternary.AsphodelDialDiagonal
+import Ternary.AsphodelGuardSecond
+import Ternary.AsphodelMatrixJoint
+import Ternary.AsphodelInterlockCap
+import Ternary.AsphodelArrayCube
+import Ternary.AsphodelPatternDeficit
+import Ternary.AsphodelCircuitryExponent
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.AsphodelCircuitry.two_thirds`: integer thresholds for the stronger cubic form
+* `Ternary.AsphodelPattern.budget_cube`: positive-part rounding and cubing
+* `Ternary.AsphodelArray.activity_cube`: largest admissible populations before absorption
+* `Ternary.AsphodelInterlock.active_bound`: support and dimension bounds together
+* `Ternary.AsphodelMatrix.joint`: Cauchy on the exact positive support
+* `Ternary.AsphodelGuard.second`: exact second moment on the six-box example
+* `Ternary.AsphodelDial.each_pair`: alternative payments at every source
+* `Ternary.AsphodelLabels.energy_local`: all five-axis support matrices
+* `Ternary.AsphodelForks.cost_column`: both diagonal cases with empty active columns
+* `Ternary.AsphodelBucket.off_diagonal`: all length-eight witness vectors
+* `Ternary.AsphodelChannels.total_bound`: active support of the small matrix
+* `Ternary.AsphodelPathsPair.no_rectangle`: all nonempty orientation sets for three rows
+* `Ternary.AsphodelClashPair.opposed`: simultaneous choices of three noncentral letters
+* `Ternary.AsphodelCells.land`: full free-letter support and a lateral move
+* `Ternary.AsphodelArch.double_strip`: three lateral pairs and two available omissions
+* `Ternary.AsphodelSlant.facing_either`: both orientations of each column pair
+* `Ternary.AsphodelCrossing.second_strip`: transport of both column thirds
+* `Ternary.AsphodelLink.core_strip`: the four sites of a strip
+* `Ternary.AsphodelMate.other_forces`: all oriented pairs of owner labels
+* `Ternary.AsphodelKey.no_same`: coincidences of the two third boxes
+* `Ternary.AsphodelLedge.cross_tip`: both choices of surviving source
+* `Ternary.AsphodelTrap.rect`: rectangular support of every column third
+* `Ternary.AsphodelWarp.Corner.misses`: all central and complementary trits
+* `Ternary.AsphodelThread.common_gap`: the shared column omission
+* `Ternary.AsphodelChoice.source_step`: unique direction of the transport
+* `Ternary.AsphodelRemainderPair.step_of_one`: all single-source tests
+* `Ternary.AsphodelPlaces.transverse_omit`: transverse sides of the actual third
+* `Ternary.AsphodelPosition.third_at`: unique actual third occurrence
+* `Ternary.AsphodelDirection.tag_neq`: the omissions at each active endpoint
+* `Ternary.AsphodelLetter.from_live`: activity and the earlier receipt indicator
+* `Ternary.AsphodelBoard.split`: all ordered joint activities of the sample
+* `Ternary.AsphodelTrit.vacant`: an upright cover with repeated occurrences
+* `Ternary.AsphodelEvenness.parity_link`: all binary parity patterns
+* `Ternary.AsphodelPulse.mod_split`: resetting the argument of a line sum
+* `Ternary.AsphodelWeft.per_page`: all two-by-two rectangles on a page
+* `Ternary.AsphodelLoom.collapse`: the six marked sides
 * `Ternary.AsphodelSummed.at_fifth`: rounding the saving scale and the exact endpoint
 * `Ternary.AsphodelAbsorb.precise`: boundary cases around fifth powers
 * `Ternary.AsphodelCombine.fourth`: large cutoffs and exact integer cancellation
