@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[两次沿保留线重采样得到二阶矩估计](Ternary/AsphodelShelfEnergy.lean)**：只保留三个子窗口的收据度均不超过 $R$ 的请求线。先在移动轴、再在开口轴重采样，[重窗费用](Ternary/AsphodelSpillGlobal.lean)中出现的是 $(R+1)^2d^2H$，而不是 $d^4H$。[依实际覆盖者分色](Ternary/AsphodelReverseSplit.lean)，保留每个窗口的[真实度数](Ternary/AsphodelPathsCount.lean)，并[吸收高阶项](Ternary/AsphodelSerialSelected.lean)。
+
 **[重窗定位到两条三点线](Ternary/AsphodelStepPosition.lean)**：当两个同向扇形从终点保留同一个实际盒子，且三个局部费用为零时，四轴面内有重窗，甚至只需检查两个非对角上的六个位置。于是[三行不等式](Ternary/AsphodelClashLocalized.lean)的每个重窗项都能保留一个源字母。另给出[两个局部偶数表](Ternary/AsphodelColumnSource.lean)：三份覆盖者名单、六张双轴表完全相同，唯一重窗却落在不同源切片上。它们不是双覆盖。
 
 **[双覆盖者分离不再要求先后顺序](Ternary/SorrelHashlessSymmetric.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若盒数至多 $2^n$ 且 $2r+j+8\le J(\lfloor n/6\rfloor)$，可以选出超过 $2^r$ 个不同点。每点的每位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，其中超过 $j$ 个位于另外任意两位覆盖者的单元素侧集合之并以外。这两位可以来自同一个其他点，甚至可以重复。[先对照其余所有位置计费](Ternary/SorrelFaceHitTotal.lean)，再[同时删去超预算的位置](Ternary/SorrelChooseRetention.lean)。这是对高维小覆盖的必要条件，不是反例排除。
@@ -179,6 +181,126 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 保留整线的显式二阶矩估计（[附录 BIZ](paper/asphodelshelf.tex)）
+
+用[异常费用包络](Ternary/AsphodelShelfFees.lean)证明[显式二阶矩不等式](Ternary/AsphodelShelfEnergy.lean)。
+
+## 吸收保留次数带来的三次误差（[附录 BIY](paper/asphodelserial.tex)）
+
+用[标量吸收](Ternary/AsphodelSerialAbsorb.lean)证明[选线二阶矩上界](Ternary/AsphodelSerialSelected.lean)。
+
+## 来源与到达的联合费用（[附录 BIX](paper/asphodeltriangle.tex)）
+
+用[来源平方和](Ternary/AsphodelTriangleSquare.lean)证明[传输不等式](Ternary/AsphodelTriangleDemand.lean)。
+
+## 一对保留收据的费用（[附录 BIW](paper/asphodelcolors.tex)）
+
+用[回收量搬运](Ternary/AsphodelColorsTransfer.lean)证明[有序行对费用](Ternary/AsphodelColorsPair.lean)。
+
+## 从来源读回到达表项（[附录 BIV](paper/asphodelbridge.tex)）
+
+用[恢复原来源](Ternary/AsphodelBridgeRead.lean)证明[回收费用](Ternary/AsphodelBridgePay.lean)。
+
+## 三个源字母共用一个二阶矩（[附录 BIU](paper/asphodelpin.tex)）
+
+用[字母和](Ternary/AsphodelPinArrivals.lean)证明[统一费用上界](Ternary/AsphodelPinExceptions.lean)。
+
+## 保留收据数的二阶矩（[附录 BIT](paper/asphodelfans.tex)）
+
+用[费用换序](Ternary/AsphodelFansMass.lean)证明[单字母到达量](Ternary/AsphodelFansLetter.lean)。
+
+## 只截去三次项中的一个因子（[附录 BIS](paper/asphodelshade.tex)）
+
+用[按支撑计费](Ternary/AsphodelShadePoint.lean)证明[只使用一次上限](Ternary/AsphodelShadeLower.lean)。
+
+## 只有二重窗口需要支付（[附录 BIR](paper/asphodelfork.tex)）
+
+用[无色表项总量](Ternary/AsphodelForkSum.lean)证明[支撑集限制](Ternary/AsphodelForkOnly.lean)。
+
+## 去掉具体颜色后仍有支配（[附录 BIQ](paper/asphodelreverse.tex)）
+
+用[每条射线的桥](Ternary/AsphodelReverseBridge.lean)证明[两色支配](Ternary/AsphodelReverseSplit.lean)。
+
+## 同时估计两个覆盖者（[附录 BIP](paper/asphodelcouple.tex)）
+
+用[一个颜色的总量](Ternary/AsphodelCoupleSingle.lean)证明[两色上界](Ternary/AsphodelCoupleDouble.lean)。
+
+## 单个覆盖者颜色内的列估计（[附录 BIO](paper/asphodelcost.tex)）
+
+用[三次计数](Ternary/AsphodelCostBound.lean)证明[标量变换](Ternary/AsphodelCostTangent.lean)。
+
+## 失败行对仍带着第三行的权重（[附录 BIN](paper/asphodelhome.tex)）
+
+用[带色表项](Ternary/AsphodelHomeIndicator.lean)证明[失败行对费用](Ternary/AsphodelHomeCube.lean)。
+
+## 保留实际度数而非统一上限（[附录 BIM](paper/asphodelpaths.tex)）
+
+用[精确保留乘积](Ternary/AsphodelPathsValue.lean)证明[公共三元组计数](Ternary/AsphodelPathsCount.lean)。
+
+## 每组三行至多共享六倍容差个列（[附录 BIL](paper/asphodelmarks.tex)）
+
+用[固定一列](Ternary/AsphodelMarksAnchor.lean)证明[公共列数估计](Ternary/AsphodelMarksWidth.lean)。
+
+## 按共同的实际覆盖者分组（[附录 BIK](paper/asphodelopen.tex)）
+
+用[共同盒分组](Ternary/AsphodelOpenColor.lean)证明[两个公共列的比较](Ternary/AsphodelOpenTest.lean)。
+
+## 只接收沿两条保留线传来的表项（[附录 BIJ](paper/asphodeltrigger.tex)）
+
+用[零费用检验](Ternary/AsphodelTriggerSafe.lean)证明[表项的保留支撑](Ternary/AsphodelTriggerChosen.lean)。
+
+## 全局异常费用不等式（[附录 BII](paper/asphodelspill.tex)）
+
+用[费用分解](Ternary/AsphodelSpillBreak.lean)证明[总异常费用估计](Ternary/AsphodelSpillGlobal.lean)。
+
+## 加回常规的双轴和三轴费用（[附录 BIH](paper/asphodelorigin.tex)）
+
+用[重复双轴检验](Ternary/AsphodelOriginRepeat.lean)证明[常规费用和](Ternary/AsphodelOriginOrdinary.lean)。
+
+## 先求和再截断（[附录 BIG](paper/asphodellock.tex)）
+
+用[标量门槛](Ternary/AsphodelLockThreshold.lean)证明[总超限次数](Ternary/AsphodelLockLarge.lean)。
+
+## 汇总第二列的费用（[附录 BIF](paper/asphodelalignment.tex)）
+
+用[列费用](Ternary/AsphodelAlignmentColumn.lean)证明[列费用总和](Ternary/AsphodelAlignmentSum.lean)。
+
+## 两次加权后只剩两个自由坐标（[附录 BIE](paper/asphodelbalance.tex)）
+
+用[单向路径和](Ternary/AsphodelBalanceSingle.lean)证明[双向路径总和](Ternary/AsphodelBalanceDouble.lean)。
+
+## 按路径的次序求和（[附录 BID](paper/asphodeltransport.tex)）
+
+用[两次搬运](Ternary/AsphodelTransportTwice.lean)证明[自由坐标换序](Ternary/AsphodelTransportRotate.lean)。
+
+## 两次保留不必发生在同一窗口（[附录 BIC](paper/asphodelread.tex)）
+
+用[源位置路径](Ternary/AsphodelReadPath.lean)证明[局部费用支配](Ternary/AsphodelReadStrike.lean)。
+
+## 只对保留列计费（[附录 BIB](paper/asphodelfixed.tex)）
+
+用[单个带权面](Ternary/AsphodelFixedSingle.lean)证明[指定字母支配](Ternary/AsphodelFixedLift.lean)。
+
+## 令保留列在最外层求和（[附录 BIA](paper/asphodelprofile.tex)）
+
+用[换序](Ternary/AsphodelProfileSwap.lean)证明[最外层的列坐标](Ternary/AsphodelProfileOutside.lean)。
+
+## 带线指标的一次重采样（[附录 BHZ](paper/asphodelsameatom.tex)）
+
+用[线指标搬运](Ternary/AsphodelSameAtomShift.lean)证明[重采样上界](Ternary/AsphodelSameAtomBudget.lean)。
+
+## 任一字母处均可读取选择结果（[附录 BHY](paper/asphodelsignal.tex)）
+
+用[保留的收据](Ternary/AsphodelSignalSource.lean)证明[三个子节点恒等式](Ternary/AsphodelSignalChildren.lean)。
+
+## 把线指标延伸到星号位置（[附录 BHX](paper/asphodeltap.tex)）
+
+用[整线不变性](Ternary/AsphodelTapExtend.lean)证明[父节点额外额度](Ternary/AsphodelTapTotal.lean)。
+
+## 按三子节点的最大度数筛线（[附录 BHW](paper/asphodellow.tex)）
+
+用[整线筛选](Ternary/AsphodelLowSelect.lean)证明[逐点截断上界](Ternary/AsphodelLowCeiling.lean)。
 
 ## 六张双轴表也无法分辨（[附录 BHV](paper/asphodelcolumn.tex)）
 
@@ -7645,7 +7767,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22511 个声明的公理依赖。18623 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，826 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22578 个声明的公理依赖。18690 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，826 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7672,6 +7794,66 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BIZ](paper/asphodelshelf.tex) uses [the exceptional envelope](Ternary/AsphodelShelfFees.lean) to establish [the explicit second moment](Ternary/AsphodelShelfEnergy.lean).
+
+[Appendix BIY](paper/asphodelserial.tex) uses [the scalar absorption](Ternary/AsphodelSerialAbsorb.lean) to establish [the selected moment bound](Ternary/AsphodelSerialSelected.lean).
+
+[Appendix BIX](paper/asphodeltriangle.tex) uses [the source square](Ternary/AsphodelTriangleSquare.lean) to establish [the transfer inequality](Ternary/AsphodelTriangleDemand.lean).
+
+[Appendix BIW](paper/asphodelcolors.tex) uses [transport of the pickups](Ternary/AsphodelColorsTransfer.lean) to establish [the ordered-pair charge](Ternary/AsphodelColorsPair.lean).
+
+[Appendix BIV](paper/asphodelbridge.tex) uses [recovering the source](Ternary/AsphodelBridgeRead.lean) to establish [the pickup charge](Ternary/AsphodelBridgePay.lean).
+
+[Appendix BIU](paper/asphodelpin.tex) uses [the letter sum](Ternary/AsphodelPinArrivals.lean) to establish [the common cost bound](Ternary/AsphodelPinExceptions.lean).
+
+[Appendix BIT](paper/asphodelfans.tex) uses [exchanging the cost sums](Ternary/AsphodelFansMass.lean) to establish [one letter of arrivals](Ternary/AsphodelFansLetter.lean).
+
+[Appendix BIS](paper/asphodelshade.tex) uses [support-weighted payment](Ternary/AsphodelShadePoint.lean) to establish [one use of the ceiling](Ternary/AsphodelShadeLower.lean).
+
+[Appendix BIR](paper/asphodelfork.tex) uses [the uncoloured sum](Ternary/AsphodelForkSum.lean) to establish [its support](Ternary/AsphodelForkOnly.lean).
+
+[Appendix BIQ](paper/asphodelreverse.tex) uses [a bridge for each ray](Ternary/AsphodelReverseBridge.lean) to establish [the two-colour domination](Ternary/AsphodelReverseSplit.lean).
+
+[Appendix BIP](paper/asphodelcouple.tex) uses [one colour total](Ternary/AsphodelCoupleSingle.lean) to establish [the two-colour bound](Ternary/AsphodelCoupleDouble.lean).
+
+[Appendix BIO](paper/asphodelcost.tex) uses [the cubic count](Ternary/AsphodelCostBound.lean) to establish [the scalar conversion](Ternary/AsphodelCostTangent.lean).
+
+[Appendix BIN](paper/asphodelhome.tex) uses [coloured entry indicators](Ternary/AsphodelHomeIndicator.lean) to establish [the failed-pair charge](Ternary/AsphodelHomeCube.lean).
+
+[Appendix BIM](paper/asphodelpaths.tex) uses [the exact support product](Ternary/AsphodelPathsValue.lean) to establish [the common triple count](Ternary/AsphodelPathsCount.lean).
+
+[Appendix BIL](paper/asphodelmarks.tex) uses [anchoring one common column](Ternary/AsphodelMarksAnchor.lean) to establish [the width estimate](Ternary/AsphodelMarksWidth.lean).
+
+[Appendix BIK](paper/asphodelopen.tex) uses [the common-owner class](Ternary/AsphodelOpenColor.lean) to establish [the comparison of two common columns](Ternary/AsphodelOpenTest.lean).
+
+[Appendix BIJ](paper/asphodeltrigger.tex) uses [the zero-cost test](Ternary/AsphodelTriggerSafe.lean) to establish [selected support of an entry](Ternary/AsphodelTriggerChosen.lean).
+
+[Appendix BII](paper/asphodelspill.tex) uses [the cost decomposition](Ternary/AsphodelSpillBreak.lean) to establish [the integrated exception estimate](Ternary/AsphodelSpillGlobal.lean).
+
+[Appendix BIH](paper/asphodelorigin.tex) uses [repetition of a pair test](Ternary/AsphodelOriginRepeat.lean) to establish [the ordinary costs](Ternary/AsphodelOriginOrdinary.lean).
+
+[Appendix BIG](paper/asphodellock.tex) uses [the scalar threshold](Ternary/AsphodelLockThreshold.lean) to establish [the aggregate exception count](Ternary/AsphodelLockLarge.lean).
+
+[Appendix BIF](paper/asphodelalignment.tex) uses [the column charge](Ternary/AsphodelAlignmentColumn.lean) to establish [its total](Ternary/AsphodelAlignmentSum.lean).
+
+[Appendix BIE](paper/asphodelbalance.tex) uses [one order](Ternary/AsphodelBalanceSingle.lean) to establish [both paths together](Ternary/AsphodelBalanceDouble.lean).
+
+[Appendix BID](paper/asphodeltransport.tex) uses [the two passes](Ternary/AsphodelTransportTwice.lean) to establish [reordering the free axes](Ternary/AsphodelTransportRotate.lean).
+
+[Appendix BIC](paper/asphodelread.tex) uses [the path to a source](Ternary/AsphodelReadPath.lean) to establish [domination of the localized cost](Ternary/AsphodelReadStrike.lean).
+
+[Appendix BIB](paper/asphodelfixed.tex) uses [a single priced panel](Ternary/AsphodelFixedSingle.lean) to establish [domination at a fixed letter](Ternary/AsphodelFixedLift.lean).
+
+[Appendix BIA](paper/asphodelprofile.tex) uses [commuting replacements](Ternary/AsphodelProfileSwap.lean) to establish [the outer column](Ternary/AsphodelProfileOutside.lean).
+
+[Appendix BHZ](paper/asphodelsameatom.tex) uses [moving the line indicator](Ternary/AsphodelSameAtomShift.lean) to establish [the resampling bound](Ternary/AsphodelSameAtomBudget.lean).
+
+[Appendix BHY](paper/asphodelsignal.tex) uses [a selected receipt](Ternary/AsphodelSignalSource.lean) to establish [the three child identities](Ternary/AsphodelSignalChildren.lean).
+
+[Appendix BHX](paper/asphodeltap.tex) uses [a constant line indicator](Ternary/AsphodelTapExtend.lean) to establish [the parent allowance](Ternary/AsphodelTapTotal.lean).
+
+[Appendix BHW](paper/asphodellow.tex) uses [whole-line selection](Ternary/AsphodelLowSelect.lean) to establish [the pointwise ceiling](Ternary/AsphodelLowCeiling.lean).
 
 [Appendix BHV](paper/asphodelcolumn.tex) uses [the three owner lists](Ternary/AsphodelColumnCentre.lean) to establish [the six pair planes](Ternary/AsphodelColumnSource.lean).
 

@@ -1,0 +1,17 @@
+\section{What a failed comparison costs}\label{app:asphodelhome}
+
+\begin{lemma}\label{lem:asphodelhome}
+Write $p_k$ for the coloured entry bit in column $i$ and
+$c_{kln}$ for the common-column bit. With the site and
+column suppressed,
+\[
+ p_k p_l p_n\le c_{kln}
+       +D_{kl}p_n+D_{kn}p_l+p_kD_{ln}.
+\]
+\end{lemma}
+\begin{proof}
+The left side vanishes unless all entries occur.
+Then either all costs are zero and the triple is common,
+or a failed comparison costs at least one. Its unused
+row still has its own bit.
+\end{proof}

@@ -1652,10 +1652,70 @@ import Ternary.AsphodelLiftSwap
 import Ternary.AsphodelClashLocalized
 import Ternary.AsphodelOffsetSecond
 import Ternary.AsphodelColumnSource
+import Ternary.AsphodelLowCeiling
+import Ternary.AsphodelTapTotal
+import Ternary.AsphodelSignalChildren
+import Ternary.AsphodelSameAtomBudget
+import Ternary.AsphodelProfileOutside
+import Ternary.AsphodelFixedLift
+import Ternary.AsphodelReadStrike
+import Ternary.AsphodelTransportRotate
+import Ternary.AsphodelBalanceDouble
+import Ternary.AsphodelAlignmentSum
+import Ternary.AsphodelLockLarge
+import Ternary.AsphodelOriginOrdinary
+import Ternary.AsphodelSpillGlobal
+import Ternary.AsphodelTriggerChosen
+import Ternary.AsphodelOpenTest
+import Ternary.AsphodelMarksWidth
+import Ternary.AsphodelPathsCount
+import Ternary.AsphodelHomeCube
+import Ternary.AsphodelCostTangent
+import Ternary.AsphodelCoupleDouble
+import Ternary.AsphodelReverseSplit
+import Ternary.AsphodelForkOnly
+import Ternary.AsphodelShadeLower
+import Ternary.AsphodelFansLetter
+import Ternary.AsphodelPinExceptions
+import Ternary.AsphodelBridgePay
+import Ternary.AsphodelColorsPair
+import Ternary.AsphodelTriangleDemand
+import Ternary.AsphodelSerialSelected
+import Ternary.AsphodelShelfEnergy
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.AsphodelShelf.energy_bound`: expanded envelope for the selected energy
+* `Ternary.AsphodelSerial.selected_energy`: absorption including zero tolerance
+* `Ternary.AsphodelTriangle.from_pairs`: square of selected receipts
+* `Ternary.AsphodelColors.selected_pair`: transfer and both failure cases
+* `Ternary.AsphodelBridge.claim_total`: pickup of one specified letter
+* `Ternary.AsphodelPin.total_price`: three letter totals
+* `Ternary.AsphodelFans.one_letter`: aggregating the square rather than the uniform cube
+* `Ternary.AsphodelShade.cubic_to_square`: single use of the retained ceiling
+* `Ternary.AsphodelFork.vanish`: support reduction at multiplicity two
+* `Ternary.AsphodelReverse.split_mark`: bridge membership allowing repeated owner names
+* `Ternary.AsphodelCouple.two_colours`: both colour classes including empty ones
+* `Ternary.AsphodelCost.one_column`: column bound at the smallest admissible cubic remainder
+* `Ternary.AsphodelHome.three_terms`: every combination of three bits and three costs
+* `Ternary.AsphodelPaths.survivors`: ordered cubes with repeated row indices
+* `Ternary.AsphodelMarks.width`: the six independent row totals
+* `Ternary.AsphodelOpen.common_pair`: source domination of the six-term comparison
+* `Ternary.AsphodelTrigger.supports`: zero-cost characterization
+* `Ternary.AsphodelSpill.exception_bound`: combined exceptional expression
+* `Ternary.AsphodelOrigin.ordinary`: ordinary pair and triple totals
+* `Ternary.AsphodelLock.high_total`: exception charge for every threshold
+* `Ternary.AsphodelAlignment.strain_total`: finite reindexing with repeated axes
+* `Ternary.AsphodelBalance.gross`: both path orders on the entire model
+* `Ternary.AsphodelTransport.rotate`: two successive weighted resamplings
+* `Ternary.AsphodelRead.both_paths`: paths with the two prices taken at different sites
+* `Ternary.AsphodelFixed.lift_at`: selected three-coordinate panels
+* `Ternary.AsphodelProfile.outmost`: including repeated coordinates
+* `Ternary.AsphodelSameAtom.through`: weighted first resampling
+* `Ternary.AsphodelSignal.full`: all retained child indicators
+* `Ternary.AsphodelTap.budget`: the parent surcharge and all resamplings
+* `Ternary.AsphodelLow.capR`: whole lines on a synthetic request system
 * `Ternary.AsphodelColumn.identical`: six shared planes and three shared owner lists
 * `Ternary.AsphodelOffset.peaks`: two full 81-site multiplicity tables
 * `Ternary.AsphodelClash.localized`: two orientations or an exceptional row

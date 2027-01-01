@@ -1436,6 +1436,688 @@ def _line_grid():
         return t
     return sheets,score
 
+def asphodelshelf():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for d,R,q,s,m,h in product(D,repeat=6):
+        assert bound(d,R,q,s,m,h)==6*q*d*s*s*m+2*s*(q+R)*(7*d*m+16*d*d*h)+9*q*(19*d*d*m+16*d**3*h)+4608*(1+R)**2*d*d*h
+    print("Appendix BIZ: expanded envelope for the selected energy")
+
+
+def asphodelserial():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for q,R,s in product(range(6),range(6),range(1,26)):
+        if 12*q*R<=s*s:
+            assert 108*s*s-576*q*R>=54*s*s
+            assert (324//54,486//54,108//54)==(6,9,2)
+    print("Appendix BIY: absorption including zero tolerance")
+
+
+def asphodeltriangle():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for a in product((0,1),repeat=4):
+        for q in D:
+            assert sum(q*i*k for i in a for k in a)==q*sum(a)**2
+    print("Appendix BIX: square of selected receipts")
+
+
+def asphodelcolors():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for k,i in product((0,1),repeat=2):
+        for q,h,beta in product(D,repeat=3):
+            hit=k*i*(h==0 and beta<=q)
+            assert q*k*i<=q*hit+q*h+k*beta
+    print("Appendix BIW: transfer and both failure cases")
+
+
+def asphodelbridge():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for t in range(3):
+        for v in product(D,repeat=4):
+            claim=sum(v[:3])
+            assert v[t]<=claim<=sum(v)
+    print("Appendix BIV: pickup of one specified letter")
+
+
+def asphodelpin():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for q,R,s,d,y in product(D,repeat=5):
+        x=X(d,R,q,100,2)
+        assert 3*(108*d*s**3*100+192*q*R*y+162*s*x)==324*d*s**3*100+576*q*R*y+486*s*x
+    print("Appendix BIU: three letter totals")
+
+
+def asphodelfans():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for a in product(D,repeat=5):
+        assert sum(x**3 for x in a)<=max(a)*sum(x**2 for x in a)
+    print("Appendix BIT: aggregating the square rather than the uniform cube")
+
+
+def asphodelshade():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for d,s,R in product(D,repeat=3):
+        assert 216*d*s**3==108*d*s**3*2
+        assert all(a**3<=R*a*a for a in range(R+1))
+    print("Appendix BIS: single use of the retained ceiling")
+
+
+def asphodelfork():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for n in range(8):
+        for p in product((0,1),repeat=4):
+            J=sum(p)*(n==2)
+            if n!=2:assert not J
+            else: assert 2*J<=n*sum(p)
+    print("Appendix BIR: support reduction at multiplicity two")
+
+
+def asphodelreverse():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for a,b in product(D,repeat=2):
+        for mask in range(16):
+            S={i for i in D if mask>>i&1}
+            assert int(bool({a,b}&S))<=int(a in S)+int(b in S)
+    print("Appendix BIQ: bridge membership allowing repeated owner names")
+
+
+def asphodelcouple():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for d,q,s,a,x in product(D,repeat=5):
+        assert 2*(108*d*s**3+16*6*q*a**3+81*s*x)==216*d*s**3+192*q*a**3+162*s*x
+    print("Appendix BIP: both colour classes including empty ones")
+
+
+def asphodelcost():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for n,f,s in product(range(18),range(45),range(9)):
+        c=max(0,n**3-3*n*f)
+        assert 108*s*s*n<=108*s**3+16*c+81*s*f
+    print("Appendix BIO: column bound at the smallest admissible cubic remainder")
+
+
+def asphodelhome():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for a,b,c in product((0,1),repeat=3):
+        for x,y,z in product(D,repeat=3):
+            g=a*b*c*(x+y+z==0)
+            assert a*b*c<=g+x*c+y*b+a*z
+    print("Appendix BIN: every combination of three bits and three costs")
+
+
+def asphodelpaths():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for a in product((0,1),repeat=4):
+        assert sum(a[i]*a[j]*a[k] for i,j,k in product(D,repeat=3))==sum(a)**3
+    print("Appendix BIM: ordered cubes with repeated row indices")
+
+
+def asphodelmarks():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for caps in product(D,repeat=6):
+        assert sum(caps)<=6*max(caps)
+    print("Appendix BIL: the six independent row totals")
+
+
+def asphodelopen():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for c in product(D,repeat=3):
+        for p in product(D,repeat=3):
+            if sum(c)+sum(p)>=1:assert 1<=sum(c)+sum(2*x for x in p)
+    print("Appendix BIK: source domination of the six-term comparison")
+
+
+def asphodeltrigger():
+    from itertools import product
+    D=range(4)
+    def X(d,R,q,M,H):return q*(19*d*d*M+16*d**3*H)+512*(1+R)**2*d*d*H
+    def bound(d,R,q,s,M,H):
+        return 6*q*d*s*s*M+9*X(d,R,q,M,H)+2*s*(q+R)*(7*d*M+16*d*d*H)
+    for pair,outer,depth,q in product(D,repeat=4):
+        x=pair+outer+(depth>q)
+        assert (x==0)==(pair==outer==0 and depth<=q)
+    print("Appendix BIJ: zero-cost characterization")
+
+
+def asphodelspill():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for R,q,d,m in product(range(4),range(5),range(4),range(12)):
+        x=q*(19*d*d*m+16*d**3*H)+512*(1+R)**2*d*d*H
+        assert x==q*(d*(7*d*m+16*d*d*H)+12*d*d*m)+2*256*(1+R)**2*d*d*H
+    print("Appendix BII: combined exceptional expression")
+
+
+def asphodelorigin():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for d,m,h in product(range(9),range(16),range(4)):
+        assert d*(7*d*m+16*d*d*h)+12*d*d*m==19*d*d*m+16*d**3*h
+    print("Appendix BIH: ordinary pair and triple totals")
+
+
+def asphodellock():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for q in range(40):
+        v=[(q+3*j+2*k)%37 for j,k in product(D,D)]
+        assert q*sum(t>q for t in v)<=sum(v)
+    print("Appendix BIG: exception charge for every threshold")
+
+
+def asphodelalignment():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    F=lambda i,j,k,l,w:(i+3*j+5*k+7*l+sum(w))%19
+    assert sum(F(*p,w) for p in product(D,repeat=4) for w in W)==sum(
+        sum(F(i,j,k,l,w) for j in D) for i,k,l,w in product(D,D,D,W))
+    print("Appendix BIF: finite reindexing with repeated axes")
+
+
+def asphodelbalance():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for R in (1,3):
+        F={}
+        for i,j,l in product(D,repeat=3):
+            G={x:b(x,i,R)*sweep(storm,x,i,j,l) for x in W}
+            for k in D:F[i,j,k,l]=sum(b(x,k,R)*sum(G[y] for y in col(x,k)) for x in W)
+        assert sum(v+F[i,j,l,k] for (i,j,k,l),v in F.items())<=512*(R+1)**2*len(D)**2*H
+    print("Appendix BIE: both path orders on the entire model")
+
+
+def asphodeltransport():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for j,l,R in product(D,D,range(4)):
+        G={(x,i):b(x,i,R)*sweep(storm,x,i,j,l) for x,i in product(W,D)}
+        fee=sum(b(x,k,R)*sum(G[y,i] for y in col(x,k)) for x,i,k in product(W,D,D))
+        assert fee<=256*(R+1)**2*H
+    print("Appendix BID: two successive weighted resamplings")
+
+
+def asphodelread():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for i,j,k,l in product(D,repeat=4):
+        G={x:sweep(storm,x,i,j,l) for x in W}
+        for z in W:
+            R=(sum(z)+k)%4
+            cost=b(z,k,R)*sum(b(w,i,R)*G[w] for w in col(z,k))
+            for w in col(z,k)[:3]:
+                if b(z,k,R)*b(w,i,R):assert G[w]<=cost
+    print("Appendix BIC: paths with the two prices taken at different sites")
+
+
+def asphodelfixed():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for j,l,R in product(D,D,range(4)):
+        left=sum(b(x,i,R)*sweep(storm,x,i,j,l) for x,i in product(W,D))
+        assert left<=64*(1+R)*H
+    print("Appendix BIB: selected three-coordinate panels")
+
+
+def asphodelprofile():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for i,j,x in product(D,D,W):
+        assert sweep(storm,x,i,j)==sweep(storm,x,j,i)
+    print("Appendix BIA: including repeated coordinates")
+
+
+def asphodelsameatom():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for R in range(4):
+        left=sum(b(x,i,R)*sweep(storm,x,i) for i,x in product(D,W))
+        assert left==4*sum(b(x,i,R)*storm(x) for i,x in product(D,W))
+        assert left<=4*(R+1)*H
+    print("Appendix BHZ: weighted first resampling")
+
+
+def asphodelsignal():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for x,i,R in product(W,D,range(4)):
+        for y in col(x,i)[:3]:
+            assert slot(y,i,R)==b(x,i,R)<=tick(y,i)
+    print("Appendix BHY: all retained child indicators")
+
+
+def asphodeltap():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for x,R in product(W,range(4)):
+        assert sum(b(x,i,R) for i in D)<=R+1
+        for i in D:
+            assert all(b(x,i,R)==b(y,i,R) for y in col(x,i))
+    print("Appendix BHX: the parent surcharge and all resamplings")
+
+
+def asphodellow():
+    from itertools import product
+    D=range(3)
+    W=list(product(range(4),repeat=3))
+    def sub(x,i,a):
+        return x[:i]+(a,)+x[i+1:]
+    def col(x,i):
+        return [sub(x,i,a) for a in range(4)]
+    def request(x):
+        s=[i for i in D if x[i]==3]
+        return s[sum(x)%len(s)] if s else -1
+    def signal(x,i):
+        return int(request(sub(x,i,3))==i)
+    def tick(x,i):
+        return signal(x,i)*int(x[i]!=3)
+    def A(x):
+        return sum(tick(x,i) for i in D)
+    def crest(x,i):
+        return max(map(A,col(x,i)[:3]))
+    def b(x,i,R):
+        return signal(x,i)*int(crest(x,i)<=R)
+    def slot(x,i,R):
+        return b(x,i,R)*int(x[i]!=3)
+    def kept(x,R):
+        return sum(slot(x,i,R) for i in D)
+    def sweep(F,x,*I):
+        if not I: return F(x)
+        return sum(sweep(F,y,*I[1:]) for y in col(x,I[0]))
+    def storm(x):return int((x[0]+2*x[1]+x[2])%5==1)
+    H=sum(map(storm,W))
+    for v,R in product(W,range(4)):
+        assert kept(v,R)<=min(A(v),R)
+        if A(v)>R:assert all(not slot(v,i,R) for i in D)
+    print("Appendix BHW: whole lines on a synthetic request system")
+
+
 def asphodelcolumn():
     from itertools import product
     from collections import Counter
@@ -43498,6 +44180,36 @@ if __name__ == "__main__":
     asphodelclash()
     asphodeloffset()
     asphodelcolumn()
+    asphodellow()
+    asphodeltap()
+    asphodelsignal()
+    asphodelsameatom()
+    asphodelprofile()
+    asphodelfixed()
+    asphodelread()
+    asphodeltransport()
+    asphodelbalance()
+    asphodelalignment()
+    asphodellock()
+    asphodelorigin()
+    asphodelspill()
+    asphodeltrigger()
+    asphodelopen()
+    asphodelmarks()
+    asphodelpaths()
+    asphodelhome()
+    asphodelcost()
+    asphodelcouple()
+    asphodelreverse()
+    asphodelfork()
+    asphodelshade()
+    asphodelfans()
+    asphodelpin()
+    asphodelbridge()
+    asphodelcolors()
+    asphodeltriangle()
+    asphodelserial()
+    asphodelshelf()
     linnet()
     kestrel()
     sora()

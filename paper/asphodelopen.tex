@@ -1,0 +1,18 @@
+\section{Colouring by an actual owner}\label{app:asphodelopen}
+
+\begin{lemma}\label{lem:asphodelopen}
+Fix an owner $B$ at $z$ and take entries for which $B$
+also marks the source. For rows $k,l,n$ call a column
+common if all three entries occur with this colour and
+all three pair costs $D$ vanish there. For two common
+columns $i,j$,
+\[
+ 1\le\sum_{a\in\{k,l,n\}}h(i,j;v_a)
+      +T_{ij;kl}(z)+T_{ij;kn}(z)+T_{ij;ln}(z).
+\]
+\end{lemma}
+\begin{proof}
+Use Theorem~\ref{thm:asphodelclash} with the common
+owner. The two selected steps allow each source-slice
+charge to be replaced by the sum of the two paths.
+\end{proof}

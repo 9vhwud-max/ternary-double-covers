@@ -1,0 +1,22 @@
+\section{Keeping whole low-degree lines}\label{app:asphodellow}
+
+The goal of this section is a uniform second-moment
+estimate for selected receipts. Write $W=4^d$ for the
+number of windows, $M=2^d|L|=\sum_v N(v)$ for the total
+marking mass, and $H$ for the number of heavy windows.
+As in Appendix~\ref{app:brant}, an empty window makes
+one request on a star axis. Its three letter children
+receive one receipt each. Let $A$ denote the original
+number of receipts at a window. All parameters here are
+nonnegative integers.
+
+\begin{lemma}\label{lem:asphodellow}
+Keep a requested line if each of its three letter
+children has $A\le R$. Write $a_k(v)$ for the receipt
+indicator after selection and $A_R=\sum_k a_k$. Then
+$A_R(v)\le\min(A(v),R)$.
+\end{lemma}
+\begin{proof}
+Selection cannot add receipts. If $A(v)>R$, every
+line with a receipt here fails the test at this child.
+\end{proof}

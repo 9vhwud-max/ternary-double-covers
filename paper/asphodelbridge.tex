@@ -1,0 +1,16 @@
+\section{Reading an arrival from the source}\label{app:asphodelbridge}
+
+\begin{lemma}\label{lem:asphodelbridge}
+For fixed $i,k,v$ sum uncoloured entry bits over possible
+destinations $z=v[k\gets u]$ with $u$ a trit, using $v_k$
+as source letter if it is a letter (otherwise give zero).
+Call the sum $P_{ik}(v)$. A ray with $\beta_i(v)\le q$
+and both line bits set contributes at least one.
+\end{lemma}
+\begin{proof}
+Restoring the original letter restores the source.
+The moving line bit survives the change and the opening
+line bit is evaluated at the restored site. The pickup
+inequality in Appendix~\ref{app:lightwing} bounds the sum
+over sources by the sum over arrivals with these indices.
+\end{proof}
