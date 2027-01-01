@@ -1,0 +1,21 @@
+\clearpage
+\section{A common section, not a parity projection}\label{app:skylitcore}
+
+We return to $T=2^n$ and the dimension $k(X)$ of line-even
+fields supported in $X$. To restrict a global mark count to
+part of a cover, we need windows \emph{contained} in that part.
+An odd intersection is no longer enough.
+
+\begin{lemma}\label{lem:skylitcore}
+Let $P$ have three first-coordinate sections $P_i$, and set
+$K=P_0\cap P_1\cap P_2$. Then
+\[
+     2k(P)\le \sum_i k(P_i)+k(K),\qquad
+     k(P)\le k(P_0)+k(P_1).
+\]
+\end{lemma}
+\begin{proof}
+The union of the sections of $P^c$ is $K^c$. Apply the union
+and two-section rank bounds of Appendix~\ref{app:ibisthree} to
+$P^c$, then take complementary dimensions in each ambient cube.
+\end{proof}

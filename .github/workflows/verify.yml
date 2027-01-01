@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17397
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17445
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3611,8 +3611,40 @@ jobs:
           grep -Fxq "'Ternary.TernWave.reduce' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.TernWave.short' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TernWave.long' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20987
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20987
+          grep -Fxq "'Ternary.SkylitAnchor.zero' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitBound.closed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitBudget.feeMono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitCore.member' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitCore.smaller' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitCore.dual' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitDark.subset' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitDark.restrict' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitDark.allOne' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitDark.visible' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitInside.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitInside.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitInside.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitInside.branches' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitInside.counted' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitMass.formula' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitMass.one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitMass.two' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitMass.positive' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitMass.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitPoint.branches' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitPoint.void' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitPoint.base' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SkylitSlots.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSlots.formula' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSlots.void' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSlots.smaller' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSlots.head' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSum.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSum.free' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSum.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SkylitSum.larger' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21067
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21067
 
   independent-checks:
     runs-on: ubuntu-latest

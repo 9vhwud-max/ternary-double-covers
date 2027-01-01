@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意区域的局部体积分数界](Ternary/SkylitSideDemand.lean)**：若区域 $X$ 内每个完全包含的窗口至少有 $q$ 个标记，则 $\sum_B |B\cap X|/|B|\ge qk(X)$，这里 $k(X)$ 是支撑在 $X$ 上的线偶函数空间维数。每个跨界盒都有[精确的外部损失](Ternary/SkylitBoundReserve.lean)。若接触盒数恰为 $q k(X)$ 且 $q>0$，就有[逐窗取等的充要条件](Ternary/SkylitPortConverse.lean)。因此任何假设反例，对于任意指定的观测秩不超过 $2^{n-1}$ 的区域，至少有 $2^{n-1}$ 个[完全避开它的暗窗](Ternary/SkylitRateEscape.lean)。
+
 **[实际覆盖者的双重缺陷补偿](Ternary/TernDeleteThreshold.lean)**：对任意精确双覆盖，把各次出现分成两色，记录两位覆盖者同色的点。也可以对每个盒子逐轴交替赋号，任意翻转整盒符号，记录两位覆盖者异号的点。[两种缺陷](Ternary/TernEvenOwners.lean)均可免费异或一个线偶函数。若 $q$ 个任意盒的奇覆盖区能修复剩余缺陷，例外区域的观测秩为 $r$，必有 $2\cdot 2^n+|a+2b-2|\le m+2(q+r)$；$a,b$ 分别计原覆盖和修复中的全双元素侧盒。依据是[所有可见区域的支撑维数界](Ternary/TernDriftCombine.lean)。只需一次足够便宜的修复即可推出原下界；尚未证明必然存在。
 
 **[偶网格上的满线比例障碍提高到 0.3145668](Ternary/SereinLinkPressure.lean)**：每个宽度 $u=n+1$ 上，都能构造全双元素侧盒的偶重网格，总重 $0<M\le 2\cdot3^u$，三点重数都恰为二的线有 $F$ 条，且 $6F\ge0.3145668\,uM$。对标签表逐行施加交替型的正交约束，[精确计数会破坏投影独立性的行](Ternary/SereinTailCollisions.lean)，使[全部方向共同的通过率](Ternary/SereinOrthProduct.lean)比独立列的乘积界多一个分母修正。[同一张表的每个标签类都保留全部通过的线](Ternary/SereinComboBook.lean)。这是偶重网格定价的限制，**不是**原猜想的反例。
@@ -145,6 +147,78 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 局部取等的逐窗充要条件（[附录 ATE](paper/skylitport.tex)）
+
+正需求 $q$ 下，局部接触数取等时，[接触列表在内部窗口恰有 $q$ 个标记，其余窗口无标记](Ternary/SkylitPortExact.lean)。加上包含窗口数最小，[反过来也足够](Ternary/SkylitPortConverse.lean)。
+
+## 接触列表的全部标记（[附录 ATD](paper/skylitprice.tex)）
+
+删去不接触区域的出现项，[内部窗口的标记数不变](Ternary/SkylitPriceKeep.lean)。[全部保留标记的总数](Ternary/SkylitPriceTotal.lean)则是接触数的 $2^n$ 倍。
+
+## 把等号定位到单个窗口（[附录 ATC](paper/skylitcount.tex)）
+
+[区域内的每个标记必须来自碰到该区域的盒子](Ternary/SkylitCountAt.lean)。上下界逐窗成立时，[总和相等推出逐窗相等](Ternary/SkylitCountTight.lean)。
+
+## 完全避开半秩区域的暗窗（[附录 ATB](paper/skylitrate.tex)）
+
+对任意偶重列表和观测秩为 $r$ 的区域，[完全避开它的暗窗数](Ternary/SkylitRateExterior.lean)至少为 $2^{n-1}(2\cdot2^n-m-2r)$。在假设反例中，[每个半秩以下区域外都还有整片暗窗](Ternary/SkylitRateEscape.lean)。
+
+## 严格接触与取等（[附录 ATA](paper/skylitmeasure.tex)）
+
+先[保留边界费用](Ternary/SkylitMeasureSharp.lean)再取整。存在跨界盒时至少多一个接触；正需求下[取等还迫使包含窗口数达到最小值](Ternary/SkylitMeasureStrict.lean)。
+
+## 边界费用与跨界盒（[附录 ASZ](paper/skylitbound.tex)）
+
+[只在碰到区域的盒子上累加外部份额](Ternary/SkylitBoundReserve.lean)，得到精确边界损失。[损失为正当且仅当存在跨界盒](Ternary/SkylitBoundCut.lean)。
+
+## 区域内的暗窗缺口（[附录 ASY](paper/skylitscale.tex)）
+
+[完全包含的暗窗](Ternary/SkylitScaleDark.lean)每个补两份费用，就能保留[原有的体积分数估计](Ternary/SkylitScaleResidual.lean)。
+
+## 局部加权估计（[附录 ASX](paper/skylitside.tex)）
+
+[按实际出现次数求和](Ternary/SkylitSideExchange.lean)。区域内全部窗口至少有 $q$ 个标记时，[支撑维数的 $q$ 倍](Ternary/SkylitSideDemand.lean)不超过所有盒子在区域内的体积分数之和。
+
+## 按唯一交点收费（[附录 ASW](paper/skylitbudget.tex)）
+
+单元素侧的[星号分支至多再算一次](Ternary/SkylitBudgetBranches.lean)。每盒在区域内的标记数[不超过其落在区域内的点权](Ternary/SkylitBudgetAnchor.lean)。
+
+## 只算区域内的标记（[附录 ASV](paper/skylitslots.tex)）
+
+对[完整落在区域内的窗口](Ternary/SkylitSlotsRows.lean)，固定字母时[按侧拆分标记数](Ternary/SkylitSlotsFixed.lean)，星号时盒取异或投影、区域取交集。
+
+## 截断导致的严格损失（[附录 ASU](paper/skylitanchor.tex)）
+
+[每盒总权为 $2^n$](Ternary/SkylitAnchorUnit.lean)。只要有一个点在区域外，[该盒在区域内的费用严格减小](Ternary/SkylitAnchorLoss.lean)。
+
+## 盒内均匀权重（[附录 AST](paper/skylitmass.tex)）
+
+每个盒的点权为[二的单元素侧数次幂](Ternary/SkylitMassWeight.lean)。[截到一个区域后的总权重](Ternary/SkylitMassSplit.lean)可按侧的类型逐轴计算。
+
+## 按点拆分体积（[附录 ASS](paper/skylitpoint.tex)）
+
+用[实际三元点数](Ternary/SkylitPointCount.lean)度量每个区域，[区域内外的体积相加](Ternary/SkylitPointPositive.lean)恰好等于原体积。
+
+## 无暗窗区域（[附录 ASR](paper/skylitdark.tex)）
+
+任何[可见区域都不含完整暗窗](Ternary/SkylitDarkOne.lean)。后一性质对子集封闭，在偶重族内[每个包含窗口至少有两个标记](Ternary/SkylitDarkCharge.lean)。
+
+## 回到原始窗口表（[附录 ASQ](paper/skylitinside.tex)）
+
+[递归计数与原始窗口列表一致](Ternary/SkylitInsideLists.lean)，可在同一张表上[相加、比较和缩放](Ternary/SkylitInsideLinear.lean)。
+
+## 逐点解释包含关系（[附录 ASP](paper/skylitsum.tex)）
+
+从[窗口内的实际点](Ternary/SkylitSumCube.lean)出发，验证[递归判断与逐点包含等价](Ternary/SkylitSumTest.lean)。
+
+## 完全包含的窗口数（[附录 ASO](paper/skylitregion.tex)）
+
+记 $M(X)$ 为[完全落在区域内的窗口数](Ternary/SkylitRegionVolume.lean)，则 $M(X)\ge 2^n k(X)$。等价地，[与任意区域相交的窗口数](Ternary/SkylitRegionLower.lean)至多为 $2^n$ 乘该区域的观测秩。
+
+## 三切片的公共部分（[附录 ASN](paper/skylitcore.tex)）
+
+用[三个切片的交集](Ternary/SkylitCoreCommon.lean)代替异或投影，对补集的秩界取对偶，得到[两个联合维数界](Ternary/SkylitCoreDimension.lean)。
 
 ## 两种缺陷的统一补偿门槛（[附录 ASM](paper/terndelete.tex)）
 
@@ -6015,7 +6089,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20987 个声明的公理依赖。17397 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，905 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1598 个仅用 `propext`，17 个仅用 `Quot.sound`，791 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21067 个声明的公理依赖。17445 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，923 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1612 个仅用 `propext`，17 个仅用 `Quot.sound`，791 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6042,6 +6116,42 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ATE](paper/skylitport.tex) forces [every mark of the kept list](Ternary/SkylitPortExact.lean) and gives [an exact characterization of tightness](Ternary/SkylitPortConverse.lean).
+
+[Appendix ATD](paper/skylitprice.tex) preserves [the count on enclosed windows](Ternary/SkylitPriceKeep.lean) while [charging the full list of marks](Ternary/SkylitPriceTotal.lean).
+
+[Appendix ATC](paper/skylitcount.tex) localizes [a single enclosed mark](Ternary/SkylitCountAt.lean) and [a monotone equality case](Ternary/SkylitCountTight.lean).
+
+[Appendix ATB](paper/skylitrate.tex) retains [the residual exterior cost](Ternary/SkylitRateExterior.lean) to force [entire dark windows off each small-rank region](Ternary/SkylitRateEscape.lean).
+
+[Appendix ATA](paper/skylitmeasure.tex) adds [the loss before rounding](Ternary/SkylitMeasureSharp.lean) and [records the strict and tight cases](Ternary/SkylitMeasureStrict.lean).
+
+[Appendix ASZ](paper/skylitbound.tex) reserves [the exterior fractions](Ternary/SkylitBoundReserve.lean) and characterizes [strict loss by a crossing occurrence](Ternary/SkylitBoundCut.lean).
+
+[Appendix ASY](paper/skylitscale.tex) counts [dark windows only where enclosed](Ternary/SkylitScaleDark.lean) and [preserves the actual support price](Ternary/SkylitScaleResidual.lean).
+
+[Appendix ASX](paper/skylitside.tex) interchanges [the sums over windows and occurrences](Ternary/SkylitSideExchange.lean) to prove [a weighted local estimate](Ternary/SkylitSideDemand.lean).
+
+[Appendix ASW](paper/skylitbudget.tex) controls [the extra starred branch](Ternary/SkylitBudgetBranches.lean) to get [the actual point-share bound](Ternary/SkylitBudgetAnchor.lean).
+
+[Appendix ASV](paper/skylitslots.tex) sums [marks subject to enclosure](Ternary/SkylitSlotsRows.lean) and [separates the fixed branches](Ternary/SkylitSlotsFixed.lean).
+
+[Appendix ASU](paper/skylitanchor.tex) proves [the exact reciprocal-volume normalization](Ternary/SkylitAnchorUnit.lean) and [charges every omitted point](Ternary/SkylitAnchorLoss.lean).
+
+[Appendix AST](paper/skylitmass.tex) weights [each point of an occurrence equally](Ternary/SkylitMassWeight.lean) and [evaluates the head-section sum](Ternary/SkylitMassSplit.lean).
+
+[Appendix ASS](paper/skylitpoint.tex) uses [the ternary grid for actual volumes](Ternary/SkylitPointCount.lean) and [splits those volumes by a region](Ternary/SkylitPointPositive.lean).
+
+[Appendix ASR](paper/skylitdark.tex) passes [from visibility to safety](Ternary/SkylitDarkOne.lean) and [charges the enclosed windows](Ternary/SkylitDarkCharge.lean).
+
+[Appendix ASQ](paper/skylitinside.tex) identifies [the recursive count on the original list](Ternary/SkylitInsideLists.lean) and [establishes the summation rules](Ternary/SkylitInsideLinear.lean).
+
+[Appendix ASP](paper/skylitsum.tex) describes [the point set of a window](Ternary/SkylitSumCube.lean) and proves [the enclosure test](Ternary/SkylitSumTest.lean).
+
+[Appendix ASO](paper/skylitregion.tex) counts [contained windows recursively](Ternary/SkylitRegionVolume.lean) and bounds [how many windows meet an arbitrary region](Ternary/SkylitRegionLower.lean).
+
+[Appendix ASN](paper/skylitcore.tex) takes [the intersection of the sections](Ternary/SkylitCoreCommon.lean) and [dualizes the joint rank bounds](Ternary/SkylitCoreDimension.lean).
 
 [Appendix ASM](paper/terndelete.tex) prices [both types of errors after free perturbations](Ternary/TernDeleteCost.lean) and [gives the simultaneous threshold](Ternary/TernDeleteThreshold.lean).
 

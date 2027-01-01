@@ -1,0 +1,12 @@
+\section{Actual point counts inside an arbitrary region}\label{app:skylitpoint}
+
+\begin{lemma}\label{lem:skylitpoint}
+Write $v(Y)$ for the cardinality of $Y$. It is positive
+if $Y$ contains a specified point, and
+$v(X\cap Y)+v(X^c\cap Y)=v(Y)$.
+\end{lemma}
+\begin{proof}
+Sum the membership bits over the full ternary list. Split
+by the three letters to retain the given point inductively. For
+the identity, each point of $Y$ contributes to exactly one side.
+\end{proof}

@@ -1436,6 +1436,1162 @@ def _line_grid():
         return t
     return sheets,score
 
+def skylitport():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    def subs(h,L):return [b for b in L if share(h,b)>0]
+    for L,c,h,J,q in tested():
+        K=subs(h,L)
+        for r in (1,2,3):
+            left=all(x>=r*v for x,v in zip(c,J)) and len(K)==r*dim(h)
+            right=sum(J)==4*dim(h) and counts(K)==[r*v for v in J]
+            assert left==right
+    print("Appendix ATE: both directions of the tight-contact test for three local demands")
+
+
+def skylitprice():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    def subs(h,L):return [b for b in L if share(h,b)>0]
+    for L,c,h,J,q in tested():
+        K=subs(h,L)
+        assert sum(counts(K))==4*len(K)
+        assert all(x==y for x,y,u in zip(c,counts(K),J) if u)
+    print("Appendix ATD: enclosed and total mark counts after discarding every miss")
+
+
+def skylitcount():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    def subs(h,L):return [b for b in L if share(h,b)>0]
+    for L,c,h,J,q in tested():
+        A1=counts(subs(h,L))
+        assert all(a==u for a,u,j in zip(A1,c,J) if j)
+        if sum(A1)==q*sum(J):assert A1==[q*j for j in J]
+    print("Appendix ATC: localization and pointwise equality after keeping contacts only")
+
+
+def skylitrate():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    for L,c,h,J,q in tested():
+        y=tuple(1-x for x in h)
+        assert 2*debt(L,h)>=4*(8-len(L)-2*rank(y))
+        if len(L)<4 and rank(y)<=2:assert debt(L,h)>=2
+    print("Appendix ATB: every half-rank exclusion on the planar circuit samples")
+
+
+def skylitmeasure():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    for L,c,h,J,q in tested():
+        p=contacts(L,h)
+        assert 4*q*dim(h)+loss(L,h)<=4*p
+        if q and q*dim(h)==p:assert not loss(L,h) and sum(J)==4*dim(h)
+    print("Appendix ATA: forced volume equality and no crossing in the tight cases")
+
+
+def skylitbound():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    for L,c,h,J,q in tested():
+        ell=loss(L,h)
+        assert payment(L,h)+ell==4*contacts(L,h)
+        assert bool(ell)==any(0<share(h,b)<4 for b in L)
+    print("Appendix ASZ: the boundary identity and both directions of crossing detection")
+
+
+def skylitscale():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    for L,c,h,J,q in tested():
+        assert 8*dim(h)<=2*sum(J)<=payment(L,h)+2*debt(L,h)
+    print("Appendix ASY: exact local dark-window correction on the planar samples")
+
+
+def skylitside():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def contacts(L,h):
+        return sum(share(h,b)>0 for b in L)
+    def loss(L,h):return sum(4-share(h,b) for b in L if share(h,b))
+    def tested():
+        for L in list(even_lists())[::8]+[[(0,0),(0,0),(1,1),(1,1)]]:
+            c=counts(L)
+            for h in samples():
+                J=enclosed(h)
+                q=min((a for a,j in zip(c,J) if j),default=0)
+                yield L,c,h,J,q
+    for L,c,h,J,q in tested():
+        p=sum(x*y for x,y in zip(c,J))
+        assert 4*q*dim(h)<=q*sum(J)<=p<=payment(L,h)
+    print("Appendix ASX: local demands and weighted fractions on the circuit sample")
+
+
+def skylitbudget():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for b in B:
+            assert probe(h,b)<=share(h,b)
+            assert all(sum(1 for i in t if S[b][i])==1 for t,p in zip(R,M[b]) if p)
+    print("Appendix ASW: unique anchors and the enclosed mark bound on all planar instances")
+
+
+def skylitslots():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for b in B:
+            u=probe(h,b)
+            a=sum(v and t for w,v,t in zip(W,enclosed(h),M[b]) if w[0]<3)
+            assert u-a==sum(v and t for w,v,t in zip(W,enclosed(h),M[b]) if w[0]==3)
+            if b[0]>=3:assert a==u
+    print("Appendix ASV: fixed and starred enclosed marks on the ternary square")
+
+
+def skylitanchor():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for b in B:
+            z=tuple(1-x for x in h)
+            assert share(h,b)+share(z,b)==4
+            assert (share(h,b)<4)==any(t and not v for v,t in zip(h,S[b]))
+    print("Appendix ASU: strict loss for every omitted point pattern in each planar box")
+
+
+def skylitmass():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for b in B:
+            x=0
+            for j in A:
+                if hit(b[:1],(j,)):
+                    x+=sum(v for a,v in enumerate(see(h,j)) if hit(b[1:],(a,)))*(1+(b[1]<3))
+            assert share(h,b)==x*(1+(b[0]<3))
+    print("Appendix AST: all first-side decompositions of normalized planar point weights")
+
+
+def skylitpoint():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for b in B:
+            u=[int(bool(z)) for z in S[b]]
+            x=sum(a*v for a,v in zip(h,u))
+            y=sum((1-a)*v for a,v in zip(h,u))
+            assert x+y==sum(u) and (x>0)==any(a and v for a,v in zip(h,u))
+    print("Appendix ASS: inside and outside counts for every planar region and box")
+
+
+def skylitdark():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for L in even_lists():
+        c=counts(L)
+        for h,r in probes(L):
+            assert debt(L,h)==0
+            assert all(u>=2*v for u,v in zip(c,enclosed(h)))
+    print("Appendix ASR: safety and two marks on every contained window of each circuit probe")
+
+
+def skylitinside():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        t=enclosed(h)
+        assert sum(x+2*y for x,y in zip(t,t[::-1]))==3*mass(h)
+        assert sum(t)<=sum(1 for _ in W)
+    print("Appendix ASQ: integer weights on the original window list")
+
+
+def skylitsum():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    for h in samples():
+        for w,t in zip(W,enclosed(h)):
+            a,b=w
+            y=core(h) if a==3 else see(h,a)
+            assert t==(all(y) if b==3 else y[b])
+    print("Appendix ASP: all 8192 enclosure predicates on the square")
+
+
+def skylitregion():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def m1(h):return sum(h)+int(all(h))
+    for h in samples():
+        assert mass(h)==sum(m1(see(h,j)) for j in A)+m1(core(h))
+        assert mass(h)>=4*dim(h)
+        assert sum(int(any(h[i] for i in t)) for t in R)<=4*rank(h)
+    print("Appendix ASO: every planar region, with direct counts on both sides of complementation")
+
+
+def skylitcore():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def k1(h):return max(0,sum(h)-1)
+    for h in samples():
+        k=[k1(see(h,j)) for j in A]
+        assert 2*dim(h)<=sum(k)+k1(core(h))
+        assert dim(h)<=k[0]+k[1]
+    print("Appendix ASN: both complementary section estimates for the 512 planar regions")
+
+
 def terndelete():
     from itertools import product
     from math import prod
@@ -26902,6 +28058,24 @@ if __name__ == "__main__":
     ternedge()
     ternunion()
     terndelete()
+    skylitcore()
+    skylitregion()
+    skylitsum()
+    skylitinside()
+    skylitdark()
+    skylitpoint()
+    skylitmass()
+    skylitanchor()
+    skylitslots()
+    skylitbudget()
+    skylitside()
+    skylitscale()
+    skylitbound()
+    skylitmeasure()
+    skylitrate()
+    skylitcount()
+    skylitprice()
+    skylitport()
     linnet()
     kestrel()
     sora()

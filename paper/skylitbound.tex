@@ -1,0 +1,15 @@
+\clearpage
+\section{Boundary cost and crossing occurrences}\label{app:skylitbound}
+
+\begin{lemma}\label{lem:skylitbound}
+Let $p_L(X)$ count occurrences meeting $X$. Put
+$\ell_L(X)=\sum_{B\cap X\ne\varnothing} A(B,X^c)$ over those
+occurrences. Then $A_L(X)+\ell_L(X)=T p_L(X)$. The loss
+$\ell_L(X)$ is positive exactly when some occurrence meets both
+$X$ and $X^c$.
+\end{lemma}
+\begin{proof}
+Every occurrence meeting $X$ has shares summing to $T$.
+The others contribute nothing. A term counted on the exterior is
+positive precisely if an actual exterior point is present.
+\end{proof}

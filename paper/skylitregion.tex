@@ -1,0 +1,15 @@
+\section{Many windows lie entirely inside a support}\label{app:skylitregion}
+
+\begin{theorem}\label{thm:skylitregion}
+Let $M(X)$ be the number of windows contained in $X$,
+including point windows. Then $M(X)\ge T k(X)$.
+Equivalently, at most $T r(Y)$ windows meet $Y$.
+\end{theorem}
+\begin{proof}
+In dimension zero both sides of the first inequality agree.
+A window contained in $X$ has its tail contained in a section
+if the first letter is fixed, or in the common section if it is
+free. Thus the four tail counts add exactly. Apply induction at
+scale $T/2$ and the preceding four-term bound. Complementation
+uses $T^2$ windows and $k(Y^c)+r(Y)=T$.
+\end{proof}

@@ -1253,10 +1253,46 @@ import Ternary.TernSignObstruction
 import Ternary.TernEdgeAllow
 import Ternary.TernUnionRanks
 import Ternary.TernDeleteThreshold
+import Ternary.SkylitCoreDimension
+import Ternary.SkylitRegionLower
+import Ternary.SkylitSumTest
+import Ternary.SkylitInsideLinear
+import Ternary.SkylitDarkCharge
+import Ternary.SkylitPointPositive
+import Ternary.SkylitMassSplit
+import Ternary.SkylitAnchorLoss
+import Ternary.SkylitSlotsFixed
+import Ternary.SkylitBudgetAnchor
+import Ternary.SkylitSideDemand
+import Ternary.SkylitScaleResidual
+import Ternary.SkylitBoundCut
+import Ternary.SkylitMeasureStrict
+import Ternary.SkylitRateEscape
+import Ternary.SkylitCountTight
+import Ternary.SkylitPriceTotal
+import Ternary.SkylitPortConverse
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SkylitPort.iffExact`: both directions of the tight-contact test for three local demands
+* `Ternary.SkylitPrice.sum`: enclosed and total mark counts after discarding every miss
+* `Ternary.SkylitCount.exactSum`: localization and pointwise equality after keeping contacts only
+* `Ternary.SkylitRate.avoid`: every half-rank exclusion on the planar circuit samples
+* `Ternary.SkylitMeasure.tight`: forced volume equality and no crossing in the tight cases
+* `Ternary.SkylitBound.closed`: the boundary identity and both directions of crossing detection
+* `Ternary.SkylitScale.avoided`: exact local dark-window correction on the planar samples
+* `Ternary.SkylitSide.dimension`: local demands and weighted fractions on the circuit sample
+* `Ternary.SkylitBudget.localCost`: unique anchors and the enclosed mark bound on all planar instances
+* `Ternary.SkylitSlots.formula`: fixed and starred enclosed marks on the ternary square
+* `Ternary.SkylitAnchor.zero`: strict loss for every omitted point pattern in each planar box
+* `Ternary.SkylitMass.two`: all first-side decompositions of normalized planar point weights
+* `Ternary.SkylitPoint.split`: inside and outside counts for every planar region and box
+* `Ternary.SkylitDark.debtZero`: safety and two marks on every contained window of each circuit probe
+* `Ternary.SkylitInside.zero`: integer weights on the original window list
+* `Ternary.SkylitSum.larger`: all 8192 enclosure predicates on the square
+* `Ternary.SkylitRegion.exposed`: every planar region, with direct counts on both sides of complementation
+* `Ternary.SkylitCore.two`: both complementary section estimates for the 512 planar regions
 * `Ternary.TernDelete.fails`: all single-box repairs of the full switched spaces of four covers
 * `Ternary.TernUnion.exception`: all visible regions of selected examples under four different repairs
 * `Ternary.TernEdge.permit`: padding by singleton lists and a five-box list, retaining repeats

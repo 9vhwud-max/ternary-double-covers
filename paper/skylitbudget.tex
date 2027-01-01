@@ -1,0 +1,16 @@
+\clearpage
+\section{Charging marks to their unique points}\label{app:skylitbudget}
+
+\begin{lemma}\label{lem:skylitbudget}
+For every proper box $B$ and every region $X$,
+$N_X(B)\le A(B,X)$.
+\end{lemma}
+\begin{proof}
+Every mark has exactly one point of $B$ in its window;
+at that point each singleton side may be fixed or starred, but
+pair sides must be fixed. There are therefore $u(B)$ choices
+before enclosure is required. Equivalently, recurse on the head:
+a pair contributes just its fixed branches, while a singleton
+can add at most one more copy of its fixed branch because the
+common section is contained in that section.
+\end{proof}

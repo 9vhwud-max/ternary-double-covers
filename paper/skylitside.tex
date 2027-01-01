@@ -1,0 +1,15 @@
+\section{The local weighted estimate}\label{app:skylitside}
+
+\begin{theorem}\label{thm:skylitside}
+For any list $L$ define its weighted contact with $X$ by
+\[
+           A_L(X)=\sum_{B\in L} A(B,X).
+\]
+If each window contained in $X$ has at least $q$ marks, then
+$Tq k(X)\le q M(X)\le A_L(X)$.
+\end{theorem}
+\begin{proof}
+Sum the local demands over the enclosed windows. Each
+occurrence pays once for each of its marks on those windows,
+hence at most its share. Use $M(X)\ge T k(X)$.
+\end{proof}

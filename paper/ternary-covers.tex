@@ -303,6 +303,15 @@ except on a region of observation rank $r$.
 Then $2T+|a+2b-2|\le m+2(q+r)$, where $T=2^n$ and $a,b$ count
 all-pair occurrences in the cover and repair, respectively
 (Theorem~\ref{thm:terndelete}).
+\par\noindent\textbf{Local mark budgets.}
+Every ternary region $X$ contains at least $T k(X)$ whole
+windows, where $k(X)$ is the dimension supported there.
+If all such windows have at least $q$ marks, the sum of
+the fractions $|B\cap X|/|B|$ over the occurrences is at
+least $qk(X)$ (Theorem~\ref{thm:skylitside}).
+A hypothetical deficient double cover must have at least
+$T/2$ dark windows avoiding any given set of observation
+rank at most $T/2$ (Theorem~\ref{thm:skylitrate}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2816,6 +2825,24 @@ Appendix~\ref{app:ternsign} combines a defect with any line-even perturbation an
 Appendix~\ref{app:ternedge} allows arbitrary doubled boxes to pay for another binary correction.
 Appendix~\ref{app:ternunion} extends the empty-region estimate to the full repair inequality.
 Appendix~\ref{app:terndelete} prices both types of errors after free perturbations and gives the simultaneous threshold.
+Appendix~\ref{app:skylitcore} takes the intersection of the sections and dualizes the joint rank bounds.
+Appendix~\ref{app:skylitregion} counts contained windows recursively and bounds how many windows meet an arbitrary region.
+Appendix~\ref{app:skylitsum} describes the point set of a window and proves the enclosure test.
+Appendix~\ref{app:skylitinside} identifies the recursive count on the original list and establishes the summation rules.
+Appendix~\ref{app:skylitdark} passes from visibility to safety and charges the enclosed windows.
+Appendix~\ref{app:skylitpoint} uses the ternary grid for actual volumes and splits those volumes by a region.
+Appendix~\ref{app:skylitmass} weights each point of an occurrence equally and evaluates the head-section sum.
+Appendix~\ref{app:skylitanchor} proves the exact reciprocal-volume normalization and charges every omitted point.
+Appendix~\ref{app:skylitslots} sums marks subject to enclosure and separates the fixed branches.
+Appendix~\ref{app:skylitbudget} controls the extra starred branch to get the actual point-share bound.
+Appendix~\ref{app:skylitside} interchanges the sums over windows and occurrences to prove a weighted local estimate.
+Appendix~\ref{app:skylitscale} counts dark windows only where enclosed and preserves the actual support price.
+Appendix~\ref{app:skylitbound} reserves the exterior fractions and characterizes strict loss by a crossing occurrence.
+Appendix~\ref{app:skylitmeasure} adds the loss before rounding and records the strict and tight cases.
+Appendix~\ref{app:skylitrate} retains the residual exterior cost to force entire dark windows off each small-rank region.
+Appendix~\ref{app:skylitcount} localizes a single enclosed mark and a monotone equality case.
+Appendix~\ref{app:skylitprice} preserves the count on enclosed windows while charging the full list of marks.
+Appendix~\ref{app:skylitport} forces every mark of the kept list and gives an exact characterization of tightness.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3666,5 +3693,26 @@ Appendix~\ref{app:terndelete} prices both types of errors after free perturbatio
 \input{ternedge.tex}
 \input{ternunion.tex}
 \input{terndelete.tex}
+\input{skylitcore.tex}
+\input{skylitregion.tex}
+\input{skylitsum.tex}
+\input{skylitinside.tex}
+\input{skylitdark.tex}
+\input{skylitpoint.tex}
+\input{skylitmass.tex}
+\input{skylitanchor.tex}
+\input{skylitslots.tex}
+\input{skylitbudget.tex}
+\input{skylitside.tex}
+\input{skylitscale.tex}
+\input{skylitbound.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AT\Alph{section}}
+\renewcommand{\theHsection}{extAT.\arabic{section}}
+\input{skylitmeasure.tex}
+\input{skylitrate.tex}
+\input{skylitcount.tex}
+\input{skylitprice.tex}
+\input{skylitport.tex}
 \input{verification.tex}
 \end{document}
