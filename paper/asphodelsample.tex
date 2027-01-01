@@ -1,0 +1,24 @@
+\section{The finite interpolation bound}\label{app:asphodelsample}
+
+\begin{theorem}\label{thm:asphodelsample}
+For every positive integer $q$ with $q^4\le d$ and
+$q^5H\le M$,
+\[
+                 q\,2^d\le26000d\,|L| .
+\]
+\end{theorem}
+\begin{proof}
+Take $t=[d:q]$. Then $d\le qt\le2d$. The preceding
+comparison permits the fifth-power theorem, and multiplying
+its conclusion by $q$ gives the claim.
+\end{proof}
+
+For $H=O(M/d^\delta)$, $0\le\delta\le5/4$, this
+gives $|L|=\Omega(2^d/d^{1-\delta/5})$: for positive
+$\delta$ take $q$ the integer part of a sufficiently small
+constant times $d^{\delta/5}$, and for $\delta=0$ take
+$q=1$. In particular the $3/4$ exponent now requires only
+$H=O(M/d^{5/4})$, not $H=O(M/d^{3/2})$ as in
+\eqref{eq:snowcrest}. The constants here are substantially
+larger. On $0\le\delta\le1$, Theorem~\ref{th:tawnyeye}
+already gives the same exponent with smaller constants.

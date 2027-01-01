@@ -1682,10 +1682,58 @@ import Ternary.AsphodelColorsPair
 import Ternary.AsphodelTriangleDemand
 import Ternary.AsphodelSerialSelected
 import Ternary.AsphodelShelfEnergy
+import Ternary.AsphodelLimitPowers
+import Ternary.AsphodelLoseLevels
+import Ternary.AsphodelReceiptRanges
+import Ternary.AsphodelCapCap
+import Ternary.AsphodelGatePayment
+import Ternary.AsphodelChoosePath
+import Ternary.AsphodelTicketsReduce
+import Ternary.AsphodelFlagSum
+import Ternary.AsphodelOrderEnergy
+import Ternary.AsphodelGradeSiblings
+import Ternary.AsphodelEntryToken
+import Ternary.AsphodelBundleCharge
+import Ternary.AsphodelLayerGlobal
+import Ternary.AsphodelVolumeScalar
+import Ternary.AsphodelReachTails
+import Ternary.AsphodelLineStop
+import Ternary.AsphodelLocalDescent
+import Ternary.AsphodelPriceTail
+import Ternary.AsphodelBudgetAll
+import Ternary.AsphodelSideAbove
+import Ternary.AsphodelIndexRelative
+import Ternary.AsphodelRadiusRare
+import Ternary.AsphodelSampleTradeoff
+import Ternary.AsphodelCoverForced
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.AsphodelCover.forced_heavy`: the exact endpoint
+* `Ternary.AsphodelSample.tradeoff`: finite integer interpolation
+* `Ternary.AsphodelRadius.enough_rare`: the two cleared powers
+* `Ternary.AsphodelIndex.relative`: cancellation on finite integer parameters
+* `Ternary.AsphodelSide.above`: the final numerical constant
+* `Ternary.AsphodelBudget.split_all`: the pointwise support estimate
+* `Ternary.AsphodelPrice.tail_bound`: finite induction from the zero tail
+* `Ternary.AsphodelLocal.one_step`: exact normalization and cancellation
+* `Ternary.AsphodelLine.past`: empty terminal range
+* `Ternary.AsphodelReach.compare_tails`: tail comparison without monotone cutoffs
+* `Ternary.AsphodelVolume.bridge_cost`: tail inequality at minimum allowed loss
+* `Ternary.AsphodelLayer.all_loss`: summed discarded mass
+* `Ternary.AsphodelBundle.line_loss`: multiplicity of the witnesses on one axis
+* `Ternary.AsphodelEntry.source_token`: a witness at the threshold
+* `Ternary.AsphodelGrade.trip`: degree tail and sibling receipts
+* `Ternary.AsphodelOrder.scale_energy`: full rescaled inequality without division
+* `Ternary.AsphodelFlag.combine`: exact scaled coefficients
+* `Ternary.AsphodelTickets.reduce_cost`: the factor 489 including the parent
+* `Ternary.AsphodelChoose.path_price`: row and path bounds at all sampled scales
+* `Ternary.AsphodelGate.mass_price`: ordinary costs at the largest allowed heavy ratio
+* `Ternary.AsphodelCap.tolerance_cap`: absorption and tolerance
+* `Ternary.AsphodelReceipt.ranges`: both integer brackets
+* `Ternary.AsphodelLose.levels`: rounding including exact divisibility
+* `Ternary.AsphodelLimit.upper_three`: consequences of the dimension condition
 * `Ternary.AsphodelShelf.energy_bound`: expanded envelope for the selected energy
 * `Ternary.AsphodelSerial.selected_energy`: absorption including zero tolerance
 * `Ternary.AsphodelTriangle.from_pairs`: square of selected receipts

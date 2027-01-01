@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[三分之四指数所需的重窗稀疏条件放宽至 $d^{-5/4}$](Ternary/AsphodelIndexRelative.lean)**：令 $M=2^d m$，$H$ 为至少有四个标记的窗口数。对正整数 $t$，若 $d^3\le t^4$、$d^5H\le t^5 M$，则 $2^d\le13000tm$。证明先得到[选线二阶矩的全尺度估计](Ternary/AsphodelOrderEnergy.lean)，再从空尾部[反向归纳](Ternary/AsphodelPriceTail.lean)。所以 $H=O(M/d^\delta)$、$0\le\delta\le5/4$ 时有 $m=\Omega(2^d/d^{1-\delta/5})$，端点此前要求 $H=O(M/d^{3/2})$。仍是有条件结果，常数较大。
+
 **[两次沿保留线重采样得到二阶矩估计](Ternary/AsphodelShelfEnergy.lean)**：只保留三个子窗口的收据度均不超过 $R$ 的请求线。先在移动轴、再在开口轴重采样，[重窗费用](Ternary/AsphodelSpillGlobal.lean)中出现的是 $(R+1)^2d^2H$，而不是 $d^4H$。[依实际覆盖者分色](Ternary/AsphodelReverseSplit.lean)，保留每个窗口的[真实度数](Ternary/AsphodelPathsCount.lean)，并[吸收高阶项](Ternary/AsphodelSerialSelected.lean)。
 
 **[重窗定位到两条三点线](Ternary/AsphodelStepPosition.lean)**：当两个同向扇形从终点保留同一个实际盒子，且三个局部费用为零时，四轴面内有重窗，甚至只需检查两个非对角上的六个位置。于是[三行不等式](Ternary/AsphodelClashLocalized.lean)的每个重窗项都能保留一个源字母。另给出[两个局部偶数表](Ternary/AsphodelColumnSource.lean)：三份覆盖者名单、六张双轴表完全相同，唯一重窗却落在不同源切片上。它们不是双覆盖。
@@ -181,6 +183,102 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 四次幂端点和逆向集中条件（[附录 BJX](paper/asphodelcover.tex)）
+
+用[精确四次幂端点](Ternary/AsphodelCoverSharpScale.lean)证明[必要的重窗集中](Ternary/AsphodelCoverForced.lean)。
+
+## 重窗越稀疏，允许的增益越大（[附录 BJW](paper/asphodelsample.tex)）
+
+用[增益参数](Ternary/AsphodelSampleSample.lean)证明[全维数权衡](Ternary/AsphodelSampleTradeoff.lean)。
+
+## 改用增益参数（[附录 BJV](paper/asphodelradius.tex)）
+
+用[四次幂比较](Ternary/AsphodelRadiusPower.lean)证明[五次幂比较](Ternary/AsphodelRadiusRare.lean)。
+
+## 重窗五次条件下的全局盒数下界（[附录 BJU](paper/asphodelindex.tex)）
+
+用[全部窗口质量](Ternary/AsphodelIndexGlobal.lean)证明[相对盒数下界](Ternary/AsphodelIndexRelative.lean)。
+
+## 由尺度十一恢复整体下界（[附录 BJT](paper/asphodelside.tex)）
+
+用[初始尺度十一](Ternary/AsphodelSideEleven.lean)证明[超过维数时的情形](Ternary/AsphodelSideAbove.lean)。
+
+## 计入阈值以下的收据（[附录 BJS](paper/asphodelbudget.tex)）
+
+用[低次数点](Ternary/AsphodelBudgetSmall.lean)证明[全部请求](Ternary/AsphodelBudgetAll.lean)。
+
+## 不再截断的度数尾和（[附录 BJR](paper/asphodelprice.tex)）
+
+用[有限反向归纳](Ternary/AsphodelPriceInduction.lean)证明[全部尾和上界](Ternary/AsphodelPriceTail.lean)。
+
+## 尺度缩小五倍的归纳步骤（[附录 BJQ](paper/asphodellocal.tex)）
+
+用[数值收缩](Ternary/AsphodelLocalScalar.lean)证明[尾和下降](Ternary/AsphodelLocalDescent.lean)。
+
+## 超过维数的尾部为空（[附录 BJP](paper/asphodelline.tex)）
+
+用[维数截断](Ternary/AsphodelLineFar.lean)证明[终止半径](Ternary/AsphodelLineStop.lean)。
+
+## 任意两个截断之间的比较（[附录 BJO](paper/asphodelreach.tex)）
+
+用[逐点估计](Ternary/AsphodelReachSite.lean)证明[两个截断的比较](Ternary/AsphodelReachTails.lean)。
+
+## 尾部转移的标量不等式（[附录 BJN](paper/asphodelvolume.tex)）
+
+用[二五配方](Ternary/AsphodelVolumeSquare.lean)证明[门槛不等式](Ternary/AsphodelVolumeScalar.lean)。
+
+## 同时支付各轴上的损失（[附录 BJM](paper/asphodellayer.tex)）
+
+用[原始度数覆盖](Ternary/AsphodelLayerPoint.lean)证明[总丢失量](Ternary/AsphodelLayerGlobal.lean)。
+
+## 每个高次收据最多使用三次（[附录 BJL](paper/asphodelbundle.tex)）
+
+用[丢失收据的逐点覆盖](Ternary/AsphodelBundleLost.lean)证明[复用界](Ternary/AsphodelBundleCharge.lean)。
+
+## 被拒绝的整线上必有高次收据（[附录 BJK](paper/asphodelentry.tex)）
+
+用[高次子节点](Ternary/AsphodelEntryChild.lean)证明[拒绝整线的见证](Ternary/AsphodelEntryToken.lean)。
+
+## 重新计数原始度数的尾部（[附录 BJJ](paper/asphodelgrade.tex)）
+
+用[原始度数尾和](Ternary/AsphodelGradeTall.lean)证明[三个同胞节点](Ternary/AsphodelGradeSiblings.lean)。
+
+## 截断半径增长四次而能量只增长三次（[附录 BJI](paper/asphodelorder.tex)）
+
+用[数值包络](Ternary/AsphodelOrderRate.lean)证明[全尺度能量估计](Ternary/AsphodelOrderEnergy.lean)。
+
+## 三项合计的系数为四百四十四（[附录 BJH](paper/asphodelflag.tex)）
+
+用[行费用尺度](Ternary/AsphodelFlagRows.lean)证明[三项合计](Ternary/AsphodelFlagSum.lean)。
+
+## 父节点额外费用的尺度（[附录 BJG](paper/asphodeltickets.tex)）
+
+用[正半径](Ternary/AsphodelTicketsParent.lean)证明[异常费用统一上界](Ternary/AsphodelTicketsReduce.lean)。
+
+## 行费用和双路径费用的尺度（[附录 BJF](paper/asphodelchoose.tex)）
+
+用[行费用](Ternary/AsphodelChooseRow.lean)证明[双路径费用](Ternary/AsphodelChoosePath.lean)。
+
+## 普通费用的共同单位（[附录 BJE](paper/asphodelgate.tex)）
+
+用[两个基础估计](Ternary/AsphodelGateBase.lean)证明[常规费用统一上界](Ternary/AsphodelGatePayment.lean)。
+
+## 参数足以吸收高次项（[附录 BJD](paper/asphodelcap.tex)）
+
+用[吸收条件](Ternary/AsphodelCapFit.lean)证明[容差上限](Ternary/AsphodelCapCap.lean)。
+
+## 半径四次、容差二次、斜率三次（[附录 BJC](paper/asphodelreceipt.tex)）
+
+用[各尺度参数](Ternary/AsphodelReceiptScale.lean)证明[双边估计](Ternary/AsphodelReceiptRanges.lean)。
+
+## 两处参数取整（[附录 BJB](paper/asphodellose.tex)）
+
+用[整数取整](Ternary/AsphodelLoseInteger.lean)证明[两个门槛](Ternary/AsphodelLoseLevels.lean)。
+
+## 两个障碍共用一个参数（[附录 BJA](paper/asphodellimit.tex)）
+
+用[基本区间](Ternary/AsphodelLimitRoom.lean)证明[辅助幂次关系](Ternary/AsphodelLimitPowers.lean)。
 
 ## 保留整线的显式二阶矩估计（[附录 BIZ](paper/asphodelshelf.tex)）
 
@@ -7767,7 +7865,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22578 个声明的公理依赖。18690 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，826 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22631 个声明的公理依赖。18739 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，830 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7794,6 +7892,54 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BJX](paper/asphodelcover.tex) uses [the exact fourth-power endpoint](Ternary/AsphodelCoverSharpScale.lean) to establish [the necessary concentration](Ternary/AsphodelCoverForced.lean).
+
+[Appendix BJW](paper/asphodelsample.tex) uses [the saving parameter](Ternary/AsphodelSampleSample.lean) to establish [the tradeoff for all dimensions](Ternary/AsphodelSampleTradeoff.lean).
+
+[Appendix BJV](paper/asphodelradius.tex) uses [fourth powers](Ternary/AsphodelRadiusPower.lean) to establish [fifth powers](Ternary/AsphodelRadiusRare.lean).
+
+[Appendix BJU](paper/asphodelindex.tex) uses [the full window mass](Ternary/AsphodelIndexGlobal.lean) to establish [the relative lower bound](Ternary/AsphodelIndexRelative.lean).
+
+[Appendix BJT](paper/asphodelside.tex) uses [the initial scale eleven](Ternary/AsphodelSideEleven.lean) to establish [the case beyond the dimension](Ternary/AsphodelSideAbove.lean).
+
+[Appendix BJS](paper/asphodelbudget.tex) uses [the low-degree sites](Ternary/AsphodelBudgetSmall.lean) to establish [all the requests](Ternary/AsphodelBudgetAll.lean).
+
+[Appendix BJR](paper/asphodelprice.tex) uses [finite backward induction](Ternary/AsphodelPriceInduction.lean) to establish [the complete tail bound](Ternary/AsphodelPriceTail.lean).
+
+[Appendix BJQ](paper/asphodellocal.tex) uses [the numerical contraction](Ternary/AsphodelLocalScalar.lean) to establish [the degree-tail descent](Ternary/AsphodelLocalDescent.lean).
+
+[Appendix BJP](paper/asphodelline.tex) uses [the dimension cutoff](Ternary/AsphodelLineFar.lean) to establish [the terminal radius](Ternary/AsphodelLineStop.lean).
+
+[Appendix BJO](paper/asphodelreach.tex) uses [the site inequality](Ternary/AsphodelReachSite.lean) to establish [the two-cutoff comparison](Ternary/AsphodelReachTails.lean).
+
+[Appendix BJN](paper/asphodelvolume.tex) uses [the two-five square](Ternary/AsphodelVolumeSquare.lean) to establish [the threshold estimate](Ternary/AsphodelVolumeScalar.lean).
+
+[Appendix BJM](paper/asphodellayer.tex) uses [coverage of the full degree](Ternary/AsphodelLayerPoint.lean) to establish [the total loss](Ternary/AsphodelLayerGlobal.lean).
+
+[Appendix BJL](paper/asphodelbundle.tex) uses [pointwise coverage of the lost bit](Ternary/AsphodelBundleLost.lean) to establish [bounded reuse](Ternary/AsphodelBundleCharge.lean).
+
+[Appendix BJK](paper/asphodelentry.tex) uses [a high child](Ternary/AsphodelEntryChild.lean) to establish [the rejected-line witness](Ternary/AsphodelEntryToken.lean).
+
+[Appendix BJJ](paper/asphodelgrade.tex) uses [the degree tail](Ternary/AsphodelGradeTall.lean) to establish [the three siblings](Ternary/AsphodelGradeSiblings.lean).
+
+[Appendix BJI](paper/asphodelorder.tex) uses [the numerical envelope](Ternary/AsphodelOrderRate.lean) to establish [the all-scales energy estimate](Ternary/AsphodelOrderEnergy.lean).
+
+[Appendix BJH](paper/asphodelflag.tex) uses [the scaled row term](Ternary/AsphodelFlagRows.lean) to establish [the three-term sum](Ternary/AsphodelFlagSum.lean).
+
+[Appendix BJG](paper/asphodeltickets.tex) uses [the positive radius](Ternary/AsphodelTicketsParent.lean) to establish [the exceptional cost in common units](Ternary/AsphodelTicketsReduce.lean).
+
+[Appendix BJF](paper/asphodelchoose.tex) uses [the row bill](Ternary/AsphodelChooseRow.lean) to establish [the two-path bill](Ternary/AsphodelChoosePath.lean).
+
+[Appendix BJE](paper/asphodelgate.tex) uses [the two base estimates](Ternary/AsphodelGateBase.lean) to establish [the unified ordinary cost](Ternary/AsphodelGatePayment.lean).
+
+[Appendix BJD](paper/asphodelcap.tex) uses [the absorption condition](Ternary/AsphodelCapFit.lean) to establish [the tolerance cap](Ternary/AsphodelCapCap.lean).
+
+[Appendix BJC](paper/asphodelreceipt.tex) uses [the integer scale choices](Ternary/AsphodelReceiptScale.lean) to establish [the two brackets](Ternary/AsphodelReceiptRanges.lean).
+
+[Appendix BJB](paper/asphodellose.tex) uses [integer rounding](Ternary/AsphodelLoseInteger.lean) to establish [the two thresholds](Ternary/AsphodelLoseLevels.lean).
+
+[Appendix BJA](paper/asphodellimit.tex) uses [the basic range](Ternary/AsphodelLimitRoom.lean) to establish [the auxiliary powers](Ternary/AsphodelLimitPowers.lean).
 
 [Appendix BIZ](paper/asphodelshelf.tex) uses [the exceptional envelope](Ternary/AsphodelShelfFees.lean) to establish [the explicit second moment](Ternary/AsphodelShelfEnergy.lean).
 

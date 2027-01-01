@@ -143,6 +143,11 @@ Selecting entire lines with degree at most $R$ at every
 child reduces the four-axis term in the second-moment
 estimate to order $(R+1)^2d^2H$
 (Theorem~\ref{thm:asphodelshelf}).
+A descent through all cutoffs gives $2^d\le13000tm$
+for positive integers $t$ with $d^3\le t^4$ and
+$d^5H\le t^5M$ (Theorem~\ref{thm:asphodelindex}).
+In particular the $3/4$ exponent holds already for
+$H=O(M/d^{5/4})$ (Theorem~\ref{thm:asphodelsample}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3357,6 +3362,30 @@ Appendix~\ref{app:asphodelcolors} uses transport of the pickups to establish the
 Appendix~\ref{app:asphodeltriangle} uses the source square to establish the transfer inequality.
 Appendix~\ref{app:asphodelserial} uses the scalar absorption to establish the selected moment bound.
 Appendix~\ref{app:asphodelshelf} uses the exceptional envelope to establish the explicit second moment.
+Appendix~\ref{app:asphodellimit} uses the basic range to establish the auxiliary powers.
+Appendix~\ref{app:asphodellose} uses integer rounding to establish the two thresholds.
+Appendix~\ref{app:asphodelreceipt} uses the integer scale choices to establish the two brackets.
+Appendix~\ref{app:asphodelcap} uses the absorption condition to establish the tolerance cap.
+Appendix~\ref{app:asphodelgate} uses the two base estimates to establish the unified ordinary cost.
+Appendix~\ref{app:asphodelchoose} uses the row bill to establish the two-path bill.
+Appendix~\ref{app:asphodeltickets} uses the positive radius to establish the exceptional cost in common units.
+Appendix~\ref{app:asphodelflag} uses the scaled row term to establish the three-term sum.
+Appendix~\ref{app:asphodelorder} uses the numerical envelope to establish the all-scales energy estimate.
+Appendix~\ref{app:asphodelgrade} uses the degree tail to establish the three siblings.
+Appendix~\ref{app:asphodelentry} uses a high child to establish the rejected-line witness.
+Appendix~\ref{app:asphodelbundle} uses pointwise coverage of the lost bit to establish bounded reuse.
+Appendix~\ref{app:asphodellayer} uses coverage of the full degree to establish the total loss.
+Appendix~\ref{app:asphodelvolume} uses the two-five square to establish the threshold estimate.
+Appendix~\ref{app:asphodelreach} uses the site inequality to establish the two-cutoff comparison.
+Appendix~\ref{app:asphodelline} uses the dimension cutoff to establish the terminal radius.
+Appendix~\ref{app:asphodellocal} uses the numerical contraction to establish the degree-tail descent.
+Appendix~\ref{app:asphodelprice} uses finite backward induction to establish the complete tail bound.
+Appendix~\ref{app:asphodelbudget} uses the low-degree sites to establish all the requests.
+Appendix~\ref{app:asphodelside} uses the initial scale eleven to establish the case beyond the dimension.
+Appendix~\ref{app:asphodelindex} uses the full window mass to establish the relative lower bound.
+Appendix~\ref{app:asphodelradius} uses fourth powers to establish fifth powers.
+Appendix~\ref{app:asphodelsample} uses the saving parameter to establish the tradeoff for all dimensions.
+Appendix~\ref{app:asphodelcover} uses the exact fourth-power endpoint to establish the necessary concentration.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4684,5 +4713,32 @@ Appendix~\ref{app:asphodelshelf} uses the exceptional envelope to establish the 
 \input{asphodeltriangle.tex}
 \input{asphodelserial.tex}
 \input{asphodelshelf.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BJ\Alph{section}}
+\renewcommand{\theHsection}{extBJ.\arabic{section}}
+\input{asphodellimit.tex}
+\input{asphodellose.tex}
+\input{asphodelreceipt.tex}
+\input{asphodelcap.tex}
+\input{asphodelgate.tex}
+\input{asphodelchoose.tex}
+\input{asphodeltickets.tex}
+\input{asphodelflag.tex}
+\input{asphodelorder.tex}
+\input{asphodelgrade.tex}
+\input{asphodelentry.tex}
+\input{asphodelbundle.tex}
+\input{asphodellayer.tex}
+\input{asphodelvolume.tex}
+\input{asphodelreach.tex}
+\input{asphodelline.tex}
+\input{asphodellocal.tex}
+\input{asphodelprice.tex}
+\input{asphodelbudget.tex}
+\input{asphodelside.tex}
+\input{asphodelindex.tex}
+\input{asphodelradius.tex}
+\input{asphodelsample.tex}
+\input{asphodelcover.tex}
 \input{verification.tex}
 \end{document}
