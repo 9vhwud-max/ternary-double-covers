@@ -1,0 +1,52 @@
+import Ternary.SorrelUniformNorm
+
+/-! Restoring the two coincidences in a signed triple. -/
+namespace Ternary.SorrelTilt
+open Cycle Lift
+set_option maxHeartbeats 14010000
+set_option maxRecDepth 14016
+
+variable {a b c d : Rat} {m n : Nat}
+open SorrelOrder
+open SorrelScalar (Bound)
+variable {α β γ ι : Type}
+open SorrelSum (tot)
+variable {L : List ι} {I : List α}
+open SorrelExchange (swap pairs)
+open SorrelProduct (prodQ words across)
+open SorrelSeries (Letter Code kernel)
+variable {w : Code ι α} {x y z : ι} {e q : ι×ι}
+open TraceLine (Apart)
+open SorrelRows (good)
+open SorrelTags (Sep)
+open SorrelPairs (word label Slot)
+open SorrelDoubleton (alphabet)
+open SorrelGradient (phase row sign2 sign3)
+open SorrelPhase (atom dot)
+variable [DecidableEq ι]
+open SorrelWalsh (W off edge)
+
+open SorrelPanel (half halves)
+open SorrelShape (mass)
+open SorrelUniform (mag sample)
+def total (I : List α) (L : List ι) (w : Code ι α) (f : ι → Rat) (e : ι×ι) :=
+  tot L (fun x => f x*sign3 I (w x) (w e.1) (w e.2))
+
+omit [DecidableEq ι] in
+theorem factor (I : List α) (L : List ι) (w : Code ι α) (f : ι → Rat) (e : ι×ι) :
+    total I L w f e = W I L w f (word I w e)*sign2 I (w e.1) (w e.2) := by
+  unfold total W
+  rw [←SorrelSum.right]
+  apply SorrelSum.same
+  intro x _
+  rw [SorrelGradient.split I w x e,Rat.mul_assoc]
+
+omit [DecidableEq ι] in
+theorem limit (I : List α) (L : List ι) (w : Code ι α) (f : ι → Rat) (e : ι×ι) :
+    Bound (total I L w f e) (sample I L w f e) := by
+  rw [factor]
+  unfold sample
+  simpa only [Rat.mul_one] using (SorrelUniform.take (W I L w f (word I w e))).mul
+    (SorrelPhase.sign I (w e.1) (w e.2))
+
+end Ternary.SorrelTilt

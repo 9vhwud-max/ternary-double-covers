@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17926
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18158
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3859,8 +3859,20 @@ jobs:
           grep -Fxq "'Ternary.NardSteps.positive' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.NardTop.scale' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.NardTop.start' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21764
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21764
+          grep -Fxq "'Ternary.SorrelCollision.size' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SorrelExchange.member' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SorrelGradient.slot' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SorrelGradient.grid' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SorrelPairs.symm' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SorrelPairs.apart' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SorrelPairs.take' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.SorrelPairs.swapWord' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SorrelRows.good' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SorrelRows.flip' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.SorrelTags.sub' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.SorrelTags.extend' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 22008
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 22008
 
   independent-checks:
     runs-on: ubuntu-latest

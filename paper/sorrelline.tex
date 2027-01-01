@@ -1,0 +1,26 @@
+\section{A parity test on a common face}\label{app:sorrelline}
+
+\begin{theorem}\label{thm:sorrelline}
+In an actual double cover take any common pullback as in
+Appendix~\ref{app:sorreltriple}, in particular an $n$-axis face
+and $M$ active occurrences with only two-element sides on it.
+If $M\ge4(187/125)^n$, then there are two different indices
+$y,z$ such that, among the other $M-2$ indices $x$,
+\[
+ \min\{N_{+1}(y,z),N_{-1}(y,z)\}\ \ge\ \tfrac5{16}(M-2).
+\]
+The two counts distinguish even and odd numbers of axes with
+all three omitted colours different.
+\end{theorem}
+\begin{proof}
+Apply the witness estimate to the constant test one.
+Both $uF_e$ are at least $-3(M-2)/8$.
+Substitute in the sign-count identity. The Lean statement
+uses natural numbers and compares $16N_u$ with $5(M-2)$.
+\end{proof}
+
+Thus if every pair is too biased, the family has strictly
+fewer than $4(1.496)^n$ entries. The assertion is conditional
+on the size, not an existence claim for lists that large.
+The other boxes may be arbitrary. No lower bound for all
+double covers follows from this criterion alone.

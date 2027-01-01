@@ -1,0 +1,12 @@
+\section{Removing the diagonal by index}\label{app:sorrelexchange}
+
+\begin{lemma}\label{lem:sorrelexchange}
+Let $E=\{(x,y)\in L^2:x\ne y\}$ for distinct indices $L$.
+Then the two iterated sums may be exchanged, and
+$\sum_{x,y}F(x,y)=\sum_xF(x,x)+\sum_{e\in E}F(e)$.
+\end{lemma}
+\begin{proof}
+Distribute over the two lists. For each $x$ subtract its
+single marker from the $y$-list. Concatenating the filtered
+rows gives precisely the ordered pairs in $E$.
+\end{proof}

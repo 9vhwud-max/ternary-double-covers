@@ -1,0 +1,15 @@
+\section{Independent settings on a coordinate list}\label{app:sorrelproduct}
+
+\begin{lemma}\label{lem:sorrelproduct}
+For settings in a finite alphabet $U$ and a coordinate
+list $I$ of length $n$,
+\[
+ \sum_{v\in U^n}\prod_{j=1}^n F(I_j,v_j)
+   =\prod_{j=1}^n\sum_{t\in U}F(I_j,t).
+\]
+\end{lemma}
+\begin{proof}
+Split off the initial letter of $v$; the empty list
+contributes one. This also counts $|U|^n$ settings and
+allows pointwise products of local factors.
+\end{proof}

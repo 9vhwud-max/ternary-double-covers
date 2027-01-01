@@ -1,0 +1,18 @@
+\section{Trifference with indexed occurrences}\label{app:sorreltags}
+
+\begin{lemma}\label{lem:sorreltags}
+Assign a ternary word $w_x$ to each $x\in L$.
+Say the list is separated if three different indices always
+exhibit three different letters somewhere in $I$.
+This holds exactly when each test word $v$ is missed
+coordinatewise by at most two indices: $v_i\ne w_x(i)$ for
+all $i\in I$.
+\end{lemma}
+\begin{proof}
+Three survivors cannot exhibit all three letters.
+Conversely, for a non-separated triple select, in each
+coordinate, the least available letter outside the three.
+The resulting test leaves all three indices alive. This
+works even for repeated coordinates, and subsumes thin
+families of pair boxes.
+\end{proof}

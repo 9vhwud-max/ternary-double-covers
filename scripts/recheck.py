@@ -1436,6 +1436,1229 @@ def _line_grid():
         return t
     return sheets,score
 
+def sorrelline():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    C=[(0,)*4,(1,)*4,(2,)*4,(2,2,0,1)]
+    def quota(i,j):
+        S=[signs(x,C[i],C[j]) for k,x in enumerate(C) if k not in (i,j)]
+        return all(16*S.count(u)>=5*len(S) for u in (-1,1))
+    assert good(C) and quota(0,2) and not quota(0,1)
+    for m in range(2,90):
+        for a in range(m-1):
+            b=m-2-a
+            assert (8*abs(a-b)<=3*(m-2))==(16*min(a,b)>=5*(m-2))
+    print("Appendix BCB: integer quotas and both types of pairs in a four-word example")
+
+
+def sorrelmask():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        for i,j in pairs(C):
+            S=[signs(x,C[i],C[j]) for k,x in enumerate(C) if k not in (i,j)]
+            for u in (-1,1): assert 2*S.count(u)==len(C)-2+u*sum(S)
+    print("Appendix BCA: both signs counted after exact endpoint deletion")
+
+
+def sorrelsigns():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    C=[(0,)*4,(1,)*4,(2,)*4,(2,2,0,1)]
+    assert good(C)
+    for f in product((-1,1),repeat=4):
+        v=[(ker(C[i],C[j],F(1,2)),abs(fresh(C,f,(i,j)))) for i,j in pairs(C)]
+        assert min(b for a,b in v)*sum(a for a,b in v)<=sum(a*b for a,b in v)
+    print("Appendix BBZ: positive averaging on a four-word family for every sign choice")
+
+
+def sorrelsieve():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    r,q,t,l=F(187,125),F(94,187),F(188,187),F(1113,500)
+    for n in range(51):
+        for x in (4,5,9):
+            M=x*r**n
+            assert (M-2)*M*(M*((1+2*q)/3)**n-1)>=24*(l*t)**n
+    print("Appendix BBY: the relative imbalance estimate at fifty-one scales")
+
+
+def sorrelabsolute():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    r,q,t=F(187,125),F(94,187),F(188,187)
+    k=(1+2*q)/3
+    assert r*k==1 and F(1113,500)*t<=r*r
+    for C in sep(2):
+        M=len(C)
+        assert M*(M*k*k-1)<=mass(C,q)<=t*t*mass(C,F(1,2))
+    print("Appendix BBX: the bridge inequality at the exact density scale")
+
+
+def sorrelcancel():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        for f in product((-1,1),repeat=len(C)):
+            v=[ker(C[i],C[j],F(1,2))*fresh(C,f,(i,j)) for i,j in pairs(C)]
+            assert sum(abs(x) for x in v)==sum(x if x>0 else -x for x in v)<=9*F(1113,500)**2
+    print("Appendix BBW: simultaneous absolute imbalances on every separated square")
+
+
+def sorreltriple():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    C=tuple((i,) for i in T)
+    for perm in permutations(T):
+        for x in T:
+            active=[i for i in T if perm[x]!=perm[i]]
+            assert len(active)==2 and all(i!=x for i in active)
+        assert good(tuple((i,) for i in perm))
+    print("Appendix BBV: every relabelling of the three double-cover occurrences on one axis")
+
+
+def sorrelscatter():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        for f in product((-1,1),repeat=len(C)):
+            s=sum(ker(C[i],C[j],F(1,2))*(-1)**(i+2*j)*fresh(C,f,(i,j)) for i,j in pairs(C))
+            assert abs(s)<=9*F(1113,500)**2
+    print("Appendix BBU: ordered triple cancellation for every sign vector on the square")
+
+
+def sorrelweight():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        f=[F(i-2,2) for i in range(len(C))]
+        z=mass(C,F(1,2))
+        assert sum(ker(C[i],C[j],F(1,2))*abs(f[i]+f[j]) for i,j in pairs(C))<=2*z<=4*F(1113,500)**2
+    print("Appendix BBT: the coincidence cost for bounded rational weights")
+
+
+def sorrelholder():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        f=[F(i-2,2) for i in range(len(C))]
+        for i,j in pairs(C):
+            assert sum(a*signs(x,C[i],C[j]) for a,x in zip(f,C))==fresh(C,f,(i,j))+f[i]+f[j]
+    print("Appendix BBS: removing exactly two index coincidences")
+
+
+def sorreldenominator():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for n in range(30):
+        assert (2*F(1397,1000)**n)**3*48*9**n<=(5*F(1113,500)**n)**4
+    print("Appendix BBR: the inclusive constant at thirty dimensions")
+
+
+def sorrelprojection():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        f=[1,-1,1,0][:len(C)]
+        h=F(79371,100000)
+        s=sum(ker(C[i],C[j],h)**3*abs(W(C,f,tag(C[i],C[j]))) for i,j in pairs(C))
+        assert s**4<=(2*F(1397,1000)**2)**3*48*81
+    print("Appendix BBQ: the combined fourth power on separated squares")
+
+
+def sorrelaxis():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    h,c,l=F(79371,100000),F(397,1000),F(1113,500)
+    assert h**3>=F(1,2) and h**4<=c<=F(1,2)
+    assert 9*(1+c)**3<=l**4 and 4*l<9
+    print("Appendix BBP: rational cubic and quartic comparisons")
+
+
+def sorreltilt():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        f=[1,-1,0,1][:len(C)]
+        for i,j in pairs(C):
+            x,y=C[i],C[j]
+            assert sum(a*signs(z,x,y) for a,z in zip(f,C))==W(C,f,tag(x,y))*ker(x,y,-1)
+    print("Appendix BBO: the inclusive signed row on every ordered pair")
+
+
+def sorreluniform():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        f=[1,-1,1,-1][:len(C)]
+        assert sum(abs(W(C,f,tag(C[i],C[j])))**4 for i,j in pairs(C))<=48*9**2
+    print("Appendix BBN: sampled fourth powers for alternating signs")
+
+
+def sorreldistance():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in product(list(product(T,repeat=2)),repeat=3):
+        for q in (F(0),F(1,2),F(4,5),F(1)):
+            assert 3*(3*((1+2*q)/3)**2-1)<=mass(C,q)
+    print("Appendix BBM: all triples of words on the square with repetition")
+
+
+def sorrelmatch():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        q=F(3,5)
+        def term(v):
+            s=sum(all(t==3 or t==u for t,u in zip(v,x)) for x in C)
+            a=F(1,3)**sum(t!=3 for t in v)
+            return prod(q if t==3 else 1-q for t in v)*(s-len(C)*a)**2
+        assert sum(term(v) for v in product(Q,repeat=2))==len(C)+mass(C,q)-len(C)**2*((1+2*q)/3)**2
+    print("Appendix BBL: a direct weighted sum of residual squares")
+
+
+def sorrelstretch():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    q=F(2,5)
+    for x in product(T,repeat=3):
+        total=sum(prod(q if t==3 else (1-q)*F(t==u,3) for t,u in zip(v,x)) for v in product(Q,repeat=3))
+        assert total==((1+2*q)/3)**3
+    print("Appendix BBK: product means for all words of length three")
+
+
+def sorrelrestrict():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for j in range(11):
+        q=F(j,10)
+        w=[1-q]*3+[q]
+        avg=[F(1,3)]*3+[1]
+        assert sum(a*b*b for a,b in zip(w,avg))==(1+2*q)/3
+        for x in T: assert sum(w[t]*avg[t] for t in (x,3))==(1+2*q)/3
+    print("Appendix BBJ: one-coordinate weighted mean identities")
+
+
+def sorrelcap():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        M=len(C)
+        assert M<=2*F(3,2)**2 and mass(C,F(1,2))<=M
+        for j in range(5,12):
+            q=F(j,10)
+            assert M+mass(C,q)<=2*M*(q+F(1,2))**2
+    print("Appendix BBI: radius one and the ordered half-distance budget")
+
+
+def sorrelradial():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        for v in product(T,repeat=2):
+            for q in (F(1,2),F(3,4),F(4,3)):
+                assert sum(ker(v,x,q) for x in C)<=2*(q+F(1,2))**2
+    print("Appendix BBH: radial estimates for every centre of the ternary square")
+
+
+def sorrelpanel():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for i in range(5,17):
+        q=F(i,10)
+        for x,y in product(T,repeat=2):
+            a=[q-F(1,2) if t==x else F(1,2) for t in T]
+            assert min(a)>=0 and sum(a)-a[y]==(1 if x==y else q)
+    print("Appendix BBG: three exclusion weights including radii above one")
+
+
+def sorrelfourthbound():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for xs in product((-2,0,3),repeat=5):
+        if sum(x!=0 for x in xs)<=2: assert sum(xs)<=6
+    print("Appendix BBF: two-payment bounds for signed arrays of length five")
+
+
+def sorrelshape():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        for i in range(11):
+            q=F(i,20)
+            assert mass(C,q)<=2*(1+q)**2
+    print("Appendix BBE: short kernels at eleven radii on separated squares")
+
+
+def sorrelcensus():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        for v in product(Q,repeat=2):
+            def active(i,j):
+                return all((x==y if t==3 else t not in (x,y)) for x,y,t in zip(C[i],C[j],v))
+            assert sum(active(*e) for e in pairs(C))<=2
+    print("Appendix BBD: two-order constraints in every chamber on a ternary square")
+
+
+def sorrelchamber():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for i in range(6):
+        q=F(i,10)
+        for u,v in product(T,repeat=2):
+            assert (u==v)*(1-2*q)+sum(q for t in T if t not in (u,v))==(1 if u==v else q)
+    print("Appendix BBC: all local short-range tickets at six radii")
+
+
+def sorrelcollision():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for v in product(Q,repeat=3):
+        rows=[tuple(int(x!=t) for x in v) for t in T]
+        if all(map(prod,rows)): assert v==(3,)*3
+    print("Appendix BBB: common support for three setting products")
+
+
+def sorrelfourth():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        M=len(C)
+        for f in product((-1,1),repeat=M):
+            a=sum(W(C,f,v)**4 for v in product(Q,repeat=2))
+            b=sum(W(C,f,tag(C[i],C[j]))**4 for i,j in pairs(C))
+            assert b<=2*a<=12*M*M*16
+    print("Appendix BBA: both moments with every sign vector on separated squares")
+
+
+def sorrelcollapse():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        M=len(C)
+        assert len(pairs(C))==M*M-M
+        assert sum((W(C,[1]*M,v)**2-M)**2 for v in product(Q,repeat=2))<=32*M*M
+    print("Appendix BAZ: the off-diagonal budget including repeated words")
+
+
+def sorrelecho():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        U=list(product(Q,repeat=2))
+        rows=[[row(tag(C[i],C[j]),v) for v in U] for i,j in pairs(C)]
+        for a in rows: assert sum(sum(x*y for x,y in zip(a,b)) for b in rows)<=32
+    print("Appendix BAY: joint Gram row budgets on separated square families")
+
+
+def sorrelwalsh():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        f=[F(i-2,3) for i in range(len(C))]
+        for v in product(Q,repeat=2):
+            assert W(C,f,v)**2==sum(x*x for x in f)+sum(f[i]*f[j]*row(tag(C[i],C[j]),v) for i,j in pairs(C))
+    print("Appendix BAX: expansions of signed row squares with rational weights")
+
+
+def sorrelphase():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for v,u in product(list(product(Q,repeat=2)),repeat=2):
+        assert sum(row(v,x)*row(u,x) for x in product(Q,repeat=2))==16*(v==u)
+    print("Appendix BAW: all pair-row dot products on two coordinates")
+
+
+def sorrelgradient():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for x,y in product(Q,repeat=2):
+        assert sum(phase(x,t)*phase(y,t) for t in Q)==4*(x==y)
+    for x,y,z in product(T,repeat=3):
+        assert phase(x,mark(y,z))*phase(y,z)==(-1)**(len({x,y,z})==3)
+    print("Appendix BAV: the full sign table and all 27 ternary triples")
+
+
+def sorreldoubleton():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        for v in product(Q,repeat=2):
+            assert sum(tag(C[i],C[j])==v for i,j in pairs(C))<=2
+    print("Appendix BAU: two-order multiplicities at all sixteen target words")
+
+
+def sorrelpairs():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    def mark(x,y): return 3 if x==y else 3-x-y
+    def tag(x,y): return tuple(mark(a,b) for a,b in zip(x,y))
+    def phase(x,y): return 1 if x==3 or y==3 or x==y else -1
+    def row(x,v): return prod(phase(a,b) for a,b in zip(x,v))
+    def signs(x,y,z): return (-1)**sum(len({a,b,c})==3 for a,b,c in zip(x,y,z))
+    def W(C,f,v): return sum(a*row(x,v) for x,a in zip(C,f))
+    def fresh(C,f,e):
+        i,j=e
+        return sum(a*signs(x,C[i],C[j]) for k,(x,a) in enumerate(zip(C,f)) if k not in e)
+    for C in sep(2):
+        seen={}
+        for i,j in pairs(C):
+            z=tag(C[i],C[j])
+            assert seen.setdefault(z,{i,j})=={i,j}
+    print("Appendix BAT: unordered pair recovery from every signature in dimension two")
+
+
+def sorreltags():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in product(list(product(T,repeat=2)),repeat=3):
+        ok=all(sum(all(a!=b for a,b in zip(x,v)) for x in C)<=2 for v in product(T,repeat=2))
+        assert good(C)==ok
+    print("Appendix BAS: all three-occurrence families on the square")
+
+
+def sorrelrows():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for m in range(2,8):
+        E=pairs(range(m))
+        for e in E:
+            assert sum(x==e or x==e[::-1] for x in E)==2
+    print("Appendix BAR: disjoint markers for all pairs of up to seven indices")
+
+
+def sorrelseries():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for x,y in product(list(product(T,repeat=3)),repeat=2):
+        a,b=F(1,3),F(5,7)
+        assert ker(x,y,a*b)==ker(x,y,a)*ker(x,y,b)
+        assert ker(x,y,a)<=ker(x,y,b)
+    print("Appendix BAQ: distance multipliers for all ternary triples of coordinates")
+
+
+def sorrelproduct():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for n in range(5):
+        f=lambda j,t:(j+1)*t-2
+        assert sum(prod(f(j,x) for j,x in enumerate(v)) for v in product(Q,repeat=n))==prod(sum(f(j,x) for x in Q) for j in range(n))
+    print("Appendix BAP: all four-letter settings up to length four")
+
+
+def sorrelaverage():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for h,k,u,v in product(R[::2],repeat=4):
+        assert (h**3*u+k**3*v)**4<=(h**4+k**4)**3*(u**4+v**4)
+    print("Appendix BAO: signed fourth-moment interpolation")
+
+
+def sorrelexchange():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for m in range(9):
+        A=list(range(m))
+        v=lambda i,j:(i+1)*(j-3)
+        assert sum(v(i,j) for i in A for j in A)==sum(v(i,i) for i in A)+sum(v(i,j) for j in A for i in A if i!=j)
+    print("Appendix BAN: ordered sums split by index")
+
+
+def sorrelsum():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for n in range(12):
+        L=R[:n]
+        assert abs(sum(L))<=sum(map(abs,L))
+        for i,x in enumerate(L): assert sum(y for j,y in enumerate(L) if j==i)==x
+    print("Appendix BAM: signed sums and single-marker recovery")
+
+
+def sorrelscalar():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for a,b in product(R,repeat=2):
+        assert abs(a*b)==abs(a)*abs(b)
+        assert (a+b)**2<=2*a*a+2*b*b
+        assert (a**4<=b**4)==(abs(a)<=abs(b))
+    print("Appendix BAL: fourth-power and two-channel tests")
+
+
+def sorrelorder():
+    from itertools import product
+    from fractions import Fraction as F
+    R=[F(x,3) for x in range(-5,6)]
+    for x,y in product(R,repeat=2):
+        if 0<=x<=y:
+            for n in range(7): assert x**n<=y**n and x*x<=y*y
+        assert (x*y)**5==x**5*y**5
+    print("Appendix BAK: ordered rational powers on a signed grid")
+
+
 def nardamplify():
     for s in range(50):
         power=(15*s+115)*(s+1)
@@ -36034,6 +37257,50 @@ if __name__ == "__main__":
     nardratio()
     nardresult()
     nardamplify()
+    sorrelorder()
+    sorrelscalar()
+    sorrelsum()
+    sorrelexchange()
+    sorrelaverage()
+    sorrelproduct()
+    sorrelseries()
+    sorrelrows()
+    sorreltags()
+    sorrelpairs()
+    sorreldoubleton()
+    sorrelgradient()
+    sorrelphase()
+    sorrelwalsh()
+    sorrelecho()
+    sorrelcollapse()
+    sorrelfourth()
+    sorrelcollision()
+    sorrelchamber()
+    sorrelcensus()
+    sorrelshape()
+    sorrelfourthbound()
+    sorrelpanel()
+    sorrelradial()
+    sorrelcap()
+    sorrelrestrict()
+    sorrelstretch()
+    sorrelmatch()
+    sorreldistance()
+    sorreluniform()
+    sorreltilt()
+    sorrelaxis()
+    sorrelprojection()
+    sorreldenominator()
+    sorrelholder()
+    sorrelweight()
+    sorrelscatter()
+    sorreltriple()
+    sorrelcancel()
+    sorrelabsolute()
+    sorrelsieve()
+    sorrelsigns()
+    sorrelmask()
+    sorrelline()
     linnet()
     kestrel()
     sora()

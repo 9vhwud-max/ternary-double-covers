@@ -1458,10 +1458,98 @@ import Ternary.NardWindowCopies
 import Ternary.NardRatioPrice
 import Ternary.NardResultMixed
 import Ternary.NardAmplifyCovers
+import Ternary.SorrelOrderPowers
+import Ternary.SorrelScalarFourth
+import Ternary.SorrelSumPrice
+import Ternary.SorrelExchangeEdges
+import Ternary.SorrelAverageQuartic
+import Ternary.SorrelProductSettings
+import Ternary.SorrelSeriesRadial
+import Ternary.SorrelRowsCharge
+import Ternary.SorrelTagsPhysical
+import Ternary.SorrelPairsSidon
+import Ternary.SorrelDoubletonIntegral
+import Ternary.SorrelGradientSigns
+import Ternary.SorrelPhaseDot
+import Ternary.SorrelWalshDecompose
+import Ternary.SorrelEchoCharge
+import Ternary.SorrelCollapseControl
+import Ternary.SorrelFourthSamples
+import Ternary.SorrelCollisionMeeting
+import Ternary.SorrelChamberLock
+import Ternary.SorrelCensusBill
+import Ternary.SorrelShapePairs
+import Ternary.SorrelFourthBoundDouble
+import Ternary.SorrelPanelPanel
+import Ternary.SorrelRadialEstimate
+import Ternary.SorrelCapEnergy
+import Ternary.SorrelRestrictMeans
+import Ternary.SorrelStretchMean
+import Ternary.SorrelMatchVariance
+import Ternary.SorrelDistanceExtremes
+import Ternary.SorrelUniformNorm
+import Ternary.SorrelTiltOuter
+import Ternary.SorrelAxisPrice
+import Ternary.SorrelProjectionHolder
+import Ternary.SorrelDenominatorInclusive
+import Ternary.SorrelHolderErase
+import Ternary.SorrelWeightRate
+import Ternary.SorrelScatterCancellation
+import Ternary.SorrelTriplePull
+import Ternary.SorrelCancelCost
+import Ternary.SorrelAbsoluteBridge
+import Ternary.SorrelSieveBalance
+import Ternary.SorrelSignsWitness
+import Ternary.SorrelMaskIdentity
+import Ternary.SorrelLineCover
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelLine.obstruction`: integer quotas and both types of pairs in a four-word example
+* `Ternary.SorrelMask.identity`: both signs counted after exact endpoint deletion
+* `Ternary.SorrelSigns.balanced`: positive averaging on a four-word family for every sign choice
+* `Ternary.SorrelSieve.fractional`: the relative imbalance estimate at fifty-one scales
+* `Ternary.SorrelAbsolute.bridge`: the bridge inequality at the exact density scale
+* `Ternary.SorrelCancel.physical`: simultaneous absolute imbalances on every separated square
+* `Ternary.SorrelTriple.physical`: every relabelling of the three double-cover occurrences on one axis
+* `Ternary.SorrelScatter.cancel`: ordered triple cancellation for every sign vector on the square
+* `Ternary.SorrelWeight.cost`: the coincidence cost for bounded rational weights
+* `Ternary.SorrelHolder.erase`: removing exactly two index coincidences
+* `Ternary.SorrelDenominator.fullBound`: the inclusive constant at thirty dimensions
+* `Ternary.SorrelProjection.holder`: the combined fourth power on separated squares
+* `Ternary.SorrelAxis.price`: rational cubic and quartic comparisons
+* `Ternary.SorrelTilt.dominate`: the inclusive signed row on every ordered pair
+* `Ternary.SorrelUniform.simpleNorm`: sampled fourth powers for alternating signs
+* `Ternary.SorrelDistance.both`: all triples of words on the square with repetition
+* `Ternary.SorrelMatch.positive`: a direct weighted sum of residual squares
+* `Ternary.SorrelStretch.sym`: product means for all words of length three
+* `Ternary.SorrelRestrict.noneFixed`: one-coordinate weighted mean identities
+* `Ternary.SorrelCap.middle`: radius one and the ordered half-distance budget
+* `Ternary.SorrelRadial.rowBound`: radial estimates for every centre of the ternary square
+* `Ternary.SorrelPanel.stop`: three exclusion weights including radii above one
+* `Ternary.SorrelFourthBound.two`: two-payment bounds for signed arrays of length five
+* `Ternary.SorrelShape.short`: short kernels at eleven radii on separated squares
+* `Ternary.SorrelCensus.bill`: two-order constraints in every chamber on a ternary square
+* `Ternary.SorrelChamber.lock`: all local short-range tickets at six radii
+* `Ternary.SorrelCollision.size`: common support for three setting products
+* `Ternary.SorrelFourth.samples`: both moments with every sign vector on separated squares
+* `Ternary.SorrelCollapse.bound`: the off-diagonal budget including repeated words
+* `Ternary.SorrelEcho.column`: joint Gram row budgets on separated square families
+* `Ternary.SorrelWalsh.diagBound`: expansions of signed row squares with rational weights
+* `Ternary.SorrelPhase.inner`: all pair-row dot products on two coordinates
+* `Ternary.SorrelGradient.split`: the full sign table and all 27 ternary triples
+* `Ternary.SorrelDoubleton.integral`: two-order multiplicities at all sixteen target words
+* `Ternary.SorrelPairs.unique`: unordered pair recovery from every signature in dimension two
+* `Ternary.SorrelTags.physical`: all three-occurrence families on the square
+* `Ternary.SorrelRows.charge`: disjoint markers for all pairs of up to seven indices
+* `Ternary.SorrelSeries.mono`: distance multipliers for all ternary triples of coordinates
+* `Ternary.SorrelProduct.expand`: all four-letter settings up to length four
+* `Ternary.SorrelAverage.fourth`: signed fourth-moment interpolation
+* `Ternary.SorrelExchange.diagonal`: ordered sums split by index
+* `Ternary.SorrelSum.single`: signed sums and single-marker recovery
+* `Ternary.SorrelScalar.squareDiff`: fourth-power and two-channel tests
+* `Ternary.SorrelOrder.pMono`: ordered rational powers on a signed grid
 * `Ternary.NardAmplify.near`: algebraic interpolation and comparison with the cubic exponent
 * `Ternary.NardResult.yieldAt`: all scheduled admissibility tests through forty stages
 * `Ternary.NardRatio.next`: cumulative logarithmic cost through 128 scales
