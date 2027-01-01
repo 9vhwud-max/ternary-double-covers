@@ -1271,10 +1271,32 @@ import Ternary.SkylitRateEscape
 import Ternary.SkylitCountTight
 import Ternary.SkylitPriceTotal
 import Ternary.SkylitPortConverse
+import Ternary.TwinstarLayerDimensions
+import Ternary.TwinstarRaiseContact
+import Ternary.TwinstarPairBill
+import Ternary.TwinstarTestPartition
+import Ternary.TwinstarLabelRestriction
+import Ternary.TwinstarPartTest
+import Ternary.TwinstarDirectVisible
+import Ternary.TwinstarLiftWorst
+import Ternary.TwinstarTwinsRobust
+import Ternary.TwinstarCutEquivalence
+import Ternary.TwinstarGateShort
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TwinstarGate.obstruction`: simultaneous detection of the two shortfalls with and without one deletion
+* `Ternary.TwinstarCut.rigid`: pointwise detection of every obstructed safe trit example
+* `Ternary.TwinstarTwins.exactCover`: single deletion on every proper safe region of connected trit examples
+* `Ternary.TwinstarLift.destroys`: deleting every sublist of each size through two on trit instances
+* `Ternary.TwinstarDirect.whereSafe`: direct selection on every safe trit region of short even lists
+* `Ternary.TwinstarPart.cylinderTest`: direct disjoint-basis enumeration for all 210 trit multisets of length at most four
+* `Ternary.TwinstarLabel.project`: extension of every line-even trit field to either visible layer
+* `Ternary.TwinstarTest.split`: all partial choices in three indexed families including repeats
+* `Ternary.TwinstarPair.gather`: lifted contact inequalities on a sample of trit multisets
+* `Ternary.TwinstarRaise.touch`: lifted contacts for each trit side and every planar region
+* `Ternary.TwinstarLayer.cylinderUpper`: all planar subregions of every cylinder over a trit
 * `Ternary.SkylitPort.iffExact`: both directions of the tight-contact test for three local demands
 * `Ternary.SkylitPrice.sum`: enclosed and total mark counts after discarding every miss
 * `Ternary.SkylitCount.exactSum`: localization and pointwise equality after keeping contacts only

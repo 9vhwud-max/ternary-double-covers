@@ -1,0 +1,14 @@
+\section{What a destructive deletion isolates}\label{app:twinstarcut}
+
+\begin{lemma}\label{lem:twinstarcut}
+For an even list and a safe $X$, single-deletion resilience
+fails exactly when some $Y\subseteq X$ of positive supported
+dimension satisfies $M(Y)=Tk(Y)$ and the mark count of $L_Y$
+is $2\ind_{\{w\subseteq Y\}}$ on every window. Such a region has
+no crossing.
+\end{lemma}
+\begin{proof}
+Failure is equivalent to $p_L(Y)=2k(Y)$ for such a
+subregion: the non-strict inequality always holds. Now use the
+pointwise equality test and the boundary loss rule.
+\end{proof}

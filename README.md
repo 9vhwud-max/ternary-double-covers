@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[无暗窗区域的两组代表基](Ternary/TwinstarDirectVisible.lean)**：偶重族上，若 $X$ 不包含完整暗窗，则能给支撑在 $X$ 上的线偶空间同时选出两组观测基。每个读数由一个包含该点的实际盒子提供，同一次出现不能重复使用，跨组也不能。一般情形有[任意删除预算的充要条件](Ternary/TwinstarLiftWorst.lean)。连通覆盖且 $X$ 为真子集时，[任删一个出现项仍足够](Ternary/TwinstarTwinsRobust.lean)。不连通时，单删能破坏两组基当且仅当存在[取等的封闭子区域](Ternary/TwinstarCutEquivalence.lean)。
+
 **[任意区域的局部体积分数界](Ternary/SkylitSideDemand.lean)**：若区域 $X$ 内每个完全包含的窗口至少有 $q$ 个标记，则 $\sum_B |B\cap X|/|B|\ge qk(X)$，这里 $k(X)$ 是支撑在 $X$ 上的线偶函数空间维数。每个跨界盒都有[精确的外部损失](Ternary/SkylitBoundReserve.lean)。若接触盒数恰为 $q k(X)$ 且 $q>0$，就有[逐窗取等的充要条件](Ternary/SkylitPortConverse.lean)。因此任何假设反例，对于任意指定的观测秩不超过 $2^{n-1}$ 的区域，至少有 $2^{n-1}$ 个[完全避开它的暗窗](Ternary/SkylitRateEscape.lean)。
 
 **[实际覆盖者的双重缺陷补偿](Ternary/TernDeleteThreshold.lean)**：对任意精确双覆盖，把各次出现分成两色，记录两位覆盖者同色的点。也可以对每个盒子逐轴交替赋号，任意翻转整盒符号，记录两位覆盖者异号的点。[两种缺陷](Ternary/TernEvenOwners.lean)均可免费异或一个线偶函数。若 $q$ 个任意盒的奇覆盖区能修复剩余缺陷，例外区域的观测秩为 $r$，必有 $2\cdot 2^n+|a+2b-2|\le m+2(q+r)$；$a,b$ 分别计原覆盖和修复中的全双元素侧盒。依据是[所有可见区域的支撑维数界](Ternary/TernDriftCombine.lean)。只需一次足够便宜的修复即可推出原下界；尚未证明必然存在。
@@ -147,6 +149,50 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 允许边界补偿暗窗（[附录 ATP](paper/twinstargate.tex)）
+
+无需完全没有暗窗。只要所有正维子区域上[外部份额能支付暗窗与删除费用](Ternary/TwinstarGatePaid.lean)就有同一结论。若失败，[能在同一个子区域定位两种短缺](Ternary/TwinstarGateShort.lean)。
+
+## 抗单删失败的精确形状（[附录 ATO](paper/twinstarcut.tex)）
+
+若单删能破坏两组基，就有[正维的封闭子区域](Ternary/TwinstarCutFailure.lean)。区域的包含窗口数取最小值，接触列表也逐窗取等，[这两个条件反过来同样足够](Ternary/TwinstarCutEquivalence.lean)。
+
+## 连通覆盖的抗单删定理（[附录 ATN](paper/twinstartwins.tex)）
+
+在[任意非平凡点集有跨界盒](Ternary/TwinstarTwinsBoundary.lean)的偶重族中，对所有不等于全空间的无暗窗区域，[任删一个出现项仍保留两组基](Ternary/TwinstarTwinsRobust.lean)。
+
+## 精确抗删除阈值（[附录 ATM](paper/twinstarlift.tex)）
+
+若要求[任删至多 $d$ 个盒子后仍有两组代表基](Ternary/TwinstarLiftSlack.lean)，所有正维子区域的接触数就需比双倍维数多 $d$。[反向也能构造破坏性删除](Ternary/TwinstarLiftWorst.lean)。
+
+## 无暗窗区域的两组基（[附录 ATL](paper/twinstardirect.tex)）
+
+在偶重族上，[每个无暗窗区域都有两组代表基](Ternary/TwinstarDirectSafe.lean)，特别适用于[任意扰动后的两种无缺陷区域](Ternary/TwinstarDirectVisible.lean)。
+
+## 两组互不占用盒子的基（[附录 ATK](paper/twinstarpart.tex)）
+
+[两组代表基共用同一个原始盒族而不重复使用出现项](Ternary/TwinstarPartTwins.lean)的[充要条件](Ternary/TwinstarPartTest.lean)是每个子区域的接触盒数至少为其支撑维数的两倍。
+
+## 两层分别恢复（[附录 ATJ](paper/twinstarlabel.tex)）
+
+要检验第一层的读数时，[把待测函数延拓到第一层与第三层](Ternary/TwinstarLabelExtension.lean)，另一层置零。这证明[每一组投影读数都独立足够](Ternary/TwinstarLabelRestriction.lean)。
+
+## 按代表所在层分盒（[附录 ATI](paper/twinstartest.tex)）
+
+[投影后点可重合](Ternary/TwinstarTestIndex.lean)，但[提供这些点的出现项互不重用](Ternary/TwinstarTestPartition.lean)，即使两个盒完全相同。
+
+## 把双份检验转成单份（[附录 ATH](paper/twinstarpair.tex)）
+
+[接触列表逐项对应](Ternary/TwinstarPairKept.lean)。下层每个子集的接触数至少为维数的两倍时，[在圆柱上选出一组代表基](Ternary/TwinstarPairBill.lean)。
+
+## 盒的双层提升（[附录 ATG](paper/twinstarraise.tex)）
+
+给每个盒[增加侧 $\{0,1\}$](Ternary/TwinstarRaiseBox.lean)，[接触判据与下层并集完全对应](Ternary/TwinstarRaiseContact.lean)。
+
+## 圆柱与双层投影（[附录 ATF](paper/twinstarlayer.tex)）
+
+[取前两层的并](Ternary/TwinstarLayerCylinder.lean)，第三层无需为空，[支撑维数仍不超过该并集维数的两倍](Ternary/TwinstarLayerDimensions.lean)。
 
 ## 局部取等的逐窗充要条件（[附录 ATE](paper/skylitport.tex)）
 
@@ -6089,7 +6135,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21067 个声明的公理依赖。17445 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，923 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1612 个仅用 `propext`，17 个仅用 `Quot.sound`，791 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21107 个声明的公理依赖。17478 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，927 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1614 个仅用 `propext`，17 个仅用 `Quot.sound`，792 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6116,6 +6162,28 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ATP](paper/twinstargate.tex) allows [payment by the actual exterior fractions](Ternary/TwinstarGatePaid.lean) and [locates both failures on one subregion](Ternary/TwinstarGateShort.lean).
+
+[Appendix ATO](paper/twinstarcut.tex) forces [a closed obstruction](Ternary/TwinstarCutFailure.lean) and [characterizes every failure of single-deletion resilience](Ternary/TwinstarCutEquivalence.lean).
+
+[Appendix ATN](paper/twinstartwins.tex) uses [connectivity on the actual point set](Ternary/TwinstarTwinsBoundary.lean) to give [one arbitrary deletion on every proper safe region](Ternary/TwinstarTwinsRobust.lean).
+
+[Appendix ATM](paper/twinstarlift.tex) defines [the reserve for two bases](Ternary/TwinstarLiftSlack.lean) and exhibits [a worst deletion whenever it fails](Ternary/TwinstarLiftWorst.lean).
+
+[Appendix ATL](paper/twinstardirect.tex) constructs [disjoint bases on safe regions](Ternary/TwinstarDirectSafe.lean) and [applies them to both kinds of defects](Ternary/TwinstarDirectVisible.lean).
+
+[Appendix ATK](paper/twinstarpart.tex) extracts [the disjoint bases](Ternary/TwinstarPartTwins.lean) and proves [the converse and lifted equivalence](Ternary/TwinstarPartTest.lean).
+
+[Appendix ATJ](paper/twinstarlabel.tex) extends [a single supported field](Ternary/TwinstarLabelExtension.lean) to show [separate recovery on each side](Ternary/TwinstarLabelRestriction.lean).
+
+[Appendix ATI](paper/twinstartest.tex) tracks [the projected representatives](Ternary/TwinstarTestIndex.lean) under [a genuine occurrence partition](Ternary/TwinstarTestPartition.lean).
+
+[Appendix ATH](paper/twinstarpair.tex) matches [all kept lists under lifting](Ternary/TwinstarPairKept.lean) and [selects one lifted transversal](Ternary/TwinstarPairBill.lean).
+
+[Appendix ATG](paper/twinstarraise.tex) adds [a pair side](Ternary/TwinstarRaiseBox.lean) and [recovers the exact shadow test](Ternary/TwinstarRaiseContact.lean).
+
+[Appendix ATF](paper/twinstarlayer.tex) constructs [the two-layer shadow](Ternary/TwinstarLayerCylinder.lean) and [bounds the lifted dimension](Ternary/TwinstarLayerDimensions.lean).
 
 [Appendix ATE](paper/skylitport.tex) forces [every mark of the kept list](Ternary/SkylitPortExact.lean) and gives [an exact characterization of tightness](Ternary/SkylitPortConverse.lean).
 

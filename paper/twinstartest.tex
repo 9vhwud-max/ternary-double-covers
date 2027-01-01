@@ -1,0 +1,13 @@
+\section{Splitting the occurrence list by the chosen letters}\label{app:twinstartest}
+
+\begin{lemma}\label{lem:twinstartest}
+Any list of lifted representatives can be routed to a
+partition $L=L_0\sqcup L_1$. Projected representatives in layer
+$i$ come from distinct occurrences in $L_i$.
+\end{lemma}
+\begin{proof}
+Process the occurrences in order. Send an unused one to
+either list. For a chosen one send it to the list indexed by its
+head letter, retaining the tail point. The assignment uses the
+occurrence index, not the value of the box.
+\end{proof}

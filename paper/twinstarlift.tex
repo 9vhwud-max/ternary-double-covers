@@ -1,0 +1,16 @@
+\clearpage
+\section{The exact arbitrary-deletion threshold}\label{app:twinstarlift}
+
+\begin{lemma}\label{lem:twinstarlift}
+Fix $d\ge0$. Two bases for $X$ remain possible after every
+deletion of at most $d$ occurrences if and only if
+\[
+       p_L(Y)\ge 2k(Y)+d\qquad(Y\subseteq X,\ k(Y)>0).
+\]
+\end{lemma}
+\begin{proof}
+Each deletion reduces each contact count by at most one.
+Conversely, at any deficient $Y$ delete the smaller of $d$ and
+$p_L(Y)$ from the contacting occurrences. This makes the doubled
+test fail on the same $Y$.
+\end{proof}

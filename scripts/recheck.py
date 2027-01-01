@@ -1436,6 +1436,999 @@ def _line_grid():
         return t
     return sheets,score
 
+def twinstargate():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    from itertools import combinations
+    def robust(L,h,d):
+        return all(twin(tuple(a for i,a in enumerate(L) if i not in S),h) for S in combinations(range(len(L)),min(d,len(L))))
+    def small():
+        for L in some():
+            t=[sum(hit((a,),(x,)) for a in L) for x in A]
+            if any(x%2 for x in t):continue
+            c=t+[sum(a<3 for a in L)]
+            for h in product((0,1),repeat=3):
+                w=list(h)+[int(all(h))]
+                yield L,h,c,w
+    def cross(L,h):
+        return any(basebill([a],h) and basebill([a],tuple(1-v for v in h)) for a in L)
+    def connected(L):
+        return all(cross(L,h) for h in product((0,1),repeat=3) if any(h) and not all(h))
+    for L,h,u,w in small():
+        for d in (0,1):
+            if robust(L,h,d):continue
+            for y in common(h):
+                if basek(y) and basebill(L,y)<2*basek(y)+d:
+                    ell=sum((2 if b<3 else 1)*sum(not v and hit((b,),(i,)) for i,v in enumerate(y))
+                            for b in L if basebill((b,),y))
+                    D=sum(not a and b for a,b in zip(u,list(y)+[all(y)]))
+                    assert ell+2<=2*D+2*d
+                    break
+            else:raise AssertionError(L)
+    print("Appendix ATP: simultaneous detection of the two shortfalls with and without one deletion")
+
+
+def twinstarcut():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    from itertools import combinations
+    def robust(L,h,d):
+        return all(twin(tuple(a for i,a in enumerate(L) if i not in S),h) for S in combinations(range(len(L)),min(d,len(L))))
+    def small():
+        for L in some():
+            t=[sum(hit((a,),(x,)) for a in L) for x in A]
+            if any(x%2 for x in t):continue
+            c=t+[sum(a<3 for a in L)]
+            for h in product((0,1),repeat=3):
+                w=list(h)+[int(all(h))]
+                yield L,h,c,w
+    def cross(L,h):
+        return any(basebill([a],h) and basebill([a],tuple(1-v for v in h)) for a in L)
+    def connected(L):
+        return all(cross(L,h) for h in product((0,1),repeat=3) if any(h) and not all(h))
+    for L,h,u,w in small():
+        if any(not a and b for a,b in zip(u,w)):continue
+        bad=False
+        for y in common(h):
+            if not basek(y):continue
+            J=[b for b in L if basebill((b,),y)]
+            z=list(y)+[int(all(y))]
+            t=[sum(hit((b,),(x,)) for b in J) for x in A]+[sum(b<3 for b in J)]
+            if sum(z)==2*basek(y) and t==[2*a for a in z]:
+                bad=True
+                assert not cross(L,y)
+        assert bad!=robust(L,h,1)
+    print("Appendix ATO: pointwise detection of every obstructed safe trit example")
+
+
+def twinstartwins():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    from itertools import combinations
+    def robust(L,h,d):
+        return all(twin(tuple(a for i,a in enumerate(L) if i not in S),h) for S in combinations(range(len(L)),min(d,len(L))))
+    def small():
+        for L in some():
+            t=[sum(hit((a,),(x,)) for a in L) for x in A]
+            if any(x%2 for x in t):continue
+            c=t+[sum(a<3 for a in L)]
+            for h in product((0,1),repeat=3):
+                w=list(h)+[int(all(h))]
+                yield L,h,c,w
+    def cross(L,h):
+        return any(basebill([a],h) and basebill([a],tuple(1-v for v in h)) for a in L)
+    def connected(L):
+        return all(cross(L,h) for h in product((0,1),repeat=3) if any(h) and not all(h))
+    for L,h,u,w in small():
+        if connected(L) and not all(h) and all(a or not b for a,b in zip(u,w)):
+            assert robust(L,h,1)
+    assert connected((3,4,5))
+    print("Appendix ATN: single deletion on every proper safe region of connected trit examples")
+
+
+def twinstarlift():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    from itertools import combinations
+    def robust(L,h,d):
+        return all(twin(tuple(a for i,a in enumerate(L) if i not in S),h) for S in combinations(range(len(L)),min(d,len(L))))
+    def small():
+        for L in some():
+            t=[sum(hit((a,),(x,)) for a in L) for x in A]
+            if any(x%2 for x in t):continue
+            c=t+[sum(a<3 for a in L)]
+            for h in product((0,1),repeat=3):
+                w=list(h)+[int(all(h))]
+                yield L,h,c,w
+    def cross(L,h):
+        return any(basebill([a],h) and basebill([a],tuple(1-v for v in h)) for a in L)
+    def connected(L):
+        return all(cross(L,h) for h in product((0,1),repeat=3) if any(h) and not all(h))
+    for L in some():
+        for h in product((0,1),repeat=3):
+            for d in (0,1,2):assert gate(L,h,d)==robust(L,h,d)
+    print("Appendix ATM: deleting every sublist of each size through two on trit instances")
+
+
+def twinstardirect():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    from itertools import combinations
+    def robust(L,h,d):
+        return all(twin(tuple(a for i,a in enumerate(L) if i not in S),h) for S in combinations(range(len(L)),min(d,len(L))))
+    def small():
+        for L in some():
+            t=[sum(hit((a,),(x,)) for a in L) for x in A]
+            if any(x%2 for x in t):continue
+            c=t+[sum(a<3 for a in L)]
+            for h in product((0,1),repeat=3):
+                w=list(h)+[int(all(h))]
+                yield L,h,c,w
+    def cross(L,h):
+        return any(basebill([a],h) and basebill([a],tuple(1-v for v in h)) for a in L)
+    def connected(L):
+        return all(cross(L,h) for h in product((0,1),repeat=3) if any(h) and not all(h))
+    for L,h,u,w in small():
+        if all(a or not b for a,b in zip(u,w)):assert twin(L,h)
+    print("Appendix ATL: direct selection on every safe trit region of short even lists")
+
+
+def twinstarpart():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    def bases(L,h):
+        k=basek(h)
+        if not k:
+            yield (),()
+            return
+        from itertools import combinations,permutations
+        for u in combinations(range(len(L)),k):
+            for x in permutations([i for i,v in enumerate(h) if v],k):
+                if all(hit((L[i],),(a,)) for i,a in zip(u,x)):
+                    yield u,x
+    def twin(L,h):
+        B=list(bases(L,h))
+        return any(set(u).isdisjoint(v) for u,x in B for v,y in B)
+    def gate(L,X,r=0):
+        return all(2*basek(h)+r<=basebill(L,h) for h in common(X) if basek(h))
+    for L in some():
+        for h in product((0,1),repeat=3):
+            assert gate(L,h)==twin(L,h)
+    print("Appendix ATK: direct disjoint-basis enumeration for all 210 trit multisets of length at most four")
+
+
+def twinstarlabel():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    for v in product((0,1),repeat=3):
+        if sum(v)%2:continue
+        for i in (0,1):
+            F=[v[x[1]] if x[0] in (i,2) else 0 for x in P]
+            assert all(sum(F[j] for j in t)%2==0 for t in R if len(t)==3)
+            assert not any(see(F,1-i)) and tuple(see(F,i))==v
+    print("Appendix ATJ: extension of every line-even trit field to either visible layer")
+
+
+def twinstartest():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    for L in [(3,3,1),(5,1,0),(5,5,5)]:
+        for points in product(*[[None]+[x for x in P if hit((5,t),x)] for t in L]):
+            lists=[[(i,x[1]) for i,x in enumerate(points) if x and x[0]==j] for j in (0,1)]
+            assert sum(map(len,lists))==sum(x is not None for x in points)
+            assert all(hit((L[i],),(t,)) for row in lists for i,t in row)
+    print("Appendix ATI: all partial choices in three indexed families including repeats")
+
+
+def twinstarpair():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    for X,H in fam():
+        for L in list(some())[::17]:
+            if all(2*basek(y)<=basebill(L,y) for y in common(X)):
+                assert all(dim(h)<=bill([(5,t) for t in L],h) for h in H)
+    print("Appendix ATH: lifted contact inequalities on a sample of trit multisets")
+
+
+def twinstarraise():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    for h in samples():
+        for t in range(6):
+            assert touched((5,t),h)==basebill([t],drop(h))
+    print("Appendix ATG: lifted contacts for each trit side and every planar region")
+
+
+def twinstarlayer():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def enclosed(h):return [int(all(h[i] for i in t)) for t in R]
+    def mass(h):return sum(enclosed(h))
+    def samples():
+        for i,h in enumerate(product((0,1),repeat=9)):
+            yield h
+    def see(X,j):return X[3*j:3*j+3]
+    def core(h):return tuple(int(all(h[j::3])) for j in A)
+    def probe(h,b):return sum(v and t for v,t in zip(enclosed(h),M[b]))
+    def share(h,b):
+        V=[int(bool(z)) for z in S[b]]
+        return (4//sum(V))*sum(u*v for u,v in zip(h,V))
+    def payment(L,h):return sum(share(h,b) for b in L)
+    def debt(L,h):return sum(v and u==0 for v,u in zip(enclosed(h),counts(L)))
+    def cyl(h):return tuple(h)*3
+    def drop(h):return tuple(int(a or b) for a,b in zip(h,h[3:6]))
+    def basek(h):return max(0,sum(h)-1)
+    def touched(b,h):return int(any(v and z for v,z in zip(h,S[b])))
+    def bill(L,h):return sum(touched(b,h) for b in L)
+    def basebill(L,h):return sum(any(v and hit((b,),(i,)) for i,v in enumerate(h)) for b in L)
+    def some():
+        for n in range(5):
+            from itertools import combinations_with_replacement
+            yield from combinations_with_replacement(range(6),n)
+    def fam():
+        for X in product((0,1),repeat=3):
+            yield X,[h for h in samples() if all(i<=j for i,j in zip(h,cyl(X)))]
+    def common(X):
+        return product(*(range(1+t) for t in X))
+    for X,H in fam():
+        for h in H:
+            d=drop(h)
+            assert all(i<=j for i,j in zip(d,X))
+            assert dim(h)<=2*basek(d)
+    print("Appendix ATF: all planar subregions of every cylinder over a trit")
+
+
 def skylitport():
     from itertools import product
     from math import prod
@@ -28076,6 +29069,17 @@ if __name__ == "__main__":
     skylitcount()
     skylitprice()
     skylitport()
+    twinstarlayer()
+    twinstarraise()
+    twinstarpair()
+    twinstartest()
+    twinstarlabel()
+    twinstarpart()
+    twinstardirect()
+    twinstarlift()
+    twinstartwins()
+    twinstarcut()
+    twinstargate()
     linnet()
     kestrel()
     sora()

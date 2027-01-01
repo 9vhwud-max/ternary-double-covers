@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17445
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17478
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3643,8 +3643,15 @@ jobs:
           grep -Fxq "'Ternary.SkylitSum.free' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.SkylitSum.inside' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.SkylitSum.larger' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21067
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21067
+          grep -Fxq "'Ternary.TwinstarLabel.extend' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarLayer.layer' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarLayer.dropSub' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarRaise.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarTest.left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarTest.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarTwins.oldPoint' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21107
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21107
 
   independent-checks:
     runs-on: ubuntu-latest

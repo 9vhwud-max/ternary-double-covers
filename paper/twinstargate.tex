@@ -1,0 +1,17 @@
+\section{Allowing dark windows paid by the boundary}\label{app:twinstargate}
+
+\begin{lemma}\label{lem:twinstargate}
+Safety may be dropped. For an even list it is sufficient
+for resilience through $d$ deletions that, for all $Y\subseteq X$
+with $k(Y)>0$,
+\[
+            2D_L(Y)+Td<\ell_L(Y)+T.
+\]
+\end{lemma}
+\begin{proof}
+The local estimate gives
+$2Tk(Y)+\ell_L(Y)\le T p_L(Y)+2D_L(Y)$.
+Under the hypothesis, $2k(Y)+d<p_L(Y)+1$. Round before applying
+the deletion criterion. In particular a failure singles out one
+subregion violating both the contact and payment tests.
+\end{proof}
