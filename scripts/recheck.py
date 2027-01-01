@@ -1436,6 +1436,549 @@ def _line_grid():
         return t
     return sheets,score
 
+def asphodelcolumn():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in ['2211','1221']:
+        A=L(*c)
+        T=table(A)
+        assert [words(A,w) for w in (z,(0,0,2,0),(0,0,0,2))]==[[0,1],[0,2],[0,3]]
+        for i,j in product(R,repeat=2):
+            assert T[i,j,2,0]==T[i,j,0,2]==2*((i,j)!=(2,1))
+            for a,b in product((0,1),(2,3)):
+                assert T[change(change(z,a,i),b,j)]==2*((i,j)!=(1,0))
+    print("Appendix BHV: six shared planes and three shared owner lists")
+
+
+def asphodeloffset():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c,p in [('2211',(1,2,2,1)),('1221',(1,0,1,2))]:
+        T=table(L(*c))
+        assert set(T.values())=={0,2,4}
+        assert {w:n for w,n in T.items() if n>2}=={p:4}
+    print("Appendix BHU: two full 81-site multiplicity tables")
+
+
+def asphodelclash():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for a in product((0,1,2),repeat=3):
+        defects=sum(x==2 for x in a)
+        clash=sum(a[i]==a[j]!=2 for i,j in [(0,1),(0,2),(1,2)])
+        assert defects+clash>=1
+    print("Appendix BHT: two orientations or an exceptional row")
+
+
+def asphodellift():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        T=table(L(*c))
+        if all(t%2==0 for t in T.values()):
+            def cost(swap):
+                return sum(T[(j,i,k,l) if swap else (i,j,k,l)]>=4
+                           for i,j,k,l in product(R,repeat=4)
+                           for a in [k,l] if a==2)
+            assert cost(False)==cost(True)>=1
+    print("Appendix BHS: both orders of the two resamplings")
+
+
+def asphodelmove():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        T=table(A)
+        for k in (2,3):
+            def sheet(i,j):
+                return T[change((i,j,0,0),k,2)]
+            if max(sheet(i,j) for i,j in product(R,repeat=2))<=2:
+                assert (all(sheet(1,w)==2 for w in R) or all(sheet(w,1)==2 for w in R))
+    print("Appendix BHR: testing the orientations in the original source planes")
+
+
+def asphodelneighbors():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        T=table(L(*c))
+        if all(t%2==0 for t in T.values()):
+            assert any((p[2]==2 or p[3]==2) and t>=4 for p,t in T.items())
+            assert [w for w in R if T[w,0,0,0]==0]==[1]
+    print("Appendix BHQ: forced gap and the union of the two slices")
+
+
+def asphodelstep():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        T=table(L(*c))
+        if all(t%2==0 for t in T.values()):
+            P=[(1,w,k,3-k) for w,k in product(R,(1,2))]
+            assert any(T[v]>=4 for v in P)
+            assert all((v[2]==2)^(v[3]==2) for v in P)
+    print("Appendix BHP: even grids and exact source retention")
+
+
+def asphodelswing():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        T=table(L(*c))
+        for k in [1,2]:
+            row=[T[1,w,k,3-k] for w in R]
+            if not any(x%2 for x in row) and max(row)>2: assert max(row)>=4
+    print("Appendix BHO: even line thresholds")
+
+
+def asphodelangle():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        T=table(A)
+        assert max(T[0,0,k,l] for k,l in product(R,repeat=2))<=2
+        assert max(T[1,w,k,3-k] for w,k in product(R,(1,2)))>=3
+    print("Appendix BHN: joint diagonal and off-diagonal cap test")
+
+
+def asphodelreveal():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for a,b in [(1,2),(2,1)]:
+        for c,e in [(1,2),(2,1)]:
+            B=(1,1,a,c)
+            E=(1,1,b,e)
+            assert mask(B,(0,0,b,e)) and mask(E,(0,0,a,c))
+            assert not mask(B,(0,0,a,c)) and not mask(E,(0,0,b,e))
+    print("Appendix BHM: exchanging both original pair owners")
+
+
+def asphodelmiddle():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        assert 0 in words(A,(0,0,2,2))
+        for m,r in product((1,2),repeat=2):
+            O=words(A,(0,0,m,r))
+            assert (2 in O)==(A[2][3]!=r)
+            assert (3 in O)==(A[3][2]!=m)
+    print("Appendix BHL: product extension of actual list entries")
+
+
+def asphodelthird():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        T=table(A)
+        for m,r in product((1,2),repeat=2):
+            if all(max(T[1,w,m,r],T[1,w,3-m,3-r])<=2 for w in R):
+                assert A[2][3]==r or A[3][2]==m
+    print("Appendix BHK: all paired shallow corners")
+
+
+def asphodeldonor():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for a,b,c in product(R,repeat=3):
+        M=[[i for i,v in enumerate((a,b,c)) if v!=w] for w in R]
+        if all(1<=len(x)<=2 for x in M):
+            assert all(len(set(M[i])&set(M[j]))<=1 for i,j in product(R,repeat=2) if i!=j)
+    for c in cases():
+        A=L(*c)
+        for w in (0,1):
+            assert 2 in words(A,(1,w,2,0)) and 3 in words(A,(1,w,0,2))
+    print("Appendix BHJ: all three-pair lines and source twins")
+
+
+def asphodeltrace():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        T=table(L(*c))
+        for w,m,r in product(R,(1,2),(1,2)):
+            if T[1,w,3-m,3-r]<=2:
+                assert T[1,w,m,r]>=2
+    for x in R:
+        for a,b in product(R,repeat=2):
+            if a!=b: assert a!=x or b!=x
+    print("Appendix BHI: forced occupants and return on a ternary line")
+
+
+def asphodelcircuit():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        for w,m,r in product(R,(1,2),(1,2)):
+            T=set(words(A,(1,w,m,r))+words(A,(1,w,3-m,3-r)))
+            for k,l in [(2,0),(0,2)]:
+                assert set(words(A,(1,w,k,l)))<=T
+    print("Appendix BHH: both opposite choices from every supply")
+
+
+def asphodelpassage():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for c in cases():
+        A=L(*c)
+        for w in R:
+            K=words(A,(1,w,2,0))
+            J=words(A,(1,w,0,2))
+            assert len(K)==len(J)==2 and not set(K)&set(J)
+            assert all(A[b][2]==0!=A[b][3] for b in K)
+            assert all(A[b][3]==0!=A[b][2] for b in J)
+    print("Appendix BHG: two source rows and disjoint marking lists")
+
+
+def asphodelowners():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for destinations in product((1,2,3),repeat=4):
+        if sum(bool(x&2) for x in destinations)<=2:
+            assert sum(x&1 for x in destinations)>=2
+    print("Appendix BHF: transport of four slots including duplicated destinations")
+
+
+def asphodelsquare():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for v in product(R,repeat=4):
+        for i,j in product(range(4),repeat=2):
+            if i!=j: assert change(change(v,i,2),j,1)==change(change(v,j,1),i,2)
+    print("Appendix BHE: the two orders of coordinate replacement")
+
+
+def asphodelsplit():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for cfg in cases():
+        A=L(*cfg)
+        for k in (2,3):
+            v=change(z,k,2)
+            w=A[words(A,v)[1]]
+            assert all(mask(w,(1,y)+v[2:]) for y in [0,1])
+    print("Appendix BHD: the common mark at the two indicated transverse trits")
+
+
+def asphodelother():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for cfg in cases():
+        A=L(*cfg)
+        for k in (2,3):
+            i,j=words(A,change(z,k,2))
+            assert i==0 and A[j][k]==0 and A[j][0]!=1
+    print("Appendix BHC: the residual source owner in sixteen omission arrays")
+
+
+def asphodelboth():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for x,t in product(R,repeat=2):
+        if x==t: continue
+        b=3-x-t
+        assert set(R)-{x,b}=={t}
+    print("Appendix BHB: the complement after one letter change")
+
+
+def asphodelfuse():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for seq in product(R,repeat=2):
+        for x,y in product(seq,repeat=2):
+            if x!=y:assert set(seq)=={x,y}
+    print("Appendix BHA: third-box exclusion in all two-slot lists")
+
+
+def asphodelwitness():
+    from itertools import product
+    from collections import Counter
+    R=range(3)
+    def mask(w,x):
+        return all(a!=b for a,b in zip(w,x))
+    def L(a,b,d,e):
+        return [tuple(map(int,v)) for v in ['1111','1122','2201','2220','010'+a,'200'+b,'01'+d+'0','20'+e+'0']]
+    def table(A):
+        return {w:sum(mask(v,w) for v in A) for w in product(R,repeat=4)}
+    def words(A,z):
+        return [i for i,v in enumerate(A) if mask(v,z)]
+    def change(w,j,x):return w[:j]+(x,)+w[j+1:]
+    z=(0,)*4
+    def cases():return product('12',repeat=4)
+    for x in R:
+        allowed=[v for v in R if v!=x]
+        assert len(allowed)==2 and len(set(allowed))==2
+    print("Appendix BGZ: different omissions in a full three-edge line")
+
+
 def sorrelhashless():
     from fractions import Fraction as F
     from itertools import product
@@ -42932,6 +43475,29 @@ if __name__ == "__main__":
     sorrelwitnesses()
     sorrelslicebook()
     sorrelhashless()
+    asphodelwitness()
+    asphodelfuse()
+    asphodelboth()
+    asphodelother()
+    asphodelsplit()
+    asphodelsquare()
+    asphodelowners()
+    asphodelpassage()
+    asphodelcircuit()
+    asphodeltrace()
+    asphodeldonor()
+    asphodelthird()
+    asphodelmiddle()
+    asphodelreveal()
+    asphodelangle()
+    asphodelswing()
+    asphodelstep()
+    asphodelneighbors()
+    asphodelmove()
+    asphodellift()
+    asphodelclash()
+    asphodeloffset()
+    asphodelcolumn()
     linnet()
     kestrel()
     sora()

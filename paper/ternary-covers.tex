@@ -134,6 +134,11 @@ point each and set $M=2^d m$. We obtain $m=\Omega(2^d/d^{4/5})$
 if $H=O(M/d)$. Counting common columns of three openings
 gives $4^d\le7d^{3/4}M+d^{9/4}H$, hence $m=\Omega(2^d/d^{3/4})$
 if $H=O(M/d^{3/2})$.
+When motions retain a common owner, the four-axis cost
+can be localized to two lines of three sites each
+(Theorem~\ref{thm:asphodelstep}), and the three-row
+test uses only source slices
+(Theorem~\ref{thm:asphodelclash}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3295,6 +3300,29 @@ Appendix~\ref{app:sorrelhamming} uses the narrow history to establish the condit
 Appendix~\ref{app:sorrelwitnesses} uses the meaning of passing to establish exclusion of duplicates.
 Appendix~\ref{app:sorrelslicebook} uses smallness at every survivor to establish separation in every orientation.
 Appendix~\ref{app:sorrelhashless} uses selection under a joint budget to establish the symmetric two-owner theorem.
+Appendix~\ref{app:asphodelwitness} uses two slots to establish distinct omissions.
+Appendix~\ref{app:asphodelfuse} uses unordered membership to establish the third-box exclusion.
+Appendix~\ref{app:asphodelboth} uses the unused letter to establish the exchange rule.
+Appendix~\ref{app:asphodelother} uses the ray endpoints to establish the second source owner.
+Appendix~\ref{app:asphodelsplit} uses the separate gap tests to establish the two transverse sites.
+Appendix~\ref{app:asphodelsquare} uses the two orders of the changes to establish reading from a fixed source.
+Appendix~\ref{app:asphodelowners} uses disjoint transfer to establish a required pair side.
+Appendix~\ref{app:asphodelpassage} uses row directions to establish disjoint supplies.
+Appendix~\ref{app:asphodelcircuit} uses paired transfer to establish the two alternatives.
+Appendix~\ref{app:asphodeltrace} uses the four supplies to establish return on the line.
+Appendix~\ref{app:asphodeldonor} uses the third-letter obstruction to establish the paired positions.
+Appendix~\ref{app:asphodelthird} uses interchange of row roles to establish the exclusion at a shallow corner.
+Appendix~\ref{app:asphodelmiddle} uses the retained corner to establish partner transport.
+Appendix~\ref{app:asphodelreveal} uses the three-owner contradiction to establish the two diagonal witnesses.
+Appendix~\ref{app:asphodelangle} uses the four alternatives to establish the rectangle exclusion.
+Appendix~\ref{app:asphodelswing} uses the outer tests to establish the even threshold.
+Appendix~\ref{app:asphodelstep} uses the off-diagonal witness to establish containment in a source slice.
+Appendix~\ref{app:asphodelneighbors} uses unused letters to establish the conflict between clear slices.
+Appendix~\ref{app:asphodelmove} uses source-preserving orientation to establish the two-slice cost.
+Appendix~\ref{app:asphodellift} uses the common-order charge to establish invariance under reversal.
+Appendix~\ref{app:asphodelclash} uses the orientation pigeonhole to establish the localized inequality.
+Appendix~\ref{app:asphodeloffset} uses the first grid to establish the opposite grid.
+Appendix~\ref{app:asphodelcolumn} uses the three owner lists to establish the six pair planes.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4563,5 +4591,31 @@ Appendix~\ref{app:sorrelhashless} uses selection under a joint budget to establi
 \input{sorrelwitnesses.tex}
 \input{sorrelslicebook.tex}
 \input{sorrelhashless.tex}
+\input{asphodelwitness.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BH\Alph{section}}
+\renewcommand{\theHsection}{extBH.\arabic{section}}
+\input{asphodelfuse.tex}
+\input{asphodelboth.tex}
+\input{asphodelother.tex}
+\input{asphodelsplit.tex}
+\input{asphodelsquare.tex}
+\input{asphodelowners.tex}
+\input{asphodelpassage.tex}
+\input{asphodelcircuit.tex}
+\input{asphodeltrace.tex}
+\input{asphodeldonor.tex}
+\input{asphodelthird.tex}
+\input{asphodelmiddle.tex}
+\input{asphodelreveal.tex}
+\input{asphodelangle.tex}
+\input{asphodelswing.tex}
+\input{asphodelstep.tex}
+\input{asphodelneighbors.tex}
+\input{asphodelmove.tex}
+\input{asphodellift.tex}
+\input{asphodelclash.tex}
+\input{asphodeloffset.tex}
+\input{asphodelcolumn.tex}
 \input{verification.tex}
 \end{document}

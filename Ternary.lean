@@ -1629,10 +1629,56 @@ import Ternary.SorrelHammingBudget
 import Ternary.SorrelWitnessesDistinct
 import Ternary.SorrelSliceBookAll
 import Ternary.SorrelHashlessSymmetric
+import Ternary.AsphodelWitnessTags
+import Ternary.AsphodelFuseThird
+import Ternary.AsphodelBothExchange
+import Ternary.AsphodelOtherResidual
+import Ternary.AsphodelSplitRows
+import Ternary.AsphodelSquareMoves
+import Ternary.AsphodelOwnersSplit
+import Ternary.AsphodelPassageDistinct
+import Ternary.AsphodelCircuitEither
+import Ternary.AsphodelTraceReturn
+import Ternary.AsphodelDonorTwins
+import Ternary.AsphodelThirdConflict
+import Ternary.AsphodelMiddleSide
+import Ternary.AsphodelRevealDiagonals
+import Ternary.AsphodelAngleExclusion
+import Ternary.AsphodelSwingChart
+import Ternary.AsphodelStepContainment
+import Ternary.AsphodelNeighborsConflict
+import Ternary.AsphodelMoveCharge
+import Ternary.AsphodelLiftSwap
+import Ternary.AsphodelClashLocalized
+import Ternary.AsphodelOffsetSecond
+import Ternary.AsphodelColumnSource
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.AsphodelColumn.identical`: six shared planes and three shared owner lists
+* `Ternary.AsphodelOffset.peaks`: two full 81-site multiplicity tables
+* `Ternary.AsphodelClash.localized`: two orientations or an exceptional row
+* `Ternary.AsphodelLift.both_orders`: both orders of the two resamplings
+* `Ternary.AsphodelMove.panels`: testing the orientations in the original source planes
+* `Ternary.AsphodelNeighbors.cannot`: forced gap and the union of the two slices
+* `Ternary.AsphodelStep.in_source`: even grids and exact source retention
+* `Ternary.AsphodelSwing.corner_heavy`: even line thresholds
+* `Ternary.AsphodelAngle.no_rectangle`: joint diagonal and off-diagonal cap test
+* `Ternary.AsphodelReveal.two_diagonals`: exchanging both original pair owners
+* `Ternary.AsphodelMiddle.off_centre`: product extension of actual list entries
+* `Ternary.AsphodelThird.collision`: all paired shallow corners
+* `Ternary.AsphodelDonor.twins`: all three-pair lines and source twins
+* `Ternary.AsphodelTrace.side_return`: forced occupants and return on a ternary line
+* `Ternary.AsphodelCircuit.send_either`: both opposite choices from every supply
+* `Ternary.AsphodelPassage.disjoint`: two source rows and disjoint marking lists
+* `Ternary.AsphodelOwners.force_side`: transport of four slots including duplicated destinations
+* `Ternary.AsphodelSquare.at_letter`: the two orders of coordinate replacement
+* `Ternary.AsphodelSplit.edge_sites`: the common mark at the two indicated transverse trits
+* `Ternary.AsphodelOther.other_gap`: the residual source owner in sixteen omission arrays
+* `Ternary.AsphodelBoth.complement`: the complement after one letter change
+* `Ternary.AsphodelFuse.three`: third-box exclusion in all two-slot lists
+* `Ternary.AsphodelWitness.mate`: different omissions in a full three-edge line
 * `Ternary.SorrelHashless.symmetric`: a three-point symmetric witness in a doubled partition
 * `Ternary.SorrelSliceBook.all`: every survivor against every other pair
 * `Ternary.SorrelWitnesses.distinct`: diagonal rejection on actual owners

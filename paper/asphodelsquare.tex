@@ -1,0 +1,14 @@
+\section{The four changed slots}\label{app:asphodelsquare}
+
+\begin{lemma}\label{lem:asphodelsquare}
+For distinct $i,j,k,l$ write
+$P(w,m,r)=z[i\gets a,j\gets w,k\gets m,l\gets r]$.
+This can be formed at the source $z[k\gets m]$ by
+changing $i,j,l$ only. Interchanging the last two
+assignments does not change $P$.
+\end{lemma}
+\begin{proof}
+Replacements on distinct coordinates commute. Reading back
+the $j$ coordinate gives $w$, and a repeated assignment
+on $j$ replaces the old value.
+\end{proof}

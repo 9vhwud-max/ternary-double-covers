@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18570
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18623
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3891,8 +3891,26 @@ jobs:
           grep -Fxq "'Ternary.SorrelTotals.bound' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.SorrelTwinBlock.zero' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.SorrelHamming.mem' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 22440
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 22440
+          grep -Fxq "'Ternary.AsphodelAngle.corners' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.AsphodelBoth.three_ink' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.AsphodelColumn.owner' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelColumn.identical' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelFuse.in_seats' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelMiddle.corner_clean' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelOffset.first_grid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelOffset.second_grid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelOffset.peaks' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelSquare.cross_rev' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelSquare.site_rev' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelSquare.at_source' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelSquare.at_other' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelSquare.at_letter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelStep.in_source' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelThird.shallow_rev' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelWitness.two_slots' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.AsphodelWitness.mate' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 22511
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 22511
 
   independent-checks:
     runs-on: ubuntu-latest

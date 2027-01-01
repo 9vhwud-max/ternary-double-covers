@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[重窗定位到两条三点线](Ternary/AsphodelStepPosition.lean)**：当两个同向扇形从终点保留同一个实际盒子，且三个局部费用为零时，四轴面内有重窗，甚至只需检查两个非对角上的六个位置。于是[三行不等式](Ternary/AsphodelClashLocalized.lean)的每个重窗项都能保留一个源字母。另给出[两个局部偶数表](Ternary/AsphodelColumnSource.lean)：三份覆盖者名单、六张双轴表完全相同，唯一重窗却落在不同源切片上。它们不是双覆盖。
+
 **[双覆盖者分离不再要求先后顺序](Ternary/SorrelHashlessSymmetric.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若盒数至多 $2^n$ 且 $2r+j+8\le J(\lfloor n/6\rfloor)$，可以选出超过 $2^r$ 个不同点。每点的每位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，其中超过 $j$ 个位于另外任意两位覆盖者的单元素侧集合之并以外。这两位可以来自同一个其他点，甚至可以重复。[先对照其余所有位置计费](Ternary/SorrelFaceHitTotal.lean)，再[同时删去超预算的位置](Ternary/SorrelChooseRetention.lean)。这是对高维小覆盖的必要条件，不是反例排除。
 
 **[小覆盖必有指数多个非空单元素侧标记](Ternary/SorrelCutoffMany.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若 $m\le2^n$，每当 $r+3\le J(\lfloor7n/12\rfloor)$ 时，必有至少 $2^r$ 种不同的非空单元素侧轴集合，且[亮、暗空间的额外维数](Ternary/SorrelCutoffAvoid.lean)也能显式估计。另当 $2r+j+5\le J(\lfloor n/6\rfloor)$ 时，可以[依次选出 $2^r+1$ 个不同点](Ternary/SorrelBridgeSetEscape.lean)，两位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，且在任意两位旧覆盖者的单元素侧集合之并以外都有超过 $j$ 个。这是必要条件，尚未排除小覆盖。
@@ -177,6 +179,98 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 六张双轴表也无法分辨（[附录 BHV](paper/asphodelcolumn.tex)）
+
+用[三个覆盖者列表](Ternary/AsphodelColumnCentre.lean)证明[六个双轴平面](Ternary/AsphodelColumnSource.lean)。
+
+## 两种重窗位置都有局部实例（[附录 BHU](paper/asphodeloffset.tex)）
+
+用[第一张局部表](Ternary/AsphodelOffsetFirst.lean)证明[另一张局部表](Ternary/AsphodelOffsetSecond.lean)。
+
+## 三行的源切片不等式（[附录 BHT](paper/asphodelclash.tex)）
+
+用[定向抽屉原理](Ternary/AsphodelClashThree.lean)证明[局部化不等式](Ternary/AsphodelClashLocalized.lean)。
+
+## 两种同向情形共用一份费用（[附录 BHS](paper/asphodellift.tex)）
+
+用[同序费用](Ternary/AsphodelLiftBound.lean)证明[反序不变性](Ternary/AsphodelLiftSwap.lean)。
+
+## 定向时保留真正的源（[附录 BHR](paper/asphodelmove.tex)）
+
+用[保持源的定向](Ternary/AsphodelMoveRetain.lean)证明[双切片费用](Ternary/AsphodelMoveCharge.lean)。
+
+## 不必预先统一缺口（[附录 BHQ](paper/asphodelneighbors.tex)）
+
+用[剩余字母](Ternary/AsphodelNeighborsAperture.lean)证明[两源切片冲突](Ternary/AsphodelNeighborsConflict.lean)。
+
+## 重窗定位到两条三点线（[附录 BHP](paper/asphodelstep.tex)）
+
+用[非对角重窗](Ternary/AsphodelStepPosition.lean)证明[源切片包含关系](Ternary/AsphodelStepContainment.lean)。
+
+## 由旧费用进入矩形（[附录 BHO](paper/asphodelswing.tex)）
+
+用[外侧检验](Ternary/AsphodelSwingExterior.lean)证明[偶数门槛](Ternary/AsphodelSwingChart.lean)。
+
+## 四种相遇方式逐一排除（[附录 BHN](paper/asphodelangle.tex)）
+
+用[四种选择](Ternary/AsphodelAngleChoice.lean)证明[矩形排除](Ternary/AsphodelAngleExclusion.lean)。
+
+## 两个对角上都有原覆盖者（[附录 BHM](paper/asphodelreveal.tex)）
+
+用[三盒矛盾](Ternary/AsphodelRevealClash.lean)证明[两条对角见证](Ternary/AsphodelRevealDiagonals.lean)。
+
+## 回到原始平面（[附录 BHL](paper/asphodelmiddle.tex)）
+
+用[保留的角点](Ternary/AsphodelMiddleCentre.lean)证明[伙伴盒到角点的搬运](Ternary/AsphodelMiddleSide.lean)。
+
+## 相对两角的排斥（[附录 BHK](paper/asphodelthird.tex)）
+
+用[两行换位](Ternary/AsphodelThirdReverse.lean)证明[浅角排斥](Ternary/AsphodelThirdConflict.lean)。
+
+## 两个供给者不能重叠两次（[附录 BHJ](paper/asphodeldonor.tex)）
+
+用[第三字母冲突](Ternary/AsphodelDonorContradiction.lean)证明[共同的两个位置](Ternary/AsphodelDonorTwins.lean)。
+
+## 每个字母处都有双元素侧（[附录 BHI](paper/asphodeltrace.tex)）
+
+用[四个标记的供给](Ternary/AsphodelTraceSupply.lean)证明[直线返回](Ternary/AsphodelTraceReturn.lean)。
+
+## 两个相对的去向（[附录 BHH](paper/asphodelcircuit.tex)）
+
+用[双元素侧搬运](Ternary/AsphodelCircuitMove.lean)证明[对角二选一](Ternary/AsphodelCircuitEither.lean)。
+
+## 两行的实际盒子不交（[附录 BHG](paper/asphodelpassage.tex)）
+
+用[行内坐标](Ternary/AsphodelPassageRow.lean)证明[两份供给不交](Ternary/AsphodelPassageDistinct.lean)。
+
+## 四个标记分给两个去向（[附录 BHF](paper/asphodelowners.tex)）
+
+用[不重复搬运](Ternary/AsphodelOwnersPour.lean)证明[强制双元素侧](Ternary/AsphodelOwnersSplit.lean)。
+
+## 四个槽位可以分别读写（[附录 BHE](paper/asphodelsquare.tex)）
+
+用[坐标独立替换](Ternary/AsphodelSquareDefinitions.lean)证明[从原切片读取](Ternary/AsphodelSquareMoves.lean)。
+
+## 支撑伸到同一行两处（[附录 BHD](paper/asphodelsplit.tex)）
+
+用[两条缺口](Ternary/AsphodelSplitGaps.lean)证明[同一盒标记两处](Ternary/AsphodelSplitRows.lean)。
+
+## 源点另一盒的省略色（[附录 BHC](paper/asphodelother.tex)）
+
+用[射线两端](Ternary/AsphodelOtherEnds.lean)证明[源点的另一盒](Ternary/AsphodelOtherResidual.lean)。
+
+## 移动一条线时谁留下（[附录 BHB](paper/asphodelboth.tex)）
+
+用[剩下的颜色](Ternary/AsphodelBothLetters.lean)证明[另一盒的去留](Ternary/AsphodelBothExchange.lean)。
+
+## 不依赖覆盖者的排列（[附录 BHA](paper/asphodelfuse.tex)）
+
+用[两种位置顺序](Ternary/AsphodelFuseOrder.lean)证明[第三盒排除](Ternary/AsphodelFuseThird.lean)。
+
+## 每张收据区分两个实际标记（[附录 BGZ](paper/asphodelwitness.tex)）
+
+用[两个位置](Ternary/AsphodelWitnessSlots.lean)证明[省略色不同](Ternary/AsphodelWitnessTags.lean)。
 
 ## 无顺序的双覆盖者分离（[附录 BGY](paper/sorrelhashless.tex)）
 
@@ -7551,7 +7645,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22440 个声明的公理依赖。18570 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1707 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22511 个声明的公理依赖。18623 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1723 个仅用 `propext`，21 个仅用 `Quot.sound`，826 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7578,6 +7672,52 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BHV](paper/asphodelcolumn.tex) uses [the three owner lists](Ternary/AsphodelColumnCentre.lean) to establish [the six pair planes](Ternary/AsphodelColumnSource.lean).
+
+[Appendix BHU](paper/asphodeloffset.tex) uses [the first grid](Ternary/AsphodelOffsetFirst.lean) to establish [the opposite grid](Ternary/AsphodelOffsetSecond.lean).
+
+[Appendix BHT](paper/asphodelclash.tex) uses [the orientation pigeonhole](Ternary/AsphodelClashThree.lean) to establish [the localized inequality](Ternary/AsphodelClashLocalized.lean).
+
+[Appendix BHS](paper/asphodellift.tex) uses [the common-order charge](Ternary/AsphodelLiftBound.lean) to establish [invariance under reversal](Ternary/AsphodelLiftSwap.lean).
+
+[Appendix BHR](paper/asphodelmove.tex) uses [source-preserving orientation](Ternary/AsphodelMoveRetain.lean) to establish [the two-slice cost](Ternary/AsphodelMoveCharge.lean).
+
+[Appendix BHQ](paper/asphodelneighbors.tex) uses [unused letters](Ternary/AsphodelNeighborsAperture.lean) to establish [the conflict between clear slices](Ternary/AsphodelNeighborsConflict.lean).
+
+[Appendix BHP](paper/asphodelstep.tex) uses [the off-diagonal witness](Ternary/AsphodelStepPosition.lean) to establish [containment in a source slice](Ternary/AsphodelStepContainment.lean).
+
+[Appendix BHO](paper/asphodelswing.tex) uses [the outer tests](Ternary/AsphodelSwingExterior.lean) to establish [the even threshold](Ternary/AsphodelSwingChart.lean).
+
+[Appendix BHN](paper/asphodelangle.tex) uses [the four alternatives](Ternary/AsphodelAngleChoice.lean) to establish [the rectangle exclusion](Ternary/AsphodelAngleExclusion.lean).
+
+[Appendix BHM](paper/asphodelreveal.tex) uses [the three-owner contradiction](Ternary/AsphodelRevealClash.lean) to establish [the two diagonal witnesses](Ternary/AsphodelRevealDiagonals.lean).
+
+[Appendix BHL](paper/asphodelmiddle.tex) uses [the retained corner](Ternary/AsphodelMiddleCentre.lean) to establish [partner transport](Ternary/AsphodelMiddleSide.lean).
+
+[Appendix BHK](paper/asphodelthird.tex) uses [interchange of row roles](Ternary/AsphodelThirdReverse.lean) to establish [the exclusion at a shallow corner](Ternary/AsphodelThirdConflict.lean).
+
+[Appendix BHJ](paper/asphodeldonor.tex) uses [the third-letter obstruction](Ternary/AsphodelDonorContradiction.lean) to establish [the paired positions](Ternary/AsphodelDonorTwins.lean).
+
+[Appendix BHI](paper/asphodeltrace.tex) uses [the four supplies](Ternary/AsphodelTraceSupply.lean) to establish [return on the line](Ternary/AsphodelTraceReturn.lean).
+
+[Appendix BHH](paper/asphodelcircuit.tex) uses [paired transfer](Ternary/AsphodelCircuitMove.lean) to establish [the two alternatives](Ternary/AsphodelCircuitEither.lean).
+
+[Appendix BHG](paper/asphodelpassage.tex) uses [row directions](Ternary/AsphodelPassageRow.lean) to establish [disjoint supplies](Ternary/AsphodelPassageDistinct.lean).
+
+[Appendix BHF](paper/asphodelowners.tex) uses [disjoint transfer](Ternary/AsphodelOwnersPour.lean) to establish [a required pair side](Ternary/AsphodelOwnersSplit.lean).
+
+[Appendix BHE](paper/asphodelsquare.tex) uses [the two orders of the changes](Ternary/AsphodelSquareDefinitions.lean) to establish [reading from a fixed source](Ternary/AsphodelSquareMoves.lean).
+
+[Appendix BHD](paper/asphodelsplit.tex) uses [the separate gap tests](Ternary/AsphodelSplitGaps.lean) to establish [the two transverse sites](Ternary/AsphodelSplitRows.lean).
+
+[Appendix BHC](paper/asphodelother.tex) uses [the ray endpoints](Ternary/AsphodelOtherEnds.lean) to establish [the second source owner](Ternary/AsphodelOtherResidual.lean).
+
+[Appendix BHB](paper/asphodelboth.tex) uses [the unused letter](Ternary/AsphodelBothLetters.lean) to establish [the exchange rule](Ternary/AsphodelBothExchange.lean).
+
+[Appendix BHA](paper/asphodelfuse.tex) uses [unordered membership](Ternary/AsphodelFuseOrder.lean) to establish [the third-box exclusion](Ternary/AsphodelFuseThird.lean).
+
+[Appendix BGZ](paper/asphodelwitness.tex) uses [two slots](Ternary/AsphodelWitnessSlots.lean) to establish [distinct omissions](Ternary/AsphodelWitnessTags.lean).
 
 [Appendix BGY](paper/sorrelhashless.tex) uses [selection under a joint budget](Ternary/SorrelHashlessSelect.lean) to establish [the symmetric two-owner theorem](Ternary/SorrelHashlessSymmetric.lean).
 
