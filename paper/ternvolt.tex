@@ -1,0 +1,19 @@
+\clearpage
+\section{An integer sum on the same windows}\label{app:ternvolt}
+
+We now combine two kinds of information on \emph{one} cover:
+the signs of its two owners at a point and the observation rank
+of a set of points where those signs disagree. We use the windows
+of Appendix~\ref{app:ibissettle}, with any number of stars.
+Write $T=2^n$.
+
+\begin{lemma}\label{lem:ternvolt}
+Let $I_w(f)=\sum_{x\in w} f(x)$ for a nonnegative integer
+array on $\A^n$. For any $f,g$ and $c\in\mathbb N$,
+$I_w(f+g)=I_w(f)+I_w(g)$ and $I_w(cf)=c I_w(f)$.
+\end{lemma}
+\begin{proof}
+At a fixed letter restrict both arrays. At a star add the
+three restricted sums. These operations preserve both identities,
+starting with the value at the empty word.
+\end{proof}

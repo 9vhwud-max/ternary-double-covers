@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17337
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17397
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3586,8 +3586,33 @@ jobs:
           grep -Fxq "'Ternary.SereinWord.leftZero' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.SereinWord.add' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.SereinWord.addLeft' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 20902
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20902
+          grep -Fxq "'Ternary.TernEdge.inheritProbe' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernEdge.append' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernFlux.fixed' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernFlux.free' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernFlux.product' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernFlux.regular' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernLabel.plus' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernLabel.expand' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernMeasure.blank' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernMeasure.dark' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernMeasure.empty' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernOdd.clean' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernShift.even' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernSign.perturb' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernTrace.first' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernTrace.part' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernTrace.split' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernVolt.fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernVolt.free' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernVolt.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernVolt.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernWave.branch' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TernWave.reduce' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TernWave.short' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TernWave.long' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 20987
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 20987
 
   independent-checks:
     runs-on: ubuntu-latest

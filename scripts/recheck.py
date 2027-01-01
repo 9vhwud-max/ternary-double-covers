@@ -1436,6 +1436,937 @@ def _line_grid():
         return t
     return sheets,score
 
+def terndelete():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in list(covers())[::8]:
+        D={combine(d,f) for d in set(faults(L)) for f in fields()}
+        for Q in [[]]+[[b] for b in B]+[B[8:11]]:
+            y=tuple(t%2 for t in total(Q))
+            u=8+abs(pairs(L)+2*pairs(Q)-2)
+            assert all(u<=len(L)+2*(len(Q)+rank(combine(x,y))) for x in D)
+    print("Appendix ASM: all single-box repairs of the full switched spaces of four covers")
+
+
+def ternunion():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in list(covers())[::10]:
+        for Q in ([],[(3,4)],[(2,1)],[(0,3),(3,1)]):
+            y=tuple(t%2 for t in total(Q))
+            for h,t in probes(L):
+                j=rank(combine(comp(h),y))
+                assert 8+abs(pairs(L)+2*pairs(Q)-2)<=len(L)+2*(len(Q)+j)
+    print("Appendix ASL: all visible regions of selected examples under four different repairs")
+
+
+def ternedge():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in list(covers())[::10]:
+        for Q in [[b] for b in B]+[B[:5]]:
+            A1=L+Q+Q
+            assert pairs(A1)==pairs(L)+2*pairs(Q)
+            assert all(t%2==0 for t in total(A1))
+            y=tuple(t%2 for t in total(Q))
+            z=counts(A1)
+            for d in list(set(faults(L)))[:6]:
+                assert all(t<=u for t,u in zip(read(comp(combine(d,y))),z))
+    print("Appendix ASK: padding by singleton lists and a five-box list, retaining repeats")
+
+
+def ternsign():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in covers():
+        verify(L)
+        D={combine(d,f) for d in set(faults(L)) for f in fields()}
+        assert all(8+abs(pairs(L)-2)<=len(L)+2*rank(y) for y in D)
+    print("Appendix ASJ: the complete even-field perturbation space of each example defect")
+
+
+def terneven():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in list(covers())[::7]:
+        verify(L)
+        for m in range(1<<len(L)):
+            d=comp(cut(L,m))
+            e=combine(ink(L),cut(L,m))
+            for j in range(9):
+                i,k=[i for i,b in enumerate(L) if S[b][j]]
+                a,c=m>>i&1,m>>k&1
+                assert d[j]==(a==c)
+                assert e[j]==(S[L[i]][j]*(-1)**a!=S[L[k]][j]*(-1)**c)
+    print("Appendix ASI: every independent choice of colours on five indexed example lists")
+
+
+def ternodd():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in covers():
+        verify(L)
+        H=[int(t%4==2) for t in total(L)]
+        assert tuple(H)==comp(ink(L))
+        for j,h in enumerate(H):
+            signs=[S[b][j] for b in L if S[b][j]]
+            assert h==(signs[0]==signs[1])
+    print("Appendix ASH: actual pairs of owners against the signed half sum")
+
+
+def terntrace():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for h in fields():
+        assert all(not v or 3 not in w for v,w in zip(read(h),W))
+        assert all(all(v<=u for u,v in zip(counts(L),read(h))) for L in covers())
+    print("Appendix ASG: all sixteen line-even fields on the ternary square")
+
+
+def ternlabel():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in covers():
+        verify(L)
+        C=counts(L)
+        for d in set(faults(L)):
+            assert all(v<=u for u,v in zip(C,read(comp(d))))
+    print("Appendix ASF: ordinary and signed cuts of all indexed sublists of each example")
+
+
+def terncross():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    def covers():
+        for p in product(range(3),repeat=3):
+            L=[(i+3,t) for i,b in enumerate(p) for t in (b,b+3)]
+            yield L
+        for b in A:
+            yield [(u,v) for u in (b,b+3) for v in (0,3)]*2
+        yield [(3,3),(4,4),(5,5),(3,0),(4,1),(5,2)]
+    def cut(L,m):
+        return [sum(m>>i&1 for i,b in enumerate(L) if S[b][j])%2 for j in range(9)]
+    def ink(L):
+        return [sum(S[b][j]<0 for b in L)%2 for j in range(9)]
+    def combine(a,b):
+        return tuple(x^y for x,y in zip(a,b))
+    def comp(a):return tuple(1-x for x in a)
+    def faults(L):
+        z=ink(L)
+        for m in range(2**len(L)):
+            a=cut(L,m)
+            yield comp(a)
+            yield combine(z,a)
+    def fields():
+        return [tuple((i&v).bit_count()%2 for v in V) for i in range(16)]
+    def verify(L):
+        assert all(sum(bool(S[b][j]) for b in L)==2 for j in range(9))
+    for L in covers():
+        verify(L)
+        for h,t in probes(L):
+            assert 8+abs(pairs(L)-2)<=len(L)+2*rank(comp(h))
+    print("Appendix ASE: all visible probes on thirty-one planar double covers")
+
+
+def terndrift():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    V=[sum(1<<k for k,t in enumerate(product(range(2),repeat=2)) if all(u==2 or u==v for u,v in zip(x,t))) for x in P]
+    def rank(h):
+        M={0}
+        for a,v in zip(h,V):
+            if a:M|={y^v for y in M}
+        return len(M).bit_length()-1
+    def dim(h):return 4-rank([1-x for x in h])
+    for L in even_lists():
+        for h,r in probes(L):
+            k=dim(h)
+            assert 2*k<=len(L)
+            if any(h):assert 2*k+abs(pairs(L)-2)<=len(L)
+    print("Appendix ASD: independent rank computation on all visible probes of the planar circuits")
+
+
+def terntest():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    for L in even_lists():
+        assert pairs(L)==sum(price(M[b])[1]==0 for b in L)
+        for h,r in probes(L):
+            e,o=price(r)
+            assert e<=len(L)+pairs(L) and o+pairs(L)<=len(L)
+    print("Appendix ASC: the all-pair correction with both signs")
+
+
+def ternwire():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    for L in even_lists():
+        for e in range(2):
+            b=sum(price(M[t])[e] for t in L)
+            assert all(2*price(r)[e]<=b for h,r in probes(L))
+    print("Appendix ASB: both star-parity budgets on every visible planar probe of each circuit")
+
+
+def ternmeasure():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    patterns=[(h,read(h)) for h in product(range(2),repeat=9)]
+    def probes(L):
+        c=counts(L)
+        for h,r in patterns:
+            if all(v<=u for u,v in zip(c,r)):yield h,r
+    def price(r):
+        return tuple(sum(u for w,u in zip(W,r) if w.count(3)%2==e) for e in range(2))
+    def pairs(L):return sum(min(b)>=3 for b in L)
+    for L in even_lists():
+        c=counts(L)
+        assert all(u%2==0 for u in c)
+        assert all(all(2*v<=u for u,v in zip(c,r)) for h,r in probes(L))
+    print("Appendix ASA: every visible planar probe on the test circuits, window by window")
+
+
+def ternshift():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    def even_lists():
+        for b in B:yield [b,b]
+        for i in range(2):
+            for c in range(6):
+                for p in product(range(2),repeat=3):
+                    if sum(p)%2:
+                        yield [(j+3*t,c) if i==0 else (c,j+3*t) for j,t in enumerate(p)]
+    def total(L):return [sum(S[b][j] for b in L) for j in range(9)]
+    def counts(L):return [sum(M[b][k] for b in L) for k in range(16)]
+    for L in even_lists():
+        z=total(L)
+        assert all(t%2==0 for t in z)
+        assert all(u<=v for u,v in zip(read([t//2 for t in z]),counts(L)))
+    print("Appendix ARZ: signed half sums of doubletons and planar three-box circuits")
+
+
+def ternflux():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    for b in B:
+        for j,t in enumerate(R):
+            u=sum(S[b][i] for i in t)
+            assert abs(u)==M[b][j]
+    print("Appendix ARY: the absolute signed sum and the mark on every planar box and window")
+
+
+def ternwave():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    for b in B:
+        assert [int(hit(b,x)) for x in P]==[t%2 for t in S[b]]
+        assert all(t in (-1,0,1) for t in S[b])
+    print("Appendix ARX: all signed indicators of the thirty-six planar boxes")
+
+
+def ternphase():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    for h in product(range(2),repeat=9):
+        for k in (1,2,5):
+            a=[k*(v+2*i) for i,v in enumerate(h)]
+            assert [sum(a[j] for j in t)%(2*k) for t in R]==[k*u for u in read(h)]
+    print("Appendix ARW: three moduli and every planar binary layer")
+
+
+def ternvolt():
+    from itertools import product
+    from math import prod
+    A=range(3)
+    P=list(product(A,repeat=2))
+    W=list(product(range(4),repeat=2))
+    B=list(product(range(6),repeat=2))
+    def match(w,x):return all(i==3 or i==j for i,j in zip(w,x))
+    def hit(b,x):return all((i%3==j)==(i<3) for i,j in zip(b,x))
+    def wave(b,x):return int(hit(b,x))*(-1)**sum(i>=3 and j==(i+2)%3 for i,j in zip(b,x))
+    R=[[j for j,x in enumerate(P) if match(w,x)] for w in W]
+    def read(h):return [sum(h[j] for j in r)%2 for r in R]
+    def line(b):return [wave(b,x) for x in P]
+    S={b:line(b) for b in B}
+    M={b:read(S[b]) for b in B}
+    for b in B:
+        for c in B:
+            for t in R:
+                assert sum(S[b][j]+3*S[c][j] for j in t)==sum(S[b][j] for j in t)+3*sum(S[c][j] for j in t)
+    print("Appendix ARV: all ordered pairs of planar boxes and all sixteen windows")
+
+
 def sereinlink():
     from itertools import product
     def dot(x,y):return (x&y).bit_count()%2
@@ -25953,6 +26884,24 @@ if __name__ == "__main__":
     sereingood()
     sereintrap()
     sereinlink()
+    ternvolt()
+    ternphase()
+    ternwave()
+    ternflux()
+    ternshift()
+    ternmeasure()
+    ternwire()
+    terntest()
+    terndrift()
+    terncross()
+    ternlabel()
+    terntrace()
+    ternodd()
+    terneven()
+    ternsign()
+    ternedge()
+    ternunion()
+    terndelete()
     linnet()
     kestrel()
     sora()

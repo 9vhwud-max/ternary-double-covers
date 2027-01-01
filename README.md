@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[实际覆盖者的双重缺陷补偿](Ternary/TernDeleteThreshold.lean)**：对任意精确双覆盖，把各次出现分成两色，记录两位覆盖者同色的点。也可以对每个盒子逐轴交替赋号，任意翻转整盒符号，记录两位覆盖者异号的点。[两种缺陷](Ternary/TernEvenOwners.lean)均可免费异或一个线偶函数。若 $q$ 个任意盒的奇覆盖区能修复剩余缺陷，例外区域的观测秩为 $r$，必有 $2\cdot 2^n+|a+2b-2|\le m+2(q+r)$；$a,b$ 分别计原覆盖和修复中的全双元素侧盒。依据是[所有可见区域的支撑维数界](Ternary/TernDriftCombine.lean)。只需一次足够便宜的修复即可推出原下界；尚未证明必然存在。
+
 **[偶网格上的满线比例障碍提高到 0.3145668](Ternary/SereinLinkPressure.lean)**：每个宽度 $u=n+1$ 上，都能构造全双元素侧盒的偶重网格，总重 $0<M\le 2\cdot3^u$，三点重数都恰为二的线有 $F$ 条，且 $6F\ge0.3145668\,uM$。对标签表逐行施加交替型的正交约束，[精确计数会破坏投影独立性的行](Ternary/SereinTailCollisions.lean)，使[全部方向共同的通过率](Ternary/SereinOrthProduct.lean)比独立列的乘积界多一个分母修正。[同一张表的每个标签类都保留全部通过的线](Ternary/SereinComboBook.lean)。这是偶重网格定价的限制，**不是**原猜想的反例。
 
 **[奇覆盖区的独立代表点与抗删除定理](Ternary/IbisSupportTransversal.lean)**：任取一个盒族，再取覆盖次数为奇数的点所成区域的任意子集 $X$。支撑在 $X$ 上的线偶函数空间有一组点观测基，基中各点都在 $X$ 内并由不同盒子提供。全双元素侧盒的出现次数不等于一时，[任删一个盒子后仍能为原空间选出这样的基](Ternary/IbisGainUnit.lean)。一般删除预算有[充要判据](Ternary/IbisBalanceWorst.lean)。对于精确双覆盖，能选出全域观测基[等价于每个子列表双重区的支撑维数不超过子列表长度](Ternary/IbisGoalDouble.lean)。最后这个条件仍未在任意混合盒族中证明。
@@ -143,6 +145,78 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两种缺陷的统一补偿门槛（[附录 ASM](paper/terndelete.tex)）
+
+对同一个实际双覆盖，[同时允许切换盒子、加入任意线偶函数、使用任意修复盒和保留低秩例外](Ternary/TernDeleteCost.lean)。若修复盒数加例外秩不超过 $2^{n-1}$，[原下界就成立](Ternary/TernDeleteThreshold.lean)。没有证明这样的选择总存在。
+
+## 修复盒与观测联合付费（[附录 ASL](paper/ternunion.tex)）
+
+[补入修复盒后仍保留绝对值修正](Ternary/TernUnionAllowance.lean)。[补偿总价](Ternary/TernUnionRanks.lean)只按修复盒个数和例外区域的秩计算。
+
+## 任意修复盒（[附录 ASK](paper/ternedge.tex)）
+
+[把修复列表加两遍](Ternary/TernEdgeMask.lean)，保留原本的偶重性。此时也[允许异或该列表的奇覆盖区](Ternary/TernEdgeAllow.lean)。
+
+## 扰动之后的观测秩（[附录 ASJ](paper/ternsign.tex)）
+
+任意着色的缺陷与[任意线偶函数之差](Ternary/TernSignPerturb.lean)若只在 $Y$ 内非零，则[必须满足](Ternary/TernSignObstruction.lean) $m+2r(Y)\ge2T+|a-2|$。
+
+## 普通缺陷和符号缺陷（[附录 ASI](paper/terneven.tex)）
+
+[普通缺陷指同色，符号缺陷指反号](Ternary/TernEvenDisagree.lean)。二者都[按实际出现次数计算](Ternary/TernEvenOwners.lean)，不合并重复盒。
+
+## 两位实际覆盖者的符号（[附录 ASH](paper/ternodd.tex)）
+
+[负号只能来自命中该点的盒子](Ternary/TernOddNegative.lean)。双覆盖的[符号半和恰好记录两位覆盖者是否同号](Ternary/TernOddSum.lean)。
+
+## 免费的线偶修正（[附录 ASG](paper/terntrace.tex)）
+
+[固定坐标后仍保持线偶性](Ternary/TernTraceLines.lean)，有星号的窗口全部读零。精确双覆盖中[任意线偶函数都可免费加入探针](Ternary/TernTracePhysical.lean)。
+
+## 同一覆盖上的两种切换（[附录 ASF](paper/ternlabel.tex)）
+
+利用[可见区域的线性](Ternary/TernLabelAdd.lean)，可[任意选择一部分出现项](Ternary/TernLabelSwitch.lean)，同时处理普通着色和带符号着色。
+
+## 例外集定价（[附录 ASE](paper/terncross.tex)）
+
+[空探针也满足修正界](Ternary/TernCrossSmall.lean)。可见探针在 $Y$ 外恒为一时，[只按 $Y$ 的观测秩付费](Ternary/TernCrossRepair.lean)。
+
+## 可见区域的支撑维数（[附录 ASD](paper/terndrift.tex)）
+
+设 $a$ 为全双元素侧盒数。对任意非空可见区域 $X$，[两类窗口的联合预算](Ternary/TernDriftBound.lean)给出[严格修正](Ternary/TernDriftCombine.lean) $2k(X)+|a-2|\le m$。
+
+## 全双元素侧盒的两笔账（[附录 ASC](paper/terntest.tex)）
+
+[全双元素侧盒](Ternary/TernTestPair.lean)在奇星窗口上不产生标记。于是[两个预算](Ternary/TernTestBooks.lean)分别多出和少去相同的修正项。
+
+## 按星号奇偶分别计价（[附录 ASB](paper/ternwire.tex)）
+
+先[分开两类窗口](Ternary/TernWireRows.lean)，再[按实际出现次数累加费用](Ternary/TernWireBudget.lean)。
+
+## 每次读一要有两个标记（[附录 ASA](paper/ternmeasure.tex)）
+
+[逐窗标记总数为偶数](Ternary/TernMeasureCount.lean)。任何可见区域在这个窗口读出一时，[标记至少有两个](Ternary/TernMeasurePay.lean)。
+
+## 偶重族的半和（[附录 ARZ](paper/ternshift.tex)）
+
+[总符号和模四为二的点](Ternary/TernShiftSum.lean)组成一个区域。它在[无盒标记的窗口](Ternary/TernShiftRegion.lean)中总有偶数个点。
+
+## 未标记盒的消去（[附录 ARY](paper/ternflux.tex)）
+
+[按轴分解窗口和](Ternary/TernFluxFactor.lean)，未标记时[必被四整除](Ternary/TernFluxSilence.lean)，不只是偶数。
+
+## 逐盒定向（[附录 ARX](paper/ternwave.tex)）
+
+[每个双元素侧两端取异号](Ternary/TernWaveSides.lean)，[相乘后模二](Ternary/TernWaveBox.lean)还原该盒的指示函数。不再要求一条坐标上缺少某一种侧。
+
+## 半模数的二进制层（[附录 ARW](paper/ternphase.tex)）
+
+[两个半模数相消](Ternary/TernPhaseBit.lean)，所以[先逐点取位再读窗口](Ternary/TernPhaseWindow.lean)和先求和再取位一致。
+
+## 窗口上的整数和（[附录 ARV](paper/ternvolt.tex)）
+
+用[原有窗口](Ternary/TernVoltIntegral.lean)同时计算整数权与二进制支撑；[求和与倍乘](Ternary/TernVoltLinear.lean)均可交换次序。
 
 ## 偶网格满线压力的更强障碍（[附录 ARU](paper/sereinlink.tex)）
 
@@ -5941,7 +6015,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20902 个声明的公理依赖。17337 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，894 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1585 个仅用 `propext`，17 个仅用 `Quot.sound`，790 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 20987 个声明的公理依赖。17397 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，905 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1598 个仅用 `propext`，17 个仅用 `Quot.sound`，791 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -5968,6 +6042,42 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix ASM](paper/terndelete.tex) prices [both types of errors after free perturbations](Ternary/TernDeleteCost.lean) and [gives the simultaneous threshold](Ternary/TernDeleteThreshold.lean).
+
+[Appendix ASL](paper/ternunion.tex) extends [the empty-region estimate](Ternary/TernUnionAllowance.lean) to [the full repair inequality](Ternary/TernUnionRanks.lean).
+
+[Appendix ASK](paper/ternedge.tex) allows [arbitrary doubled boxes](Ternary/TernEdgeMask.lean) to [pay for another binary correction](Ternary/TernEdgeAllow.lean).
+
+[Appendix ASJ](paper/ternsign.tex) combines [a defect with any line-even perturbation](Ternary/TernSignPerturb.lean) and [forces a rank cost on the remaining errors](Ternary/TernSignObstruction.lean).
+
+[Appendix ASI](paper/terneven.tex) defines [both defect patterns](Ternary/TernEvenDisagree.lean) and [checks their actual incidence tests](Ternary/TernEvenOwners.lean).
+
+[Appendix ASH](paper/ternodd.tex) recognizes [negative incidences](Ternary/TernOddNegative.lean) and [extracts owner agreement](Ternary/TernOddSum.lean).
+
+[Appendix ASG](paper/terntrace.tex) checks [line parity after restriction](Ternary/TernTraceLines.lean) and [visibility of all line-even fields](Ternary/TernTracePhysical.lean).
+
+[Appendix ASF](paper/ternlabel.tex) uses [closure of the probes](Ternary/TernLabelAdd.lean) to allow [all occurrence switches](Ternary/TernLabelSwitch.lean).
+
+[Appendix ASE](paper/terncross.tex) handles [an empty probe](Ternary/TernCrossSmall.lean) and prices [an arbitrary exception region](Ternary/TernCrossRepair.lean).
+
+[Appendix ASD](paper/terndrift.tex) turns [the two weights into dimension bounds](Ternary/TernDriftBound.lean) and takes [the sharper correction](Ternary/TernDriftCombine.lean).
+
+[Appendix ASC](paper/terntest.tex) identifies [the all-pair terms](Ternary/TernTestPair.lean) and [computes their opposite corrections](Ternary/TernTestBooks.lean).
+
+[Appendix ASB](paper/ternwire.tex) separates [the rows by star parity](Ternary/TernWireRows.lean) before [summing occurrence costs](Ternary/TernWireBudget.lean).
+
+[Appendix ASA](paper/ternmeasure.tex) relates [the parity of the mark count](Ternary/TernMeasureCount.lean) to [the two-mark tariff](Ternary/TernMeasurePay.lean).
+
+[Appendix ARZ](paper/ternshift.tex) forms [the signed half sum](Ternary/TernShiftSum.lean) and proves [its support is visible](Ternary/TernShiftRegion.lean).
+
+[Appendix ARY](paper/ternflux.tex) factors [a single window sum](Ternary/TernFluxFactor.lean) to prove [vanishing modulo four off the marks](Ternary/TernFluxSilence.lean).
+
+[Appendix ARX](paper/ternwave.tex) chooses [an orientation on each side](Ternary/TernWaveSides.lean) and [multiplies the signed indicators](Ternary/TernWaveBox.lean).
+
+[Appendix ARW](paper/ternphase.tex) checks [addition at half the modulus](Ternary/TernPhaseBit.lean) and [commutation with a window read](Ternary/TernPhaseWindow.lean).
+
+[Appendix ARV](paper/ternvolt.tex) defines [integer window sums](Ternary/TernVoltIntegral.lean) and proves [the two linearity identities](Ternary/TernVoltLinear.lean).
 
 [Appendix ARU](paper/sereinlink.tex) passes from [triangles in every class](Ternary/SereinLinkClasses.lean) to [the uniform pressure obstruction in one light class](Ternary/SereinLinkPressure.lean).
 

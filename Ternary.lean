@@ -1235,10 +1235,46 @@ import Ternary.SereinComboBook
 import Ternary.SereinGoodTail
 import Ternary.SereinTrapFraction
 import Ternary.SereinLinkPressure
+import Ternary.TernVoltLinear
+import Ternary.TernPhaseWindow
+import Ternary.TernWaveBox
+import Ternary.TernFluxSilence
+import Ternary.TernShiftRegion
+import Ternary.TernMeasurePay
+import Ternary.TernWireBudget
+import Ternary.TernTestBooks
+import Ternary.TernDriftCombine
+import Ternary.TernCrossRepair
+import Ternary.TernLabelSwitch
+import Ternary.TernTracePhysical
+import Ternary.TernOddSum
+import Ternary.TernEvenOwners
+import Ternary.TernSignObstruction
+import Ternary.TernEdgeAllow
+import Ternary.TernUnionRanks
+import Ternary.TernDeleteThreshold
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TernDelete.fails`: all single-box repairs of the full switched spaces of four covers
+* `Ternary.TernUnion.exception`: all visible regions of selected examples under four different repairs
+* `Ternary.TernEdge.permit`: padding by singleton lists and a five-box list, retaining repeats
+* `Ternary.TernSign.obstruction`: the complete even-field perturbation space of each example defect
+* `Ternary.TernEven.signed`: every independent choice of colours on five indexed example lists
+* `Ternary.TernOdd.exactSum`: actual pairs of owners against the signed half sum
+* `Ternary.TernTrace.anyField`: all sixteen line-even fields on the ternary square
+* `Ternary.TernLabel.perm`: ordinary and signed cuts of all indexed sublists of each example
+* `Ternary.TernCross.threshold`: all visible probes on thirty-one planar double covers
+* `Ternary.TernDrift.feedback`: independent rank computation on all visible probes of the planar circuits
+* `Ternary.TernTest.parity`: the all-pair correction with both signs
+* `Ternary.TernWire.chargeBound`: both star-parity budgets on every visible planar probe of each circuit
+* `Ternary.TernMeasure.twice`: every visible planar probe on the test circuits, window by window
+* `Ternary.TernShift.visible`: signed half sums of doubletons and planar three-box circuits
+* `Ternary.TernFlux.unmarked`: the absolute signed sum and the mark on every planar box and window
+* `Ternary.TernWave.lifted`: all signed indicators of the thirty-six planar boxes
+* `Ternary.TernPhase.halfLift`: three moduli and every planar binary layer
+* `Ternary.TernVolt.zero`: all ordered pairs of planar boxes and all sixteen windows
 * `Ternary.SereinLink.pressure`: full incidence and pressure in a smallest actual label class
 * `Ternary.SereinTrap.fraction`: strict rational bracketing of the discounted eleven-factor price
 * `Ternary.SereinGood.weaken`: exact rational comparisons through 80 factors

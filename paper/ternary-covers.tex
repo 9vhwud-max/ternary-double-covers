@@ -295,6 +295,14 @@ $6F\ge0.3145668\,uM$ on an even grid with mass at
 most $2\cdot3^u$ (Theorem~\ref{thm:sereinlink}).
 Orthogonal row extensions improve the independent-column
 bound in Theorem~\ref{th:lapwing}.
+\par\noindent\textbf{Defects of actual pairs.}
+Colour occurrences with two colours, or reverse a choice of
+alternating box signs. In either problem, after any free
+line-even change, suppose $q$ boxes repair the defect by parity
+except on a region of observation rank $r$.
+Then $2T+|a+2b-2|\le m+2(q+r)$, where $T=2^n$ and $a,b$ count
+all-pair occurrences in the cover and repair, respectively
+(Theorem~\ref{thm:terndelete}).
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2790,6 +2798,24 @@ Appendix~\ref{app:sereincombo} transfers the frame score to a table and guarante
 Appendix~\ref{app:sereingood} bounds the next factor and propagates a discounted product estimate.
 Appendix~\ref{app:sereintrap} checks eleven factors by integer arithmetic and removes the denominators.
 Appendix~\ref{app:sereinlink} passes from triangles in every class to the uniform pressure obstruction in one light class.
+Appendix~\ref{app:ternvolt} defines integer window sums and proves the two linearity identities.
+Appendix~\ref{app:ternphase} checks addition at half the modulus and commutation with a window read.
+Appendix~\ref{app:ternwave} chooses an orientation on each side and multiplies the signed indicators.
+Appendix~\ref{app:ternflux} factors a single window sum to prove vanishing modulo four off the marks.
+Appendix~\ref{app:ternshift} forms the signed half sum and proves its support is visible.
+Appendix~\ref{app:ternmeasure} relates the parity of the mark count to the two-mark tariff.
+Appendix~\ref{app:ternwire} separates the rows by star parity before summing occurrence costs.
+Appendix~\ref{app:terntest} identifies the all-pair terms and computes their opposite corrections.
+Appendix~\ref{app:terndrift} turns the two weights into dimension bounds and takes the sharper correction.
+Appendix~\ref{app:terncross} handles an empty probe and prices an arbitrary exception region.
+Appendix~\ref{app:ternlabel} uses closure of the probes to allow all occurrence switches.
+Appendix~\ref{app:terntrace} checks line parity after restriction and visibility of all line-even fields.
+Appendix~\ref{app:ternodd} recognizes negative incidences and extracts owner agreement.
+Appendix~\ref{app:terneven} defines both defect patterns and checks their actual incidence tests.
+Appendix~\ref{app:ternsign} combines a defect with any line-even perturbation and forces a rank cost on the remaining errors.
+Appendix~\ref{app:ternedge} allows arbitrary doubled boxes to pay for another binary correction.
+Appendix~\ref{app:ternunion} extends the empty-region estimate to the full repair inequality.
+Appendix~\ref{app:terndelete} prices both types of errors after free perturbations and gives the simultaneous threshold.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3619,5 +3645,26 @@ Appendix~\ref{app:sereinlink} passes from triangles in every class to the unifor
 \input{sereingood.tex}
 \input{sereintrap.tex}
 \input{sereinlink.tex}
+\input{ternvolt.tex}
+\input{ternphase.tex}
+\input{ternwave.tex}
+\input{ternflux.tex}
+\input{ternshift.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AS\Alph{section}}
+\renewcommand{\theHsection}{extAS.\arabic{section}}
+\input{ternmeasure.tex}
+\input{ternwire.tex}
+\input{terntest.tex}
+\input{terndrift.tex}
+\input{terncross.tex}
+\input{ternlabel.tex}
+\input{terntrace.tex}
+\input{ternodd.tex}
+\input{terneven.tex}
+\input{ternsign.tex}
+\input{ternedge.tex}
+\input{ternunion.tex}
+\input{terndelete.tex}
 \input{verification.tex}
 \end{document}
