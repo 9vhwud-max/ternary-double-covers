@@ -91,6 +91,16 @@ separated list of $M$ occurrences is
 selection of actual boxes admitting the common map of
 Theorem~\ref{thm:sorrelenvelope}. It bounds the selected
 part, not the size of a full double cover from below.
+In every face, sparse singleton incidences have an
+exponential tail (Theorem~\ref{thm:sorrelslice}). For
+$J(k)=\lfloor k/43200000000\rfloor$, prescribe any $r$
+unrestricted directions and put $k=n-r$. If
+$24r\le41m$ and $j+m+2\le J(k)$, one can fix the other
+$k$ trits so that every box meeting the resulting section
+has more than $j$ singleton sides in total
+(Theorem~\ref{thm:sorrelfamily}). The joint version
+(Theorem~\ref{thm:sorreljoint}) uses one common word
+to fix many sections.
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3205,6 +3215,44 @@ Appendix~\ref{app:sorrelrangesum} uses strictness of the cubic comparison to est
 Appendix~\ref{app:sorrelproductsum} uses the cubic comparison on the actual list to establish strict exclusion throughout the block interval.
 Appendix~\ref{app:sorrelsignals} uses the short-length comparison to establish the all-length estimate.
 Appendix~\ref{app:sorrelenvelope} uses the common-map formulation to establish the thin-family specialization.
+Appendix~\ref{app:sorrelsharp} uses the three deletions to establish integer rounding at length two.
+Appendix~\ref{app:sorrelradius} uses the restriction induction to establish a uniform fractional gap.
+Appendix~\ref{app:sorrelstep} uses a one-sided power estimate to establish the range through eight blocks.
+Appendix~\ref{app:sorrelbalance} uses the comparison at eight blocks to establish a bound through the last partial block.
+Appendix~\ref{app:sorreltail} uses the exponential bound beyond one axis to establish an exception only at one axis.
+Appendix~\ref{app:sorrelerror} uses the face predicate to establish an explicit map on missing-letter words.
+Appendix~\ref{app:sorrelcount} uses the indexed selection to establish separation on the selected positions.
+Appendix~\ref{app:sorrelupper} uses two finite estimates for each face to establish the indicator formulation on the original list.
+Appendix~\ref{app:sorrelband} uses a four-term positive functional to establish iteration over the axes.
+Appendix~\ref{app:sorrelgate} uses linearity of the iterated functional to establish exchange with an occurrence sum.
+Appendix~\ref{app:sorrelscale} uses the local factor to establish the full weighted generating function.
+Appendix~\ref{app:sorreltotal} uses the two side prices to establish the actual box contribution.
+Appendix~\ref{app:sorrelconstant} uses the aggregate across actual boxes to establish a single product bound for heterogeneous fees.
+Appendix~\ref{app:sorrelcontrol} uses the exceptional coefficient to establish a second bound without a global loss.
+Appendix~\ref{app:sorrelaccumulate} uses the tilted four-symbol weights to establish the common product scale.
+Appendix~\ref{app:sorrelunion} uses face volume and singleton count to establish the monomial of each occurrence.
+Appendix~\ref{app:sorrelgeneral} uses identification of the face moment to establish the tilted incidence inequality.
+Appendix~\ref{app:sorreluniversal} uses the first two recursion equations to establish the closed contribution.
+Appendix~\ref{app:sorreldimension} uses the explicit one-axis coefficient to establish the corrected face moment.
+Appendix~\ref{app:sorrelopener} uses a halving block to establish the full integer discount.
+Appendix~\ref{app:sorrelfloor} uses normalization at one half to establish the low-count indicator.
+Appendix~\ref{app:sorrelvolume} uses the truncated volume sum to establish an incidence tail estimate.
+Appendix~\ref{app:sorrelslice} uses the denominator-free inequality to establish strictly fewer low incidences than points.
+Appendix~\ref{app:sorrelprofile} uses positive normalized averaging to establish interchange with a finite list.
+Appendix~\ref{app:sorrelvisual} uses the common filling map to establish the exact face average.
+Appendix~\ref{app:sorrelextreme} uses the sparse owner observable to establish its expectation.
+Appendix~\ref{app:sorrelcore} uses a point below threshold to establish exclusion of every low occurrence.
+Appendix~\ref{app:sorrelsparse} uses the price of one face to establish joint avoidance with a common underlying word.
+Appendix~\ref{app:sorrelextend} uses the individual budget to establish the exponential family size.
+Appendix~\ref{app:sorrelrank} uses the two complementary sets of coordinates to establish the necessary membership tests.
+Appendix~\ref{app:sorrelforce} uses the projected size to establish the exact passing probability.
+Appendix~\ref{app:sorrelbranch} uses the mixed plan to establish its product of local costs.
+Appendix~\ref{app:sorrelmajority} uses the two local weights to establish a projected occurrence sum.
+Appendix~\ref{app:sorrellower} uses normalization by sampled size to establish a projected exponential moment.
+Appendix~\ref{app:sorrelrangeend} uses the cost of a single offending occurrence to establish a simultaneous conclusion on the entire section.
+Appendix~\ref{app:sorrelpowers} uses power comparison at exponent forty-one to establish an integer feasibility test.
+Appendix~\ref{app:sorrelfamily} uses the full-section estimate to establish a bound on just the fixed directions.
+Appendix~\ref{app:sorreljoint} uses the cost of one entire section to establish a common word protecting all selected sections.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4397,5 +4445,46 @@ Appendix~\ref{app:sorrelenvelope} uses the common-map formulation to establish t
 \input{sorrelproductsum.tex}
 \input{sorrelsignals.tex}
 \input{sorrelenvelope.tex}
+\input{sorrelsharp.tex}
+\input{sorrelradius.tex}
+\input{sorrelstep.tex}
+\input{sorrelbalance.tex}
+\input{sorreltail.tex}
+\input{sorrelerror.tex}
+\input{sorrelcount.tex}
+\input{sorrelupper.tex}
+\input{sorrelband.tex}
+\input{sorrelgate.tex}
+\input{sorrelscale.tex}
+\input{sorreltotal.tex}
+\input{sorrelconstant.tex}
+\input{sorrelcontrol.tex}
+\input{sorrelaccumulate.tex}
+\input{sorrelunion.tex}
+\input{sorrelgeneral.tex}
+\input{sorreluniversal.tex}
+\input{sorreldimension.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BF\Alph{section}}
+\renewcommand{\theHsection}{extBF.\arabic{section}}
+\input{sorrelopener.tex}
+\input{sorrelfloor.tex}
+\input{sorrelvolume.tex}
+\input{sorrelslice.tex}
+\input{sorrelprofile.tex}
+\input{sorrelvisual.tex}
+\input{sorrelextreme.tex}
+\input{sorrelcore.tex}
+\input{sorrelsparse.tex}
+\input{sorrelextend.tex}
+\input{sorrelrank.tex}
+\input{sorrelforce.tex}
+\input{sorrelbranch.tex}
+\input{sorrelmajority.tex}
+\input{sorrellower.tex}
+\input{sorrelrangeend.tex}
+\input{sorrelpowers.tex}
+\input{sorrelfamily.tex}
+\input{sorreljoint.tex}
 \input{verification.tex}
 \end{document}

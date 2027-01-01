@@ -1436,6 +1436,1420 @@ def _line_grid():
         return t
     return sheets,score
 
+def sorreljoint():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for p in points(2):
+            U=sum(visits(x,p,C) for x in faces(2))
+            assert U==sum(2**sing(b,(3,3))*F(1,4)**single(b)*sum(seen(x,p,b) for x in faces(2)) for b in C)
+    for r in range(12):
+        assert 2**r*F(2,2**(2*r+2))*bulk**r<leak
+    print("Appendix BFS: overlap of projected tests and the aggregate budget")
+
+
+def sorrelfamily():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,b in product(faces(2),C):
+            assert single(b)<=sing(b,x)+2-x.count(3)
+    for r in range(36):
+        m=(24*r+40)//41
+        assert 2*2**r*bulk**r<leak*2**(r+m+2)
+    print("Appendix BFR: the additional cutoff for counting only fixed directions")
+
+
+def sorrelpowers():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    assert bulk**41<=2**24
+    for r in range(85):
+        m=(24*r+40)//41
+        assert bulk**r<=2**m and 2*bulk**r<leak*2**(m+2)
+    print("Appendix BFQ: integer interpolation through two full batches")
+
+
+def sorrelrangeend():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,p,j in product(faces(2),points(2),range(3)):
+            if 2**j*visits(x,p,C)<1:
+                assert all(single(b)>j for b in C for z in points(2) if hit(b,fill(x,p,z)))
+    print("Appendix BFP: every completion of each low-cost projected word")
+
+
+def sorrellower():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x in faces(2):
+            k=x.count(3)
+            assert leak*mean(lambda p:visits(x,p,C))<=2*bulk**(2-k)*bridge(F(1,2))**k
+    print("Appendix BFO: the projected moment with the exact unrounded factor")
+
+
+def sorrelmajority():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x in faces(2):
+            u=sum(extent(x,b)*F(1,2)**single(b) for b in C)
+            assert u==3**x.count(3)*mean(lambda p:visits(x,p,C))
+    print("Appendix BFN: the exact expectation and projected sum")
+
+
+def sorrelbranch():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    for x in faces(3):
+        k=x.count(3)
+        v=prod(bulk+shrink*(a==3) for a in x)
+        assert v==(3*bridge(F(1,2)))**k*bulk**(3-k)
+    print("Appendix BFM: the mixed plan on all three-coordinate patterns")
+
+
+def sorrelforce():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,b in product(faces(2),C):
+            assert 3**x.count(3)*mean(lambda p: seen(x,p,b))==extent(x,b)
+    print("Appendix BFL: projected volume versus sampled membership")
+
+
+def sorrelrank():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,y,b in product(faces(2),points(2),C):
+            assert seen(x,y,b)==any(hit(b,fill(x,y,z)) for z in points(2))
+    print("Appendix BFK: the section test against all trit completions")
+
+
+def sorrelextend():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    for r,j in product(range(11),range(6)):
+        assert 2**r*F(2**(j+1),2**(j+r+2))<leak
+    print("Appendix BFJ: the limiting cost for a full family of tests")
+
+
+def sorrelsparse():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x in faces(2):
+            move=lambda p:(p[1],(1+p[0])%3)
+            assert mean(lambda p:bad(C,x,p,1))==mean(lambda p:bad(C,x,move(p),1))
+    for j in range(12): assert F(2**(1+j),2**(2+j))<leak
+    print("Appendix BFI: a nontrivial trit permutation and the budget boundary")
+
+
+def sorrelcore():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,j,p in product(faces(2),range(3),points(2)):
+            if bad(C,x,p,j)<1: assert all(sing(b,x)>j for b in C if hit(b,patch(x,p)))
+    print("Appendix BFH: individual owner requirements at each safe point")
+
+
+def sorrelextreme():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,j in product(faces(2),range(3)):
+            assert 3**x.count(3)*mean(lambda p:bad(C,x,p,j))==tail(C,x,j)
+    print("Appendix BFG: the expectation of the sparse owner count")
+
+
+def sorrelvisual():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,b in product(faces(2),C):
+            assert 3**x.count(3)*mean(lambda p: hit(b,patch(x,p)))==vol(b,x)
+    print("Appendix BFF: ambient averages with different fixed trits")
+
+
+def sorrelprofile():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        assert mean(lambda p: sum(hit(b,p) for b in C))==sum(mean(lambda p:hit(b,p)) for b in C)==2
+    print("Appendix BFE: interchanging the two-owner count with trit averaging")
+
+
+def sorrelslice():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    assert 21599999999*4>43200000000
+    for C in tests():
+        for x,j in product(faces(2),range(3)):
+            k=x.count(3)
+            assert 21599999999*2**(k//D)*tail(C,x,j)<=43200000000*2**j*3**k
+    print("Appendix BFD: the integral comparison on every face")
+
+
+def sorrelvolume():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for C in tests():
+        for x,j in product(faces(2),range(3)):
+            k=x.count(3)
+            assert leak*2**(k//D)*tail(C,x,j)<=2**(j+1)*3**k
+            assert tail(C,x,j)==sum(bad(C,x,p,j) for p in set(patch(x,q) for q in points(2)))
+    print("Appendix BFC: the low tail via volumes and direct incidence counting")
+
+
+def sorrelfloor():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def seen(x,p,b): return all(a!=3 or c in s for a,c,s in zip(x,p,b))
+    def extent(x,b): return prod(len(s) for a,s in zip(x,b) if a==3)
+    def fill(x,p,z): return tuple(i if a==3 else j for a,i,j in zip(x,p,z))
+    def single(b): return sum(len(s)==1 for s in b)
+    def visits(x,p,C): return sum(F(1,2)**single(b) for b in C if seen(x,p,b))
+    def bad(C,x,p,j): return sum(hit(b,patch(x,p)) and sing(b,x)<=j for b in C)
+    def tail(C,x,j): return sum(vol(b,x) for b in C if sing(b,x)<=j)
+    def mean(f): return F(sum(f(p) for p in points(2)),9)
+    for j,s in product(range(12),repeat=2):
+        assert (s<=j)<=2**j*F(1,2)**s
+    for C in tests():
+        for x in faces(2):
+            k=x.count(3)
+            assert leak*2**(k//D)*sum(vol(b,x)*F(1,2)**sing(b,x) for b in C)<=2*3**k
+    print("Appendix BFB: truncation and the normalized incidence moment")
+
+
+def sorrelopener():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    s=bridge(F(1,2))
+    assert D*(1-s)==1 and D*(1/s-1)>=1
+    for d in range(2,17): assert (1-F(1,d))**d<=F(1,2)
+    print("Appendix BFA: the reciprocal comparison and small analogues of one halving block")
+
+
+def sorreldimension():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for x,z in product(faces(2),[F(j,5) for j in range(6)]):
+        k=x.count(3)
+        U=k*2*(1-z)*(3*z)**max(k-1,0)
+        assert lone(plan(x,z))==U
+        for C in tests(): assert mass(C,x,z)<=2*(3*bridge(z))**k+3*(1-leak)*U
+    print("Appendix BEZ: the correction formula including zero free axes")
+
+
+def sorreluniversal():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for x,z in product(faces(2),[F(0),F(1,2),F(1)]):
+        W=plan(x,z)
+        assert prod(sum(p[:3]) for p in W)==(3*z)**x.count(3)
+        p,q=W
+        assert lone(W)==p[3]*sum(q[:3])+sum(p[:3])*q[3]
+    print("Appendix BEY: constant and first-degree terms of the plan")
+
+
+def sorrelgeneral():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for C in tests():
+        for x,z in product(faces(2),[F(j,8) for j in range(9)]):
+            k=x.count(3)
+            assert mass(C,x,z)==value(C,plan(x,z))
+            assert leak*mass(C,x,z)<=2*3**k*bridge(z)**k
+    print("Appendix BEX: all face moments for nine rational tilts")
+
+
+def sorrelunion():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for C in tests():
+        for b,x,z in product(C,faces(2),[F(0),F(2,3),F(1)]):
+            pts=set(patch(x,p) for p in points(2))
+            assert vol(b,x)==sum(hit(b,p) for p in pts)
+            assert vol(b,x)*z**sing(b,x)==prod(fee(s,p) for s,p in zip(b,plan(x,z)))
+    print("Appendix BEW: the monomial versus explicitly enumerated hits")
+
+
+def sorrelaccumulate():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for x,z in product(faces(2),[F(0),F(1,3),F(1,2),F(1)]):
+        assert rprod(plan(x,z))==(3*bridge(z))**x.count(3)
+    print("Appendix BEV: both endpoints and two interior tilts")
+
+
+def sorrelcontrol():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W in plans:
+        rhs=2*rprod(W)+3*(1-leak)*lone(W)
+        assert rhs==sum(charge(W,x)*price(x.count(3)) for x in faces(2))
+        assert all(value(C,W)<=rhs for C in tests())
+    print("Appendix BEU: the single exceptional coefficient and the improved bound")
+
+
+def sorrelconstant():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W in plans:
+        for C in tests(): assert leak*value(C,W)<=2*rprod(W)
+    print("Appendix BET: a simultaneous product test with heterogeneous axis weights")
+
+
+def sorreltotal():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W in plans:
+        for C in tests():
+            for b in C:
+                assert prod(fee(s,p) for s,p in zip(b,W))==sum(charge(W,x) for x in faces(2) if fits(b,x))
+    print("Appendix BES: independent one-box product identities")
+
+
+def sorrelscale():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W,z in product(plans,[0,1,shrink]):
+        assert sum(charge(W,x)*z**x.count(3) for x in faces(2))==\
+               prod(sum(p[:3])+z*p[3] for p in W)
+    print("Appendix BER: the free-axis polynomial at three arguments")
+
+
+def sorrelgate():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W in plans:
+        for C in tests():
+            a=sum(charge(W,x)*sum(fits(b,x) for b in C) for x in faces(2))
+            assert a==sum(sum(charge(W,x) for x in faces(2) if fits(b,x)) for b in C)
+    print("Appendix BEQ: reversing the two finite sums")
+
+
+def sorrelband():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    def fee(s,p): return sum(p[a] for a in s)+p[3]*(len(s)==2)
+    def value(C,W): return sum(prod(fee(s,p) for s,p in zip(b,W)) for b in C)
+    def rate(p): return sum(p[:3])+shrink*p[3]
+    def rprod(W): return prod(rate(p) for p in W)
+    def charge(W,x): return prod(p[a] for p,a in zip(W,x))
+    def lone(W): return sum(charge(W,x) for x in faces(len(W)) if x.count(3)==1)
+    def plan(x,z):
+        return [([z,z,z,2*(1-z)] if a==3 else [int(j==a) for j in range(4)]) for a in x]
+    def mass(C,x,z): return sum(vol(b,x)*z**sing(b,x) for b in C)
+    plans=list(product(([1,2,3,4],[2,0,0,1],[0,0,0,1],[1,1,1,0]),repeat=2))
+    for W in plans:
+        for C in tests():
+            assert sum(charge(W,x)*sum(fits(b,x) for b in C) for x in faces(2))<=\
+                   sum(charge(W,x)*price(x.count(3)) for x in faces(2))
+    print("Appendix BEP: weighted face inequalities with zero entries")
+
+
+def sorrelupper():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    for C in tests():
+        for x in faces(2):
+            k=x.count(3)
+            assert sum(fits(b,x) for b in C)<=price(k)
+    print("Appendix BEO: every face in three different double covers")
+
+
+def sorrelcount():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    from itertools import combinations
+    for C in tests():
+        for x in faces(2):
+            I=[i for i,b in enumerate(C) if fits(b,x)]
+            for i,j,k in combinations(I,3):
+                assert any(z==3 and not (set(s)&set(t)&set(u))
+                           for z,s,t,u in zip(x,C[i],C[j],C[k]))
+    print("Appendix BEN: separation of indexed triples, including covers with repetitions")
+
+
+def sorrelerror():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    for C in tests():
+        for x,b in product(faces(2),C):
+            if fits(b,x):
+                for p in points(2):
+                    if all(a!=3 or v in s for a,v,s in zip(x,p,b)):
+                        assert hit(b,patch(x,p))
+    print("Appendix BEM: the forced hit of the common parameterization")
+
+
+def sorreltail():
+    from fractions import Fraction as F
+    from itertools import product
+    from math import prod
+    bulk=F(3,2)
+    leak=1-F(1,21600000000)
+    shrink=bulk*leak
+    D=43200000000
+    def bridge(z): return z+leak*(1-z)
+    def price(k): return F(3) if k==1 else 2*shrink**k
+    def points(n): return list(product(range(3),repeat=n))
+    def faces(n): return list(product(range(4),repeat=n))
+    def hit(b,p): return all(a in s for s,a in zip(b,p))
+    def fits(b,x): return all((a in s if a!=3 else len(s)==2) for s,a in zip(b,x))
+    def patch(x,p): return tuple(b if a==3 else a for a,b in zip(x,p))
+    def vol(b,x):
+        return prod((len(s) if a==3 else int(a in s)) for s,a in zip(b,x))
+    def sing(b,x): return sum(a==3 and len(s)==1 for a,s in zip(x,b))
+    def tests():
+        P,Q,R=(0,1),(0,2),(1,2)
+        for C in ([(P,Q),(R,P),(P,R),(Q,P),((2,),(2,)),((2,),(2,))],
+                  list(product((P,Q,R),((2,),P))),
+                  list(product(((0,),R),((1,),Q)))*2):
+            assert all(sum(hit(b,p) for b in C)==2 for p in points(2))
+            yield C
+    for k in range(12):
+        assert price(k)==2*shrink**k+3*(1-leak)*(k==1)
+        if k>=2: assert F(16,9)*bulk**k<=price(k)
+    print("Appendix BEL: the precise exception in the discounted count")
+
+
+def sorrelbalance():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    for m in range(8,25): assert 3*decay**m<=F(71,72)**(m+1)
+    print("Appendix BEK: the terminal-block comparison")
+
+
+def sorrelstep():
+    from fractions import Fraction as F
+    from itertools import product
+    c=F(3,5)
+    U=F(1500001,1500000)
+    V=F(4001,4000)
+    def T(y): return 1+F(121,500)*(y**4-1)
+    L=1+F(1,10**12)
+    H=1+F(1,10**7)
+    pace=F(61,100)
+    decay=F(17,20)
+    bulk=F(3,2)
+    N=300000000
+    def diag(b,s): return b*b*(1+s)/4
+    def tilt(b): return (1+b)/3
+    def sample(a,k=5): return [1+(a-1)*i/k for i in range(k+1)]
+    q=1-F(1,72*N)
+    assert 1-N*(1-q)==F(71,72)
+    assert 1-8*N*(1-q)==F(8,9)
+    for k in range(16): assert q**k>=1-k*(1-q)
+    print("Appendix BEJ: rational constants at one and eight blocks")
+
+
+def sorrelradius():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for n in range(2,19):
+        assert 4*F(3,2)**(n-2)==F(8,9)*2*F(3,2)**n
+    print("Appendix BEI: the propagated fraction through eighteen axes")
+
+
+def sorrelsharp():
+    from itertools import product, permutations, combinations
+    from fractions import Fraction as F
+    from math import prod
+    T=range(3)
+    Q=range(4)
+    def good(C):
+        return all(any(len({x,y,z})==3 for x,y,z in zip(a,b,c)) for a,b,c in combinations(C,3))
+    def sep(n):
+        A=list(product(T,repeat=n))
+        for m in range(5):
+            for C in combinations(A,m):
+                if good(C): yield C
+        for a in A: yield (a,a)
+    def pairs(C):
+        return list(permutations(range(len(C)),2))
+    def ker(x,y,q):
+        return q**sum(a!=b for a,b in zip(x,y))
+    def mass(C,q):
+        return sum(ker(C[i],C[j],q) for i,j in pairs(C))
+    for C in sep(2):
+        assert len(C)<=4
+        assert sum(x[0]!=a for x in C for a in T)==2*len(C)
+    print("Appendix BEH: the integral two-coordinate bound and the deletion count")
+
+
 def sorrelenvelope():
     from itertools import product, permutations, combinations
     from fractions import Fraction as F
@@ -39496,6 +40910,44 @@ if __name__ == "__main__":
     sorrelproductsum()
     sorrelsignals()
     sorrelenvelope()
+    sorrelsharp()
+    sorrelradius()
+    sorrelstep()
+    sorrelbalance()
+    sorreltail()
+    sorrelerror()
+    sorrelcount()
+    sorrelupper()
+    sorrelband()
+    sorrelgate()
+    sorrelscale()
+    sorreltotal()
+    sorrelconstant()
+    sorrelcontrol()
+    sorrelaccumulate()
+    sorrelunion()
+    sorrelgeneral()
+    sorreluniversal()
+    sorreldimension()
+    sorrelopener()
+    sorrelfloor()
+    sorrelvolume()
+    sorrelslice()
+    sorrelprofile()
+    sorrelvisual()
+    sorrelextreme()
+    sorrelcore()
+    sorrelsparse()
+    sorrelextend()
+    sorrelrank()
+    sorrelforce()
+    sorrelbranch()
+    sorrelmajority()
+    sorrellower()
+    sorrelrangeend()
+    sorrelpowers()
+    sorrelfamily()
+    sorreljoint()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,19 @@
+\section{A simultaneous singleton floor with unequal costs}\label{app:sorrelsparse}
+
+\begin{theorem}\label{thm:sorrelsparse}
+Choose finitely many faces $x_i$, cutoffs $j_i$, and maps
+$g_i$ of the ambient cube preserving uniform averages. If
+\[
+ \sum_i 2^{1+j_i-J(k_i)}<\lambda_*,\qquad k_i=k(x_i),
+\]
+there is one word $y$ such that for every $i$, both owners
+of $P_{x_i}(g_i(y))$ have more than $j_i$ singleton sides
+in the free directions of $x_i$.
+\end{theorem}
+\begin{proof}
+Sum the nonnegative observables $B_{x_i,j_i}(g_i(y))$.
+After multiplying by $\lambda_*$ their mean is at most
+the displayed sum. At a point where their sum is below one
+each individual count is below one. The maps need not be
+independent.
+\end{proof}

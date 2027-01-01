@@ -1,0 +1,15 @@
+\section{The expected number of sparse owners}\label{app:sorrelextreme}
+
+\begin{lemma}\label{lem:sorrelextreme}
+Let $B_{x,j}(y)$ count occurrences containing $P_x(y)$
+with $s_x\le j$. Then
+\[
+ 3^k\mathbb E B_{x,j}=V_x(j),\qquad
+ \lambda_*2^{J(k)}\mathbb E B_{x,j}\le2^{j+1}.
+\]
+\end{lemma}
+\begin{proof}
+Sum the single-occurrence formula, including the cutoff
+before summation. Substitute in the tail bound and cancel
+the positive factor $3^k$.
+\end{proof}

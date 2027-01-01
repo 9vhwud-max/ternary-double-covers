@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[整张切片共同排除稀疏盒](Ternary/SorrelFamilySection.lean)**：在任意精确双覆盖中，指定 $r$ 个保留方向，设 $k=n-r$，$J(k)=\lfloor k/43200000000\rfloor$。若 $24r\le41m$ 且 $j+m+2\le J(k)$，则能固定另外 $k$ 个坐标，使整张切片无论哪一点的两位覆盖者都各有超过 $j$ 个单元素侧。[逐面体积尾界](Ternary/SorrelSliceIntegral.lean)和[异质乘积估计](Ternary/SorrelConstantTensor.lean)还给出[多张切片同时成立](Ternary/SorrelJointMany.lean)的充分条件。不要求切片独立，未假设反例。
+
 **[分离族的显式指数上界](Ternary/SorrelSignalsExponential.lean)**：任意三个不同编号的词都能在某一坐标取齐三色时，词数 $M<6(3/2)^n(17/20)^{\lfloor n/300000000\rfloor}$，对所有 $n$ 成立。[实际覆盖在共同映射下支配的二元子盒族](Ternary/SorrelEnvelopePhysical.lean)同样满足此界。指数改进本身归于 [Girardi 等](https://arxiv.org/abs/2612.20309)；这里给出[有限参数证明](Ternary/SorrelProductSumStrict.lean)，不依赖其数值结论，不声称最优。这不是总盒数的下界。
 
 **[用两个对角取值控制分离族的盒对质量](Ternary/SorrelDecayBudget.lean)**：构造[偶次帕斯卡筛子](Ternary/SorrelRangePascal.lean)，不用在整个区间上逼近。只需控制 $R\le j\le 2R$ 的[中间矩](Ternary/SorrelTransferLift.lean)，扩大的误差不超过 $9^R$ 倍。将其用于[同一分离族的两个非负数组](Ternary/SorrelDecayTrap.lean)，得到有限必要条件。是否足够强取决于参数和族的大小。
@@ -171,6 +173,158 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 多张完整切片的联合回避（[附录 BFS](paper/sorreljoint.tex)）
+
+将[整张切片的费用](Ternary/SorrelJointCharge.lean)相加，得到[同一个底词保护多张切片](Ternary/SorrelJointMany.lean)，不要求相互独立。
+
+## 任意指定保留方向（[附录 BFR](paper/sorrelfamily.tex)）
+
+对[整张切片](Ternary/SorrelFamilySection.lean)同时排除，并可[只计算固定方向的单元素侧](Ternary/SorrelFamilyInside.lean)。
+
+## 截面维数的整数检验（[附录 BFQ](paper/sorrelpowers.tex)）
+
+用[四十一次幂比较](Ternary/SorrelPowersRatio.lean)将阈值化为[两个线性整数条件](Ternary/SorrelPowersPay.lean)。
+
+## 整张切片排除单元素侧过少的盒子（[附录 BFP](paper/sorrelrangeend.tex)）
+
+只要存在一个[不合格的相交盒](Ternary/SorrelRangeEndForce.lean)就必须支付一单位，故能[对全部补全同时排除](Ternary/SorrelRangeEndCube.lean)。
+
+## 投影指数矩（[附录 BFO](paper/sorrellower.tex)）
+
+消去[已固定部分的体积](Ternary/SorrelLowerCancel.lean)，控制[与整张互补切片有关的费用](Ternary/SorrelLowerProject.lean)。
+
+## 整切片的加权访问数（[附录 BFN](paper/sorrelmajority.tex)）
+
+对[每个实际盒子计算费用](Ternary/SorrelMajorityLocal.lean)，得到[经过投影的访问矩](Ternary/SorrelMajorityMean.lean)。
+
+## 同一覆盖的两套局部费率（[附录 BFM](paper/sorrelbranch.tex)）
+
+让[选定轴与其余轴取不同权](Ternary/SorrelBranchDesign.lean)，从而[其余每轴只支付一点五倍](Ternary/SorrelBranchRate.lean)。
+
+## 投影体积（[附录 BFL](paper/sorrelforce.tex)）
+
+将[选定方向的侧大小之积](Ternary/SorrelForceExtent.lean)归一化，得到[通过测试的概率](Ternary/SorrelForceAveraging.lean)。
+
+## 测试整张互补切片（[附录 BFK](paper/sorrelrank.tex)）
+
+[固定选定方向](Ternary/SorrelRankDirections.lean)，让其余方向同时变化。相交盒必须[通过全部选定方向](Ternary/SorrelRankHit.lean)。
+
+## 指数多个切面的共同保证（[附录 BFJ](paper/sorrelextend.tex)）
+
+将[每个测试的费用](Ternary/SorrelExtendCheap.lean)控制在预算之内，得到[指数多个测试的联合结论](Ternary/SorrelExtendFamily.lean)。
+
+## 共享底词的联合回避（[附录 BFI](paper/sorrelsparse.tex)）
+
+只要[各切面的费用](Ternary/SorrelSparseToll.lean)之和小于折扣，就能找到[同一个底词使全部要求成立](Ternary/SorrelSparseSimultaneous.lean)。
+
+## 从平均到全部覆盖者（[附录 BFH](paper/sorrelcore.tex)）
+
+选出[低于一的实际点](Ternary/SorrelCorePick.lean)，排除[任意一个不满足条件的覆盖者](Ternary/SorrelCoreSafe.lean)。
+
+## 稀疏覆盖者的平均数（[附录 BFG](paper/sorrelextreme.tex)）
+
+将[逐点的实际覆盖者](Ternary/SorrelExtremeLow.lean)与[每个切面的尾界](Ternary/SorrelExtremeAverage.lean)联系起来。
+
+## 同一底词填充不同切面（[附录 BFF](paper/sorrelvisual.tex)）
+
+由[填充映射](Ternary/SorrelVisualPatch.lean)将[平均命中率](Ternary/SorrelVisualMeasure.lean)化为切面内的体积。
+
+## 环境立方体的均匀平均（[附录 BFE](paper/sorrelprofile.tex)）
+
+证明[有序且归一化的平均](Ternary/SorrelProfilePositive.lean)与[列表求和交换](Ternary/SorrelProfileLinear.lean)。
+
+## 整系数面上尾界（[附录 BFD](paper/sorrelslice.tex)）
+
+将[有理式化为整数比较](Ternary/SorrelSliceIntegral.lean)，推出[低侧数相交体积小于面内点数](Ternary/SorrelSliceLight.lean)。
+
+## 低单元素侧相交体积（[附录 BFC](paper/sorrelvolume.tex)）
+
+将[低单元素侧盒的面内体积](Ternary/SorrelVolumeCount.lean)累加，得到[指数尾界](Ternary/SorrelVolumePrice.lean)。
+
+## 稀疏端截断（[附录 BFB](paper/sorrelfloor.tex)）
+
+由[半倾斜矩](Ternary/SorrelFloorMoment.lean)控制[低单元素侧指标](Ternary/SorrelFloorTruncate.lean)。
+
+## 每段衰减一半（[附录 BFA](paper/sorrelopener.tex)）
+
+由[整段成本](Ternary/SorrelOpenerHalving.lean)控制[全部完整段](Ternary/SorrelOpenerPower.lean)。
+
+## 显式修正项（[附录 BEZ](paper/sorreldimension.tex)）
+
+求出[一次项的精确系数](Ternary/SorrelDimensionExactly.lean)，得到[不带整体折扣的面上估计](Ternary/SorrelDimensionCorrection.lean)。
+
+## 常数项和一次项（[附录 BEY](paper/sorreluniversal.tex)）
+
+使用[首两项递推](Ternary/SorrelUniversalRecurrence.lean)求出[恰零个自由测试的贡献](Ternary/SorrelUniversalConstant.lean)。
+
+## 每个切面上的单元素侧矩（[附录 BEX](paper/sorrelgeneral.tex)）
+
+汇总[实际盒子相交体积](Ternary/SorrelGeneralIdentify.lean)，给出[全区间矩不等式](Ternary/SorrelGeneralMoment.lean)。
+
+## 实际相交体积与单元素侧（[附录 BEW](paper/sorrelunion.tex)）
+
+计算[切面内的相交体积](Ternary/SorrelUnionVolume.lean)，核对[每个盒子的单项式](Ternary/SorrelUnionEvaluate.lean)。
+
+## 一个指定切片上的倾斜参数（[附录 BEV](paper/sorrelaccumulate.tex)）
+
+设定[非负费用](Ternary/SorrelAccumulatePlan.lean)，使[乘积尺度](Ternary/SorrelAccumulatePrice.lean)只依赖自由轴数。
+
+## 恰一自由轴的修正（[附录 BEU](paper/sorrelcontrol.tex)）
+
+单列[恰一轴项](Ternary/SorrelControlException.lean)，在其消失时[完全去掉整体损失](Ternary/SorrelControlExact.lean)。
+
+## 异质费用的乘积不等式（[附录 BET](paper/sorrelconstant.tex)）
+
+把[同一覆盖中所有出现项](Ternary/SorrelConstantSum.lean)一次性放入[各轴可任意取权的乘积界](Ternary/SorrelConstantTensor.lean)。
+
+## 单盒在全部切面上的权重（[附录 BES](paper/sorreltotal.tex)）
+
+确认[两类侧的费用](Ternary/SorrelTotalWeights.lean)，得到[盒子接受权之积](Ternary/SorrelTotalLoad.lean)。
+
+## 自由轴生成函数（[附录 BER](paper/sorrelscale.tex)）
+
+将[单轴因子](Ternary/SorrelScaleRate.lean)相乘得到[带权生成函数](Ternary/SorrelScaleExpand.lean)。
+
+## 交换切面与盒求和（[附录 BEQ](paper/sorrelgate.tex)）
+
+用[线性性](Ternary/SorrelGateLinear.lean)在[任意有限列表上换序](Ternary/SorrelGateExchange.lean)。
+
+## 全部切面的非负权（[附录 BEP](paper/sorrelband.tex)）
+
+对[逐轴的四项和](Ternary/SorrelBandLocal.lean)迭代得到[切面积分](Ternary/SorrelBandIntegrate.lean)。
+
+## 切片共同上界（[附录 BEO](paper/sorrelupper.tex)）
+
+对每个切面使用[两种上界](Ternary/SorrelUpperFace.lean)，并写成[原始列表上的指标和](Ternary/SorrelUpperSum.lean)。
+
+## 按出现编号筛选（[附录 BEN](paper/sorrelcount.tex)）
+
+[保留重复项的编号](Ternary/SorrelCountLabels.lean)，再利用[同一点不能命中三次](Ternary/SorrelCountSeparation.lean)。
+
+## 实际切面的测试（[附录 BEM](paper/sorrelerror.tex)）
+
+定义[固定轴和自由轴](Ternary/SorrelErrorFaces.lean)，用[共同参数化](Ternary/SorrelErrorTest.lean)检验每个盒子。
+
+## 仅一轴例外（[附录 BEL](paper/sorreltail.tex)）
+
+将[两轴以上的统一折扣](Ternary/SorrelTailExponential.lean)与[零轴、一轴的精确费用](Ternary/SorrelTailPrice.lean)合并。
+
+## 末段截断（[附录 BEK](paper/sorrelbalance.tex)）
+
+从[八段时的严格余量](Ternary/SorrelBalanceFirst.lean)覆盖[不完整的末段](Ternary/SorrelBalanceRemainder.lean)。
+
+## 保留前置常数二（[附录 BEJ](paper/sorrelstep.tex)）
+
+由[有理底数](Ternary/SorrelStepLeak.lean)得到[前八段统一折扣](Ternary/SorrelStepBudget.lean)。
+
+## 传播两轴节省（[附录 BEI](paper/sorrelradius.tex)）
+
+每次[限制后删除一轴](Ternary/SorrelRadiusInduction.lean)，将[原界的九分之八](Ternary/SorrelRadiusRatio.lean)传播到所有更大长度。
+
+## 两轴取整（[附录 BEH](paper/sorrelsharp.tex)）
+
+从[删除一个字母的计数](Ternary/SorrelSharpRestriction.lean)和[两轴整数界](Ternary/SorrelSharpRounding.lean)出发。
 
 ## 实际双覆盖中的拉回子族（[附录 BEG](paper/sorrelenvelope.tex)）
 
@@ -7265,7 +7419,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22219 个声明的公理依赖。18366 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1018 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1694 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22343 个声明的公理依赖。18487 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1019 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1696 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7292,6 +7446,82 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BFS](paper/sorreljoint.tex) uses [the cost of one entire section](Ternary/SorrelJointCharge.lean) to establish [a common word protecting all selected sections](Ternary/SorrelJointMany.lean).
+
+[Appendix BFR](paper/sorrelfamily.tex) uses [the full-section estimate](Ternary/SorrelFamilySection.lean) to establish [a bound on just the fixed directions](Ternary/SorrelFamilyInside.lean).
+
+[Appendix BFQ](paper/sorrelpowers.tex) uses [power comparison at exponent forty-one](Ternary/SorrelPowersRatio.lean) to establish [an integer feasibility test](Ternary/SorrelPowersPay.lean).
+
+[Appendix BFP](paper/sorrelrangeend.tex) uses [the cost of a single offending occurrence](Ternary/SorrelRangeEndForce.lean) to establish [a simultaneous conclusion on the entire section](Ternary/SorrelRangeEndCube.lean).
+
+[Appendix BFO](paper/sorrellower.tex) uses [normalization by sampled size](Ternary/SorrelLowerCancel.lean) to establish [a projected exponential moment](Ternary/SorrelLowerProject.lean).
+
+[Appendix BFN](paper/sorrelmajority.tex) uses [the two local weights](Ternary/SorrelMajorityLocal.lean) to establish [a projected occurrence sum](Ternary/SorrelMajorityMean.lean).
+
+[Appendix BFM](paper/sorrelbranch.tex) uses [the mixed plan](Ternary/SorrelBranchDesign.lean) to establish [its product of local costs](Ternary/SorrelBranchRate.lean).
+
+[Appendix BFL](paper/sorrelforce.tex) uses [the projected size](Ternary/SorrelForceExtent.lean) to establish [the exact passing probability](Ternary/SorrelForceAveraging.lean).
+
+[Appendix BFK](paper/sorrelrank.tex) uses [the two complementary sets of coordinates](Ternary/SorrelRankDirections.lean) to establish [the necessary membership tests](Ternary/SorrelRankHit.lean).
+
+[Appendix BFJ](paper/sorrelextend.tex) uses [the individual budget](Ternary/SorrelExtendCheap.lean) to establish [the exponential family size](Ternary/SorrelExtendFamily.lean).
+
+[Appendix BFI](paper/sorrelsparse.tex) uses [the price of one face](Ternary/SorrelSparseToll.lean) to establish [joint avoidance with a common underlying word](Ternary/SorrelSparseSimultaneous.lean).
+
+[Appendix BFH](paper/sorrelcore.tex) uses [a point below threshold](Ternary/SorrelCorePick.lean) to establish [exclusion of every low occurrence](Ternary/SorrelCoreSafe.lean).
+
+[Appendix BFG](paper/sorrelextreme.tex) uses [the sparse owner observable](Ternary/SorrelExtremeLow.lean) to establish [its expectation](Ternary/SorrelExtremeAverage.lean).
+
+[Appendix BFF](paper/sorrelvisual.tex) uses [the common filling map](Ternary/SorrelVisualPatch.lean) to establish [the exact face average](Ternary/SorrelVisualMeasure.lean).
+
+[Appendix BFE](paper/sorrelprofile.tex) uses [positive normalized averaging](Ternary/SorrelProfilePositive.lean) to establish [interchange with a finite list](Ternary/SorrelProfileLinear.lean).
+
+[Appendix BFD](paper/sorrelslice.tex) uses [the denominator-free inequality](Ternary/SorrelSliceIntegral.lean) to establish [strictly fewer low incidences than points](Ternary/SorrelSliceLight.lean).
+
+[Appendix BFC](paper/sorrelvolume.tex) uses [the truncated volume sum](Ternary/SorrelVolumeCount.lean) to establish [an incidence tail estimate](Ternary/SorrelVolumePrice.lean).
+
+[Appendix BFB](paper/sorrelfloor.tex) uses [normalization at one half](Ternary/SorrelFloorMoment.lean) to establish [the low-count indicator](Ternary/SorrelFloorTruncate.lean).
+
+[Appendix BFA](paper/sorrelopener.tex) uses [a halving block](Ternary/SorrelOpenerHalving.lean) to establish [the full integer discount](Ternary/SorrelOpenerPower.lean).
+
+[Appendix BEZ](paper/sorreldimension.tex) uses [the explicit one-axis coefficient](Ternary/SorrelDimensionExactly.lean) to establish [the corrected face moment](Ternary/SorrelDimensionCorrection.lean).
+
+[Appendix BEY](paper/sorreluniversal.tex) uses [the first two recursion equations](Ternary/SorrelUniversalRecurrence.lean) to establish [the closed contribution](Ternary/SorrelUniversalConstant.lean).
+
+[Appendix BEX](paper/sorrelgeneral.tex) uses [identification of the face moment](Ternary/SorrelGeneralIdentify.lean) to establish [the tilted incidence inequality](Ternary/SorrelGeneralMoment.lean).
+
+[Appendix BEW](paper/sorrelunion.tex) uses [face volume and singleton count](Ternary/SorrelUnionVolume.lean) to establish [the monomial of each occurrence](Ternary/SorrelUnionEvaluate.lean).
+
+[Appendix BEV](paper/sorrelaccumulate.tex) uses [the tilted four-symbol weights](Ternary/SorrelAccumulatePlan.lean) to establish [the common product scale](Ternary/SorrelAccumulatePrice.lean).
+
+[Appendix BEU](paper/sorrelcontrol.tex) uses [the exceptional coefficient](Ternary/SorrelControlException.lean) to establish [a second bound without a global loss](Ternary/SorrelControlExact.lean).
+
+[Appendix BET](paper/sorrelconstant.tex) uses [the aggregate across actual boxes](Ternary/SorrelConstantSum.lean) to establish [a single product bound for heterogeneous fees](Ternary/SorrelConstantTensor.lean).
+
+[Appendix BES](paper/sorreltotal.tex) uses [the two side prices](Ternary/SorrelTotalWeights.lean) to establish [the actual box contribution](Ternary/SorrelTotalLoad.lean).
+
+[Appendix BER](paper/sorrelscale.tex) uses [the local factor](Ternary/SorrelScaleRate.lean) to establish [the full weighted generating function](Ternary/SorrelScaleExpand.lean).
+
+[Appendix BEQ](paper/sorrelgate.tex) uses [linearity of the iterated functional](Ternary/SorrelGateLinear.lean) to establish [exchange with an occurrence sum](Ternary/SorrelGateExchange.lean).
+
+[Appendix BEP](paper/sorrelband.tex) uses [a four-term positive functional](Ternary/SorrelBandLocal.lean) to establish [iteration over the axes](Ternary/SorrelBandIntegrate.lean).
+
+[Appendix BEO](paper/sorrelupper.tex) uses [two finite estimates for each face](Ternary/SorrelUpperFace.lean) to establish [the indicator formulation on the original list](Ternary/SorrelUpperSum.lean).
+
+[Appendix BEN](paper/sorrelcount.tex) uses [the indexed selection](Ternary/SorrelCountLabels.lean) to establish [separation on the selected positions](Ternary/SorrelCountSeparation.lean).
+
+[Appendix BEM](paper/sorrelerror.tex) uses [the face predicate](Ternary/SorrelErrorFaces.lean) to establish [an explicit map on missing-letter words](Ternary/SorrelErrorTest.lean).
+
+[Appendix BEL](paper/sorreltail.tex) uses [the exponential bound beyond one axis](Ternary/SorrelTailExponential.lean) to establish [an exception only at one axis](Ternary/SorrelTailPrice.lean).
+
+[Appendix BEK](paper/sorrelbalance.tex) uses [the comparison at eight blocks](Ternary/SorrelBalanceFirst.lean) to establish [a bound through the last partial block](Ternary/SorrelBalanceRemainder.lean).
+
+[Appendix BEJ](paper/sorrelstep.tex) uses [a one-sided power estimate](Ternary/SorrelStepLeak.lean) to establish [the range through eight blocks](Ternary/SorrelStepBudget.lean).
+
+[Appendix BEI](paper/sorrelradius.tex) uses [the restriction induction](Ternary/SorrelRadiusInduction.lean) to establish [a uniform fractional gap](Ternary/SorrelRadiusRatio.lean).
+
+[Appendix BEH](paper/sorrelsharp.tex) uses [the three deletions](Ternary/SorrelSharpRestriction.lean) to establish [integer rounding at length two](Ternary/SorrelSharpRounding.lean).
 
 [Appendix BEG](paper/sorrelenvelope.tex) uses [the common-map formulation](Ternary/SorrelEnvelopePhysical.lean) to establish [the thin-family specialization](Ternary/SorrelEnvelopeThin.lean).
 

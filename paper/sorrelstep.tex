@@ -1,0 +1,11 @@
+\section{A discount with leading constant two}\label{app:sorrelstep}
+
+\begin{lemma}\label{lem:sorrelstep}
+Put $N=300000000$, $\lambda_*=1-1/(72N)$ and
+$\sigma_*=71/72$. Then $\lambda_*^N\ge\sigma_*$ and
+$\lambda_*^k\ge8/9$ for $0\le k\le8N$.
+\end{lemma}
+\begin{proof}
+Use $\lambda_*^k\ge1-k(1-\lambda_*)$ by induction.
+The extra term at a successor is $k(1-\lambda_*)^2$.
+\end{proof}

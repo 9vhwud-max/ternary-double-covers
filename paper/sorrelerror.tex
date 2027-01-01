@@ -1,0 +1,15 @@
+\section{Testing a physical face}\label{app:sorrelerror}
+
+\begin{lemma}\label{lem:sorrelerror}
+Encode a face $x$ by a trit or a free symbol at each axis.
+A box fits $x$ if it contains the prescribed trits and
+has two-element sides in all $k=k(x)$ free directions.
+Its omission word on the free axes determines a binary
+subbox of this face contained in the original occurrence.
+\end{lemma}
+\begin{proof}
+Fill free axes in their original order with a word
+avoiding the omission word in every position. The hit
+test succeeds at every fixed axis by the first condition
+and at every free axis by the second.
+\end{proof}

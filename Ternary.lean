@@ -1559,10 +1559,86 @@ import Ternary.SorrelRangeSumImpossible
 import Ternary.SorrelProductSumStrict
 import Ternary.SorrelSignalsExponential
 import Ternary.SorrelEnvelopeThin
+import Ternary.SorrelSharpRounding
+import Ternary.SorrelRadiusRatio
+import Ternary.SorrelStepBudget
+import Ternary.SorrelBalanceRemainder
+import Ternary.SorrelTailPrice
+import Ternary.SorrelErrorTest
+import Ternary.SorrelCountSeparation
+import Ternary.SorrelUpperSum
+import Ternary.SorrelBandIntegrate
+import Ternary.SorrelGateExchange
+import Ternary.SorrelScaleExpand
+import Ternary.SorrelTotalLoad
+import Ternary.SorrelConstantTensor
+import Ternary.SorrelControlExact
+import Ternary.SorrelAccumulatePrice
+import Ternary.SorrelUnionEvaluate
+import Ternary.SorrelGeneralMoment
+import Ternary.SorrelUniversalConstant
+import Ternary.SorrelDimensionCorrection
+import Ternary.SorrelOpenerPower
+import Ternary.SorrelFloorTruncate
+import Ternary.SorrelVolumePrice
+import Ternary.SorrelSliceLight
+import Ternary.SorrelProfileLinear
+import Ternary.SorrelVisualMeasure
+import Ternary.SorrelExtremeAverage
+import Ternary.SorrelCoreSafe
+import Ternary.SorrelSparseSimultaneous
+import Ternary.SorrelExtendFamily
+import Ternary.SorrelRankHit
+import Ternary.SorrelForceAveraging
+import Ternary.SorrelBranchRate
+import Ternary.SorrelMajorityMean
+import Ternary.SorrelLowerProject
+import Ternary.SorrelRangeEndCube
+import Ternary.SorrelPowersPay
+import Ternary.SorrelFamilyInside
+import Ternary.SorrelJointMany
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelJoint.sections`: overlap of projected tests and the aggregate budget
+* `Ternary.SorrelFamily.inside`: the additional cutoff for counting only fixed directions
+* `Ternary.SorrelPowers.pay`: integer interpolation through two full batches
+* `Ternary.SorrelRangeEnd.subcube`: every completion of each low-cost projected word
+* `Ternary.SorrelLower.projected`: the projected moment with the exact unrounded factor
+* `Ternary.SorrelMajority.mean`: the exact expectation and projected sum
+* `Ternary.SorrelBranch.amount`: the mixed plan on all three-coordinate patterns
+* `Ternary.SorrelForce.expected`: projected volume versus sampled membership
+* `Ternary.SorrelRank.useHit`: the section test against all trit completions
+* `Ternary.SorrelExtend.many`: the limiting cost for a full family of tests
+* `Ternary.SorrelSparse.simultaneous`: a nontrivial trit permutation and the budget boundary
+* `Ternary.SorrelCore.safe`: individual owner requirements at each safe point
+* `Ternary.SorrelExtreme.normalized`: the expectation of the sparse owner count
+* `Ternary.SorrelVisual.occurrence`: ambient averages with different fixed trits
+* `Ternary.SorrelProfile.swap`: interchanging the two-owner count with trit averaging
+* `Ternary.SorrelSlice.light`: the integral comparison on every face
+* `Ternary.SorrelVolume.priceLow`: the low tail via volumes and direct incidence counting
+* `Ternary.SorrelFloor.cut`: truncation and the normalized incidence moment
+* `Ternary.SorrelOpener.normalize`: the reciprocal comparison and small analogues of one halving block
+* `Ternary.SorrelDimension.correction`: the correction formula including zero free axes
+* `Ternary.SorrelUniversal.amount`: constant and first-degree terms of the plan
+* `Ternary.SorrelGeneral.sharp`: all face moments for nine rational tilts
+* `Ternary.SorrelUnion.value`: the monomial versus explicitly enumerated hits
+* `Ternary.SorrelAccumulate.cost`: both endpoints and two interior tilts
+* `Ternary.SorrelControl.noAxis`: the single exceptional coefficient and the improved bound
+* `Ternary.SorrelConstant.tensor`: a simultaneous product test with heterogeneous axis weights
+* `Ternary.SorrelTotal.occurrence`: independent one-box product identities
+* `Ternary.SorrelScale.polynomial`: the free-axis polynomial at three arguments
+* `Ternary.SorrelGate.commute`: reversing the two finite sums
+* `Ternary.SorrelBand.monotone`: weighted face inequalities with zero entries
+* `Ternary.SorrelUpper.test`: every face in three different double covers
+* `Ternary.SorrelCount.separated`: separation of indexed triples, including covers with repetitions
+* `Ternary.SorrelError.force`: the forced hit of the common parameterization
+* `Ternary.SorrelTail.all`: the precise exception in the discounted count
+* `Ternary.SorrelBalance.long`: the terminal-block comparison
+* `Ternary.SorrelStep.eight`: rational constants at one and eight blocks
+* `Ternary.SorrelRadius.ratio`: the propagated fraction through eighteen axes
+* `Ternary.SorrelSharp.two`: the integral two-coordinate bound and the deletion count
 * `Ternary.SorrelEnvelope.thin`: the physical no-triple condition, including repeated pairs
 * `Ternary.SorrelSignals.trifferent`: the block boundaries and finite ternary families
 * `Ternary.SorrelProductSum.strict`: the tilted pair lower bound with the actual empty coefficient

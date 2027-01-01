@@ -1,0 +1,24 @@
+\section{Joint avoidance on entire sections}\label{app:sorreljoint}
+
+\begin{theorem}\label{thm:sorreljoint}
+Take finitely many sampled sets $S_i$ and cutoffs $j_i$.
+Write $k_i=|S_i|$, $r_i=n-k_i$. If
+\[
+ \sum_i 2^{1+j_i-J(k_i)}(3/2)^{r_i}<\lambda_*,
+\]
+one word $y$ works simultaneously: for each $i$ every
+occurrence meeting $C_{S_i}(y)$ has $s>j_i$.
+\end{theorem}
+\begin{proof}
+The displayed sum pays for $\lambda_*$ times the
+expectation of $\sum_i 2^{j_i} U_{S_i}$. Choose $y$
+with that sum of observables below one. Every summand is
+nonnegative, so apply the single-visit test separately.
+There is no independence assumption on the sections.
+\end{proof}
+
+The two joint conclusions distinguish point tests on
+given faces from full sections on given sets of directions.
+In the latter, charging a box only once per section replaces
+a naive factor $3^r$ by $(3/2)^r$. No estimate here rules
+out a covering of size below $2^n$ in arbitrary dimension.
