@@ -1,0 +1,14 @@
+\section{A conditional selection principle}\label{app:sorrelchoose}
+
+\begin{theorem}\label{thm:sorrelchoose}
+Suppose $c\ge0$, passing excludes repetition, and the
+conditional mean is at most $1/2$ for every list of length
+at most $2t$. There is a list of more than $t$ distinct points,
+each with a passing test list containing every other point.
+\end{theorem}
+\begin{proof}
+Take $2t+1$ points. The expected bill is at most
+$t+1/2$, so choose a sample with bill below $t+1$.
+At most $t$ positions are lost by simultaneous deletion.
+Apply the witness assertion to the remainder.
+\end{proof}

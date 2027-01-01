@@ -1,0 +1,17 @@
+\section{Ordered samples with replacement}\label{app:sorrelseed}
+
+The chronological result does not itself protect older
+points against later ones. We now remove the ordering
+restriction by testing each position against all the others
+\emph{before} deleting any positions.
+
+\begin{lemma}\label{lem:sorrelseed}
+Let $D_t f$ average $f$ over lists of $t$ independent
+uniform points. It fixes constants, is monotone on lists
+of that length and commutes with addition and scaling.
+\end{lemma}
+\begin{proof}
+At length zero evaluate at the empty list. At the next
+length average first over the tail, then over the head, and
+use the same four properties of the point average.
+\end{proof}

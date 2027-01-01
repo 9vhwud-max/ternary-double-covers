@@ -1,0 +1,17 @@
+\section{The matching allowance for all comparisons}\label{app:sorrelcodebook}
+
+\begin{lemma}\label{lem:sorrelcodebook}
+Suppose $L_m$ holds for the doubled list. For a list
+$L$ of at most $2\cdot 2^u$ boxes with $s<m$ put
+\[
+ c_L(y)=2^{-m}H(y)+\sum_{b,b'\in L} Q_{I(b,b'),j}(y).
+\]
+If $k+2m\le n+2$ and $2u+j+6\le J(k)$ then
+$\mathbb E c_L\le 1/2$.
+\end{lemma}
+\begin{proof}
+Use \emph{two} copies of the ordered square in the
+low-count budget. Its length is at most $2^{2u+3}$.
+The doubled low-count charge has mean below $1/2$,
+and the doubled high-count charge has mean at most $1/2$.
+\end{proof}

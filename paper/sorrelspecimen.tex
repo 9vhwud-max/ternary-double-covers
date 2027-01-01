@@ -1,0 +1,12 @@
+\section{Witnesses survive deletion}\label{app:sorrelspecimen}
+
+\begin{lemma}\label{lem:sorrelspecimen}
+For each retained $y$, there is a list $I$ with
+$c(I,y)<1$ that contains every other retained point.
+\end{lemma}
+\begin{proof}
+Induct along the original list. At the head use $Q$
+followed by the remaining list. A witness for a later position
+already includes the head in its fixed prefix. Restrict the
+membership assertion to the retained positions.
+\end{proof}

@@ -1,0 +1,16 @@
+\section{Charging a position against the rest of the sample}\label{app:sorrelfacehit}
+
+\begin{lemma}\label{lem:sorrelfacehit}
+Let $c(I,y)$ be a charge with $\mathbb E_y c(I,y)\le a$
+for every fixed list $I$ of length at most $R$.
+In a sample of length $t$ with an extra fixed list $Q$ and
+$|Q|+t\le R+1$, charge each sampled position against $Q$
+and all other positions. Its expected total is at most $ta$.
+\end{lemma}
+\begin{proof}
+The test list consists, in order, of the reversed preceding
+sample, $Q$, then the following sample. Interchange the head
+and tail averages to bound the first charge by $a$. Fix the
+head, prepend it to $Q$, and apply induction to the remaining
+$t-1$ positions. This does not require independent charges.
+\end{proof}

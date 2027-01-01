@@ -1,0 +1,28 @@
+\section{Removing the order from two-owner separation}\label{app:sorrelhashless}
+
+\begin{theorem}\label{thm:sorrelhashless}
+Suppose $|A|\le2^n$ and $2r+j+8\le J(\lfloor n/6\rfloor)$.
+There is a set $P$ of more than $2^r$ points with the
+following simultaneous property. At every $y\in P$, for
+each owner $b$ of $y$,
+\[
+ s(b)<\lceil 5n/12\rceil,\qquad
+ |S(b)\setminus(S(u)\cup S(v))|>j
+\]
+for every choice of owners $u,v$ at points in
+$P\setminus\{y\}$. Those two points need not be distinct,
+and the same occurrence can be used twice.
+\end{theorem}
+\begin{proof}
+Take $k=\lfloor n/6\rfloor$, $m=\lceil 5n/12\rceil$.
+Here $n\ge1280$ and $k+2m\le n+2$. The doubled-list
+estimate and the comparison-list estimate give the required
+conditional mean. Apply Theorem~\ref{thm:sorrelchoose}
+with $t=2^r$, then the mutual separation lemma.
+\end{proof}
+
+The hypotheses are asymptotic and the difference between
+the chronological and symmetric stage thresholds is three.
+The argument selects points of the given cover; it neither
+changes the cover nor excludes the possibility that it is
+deficient.

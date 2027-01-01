@@ -1617,10 +1617,34 @@ import Ternary.SorrelTwinBlockMatch
 import Ternary.SorrelHiddenRadius
 import Ternary.SorrelMeasureCompress
 import Ternary.SorrelCutoffAvoid
+import Ternary.SorrelSeedLinear
+import Ternary.SorrelTwinChoice
+import Ternary.SorrelFaceHitTotal
+import Ternary.SorrelPrescribeDelete
+import Ternary.SorrelSpecimenOthers
+import Ternary.SorrelChooseRetention
+import Ternary.SorrelClusterQuarter
+import Ternary.SorrelCodebookMean
+import Ternary.SorrelHammingBudget
+import Ternary.SorrelWitnessesDistinct
+import Ternary.SorrelSliceBookAll
+import Ternary.SorrelHashlessSymmetric
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.SorrelHashless.symmetric`: a three-point symmetric witness in a doubled partition
+* `Ternary.SorrelSliceBook.all`: every survivor against every other pair
+* `Ternary.SorrelWitnesses.distinct`: diagonal rejection on actual owners
+* `Ternary.SorrelHamming.positive`: truncating the comparison list only
+* `Ternary.SorrelCodebook.bound`: the extra bit for a half-budget
+* `Ternary.SorrelCluster.light`: the doubled coefficient
+* `Ternary.SorrelChoose.select`: deleting repeated symbols from an odd sample
+* `Ternary.SorrelSpecimen.others`: other survivors in the original comparison list
+* `Ternary.SorrelPrescribe.distinct`: repeated points are not merged
+* `Ternary.SorrelFaceHit.total`: exact conditional costs on dependent tests
+* `Ternary.SorrelTwin.find`: finite interchange
+* `Ternary.SorrelSeed.scale`: finite averages with repeated entries
 * `Ternary.SorrelCutoff.avoid`: rounding the lower bound without loss of one
 * `Ternary.SorrelMeasure.compress`: explicit representatives for the narrow profiles
 * `Ternary.SorrelHidden.wide`: directed distances and diagonal cost

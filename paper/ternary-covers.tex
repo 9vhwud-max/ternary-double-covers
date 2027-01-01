@@ -108,6 +108,9 @@ $2r+j+5\le J(\lfloor n/6\rfloor)$, one may choose
 $2^r+1$ points in sequence: each new owner has more than
 $j$ singleton directions outside the combined profiles of
 any two earlier owners (Theorem~\ref{thm:sorrelbridgeset}).
+Replacing $+5$ by $+8$ removes the order: compare each
+point simultaneously with every pair of owners of other
+points (Theorem~\ref{thm:sorrelhashless}).
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3280,6 +3283,18 @@ Appendix~\ref{app:sorreltwinblock} uses the sentinel and the low bit to establis
 Appendix~\ref{app:sorrelhidden} uses the diagonal test to establish the explicit radius bound.
 Appendix~\ref{app:sorrelmeasure} uses the positive-profile scan to establish the resulting shielding list.
 Appendix~\ref{app:sorrelcutoff} uses the profile census bound to establish the additional dark tests.
+Appendix~\ref{app:sorrelseed} uses the fixed-length average to establish its linearity.
+Appendix~\ref{app:sorreltwin} uses interchange of the two averages to establish a witness of the correct length.
+Appendix~\ref{app:sorrelfacehit} uses the first conditional bill to establish the total bill.
+Appendix~\ref{app:sorrelprescribe} uses the one-pass filter to establish loss and distinctness.
+Appendix~\ref{app:sorrelspecimen} uses the prefix invariant to establish a witness containing all other survivors.
+Appendix~\ref{app:sorrelchoose} uses an odd sample to establish a strict majority of survivors.
+Appendix~\ref{app:sorrelcluster} uses the scaled integer estimate to establish a quarter for the heavy tail.
+Appendix~\ref{app:sorrelcodebook} uses duplicating the tests to establish the common half-budget.
+Appendix~\ref{app:sorrelhamming} uses the narrow history to establish the conditional half-budget.
+Appendix~\ref{app:sorrelwitnesses} uses the meaning of passing to establish exclusion of duplicates.
+Appendix~\ref{app:sorrelslicebook} uses smallness at every survivor to establish separation in every orientation.
+Appendix~\ref{app:sorrelhashless} uses selection under a joint budget to establish the symmetric two-owner theorem.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4536,5 +4551,17 @@ Appendix~\ref{app:sorrelcutoff} uses the profile census bound to establish the a
 \input{sorrelhidden.tex}
 \input{sorrelmeasure.tex}
 \input{sorrelcutoff.tex}
+\input{sorrelseed.tex}
+\input{sorreltwin.tex}
+\input{sorrelfacehit.tex}
+\input{sorrelprescribe.tex}
+\input{sorrelspecimen.tex}
+\input{sorrelchoose.tex}
+\input{sorrelcluster.tex}
+\input{sorrelcodebook.tex}
+\input{sorrelhamming.tex}
+\input{sorrelwitnesses.tex}
+\input{sorrelslicebook.tex}
+\input{sorrelhashless.tex}
 \input{verification.tex}
 \end{document}

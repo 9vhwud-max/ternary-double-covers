@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[双覆盖者分离不再要求先后顺序](Ternary/SorrelHashlessSymmetric.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若盒数至多 $2^n$ 且 $2r+j+8\le J(\lfloor n/6\rfloor)$，可以选出超过 $2^r$ 个不同点。每点的每位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，其中超过 $j$ 个位于另外任意两位覆盖者的单元素侧集合之并以外。这两位可以来自同一个其他点，甚至可以重复。[先对照其余所有位置计费](Ternary/SorrelFaceHitTotal.lean)，再[同时删去超预算的位置](Ternary/SorrelChooseRetention.lean)。这是对高维小覆盖的必要条件，不是反例排除。
+
 **[小覆盖必有指数多个非空单元素侧标记](Ternary/SorrelCutoffMany.lean)**：设 $J(k)=\lfloor k/43200000000\rfloor$。若 $m\le2^n$，每当 $r+3\le J(\lfloor7n/12\rfloor)$ 时，必有至少 $2^r$ 种不同的非空单元素侧轴集合，且[亮、暗空间的额外维数](Ternary/SorrelCutoffAvoid.lean)也能显式估计。另当 $2r+j+5\le J(\lfloor n/6\rfloor)$ 时，可以[依次选出 $2^r+1$ 个不同点](Ternary/SorrelBridgeSetEscape.lean)，两位覆盖者均有少于 $\lceil5n/12\rceil$ 个单元素侧，且在任意两位旧覆盖者的单元素侧集合之并以外都有超过 $j$ 个。这是必要条件，尚未排除小覆盖。
 
 **[整张切片共同排除稀疏盒](Ternary/SorrelFamilySection.lean)**：在任意精确双覆盖中，指定 $r$ 个保留方向，设 $k=n-r$，$J(k)=\lfloor k/43200000000\rfloor$。若 $24r\le41m$ 且 $j+m+2\le J(k)$，则能固定另外 $k$ 个坐标，使整张切片无论哪一点的两位覆盖者都各有超过 $j$ 个单元素侧。[逐面体积尾界](Ternary/SorrelSliceIntegral.lean)和[异质乘积估计](Ternary/SorrelConstantTensor.lean)还给出[多张切片同时成立](Ternary/SorrelJointMany.lean)的充分条件。不要求切片独立，未假设反例。
@@ -175,6 +177,54 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无顺序的双覆盖者分离（[附录 BGY](paper/sorrelhashless.tex)）
+
+用[联合预算选择](Ternary/SorrelHashlessSelect.lean)得到[无顺序的双覆盖者定理](Ternary/SorrelHashlessSymmetric.lean)。
+
+## 每个方向都满足分离（[附录 BGX](paper/sorrelslicebook.tex)）
+
+先证[所有点的盒子都小](Ternary/SorrelSliceBookClear.lean)，再得[任意朝向都分离](Ternary/SorrelSliceBookAll.lean)。
+
+## 合格的点不能重复（[附录 BGW](paper/sorrelwitnesses.tex)）
+
+[逐项通过](Ternary/SorrelWitnessesEscape.lean)强制[排除重复](Ternary/SorrelWitnessesDistinct.lean)。
+
+## 只保留小的参照盒子（[附录 BGV](paper/sorrelhamming.tex)）
+
+[筛过的历史](Ternary/SorrelHammingSmall.lean)满足[条件均值预算](Ternary/SorrelHammingBudget.lean)。
+
+## 两侧预算的配合（[附录 BGU](paper/sorrelcodebook.tex)）
+
+把[下尾测试复制一份](Ternary/SorrelCodebookPrice.lean)，得到[单次总预算至多一半](Ternary/SorrelCodebookMean.lean)。
+
+## 上尾预算减半（[附录 BGT](paper/sorrelcluster.tex)）
+
+把[整数系数改为四](Ternary/SorrelClusterScale.lean)，给[过大盒子留四分之一](Ternary/SorrelClusterQuarter.lean)。
+
+## 条件均值的选择原理（[附录 BGS](paper/sorrelchoose.tex)）
+
+从[奇数长度样本](Ternary/SorrelChooseSample.lean)中保留[严格过半的点](Ternary/SorrelChooseRetention.lean)。
+
+## 保留全部其他点的见证（[附录 BGR](paper/sorrelspecimen.tex)）
+
+由[前缀不变量](Ternary/SorrelSpecimenWitness.lean)得出[包含全部其他幸存点的见证](Ternary/SorrelSpecimenOthers.lean)。
+
+## 不复算费用的同步删除（[附录 BGQ](paper/sorrelprescribe.tex)）
+
+用[一次筛选](Ternary/SorrelPrescribeKeep.lean)保证[损失上界和互异性](Ternary/SorrelPrescribeDelete.lean)。
+
+## 每个位置都对照其他所有位置（[附录 BGP](paper/sorrelfacehit.tex)）
+
+用[首项条件费用](Ternary/SorrelFaceHitBill.lean)控制[所有位置总费用](Ternary/SorrelFaceHitTotal.lean)。
+
+## 交换一个点与整张列表（[附录 BGO](paper/sorreltwin.tex)）
+
+[交换平均](Ternary/SorrelTwinFubini.lean)后仍可[取到指定长度的样本](Ternary/SorrelTwinChoice.lean)。
+
+## 有放回的有序样本（[附录 BGN](paper/sorrelseed.tex)）
+
+定义[定长平均](Ternary/SorrelSeedDraw.lean)并验证[线性](Ternary/SorrelSeedLinear.lean)。
 
 ## 小覆盖必须带有指数多个非空标记（[附录 BGM](paper/sorrelcutoff.tex)）
 
@@ -7501,7 +7551,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22408 个声明的公理依赖。18539 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1706 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22440 个声明的公理依赖。18570 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1022 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1707 个仅用 `propext`，21 个仅用 `Quot.sound`，824 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -7528,6 +7578,30 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BGY](paper/sorrelhashless.tex) uses [selection under a joint budget](Ternary/SorrelHashlessSelect.lean) to establish [the symmetric two-owner theorem](Ternary/SorrelHashlessSymmetric.lean).
+
+[Appendix BGX](paper/sorrelslicebook.tex) uses [smallness at every survivor](Ternary/SorrelSliceBookClear.lean) to establish [separation in every orientation](Ternary/SorrelSliceBookAll.lean).
+
+[Appendix BGW](paper/sorrelwitnesses.tex) uses [the meaning of passing](Ternary/SorrelWitnessesEscape.lean) to establish [exclusion of duplicates](Ternary/SorrelWitnessesDistinct.lean).
+
+[Appendix BGV](paper/sorrelhamming.tex) uses [the narrow history](Ternary/SorrelHammingSmall.lean) to establish [the conditional half-budget](Ternary/SorrelHammingBudget.lean).
+
+[Appendix BGU](paper/sorrelcodebook.tex) uses [duplicating the tests](Ternary/SorrelCodebookPrice.lean) to establish [the common half-budget](Ternary/SorrelCodebookMean.lean).
+
+[Appendix BGT](paper/sorrelcluster.tex) uses [the scaled integer estimate](Ternary/SorrelClusterScale.lean) to establish [a quarter for the heavy tail](Ternary/SorrelClusterQuarter.lean).
+
+[Appendix BGS](paper/sorrelchoose.tex) uses [an odd sample](Ternary/SorrelChooseSample.lean) to establish [a strict majority of survivors](Ternary/SorrelChooseRetention.lean).
+
+[Appendix BGR](paper/sorrelspecimen.tex) uses [the prefix invariant](Ternary/SorrelSpecimenWitness.lean) to establish [a witness containing all other survivors](Ternary/SorrelSpecimenOthers.lean).
+
+[Appendix BGQ](paper/sorrelprescribe.tex) uses [the one-pass filter](Ternary/SorrelPrescribeKeep.lean) to establish [loss and distinctness](Ternary/SorrelPrescribeDelete.lean).
+
+[Appendix BGP](paper/sorrelfacehit.tex) uses [the first conditional bill](Ternary/SorrelFaceHitBill.lean) to establish [the total bill](Ternary/SorrelFaceHitTotal.lean).
+
+[Appendix BGO](paper/sorreltwin.tex) uses [interchange of the two averages](Ternary/SorrelTwinFubini.lean) to establish [a witness of the correct length](Ternary/SorrelTwinChoice.lean).
+
+[Appendix BGN](paper/sorrelseed.tex) uses [the fixed-length average](Ternary/SorrelSeedDraw.lean) to establish [its linearity](Ternary/SorrelSeedLinear.lean).
 
 [Appendix BGM](paper/sorrelcutoff.tex) uses [the profile census bound](Ternary/SorrelCutoffMany.lean) to establish [the additional dark tests](Ternary/SorrelCutoffAvoid.lean).
 
