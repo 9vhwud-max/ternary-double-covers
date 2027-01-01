@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19038
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19123
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4112,8 +4112,26 @@ jobs:
           grep -Fxq "'Ternary.FreesiaVector.packed' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.FreesiaVector.palette_size' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FreesiaVector.unpack' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23129
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23129
+          grep -Fxq "'Ternary.FuchsiaEscape.geometry' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaEscape.necessaryPair' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaGain.bill' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaGain.firstCount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaGain.optAdd' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FuchsiaGain.collect' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaLetters.symmetric' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaLetters.room_step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaOverlap.bare' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaPhysical.distinct' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.FuchsiaPhysical.readBack' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaPortal.brightMass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaProduct.trit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaProduct.physical' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaRadius.level_le' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaRule.bit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaSpread.axisTotal' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.FuchsiaSymmetry.exchange' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23232
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23232
 
   independent-checks:
     runs-on: ubuntu-latest

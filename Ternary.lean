@@ -1841,10 +1841,76 @@ import Ternary.FreesiaExactCap
 import Ternary.FreesiaGainSix
 import Ternary.FreesiaTailCostIsolate
 import Ternary.FreesiaEnvelopeTail
+import Ternary.FuchsiaBasisFund
+import Ternary.FuchsiaStepCharge
+import Ternary.FuchsiaPriceGap
+import Ternary.FuchsiaRowsTotal
+import Ternary.FuchsiaAdmitSupply
+import Ternary.FuchsiaRuleMark
+import Ternary.FuchsiaProductMatch
+import Ternary.FuchsiaLettersHead
+import Ternary.FuchsiaOverlapSize
+import Ternary.FuchsiaSpreadDirection
+import Ternary.FuchsiaGainBills
+import Ternary.FuchsiaRecordCarry
+import Ternary.FuchsiaBlocksSingle
+import Ternary.FuchsiaTableSparse
+import Ternary.FuchsiaCostRadix
+import Ternary.FuchsiaMultiplyCancel
+import Ternary.FuchsiaCountPick
+import Ternary.FuchsiaLedgerTail
+import Ternary.FuchsiaLocalSite
+import Ternary.FuchsiaSelectLoss
+import Ternary.FuchsiaThresholdPool
+import Ternary.FuchsiaSampleUniform
+import Ternary.FuchsiaPortalSum
+import Ternary.FuchsiaExactCensus
+import Ternary.FuchsiaPhysicalCount
+import Ternary.FuchsiaTransferMark
+import Ternary.FuchsiaDistanceOwner
+import Ternary.FuchsiaSymmetryRank
+import Ternary.FuchsiaRadiusForce
+import Ternary.FuchsiaConflictCross
+import Ternary.FuchsiaDensityJoint
+import Ternary.FuchsiaEscapeActive
+import Ternary.FuchsiaCoverTernary
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.FuchsiaCover.points`: conversion to a common exponential rate
+* `Ternary.FuchsiaEscape.geometry`: strict complements on each boundary
+* `Ternary.FuchsiaDensity.joint`: symmetric detection of a union before counting
+* `Ternary.FuchsiaConflict.costShift`: largest dimension allowed by a fixed rank change
+* `Ternary.FuchsiaRadius.costRim`: rounded extremal choices in the distance test
+* `Ternary.FuchsiaSymmetry.exchange`: the cost of the lower-rank orientation
+* `Ternary.FuchsiaDistance.both`: the rearranged physical threshold
+* `Ternary.FuchsiaTransfer.markTest`: an ordered subrelation in both views
+* `Ternary.FuchsiaPhysical.measure`: star-free events in four small dimensions
+* `Ternary.FuchsiaExact.ownerSites`: normalizations including nonuniform side sizes
+* `Ternary.FuchsiaPortal.present`: all diagonals on the two-axis alphabet
+* `Ternary.FuchsiaSample.cover`: site-dependent ordered partners
+* `Ternary.FuchsiaThreshold.pool`: three different lists of references
+* `Ternary.FuchsiaSelect.coarse`: a union of three witness sets
+* `Ternary.FuchsiaLocal.chargeAt`: the receipt identity in both views
+* `Ternary.FuchsiaLedger.ordered`: reference tails on two-axis double covers
+* `Ternary.FuchsiaCount.onePair`: actual lists with repeated occurrences
+* `Ternary.FuchsiaMultiply.charge`: two-coordinate dyadic cancellations
+* `Ternary.FuchsiaCost.separate`: factored positive allocations
+* `Ternary.FuchsiaTable.singleRow`: all 72 ratio comparisons
+* `Ternary.FuchsiaBlocks.wider`: all rational envelopes in the ratio list
+* `Ternary.FuchsiaRecord.join`: lower ratios on small rational rows
+* `Ternary.FuchsiaGain.bill`: both additive exponent scores
+* `Ternary.FuchsiaSpread.orient`: all oriented two-axis profiles
+* `Ternary.FuchsiaOverlap.count`: distinct singleton letters separate the two views
+* `Ternary.FuchsiaLetters.symmetric`: reference counts and all side changes
+* `Ternary.FuchsiaProduct.next`: all two-axis intersections in both views
+* `Ternary.FuchsiaRule.marked`: point and mark detection on six sides
+* `Ternary.FuchsiaAdmit.budget`: triangles and doubled partitions under all six reference sides
+* `Ternary.FuchsiaRows.ratePlan`: the six normalized fee rows
+* `Ternary.FuchsiaPrice.narrow`: strict tilt and the loss without the discount
+* `Ternary.FuchsiaStep.conflict`: block sizes and two tangents
+* `Ternary.FuchsiaBasis.triple`: short power inequalities
 * `Ternary.FreesiaEnvelope.forced`: inverse-linear normalization and threshold
 * `Ternary.FreesiaTailCost.isolate`: threshold for absorbing half the left side
 * `Ternary.FreesiaGain.six`: explicit power at eight marks

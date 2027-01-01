@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[实际盒对的共同标记与单元素异色](Ternary/FuchsiaCoverOverlap.lean)**：令 $P=2^{36}$、$J=\lfloor n/2^{72}\rfloor$。在任意 $n$ 维精确双覆盖中，除至多 $3m2^{n-J}$ 个窗口外，所有同时标记的盒对都满足[两条严格约束](Ternary/FuchsiaEscapeActive.lean)。特别地，取双元素侧较少的一方为参照，设它有 $k\ge n/4$ 个双元素侧。如果两盒在至少 $(1/2-1/(4P))k$ 轴上都是双元素侧但省略色不同，那么它们必须在超过 $k/(140\cdot 2^{70})$ 轴上都是单元素侧但颜色不同。证明以[任意参照盒的指数尾界](Ternary/FuchsiaLedgerTail.lean)同时处理重窗和[实际点的两位覆盖者](Ternary/FuchsiaCoverTernary.lean)。例外数是相对总标记数的估计，非例外窗仍可能很多；尚未排除一般反例。
+
 **[实际盒的二元阵列一致性定理](Ternary/FreesiaCubeCount.lean)**：先固定每个冲突词的一个实际见证，再用同色签名补回首行。[轴互异且洁净的两列一致就绪阵列可迫使同一个窗口有 $2^r$ 个互异标记](Ternary/FreesiaPaidCommon.lean)，无需假设整张大表同色。设 $H_r$ 为至少有 $2^r$ 个标记的窗口数，$M=2^dm$。[无条件权衡式](Ternary/FreesiaLimitUniform.lean)给出精确尾部代价。若 $dH_3=O(M)$（特别是每窗至多六个标记），[可取 $p=1752346656870$](Ternary/FreesiaGainSix.lean)，得到 $m=\Omega(2^d/d^{1-1/p})$。增益虽小，但常数与维数无关；尚未去掉稀疏尾条件。
 
 **[无条件渐近下界提高到 $51/2$](Ternary/LobeliaLimitBound.lean)**：对任意三元立方体精确双覆盖，$\liminf_{d\to\infty}d f(d)/2^d\ge51/2$，比 $177/7$ 提高 $3/14$。不限制重窗或缺失字母。[在同一个格子读取横向线的奇偶性](paper/lobeliaprofile.tex)，再将[三方向的共同计费](Ternary/LobeliaAcceptAll.lean)与[逐线平方恒等式](Ternary/LobeliaRebatePool.lean)结合。47 组剩余层长度由 Lean 内核而非外部求解器判定。另有[显式有限维不等式](paper/lobelialimit.tex)。这是 $2^d/d$ 阶的下界，还不是 $2^d$。
@@ -191,6 +193,138 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两个观测空间统一得到指数小的例外（[附录 BQJ](paper/fuchsiacover.tex)）
+
+用[普适标记窗界](Ternary/FuchsiaCoverOverlap.lean)证明[同一尺度的实体点界](Ternary/FuchsiaCoverTernary.lean)。
+
+## 非例外窗上所有实际盒对同时满足约束（[附录 BQI](paper/fuchsiaescape.tex)）
+
+用[两个严格不等式](Ternary/FuchsiaEscapeBoth.lean)证明[非例外窗的充要条件](Ternary/FuchsiaEscapeActive.lean)。
+
+## 两类检测共享一个例外集（[附录 BQH](paper/fuchsiadensity.tex)）
+
+用[先合并两个检出关系](Ternary/FuchsiaDensityMerge.lean)证明[只付一次的例外集](Ternary/FuchsiaDensityJoint.lean)。
+
+## 第二类强制异色：两张侧型表差距大（[附录 BQG](paper/fuchsiaconflict.tex)）
+
+用[侧型偏移量](Ternary/FuchsiaConflictProfiles.lean)证明[无需省略色距离的判据](Ternary/FuchsiaConflictCross.lean)。
+
+## 第一类强制异色：双元素侧距离接近一半（[附录 BQF](paper/fuchsiaradius.tex)）
+
+用[阶数取整](Ternary/FuchsiaRadiusBand.lean)证明[共同标记距离检验](Ternary/FuchsiaRadiusForce.lean)。
+
+## 标记模式下的秩定向（[附录 BQE](paper/fuchsiasymmetry.tex)）
+
+用[秩差带来的收入](Ternary/FuchsiaSymmetrySlope.lean)证明[可交换的见证顺序](Ternary/FuchsiaSymmetryRank.lean)。
+
+## 实际覆盖者的距离缺口（[附录 BQD](paper/fuchsiadistance.tex)）
+
+用[距离阈值的整数形式](Ternary/FuchsiaDistanceWide.lean)证明[两种顺序的共同例外数](Ternary/FuchsiaDistanceOwner.lean)。
+
+## 同一机制适用于任意有序关系（[附录 BQC](paper/fuchsiatransfer.tex)）
+
+用[点事件判据](Ternary/FuchsiaTransferTrit.lean)证明[标记事件判据](Ternary/FuchsiaTransferMark.lean)。
+
+## 三元事件的基数保持（[附录 BQB](paper/fuchsiaphysical.tex)）
+
+用[嵌入后的逆映射](Ternary/FuchsiaPhysicalEmbed.lean)证明[事件基数不变](Ternary/FuchsiaPhysicalCount.lean)。
+
+## 总点数与总标记数不能互换（[附录 BQA](paper/fuchsiaexact.tex)）
+
+用[点观测预算](Ternary/FuchsiaExactVolume.lean)证明[两种全局上界](Ternary/FuchsiaExactCensus.lean)。
+
+## 两种观测的不同总预算（[附录 BPZ](paper/fuchsiaportal.tex)）
+
+用[点观测对角项](Ternary/FuchsiaPortalPoint.lean)证明[标记总量和点观测支撑](Ternary/FuchsiaPortalSum.lean)。
+
+## 允许逐点改选参照（[附录 BPY](paper/fuchsiasample.tex)）
+
+用[每个检出点的一张收据](Ternary/FuchsiaSampleRecord.lean)证明[全局并集估计](Ternary/FuchsiaSampleUniform.lean)。
+
+## 在所有参照位置上合计（[附录 BPX](paper/fuchsiathreshold.tex)）
+
+用[有序收据](Ternary/FuchsiaThresholdBudget.lean)证明[任意参照名单的总和](Ternary/FuchsiaThresholdPool.lean)。
+
+## 不需要为每个点指定唯一见证（[附录 BPW](paper/fuchsiaselect.tex)）
+
+用[任意见证集计费](Ternary/FuchsiaSelectSites.lean)证明[两步粗化](Ternary/FuchsiaSelectLoss.lean)。
+
+## 把盒对费用移到观测点（[附录 BPV](paper/fuchsialocal.tex)）
+
+用[交换求和次序](Ternary/FuchsiaLocalDue.lean)证明[保留任一见证](Ternary/FuchsiaLocalSite.lean)。
+
+## 任意参照盒周围的指数尾界（[附录 BPU](paper/fuchsialedger.tex)）
+
+用[整体预算](Ternary/FuchsiaLedgerCombine.lean)证明[无分母尾界](Ternary/FuchsiaLedgerTail.lean)。
+
+## 有序见证保留重复次数（[附录 BPT](paper/fuchsiacount.tex)）
+
+用[合计收入](Ternary/FuchsiaCountMass.lean)证明[每个入选项的费用](Ternary/FuchsiaCountPick.lean)。
+
+## 盒对交叠的指数级价格（[附录 BPS](paper/fuchsiamultiply.tex)）
+
+用[盒对指数比较](Ternary/FuchsiaMultiplyPrices.lean)证明[达到门槛后消去公因子](Ternary/FuchsiaMultiplyCancel.lean)。
+
+## 局部付款在同一坐标上相乘（[附录 BPR](paper/fuchsiacost.tex)）
+
+用[单轴付款](Ternary/FuchsiaCostProof.lean)证明[资金乘积分解](Ternary/FuchsiaCostRadix.lean)。
+
+## 实际侧面穷尽局部分类（[附录 BPQ](paper/fuchsiatable.tex)）
+
+用[双元素侧的两种配对](Ternary/FuchsiaTableDouble.lean)证明[单元素侧的两种配对](Ternary/FuchsiaTableSparse.lean)。
+
+## 足以偿付的比值表（[附录 BPP](paper/fuchsiablocks.tex)）
+
+用[双元素参照的比值](Ternary/FuchsiaBlocksPair.lean)证明[单元素参照三种收费](Ternary/FuchsiaBlocksSingle.lean)。
+
+## 局部偿付的归一形式（[附录 BPO](paper/fuchsiarecord.tex)）
+
+用[偿付比下界](Ternary/FuchsiaRecordFit.lean)证明[逐轴相乘](Ternary/FuchsiaRecordCarry.lean)。
+
+## 整数收入与支出（[附录 BPN](paper/fuchsiagain.tex)）
+
+用[收入项](Ternary/FuchsiaGainTwo.lean)证明[总支出项](Ternary/FuchsiaGainBills.lean)。
+
+## 按较低秩选择参照盒（[附录 BPM](paper/fuchsiaspread.tex)）
+
+用[按坐标计数](Ternary/FuchsiaSpreadDifference.lean)证明[按双元素侧数定向](Ternary/FuchsiaSpreadDirection.lean)。
+
+## 点观测回到实际交叠（[附录 BPL](paper/fuchsiaoverlap.tex)）
+
+用[消去星号项](Ternary/FuchsiaOverlapPoint.lean)证明[实际点交叠数](Ternary/FuchsiaOverlapSize.lean)。
+
+## 分开记录省略色、侧型和单色冲突（[附录 BPK](paper/fuchsialetters.tex)）
+
+用[两个参照体积](Ternary/FuchsiaLettersSpace.lean)证明[四种互斥坐标差异](Ternary/FuchsiaLettersHead.lean)。
+
+## 共同观测有精确乘积公式（[附录 BPJ](paper/fuchsiaproduct.tex)）
+
+用[三元点的嵌入](Ternary/FuchsiaProductOriginal.lean)证明[共同观测数的乘积公式](Ternary/FuchsiaProductMatch.lean)。
+
+## 点与标记两种观测（[附录 BPI](paper/fuchsiarule.tex)）
+
+用[局部观测位](Ternary/FuchsiaRuleView.lean)证明[交叠恰为一的全局标记](Ternary/FuchsiaRuleMark.lean)。
+
+## 每个参照盒的统一预算（[附录 BPH](paper/fuchsiaadmit.tex)）
+
+用[非负侧面费用](Ternary/FuchsiaAdmitPay.lean)证明[全名单共同预算](Ternary/FuchsiaAdmitSupply.lean)。
+
+## 单位费率的面测试（[附录 BPG](paper/fuchsiarows.tex)）
+
+用[两种非负收费行](Ternary/FuchsiaRowsSchedule.lean)证明[每轴归一化](Ternary/FuchsiaRowsTotal.lean)。
+
+## 严格余量来自分离族折扣（[附录 BPF](paper/fuchsiaprice.tex)）
+
+用[同色异色的两个价格](Ternary/FuchsiaPriceBank.lean)证明[侧面变窄时的代价](Ternary/FuchsiaPriceGap.lean)。
+
+## 大幂的分块控制（[附录 BPE](paper/fuchsiastep.tex)）
+
+用[整块倍增](Ternary/FuchsiaStepGain.lean)证明[单元素异色费用](Ternary/FuchsiaStepCharge.lean)。
+
+## 严格的单盒交叠倾斜（[附录 BPD](paper/fuchsiabasis.tex)）
+
+用[三个二进制尺度](Ternary/FuchsiaBasisSet.lean)证明[短幂上下界](Ternary/FuchsiaBasisFund.lean)。
 
 ## 逆线性价格迫使每档重窗达到正比例（[附录 BPC](paper/freesiaenvelope.tex)）
 
@@ -8413,7 +8547,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23129 个声明的公理依赖。19038 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1041 个仅用 `propext` 和 `Quot.sound`，442 个仅用 `propext` 和 `Classical.choice`，1744 个仅用 `propext`，21 个仅用 `Quot.sound`，843 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23232 个声明的公理依赖。19123 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1042 个仅用 `propext` 和 `Quot.sound`，447 个仅用 `propext` 和 `Classical.choice`，1754 个仅用 `propext`，21 个仅用 `Quot.sound`，845 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8440,6 +8574,72 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BQJ](paper/fuchsiacover.tex) uses [the uniform mark bound](Ternary/FuchsiaCoverOverlap.lean) to establish [the corresponding point estimate](Ternary/FuchsiaCoverTernary.lean).
+
+[Appendix BQI](paper/fuchsiaescape.tex) uses [both strict implications](Ternary/FuchsiaEscapeBoth.lean) to establish [the exact characterization of the good sites](Ternary/FuchsiaEscapeActive.lean).
+
+[Appendix BQH](paper/fuchsiadensity.tex) uses [the union before charging](Ternary/FuchsiaDensityMerge.lean) to establish [a single exceptional set](Ternary/FuchsiaDensityJoint.lean).
+
+[Appendix BQG](paper/fuchsiaconflict.tex) uses [the rank shift on its own](Ternary/FuchsiaConflictProfiles.lean) to establish [a test without an omission distance](Ternary/FuchsiaConflictCross.lean).
+
+[Appendix BQF](paper/fuchsiaradius.tex) uses [the level floor](Ternary/FuchsiaRadiusBand.lean) to establish [the distance test on common marks](Ternary/FuchsiaRadiusForce.lean).
+
+[Appendix BQE](paper/fuchsiasymmetry.tex) uses [the ordered rank saving](Ternary/FuchsiaSymmetrySlope.lean) to establish [a symmetric witness test](Ternary/FuchsiaSymmetryRank.lean).
+
+[Appendix BQD](paper/fuchsiadistance.tex) uses [the integer form of the distance test](Ternary/FuchsiaDistanceWide.lean) to establish [a bound for both possible orders](Ternary/FuchsiaDistanceOwner.lean).
+
+[Appendix BQC](paper/fuchsiatransfer.tex) uses [the physical event test](Ternary/FuchsiaTransferTrit.lean) to establish [the mark event test](Ternary/FuchsiaTransferMark.lean).
+
+[Appendix BQB](paper/fuchsiaphysical.tex) uses [the inverse on the image](Ternary/FuchsiaPhysicalEmbed.lean) to establish [the exact event count](Ternary/FuchsiaPhysicalCount.lean).
+
+[Appendix BQA](paper/fuchsiaexact.tex) uses [the total point budget](Ternary/FuchsiaExactVolume.lean) to establish [the two uniform site bounds](Ternary/FuchsiaExactCensus.lean).
+
+[Appendix BPZ](paper/fuchsiaportal.tex) uses [the physical diagonals](Ternary/FuchsiaPortalPoint.lean) to establish [the mark volume and the point support](Ternary/FuchsiaPortalSum.lean).
+
+[Appendix BPY](paper/fuchsiasample.tex) uses [one ticket per detected site](Ternary/FuchsiaSampleRecord.lean) to establish [a uniform union estimate](Ternary/FuchsiaSampleUniform.lean).
+
+[Appendix BPX](paper/fuchsiathreshold.tex) uses [the ordered tickets](Ternary/FuchsiaThresholdBudget.lean) to establish [a sum over any list of references](Ternary/FuchsiaThresholdPool.lean).
+
+[Appendix BPW](paper/fuchsiaselect.tex) uses [the cost of an arbitrary witness set](Ternary/FuchsiaSelectSites.lean) to establish [an integral two-step version](Ternary/FuchsiaSelectLoss.lean).
+
+[Appendix BPV](paper/fuchsialocal.tex) uses [exchanging the two sums](Ternary/FuchsiaLocalDue.lean) to establish [keeping a single witness](Ternary/FuchsiaLocalSite.lean).
+
+[Appendix BPU](paper/fuchsialedger.tex) uses [the rate-one product budget](Ternary/FuchsiaLedgerCombine.lean) to establish [an integer tail inequality](Ternary/FuchsiaLedgerTail.lean).
+
+[Appendix BPT](paper/fuchsiacount.tex) uses [the total allocation](Ternary/FuchsiaCountMass.lean) to establish [the cost per retained occurrence](Ternary/FuchsiaCountPick.lean).
+
+[Appendix BPS](paper/fuchsiamultiply.tex) uses [the exponential comparison](Ternary/FuchsiaMultiplyPrices.lean) to establish [cancellation at level $j$](Ternary/FuchsiaMultiplyCancel.lean).
+
+[Appendix BPR](paper/fuchsiacost.tex) uses [a one-coordinate payment](Ternary/FuchsiaCostProof.lean) to establish [factorization of the allocation](Ternary/FuchsiaCostRadix.lean).
+
+[Appendix BPQ](paper/fuchsiatable.tex) uses [the two paired rows](Ternary/FuchsiaTableDouble.lean) to establish [the two singleton rows](Ternary/FuchsiaTableSparse.lean).
+
+[Appendix BPP](paper/fuchsiablocks.tex) uses [the paired ratios](Ternary/FuchsiaBlocksPair.lean) to establish [the three singleton prices](Ternary/FuchsiaBlocksSingle.lean).
+
+[Appendix BPO](paper/fuchsiarecord.tex) uses [a lower ratio](Ternary/FuchsiaRecordFit.lean) to establish [composition of the payments](Ternary/FuchsiaRecordCarry.lean).
+
+[Appendix BPN](paper/fuchsiagain.tex) uses [the positive score](Ternary/FuchsiaGainTwo.lean) to establish [the full debit](Ternary/FuchsiaGainBills.lean).
+
+[Appendix BPM](paper/fuchsiaspread.tex) uses [coordinate counts](Ternary/FuchsiaSpreadDifference.lean) to establish [ordering the pair by rank](Ternary/FuchsiaSpreadDirection.lean).
+
+[Appendix BPL](paper/fuchsiaoverlap.tex) uses [erasing all star terms](Ternary/FuchsiaOverlapPoint.lean) to establish [the physical intersection count](Ternary/FuchsiaOverlapSize.lean).
+
+[Appendix BPK](paper/fuchsialetters.tex) uses [the reference sizes](Ternary/FuchsiaLettersSpace.lean) to establish [four directional changes](Ternary/FuchsiaLettersHead.lean).
+
+[Appendix BPJ](paper/fuchsiaproduct.tex) uses [the trit embedding](Ternary/FuchsiaProductOriginal.lean) to establish [factorization of the common count](Ternary/FuchsiaProductMatch.lean).
+
+[Appendix BPI](paper/fuchsiarule.tex) uses [local observation bits](Ternary/FuchsiaRuleView.lean) to establish [the exact mark indicator](Ternary/FuchsiaRuleMark.lean).
+
+[Appendix BPH](paper/fuchsiaadmit.tex) uses [nonnegative side fees](Ternary/FuchsiaAdmitPay.lean) to establish [a common budget for every partner](Ternary/FuchsiaAdmitSupply.lean).
+
+[Appendix BPG](paper/fuchsiarows.tex) uses [the two fee rows](Ternary/FuchsiaRowsSchedule.lean) to establish [unit rate in every coordinate](Ternary/FuchsiaRowsTotal.lean).
+
+[Appendix BPF](paper/fuchsiaprice.tex) uses [the two possible pair labels](Ternary/FuchsiaPriceBank.lean) to establish [the price of narrowing to a singleton](Ternary/FuchsiaPriceGap.lean).
+
+[Appendix BPE](paper/fuchsiastep.tex) uses [a doubling comparison](Ternary/FuchsiaStepGain.lean) to establish [the singleton conflict factor](Ternary/FuchsiaStepCharge.lean).
+
+[Appendix BPD](paper/fuchsiabasis.tex) uses [the dyadic scales](Ternary/FuchsiaBasisSet.lean) to establish [two bounds for the short power](Ternary/FuchsiaBasisFund.lean).
 
 [Appendix BPC](paper/freesiaenvelope.tex) uses [the length-to-mass conversion](Ternary/FreesiaEnvelopeMass.lean) to establish [forced multiplicity counts](Ternary/FreesiaEnvelopeTail.lean).
 

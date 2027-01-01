@@ -174,6 +174,17 @@ threshold, it gives a finite tradeoff without a mark cap
 are at most six marks per window the denominator exponent
 in the length bound can be taken to be $1-1/p$ with
 $p=1752346656870$ (Theorem~\ref{thm:freesiagain}).
+\par\noindent\textbf{An overlap test on actual boxes.}
+Take two boxes at a common mark and let $k$ be the lesser
+of their two counts of pair sides. If $4k\ge n$ in dimension $n$
+and the two omissions differ on at least
+$(1/2-2^{-38})k$ common pair axes, the boxes must have unequal
+singleton letters on more than $k/(140\cdot 2^{70})$ axes.
+This holds simultaneously for all pairs except on a set
+of at most $3m2^{n-\lfloor n/2^{72}\rfloor}$ windows,
+where $m$ is the cover length. The scale is large, but
+the estimate uses no cap on the number of marks
+(Theorems~\ref{thm:fuchsialedger} and~\ref{thm:fuchsiacover}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3547,6 +3558,39 @@ Appendix~\ref{app:freesiaexact} uses rescaling to lengths to establish the bound
 Appendix~\ref{app:freesiagain} uses the exact third power to establish the six-mark result.
 Appendix~\ref{app:freesiatailcost} uses normalization of the price to establish isolation of the high-window term.
 Appendix~\ref{app:freesiaenvelope} uses the length-to-mass conversion to establish forced multiplicity counts.
+Appendix~\ref{app:fuchsiabasis} uses the dyadic scales to establish two bounds for the short power.
+Appendix~\ref{app:fuchsiastep} uses a doubling comparison to establish the singleton conflict factor.
+Appendix~\ref{app:fuchsiaprice} uses the two possible pair labels to establish the price of narrowing to a singleton.
+Appendix~\ref{app:fuchsiarows} uses the two fee rows to establish unit rate in every coordinate.
+Appendix~\ref{app:fuchsiaadmit} uses nonnegative side fees to establish a common budget for every partner.
+Appendix~\ref{app:fuchsiarule} uses local observation bits to establish the exact mark indicator.
+Appendix~\ref{app:fuchsiaproduct} uses the trit embedding to establish factorization of the common count.
+Appendix~\ref{app:fuchsialetters} uses the reference sizes to establish four directional changes.
+Appendix~\ref{app:fuchsiaoverlap} uses erasing all star terms to establish the physical intersection count.
+Appendix~\ref{app:fuchsiaspread} uses coordinate counts to establish ordering the pair by rank.
+Appendix~\ref{app:fuchsiagain} uses the positive score to establish the full debit.
+Appendix~\ref{app:fuchsiarecord} uses a lower ratio to establish composition of the payments.
+Appendix~\ref{app:fuchsiablocks} uses the paired ratios to establish the three singleton prices.
+Appendix~\ref{app:fuchsiatable} uses the two paired rows to establish the two singleton rows.
+Appendix~\ref{app:fuchsiacost} uses a one-coordinate payment to establish factorization of the allocation.
+Appendix~\ref{app:fuchsiamultiply} uses the exponential comparison to establish cancellation at level $j$.
+Appendix~\ref{app:fuchsiacount} uses the total allocation to establish the cost per retained occurrence.
+Appendix~\ref{app:fuchsialedger} uses the rate-one product budget to establish an integer tail inequality.
+Appendix~\ref{app:fuchsialocal} uses exchanging the two sums to establish keeping a single witness.
+Appendix~\ref{app:fuchsiaselect} uses the cost of an arbitrary witness set to establish an integral two-step version.
+Appendix~\ref{app:fuchsiathreshold} uses the ordered tickets to establish a sum over any list of references.
+Appendix~\ref{app:fuchsiasample} uses one ticket per detected site to establish a uniform union estimate.
+Appendix~\ref{app:fuchsiaportal} uses the physical diagonals to establish the mark volume and the point support.
+Appendix~\ref{app:fuchsiaexact} uses the total point budget to establish the two uniform site bounds.
+Appendix~\ref{app:fuchsiaphysical} uses the inverse on the image to establish the exact event count.
+Appendix~\ref{app:fuchsiatransfer} uses the physical event test to establish the mark event test.
+Appendix~\ref{app:fuchsiadistance} uses the integer form of the distance test to establish a bound for both possible orders.
+Appendix~\ref{app:fuchsiasymmetry} uses the ordered rank saving to establish a symmetric witness test.
+Appendix~\ref{app:fuchsiaradius} uses the level floor to establish the distance test on common marks.
+Appendix~\ref{app:fuchsiaconflict} uses the rank shift on its own to establish a test without an omission distance.
+Appendix~\ref{app:fuchsiadensity} uses the union before charging to establish a single exceptional set.
+Appendix~\ref{app:fuchsiaescape} uses both strict implications to establish the exact characterization of the good sites.
+Appendix~\ref{app:fuchsiacover} uses the uniform mark bound to establish the corresponding point estimate.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5054,5 +5098,41 @@ Appendix~\ref{app:freesiaenvelope} uses the length-to-mass conversion to establi
 \input{freesiagain.tex}
 \input{freesiatailcost.tex}
 \input{freesiaenvelope.tex}
+\input{fuchsiabasis.tex}
+\input{fuchsiastep.tex}
+\input{fuchsiaprice.tex}
+\input{fuchsiarows.tex}
+\input{fuchsiaadmit.tex}
+\input{fuchsiarule.tex}
+\input{fuchsiaproduct.tex}
+\input{fuchsialetters.tex}
+\input{fuchsiaoverlap.tex}
+\input{fuchsiaspread.tex}
+\input{fuchsiagain.tex}
+\input{fuchsiarecord.tex}
+\input{fuchsiablocks.tex}
+\input{fuchsiatable.tex}
+\input{fuchsiacost.tex}
+\input{fuchsiamultiply.tex}
+\input{fuchsiacount.tex}
+\input{fuchsialedger.tex}
+\input{fuchsialocal.tex}
+\input{fuchsiaselect.tex}
+\input{fuchsiathreshold.tex}
+\input{fuchsiasample.tex}
+\input{fuchsiaportal.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BQ\Alph{section}}
+\renewcommand{\theHsection}{extBQ.\arabic{section}}
+\input{fuchsiaexact.tex}
+\input{fuchsiaphysical.tex}
+\input{fuchsiatransfer.tex}
+\input{fuchsiadistance.tex}
+\input{fuchsiasymmetry.tex}
+\input{fuchsiaradius.tex}
+\input{fuchsiaconflict.tex}
+\input{fuchsiadensity.tex}
+\input{fuchsiaescape.tex}
+\input{fuchsiacover.tex}
 \input{verification.tex}
 \end{document}

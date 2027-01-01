@@ -1436,6 +1436,807 @@ def _line_grid():
         return t
     return sheets,score
 
+def fuchsiacover():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for n in (0,1,4*K-1,4*K,9*K,2**90):
+        j=n//2**72
+        assert K*j<=(n+3)//4
+        assert 2<=3*s and 4<=6*s
+        assert n<4*K*(j+1)
+    print("Appendix BQJ: conversion to a common exponential rate")
+
+
+def fuchsiaescape():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for n in [1,41,8*K]:
+        for k,u,r,w in product([0,1,n//2,n],repeat=4):
+            x=4*k>=n and 4*P*u+k>=2*P*k
+            y=2**30*r>=n
+            bad=(x and 140*K*w<=k+K*r) or (y and 280*w<=r)
+            assert (not bad)==((not x or 140*K*w>k+K*r) and (not y or 280*w>r))
+    print("Appendix BQI: strict complements on each boundary")
+
+
+def fuchsiadensity():
+    from itertools import product, combinations
+    for L in combinations(range(7),4):
+        R={(i,j) for i,j in product(L,repeat=2) if i<j and (i+j)%2}
+        S={(i,j) for i,j in product(L,repeat=2) if i<j and j==4}
+        for W in combinations(L,3):
+            Z=set(product(W,repeat=2))
+            U=R|S
+            assert bool(Z&U)==bool(Z&(U|{(j,i) for i,j in U}))
+    print("Appendix BQH: symmetric detection of a union before counting")
+
+
+def fuchsiaconflict():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for r in (1,279,280,281,2**36,2**45):
+        n=r*2**30
+        assert 8*(n//(4*K))<=r
+        assert 8*(n+P*n)<=K*r
+        assert K*(n//(4*K))+n+P*n+70*K*(r//280)<=4*Q*r
+    print("Appendix BQG: largest dimension allowed by a fixed rank change")
+
+
+def fuchsiaradius():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for n in (4,4*K-1,4*K,4*K+7,15*K):
+        k=(n+3)//4
+        j=n//(4*K)
+        for r in (0,1,513,k):
+            u=(2*P*k-k+4*P-1)//(4*P)
+            w=(k+K*r)//(140*K)
+            assert K*j+n+P*k+70*K*w<=6*k+2*P*u+4*Q*r
+    print("Appendix BQF: rounded extremal choices in the distance test")
+
+
+def fuchsiasymmetry():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for v,r in product(range(24),repeat=2):
+        if v<=r:
+            assert 3*P*v+4*Q*r<=5*Q*r
+    for u in range(25):
+        assert 2*P*u==P*(2*u)
+    print("Appendix BQE: the cost of the lower-rank orientation")
+
+
+def fuchsiadistance():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    for k in range(1,40):
+        for u,v in product(range(k+1),repeat=2):
+            if P*k+3*P*v<=2*P*u+k:
+                assert 6*k+2*P*u>=5*k+P*k+3*P*v
+                assert F(u)>=F(P-1,2*P)*k+F(3,2)*v
+    print("Appendix BQD: the rearranged physical threshold")
+
+
+def fuchsiatransfer():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        for m in (0,1):
+            pairs=[(b,c) for b,c in product(L,L) if exp_gap(b,c,m)>=0 and b<=c]
+            X=set().union(*(product_set(b,m)&product_set(c,m) for b,c in pairs))
+            assert s*len(X)<=2*(len(L)*4 if m else 18)
+    print("Appendix BQC: an ordered subrelation in both views")
+
+
+def fuchsiaphysical():
+    from itertools import product, combinations
+    for n in range(4):
+        T={x for x in product(range(3),repeat=n) if sum(x)%3==0}
+        assert len(T)==sum(3 not in x and sum(x)%3==0 for x in product(range(4),repeat=n))
+    print("Appendix BQB: star-free events in four small dimensions")
+
+
+def fuchsiaexact():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        assert sum(len(product_set(b,0)) for b in L)==18
+        assert sum(len(product_set(b,1)) for b in L)==4*len(L)
+    print("Appendix BQA: normalizations including nonuniform side sizes")
+
+
+def fuchsiaportal():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        assert sum(len(product_set(b,1)) for b in L)==4*len(L)
+        for x in product(range(4),repeat=2):
+            assert sum(x in product_set(b,0) for b in L)==2*(3 not in x)
+    print("Appendix BPZ: all diagonals on the two-axis alphabet")
+
+
+def fuchsiasample():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        for m in (0,1):
+            V=[product_set(b,m) for b in L]
+            covered=set().union(*(X&Y for b,X in zip(L,V) for c,Y in zip(L,V) if exp_gap(b,c,m)>=0))
+            assert s*len(covered)<=2*sum(map(len,V))
+    print("Appendix BPY: site-dependent ordered partners")
+
+
+def fuchsiathreshold():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        for m in (0,1):
+            V=[product_set(b,m) for b in L]
+            for R in [L,L[:3],L+L]:
+                T=sum(len(product_set(b,m)&X) for b in R for c,X in zip(L,V) if exp_gap(b,c,m)>=0)
+                assert s*T<=2*sum(len(product_set(b,m)) for b in R)
+    print("Appendix BPX: three different lists of references")
+
+
+def fuchsiaselect():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    for i in range(6):
+        for m in (0,1):
+            V=obs(i,m)
+            for part in combinations(range(6),3):
+                marks=[V&obs(j,m) for j in part]
+                assert len(set().union(*marks))<=sum(map(len,marks))
+    assert 43200000000<4*21599999999
+    print("Appendix BPW: a union of three witness sets")
+
+
+def fuchsialocal():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        b=(4,3)
+        for m in (0,1):
+            V=product_set(b,m)
+            Y=[product_set(c,m) for c in L if exp_gap(b,c,m)>=0]
+            assert sum(len(V&W) for W in Y)==sum(sum(x in W for W in Y) for x in V)
+    print("Appendix BPV: the receipt identity in both views")
+
+
+def fuchsialedger():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        for b in product(range(6),repeat=2):
+            for m in (0,1):
+                V=product_set(b,m)
+                for j in (0,1):
+                    T=sum(len(V & product_set(c,m)) for c in L if exp_gap(b,c,m)>=K*j)
+                    assert 21599999999*2**j*T<=43200000000*len(V)
+    print("Appendix BPU: reference tails on two-axis double covers")
+
+
+def fuchsiacount():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for L in families():
+        for b in [(1,2),(3,4),(1,3),(4,0)]:
+            assert s*sum(fee(b[0],i)*fee(b[1],j) for i,j in L)<=2
+    print("Appendix BPT: actual lists with repeated occurrences")
+
+
+def fuchsiamultiply():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for b,c in product([(1,2),(3,4),(1,3),(4,0),(5,4)],repeat=2):
+        for m in (0,1):
+            I=len(product_set(b,m)&product_set(c,m))
+            e=exp_gap(b,c,m)
+            for j in range(3):
+                if e>=K*j:
+                    assert 2**j*I<=len(product_set(b,m))*fee(b[0],c[0])*fee(b[1],c[1])
+    print("Appendix BPS: two-coordinate dyadic cancellations")
+
+
+def fuchsiacost():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    def families():
+        for p in range(3):
+            for y in range(3):
+                yield [(p,y),(p,y+3),(p+3,y),(p+3,y+3)]*2
+                yield [(i,j) for i in (p,p+3) for j in (3,4,5)]
+    def exp_gap(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for b in [(1,3),(4,0),(5,4)]:
+        for c in product(range(6),repeat=2):
+            for m in (0,1):
+                V=len(product_set(b,m))
+                h=[fee(i,j) for i,j in zip(b,c)]
+                assert V*h[0]*h[1]==len(obs(b[0],m))*h[0]*len(obs(b[1],m))*h[1]
+    print("Appendix BPR: factored positive allocations")
+
+
+def fuchsiatable():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    for i,j,m in product(range(6),range(6),range(2)):
+        c=len(obs(i,m)&obs(j,m))
+        if i>=3:
+            q=(1 if i==j else 1+t if j>=3 else 1-t)/g
+        elif i==j or not m:
+            q=1/z
+        else:
+            q=(2 if j>=3 else d)/z
+        assert c*q<=len(obs(i,m))*fee(i,j)
+    print("Appendix BPQ: all 72 ratio comparisons")
+
+
+def fuchsiablocks():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    assert g*z**6<=z*(1+a)
+    assert g*z**6<=z*(1+t)*(1-a)
+    assert g*z**6<=z*(1+a)*(1+3*a)*(1-t)
+    assert (1-Q*d)**5*2>=1 and d*2**70>=1
+    print("Appendix BPP: all rational envelopes in the ratio list")
+
+
+def fuchsiarecord():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    for c,b,q,j in product(range(3),range(1,3),range(5),range(5)):
+        base=F(9,8)
+        if c*q<=2*b and base**j<=F(q,2):
+            assert c*base**j<=b
+    print("Appendix BPO: lower ratios on small rational rows")
+
+
+def fuchsiagain():
+    from itertools import product, combinations
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    K,P,Q=2**70,2**36,2**67
+    def cost(b,c,m):
+        k,u,v,r,w=changes(b,c)
+        return 6*k+2*P*u+5*Q*m*r-len(b)-P*k-3*P*v-70*K*m*w
+    for b,c in product(product(range(6),repeat=2),repeat=2):
+        for m in (0,1):
+            assert cost(b,c,m)==sum(cost([i],[j],m) for i,j in zip(b,c))
+    print("Appendix BPN: both additive exponent scores")
+
+
+def fuchsiaspread():
+    from itertools import product, combinations
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    for b,c in product(product(range(6),repeat=2),repeat=2):
+        k,u,v,r,w=changes(b,c)
+        assert changes(c,b)==(k+r-v,u,r,v,w)
+        assert (v<=r)==(k<=changes(c,b)[0])
+    print("Appendix BPM: all oriented two-axis profiles")
+
+
+def fuchsiaoverlap():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    for i,j in product(range(6),repeat=2):
+        assert len(obs(i,0)&obs(j,0))==sum(x in side(i)&side(j) for x in A)
+    assert len(obs(0,1)&obs(1,1))==1 and not obs(0,0)&obs(1,0)
+    print("Appendix BPL: distinct singleton letters separate the two views")
+
+
+def fuchsialetters():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    def changes(b,c):
+        u=v=r=w=k=0
+        for i,j in zip(b,c):
+            k+=i>=3
+            u+=i>=3 and j>=3 and i!=j
+            v+=i>=3 and j<3
+            r+=i<3 and j>=3
+            w+=i<3 and j<3 and i!=j
+        return k,u,v,r,w
+    for b in product(range(6),repeat=3):
+        assert len(product_set(b,1))==8
+        assert len(product_set(b,0))==2**sum(i>=3 for i in b)
+    for i,j in product(range(6),repeat=2):
+        assert sum(changes([i],[j])[1:])==(i!=j)
+    print("Appendix BPK: reference counts and all side changes")
+
+
+def fuchsiaproduct():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    for b,c in product(product(range(6),repeat=2),repeat=2):
+        for m in (0,1):
+            h=[len(obs(i,m)&obs(j,m)) for i,j in zip(b,c)]
+            assert len(product_set(b,m)&product_set(c,m))==h[0]*h[1]
+    print("Appendix BPJ: all two-axis intersections in both views")
+
+
+def fuchsiarule():
+    from itertools import product, combinations
+    A=set(range(3))
+    def side(i): return {i} if i<3 else A-{i-3}
+    def obs(i,v): return side(i)|({3} if v and i<3 else set())
+    def product_set(b,v): return set(product(*(obs(i,v) for i in b)))
+    for i in range(6):
+        for x in range(4):
+            t=A if x==3 else {x}
+            assert (x in obs(i,1))==(len(side(i)&t)==1)
+            assert (x in obs(i,0))==(x<3 and x in side(i))
+    print("Appendix BPI: point and mark detection on six sides")
+
+
+def fuchsiaadmit():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    for i in range(6):
+        assert min(fee(i,j) for j in range(6))>=0
+        assert s*sum(fee(i,j) for j in (3,4,5))<=2
+        for b in range(3):
+            assert 2*s*(fee(i,b)+fee(i,b+3))<=2
+    print("Appendix BPH: triangles and doubled partitions under all six reference sides")
+
+
+def fuchsiarows():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    def row(i):
+        c=i%3
+        if i<3:
+            return [(1 if x==c else d/2)/z for x in range(3)]+[F(0)]
+        return [0 if x==c else (1-t)/(2*g) for x in range(3)]+[t/g]
+    def fee(i,j):
+        p=row(i)
+        return p[j] if j<3 else sum(p)-p[j-3]
+    for i in range(6):
+        p=row(i)
+        assert min(p)>=0 and sum(p[:3])+3*s*p[3]/2==1
+    print("Appendix BPG: the six normalized fee rows")
+
+
+def fuchsiaprice():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    assert g*z**5<min(1+a,(1+t)*(1-a),(1-t)*(1+a)*(1+3*a))
+    assert (1+t/2)*z**5>1+a
+    print("Appendix BPF: strict tilt and the loss without the discount")
+
+
+def fuchsiastep():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    assert (1+K*d)**70*d==1
+    assert (1-Q*d)**5>=F(1,2)
+    assert Q*8==K and 3*P*d==3*a
+    print("Appendix BPE: block sizes and two tangents")
+
+
+def fuchsiabasis():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K,P,Q=2**70,2**36,2**67
+    d=F(1,K)
+    z,a=1+d,P*d
+    s=F(21599999999,21600000000)
+    t=2*a+2*a*a
+    g=1+(3*s/2-1)*t
+    assert 1<g<1+a and a==F(1,2**34)
+    for b in (1,2,5,31,80,256):
+        assert 1+b*d<=z**b<=1/(1-b*d)
+    print("Appendix BPD: short power inequalities")
+
+
 def freesiaenvelope():
     from itertools import product, combinations
     for d in range(1,14):
@@ -48190,6 +48991,39 @@ if __name__ == "__main__":
     freesiagain()
     freesiatailcost()
     freesiaenvelope()
+    fuchsiabasis()
+    fuchsiastep()
+    fuchsiaprice()
+    fuchsiarows()
+    fuchsiaadmit()
+    fuchsiarule()
+    fuchsiaproduct()
+    fuchsialetters()
+    fuchsiaoverlap()
+    fuchsiaspread()
+    fuchsiagain()
+    fuchsiarecord()
+    fuchsiablocks()
+    fuchsiatable()
+    fuchsiacost()
+    fuchsiamultiply()
+    fuchsiacount()
+    fuchsialedger()
+    fuchsialocal()
+    fuchsiaselect()
+    fuchsiathreshold()
+    fuchsiasample()
+    fuchsiaportal()
+    fuchsiaexact()
+    fuchsiaphysical()
+    fuchsiatransfer()
+    fuchsiadistance()
+    fuchsiasymmetry()
+    fuchsiaradius()
+    fuchsiaconflict()
+    fuchsiadensity()
+    fuchsiaescape()
+    fuchsiacover()
     linnet()
     kestrel()
     sora()
