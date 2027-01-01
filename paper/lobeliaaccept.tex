@@ -1,0 +1,19 @@
+\section{A cyclic inequality without a size bound}\label{app:lobeliaaccept}
+
+\begin{theorem}\label{thm:lobeliaaccept}
+On every realized three-dimensional grid of half counts,
+\[
+             \sum_{\rm cells}(C_{ijk}+C_{jki}+C_{kij})\ge0 .
+\]
+No bound on a cell, line total or number of occurrences
+is assumed.
+\end{theorem}
+\begin{proof}
+If each of the three directional sums is nonnegative,
+add them. Otherwise rotate so that a negative one is last
+in the index order. Group the occurrences of the
+realization by omitted letter on that axis; the resulting
+sheets have shared parity. Apply
+Lemma~\ref{lem:lobeliasortedall}. Rotation preserves the
+total of all three readings.
+\end{proof}

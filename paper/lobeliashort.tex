@@ -1,0 +1,15 @@
+\section{Empty first sheet except the balanced endpoint}\label{app:lobeliashort}
+
+\begin{lemma}\label{lem:lobeliashort}
+The sorted test passes when the first sheet is empty
+and the middle sheet has length at most three, with
+total length at most eight.
+\end{lemma}
+\begin{proof}
+For $00c$ the last sheet must have parity zero. For
+$01c$ this is impossible since a single word has four
+odd cells. The first check runs through both ranges,
+including empty lists of representatives. The second
+checks $022$ through $026$ and $033$ through $035$.
+All comparisons here and below are by kernel reduction.
+\end{proof}

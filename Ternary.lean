@@ -1774,10 +1774,66 @@ import Ternary.AsphodelInterlockCap
 import Ternary.AsphodelArrayCube
 import Ternary.AsphodelPatternDeficit
 import Ternary.AsphodelCircuitryExponent
+import Ternary.LobeliaProfileTariff
+import Ternary.LobeliaRatesHeavy
+import Ternary.LobeliaBidBounds
+import Ternary.LobeliaPairedTable
+import Ternary.LobeliaCellsPass
+import Ternary.LobeliaFloorsGrid
+import Ternary.LobeliaParitySum
+import Ternary.LobeliaCostCycle
+import Ternary.LobeliaSortedAudit
+import Ternary.LobeliaTestOrder
+import Ternary.LobeliaShortPair
+import Ternary.LobeliaMiddleSingle
+import Ternary.LobeliaTwinsSplit
+import Ternary.LobeliaPackedCorner
+import Ternary.LobeliaThirdExtension
+import Ternary.LobeliaPointSquare
+import Ternary.LobeliaTailUnequal
+import Ternary.LobeliaEndgameNine
+import Ternary.LobeliaSortedAllPick
+import Ternary.LobeliaAcceptAll
+import Ternary.LobeliaBoundariesMap
+import Ternary.LobeliaPositionMeter
+import Ternary.LobeliaVarianceIntegral
+import Ternary.LobeliaRebatePool
+import Ternary.LobeliaMoneyFour
+import Ternary.LobeliaCylinderAt
+import Ternary.LobeliaCompleteCertificate
+import Ternary.LobeliaLimitBound
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.LobeliaLimit.comparison`: exact rational improvement and explicit finite margin
+* `Ternary.LobeliaComplete.line_certificate`: doubling and cancellation of the positive squared length
+* `Ternary.LobeliaCylinder.at_position`: pointwise summation with fixed transverse data
+* `Ternary.LobeliaMoney.either_rate`: one common diameter bill for the two mutually exclusive filters
+* `Ternary.LobeliaRebate.pool`: dispersion with both transverse parities in a single line
+* `Ternary.LobeliaVariance.integral`: incidence count with the full diagonal counted three times
+* `Ternary.LobeliaPosition.one_bill`: the sharp dark-cell error and the mass multiplier
+* `Ternary.LobeliaBoundaries.distinct`: all twenty-seven omitted-letter triples
+* `Ternary.LobeliaAccept.all_grids`: cyclic equality on both small and high multiplicities
+* `Ternary.LobeliaSortedAll.redrawn`: a negative floor test survives at the balanced endpoint
+* `Ternary.LobeliaEndgame.nine_check`: signed scores and counts for 333
+* `Ternary.LobeliaTail.fee_234`: signed scores and counts for 225, 234
+* `Ternary.LobeliaPoint.fee_144`: signed scores and counts for 135, 144
+* `Ternary.LobeliaThird.fee_126`: signed scores and counts for 233, 126
+* `Ternary.LobeliaPacked.fee_224`: signed scores and counts for 222, 223, 224
+* `Ternary.LobeliaTwins.fee_134`: signed scores and counts for 122, 123, 124, 125, 133, 134
+* `Ternary.LobeliaMiddle.fee_116`: signed scores and counts for 044, 111, 112, 113, 114, 115, 116
+* `Ternary.LobeliaShort.fee_035`: signed scores and counts for 000, 001, 002, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 022, 023, 024, 025, 026, 033, 034, 035
+* `Ternary.LobeliaTest.fits_last`: forty-one short ranges and six of size nine
+* `Ternary.LobeliaSorted.checkedFee`: price invariance under sheet and letter permutations
+* `Ternary.LobeliaCost.on_side`: cellwise signed identity including opposite signs
+* `Ternary.LobeliaParity.three_pages`: large triples before and after clipping
+* `Ternary.LobeliaFloors.cap_price`: three parity weights on all clipped sizes
+* `Ternary.LobeliaCells.verified_pairs`: all 5584 unsorted equal-parity pairs and their minima
+* `Ternary.LobeliaPaired.inspect_pair`: twenty-three signed entries and reversal symmetry
+* `Ternary.LobeliaBid.big_entry`: no truncation at any listed key
+* `Ternary.LobeliaRates.vanish`: sharp filter caps and disjoint support
+* `Ternary.LobeliaProfile.reserve_out`: one extension with two different transverse parities
 * `Ternary.AsphodelCircuitry.two_thirds`: integer thresholds for the stronger cubic form
 * `Ternary.AsphodelPattern.budget_cube`: positive-part rounding and cubing
 * `Ternary.AsphodelArray.activity_cube`: largest admissible populations before absorption

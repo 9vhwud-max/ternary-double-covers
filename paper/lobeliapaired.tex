@@ -1,0 +1,41 @@
+\section{Pages from equal parity sheets}\label{app:lobeliapaired}
+
+Group actual occurrences by the letter omitted on the
+distinguished axis. The three resulting sheets have the
+same parity at each cell: each pair sums to an even
+number. On the page made from two sheets, $p$ is their
+half-sum, $h_k$ is their common parity and $z_k$ tests
+whether they agree. Each length counts occurrences,
+including repetitions.
+
+\begin{lemma}\label{lem:lobeliapaired}
+The summed page price is symmetric in its two sheets
+and invariant under simultaneous relabelling of their
+rows and columns. For $a\le b$ and $a+b\le6$ the
+following are the proposed lower bounds $H(a,b,q)$,
+indexed by the two lengths and the common parity weight.
+\[
+\begin{array}{cr|cr}
+(0,0,0)&0&(2,3,0)&300709\\
+(0,2,0)&-371766&(2,3,4)&-787155\\
+(1,1,4)&-468062&(2,3,6)&-575720\\
+(0,3,0)&-1247184&(0,6,0)&404928\\
+(1,2,4)&-2164632&(1,5,4)&60\\
+(0,4,0)&-1077804&(2,4,0)&931088\\
+(1,3,4)&-1143152&(2,4,4)&218560\\
+(2,2,0)&143252&(2,4,6)&-193324\\
+(2,2,4)&-1814840&(3,3,4)&60\\
+(2,2,6)&-827356&(3,3,0)&1413576\\
+(0,5,0)&-798436&(3,3,6)&-81612\\
+(1,4,4)&-787155&&
+\end{array}
+\]
+\end{lemma}
+\begin{proof}
+Interchanging sheets leaves the half-sum, the common
+parity and the tie test unchanged. Relabelling transports
+the row sums, column sums and number of vacancies.
+The price is therefore unchanged after summation.
+For the proposed bounds Lean stores $9F+H$, with
+zero for an unlisted key. We verify the bounds next.
+\end{proof}

@@ -1,0 +1,19 @@
+\section{When one direction has a deficit}\label{app:lobeliasortedall}
+
+\begin{lemma}\label{lem:lobeliasortedall}
+Suppose a grid is represented by three lists of omitted
+pairs, with shared sheet parity. If the price summed over
+all cells for the chosen distinguished direction is negative,
+then the sum over all three cyclic choices is nonnegative.
+\end{lemma}
+\begin{proof}
+Sort the sheet lengths by permuting letters on the
+distinguished axis. The sum for that axis does not change.
+The lengths cannot be large, by Lemma~\ref{lem:lobeliacost}.
+For total at most eight split the forty-one ordered
+triples among Lemmas~\ref{lem:lobeliashort}--\ref{lem:lobeliathird}.
+For total nine use Lemma~\ref{lem:lobeliaendgame}.
+Return first to unsorted letters within sheets and then
+to the original order of sheets. Only the deficient
+direction needs to pass through the finite test.
+\end{proof}

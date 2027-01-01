@@ -1,0 +1,39 @@
+\section{The parity of the transverse line}\label{app:lobeliaprofile}
+
+We return to arbitrary covers. In the notation of
+Appendix~\ref{app:stiltfinch} keep $p=N/2$, line sums $r_i$,
+their parities $h_i$, tie indicators $z_i$, page masses $m_{ij}$
+and vacancy counts $e_{ij}$. In comparing two extensions
+of the same line we now record which transverse line
+passes through the cell, not just the mass of the page:
+\[
+          U_{ij}=X_{r_i}(m_{ij},h_j).
+\]
+Thus the same page can contribute two different values to
+the same line at different cells. This does not affect
+the square identity, which holds separately at every cell.
+Here is the complete profile. A pair lists the values for
+$h_j=0,1$ in that order; a single number applies to either.
+Use zero outside the table.
+\[
+\begin{array}{c|r|rrrrr}
+r&w_r&2&3&4&5&6\\\hline
+0&85&-27&60&46&59&-3\\
+2&84&-4&(-9,24)&(16,-25)&(-17,-20)&(11,-10)\\
+3&35&0&-56&(72,-5)&(-35,38)&(7,-14)
+\end{array}
+\]
+In particular at $r_i=3,m_{ij}=4$ a change of transverse
+parity reverses the sign.
+
+\begin{lemma}\label{lem:lobeliaprofile}
+For every extension $ij$ the reserve
+$w_{r_i}U_{ij}^2$ lies between $0$ and $440640$.
+It vanishes for $m_{ij}=0$ or $m_{ij}>6$.
+\end{lemma}
+\begin{proof}
+All profile values lie in $[-56,72]$ and all weights in $[0,85]$.
+In the formalization we add $56$ before taking differences.
+Squaring the two truncated differences and adding gives the
+ordinary square. The bound is $85\cdot72^2$.
+\end{proof}

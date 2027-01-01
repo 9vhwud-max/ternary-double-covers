@@ -1,0 +1,23 @@
+\section{The forty-seven remaining length triples}\label{app:lobeliatest}
+
+\begin{lemma}\label{lem:lobeliatest}
+If the one-axis test is not settled by the large
+range, the sorted lengths have sum at most eight
+or belong to
+\[
+             126,\quad135,\quad144,\quad225,\quad234,\quad333.
+\]
+Here $abc$ denotes a triple of digits, not a product.
+A positive result of the sorted triple test then
+implies the cyclic estimate before sorting.
+\end{lemma}
+\begin{proof}
+Negate the large condition. Sum nine requires a positive
+first length and last length at most six, giving the
+displayed list; otherwise the sum is at most eight.
+In particular each length is at most eight. The packing
+lemmas therefore recover each relabelled sheet exactly.
+A simultaneous row and column sort puts them in the
+ordered test and preserves their common parity key.
+Now apply Lemma~\ref{lem:lobeliasorted} and undo the sort.
+\end{proof}

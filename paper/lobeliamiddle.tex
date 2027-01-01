@@ -1,0 +1,16 @@
+\section{A partition by the actual packed words}\label{app:lobeliamiddle}
+
+\begin{lemma}\label{lem:lobeliamiddle}
+The sorted test passes for $044$ and for $11c$,
+$1\le c\le6$.
+\end{lemma}
+\begin{proof}
+Write $P,Q,R$ for the three packed integers. For $044$
+split the test by the residue of $P+3Q+5R$ modulo seven.
+For each residue, retain the same ordering and parity
+tests and compare the full score. For every triple its
+own residue belongs to the tested range, so the combined
+result implies the unsplit test. No sampling or claim
+about the distribution of the residues is used.
+The six remaining lengths are checked without splitting.
+\end{proof}

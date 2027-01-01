@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18892
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 18965
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3932,8 +3932,155 @@ jobs:
           grep -Fxq "'Ternary.AsphodelTrit.On.ink' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.AsphodelTrit.On.change' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.AsphodelWarp.Corner.tip' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 22803
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 22803
+          grep -Fxq "'Ternary.LobeliaBid.first_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaBid.next_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_00' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_01' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_02' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_03' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_04' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_05' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_06' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_11' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_12' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_13' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_14' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_15' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_22' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_23' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_24' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaCells.pair_33' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_7' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_8' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_9' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_10' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_11' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaEndgame.set_333_12' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaFloors.clipped' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaLimit.comparison' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.set_044_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_111' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_112' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_113' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_114' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_115' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaMiddle.fee_116' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.set_224_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.fee_222' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPacked.fee_223' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPaired.flip_cost' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPaired.price_swap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_144_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaPoint.set_135_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaProfile.tag_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaProfile.reserve_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaRates.dark_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaRates.pale_cap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_022' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_023' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_024' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_025' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_026' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_033' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_034' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_035' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_000' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_001' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_002' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_003' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_004' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_005' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_006' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_007' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_008' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_011' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_012' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_013' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_014' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_015' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_016' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaShort.fee_017' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_7' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_8' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_9' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_225_10' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_7' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_8' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_9' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTail.set_234_10' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_233_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaThird.set_126_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.fee_122' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.fee_123' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.fee_124' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.fee_125' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.fee_133' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_0' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_1' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_2' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_3' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_4' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_5' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LobeliaTwins.set_134_6' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23023
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23023
 
   independent-checks:
     runs-on: ubuntu-latest

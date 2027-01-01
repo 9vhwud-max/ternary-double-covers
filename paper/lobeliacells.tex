@@ -1,0 +1,19 @@
+\section{Checking every small pair of sheets}\label{app:lobeliacells}
+
+\begin{lemma}\label{lem:lobeliacells}
+For two equal-parity sheets of lengths $a\le b$ with
+$a+b\le6$, the sum of the nine unshifted page prices
+is at least $H(a,b,q)$.
+\end{lemma}
+\begin{proof}
+Sort rows and columns simultaneously by the successive
+sheet totals, retaining all ties. The renaming and card
+lemmas of the earlier three-axis test put the two packed
+sheets in the same one of sixteen lists. The formal test
+ranges over each list, keeping ordered representatives;
+the bound for each of the sixteen length pairs is checked
+by kernel reduction. Undo both permutations using
+Lemma~\ref{lem:lobeliapaired}. The independent check
+instead enumerates multisets of omitted letter pairs
+without sorting the rows or columns.
+\end{proof}

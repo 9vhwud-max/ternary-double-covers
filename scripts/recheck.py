@@ -1436,6 +1436,1132 @@ def _line_grid():
         return t
     return sheets,score
 
+def lobelialimit():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    assert (17*15998,8*15998)==(A,B)
+    assert 236*15998<3783246<=237*15998 and 117*15998<1884264<=118*15998
+    a=2000
+    assert 20*12*17*(2*a+1)-509*(8*(2*a+1)+60)==1468
+    for q in range(1,50):
+        p=(51*q-1)//2
+        a=60*p+1
+        assert p*(8*(2*a+1)+60)<12*q*17*(2*a+1)
+    assert 51*7-2*177==3
+    print("Appendix BNP: exact rational improvement and explicit finite margin")
+
+
+def lobeliacomplete():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    assert 3*(343082+102000*9)==3783246
+    assert 2*942132==1884264
+    for u in range(1,42):
+        for M in (0,1,8,99):
+            for Y in (0,4,25):
+                R=(127984*u+3783246)*M+1884264*Y
+                assert R//A==(u*u*R)//(A*u*u)
+    print("Appendix BNO: doubling and cancellation of the positive squared length")
+
+
+def lobeliacylinder():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    for (p,m,i,j,e),rate in flt.items():
+        for H in [(0,0,0),(0,1,1),(1,1,1)]:
+            for Z in [(0,0,0),(1,0,0),(1,1,1)]:
+                L=sum(H)
+                y=max(0,2*L-3 if p==1 else (4*sum(Z)+3*L-9+2)//3)
+                V=sum(cost(p,m,i,j,e,h,z) for h,z in zip(H,Z))
+                assert V+A*L<=3*B*p+942132*y
+    print("Appendix BNN: pointwise summation with fixed transverse data")
+
+
+def lobeliamoney():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    for (p,m,i,j,e),rate in flt.items():
+        for u in range(8):
+            for l in range(u+1):
+                for z in range(u+1):
+                    C=2*l-u if p==1 else 4*z+3*l-3*u
+                    y=max(0,C if p==1 else (C+2)//3)
+                    assert rate*C<=942132*y
+    print("Appendix BNM: one common diameter bill for the two mutually exclusive filters")
+
+
+def lobeliarebate():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    from itertools import product
+    for r in w:
+        for m in range(2,7):
+            for S in product([0,1],repeat=5):
+                V=[X(r,m,s) for s in S]
+                assert sum((x-y)**2 for x in V for y in V)+2*sum(V)**2==10*sum(x*x for x in V)
+    print("Appendix BNL: dispersion with both transverse parities in a single line")
+
+
+def lobeliavariance():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    from itertools import product
+    for u in range(20):
+        n=sum((a==b)+(a==c)+(b==c) for a,b,c in product(range(u),repeat=3))
+        assert n==3*u*u and 1261082*n==3783246*u*u
+    print("Appendix BNK: incidence count with the full diagonal counted three times")
+
+
+def lobeliaposition():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    for m in range(18):
+        for i in range(10):
+            for j in range(10):
+                assert reserve(i,m,j)<=102000*m
+    for p,m,i,j,e in flt:
+        for h in (0,1):
+            assert cost(p,m,i,j,e,h,0)-reserve(i,m,j)-reserve(j,m,i)>=-343082*p-204000*m
+    assert 343082+204000*9//2==1261082
+    print("Appendix BNJ: the sharp dark-cell error and the mass multiplier")
+
+
+def lobeliaboundaries():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    from itertools import product
+    for a,b,c in product(range(3),repeat=3):
+        G=[int(x!=a and y!=b and z!=c) for z,y,x in product(T,repeat=3)]
+        assert sum(G)==8
+        assert [G[9*z:9*z+9] for z in T]==[[int(z!=c)*s for s in D[a+3*b]] for z in T]
+    print("Appendix BNI: all twenty-seven omitted-letter triples")
+
+
+def lobeliaaccept():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    for n in (1,2,3,4,9,15,100):
+        u=[n*z for z in D[0]]
+        v=[u[i]+2*D[1][i] for i in I]
+        z=[u[i]+4*D[6][i] for i in I]
+        assert energy(u,v,z)==energy(z,u,v)>=0
+    print("Appendix BNH: cyclic equality on both small and high multiplicities")
+
+
+def lobeliasortedall():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    H={(0,0,0):0,(0,2,0):-371766,(1,1,4):-468062,(0,3,0):-1247184,(1,2,4):-2164632,(0,4,0):-1077804,(1,3,4):-1143152,(2,2,0):143252,(2,2,4):-1814840,(2,2,6):-827356,(0,5,0):-798436,(1,4,4):-787155,(2,3,0):300709,(2,3,4):-787155,(2,3,6):-575720,(0,6,0):404928,(1,5,4):60,(2,4,0):931088,(2,4,4):218560,(2,4,6):-193324,(3,3,4):60,(3,3,0):1413576,(3,3,6):-81612}
+    def floor(a,b,q):
+        if a+b>6:return 2*B*(a+b)-A*q
+        return H.get((min(a,b),max(a,b),q),-9*F)
+    def fits(q,a):
+        return q<=4*a and (a!=1 or q==4)
+    def big(a,b,c):
+        return a+b+c>=9 and (a+b+c>=10 or a==0 or c>=7)
+    def three(q,a,b,c):
+        return floor(a,b,q)+floor(b,c,q)+floor(c,a,q)
+    from itertools import combinations_with_replacement as C
+    bad={t for t in C(range(12),3) if any(all(fits(q,i) for i in t) and three(q,*t)<0 for q in (0,4,6))}
+    assert (3,3,3) in bad and all(not big(*t) for t in bad)
+    assert max(map(sum,bad))==9
+    print("Appendix BNG: a negative floor test survives at the balanced endpoint")
+
+
+def lobeliaendgame():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(3,3,3)==(713,576)
+    print("Appendix BNF: signed scores and counts for 333")
+
+
+def lobeliatail():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(2,2,5)==(425,571144)
+    assert scan(2,3,4)==(464,571144)
+    print("Appendix BNE: signed scores and counts for 225, 234")
+
+
+def lobeliapoint():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(1,3,5)==(354,421864)
+    assert scan(1,4,4)==(225,11184)
+    print("Appendix BND: signed scores and counts for 135, 144")
+
+
+def lobeliathird():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(2,3,3)==(154,492)
+    assert scan(1,2,6)==(134,898922)
+    print("Appendix BNC: signed scores and counts for 233, 126")
+
+
+def lobeliapacked():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(2,2,2)==(39,368)
+    assert scan(2,2,3)==(56,420)
+    assert scan(2,2,4)==(254,492)
+    print("Appendix BNB: signed scores and counts for 222, 223, 224")
+
+
+def lobeliatwins():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(1,2,2)==(4,304)
+    assert scan(1,2,3)==(12,368)
+    assert scan(1,2,4)==(24,432)
+    assert scan(1,2,5)==(72,494)
+    assert scan(1,3,3)==(55,436)
+    assert scan(1,3,4)==(111,496)
+    print("Appendix BNA: signed scores and counts for 122, 123, 124, 125, 133, 134")
+
+
+def lobeliamiddle():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(0,4,4)==(144,504)
+    assert scan(1,1,1)==(1,192)
+    assert scan(1,1,2)==(2,242)
+    assert scan(1,1,3)==(6,306)
+    assert scan(1,1,4)==(12,374)
+    assert scan(1,1,5)==(36,577518)
+    assert scan(1,1,6)==(67,680648)
+    print("Appendix BMZ: signed scores and counts for 044, 111, 112, 113, 114, 115, 116")
+
+
+def lobeliashort():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    assert scan(0,0,0)==(1,0)
+    assert scan(0,0,1)==(0,None)
+    assert scan(0,0,2)==(1,144)
+    assert scan(0,0,3)==(2,192)
+    assert scan(0,0,4)==(6,242)
+    assert scan(0,0,5)==(5,304)
+    assert scan(0,0,6)==(25,465580)
+    assert scan(0,0,7)==(24,4228544)
+    assert scan(0,0,8)==(61,4497168)
+    assert scan(0,1,1)==(0,None)
+    assert scan(0,1,2)==(0,None)
+    assert scan(0,1,3)==(0,None)
+    assert scan(0,1,4)==(0,None)
+    assert scan(0,1,5)==(0,None)
+    assert scan(0,1,6)==(0,None)
+    assert scan(0,1,7)==(0,None)
+    assert scan(0,2,2)==(4,256)
+    assert scan(0,2,3)==(4,1025382)
+    assert scan(0,2,4)==(24,374)
+    assert scan(0,2,5)==(24,3023548)
+    assert scan(0,2,6)==(91,4938978)
+    assert scan(0,3,3)==(6,1797924)
+    assert scan(0,3,4)==(24,444)
+    assert scan(0,3,5)==(22,2085186)
+    print("Appendix BMY: signed scores and counts for 000, 001, 002, 003, 004, 005, 006, 007, 008, 011, 012, 013, 014, 015, 016, 017, 022, 023, 024, 025, 026, 033, 034, 035")
+
+
+def lobeliatest():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    def fits(q,a):
+        return q<=4*a and (a!=1 or q==4)
+    def big(a,b,c):
+        return a+b+c>=9 and (a+b+c>=10 or a==0 or c>=7)
+    def three(q,a,b,c):
+        return floor(a,b,q)+floor(b,c,q)+floor(c,a,q)
+    from itertools import combinations_with_replacement as C
+    R=[t for t in C(range(20),3) if not big(*t)]
+    assert len(R)==47 and sum(sum(t)<=8 for t in R)==41
+    assert [t for t in R if sum(t)>8]==[(1,2,6),(1,3,5),(1,4,4),(2,2,5),(2,3,4),(3,3,3)]
+    print("Appendix BMX: forty-one short ranges and six of size nine")
+
+
+def lobeliasorted():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def energy(u,v,z):
+        p=[(a+b)//2 for P,Q in [(v,z),(z,u),(u,v)] for a,b in zip(P,Q)]
+        V=range(27)
+        line=[[[i+(j-i//k%3)*k for j in T] for i in V] for k in (1,3,9)]
+        r=[[sum(p[a] for a in q) for q in L] for L in line]
+        e=[[sum(p[a]==0 for a in q) for q in L] for L in line]
+        val=0
+        for k in T:
+            i,j=(k+1)%3,(k+2)%3
+            for t in V:
+                a,b=line[i][t],line[j][t]
+                l,x,y=r[k][t],r[i][t],r[j][t]
+                m=sum(r[j][a0] for a0 in a)//2
+                E=sum(e[j][a0] for a0 in a)
+                h,g=sum(r[k][a0] for a0 in a)//2,sum(r[k][b0] for b0 in b)//2
+                use=int(len({p[c] for c in line[k][t] if c!=t})==1)
+                val+=cost(p[t],m,x,y,E,l%2,use)-2*w.get(l,0)*X(l,h,x)*X(l,g,y)
+        return val
+    def scan(a,b,c):
+        found=[]
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    for z,h in lists(c).get(t,[]):
+                        M=list(zip(x,y,h))
+                        if M[0]<=M[1]<=M[2] and M[3]<=M[4]<=M[5]:
+                            found.append(energy(u,v,z))
+        return len(found),min(found,default=None)
+    u,v,z=D[0],D[1],D[2]
+    for a,b,c in [(u,u,u),(tuple(i+j for i,j in zip(u,u)),tuple(i+j for i,j in zip(v,v)),tuple(i+j for i,j in zip(z,z)))]:
+        t=energy(a,b,c)
+        assert t==energy(c,a,b)==energy(a,c,b)
+        assert t==energy(a[::-1],b[::-1],c[::-1])
+    print("Appendix BMW: price invariance under sheet and letter permutations")
+
+
+def lobeliacost():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    for m in range(9):
+        for n in range(9):
+            for r in w:
+                for i in (0,1):
+                    for j in (0,1):
+                        x,y=X(r,m,i),X(r,n,j)
+                        assert w[r]*(x-y)**2>=0
+                        assert w[r]*(x-y)**2-reserve(r,m,i)-reserve(r,n,j)==-2*w[r]*x*y
+    print("Appendix BMV: cellwise signed identity including opposite signs")
+
+
+def lobeliaparity():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    H={(0,0,0):0,(0,2,0):-371766,(1,1,4):-468062,(0,3,0):-1247184,(1,2,4):-2164632,(0,4,0):-1077804,(1,3,4):-1143152,(2,2,0):143252,(2,2,4):-1814840,(2,2,6):-827356,(0,5,0):-798436,(1,4,4):-787155,(2,3,0):300709,(2,3,4):-787155,(2,3,6):-575720,(0,6,0):404928,(1,5,4):60,(2,4,0):931088,(2,4,4):218560,(2,4,6):-193324,(3,3,4):60,(3,3,0):1413576,(3,3,6):-81612}
+    def floor(a,b,q):
+        if a+b>6:return 2*B*(a+b)-A*q
+        return H.get((min(a,b),max(a,b),q),-9*F)
+    def fits(q,a):
+        return q<=4*a and (a!=1 or q==4)
+    def big(a,b,c):
+        return a+b+c>=9 and (a+b+c>=10 or a==0 or c>=7)
+    def three(q,a,b,c):
+        return floor(a,b,q)+floor(b,c,q)+floor(c,a,q)
+    from itertools import combinations_with_replacement as C
+    for a,b,c in C(range(23),3):
+        if not big(a,b,c):continue
+        R=[min(i,9) for i in (a,b,c)]
+        assert big(*R)
+        for q in (0,4,6):
+            if all(fits(q,i) for i in (a,b,c)):
+                assert three(q,a,b,c)>=three(q,*R)>=0
+    print("Appendix BMU: large triples before and after clipping")
+
+
+def lobeliafloors():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    H={(0,0,0):0,(0,2,0):-371766,(1,1,4):-468062,(0,3,0):-1247184,(1,2,4):-2164632,(0,4,0):-1077804,(1,3,4):-1143152,(2,2,0):143252,(2,2,4):-1814840,(2,2,6):-827356,(0,5,0):-798436,(1,4,4):-787155,(2,3,0):300709,(2,3,4):-787155,(2,3,6):-575720,(0,6,0):404928,(1,5,4):60,(2,4,0):931088,(2,4,4):218560,(2,4,6):-193324,(3,3,4):60,(3,3,0):1413576,(3,3,6):-81612}
+    def floor(a,b,q):
+        if a+b>6:return 2*B*(a+b)-A*q
+        return H.get((min(a,b),max(a,b),q),-9*F)
+    def fits(q,a):
+        return q<=4*a and (a!=1 or q==4)
+    def big(a,b,c):
+        return a+b+c>=9 and (a+b+c>=10 or a==0 or c>=7)
+    def three(q,a,b,c):
+        return floor(a,b,q)+floor(b,c,q)+floor(c,a,q)
+    from itertools import combinations_with_replacement as C
+    for a,b,c in C(range(10),3):
+        if big(a,b,c):
+            for q in (0,4,6):
+                if all(fits(q,t) for t in (a,b,c)):assert three(q,a,b,c)>=0
+    print("Appendix BMT: three parity weights on all clipped sizes")
+
+
+def lobeliacells():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    H={(0,0,0):0,(0,2,0):-371766,(1,1,4):-468062,(0,3,0):-1247184,(1,2,4):-2164632,(0,4,0):-1077804,(1,3,4):-1143152,(2,2,0):143252,(2,2,4):-1814840,(2,2,6):-827356,(0,5,0):-798436,(1,4,4):-787155,(2,3,0):300709,(2,3,4):-787155,(2,3,6):-575720,(0,6,0):404928,(1,5,4):60,(2,4,0):931088,(2,4,4):218560,(2,4,6):-193324,(3,3,4):60,(3,3,0):1413576,(3,3,6):-81612}
+    def floor(a,b,q):
+        if a+b>6:return 2*B*(a+b)-A*q
+        return H.get((min(a,b),max(a,b),q),-9*F)
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    from itertools import combinations_with_replacement as comb
+    from functools import lru_cache
+    I,T=range(9),range(3)
+    D=[tuple(int(i//3!=j//3 and i%3!=j%3) for i in I) for j in I]
+    def sums(u):
+        return tuple(sum(u[3*j:3*j+3]) for j in T)+tuple(sum(u[j::3]) for j in T)
+    @lru_cache(None)
+    def lists(n):
+        g={}
+        for K in comb(I,n):
+            u=tuple(sum(D[d][i] for d in K) for i in I)
+            tag=tuple(z%2 for z in u)
+            g.setdefault(tag,[]).append((u,sums(u)))
+        return g
+    def paired(a,b):
+        for t,G in lists(a).items():
+            for u,x in G:
+                for v,y in lists(b).get(t,[]):
+                    p=[(c+d)//2 for c,d in zip(u,v)]
+                    R=sums(p)
+                    V=0
+                    for i in I:
+                        j,k=R[i//3],R[3+i%3]
+                        V+=cost(p[i],a+b,j,k,p.count(0),t[i],int(u[i]==v[i]))
+                        V-=reserve(j,a+b,k)+reserve(k,a+b,j)
+                    yield sum(t),V
+    found={}
+    num=0
+    for a in range(4):
+        for b in range(a,7-a):
+            for q,val in paired(a,b):
+                num+=1
+                key=(a,b,q)
+                found[key]=min(found.get(key,val),val)
+    assert found==H and num==5584
+    print("Appendix BMS: all 5584 unsorted equal-parity pairs and their minima")
+
+
+def lobeliapaired():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    H={(0,0,0):0,(0,2,0):-371766,(1,1,4):-468062,(0,3,0):-1247184,(1,2,4):-2164632,(0,4,0):-1077804,(1,3,4):-1143152,(2,2,0):143252,(2,2,4):-1814840,(2,2,6):-827356,(0,5,0):-798436,(1,4,4):-787155,(2,3,0):300709,(2,3,4):-787155,(2,3,6):-575720,(0,6,0):404928,(1,5,4):60,(2,4,0):931088,(2,4,4):218560,(2,4,6):-193324,(3,3,4):60,(3,3,0):1413576,(3,3,6):-81612}
+    def floor(a,b,q):
+        if a+b>6:return 2*B*(a+b)-A*q
+        return H.get((min(a,b),max(a,b),q),-9*F)
+    assert len(H)==23 and min(H.values())==-2164632
+    for (a,b,q),v in H.items():
+        assert a+b<=6 and floor(a,b,q)==floor(b,a,q)==v>=-9*F
+    print("Appendix BMR: twenty-three signed entries and reversal symmetry")
+
+
+def lobeliabid():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    assert F>=A+372828+3*314044+2*440640
+    for p,m,i,j,e in flt:
+        for h in (0,1):
+            for z in (0,1):
+                assert F+cost(p,m,i,j,e,h,z)>=reserve(i,m,j)+reserve(j,m,i)
+    print("Appendix BMQ: no truncation at any listed key")
+
+
+def lobeliarates():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    flt={(1,2,2,2,5):123946,(1,3,2,3,3):21302,(1,4,3,3,1):314,(1,4,2,3,1):191584,(2,4,4,4,2):314044,(1,4,2,4,2):184862,(2,4,4,4,3):152632,(1,4,2,4,3):129320,(2,4,4,4,5):80708,(1,5,3,4,0):160886,(2,5,4,4,0):51600,(1,5,3,3,0):176028,(2,5,4,5,1):84934,(1,5,2,5,1):372828,(1,6,4,4,0):38860,(2,6,5,5,0):18404,(1,6,3,5,0):24316,(2,6,4,5,0):114656,(1,6,3,3,0):21026,(1,6,2,5,1):17076,(1,6,2,3,1):137612,(2,6,4,6,0):124510,(2,6,4,6,1):10390,(1,6,4,4,1):68028,(1,6,2,4,1):24920,(1,6,2,6,2):94238,(1,6,2,6,1):202544}
+    def cost(p,m,i,j,e,h,z):
+        f=flt.get((p,m,min(i,j),max(i,j),e),0)
+        return B*p-A*h+f*(2*h-1 if p==1 else 4*z+3*h-3)
+    assert len(flt)==27 and max(k[1] for k in flt)==6
+    assert [max(v for k,v in flt.items() if k[0]==p) for p in (1,2)]==[372828,314044]
+    assert cost(1,4,2,3,1,0,1)==B-191584
+    assert cost(2,4,4,4,2,0,0)==2*B-3*314044
+    print("Appendix BMP: sharp filter caps and disjoint support")
+
+
+def lobeliaprofile():
+    A,B,F=271966,127984,2500000
+    w={0:85,2:84,3:35}
+    def X(r,m,s):
+        if m<2 or m>6:return 0
+        if r==0:return [-27,60,46,59,-3][m-2]
+        if r==2:return [-4,(-9,24)[s%2],(16,-25)[s%2],(-17,-20)[s%2],(11,-10)[s%2]][m-2]
+        if r==3:return [0,-56,(72,-5)[s%2],(-35,38)[s%2],(7,-14)[s%2]][m-2]
+        return 0
+    def reserve(r,m,s):
+        return w.get(r,0)*X(r,m,s)**2
+    assert X(3,4,2)==72 and X(3,4,3)==-5
+    for r in range(9):
+        for m in range(12):
+            for s in range(8):
+                assert -56<=X(r,m,s)<=72 and 0<=reserve(r,m,s)<=440640
+                if m<2 or m>6: assert X(r,m,s)==0
+    print("Appendix BMO: one extension with two different transverse parities")
+
+
 def asphodelcircuitry():
     from itertools import product,combinations,permutations
     T=range(3)
@@ -46614,6 +47740,34 @@ if __name__ == "__main__":
     asphodelarray()
     asphodelpattern()
     asphodelcircuitry()
+    lobeliaprofile()
+    lobeliarates()
+    lobeliabid()
+    lobeliapaired()
+    lobeliacells()
+    lobeliafloors()
+    lobeliaparity()
+    lobeliacost()
+    lobeliasorted()
+    lobeliatest()
+    lobeliashort()
+    lobeliamiddle()
+    lobeliatwins()
+    lobeliapacked()
+    lobeliathird()
+    lobeliapoint()
+    lobeliatail()
+    lobeliaendgame()
+    lobeliasortedall()
+    lobeliaaccept()
+    lobeliaboundaries()
+    lobeliaposition()
+    lobeliavariance()
+    lobeliarebate()
+    lobeliamoney()
+    lobeliacylinder()
+    lobeliacomplete()
+    lobelialimit()
     linnet()
     kestrel()
     sora()

@@ -1,0 +1,38 @@
+\section{Two filters for the refined price}\label{app:lobeliarates}
+
+Write $m=m_{ij}$, $x=\min(r_i,r_j)$, $y=\max(r_i,r_j)$,
+$e=e_{ij}$. At $p=1$ set $a$ by the first table and at
+$p=2$ set $b$ by the second. Each entry consists of the
+key $(m,x,y,e)$ and its value. All unspecified values
+are zero.
+\[
+\begin{array}{cr|cr}
+(2,2,2,5)&123946&(6,2,3,1)&137612\\
+(3,2,3,3)&21302&(6,2,4,1)&24920\\
+(4,2,3,1)&191584&(6,2,5,1)&17076\\
+(4,2,4,2)&184862&(6,2,6,1)&202544\\
+(4,2,4,3)&129320&(6,2,6,2)&94238\\
+(4,3,3,1)&314&(6,3,3,0)&21026\\
+(5,2,5,1)&372828&(6,3,5,0)&24316\\
+(5,3,3,0)&176028&(6,4,4,0)&38860\\
+(5,3,4,0)&160886&(6,4,4,1)&68028
+\end{array}
+\]
+\[
+\begin{array}{cr|cr}
+(4,4,4,2)&314044&(6,4,5,0)&114656\\
+(4,4,4,3)&152632&(6,4,6,0)&124510\\
+(4,4,4,5)&80708&(6,4,6,1)&10390\\
+(5,4,4,0)&51600&(6,5,5,0)&18404\\
+(5,4,5,1)&84934&&
+\end{array}
+\]
+
+\begin{lemma}\label{lem:lobeliarates}
+We have $0\le a\le372828$ and $0\le b\le314044$;
+$ab=0$, and both vanish for page mass above six.
+\end{lemma}
+\begin{proof}
+Inspect the two lists. A nonzero $a$ requires $p=1$,
+whereas a nonzero $b$ requires $p=2$.
+\end{proof}

@@ -1,0 +1,23 @@
+\section{Clipping the large range}\label{app:lobeliafloors}
+
+\begin{lemma}\label{lem:lobeliafloors}
+Extend $H$ symmetrically and use
+$H(a,b,q)=255968(a+b)-271966q$ for $a+b>6$.
+This is still a page lower bound. Call $a\le b\le c$
+large if $a+b+c\ge10$ or if $a+b+c=9$ and
+either $a=0$ or $c\ge7$. For large triples with $c\le9$,
+\[
+             H(a,b,q)+H(b,c,q)+H(c,a,q)\ge0
+\]
+provided $q\in\{0,4,6\}$, $q\le4n$ and
+$n=1\Rightarrow q=4$ for each $n=a,b,c$.
+\end{lemma}
+\begin{proof}
+On a large page the two filters and both reserves vanish.
+The nine half counts sum to $2(a+b)$, and the parity
+bits sum to $q$, giving equality in the affine formula.
+Symmetry covers reversed lengths. For the triple claim
+Lean checks three finite predicates on $\{0,\ldots,9\}^3$.
+Clipping either length to nine never increases $H$:
+if an argument changes, both prices use the affine branch.
+\end{proof}

@@ -1,0 +1,25 @@
+\section{An exact shift of the page price}\label{app:lobeliabid}
+
+Set $A=271966=17\cdot15998$ and $B=127984=8\cdot15998$.
+For the rest of this argument the price is
+\begin{equation}\label{eq:lobelia}
+\begin{aligned}
+ C_{ijk}={}&Bp-Ah_k+a(2h_k-1)+b(4z_k+3h_k-3)\\
+ &-w_{r_i}U_{ij}^2-w_{r_j}U_{ji}^2
+       +w_{r_k}(U_{ki}-U_{kj})^2.
+\end{aligned}
+\end{equation}
+The \emph{page price} drops the last square, so it can
+be calculated before either adjacent page is known.
+
+\begin{lemma}\label{lem:lobeliabid}
+With $F=2500000$, the shifted entry
+$F+C_{ijk}-w_{r_k}(U_{ki}-U_{kj})^2$ is nonnegative.
+When $m_{ij}>6$ it equals $F+Bp-Ah_k$.
+\end{lemma}
+\begin{proof}
+Even the sum $A+372828+3\cdot314044+2\cdot440640$
+is at most $F$. Since $h_k\le1$, subtraction in the
+natural numbers is exact. For large pages apply the
+cutoffs in the preceding two lemmas.
+\end{proof}

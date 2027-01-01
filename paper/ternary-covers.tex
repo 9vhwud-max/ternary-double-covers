@@ -40,7 +40,7 @@ counting repetitions? Write $f(d)$ for the minimum. We prove
 $f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
 in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
 \[
- \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
+ \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{51}{2},
  \qquad f(d)\le 2^d\left(1+\frac{2^{O((\log\log d)^2)}}{d}\right).
 \]
 For the construction we select a branch using only the
@@ -125,10 +125,11 @@ optimizers. The five-dimensional optimizers have a common
 pair-support table up to coordinate permutation.
 
 \paragraph{General lower bounds.} In arbitrary dimension we prove $(d+80)f(d)\ge20\cdot2^d$
-and $\liminf_{d\to\infty}d f(d)/2^d\ge177/7$.
+and $\liminf_{d\to\infty}d f(d)/2^d\ge51/2$.
 Two product walks control how far marking boxes can differ.
-A three-axis count compares the masses of two pages
-through the same line and retains a nonnegative square.
+A three-axis count compares two pages through the same
+line. At each cell we use both the page mass and the parity
+of the transverse line, retaining a nonnegative square.
 Let $H$ count the windows meeting four or more boxes in one
 point each and set $M=2^d m$. We obtain $m=\Omega(2^d/d^{4/5})$
 if $H=O(M/d)$. Counting common columns of three openings
@@ -162,6 +163,10 @@ matrix excludes two columns on three common rows
 (Theorem~\ref{thm:asphodelpathspair}). This gives
 $m\ge6\cdot 2^d/(3+2d^{2/3})$
 (Theorem~\ref{thm:asphodelcircuitry}).
+Without these hypotheses we can still read the transverse
+parity through each cell when comparing two extensions
+of a line. This raises the asymptotic lower coefficient
+from $177/7$ to $51/2$ (Theorem~\ref{thm:lobelialimit}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3468,6 +3473,34 @@ Appendix~\ref{app:asphodelinterlock} uses Cauchy on bright windows to establish 
 Appendix~\ref{app:asphodelarray} uses absorbing the diagonal to establish the cubic estimate.
 Appendix~\ref{app:asphodelpattern} uses all live receipts to establish a cubed deficit estimate.
 Appendix~\ref{app:asphodelcircuitry} uses cancellation of the common power to establish the two-thirds exponent.
+Appendix~\ref{app:lobeliaprofile} uses offset encoding to establish uniform reserve bound.
+Appendix~\ref{app:lobeliarates} uses light-cell lookup to establish heavy-cell lookup and cutoff.
+Appendix~\ref{app:lobeliabid} uses shifted entry to establish exact cancellation and large pages.
+Appendix~\ref{app:lobeliapaired} uses paired-page invariance to establish shifted table.
+Appendix~\ref{app:lobeliacells} uses recovery of the two sheets to establish sixteen kernel checks.
+Appendix~\ref{app:lobeliafloors} uses affine page identity to establish clipped corner test.
+Appendix~\ref{app:lobeliaparity} uses shape and length gates to establish sum over three pages.
+Appendix~\ref{app:lobeliacost} uses extension through each cell to establish one-axis bound.
+Appendix~\ref{app:lobeliasorted} uses transport of the full price to establish test of an ordered triple.
+Appendix~\ref{app:lobeliatest} uses restoration after sorting to establish remaining ranges.
+Appendix~\ref{app:lobeliashort} uses zero and one in the middle to establish two and three in the middle.
+Appendix~\ref{app:lobeliamiddle} uses exhaustive residue partition to establish two singleton sheets.
+Appendix~\ref{app:lobeliatwins} uses mixed lengths to establish the two longer endpoints.
+Appendix~\ref{app:lobeliapacked} uses the first two short triples to establish the four-word endpoint.
+Appendix~\ref{app:lobeliathird} uses last short case to establish largest remaining sheet.
+Appendix~\ref{app:lobeliapoint} uses lengths one, three and five to establish two four-word sheets.
+Appendix~\ref{app:lobeliatail} uses two shortest lengths equal to establish three distinct lengths.
+Appendix~\ref{app:lobeliaendgame} uses balanced endpoint to establish complete exceptional range.
+Appendix~\ref{app:lobeliasortedall} uses short-range dispatch to establish recovery from one deficient direction.
+Appendix~\ref{app:lobeliaaccept} uses grouping of the deficient direction to establish cyclic grid inequality.
+Appendix~\ref{app:lobeliaboundaries} uses cellwise transport to establish three distinct axes.
+Appendix~\ref{app:lobeliaposition} uses mass-scaled reserves to establish single-triple budget.
+Appendix~\ref{app:lobeliavariance} uses coincidence charges to establish ordered triple sum.
+Appendix~\ref{app:lobeliarebate} uses centred sum-of-squares identity to establish exact pooled remainder.
+Appendix~\ref{app:lobeliamoney} uses two-mark filter to establish four-mark filter and common charge.
+Appendix~\ref{app:lobeliacylinder} uses exact cell ledger to establish complete pointwise estimate.
+Appendix~\ref{app:lobeliacomplete} uses integrated remainder to establish linear field estimate.
+Appendix~\ref{app:lobelialimit} uses explicit finite inequality to establish unrestricted rational limit.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4899,5 +4932,36 @@ Appendix~\ref{app:asphodelcircuitry} uses cancellation of the common power to es
 \input{asphodelarray.tex}
 \input{asphodelpattern.tex}
 \input{asphodelcircuitry.tex}
+\input{lobeliaprofile.tex}
+\input{lobeliarates.tex}
+\input{lobeliabid.tex}
+\input{lobeliapaired.tex}
+\input{lobeliacells.tex}
+\input{lobeliafloors.tex}
+\input{lobeliaparity.tex}
+\input{lobeliacost.tex}
+\input{lobeliasorted.tex}
+\input{lobeliatest.tex}
+\input{lobeliashort.tex}
+\input{lobeliamiddle.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BN\Alph{section}}
+\renewcommand{\theHsection}{extBN.\arabic{section}}
+\input{lobeliatwins.tex}
+\input{lobeliapacked.tex}
+\input{lobeliathird.tex}
+\input{lobeliapoint.tex}
+\input{lobeliatail.tex}
+\input{lobeliaendgame.tex}
+\input{lobeliasortedall.tex}
+\input{lobeliaaccept.tex}
+\input{lobeliaboundaries.tex}
+\input{lobeliaposition.tex}
+\input{lobeliavariance.tex}
+\input{lobeliarebate.tex}
+\input{lobeliamoney.tex}
+\input{lobeliacylinder.tex}
+\input{lobeliacomplete.tex}
+\input{lobelialimit.tex}
 \input{verification.tex}
 \end{document}

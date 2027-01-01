@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[无条件渐近下界提高到 $51/2$](Ternary/LobeliaLimitBound.lean)**：对任意三元立方体精确双覆盖，$\liminf_{d\to\infty}d f(d)/2^d\ge51/2$，比 $177/7$ 提高 $3/14$。不限制重窗或缺失字母。[在同一个格子读取横向线的奇偶性](paper/lobeliaprofile.tex)，再将[三方向的共同计费](Ternary/LobeliaAcceptAll.lean)与[逐线平方恒等式](Ternary/LobeliaRebatePool.lean)结合。47 组剩余层长度由 Lean 内核而非外部求解器判定。另有[显式有限维不等式](paper/lobelialimit.tex)。这是 $2^d/d$ 阶的下界，还不是 $2^d$。
+
 **[正向覆盖的三分之二指数下界](Ternary/AsphodelCircuitryUniform.lean)**：若每个窗口至多有两个标记，且每条恰有三个亮点的四字母线都在星号处缺失，则 $27(2^{d+1}-m)_+^3\le 8d^2m^3$。当 $d\ge1$ 时，[直接得到](Ternary/AsphodelCircuitryExponent.lean) $m\ge 2^d/d^{2/3}$。证明利用[两个源窗共用同一实际第三盒](Ternary/AsphodelLedgeRestore.lean)，在一个目的窗中[排除两列同时出现在三行](Ternary/AsphodelPathsPairExcluded.lean)，再以[活跃列节省的费用](Ternary/AsphodelLabelsLocal.lean)吸收对角项。这两个附加条件尚未对任意覆盖去掉。
 
 **[两列共同计数得到四次幂重窗界](Ternary/AsphodelCombineFourth.lean)**：对正整数 $t$，若 $d^4\le t^5$、$d^4 H\le t^4 M$，则 $2^d\le66tm$，其中 $M=2^dm$、$H$ 是至少有四个标记的窗口数。证明[在同一目的窗对行分四类](Ternary/AsphodelPointsCharge.lean)，控制[选线三阶矩](Ternary/AsphodelSteadyThird.lean)，再逆推[未截断的度数尾部](Ternary/AsphodelCollectAll.lean)。若 $0\le\delta\le4/5$ 且 $H=O(M/d^\delta)$，则下界中的分母指数由 $1-\delta/5$ 降至 $1-\delta/4$。[整数版](Ternary/AsphodelSummedGain.lean)不含渐近记号。尚未证明一般覆盖满足所需的重窗稀疏条件。
@@ -180,13 +182,125 @@ $m>\frac{92}{101}\,2^d=\left(\frac{10}{11}+\frac{2}{1111}\right)2^d.$
 
 $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lean) 和 [$(d+80)f(d)\ge20\cdot2^d$](Ternary/ShrikeBound.lean)。
 
-[逐线方差下界](Ternary/PapyrusBound.lean) 给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge177/7$**，改进了[此前的系数](Ternary/EuphoniaBound.lean) $3737400/149477$，不限制重窗口数量。
+[逐格横向奇偶下界](Ternary/LobeliaLimitBound.lean) 给出 **$\liminf_{d\to\infty}d f(d)/2^d\ge51/2$**，改进了[逐线方差下界](Ternary/PapyrusBound.lean) $177/7$，不限制重窗口数量。
 
 若重窗口数为 $O(2^dm/d)$，则覆盖的盒数 $m$ 满足[多项式改进的条件下界](Ternary/BrantBound.lean) $m=\Omega(2^d/d^{5/6})$。
 
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无条件渐近系数达到二十五点五（[附录 BNP](paper/lobelialimit.tex)）
+
+用[显式有限维不等式](Ternary/LobeliaLimitTransfer.lean)证明[无条件有理极限下界](Ternary/LobeliaLimitBound.lean)。
+
+## 新的清洁方向场估计（[附录 BNO](paper/lobeliacomplete.tex)）
+
+用[带余项积分](Ternary/LobeliaCompleteFull.lean)证明[线性场估计](Ternary/LobeliaCompleteCertificate.lean)。
+
+## 保留平方余项的逐点上界（[附录 BNN](paper/lobeliacylinder.tex)）
+
+用[逐格费用恒等式](Ternary/LobeliaCylinderLane.lean)证明[全方向逐点上界](Ternary/LobeliaCylinderAt.lean)。
+
+## 两个筛选项共用一次直径费用（[附录 BNM](paper/lobeliamoney.tex)）
+
+用[双标记筛选](Ternary/LobeliaMoneyLight.lean)证明[四标记筛选与统一费用](Ternary/LobeliaMoneyFour.lean)。
+
+## 逐格清算后的非负平方余项（[附录 BNL](paper/lobeliarebate.tex)）
+
+用[中心化平方和恒等式](Ternary/LobeliaRebateOne.lean)证明[汇总后的精确余项](Ternary/LobeliaRebatePool.lean)。
+
+## 所有有序方向的合计（[附录 BNK](paper/lobeliavariance.tex)）
+
+用[重复指标修正](Ternary/LobeliaVarianceCases.lean)证明[有序三元组求和](Ternary/LobeliaVarianceIntegral.lean)。
+
+## 重复方向仅按质量付费（[附录 BNJ](paper/lobeliaposition.tex)）
+
+用[由页质量控制的预留](Ternary/LobeliaPositionRate.lean)证明[单个三元组的误差](Ternary/LobeliaPositionMeter.lean)。
+
+## 将三维表还原到实际窗口（[附录 BNI](paper/lobeliaboundaries.tex)）
+
+用[逐格转移](Ternary/LobeliaBoundariesPay.lean)证明[三条不同轴的下界](Ternary/LobeliaBoundariesMap.lean)。
+
+## 无大小限制的三维循环不等式（[附录 BNH](paper/lobeliaaccept.tex)）
+
+用[实际出现次数的分组](Ternary/LobeliaAcceptOne.lean)证明[三方向循环下界](Ternary/LobeliaAcceptAll.lean)。
+
+## 只需重排发生亏损的方向（[附录 BNG](paper/lobeliasortedall.tex)）
+
+用[四十一组短范围分派](Ternary/LobeliaSortedAllBelow.lean)证明[一个亏损方向的恢复](Ternary/LobeliaSortedAllPick.lean)。
+
+## 九项平衡端点与六种例外（[附录 BNF](paper/lobeliaendgame.tex)）
+
+用[三三三端点](Ternary/LobeliaEndgameBalanced.lean)证明[六种例外长度的完整判定](Ternary/LobeliaEndgameNine.lean)。
+
+## 九项中的两种二项首层（[附录 BNE](paper/lobeliatail.tex)）
+
+用[前两层等长](Ternary/LobeliaTailLevel.lean)证明[三层互异](Ternary/LobeliaTailUnequal.lean)。
+
+## 九项中的两种单项首层（[附录 BND](paper/lobeliapoint.tex)）
+
+用[一三五分层](Ternary/LobeliaPointStep.lean)证明[两个四项层](Ternary/LobeliaPointSquare.lean)。
+
+## 从八项到九项（[附录 BNC](paper/lobeliathird.tex)）
+
+用[短范围的末项](Ternary/LobeliaThirdEnd.lean)证明[九项中的最大单层](Ternary/LobeliaThirdExtension.lean)。
+
+## 前两层各有两项（[附录 BNB](paper/lobeliapacked.tex)）
+
+用[前两种短三元组](Ternary/LobeliaPackedThree.lean)证明[末层四项的端点](Ternary/LobeliaPackedCorner.lean)。
+
+## 首层恰有一项的其余短范围（[附录 BNA](paper/lobeliatwins.tex)）
+
+用[混合长度](Ternary/LobeliaTwinsMixed.lean)证明[第三层的两种端点](Ternary/LobeliaTwinsSplit.lean)。
+
+## 按实际编码拆分判定（[附录 BMZ](paper/lobeliamiddle.tex)）
+
+用[编码余数分割](Ternary/LobeliaMiddleFour.lean)证明[两个单项层](Ternary/LobeliaMiddleSingle.lean)。
+
+## 首层为空的短范围（[附录 BMY](paper/lobeliashort.tex)）
+
+用[中间层零至一项](Ternary/LobeliaShortZero.lean)证明[中间层二至三项](Ternary/LobeliaShortPair.lean)。
+
+## 筛选出四十七组长度（[附录 BMX](paper/lobeliatest.tex)）
+
+用[撤销打包重排](Ternary/LobeliaTestRenaming.lean)证明[剩余长度范围](Ternary/LobeliaTestOrder.lean)。
+
+## 三种读法共用一次重排（[附录 BMW](paper/lobeliasorted.tex)）
+
+用[全费用的换标不变性](Ternary/LobeliaSortedRelabel.lean)证明[有序三元组检测](Ternary/LobeliaSortedAudit.lean)。
+
+## 恢复逐格差平方（[附录 BMV](paper/lobeliacost.tex)）
+
+用[每格的两次扩展](Ternary/LobeliaCostSides.lean)证明[一个方向的整层下界](Ternary/LobeliaCostCycle.lean)。
+
+## 共同奇偶图案的约束（[附录 BMU](paper/lobeliaparity.tex)）
+
+用[共同奇偶权重的截断](Ternary/LobeliaParityGate.lean)证明[三页共同下界](Ternary/LobeliaParitySum.lean)。
+
+## 大范围截断与三页之和（[附录 BMT](paper/lobeliafloors.tex)）
+
+用[大页的仿射恒等式](Ternary/LobeliaFloorsAffine.lean)证明[有限角点检查](Ternary/LobeliaFloorsGrid.lean)。
+
+## 逐一核验小双页（[附录 BMS](paper/lobeliacells.tex)）
+
+用[原始双页恢复](Ternary/LobeliaCellsLift.lean)证明[十六组内核穷举](Ternary/LobeliaCellsPass.lean)。
+
+## 共同奇偶图案给出的双页下界（[附录 BMR](paper/lobeliapaired.tex)）
+
+用[配对页的置换不变性](Ternary/LobeliaPairedSlots.lean)证明[移位下界表](Ternary/LobeliaPairedTable.lean)。
+
+## 无截断的自然数计算（[附录 BMQ](paper/lobeliabid.tex)）
+
+用[移位价格](Ternary/LobeliaBidSetup.lean)证明[无截断恒等式和大页公式](Ternary/LobeliaBidBounds.lean)。
+
+## 二十七项横向筛选费用（[附录 BMP](paper/lobeliarates.tex)）
+
+用[轻格价格表](Ternary/LobeliaRatesLight.lean)证明[重格表与截断](Ternary/LobeliaRatesHeavy.lean)。
+
+## 同一位置的横向线奇偶（[附录 BMO](paper/lobeliaprofile.tex)）
+
+用[带偏移的线标记](Ternary/LobeliaProfileOffset.lean)证明[单项预留上界](Ternary/LobeliaProfileTariff.lean)。
 
 ## 正向覆盖的三分之二指数下界（[附录 BMN](paper/asphodelcircuitry.tex)）
 
@@ -8141,7 +8255,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 22803 个声明的公理依赖。18892 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1033 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1730 个仅用 `propext`，21 个仅用 `Quot.sound`，831 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23023 个声明的公理依赖。18965 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1034 个仅用 `propext` 和 `Quot.sound`，433 个仅用 `propext` 和 `Classical.choice`，1731 个仅用 `propext`，21 个仅用 `Quot.sound`，839 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8168,6 +8282,62 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BNP](paper/lobelialimit.tex) uses [explicit finite inequality](Ternary/LobeliaLimitTransfer.lean) to establish [unrestricted rational limit](Ternary/LobeliaLimitBound.lean).
+
+[Appendix BNO](paper/lobeliacomplete.tex) uses [integrated remainder](Ternary/LobeliaCompleteFull.lean) to establish [linear field estimate](Ternary/LobeliaCompleteCertificate.lean).
+
+[Appendix BNN](paper/lobeliacylinder.tex) uses [exact cell ledger](Ternary/LobeliaCylinderLane.lean) to establish [complete pointwise estimate](Ternary/LobeliaCylinderAt.lean).
+
+[Appendix BNM](paper/lobeliamoney.tex) uses [two-mark filter](Ternary/LobeliaMoneyLight.lean) to establish [four-mark filter and common charge](Ternary/LobeliaMoneyFour.lean).
+
+[Appendix BNL](paper/lobeliarebate.tex) uses [centred sum-of-squares identity](Ternary/LobeliaRebateOne.lean) to establish [exact pooled remainder](Ternary/LobeliaRebatePool.lean).
+
+[Appendix BNK](paper/lobeliavariance.tex) uses [coincidence charges](Ternary/LobeliaVarianceCases.lean) to establish [ordered triple sum](Ternary/LobeliaVarianceIntegral.lean).
+
+[Appendix BNJ](paper/lobeliaposition.tex) uses [mass-scaled reserves](Ternary/LobeliaPositionRate.lean) to establish [single-triple budget](Ternary/LobeliaPositionMeter.lean).
+
+[Appendix BNI](paper/lobeliaboundaries.tex) uses [cellwise transport](Ternary/LobeliaBoundariesPay.lean) to establish [three distinct axes](Ternary/LobeliaBoundariesMap.lean).
+
+[Appendix BNH](paper/lobeliaaccept.tex) uses [grouping of the deficient direction](Ternary/LobeliaAcceptOne.lean) to establish [cyclic grid inequality](Ternary/LobeliaAcceptAll.lean).
+
+[Appendix BNG](paper/lobeliasortedall.tex) uses [short-range dispatch](Ternary/LobeliaSortedAllBelow.lean) to establish [recovery from one deficient direction](Ternary/LobeliaSortedAllPick.lean).
+
+[Appendix BNF](paper/lobeliaendgame.tex) uses [balanced endpoint](Ternary/LobeliaEndgameBalanced.lean) to establish [complete exceptional range](Ternary/LobeliaEndgameNine.lean).
+
+[Appendix BNE](paper/lobeliatail.tex) uses [two shortest lengths equal](Ternary/LobeliaTailLevel.lean) to establish [three distinct lengths](Ternary/LobeliaTailUnequal.lean).
+
+[Appendix BND](paper/lobeliapoint.tex) uses [lengths one, three and five](Ternary/LobeliaPointStep.lean) to establish [two four-word sheets](Ternary/LobeliaPointSquare.lean).
+
+[Appendix BNC](paper/lobeliathird.tex) uses [last short case](Ternary/LobeliaThirdEnd.lean) to establish [largest remaining sheet](Ternary/LobeliaThirdExtension.lean).
+
+[Appendix BNB](paper/lobeliapacked.tex) uses [the first two short triples](Ternary/LobeliaPackedThree.lean) to establish [the four-word endpoint](Ternary/LobeliaPackedCorner.lean).
+
+[Appendix BNA](paper/lobeliatwins.tex) uses [mixed lengths](Ternary/LobeliaTwinsMixed.lean) to establish [the two longer endpoints](Ternary/LobeliaTwinsSplit.lean).
+
+[Appendix BMZ](paper/lobeliamiddle.tex) uses [exhaustive residue partition](Ternary/LobeliaMiddleFour.lean) to establish [two singleton sheets](Ternary/LobeliaMiddleSingle.lean).
+
+[Appendix BMY](paper/lobeliashort.tex) uses [zero and one in the middle](Ternary/LobeliaShortZero.lean) to establish [two and three in the middle](Ternary/LobeliaShortPair.lean).
+
+[Appendix BMX](paper/lobeliatest.tex) uses [restoration after sorting](Ternary/LobeliaTestRenaming.lean) to establish [remaining ranges](Ternary/LobeliaTestOrder.lean).
+
+[Appendix BMW](paper/lobeliasorted.tex) uses [transport of the full price](Ternary/LobeliaSortedRelabel.lean) to establish [test of an ordered triple](Ternary/LobeliaSortedAudit.lean).
+
+[Appendix BMV](paper/lobeliacost.tex) uses [extension through each cell](Ternary/LobeliaCostSides.lean) to establish [one-axis bound](Ternary/LobeliaCostCycle.lean).
+
+[Appendix BMU](paper/lobeliaparity.tex) uses [shape and length gates](Ternary/LobeliaParityGate.lean) to establish [sum over three pages](Ternary/LobeliaParitySum.lean).
+
+[Appendix BMT](paper/lobeliafloors.tex) uses [affine page identity](Ternary/LobeliaFloorsAffine.lean) to establish [clipped corner test](Ternary/LobeliaFloorsGrid.lean).
+
+[Appendix BMS](paper/lobeliacells.tex) uses [recovery of the two sheets](Ternary/LobeliaCellsLift.lean) to establish [sixteen kernel checks](Ternary/LobeliaCellsPass.lean).
+
+[Appendix BMR](paper/lobeliapaired.tex) uses [paired-page invariance](Ternary/LobeliaPairedSlots.lean) to establish [shifted table](Ternary/LobeliaPairedTable.lean).
+
+[Appendix BMQ](paper/lobeliabid.tex) uses [shifted entry](Ternary/LobeliaBidSetup.lean) to establish [exact cancellation and large pages](Ternary/LobeliaBidBounds.lean).
+
+[Appendix BMP](paper/lobeliarates.tex) uses [light-cell lookup](Ternary/LobeliaRatesLight.lean) to establish [heavy-cell lookup and cutoff](Ternary/LobeliaRatesHeavy.lean).
+
+[Appendix BMO](paper/lobeliaprofile.tex) uses [offset encoding](Ternary/LobeliaProfileOffset.lean) to establish [uniform reserve bound](Ternary/LobeliaProfileTariff.lean).
 
 [Appendix BMN](paper/asphodelcircuitry.tex) uses [cancellation of the common power](Ternary/AsphodelCircuitryUniform.lean) to establish [the two-thirds exponent](Ternary/AsphodelCircuitryExponent.lean).
 

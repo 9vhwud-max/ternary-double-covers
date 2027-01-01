@@ -1,0 +1,43 @@
+\section{An unrestricted lower coefficient of fifty-one halves}\label{app:lobelialimit}
+
+\begin{theorem}\label{thm:lobelialimit}
+For the original minimum,
+\[
+ \boxed{\displaystyle\liminf_{d\to\infty}\frac{d f(d)}{2^d}
+                 \ge\frac{51}{2}.}
+\]
+More explicitly, for each integer $a\ge1$, define
+\[
+\begin{gathered}
+ A_a=17(2a+1),\qquad B_a=8(2a+1)+59,\\
+ F_a=237(2a+1)+236a(2a+5),\qquad r_a=6F_a,\\
+ K_a=4(B_a+1)+2r_a+18A_a(2\cdot9^{2r_a}+1).
+\end{gathered}
+\]
+Every exact double cover by $m$ boxes in dimension $d$
+satisfies
+\[
+           12A_a\,2^d\le ((B_a+1)d+K_a)m.
+\]
+In particular $509\cdot2^d\le20dm$ if $509K_{2000}\le1468d$.
+\end{theorem}
+\begin{proof}
+Divide the second estimate of Theorem~\ref{thm:lobeliacomplete}
+by $15998$, increasing only the error coefficients:
+\[
+             17S\le(8u+237)M+118Y.
+\]
+The transfer of Appendix~\ref{app:anhinga} applies with
+$(A,B,C,E)=(17,8,59,237)$. It gives the displayed
+finite inequality. The example follows from
+$20\cdot12A_{2000}-509(B_{2000}+1)=1468$.
+For any nonnegative integers $p,q$ with $2p<51q$
+we have $8p<12\cdot17q$. Thus the rational form of the
+transfer gives $p2^d\le qdm$ for all sufficiently
+large $d$, which is the limit assertion checked in Lean.
+\end{proof}
+
+The increase over $177/7$ is $3/14$. In contrast to
+the preceding conditional bounds there are no restrictions
+on heavy windows or missing letters. The explicit threshold
+is large; the estimate is of order $2^d/d$, not $2^d$.
