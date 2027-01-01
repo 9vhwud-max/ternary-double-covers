@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[把相对超额上界改进到 $2^{O((\log\log d)^2)}/d$](Ternary/NardAmplifyCovers.lean)**。当 $d\le 2^{2^s}$，存在 $2^d+e$ 个盒子的精确双覆盖，其中 $e\ge0$，$de\le 2^{7+3(15s+115)(s+1)}2^d$。[只根据当前段作粗筛](Ternary/NardGuessDecode.lean)，[重试不增加已经通过粗筛后的条件失败率](Ternary/NardChooseShared.lean)，从而能在[关于分枝数的多项式维数](Ternary/NardCacheGate.lean)内保持短信号。于是[每档只需五次拼接](Ternary/NardResultSchedule.lean)。这是上界；尚未证明 $O(1/d)$ 端点或任意维数的原下界。
+
 **[亮暗循环的精确维数差](Ternary/HemlockRegionTie.lean)**：记 $T=2^n$，$E$ 为所有窗口超过两次的标记总量。在窗口上把各轴的四项模二和相加，核中支撑于亮窗、暗窗的两个空间维数分别为 $a,b$。有 $2b+T(m+1)=T^2+E+2a$。若实际盒子出现了 $P$ 种不同的非空单元素侧轴集合，则 [$a\ge T+P$](Ternary/HemlockTellerBound.lean)。一旦 $m<T$，任意[另禁少于 $T+P+E/2$ 个窗口](Ternary/HemlockMapsRobust.lean)，仍有非零暗窗边界。这是反例的必要条件，尚未证明 $2b<E+2a$。
 
 **[暗窗支撑的边界空间](Ternary/HemlockLowerForce.lean)**：每轴任选 32 种局部秩一算子之一，求和得平方为零的算子。若盒数至多 $2^n-k$，则支撑在暗窗上的边界至少有 $(2^n(k+1)+E)/2$ 个独立读数，$E$ 为所有窗口标记数超过二的部分之和。原链[可在零星、单星两层同时消失](Ternary/HemlockLiftedPrimitive.lean)。若少一个盒子，任意[追加少于 $2^n+E/2$ 次测试](Ternary/HemlockLowerTest.lean)仍有非零边界。这是对反例的必要条件，并未排除所有反例。
@@ -161,6 +163,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 相对超额的指数从三次降为二次（[附录 BAJ](paper/nardamplify.tex)）
+
+[显式计算插值后的指数](Ternary/NardAmplifyBound.lean)，[得到任意维度的实际盒子列表](Ternary/NardAmplifyCovers.lean)。这是上界，不是对原猜想的下界证明。
+
+## 每个尺度只拼接五次（[附录 BAI](paper/nardresult.tex)）
+
+[从高度零开始逐档推进](Ternary/NardResultSchedule.lean)，[对任意目标高度得到满足两个预算的混合覆盖](Ternary/NardResultMixed.lean)。
+
+## 逐档相加得到二次指数（[附录 BAH](paper/nardratio.tex)）
+
+[每档只推进五次](Ternary/NardRatioRoof.lean)，将每档实际的对数开销[精确求和](Ternary/NardRatioPrice.lean)。
+
+## 覆盖相邻档之间的全部高度（[附录 BAG](paper/nardwindow.tex)）
+
+[只补实际还缺的高度](Ternary/NardWindowExtend.lean)，[同一档可以重复使用](Ternary/NardWindowCopies.lean)。
+
+## 固定斜率的拼接检验（[附录 BAF](paper/nardflag.tex)）
+
+满足 $5h\le H+5$ 时，[分枝数与维数都在预算内](Ternary/NardFlagAxes.lean)，可[把已有增益乘以 $2^h$](Ternary/NardFlagStep.lean)。
+
+## 按尺度限制信号数（[附录 BAE](paper/nardsteps.tex)）
+
+[每一档有独立的预算](Ternary/NardStepsScale.lean)，[控制这一档的所有信号字母表](Ternary/NardStepsSignal.lean)。
+
+## 多项式维数的指数分枝（[附录 BAD](paper/nardcache.tex)）
+
+[超过半数的键提供完整分枝](Ternary/NardCacheMajority.lean)。以 $s$ 为满足 $h\le 2^s$ 的最小非负整数时，[实际轴数对分枝数为多项式，信号数对树高也为多项式](Ternary/NardCacheGate.lean)。
+
+## 同一可靠度参数适用于所有高度（[附录 BAC](paper/nardsquare.tex)）
+
+[先作一个短段，再接整段](Ternary/NardSquareShift.lean)，[对所有树高同时控制三项开销](Ternary/NardSquareReach.lean)。
+
+## 拼接已完成的整段（[附录 BAB](paper/nardaccount.tex)）
+
+[以单一空键为起点](Ternary/NardAccountInitial.lean)，[在已有结构之前加入一段](Ternary/NardAccountJoint.lean)。
+
+## 固定段长下的统一控制（[附录 BAA](paper/nardsaved.tex)）
+
+[用指数预算覆盖整段](Ternary/NardSavedBill.lean)，并[同时跟踪失败数和动作信号](Ternary/NardSavedDrift.lean)。
+
+## 恢复真实可用率（[附录 AZZ](paper/nardoracle.tex)）
+
+[将两种损失相加](Ternary/NardOracleExact.lean)，[整段的粗筛失败只另收一单位](Ternary/NardOracleBudget.lean)。
+
+## 段尾提高粗筛可靠性（[附录 AZY](paper/nardscore.tex)）
+
+[段内重复二分](Ternary/NardScoreSteps.lean)，只在[段尾集中提高粗筛成功率](Ternary/NardScoreRepeat.lean)。
+
+## 一个分枝层的固定代价（[附录 AZX](paper/nardrow.tex)）
+
+[先给本段预留时间区间](Ternary/NardRowStart.lean)，每层[只作一次二分和八次独立尝试](Ternary/NardRowGrowth.lean)。
+
+## 多次重试的精确代价（[附录 AZW](paper/nardchain.tex)）
+
+[重复合并两组等宽的副本](Ternary/NardChainCopies.lean)，从而[实现实际的八次选择](Ternary/NardChainMajority.lean)。
+
+## 把维数、信号与失败率同时记账（[附录 AZV](paper/nardbias.tex)）
+
+[把各上界写进同一组参数](Ternary/NardBiasBudget.lean)，[核对两类乘积的实际轴数](Ternary/NardBiasBranch.lean)。
+
+## 八次尝试恢复半数门槛（[附录 AZU](paper/nardturn.tex)）
+
+[失败率逐次平方](Ternary/NardTurnProbability.lean)，利用[八次尝试后失败率低于一半](Ternary/NardTurnEight.lean)避免每一层都按总树高增加候选数。
+
+## 不作除法的条件失败预算（[附录 AZT](paper/nardtop.tex)）
+
+[用整数不等式记录损失](Ternary/NardTopQuota.lean)，[重试不增加损失，二分至多翻倍](Ternary/NardTopPreserve.lean)。
+
+## 粗筛通过后的成功率不变（[附录 AZS](paper/nardchoose.tex)）
+
+[逐行计数](Ternary/NardChooseRows.lean)，真实成功数和粗筛成功数[同乘相同因子](Ternary/NardChooseShared.lean)。粗筛通过而真实失败时不会重新选择。
+
+## 两次尝试的因子（[附录 AZR](paper/nardband.tex)）
+
+[失败必须两个副本都失败](Ternary/NardBandMiss.lean)。[成功数的因式分解](Ternary/NardBandFactor.lean)正好和下一步的真实成功数匹配。
+
+## 精确的粗筛人数（[附录 AZQ](paper/nardpair.tex)）
+
+[真实成功数不超过粗筛成功数](Ternary/NardPairBounds.lean)，[二分后粗筛通过数取平方](Ternary/NardPairSquare.lean)。
+
+## 在本段上方增加一层二分（[附录 AZP](paper/nardcopy.tex)）
+
+[首位为零且两侧粗筛通过才接受](Ternary/NardCopyFlag.lean)，[分枝数翻倍而每个时间界只增一](Ternary/NardCopyLevel.lean)。
+
+## 两次尝试只使浅区间翻倍（[附录 AZO](paper/nardrange.tex)）
+
+[跟踪延迟副本的终点](Ternary/NardRangeWest.lean)，证明[深移动共用同一个区间](Ternary/NardRangeMerge.lean)。
+
+## 选第一个粗筛成功的副本（[附录 AZN](paper/nardguess.tex)）
+
+[左右不同的来源不可能撞码](Ternary/NardGuessDisjoint.lean)。[选择器只检查粗筛](Ternary/NardGuessDecode.lean)，不要求重建下层是否成功。
+
+## 只延迟本段的浅移动（[附录 AZM](paper/nardshift.tex)）
+
+[两类移动的增量区间不交](Ternary/NardShiftTiming.lean)，所以[去掉延迟后仍可解码](Ternary/NardShiftRecover.lean)。
+
+## 粗筛与真实可用性（[附录 AZL](paper/nardcoarse.tex)）
+
+[粗筛通过不保证真实可用](Ternary/NardCoarseLayer.lean)。[把原有信号增量平移](Ternary/NardCoarseStart.lean)，为本段新增的移动留出区间。
 
 ## 单元素侧种类数增强暗窗回避定理（[附录 AZK](paper/hemlockmaps.tex)）
 
@@ -6751,7 +6853,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21689 个声明的公理依赖。17860 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1011 个仅用 `propext` 和 `Quot.sound`，293 个仅用 `propext` 和 `Classical.choice`，1686 个仅用 `propext`，21 个仅用 `Quot.sound`，818 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21764 个声明的公理依赖。17926 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1012 个仅用 `propext` 和 `Quot.sound`，296 个仅用 `propext` 和 `Classical.choice`，1690 个仅用 `propext`，21 个仅用 `Quot.sound`，819 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6778,6 +6880,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BAJ](paper/nardamplify.tex) computes [the new exponent](Ternary/NardAmplifyBound.lean) and [realizes the bound by actual lists](Ternary/NardAmplifyCovers.lean).
+
+[Appendix BAI](paper/nardresult.tex) iterates [the five-step schedule](Ternary/NardResultSchedule.lean) to obtain [mixed covers at every height](Ternary/NardResultMixed.lean).
+
+[Appendix BAH](paper/nardratio.tex) sets [the height sequence](Ternary/NardRatioRoof.lean) and [sums the scale-dependent exponents](Ternary/NardRatioPrice.lean).
+
+[Appendix BAG](paper/nardwindow.tex) covers [the intervening heights](Ternary/NardWindowExtend.lean) before [repeating one scale](Ternary/NardWindowCopies.lean).
+
+[Appendix BAF](paper/nardflag.tex) derives [a fixed-slope dimension test](Ternary/NardFlagAxes.lean) for [attachment to an existing supply](Ternary/NardFlagStep.lean).
+
+[Appendix BAE](paper/nardsteps.tex) sets [the scale parameters](Ternary/NardStepsScale.lean) and [bounds the signal alphabet](Ternary/NardStepsSignal.lean).
+
+[Appendix BAD](paper/nardcache.tex) proves [a strict majority](Ternary/NardCacheMajority.lean) for [gates in polynomial dimension](Ternary/NardCacheGate.lean).
+
+[Appendix BAC](paper/nardsquare.tex) handles [one short and one complete block](Ternary/NardSquareShift.lean) to [cover all heights](Ternary/NardSquareReach.lean).
+
+[Appendix BAB](paper/nardaccount.tex) uses [the unit floor](Ternary/NardAccountInitial.lean) and [prepends a completed block](Ternary/NardAccountJoint.lean).
+
+[Appendix BAA](paper/nardsaved.tex) bounds [the reserved interval](Ternary/NardSavedBill.lean) and [the loss and signal drift](Ternary/NardSavedDrift.lean).
+
+[Appendix AZZ](paper/nardoracle.tex) turns [coarse counts into actual counts](Ternary/NardOracleExact.lean) and [closes a block](Ternary/NardOracleBudget.lean).
+
+[Appendix AZY](paper/nardscore.tex) proves [the within-block recurrence](Ternary/NardScoreSteps.lean) and [a final reliability amplification](Ternary/NardScoreRepeat.lean).
+
+[Appendix AZX](paper/nardrow.tex) starts [a fresh local block](Ternary/NardRowStart.lean) and [doubles arity with fixed multipliers](Ternary/NardRowGrowth.lean).
+
+[Appendix AZW](paper/nardchain.tex) iterates [independent copies](Ternary/NardChainCopies.lean) and [specializes to eight attempts](Ternary/NardChainMajority.lean).
+
+[Appendix AZV](paper/nardbias.tex) packages [simultaneous numerical bounds](Ternary/NardBiasBudget.lean) and [adds one fork](Ternary/NardBiasBranch.lean).
+
+[Appendix AZU](paper/nardturn.tex) tracks [the exact coarse miss exponent](Ternary/NardTurnProbability.lean) and [the effect of eight trials](Ternary/NardTurnEight.lean).
+
+[Appendix AZT](paper/nardtop.tex) records [a conditional failure allowance](Ternary/NardTopQuota.lean) and [its exact update under retry](Ternary/NardTopPreserve.lean).
+
+[Appendix AZS](paper/nardchoose.tex) computes [each selected row](Ternary/NardChooseRows.lean) to find [the same factor for the live count](Ternary/NardChooseShared.lean).
+
+[Appendix AZR](paper/nardband.tex) counts [actual forks and coarse failures](Ternary/NardBandMiss.lean) and [factors the accepted count](Ternary/NardBandFactor.lean).
+
+[Appendix AZQ](paper/nardpair.tex) relates [actual and coarse counts](Ternary/NardPairBounds.lean) and [counts both child tests](Ternary/NardPairSquare.lean).
+
+[Appendix AZP](paper/nardcopy.tex) assigns [the coarse head flag](Ternary/NardCopyFlag.lean) and [lifts both kinds of moves](Ternary/NardCopyLevel.lean).
+
+[Appendix AZO](paper/nardrange.tex) tracks [the delayed part](Ternary/NardRangeWest.lean) and [doubles just the local interval](Ternary/NardRangeMerge.lean).
+
+[Appendix AZN](paper/nardguess.tex) rules out [mixed collisions](Ternary/NardGuessDisjoint.lean) to [decode the chosen trial](Ternary/NardGuessDecode.lean).
+
+[Appendix AZM](paper/nardshift.tex) separates [the two kinds of delay](Ternary/NardShiftTiming.lean) without losing [source recovery](Ternary/NardShiftRecover.lean).
+
+[Appendix AZL](paper/nardcoarse.tex) introduces [coarse eligibility](Ternary/NardCoarseLayer.lean) and [reserves a timing interval](Ternary/NardCoarseStart.lean) for the next block.
 
 [Appendix AZK](paper/hemlockmaps.tex) combines [the profile charge](Ternary/HemlockMapsCharge.lean) with [avoidance of extra tests](Ternary/HemlockMapsRobust.lean).
 

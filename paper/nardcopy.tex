@@ -1,0 +1,15 @@
+\section{A binary level above the current block}\label{app:nardcopy}
+
+\begin{lemma}\label{lem:nardcopy}
+Make the fork of Lemma~\ref{lem:myrrhsignal} with
+$j=R=1$. Test for a zero head bit and two passing child
+flags. The arity doubles and each of $l,E,F$ increases
+by one.
+\end{lemma}
+\begin{proof}
+The head change is shallow. Add the head bit and both
+child counters to form $g'$. A child move increases its
+old signal increment by one. For a deep move the other
+child stays live, the moved child retains its flag, and
+the head stays zero.
+\end{proof}

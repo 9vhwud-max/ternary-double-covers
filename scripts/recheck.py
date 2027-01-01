@@ -1436,6 +1436,242 @@ def _line_grid():
         return t
     return sheets,score
 
+def nardamplify():
+    for s in range(50):
+        power=(15*s+115)*(s+1)
+        L=1<<power
+        assert 128*L**3==1<<(7+3*(15*s+115)*(s+1))
+        assert (15*s+115<(2*s+11)*(s+4))==(s>=6)
+    print("Appendix BAJ: algebraic interpolation and comparison with the cubic exponent")
+
+
+def nardresult():
+    for s in range(40):
+        h=p=0
+        for i in range(s+1):
+            for _ in range(5):
+                assert 5*2**i<=h+5
+                h+=2**i
+                p+=6*i+23
+        assert h>=2**s and p==(15*s+115)*(s+1)
+    print("Appendix BAI: all scheduled admissibility tests through forty stages")
+
+
+def nardratio():
+    p=0
+    for i in range(128):
+        assert p==(15*i+100)*i
+        p+=5*(6*i+23)
+        assert p==(15*(i+1)+100)*(i+1)
+    print("Appendix BAH: cumulative logarithmic cost through 128 scales")
+
+
+def nardwindow():
+    for s in range(8):
+        H=5*(2**s-1)
+        for j in range(5):
+            for t in range(H,H+2**s+1):assert 5*(t-H)<=H+5
+            H+=2**s
+        assert H==5*(2**(s+1)-1)
+    print("Appendix BAG: reachable intermediate heights inside all five steps")
+
+
+def nardflag():
+    for s in range(11):
+        for h in range(2**s+1):
+            H=max(0,5*h-5)
+            assert 5*(h+s+3)<=H+6*s+20
+            assert h+1<=H+6*s+20
+    print("Appendix BAF: simultaneous axis and arity thresholds")
+
+
+def nardsteps():
+    for s in range(14):
+        for h in range(2**s+1):
+            assert (h+1)*(s+2+2**(5*(s+2)))+1<=2**(6*s+20)
+    print("Appendix BAE: signal budget through the thirteenth scale")
+
+
+def nardcache():
+    for h in range(1,249):
+        s=(h-1).bit_length()
+        r=s+1
+        assert h+1<=2**r
+        assert 2*(2**h-1)<2**(h+1)
+        assert 2**(5*(h+r))<=(2**h)**5*(4*h)**5
+        assert h*(r+2**(5*r))+1<=h*(r+(4*h)**5)+1
+    print("Appendix BAD: simultaneous polynomial costs and the strict live margin")
+
+
+def nardsquare():
+    for R in range(1,10):
+        for h in range(48):
+            n=(h+R-1)//R
+            assert 2**(5*R*n)<=2**(5*(h+R))
+            assert n*(2**(5*R))+h<=h*(R+2**(5*R))
+    print("Appendix BAC: partial first block for all heights below 48")
+
+
+def nardaccount():
+    for R in range(1,10):
+        for h in range(21):
+            assert (2**(5*R))*(2**(5*h))==2**(5*(R+h))
+    print("Appendix BAB: multiplicative dimension allowance")
+
+
+def nardsaved():
+    for R in range(1,11):
+        e=2**(5*R)
+        for j in range(1,R+1):
+            for h in range(20):
+                assert 2**R*16**j<=e
+                assert 2**j*(2**h-1)+1<=2**(j+h)-1
+                assert j+h*(R+e)+e<=(j+h)*(R+e)
+    print("Appendix BAA: block cost and signal inequalities")
+
+
+def nardoracle():
+    for c in (1,2,4,16,256):
+        for n in range(1,40):
+            for a in range(n-n//c,n+1):
+                for v in range(a+1):
+                    r=(c*(a-v)+a-1)//a if a else 0
+                    assert c*(n-v)<=(r+1)*n
+    print("Appendix AZZ: converting the conditional budget into an unconditional one")
+
+
+def nardscore():
+    for R in range(1,12):
+        for j in range(1,R+1):
+            l=m=1
+            for _ in range(j):
+                l=8*(l+1)
+                m*=16
+            for _ in range(R):
+                l*=2
+                m*=2
+            assert l<=m==2**R*16**j<=2**(5*R)
+    print("Appendix AZY: block budgets including final retries")
+
+
+def nardrow():
+    for l in range(1,65):
+        assert 8*(l+1)<=16*l
+        for d in range(18):assert 8*(2*d+1)+1<=16*(d+1)
+    print("Appendix AZX: sixteenfold joint envelope")
+
+
+def nardchain():
+    for j in range(7):
+        for n in range(1,12):
+            for f in range(n+1):
+                u,v=f,n
+                for _ in range(j):u,v=u*u,v*v
+                assert u==f**(2**j) and v==n**(2**j)
+    print("Appendix AZW: exact powers from repeated squaring")
+
+
+def nardbias():
+    for d in range(80):
+        assert 2*d+1<=2*(d+1)
+        assert 2*d+1+1==2*(d+1)
+    print("Appendix AZV: both dimension recurrences")
+
+
+def nardturn():
+    assert 2*7**8<8**8
+    for n in range(1,25):
+        t=2*n*n
+        for a in range((n+1)//2,n+1):assert 2*(t-a*a)**8<t**8
+    print("Appendix AZU: eighth powers and the half-density cutoff")
+
+
+def nardtop():
+    for n in range(1,19):
+        for a in range(n+1):
+            for v in range(a+1):
+                for c in range(1,8):
+                    r=(c*(a-v)+a-1)//a if a else 0
+                    assert c*(a*a-v*v)<=2*r*a*a
+                    assert c*(a-v)*(2*n-a)<=r*a*(2*n-a)
+    print("Appendix AZT: integer conditional counting including zero denominator")
+
+
+def nardchoose():
+    from itertools import product
+    for n in range(1,7):
+        for row in product(range(3),repeat=n):
+            a=sum(x>0 for x in row)
+            v=row.count(2)
+            success=sum((x if x else y)==2 for x in row for y in row)
+            assert success==v*(2*n-a)
+    print("Appendix AZS: all ternary status lists through length six")
+
+
+def nardband():
+    for n in range(1,40):
+        for a in range(n+1):
+            assert n*n-(n-a)**2==a*(2*n-a)
+            for v in range(a+1):assert v*v<=a*a
+    print("Appendix AZR: fork counts and factored success")
+
+
+def nardpair():
+    from itertools import product
+    for n in range(1,9):
+        for s in product((0,1),repeat=n):
+            assert sum(not z and x and y for z in range(2) for x in s for y in s)==sum(s)**2
+    print("Appendix AZQ: all coarse head tests on flags of length up to eight")
+
+
+def nardcopy():
+    for e in range(10):
+        for l in range(e+1):
+            for i in (0,1,2):
+                for t in (list(range(l+1))+[e+1,e+2]):
+                    if (t==0)!=(i==0):continue
+                    assert (1+t<=1+l)==(t<=l)
+                    assert (1+t>1+e)==(t>e)
+    print("Appendix AZP: head and child event bounds")
+
+
+def nardrange():
+    from itertools import product
+    for l in range(1,8):
+        for left,right,deep in product(range(2),repeat=3):
+            if not (left or right):continue
+            move=2*l+1 if deep else l
+            changed=move+(l if left and not deep else 0)
+            assert (changed>2*l)==bool(deep)
+    print("Appendix AZO: common deep times under either selected copy")
+
+
+def nardguess():
+    for l in range(13):
+        for e in range(2*l,2*l+8):
+            lost={i+l for i in range(1,l+1)}
+            right=set(range(1,l+1))|set(range(e+1,e+10))
+            assert lost.isdisjoint(right)
+    print("Appendix AZN: all mixed collision intervals through width twelve")
+
+
+def nardshift():
+    for l in range(16):
+        e=2*l
+        old=list(range(1,l+1))+list(range(e+1,e+15))
+        new=[t+l*(t<=l) for t in old]
+        assert len(set(new))==len(old) and max(new)<=e+14
+    print("Appendix AZM: delayed shallow digits are injective")
+
+
+def nardcoarse():
+    for e in range(12):
+        for f in range(1,24):
+            for c in range(7):
+                assert f+e*(c+1)-e*c==f+e>e
+    print("Appendix AZL: starting shifts of deep increments")
+
+
 def hemlockmaps():
     # Little endian: 0,1,2 are trits, 3 is the star.
     from itertools import product
@@ -35773,6 +36009,31 @@ if __name__ == "__main__":
     hemlockdense()
     hemlockteller()
     hemlockmaps()
+    nardcoarse()
+    nardshift()
+    nardguess()
+    nardrange()
+    nardcopy()
+    nardpair()
+    nardband()
+    nardchoose()
+    nardtop()
+    nardturn()
+    nardbias()
+    nardchain()
+    nardrow()
+    nardscore()
+    nardoracle()
+    nardsaved()
+    nardaccount()
+    nardsquare()
+    nardcache()
+    nardsteps()
+    nardflag()
+    nardwindow()
+    nardratio()
+    nardresult()
+    nardamplify()
     linnet()
     kestrel()
     sora()

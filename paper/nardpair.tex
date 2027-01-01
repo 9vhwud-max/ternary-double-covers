@@ -1,0 +1,14 @@
+\section{Counting the coarse flags}\label{app:nardpair}
+
+\begin{lemma}\label{lem:nardpair}
+On a floor of size $N$ write $A$ for the number of
+coarsely eligible keys and $V$ for the number of live
+ones. Then $0\le V\le A\le N$. A binary fork has
+$2N^2$ keys, $A^2$ passing the coarse test.
+\end{lemma}
+\begin{proof}
+Actual eligibility implies coarse eligibility. Count
+the zero-head row by independently choosing its two
+coarsely eligible children. The one-head row contributes
+nothing.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{A single reliability parameter at every height}\label{app:nardsquare}
+
+\begin{theorem}\label{thm:nardsquare}
+Fix $R\ge1$ and $c\le2^{2^R}$. For any height $h$,
+arity $2^h$ can be realized with signal increment bound
+$h(R+E_R)$, scaled loss at most $2^h-1$, and dimension
+$d+1\le2^{5(h+R)}$.
+\end{theorem}
+\begin{proof}
+Build a short block first, then full blocks of length
+$R$. Each full step uses a factor at most $2^{5R}$ in
+dimension plus one. The extra $R$ in the exponent pays
+for rounding the first block. At height zero use the
+unit floor.
+\end{proof}

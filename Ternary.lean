@@ -1433,10 +1433,60 @@ import Ternary.HemlockDawnLayer
 import Ternary.HemlockDenseIncrement
 import Ternary.HemlockTellerBound
 import Ternary.HemlockMapsRobust
+import Ternary.NardCoarseStart
+import Ternary.NardShiftRecover
+import Ternary.NardGuessDecode
+import Ternary.NardRangeMerge
+import Ternary.NardCopyLevel
+import Ternary.NardPairSquare
+import Ternary.NardBandFactor
+import Ternary.NardChooseShared
+import Ternary.NardTopPreserve
+import Ternary.NardTurnEight
+import Ternary.NardBiasBranch
+import Ternary.NardChainMajority
+import Ternary.NardRowGrowth
+import Ternary.NardScoreRepeat
+import Ternary.NardOracleBudget
+import Ternary.NardSavedDrift
+import Ternary.NardAccountJoint
+import Ternary.NardSquareReach
+import Ternary.NardCacheGate
+import Ternary.NardStepsSignal
+import Ternary.NardFlagStep
+import Ternary.NardWindowCopies
+import Ternary.NardRatioPrice
+import Ternary.NardResultMixed
+import Ternary.NardAmplifyCovers
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.NardAmplify.near`: algebraic interpolation and comparison with the cubic exponent
+* `Ternary.NardResult.yieldAt`: all scheduled admissibility tests through forty stages
+* `Ternary.NardRatio.next`: cumulative logarithmic cost through 128 scales
+* `Ternary.NardWindow.block`: reachable intermediate heights inside all five steps
+* `Ternary.NardFlag.step`: simultaneous axis and arity thresholds
+* `Ternary.NardSteps.signal`: signal budget through the thirteenth scale
+* `Ternary.NardCache.gate`: simultaneous polynomial costs and the strict live margin
+* `Ternary.NardSquare.cover`: partial first block for all heights below 48
+* `Ternary.NardAccount.addRow`: multiplicative dimension allowance
+* `Ternary.NardSaved.ticks`: block cost and signal inequalities
+* `Ternary.NardOracle.tighten`: converting the conditional budget into an unconditional one
+* `Ternary.NardScore.block`: block budgets including final retries
+* `Ternary.NardRow.more`: sixteenfold joint envelope
+* `Ternary.NardChain.multiple`: exact powers from repeated squaring
+* `Ternary.NardBias.loosen`: both dimension recurrences
+* `Ternary.NardTurn.eight`: eighth powers and the half-density cutoff
+* `Ternary.NardTop.branch`: integer conditional counting including zero denominator
+* `Ternary.NardChoose.count`: all ternary status lists through length six
+* `Ternary.NardBand.factorization`: fork counts and factored success
+* `Ternary.NardPair.first`: all coarse head tests on flags of length up to eight
+* `Ternary.NardCopy.parent`: head and child event bounds
+* `Ternary.NardRange.merge`: common deep times under either selected copy
+* `Ternary.NardGuess.law`: all mixed collision intervals through width twelve
+* `Ternary.NardShift.recover`: delayed shallow digits are injective
+* `Ternary.NardCoarse.fresh`: starting shifts of deep increments
 * `Ternary.HemlockMaps.robust`: unconditional form and retained dimensions after erasures
 * `Ternary.HemlockTeller.support`: cumulative profile bound at every layer
 * `Ternary.HemlockDense.increment`: joint observation ranks on successive masks

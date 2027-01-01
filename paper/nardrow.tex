@@ -1,0 +1,15 @@
+\section{The cost of one new branching level}\label{app:nardrow}
+
+\begin{lemma}\label{lem:nardrow}
+Begin a block with $l=1$ and reserve $E$ increments
+below the old increments. Whenever $16l\le E$, one can
+double the arity, keep at least half the keys coarsely
+eligible, double $r$, and multiply $l$ and the dimension
+budget by sixteen. Only one is added to $F$.
+\end{lemma}
+\begin{proof}
+The start permits $l=0$, hence also $1$. Make one
+binary fork followed by eight independent trials.
+The shallow width is $8(1+l)\le16l$. The separation
+threshold may be reduced from $E+1$ back to $E$.
+\end{proof}

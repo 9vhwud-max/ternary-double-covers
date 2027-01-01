@@ -1,0 +1,29 @@
+\clearpage
+\section{Two tests of eligibility}\label{app:nardcoarse}
+
+The gate of Theorem~\ref{thm:myrrhbloom} had a short
+signal but a dimension bound of order $h^{O(h)}$ for
+arity $2^h$. We reduce the dimension bound to $2^{O(h)}$
+while keeping a polynomial signal alphabet. The selector
+will inspect the current block but not the subtrees below it.
+
+\begin{lemma}\label{lem:nardcoarse}
+Give each key a coarse flag $S$ and an integer counter
+$g$. Every live key must pass $S$. In addition to the
+law of Lemma~\ref{lem:myrrhsignal}, require every move
+to an extra to satisfy one of the following:
+\[
+\begin{array}{llll}
+\text{shallow:}&\Delta g=1,&\Delta f\le l;\\
+\text{deep:}&\Delta g=0,&\Delta f>E,&S(\text{destination})=1 .
+\end{array}
+\]
+Here $l\le E\le F$. An old family with signal bound $H$
+can start a block at $l=0$, $F=H+E$.
+\end{lemma}
+\begin{proof}
+Put $S=1$, $g=0$ and replace $f$ by $f+Ec$.
+The signal increment increases by $E$. Two moves to a
+common destination already have the same starting $c$,
+so the original recovery conditions still hold.
+\end{proof}

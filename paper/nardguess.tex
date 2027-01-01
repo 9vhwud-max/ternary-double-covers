@@ -1,0 +1,15 @@
+\section{The first coarsely eligible copy}\label{app:nardguess}
+
+\begin{lemma}\label{lem:nardguess}
+Take a product of two copies, delaying the left one.
+Use the left row whenever the left flag passes, and
+otherwise the right row. Use sums for all counters.
+Both recovery conditions hold.
+\end{lemma}
+\begin{proof}
+If the same side was used twice, project to it.
+Otherwise the left move ends at a key whose left flag
+fails, since the right move leaves it unchanged. The
+left move is shallow and delayed. Its increment belongs
+neither to $(0,l]$ nor to $(E,F]$, a contradiction.
+\end{proof}

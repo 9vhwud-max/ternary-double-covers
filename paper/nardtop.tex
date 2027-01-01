@@ -1,0 +1,13 @@
+\section{A conditional failure budget without division}\label{app:nardtop}
+
+\begin{lemma}\label{lem:nardtop}
+Maintain $cA\le cV+rA$. At the start of a block
+$A=N$, so this is the old loss bound. The two-copy rule
+preserves it. A binary fork satisfies the same inequality
+with $r$ replaced by $2r$.
+\end{lemma}
+\begin{proof}
+Multiply by the common factor for two copies. For the
+fork, $A^2-V^2=(A-V)(A+V)\le2A(A-V)$. The integer
+form requires no nonzero denominator.
+\end{proof}

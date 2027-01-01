@@ -1,0 +1,27 @@
+\section{A quadratic exponent in the relative excess}\label{app:nardamplify}
+
+\begin{theorem}\label{thm:nardamplify}
+For nonnegative integers $s,n$ with $n\le2^{2^s}$ there
+is an actual exact double cover of length $2^n+e$ with
+$e\ge0$ and
+\[
+ ne\le 2^{\,7+3(15s+115)(s+1)}\,2^n.
+\]
+\end{theorem}
+\begin{proof}
+Interpolate at $H=2^s$ with the uniform budget from
+Theorem~\ref{thm:nardresult}. The multiplier in
+Appendix~\ref{app:citrineweight} is $128J^3$.
+The final realization supplies a list of proper boxes
+with the stated exact multiplicities.
+\end{proof}
+
+Choosing the least $s$ gives
+\[
+ f(n)\le 2^n\left(1+
+       \frac{2^{O((\log\log n)^2)}}{n}\right).
+\]
+The new explicit exponent improves the one in
+Theorem~\ref{thm:citrineleaf} for $s\ge6$. For smaller
+$s$ either construction remains available. This does not
+prove the $O(1/n)$ endpoint or the conjectured lower bound.

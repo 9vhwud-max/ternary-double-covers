@@ -1,0 +1,14 @@
+\section{The cost of independent retries}\label{app:nardchain}
+
+\begin{lemma}\label{lem:nardchain}
+For $2^j$ copies the local timing and dimension budgets
+increase by at most a factor $2^j$ whenever $2^j l\le E$.
+The conditional allowance is unchanged and the upper
+bound on the coarse miss fraction is raised to $2^j$.
+\end{lemma}
+\begin{proof}
+Induct on $j$, combining two equal products at each
+stage. The final width condition also holds at every
+intermediate stage. In particular $j=3$ implements
+the eight trials of Lemma~\ref{lem:nardturn}.
+\end{proof}

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17860
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17926
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3850,8 +3850,17 @@ jobs:
           grep -Fxq "'Ternary.HemlockWing.shift' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.HemlockWing.away' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.HemlockWing.vanish' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21689
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21689
+          grep -Fxq "'Ternary.NardAccount.initial' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.NardAccount.space' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NardCoarse.gap' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.NardPair.product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NardRatio.payment' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NardShift.times' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.NardSteps.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NardTop.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NardTop.start' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21764
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21764
 
   independent-checks:
     runs-on: ubuntu-latest

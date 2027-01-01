@@ -41,12 +41,12 @@ $f(4)=21$, $f(5)=41$, $f(8)\ge277$ and $f(9)\ge519$;
 in particular $f(d)>2^d$ for $1\le d\le9$. In general we obtain
 \[
  \liminf_{d\to\infty}\frac{d f(d)}{2^d}\ge\frac{177}{7},
- \qquad f(d)\le 2^d\left(1+\frac{2^{O((\log\log d)^3)}}{d}\right).
+ \qquad f(d)\le 2^d\left(1+\frac{2^{O((\log\log d)^2)}}{d}\right).
 \]
-The construction uses different partitions on neighbouring
-slices. A first-zero rule supplies high arity on a majority
-of keys. Varying that arity by level, we need only two
-residues to select disjoint trades.
+For the construction we select a branch using only the
+current block of coordinates. Repeated trials can amplify
+the success rate within a block without increasing the
+conditional loss from the blocks below it.
 We also classify the minimizers invariant under
 all coordinate permutations for $d\ge6$ and give a two-column
 test that implies the strict lower bound in every dimension.
@@ -56,13 +56,15 @@ The unrestricted inequality $f(d)\ge2^d$ remains open.
 
 \section*{Guide to the results}
 \paragraph{Constructions and finite dimensions.}
-For $d\le 2^{2^s}$, Theorem~\ref{thm:citrineleaf} constructs
+For $d\le 2^{2^s}$, Theorem~\ref{thm:nardamplify} constructs
 a list of length $2^d+e$ with $e\ge0$ and
 \[
- d e\le 2^{7+3(2s+11)(s+4)(s+1)}\,2^d .
+ d e\le 2^{7+3(15s+115)(s+1)}\,2^d .
 \]
-The new feature is that a single explicit estimate
-controls all scales, not just a fixed power.
+The previous exponent $7+3(2s+11)(s+4)(s+1)$ in
+Theorem~\ref{thm:citrineleaf} is also available.
+The new estimate uses a polynomial dimension budget
+for high arity (Theorem~\ref{thm:nardcache}).
 For each $0\le p<q$ the adaptive construction produces
 $2^d+e$ boxes with $d^p e^q\le C_{p,q}(2^d)^q$
 (Theorem~\ref{thm:deltabook}). A five-way construction
@@ -3051,6 +3053,31 @@ Appendix~\ref{app:hemlockdawn} defines nested mask spaces and initializes their 
 Appendix~\ref{app:hemlockdense} uses triangular concatenation to charge simultaneous readings.
 Appendix~\ref{app:hemlockteller} counts represented profiles to lower-bound the bright dimension.
 Appendix~\ref{app:hemlockmaps} combines the profile charge with avoidance of extra tests.
+Appendix~\ref{app:nardcoarse} introduces coarse eligibility and reserves a timing interval for the next block.
+Appendix~\ref{app:nardshift} separates the two kinds of delay without losing source recovery.
+Appendix~\ref{app:nardguess} rules out mixed collisions to decode the chosen trial.
+Appendix~\ref{app:nardrange} tracks the delayed part and doubles just the local interval.
+Appendix~\ref{app:nardcopy} assigns the coarse head flag and lifts both kinds of moves.
+Appendix~\ref{app:nardpair} relates actual and coarse counts and counts both child tests.
+Appendix~\ref{app:nardband} counts actual forks and coarse failures and factors the accepted count.
+Appendix~\ref{app:nardchoose} computes each selected row to find the same factor for the live count.
+Appendix~\ref{app:nardtop} records a conditional failure allowance and its exact update under retry.
+Appendix~\ref{app:nardturn} tracks the exact coarse miss exponent and the effect of eight trials.
+Appendix~\ref{app:nardbias} packages simultaneous numerical bounds and adds one fork.
+Appendix~\ref{app:nardchain} iterates independent copies and specializes to eight attempts.
+Appendix~\ref{app:nardrow} starts a fresh local block and doubles arity with fixed multipliers.
+Appendix~\ref{app:nardscore} proves the within-block recurrence and a final reliability amplification.
+Appendix~\ref{app:nardoracle} turns coarse counts into actual counts and closes a block.
+Appendix~\ref{app:nardsaved} bounds the reserved interval and the loss and signal drift.
+Appendix~\ref{app:nardaccount} uses the unit floor and prepends a completed block.
+Appendix~\ref{app:nardsquare} handles one short and one complete block to cover all heights.
+Appendix~\ref{app:nardcache} proves a strict majority for gates in polynomial dimension.
+Appendix~\ref{app:nardsteps} sets the scale parameters and bounds the signal alphabet.
+Appendix~\ref{app:nardflag} derives a fixed-slope dimension test for attachment to an existing supply.
+Appendix~\ref{app:nardwindow} covers the intervening heights before repeating one scale.
+Appendix~\ref{app:nardratio} sets the height sequence and sums the scale-dependent exponents.
+Appendix~\ref{app:nardresult} iterates the five-step schedule to obtain mixed covers at every height.
+Appendix~\ref{app:nardamplify} computes the new exponent and realizes the bound by actual lists.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -4102,5 +4129,33 @@ Appendix~\ref{app:hemlockmaps} combines the profile charge with avoidance of ext
 \input{hemlockdense.tex}
 \input{hemlockteller.tex}
 \input{hemlockmaps.tex}
+\input{nardcoarse.tex}
+\input{nardshift.tex}
+\input{nardguess.tex}
+\input{nardrange.tex}
+\input{nardcopy.tex}
+\input{nardpair.tex}
+\input{nardband.tex}
+\input{nardchoose.tex}
+\input{nardtop.tex}
+\input{nardturn.tex}
+\input{nardbias.tex}
+\input{nardchain.tex}
+\input{nardrow.tex}
+\input{nardscore.tex}
+\input{nardoracle.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BA\Alph{section}}
+\renewcommand{\theHsection}{extBA.\arabic{section}}
+\input{nardsaved.tex}
+\input{nardaccount.tex}
+\input{nardsquare.tex}
+\input{nardcache.tex}
+\input{nardsteps.tex}
+\input{nardflag.tex}
+\input{nardwindow.tex}
+\input{nardratio.tex}
+\input{nardresult.tex}
+\input{nardamplify.tex}
 \input{verification.tex}
 \end{document}

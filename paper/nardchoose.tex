@@ -1,0 +1,13 @@
+\section{Exact preservation of the conditional rate}\label{app:nardchoose}
+
+\begin{lemma}\label{lem:nardchoose}
+For the first-eligible product the actual live count
+is $V(2N-A)$. Thus when $A>0$ the fraction of actual
+successes among coarse successes is unchanged.
+\end{lemma}
+\begin{proof}
+A live left key contributes all $N$ right keys.
+A passing but nonlive left key contributes none:
+there is no retry after the coarse choice. Each of the
+$N-A$ failing left keys contributes $V$ right keys.
+\end{proof}

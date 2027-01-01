@@ -1,0 +1,21 @@
+\section{High arity in polynomial dimension}\label{app:nardcache}
+
+\begin{theorem}\label{thm:nardcache}
+For $1\le h\le2^s$ put $R=s+1$. There is a gate as
+in Theorem~\ref{thm:myrrhbloom} with
+\[
+ k=2^h,\quad m=2^{h-1},\quad
+ F=h(R+2^{5R})+1,\qquad d+1\le2^{5(h+R)} .
+\]
+Strictly more than half the keys provide the full arity.
+\end{theorem}
+\begin{proof}
+Take $c=2^{h+1}$. It fits since $h+1\le2^{s+1}$.
+The lost fraction is at most $(2^h-1)/2^{h+1}<1/2$.
+Include the stationary digit and use the portal
+conversion with both recovery rules.
+\end{proof}
+
+For the least such $s$, $2^R\le4h$. Thus $d+1$ is at
+most $k^5(4h)^5$, and $F=O(h^6)$. Importantly these
+bounds refer to the same gate.

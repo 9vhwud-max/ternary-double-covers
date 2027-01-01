@@ -1,0 +1,18 @@
+\section{Retries at the end of a block}\label{app:nardscore}
+
+\begin{lemma}\label{lem:nardscore}
+Starting with signal bound $H$, repeat the preceding
+step $j$ times, then use $2^R$ independent copies.
+For $2^R16^j\le E$ the new parameters satisfy
+\[
+ k'=2^j k,\quad F'=j+H+E,\quad
+ m'=2^R16^jm,\quad r'=2^jr .
+\]
+The coarse failure fraction is at most $2^{-2^R}$.
+\end{lemma}
+\begin{proof}
+At every prefix the required width is bounded by the
+final one. Charge a factor sixteen per level, and two
+per final duplication. Only the latter duplications
+are used to amplify the reliability above one half.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{Exposing the actual keys}\label{app:nardoracle}
+
+\begin{lemma}\label{lem:nardoracle}
+If $c\le 2^{2^R}$, the actual live count $V'$ on the
+new floor of size $N'$ satisfies
+\[
+ cN'\le cV'+(2^jr+1)N' .
+\]
+\end{lemma}
+\begin{proof}
+Split the missed keys into coarse failures and
+failures among the passing keys. The former cost at
+most $N'$ after scaling by $c$; apply the conditional
+bound to the latter.
+\end{proof}
