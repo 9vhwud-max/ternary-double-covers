@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[同一个区域内的单位亏损与全方向回避](Ternary/TwinstarLowerLocate.lean)**：若精确双覆盖少于 $2^n$ 盒，则存在一个区域 $X$，支撑维数恰比接触它的盒数多一。能[先指定任意非零线性读数](Ternary/TwinstarKernelSeparate.lean)，再给每个接触盒各选一个点，与指定读数一起构成观测基。剩下的非零函数 $F$ 满足[同时擦除判据](Ternary/TwinstarCriterionZeroCost.lean)：对任意 $W$，擦去 $W\cup F$ 后失去的盒数不超过单独擦去 $W$ 损失的维数。同一 $X$ 内[暗窗严格过半](Ternary/TwinstarMajorityDark.lean)，击中全部暗窗还要满足[严格的局部秩下界](Ternary/TwinstarBlockerRank.lean)。尚未排除这些条件共存。
+
 **[无暗窗区域的两组代表基](Ternary/TwinstarDirectVisible.lean)**：偶重族上，若 $X$ 不包含完整暗窗，则能给支撑在 $X$ 上的线偶空间同时选出两组观测基。每个读数由一个包含该点的实际盒子提供，同一次出现不能重复使用，跨组也不能。一般情形有[任意删除预算的充要条件](Ternary/TwinstarLiftWorst.lean)。连通覆盖且 $X$ 为真子集时，[任删一个出现项仍足够](Ternary/TwinstarTwinsRobust.lean)。不连通时，单删能破坏两组基当且仅当存在[取等的封闭子区域](Ternary/TwinstarCutEquivalence.lean)。
 
 **[任意区域的局部体积分数界](Ternary/SkylitSideDemand.lean)**：若区域 $X$ 内每个完全包含的窗口至少有 $q$ 个标记，则 $\sum_B |B\cap X|/|B|\ge qk(X)$，这里 $k(X)$ 是支撑在 $X$ 上的线偶函数空间维数。每个跨界盒都有[精确的外部损失](Ternary/SkylitBoundReserve.lean)。若接触盒数恰为 $q k(X)$ 且 $q>0$，就有[逐窗取等的充要条件](Ternary/SkylitPortConverse.lean)。因此任何假设反例，对于任意指定的观测秩不超过 $2^{n-1}$ 的区域，至少有 $2^{n-1}$ 个[完全避开它的暗窗](Ternary/SkylitRateEscape.lean)。
@@ -149,6 +151,122 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 原始精确双覆盖反例中的同一障碍（[附录 AUS](paper/twinstarlower.tex)）
+
+若盒数小于 $2^n$，[同一个临界区必须满足全部条件](Ternary/TwinstarLowerLocate.lean)，包括每个点都可作根、暗窗击中集的秩约束，以及任何非零线性问题下可回避支撑的全部擦除预算。其存在与[不能选出全域代表基等价](Ternary/TwinstarLowerCriterion.lean)，不等价于原猜想为假。
+
+## 暗窗击中集的局部秩（[附录 AUR](paper/twinstarblocker.tex)）
+
+若一个区域能击中临界区里的每个暗窗，则其[局部秩的两倍严格大于支撑维数与失联盒数之和](Ternary/TwinstarBlockerRank.lean)。否则仍有[完整避开的暗窗](Ternary/TwinstarBlockerEscape.lean)。
+
+## 同一临界区内暗窗严格过半（[附录 AUQ](paper/twinstarmajority.tex)）
+
+此处的分母是完全包含在临界区内的窗口数。[暗窗数的两倍至少再多出一个整盒预算和边界损失](Ternary/TwinstarMajorityDark.lean)。擦除其他区域后仍有[联合秩与丢盒数的估计](Ternary/TwinstarMajorityErase.lean)。
+
+## 从每个指定点同时切开真实接触（[附录 AUP](paper/twinstarassign.tex)）
+
+预先指定临界区内任一点，可让它落在一个[所有接触盒都有点避开的支撑](Ternary/TwinstarAssignPreserve.lean)内。只要某两个点可区分，就能[用可回避支撑区分它们](Ternary/TwinstarAssignSeparate.lean)。
+
+## 一个读数能预测的整块区域（[附录 AUO](paper/twinstarrankone.tex)）
+
+若一组读数能预测某区域，则[其相对秩受读数数量限制](Ternary/TwinstarRankOnePredict.lean)。仅需一个读数时，整个区域单独删去不会丢盒子，[和可回避支撑一起删去也至多丢一个](Ternary/TwinstarRankOneShield.lean)。
+
+## 先选可回避支撑，再任意扩大擦除区（[附录 AUN](paper/twinstarcriterion.tex)）
+
+[连续两次擦除等同于擦除并集](Ternary/TwinstarCriterionAbsorb.lean)。先选支撑再任意指定其他读数，彻底丢失的盒数[仍不超过后指定部分的相对秩](Ternary/TwinstarCriterionZeroCost.lean)。
+
+## 回避特定支撑的充要判据（[附录 AUM](paper/twinstarboundary.tex)）
+
+在临界区，[费用条件足以恢复全部代表点](Ternary/TwinstarBoundarySuffice.lean)，因而能[不用枚举代表点直接刻画所有可回避支撑](Ternary/TwinstarBoundaryEquivalent.lean)。
+
+## 检验给定支撑能否回避（[附录 AUL](paper/twinstarzone.tex)）
+
+给原空间补回一个读数。若可回避，则[每个子区域扣掉该支撑后的费用加一都够用](Ternary/TwinstarZoneErase.lean)。这组条件同时[足以支付投影问题](Ternary/TwinstarZoneFinance.lean)。
+
+## 非空线偶支撑恰有一维（[附录 AUK](paper/twinstarface.tex)）
+
+[支撑内任一点都足以决定](Ternary/TwinstarFacePoint.lean)这个空间，故[维数恰为一](Ternary/TwinstarFaceDimension.lean)。
+
+## 精确指定读完后的剩余空间（[附录 AUJ](paper/twinstarmerge.tex)）
+
+存在[完全避开隐藏区域的独立代表点列](Ternary/TwinstarMergeIndependent.lean)，读完后[恰好只剩下支撑在隐藏区域内的函数](Ternary/TwinstarMergeEquivalent.lean)，当且仅当所有剩余费用够用。
+
+## 剩余维数与费用（[附录 AUI](paper/twinstarpairing.tex)）
+
+[剩余读数维数正好是并集与隐藏区域的维数之差](Ternary/TwinstarPairingAdd.lean)，因此得到[允许指定完整剩余空间的费用条件](Ternary/TwinstarPairingCut.lean)。
+
+## 合并投影与隐藏部分的基（[附录 AUH](paper/twinstarsplit.tex)）
+
+[独立性见证可以提升](Ternary/TwinstarSplitIndependent.lean)。两组读数都为零时，先恢复投影再恢复隐藏部分，[没有剩余自由度](Ternary/TwinstarSplitTotal.lean)。
+
+## 擦去整块区域的读数（[附录 AUG](paper/twinstarimage.tex)）
+
+把所有函数在指定区域内的值置零。[投影](Ternary/TwinstarImageDelete.lean)再做支撑限制，恰等于[在并集上限制支撑再投影](Ternary/TwinstarImageRestrict.lean)。
+
+## 任意线性方向上的同时回避（[附录 AUF](paper/twinstarkernel.tex)）
+
+[用尽每个接触盒选核空间的基](Ternary/TwinstarKernelSuppliers.lean)。可回避支撑指这些代表点都在支撑外，加上支撑内任一点就成基。证明[任何非零线性提问都有一个这样的支撑给出答案一](Ternary/TwinstarKernelSeparate.lean)，而非仅能事先指定单点。
+
+## 恰好补齐一个缺口（[附录 AUE](paper/twinstarcutoff.tex)）
+
+任何有效的线性读数都使[维数恰好下降一](Ternary/TwinstarCutoffComplete.lean)，使临界区的[所有核空间费用同时够用](Ternary/TwinstarCutoffPay.lean)。
+
+## 保持答案不变逐点消元（[附录 AUD](paper/twinstartrim.tex)）
+
+[消去核上独立点列的所有读数](Ternary/TwinstarTrimAdjust.lean)，同时保持答案为一，因此[维数严格下降](Ternary/TwinstarTrimStrict.lean)。
+
+## 任意线性问题（[附录 AUC](paper/twinstaroracle.tex)）
+
+加入[线性问题的零值核](Ternary/TwinstarOracleCheck.lean)。答案为一时，[至少有一个点的读数为一](Ternary/TwinstarOraclePoint.lean)。
+
+## 任意二元子空间的代表选取判据（[附录 AUB](paper/twinstarlattice.tex)）
+
+逐次[选共同接触点或跳过首项](Ternary/TwinstarLatticeSupply.lean)，证明[任意线性限制下的充要判据](Ternary/TwinstarLatticeTest.lean)，不要求能把限制写成若干个删点。
+
+## 一个读数同时补齐所有短缺（[附录 AUA](paper/twinstardual.tex)）
+
+[短缺区取交仍然短缺](Ternary/TwinstarDualIntersect.lean)，因此能在首项中选到[所有短缺区的共同点](Ternary/TwinstarDualLeast.lean)。
+
+## 移去首项后的短缺（[附录 ATZ](paper/twinstarextend.tex)）
+
+[接触费用次模](Ternary/TwinstarExtendPrice.lean)。若去掉一个盒子会造成短缺，则[每个短缺区都必然接触这个盒子且只差一](Ternary/TwinstarExtendFee.lean)。
+
+## 不同区域的独立读数合并（[附录 ATY](paper/twinstarregion.tex)）
+
+先测[第二区域外的部分](Ternary/TwinstarRegionMeasure.lean)，其余自由度限制在交集上，从而得到[超模不等式](Ternary/TwinstarRegionUnion.lean)。
+
+## 子空间的维数比较（[附录 ATX](paper/twinstarfield.tex)）
+
+[独立和决定性给出相反方向的界](Ternary/TwinstarFieldBounds.lean)，特别是[加入线性条件不能增加支撑维数](Ternary/TwinstarFieldRestriction.lean)。
+
+## 加入任意线性限制（[附录 ATW](paper/twinstarcode.tex)）
+
+对任意二元线性函数空间，[只保留区域外为零的函数](Ternary/TwinstarCodeSpace.lean)，用[独立读数定义维数](Ternary/TwinstarCodeDimension.lean)。
+
+## 失效的充要证书（[附录 ATV](paper/twinstarspread.tex)）
+
+[以子区域外的点作根](Ternary/TwinstarSpreadPass.lean)，就能支付这个子区域。因此逐点可作根给出[临界性和失效的充要条件](Ternary/TwinstarSpreadTest.lean)。
+
+## 每个临界点都可作根（[附录 ATU](paper/twinstargraph.tex)）
+
+先指定任意根。其余点能[逐一分配给所有接触盒](Ternary/TwinstarGraphSuppliers.lean)，与根一起[成为原支撑空间的独立观测基](Ternary/TwinstarGraphRooted.lean)，包括盒子有重复的情形。
+
+## 补回指定的读数（[附录 ATT](paper/twinstarpath.tex)）
+
+删点后的空间恰为[该点读数的核](Ternary/TwinstarPathReduction.lean)。维数确实下降时，向新基中[补回这个点](Ternary/TwinstarPathExtend.lean)即可得到原空间的基。
+
+## 恰好差一个且不能仅有单点接触（[附录 ATS](paper/twinstaredge.tex)）
+
+临界区上[支撑维数恰比接触数大一](Ternary/TwinstarEdgeUnit.lean)。删去任意一点后两者相等，并且[接触盒列表完全不变](Ternary/TwinstarEdgeContacts.lean)。
+
+## 按观测秩限制整批消失的盒子（[附录 ATR](paper/twinstarrobust.tex)）
+
+保留[接触临界区的出现项](Ternary/TwinstarRobustKeep.lean)。删去任何非空部分时，彻底断开接触的盒数[严格小于失去的支撑维数](Ternary/TwinstarRobustGap.lean)。
+
+## 最小失效区域（[附录 ATQ](paper/twinstarmissing.tex)）
+
+只要不能选出一组代表基，就能按照[严格包含关系](Ternary/TwinstarMissingRemove.lean)缩到[每个真子集都通过的临界区](Ternary/TwinstarMissingMinimal.lean)。
 
 ## 允许边界补偿暗窗（[附录 ATP](paper/twinstargate.tex)）
 
@@ -6135,7 +6253,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21107 个声明的公理依赖。17478 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，927 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1614 个仅用 `propext`，17 个仅用 `Quot.sound`，792 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 21234 个声明的公理依赖。17571 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，937 个仅用 `propext` 和 `Quot.sound`，279 个仅用 `propext` 和 `Classical.choice`，1633 个仅用 `propext`，19 个仅用 `Quot.sound`，795 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -6162,6 +6280,64 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix AUS](paper/twinstarlower.tex) locates [one simultaneous obstruction in the original problem](Ternary/TwinstarLowerLocate.lean) and [characterizes failure of a full representative basis](Ternary/TwinstarLowerCriterion.lean).
+
+[Appendix AUR](paper/twinstarblocker.tex) finds [a surviving dark window](Ternary/TwinstarBlockerEscape.lean) unless the [local blocker rank is large](Ternary/TwinstarBlockerRank.lean).
+
+[Appendix AUQ](paper/twinstarmajority.tex) forces [strict local dark majority](Ternary/TwinstarMajorityDark.lean) and [joint price and rank payment after erasure](Ternary/TwinstarMajorityErase.lean).
+
+[Appendix AUP](paper/twinstarassign.tex) keeps [the touching list intact](Ternary/TwinstarAssignPreserve.lean) and [distinguishes any separable pair](Ternary/TwinstarAssignSeparate.lean).
+
+[Appendix AUO](paper/twinstarrankone.tex) bounds [patch rank by predicting observations](Ternary/TwinstarRankOnePredict.lean), with [a one-reading consequence](Ternary/TwinstarRankOneShield.lean).
+
+[Appendix AUN](paper/twinstarcriterion.tex) combines [two erasures](Ternary/TwinstarCriterionAbsorb.lean) into a [rank budget valid for every later patch](Ternary/TwinstarCriterionZeroCost.lean).
+
+[Appendix AUM](paper/twinstarboundary.tex) recovers [a full assignment from all erased prices](Ternary/TwinstarBoundarySuffice.lean), characterizing [the holes needed in every linear direction](Ternary/TwinstarBoundaryEquivalent.lean).
+
+[Appendix AUL](paper/twinstarzone.tex) filters [the assignment after erasure](Ternary/TwinstarZoneErase.lean) and [pays for the projected problem](Ternary/TwinstarZoneFinance.lean).
+
+[Appendix AUK](paper/twinstarface.tex) uses [one point of a line-even support](Ternary/TwinstarFacePoint.lean) to compute [its supported dimension](Ternary/TwinstarFaceDimension.lean).
+
+[Appendix AUJ](paper/twinstarmerge.tex) selects [an independent projected basis](Ternary/TwinstarMergeIndependent.lean) with [exactly the prescribed residual space](Ternary/TwinstarMergeEquivalent.lean).
+
+[Appendix AUI](paper/twinstarpairing.tex) obtains [the exact dimension difference](Ternary/TwinstarPairingAdd.lean) and [the residual cut test](Ternary/TwinstarPairingCut.lean).
+
+[Appendix AUH](paper/twinstarsplit.tex) proves [independence of the joined list](Ternary/TwinstarSplitIndependent.lean) and [determination on the union](Ternary/TwinstarSplitTotal.lean).
+
+[Appendix AUG](paper/twinstarimage.tex) relates [projection off a hidden set](Ternary/TwinstarImageDelete.lean) to [support in a union](Ternary/TwinstarImageRestrict.lean).
+
+[Appendix AUF](paper/twinstarkernel.tex) uses [all suppliers for the kernel](Ternary/TwinstarKernelSuppliers.lean) and [separates in every active linear direction](Ternary/TwinstarKernelSeparate.lean).
+
+[Appendix AUE](paper/twinstarcutoff.tex) computes [the kernel dimension exactly](Ternary/TwinstarCutoffComplete.lean) and [pays every constrained cut](Ternary/TwinstarCutoffPay.lean).
+
+[Appendix AUD](paper/twinstartrim.tex) preserves the bit [while zeroing the readings](Ternary/TwinstarTrimAdjust.lean), proving [a strict decrease](Ternary/TwinstarTrimStrict.lean).
+
+[Appendix AUC](paper/twinstaroracle.tex) defines [kernels of arbitrary linear readings](Ternary/TwinstarOracleCheck.lean) and [detects nonzero inputs](Ternary/TwinstarOraclePoint.lean).
+
+[Appendix AUB](paper/twinstarlattice.tex) extends [selection by a common contact](Ternary/TwinstarLatticeSupply.lean) to a [cut characterization for constrained codes](Ternary/TwinstarLatticeTest.lean).
+
+[Appendix AUA](paper/twinstardual.tex) intersects [bad cuts of the shorter list](Ternary/TwinstarDualIntersect.lean) and chooses [a common point](Ternary/TwinstarDualLeast.lean).
+
+[Appendix ATZ](paper/twinstarextend.tex) proves [submodularity for the contact price](Ternary/TwinstarExtendPrice.lean) and the [obligatory contact](Ternary/TwinstarExtendFee.lean).
+
+[Appendix ATY](paper/twinstarregion.tex) combines [observations outside a region](Ternary/TwinstarRegionMeasure.lean) with a basis on that region for [supermodularity](Ternary/TwinstarRegionUnion.lean).
+
+[Appendix ATX](paper/twinstarfield.tex) gives the [two comparison bounds](Ternary/TwinstarFieldBounds.lean) and the [subcode inequality](Ternary/TwinstarFieldRestriction.lean).
+
+[Appendix ATW](paper/twinstarcode.tex) uses [shortening by zero extension](Ternary/TwinstarCodeSpace.lean) to [count independent readings for a binary code](Ternary/TwinstarCodeDimension.lean).
+
+[Appendix ATV](paper/twinstarspread.tex) shows that [any root pays the regions omitting it](Ternary/TwinstarSpreadPass.lean), giving an [if and only if test](Ternary/TwinstarSpreadTest.lean).
+
+[Appendix ATU](paper/twinstargraph.tex) assigns [all occurrences without omission](Ternary/TwinstarGraphSuppliers.lean) using [one prescribed root](Ternary/TwinstarGraphRooted.lean).
+
+[Appendix ATT](paper/twinstarpath.tex) identifies the [kernel of one observation](Ternary/TwinstarPathReduction.lean) and [restores that observation](Ternary/TwinstarPathExtend.lean).
+
+[Appendix ATS](paper/twinstaredge.tex) proves [unit deficit](Ternary/TwinstarEdgeUnit.lean) and [persistence of the entire list](Ternary/TwinstarEdgeContacts.lean).
+
+[Appendix ATR](paper/twinstarrobust.tex) compares [nested lists](Ternary/TwinstarRobustKeep.lean) and bounds the [number of lost contacts](Ternary/TwinstarRobustGap.lean).
+
+[Appendix ATQ](paper/twinstarmissing.tex) uses [strict point deletion](Ternary/TwinstarMissingRemove.lean) to isolate a [minimal failed cut](Ternary/TwinstarMissingMinimal.lean).
 
 [Appendix ATP](paper/twinstargate.tex) allows [payment by the actual exterior fractions](Ternary/TwinstarGatePaid.lean) and [locates both failures on one subregion](Ternary/TwinstarGateShort.lean).
 

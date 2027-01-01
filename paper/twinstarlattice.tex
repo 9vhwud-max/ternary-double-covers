@@ -1,0 +1,21 @@
+\section{Representatives under linear constraints}\label{app:twinstarlattice}
+
+\begin{theorem}\label{thm:twinstarlattice}
+For an arbitrary binary linear code $V$ on the points and an
+arbitrary list $L$, the following are equivalent:
+\begin{enumerate}
+\item $k_V(Y)\le p_L(Y)$ for all $Y\subseteq X$;
+\item $V[X]$ has a determining list of point readings supplied by
+distinct occurrences in $L$.
+\end{enumerate}
+The readings can be pruned to a basis.
+\end{theorem}
+\begin{proof}
+Induct on the list. For an empty list the dimension is zero.
+Drop its head if possible; otherwise take the common point just
+proved, apply induction to the region without that point, then
+restore the reading. For the converse, discard readings outside
+$Y$; they are zero on $V[Y]$. The remaining readings number
+at most $p_L(Y)$ and still determine that space.
+Greedy pruning preserves the use of distinct suppliers.
+\end{proof}

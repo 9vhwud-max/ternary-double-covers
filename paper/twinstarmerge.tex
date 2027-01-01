@@ -1,0 +1,16 @@
+\section{An exact prescribed residual space}\label{app:twinstarmerge}
+
+\begin{theorem}\label{thm:twinstarmerge}
+The residual inequalities are equivalent to the following:
+there is a representative list in $X\setminus Y$ whose common
+kernel in $V[Y\cup X]$ is exactly $V[Y]$. It may be chosen
+independent, with $k_V(Y\cup X)-k_V(Y)$ readings.
+\end{theorem}
+\begin{proof}
+Prune a determining assignment on the projected code. It already
+has the desired location. Vanishing on its readings forces the
+projection to vanish, and it never detects a field on $Y$.
+Conversely, lift any projected word invisible to the proposed list.
+It is unchanged on the list, so the lift is supported on $Y$ and
+the word is zero. Apply the projected criterion.
+\end{proof}

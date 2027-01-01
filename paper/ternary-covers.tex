@@ -318,6 +318,14 @@ two observation bases on $X$ without reusing any occurrence.
 On a proper region, one arbitrary deletion is harmless if every
 nontrivial point cut has a crossing occurrence
 (Theorems~\ref{thm:twinstardirect} and~\ref{thm:twinstartwins}).
+\par\noindent\textbf{A single obstruction to the unrestricted bound.}
+A putative counterexample has a region with supported dimension
+exactly one larger than its number of suppliers. Any prescribed
+nonzero linear reading can be completed by assigning one point
+to each of those suppliers. The remaining field passes an erasure
+test against every patch. In that same region more than half of
+the contained windows are dark (Theorem~\ref{thm:twinstarlower}).
+These conditions have not been excluded.
 
 \section{The two thresholds}
 Put $\A=\{0,1,2\}$. A \emph{proper box} in $\A^d$ is a product of $d$
@@ -2860,6 +2868,35 @@ Appendix~\ref{app:twinstarlift} defines the reserve for two bases and exhibits a
 Appendix~\ref{app:twinstartwins} uses connectivity on the actual point set to give one arbitrary deletion on every proper safe region.
 Appendix~\ref{app:twinstarcut} forces a closed obstruction and characterizes every failure of single-deletion resilience.
 Appendix~\ref{app:twinstargate} allows payment by the actual exterior fractions and locates both failures on one subregion.
+Appendix~\ref{app:twinstarmissing} uses strict point deletion to isolate a minimal failed cut.
+Appendix~\ref{app:twinstarrobust} compares nested lists and bounds the number of lost contacts.
+Appendix~\ref{app:twinstaredge} proves unit deficit and persistence of the entire list.
+Appendix~\ref{app:twinstarpath} identifies the kernel of one observation and restores that observation.
+Appendix~\ref{app:twinstargraph} assigns all occurrences without omission using one prescribed root.
+Appendix~\ref{app:twinstarspread} shows that any root pays the regions omitting it, giving an if and only if test.
+Appendix~\ref{app:twinstarcode} uses shortening by zero extension to count independent readings for a binary code.
+Appendix~\ref{app:twinstarfield} gives the two comparison bounds and the subcode inequality.
+Appendix~\ref{app:twinstarregion} combines observations outside a region with a basis on that region for supermodularity.
+Appendix~\ref{app:twinstarextend} proves submodularity for the contact price and the obligatory contact.
+Appendix~\ref{app:twinstardual} intersects bad cuts of the shorter list and chooses a common point.
+Appendix~\ref{app:twinstarlattice} extends selection by a common contact to a cut characterization for constrained codes.
+Appendix~\ref{app:twinstaroracle} defines kernels of arbitrary linear readings and detects nonzero inputs.
+Appendix~\ref{app:twinstartrim} preserves the bit while zeroing the readings, proving a strict decrease.
+Appendix~\ref{app:twinstarcutoff} computes the kernel dimension exactly and pays every constrained cut.
+Appendix~\ref{app:twinstarkernel} uses all suppliers for the kernel and separates in every active linear direction.
+Appendix~\ref{app:twinstarimage} relates projection off a hidden set to support in a union.
+Appendix~\ref{app:twinstarsplit} proves independence of the joined list and determination on the union.
+Appendix~\ref{app:twinstarpairing} obtains the exact dimension difference and the residual cut test.
+Appendix~\ref{app:twinstarmerge} selects an independent projected basis with exactly the prescribed residual space.
+Appendix~\ref{app:twinstarface} uses one point of a line-even support to compute its supported dimension.
+Appendix~\ref{app:twinstarzone} filters the assignment after erasure and pays for the projected problem.
+Appendix~\ref{app:twinstarboundary} recovers a full assignment from all erased prices, characterizing the holes needed in every linear direction.
+Appendix~\ref{app:twinstarcriterion} combines two erasures into a rank budget valid for every later patch.
+Appendix~\ref{app:twinstarrankone} bounds patch rank by predicting observations, with a one-reading consequence.
+Appendix~\ref{app:twinstarassign} keeps the touching list intact and distinguishes any separable pair.
+Appendix~\ref{app:twinstarmajority} forces strict local dark majority and joint price and rank payment after erasure.
+Appendix~\ref{app:twinstarblocker} finds a surviving dark window unless the local blocker rank is large.
+Appendix~\ref{app:twinstarlower} locates one simultaneous obstruction in the original problem and characterizes failure of a full representative basis.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -3742,5 +3779,37 @@ Appendix~\ref{app:twinstargate} allows payment by the actual exterior fractions 
 \input{twinstartwins.tex}
 \input{twinstarcut.tex}
 \input{twinstargate.tex}
+\input{twinstarmissing.tex}
+\input{twinstarrobust.tex}
+\input{twinstaredge.tex}
+\input{twinstarpath.tex}
+\input{twinstargraph.tex}
+\input{twinstarspread.tex}
+\input{twinstarcode.tex}
+\input{twinstarfield.tex}
+\input{twinstarregion.tex}
+\input{twinstarextend.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{AU\Alph{section}}
+\renewcommand{\theHsection}{extAU.\arabic{section}}
+\input{twinstardual.tex}
+\input{twinstarlattice.tex}
+\input{twinstaroracle.tex}
+\input{twinstartrim.tex}
+\input{twinstarcutoff.tex}
+\input{twinstarkernel.tex}
+\input{twinstarimage.tex}
+\input{twinstarsplit.tex}
+\input{twinstarpairing.tex}
+\input{twinstarmerge.tex}
+\input{twinstarface.tex}
+\input{twinstarzone.tex}
+\input{twinstarboundary.tex}
+\input{twinstarcriterion.tex}
+\input{twinstarrankone.tex}
+\input{twinstarassign.tex}
+\input{twinstarmajority.tex}
+\input{twinstarblocker.tex}
+\input{twinstarlower.tex}
 \input{verification.tex}
 \end{document}

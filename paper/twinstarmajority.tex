@@ -1,0 +1,23 @@
+\clearpage
+\section{A strict dark majority inside the same region}\label{app:twinstarmajority}
+
+\begin{theorem}\label{thm:twinstarmajority}
+For an even list let $M(X)$ count windows contained in $X$,
+$D(X)$ its contained dark windows and $\ell(X)$ its boundary loss
+in units of $1/T$ with $T=2^n$. On a critical region,
+\[
+ M(X)+T+\ell(X)\le 2D(X).
+\]
+For $R=X\setminus W$ we also have
+\[
+ T\big(k(X)+1+\lambda(W)-2\rho(W)\big)+\ell(R)\le2D(R).
+\]
+\end{theorem}
+\begin{proof}
+Among the $M(X)$ windows, all but $D(X)$ require at least two
+marks. The local share bound gives
+$2M(X)+\ell(X)\le T p_L(X)+2D(X)$. Use
+$M(X)\ge T k(X)=T(p_L(X)+1)$. For the second inequality apply the
+same estimate to $R$ and substitute the two rank and price
+differences.
+\end{proof}

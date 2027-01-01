@@ -1,0 +1,16 @@
+\section{A strict rank inequality on every patch}\label{app:twinstarrobust}
+
+\begin{lemma}\label{lem:twinstarrobust}
+Suppose $X$ is critical. For $W$ meeting $X$ let
+$\ell=p_L(X)-p_L(X\setminus W)$ count occurrences losing their
+last contact. The rank $\rho_X(W)$ measured on the supported space satisfies
+\[
+  \ell< \rho_X(W)=k(X)-k(X\setminus W)\le r(W).
+\]
+\end{lemma}
+\begin{proof}
+Subtract the cut inequality on $X\setminus W$ from the strict
+reverse inequality on $X$. Deleting all occurrences missing $X$
+does not change any contact count inside it.
+For the upper bound use $r(X^c\cup W)\le r(X^c)+r(W)$.
+\end{proof}

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17478
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 17571
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -3650,8 +3650,42 @@ jobs:
           grep -Fxq "'Ternary.TwinstarTest.left' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TwinstarTest.right' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.TwinstarTwins.oldPoint' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 21107
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21107
+          grep -Fxq "'Ternary.TwinstarCode.linear' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarCode.mono' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TwinstarCode.ordinary' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarCriterion.twice' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarCriterion.restored' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarCutoff.complete' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarFace.inside' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarFace.reference' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarField.enlarge' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TwinstarField.vanish' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.TwinstarGraph.useAll' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.erase' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.linear' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.avoid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.restrict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.lift' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarImage.within' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarLattice.restrict' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarMerge.total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarMissing.mem' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarMissing.left' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarMissing.avoid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarMissing.smaller' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarOracle.closed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarOracle.restricted' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarOracle.weaken' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarRegion.join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarRobust.outside' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarRobust.saved' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.TwinstarSplit.back' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarSplit.independent' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarSplit.recover' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarSplit.total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.TwinstarTrim.cancel' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 21234
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 21234
 
   independent-checks:
     runs-on: ubuntu-latest

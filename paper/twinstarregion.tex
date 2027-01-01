@@ -1,0 +1,15 @@
+\section{Gluing independent readings}\label{app:twinstarregion}
+
+\begin{lemma}\label{lem:twinstarregion}
+For any such space,
+\[
+ k_V(X)+k_V(Y)\le k_V(X\cap Y)+k_V(X\cup Y).
+\]
+\end{lemma}
+\begin{proof}
+Prune the readings on $X\setminus Y$ for $V[X]$, leaving $A$.
+Their common kernel in $V[X]$ is $V[X\cap Y]$. Thus
+$k_V(X)\le |A|+k_V(X\cap Y)$. Prepend a basis for $V[Y]$
+to $A$: its witnesses all vanish on $A$, so the resulting list
+is independent for $V[X\cup Y]$.
+\end{proof}

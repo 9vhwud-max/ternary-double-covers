@@ -1282,10 +1282,68 @@ import Ternary.TwinstarLiftWorst
 import Ternary.TwinstarTwinsRobust
 import Ternary.TwinstarCutEquivalence
 import Ternary.TwinstarGateShort
+import Ternary.TwinstarMissingMinimal
+import Ternary.TwinstarRobustGap
+import Ternary.TwinstarEdgeContacts
+import Ternary.TwinstarPathExtend
+import Ternary.TwinstarGraphRooted
+import Ternary.TwinstarSpreadTest
+import Ternary.TwinstarCodeDimension
+import Ternary.TwinstarFieldRestriction
+import Ternary.TwinstarRegionUnion
+import Ternary.TwinstarExtendFee
+import Ternary.TwinstarDualLeast
+import Ternary.TwinstarLatticeTest
+import Ternary.TwinstarOraclePoint
+import Ternary.TwinstarTrimStrict
+import Ternary.TwinstarCutoffPay
+import Ternary.TwinstarKernelSeparate
+import Ternary.TwinstarImageRestrict
+import Ternary.TwinstarSplitTotal
+import Ternary.TwinstarPairingCut
+import Ternary.TwinstarMergeEquivalent
+import Ternary.TwinstarFaceDimension
+import Ternary.TwinstarZoneFinance
+import Ternary.TwinstarBoundaryEquivalent
+import Ternary.TwinstarCriterionZeroCost
+import Ternary.TwinstarRankOneShield
+import Ternary.TwinstarAssignSeparate
+import Ternary.TwinstarMajorityErase
+import Ternary.TwinstarBlockerRank
+import Ternary.TwinstarLowerCriterion
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.TwinstarLower.lower`: all cuts and exact retained incidence in three planar double covers
+* `Ternary.TwinstarBlocker.outside`: all hitting and non-hitting patches of paired planar critical regions
+* `Ternary.TwinstarMajority.patch`: dark-window counts before and after all deletions in paired fixtures
+* `Ternary.TwinstarAssign.distinguish`: preservation of all suppliers and all point distinctions
+* `Ternary.TwinstarRankOne.distinct`: classes predicted by a single reading on every planar region
+* `Ternary.TwinstarCriterion.escape`: all subsequent erasures after a fixed admissible support
+* `Ternary.TwinstarBoundary.obstruction`: exact cut test for feasible and infeasible planar holes
+* `Ternary.TwinstarZone.finance`: all erased cut prices for feasible missing fields
+* `Ternary.TwinstarFace.inside`: every point in every nonempty planar line-even support
+* `Ternary.TwinstarMerge.criterion`: direct residual assignment search against every cut
+* `Ternary.TwinstarPairing.paid`: residual dimension identity for all test codes and hidden regions
+* `Ternary.TwinstarSplit.total`: joined independent bases over all hidden subsets of six sites
+* `Ternary.TwinstarImage.within`: all pairs of projection and shortening regions on six coordinates
+* `Ternary.TwinstarKernel.span`: all admissible fields and positive directions on planar critical regions
+* `Ternary.TwinstarCutoff.fits`: all active checks on minimal failed planar cuts
+* `Ternary.TwinstarTrim.strict`: positive witness for every independent kernel reading set
+* `Ternary.TwinstarOracle.weaken`: linearity over every pair of planar fields
+* `Ternary.TwinstarLattice.criterion`: direct search versus the cut test for constrained codes
+* `Ternary.TwinstarDual.serve`: common points of all one-removal obstructions
+* `Ternary.TwinstarExtend.forced`: all contacts and losses on pairs of subsets of six sites
+* `Ternary.TwinstarRegion.super`: all pairs of regions in six-site subcodes
+* `Ternary.TwinstarField.vanish`: one extra zero reading in each sample code
+* `Ternary.TwinstarCode.usual`: all shortenings of sample six-site binary codes
+* `Ternary.TwinstarSpread.detect`: two directions of the rooted characterization
+* `Ternary.TwinstarGraph.rooted`: ordered assignments after prescribing each possible root
+* `Ternary.TwinstarPath.extend`: restoration of one independent reading
+* `Ternary.TwinstarEdge.partner`: loss of one dimension and preservation of every occurrence
+* `Ternary.TwinstarRobust.strict`: all proper deletions from critical regions
+* `Ternary.TwinstarMissing.existsCritical`: minimal failed cuts on all two-axis point sets
 * `Ternary.TwinstarGate.obstruction`: simultaneous detection of the two shortfalls with and without one deletion
 * `Ternary.TwinstarCut.rigid`: pointwise detection of every obstructed safe trit example
 * `Ternary.TwinstarTwins.exactCover`: single deletion on every proper safe region of connected trit examples

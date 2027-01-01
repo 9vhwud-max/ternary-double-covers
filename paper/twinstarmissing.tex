@@ -1,0 +1,22 @@
+\clearpage
+\section{Minimal failures of the single-basis test}\label{app:twinstarmissing}
+
+Write $k(X)$ for the dimension of line-even fields supported
+in $X$, $r(X)$ for point rank, and $p_L(X)$ for the number of
+occurrences of $L$ meeting $X$. These have different roles:
+in particular $k(X)=2^n-r(X^c)$, not $r(X)$.
+
+\begin{lemma}\label{lem:twinstarmissing}
+If the list $L$ does not supply a representative basis on $U$,
+some nonempty $X\subseteq U$ satisfies
+\[
+ p_L(X)<k(X),\qquad
+ k(Y)\le p_L(Y)\quad(Y\subsetneq X).
+\]
+Call such a set critical for $L$.
+\end{lemma}
+\begin{proof}
+The cut criterion gives at least one bad set. While a proper bad
+subset exists, pass to it. The number of points strictly decreases;
+the empty set has dimension zero. No doubles hypothesis is needed.
+\end{proof}

@@ -1,0 +1,15 @@
+\clearpage
+\section{Cancelling readings in the kernel}\label{app:twinstartrim}
+
+\begin{lemma}\label{lem:twinstartrim}
+Suppose $\phi$ is nonzero on $Z(X)$. Given any independent
+reading list for $V[X]$, there is $F\in Z(X)$ scoring one
+under $\phi$ and zero on the whole list. Hence $k_V(X)<k(X)$.
+\end{lemma}
+\begin{proof}
+Begin with any positive witness and eliminate the list from
+right to left. At a one, add the triangular witness for that
+entry. This changes neither later entries nor the answer.
+Finally prepend a point where the resulting field scores one;
+this increases the independent list length by one for $Z(X)$.
+\end{proof}

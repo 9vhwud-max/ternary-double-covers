@@ -1436,6 +1436,1532 @@ def _line_grid():
         return t
     return sheets,score
 
+def twinstarlower():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    wins=[sum(t for t,x in zip(bits,pts) if all(i==3 or i==j for i,j in zip(w,x))) for w in product(range(4),repeat=2)]
+    def paired():
+        yield []
+        for b in B:yield [b,b]
+        for j in range(6):
+            for h in range(8):
+                if h.bit_count()%2:yield [B[6*(i+3*((h>>i)&1))+j] for i in range(3)]
+    def load(L,x):
+        D=[w for w in wins if w&x==w]
+        debt=sum(all((w&b).bit_count()%2==0 for b in L) for w in D)
+        loss=sum(4*(b&~x).bit_count()//b.bit_count() for b in L if b&x)
+        return len(D),debt,loss
+    A=[B[6*(3+i)+j] for i in range(3) for j in (0,3)]
+    for L in (A,[b for b in B if b.bit_count()==1]*2,[B[i] for i in (22,27,35,9,4,17)]):
+        assert all(sum(bool(b&t) for b in L)==2 for t in bits)
+        assert all(k[x]<=pay(L,x) for x in range(512))
+        for x in range(512):
+            K=[b for b in L if b&x]
+            assert all(sum(bool(b&t) for b in K)==2 for t in subset(x))
+    print("Appendix AUS: all cuts and exact retained incidence in three planar double covers")
+
+
+def twinstarblocker():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    wins=[sum(t for t,x in zip(bits,pts) if all(i==3 or i==j for i,j in zip(w,x))) for w in product(range(4),repeat=2)]
+    def paired():
+        yield []
+        for b in B:yield [b,b]
+        for j in range(6):
+            for h in range(8):
+                if h.bit_count()%2:yield [B[6*(i+3*((h>>i)&1))+j] for i in range(3)]
+    def load(L,x):
+        D=[w for w in wins if w&x==w]
+        debt=sum(all((w&b).bit_count()%2==0 for b in L) for w in D)
+        loss=sum(4*(b&~x).bit_count()//b.bit_count() for b in L if b&x)
+        return len(D),debt,loss
+    for L in paired():
+        p,_,critical=data(L)
+        for x in critical:
+            for y in sub(x):
+                m,d,l=load(L,y)
+                if 2*(k[x]-k[y])<=k[x]+p[x]-p[y]:assert 2*d>=4+l
+                if not d:assert 2*r[x^y]>k[x]+p[x]-p[y]
+    print("Appendix AUR: all hitting and non-hitting patches of paired planar critical regions")
+
+
+def twinstarmajority():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    wins=[sum(t for t,x in zip(bits,pts) if all(i==3 or i==j for i,j in zip(w,x))) for w in product(range(4),repeat=2)]
+    def paired():
+        yield []
+        for b in B:yield [b,b]
+        for j in range(6):
+            for h in range(8):
+                if h.bit_count()%2:yield [B[6*(i+3*((h>>i)&1))+j] for i in range(3)]
+    def load(L,x):
+        D=[w for w in wins if w&x==w]
+        debt=sum(all((w&b).bit_count()%2==0 for b in L) for w in D)
+        loss=sum(4*(b&~x).bit_count()//b.bit_count() for b in L if b&x)
+        return len(D),debt,loss
+    seen=0
+    for L in paired():
+        p,_,critical=data(L)
+        for x in critical:
+            m,d,l=load(L,x)
+            assert m+4+l<=2*d
+            seen=max(seen,p[x])
+            for y in sub(x):
+                m,d,l=load(L,y)
+                assert 4*(k[x]+1+p[x]-p[y]-2*(k[x]-k[y]))+l<=2*d
+    assert seen>=2
+    print("Appendix AUQ: dark-window counts before and after all deletions in paired fixtures")
+
+
+def twinstarassign():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for L in list(fixtures())[::3]:
+        p,_,critical=data(L)
+        for x in critical:
+            D={f for f,A in holes(L,x)}
+            for f in D:assert p[x^f]==p[x]
+            for a in subset(x):
+                assert any(f&a for f in D)
+                for b in subset(x):
+                    assert any(value(f,a^b) for f in D)==any(value(f,a^b) for f in support(x))
+    print("Appendix AUP: preservation of all suppliers and all point distinctions")
+
+
+def twinstarrankone():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for x in range(512):
+        for a in subset(x):
+            G=[f for f in support(x) if not f&a]
+            w=sum(t for t in subset(x) if not any(f&t for f in G))
+            assert k[x]-k[x&~w]<=1
+    print("Appendix AUO: classes predicted by a single reading on every planar region")
+
+
+def twinstarcriterion():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for L in list(fixtures())[::4]:
+        p,_,critical=data(L)
+        for x in critical:
+            for f in {f for f,A in holes(L,x)}:
+                assert all(p[x]-p[x&~(w|f)]<=k[x]-k[x&~w] for w in range(512))
+    print("Appendix AUN: all subsequent erasures after a fixed admissible support")
+
+
+def twinstarboundary():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    rejected=False
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            H={f for f,A in holes(L,x)}
+            for f in support(x):
+                if not f:continue
+                good=all(k[y]<=1+p[y&~f] for y in [x,*sub(x)])
+                assert good==(f in H)
+                rejected|=not good
+    assert rejected
+    print("Appendix AUM: exact cut test for feasible and infeasible planar holes")
+
+
+def twinstarzone():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for L in list(fixtures())[::3]:
+        p,_,critical=data(L)
+        for x in critical:
+            for F in {f for f,A in holes(L,x)}:
+                assert all(k[y]<=1+p[y&~F] for y in [x,*sub(x)])
+    print("Appendix AUL: all erased cut prices for feasible missing fields")
+
+
+def twinstarface():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for F in fields:
+        if F:
+            assert k[F]==1
+            assert all(r[(U^F)|z]==4 for z in subset(F))
+    print("Appendix AUK: every point in every nonempty planar line-even support")
+
+
+def twinstarmerge():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in list(codes())[::7]:
+        d=dim(V)
+        for y in range(0,64,7):
+            W={f&~y for f in V}
+            for L in list(masks())[::3]:
+                p=fee(L)
+                assert solves(W,L)==all(d[z|y]<=d[y]+p[z] for z in range(64))
+    print("Appendix AUJ: direct residual assignment search against every cut")
+
+
+def twinstarpairing():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in codes():
+        d=dim(V)
+        for y in range(64):
+            q=dim({f&~y for f in V})
+            assert all(d[z|y]==q[z]+d[y] for z in range(64))
+    print("Appendix AUI: residual dimension identity for all test codes and hidden regions")
+
+
+def twinstarsplit():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    def basis(S):
+        m=0
+        for i in bits:
+            if len({s&(i|m) for s in S})>len({s&m for s in S}):m|=i
+        return m
+    for V in list(codes())[::6]:
+        for y in range(64):
+            A=basis({f&~y for f in V})
+            B=basis({f for f in V if f&y==f})
+            assert not A&B and 2**(A|B).bit_count()==len({f&(A|B) for f in V})==len(V)
+    print("Appendix AUH: joined independent bases over all hidden subsets of six sites")
+
+
+def twinstarimage():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in list(codes())[::4]:
+        for y in range(64):
+            W={f&~y for f in V}
+            for z in range(64):
+                assert {g for g in W if g&z==g}=={f&~y for f in V if f&(y|z)==f}
+    print("Appendix AUG: all pairs of projection and shortening regions on six coordinates")
+
+
+def twinstarkernel():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            H=list(holes(L,x))
+            for f,A in H:
+                for i in subset(f):assert r[(U^x)|A|i]==4
+            for t,w in positive_checks(x):
+                assert any(f in w for f,A in H)
+    print("Appendix AUF: all admissible fields and positive directions on planar critical regions")
+
+
+def twinstarcutoff():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            for t,w in positive_checks(x):
+                assert len(w)==2**p[x]
+                for y in sub(x):assert k[y]<=p[y]
+    print("Appendix AUE: all active checks on minimal failed planar cuts")
+
+
+def twinstartrim():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for t in range(1,16):
+        V=[f for f in fields if not value(f,t)]
+        if len(V)==16:continue
+        for A in range(512):
+            if len({f&A for f in V})==2**A.bit_count():
+                assert any(value(f,t) and not f&A for f in fields)
+    print("Appendix AUD: positive witness for every independent kernel reading set")
+
+
+def twinstaroracle():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    fields=[sum(1<<j for j,w in enumerate(v) if (w&t).bit_count()%2) for t in range(16)]
+    def value(f,t):return (f&t).bit_count()%2
+    def support(X):return [f for f in fields if f&X==f]
+    def positive_checks(x):
+        seen=set()
+        for t in range(64):
+            w=tuple(f for f in support(x) if value(f,t))
+            if w and w not in seen:
+                seen.add(w)
+                yield t,w
+    def holes(L,x):
+        choices=[subset(b&x) for b in L if b&x]
+        for A in product(*choices):
+            if len(set(A))==len(A) and r[(U^x)|sum(A)]==3:
+                F=[f for f in support(x) if f and not f&sum(A)]
+                assert len(F)==1
+                yield F[0],sum(A)
+    for t in range(64):
+        for f,g in product(fields,repeat=2):
+            assert value(f^g,t)==value(f,t)^value(g,t)
+            assert f or not value(f,t)
+    print("Appendix AUC: linearity over every pair of planar fields")
+
+
+def twinstarlattice():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in codes():
+        d=dim(V)
+        for L in masks():
+            assert solves(V,L)==all(a<=b for a,b in zip(d,fee(L)))
+    print("Appendix AUB: direct search versus the cut test for constrained codes")
+
+
+def twinstardual():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    seen=False
+    for V in codes():
+        d=dim(V)
+        for L in masks():
+            if not L or any(a>b for a,b in zip(d,fee(L))):continue
+            p=fee(L[1:])
+            cuts=[i for i in range(64) if p[i]<d[i]]
+            if cuts:
+                seen=True
+                x=N
+                for y in cuts:x&=y
+                assert x in cuts and x&L[0]
+    assert seen
+    print("Appendix AUA: common points of all one-removal obstructions")
+
+
+def twinstarextend():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for L in masks():
+        p=fee(L)
+        for x,y in product(range(64),repeat=2):
+            assert p[x]+p[y]>=p[x&y]+p[x|y]
+        if L:assert all(a-b==int(bool(L[0]&x)) for x,(a,b) in enumerate(zip(p,fee(L[1:]))))
+    print("Appendix ATZ: all contacts and losses on pairs of subsets of six sites")
+
+
+def twinstarregion():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in codes():
+        d=dim(V)
+        for x,y in product(range(64),repeat=2):
+            assert d[x]+d[y]<=d[x&y]+d[x|y]
+    print("Appendix ATY: all pairs of regions in six-site subcodes")
+
+
+def twinstarfield():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in codes():
+        d=dim(V)
+        for t in bits:
+            e=dim({f for f in V if not f&t})
+            assert all(a<=b<=a+1 for a,b in zip(e,d))
+    print("Appendix ATX: one extra zero reading in each sample code")
+
+
+def twinstarcode():
+    from itertools import product
+    bits=[1<<i for i in range(6)]
+    N=63
+    def span(g):
+        vals={0}
+        for a in g:vals|={v^a for v in vals}
+        return vals
+    def codes():
+        for n in (0,1,2,3,4,5,6):
+            yield span(bits[:n])
+        for i in range(1,35):yield span([i,(3*i)%64,(7*i+5)%64,63])
+    def dim(V):return [sum(f&x==f for f in V).bit_length()-1 for x in range(64)]
+    def sub(x):
+        while x:
+            yield x
+            x=(x-1)&x
+    def fee(L):return [sum(bool(b&x) for b in L) for x in range(64)]
+    def masks():
+        yield []
+        for k in range(1,7):
+            for i in range(1,9):yield [(17*i+7*j)%63+1 for j in range(k)]
+    def solves(V,L):
+        def aux(V,L):
+            if len(V)==1:return True
+            if len(V)>1<<len(L):return False
+            return any(aux({a for a in V if not a&t},L[1:]) for t in bits if L[0]&t)
+        return aux(V,L)
+    for V in codes():
+        d=dim(V)
+        for x,a in enumerate(d):
+            assert 2**a==sum(f&x==f for f in V)
+            assert a<=x.bit_count()
+    print("Appendix ATW: all shortenings of sample six-site binary codes")
+
+
+def twinstarspread():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in range(1,512):
+            yes=k[x]==p[x]+1 and all(rooted(L,x,z) for z in subset(x))
+            assert yes==(x in critical)
+    print("Appendix ATV: two directions of the rooted characterization")
+
+
+def twinstargraph():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    seen=False
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            for z in subset(x):assert rooted(L,x,z)
+            seen|=p[x]==3
+    assert seen
+    print("Appendix ATU: ordered assignments after prescribing each possible root")
+
+
+def twinstarpath():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    for x in range(512):
+        for z in subset(x):
+            if k[x^z]<k[x]:assert r[(U^x)|z]==r[U^x]+1
+    print("Appendix ATT: restoration of one independent reading")
+
+
+def twinstaredge():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            assert k[x]==p[x]+1
+            for z in subset(x):
+                assert k[x^z]==p[x] and [b for b in L if b&x]==[b for b in L if b&(x^z)]
+    print("Appendix ATS: loss of one dimension and preservation of every occurrence")
+
+
+def twinstarrobust():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    for L in fixtures():
+        p,_,critical=data(L)
+        for x in critical:
+            for y in sub(x):assert p[x]-p[y]<k[x]-k[y]<=r[x^y]
+    print("Appendix ATR: all proper deletions from critical regions")
+
+
+def twinstarmissing():
+    from itertools import product
+    pts=list(product(range(3),repeat=2))
+    bits=[1<<i for i in range(9)]
+    grid=list(product(range(2),repeat=2))
+    v=[sum(1<<j for j,t in enumerate(grid) if all(a==b or a==2 for a,b in zip(x,t))) for x in pts]
+    U=511
+    def rank(m):
+        a={0}
+        for i,t in zip(bits,v):
+            if i&m:a|={b^t for b in a}
+        return len(a).bit_length()-1
+    r=list(map(rank,range(512)))
+    k=[4-r[x^U] for x in range(512)]
+    def sub(x):
+        y=x
+        while y:
+            y=(y-1)&x
+            yield y
+    def subset(x):return [t for t in bits if x&t]
+    B=[sum(i for i,x in zip(bits,pts) if all((a%3==b)==(a<3) for a,b in zip(w,x))) for w in product(range(6),repeat=2)]
+    def fixtures():
+        yield []
+        for b in B:
+            yield [b]
+            yield [b,b]
+            yield [b,b,b]
+        for i in range(36):
+            yield [B[i],B[(5*i+1)%36],B[(11*i+7)%36]]
+    def pay(L,x):return sum(bool(b&x) for b in L)
+    def data(L):
+        price=[pay(L,x) for x in range(512)]
+        bad={x for x in range(512) if k[x]>price[x]}
+        critical={x for x in bad if not any(y in bad for y in sub(x))}
+        return price,bad,critical
+    def rooted(L,x,z):
+        return any(len(A)+1==k[x] and len(set(A))==len(A) and r[(U^x)|z|sum(A)]==4
+                   for A in product(*(subset(b&x&~z) for b in L if b&x)))
+    for L in fixtures():
+        p,bad,critical=data(L)
+        for x in bad:assert any(y&x==y for y in critical)
+        assert 0 not in critical
+    print("Appendix ATQ: minimal failed cuts on all two-axis point sets")
+
+
 def twinstargate():
     from itertools import product
     from math import prod
@@ -29080,6 +30606,35 @@ if __name__ == "__main__":
     twinstartwins()
     twinstarcut()
     twinstargate()
+    twinstarmissing()
+    twinstarrobust()
+    twinstaredge()
+    twinstarpath()
+    twinstargraph()
+    twinstarspread()
+    twinstarcode()
+    twinstarfield()
+    twinstarregion()
+    twinstarextend()
+    twinstardual()
+    twinstarlattice()
+    twinstaroracle()
+    twinstartrim()
+    twinstarcutoff()
+    twinstarkernel()
+    twinstarimage()
+    twinstarsplit()
+    twinstarpairing()
+    twinstarmerge()
+    twinstarface()
+    twinstarzone()
+    twinstarboundary()
+    twinstarcriterion()
+    twinstarrankone()
+    twinstarassign()
+    twinstarmajority()
+    twinstarblocker()
+    twinstarlower()
     linnet()
     kestrel()
     sora()
