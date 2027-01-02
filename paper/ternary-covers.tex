@@ -332,6 +332,14 @@ Boolean double covering by directed expansions of faces
 (Theorem~\ref{thm:pulsatillachoose}). It gives an additive
 surplus of order at least $2^d/d$ at a safe reference
 with bounded $k_B$ (Theorem~\ref{thm:pulsatillareserve}).
+A different test needs neither of these hypotheses.
+Give each nonempty pure mask of size $q$ the cost
+$2^{q-1}-1$; a mask is pure when all its matches are of
+one side type. If mixed masks are at least as numerous
+as the total cost, then $m>2^d+2^{d+1}/(d+4)$
+(Theorem~\ref{thm:quincestrict}). For $q\le3$ the net
+cost is a sum of pair correlations
+(Appendix~\ref{app:quinceorder}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4375,6 +4383,35 @@ Appendix~\ref{app:pulsatillascore} uses a quadratic denominator to establish a l
 Appendix~\ref{app:pulsatillalifted} uses a cap restricted to high occurrences to establish the comparison with the ordinary reserve.
 Appendix~\ref{app:pulsatillaprice} uses the full lower bound on high occurrences to establish a simpler count with a width parameter.
 Appendix~\ref{app:pulsatillareserve} uses the necessary expense in a small cover to establish a quantitative surplus without clashes.
+Appendix~\ref{app:quincevertex} uses the ordinary vertex map to establish the number of alternatives on a side.
+Appendix~\ref{app:quinceordinary} uses a vertex incidence to establish the recursive trace size.
+Appendix~\ref{app:quincecount} uses the product on one occurrence to establish the pointwise ordinary count.
+Appendix~\ref{app:quincetrace} uses the incidence exchange to establish the total low trace size.
+Appendix~\ref{app:quinceweight} uses the number of pair matches to establish a bound on the combined mask size.
+Appendix~\ref{app:quincemissing} uses the low multiplier to establish the explicit low trace formula.
+Appendix~\ref{app:quincecopies} uses the high-side multiplier to establish the reversed trace formula.
+Appendix~\ref{app:quincepair} uses both weights on a single occurrence to establish the three joint prices.
+Appendix~\ref{app:quinceinclude} uses the pure-mask premium to establish one credit for each mixed mask.
+Appendix~\ref{app:quincecounts} uses the single-occurrence account to establish the two list totals.
+Appendix~\ref{app:quincebalance} uses the doubled accounting identity to establish the exact surplus and parity formula.
+Appendix~\ref{app:quincewide} uses the thin case to establish the precise support of positive premiums.
+Appendix~\ref{app:quinceslack} uses the retained quadratic penalty to establish the full comparison including mixed credits.
+Appendix~\ref{app:quincesupply} uses positivity at every reference to establish a lower bound on the half-reserve.
+Appendix~\ref{app:quincedebt} uses strict positivity of the pure imbalance to establish its dimension-dependent minimum.
+Appendix~\ref{app:quinceexchange} uses one-sided transfer with slack to establish a quantitative surplus at balance.
+Appendix~\ref{app:quinceeven} uses vanishing of both accounts to establish the exact high-weight surplus.
+Appendix~\ref{app:quincedefect} uses the full pair count to establish the restriction on a terminal voter.
+Appendix~\ref{app:quincegap} uses distance from the center to establish a lower bound per terminal voter.
+Appendix~\ref{app:quincemixed} uses summation over all terminal voters to establish a forced penalty of twice the dimension squared.
+Appendix~\ref{app:quincevalues} uses the strengthened half-reserve to establish the general weighted comparison.
+Appendix~\ref{app:quincetriple} uses the four possible sizes to establish the signed-square identity on one occurrence.
+Appendix~\ref{app:quincequadratic} uses the extra mixed class to establish a shared one-sided estimate.
+Appendix~\ref{app:quincegram} uses the sum of rowwise inequalities to establish the exact quadratic comparison through width three.
+Appendix~\ref{app:quincelimit} uses the sign of the sum of correlations to establish the quantitative surplus criterion.
+Appendix~\ref{app:quinceorder} uses the full quadratic identity to establish the signed test for an admissible cover.
+Appendix~\ref{app:quinceinterval} uses a one-sided incidence comparison to establish a tolerance for a positive squared imbalance.
+Appendix~\ref{app:quincefinal} uses the full necessary inequality to establish an integer gap for any potential counterexample.
+Appendix~\ref{app:quincestrict} uses the full thin-reference bound to establish the strict linear-denominator margin.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -6627,5 +6664,37 @@ Appendix~\ref{app:pulsatillareserve} uses the necessary expense in a small cover
 \input{pulsatillalifted.tex}
 \input{pulsatillaprice.tex}
 \input{pulsatillareserve.tex}
+\input{quincevertex.tex}
+\input{quinceordinary.tex}
+\input{quincecount.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CP\Alph{section}}
+\renewcommand{\theHsection}{extCP.\arabic{section}}
+\input{quincetrace.tex}
+\input{quinceweight.tex}
+\input{quincemissing.tex}
+\input{quincecopies.tex}
+\input{quincepair.tex}
+\input{quinceinclude.tex}
+\input{quincecounts.tex}
+\input{quincebalance.tex}
+\input{quincewide.tex}
+\input{quinceslack.tex}
+\input{quincesupply.tex}
+\input{quincedebt.tex}
+\input{quinceexchange.tex}
+\input{quinceeven.tex}
+\input{quincedefect.tex}
+\input{quincegap.tex}
+\input{quincemixed.tex}
+\input{quincevalues.tex}
+\input{quincetriple.tex}
+\input{quincequadratic.tex}
+\input{quincegram.tex}
+\input{quincelimit.tex}
+\input{quinceorder.tex}
+\input{quinceinterval.tex}
+\input{quincefinal.tex}
+\input{quincestrict.tex}
 \input{verification.tex}
 \end{document}

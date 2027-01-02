@@ -1436,6 +1436,653 @@ def _line_grid():
         return t
     return sheets,score
 
+def quincestrict():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert (2+4)*len(L)>(2+6)*4 and 32*(len(L)-4)>=52
+    print("Appendix CPZ: an exponential margin from a thin reference by integer counts")
+
+
+def quincefinal():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert w>=2 and 2*(len(L)-4)+r-t>=2
+    print("Appendix CPY: necessary correlation in a small cover by integer counts")
+
+
+def quinceinterval():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert 32*(8+t)+104<=32*(2*len(L)+r)
+    print("Appendix CPX: allowing positive total correlation by integer counts")
+
+
+def quinceorder():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert 2*len(L)+r==8+w+t
+    print("Appendix CPW: exact conversion for three matches by integer counts")
+
+
+def quincelimit():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert r<=t and 32*(len(L)-4)>=52
+    print("Appendix CPV: a sign test for the pair correlations by integer counts")
+
+
+def quincegram():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert t+2*x==r+2*j and t==8
+    print("Appendix CPU: a gram comparison on the whole list by integer counts")
+
+
+def quincequadratic():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for k,l in product(range(12),repeat=2):
+        if k+l<=3 or (k*l and k+l<=(k-l)**2+2): assert k+l+2*X(k,l)<=(k-l)**2+2*J(k,l)
+    print("Appendix CPT: allowing larger mixed masks by integer counts")
+
+
+def quincetriple():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for k,l in product(range(4),repeat=2):
+        if k+l<=3: assert k+l+2*X(k,l)==(k-l)**2+2*J(k,l)
+    print("Appendix CPS: a signed-square identity through width three by integer counts")
+
+
+def quincevalues():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert 32*(4+j)+52<=32*(len(L)+x)
+    print("Appendix CPR: a quantitative test with no support restrictions by integer counts")
+
+
+def quincemixed():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert sum(A(l,k)*(4-2*sum(len(S)==2 for S in b))**2 for b in L for k,l in [kl(b)])>=8
+    print("Appendix CPQ: the penalty cannot disappear by integer counts")
+
+
+def quincegap():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for b in rows:
+        p=sum(len(S)==2 for S in b)
+        if p<=1 and not kl(b)[1]: assert (4-2*p)**2>=4
+    print("Appendix CPP: distance paid by a terminal voter by integer counts")
+
+
+def quincedefect():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert sum(kl(b)[1]==0 and sum(len(S)==2 for S in b)<=1 for b in L)>=2
+    print("Appendix CPO: at the all-selected query by integer counts")
+
+
+def quinceeven():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for B in [b for b in rows if sum(kl(b))<=1]: assert A(*kl(B))+A(*kl(B)[::-1])==2
+    print("Appendix CPN: exact surplus at a thin reference by integer counts")
+
+
+def quinceexchange():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert x<=j and 32*(len(L)-4)>=48
+    print("Appendix CPM: a comparison without any width cap by integer counts")
+
+
+def quincedebt():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert 32*(len(L)+x)>=32*(4+j)+48
+    print("Appendix CPL: a necessary pure-mask excess by integer counts")
+
+
+def quincesupply():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert w>0 and 32*(w//2)>=48
+    print("Appendix CPK: a positive half-reserve by integer counts")
+
+
+def quinceslack():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert 2*32*(4+j)+2*48+32<=2*32*(len(L)+x)
+    print("Appendix CPJ: carrying the stability term through the identity by integer counts")
+
+
+def quincewide():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert all(bool(X(k,l))==(k*l==0 and k+l>=2) for k,l in product(range(8),repeat=2))
+    print("Appendix CPI: support of the premium by integer counts")
+
+
+def quincebalance():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert w%2==0 and 4+w//2+j==len(L)+x
+    print("Appendix CPH: exact conversion of a reserve into an occurrence count by integer counts")
+
+
+def quincecounts():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for B in [rows,L,L+L[:2]]:
+        A0,F0,X0,J0,_,_=stats(B)
+        assert A0+F0+2*J0==2*len(B)+2*X0
+    print("Appendix CPG: summing the two prices by integer counts")
+
+
+def quinceinclude():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert all(A(k,l)+A(l,k)+2*J(k,l)==2+2*X(k,l) for k,l in product(range(8),repeat=2))
+    print("Appendix CPF: pure premiums and mixed credits by integer counts")
+
+
+def quincepair():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for k,l in product(range(6),repeat=2):
+        assert A(k,l)+A(l,k)==(2 if k+l==0 else 0 if k*l else 2**(k+l))
+    print("Appendix CPE: the joint price of a mask by integer counts")
+
+
+def quincecopies():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert sum(A(l,k) for k,l in map(kl,L))==4
+    print("Appendix CPD: the reversed formula upstairs by integer counts")
+
+
+def quincemissing():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for b in rows: assert A(*kl(b))==len(set(b[0])-{0})*len(set(b[1])-{0})
+    print("Appendix CPC: the low trace formula by integer counts")
+
+
+def quinceweight():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert max(sum(kl(b)) for b in rows)==2
+    print("Appendix CPB: the two kinds of matches by integer counts")
+
+
+def quincetrace():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert a==8
+    print("Appendix CPA: fixed total on ordinary vertices by integer counts")
+
+
+def quincecount():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for y in product([1,2],repeat=2):
+        assert sum(all(q in S for q,S in zip(y,b)) for b in L)==2
+    print("Appendix COZ: multiplication on the ordinary cube by integer counts")
+
+
+def quinceordinary():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    for b in rows:
+        assert sum(all(q in S for q,S in zip(y,b)) for y in product([1,2],repeat=2))==len(set(b[0])-{0})*len(set(b[1])-{0})
+    print("Appendix COY: an ordinary binary trace by integer counts")
+
+
+def quincevertex():
+    from itertools import product, combinations
+    bits=list(product(range(2),repeat=2))
+    trits=range(3)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def kl(b):
+        return sum(S==(0,) for S in b),sum(S==(1,2) for S in b)
+    def A(k,l):
+        return 0 if k else 2**l
+    def X(k,l):
+        return 0 if k*l else max(0,2**max(0,k+l-1)-1)
+    def J(k,l):
+        return int(k*l>0)
+    def stats(B):
+        return [sum(g(*kl(b)) for b in B) for g in [A,lambda k,l:A(l,k),X,J,lambda k,l:k+l,lambda k,l:(k-l)**2]]
+    a,w,x,j,t,r=stats(L)
+    assert sorted(len(set(S)&{1,2}) for S in sides)==[0,1,1,1,1,2]
+    print("Appendix COX: returning to ordinary vertices by integer counts")
+
+
 def pulsatillareserve():
     from itertools import product, combinations
     trits=range(3)
@@ -62610,6 +63257,35 @@ if __name__ == "__main__":
     pulsatillalifted()
     pulsatillaprice()
     pulsatillareserve()
+    quincevertex()
+    quinceordinary()
+    quincecount()
+    quincetrace()
+    quinceweight()
+    quincemissing()
+    quincecopies()
+    quincepair()
+    quinceinclude()
+    quincecounts()
+    quincebalance()
+    quincewide()
+    quinceslack()
+    quincesupply()
+    quincedebt()
+    quinceexchange()
+    quinceeven()
+    quincedefect()
+    quincegap()
+    quincemixed()
+    quincevalues()
+    quincetriple()
+    quincequadratic()
+    quincegram()
+    quincelimit()
+    quinceorder()
+    quinceinterval()
+    quincefinal()
+    quincestrict()
     linnet()
     kestrel()
     sora()

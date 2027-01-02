@@ -2511,10 +2511,68 @@ import Ternary.PulsatillaScoreUniform
 import Ternary.PulsatillaLiftedCompare
 import Ternary.PulsatillaPriceCount
 import Ternary.PulsatillaReserveSurplus
+import Ternary.QuinceVertexWeight
+import Ternary.QuinceOrdinaryUnion
+import Ternary.QuinceCountTally
+import Ternary.QuinceTraceExact
+import Ternary.QuinceWeightSize
+import Ternary.QuinceMissingProduct
+import Ternary.QuinceCopiesProduct
+import Ternary.QuincePairKinds
+import Ternary.QuinceIncludeFlag
+import Ternary.QuinceCountsLedger
+import Ternary.QuinceBalanceIdentity
+import Ternary.QuinceWideCases
+import Ternary.QuinceSlackDemand
+import Ternary.QuinceSupplyNarrow
+import Ternary.QuinceDebtDeficit
+import Ternary.QuinceExchangeExcess
+import Ternary.QuinceEvenParity
+import Ternary.QuinceDefectOne
+import Ternary.QuinceGapPay
+import Ternary.QuinceMixedLoss
+import Ternary.QuinceValuesWhole
+import Ternary.QuinceTripleRow
+import Ternary.QuinceQuadraticPoint
+import Ternary.QuinceGramIdentity
+import Ternary.QuinceLimitConvert
+import Ternary.QuinceOrderCenter
+import Ternary.QuinceIntervalBounds
+import Ternary.QuinceFinalLimit
+import Ternary.QuinceStrictStrict
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.QuinceStrict.margin`: an exponential margin from a thin reference by integer counts
+* `Ternary.QuinceFinal.gap`: necessary correlation in a small cover by integer counts
+* `Ternary.QuinceInterval.interval`: allowing positive total correlation by integer counts
+* `Ternary.QuinceOrder.polar`: exact conversion for three matches by integer counts
+* `Ternary.QuinceLimit.convert`: a sign test for the pair correlations by integer counts
+* `Ternary.QuinceGram.gram`: a gram comparison on the whole list by integer counts
+* `Ternary.QuinceQuadratic.point`: allowing larger mixed masks by integer counts
+* `Ternary.QuinceTriple.row`: a signed-square identity through width three by integer counts
+* `Ternary.QuinceValues.whole`: a quantitative test with no support restrictions by integer counts
+* `Ternary.QuinceMixed.floor`: the penalty cannot disappear by integer counts
+* `Ternary.QuinceGap.pay`: distance paid by a terminal voter by integer counts
+* `Ternary.QuinceDefect.small`: at the all-selected query by integer counts
+* `Ternary.QuinceEven.parity`: exact surplus at a thin reference by integer counts
+* `Ternary.QuinceExchange.surplus`: a comparison without any width cap by integer counts
+* `Ternary.QuinceDebt.deficit`: a necessary pure-mask excess by integer counts
+* `Ternary.QuinceSupply.narrow`: a positive half-reserve by integer counts
+* `Ternary.QuinceSlack.demand`: carrying the stability term through the identity by integer counts
+* `Ternary.QuinceWide.cases_iff`: support of the premium by integer counts
+* `Ternary.QuinceBalance.identity`: exact conversion of a reserve into an occurrence count by integer counts
+* `Ternary.QuinceCounts.ledger`: summing the two prices by integer counts
+* `Ternary.QuinceInclude.flag`: pure premiums and mixed credits by integer counts
+* `Ternary.QuincePair.kinds`: the joint price of a mask by integer counts
+* `Ternary.QuinceCopies.high`: the reversed formula upstairs by integer counts
+* `Ternary.QuinceMissing.low`: the low trace formula by integer counts
+* `Ternary.QuinceWeight.size_le`: the two kinds of matches by integer counts
+* `Ternary.QuinceTrace.exact_total`: fixed total on ordinary vertices by integer counts
+* `Ternary.QuinceCount.tally`: multiplication on the ordinary cube by integer counts
+* `Ternary.QuinceOrdinary.union`: an ordinary binary trace by integer counts
+* `Ternary.QuinceVertex.weight`: returning to ordinary vertices by integer counts
 * `Ternary.PulsatillaReserve.surplus`: an exponential excess for a safe bounded-width reference on explicit sides and binary queries
 * `Ternary.PulsatillaPrice.count`: many distinct positions of the occurrence list on explicit sides and binary queries
 * `Ternary.PulsatillaLifted.compare`: capping only the high occurrences on explicit sides and binary queries

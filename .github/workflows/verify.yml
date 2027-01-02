@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20229
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20274
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4470,8 +4470,22 @@ jobs:
           grep -Fxq "'Ternary.PulsatillaTotal.across' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PulsatillaTotal.fixed' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PulsatillaTotal.plain' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24678
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24678
+          grep -Fxq "'Ternary.QuinceCopies.high' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceCopies.side' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceCount.product' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.QuinceCount.tally' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceDefect.all' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.QuinceMissing.low' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceMissing.side' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceOrder.center' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceOrdinary.part' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.QuinceOrdinary.union' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.QuincePair.both' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuincePair.kinds' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.QuinceVertex.point' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.QuinceVertex.weight' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24737
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24737
 
   independent-checks:
     runs-on: ubuntu-latest

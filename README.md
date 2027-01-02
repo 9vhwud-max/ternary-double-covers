@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[用同一参考词两端的计数换算实际盒数](Ternary/QuinceBalanceIdentity.lean)**：记每个盒子与参考词匹配的单元素侧、双元素侧数为 $k,l$，$q=k+l$。若两类都有匹配，计入 $J$；若只有一类匹配，向 $X$ 加 $2^{q-1}-1$。则 $m+X=2^d+J+W/2$。全选查询还强制[额外的平方余量](Ternary/QuinceMixedLoss.lean)。只要有一个参考词使 $X\le J$，就有[严格下界](Ternary/QuinceStrictStrict.lean) $m>2^d+2^{d+1}/(d+4)$。当每个盒子 $q\le3$ 时，[判据等价于](Ternary/QuinceGramIdentity.lean) $\sum(k-l)^2\le\sum q$。没有证明所有覆盖都存在这样的参考词。
+
 **[任意参考词上的有向布尔双覆盖](Ternary/PulsatillaChooseChoose.lean)**：对任意精确双覆盖和参考词 $e$，只保留双元素侧都包含对应参考字母的盒子。设 $k_B$ 是匹配参考字母的单元素侧数。每个保留盒给出一个布尔面，向双元素侧方向扩张一层后，所有子集至少被盖两次，且[扩张前重数为偶数](Ternary/PulsatillaDirectionDirection.lean)。因此[有](Ternary/PulsatillaCreditMoment.lean) $(d+2)(d+6)\sum_B 2^{k_B}\ge4(d+4)2^d$，还可加上偏离中心双元素侧数的平方余量。[无冲突且这些 $k_B$ 有界](Ternary/PulsatillaReserveSurplus.lean)时，$m-2^d=\Omega(2^d/d)$。前两个结论不要求同步；最后一步仍有条件。
 
 **[同步双覆盖的完整最小值](Ternary/PrimulaMainExact.lean)**：首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。首类必须覆盖含少于 $k$ 个 2 的所有点。令 $j=\max(1,k)$，若 $j\le d$，则最少恰为 $2^{d+1}-2^{d-j}$ 个盒子；若 $j>d$，恰为 $2^{d+1}$。[显式取等](Ternary/PrimulaOptimumOptimum.lean)：长度 $j$ 的闭合二状态路径在全特殊角点覆盖两次，其余点一次；用删除该角点的划分补齐，再对两类各自增加互补切分。[无全通过坐标时的 $7/4$ 也达到](Ternary/PrimulaEqualitySecond.lean)。该结论不假定任意覆盖均能同步。
@@ -229,6 +231,122 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 薄参考词保证指数级加性盈余（[附录 CPZ](paper/quincestrict.tex)）
+
+用[薄参考词上的完整下界](Ternary/QuinceStrictExcess.lean)证明[线性分母的严格盈余](Ternary/QuinceStrictStrict.lean)。
+
+## 小覆盖必须有正的相关差额（[附录 CPY](paper/quincefinal.tex)）
+
+用[完整必要不等式](Ternary/QuinceFinalObstacle.lean)证明[潜在反例必须留下的整数差额](Ternary/QuinceFinalLimit.lean)。
+
+## 允许正的总相关量（[附录 CPX](paper/quinceinterval.tex)）
+
+用[有向关联比较](Ternary/QuinceIntervalWindow.lean)证明[允许正相关量的宽限](Ternary/QuinceIntervalBounds.lean)。
+
+## 三个匹配以内的精确换算（[附录 CPW](paper/quinceorder.tex)）
+
+用[完整平方恒等式](Ternary/QuinceOrderIdentity.lean)证明[可用盒族上的符号判据](Ternary/QuinceOrderCenter.lean)。
+
+## 只约束相关量之和的判据（[附录 CPV](paper/quincelimit.tex)）
+
+用[总相关量的符号](Ternary/QuinceLimitSign.lean)证明[带定量盈余的判据](Ternary/QuinceLimitConvert.lean)。
+
+## 整张匹配表的格拉姆比较（[附录 CPU](paper/quincegram.tex)）
+
+用[逐盒不等式求和](Ternary/QuinceGramEstimate.lean)证明[三位以内的精确平方比较](Ternary/QuinceGramIdentity.lean)。
+
+## 允许更大的不平衡混合掩码（[附录 CPT](paper/quincequadratic.tex)）
+
+用[额外允许的混合类](Ternary/QuinceQuadraticMixed.lean)证明[统一的单向估计](Ternary/QuinceQuadraticPoint.lean)。
+
+## 宽度至多三的逐盒平方公式（[附录 CPS](paper/quincetriple.tex)）
+
+用[四种可能的宽度](Ternary/QuinceTripleTable.lean)证明[逐盒带符号平方恒等式](Ternary/QuinceTripleRow.lean)。
+
+## 无支撑假设的定量判据（[附录 CPR](paper/quincevalues.tex)）
+
+用[增强后的预留权重下界](Ternary/QuinceValuesReserve.lean)证明[一般加权比较](Ternary/QuinceValuesWhole.lean)。
+
+## 平方余量不能消失（[附录 CPQ](paper/quincemixed.tex)）
+
+用[所有终端票的求和](Ternary/QuinceMixedSum.lean)证明[强制的两倍维数平方余量](Ternary/QuinceMixedLoss.lean)。
+
+## 终端投票迫使平方余量（[附录 CPP](paper/quincegap.tex)）
+
+用[到中心的距离](Ternary/QuinceGapLarge.lean)证明[每个终端投票盒的价格下界](Ternary/QuinceGapPay.lean)。
+
+## 全选查询只能由少对侧盒子投票（[附录 CPO](paper/quincedefect.tex)）
+
+用[所有双元素侧计数](Ternary/QuinceDefectAll.lean)证明[终端投票盒的限制](Ternary/QuinceDefectOne.lean)。
+
+## 薄参考词的精确盈余（[附录 CPN](paper/quinceeven.tex)）
+
+用[两类费用都为零](Ternary/QuinceEvenThin.lean)证明[实际盈余与上端权重的等式](Ternary/QuinceEvenParity.lean)。
+
+## 不限制宽度的费用比较（[附录 CPM](paper/quinceexchange.tex)）
+
+用[带松弛的单向转移](Ternary/QuinceExchangeTransfer.lean)证明[平衡时的定量盈余](Ternary/QuinceExchangeExcess.lean)。
+
+## 小覆盖所迫使的纯掩码差额（[附录 CPL](paper/quincedebt.tex)）
+
+用[纯掩码差额的严格正性](Ternary/QuinceDebtShort.lean)证明[带维数的差额下界](Ternary/QuinceDebtDeficit.lean)。
+
+## 预留权重的一半为正整数（[附录 CPK](paper/quincesupply.tex)）
+
+用[每个参考词上的正性](Ternary/QuinceSupplyPositive.lean)证明[预留权重一半的下界](Ternary/QuinceSupplyNarrow.lean)。
+
+## 带稳定项的盒数比较（[附录 CPJ](paper/quinceslack.tex)）
+
+用[保留的平方余量](Ternary/QuinceSlackBudget.lean)证明[含混合补偿的完整不等式](Ternary/QuinceSlackDemand.lean)。
+
+## 正额外费用的精确支撑（[附录 CPI](paper/quincewide.tex)）
+
+用[宽度至多一的情形](Ternary/QuinceWideThin.lean)证明[正费用的支撑](Ternary/QuinceWideCases.lean)。
+
+## 把上端权重换成真实盒数（[附录 CPH](paper/quincebalance.tex)）
+
+用[双倍收支恒等式](Ternary/QuinceBalanceTwice.lean)证明[精确盈余和奇偶性公式](Ternary/QuinceBalanceIdentity.lean)。
+
+## 按出现次数汇总两个价格（[附录 CPG](paper/quincecounts.tex)）
+
+用[单次出现的价格](Ternary/QuinceCountsItem.lean)证明[两个列表总数](Ternary/QuinceCountsLedger.lean)。
+
+## 纯掩码费用与混合掩码补偿（[附录 CPF](paper/quinceinclude.tex)）
+
+用[纯掩码的额外费用](Ternary/QuinceIncludeRate.lean)证明[每个混合掩码的一单位补偿](Ternary/QuinceIncludeFlag.lean)。
+
+## 每个掩码的联合价格（[附录 CPE](paper/quincepair.tex)）
+
+用[同一盒子的两个权重](Ternary/QuincePairGross.lean)证明[三种联合价格](Ternary/QuincePairKinds.lean)。
+
+## 上端权重的反向公式（[附录 CPD](paper/quincecopies.tex)）
+
+用[上端乘子](Ternary/QuinceCopiesSide.lean)证明[交换两类匹配的反向公式](Ternary/QuinceCopiesProduct.lean)。
+
+## 下端权重公式（[附录 CPC](paper/quincemissing.tex)）
+
+用[下端乘子](Ternary/QuinceMissingSide.lean)证明[普通迹的显式公式](Ternary/QuinceMissingProduct.lean)。
+
+## 两种匹配合计的宽度（[附录 CPB](paper/quinceweight.tex)）
+
+用[匹配双元素侧个数](Ternary/QuinceWeightMatch.lean)证明[两类匹配总数的上界](Ternary/QuinceWeightSize.lean)。
+
+## 普通顶点上的固定总量（[附录 CPA](paper/quincetrace.tex)）
+
+用[双计数换序](Ternary/QuinceTraceExchange.lean)证明[下端二元迹的总数](Ternary/QuinceTraceExact.lean)。
+
+## 逐盒相乘和逐点计数（[附录 COZ](paper/quincecount.tex)）
+
+用[一个盒子的侧数乘积](Ternary/QuinceCountProduct.lean)证明[普通顶点处的精确重数](Ternary/QuinceCountTally.lean)。
+
+## 普通二元迹的递推（[附录 COY](paper/quinceordinary.tex)）
+
+用[一个顶点的关联值](Ternary/QuinceOrdinaryPart.lean)证明[二元迹大小的递推](Ternary/QuinceOrdinaryUnion.lean)。
+
+## 回到普通二元顶点（[附录 COX](paper/quincevertex.tex)）
+
+用[普通顶点映射](Ternary/QuinceVertexPoint.lean)证明[每种侧允许的普通字母数](Ternary/QuinceVertexWeight.lean)。
 
 ## 安全参考词下的指数级加性盈余（[附录 COW](paper/pulsatillareserve.tex)）
 
@@ -11131,7 +11249,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24678 个声明的公理依赖。20229 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1108 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1902 个仅用 `propext`，30 个仅用 `Quot.sound`，933 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24737 个声明的公理依赖。20274 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1113 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1911 个仅用 `propext`，30 个仅用 `Quot.sound`，933 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -11158,6 +11276,64 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CPZ](paper/quincestrict.tex) uses [the full thin-reference bound](Ternary/QuinceStrictExcess.lean) to establish [the strict linear-denominator margin](Ternary/QuinceStrictStrict.lean).
+
+[Appendix CPY](paper/quincefinal.tex) uses [the full necessary inequality](Ternary/QuinceFinalObstacle.lean) to establish [an integer gap for any potential counterexample](Ternary/QuinceFinalLimit.lean).
+
+[Appendix CPX](paper/quinceinterval.tex) uses [a one-sided incidence comparison](Ternary/QuinceIntervalWindow.lean) to establish [a tolerance for a positive squared imbalance](Ternary/QuinceIntervalBounds.lean).
+
+[Appendix CPW](paper/quinceorder.tex) uses [the full quadratic identity](Ternary/QuinceOrderIdentity.lean) to establish [the signed test for an admissible cover](Ternary/QuinceOrderCenter.lean).
+
+[Appendix CPV](paper/quincelimit.tex) uses [the sign of the sum of correlations](Ternary/QuinceLimitSign.lean) to establish [the quantitative surplus criterion](Ternary/QuinceLimitConvert.lean).
+
+[Appendix CPU](paper/quincegram.tex) uses [the sum of rowwise inequalities](Ternary/QuinceGramEstimate.lean) to establish [the exact quadratic comparison through width three](Ternary/QuinceGramIdentity.lean).
+
+[Appendix CPT](paper/quincequadratic.tex) uses [the extra mixed class](Ternary/QuinceQuadraticMixed.lean) to establish [a shared one-sided estimate](Ternary/QuinceQuadraticPoint.lean).
+
+[Appendix CPS](paper/quincetriple.tex) uses [the four possible sizes](Ternary/QuinceTripleTable.lean) to establish [the signed-square identity on one occurrence](Ternary/QuinceTripleRow.lean).
+
+[Appendix CPR](paper/quincevalues.tex) uses [the strengthened half-reserve](Ternary/QuinceValuesReserve.lean) to establish [the general weighted comparison](Ternary/QuinceValuesWhole.lean).
+
+[Appendix CPQ](paper/quincemixed.tex) uses [summation over all terminal voters](Ternary/QuinceMixedSum.lean) to establish [a forced penalty of twice the dimension squared](Ternary/QuinceMixedLoss.lean).
+
+[Appendix CPP](paper/quincegap.tex) uses [distance from the center](Ternary/QuinceGapLarge.lean) to establish [a lower bound per terminal voter](Ternary/QuinceGapPay.lean).
+
+[Appendix CPO](paper/quincedefect.tex) uses [the full pair count](Ternary/QuinceDefectAll.lean) to establish [the restriction on a terminal voter](Ternary/QuinceDefectOne.lean).
+
+[Appendix CPN](paper/quinceeven.tex) uses [vanishing of both accounts](Ternary/QuinceEvenThin.lean) to establish [the exact high-weight surplus](Ternary/QuinceEvenParity.lean).
+
+[Appendix CPM](paper/quinceexchange.tex) uses [one-sided transfer with slack](Ternary/QuinceExchangeTransfer.lean) to establish [a quantitative surplus at balance](Ternary/QuinceExchangeExcess.lean).
+
+[Appendix CPL](paper/quincedebt.tex) uses [strict positivity of the pure imbalance](Ternary/QuinceDebtShort.lean) to establish [its dimension-dependent minimum](Ternary/QuinceDebtDeficit.lean).
+
+[Appendix CPK](paper/quincesupply.tex) uses [positivity at every reference](Ternary/QuinceSupplyPositive.lean) to establish [a lower bound on the half-reserve](Ternary/QuinceSupplyNarrow.lean).
+
+[Appendix CPJ](paper/quinceslack.tex) uses [the retained quadratic penalty](Ternary/QuinceSlackBudget.lean) to establish [the full comparison including mixed credits](Ternary/QuinceSlackDemand.lean).
+
+[Appendix CPI](paper/quincewide.tex) uses [the thin case](Ternary/QuinceWideThin.lean) to establish [the precise support of positive premiums](Ternary/QuinceWideCases.lean).
+
+[Appendix CPH](paper/quincebalance.tex) uses [the doubled accounting identity](Ternary/QuinceBalanceTwice.lean) to establish [the exact surplus and parity formula](Ternary/QuinceBalanceIdentity.lean).
+
+[Appendix CPG](paper/quincecounts.tex) uses [the single-occurrence account](Ternary/QuinceCountsItem.lean) to establish [the two list totals](Ternary/QuinceCountsLedger.lean).
+
+[Appendix CPF](paper/quinceinclude.tex) uses [the pure-mask premium](Ternary/QuinceIncludeRate.lean) to establish [one credit for each mixed mask](Ternary/QuinceIncludeFlag.lean).
+
+[Appendix CPE](paper/quincepair.tex) uses [both weights on a single occurrence](Ternary/QuincePairGross.lean) to establish [the three joint prices](Ternary/QuincePairKinds.lean).
+
+[Appendix CPD](paper/quincecopies.tex) uses [the high-side multiplier](Ternary/QuinceCopiesSide.lean) to establish [the reversed trace formula](Ternary/QuinceCopiesProduct.lean).
+
+[Appendix CPC](paper/quincemissing.tex) uses [the low multiplier](Ternary/QuinceMissingSide.lean) to establish [the explicit low trace formula](Ternary/QuinceMissingProduct.lean).
+
+[Appendix CPB](paper/quinceweight.tex) uses [the number of pair matches](Ternary/QuinceWeightMatch.lean) to establish [a bound on the combined mask size](Ternary/QuinceWeightSize.lean).
+
+[Appendix CPA](paper/quincetrace.tex) uses [the incidence exchange](Ternary/QuinceTraceExchange.lean) to establish [the total low trace size](Ternary/QuinceTraceExact.lean).
+
+[Appendix COZ](paper/quincecount.tex) uses [the product on one occurrence](Ternary/QuinceCountProduct.lean) to establish [the pointwise ordinary count](Ternary/QuinceCountTally.lean).
+
+[Appendix COY](paper/quinceordinary.tex) uses [a vertex incidence](Ternary/QuinceOrdinaryPart.lean) to establish [the recursive trace size](Ternary/QuinceOrdinaryUnion.lean).
+
+[Appendix COX](paper/quincevertex.tex) uses [the ordinary vertex map](Ternary/QuinceVertexPoint.lean) to establish [the number of alternatives on a side](Ternary/QuinceVertexWeight.lean).
 
 [Appendix COW](paper/pulsatillareserve.tex) uses [the necessary expense in a small cover](Ternary/PulsatillaReserveObstruction.lean) to establish [a quantitative surplus without clashes](Ternary/PulsatillaReserveSurplus.lean).
 
