@@ -1,0 +1,17 @@
+\section{Two savings under one extension}\label{app:iberisquota}
+
+\begin{lemma}\label{lem:iberisquota}
+At a single site write $D,C$ for the length and
+price sum of the entire list if it fits under the cap,
+and zero for both otherwise. On going from level $k$
+to $j=k+1$ we have
+\[
+ jD'+C\le jD+C',\qquad jK'+A=jK+A' .
+\]
+\end{lemma}
+\begin{proof}
+If the enlarged list fits, the first relation is an
+equality. If the new list is too long, use $C\le jD$.
+For the second apply the previous identity to the retained
+prefix, even when the complete list overflows.
+\end{proof}

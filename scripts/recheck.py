@@ -1436,6 +1436,874 @@ def _line_grid():
         return t
     return sheets,score
 
+def iberispair():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    from math import isqrt
+    for n in range(1,1200):
+        r=isqrt(n-1)+1
+        assert n<=r*r<=4*n
+    for b in range(1,9):
+        R=2
+        for x in X:
+            for B,C in product(units(A,x),repeat=2):
+                d=span(B,C,False)+span(C,B,False)
+                w=span(B,C,True)
+                assert d+R<=(8*b+5)*(w+R) and w+R<=(4*b+2)*(d+R)
+    print("Appendix BUF: common resolutions and both constants on an actual list")
+
+
+def iberislimit():
+    from itertools import product, combinations
+    for h,R,d,w in product(range(1,6),range(1,4),range(31),range(31)):
+        if w<h*(2*d+R) and d<4*h*(w+R):
+            assert w+R<=2*h*(d+R) and d+R<=(4*h+1)*(w+R)
+    print("Appendix BUE: adding the same resolution to both costs")
+
+
+def iberismeasure():
+    from itertools import product, combinations
+    for b in range(1,501):
+        h=2*b+1
+        assert b*(2*h+1)<=h*h and h*h-b*(2*h+1)==b+1
+    print("Appendix BUD: exact quantile conversion")
+
+
+def iberisaxis():
+    from itertools import product, combinations
+    for h,r,v,w in product(range(1,6),range(14),range(14),range(14)):
+        if v<=r<=v+2*h and w<h*(2*r+1) and v<h*(2*w+1):
+            assert w<h*(2*(v+r)+1) and v+r<4*h*(w+1)
+    print("Appendix BUC: removing the rank order in the two-sign comparison")
+
+
+def iberiscompare():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    for h in range(1,100):
+        assert 2*F(1,h)+F(1,h*h)==F(2*h+1,h*h)
+    print("Appendix BUB: exact union coefficient at 99 scales")
+
+
+def iberisdistortion():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    for L in range(4):
+        bad=sum(any(s(b)>s(c)+2*L or span(b,c,False)>span(c,b,False)+2*L
+                    for b,c in product(units(A,x),repeat=2)) for x in X)
+        assert L*L*bad<=2*4*len(A)
+    print("Appendix BUA: no pair-count factor in the rank test")
+
+
+def iberiscount():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    for L in range(4):
+        bad=sum(any(delta(b,x)>L for b in units(A,x)) for x in X)
+        assert L*L*bad<=4*sum(map(s,A))
+    print("Appendix BTZ: the single-owner deviation test")
+
+
+def iberisenergy():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    for m in range(len(A)+1):
+        assert sum(delta(b,x)**2 for x in X for b in units(A[:m],x))==4*sum(map(s,A[:m]))
+    print("Appendix BTY: total energy including duplicates")
+
+
+def iberisdrift():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    for x in X:
+        for b,c in product(units(A,x),repeat=2):
+            L=max(delta(b,x),delta(c,x))
+            assert abs(s(b)-s(c))<=2*L
+            assert span(b,c,False)<=span(c,b,False)+2*L
+    print("Appendix BTX: the least threshold covering each pair")
+
+
+def iberisstars():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def s(B):
+        return sum(b<3 for b in B)
+    def delta(B,x):
+        return abs(2*x.count(3)-s(B))
+    for B in product(range(6),repeat=3):
+        for x in cells(B):
+            assert degree(B,x,True)==x.count(3) and degree(B,x,False)+x.count(3)==s(B)
+    print("Appendix BTW: every mark of every three-dimensional box")
+
+
+def iberisguard():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for x in X:
+        if any(event(v,1,2,A,x) for v in (True,False)):
+            continue
+        for b,c in product(units(A,x),repeat=2):
+            v,r,w=span(c,b,False),span(b,c,False),span(b,c,True)
+            assert v>r or (w<2*r+2 and v<2*w+2)
+    print("Appendix BTV: all ordered witnesses outside one union")
+
+
+def iberissigns():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for h in range(1,5):
+        count=sum(any(event(v,h,2,A,x) for v in (True,False)) for x in X)
+        assert h*count<=2*len(A)*4
+    print("Appendix BTU: union of the two observed-sign events")
+
+
+def iberisregular():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for b,c in product(A,repeat=2):
+        v,r,w=span(c,b,False),span(b,c,False),span(b,c,True)
+        if v<=r:
+            assert edge(True,1,1,b,c)==(2*r+1<=w)
+            assert edge(False,1,1,b,c)==(2*w+1<=v)
+    print("Appendix BTT: which endpoint binds at equal and unequal ranks")
+
+
+def iberissimple():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for v,m,h in product((True,False),range(10),(1,2)):
+        E=sum(event(v,h,2,A[:m],x) for x in X)
+        assert h*(m+1)*E<=m*m*4
+    print("Appendix BTS: finite ratio-event bound on prefixes")
+
+
+def iberisjoint():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for v,h,b,c in product((True,False),(1,2),A,A):
+        assert edge(v,h,1,b,c)==edge(v,h,1,c,b)
+        assert not edge(v,h,1,b,b)
+    print("Appendix BTR: symmetry and excluded diagonals in both modes")
+
+
+def iberiswhole():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    def edge(v,h,R,b,c):
+        return h*(2*span(b,c,not v)+R)<=span(b,c,v) and h*(2*span(c,b,not v)+R)<=span(c,b,v)
+    def event(v,h,R,U,x):
+        return any(edge(v,h,R,b,c) for b,c in combinations(units(U,x),2))
+    for m,s,l in product(range(10),(1,2),(1,2,3)):
+        V=A[:m]
+        def ok(b,c):
+            v=b[0]%2==1
+            return 2*span(b,c,not v)+s<=l*span(b,c,v)
+        count=sum(any(ok(b,c) and ok(c,b) for b,c in combinations(units(V,x),2)) for x in X)
+        assert 2*s*(m+1)*count<=m*l*(s+2)*m*4
+    print("Appendix BTQ: a graph whose two endpoints may use different signs")
+
+
+def iberistrust():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    for i,B in enumerate(A):
+        v=i%2==0
+        for H in range(1,8):
+            U=pick(B,v,2,5,1)
+            d=levels(B,U,v,H,2)[0]
+            assert 4*d<=H*5*3*4
+    print("Appendix BTP: varying the observation sign between rows")
+
+
+def iberisledger():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    for B,H in product(A,range(6)):
+        U=pick(B,False,1,3,1)
+        d,c,q,z=levels(B,U,False,H,2)
+        assert d==sum(test(H,[0]*len(units(U,x)))[0] for x in cells(B))
+        assert q==sum(min(H,len(units(U,x))) for x in cells(B))
+    print("Appendix BTO: return to both original degree sums")
+
+
+def iberiscarry():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    for B,v,H,k in product(A,(True,False),range(6),range(3)):
+        d,c,q,z=levels(B,pick(B,v,1,4,2),v,H,k)
+        assert 4*d<=8*q+8*H*4
+        if k==0:
+            assert z==0
+    print("Appendix BTN: vanishing initial bill and the retained bound")
+
+
+def iberisinterest():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    def pick(B,v,a,l,s):
+        return [c for c in A if a*(2*span(B,c,not v)+s)<=l*span(B,c,v)]
+    for B,v,H,k in product(A,(True,False),range(10),range(3)):
+        d,c,q,z=levels(B,pick(B,v,1,2,1),v,H,k)
+        assert 2*(2*c+d)<=4*z+4*H*4
+    print("Appendix BTM: one common drift bound on all cuts")
+
+
+def iberisbudget():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    for B,v,H,k in product(A,(False,True),range(10),range(2)):
+        d,c,q,a=levels(B,A,v,H,k)
+        e,b,r,z=levels(B,A,v,H,k+1)
+        assert (k+1)*e+c<=(k+1)*d+b and (k+1)*r+a==(k+1)*q+z
+    print("Appendix BTL: both updates summed over each anchor")
+
+
+def iberissort():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    for B,x in product(A,X):
+        f=lambda C:span(B,C,False)
+        for k in range(3):
+            L=sorted([C for C in A if f(C)<=k],key=f)
+            assert units(L,x)==sorted([C for C in units(A,x) if f(C)<=k],key=f)
+    print("Appendix BTK: ordered marked lists with repeated partners")
+
+
+def iberisselect():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    for B,H in product(A,range(10)):
+        V=[C for C in A if 2*span(B,C,False)+1<=3*span(B,C,True)]
+        d,c,q,a=levels(B,V,True,H,2)
+        w=sum(sum(span(B,C,True) for C in units(V,x)) for x in cells(B) if len(units(V,x))<=H)
+        assert 2*c+d<=3*w
+    print("Appendix BTJ: relative floor under the whole-list cutoff")
+
+
+def iberisanchor():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    def levels(B,U,v,H,k):
+        rows=[]
+        for x in cells(B):
+            prices=sorted(span(B,C,not v) for C in units(U,x) if span(B,C,not v)<=k)
+            rows.append(test(H,prices))
+        return [sum(c) for c in zip(*rows)]
+    for B,H in product(A,range(10)):
+        d,c,q,a=levels(B,A,True,H,2)
+        assert d<=q<=H*4
+    print("Appendix BTI: whole degree versus exact used quota at every anchor")
+
+
+def iberisaccount():
+    from itertools import product, combinations
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    for L in product(range(5),repeat=4):
+        for H in range(5):
+            vals=[test(H,sorted(t for t in L if t<=k)) for k in range(5)]
+            z=max(0,max(2*(2*c+3*d)-6*a for d,c,q,a in vals))
+            for k,(d,c,q,a) in enumerate(vals):
+                assert 6*k*d+9*a<=6*c+9*k*q+k*z and 6*d<=9*q+z
+    print("Appendix BTH: all-prefix inequalities with a minimal shared allowance")
+
+
+def iberisrolling():
+    from itertools import product, combinations
+    for k,a,c,d,u in product(range(5),repeat=5):
+        y,l,s=3,2,4
+        for z in (0,4,9,30):
+            if y*s*k*d+l*s*a<=y*s*c+l*s*k*u+k*z and y*(2*c+s*d)<=2*l*a+z:
+                assert y*s*d<=l*s*u+z
+    print("Appendix BTG: potential elimination at four drift levels")
+
+
+def iberisamount():
+    from itertools import product, combinations
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    for L in product(range(5),repeat=3):
+        for H in range(5):
+            d,c,_,_=test(H,L)
+            _,w,_,_=test(H,tuple(2*r+4 for r in L))
+            assert 2*c+4*d==w
+    print("Appendix BTF: exact floor before and after truncation")
+
+
+def iberisquota():
+    from itertools import product, combinations
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    for L in product(range(3),repeat=4):
+        for H in range(9):
+            d,c,q,a=test(H,L)
+            e,b,r,z=test(H,L+(3,)*3)
+            assert 3*e+c<=3*d+b and 3*r+a==3*q+z
+    print("Appendix BTE: full, partial and overflowing price updates")
+
+
+def iberisprefix():
+    from itertools import product, combinations
+    def test(H,L):
+        S=L[:H]
+        return (len(L),sum(L),len(S),sum(S)) if len(S)==len(L) else (0,0,len(S),sum(S))
+    for L in product(range(4),repeat=3):
+        for k,H in product(range(5),range(8)):
+            d,c,q,a=test(H,L)
+            e,b,r,z=test(H,L+(k,)*3)
+            assert k*r+a==k*q+z
+    print("Appendix BTD: three appended entries at each of five prices")
+
+
+def iberisfinal():
+    from itertools import product, combinations
+    def sweep(f,L,k):
+        return [x for t in range(k+1) for x in L if f(x)==t]
+    f=lambda b: b%4
+    for L in product(range(6),repeat=3):
+        assert len(sweep(f,L,3))==3
+        for a,k in product(range(6),range(4)):
+            assert len(sweep(f,(a,)+L,k))==len(sweep(f,L,k))+(f(a)<=k)
+    print("Appendix BTC: length increments in every layer")
+
+
+def iberisweave():
+    from itertools import product, combinations
+    def sweep(f,L,k):
+        return [x for t in range(k+1) for x in L if f(x)==t]
+    f=lambda b: b%4
+    for L in product(range(6),repeat=3):
+        for k in range(4):
+            assert [x for x in sweep(f,L,k) if x%2]==sweep(f,[x for x in L if x%2],k)
+    print("Appendix BTB: order preserved across eligibility filters")
+
+
+def iberisorder():
+    from itertools import product, combinations
+    def sweep(f,L,k):
+        return [x for t in range(k+1) for x in L if f(x)==t]
+    f=lambda b: b%4
+    for L in product(range(5),repeat=3):
+        for k in range(5):
+            assert sweep(f,L,k)==sorted((x for x in L if f(x)<=k),key=f)
+    print("Appendix BTA: stable price ordering including ties")
+
+
 def hyacinthbalance():
     from itertools import product, combinations
     for h in (1,4,32,2**42):
@@ -50303,6 +51171,38 @@ if __name__ == "__main__":
     hyacinthratio()
     hyacinthlimit()
     hyacinthbalance()
+    iberisorder()
+    iberisweave()
+    iberisfinal()
+    iberisprefix()
+    iberisquota()
+    iberisamount()
+    iberisrolling()
+    iberisaccount()
+    iberisanchor()
+    iberisselect()
+    iberissort()
+    iberisbudget()
+    iberisinterest()
+    iberiscarry()
+    iberisledger()
+    iberistrust()
+    iberiswhole()
+    iberisjoint()
+    iberissimple()
+    iberisregular()
+    iberissigns()
+    iberisguard()
+    iberisstars()
+    iberisdrift()
+    iberisenergy()
+    iberiscount()
+    iberisdistortion()
+    iberiscompare()
+    iberisaxis()
+    iberismeasure()
+    iberislimit()
+    iberispair()
     linnet()
     kestrel()
     sora()

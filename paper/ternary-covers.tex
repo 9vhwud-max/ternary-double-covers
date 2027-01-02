@@ -26,7 +26,7 @@
 
 \begin{document}
 \thispagestyle{plain}
-\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 1 January 2027}
+\noindent{\small\sffamily\color{accent}\textbf{RESEARCH NOTE}\hfill 2 January 2027}
 \par\medskip
 \noindent{\LARGE\bfseries\color{ink} Lower bounds and sharp skeletons\\[3pt]
 for ternary double covers\par}
@@ -198,6 +198,14 @@ conclusion. The stricter of the two tests follows from
 rank order. Integrating the entire cap profile of the
 induced graph costs no logarithm (Theorems~\ref{thm:hyacinthsieve}
 and~\ref{thm:hyacinthbalance}).
+For any list and $R=\lceil\sqrt n\rceil$, let $\Delta$ be
+the size of the symmetric difference of two pair supports
+and $w$ the number of differing common singleton sides.
+Outside at most $m2^n/b$ windows, every co-marked pair has
+$(w+R)/(\Delta+R)$ between $1/(8b+5)$ and $4b+2$
+(Theorem~\ref{thm:iberispair}, positive integers $n,b$).
+This compares the two counts in both directions without
+a separate tail estimate at each possible displacement.
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3672,6 +3680,38 @@ Appendix~\ref{app:hyacinthgeometry} uses the scaled exponential residue to estab
 Appendix~\ref{app:hyacinthratio} uses the exact tariff criterion to establish a one-unit roundoff allowance.
 Appendix~\ref{app:hyacinthlimit} uses the integer roundoff estimate to establish the explicit linear scale.
 Appendix~\ref{app:hyacinthbalance} uses the dyadic bound to establish the diagonal displacement.
+Appendix~\ref{app:iberisorder} uses a stable list of price layers to establish the cumulative membership criterion.
+Appendix~\ref{app:iberisweave} uses commuting filters to establish a common order after selection.
+Appendix~\ref{app:iberisfinal} uses one increment per occurrence to establish full length at the last price.
+Appendix~\ref{app:iberisprefix} uses a flat prefix cost to establish the exact change on appending.
+Appendix~\ref{app:iberisquota} uses the whole-list saving to establish the two coupled updates.
+Appendix~\ref{app:iberisamount} uses the summed floor to establish a simultaneous cutoff inequality.
+Appendix~\ref{app:iberisrolling} uses the price potential to establish the bound with actual quota use.
+Appendix~\ref{app:iberisaccount} uses the investment of the previous bound to establish the all-price inequality.
+Appendix~\ref{app:iberisanchor} uses the two degrees to establish the anchor quota.
+Appendix~\ref{app:iberisselect} uses the two price sums to establish the integrated floor.
+Appendix~\ref{app:iberissort} uses the local sorted update to establish recovery of the original degrees.
+Appendix~\ref{app:iberisbudget} uses the whole-list update on an anchor to establish the retained counterpart.
+Appendix~\ref{app:iberisinterest} uses the price cut on the two loss directions to establish one common drift term.
+Appendix~\ref{app:iberiscarry} uses the free first level to establish one budget through every level.
+Appendix~\ref{app:iberisledger} uses the dimension bound on each loss to establish an order-free degree inequality.
+Appendix~\ref{app:iberistrust} uses the normalized anchor charge to establish a graph budget with separate signs.
+Appendix~\ref{app:iberiswhole} uses the graph charge with variable losses to establish the dimension-only specialization.
+Appendix~\ref{app:iberisjoint} uses two end tests to establish a graph of eligible neighbours.
+Appendix~\ref{app:iberissimple} uses the finite multiplier to establish a clean reciprocal tail.
+Appendix~\ref{app:iberisregular} uses the binding positive order to establish the binding negative order.
+Appendix~\ref{app:iberissigns} uses the union event to establish its reciprocal tail.
+Appendix~\ref{app:iberisguard} uses both binding inequalities to establish the uniform two-sign statement.
+Appendix~\ref{app:iberisstars} uses the endpoint indicators to establish the common star reading.
+Appendix~\ref{app:iberisdrift} uses the deviation of one reading to establish a bound on the difference of two ranks.
+Appendix~\ref{app:iberisenergy} uses the exchanged mark census to establish the exact total energy.
+Appendix~\ref{app:iberiscount} uses one witness payment to establish the second-moment bound.
+Appendix~\ref{app:iberisdistortion} uses the common radius condition to establish a quadratic tail for all pairs.
+Appendix~\ref{app:iberiscompare} uses the scaled quadratic bound to establish one exceptional set.
+Appendix~\ref{app:iberisaxis} uses the symmetric displacement to establish a comparison without rank order.
+Appendix~\ref{app:iberismeasure} uses the symmetric exception estimate to establish the quantile form.
+Appendix~\ref{app:iberislimit} uses the cost of adding the same scale to establish simultaneous comparability.
+Appendix~\ref{app:iberispair} uses the simultaneous comparison to establish a common square-root resolution.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5289,5 +5329,43 @@ Appendix~\ref{app:hyacinthbalance} uses the dyadic bound to establish the diagon
 \input{hyacinthratio.tex}
 \input{hyacinthlimit.tex}
 \input{hyacinthbalance.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BT\Alph{section}}
+\renewcommand{\theHsection}{extBT.\arabic{section}}
+\input{iberisorder.tex}
+\input{iberisweave.tex}
+\input{iberisfinal.tex}
+\input{iberisprefix.tex}
+\input{iberisquota.tex}
+\input{iberisamount.tex}
+\input{iberisrolling.tex}
+\input{iberisaccount.tex}
+\input{iberisanchor.tex}
+\input{iberisselect.tex}
+\input{iberissort.tex}
+\input{iberisbudget.tex}
+\input{iberisinterest.tex}
+\input{iberiscarry.tex}
+\input{iberisledger.tex}
+\input{iberistrust.tex}
+\input{iberiswhole.tex}
+\input{iberisjoint.tex}
+\input{iberissimple.tex}
+\input{iberisregular.tex}
+\input{iberissigns.tex}
+\input{iberisguard.tex}
+\input{iberisstars.tex}
+\input{iberisdrift.tex}
+\input{iberisenergy.tex}
+\input{iberiscount.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BU\Alph{section}}
+\renewcommand{\theHsection}{extBU.\arabic{section}}
+\input{iberisdistortion.tex}
+\input{iberiscompare.tex}
+\input{iberisaxis.tex}
+\input{iberismeasure.tex}
+\input{iberislimit.tex}
+\input{iberispair.tex}
 \input{verification.tex}
 \end{document}

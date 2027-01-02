@@ -1,0 +1,29 @@
+\section{Uniform two-sided comparison at the square-root scale}\label{app:iberispair}
+
+\begin{theorem}\label{thm:iberispair}
+For \emph{every} list of $m$ proper boxes in $n>0$
+dimensions there is an integer $R$ with $n\le R^2\le4n$
+such that for each integer $b\ge1$, at all but at most
+$m2^n/b$ windows, \emph{every} co-marked pair satisfies
+\[
+ \boxed{\quad
+     \frac{1}{8b+5}\le\frac{w+R}{\Delta+R}\le4b+2 .
+ \quad}
+\]
+The same comparison holds at any prescribed positive
+resolution $R$ with $R^2\ge n$, without the upper
+restriction on $R$.
+\end{theorem}
+\begin{proof}
+Apply the preceding comparison
+with $h=2b+1$ and the quantile form of
+Theorem~\ref{thm:iberismeasure}. Choose the common
+resolution by Lemma~\ref{lem:gentianflex}.
+\end{proof}
+
+Thus a disagreement scale can be inferred from a support
+scale or conversely without specifying the scale before
+seeing the window. This is a tail estimate relative to total
+mark mass, not to the number of occupied windows. In
+particular it does not rule out pairs where both counts
+are of order $n$.

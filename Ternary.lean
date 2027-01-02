@@ -1942,10 +1942,74 @@ import Ternary.HyacinthGeometrySurface
 import Ternary.HyacinthRatioCeiling
 import Ternary.HyacinthLimitSquare
 import Ternary.HyacinthBalanceLimit
+import Ternary.IberisOrderMembership
+import Ternary.IberisWeaveSublist
+import Ternary.IberisFinalLength
+import Ternary.IberisPrefixAppend
+import Ternary.IberisQuotaQuota
+import Ternary.IberisAmountCurve
+import Ternary.IberisRollingPay
+import Ternary.IberisAccountSweep
+import Ternary.IberisAnchorCeiling
+import Ternary.IberisSelectFloor
+import Ternary.IberisSortEnd
+import Ternary.IberisBudgetRetained
+import Ternary.IberisInterestDrift
+import Ternary.IberisCarryThrough
+import Ternary.IberisLedgerReturn
+import Ternary.IberisTrustBudget
+import Ternary.IberisWholeUniform
+import Ternary.IberisJointSelect
+import Ternary.IberisSimpleClean
+import Ternary.IberisRegularBackward
+import Ternary.IberisSignsTail
+import Ternary.IberisGuardTogether
+import Ternary.IberisStarsRank
+import Ternary.IberisDriftTwo
+import Ternary.IberisEnergyTotal
+import Ternary.IberisCountVariance
+import Ternary.IberisDistortionCost
+import Ternary.IberisCompareCombined
+import Ternary.IberisAxisUnordered
+import Ternary.IberisMeasureScale
+import Ternary.IberisLimitUniform
+import Ternary.IberisPairRoot
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.IberisPair.root`: common resolutions and both constants on an actual list
+* `Ternary.IberisLimit.uniform`: adding the same resolution to both costs
+* `Ternary.IberisMeasure.scale`: exact quantile conversion
+* `Ternary.IberisAxis.unordered`: removing the rank order in the two-sign comparison
+* `Ternary.IberisCompare.combined`: exact union coefficient at 99 scales
+* `Ternary.IberisDistortion.cost`: no pair-count factor in the rank test
+* `Ternary.IberisCount.variance_tail`: the single-owner deviation test
+* `Ternary.IberisEnergy.exact_energy`: total energy including duplicates
+* `Ternary.IberisDrift.two`: the least threshold covering each pair
+* `Ternary.IberisStars.rank`: every mark of every three-dimensional box
+* `Ternary.IberisGuard.together`: all ordered witnesses outside one union
+* `Ternary.IberisSigns.tail`: union of the two observed-sign events
+* `Ternary.IberisRegular.backward`: which endpoint binds at equal and unequal ranks
+* `Ternary.IberisSimple.clean`: finite ratio-event bound on prefixes
+* `Ternary.IberisJoint.eligible`: symmetry and excluded diagonals in both modes
+* `Ternary.IberisWhole.uniform`: a graph whose two endpoints may use different signs
+* `Ternary.IberisTrust.budget`: varying the observation sign between rows
+* `Ternary.IberisLedger.original`: return to both original degree sums
+* `Ternary.IberisCarry.through`: vanishing initial bill and the retained bound
+* `Ternary.IberisInterest.drift`: one common drift bound on all cuts
+* `Ternary.IberisBudget.retained_step`: both updates summed over each anchor
+* `Ternary.IberisSort.end_count`: ordered marked lists with repeated partners
+* `Ternary.IberisSelect.floor`: relative floor under the whole-list cutoff
+* `Ternary.IberisAnchor.ceiling`: whole degree versus exact used quota at every anchor
+* `Ternary.IberisAccount.sweep`: all-prefix inequalities with a minimal shared allowance
+* `Ternary.IberisRolling.pay`: potential elimination at four drift levels
+* `Ternary.IberisAmount.curve`: exact floor before and after truncation
+* `Ternary.IberisQuota.quota`: full, partial and overflowing price updates
+* `Ternary.IberisPrefix.append`: three appended entries at each of five prices
+* `Ternary.IberisFinal.complete`: length increments in every layer
+* `Ternary.IberisWeave.sublist`: order preserved across eligibility filters
+* `Ternary.IberisOrder.swept`: stable price ordering including ties
 * `Ternary.HyacinthBalance.diagonal`: the explicit squared threshold and the diagonal case
 * `Ternary.HyacinthLimit.square`: the largest permitted integer displacement at each scale
 * `Ternary.HyacinthRatio.ceiling`: rounding across three complete residue intervals

@@ -1,0 +1,20 @@
+\section{A common ordering for all reverse prices}\label{app:iberisorder}
+
+The previous bound pays for one prescribed reverse-loss
+threshold. We now charge a forward loss \emph{relative to}
+its own reverse loss. A direct sum over dyadic thresholds
+would lose a logarithm. Instead we order partners once and
+keep the actual cost of the retained prefix at every stage.
+This argument, including the applications to both signs,
+works for arbitrary lists.
+
+\begin{lemma}\label{lem:iberisorder}
+Given a finite list $U$ and a nonnegative integer
+price $f$, put $U_k$ equal to the concatenation of the
+layers $f=0,\dots,k$ in that order. An entry lies in $U_k$
+exactly if it lies in $U$ and its price is at most $k$.
+\end{lemma}
+\begin{proof}
+Adjoin the layer at price $k+1$ to $U_k$ and
+use the disjoint alternative $f\le k$ or $f=k+1$.
+\end{proof}

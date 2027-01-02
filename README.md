@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[所有位移尺度上的双向比较](Ternary/IberisPairSimultaneous.lean)**：对任意 $n$ 维 $m$ 个盒的列表，取 $R=\lceil\sqrt n\rceil\ge1$，$b\ge1$ 为整数。除至多 $m2^n/b$ 个窗口外，每对共同标记盒都满足 $1/(8b+5)\le(w+R)/(\Delta+R)\le4b+2$。其中 $w$ 是双方都取单元素侧但颜色不同的轴数，$\Delta$ 是两盒的双元素侧支撑对称差大小。[按实际反向费用排序](Ternary/IberisCarryThrough.lean)只需一次漂移预算，再用[同一窗口的星号数](Ternary/IberisDriftTwo.lean)消去秩差。不要求双覆盖，也没有把重数或反向费用分段求和造成的对数损失。
+
 **[共同标记的例外界由四次方根改进到平方根](Ternary/HyacinthBalanceDyadic.lean)**：在下述支撑分离结论中，只需 $2^{160}h^2\le n$、$2^{80}ht\le n$。更精确地，若 $F_t$ 为至少含一对违反分离条件的窗口，$M=m2^n$，则 [直接有](Ternary/HyacinthGeometrySurface.lean) $n|F_t|\le 2^{70}(560t+280\lceil\sqrt n\rceil+12)M$（$n\ge1$）。把触发关系看成标记盒之间的无向图，[合并所有度数截断](Ternary/HyacinthIntegralFinal.lean)，再用[非孤点的倒数和](Ternary/HyacinthPopulationFull.lean)支付整张图。由此还得到[任意盒表的对称图不等式](Ternary/HyacinthSieveArbitrary.lean)。仍允许线性规模的支撑位移。
 
 **[任意重数下的支撑分离](Ternary/GentianTailwindSurface.lean)**：若 $2^{162}h^4\le n$、$2^{81}h^2t\le n$，则至多 $m2^n/h$ 个窗口例外。其余窗口的每对共同标记盒 $B,C$ 中，若 $n/4\le k(B)\le k(C)$，且至少 $(1/2-2^{-38})k(B)$ 轴同时是双元素侧但省略色不同，则从 $B$ 到 $C$ 有超过 $t$ 个单元素侧变成双元素侧。这里 $k$ 计双元素侧数，$m$ 是盒数。[有向切换](Ternary/GentianOrderGlobal.lean)与[截断名单的方差估计](Ternary/GentianDriftEstimate.lean)先给出[任意盒族的损失比较](Ternary/GentianCoverUnrestricted.lean)，再与指数估计结合。无须限制异色数。若 $t=o(n)$，例外数为 $o(m2^n)$，这是相对总标记量而非相对亮窗数的估计。
@@ -197,6 +199,134 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意盒表在平方根尺度上的双向可比性（[附录 BUF](paper/iberispair.tex)）
+
+用[同时双向比较](Ternary/IberisPairSimultaneous.lean)证明[统一的平方根分辨尺度](Ternary/IberisPairRoot.lean)。
+
+## 加入共同的正分辨尺度（[附录 BUE](paper/iberislimit.tex)）
+
+用[加入同一尺度的代价](Ternary/IberisLimitCompare.lean)证明[同时可比性](Ternary/IberisLimitUniform.lean)。
+
+## 双向比较的分位数表达（[附录 BUD](paper/iberismeasure.tex)）
+
+用[对称例外界](Ternary/IberisMeasureAll.lean)证明[分位数形式](Ternary/IberisMeasureScale.lean)。
+
+## 支撑对称差与异色的比较（[附录 BUC](paper/iberisaxis.tex)）
+
+用[双向位移](Ternary/IberisAxisDistance.lean)证明[无需排序的比较](Ternary/IberisAxisUnordered.lean)。
+
+## 联立费用与秩差估计（[附录 BUB](paper/iberiscompare.tex)）
+
+用[缩放后的二次界](Ternary/IberisCompareQuadratic.lean)证明[统一例外集](Ternary/IberisCompareCombined.lean)。
+
+## 秩差尾界不乘盒对数（[附录 BUA](paper/iberisdistortion.tex)）
+
+用[共同半径条件](Ternary/IberisDistortionRadius.lean)证明[全部盒对的二次尾界](Ternary/IberisDistortionCost.lean)。
+
+## 任一异常覆盖者只收一次（[附录 BTZ](paper/iberiscount.tex)）
+
+用[单见证支付](Ternary/IberisCountPayment.lean)证明[二阶矩上界](Ternary/IberisCountVariance.lean)。
+
+## 全表的读数能量（[附录 BTY](paper/iberisenergy.tex)）
+
+用[交换标记求和](Ternary/IberisEnergySum.lean)证明[总能量恒等式](Ternary/IberisEnergyTotal.lean)。
+
+## 同一窗口中的两个读数（[附录 BTX](paper/iberisdrift.tex)）
+
+用[单个读数偏差](Ternary/IberisDriftImbalance.lean)证明[两个秩之差](Ternary/IberisDriftTwo.lean)。
+
+## 从同一窗口读出星号数（[附录 BTW](paper/iberisstars.tex)）
+
+用[端点指示量](Ternary/IberisStarsReading.lean)证明[共有的星号读数](Ternary/IberisStarsRank.lean)。
+
+## 同时处理全部位移尺度（[附录 BTV](paper/iberisguard.tex)）
+
+用[两个严格比较式](Ternary/IberisGuardPair.lean)证明[统一双向结论](Ternary/IberisGuardTogether.lean)。
+
+## 两种符号合计的尾界（[附录 BTU](paper/iberissigns.tex)）
+
+用[联合事件](Ternary/IberisSignsEither.lean)证明[倒数尾界](Ternary/IberisSignsTail.lean)。
+
+## 只有一个次序起决定作用（[附录 BTT](paper/iberisregular.tex)）
+
+用[正向较严次序](Ternary/IberisRegularForward.lean)证明[反向较严次序](Ternary/IberisRegularBackward.lean)。
+
+## 每个方向只付一次尾部费用（[附录 BTS](paper/iberissimple.tex)）
+
+用[有限系数](Ternary/IberisSimpleFinite.lean)证明[倒数尾界](Ternary/IberisSimpleClean.lean)。
+
+## 两端分别采用实际反向费用（[附录 BTR](paper/iberisjoint.tex)）
+
+用[双端比较](Ternary/IberisJointOrder.lean)证明[合格邻接图](Ternary/IberisJointSelect.lean)。
+
+## 不设反向费用上限的图定理（[附录 BTQ](paper/iberiswhole.tex)）
+
+用[变化损失下的图费用](Ternary/IberisWholeGraph.lean)证明[仅以维数限定的版本](Ternary/IberisWholeUniform.lean)。
+
+## 每行可独立选择方向（[附录 BTP](paper/iberistrust.tex)）
+
+用[归一化锚点费用](Ternary/IberisTrustAnchor.lean)证明[方向可变的图预算](Ternary/IberisTrustBudget.lean)。
+
+## 原伙伴顺序也适用（[附录 BTO](paper/iberisledger.tex)）
+
+用[损失的维数上界](Ternary/IberisLedgerDimension.lean)证明[无序度数不等式](Ternary/IberisLedgerReturn.lean)。
+
+## 保留实际反向费用（[附录 BTN](paper/iberiscarry.tex)）
+
+用[零价起点](Ternary/IberisCarryInitial.lean)证明[贯穿全部价格层的预算](Ternary/IberisCarryThrough.lean)。
+
+## 按反向损失收费（[附录 BTM](paper/iberisinterest.tex)）
+
+用[两方向费用截取](Ternary/IberisInterestSignal.lean)证明[共用的漂移项](Ternary/IberisInterestDrift.lean)。
+
+## 锚点两条精确更新规则（[附录 BTL](paper/iberisbudget.tex)）
+
+用[锚点全表变化](Ternary/IberisBudgetWhole.lean)证明[保留前缀的对应变化](Ternary/IberisBudgetRetained.lean)。
+
+## 所有窗口共用一个伙伴顺序（[附录 BTK](paper/iberissort.tex)）
+
+用[按价的局部更新](Ternary/IberisSortFilter.lean)证明[恢复原度数](Ternary/IberisSortEnd.lean)。
+
+## 汇总相对价格下限（[附录 BTJ](paper/iberisselect.tex)）
+
+用[两项费用](Ternary/IberisSelectCost.lean)证明[汇总门槛](Ternary/IberisSelectFloor.lean)。
+
+## 标记子立方体上的两种度数（[附录 BTI](paper/iberisanchor.tex)）
+
+用[两种度数](Ternary/IberisAnchorDegrees.lean)证明[锚点额度](Ternary/IberisAnchorCeiling.lean)。
+
+## 一次性吸收所有反向费用（[附录 BTH](paper/iberisaccount.tex)）
+
+用[转入上一步的结余](Ternary/IberisAccountIncrement.lean)证明[全价格不等式](Ternary/IberisAccountSweep.lean)。
+
+## 保留已用额度的费用势（[附录 BTG](paper/iberisrolling.tex)）
+
+用[费用势](Ternary/IberisRollingSavings.lean)证明[保留实用额度的上界](Ternary/IberisRollingPay.lean)。
+
+## 将反向损失纳入门槛（[附录 BTF](paper/iberisamount.tex)）
+
+用[逐项费用求和](Ternary/IberisAmountLinear.lean)证明[同步截断不等式](Ternary/IberisAmountCurve.lean)。
+
+## 两个节省量的同步变化（[附录 BTE](paper/iberisquota.tex)）
+
+用[全表节省量](Ternary/IberisQuotaDrop.lean)证明[两种同步更新](Ternary/IberisQuotaQuota.lean)。
+
+## 追加同价层的保留费用（[附录 BTD](paper/iberisprefix.tex)）
+
+用[定价前缀费用](Ternary/IberisPrefixFlat.lean)证明[追加后的精确变化](Ternary/IberisPrefixAppend.lean)。
+
+## 最终层恢复出现次数（[附录 BTC](paper/iberisfinal.tex)）
+
+用[每个出现项的增量](Ternary/IberisFinalCons.lean)证明[末层恢复原长度](Ternary/IberisFinalLength.lean)。
+
+## 先筛选与先排列等价（[附录 BTB](paper/iberisweave.tex)）
+
+用[交换两个筛选](Ternary/IberisWeaveCommute.lean)证明[选择后保序](Ternary/IberisWeaveSublist.lean)。
+
+## 按反向费用统一排序（[附录 BTA](paper/iberisorder.tex)）
+
+用[逐层列出原表](Ternary/IberisOrderSlices.lean)证明[累计资格判据](Ternary/IberisOrderMembership.lean)。
 
 ## 临界盒对的平方根分离（[附录 BSZ](paper/hyacinthbalance.tex)）
 
@@ -8823,7 +8953,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23403 个声明的公理依赖。19263 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1044 个仅用 `propext` 和 `Quot.sound`，461 个仅用 `propext` 和 `Classical.choice`，1768 个仅用 `propext`，21 个仅用 `Quot.sound`，846 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23472 个声明的公理依赖。19322 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1046 个仅用 `propext` 和 `Quot.sound`，463 个仅用 `propext` 和 `Classical.choice`，1774 个仅用 `propext`，21 个仅用 `Quot.sound`，846 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8850,6 +8980,70 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BUF](paper/iberispair.tex) uses [the simultaneous comparison](Ternary/IberisPairSimultaneous.lean) to establish [a common square-root resolution](Ternary/IberisPairRoot.lean).
+
+[Appendix BUE](paper/iberislimit.tex) uses [the cost of adding the same scale](Ternary/IberisLimitCompare.lean) to establish [simultaneous comparability](Ternary/IberisLimitUniform.lean).
+
+[Appendix BUD](paper/iberismeasure.tex) uses [the symmetric exception estimate](Ternary/IberisMeasureAll.lean) to establish [the quantile form](Ternary/IberisMeasureScale.lean).
+
+[Appendix BUC](paper/iberisaxis.tex) uses [the symmetric displacement](Ternary/IberisAxisDistance.lean) to establish [a comparison without rank order](Ternary/IberisAxisUnordered.lean).
+
+[Appendix BUB](paper/iberiscompare.tex) uses [the scaled quadratic bound](Ternary/IberisCompareQuadratic.lean) to establish [one exceptional set](Ternary/IberisCompareCombined.lean).
+
+[Appendix BUA](paper/iberisdistortion.tex) uses [the common radius condition](Ternary/IberisDistortionRadius.lean) to establish [a quadratic tail for all pairs](Ternary/IberisDistortionCost.lean).
+
+[Appendix BTZ](paper/iberiscount.tex) uses [one witness payment](Ternary/IberisCountPayment.lean) to establish [the second-moment bound](Ternary/IberisCountVariance.lean).
+
+[Appendix BTY](paper/iberisenergy.tex) uses [the exchanged mark census](Ternary/IberisEnergySum.lean) to establish [the exact total energy](Ternary/IberisEnergyTotal.lean).
+
+[Appendix BTX](paper/iberisdrift.tex) uses [the deviation of one reading](Ternary/IberisDriftImbalance.lean) to establish [a bound on the difference of two ranks](Ternary/IberisDriftTwo.lean).
+
+[Appendix BTW](paper/iberisstars.tex) uses [the endpoint indicators](Ternary/IberisStarsReading.lean) to establish [the common star reading](Ternary/IberisStarsRank.lean).
+
+[Appendix BTV](paper/iberisguard.tex) uses [both binding inequalities](Ternary/IberisGuardPair.lean) to establish [the uniform two-sign statement](Ternary/IberisGuardTogether.lean).
+
+[Appendix BTU](paper/iberissigns.tex) uses [the union event](Ternary/IberisSignsEither.lean) to establish [its reciprocal tail](Ternary/IberisSignsTail.lean).
+
+[Appendix BTT](paper/iberisregular.tex) uses [the binding positive order](Ternary/IberisRegularForward.lean) to establish [the binding negative order](Ternary/IberisRegularBackward.lean).
+
+[Appendix BTS](paper/iberissimple.tex) uses [the finite multiplier](Ternary/IberisSimpleFinite.lean) to establish [a clean reciprocal tail](Ternary/IberisSimpleClean.lean).
+
+[Appendix BTR](paper/iberisjoint.tex) uses [two end tests](Ternary/IberisJointOrder.lean) to establish [a graph of eligible neighbours](Ternary/IberisJointSelect.lean).
+
+[Appendix BTQ](paper/iberiswhole.tex) uses [the graph charge with variable losses](Ternary/IberisWholeGraph.lean) to establish [the dimension-only specialization](Ternary/IberisWholeUniform.lean).
+
+[Appendix BTP](paper/iberistrust.tex) uses [the normalized anchor charge](Ternary/IberisTrustAnchor.lean) to establish [a graph budget with separate signs](Ternary/IberisTrustBudget.lean).
+
+[Appendix BTO](paper/iberisledger.tex) uses [the dimension bound on each loss](Ternary/IberisLedgerDimension.lean) to establish [an order-free degree inequality](Ternary/IberisLedgerReturn.lean).
+
+[Appendix BTN](paper/iberiscarry.tex) uses [the free first level](Ternary/IberisCarryInitial.lean) to establish [one budget through every level](Ternary/IberisCarryThrough.lean).
+
+[Appendix BTM](paper/iberisinterest.tex) uses [the price cut on the two loss directions](Ternary/IberisInterestSignal.lean) to establish [one common drift term](Ternary/IberisInterestDrift.lean).
+
+[Appendix BTL](paper/iberisbudget.tex) uses [the whole-list update on an anchor](Ternary/IberisBudgetWhole.lean) to establish [the retained counterpart](Ternary/IberisBudgetRetained.lean).
+
+[Appendix BTK](paper/iberissort.tex) uses [the local sorted update](Ternary/IberisSortFilter.lean) to establish [recovery of the original degrees](Ternary/IberisSortEnd.lean).
+
+[Appendix BTJ](paper/iberisselect.tex) uses [the two price sums](Ternary/IberisSelectCost.lean) to establish [the integrated floor](Ternary/IberisSelectFloor.lean).
+
+[Appendix BTI](paper/iberisanchor.tex) uses [the two degrees](Ternary/IberisAnchorDegrees.lean) to establish [the anchor quota](Ternary/IberisAnchorCeiling.lean).
+
+[Appendix BTH](paper/iberisaccount.tex) uses [the investment of the previous bound](Ternary/IberisAccountIncrement.lean) to establish [the all-price inequality](Ternary/IberisAccountSweep.lean).
+
+[Appendix BTG](paper/iberisrolling.tex) uses [the price potential](Ternary/IberisRollingSavings.lean) to establish [the bound with actual quota use](Ternary/IberisRollingPay.lean).
+
+[Appendix BTF](paper/iberisamount.tex) uses [the summed floor](Ternary/IberisAmountLinear.lean) to establish [a simultaneous cutoff inequality](Ternary/IberisAmountCurve.lean).
+
+[Appendix BTE](paper/iberisquota.tex) uses [the whole-list saving](Ternary/IberisQuotaDrop.lean) to establish [the two coupled updates](Ternary/IberisQuotaQuota.lean).
+
+[Appendix BTD](paper/iberisprefix.tex) uses [a flat prefix cost](Ternary/IberisPrefixFlat.lean) to establish [the exact change on appending](Ternary/IberisPrefixAppend.lean).
+
+[Appendix BTC](paper/iberisfinal.tex) uses [one increment per occurrence](Ternary/IberisFinalCons.lean) to establish [full length at the last price](Ternary/IberisFinalLength.lean).
+
+[Appendix BTB](paper/iberisweave.tex) uses [commuting filters](Ternary/IberisWeaveCommute.lean) to establish [a common order after selection](Ternary/IberisWeaveSublist.lean).
+
+[Appendix BTA](paper/iberisorder.tex) uses [a stable list of price layers](Ternary/IberisOrderSlices.lean) to establish [the cumulative membership criterion](Ternary/IberisOrderMembership.lean).
 
 [Appendix BSZ](paper/hyacinthbalance.tex) uses [the dyadic bound](Ternary/HyacinthBalanceDyadic.lean) to establish [the diagonal displacement](Ternary/HyacinthBalanceLimit.lean).
 

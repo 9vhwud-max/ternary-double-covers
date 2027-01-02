@@ -1,0 +1,22 @@
+\section{A graph theorem for variable reverse losses}\label{app:iberiswhole}
+
+\begin{theorem}\label{thm:iberiswhole}
+Let $G$ be a symmetric loopless relation on an
+arbitrary list of $m$ boxes, $M=m2^n$, and $E_G$ the
+set of windows witnessing an edge. Suppose that at
+each anchor $B$ there is a sign $\sigma$ such that
+\[
+ a\big(2D_{-\sigma}(B,C)+S\big)\le lD_\sigma(B,C)
+                \quad\text{for all neighbours }C .
+\]
+If $S,R\ge1$ and $s(B)\le R^2$ for all anchors, then
+\[
+ 2aS(m+1)|E_G|\le m\,l(S+R)M,\qquad
+ 2aS|E_G|\le l(S+R)M .
+\]
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:hyacinthprice} with
+$Y=2aS$ and the common row fee $l(S+R)2^n$.
+The hypothesis on $R$ holds if $R^2\ge n$.
+\end{proof}

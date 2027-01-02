@@ -1,0 +1,14 @@
+\section{A fixed row order suffices at all marks}\label{app:iberissort}
+
+\begin{lemma}\label{lem:iberissort}
+Sweep the partner list through price $k$ before
+testing the marks. Each individual window satisfies the
+two update rules. When $k$ dominates all prices, $D,K$
+are the values for the original unsorted list.
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{lem:iberisweave} to the marking
+predicate. Hence the updates apply locally. At the last
+price only the order has changed and both counts depend
+only on length.
+\end{proof}
