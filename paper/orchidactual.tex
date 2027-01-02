@@ -1,0 +1,24 @@
+\section{Two unrestricted axes in an actual cover}\label{app:orchidactual}
+
+\begin{theorem}\label{thm:orchidactual}
+Let $d\ge2$. Exempt any two axes. Suppose that for
+each remaining axis one letter is designated and each
+box either uses the designated tag on all those axes
+or uses it on none. Then
+\[
+                 \boxed{12m\ge13\cdot2^d}.
+\]
+\end{theorem}
+\begin{proof}
+Call the designated letter $2$ in each local alphabet.
+The two other hit bits agree exactly when the tag is $2$.
+Index the occurrences by the two lists, keep all original
+exterior sides, and apply Theorem~\ref{thm:orchidbound}.
+In the form with the first two axes exempt, the conclusion
+is $3m\ge13\cdot2^{d-2}$.
+\end{proof}
+
+The Lean statements use the local names $0,1,2$ after
+naming the designated letter. This restriction on the
+other axes is essential to the argument; it is not yet
+a bound for arbitrary covers.

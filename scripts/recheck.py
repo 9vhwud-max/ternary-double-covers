@@ -1436,6 +1436,623 @@ def _line_grid():
         return t
     return sheets,score
 
+def orchidactual():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for tag in L:
+        for single in (0,1):
+            b=[int((j==tag)==single) for j in L]
+            assert (b[0]==b[1])==(tag==2)
+    print("Appendix CGM: the tag test for all proper sides")
+
+
+def orchidbound():
+    from itertools import product, combinations
+    for r in range(10):
+        m=(13*2**r+2)//3
+        assert 12*m>=13*2**(r+2)>12*(m-1)
+    print("Appendix CGL: conversion to total dimension")
+
+
+def orchidcase():
+    from itertools import product, combinations
+    for t in range(1,20):
+        for m in range(6*t):
+            if 2*m>=9*t or 9*m>=39*t: assert 3*m>=13*t
+    print("Appendix CGK: the two possible final comparisons")
+
+
+def orchidratio():
+    from itertools import product, combinations
+    for x,y in product(range(20),repeat=2):
+        if y>=9 and 9*x+8*y>=36*3: assert 9*(x+y)>=39*3+y-9
+    print("Appendix CGJ: the surplus beyond the common sample")
+
+
+def orchidbill():
+    from itertools import product, combinations
+    for x,y in product(range(20),repeat=2):
+        if 12*3<=9*x+8*y-24*3: assert 9*x+8*y>=36*3
+    print("Appendix CGI: the aggregate capacity substitution")
+
+
+def orchidcounts():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        W=D+[e]
+        v=sum(count(W,(i,i)) for i in L)
+        assert sum(map(fee,W))+4*v<=8*len(W)
+    print("Appendix CGH: summing all six charges")
+
+
+def orchidalignment():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for i in L:
+        for t in (0,1):
+            q=[p for p in Q if p[t]==i and p[0]!=p[1]]
+            assert sum(count(D,p) for p in q)==2 and count(D,(i,i))==2
+    print("Appendix CGG: both families of three lines")
+
+
+def orchidcensus():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for k in range(1,9):
+        for i,j in Q:
+            assert count(D*k,(i,j))==k*(1+(i==j))
+    print("Appendix CGF: the scaled diagonal profile")
+
+
+def orchidunite():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    N=0
+    for W in combinations(R,3):
+        if set().union(*W)==set(Q):
+            N+=1
+            assert sorted(count(W,p) for p in Q)==[1]*6+[2]*3
+    assert N==6
+    print("Appendix CGE: the six unordered full triples")
+
+
+def orchidsmall():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for W in combinations(R,3):
+        if set().union(*W)==set(Q):
+            for f in (0,1):
+                assert sorted(x for e in W for x in set(L)-{p[f] for p in e})==list(L)
+    print("Appendix CGD: all forced omission permutations")
+
+
+def orchidthin():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e,f,g in combinations(R,3):
+        if len(e|f|g)==9:
+            assert min(count([e,f,g],p) for p in Q)>0
+    print("Appendix CGC: all full triples of distinct rectangles")
+
+
+def orchidlight():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert min(count([e]*3,p) for p in Q)==0
+    print("Appendix CGB: a hole in each repeated triple")
+
+
+def orchidtop():
+    from itertools import product, combinations
+    for t in range(1,20):
+        for y in range(4*t,5*t):
+            if 2*y<9*t: assert 2*y+t>=9*t
+    print("Appendix CGA: large samples and the half-unit supplement")
+
+
+def orchidsites():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for W in (D,D*2,[R[0]],R):
+        assert min(count(W,p) for p in Q)<2 or 4*len(W)>=18
+    print("Appendix CFZ: a light site or full volume")
+
+
+def orchidshape():
+    from itertools import product, combinations
+    assert [x+2*i for i,x in enumerate((9,8,5))]==[9,10,9]
+    print("Appendix CFY: all three small lengths")
+
+
+def orchidempty():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert any(all((i,j) not in e for i,j in Q if (i==a)!=(j==b)) for a,b in Q)
+    print("Appendix CFX: the cross absent from one sample rectangle")
+
+
+def orchidtwo():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e,f in product(R,repeat=2):
+        if all(not (i==0 or j==0) for i,j in e) and all(not (i==1 or j==1) for i,j in f):
+            assert count([e,f],(0,1))==count([e,f],(1,0))==0
+            assert all(count([e,f],p)<=1 for p in Q if 2 in p and p!=(2,2))
+    print("Appendix CFW: crossed zeros of a two-rectangle sample")
+
+
+def orchidsplit():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert max(sum((i,j) in e for j in L) for i in L)<=2
+        assert max(sum((i,j) in e for i in L) for j in L)<=2
+    print("Appendix CFV: both orientations of an exterior line")
+
+
+def orchidborder():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert fee(e)+4*sum(i==j for i,j in e)<=8
+    print("Appendix CFU: one payment for both ends of each off-diagonal site")
+
+
+def orchidcorners():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    assert max(sum(i!=j for i,j in e) for e in R)==3
+    print("Appendix CFT: three off-diagonal sites")
+
+
+def orchidpairs():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    def val(i,j):
+        return 0 if i==j else 2 if max(i,j)<2 else 1
+    assert max(sum(val(i,j) for i,j in e) for e in R)==4
+    print("Appendix CFS: the crossed weight bound")
+
+
+def orchidcount():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    assert max(sum((i==0)!=(j==0) for i,j in e) for e in R)==2
+    print("Appendix CFR: all exterior cross arms")
+
+
+def orchidvolume():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    assert max(map(len,R))==4
+    print("Appendix CFQ: the maximum rectangle volume")
+
+
+def orchidcentre():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for i,j in Q:
+        if i!=j:
+            assert sum(k not in (i,j) for k in L)==1
+    for b in range(2):
+        assert 2*(4 if b==0 else 1)>=2
+    print("Appendix CFP: completing an exterior order")
+
+
+def orchidextent():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for c in product(L,repeat=3):
+        if set(c)==set(L):
+            for e in R:
+                assert len(e)==sum((c[i],c[j]) in e for i,j in Q)
+    print("Appendix CFO: permuting rows and columns")
+
+
+def orchidsupport():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert any(all((i,j) not in e for j in L) for i in L)
+        assert any(all((i,j) not in e for i in L) for j in L)
+    print("Appendix CFN: a missing row and column")
+
+
+def orchidframe():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for e in R:
+        assert len({i for i,j in e})<=2 and len({j for i,j in e})<=2
+    print("Appendix CFM: proper projections to both axes")
+
+
+def orchidentry():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for p in Q:
+        assert count(D*4,p)==4*count(D,p)
+        assert count(D,p) in (1,2)
+    print("Appendix CFL: an exact common exterior profile")
+
+
+def orchidlift():
+    from itertools import product, combinations
+    for a,b,c,d in product(range(3),repeat=4):
+        v=[a,b,c,d]
+        l=0 if a+b<=c+d else 2
+        i=l+(v[l+1]<v[l])
+        assert 4*v[i]<=sum(v)
+        if a==b==c==d: assert 4*v[i]==sum(v)
+    print("Appendix CFK: a single greedy binary sample")
+
+
+def orchidscreen():
+    from itertools import product, combinations
+    for m in range(13):
+        for k in range(m+1):
+            assert 2*min(k,m-k)<=m
+            if k==m-k: assert m==2*k
+    print("Appendix CFJ: balanced sections and the cheaper direction")
+
+
+def orchidmass():
+    from itertools import product, combinations
+    for a,b,n in product(range(4,17),range(4,17),range(17)):
+        if n>=4 or (a>=8 or b>=8 or min(a,b)>=6):
+            assert 32<=3*(a+b)+2*(n if n>=4 else 0)
+    print("Appendix CFI: integer prices with the light-section implication")
+
+
+def orchidmoney():
+    from itertools import product, combinations
+    L=range(3)
+    M=range(1,7)
+    Q=[(i,j) for i in L for j in L]
+    def tile(a,b):
+        return frozenset((i,j) for i,j in Q if a>>i&1 and b>>j&1)
+    R=[tile(a,b) for a,b in product(M,repeat=2)]
+    D=[tile(7^(1<<i),7^(1<<i)) for i in L]
+    def count(W,p):
+        return sum(p in e for e in W)
+    def fee(e):
+        return sum(((i,i) not in e)+((j,j) not in e) for i,j in e if i!=j)
+    for r,s in product(R,repeat=2):
+        for t in product([0,1],repeat=2):
+            a,b,c=[sum(f*(p in e) for f,e in zip(t,(r,s))) for p in Q[:3]]
+            assert a+b<=c+sum(sum(p in e for p in Q[:2]) for e in (r,s) if Q[2] not in e)
+    print("Appendix CFH: summing missed incidences on a common list")
+
+
+def orchidlines():
+    from itertools import product, combinations
+    for a,b,c,t in product([0,1],repeat=4):
+        if a+b+c<3:
+            assert (a+b)*t<=c*t+(a+b)*(1-c)
+    print("Appendix CFG: a tested line with no full row")
+
+
+def orchidcost():
+    from itertools import product, combinations
+    def profiles():
+        for a,b,c in product(range(8),repeat=3):
+            E=[a,b,c]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,3,6) for t in q):
+                yield E,[t//3 for t in q]
+        for v in range(1,256):
+            E=[x for x in range(8) if v>>x&1]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,len(E),2*len(E)) for t in q):
+                yield E,[t//len(E) for t in q]
+    V=[t for E,t in profiles()]
+    for u,v in product(V,repeat=2):
+        a=max(u[i]+v[i] for i in (1,2,4))
+        n=max(0,4*(a-2))
+        assert 32<=3*(32-sum(u)-sum(v))+2*n
+    print("Appendix CFF: the two-section estimate")
+
+
+def orchidtest():
+    from itertools import product, combinations
+    def profiles():
+        for a,b,c in product(range(8),repeat=3):
+            E=[a,b,c]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,3,6) for t in q):
+                yield E,[t//3 for t in q]
+        for v in range(1,256):
+            E=[x for x in range(8) if v>>x&1]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,len(E),2*len(E)) for t in q):
+                yield E,[t//len(E) for t in q]
+    V=[t for E,t in profiles()]
+    for u,v in product(V,repeat=2):
+        if 3*(16-sum(u))<16 and sum(v)>8:
+            assert max(u[i]+v[i] for i in (1,2,4))>=3
+    print("Appendix CFE: a shared marginal budget")
+
+
+def orchidwitness():
+    from itertools import product, combinations
+    def profiles():
+        for a,b,c in product(range(8),repeat=3):
+            E=[a,b,c]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,3,6) for t in q):
+                yield E,[t//3 for t in q]
+        for v in range(1,256):
+            E=[x for x in range(8) if v>>x&1]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,len(E),2*len(E)) for t in q):
+                yield E,[t//len(E) for t in q]
+    for E,v in profiles():
+        if 3*(16-sum(v))<16:
+            assert 2 in [v[1],v[2],v[4]]
+    print("Appendix CFD: universal tests forced by the cost")
+
+
+def orchidunit():
+    from itertools import product, combinations
+    def profiles():
+        for a,b,c in product(range(8),repeat=3):
+            E=[a,b,c]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,3,6) for t in q):
+                yield E,[t//3 for t in q]
+        for v in range(1,256):
+            E=[x for x in range(8) if v>>x&1]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,len(E),2*len(E)) for t in q):
+                yield E,[t//len(E) for t in q]
+    for E,v in profiles():
+        if sum(v)>8:
+            assert all(2*sum(bool(x&i) for x in E)>=len(E) for i in (1,2,4))
+    print("Appendix CFC: positive marginals on light sections")
+
+
+def orchidsilence():
+    from itertools import product, combinations
+    def profiles():
+        for a,b,c in product(range(8),repeat=3):
+            E=[a,b,c]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,3,6) for t in q):
+                yield E,[t//3 for t in q]
+        for v in range(1,256):
+            E=[x for x in range(8) if v>>x&1]
+            q=[sum(x&s==s for x in E)*(1<<s.bit_count()) for s in range(8)]
+            if all(t in (0,len(E),2*len(E)) for t in q):
+                yield E,[t//len(E) for t in q]
+    for E,v in profiles():
+        for i in (1,2,4):
+            if not v[i]:
+                assert v.count(0)>=4 and all(not v[s] for s in range(8) if s&i)
+    print("Appendix CFB: zero layers on a silent coordinate")
+
+
 def oleariabonus():
     from itertools import product, combinations
     U=range(8)
@@ -55608,6 +56225,44 @@ if __name__ == "__main__":
     oleariafloor()
     oleariamain()
     oleariabonus()
+    orchidsilence()
+    orchidunit()
+    orchidwitness()
+    orchidtest()
+    orchidcost()
+    orchidlines()
+    orchidmoney()
+    orchidmass()
+    orchidscreen()
+    orchidlift()
+    orchidentry()
+    orchidframe()
+    orchidsupport()
+    orchidextent()
+    orchidcentre()
+    orchidvolume()
+    orchidcount()
+    orchidpairs()
+    orchidcorners()
+    orchidborder()
+    orchidsplit()
+    orchidtwo()
+    orchidempty()
+    orchidshape()
+    orchidsites()
+    orchidtop()
+    orchidlight()
+    orchidthin()
+    orchidsmall()
+    orchidunite()
+    orchidcensus()
+    orchidalignment()
+    orchidcounts()
+    orchidbill()
+    orchidratio()
+    orchidcase()
+    orchidbound()
+    orchidactual()
     linnet()
     kestrel()
     sora()

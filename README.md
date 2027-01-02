@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意两个外轴不受同步限制](Ternary/OrchidActualGeneral.lean)**：只要求其余 $d-2$ 个坐标上每个盒子要么全部使用指定标签、要么全部不用，即有 $12m\ge13\cdot2^d$。从第二类列表 $Y$ 中[一次选出共同样本](Ternary/OrchidLiftCommon.lean)，同时代表外部九个格子。关键是恰有三个样本矩形覆盖全平面时，[两普通点的共同测试费用](Ternary/OrchidMassLine.lean)由漏掉第三点的实际盒子支付，再将三行三列的费用按[两个端点同时计数](Ternary/OrchidBorderGlobal.lean)。此时[更有](Ternary/OrchidBillSheet.lean) $9m\ge36\cdot2^{d-2}+|Y|$。一般双覆盖还没有这个同步假设。
+
 **[同步标签类的锐下界](Ternary/OleariaMainSize.lean)**：若每个盒子在所有轴上要么全用各自指定的标签，要么全不用，则 $2m\ge3\cdot2^d$，常数可取到。若后一类在每个轴上都有盒子不接受指定字母，则[进一步有](Ternary/OleariaBonusNoUniversal.lean) $3m\ge5\cdot2^d$。在后一类有 $T=2^d$ 个盒子时，令 $b_S$ 为该类在 $S$ 上都接受指定字母的比例乘 $2^{|S|}$，$Z$ 为 $b_S=0$ 的子集数。若 $b_S=2$ 需要至少 $k$ 位，则[有](Ternary/OleariaBonusGeneral.lean) $(k+1)m\ge(2k+1)T+(k+2)Z$。证明[对所有子集同时计费](Ternary/OleariaFluxBound.lean)：每个倍增格至少强制 $k$ 个位置；逐个删除这些位置得到的单位格互不重复。
 
 **[从正交集整除推出均匀仿射分布](Ternary/NerineFibreCount.lean)**：对任意非空二元向量样本，若对每个坐标集 $S$，相应各位全为一的比例乘 $2^{|S|}$ 都是整数，则支撑对[三元异或封闭](Ternary/NerineStableClosed.lean)，且每个观测词等重。这个条件[等价于每个投影的非空单元等重](Ternary/NerineConverseIntegral.lean)。在精确双覆盖的一组同步轴上，若每个盒子在这些轴上要么全用指定标签、要么全不用，固定其余坐标后，后一类的个数只能是 $0,2^r,2^{r+1}$（$r$ 为同步轴数）。[中间情形](Ternary/NerineSignalAffine.lean)下，这些盒子是否接受指定字母的联合读数必然满足上述判据。不假设原来的盒子有仿射编号。
@@ -213,6 +215,158 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两个任意外轴上的严格下界（[附录 CGM](paper/orchidactual.tex)）
+
+用[实际盒子的任意重排](Ternary/OrchidActualGeneral.lean)证明[前两轴自由的形式](Ternary/OrchidActualTail.lean)。
+
+## 任意两轴不受同步限制（[附录 CGL](paper/orchidbound.tex)）
+
+用[共同样本的界](Ternary/OrchidBoundFinal.lean)证明[自由轴的任意选取](Ternary/OrchidBoundReorder.lean)。
+
+## 合并全部样本大小（[附录 CGK](paper/orchidcase.tex)）
+
+用[仅剩的三盒情形](Ternary/OrchidCaseThree.lean)证明[消去样本大小](Ternary/OrchidCaseBoard.lean)。
+
+## 保留超过三个单位的余量（[附录 CGJ](paper/orchidratio.tex)）
+
+用[样本量下界](Ternary/OrchidRatioSurplus.lean)证明[重排前的剩余费用](Ternary/OrchidRatioFull.lean)。
+
+## 两类盒的加权下界（[附录 CGI](paper/orchidbill.tex)）
+
+用[六条线联合计费](Ternary/OrchidBillSix.lean)证明[两类盒的加权界](Ternary/OrchidBillSheet.lean)。
+
+## 同一笔预留费用（[附录 CGH](paper/orchidcounts.tex)）
+
+用[非对角需求](Ternary/OrchidCountsRim.lean)证明[六条线共用储备](Ternary/OrchidCountsLosses.lean)。
+
+## 横纵六线同时定价（[附录 CGG](paper/orchidalignment.tex)）
+
+用[横向费用](Ternary/OrchidAlignmentRow.lean)证明[纵向对应界](Ternary/OrchidAlignmentColumn.lean)。
+
+## 返回原始盒表（[附录 CGF](paper/orchidcensus.tex)）
+
+用[对角点放大](Ternary/OrchidCensusDiagonal.lean)证明[六个单位切片](Ternary/OrchidCensusUnit.lean)。
+
+## 对齐后的三盒样本（[附录 CGE](paper/orchidunite.tex)）
+
+用[对角重数表](Ternary/OrchidUnitePattern.lean)证明[三个矩形的统一对齐](Ternary/OrchidUniteAlign.lean)。
+
+## 不同盒的缺失相交（[附录 CGD](paper/orchidsmall.tex)）
+
+用[第三个矩形的强制命中](Ternary/OrchidSmallThird.lean)证明[两个方向均无重复缺失](Ternary/OrchidSmallOrder.lean)。
+
+## 三个矩形覆盖平面（[附录 CGC](paper/orchidthin.tex)）
+
+用[三个独立的命中读数](Ternary/OrchidThinWitness.lean)证明[重排保留全覆盖](Ternary/OrchidThinTurn.lean)。
+
+## 含空点的三盒以上样本（[附录 CGB](paper/orchidlight.tex)）
+
+用[一个空点的费用](Ternary/OrchidLightEmpty.lean)证明[五单位总界](Ternary/OrchidLightHole.lean)。
+
+## 至少四个样本（[附录 CGA](paper/orchidtop.tex)）
+
+用[样本大小](Ternary/OrchidTopSample.lean)证明[至少四盒的情形](Ternary/OrchidTopLarge.lean)。
+
+## 较大样本的两种情形（[附录 CFZ](paper/orchidsites.tex)）
+
+用[九点全为二重](Ternary/OrchidSitesHigh.lean)证明[存在低重数点的另一分支](Ternary/OrchidSitesChoice.lean)。
+
+## 小样本的统一余量（[附录 CFY](paper/orchidshape.tex)）
+
+用[单盒样本重排](Ternary/OrchidShapeSingle.lean)证明[至多两个样本的统一余量](Ternary/OrchidShapeSmall.lean)。
+
+## 空样本和单盒样本（[附录 CFX](paper/orchidempty.tex)）
+
+用[空样本的体积界](Ternary/OrchidEmptyNone.lean)证明[单盒样本的十字界](Ternary/OrchidEmptyArms.lean)。
+
+## 二元样本的下界（[附录 CFW](paper/orchidtwo.tex)）
+
+用[不同缺失位置](Ternary/OrchidTwoDistinct.lean)证明[两个矩形的全部情况](Ternary/OrchidTwoAll.lean)。
+
+## 样本缺失整条线（[附录 CFV](paper/orchidsplit.tex)）
+
+用[线上的三点计数](Ternary/OrchidSplitSum.lean)证明[空整线估计](Ternary/OrchidSplitClear.lean)。
+
+## 六条线共用的损失上界（[附录 CFU](paper/orchidborder.tex)）
+
+用[两个缺失端点](Ternary/OrchidBorderLocal.lean)证明[六线共用的对角费用](Ternary/OrchidBorderGlobal.lean)。
+
+## 非对角点的上界（[附录 CFT](paper/orchidcorners.tex)）
+
+用[不可避免的对角点](Ternary/OrchidCornersLocal.lean)证明[非对角预算](Ternary/OrchidCornersGlobal.lean)。
+
+## 两处交错缺失（[附录 CFS](paper/orchidpairs.tex)）
+
+用[加权矩形](Ternary/OrchidPairsLocal.lean)证明[列表的四单位界](Ternary/OrchidPairsGlobal.lean)。
+
+## 十字的四条臂（[附录 CFR](paper/orchidcount.tex)）
+
+用[十字交叉排斥](Ternary/OrchidCountLocal.lean)证明[每盒两次的上界](Ternary/OrchidCountGlobal.lean)。
+
+## 平面体积（[附录 CFQ](paper/orchidvolume.tex)）
+
+用[两个边长的乘积](Ternary/OrchidVolumeLocal.lean)证明[平面体积上界](Ternary/OrchidVolumeGlobal.lean)。
+
+## 低重数样本点（[附录 CFP](paper/orchidcentre.tex)）
+
+用[指定开头字母](Ternary/OrchidCentreOrder.lean)证明[空点与低重数点的费用](Ternary/OrchidCentreTest.lean)。
+
+## 重新排列两个坐标（[附录 CFO](paper/orchidextent.tex)）
+
+用[保留缺失字母](Ternary/OrchidExtentTurn.lean)证明[整个平面的重编号](Ternary/OrchidExtentMove.lean)。
+
+## 选择缺失字母（[附录 CFN](paper/orchidsupport.tex)）
+
+用[每轴一个缺失字母](Ternary/OrchidSupportOmit.lean)证明[子表继承坐标上限](Ternary/OrchidSupportBound.lean)。
+
+## 保留所需的平面条件（[附录 CFM](paper/orchidframe.tex)）
+
+用[两坐标的上限](Ternary/OrchidFrameTrim.lean)证明[平面计数条件](Ternary/OrchidFrameBoard.lean)。
+
+## 两坐标外部平面（[附录 CFL](paper/orchidentry.tex)）
+
+用[九个精确切片](Ternary/OrchidEntryGrid.lean)证明[同一个外部样本](Ternary/OrchidEntryWord.lean)。
+
+## 与外部测试同时相容的小样本（[附录 CFK](paper/orchidlift.tex)）
+
+用[限制操作交换](Ternary/OrchidLiftPull.lean)证明[所有谓词共用的样本](Ternary/OrchidLiftCommon.lean)。
+
+## 同时折半所有精确切片（[附录 CFJ](paper/orchidscreen.tex)）
+
+用[两个计数的相等性](Ternary/OrchidScreenBalance.lean)证明[较小的普通字母分支](Ternary/OrchidScreenHalf.lean)。
+
+## 三点共同约束（[附录 CFI](paper/orchidmass.tex)）
+
+用[实际共享费用](Ternary/OrchidMassLine.lean)证明[无需补贴的直线条件](Ternary/OrchidMassClean.lean)。
+
+## 第三切片的联合供给（[附录 CFH](paper/orchidmoney.tex)）
+
+用[先逐盒求和](Ternary/OrchidMoneyAdd.lean)证明[第三切片给出的共同预算](Ternary/OrchidMoneyBind.lean)。
+
+## 只收取缺失点费用（[附录 CFG](paper/orchidlines.tex)）
+
+用[逐次出现的费用](Ternary/OrchidLinesBills.lean)证明[带测试的线不等式](Ternary/OrchidLinesStep.lean)。
+
+## 双切片的费用不等式（[附录 CFF](paper/orchidcost.tex)）
+
+用[实际测试余额](Ternary/OrchidCostLower.lean)证明[无需补贴的分支](Ternary/OrchidCostPay.lean)。
+
+## 两个切片的共享门槛（[附录 CFE](paper/orchidtest.tex)）
+
+用[共享测试](Ternary/OrchidTestNeed.lean)证明[对称预算门槛](Ternary/OrchidTestSymmetric.lean)。
+
+## 低费用切片上的全体接受测试（[附录 CFD](paper/orchidwitness.tex)）
+
+用[两位延迟](Ternary/OrchidWitnessHeavy.lean)证明[强制测试与一般上限](Ternary/OrchidWitnessRoof.lean)。
+
+## 第三字母的最小支持数（[附录 CFC](paper/orchidunit.tex)）
+
+用[排除恒假测试](Ternary/OrchidUnitLess.lean)证明[每个测试的一半门槛](Ternary/OrchidUnitMany.lean)。
+
+## 恒假测试与零层（[附录 CFB](paper/orchidsilence.tex)）
+
+用[固定位置的计数](Ternary/OrchidSilenceCount.lean)证明[恒假测试迫出的零层](Ternary/OrchidSilenceLayer.lean)。
 
 ## 排除全体接受位后的进一步提升（[附录 CFA](paper/oleariabonus.tex)）
 
@@ -10091,7 +10245,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24086 个声明的公理依赖。19758 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1084 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1837 个仅用 `propext`，24 个仅用 `Quot.sound`，907 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24172 个声明的公理依赖。19818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1084 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1856 个仅用 `propext`，30 个仅用 `Quot.sound`，908 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10118,6 +10272,82 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CGM](paper/orchidactual.tex) uses [actual reordered box occurrences](Ternary/OrchidActualGeneral.lean) to establish [the first-two-axes form](Ternary/OrchidActualTail.lean).
+
+[Appendix CGL](paper/orchidbound.tex) uses [the common-sample inequality](Ternary/OrchidBoundFinal.lean) to establish [permutation of the free coordinates](Ternary/OrchidBoundReorder.lean).
+
+[Appendix CGK](paper/orchidcase.tex) uses [the remaining three-row case](Ternary/OrchidCaseThree.lean) to establish [elimination of the sample size](Ternary/OrchidCaseBoard.lean).
+
+[Appendix CGJ](paper/orchidratio.tex) uses [the sample-size lower bound](Ternary/OrchidRatioSurplus.lean) to establish [the margin before reordering](Ternary/OrchidRatioFull.lean).
+
+[Appendix CGI](paper/orchidbill.tex) uses [summing the line bills](Ternary/OrchidBillSix.lean) to establish [the weighted bound for both classes](Ternary/OrchidBillSheet.lean).
+
+[Appendix CGH](paper/orchidcounts.tex) uses [off-diagonal demand](Ternary/OrchidCountsRim.lean) to establish [six charges from one reserve](Ternary/OrchidCountsLosses.lean).
+
+[Appendix CGG](paper/orchidalignment.tex) uses [the horizontal charge](Ternary/OrchidAlignmentRow.lean) to establish [its vertical counterpart](Ternary/OrchidAlignmentColumn.lean).
+
+[Appendix CGF](paper/orchidcensus.tex) uses [diagonal scaling](Ternary/OrchidCensusDiagonal.lean) to establish [the six unit sections](Ternary/OrchidCensusUnit.lean).
+
+[Appendix CGE](paper/orchidunite.tex) uses [the diagonal profile](Ternary/OrchidUnitePattern.lean) to establish [alignment of every full triple](Ternary/OrchidUniteAlign.lean).
+
+[Appendix CGD](paper/orchidsmall.tex) uses [the third rectangle](Ternary/OrchidSmallThird.lean) to establish [distinct omissions in both coordinates](Ternary/OrchidSmallOrder.lean).
+
+[Appendix CGC](paper/orchidthin.tex) uses [three individual hits](Ternary/OrchidThinWitness.lean) to establish [fullness under a rotation](Ternary/OrchidThinTurn.lean).
+
+[Appendix CGB](paper/orchidlight.tex) uses [the cost at a missing site](Ternary/OrchidLightEmpty.lean) to establish [the five-unit sum](Ternary/OrchidLightHole.lean).
+
+[Appendix CGA](paper/orchidtop.tex) uses [the number sampled](Ternary/OrchidTopSample.lean) to establish [the four-or-more branch](Ternary/OrchidTopLarge.lean).
+
+[Appendix CFZ](paper/orchidsites.tex) uses [nine sites at level two](Ternary/OrchidSitesHigh.lean) to establish [the alternative light site](Ternary/OrchidSitesChoice.lean).
+
+[Appendix CFY](paper/orchidshape.tex) uses [reordering the singleton](Ternary/OrchidShapeSingle.lean) to establish [a common margin up to two](Ternary/OrchidShapeSmall.lean).
+
+[Appendix CFX](paper/orchidempty.tex) uses [the empty sample](Ternary/OrchidEmptyNone.lean) to establish [the singleton cross estimate](Ternary/OrchidEmptyArms.lean).
+
+[Appendix CFW](paper/orchidtwo.tex) uses [distinct omissions](Ternary/OrchidTwoDistinct.lean) to establish [the two-rectangle alternative](Ternary/OrchidTwoAll.lean).
+
+[Appendix CFV](paper/orchidsplit.tex) uses [a three-site sum](Ternary/OrchidSplitSum.lean) to establish [the empty-line estimate](Ternary/OrchidSplitClear.lean).
+
+[Appendix CFU](paper/orchidborder.tex) uses [both missing endpoints](Ternary/OrchidBorderLocal.lean) to establish [a single diagonal charge for six lines](Ternary/OrchidBorderGlobal.lean).
+
+[Appendix CFT](paper/orchidcorners.tex) uses [the unavoidable diagonal](Ternary/OrchidCornersLocal.lean) to establish [the off-diagonal budget](Ternary/OrchidCornersGlobal.lean).
+
+[Appendix CFS](paper/orchidpairs.tex) uses [a weighted rectangle](Ternary/OrchidPairsLocal.lean) to establish [a four-unit list bound](Ternary/OrchidPairsGlobal.lean).
+
+[Appendix CFR](paper/orchidcount.tex) uses [the cross exclusion](Ternary/OrchidCountLocal.lean) to establish [the two-hit cross budget](Ternary/OrchidCountGlobal.lean).
+
+[Appendix CFQ](paper/orchidvolume.tex) uses [the product of two arities](Ternary/OrchidVolumeLocal.lean) to establish [the plane volume bound](Ternary/OrchidVolumeGlobal.lean).
+
+[Appendix CFP](paper/orchidcentre.tex) uses [prescribing the first letters](Ternary/OrchidCentreOrder.lean) to establish [the empty and light site rules](Ternary/OrchidCentreTest.lean).
+
+[Appendix CFO](paper/orchidextent.tex) uses [retaining a missing letter](Ternary/OrchidExtentTurn.lean) to establish [reindexing the entire plane](Ternary/OrchidExtentMove.lean).
+
+[Appendix CFN](paper/orchidsupport.tex) uses [one missed letter on each axis](Ternary/OrchidSupportOmit.lean) to establish [inheritance by sublists](Ternary/OrchidSupportBound.lean).
+
+[Appendix CFM](paper/orchidframe.tex) uses [the two coordinate caps](Ternary/OrchidFrameTrim.lean) to establish [the counting form on the plane](Ternary/OrchidFrameBoard.lean).
+
+[Appendix CFL](paper/orchidentry.tex) uses [all nine sections](Ternary/OrchidEntryGrid.lean) to establish [a common exterior word](Ternary/OrchidEntryWord.lean).
+
+[Appendix CFK](paper/orchidlift.tex) uses [commuting the restrictions](Ternary/OrchidLiftPull.lean) to establish [a common sample for all predicates](Ternary/OrchidLiftCommon.lean).
+
+[Appendix CFJ](paper/orchidscreen.tex) uses [equality of the two counts](Ternary/OrchidScreenBalance.lean) to establish [the cheaper ordinary branch](Ternary/OrchidScreenHalf.lean).
+
+[Appendix CFI](paper/orchidmass.tex) uses [the exact common charge](Ternary/OrchidMassLine.lean) to establish [the free line criterion](Ternary/OrchidMassClean.lean).
+
+[Appendix CFH](paper/orchidmoney.tex) uses [summation before restriction](Ternary/OrchidMoneyAdd.lean) to establish [a shared allowance from a third section](Ternary/OrchidMoneyBind.lean).
+
+[Appendix CFG](paper/orchidlines.tex) uses [an occurrence-level bill](Ternary/OrchidLinesBills.lean) to establish [the tested line inequality](Ternary/OrchidLinesStep.lean).
+
+[Appendix CFF](paper/orchidcost.tex) uses [the actual test allowance](Ternary/OrchidCostLower.lean) to establish [the improved zero-charge branch](Ternary/OrchidCostPay.lean).
+
+[Appendix CFE](paper/orchidtest.tex) uses [a common test](Ternary/OrchidTestNeed.lean) to establish [the symmetric budget threshold](Ternary/OrchidTestSymmetric.lean).
+
+[Appendix CFD](paper/orchidwitness.tex) uses [the two-position delay](Ternary/OrchidWitnessHeavy.lean) to establish [a forced test and the general ceiling](Ternary/OrchidWitnessRoof.lean).
+
+[Appendix CFC](paper/orchidunit.tex) uses [excluding silent tests](Ternary/OrchidUnitLess.lean) to establish [the half-size threshold](Ternary/OrchidUnitMany.lean).
+
+[Appendix CFB](paper/orchidsilence.tex) uses [counting a specified position](Ternary/OrchidSilenceCount.lean) to establish [the zero layer from a silent test](Ternary/OrchidSilenceLayer.lean).
 
 [Appendix CFA](paper/oleariabonus.tex) uses [a lower bound depending on the delay](Ternary/OleariaBonusGeneral.lean) to establish [the five-thirds result with no universal test](Ternary/OleariaBonusNoUniversal.lean).
 

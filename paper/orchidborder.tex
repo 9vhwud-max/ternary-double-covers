@@ -1,0 +1,18 @@
+\section{Losses on six lines}\label{app:orchidborder}
+
+\begin{lemma}\label{lem:orchidborder}
+For a rectangle $E$, let $\ell(E)$ count, for each
+$(i,j)\in E$ off the diagonal, how many of $(i,i),(j,j)$
+are not in $E$. If $d(E)$ counts the diagonal hits, then
+\[
+                \ell(E)+4d(E)\le8 .
+\]
+The inequality adds over any list.
+\end{lemma}
+\begin{proof}
+Two diagonal hits force both sides to be the same pair
+and there is no loss. One diagonal hit permits at most
+three other hits, at most one lacking both endpoints.
+With no diagonal hit the sides are disjoint, so the
+rectangle has at most two sites.
+\end{proof}

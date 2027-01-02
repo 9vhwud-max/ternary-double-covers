@@ -1,0 +1,20 @@
+\section{Record only the missed incidences}\label{app:orchidlines}
+
+Take three exterior sites $y,z,w$ with no row meeting
+all three. In the entire second-class list let
+\[
+ D(y,z;w)=\#(y\text{ hit},w\text{ missed})
+              +\#(z\text{ hit},w\text{ missed}).
+\]
+This counts a row twice when both charges apply.
+
+\begin{lemma}\label{lem:orchidlines}
+For a single row passing a test, its hits at $y,z$
+are bounded by its hit at $w$ plus its hits at $y,z$
+when it misses $w$. The same bound holds for a failed
+test if the left side and the hit at $w$ are suppressed.
+\end{lemma}
+\begin{proof}
+If $w$ is hit, at most one of $y,z$ can also be hit.
+If $w$ is missed, the charge covers both possible hits.
+\end{proof}

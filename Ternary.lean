@@ -2255,10 +2255,86 @@ import Ternary.OleariaCoverTwice
 import Ternary.OleariaFloorFloor
 import Ternary.OleariaMainSharp
 import Ternary.OleariaBonusNoUniversal
+import Ternary.OrchidSilenceLayer
+import Ternary.OrchidUnitMany
+import Ternary.OrchidWitnessRoof
+import Ternary.OrchidTestSymmetric
+import Ternary.OrchidCostPay
+import Ternary.OrchidLinesStep
+import Ternary.OrchidMoneyBind
+import Ternary.OrchidMassClean
+import Ternary.OrchidScreenHalf
+import Ternary.OrchidLiftCommon
+import Ternary.OrchidEntryWord
+import Ternary.OrchidFrameBoard
+import Ternary.OrchidSupportBound
+import Ternary.OrchidExtentMove
+import Ternary.OrchidCentreTest
+import Ternary.OrchidVolumeGlobal
+import Ternary.OrchidCountGlobal
+import Ternary.OrchidPairsGlobal
+import Ternary.OrchidCornersGlobal
+import Ternary.OrchidBorderGlobal
+import Ternary.OrchidSplitClear
+import Ternary.OrchidTwoAll
+import Ternary.OrchidEmptyArms
+import Ternary.OrchidShapeSmall
+import Ternary.OrchidSitesChoice
+import Ternary.OrchidTopLarge
+import Ternary.OrchidLightHole
+import Ternary.OrchidThinTurn
+import Ternary.OrchidSmallOrder
+import Ternary.OrchidUniteAlign
+import Ternary.OrchidCensusUnit
+import Ternary.OrchidAlignmentColumn
+import Ternary.OrchidCountsLosses
+import Ternary.OrchidBillSheet
+import Ternary.OrchidRatioFull
+import Ternary.OrchidCaseBoard
+import Ternary.OrchidBoundReorder
+import Ternary.OrchidActualTail
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.OrchidActual.tail`: the tag test for all proper sides
+* `Ternary.OrchidBound.reorder`: conversion to total dimension
+* `Ternary.OrchidCase.board_bound`: the two possible final comparisons
+* `Ternary.OrchidRatio.saturated`: the surplus beyond the common sample
+* `Ternary.OrchidBill.bill_sheet`: the aggregate capacity substitution
+* `Ternary.OrchidCounts.loss_bound`: summing all six charges
+* `Ternary.OrchidAlignment.col_price`: both families of three lines
+* `Ternary.OrchidCensus.one`: the scaled diagonal profile
+* `Ternary.OrchidUnite.align`: the six unordered full triples
+* `Ternary.OrchidSmall.distinct_omissions`: all forced omission permutations
+* `Ternary.OrchidThin.move_full`: all full triples of distinct rectangles
+* `Ternary.OrchidLight.hole`: a hole in each repeated triple
+* `Ternary.OrchidTop.large`: large samples and the half-unit supplement
+* `Ternary.OrchidSites.low_or_high`: a light site or full volume
+* `Ternary.OrchidShape.small`: all three small lengths
+* `Ternary.OrchidEmpty.one_price`: the cross absent from one sample rectangle
+* `Ternary.OrchidTwo.two`: crossed zeros of a two-rectangle sample
+* `Ternary.OrchidSplit.clear_col`: both orientations of an exterior line
+* `Ternary.OrchidBorder.damageB`: one payment for both ends of each off-diagonal site
+* `Ternary.OrchidCorners.edgeB`: three off-diagonal sites
+* `Ternary.OrchidPairs.borderB`: the crossed weight bound
+* `Ternary.OrchidCount.armsB`: all exterior cross arms
+* `Ternary.OrchidVolume.totalB`: the maximum rectangle volume
+* `Ternary.OrchidCentre.low_site`: completing an exterior order
+* `Ternary.OrchidExtent.move`: permuting rows and columns
+* `Ternary.OrchidSupport.left_right`: a missing row and column
+* `Ternary.OrchidFrame.board`: proper projections to both axes
+* `Ternary.OrchidEntry.sample`: an exact common exterior profile
+* `Ternary.OrchidLift.common`: a single greedy binary sample
+* `Ternary.OrchidScreen.choose`: balanced sections and the cheaper direction
+* `Ternary.OrchidMass.clean_line`: integer prices with the light-section implication
+* `Ternary.OrchidMoney.bind`: summing missed incidences on a common list
+* `Ternary.OrchidLines.local_price`: a tested line with no full row
+* `Ternary.OrchidCost.save`: the two-section estimate
+* `Ternary.OrchidTest.twice`: a shared marginal budget
+* `Ternary.OrchidWitness.roof`: universal tests forced by the cost
+* `Ternary.OrchidUnit.many`: positive marginals on light sections
+* `Ternary.OrchidSilence.layer_bound`: zero layers on a silent coordinate
 * `Ternary.OleariaBonus.no_universal`: the strengthened moment condition without any universal test
 * `Ternary.OleariaMain.sharp`: the triangle and lengths of its partition lifts
 * `Ternary.OleariaFloor.floor`: the bound on all three classes of lengths

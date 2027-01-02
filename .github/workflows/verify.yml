@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19758
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19818
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4349,8 +4349,34 @@ jobs:
           grep -Fxq "'Ternary.OleariaSkip.first_unused' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.OleariaTrace.split_total' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.OleariaTrack.bottom' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24086
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24086
+          grep -Fxq "'Ternary.OrchidBorder.damageB_row' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OrchidCensus.zeros' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidCensus.one' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidCentre.at_site' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidCorners.edgeB_row' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OrchidCount.armsB_row' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OrchidEntry.grid' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidExtent.move' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidExtent.turn_cap' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidFrame.trim' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidLines.step_occ' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidLines.step_test' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidLines.local_price' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OrchidPairs.borderB_row' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OrchidSmall.opposite' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidSupport.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidSupport.left_right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidSupport.omits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidSupport.missing' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidTest.symmetric' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidThin.move_full' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidThin.occupied' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidTop.sampled' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidUnite.nil_occ' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OrchidUnite.fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OrchidVolume.totalB_row' depends on axioms: [Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24172
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24172
 
   independent-checks:
     runs-on: ubuntu-latest
