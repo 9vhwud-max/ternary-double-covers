@@ -1,0 +1,33 @@
+\section{An exponential bound for every rational tilt}\label{app:proteamain}
+
+\begin{theorem}\label{thm:proteamain}
+Let $X$ be a nonempty finite list and $P$ a list
+of tests. Suppose that
+\[
+ 2^{|S|}|X[S]|/|X|\in\{0,1,2\}
+\]
+for every positional selection $S$, with value two
+possible only at $|S|\ge k$. For each rational
+$0\le z\le1$ we have
+\[
+ \boxed{\displaystyle
+ \sum_{x\in X}\prod_{q\in P}(1+z\chi_q(x))
+                  \le |X|(1+z^k).}
+\]
+If $P=(p,R)$ with $R$ fair and $p=c_R$,
+the sum equals $|X|(1+z^{1+|R|})$.
+\end{theorem}
+\begin{proof}
+These are exactly the safety hypotheses. Apply
+the doubling estimate if a doubling occurs.
+Otherwise the uniform cap already gives $|X|$.
+For the equality formula expand the single pivot
+factor on a fair basis and use
+Theorem~\ref{thm:poppyrule} for the empty mark and
+the full mark.
+\end{proof}
+
+This is a bound on a sample of Boolean tests, not
+on all double covers without a reduction to such a
+sample. At $z=1/2$ it will improve the dependence
+on the delay from reciprocal to exponential.

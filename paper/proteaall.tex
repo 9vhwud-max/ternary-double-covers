@@ -1,0 +1,14 @@
+\section{Capping the product without a doubling}\label{app:proteaall}
+
+\begin{lemma}\label{lem:proteaall}
+If all bills of a list are at most $b$, then
+$V_X(P)\le b$ without integrality. In particular
+a safe sample with no doubling has $V_X(P)\le|X|$.
+\end{lemma}
+\begin{proof}
+Induct on the list length. The two tail samples
+have caps $b$ and $b/2$ by the positive-count
+recurrence. Apply the nonnegative average.
+For the second assertion integrality and the
+absence of doubling leave only zero and unit bills.
+\end{proof}

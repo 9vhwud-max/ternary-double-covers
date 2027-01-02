@@ -299,6 +299,13 @@ An exact rational product formula eliminates every
 exterior bit. Only the inner masks and the widths of
 the records remain in the recursion
 (Theorem~\ref{thm:poppypivot}).
+This gives a sharp exponential estimate at every
+rational parameter $0\le z\le1$: with doubling
+delay $k$, the average of $\prod_i(1+z\chi_i)$
+is at most $1+z^k$ (Theorem~\ref{thm:proteamain}).
+In a fan only one signed factor can be negative,
+and for a crossing each pair charge uses at most
+half of the two single charges.
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4210,6 +4217,44 @@ Appendix~\ref{app:poppysplit} uses the membership change to establish commutatio
 Appendix~\ref{app:poppyshift} uses the shifted expression to establish a single recurrence after restoring the pivot.
 Appendix~\ref{app:poppytwist} uses the empty-list price to establish the empty-arm multiplier.
 Appendix~\ref{app:poppyblank} uses the common blank multiplier to establish the pure exterior case.
+Appendix~\ref{app:proteapowers} uses unit interval products to establish decreasing powers.
+Appendix~\ref{app:proteacharges} uses the two finite products to establish their leading factors.
+Appendix~\ref{app:proteaproduct} uses the first contraction to establish the blank-arm contraction.
+Appendix~\ref{app:proteaexpand} uses basis sublists to establish disjointness in the suffix.
+Appendix~\ref{app:proteaalone} uses preservation of avoidance to establish the exterior factorization.
+Appendix~\ref{app:proteaaway} uses a disjoint mark to establish the unmarked identity.
+Appendix~\ref{app:proteasum} uses containment after deletion to establish the exact remaining length.
+Appendix~\ref{app:proteainside} uses the total size bound to establish a division-free factorization.
+Appendix~\ref{app:proteadifference} uses the signed product identity to establish its full-mark specialization.
+Appendix~\ref{app:proteacover} uses the disjoint evaluation to establish the shifted evaluation.
+Appendix~\ref{app:proteaformula} uses the leading shift to establish the containing centre.
+Appendix~\ref{app:proteafree} uses splitting integer exponents to establish the two-term rearrangement.
+Appendix~\ref{app:proteasplit} uses the central product identity to establish the common size budget.
+Appendix~\ref{app:proteacenter} uses positivity under full payment to establish the upper estimate with a paid factor.
+Appendix~\ref{app:protearise} uses the unpaid case to establish the two alternatives.
+Appendix~\ref{app:protealimit} uses the sign of the suffix to establish the one-deficit product estimate.
+Appendix~\ref{app:proteaone} uses the oriented price to establish the unused power.
+Appendix~\ref{app:protealate} uses the disjoint product bound to establish the actual payment hypotheses.
+Appendix~\ref{app:proteashift} uses the first central contribution to establish the full central estimate.
+Appendix~\ref{app:proteaoriented} uses the common row sum to establish transfer back to the old order.
+Appendix~\ref{app:proteastar} uses the two fan cases to establish the original product bound.
+Appendix~\ref{app:proteacross} uses the symmetric price range to establish a common lower product.
+Appendix~\ref{app:proteamean} uses the mean comparison to establish the common pair ceiling.
+Appendix~\ref{app:proteasquare} uses two upper bounds to establish the product comparison.
+Appendix~\ref{app:proteacompare} uses the numerical inequality to establish the actual crossing charge.
+Appendix~\ref{app:proteapaired} uses the last blank factor to establish one additional record.
+Appendix~\ref{app:proteatriangle} uses the actual exclusive-or arm to establish the last symmetric price.
+Appendix~\ref{app:proteapair} uses one leading record to establish the two-record formula.
+Appendix~\ref{app:proteathree} uses the two-record shift to establish the full triangle expansion.
+Appendix~\ref{app:proteablank} uses nonnegative prices to establish a safe common contraction.
+Appendix~\ref{app:proteaband} uses one edge payment to establish payment for all three edges.
+Appendix~\ref{app:proteasimple} uses the leading pair data to establish the complete pair bound.
+Appendix~\ref{app:proteabound} uses the three constraints in a common model to establish the complete signed payment.
+Appendix~\ref{app:proteacouple} uses the three-record bound to establish the two exceptions in original order.
+Appendix~\ref{app:proteatriple} uses the bound on every classified family to establish the given delay.
+Appendix~\ref{app:proteafinal} uses the two-branch recurrence to establish preservation of a common cap.
+Appendix~\ref{app:proteaall} uses the unrestricted cap inequality to establish the no-doubling case.
+Appendix~\ref{app:proteamain} uses the exponential bound to establish the one-pivot identity.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -6315,5 +6360,49 @@ Appendix~\ref{app:poppyblank} uses the common blank multiplier to establish the 
 \input{poppyshift.tex}
 \input{poppytwist.tex}
 \input{poppyblank.tex}
+\input{proteapowers.tex}
+\input{proteacharges.tex}
+\input{proteaproduct.tex}
+\input{proteaexpand.tex}
+\input{proteaalone.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CK\Alph{section}}
+\renewcommand{\theHsection}{extCK.\arabic{section}}
+\input{proteaaway.tex}
+\input{proteasum.tex}
+\input{proteainside.tex}
+\input{proteadifference.tex}
+\input{proteacover.tex}
+\input{proteaformula.tex}
+\input{proteafree.tex}
+\input{proteasplit.tex}
+\input{proteacenter.tex}
+\input{protearise.tex}
+\input{protealimit.tex}
+\input{proteaone.tex}
+\input{protealate.tex}
+\input{proteashift.tex}
+\input{proteaoriented.tex}
+\input{proteastar.tex}
+\input{proteacross.tex}
+\input{proteamean.tex}
+\input{proteasquare.tex}
+\input{proteacompare.tex}
+\input{proteapaired.tex}
+\input{proteatriangle.tex}
+\input{proteapair.tex}
+\input{proteathree.tex}
+\input{proteablank.tex}
+\input{proteaband.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CL\Alph{section}}
+\renewcommand{\theHsection}{extCL.\arabic{section}}
+\input{proteasimple.tex}
+\input{proteabound.tex}
+\input{proteacouple.tex}
+\input{proteatriple.tex}
+\input{proteafinal.tex}
+\input{proteaall.tex}
+\input{proteamain.tex}
 \input{verification.tex}
 \end{document}

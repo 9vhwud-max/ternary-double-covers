@@ -2379,10 +2379,86 @@ import Ternary.PoppySplitOpposite
 import Ternary.PoppyShiftRecurrence
 import Ternary.PoppyTwistWidth
 import Ternary.PoppyBlankPure
+import Ternary.ProteaPowersDecrease
+import Ternary.ProteaChargesSingle
+import Ternary.ProteaProductBlank
+import Ternary.ProteaExpandTail
+import Ternary.ProteaAloneFactor
+import Ternary.ProteaAwayUnmarked
+import Ternary.ProteaSumLength
+import Ternary.ProteaInsidePowers
+import Ternary.ProteaDifferenceTotal
+import Ternary.ProteaCoverShifted
+import Ternary.ProteaFormulaCenter
+import Ternary.ProteaFreeIdentity
+import Ternary.ProteaSplitActive
+import Ternary.ProteaCenterFirst
+import Ternary.ProteaRiseBoth
+import Ternary.ProteaLimitBound
+import Ternary.ProteaOneUnused
+import Ternary.ProteaLateActual
+import Ternary.ProteaShiftSecond
+import Ternary.ProteaOrientedTransfer
+import Ternary.ProteaStarVolume
+import Ternary.ProteaCrossSquare
+import Ternary.ProteaMeanCeiling
+import Ternary.ProteaSquareJoint
+import Ternary.ProteaCompareActual
+import Ternary.ProteaPairedOpen
+import Ternary.ProteaTriangleTriple
+import Ternary.ProteaPairExpansion
+import Ternary.ProteaThreeExpansion
+import Ternary.ProteaBlankFactor
+import Ternary.ProteaBandCycle
+import Ternary.ProteaSimpleSingleEdge
+import Ternary.ProteaBoundPayment
+import Ternary.ProteaCouplePermutation
+import Ternary.ProteaTripleReturn
+import Ternary.ProteaFinalBudget
+import Ternary.ProteaAllZero
+import Ternary.ProteaMainSharp
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.ProteaMain.equality`: an exponential bound for every rational tilt on the crossing expansion
+* `Ternary.ProteaAll.zero`: capping the product without a doubling on the crossing expansion
+* `Ternary.ProteaFinal.budget`: a recurrence with nonnegative weights on the crossing expansion
+* `Ternary.ProteaTriple.doubled`: all samples with a doubling on the crossing expansion
+* `Ternary.ProteaCouple.exception`: both crossing exceptions on the crossing expansion
+* `Ternary.ProteaBound.payment`: three charges in one model on the crossing expansion
+* `Ternary.ProteaSimple.two_arms`: the exceptional pair on the crossing expansion
+* `Ternary.ProteaBand.cycle`: paying three pairs simultaneously on the crossing expansion
+* `Ternary.ProteaBlank.contract`: an upper bound through a blank suffix on the crossing expansion
+* `Ternary.ProteaThree.three_value`: the three-record expansion on the crossing expansion
+* `Ternary.ProteaPair.pair_value`: the two-record expansion on the crossing expansion
+* `Ternary.ProteaTriangle.triple_price`: cancellation of the triple toggle on the crossing expansion
+* `Ternary.ProteaPaired.one`: the terminal multiplier on the crossing expansion
+* `Ternary.ProteaCompare.pay`: the crossing payment inequality on the crossing expansion
+* `Ternary.ProteaSquare.joint`: a square bound with no roots on the crossing expansion
+* `Ternary.ProteaMean.ceiling`: the first pair ceiling on the crossing expansion
+* `Ternary.ProteaCross.cross_lower`: a common benchmark for prices on the crossing expansion
+* `Ternary.ProteaStar.volume_bound`: every fan is bounded on a four-position fan
+* `Ternary.ProteaOriented.transfer`: removing the record order on a four-position fan
+* `Ternary.ProteaShift.complete`: the central upper bound on a four-position fan
+* `Ternary.ProteaLate.free`: the disjoint upper bound on a four-position fan
+* `Ternary.ProteaOne.unused`: one possible deficit after the central change on a four-position fan
+* `Ternary.ProteaLimit.bound`: bounding the signed product on a four-position fan
+* `Ternary.ProteaRise.either`: one possible unpaid factor on a four-position fan
+* `Ternary.ProteaCenter.paid`: a paid factor on a four-position fan
+* `Ternary.ProteaSplit.active_sum`: the oriented fan identity on a four-position fan
+* `Ternary.ProteaFree.identity`: complementing a centre in the exponent on a four-position fan
+* `Ternary.ProteaFormula.centered`: removing a central arm on a four-position fan
+* `Ternary.ProteaCover.shifted`: restoring the pivot on disjoint arms on a four-position fan
+* `Ternary.ProteaDifference.marked`: the containing-mark formula on a four-position fan
+* `Ternary.ProteaInside.common`: removing an arm without dividing by the parameter on a four-position fan
+* `Ternary.ProteaSum.shrink`: starting inside all arms on a four-position fan
+* `Ternary.ProteaAway.unmarked`: the disjoint external mark on a four-position fan
+* `Ternary.ProteaAlone.factor_out`: starting outside all arms on a four-position fan
+* `Ternary.ProteaExpand.disjoint`: the disjoint suffix on a four-position fan
+* `Ternary.ProteaProduct.blanks`: two attenuation factors on a four-position fan
+* `Ternary.ProteaCharges.right`: two products on disjoint arms on a four-position fan
+* `Ternary.ProteaPowers.save`: unit-interval arithmetic on a four-position fan
 * `Ternary.PoppyBlank.pure`: removing every blank arm on a signed triangle
 * `Ternary.PoppyTwist.blank`: a symmetric price and a blank arm on a signed triangle
 * `Ternary.PoppyShift.next`: a shifted evaluation on a signed triangle

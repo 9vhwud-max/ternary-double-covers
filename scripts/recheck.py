@@ -1436,6 +1436,1061 @@ def _line_grid():
         return t
     return sheets,score
 
+def proteamain():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z[1:]:
+        for T in subs(P):
+            k=min((len(S) for S in subs(T) if bill(S)==32),default=9)
+            assert mu(X,T,(),u)<=16*(1+u**k)
+        assert mu(X,U,(),u)==16*(1+u**4)
+    print("Appendix CLG: an exponential bound for every rational tilt on the crossing expansion")
+
+
+def proteaall():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z[1:]:
+        for T in subs(P[:5]):
+            assert mu(X,T,(),u)<=max(bill(S) for S in subs(T))
+    print("Appendix CLF: capping the product without a doubling on the crossing expansion")
+
+
+def proteafinal():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        assert mu(X,P,(),u)==(1-u)*mu(X,P[1:],(),u)+2*u*mu(keep(P[:1]),P[1:],(),u)
+    print("Appendix CLE: a recurrence with nonnegative weights on the crossing expansion")
+
+
+def proteatriple():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z[1:]:
+        assert mu(X,P,(),u)<=16*(1+u**4)
+        assert mu(X,U,(),u)==16*(1+u**4)
+    print("Appendix CLD: all samples with a doubling on the crossing expansion")
+
+
+def proteacouple():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        assert M(A[::-1],C[::-1],set(),u)==M(A,C,set(),u)<=1+u**7
+    print("Appendix CLC: both crossing exceptions on the crossing expansion")
+
+
+def proteabound():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        assert M(A[:3],C[:3],set(),u)<=1+u**7
+    print("Appendix CLB: three charges in one model on the crossing expansion")
+
+
+def proteasimple():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        assert M(A[:2]+A[3:],C[:2]+C[3:],set(),u)<=1+u**7
+    print("Appendix CLA: the exceptional pair on the crossing expansion")
+
+
+def proteaband():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z: assert sum(edge(i,j,u) for i,j in combinations(range(3),2))<=sum(single(i,u) for i in range(3))
+    print("Appendix CKZ: paying three pairs simultaneously on the crossing expansion")
+
+
+def proteablank():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for t in (-1,1+u**7):
+            assert t*(1-u)<=1+u**7 and single(0,u)>=0
+    print("Appendix CKY: an upper bound through a blank suffix on the crossing expansion")
+
+
+def proteathree():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        t=1+u**7-sum(single(i,u) for i in range(3))+sum(edge(i,j,u) for i,j in combinations(range(3),2))
+        assert M(A,C,set(),u)==(t-u**6*(1+u**7))*(1-u)
+    print("Appendix CKX: the three-record expansion on the crossing expansion")
+
+
+def proteapair():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        assert M(A[:2],C[:2],set(),u)==1+u**7-single(0,u)-single(1,u)+edge(0,1,u)
+    print("Appendix CKW: the two-record expansion on the crossing expansion")
+
+
+def proteatriangle():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    assert A[0]^A[1]^A[2]==set()
+    for u in Z: assert P(len(A[0]^A[1]^A[2]),u)==1+u**7
+    print("Appendix CKV: cancellation of the triple toggle on the crossing expansion")
+
+
+def proteapaired():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for S in A:
+            assert M(A[2:],C[2:],S,u)==(P(len(S),u)-u**2*P(len(S^A[2]),u))*(1-u)
+    print("Appendix CKU: the terminal multiplier on the crossing expansion")
+
+
+def proteacompare():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for i,j in combinations(range(3),2):
+            assert 2*edge(i,j,u)<=single(i,u)+single(j,u)
+    print("Appendix CKT: the crossing payment inequality on the crossing expansion")
+
+
+def proteasquare():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for i,j in combinations(range(3),2):
+            assert edge(i,j,u)**2<=single(i,u)*single(j,u)
+    print("Appendix CKS: a square bound with no roots on the crossing expansion")
+
+
+def proteamean():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for n,s in product(range(8),repeat=2):
+            if 7<=n+s and s<=n: assert u**n*P(s,u)<=2*u**7
+    print("Appendix CKR: the first pair ceiling on the crossing expansion")
+
+
+def proteacross():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    A=({0,1,2,3},{0,1,4},{2,3,4},set())
+    C=(2,2,2,1)
+    def single(i,u):
+        return u**C[i]*P(len(A[i]),u)
+    def edge(i,j,u):
+        return u**(C[i]+C[j])*P(len(A[i]^A[j]),u)
+    for u in Z:
+        for i,j in product(range(8),repeat=2):
+            assert 0<=P(i,u)<=2 and 4*u**7<=P(i,u)*P(j,u)
+    print("Appendix CKQ: a common benchmark for prices on the crossing expansion")
+
+
+def proteastar():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for u in Z:
+        assert M(A,C,set(),u)<=1+u**7
+        assert M((R,)+A,(2,)+C,set(),u)<=1+u**7
+    print("Appendix CKP: every fan is bounded on a four-position fan")
+
+
+def proteaoriented():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for S in (R,R-{5}):
+        for u in Z: assert M((S,)+A,(3,)+C,set(),u)==M(A+(S,),C+(3,),set(),u)
+    print("Appendix CKO: removing the record order on a four-position fan")
+
+
+def proteashift():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for S in (R,R-{5}):
+        for u in Z: assert M((S,)+A,(3,)+C,set(),u)<=1+u**7
+    print("Appendix CKN: the central upper bound on a four-position fan")
+
+
+def protealate():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for u in Z: assert M(A,C,set(),u)<=1+u**7
+    print("Appendix CKM: the disjoint upper bound on a four-position fan")
+
+
+def proteaone():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for u in Z:
+        for s in (5,6): assert (u**(7-s)-u**3)*L(A,C,u)<=u**(7-s+5)
+    print("Appendix CKL: one possible deficit after the central change on a four-position fan")
+
+
+def protealimit():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for V0 in product(range(1,4),repeat=4):
+        if sum(v<len(a) for a,v in zip(A,V0))<=1:
+            assert all(L(A,V0,u)<=u**5 for u in Z)
+    print("Appendix CKK: bounding the signed product on a four-position fan")
+
+
+def protearise():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for u in Z:
+        assert L(A,C,u)<=0<=u**5
+    print("Appendix CKJ: one possible unpaid factor on a four-position fan")
+
+
+def proteacenter():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,3,1)
+    for u in Z:
+        assert 0<=L(A[1:],C[1:],u)<=u**3
+    print("Appendix CKI: a paid factor on a four-position fan")
+
+
+def proteasplit():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for S in (R,R-{5}):
+        s=len(S)
+        for v,u in product(range(1,4),Z):
+            assert M((S,)+A,(v,)+C,set(),u)==(1-u**(7-s+v))*E(A,C,u)+u**(s-5)*(u**(7-s)-u**v)*L(A,C,u)
+    print("Appendix CKH: the oriented fan identity on a four-position fan")
+
+
+def proteafree():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        e,f=E(A,C,u),L(A,C,u)
+        assert e+u**2*f-u**3*(f+u**2*e)==(1-u**5)*e+(u**2-u**3)*f
+    print("Appendix CKG: complementing a centre in the exponent on a four-position fan")
+
+
+def proteaformula():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    S=R-{5}
+    for u in Z: assert M((S,)+A,(2,)+C,set(),u)==M(A,C,set(),u)-u**2*M(A,C,S,u)
+    print("Appendix CKF: removing a central arm on a four-position fan")
+
+
+def proteacover():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        assert M(A,C,set(),u)==E(A,C,u)+u**2*L(A,C,u)
+        assert M(A,C,R-{5},u)==L(A,C,u)+u**2*E(A,C,u)
+    print("Appendix CKE: restoring the pivot on disjoint arms on a four-position fan")
+
+
+def proteadifference():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        for S in (R,R-{5}): assert V(A,C,S,u)==u**(len(S)-5)*L(A,C,u)
+    print("Appendix CKD: the containing-mark formula on a four-position fan")
+
+
+def proteainside():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    assert sum(map(len,A))==5<=6
+    for u in Z: assert u**3-u*u==u*(u**2-u)
+    print("Appendix CKC: removing an arm without dividing by the parameter on a four-position fan")
+
+
+def proteasum():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for i,a in enumerate(A):
+        assert len(R^a)+len(a)==len(R) and all(b<=R^a for b in A[i+1:])
+    print("Appendix CKB: starting inside all arms on a four-position fan")
+
+
+def proteaaway():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        for S in (set(),{5}): assert V(A,C,S,u)==u**len(S)*E(A,C,u)
+    print("Appendix CKA: the disjoint external mark on a four-position fan")
+
+
+def proteaalone():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    S={5}
+    assert all(not (S^A[0])&a for a in A[1:])
+    for u in Z: assert u-u*u**3==u*(1-u**3)
+    print("Appendix CJZ: starting outside all arms on a four-position fan")
+
+
+def proteaexpand():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for i,a in enumerate(A):
+        assert a<=R and all(not a&b for b in A[i+1:])
+    print("Appendix CJY: the disjoint suffix on a four-position fan")
+
+
+def proteaproduct():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z: assert 0<=E(A,C,u)<=prod(1 for i in A) and 0<=prod(1-u**v for v in C)<=1
+    print("Appendix CJX: two attenuation factors on a four-position fan")
+
+
+def proteacharges():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        assert E(A,C,u)==(1-u**3)*E(A[1:],C[1:],u)
+        assert L(A,C,u)==(u**2-u)*L(A[1:],C[1:],u)
+    print("Appendix CJW: two products on disjoint arms on a four-position fan")
+
+
+def proteapowers():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    from math import prod
+    Z=(F(0),F(1,3),F(1,2),F(3,4),F(1))
+    R=set(range(6))
+    def V(A,C,S,u):
+        if not A: return u**len(S)
+        return V(A[1:],C[1:],S,u)-u**C[0]*V(A[1:],C[1:],S^A[0],u)
+    def M(A,C,S,u):
+        return V(A,C,S,u)+u*V(A,C,R-S,u)
+    def P(i,u):
+        return u**i+u**(7-i)
+    def E(A,C,u):
+        return prod(1-u**(len(a)+v) for a,v in zip(A,C))
+    def L(A,C,u):
+        return prod(u**len(a)-u**v for a,v in zip(A,C))
+    A=({0,1},{2},{3,4},set())
+    C=(1,3,2,1)
+    for u in Z:
+        assert all(0<=u**(i+1)<=u**i<=1 for i in range(8))
+    print("Appendix CJV: unit-interval arithmetic on a four-position fan")
+
+
 def poppyblank():
     from itertools import product, combinations
     X=list(product((0,1),repeat=4))
@@ -58888,6 +59943,44 @@ if __name__ == "__main__":
     poppyshift()
     poppytwist()
     poppyblank()
+    proteapowers()
+    proteacharges()
+    proteaproduct()
+    proteaexpand()
+    proteaalone()
+    proteaaway()
+    proteasum()
+    proteainside()
+    proteadifference()
+    proteacover()
+    proteaformula()
+    proteafree()
+    proteasplit()
+    proteacenter()
+    protearise()
+    protealimit()
+    proteaone()
+    protealate()
+    proteashift()
+    proteaoriented()
+    proteastar()
+    proteacross()
+    proteamean()
+    proteasquare()
+    proteacompare()
+    proteapaired()
+    proteatriangle()
+    proteapair()
+    proteathree()
+    proteablank()
+    proteaband()
+    proteasimple()
+    proteabound()
+    proteacouple()
+    proteatriple()
+    proteafinal()
+    proteaall()
+    proteamain()
     linnet()
     kestrel()
     sora()

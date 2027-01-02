@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[截顶整除样本的锐指数界](Ternary/ProteaMainPower.lean)**：若每个选位 $S$ 的 $2^{|S|}|X[S]|/|X|$ 都在 $\{0,1,2\}$ 中，且取到 2 时 $|S|\ge k$，则对任何有理 $0\le z\le1$，总有 $|X|^{-1}\sum_X\prod_i(1+z\chi_i)\le1+z^k$。[单枢轴取等](Ternary/ProteaMainSharp.lean)。[扇形](Ternary/ProteaStarBound.lean)至多一个负因子；[交叉对费用](Ternary/ProteaCompareActual.lean)各由两端的半份费用吸收，[三角形末项](Ternary/ProteaThreeExpansion.lean)非正。不假定所有三元双覆盖都能归约到此类样本。
+
 **[一次消去全部外部自由位](Ternary/PoppyPivotRealized.lean)**：令 $\chi_i$ 在测试通过时为 $1$，否则为 $-1$。对有倍增的截顶整除样本，$|X|^{-1}\sum_X\prod_i(1+z\chi_i)$ 对每个有理 $z$ 都等于 $L_D(\varnothing)+zL_D(R)$，其中 $L_\varnothing(S)=z^{|S|}$，[加入第 $i$ 个记录](Ternary/PoppyNextValue.lean)只需减去 $z^{v_i}L_D(S\mathbin{\triangle}A_i)$。[符号矩归纳](Ternary/PoppyAverageInduction.lean)直接在原样本成立，不假设各个剩余测试独立。
 
 **[内臂分类与成对费用](Ternary/PetuniaGeneralFull.lean)**：在最短倍增的 $h$ 个位置上，所有内臂至多反向一个就能两两不交，例外只有[两条交叉臂或三臂三角形](Ternary/PetuniaAlternativesActual.lean)，空臂可保留。令 $v_i$ 为外腿长加一，$s$ 为两臂对称差大小。对每个交叉对，用两个实际行分别支撑两条奇偶关系，得到[同时成立的界](Ternary/PetuniaMainJoint.lean) $h-s\le v_i+v_j$ 与 $s\le v_i+v_j$。扇形中[至多一臂](Ternary/PetuniaStarOriented.lean)的定向长度超过其 $v_i$。
@@ -221,6 +223,158 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 任意有理权的指数界（[附录 CLG](paper/proteamain.tex)）
+
+用[指数上界](Ternary/ProteaMainPower.lean)证明[单枢轴恒等式](Ternary/ProteaMainSharp.lean)。
+
+## 无倍增的乘积上限（[附录 CLF](paper/proteaall.tex)）
+
+用[一般上限不等式](Ternary/ProteaAllCap.lean)证明[无倍增情形](Ternary/ProteaAllZero.lean)。
+
+## 非负权递推（[附录 CLE](paper/proteafinal.tex)）
+
+用[双分支递推](Ternary/ProteaFinalBranch.lean)证明[保留共同上限](Ternary/ProteaFinalBudget.lean)。
+
+## 所有出现倍增的样本（[附录 CLD](paper/proteatriple.tex)）
+
+用[所有分类的估计](Ternary/ProteaTripleBoth.lean)证明[给定延迟](Ternary/ProteaTripleReturn.lean)。
+
+## 两种交叉例外（[附录 CLC](paper/proteacouple.tex)）
+
+用[三记录界](Ternary/ProteaCoupleThreeArms.lean)证明[恢复原序的两类例外](Ternary/ProteaCouplePermutation.lean)。
+
+## 同模型的三项费用（[附录 CLB](paper/proteabound.tex)）
+
+用[同一模型的三条约束](Ternary/ProteaBoundThree.lean)证明[带符号的完整支付](Ternary/ProteaBoundPayment.lean)。
+
+## 双臂例外（[附录 CLA](paper/proteasimple.tex)）
+
+用[首对数据](Ternary/ProteaSimpleCollect.lean)证明[完整双臂界](Ternary/ProteaSimpleSingleEdge.lean)。
+
+## 同时支付三对（[附录 CKZ](paper/proteaband.tex)）
+
+用[单边支付](Ternary/ProteaBandPair.lean)证明[三边同时支付](Ternary/ProteaBandCycle.lean)。
+
+## 带空臂后缀的上界（[附录 CKY](paper/proteablank.tex)）
+
+用[价格非负](Ternary/ProteaBlankTop.lean)证明[公因子收缩](Ternary/ProteaBlankFactor.lean)。
+
+## 三记录展开（[附录 CKX](paper/proteathree.tex)）
+
+用[双记录平移](Ternary/ProteaThreeShift.lean)证明[三角形展开](Ternary/ProteaThreeExpansion.lean)。
+
+## 双记录展开（[附录 CKW](paper/proteapair.tex)）
+
+用[单记录前缀](Ternary/ProteaPairSingle.lean)证明[双记录公式](Ternary/ProteaPairExpansion.lean)。
+
+## 三次翻转抵消（[附录 CKV](paper/proteatriangle.tex)）
+
+用[实际异或臂](Ternary/ProteaTriangleXor.lean)证明[末项对称价格](Ternary/ProteaTriangleTriple.lean)。
+
+## 末端乘子（[附录 CKU](paper/proteapaired.tex)）
+
+用[末尾空臂因子](Ternary/ProteaPairedBase.lean)证明[再添一条记录](Ternary/ProteaPairedOpen.lean)。
+
+## 交叉支付不等式（[附录 CKT](paper/proteacompare.tex)）
+
+用[数值不等式](Ternary/ProteaCompareNumbers.lean)证明[真实交叉对费用](Ternary/ProteaCompareActual.lean)。
+
+## 不取根的平方估计（[附录 CKS](paper/proteasquare.tex)）
+
+用[两个上界](Ternary/ProteaSquareLimit.lean)证明[乘积比较](Ternary/ProteaSquareJoint.lean)。
+
+## 第一个成对上限（[附录 CKR](paper/proteamean.tex)）
+
+用[均值比较](Ternary/ProteaMeanCompare.lean)证明[成对上限](Ternary/ProteaMeanCeiling.lean)。
+
+## 共同的价格基准（[附录 CKQ](paper/proteacross.tex)）
+
+用[对称价格范围](Ternary/ProteaCrossPrice.lean)证明[共同乘积下界](Ternary/ProteaCrossSquare.lean)。
+
+## 所有扇形的上界（[附录 CKP](paper/proteastar.tex)）
+
+用[两类扇形](Ternary/ProteaStarBound.lean)证明[实际乘积界](Ternary/ProteaStarVolume.lean)。
+
+## 消去记录顺序（[附录 CKO](paper/proteaoriented.tex)）
+
+用[共同总和](Ternary/ProteaOrientedMove.lean)证明[转回原序](Ternary/ProteaOrientedTransfer.lean)。
+
+## 中心情形上界（[附录 CKN](paper/proteashift.tex)）
+
+用[中心第一项](Ternary/ProteaShiftFirst.lean)证明[完整中心估计](Ternary/ProteaShiftSecond.lean)。
+
+## 互斥情形上界（[附录 CKM](paper/protealate.tex)）
+
+用[互斥乘积界](Ternary/ProteaLateBound.lean)证明[实际模型的支付条件](Ternary/ProteaLateActual.lean)。
+
+## 中心变换后的单亏损（[附录 CKL](paper/proteaone.tex)）
+
+用[定向费用](Ternary/ProteaOneOriented.lean)证明[未用的幂](Ternary/ProteaOneUnused.lean)。
+
+## 带符号乘积的上界（[附录 CKK](paper/protealimit.tex)）
+
+用[后缀符号](Ternary/ProteaLimitSignControl.lean)证明[单亏损乘积界](Ternary/ProteaLimitBound.lean)。
+
+## 允许一个未付因子（[附录 CKJ](paper/protearise.tex)）
+
+用[未付情形](Ternary/ProteaRiseOther.lean)证明[二择一条件](Ternary/ProteaRiseBoth.lean)。
+
+## 已付因子（[附录 CKI](paper/proteacenter.tex)）
+
+用[全支付的非负性](Ternary/ProteaCenterPositive.lean)证明[已付因子上界](Ternary/ProteaCenterFirst.lean)。
+
+## 定向扇形恒等式（[附录 CKH](paper/proteasplit.tex)）
+
+用[中心乘积公式](Ternary/ProteaSplitProduct.lean)证明[共同长度预算](Ternary/ProteaSplitActive.lean)。
+
+## 中心取补的指数（[附录 CKG](paper/proteafree.tex)）
+
+用[整数指数拆分](Ternary/ProteaFreeIndices.lean)证明[两项重排](Ternary/ProteaFreeIdentity.lean)。
+
+## 移去中心臂（[附录 CKF](paper/proteaformula.tex)）
+
+用[首项平移](Ternary/ProteaFormulaParents.lean)证明[包含余臂的中心](Ternary/ProteaFormulaCenter.lean)。
+
+## 互斥族放回枢轴（[附录 CKE](paper/proteacover.tex)）
+
+用[互斥公式](Ternary/ProteaCoverUnshifted.lean)证明[平移公式](Ternary/ProteaCoverShifted.lean)。
+
+## 包含所有臂的标记公式（[附录 CKD](paper/proteadifference.tex)）
+
+用[带符号乘积](Ternary/ProteaDifferenceSigned.lean)证明[全标记特例](Ternary/ProteaDifferenceTotal.lean)。
+
+## 无需除以参数（[附录 CKC](paper/proteainside.tex)）
+
+用[总长上界](Ternary/ProteaInsideSize.lean)证明[不除以参数的分解](Ternary/ProteaInsidePowers.lean)。
+
+## 从包含所有臂的标记开始（[附录 CKB](paper/proteasum.tex)）
+
+用[删除后仍包含](Ternary/ProteaSumCover.lean)证明[剩余长度](Ternary/ProteaSumLength.lean)。
+
+## 互斥族的外部标记（[附录 CKA](paper/proteaaway.tex)）
+
+用[臂外标记](Ternary/ProteaAwayOutside.lean)证明[空标记公式](Ternary/ProteaAwayUnmarked.lean)。
+
+## 从臂外开始（[附录 CJZ](paper/proteaalone.tex)）
+
+用[保持避开](Ternary/ProteaAloneClear.lean)证明[外部因式分解](Ternary/ProteaAloneFactor.lean)。
+
+## 互斥后缀（[附录 CJY](paper/proteaexpand.tex)）
+
+用[基子列](Ternary/ProteaExpandFree.lean)证明[尾部互斥](Ternary/ProteaExpandTail.lean)。
+
+## 两个衰减因子（[附录 CJX](paper/proteaproduct.tex)）
+
+用[第一乘积收缩](Ternary/ProteaProductEarly.lean)证明[空臂收缩](Ternary/ProteaProductBlank.lean)。
+
+## 互斥臂的两个乘积（[附录 CJW](paper/proteacharges.tex)）
+
+用[两项有限乘积](Ternary/ProteaChargesLists.lean)证明[首因子分离](Ternary/ProteaChargesSingle.lean)。
+
+## 单位区间运算（[附录 CJV](paper/proteapowers.tex)）
+
+用[单位区间乘积](Ternary/ProteaPowersUnit.lean)证明[幂次单调](Ternary/ProteaPowersDecrease.lean)。
 
 ## 消去所有空臂（[附录 CJU](paper/poppyblank.tex)）
 
@@ -10595,7 +10749,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24391 个声明的公理依赖。20000 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1873 个仅用 `propext`，30 个仅用 `Quot.sound`，923 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24481 个声明的公理依赖。20084 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1874 个仅用 `propext`，30 个仅用 `Quot.sound`，928 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10622,6 +10776,82 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CLG](paper/proteamain.tex) uses [the exponential bound](Ternary/ProteaMainPower.lean) to establish [the one-pivot identity](Ternary/ProteaMainSharp.lean).
+
+[Appendix CLF](paper/proteaall.tex) uses [the unrestricted cap inequality](Ternary/ProteaAllCap.lean) to establish [the no-doubling case](Ternary/ProteaAllZero.lean).
+
+[Appendix CLE](paper/proteafinal.tex) uses [the two-branch recurrence](Ternary/ProteaFinalBranch.lean) to establish [preservation of a common cap](Ternary/ProteaFinalBudget.lean).
+
+[Appendix CLD](paper/proteatriple.tex) uses [the bound on every classified family](Ternary/ProteaTripleBoth.lean) to establish [the given delay](Ternary/ProteaTripleReturn.lean).
+
+[Appendix CLC](paper/proteacouple.tex) uses [the three-record bound](Ternary/ProteaCoupleThreeArms.lean) to establish [the two exceptions in original order](Ternary/ProteaCouplePermutation.lean).
+
+[Appendix CLB](paper/proteabound.tex) uses [the three constraints in a common model](Ternary/ProteaBoundThree.lean) to establish [the complete signed payment](Ternary/ProteaBoundPayment.lean).
+
+[Appendix CLA](paper/proteasimple.tex) uses [the leading pair data](Ternary/ProteaSimpleCollect.lean) to establish [the complete pair bound](Ternary/ProteaSimpleSingleEdge.lean).
+
+[Appendix CKZ](paper/proteaband.tex) uses [one edge payment](Ternary/ProteaBandPair.lean) to establish [payment for all three edges](Ternary/ProteaBandCycle.lean).
+
+[Appendix CKY](paper/proteablank.tex) uses [nonnegative prices](Ternary/ProteaBlankTop.lean) to establish [a safe common contraction](Ternary/ProteaBlankFactor.lean).
+
+[Appendix CKX](paper/proteathree.tex) uses [the two-record shift](Ternary/ProteaThreeShift.lean) to establish [the full triangle expansion](Ternary/ProteaThreeExpansion.lean).
+
+[Appendix CKW](paper/proteapair.tex) uses [one leading record](Ternary/ProteaPairSingle.lean) to establish [the two-record formula](Ternary/ProteaPairExpansion.lean).
+
+[Appendix CKV](paper/proteatriangle.tex) uses [the actual exclusive-or arm](Ternary/ProteaTriangleXor.lean) to establish [the last symmetric price](Ternary/ProteaTriangleTriple.lean).
+
+[Appendix CKU](paper/proteapaired.tex) uses [the last blank factor](Ternary/ProteaPairedBase.lean) to establish [one additional record](Ternary/ProteaPairedOpen.lean).
+
+[Appendix CKT](paper/proteacompare.tex) uses [the numerical inequality](Ternary/ProteaCompareNumbers.lean) to establish [the actual crossing charge](Ternary/ProteaCompareActual.lean).
+
+[Appendix CKS](paper/proteasquare.tex) uses [two upper bounds](Ternary/ProteaSquareLimit.lean) to establish [the product comparison](Ternary/ProteaSquareJoint.lean).
+
+[Appendix CKR](paper/proteamean.tex) uses [the mean comparison](Ternary/ProteaMeanCompare.lean) to establish [the common pair ceiling](Ternary/ProteaMeanCeiling.lean).
+
+[Appendix CKQ](paper/proteacross.tex) uses [the symmetric price range](Ternary/ProteaCrossPrice.lean) to establish [a common lower product](Ternary/ProteaCrossSquare.lean).
+
+[Appendix CKP](paper/proteastar.tex) uses [the two fan cases](Ternary/ProteaStarBound.lean) to establish [the original product bound](Ternary/ProteaStarVolume.lean).
+
+[Appendix CKO](paper/proteaoriented.tex) uses [the common row sum](Ternary/ProteaOrientedMove.lean) to establish [transfer back to the old order](Ternary/ProteaOrientedTransfer.lean).
+
+[Appendix CKN](paper/proteashift.tex) uses [the first central contribution](Ternary/ProteaShiftFirst.lean) to establish [the full central estimate](Ternary/ProteaShiftSecond.lean).
+
+[Appendix CKM](paper/protealate.tex) uses [the disjoint product bound](Ternary/ProteaLateBound.lean) to establish [the actual payment hypotheses](Ternary/ProteaLateActual.lean).
+
+[Appendix CKL](paper/proteaone.tex) uses [the oriented price](Ternary/ProteaOneOriented.lean) to establish [the unused power](Ternary/ProteaOneUnused.lean).
+
+[Appendix CKK](paper/protealimit.tex) uses [the sign of the suffix](Ternary/ProteaLimitSignControl.lean) to establish [the one-deficit product estimate](Ternary/ProteaLimitBound.lean).
+
+[Appendix CKJ](paper/protearise.tex) uses [the unpaid case](Ternary/ProteaRiseOther.lean) to establish [the two alternatives](Ternary/ProteaRiseBoth.lean).
+
+[Appendix CKI](paper/proteacenter.tex) uses [positivity under full payment](Ternary/ProteaCenterPositive.lean) to establish [the upper estimate with a paid factor](Ternary/ProteaCenterFirst.lean).
+
+[Appendix CKH](paper/proteasplit.tex) uses [the central product identity](Ternary/ProteaSplitProduct.lean) to establish [the common size budget](Ternary/ProteaSplitActive.lean).
+
+[Appendix CKG](paper/proteafree.tex) uses [splitting integer exponents](Ternary/ProteaFreeIndices.lean) to establish [the two-term rearrangement](Ternary/ProteaFreeIdentity.lean).
+
+[Appendix CKF](paper/proteaformula.tex) uses [the leading shift](Ternary/ProteaFormulaParents.lean) to establish [the containing centre](Ternary/ProteaFormulaCenter.lean).
+
+[Appendix CKE](paper/proteacover.tex) uses [the disjoint evaluation](Ternary/ProteaCoverUnshifted.lean) to establish [the shifted evaluation](Ternary/ProteaCoverShifted.lean).
+
+[Appendix CKD](paper/proteadifference.tex) uses [the signed product identity](Ternary/ProteaDifferenceSigned.lean) to establish [its full-mark specialization](Ternary/ProteaDifferenceTotal.lean).
+
+[Appendix CKC](paper/proteainside.tex) uses [the total size bound](Ternary/ProteaInsideSize.lean) to establish [a division-free factorization](Ternary/ProteaInsidePowers.lean).
+
+[Appendix CKB](paper/proteasum.tex) uses [containment after deletion](Ternary/ProteaSumCover.lean) to establish [the exact remaining length](Ternary/ProteaSumLength.lean).
+
+[Appendix CKA](paper/proteaaway.tex) uses [a disjoint mark](Ternary/ProteaAwayOutside.lean) to establish [the unmarked identity](Ternary/ProteaAwayUnmarked.lean).
+
+[Appendix CJZ](paper/proteaalone.tex) uses [preservation of avoidance](Ternary/ProteaAloneClear.lean) to establish [the exterior factorization](Ternary/ProteaAloneFactor.lean).
+
+[Appendix CJY](paper/proteaexpand.tex) uses [basis sublists](Ternary/ProteaExpandFree.lean) to establish [disjointness in the suffix](Ternary/ProteaExpandTail.lean).
+
+[Appendix CJX](paper/proteaproduct.tex) uses [the first contraction](Ternary/ProteaProductEarly.lean) to establish [the blank-arm contraction](Ternary/ProteaProductBlank.lean).
+
+[Appendix CJW](paper/proteacharges.tex) uses [the two finite products](Ternary/ProteaChargesLists.lean) to establish [their leading factors](Ternary/ProteaChargesSingle.lean).
+
+[Appendix CJV](paper/proteapowers.tex) uses [unit interval products](Ternary/ProteaPowersUnit.lean) to establish [decreasing powers](Ternary/ProteaPowersDecrease.lean).
 
 [Appendix CJU](paper/poppyblank.tex) uses [the common blank multiplier](Ternary/PoppyBlankAll.lean) to establish [the pure exterior case](Ternary/PoppyBlankPure.lean).
 
