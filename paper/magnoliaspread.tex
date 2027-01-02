@@ -1,0 +1,18 @@
+\section{Mark growth without a cap hypothesis}\label{app:magnoliaspread}
+
+\begin{lemma}\label{lem:magnoliaspread}
+Under the same length bound, if $d\ge\Lambda_b$ and
+$b\ge1$, some window has more than $b$ marks. Equivalently,
+a cover with at most $b$ marks everywhere in this range
+must satisfy $dm>a2^d$.
+\end{lemma}
+\begin{proof}
+If there were no such window then $T_b=0$.
+But $M>0$ since the cover is exact, contradicting
+Theorem~\ref{thm:magnoliacover}.
+\end{proof}
+
+For instance, with $a$ fixed and $d$ large, take
+$b=\lfloor(\log_2\log_c d)/10\rfloor$. This gives
+an explicit growing lower bound on the maximum rather
+than just divergence along a sequence.

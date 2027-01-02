@@ -1,0 +1,12 @@
+\section{Cost of rounding a positive cap}\label{app:magnoliapayment}
+
+\begin{lemma}\label{lem:magnoliapayment}
+For every integer $b\ge1$ there is an $r\ge1$
+with $b<2^r\le2b$.
+\end{lemma}
+\begin{proof}
+Induct on $b$ to place it in an interval
+$[2^k,2^{k+1})$. Passing to the next integer either
+preserves the interval or reaches its right endpoint.
+Use $r=k+1$.
+\end{proof}

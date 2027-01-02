@@ -2098,10 +2098,74 @@ import Ternary.LantanaAdjustScale
 import Ternary.LantanaFourTail
 import Ternary.LantanaEightTail
 import Ternary.LantanaTraceFourteen
+import Ternary.MagnoliaSizeRank
+import Ternary.MagnoliaHeightPower
+import Ternary.MagnoliaWeightsBase
+import Ternary.MagnoliaTariffPalette
+import Ternary.MagnoliaFeeExponential
+import Ternary.MagnoliaPairsTail
+import Ternary.MagnoliaShareScale
+import Ternary.MagnoliaInvoiceCollect
+import Ternary.MagnoliaLedgerEstimate
+import Ternary.MagnoliaSquareCompare
+import Ternary.MagnoliaMergePower
+import Ternary.MagnoliaTotalBoth
+import Ternary.MagnoliaMajorantBase
+import Ternary.MagnoliaStructureElimination
+import Ternary.MagnoliaSetupExact
+import Ternary.MagnoliaTicketCount
+import Ternary.MagnoliaPaymentRound
+import Ternary.MagnoliaBudgetRound
+import Ternary.MagnoliaCoverVolume
+import Ternary.MagnoliaSpreadMaximum
+import Ternary.MagnoliaTrunkWidth
+import Ternary.MagnoliaDensitiesAt
+import Ternary.MagnoliaIntervalTotal
+import Ternary.MagnoliaRoundingLocate
+import Ternary.MagnoliaCompactWindow
+import Ternary.MagnoliaBoundsBounded
+import Ternary.MagnoliaMaximumPeak
+import Ternary.MagnoliaSmallWitness
+import Ternary.MagnoliaGeneralSelect
+import Ternary.MagnoliaTailDyadic
+import Ternary.MagnoliaIndexOrder
+import Ternary.MagnoliaDepthSimultaneous
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.MagnoliaDepth.simultaneous`: disjoint bands and uniform frequency
+* `Ternary.MagnoliaIndex.starts`: growth without expanding towers
+* `Ternary.MagnoliaTail.dyadic_common`: dyadic simplification
+* `Ternary.MagnoliaGeneral.capture`: flat profiles saturate the scalar bound
+* `Ternary.MagnoliaSmall.witness`: positive level witness
+* `Ternary.MagnoliaMaximum.best_bill`: reserve versus peak mass
+* `Ternary.MagnoliaBounds.bounded`: retained mass across an even profile
+* `Ternary.MagnoliaCompact.window_pay`: all cases of the even payment
+* `Ternary.MagnoliaRounding.pinpoint`: even index assignment
+* `Ternary.MagnoliaInterval.common_cap`: triangular weights
+* `Ternary.MagnoliaDensities.at_le`: single payment
+* `Ternary.MagnoliaTrunk.edge`: band width
+* `Ternary.MagnoliaSpread.exceeds`: cap versus tail
+* `Ternary.MagnoliaCover.volume`: strict-tail payment
+* `Ternary.MagnoliaBudget.charge_le`: rounded dimension exponent
+* `Ternary.MagnoliaPayment.round`: rounding
+* `Ternary.MagnoliaTicket.tail_le`: strict tail comparison
+* `Ternary.MagnoliaSetup.dyadic`: two-term charge implication
+* `Ternary.MagnoliaStructure.eliminate`: absorption
+* `Ternary.MagnoliaMajorant.base_mono`: positive monotone budget
+* `Ternary.MagnoliaTotal.costs`: schedule exponent
+* `Ternary.MagnoliaMerge.compare`: boundary at each rank
+* `Ternary.MagnoliaSquare.normalized`: quadratic majorant
+* `Ternary.MagnoliaLedger.estimate`: threshold rather than rank
+* `Ternary.MagnoliaInvoice.collect`: two multipliers
+* `Ternary.MagnoliaShare.stamp_bound`: rule charge
+* `Ternary.MagnoliaPairs.tail_power`: common binary exponent
+* `Ternary.MagnoliaFee.linear_power`: collision summands
+* `Ternary.MagnoliaTariff.palette_fee`: common row and palette payment
+* `Ternary.MagnoliaWeights.weight_base`: switch weight
+* `Ternary.MagnoliaHeight.price_mul`: cost products
+* `Ternary.MagnoliaSize.size_bounds`: rank overhead
 * `Ternary.LantanaTrace.fourteen`: both vanishing-tail conditions
 * `Ternary.LantanaEight.eight_tail`: both the three-row degree and its coefficient decrease
 * `Ternary.LantanaFour.four_tail`: the sixteen-mark tail interpolation

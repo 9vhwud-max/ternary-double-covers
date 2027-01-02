@@ -1,0 +1,18 @@
+\section{Choosing an even band}\label{app:magnoliatrunk}
+
+A tail count does not specify the multiplicities of
+the windows it counts. We extract a single frequent
+even value. In the next estimates, $A$ can be
+\emph{any} integer budget with $M\le A T_b$; in
+particular one may use a stronger rule-specific cost
+when available.
+
+\begin{lemma}\label{lem:magnoliatrunk}
+Write $s=2\lfloor b/2\rfloor+1$ and
+$K=(A-s)_+$. Then $b\le s\le b+1$, $s$ is odd,
+and $A\le s+K$. In particular $s+1+2K\ge A+K+1$.
+\end{lemma}
+\begin{proof}
+Use the two possible remainders modulo two, then
+the definition of truncated subtraction.
+\end{proof}

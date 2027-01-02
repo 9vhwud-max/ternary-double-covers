@@ -1436,6 +1436,298 @@ def _line_grid():
         return t
     return sheets,score
 
+def magnoliadepth():
+    from itertools import product, combinations
+    for cuts in combinations(range(1,18),5):
+        spans=[set(range(x+1,y)) for x,y in zip(cuts,cuts[1:])]
+        assert all(not (a&b) for a,b in combinations(spans,2))
+    for a,s in product(range(30),repeat=2):
+        assert 4*a*max(0,a-s)<=(2*a)**2
+    print("Appendix CAF: disjoint bands and uniform frequency")
+
+
+def magnoliaindex():
+    from itertools import product, combinations
+    for b in range(45):
+        assert b<2**(10*b)
+    for x in range(100):
+        assert x<2**x
+    print("Appendix CAE: growth without expanding towers")
+
+
+def magnoliatail():
+    from itertools import product, combinations
+    for r in range(1,17):
+        b=2**r-1
+        assert 5*2**r<=10*b and 2*(b//2)+1==b
+    print("Appendix CAD: dyadic simplification")
+
+
+def magnoliageneral():
+    from itertools import product, combinations
+    for b,k in product(range(20),range(1,150)):
+        s=2*(b//2)+1
+        a=s+k
+        ns=list(range(s+1,2*a-s,2))
+        assert len(ns)==k and sum(ns)==a*k and max(ns)==2*a-s-1
+    print("Appendix CAC: flat profiles saturate the scalar bound")
+
+
+def magnoliasmall():
+    from itertools import product, combinations
+    for ns in product(range(0,14,2),repeat=4):
+        if not sum(ns):
+            continue
+        for b in range(7):
+            t=sum(n>b for n in ns)
+            if not t:
+                continue
+            a=(sum(ns)+t-1)//t
+            s=2*(b//2)+1
+            k=max(a-s,0)
+            assert any(t<=k*ns.count(s+1+2*i) for i in range(k))
+    print("Appendix CAB: positive level witness")
+
+
+def magnoliamaximum():
+    from itertools import product, combinations
+    for ns in product(range(0,12,2),repeat=3):
+        for b,a in product(range(4),range(12)):
+            t=sum(n>b for n in ns)
+            if sum(ns)>a*t:
+                continue
+            s=2*(b//2)+1
+            k=max(a-s,0)
+            p=s+2*k+1
+            h=max([0]+[ns.count(p-2*(i+1)) for i in range(k)])
+            r=sum(max(0,n-p*(n>b)) for n in ns)
+            assert (k+1)*t+r<=k*(k+1)*h
+    print("Appendix CAA: reserve versus peak mass")
+
+
+def magnoliabounds():
+    from itertools import product, combinations
+    for ns in product(range(0,14,2),repeat=3):
+        for b,k in product(range(5),repeat=2):
+            p=2*(b//2)+2+2*k
+            r=sum(max(0,n-p*(n>b)) for n in ns)
+            f=[ns.count(p-2*(i+1)) for i in range(k)]
+            assert p*sum(n>b for n in ns)+r<=sum(ns)+k*(k+1)*max([0]+f)
+    print("Appendix BZZ: retained mass across an even profile")
+
+
+def magnoliacompact():
+    from itertools import product, combinations
+    for b,k,n in product(range(19),range(15),range(0,65,2)):
+        s=2*(b//2)+1
+        p=s+1+2*k
+        charge=p*(n>b)
+        tri=sum(2*(i+1)*(n==p-2*(i+1)) for i in range(k))
+        assert charge+max(0,n-charge)==n+tri
+    print("Appendix BZY: all cases of the even payment")
+
+
+def magnoliarounding():
+    from itertools import product, combinations
+    for b,k in product(range(20),repeat=2):
+        s=2*(b//2)+1
+        p=s+1+2*k
+        v=[s+1+2*(k-1-i) for i in range(k)]
+        assert v==list(reversed([n for n in range(b+1,p) if n%2==0]))
+    print("Appendix BZX: even index assignment")
+
+
+def magnoliainterval():
+    from itertools import product, combinations
+    for k in range(18):
+        for h in range(20):
+            assert sum(2*(i+1)*h for i in range(k))==k*(k+1)*h
+    print("Appendix BZW: triangular weights")
+
+
+def magnoliadensities():
+    from itertools import product, combinations
+    for f in product(range(4),repeat=6):
+        v=[2*(i+1)*x for i,x in enumerate(f)]
+        assert max(v)<=sum(v)
+    print("Appendix BZV: single payment")
+
+
+def magnoliatrunk():
+    from itertools import product, combinations
+    for b,a in product(range(90),repeat=2):
+        s=2*(b//2)+1
+        k=max(0,a-s)
+        assert b<=s<=b+1 and s%2==1 and a+k+1<=s+1+2*k
+    print("Appendix BZU: band width")
+
+
+def magnoliaspread():
+    from itertools import product, combinations
+    for ns in product(range(0,12,2),repeat=4):
+        for b in range(1,12):
+            assert (sum(x>b for x in ns)==0)==(max(ns)<=b)
+    print("Appendix BZT: cap versus tail")
+
+
+def magnoliacover():
+    from itertools import product, combinations
+    for b in range(1,256):
+        r=b.bit_length()
+        for m in range(31):
+            h=sum(n>=2**r for n in range(m))
+            t=sum(n>b for n in range(m))
+            assert h<=t and 5*2**r<=10*b
+    print("Appendix BZS: strict-tail payment")
+
+
+def magnoliabudget():
+    from itertools import product, combinations
+    for b in range(1,1025):
+        r=b.bit_length()
+        assert 5*2**r<=10*b and 2**r>b
+    print("Appendix BZR: rounded dimension exponent")
+
+
+def magnoliapayment():
+    from itertools import product, combinations
+    for b in range(1,20000):
+        assert b<2**b.bit_length()<=2*b
+    print("Appendix BZQ: rounding")
+
+
+def magnoliaticket():
+    from itertools import product, combinations
+    for r in range(1,8):
+        for b in range(2**r):
+            assert all((n>=2**r)<=(n>b) for n in range(200))
+    print("Appendix BZP: strict tail comparison")
+
+
+def magnoliasetup():
+    from itertools import product, combinations
+    for p,j,t,u,m,h in product(range(1,5),repeat=6):
+        d=2*j*max(t,u)
+        if 5**p*d*m<=j*(t*m+u*d*h):
+            assert m<=d*h
+    print("Appendix BZO: two-term charge implication")
+
+
+def magnoliastructure():
+    from itertools import product, combinations
+    for j,t,a,d,p in product(range(5),repeat=5):
+        if 2*j*t<=a<=d:
+            assert 2*j*t<=5**p*d
+    print("Appendix BZN: absorption")
+
+
+def magnoliamajorant():
+    from itertools import product, combinations
+    for a,t in product(range(8),range(3)):
+        f=lambda b,k:max(2,b)**(2**(5*k))
+        assert 0<f(a,t)<=f(a+1,t)<=f(a+1,t+1)
+    print("Appendix BZM: positive monotone budget")
+
+
+def magnoliatotal():
+    from itertools import product, combinations
+    for r in range(1,10):
+        n=2**r
+        e=2**(5*(n//2)-2*r-2)
+        assert (r+3)*r*e+2*e**2+7*r+5<=2**(5*n)
+    print("Appendix BZL: schedule exponent")
+
+
+def magnoliamerge():
+    from itertools import product, combinations
+    for n in range(11):
+        e=2**(5*2**n-2*n-4)
+        assert (4*(2**(n+1))**2*e)**2==2**(5*2**(n+1))
+    print("Appendix BZK: boundary at each rank")
+
+
+def magnoliasquare():
+    from itertools import product, combinations
+    for n,e in product(range(1,100),repeat=2):
+        assert 2*n*n*e+2*e**2+12*n<=(4*n*n*e)**2
+    print("Appendix BZJ: quadratic majorant")
+
+
+def magnolialedger():
+    from itertools import product, combinations
+    for r,e in product(range(1,16),range(21)):
+        n=2**r
+        assert (r+3)*r*e+2*e*e+7*r+5<=2*n*n*e+2*e*e+12*n
+    print("Appendix BZI: threshold rather than rank")
+
+
+def magnoliainvoice():
+    from itertools import product, combinations
+    for r,a,e in product(range(1,7),range(6),range(8)):
+        c=max(2,a)
+        j=(a*max(5,4*(2**r-2)))**(r*e)*e**2*2**(e*e)
+        y=max(4**(2*r),4*r*r+6*r*8**(2*r)+1)
+        assert 2*j*y<=c**((r+3)*r*e+2*e**2+7*r+5)
+    print("Appendix BZH: two multipliers")
+
+
+def magnoliashare():
+    from itertools import product, combinations
+    for r,a,e in product(range(1,8),range(6),range(8)):
+        w=max(5,4*(2**r-2))
+        j=(a*w)**(r*e)*e**2*2**(e*e)
+        assert j<=max(a,2)**((r+3)*(r*e)+2*e*e)
+    print("Appendix BZG: rule charge")
+
+
+def magnoliapairs():
+    from itertools import product, combinations
+    for r in range(35):
+        t=2*r
+        assert 2*max(t*t+3*t*8**t+1,4**t)<=2**(7*r+5)
+    print("Appendix BZF: common binary exponent")
+
+
+def magnoliafee():
+    from itertools import product, combinations
+    for r in range(31):
+        assert max(r*r,r*8**(2*r))<=2**(7*r)
+    print("Appendix BZE: collision summands")
+
+
+def magnoliatariff():
+    from itertools import product, combinations
+    for r,a,e in product(range(1,9),range(8),range(12)):
+        w=max(5,4*(2**r-2))
+        c=max(2,a)
+        assert (a*w)**(r*e)*e**2*2**(e*e)<=c**((r+3)*r*e+2*e*e)
+    print("Appendix BZD: common row and palette payment")
+
+
+def magnoliaweights():
+    from itertools import product, combinations
+    for r,a in product(range(1,15),range(12)):
+        w=max(5,4*(2**r-2))
+        assert w*a<=max(2,a)**(r+3)
+    print("Appendix BZC: switch weight")
+
+
+def magnoliaheight():
+    from itertools import product, combinations
+    for a,i,j in product(range(7),range(9),range(9)):
+        c=max(2,a)
+        assert 2**i*a**j<=c**(i+j)
+    print("Appendix BZB: cost products")
+
+
+def magnoliasize():
+    from itertools import product, combinations
+    for r in range(1,50):
+        n=2**r
+        assert r<n and r+3<=2*n and 7*r+5<=12*n
+    print("Appendix BZA: rank overhead")
+
+
 def lantanatrace():
     from itertools import product, combinations
     for r in (3,4):
@@ -52786,6 +53078,38 @@ if __name__ == "__main__":
     lantanafour()
     lantanaeight()
     lantanatrace()
+    magnoliasize()
+    magnoliaheight()
+    magnoliaweights()
+    magnoliatariff()
+    magnoliafee()
+    magnoliapairs()
+    magnoliashare()
+    magnoliainvoice()
+    magnolialedger()
+    magnoliasquare()
+    magnoliamerge()
+    magnoliatotal()
+    magnoliamajorant()
+    magnoliastructure()
+    magnoliasetup()
+    magnoliaticket()
+    magnoliapayment()
+    magnoliabudget()
+    magnoliacover()
+    magnoliaspread()
+    magnoliatrunk()
+    magnoliadensities()
+    magnoliainterval()
+    magnoliarounding()
+    magnoliacompact()
+    magnoliabounds()
+    magnoliamaximum()
+    magnoliasmall()
+    magnoliageneral()
+    magnoliatail()
+    magnoliaindex()
+    magnoliadepth()
     linnet()
     kestrel()
     sora()

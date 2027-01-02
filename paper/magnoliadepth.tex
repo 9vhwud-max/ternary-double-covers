@@ -1,0 +1,26 @@
+\section{Simultaneous frequent even levels}\label{app:magnoliadepth}
+
+\begin{theorem}\label{thm:magnoliadepth}
+Let $n$ be any nonnegative integer. If
+$dm\le a2^d$ and $d\ge b_n$, then for every $i<n$
+there is an even $t$ such that
+\[
+ \boxed{b_i<t<b_{i+1},\qquad
+             4\cdot 2^d m\le b_n^2 F_t.}
+\]
+Thus the same cover has at least $n$ distinct such
+multiplicities, each occurring on at least $4M/b_n^2$
+windows.
+\end{theorem}
+\begin{proof}
+Use Theorem~\ref{thm:magnoliatail} with cap $b_i$.
+Its upper endpoint is strictly less than
+$2\Lambda_{b_i}=b_{i+1}$ and its frequency estimate
+implies $4M\le b_{i+1}^2 F_t$. Increase $b_{i+1}$ to
+$b_n$. The open intervals are pairwise disjoint.
+\end{proof}
+
+The fractions here are relative to the total mark
+count $M$, not the number of all windows. The thresholds
+grow rapidly. These assertions constrain covers at the
+inverse-linear length scale but do not rule them out.

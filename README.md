@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[短覆盖中同时出现许多精确偶数重数](Ternary/MagnoliaDepthSimultaneous.lean)**：设 $dm\le a2^d$，$M=2^d m$，$\Lambda_b=\max(2,a)^{2^{10b}}$。当 $b\ge1$、$d\ge\Lambda_b$ 时，[标记数超过 $b$ 的窗口至少有 $M/\Lambda_b$ 个](Ternary/MagnoliaCoverArbitrary.lean)。更强地，令 $s=2\lfloor b/2\rfloor+1$，则[存在同一个偶数 $b<t\le 2\Lambda_b-s-1$](Ternary/MagnoliaTailCommon.lean)，恰有 $t$ 个标记的窗口至少有 $M/(\Lambda_b(\Lambda_b-s))$ 个。令 $b_0=1,\ b_{i+1}=2\Lambda_{b_i}$，若 $d\ge b_n$，则同一覆盖中有至少 $n$ 个不同的偶数重数各出现至少 $4M/b_n^2$ 次。维数门槛很高，尚未排除这种短覆盖。
+
 **[任意行数的共享定表递归](Ternary/LantanaLiftSupersaturation.lean)**：对超额的每个签名位置[单独收取一对](Ternary/LantanaRepresentativesUnit.lean)，把递归中的颜色数固定在 2。对任意 $r\ge1$，[可取阵列矩阶数](Ternary/LantanaSquareRule.lean) $2^{2r+2}E\le 2^{5\cdot 2^{r-1}}$，系数至多 $E^2 2^{E^2}$。若 $H_r$ 指至少有 $2^r$ 个标记的窗口数且 $dH_r=O(m2^d)$，则 $m=\Omega(2^d/d^{1-1/p})$。[三行](Ternary/LantanaEightTail.lean)把 $p$ 从 4830 改进到 4356，[四行](Ternary/LantanaFourTail.lean)可取 $p=1055812800$。两者都给出保留高重数窗口费用的无条件版本；尚不能把这些费用直接去掉。
 
 **[三行共享表与八标记尾部](Ternary/KolkwitziaTailwindAll.lean)**：三行阵列不再逐层扩大色表。先让每个首位独立选择中行对，再用[四位置签名预算](Ternary/KolkwitziaPairSurplus.lean)选出可以同时补全的两个首位。设 $H$ 计至少有八个标记的窗口，$M=m2^d$。对整数 $0\le n\le d$ 和 $u\ge0$，若 $nH\le uM$，则[有](Ternary/KolkwitziaTailwindThin.lean) $n(5\cdot2^d)^{4830}\le(24dm)^{4830}K_*(4718629+4096u)$，其中 $K_*=128800\cdot2^{262430}$。若 $dH=O(M)$，特别是[每窗至多六标记](Ternary/KolkwitziaIndexSix.lean)，则 $m=\Omega(2^d/d^{1-1/4830})$。这改进的是带尾部条件的幂次，尚未去掉该条件。
@@ -205,6 +207,134 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同一覆盖中多个高频偶数重数同时存在（[附录 CAF](paper/magnoliadepth.tex)）
+
+用[单个区间的频数下界](Ternary/MagnoliaDepthStage.lean)证明[多个区间同时成立的结论](Ternary/MagnoliaDepthSimultaneous.lean)。
+
+## 互不相交的重数区间（[附录 CAE](paper/magnoliaindex.tex)）
+
+用[预算增长](Ternary/MagnoliaIndexLadder.lean)证明[各次迭代之间的次序](Ternary/MagnoliaIndexOrder.lean)。
+
+## 每个可达尾部都有高频精确层（[附录 CAD](paper/magnoliatail.tex)）
+
+用[一般门槛的频数界](Ternary/MagnoliaTailCommon.lean)证明[二次幂处较低的预算](Ternary/MagnoliaTailDyadic.lean)。
+
+## 一个高频的共同偶数重数（[附录 CAC](paper/magnoliageneral.tex)）
+
+用[缩小后的范围](Ternary/MagnoliaGeneralCapture.lean)证明[共同偶数层频数下界](Ternary/MagnoliaGeneralSelect.lean)。
+
+## 选择非空的精确层（[附录 CAB](paper/magnoliasmall.tex)）
+
+用[消去正系数](Ternary/MagnoliaSmallCancel.lean)证明[非空极大值的下标](Ternary/MagnoliaSmallWitness.lean)。
+
+## 保留额外质量的尾部估计（[附录 CAA](paper/magnoliamaximum.tex)）
+
+用[抵消长度代价](Ternary/MagnoliaMaximumEliminate.lean)证明[实际峰值处的保留量不等式](Ternary/MagnoliaMaximumPeak.lean)。
+
+## 按权重统计精确层（[附录 BZZ](paper/magnoliabounds.tex)）
+
+用[求和后的不等式](Ternary/MagnoliaBoundsBill.lean)证明[有频数上界时的总支付](Ternary/MagnoliaBoundsBounded.lean)。
+
+## 逐窗口保留未用质量（[附录 BZY](paper/magnoliacompact.tex)）
+
+用[低重数保留项](Ternary/MagnoliaCompactBalance.lean)证明[逐窗口支付不等式](Ternary/MagnoliaCompactWindow.lean)。
+
+## 每个正缺口对应的偶数层（[附录 BZX](paper/magnoliarounding.tex)）
+
+用[偶数的倒序列表](Ternary/MagnoliaRoundingReverse.lean)证明[差额的精确下标](Ternary/MagnoliaRoundingLocate.lean)。
+
+## 三角形费用的求和（[附录 BZW](paper/magnoliainterval.tex)）
+
+用[与窗口计数交换求和](Ternary/MagnoliaIntervalInterchange.lean)证明[统一价格上限](Ternary/MagnoliaIntervalTotal.lean)。
+
+## 倒序统计的三角形支付（[附录 BZV](paper/magnoliadensities.tex)）
+
+用[三角形权重的递推](Ternary/MagnoliaDensitiesTriangle.lean)证明[单项支付界](Ternary/MagnoliaDensitiesAt.lean)。
+
+## 选择只包含偶数的区间（[附录 BZU](paper/magnoliatrunk.tex)）
+
+用[奇数门槛的定位](Ternary/MagnoliaTrunkEdges.lean)证明[可用宽度](Ternary/MagnoliaTrunkWidth.lean)。
+
+## 无须给定先验上限的标记增长（[附录 BZT](paper/magnoliaspread.tex)）
+
+用[有上限时的尾部消失](Ternary/MagnoliaSpreadWhole.lean)证明[短覆盖中超过上限的窗口](Ternary/MagnoliaSpreadMaximum.lean)。
+
+## 任意整数门槛的定量尾部（[附录 BZS](paper/magnoliacover.tex)）
+
+用[整数门槛的尾部估计](Ternary/MagnoliaCoverArbitrary.lean)证明[按总标记量表述的不等式](Ternary/MagnoliaCoverVolume.lean)。
+
+## 任意整数门槛的预算（[附录 BZR](paper/magnoliabudget.tex)）
+
+用[显式预算公式](Ternary/MagnoliaBudgetBudget.lean)证明[取整后的费用比较](Ternary/MagnoliaBudgetRound.lean)。
+
+## 向上取整的损失（[附录 BZQ](paper/magnoliapayment.tex)）
+
+用[二次幂定位](Ternary/MagnoliaPaymentFloor.lean)证明[二倍范围内的严格跨越](Ternary/MagnoliaPaymentRound.lean)。
+
+## 严格门槛的计数比较（[附录 BZP](paper/magnoliaticket.tex)）
+
+用[指示函数逐点比较](Ternary/MagnoliaTicketThreshold.lean)证明[严格尾部界](Ternary/MagnoliaTicketCount.lean)。
+
+## 统一的二次幂尾部下界（[附录 BZO](paper/magnoliasetup.tex)）
+
+用[规则费用的充分条件](Ternary/MagnoliaSetupCost.lean)证明[二次幂门槛估计](Ternary/MagnoliaSetupExact.lean)。
+
+## 固定碰撞费用的吸收（[附录 BZN](paper/magnoliastructure.tex)）
+
+用[固定费用吸收](Ternary/MagnoliaStructureAbsorption.lean)证明[公共因子的消去](Ternary/MagnoliaStructureElimination.lean)。
+
+## 预算函数的单调性（[附录 BZM](paper/magnoliamajorant.tex)）
+
+用[门槛单调性](Ternary/MagnoliaMajorantOrder.lean)证明[关于底数的单调性](Ternary/MagnoliaMajorantBase.lean)。
+
+## 任意深度下的维数预算（[附录 BZL](paper/magnoliatotal.tex)）
+
+用[二元调度的阶数](Ternary/MagnoliaTotalUniform.lean)证明[两项费用的同时上界](Ternary/MagnoliaTotalBoth.lean)。
+
+## 平方后的深度指数（[附录 BZK](paper/magnoliamerge.tex)）
+
+用[二次幂恒等式](Ternary/MagnoliaMergeIdentity.lean)证明[平方后的估计](Ternary/MagnoliaMergePower.lean)。
+
+## 一个平方吸收所有费用（[附录 BZJ](paper/magnoliasquare.tex)）
+
+用[平方控制式](Ternary/MagnoliaSquareAbsorb.lean)证明[费用的归一化上界](Ternary/MagnoliaSquareCompare.lean)。
+
+## 用门槛表示费用（[附录 BZI](paper/magnolialedger.tex)）
+
+用[行指数界](Ternary/MagnoliaLedgerWeight.lean)证明[门槛形式的总估计](Ternary/MagnoliaLedgerEstimate.lean)。
+
+## 统一的充分指数（[附录 BZH](paper/magnoliainvoice.tex)）
+
+用[乘积公式](Ternary/MagnoliaInvoiceMultiply.lean)证明[两个充分不等式](Ternary/MagnoliaInvoiceCollect.lean)。
+
+## 规则费用的指数表示（[附录 BZG](paper/magnoliashare.tex)）
+
+用[两个乘子的统一上界](Ternary/MagnoliaShareBoth.lean)证明[规则费用的指数界](Ternary/MagnoliaShareScale.lean)。
+
+## 两个乘子的统一上界（[附录 BZF](paper/magnoliapairs.tex)）
+
+用[碰撞费用](Ternary/MagnoliaPairsFee.lean)证明[相应的尾部费用估计](Ternary/MagnoliaPairsTail.lean)。
+
+## 碰撞费用的两个主项（[附录 BZE](paper/magnoliafee.tex)）
+
+用[多项式项的比较](Ternary/MagnoliaFeePolynomial.lean)证明[指数项比较](Ternary/MagnoliaFeeExponential.lean)。
+
+## 行数与颜色项（[附录 BZD](paper/magnoliatariff.tex)）
+
+用[行费用估计](Ternary/MagnoliaTariffOrder.lean)证明[颜色项的相容上界](Ternary/MagnoliaTariffPalette.lean)。
+
+## 切换权重的代价（[附录 BZC](paper/magnoliaweights.tex)）
+
+用[切换权重界](Ternary/MagnoliaWeightsHeight.lean)证明[统一底数估计](Ternary/MagnoliaWeightsBase.lean)。
+
+## 统一底数（[附录 BZB](paper/magnoliaheight.tex)）
+
+用[底数的选择](Ternary/MagnoliaHeightBase.lean)证明[乘积法则](Ternary/MagnoliaHeightPower.lean)。
+
+## 显式重数估计的行数开销（[附录 BZA](paper/magnoliasize.tex)）
+
+用[行数与门槛比较](Ternary/MagnoliaSizeBinary.lean)证明[附加项估计](Ternary/MagnoliaSizeRank.lean)。
 
 ## 两个重数上限下的幂次增益（[附录 BYZ](paper/lantanatrace.tex)）
 
@@ -9455,7 +9585,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23738 个声明的公理依赖。19544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1054 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1779 个仅用 `propext`，21 个仅用 `Quot.sound`，864 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23810 个声明的公理依赖。19606 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1054 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1786 个仅用 `propext`，21 个仅用 `Quot.sound`，867 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9482,6 +9612,70 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CAF](paper/magnoliadepth.tex) uses [a single disjoint interval](Ternary/MagnoliaDepthStage.lean) to establish [the simultaneous level estimate](Ternary/MagnoliaDepthSimultaneous.lean).
+
+[Appendix CAE](paper/magnoliaindex.tex) uses [growth of the budget](Ternary/MagnoliaIndexLadder.lean) to establish [the ordering of its iterates](Ternary/MagnoliaIndexOrder.lean).
+
+[Appendix CAD](paper/magnoliatail.tex) uses [the general threshold](Ternary/MagnoliaTailCommon.lean) to establish [the cheaper dyadic special case](Ternary/MagnoliaTailDyadic.lean).
+
+[Appendix CAC](paper/magnoliageneral.tex) uses [the narrowed range](Ternary/MagnoliaGeneralCapture.lean) to establish [a common even frequency bound](Ternary/MagnoliaGeneralSelect.lean).
+
+[Appendix CAB](paper/magnoliasmall.tex) uses [cancellation of the positive coefficient](Ternary/MagnoliaSmallCancel.lean) to establish [a maximizing index](Ternary/MagnoliaSmallWitness.lean).
+
+[Appendix CAA](paper/magnoliamaximum.tex) uses [elimination of the length charge](Ternary/MagnoliaMaximumEliminate.lean) to establish [the reserve inequality at the true maximum](Ternary/MagnoliaMaximumPeak.lean).
+
+[Appendix BZZ](paper/magnoliabounds.tex) uses [the census inequality](Ternary/MagnoliaBoundsBill.lean) to establish [the capped bill](Ternary/MagnoliaBoundsBounded.lean).
+
+[Appendix BZY](paper/magnoliacompact.tex) uses [the small-level reserve](Ternary/MagnoliaCompactBalance.lean) to establish [the pointwise payment](Ternary/MagnoliaCompactWindow.lean).
+
+[Appendix BZX](paper/magnoliarounding.tex) uses [the reverse list of even counts](Ternary/MagnoliaRoundingReverse.lean) to establish [the exact matching index](Ternary/MagnoliaRoundingLocate.lean).
+
+[Appendix BZW](paper/magnoliainterval.tex) uses [interchange with the census](Ternary/MagnoliaIntervalInterchange.lean) to establish [the uniform price bound](Ternary/MagnoliaIntervalTotal.lean).
+
+[Appendix BZV](paper/magnoliadensities.tex) uses [the triangular recursion](Ternary/MagnoliaDensitiesTriangle.lean) to establish [the individual payment](Ternary/MagnoliaDensitiesAt.lean).
+
+[Appendix BZU](paper/magnoliatrunk.tex) uses [the odd threshold](Ternary/MagnoliaTrunkEdges.lean) to establish [the usable width](Ternary/MagnoliaTrunkWidth.lean).
+
+[Appendix BZT](paper/magnoliaspread.tex) uses [vanishing under a cap](Ternary/MagnoliaSpreadWhole.lean) to establish [existence of a window exceeding it](Ternary/MagnoliaSpreadMaximum.lean).
+
+[Appendix BZS](paper/magnoliacover.tex) uses [the arbitrary-cap payment](Ternary/MagnoliaCoverArbitrary.lean) to establish [its volume formulation](Ternary/MagnoliaCoverVolume.lean).
+
+[Appendix BZR](paper/magnoliabudget.tex) uses [the explicit budget](Ternary/MagnoliaBudgetBudget.lean) to establish [the rounded comparison](Ternary/MagnoliaBudgetRound.lean).
+
+[Appendix BZQ](paper/magnoliapayment.tex) uses [dyadic location](Ternary/MagnoliaPaymentFloor.lean) to establish [a strict crossing within a factor of two](Ternary/MagnoliaPaymentRound.lean).
+
+[Appendix BZP](paper/magnoliaticket.tex) uses [the indicator comparison](Ternary/MagnoliaTicketThreshold.lean) to establish [the strict-tail bound](Ternary/MagnoliaTicketCount.lean).
+
+[Appendix BZO](paper/magnoliasetup.tex) uses [the rule-dependent sufficient conditions](Ternary/MagnoliaSetupCost.lean) to establish [the dyadic estimate](Ternary/MagnoliaSetupExact.lean).
+
+[Appendix BZN](paper/magnoliastructure.tex) uses [absorption of the fixed cost](Ternary/MagnoliaStructureAbsorption.lean) to establish [elimination of the common factor](Ternary/MagnoliaStructureElimination.lean).
+
+[Appendix BZM](paper/magnoliamajorant.tex) uses [monotonicity in depth](Ternary/MagnoliaMajorantOrder.lean) to establish [monotonicity in the base](Ternary/MagnoliaMajorantBase.lean).
+
+[Appendix BZL](paper/magnoliatotal.tex) uses [the order of one binary schedule](Ternary/MagnoliaTotalUniform.lean) to establish [a simultaneous bound for its two charges](Ternary/MagnoliaTotalBoth.lean).
+
+[Appendix BZK](paper/magnoliamerge.tex) uses [the exact power identity](Ternary/MagnoliaMergeIdentity.lean) to establish [the squared bound](Ternary/MagnoliaMergePower.lean).
+
+[Appendix BZJ](paper/magnoliasquare.tex) uses [a quadratic majorant](Ternary/MagnoliaSquareAbsorb.lean) to establish [the normalized cost estimate](Ternary/MagnoliaSquareCompare.lean).
+
+[Appendix BZI](paper/magnolialedger.tex) uses [the row exponent](Ternary/MagnoliaLedgerWeight.lean) to establish [an estimate in terms of the threshold](Ternary/MagnoliaLedgerEstimate.lean).
+
+[Appendix BZH](paper/magnoliainvoice.tex) uses [the product estimate](Ternary/MagnoliaInvoiceMultiply.lean) to establish [both sufficient inequalities](Ternary/MagnoliaInvoiceCollect.lean).
+
+[Appendix BZG](paper/magnoliashare.tex) uses [the common multiplier estimate](Ternary/MagnoliaShareBoth.lean) to establish [a compatible rule cost](Ternary/MagnoliaShareScale.lean).
+
+[Appendix BZF](paper/magnoliapairs.tex) uses [the collision cost](Ternary/MagnoliaPairsFee.lean) to establish [the parallel tail estimate](Ternary/MagnoliaPairsTail.lean).
+
+[Appendix BZE](paper/magnoliafee.tex) uses [the polynomial estimate](Ternary/MagnoliaFeePolynomial.lean) to establish [the exponential estimate](Ternary/MagnoliaFeeExponential.lean).
+
+[Appendix BZD](paper/magnoliatariff.tex) uses [the row charge](Ternary/MagnoliaTariffOrder.lean) to establish [a compatible alphabet charge](Ternary/MagnoliaTariffPalette.lean).
+
+[Appendix BZC](paper/magnoliaweights.tex) uses [the binary switch weight](Ternary/MagnoliaWeightsHeight.lean) to establish [a common-base bound](Ternary/MagnoliaWeightsBase.lean).
+
+[Appendix BZB](paper/magnoliaheight.tex) uses [the common base](Ternary/MagnoliaHeightBase.lean) to establish [the product rule](Ternary/MagnoliaHeightPower.lean).
+
+[Appendix BZA](paper/magnoliasize.tex) uses [the binary rank bound](Ternary/MagnoliaSizeBinary.lean) to establish [the overhead estimates](Ternary/MagnoliaSizeRank.lean).
 
 [Appendix BYZ](paper/lantanatrace.tex) uses [the six-mark bound](Ternary/LantanaTraceSix.lean) to establish [the fourteen-mark counterpart](Ternary/LantanaTraceFourteen.lean).
 

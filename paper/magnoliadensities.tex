@@ -1,0 +1,14 @@
+\section{A decreasing payment read in reverse}\label{app:magnoliadensities}
+
+\begin{lemma}\label{lem:magnoliadensities}
+For $f$ nonnegative on the integers put
+\[
+  Q_K(f)=\sum_{0\le i<K}2(i+1)f(i).
+\]
+For every $i<K$, $2(i+1)f(i)\le Q_K(f)$.
+\end{lemma}
+\begin{proof}
+The recursion adds $2Kf(K-1)$ to the previous sum
+when $K$ is positive. Take the last term or apply
+induction to the previous sum.
+\end{proof}

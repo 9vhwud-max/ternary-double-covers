@@ -234,6 +234,15 @@ coefficient $E^2 2^{E^2}$ (Theorem~\ref{thm:lantanasquare}).
 Specific width choices further reduce $4830$ to $4356$
 and give the analogous power $1055812800$ at sixteen marks
 (Theorems~\ref{thm:lantanaeight} and~\ref{thm:lantanafour}).
+At length $dm\le a2^d$, let $c=\max(2,a)$.
+If $d\ge c^{2^{10b}}$, then at least
+$M/c^{2^{10b}}$ windows have more than $b$ marks
+for each eligible integer $b\ge1$
+(Theorem~\ref{thm:magnoliacover}).
+A triangular count gives a frequent exact even value
+and then arbitrarily many distinct such values in
+the same cover as the dimension grows
+(Theorems~\ref{thm:magnoliageneral} and~\ref{thm:magnoliadepth}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3864,6 +3873,38 @@ Appendix~\ref{app:lantanaadjust} uses symbolic substitution in the uniform bound
 Appendix~\ref{app:lantanafour} uses the unconditional sixteen-mark inequality to establish the intermediate-scale corollary.
 Appendix~\ref{app:lantanaeight} uses the improved eight-mark budget to establish the interpolating inequality of order 4356.
 Appendix~\ref{app:lantanatrace} uses the six-mark bound to establish the fourteen-mark counterpart.
+Appendix~\ref{app:magnoliasize} uses the binary rank bound to establish the overhead estimates.
+Appendix~\ref{app:magnoliaheight} uses the common base to establish the product rule.
+Appendix~\ref{app:magnoliaweights} uses the binary switch weight to establish a common-base bound.
+Appendix~\ref{app:magnoliatariff} uses the row charge to establish a compatible alphabet charge.
+Appendix~\ref{app:magnoliafee} uses the polynomial estimate to establish the exponential estimate.
+Appendix~\ref{app:magnoliapairs} uses the collision cost to establish the parallel tail estimate.
+Appendix~\ref{app:magnoliashare} uses the common multiplier estimate to establish a compatible rule cost.
+Appendix~\ref{app:magnoliainvoice} uses the product estimate to establish both sufficient inequalities.
+Appendix~\ref{app:magnolialedger} uses the row exponent to establish an estimate in terms of the threshold.
+Appendix~\ref{app:magnoliasquare} uses a quadratic majorant to establish the normalized cost estimate.
+Appendix~\ref{app:magnoliamerge} uses the exact power identity to establish the squared bound.
+Appendix~\ref{app:magnoliatotal} uses the order of one binary schedule to establish a simultaneous bound for its two charges.
+Appendix~\ref{app:magnoliamajorant} uses monotonicity in depth to establish monotonicity in the base.
+Appendix~\ref{app:magnoliastructure} uses absorption of the fixed cost to establish elimination of the common factor.
+Appendix~\ref{app:magnoliasetup} uses the rule-dependent sufficient conditions to establish the dyadic estimate.
+Appendix~\ref{app:magnoliaticket} uses the indicator comparison to establish the strict-tail bound.
+Appendix~\ref{app:magnoliapayment} uses dyadic location to establish a strict crossing within a factor of two.
+Appendix~\ref{app:magnoliabudget} uses the explicit budget to establish the rounded comparison.
+Appendix~\ref{app:magnoliacover} uses the arbitrary-cap payment to establish its volume formulation.
+Appendix~\ref{app:magnoliaspread} uses vanishing under a cap to establish existence of a window exceeding it.
+Appendix~\ref{app:magnoliatrunk} uses the odd threshold to establish the usable width.
+Appendix~\ref{app:magnoliadensities} uses the triangular recursion to establish the individual payment.
+Appendix~\ref{app:magnoliainterval} uses interchange with the census to establish the uniform price bound.
+Appendix~\ref{app:magnoliarounding} uses the reverse list of even counts to establish the exact matching index.
+Appendix~\ref{app:magnoliacompact} uses the small-level reserve to establish the pointwise payment.
+Appendix~\ref{app:magnoliabounds} uses the census inequality to establish the capped bill.
+Appendix~\ref{app:magnoliamaximum} uses elimination of the length charge to establish the reserve inequality at the true maximum.
+Appendix~\ref{app:magnoliasmall} uses cancellation of the positive coefficient to establish a maximizing index.
+Appendix~\ref{app:magnoliageneral} uses the narrowed range to establish a common even frequency bound.
+Appendix~\ref{app:magnoliatail} uses the general threshold to establish the cheaper dyadic special case.
+Appendix~\ref{app:magnoliaindex} uses growth of the budget to establish the ordering of its iterates.
+Appendix~\ref{app:magnoliadepth} uses a single disjoint interval to establish the simultaneous level estimate.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5655,5 +5696,43 @@ Appendix~\ref{app:lantanatrace} uses the six-mark bound to establish the fourtee
 \input{lantanafour.tex}
 \input{lantanaeight.tex}
 \input{lantanatrace.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BZ\Alph{section}}
+\renewcommand{\theHsection}{extBZ.\arabic{section}}
+\input{magnoliasize.tex}
+\input{magnoliaheight.tex}
+\input{magnoliaweights.tex}
+\input{magnoliatariff.tex}
+\input{magnoliafee.tex}
+\input{magnoliapairs.tex}
+\input{magnoliashare.tex}
+\input{magnoliainvoice.tex}
+\input{magnolialedger.tex}
+\input{magnoliasquare.tex}
+\input{magnoliamerge.tex}
+\input{magnoliatotal.tex}
+\input{magnoliamajorant.tex}
+\input{magnoliastructure.tex}
+\input{magnoliasetup.tex}
+\input{magnoliaticket.tex}
+\input{magnoliapayment.tex}
+\input{magnoliabudget.tex}
+\input{magnoliacover.tex}
+\input{magnoliaspread.tex}
+\input{magnoliatrunk.tex}
+\input{magnoliadensities.tex}
+\input{magnoliainterval.tex}
+\input{magnoliarounding.tex}
+\input{magnoliacompact.tex}
+\input{magnoliabounds.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CA\Alph{section}}
+\renewcommand{\theHsection}{extCA.\arabic{section}}
+\input{magnoliamaximum.tex}
+\input{magnoliasmall.tex}
+\input{magnoliageneral.tex}
+\input{magnoliatail.tex}
+\input{magnoliaindex.tex}
+\input{magnoliadepth.tex}
 \input{verification.tex}
 \end{document}
