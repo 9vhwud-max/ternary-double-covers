@@ -1,0 +1,13 @@
+\section{Lifting a fully pinned sublist}\label{app:oleariaincrease}
+
+\begin{lemma}\label{lem:oleariaincrease}
+If $S$ is a sublist of $P$, then $p_X(S)\le p_X(P)$.
+In particular, if every position of $S$ is pinned, then
+$|S|\le p_X(P)$.
+\end{lemma}
+\begin{proof}
+Induct on the sublist construction.
+A skipped position is handled by the preceding lemma;
+a retained position uses monotonicity of its held bit
+and induction in the positive sample.
+\end{proof}

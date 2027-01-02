@@ -1,0 +1,11 @@
+\section{Retaining the old pins}\label{app:oleariaretain}
+
+\begin{lemma}\label{lem:oleariaretain}
+Deleting rows cannot decrease the pin count.
+Prepending a selected test also preserves every old pin.
+\end{lemma}
+\begin{proof}
+Apply monotonicity of the held bit and induct on
+the list after retaining a first answer. The new first
+test only thins the sample for the old positions.
+\end{proof}

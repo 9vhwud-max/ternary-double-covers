@@ -1,0 +1,12 @@
+\section{The delay before any doubling}\label{app:oleariatrigger}
+
+\begin{lemma}\label{lem:oleariatrigger}
+Suppose every $v(S)$ is at most $u$ or equals $2u$.
+If every doubled selection has size at least $k$, then
+each such selection has at least $k$ pins.
+\end{lemma}
+\begin{proof}
+Inside the selection find a shortest sublist still at
+$2u$. It is a peak, so is fully pinned. Lift the pins
+back to the original selection.
+\end{proof}

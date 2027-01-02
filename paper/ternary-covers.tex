@@ -266,6 +266,14 @@ $2$ on all axes or none. The number avoiding it is
 $0$, $2^d$ or $2^{d+1}$. In the middle case
 their third-letter acceptance bits satisfy precisely
 this divisibility test (Theorem~\ref{thm:nerinesignal}).
+For every cover with this tag condition the bound is
+$2m\ge3\cdot2^d$, with sharp constant. If the second
+class has no universal third-letter test,
+$3m\ge5\cdot2^d$ (Theorems~\ref{thm:oleariamain}
+and~\ref{thm:oleariabonus}). The gain comes from charging
+a doubled cell to distinct ordinary cells at every
+position forced by the others; no ordinary cell is
+used twice (Theorem~\ref{thm:oleariaflux}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4009,6 +4017,50 @@ Appendix~\ref{app:nerinetransfer} uses the table of genuine side tests to establ
 Appendix~\ref{app:nerineescort} uses matching all occurrences to establish transfer of the exact multiplicity.
 Appendix~\ref{app:nerineexact} uses the actual split of the occurrences to establish three possible class sizes.
 Appendix~\ref{app:nerinesignal} uses the affine distribution on actual boxes to establish all its coordinate projections.
+Appendix~\ref{app:oleariafilter} uses enlarging the conjunction to establish retention after deleting rows.
+Appendix~\ref{app:oleariahold} uses a Boolean test on all survivors to establish monotonicity of the held bit.
+Appendix~\ref{app:oleariapins} uses doubling at a held position to establish the recursive pin count.
+Appendix~\ref{app:oleariaretain} uses monotonicity under thinning to establish preservation on adding a test.
+Appendix~\ref{app:oleariaincrease} uses monotone extension of the pin count to establish a lower bound from a pinned sublist.
+Appendix~\ref{app:oleariaminimal} uses the updated scale on a selected branch to establish the tail estimate at a peak.
+Appendix~\ref{app:oleariadelete} uses no loss in the tail count to establish a forced first position.
+Appendix~\ref{app:oleariafull} uses preservation of a peak on the branch to establish pinning at every position.
+Appendix~\ref{app:oleariatrigger} uses a shortest doubled sublist to establish the delay as a pin lower bound.
+Appendix~\ref{app:oleariashift} uses successive restriction by groups to establish moving one test across a group.
+Appendix~\ref{app:olearialimit} uses the simultaneous ceiling to establish initialization at an empty second group.
+Appendix~\ref{app:oleariaextend} uses the positive branch at twice the scale to establish dropping available tests.
+Appendix~\ref{app:oleariaskip} uses moving rather than forgetting a skipped position to establish the unused held count.
+Appendix~\ref{app:oleariaunique} uses the factor four from two forced positions to establish exclusivity at unit weight.
+Appendix~\ref{app:oleariaremaining} uses a zero tail when the first is held to establish the outgoing budget of one.
+Appendix~\ref{app:oleariaface} uses the two selection branches to establish comparison over the entire cube.
+Appendix~\ref{app:oleariacube} uses combining sums over one cube to establish common factors and constant functions.
+Appendix~\ref{app:oleariaout} uses the unit-layer indicator to establish the new outgoing contribution.
+Appendix~\ref{app:oleariain} uses the pins at doubled cells to establish the incoming charge of the new bit.
+Appendix~\ref{app:oleariacross} uses equality at the two endpoints to establish transport of the remaining charges.
+Appendix~\ref{app:oleariatrack} uses the two-part charge to establish its exact two-branch identity.
+Appendix~\ref{app:oleariaspend} uses the empty selection budget to establish a split of the full sum.
+Appendix~\ref{app:oleariaflux} uses a bound with any initial unused group to establish the full incoming pin estimate.
+Appendix~\ref{app:oleariashare} uses restriction of both hypotheses to establish the cost at a doubled selection.
+Appendix~\ref{app:olearialayer} uses the combined cost of all doubled cells to establish the frequency comparison.
+Appendix~\ref{app:oleariatop} uses pointwise disjointness to establish the three population bound.
+Appendix~\ref{app:oleariazero} uses a separate term for empty intersections to establish the automatic unit delay.
+Appendix~\ref{app:olearialocal} uses an upper estimate at each site to establish the sum of positive bills.
+Appendix~\ref{app:olearialedger} uses scaling the count reserve to establish elimination of the upper layer.
+Appendix~\ref{app:oleariabalance} uses the scaled moment inequality to establish the statement at unit scale.
+Appendix~\ref{app:oleariameasure} uses the empty upper layer case to establish the criterion on positive counts.
+Appendix~\ref{app:oleariaempty} uses the first possible trigger to establish the mean-one bound.
+Appendix~\ref{app:oleariarate} uses the strict singleton bound to establish a delay of at least two.
+Appendix~\ref{app:oleariascope} uses properness of the actual table to establish the same condition below a section.
+Appendix~\ref{app:oleariasource} uses the opposite third answer to establish the partition of the first class.
+Appendix~\ref{app:oleariaclasses} uses the three allowable positive bills to establish the gap with binary-size unit.
+Appendix~\ref{app:oleariatrace} uses the branch using the third test to establish the two complementary ordinary branches.
+Appendix~\ref{app:oleariacut} uses weighted contributions of three slices to establish the combined first and second terms.
+Appendix~\ref{app:oleariasum} uses the fixed complement of the moment to establish the double-cover specialization.
+Appendix~\ref{app:oleariavolume} uses cancellation of the binary scale to establish the lower price for the first class.
+Appendix~\ref{app:oleariacover} uses vanishing of all second-class bills to establish the full price of two partitions.
+Appendix~\ref{app:oleariafloor} uses the middle-case zero reserve to establish the three-halves lower bound.
+Appendix~\ref{app:oleariamain} uses the length bound for the actual list to establish the attaining three-pair cover.
+Appendix~\ref{app:oleariabonus} uses a lower bound depending on the delay to establish the five-thirds result with no universal test.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5928,5 +5980,55 @@ Appendix~\ref{app:nerinesignal} uses the affine distribution on actual boxes to 
 \input{nerineescort.tex}
 \input{nerineexact.tex}
 \input{nerinesignal.tex}
+\input{oleariafilter.tex}
+\input{oleariahold.tex}
+\input{oleariapins.tex}
+\input{oleariaretain.tex}
+\input{oleariaincrease.tex}
+\input{oleariaminimal.tex}
+\input{oleariadelete.tex}
+\input{oleariafull.tex}
+\input{oleariatrigger.tex}
+\input{oleariashift.tex}
+\input{olearialimit.tex}
+\input{oleariaextend.tex}
+\input{oleariaskip.tex}
+\input{oleariaunique.tex}
+\input{oleariaremaining.tex}
+\input{oleariaface.tex}
+\input{oleariacube.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CE\Alph{section}}
+\renewcommand{\theHsection}{extCE.\arabic{section}}
+\input{oleariaout.tex}
+\input{oleariain.tex}
+\input{oleariacross.tex}
+\input{oleariatrack.tex}
+\input{oleariaspend.tex}
+\input{oleariaflux.tex}
+\input{oleariashare.tex}
+\input{olearialayer.tex}
+\input{oleariatop.tex}
+\input{oleariazero.tex}
+\input{olearialocal.tex}
+\input{olearialedger.tex}
+\input{oleariabalance.tex}
+\input{oleariameasure.tex}
+\input{oleariaempty.tex}
+\input{oleariarate.tex}
+\input{oleariascope.tex}
+\input{oleariasource.tex}
+\input{oleariaclasses.tex}
+\input{oleariatrace.tex}
+\input{oleariacut.tex}
+\input{oleariasum.tex}
+\input{oleariavolume.tex}
+\input{oleariacover.tex}
+\input{oleariafloor.tex}
+\input{oleariamain.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CF\Alph{section}}
+\renewcommand{\theHsection}{extCF.\arabic{section}}
+\input{oleariabonus.tex}
 \input{verification.tex}
 \end{document}

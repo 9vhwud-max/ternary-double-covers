@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[同步标签类的锐下界](Ternary/OleariaMainSize.lean)**：若每个盒子在所有轴上要么全用各自指定的标签，要么全不用，则 $2m\ge3\cdot2^d$，常数可取到。若后一类在每个轴上都有盒子不接受指定字母，则[进一步有](Ternary/OleariaBonusNoUniversal.lean) $3m\ge5\cdot2^d$。在后一类有 $T=2^d$ 个盒子时，令 $b_S$ 为该类在 $S$ 上都接受指定字母的比例乘 $2^{|S|}$，$Z$ 为 $b_S=0$ 的子集数。若 $b_S=2$ 需要至少 $k$ 位，则[有](Ternary/OleariaBonusGeneral.lean) $(k+1)m\ge(2k+1)T+(k+2)Z$。证明[对所有子集同时计费](Ternary/OleariaFluxBound.lean)：每个倍增格至少强制 $k$ 个位置；逐个删除这些位置得到的单位格互不重复。
+
 **[从正交集整除推出均匀仿射分布](Ternary/NerineFibreCount.lean)**：对任意非空二元向量样本，若对每个坐标集 $S$，相应各位全为一的比例乘 $2^{|S|}$ 都是整数，则支撑对[三元异或封闭](Ternary/NerineStableClosed.lean)，且每个观测词等重。这个条件[等价于每个投影的非空单元等重](Ternary/NerineConverseIntegral.lean)。在精确双覆盖的一组同步轴上，若每个盒子在这些轴上要么全用指定标签、要么全不用，固定其余坐标后，后一类的个数只能是 $0,2^r,2^{r+1}$（$r$ 为同步轴数）。[中间情形](Ternary/NerineSignalAffine.lean)下，这些盒子是否接受指定字母的联合读数必然满足上述判据。不假设原来的盒子有仿射编号。
 
 **[二元仿射标签的最小维数与长度分类](Ternary/NemesiaDimensionRigidity.lean)**：给每次盒子出现分配一个互异的 $n$ 位标签。若每个坐标是否接受每个字母都可表示为标签的仿射函数，则 $n\ge d+1$；取等时**只能有** $m=2^{d+1}$ 或 $2m=3\cdot2^d$。因此 [所有 $2m<3\cdot 2^d$ 的覆盖都至少需要 $d+2$ 位](Ternary/NemesiaLengthCounterexample.lean)。证明没有假定闲置标签也是合法盒子，而是[找出某个全零读数](Ternary/NemesiaResidueExhaust.lean)，再分[全双元素侧](Ternary/NemesiaUniformThree.lean)和[全零、全一同时出现](Ternary/NemesiaMatchingSymmetric.lean)两种情形。这是任意维数的条件分类，不是对任意盒子编号都成立的结论。
@@ -211,6 +213,182 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 排除全体接受位后的进一步提升（[附录 CFA](paper/oleariabonus.tex)）
+
+用[依赖触发宽度的定量界](Ternary/OleariaBonusGeneral.lean)证明[没有全体接受位的五比三下界](Ternary/OleariaBonusNoUniversal.lean)。
+
+## 同步标签的锐下界（[附录 CEZ](paper/oleariamain.tex)）
+
+用[实际盒子列表的长度界](Ternary/OleariaMainSize.lean)证明[三对侧的取等例](Ternary/OleariaMainSharp.lean)。
+
+## 同步块的二分之三下界（[附录 CEY](paper/oleariafloor.tex)）
+
+用[中间情形的零层预留](Ternary/OleariaFloorMiddle.lean)证明[总长度至少是二元规模的 1.5 倍](Ternary/OleariaFloorFloor.lean)。
+
+## 没有第二类盒子时的价格（[附录 CEX](paper/oleariacover.tex)）
+
+用[第二类费用全为零](Ternary/OleariaCoverAbsent.lean)证明[第一类须有两倍二元规模](Ternary/OleariaCoverTwice.lean)。
+
+## 第一类必须支付的费用（[附录 CEW](paper/oleariavolume.tex)）
+
+用[消去二元尺度](Ternary/OleariaVolumeCancel.lean)证明[第一类的长度下界](Ternary/OleariaVolumeDelay.lean)。
+
+## 任意重数的加权体积恒等式（[附录 CEV](paper/oleariasum.tex)）
+
+用[矩的固定余量](Ternary/OleariaSumUnit.lean)证明[精确双覆盖的等式](Ternary/OleariaSumArea.lean)。
+
+## 三支的权重是一、一、二（[附录 CEU](paper/oleariacut.tex)）
+
+用[三切片的固定权重](Ternary/OleariaCutThree.lean)证明[两类费用合并](Ternary/OleariaCutCost.lean)。
+
+## 按首列拆开总量（[附录 CET](paper/oleariatrace.tex)）
+
+用[选中特殊测试的分支](Ternary/OleariaTraceBreak.lean)证明[普通两支的相加公式](Ternary/OleariaTraceJoin.lean)。
+
+## 第三字母测试的三层结构（[附录 CES](paper/oleariaclasses.tex)）
+
+用[仅有三种可能费用](Ternary/OleariaClassesLayer.lean)证明[以二元规模为单位的空档](Ternary/OleariaClassesJump.lean)。
+
+## 第一类的两支互补（[附录 CER](paper/oleariasource.tex)）
+
+用[第三位答案相反](Ternary/OleariaSourceAnswers.lean)证明[第一类恰好分成两支](Ternary/OleariaSourceDivide.lean)。
+
+## 加入第一类盒子的合法侧条件（[附录 CEQ](paper/oleariascope.tex)）
+
+用[实际列的合法性](Ternary/OleariaScopeBlock.lean)证明[切片后继承该条件](Ternary/OleariaScopeTail.lean)。
+
+## 没有全体接受的测试（[附录 CEP](paper/oleariarate.tex)）
+
+用[一位测试的严格上界](Ternary/OleariaRateSingleton.lean)证明[至少两位才倍增](Ternary/OleariaRateTwo.lean)。
+
+## 无需额外条件的首次倍增（[附录 CEO](paper/oleariaempty.tex)）
+
+用[最早的触发位置](Ternary/OleariaEmptyInitial.lean)证明[单位均值的总费用估计](Ternary/OleariaEmptyAverage.lean)。
+
+## 直接检查测试列表（[附录 CEN](paper/oleariameasure.tex)）
+
+用[无倍增格的情形](Ternary/OleariaMeasureLight.lean)证明[正交集的直接判据](Ternary/OleariaMeasureRight.lean)。
+
+## 含精确零层预留的矩不等式（[附录 CEM](paper/oleariabalance.tex)）
+
+用[任意尺度的矩估计](Ternary/OleariaBalanceRule.lean)证明[单位尺度版本](Ternary/OleariaBalanceSimple.lean)。
+
+## 消去高层频数时保留零层（[附录 CEL](paper/olearialedger.tex)）
+
+用[按单位缩放预留量](Ternary/OleariaLedgerScale.lean)证明[消去倍增层](Ternary/OleariaLedgerMerge.lean)。
+
+## 所有正交集的总质量（[附录 CEK](paper/olearialocal.tex)）
+
+用[逐格费用上界](Ternary/OleariaLocalPoint.lean)证明[归一化交集费用之和](Ternary/OleariaLocalSum.lean)。
+
+## 保留全部零层费用（[附录 CEJ](paper/oleariazero.tex)）
+
+用[为零交集保留单独费用](Ternary/OleariaZeroReserve.lean)证明[至少一位才倍增](Ternary/OleariaZeroDelay.lean)。
+
+## 三种互不相交的层（[附录 CEI](paper/oleariatop.tex)）
+
+用[逐点互斥](Ternary/OleariaTopDisjoint.lean)证明[三层总格数上界](Ternary/OleariaTopPopulation.lean)。
+
+## 延迟倍增的频率上界（[附录 CEH](paper/olearialayer.tex)）
+
+用[全部倍增格的合计费用](Ternary/OleariaLayerCost.lean)证明[倍增格与单位格的频次比较](Ternary/OleariaLayerRule.lean)。
+
+## 倍增格每处至少收到指定费用（[附录 CEG](paper/oleariashare.tex)）
+
+用[两个条件限制到子表](Ternary/OleariaShareCount.lean)证明[倍增格接收的费用](Ternary/OleariaSharePins.lean)。
+
+## 全局钉位总数不超过单位格数（[附录 CEF](paper/oleariaflux.tex)）
+
+用[保留任意初始未选组的预算](Ternary/OleariaFluxInduction.lean)证明[全部倍增格的钉位上界](Ternary/OleariaFluxBound.lean)。
+
+## 整张选择立方体的递归计费（[附录 CEE](paper/oleariaspend.tex)）
+
+用[空选择的预算](Ternary/OleariaSpendBase.lean)证明[总和的递推拆分](Ternary/OleariaSpendSplit.lean)。
+
+## 相邻两格合计费用不变（[附录 CED](paper/oleariatrack.tex)）
+
+用[两种费用之和](Ternary/OleariaTrackLedger.lean)证明[逐分支的精确等式](Ternary/OleariaTrackStep.lean)。
+
+## 同一条边只需记一次（[附录 CEC](paper/oleariacross.tex)）
+
+用[边的两端费用相同](Ternary/OleariaCrossEdge.lean)证明[剩余费用在分支上传递](Ternary/OleariaCrossRoute.lean)。
+
+## 接收侧按钉位数计费（[附录 CEB](paper/oleariain.tex)）
+
+用[倍增格的钉位数](Ternary/OleariaInReceive.lean)证明[首位的新增费用](Ternary/OleariaInTake.lean)。
+
+## 新增未选位置收取的费用（[附录 CEA](paper/oleariaout.tex)）
+
+用[单位层指示函数](Ternary/OleariaOutCount.lean)证明[新增加的外发费用](Ternary/OleariaOutHold.lean)。
+
+## 常数项的总费用（[附录 CDZ](paper/oleariacube.tex)）
+
+用[同一立方体上相加](Ternary/OleariaCubeAdd.lean)证明[提出常数与计算常值和](Ternary/OleariaCubePay.lean)。
+
+## 对位置子集求和（[附录 CDY](paper/oleariaface.tex)）
+
+用[分成选与不选两支](Ternary/OleariaFaceAll.lean)证明[全部位置子集上的比较](Ternary/OleariaFaceCompare.lean)。
+
+## 未选位置的总预算（[附录 CDX](paper/oleariaremaining.tex)）
+
+用[首位已被强制时尾部为零](Ternary/OleariaRemainingNone.lean)证明[向外的预算至多一](Ternary/OleariaRemainingOne.lean)。
+
+## 同一单位格至多接受一次认领（[附录 CDW](paper/oleariaunique.tex)）
+
+用[两处强制使费用四倍](Ternary/OleariaUniqueConflict.lean)证明[单位格不能重复认领](Ternary/OleariaUniqueExclusive.lean)。
+
+## 保留跳过的位置（[附录 CDV](paper/oleariaskip.tex)）
+
+用[未选位置移至第二组](Ternary/OleariaSkipMove.lean)证明[未选而已被强制的位置数](Ternary/OleariaSkipUnused.lean)。
+
+## 选中或删去一位（[附录 CDU](paper/oleariaextend.tex)）
+
+用[保留首位后的双倍尺度](Ternary/OleariaExtendFilter.lean)证明[删去可选测试](Ternary/OleariaExtendLeave.lean)。
+
+## 两组选择的严格上限（[附录 CDT](paper/olearialimit.tex)）
+
+用[两组同时受限](Ternary/OleariaLimitRoof.lean)证明[空的第二组作初始条件](Ternary/OleariaLimitBase.lean)。
+
+## 两组已选测试（[附录 CDS](paper/oleariashift.tex)）
+
+用[分组筛选](Ternary/OleariaShiftJoin.lean)证明[单个测试穿过整组](Ternary/OleariaShiftReturn.lean)。
+
+## 首次倍增至少需要几位（[附录 CDR](paper/oleariatrigger.tex)）
+
+用[最短倍增子表](Ternary/OleariaTriggerShortest.lean)证明[首次倍增宽度给出钉位下界](Ternary/OleariaTriggerMinimum.lean)。
+
+## 最小倍增要求所有位置被钉住（[附录 CDQ](paper/oleariafull.tex)）
+
+用[分支继承峰值](Ternary/OleariaFullPass.lean)证明[每个位置都被钉住](Ternary/OleariaFullAll.lean)。
+
+## 峰值处不丢尾部行（[附录 CDP](paper/oleariadelete.tex)）
+
+用[筛选尾部未删任何行](Ternary/OleariaDeleteLower.lean)证明[首位置被钉住](Ternary/OleariaDeleteFirst.lean)。
+
+## 最小倍增的尺度（[附录 CDO](paper/oleariaminimal.tex)）
+
+用[选中后的尺度变化](Ternary/OleariaMinimalScale.lean)证明[峰值子表的后缀估计](Ternary/OleariaMinimalTop.lean)。
+
+## 从子表提升钉位数（[附录 CDN](paper/oleariaincrease.tex)）
+
+用[扩展子表时钉位不减少](Ternary/OleariaIncreaseMonotone.lean)证明[完全钉住的子表给出下界](Ternary/OleariaIncreaseWitness.lean)。
+
+## 增加测试不减少已钉住的位置（[附录 CDM](paper/oleariaretain.tex)）
+
+用[删行的单调性](Ternary/OleariaRetainSample.lean)证明[新增测试后保留既有钉位](Ternary/OleariaRetainTail.lean)。
+
+## 被其他位置钉住的测试（[附录 CDL](paper/oleariapins.tex)）
+
+用[强制位使费用倍增](Ternary/OleariaPinsForce.lean)证明[递归数钉住的位置](Ternary/OleariaPinsTotal.lean)。
+
+## 保留行是否全都接受（[附录 CDK](paper/oleariahold.tex)）
+
+用[检验所有保留行](Ternary/OleariaHoldGate.lean)证明[强制位的单调性](Ternary/OleariaHoldMono.lean)。
+
+## 正交集中的强制关系（[附录 CDJ](paper/oleariafilter.tex)）
+
+用[增加联合测试](Ternary/OleariaFilterInside.lean)证明[删行后保留约束](Ternary/OleariaFilterRow.lean)。
 
 ## 无需假设仿射标签的结构定理（[附录 CDI](paper/nerinesignal.tex)）
 
@@ -9913,7 +10091,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23992 个声明的公理依赖。19704 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1074 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1822 个仅用 `propext`，24 个仅用 `Quot.sound`，892 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24086 个声明的公理依赖。19758 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1084 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1837 个仅用 `propext`，24 个仅用 `Quot.sound`，907 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9940,6 +10118,94 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CFA](paper/oleariabonus.tex) uses [a lower bound depending on the delay](Ternary/OleariaBonusGeneral.lean) to establish [the five-thirds result with no universal test](Ternary/OleariaBonusNoUniversal.lean).
+
+[Appendix CEZ](paper/oleariamain.tex) uses [the length bound for the actual list](Ternary/OleariaMainSize.lean) to establish [the attaining three-pair cover](Ternary/OleariaMainSharp.lean).
+
+[Appendix CEY](paper/oleariafloor.tex) uses [the middle-case zero reserve](Ternary/OleariaFloorMiddle.lean) to establish [the three-halves lower bound](Ternary/OleariaFloorFloor.lean).
+
+[Appendix CEX](paper/oleariacover.tex) uses [vanishing of all second-class bills](Ternary/OleariaCoverAbsent.lean) to establish [the full price of two partitions](Ternary/OleariaCoverTwice.lean).
+
+[Appendix CEW](paper/oleariavolume.tex) uses [cancellation of the binary scale](Ternary/OleariaVolumeCancel.lean) to establish [the lower price for the first class](Ternary/OleariaVolumeDelay.lean).
+
+[Appendix CEV](paper/oleariasum.tex) uses [the fixed complement of the moment](Ternary/OleariaSumUnit.lean) to establish [the double-cover specialization](Ternary/OleariaSumArea.lean).
+
+[Appendix CEU](paper/oleariacut.tex) uses [weighted contributions of three slices](Ternary/OleariaCutThree.lean) to establish [the combined first and second terms](Ternary/OleariaCutCost.lean).
+
+[Appendix CET](paper/oleariatrace.tex) uses [the branch using the third test](Ternary/OleariaTraceBreak.lean) to establish [the two complementary ordinary branches](Ternary/OleariaTraceJoin.lean).
+
+[Appendix CES](paper/oleariaclasses.tex) uses [the three allowable positive bills](Ternary/OleariaClassesLayer.lean) to establish [the gap with binary-size unit](Ternary/OleariaClassesJump.lean).
+
+[Appendix CER](paper/oleariasource.tex) uses [the opposite third answer](Ternary/OleariaSourceAnswers.lean) to establish [the partition of the first class](Ternary/OleariaSourceDivide.lean).
+
+[Appendix CEQ](paper/oleariascope.tex) uses [properness of the actual table](Ternary/OleariaScopeBlock.lean) to establish [the same condition below a section](Ternary/OleariaScopeTail.lean).
+
+[Appendix CEP](paper/oleariarate.tex) uses [the strict singleton bound](Ternary/OleariaRateSingleton.lean) to establish [a delay of at least two](Ternary/OleariaRateTwo.lean).
+
+[Appendix CEO](paper/oleariaempty.tex) uses [the first possible trigger](Ternary/OleariaEmptyInitial.lean) to establish [the mean-one bound](Ternary/OleariaEmptyAverage.lean).
+
+[Appendix CEN](paper/oleariameasure.tex) uses [the empty upper layer case](Ternary/OleariaMeasureLight.lean) to establish [the criterion on positive counts](Ternary/OleariaMeasureRight.lean).
+
+[Appendix CEM](paper/oleariabalance.tex) uses [the scaled moment inequality](Ternary/OleariaBalanceRule.lean) to establish [the statement at unit scale](Ternary/OleariaBalanceSimple.lean).
+
+[Appendix CEL](paper/olearialedger.tex) uses [scaling the count reserve](Ternary/OleariaLedgerScale.lean) to establish [elimination of the upper layer](Ternary/OleariaLedgerMerge.lean).
+
+[Appendix CEK](paper/olearialocal.tex) uses [an upper estimate at each site](Ternary/OleariaLocalPoint.lean) to establish [the sum of positive bills](Ternary/OleariaLocalSum.lean).
+
+[Appendix CEJ](paper/oleariazero.tex) uses [a separate term for empty intersections](Ternary/OleariaZeroReserve.lean) to establish [the automatic unit delay](Ternary/OleariaZeroDelay.lean).
+
+[Appendix CEI](paper/oleariatop.tex) uses [pointwise disjointness](Ternary/OleariaTopDisjoint.lean) to establish [the three population bound](Ternary/OleariaTopPopulation.lean).
+
+[Appendix CEH](paper/olearialayer.tex) uses [the combined cost of all doubled cells](Ternary/OleariaLayerCost.lean) to establish [the frequency comparison](Ternary/OleariaLayerRule.lean).
+
+[Appendix CEG](paper/oleariashare.tex) uses [restriction of both hypotheses](Ternary/OleariaShareCount.lean) to establish [the cost at a doubled selection](Ternary/OleariaSharePins.lean).
+
+[Appendix CEF](paper/oleariaflux.tex) uses [a bound with any initial unused group](Ternary/OleariaFluxInduction.lean) to establish [the full incoming pin estimate](Ternary/OleariaFluxBound.lean).
+
+[Appendix CEE](paper/oleariaspend.tex) uses [the empty selection budget](Ternary/OleariaSpendBase.lean) to establish [a split of the full sum](Ternary/OleariaSpendSplit.lean).
+
+[Appendix CED](paper/oleariatrack.tex) uses [the two-part charge](Ternary/OleariaTrackLedger.lean) to establish [its exact two-branch identity](Ternary/OleariaTrackStep.lean).
+
+[Appendix CEC](paper/oleariacross.tex) uses [equality at the two endpoints](Ternary/OleariaCrossEdge.lean) to establish [transport of the remaining charges](Ternary/OleariaCrossRoute.lean).
+
+[Appendix CEB](paper/oleariain.tex) uses [the pins at doubled cells](Ternary/OleariaInReceive.lean) to establish [the incoming charge of the new bit](Ternary/OleariaInTake.lean).
+
+[Appendix CEA](paper/oleariaout.tex) uses [the unit-layer indicator](Ternary/OleariaOutCount.lean) to establish [the new outgoing contribution](Ternary/OleariaOutHold.lean).
+
+[Appendix CDZ](paper/oleariacube.tex) uses [combining sums over one cube](Ternary/OleariaCubeAdd.lean) to establish [common factors and constant functions](Ternary/OleariaCubePay.lean).
+
+[Appendix CDY](paper/oleariaface.tex) uses [the two selection branches](Ternary/OleariaFaceAll.lean) to establish [comparison over the entire cube](Ternary/OleariaFaceCompare.lean).
+
+[Appendix CDX](paper/oleariaremaining.tex) uses [a zero tail when the first is held](Ternary/OleariaRemainingNone.lean) to establish [the outgoing budget of one](Ternary/OleariaRemainingOne.lean).
+
+[Appendix CDW](paper/oleariaunique.tex) uses [the factor four from two forced positions](Ternary/OleariaUniqueConflict.lean) to establish [exclusivity at unit weight](Ternary/OleariaUniqueExclusive.lean).
+
+[Appendix CDV](paper/oleariaskip.tex) uses [moving rather than forgetting a skipped position](Ternary/OleariaSkipMove.lean) to establish [the unused held count](Ternary/OleariaSkipUnused.lean).
+
+[Appendix CDU](paper/oleariaextend.tex) uses [the positive branch at twice the scale](Ternary/OleariaExtendFilter.lean) to establish [dropping available tests](Ternary/OleariaExtendLeave.lean).
+
+[Appendix CDT](paper/olearialimit.tex) uses [the simultaneous ceiling](Ternary/OleariaLimitRoof.lean) to establish [initialization at an empty second group](Ternary/OleariaLimitBase.lean).
+
+[Appendix CDS](paper/oleariashift.tex) uses [successive restriction by groups](Ternary/OleariaShiftJoin.lean) to establish [moving one test across a group](Ternary/OleariaShiftReturn.lean).
+
+[Appendix CDR](paper/oleariatrigger.tex) uses [a shortest doubled sublist](Ternary/OleariaTriggerShortest.lean) to establish [the delay as a pin lower bound](Ternary/OleariaTriggerMinimum.lean).
+
+[Appendix CDQ](paper/oleariafull.tex) uses [preservation of a peak on the branch](Ternary/OleariaFullPass.lean) to establish [pinning at every position](Ternary/OleariaFullAll.lean).
+
+[Appendix CDP](paper/oleariadelete.tex) uses [no loss in the tail count](Ternary/OleariaDeleteLower.lean) to establish [a forced first position](Ternary/OleariaDeleteFirst.lean).
+
+[Appendix CDO](paper/oleariaminimal.tex) uses [the updated scale on a selected branch](Ternary/OleariaMinimalScale.lean) to establish [the tail estimate at a peak](Ternary/OleariaMinimalTop.lean).
+
+[Appendix CDN](paper/oleariaincrease.tex) uses [monotone extension of the pin count](Ternary/OleariaIncreaseMonotone.lean) to establish [a lower bound from a pinned sublist](Ternary/OleariaIncreaseWitness.lean).
+
+[Appendix CDM](paper/oleariaretain.tex) uses [monotonicity under thinning](Ternary/OleariaRetainSample.lean) to establish [preservation on adding a test](Ternary/OleariaRetainTail.lean).
+
+[Appendix CDL](paper/oleariapins.tex) uses [doubling at a held position](Ternary/OleariaPinsForce.lean) to establish [the recursive pin count](Ternary/OleariaPinsTotal.lean).
+
+[Appendix CDK](paper/oleariahold.tex) uses [a Boolean test on all survivors](Ternary/OleariaHoldGate.lean) to establish [monotonicity of the held bit](Ternary/OleariaHoldMono.lean).
+
+[Appendix CDJ](paper/oleariafilter.tex) uses [enlarging the conjunction](Ternary/OleariaFilterInside.lean) to establish [retention after deleting rows](Ternary/OleariaFilterRow.lean).
 
 [Appendix CDI](paper/nerinesignal.tex) uses [the affine distribution on actual boxes](Ternary/NerineSignalAffine.lean) to establish [all its coordinate projections](Ternary/NerineSignalAll.lean).
 

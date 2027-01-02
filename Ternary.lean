@@ -2211,10 +2211,98 @@ import Ternary.NerineTransferFaithful
 import Ternary.NerineEscortLevel
 import Ternary.NerineExactSizes
 import Ternary.NerineSignalAll
+import Ternary.OleariaFilterRow
+import Ternary.OleariaHoldMono
+import Ternary.OleariaPinsTotal
+import Ternary.OleariaRetainTail
+import Ternary.OleariaIncreaseWitness
+import Ternary.OleariaMinimalTop
+import Ternary.OleariaDeleteFirst
+import Ternary.OleariaFullAll
+import Ternary.OleariaTriggerMinimum
+import Ternary.OleariaShiftReturn
+import Ternary.OleariaLimitBase
+import Ternary.OleariaExtendLeave
+import Ternary.OleariaSkipUnused
+import Ternary.OleariaUniqueExclusive
+import Ternary.OleariaRemainingOne
+import Ternary.OleariaFaceCompare
+import Ternary.OleariaCubePay
+import Ternary.OleariaOutHold
+import Ternary.OleariaInTake
+import Ternary.OleariaCrossRoute
+import Ternary.OleariaTrackStep
+import Ternary.OleariaSpendSplit
+import Ternary.OleariaFluxBound
+import Ternary.OleariaSharePins
+import Ternary.OleariaLayerRule
+import Ternary.OleariaTopPopulation
+import Ternary.OleariaZeroDelay
+import Ternary.OleariaLocalSum
+import Ternary.OleariaLedgerMerge
+import Ternary.OleariaBalanceSimple
+import Ternary.OleariaMeasureRight
+import Ternary.OleariaEmptyAverage
+import Ternary.OleariaRateTwo
+import Ternary.OleariaScopeTail
+import Ternary.OleariaSourceDivide
+import Ternary.OleariaClassesJump
+import Ternary.OleariaTraceJoin
+import Ternary.OleariaCutCost
+import Ternary.OleariaSumArea
+import Ternary.OleariaVolumeDelay
+import Ternary.OleariaCoverTwice
+import Ternary.OleariaFloorFloor
+import Ternary.OleariaMainSharp
+import Ternary.OleariaBonusNoUniversal
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.OleariaBonus.no_universal`: the strengthened moment condition without any universal test
+* `Ternary.OleariaMain.sharp`: the triangle and lengths of its partition lifts
+* `Ternary.OleariaFloor.floor`: the bound on all three classes of lengths
+* `Ternary.OleariaCover.twice`: two binary partitions with no second class
+* `Ternary.OleariaVolume.delay`: the integer cancellation on three scales
+* `Ternary.OleariaSum.area`: seven multiplicities in the weighted formula
+* `Ternary.OleariaCut.cost`: independent weighted volume in both orders
+* `Ternary.OleariaTrace.join`: splitting the moment at either column
+* `Ternary.OleariaClasses.jump`: all three possible second-group sizes
+* `Ternary.OleariaSource.split_first`: both first-class cuts
+* `Ternary.OleariaScope.tail`: two proper synchronized classes
+* `Ternary.OleariaRate.two`: absence of every universal coordinate
+* `Ternary.OleariaEmpty.average`: the first-delay specialization
+* `Ternary.OleariaMeasure.actual`: the fully suppressed upper layer
+* `Ternary.OleariaBalance.simple`: all delay and zero terms simultaneously
+* `Ternary.OleariaLedger.merge`: arithmetic elimination at the maximal first term
+* `Ternary.OleariaLocal.sum`: total mass with all zero charges
+* `Ternary.OleariaZero.initial`: zero cells and all essential predecessors
+* `Ternary.OleariaTop.population`: disjoint counts even with intermediate levels
+* `Ternary.OleariaLayer.frequency`: delays chosen individually for every support
+* `Ternary.OleariaShare.receive_rate`: the individual minimum at all upper cells
+* `Ternary.OleariaFlux.bound`: all three-bit supports under all nine ceilings
+* `Ternary.OleariaSpend.branches`: the budget at an empty initial selection
+* `Ternary.OleariaTrack.split`: two-branch identity with a previously skipped test
+* `Ternary.OleariaCross.route`: both readings of each first-position edge
+* `Ternary.OleariaIn.receive_more`: the first pin and all remaining pins
+* `Ternary.OleariaOut.send_more`: inserting the last unused test
+* `Ternary.OleariaCube.constant`: one affine function of the selection size
+* `Ternary.OleariaFace.agree`: two-branch decomposition of a cube sum
+* `Ternary.OleariaRemaining.at_most_one`: all sublists of the unused positions
+* `Ternary.OleariaUnique.exclusive`: exclusive extensions of every ordinary cell
+* `Ternary.OleariaSkip.first_unused`: one moved position at all first selections
+* `Ternary.OleariaExtend.ignore`: all scaled positive tails
+* `Ternary.OleariaLimit.base`: all cuts into a pair and the remaining test
+* `Ternary.OleariaShift.slide`: all two-stage positive selections
+* `Ternary.OleariaTrigger.minimum`: the delay bound at nonminimal selections
+* `Ternary.OleariaFull.full`: every minimal peak on three positions
+* `Ternary.OleariaDelete.first`: one forced first answer
+* `Ternary.OleariaMinimal.tail_bill`: a peak requiring all three positions
+* `Ternary.OleariaIncrease.witness`: all sublists on all three-bit supports
+* `Ternary.OleariaRetain.extra`: pin counts before and after insertion
+* `Ternary.OleariaPins.bound`: forced extensions on a three-row sample
+* `Ternary.OleariaHold.stronger`: monotonicity under two simultaneous restrictions
+* `Ternary.OleariaFilter.filter_rows`: all containment pairs of three positive tests
 * `Ternary.NerineSignal.all`: all projections of the actual third-letter readings
 * `Ternary.NerineExact.sizes`: realizing all three class sizes
 * `Ternary.NerineEscort.level_two`: the same trit counts after reversing all occurrences

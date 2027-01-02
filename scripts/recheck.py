@@ -1436,6 +1436,1205 @@ def _line_grid():
         return t
     return sheets,score
 
+def oleariabonus():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        if all(not all(v>>i&1 for v in x) for i in range(3)):
+            assert 3*sum(b)+4*u*b.count(0)<=32*u
+    print("Appendix CFA: the strengthened moment condition without any universal test")
+
+
+def oleariamain():
+    from itertools import product, combinations
+    for t in range(3):
+        assert sum(v>>t&1 for v in (3,5,6))==2
+    for d in range(1,5):
+        xs=[(h,)+w for h in (3,5,6) for w in product((3,4) if h==3 else (1,6),repeat=d-1)]
+        assert len(xs)==3*(1<<(d-1))
+
+        assert all(sum(all(u>>v&1 for u,v in zip(r,x)) for r in xs)==2 for x in product(range(3),repeat=d))
+    print("Appendix CEZ: the triangle and lengths of its partition lifts")
+
+
+def oleariafloor():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for x,y in ((a,b),(list(product((3,4),repeat=2))*2,[]),([],list(product((1,6),repeat=2))*2)):
+        assert ok(x,y) and 2*(len(x)+len(y))>=12
+    print("Appendix CEY: the bound on all three classes of lengths")
+
+
+def oleariacover():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    x=list(product((3,4),repeat=2))*2
+    assert ok(x,[]) and total([])==0 and len(x)==8
+    print("Appendix CEX: two binary partitions with no second class")
+
+
+def oleariavolume():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for y,t,b,k in trials():
+        if len(y)==8:
+            assert k*8+(k+2)*b.count(0)<=(k+1)*(16-sum(b)//8)
+    for t,k,z in product((2,4,8),range(4),range(3)):
+        for a in range(2*t+1):
+            if (k+1)*(2*t*t-t*a)+(k+2)*t*z<=(k+2)*t*t:
+                assert k*t+(k+2)*z<=(k+1)*a
+    print("Appendix CEW: the integer cancellation on three scales")
+
+
+def oleariasum():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for t in range(7):
+        x=a+list(product((3,4),repeat=2))*t
+        assert total(b)+4*len(x)==(2+t)*16
+    print("Appendix CEV: seven multiplicities in the weighted formula")
+
+
+def oleariacut():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for i in range(2):
+        def residual(zs):
+            return sum(3 if v[1-i]&4 else 1 for v in zs)
+        x,y,z=[residual([v for v in b if v[i]>>t&1]) for t in range(3)]
+        assert x+y+2*z==total(b)
+    print("Appendix CEU: independent weighted volume in both orders")
+
+
+def oleariatrace():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for i in range(2):
+        j=1<<i
+        assert total(b)==sum(bill(b,s) for s in (0,3-j))+2*sum(
+            bill([z for z in b if status(z)&j],s) for s in (0,3-j))
+    print("Appendix CET: splitting the moment at either column")
+
+
+def oleariaclasses():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for y in ([],b,list(product((1,6),repeat=2))*2):
+        assert all(bill(y,s) in (0,4,8) for s in range(4))
+    print("Appendix CES: all three possible second-group sizes")
+
+
+def oleariasource():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    for j in (0,1):
+        assert all((z[j]&1)+(z[j]>>2&1)==1 for z in a)
+    print("Appendix CER: both first-class cuts")
+
+
+def oleariascope():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    def status(b):
+        return sum((v>>2&1)<<j for j,v in enumerate(b))
+    def bill(y,s):
+        return sum(status(z)&s==s for z in y)<<s.bit_count()
+    def total(y):
+        return sum(bill(y,s) for s in range(4))
+    assert all(eq(r) for r in a)
+    assert all(dif(r) for r in b)
+    assert ok(a,b)
+    print("Appendix CEQ: two proper synchronized classes")
+
+
+def oleariarate():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        if all(any(not(v>>i&1) for v in x) for i in range(3)):
+            assert k>=2
+    print("Appendix CEP: absence of every universal coordinate")
+
+
+def oleariaempty():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert 2*sum(b)+3*u*b.count(0)<=24*u
+    print("Appendix CEO: the first-delay specialization")
+
+
+def oleariameasure():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        if max(b)<=u:
+            assert sum(b)<=u*(8-b.count(0))
+    print("Appendix CEN: the fully suppressed upper layer")
+
+
+def oleariabalance():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert (k+1)*sum(b)+(k+2)*u*b.count(0)<=(k+2)*8*u
+    print("Appendix CEM: all delay and zero terms simultaneously")
+
+
+def olearialedger():
+    from itertools import product, combinations
+    for k,C,B,M in product(range(5),repeat=4):
+        if B+(k+1)*C<=M:
+            A=M+C-B
+            assert (k+1)*A+(k+2)*B<=(k+2)*M
+    print("Appendix CEL: arithmetic elimination at the maximal first term")
+
+
+def olearialocal():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert moment(x,7)+u*b.count(0)<=8*u+u*b.count(2*u)
+    print("Appendix CEK: total mass with all zero charges")
+
+
+def oleariazero():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert b.count(0)+(k+1)*b.count(2*u)<=8 and k>0
+    print("Appendix CEJ: zero cells and all essential predecessors")
+
+
+def oleariatop():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert sum(b.count(v) for v in (0,u,2*u))<=8
+    print("Appendix CEI: disjoint counts even with intermediate levels")
+
+
+def olearialayer():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert k*b.count(2*u)<=b.count(u)
+    print("Appendix CEH: delays chosen individually for every support")
+
+
+def oleariashare():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert all(k*(b[t]==2*u)<=(b[t]==2*u)*pins(x,t) for t in U)
+    print("Appendix CEG: the individual minimum at all upper cells")
+
+
+def oleariaflux():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for m in range(1,256):
+        x=rows(m)
+        b=[cost(x,s) for s in U]
+        for u in range(1,10):
+            if max(b)<4*u:
+                assert sum(pins(x,s) for s in U if b[s]==2*u)<=b.count(u)
+    print("Appendix CEF: all three-bit supports under all nine ceilings")
+
+
+def oleariaspend():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert pins(x,0)==0 and waits(x,0,7)<=1
+    print("Appendix CEE: the budget at an empty initial selection")
+
+
+def oleariatrack():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for s in subs(2):
+            r=4
+            t=[v for v in x if v&1]
+            def L(x,a,s,r):
+                return (a*cost(x,s)==2*u)*pins(x,s)+(a*cost(x,s)==u)*waits(x,s,r)
+            assert L(x,1,s,r)+L(x,1,s+1,r)==L(x,1,s,r+1)+L(t,2,s,r)
+    print("Appendix CED: two-branch identity with a previously skipped test")
+
+
+def oleariacross():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for s in subs(6):
+            assert (b[s+1]==2*u)*force(x,s,0)==(b[s]==u)*force(x,s,0)
+    print("Appendix CEC: both readings of each first-position edge")
+
+
+def oleariain():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for m in range(256):
+        x=rows(m)
+        for t in subs(6):
+            assert pins(x,t+1)==force(x,t,0)+pins([z for z in x if z&1],t)
+    print("Appendix CEB: the first pin and all remaining pins")
+
+
+def oleariaout():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for s in subs(3):
+            assert waits(x,s,7^s)==waits(x,s,3^s)+force(x,s,2)
+    print("Appendix CEA: inserting the last unused test")
+
+
+def oleariacube():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    assert sum(5+3*s.bit_count() for s in U)==8*5+3*12
+    print("Appendix CDZ: one affine function of the selection size")
+
+
+def oleariaface():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    x=rows(57)
+    assert sum(cost(x,s) for s in U)==sum(cost(x,t)+cost(x,t+1) for t in subs(6))
+    print("Appendix CDY: two-branch decomposition of a cube sum")
+
+
+def oleariaremaining():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert all(waits(x,s,r)<=1 for s in U if b[s]==u for r in subs(7^s))
+    print("Appendix CDX: all sublists of the unused positions")
+
+
+def oleariaunique():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for s in U:
+            if b[s]==u:
+                assert waits(x,s,7^s)<=1
+    print("Appendix CDW: exclusive extensions of every ordinary cell")
+
+
+def oleariaskip():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for s in subs(3):
+        x=[1,2,4,7]
+        assert waits(x,s,4)==int(force(x,s,2))
+    print("Appendix CDV: one moved position at all first selections")
+
+
+def oleariaextend():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        t=[v for v in x if v&1]
+        assert all(2*cost(t,s)<4*u for s in subs(6))
+    print("Appendix CDU: all scaled positive tails")
+
+
+def olearialimit():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for v,w in product(subs(3),subs(4)):
+            assert b[v|w]<4*u
+    print("Appendix CDT: all cuts into a pair and the remaining test")
+
+
+def oleariashift():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    x=rows(153)
+    for s,t in product(U,repeat=2):
+        assert [v for v in x if v&s==s and v&t==t]==[v for v in x if v&(s|t)==s|t]
+    print("Appendix CDS: all two-stage positive selections")
+
+
+def oleariatrigger():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        assert all(pins(x,s)>=k for s in U if b[s]==2*u)
+    print("Appendix CDR: the delay bound at nonminimal selections")
+
+
+def oleariafull():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    def height(x,p,u):
+        return sum(cost(x,s)==u for s in subs(p))
+    def moment(x,p):
+        return sum(cost(x,s) for s in subs(p))
+    def trials():
+        for m in range(1,256):
+            x=rows(m)
+            u=len(x)
+            b=[cost(x,s) for s in U]
+            if all(v<=u or v==2*u for v in b):
+                k=min((s.bit_count() for s in U if b[s]==2*u),default=4)
+                yield x,u,b,k
+    for x,u,b,k in trials():
+        for s in U:
+            if b[s]==2*u and all(b[t]<=u for t in subs(s) if t!=s):
+                assert pins(x,s)==s.bit_count()
+    print("Appendix CDQ: every minimal peak on three positions")
+
+
+def oleariadelete():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    x=[1,2,4,7]
+    assert force(x,6,0)
+    assert [i for i in x if i&6==6]==[7]
+    print("Appendix CDP: one forced first answer")
+
+
+def oleariaminimal():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    x=[1,2,4,7]
+    assert cost(x,7)==8 and max(cost(x,s) for s in range(7))==4
+    print("Appendix CDO: a peak requiring all three positions")
+
+
+def oleariaincrease():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for m in range(256):
+        x=rows(m)
+        for s in U:
+            assert pins(x,s)<=pins(x,7)
+    print("Appendix CDN: all sublists on all three-bit supports")
+
+
+def oleariaretain():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for s in U:
+        assert pins([1,6],s)>=pins([1,6,7],s)
+        assert pins([1,6],s|1)>=pins([1,6],s)
+    print("Appendix CDM: pin counts before and after insertion")
+
+
+def oleariapins():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for s in U:
+        x=[3,5,7]
+        assert pins(x,s)<=s.bit_count()
+        for i in range(3):
+            if not s>>i&1 and force(x,s,i):
+                assert cost(x,s|1<<i)==2*cost(x,s)
+    print("Appendix CDL: forced extensions on a three-row sample")
+
+
+def oleariahold():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for s in U:
+        for t in subs(s):
+            for i in range(3):
+                assert force([1,2,7],s,i)>=force([1,2,3,7],t,i)
+    print("Appendix CDK: monotonicity under two simultaneous restrictions")
+
+
+def oleariafilter():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def force(x,s,i):
+        return all((v>>i)&1 for v in x if v&s==s)
+    def pins(x,s):
+        return sum(force(x,s^(1<<i),i) for i in range(3) if s>>i&1)
+    def waits(x,s,r):
+        return sum(force(x,s,i) for i in range(3) if r>>i&1)
+    for s in U:
+        for t in subs(s):
+            assert all(x&t==t for x in U if x&s==s)
+    print("Appendix CDJ: all containment pairs of three positive tests")
+
+
 def nerinesignal():
     from itertools import product, combinations
     # Nonempty proper sides as masks.
@@ -54365,6 +55564,50 @@ if __name__ == "__main__":
     nerineescort()
     nerineexact()
     nerinesignal()
+    oleariafilter()
+    oleariahold()
+    oleariapins()
+    oleariaretain()
+    oleariaincrease()
+    oleariaminimal()
+    oleariadelete()
+    oleariafull()
+    oleariatrigger()
+    oleariashift()
+    olearialimit()
+    oleariaextend()
+    oleariaskip()
+    oleariaunique()
+    oleariaremaining()
+    oleariaface()
+    oleariacube()
+    oleariaout()
+    oleariain()
+    oleariacross()
+    oleariatrack()
+    oleariaspend()
+    oleariaflux()
+    oleariashare()
+    olearialayer()
+    oleariatop()
+    oleariazero()
+    olearialocal()
+    olearialedger()
+    oleariabalance()
+    oleariameasure()
+    oleariaempty()
+    oleariarate()
+    oleariascope()
+    oleariasource()
+    oleariaclasses()
+    oleariatrace()
+    oleariacut()
+    oleariasum()
+    oleariavolume()
+    oleariacover()
+    oleariafloor()
+    oleariamain()
+    oleariabonus()
     linnet()
     kestrel()
     sora()

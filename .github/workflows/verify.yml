@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19704
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19758
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4309,8 +4309,48 @@ jobs:
           grep -Fxq "'Ternary.NerineWide.sum' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.NerineWide.cons' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.NerineWide.length' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23992
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23992
+          grep -Fxq "'Ternary.OleariaCross.route' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaCube.pay' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaExtend.select' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaExtend.leave' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaExtend.ignore' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaFace.recurse' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaFace.compare' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaFace.agree' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaFilter.shrink' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaFilter.rows' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaFilter.filter_rows' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaFull.pass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaHold.holds' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaHold.bit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaHold.stronger' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaIncrease.monotone' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaIncrease.witness' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaIn.at_head' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaIn.receive_more' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaLedger.scale_reserve' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaLimit.base' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaLimit.lower' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaMain.sharp' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaMinimal.scale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaMinimal.tail_bill' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaOut.send_nil' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaOut.send_more' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaPins.forced' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaRemaining.none_held' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaRetain.thin' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaRetain.extra' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaScope.tail' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaShare.sub_jump' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaShare.sub_delay' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaShift.joined' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaShift.slide' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaSkip.move' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.OleariaSkip.first_unused' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.OleariaTrace.split_total' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.OleariaTrack.bottom' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24086
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24086
 
   independent-checks:
     runs-on: ubuntu-latest
