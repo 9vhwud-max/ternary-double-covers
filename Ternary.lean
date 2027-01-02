@@ -2354,10 +2354,60 @@ import Ternary.PetuniaFreeHeavy
 import Ternary.PetuniaCutCenter
 import Ternary.PetuniaStarOriented
 import Ternary.PetuniaGeneralFull
+import Ternary.PoppySignLink
+import Ternary.PoppyProductOrder
+import Ternary.PoppySamplePull
+import Ternary.PoppyPartAdd
+import Ternary.PoppyForkOpen
+import Ternary.PoppyHalfMinus
+import Ternary.PoppyTurnMark
+import Ternary.PoppyRuleInduct
+import Ternary.PoppyFairParts
+import Ternary.PoppyDropLegs
+import Ternary.PoppyIndexCharge
+import Ternary.PoppyCharacterMasks
+import Ternary.PoppyMixEnter
+import Ternary.PoppyBillSum
+import Ternary.PoppyNextCost
+import Ternary.PoppyStepRestore
+import Ternary.PoppyAverageEmpty
+import Ternary.PoppySolveInner
+import Ternary.PoppyPointLinear
+import Ternary.PoppyPivotRealized
+import Ternary.PoppyValueOutside
+import Ternary.PoppySplitOpposite
+import Ternary.PoppyShiftRecurrence
+import Ternary.PoppyTwistWidth
+import Ternary.PoppyBlankPure
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PoppyBlank.pure`: removing every blank arm on a signed triangle
+* `Ternary.PoppyTwist.blank`: a symmetric price and a blank arm on a signed triangle
+* `Ternary.PoppyShift.next`: a shifted evaluation on a signed triangle
+* `Ternary.PoppySplit.empty_right`: toggling a complemented mark on a signed triangle
+* `Ternary.PoppyValue.subset`: complementation within the basis on a signed triangle
+* `Ternary.PoppyPivot.realized`: the complete tilted product on a signed triangle
+* `Ternary.PoppyPoint.linear`: returning the pivot to the product on a signed triangle
+* `Ternary.PoppySolve.inner`: the two marks needed by the pivot on a signed triangle
+* `Ternary.PoppyAverage.empty_outer`: eliminating the exterior exactly on a signed triangle
+* `Ternary.PoppyStep.restore`: both children use the same induction hypothesis on a signed triangle
+* `Ternary.PoppyNext.factor`: a recursion entirely on the inner block on a signed triangle
+* `Ternary.PoppyBill.change_sum`: the coupled recurrence on a signed triangle
+* `Ternary.PoppyMix.enter`: coupling two lists of marks on a signed triangle
+* `Ternary.PoppyCharacter.masks`: the sign of an inserted record on a signed triangle
+* `Ternary.PoppyIndex.charge`: the exponent of a removed leg on a signed triangle
+* `Ternary.PoppyDrop.clear_change`: the invariant on exterior marks on a signed triangle
+* `Ternary.PoppyFair.two_blocks`: two free blocks on a signed triangle
+* `Ternary.PoppyRule.law`: the exact free-basis moment on a signed triangle
+* `Ternary.PoppyTurn.mark`: the two induction steps on a signed triangle
+* `Ternary.PoppyHalf.minus`: combining two equal masses on a signed triangle
+* `Ternary.PoppyFork.skipped`: marked and unmarked recursions on a signed triangle
+* `Ternary.PoppyPart.mass`: two copies of the same fair law on a signed triangle
+* `Ternary.PoppySample.pull`: two parts of a rational sum on a signed triangle
+* `Ternary.PoppyProduct.unchanged`: the row product on a signed triangle
+* `Ternary.PoppySign.xor_mul`: characters of failure parity on a signed triangle
 * `Ternary.PetuniaGeneral.priced`: classification with the common circuit prices on a signed triangle
 * `Ternary.PetuniaStar.oriented`: the fan has only one possible deficit on a signed triangle
 * `Ternary.PetuniaCut.center_fee`: paying after reversing the centre on a signed triangle

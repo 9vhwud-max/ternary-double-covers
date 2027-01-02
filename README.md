@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[一次消去全部外部自由位](Ternary/PoppyPivotRealized.lean)**：令 $\chi_i$ 在测试通过时为 $1$，否则为 $-1$。对有倍增的截顶整除样本，$|X|^{-1}\sum_X\prod_i(1+z\chi_i)$ 对每个有理 $z$ 都等于 $L_D(\varnothing)+zL_D(R)$，其中 $L_\varnothing(S)=z^{|S|}$，[加入第 $i$ 个记录](Ternary/PoppyNextValue.lean)只需减去 $z^{v_i}L_D(S\mathbin{\triangle}A_i)$。[符号矩归纳](Ternary/PoppyAverageInduction.lean)直接在原样本成立，不假设各个剩余测试独立。
+
 **[内臂分类与成对费用](Ternary/PetuniaGeneralFull.lean)**：在最短倍增的 $h$ 个位置上，所有内臂至多反向一个就能两两不交，例外只有[两条交叉臂或三臂三角形](Ternary/PetuniaAlternativesActual.lean)，空臂可保留。令 $v_i$ 为外腿长加一，$s$ 为两臂对称差大小。对每个交叉对，用两个实际行分别支撑两条奇偶关系，得到[同时成立的界](Ternary/PetuniaMainJoint.lean) $h-s\le v_i+v_j$ 与 $s\le v_i+v_j$。扇形中[至多一臂](Ternary/PetuniaStarOriented.lean)的定向长度超过其 $v_i$。
 
 **[最短倍增处的联合奇偶结构](Ternary/PeonyOverallModel.lean)**：对非空样本及任一选位归一化费用均为 $0,1,2$ 的测试族，若有倍增，则取一个最短倍增 $p,R$，补全 $R$ 为公平基 $R,B$。其余每个测试恰好在内臂和外腿合计失败数为奇数时通过。[外腿两两不交](Ternary/PeonyBillsPair.lean)，[内臂关联矩阵添加全零行后直径至多二](Ternary/PeonySaleDistance.lean)。记 $r=|R|$，内臂大小为 $a_j$，则 $\sum_j a_j\le2r$，且[同时有](Ternary/PeonyOverallPrice.lean) $\sum_j a_j(r-a_j)\le r(r-1)$。这些结构适用于同步切片中的中间样本，不预设所有覆盖均同步。
@@ -219,6 +221,106 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 消去所有空臂（[附录 CJU](paper/poppyblank.tex)）
+
+用[共同空臂因子](Ternary/PoppyBlankAll.lean)证明[纯外部情形](Ternary/PoppyBlankPure.lean)。
+
+## 对称价格和空臂（[附录 CJT](paper/poppytwist.tex)）
+
+用[空列定价](Ternary/PoppyTwistPrice.lean)证明[空臂因子](Ternary/PoppyTwistWidth.lean)。
+
+## 平移后的费用（[附录 CJS](paper/poppyshift.tex)）
+
+用[平移表达式](Ternary/PoppyShiftShift.lean)证明[放回枢轴后的单一递推](Ternary/PoppyShiftRecurrence.lean)。
+
+## 取补和翻转可交换（[附录 CJR](paper/poppysplit.tex)）
+
+用[归属变化](Ternary/PoppySplitToggle.lean)证明[与取补交换](Ternary/PoppySplitOpposite.lean)。
+
+## 基内取补（[附录 CJQ](paper/poppyvalue.tex)）
+
+用[相对取补](Ternary/PoppyValueInside.lean)证明[大小恒等式](Ternary/PoppyValueOutside.lean)。
+
+## 完整加权乘积（[附录 CJP](paper/poppypivot.tex)）
+
+用[精确乘积恒等式](Ternary/PoppyPivotCombine.lean)证明[原始测试顺序](Ternary/PoppyPivotRealized.lean)。
+
+## 放回枢轴（[附录 CJO](paper/poppypoint.tex)）
+
+用[逐行枢轴因子](Ternary/PoppyPointFactor.lean)证明[复原枢轴的总和](Ternary/PoppyPointLinear.lean)。
+
+## 枢轴所需的两个标记（[附录 CJN](paper/poppysolve.tex)）
+
+用[无标记和](Ternary/PoppySolveUnmarked.lean)证明[内位全标记和](Ternary/PoppySolveInner.lean)。
+
+## 精确消去外部（[附录 CJM](paper/poppyaverage.tex)）
+
+用[实际记录归纳](Ternary/PoppyAverageInduction.lean)证明[无外部标记特例](Ternary/PoppyAverageEmpty.lean)。
+
+## 两个子项共享归纳假设（[附录 CJL](paper/poppystep.tex)）
+
+用[两个可用子项](Ternary/PoppyStepTails.lean)证明[恢复质量](Ternary/PoppyStepRestore.lean)。
+
+## 只在内部递推（[附录 CJK](paper/poppynext.tex)）
+
+用[内部递推](Ternary/PoppyNextValue.lean)证明[提取共同外部权](Ternary/PoppyNextCost.lean)。
+
+## 耦合递推（[附录 CJJ](paper/poppybill.tex)）
+
+用[单行变化](Ternary/PoppyBillChange.lean)证明[耦合递推](Ternary/PoppyBillSum.lean)。
+
+## 耦合两个标记表（[附录 CJI](paper/poppymix.tex)）
+
+用[无枢轴求和](Ternary/PoppyMixTable.lean)证明[再插入因子](Ternary/PoppyMixEnter.lean)。
+
+## 插入记录的符号（[附录 CJH](paper/poppycharacter.tex)）
+
+用[负特征](Ternary/PoppyCharacterNegative.lean)证明[双掩码翻转](Ternary/PoppyCharacterMasks.lean)。
+
+## 外腿的指数（[附录 CJG](paper/poppyindex.tex)）
+
+用[精确增量](Ternary/PoppyIndexLength.lean)证明[宽度指数](Ternary/PoppyIndexCharge.lean)。
+
+## 外部标记不变量（[附录 CJF](paper/poppydrop.tex)）
+
+用[模型遗传性](Ternary/PoppyDropTail.lean)证明[翻转后仍避开余腿](Ternary/PoppyDropLegs.lean)。
+
+## 两个自由块（[附录 CJE](paper/poppyfair.tex)）
+
+用[无标记乘积](Ternary/PoppyFairZero.lean)证明[双块矩](Ternary/PoppyFairParts.lean)。
+
+## 自由基的精确矩（[附录 CJD](paper/poppyrule.tex)）
+
+用[空乘积](Ternary/PoppyRuleBase.lean)证明[自由基通式](Ternary/PoppyRuleInduct.lean)。
+
+## 两种归纳步（[附录 CJC](paper/poppyturn.tex)）
+
+用[跳过自由位](Ternary/PoppyTurnSkip.lean)证明[标记该自由位](Ternary/PoppyTurnMark.lean)。
+
+## 等质量合并（[附录 CJB](paper/poppyhalf.tex)）
+
+用[等质量相加](Ternary/PoppyHalfPlus.lean)证明[等质量相减](Ternary/PoppyHalfMinus.lean)。
+
+## 带标记与不带标记（[附录 CJA](paper/poppyfork.tex)）
+
+用[带符号首步](Ternary/PoppyForkRaw.lean)证明[无标记首步](Ternary/PoppyForkOpen.lean)。
+
+## 相同的两半（[附录 CIZ](paper/poppypart.tex)）
+
+用[等分计数](Ternary/PoppyPartEqual.lean)证明[有理质量恒等式](Ternary/PoppyPartAdd.lean)。
+
+## 有理和分部（[附录 CIY](paper/poppysample.tex)）
+
+用[应答划分](Ternary/PoppySampleSplit.lean)证明[分部提取乘子](Ternary/PoppySamplePull.lean)。
+
+## 逐行乘积（[附录 CIX](paper/poppyproduct.tex)）
+
+用[拼接乘法](Ternary/PoppyProductProduct.lean)证明[顺序不变性](Ternary/PoppyProductOrder.lean)。
+
+## 失败奇偶的符号（[附录 CIW](paper/poppysign.tex)）
+
+用[单位符号](Ternary/PoppySignBit.lean)证明[两种特征乘法](Ternary/PoppySignLink.lean)。
 
 ## 带共同费用的结构分类（[附录 CIV](paper/petuniageneral.tex)）
 
@@ -10493,7 +10595,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24329 个声明的公理依赖。19940 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1873 个仅用 `propext`，30 个仅用 `Quot.sound`，921 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24391 个声明的公理依赖。20000 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1873 个仅用 `propext`，30 个仅用 `Quot.sound`，923 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10520,6 +10622,56 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CJU](paper/poppyblank.tex) uses [the common blank multiplier](Ternary/PoppyBlankAll.lean) to establish [the pure exterior case](Ternary/PoppyBlankPure.lean).
+
+[Appendix CJT](paper/poppytwist.tex) uses [the empty-list price](Ternary/PoppyTwistPrice.lean) to establish [the empty-arm multiplier](Ternary/PoppyTwistWidth.lean).
+
+[Appendix CJS](paper/poppyshift.tex) uses [the shifted expression](Ternary/PoppyShiftShift.lean) to establish [a single recurrence after restoring the pivot](Ternary/PoppyShiftRecurrence.lean).
+
+[Appendix CJR](paper/poppysplit.tex) uses [the membership change](Ternary/PoppySplitToggle.lean) to establish [commutation with complement](Ternary/PoppySplitOpposite.lean).
+
+[Appendix CJQ](paper/poppyvalue.tex) uses [relative complementation](Ternary/PoppyValueInside.lean) to establish [the size identity](Ternary/PoppyValueOutside.lean).
+
+[Appendix CJP](paper/poppypivot.tex) uses [the exact product identity](Ternary/PoppyPivotCombine.lean) to establish [the original test order](Ternary/PoppyPivotRealized.lean).
+
+[Appendix CJO](paper/poppypoint.tex) uses [the pointwise pivot factor](Ternary/PoppyPointFactor.lean) to establish [the sum with the pivot restored](Ternary/PoppyPointLinear.lean).
+
+[Appendix CJN](paper/poppysolve.tex) uses [the unmarked sum](Ternary/PoppySolveUnmarked.lean) to establish [the fully marked inner sum](Ternary/PoppySolveInner.lean).
+
+[Appendix CJM](paper/poppyaverage.tex) uses [induction over actual records](Ternary/PoppyAverageInduction.lean) to establish [empty exterior specialization](Ternary/PoppyAverageEmpty.lean).
+
+[Appendix CJL](paper/poppystep.tex) uses [the two admissible children](Ternary/PoppyStepTails.lean) to establish [the restored mass](Ternary/PoppyStepRestore.lean).
+
+[Appendix CJK](paper/poppynext.tex) uses [the inner recursion](Ternary/PoppyNextValue.lean) to establish [factoring the common exterior weight](Ternary/PoppyNextCost.lean).
+
+[Appendix CJJ](paper/poppybill.tex) uses [the change at a single row](Ternary/PoppyBillChange.lean) to establish [the coupled recurrence](Ternary/PoppyBillSum.lean).
+
+[Appendix CJI](paper/poppymix.tex) uses [the unpivoted sum](Ternary/PoppyMixTable.lean) to establish [inserting one more factor](Ternary/PoppyMixEnter.lean).
+
+[Appendix CJH](paper/poppycharacter.tex) uses [the negative character](Ternary/PoppyCharacterNegative.lean) to establish [toggling both masks](Ternary/PoppyCharacterMasks.lean).
+
+[Appendix CJG](paper/poppyindex.tex) uses [the exact length increase](Ternary/PoppyIndexLength.lean) to establish [the width exponent](Ternary/PoppyIndexCharge.lean).
+
+[Appendix CJF](paper/poppydrop.tex) uses [heredity of the model](Ternary/PoppyDropTail.lean) to establish [avoidance after a toggle](Ternary/PoppyDropLegs.lean).
+
+[Appendix CJE](paper/poppyfair.tex) uses [the unmarked product](Ternary/PoppyFairZero.lean) to establish [the two-block moment](Ternary/PoppyFairParts.lean).
+
+[Appendix CJD](paper/poppyrule.tex) uses [the empty product](Ternary/PoppyRuleBase.lean) to establish [the general free-basis formula](Ternary/PoppyRuleInduct.lean).
+
+[Appendix CJC](paper/poppyturn.tex) uses [skipping a free bit](Ternary/PoppyTurnSkip.lean) to establish [marking that free bit](Ternary/PoppyTurnMark.lean).
+
+[Appendix CJB](paper/poppyhalf.tex) uses [addition at equal mass](Ternary/PoppyHalfPlus.lean) to establish [subtraction at equal mass](Ternary/PoppyHalfMinus.lean).
+
+[Appendix CJA](paper/poppyfork.tex) uses [the signed leading step](Ternary/PoppyForkRaw.lean) to establish [the unsigned leading step](Ternary/PoppyForkOpen.lean).
+
+[Appendix CIZ](paper/poppypart.tex) uses [exact equal halves](Ternary/PoppyPartEqual.lean) to establish [the cast mass identity](Ternary/PoppyPartAdd.lean).
+
+[Appendix CIY](paper/poppysample.tex) uses [the answer partition](Ternary/PoppySampleSplit.lean) to establish [extraction on each part](Ternary/PoppySamplePull.lean).
+
+[Appendix CIX](paper/poppyproduct.tex) uses [concatenation of products](Ternary/PoppyProductProduct.lean) to establish [order invariance](Ternary/PoppyProductOrder.lean).
+
+[Appendix CIW](paper/poppysign.tex) uses [the sign of one bit](Ternary/PoppySignBit.lean) to establish [two character product identities](Ternary/PoppySignLink.lean).
 
 [Appendix CIV](paper/petuniageneral.tex) uses [the crossing width limits](Ternary/PetuniaGeneralCross.lean) to establish [classification with simultaneous prices](Ternary/PetuniaGeneralFull.lean).
 

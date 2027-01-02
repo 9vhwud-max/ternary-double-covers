@@ -1,0 +1,13 @@
+\section{Toggling a complemented mark}\label{app:poppysplit}
+
+\begin{lemma}\label{lem:poppysplit}
+Toggling $T$ sends $\bar S$ to the complement of
+$S\mathbin{\triangle}T$. Toggling an empty sublist
+on either side leaves the other sublist unchanged.
+\end{lemma}
+\begin{proof}
+Test membership inside the common basis. Negating
+one bit negates its exclusive-or with the second
+bit. For the empty-list identities use the exact
+membership filter.
+\end{proof}

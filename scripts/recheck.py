@@ -1436,6 +1436,1026 @@ def _line_grid():
         return t
     return sheets,score
 
+def poppyblank():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        for S in subs(R):
+            lhs=sum(chi(x,S)*wt(x,U+B,u)*(1-u*(2*x[3]-1)) for x in X)
+            assert lhs==16*(u**len(S)+u**(4-len(S)))*(1-u**2)
+    print("Appendix CJU: removing every blank arm on a signed triangle")
+
+
+def poppytwist():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        for S in subs(R):
+            assert M((),S,u)==u**len(S)+u**(4-len(S))
+    print("Appendix CJT: a symmetric price and a blank arm on a signed triangle")
+
+
+def poppyshift():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        for S in subs(R):
+            assert M((0,1,2),S,u)==M((1,2),S,u)-u**2*M((1,2),set(S)^set(A[0]),u)
+    print("Appendix CJS: a shifted evaluation on a signed triangle")
+
+
+def poppysplit():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for S in subs(R):
+        for T in subs(R):
+            assert (set(R)-set(S))^set(T)==set(R)-(set(S)^set(T))
+    print("Appendix CJR: toggling a complemented mark on a signed triangle")
+
+
+def poppyvalue():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for S in subs(R):
+        assert len(set(R)-set(S))+len(S)==len(R)
+    print("Appendix CJQ: complementation within the basis on a signed triangle")
+
+
+def poppypivot():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        assert mu(X,P,(),u)==16*M((0,1,2),(),u)
+    print("Appendix CJP: the complete tilted product on a signed triangle")
+
+
+def poppypoint():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        assert mu(X,P,(),u)==joint((0,1,2),(),(),u)+u*joint((0,1,2),R,(),u)
+    print("Appendix CJO: returning the pivot to the product on a signed triangle")
+
+
+def poppysolve():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        assert joint((0,1,2),(),(),u)==16*V((0,1,2),(),u)
+        assert joint((0,1,2),R,(),u)==16*V((0,1,2),R,u)
+    print("Appendix CJN: the two marks needed by the pivot on a signed triangle")
+
+
+def poppyaverage():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        for D in subs((0,1,2)):
+            for S in subs(R):
+                for T in subs(B):
+                    if all(not set(T)&set(G[i]) for i in D):
+                        assert joint(D,S,T,u)==16*u**len(T)*V(D,S,u)
+    print("Appendix CJM: eliminating the exterior exactly on a signed triangle")
+
+
+def poppystep():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        for S in subs(R):
+            assert joint((1,2),S,B,u)==16*u*V((1,2),S,u)
+            assert joint((1,2),S,(),u)==16*V((1,2),S,u)
+    print("Appendix CJL: both children use the same induction hypothesis on a signed triangle")
+
+
+def poppynext():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    def V(D,S,u):
+        if not D: return u**len(S)
+        i=D[0]
+        return V(D[1:],S,u)-u**(len(G[i])+1)*V(D[1:],set(S)^set(A[i]),u)
+    def M(D,S,u):
+        return V(D,S,u)+u*V(D,set(R)-set(S),u)
+    def joint(D,S,T,u):
+        return mu(X,R+B+tuple(i+5 for i in D),tuple(S)+tuple(T),u)
+    for u in Z:
+        assert V((0,1),(),u)==V((1,),(),u)-u**2*V((1,),A[0],u)
+    print("Appendix CJK: a recursion entirely on the inner block on a signed triangle")
+
+
+def poppybill():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for S in subs(R):
+            T=tuple(set(S)^set(A[0]))+G[0]
+            assert mu(X,R+B+(5,6,7),S,u)==mu(X,R+B+(6,7),S,u)-u*mu(X,R+B+(6,7),T,u)
+    print("Appendix CJJ: the coupled recurrence on a signed triangle")
+
+
+def poppymix():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for x in X:
+        for u in Z:
+            assert wt(x,R+B+(5,6),u)==(1+u*chi(x,(5,)))*wt(x,R+B+(6,),u)
+    print("Appendix CJI: coupling two lists of marks on a signed triangle")
+
+
+def poppycharacter():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for x in X:
+        for i in range(3):
+            assert chi(x,(i+5,))==-chi(x,A[i])*chi(x,G[i])
+    print("Appendix CJH: the sign of an inserted record on a signed triangle")
+
+
+def poppyindex():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for T in subs(B):
+            for J in G:
+                if not set(T)&set(J):
+                    assert u*u**len(set(T)^set(J))==u**len(T)*u**(1+len(J))
+    print("Appendix CJG: the exponent of a removed leg on a signed triangle")
+
+
+def poppydrop():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for L in subs((0,1,2)):
+        if not L: continue
+        for T in subs(B):
+            if all(not set(T)&set(G[i]) for i in L):
+                assert all(not (set(T)^set(G[L[0]]))&set(G[i]) for i in L[1:])
+    print("Appendix CJF: the invariant on exterior marks on a signed triangle")
+
+
+def poppyfair():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for S in subs(R):
+            for T in subs(B): assert mu(X,R+B,S+T,u)==16*u**len(T)*u**len(S)
+    print("Appendix CJE: two free blocks on a signed triangle")
+
+
+def poppyrule():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for S in subs(R+B): assert mu(X,R+B,S,u)==16*u**len(S)
+    print("Appendix CJD: the exact free-basis moment on a signed triangle")
+
+
+def poppyturn():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for S in subs((1,2)):
+            assert mu(X,R,S,u)==16*u**len(S)
+            assert mu(X,R,(0,)+S,u)==16*u**(len(S)+1)
+    print("Appendix CJC: the two induction steps on a signed triangle")
+
+
+def poppyhalf():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        t=u**2
+        assert 8*t*(1+u)+8*t*(1-u)==16*t
+        assert 8*t*(1+u)-8*t*(1-u)==16*t*u
+    print("Appendix CJB: combining two equal masses on a signed triangle")
+
+
+def poppyfork():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for I in ((),(0,)):
+            assert mu(X,R,I,u)==(1+u)*8+(1-u)*8*(-1)**len(I)
+    print("Appendix CJA: marked and unmarked recursions on a signed triangle")
+
+
+def poppypart():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for i in R+B:
+        assert 2*len(keep((i,)))==len(X)
+        for b in (0,1):
+            half=[x for x in X if x[i]==b]
+            assert len(half)==8 and mu(half,tuple(j for j in R+B if j!=i),(),F(1,2))==8
+    print("Appendix CIZ: two copies of the same fair law on a signed triangle")
+
+
+def poppysample():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        assert mu(X,R,(),u)==sum((1+u*(2*b-1))*mu([x for x in X if x[0]==b],R[1:],(),u) for b in (0,1))
+    print("Appendix CIY: two parts of a rational sum on a signed triangle")
+
+
+def poppyproduct():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for u in Z:
+        for x in X: assert wt(x,U,u)*wt(x,P[4:],u)==wt(x,P[::-1],u)
+    print("Appendix CIX: the row product on a signed triangle")
+
+
+def poppysign():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    from fractions import Fraction as F
+    def chi(x,S):
+        return (-1)**sum(1-get(x,i) for i in S)
+    def wt(x,S,u):
+        z=F(1)
+        for i in S: z*=1+u*(2*get(x,i)-1)
+        return z
+    def mu(L,P,S,u):
+        return sum(chi(x,S)*wt(x,P,u) for x in L)
+    Z=(F(-1,2),F(0),F(1,2),F(2,3),F(1))
+    for x in X:
+        for i,j in combinations(A,2):
+            assert chi(x,i+j)==chi(x,i)*chi(x,j)==chi(x,set(i)^set(j))
+    print("Appendix CIW: characters of failure parity on a signed triangle")
+
+
 def petuniageneral():
     from itertools import product, combinations
     X=list(product((0,1),repeat=4))
@@ -57843,6 +58863,31 @@ if __name__ == "__main__":
     petuniacut()
     petuniastar()
     petuniageneral()
+    poppysign()
+    poppyproduct()
+    poppysample()
+    poppypart()
+    poppyfork()
+    poppyhalf()
+    poppyturn()
+    poppyrule()
+    poppyfair()
+    poppydrop()
+    poppyindex()
+    poppycharacter()
+    poppymix()
+    poppybill()
+    poppynext()
+    poppystep()
+    poppyaverage()
+    poppysolve()
+    poppypoint()
+    poppypivot()
+    poppyvalue()
+    poppysplit()
+    poppyshift()
+    poppytwist()
+    poppyblank()
     linnet()
     kestrel()
     sora()

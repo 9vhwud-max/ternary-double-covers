@@ -1,0 +1,18 @@
+\section{A recursion entirely on the inner block}\label{app:poppynext}
+
+\begin{lemma}\label{lem:poppynext}
+Define a function of inner marks by
+\[
+ L_{\varnothing}(S)=z^{|S|},\qquad
+ L_{i,D}(S)=L_D(S)-z^{v_i}L_D(S\mathbin{\triangle} A_i).
+\]
+If the two terms of the coupled recurrence have
+the form $C_D(S,G)=|X|z^{|G|}L_D(S)$ at their
+respective masks, the same form holds at the parent,
+provided $G$ avoids $G_i$.
+\end{lemma}
+\begin{proof}
+Substitute the two expressions. Use the exponent
+of the removed leg and factor out $|X|z^{|G|}$.
+No potentially zero power is divided out.
+\end{proof}
