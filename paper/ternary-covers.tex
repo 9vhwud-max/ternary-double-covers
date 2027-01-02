@@ -243,6 +243,16 @@ A triangular count gives a frequent exact even value
 and then arbitrarily many distinct such values in
 the same cover as the dimension grows
 (Theorems~\ref{thm:magnoliageneral} and~\ref{thm:magnoliadepth}).
+\par\noindent\textbf{Affine labels.}
+Assign a distinct $n$-bit label to each box occurrence.
+Require each of the three side-membership tests per
+coordinate to extend to an affine function of the label.
+We prove $n\ge d+1$. With $n=d+1$ one must have
+$m=2^{d+1}$ or $2m=3\cdot2^d$
+(Theorem~\ref{thm:nemesiadimension}).
+The extension may take arbitrary profiles at unused
+labels. Thus a cover below the three-halves bound
+requires at least $d+2$ bits in any such representation.
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3905,6 +3915,48 @@ Appendix~\ref{app:magnoliageneral} uses the narrowed range to establish a common
 Appendix~\ref{app:magnoliatail} uses the general threshold to establish the cheaper dyadic special case.
 Appendix~\ref{app:magnoliaindex} uses growth of the budget to establish the ordering of its iterates.
 Appendix~\ref{app:magnoliadepth} uses a single disjoint interval to establish the simultaneous level estimate.
+Appendix~\ref{app:nemesiacolumn} uses the three readings of one column to establish existence of an accepted trit.
+Appendix~\ref{app:nemesiatrace} uses the recursive word test to establish positivity of the parameter count.
+Appendix~\ref{app:nemesiasupport} uses heredity on sublists to establish propriety of the restricted table.
+Appendix~\ref{app:nemesiaexchange} uses commutation of the filters to establish invariance under column permutations.
+Appendix~\ref{app:nemesiascope} uses invariance under parameter permutations to establish subtraction at equal level.
+Appendix~\ref{app:nemesiaresidue} uses the failure of a whole column to establish exhaustion of a live ambient table.
+Appendix~\ref{app:nemesiadelete} uses the necessarily nonempty slices to establish a rejection witness for every trit.
+Appendix~\ref{app:nemesiaproper} uses variation in the ambient list to establish variation after a rotation.
+Appendix~\ref{app:nemesiachange} uses the translation law to establish its inheritance as an equation.
+Appendix~\ref{app:nemesialayer} uses the restricted equations to establish their closure under binary sums.
+Appendix~\ref{app:nemesiashift} uses transport of filtered counts to establish translation within a fibre.
+Appendix~\ref{app:nemesiatest} uses the complementary counts to establish exact balance by translation.
+Appendix~\ref{app:nemesiarestrict} uses the half-size bound to establish the agreement test.
+Appendix~\ref{app:nemesiahalves} uses a common fibre of two affine tests to establish the constant-profile bound.
+Appendix~\ref{app:nemesiastage} uses the model conditions to establish halving and closure under sections.
+Appendix~\ref{app:nemesiaspan} uses the minimum parameter count to establish the equality case of that count.
+Appendix~\ref{app:nemesiaaverage} uses the incidence sum to establish the four bins of the size histogram.
+Appendix~\ref{app:nemesiapair} uses the histogram identities to establish the proper-list payment.
+Appendix~\ref{app:nemesiaparity} uses the parity of the singleton count to establish the odd projection.
+Appendix~\ref{app:nemesiaproject} uses the four-list count to establish the odd-cover lower bound.
+Appendix~\ref{app:nemesiasplit} uses double counting in the pair column to establish the exact class multiplicity.
+Appendix~\ref{app:nemesiauniform} uses a unit-cover price to establish the sum over omissions.
+Appendix~\ref{app:nemesiaface} uses the two constant readings to establish their combined count.
+Appendix~\ref{app:nemesiacolour} uses the cost of a constant reading to establish the symmetry between the forbidden profiles.
+Appendix~\ref{app:nemesiapayment} uses monotonicity of the profile counts to establish the upper bound on used labels.
+Appendix~\ref{app:nemesiascar} uses the absence of singleton readings to establish the pair-only conclusion.
+Appendix~\ref{app:nemesiamatching} uses the ambient pair cap to establish the bound on used incidences.
+Appendix~\ref{app:nemesiaforce} uses the summed trit prices to establish equality in both alternatives.
+Appendix~\ref{app:nemesiaremainder} uses the reduced label allowance to establish the induction on a failed column.
+Appendix~\ref{app:nemesiaexit} uses the exact two sizes to establish the strict lower bound.
+Appendix~\ref{app:nemesialabel} uses the matching relation to establish equality of the two dimensions.
+Appendix~\ref{app:nemesiaencode} uses matching on sublists to establish the side-size check.
+Appendix~\ref{app:nemesiaword} uses propriety of the matching table to establish the filtered trit identity.
+Appendix~\ref{app:nemesiapoint} uses the filtered double cover to establish level two on the used table.
+Appendix~\ref{app:nemesiamatch} uses invariance under reordering boxes to establish the model for the original list.
+Appendix~\ref{app:nemesiarealize} uses the necessary parameter count to establish the two cover lengths.
+Appendix~\ref{app:nemesiabinary} uses the binary enumeration to establish the coordinatewise translation.
+Appendix~\ref{app:nemesiacube} uses the action on a single block to establish the permutation of the full binary cube.
+Appendix~\ref{app:nemesiacopy} uses injectivity of prefixing to establish distinctness of the whole list.
+Appendix~\ref{app:nemesiacopies} uses exhaustion of binary labels to establish distinct labels for repeated occurrences.
+Appendix~\ref{app:nemesiadimension} uses the minimum number of bits to establish rigidity at the minimum.
+Appendix~\ref{app:nemesialength} uses the three-halves inequality to establish the extra bit required by a short cover.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5734,5 +5786,50 @@ Appendix~\ref{app:magnoliadepth} uses a single disjoint interval to establish th
 \input{magnoliatail.tex}
 \input{magnoliaindex.tex}
 \input{magnoliadepth.tex}
+\input{nemesiacolumn.tex}
+\input{nemesiatrace.tex}
+\input{nemesiasupport.tex}
+\input{nemesiaexchange.tex}
+\input{nemesiascope.tex}
+\input{nemesiaresidue.tex}
+\input{nemesiadelete.tex}
+\input{nemesiaproper.tex}
+\input{nemesiachange.tex}
+\input{nemesialayer.tex}
+\input{nemesiashift.tex}
+\input{nemesiatest.tex}
+\input{nemesiarestrict.tex}
+\input{nemesiahalves.tex}
+\input{nemesiastage.tex}
+\input{nemesiaspan.tex}
+\input{nemesiaaverage.tex}
+\input{nemesiapair.tex}
+\input{nemesiaparity.tex}
+\input{nemesiaproject.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CB\Alph{section}}
+\renewcommand{\theHsection}{extCB.\arabic{section}}
+\input{nemesiasplit.tex}
+\input{nemesiauniform.tex}
+\input{nemesiaface.tex}
+\input{nemesiacolour.tex}
+\input{nemesiapayment.tex}
+\input{nemesiascar.tex}
+\input{nemesiamatching.tex}
+\input{nemesiaforce.tex}
+\input{nemesiaremainder.tex}
+\input{nemesiaexit.tex}
+\input{nemesialabel.tex}
+\input{nemesiaencode.tex}
+\input{nemesiaword.tex}
+\input{nemesiapoint.tex}
+\input{nemesiamatch.tex}
+\input{nemesiarealize.tex}
+\input{nemesiabinary.tex}
+\input{nemesiacube.tex}
+\input{nemesiacopy.tex}
+\input{nemesiacopies.tex}
+\input{nemesiadimension.tex}
+\input{nemesialength.tex}
 \input{verification.tex}
 \end{document}

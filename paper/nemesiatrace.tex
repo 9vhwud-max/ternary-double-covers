@@ -1,0 +1,14 @@
+\section{Counts after fixing a trit word}\label{app:nemesiatrace}
+
+\begin{lemma}\label{lem:nemesiatrace}
+Say that $(Q,Y)$ has level $k$ if each trit word is
+accepted by exactly $k$ parameters of $Y$. For $Q=q::R$
+this is equivalent to $(R,Y_t)$ having level $k$ for
+every $t$, where $Y_t=\{z\in Y:q_t(z)=1\}$. A positive
+level implies a nonempty list.
+\end{lemma}
+\begin{proof}
+Read the first trit and keep just its accepting entries.
+In the empty list of columns the sole word is accepted by
+every entry. Now use induction.
+\end{proof}

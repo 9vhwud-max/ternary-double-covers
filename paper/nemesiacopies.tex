@@ -1,0 +1,13 @@
+\section{Binary representations of box occurrences}\label{app:nemesiacopies}
+
+\begin{lemma}\label{lem:nemesiacopies}
+Every binary word occurs in the list. Thus taking
+a sublist of keys supplies distinct labels to the
+used occurrences, including copies of the same box.
+\end{lemma}
+\begin{proof}
+For existence, prefix the desired bit to the
+inductively obtained tail. Distinctness is inherited
+by sublists, and the used length is preserved by
+the attachment and final permutation.
+\end{proof}

@@ -1,0 +1,16 @@
+\section{Reading the pair count from two sums}\label{app:nemesiapair}
+
+\begin{lemma}\label{lem:nemesiapair}
+Put $E=n_0(q,X)$, $F=n_3(q,X)$,
+$P=n_2(q,X)$. Then
+\[
+ |X|=E+n_1(q,X)+P+F,\qquad I_q(X)+E=|X|+P+2F.
+\]
+On a proper sublist, $I_q(Y)=|Y|+n_2(q,Y)$ and
+$I_q(Y)+n_1(q,Y)=2|Y|$.
+\end{lemma}
+\begin{proof}
+An individual entry contributes its size to the
+first moment. Subtract one per entry, then remove
+the two forbidden bins on the used list.
+\end{proof}

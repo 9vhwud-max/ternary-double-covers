@@ -1,0 +1,18 @@
+\section{An exact dichotomy in the ambient model}\label{app:nemesiaremainder}
+
+\begin{theorem}\label{thm:nemesiaremainder}
+In any proper level-two model on $d$ columns with
+$|X|\le2^{d+1}$,
+\[
+       |Y|=|X| \quad\text{or}\quad 4|Y|=3|X|.
+\]
+\end{theorem}
+\begin{proof}
+Induct on $d$. At equality of the two list lengths
+nothing is needed. Otherwise the ambient size is minimal
+and an unused entry fails some column by
+Theorem~\ref{thm:nemesiaspan}. In particular $d>0$.
+Bring that column first. Each ambient trit list has
+half the length, so the induction hypothesis applies
+to each of the three sections. Invoke the two alternatives.
+\end{proof}

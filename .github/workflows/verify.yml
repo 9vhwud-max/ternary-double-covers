@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19606
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19661
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4225,8 +4225,50 @@ jobs:
           grep -Fxq "'Ternary.MagnoliaMajorant.monotone' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.MagnoliaStructure.enough' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.MagnoliaStructure.eliminate' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23810
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23810
+          grep -Fxq "'Ternary.NemesiaAverage.bin_cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaAverage.range_three' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaBinary.head_step' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaBinary.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaChange.perm_aff' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaChange.reduce_bit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaChange.is_bit' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaColour.exchange' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaColumn.find' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCopies.full' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCopies.labels' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCopy.distinct' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCopy.prefix_free' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCube.permute' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCube.space' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaCube.block' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaEncode.shorten' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaEncode.side_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaExchange.commute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaExchange.perm_columns' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaFace.edge_bits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaLabel.suffix' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaLabel.width' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaLayer.within' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaLayer.drop' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaLayer.mixed' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaPayment.bin_le' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaPoint.tail' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaRestrict.negate' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaRestrict.agrees' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaScope.perm_states' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaShift.fibre' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaShift.measure' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaStage.perm_model' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaStage.cut_model' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaSupport.restrict_good' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaSupport.tail_good' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaSupport.tail_alive' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaSupport.perm_good' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NemesiaTrace.section_at' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NemesiaWord.proper' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NemesiaWord.fixed' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23907
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23907
 
   independent-checks:
     runs-on: ubuntu-latest

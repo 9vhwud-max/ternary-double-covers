@@ -1,0 +1,15 @@
+\section{Combining the two alternatives}\label{app:nemesiaforce}
+
+\begin{lemma}\label{lem:nemesiaforce}
+At level two, assume $|X|=2^{d+1}$ for $d$ columns,
+and $E>0$ on the chosen column. If every trit section
+uses at least three quarters of its ambient labels,
+then $4|Y|=3|X|$.
+\end{lemma}
+\begin{proof}
+Summing the three lower bounds gives
+$8I_q(Y)\ge9|X|$. If $F>0$, use the preceding estimate
+to get $8|Y|\ge6|X|$. If $F=0$, apply the uniform
+pair-column bound to get $|Y|\ge3\cdot2^{d-1}$.
+Both meet the upper bound of Lemma~\ref{lem:nemesiapayment}.
+\end{proof}

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[二元仿射标签的最小维数与长度分类](Ternary/NemesiaDimensionRigidity.lean)**：给每次盒子出现分配一个互异的 $n$ 位标签。若每个坐标是否接受每个字母都可表示为标签的仿射函数，则 $n\ge d+1$；取等时**只能有** $m=2^{d+1}$ 或 $2m=3\cdot2^d$。因此 [所有 $2m<3\cdot 2^d$ 的覆盖都至少需要 $d+2$ 位](Ternary/NemesiaLengthCounterexample.lean)。证明没有假定闲置标签也是合法盒子，而是[找出某个全零读数](Ternary/NemesiaResidueExhaust.lean)，再分[全双元素侧](Ternary/NemesiaUniformThree.lean)和[全零、全一同时出现](Ternary/NemesiaMatchingSymmetric.lean)两种情形。这是任意维数的条件分类，不是对任意盒子编号都成立的结论。
+
 **[短覆盖中同时出现许多精确偶数重数](Ternary/MagnoliaDepthSimultaneous.lean)**：设 $dm\le a2^d$，$M=2^d m$，$\Lambda_b=\max(2,a)^{2^{10b}}$。当 $b\ge1$、$d\ge\Lambda_b$ 时，[标记数超过 $b$ 的窗口至少有 $M/\Lambda_b$ 个](Ternary/MagnoliaCoverArbitrary.lean)。更强地，令 $s=2\lfloor b/2\rfloor+1$，则[存在同一个偶数 $b<t\le 2\Lambda_b-s-1$](Ternary/MagnoliaTailCommon.lean)，恰有 $t$ 个标记的窗口至少有 $M/(\Lambda_b(\Lambda_b-s))$ 个。令 $b_0=1,\ b_{i+1}=2\Lambda_{b_i}$，若 $d\ge b_n$，则同一覆盖中有至少 $n$ 个不同的偶数重数各出现至少 $4M/b_n^2$ 次。维数门槛很高，尚未排除这种短覆盖。
 
 **[任意行数的共享定表递归](Ternary/LantanaLiftSupersaturation.lean)**：对超额的每个签名位置[单独收取一对](Ternary/LantanaRepresentativesUnit.lean)，把递归中的颜色数固定在 2。对任意 $r\ge1$，[可取阵列矩阶数](Ternary/LantanaSquareRule.lean) $2^{2r+2}E\le 2^{5\cdot 2^{r-1}}$，系数至多 $E^2 2^{E^2}$。若 $H_r$ 指至少有 $2^r$ 个标记的窗口数且 $dH_r=O(m2^d)$，则 $m=\Omega(2^d/d^{1-1/p})$。[三行](Ternary/LantanaEightTail.lean)把 $p$ 从 4830 改进到 4356，[四行](Ternary/LantanaFourTail.lean)可取 $p=1055812800$。两者都给出保留高重数窗口费用的无条件版本；尚不能把这些费用直接去掉。
@@ -207,6 +209,174 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 短覆盖的额外标签位障碍（[附录 CBV](paper/nemesialength.tex)）
+
+用[二分之三倍下界](Ternary/NemesiaLengthPrice.lean)证明[短覆盖必须多用一位](Ternary/NemesiaLengthCounterexample.lean)。
+
+## 最少标签位数下的精确长度分类（[附录 CBU](paper/nemesiadimension.tex)）
+
+用[标签位数下界](Ternary/NemesiaDimensionMinimum.lean)证明[取最少位数时的刚性](Ternary/NemesiaDimensionRigidity.lean)。
+
+## 每次盒子出现单独编号（[附录 CBT](paper/nemesiacopies.tex)）
+
+用[覆盖全部标签](Ternary/NemesiaCopiesAll.lean)证明[重复盒子分别获得互异标签](Ternary/NemesiaCopiesInjective.lean)。
+
+## 参数标签不重复（[附录 CBS](paper/nemesiacopy.tex)）
+
+用[加前缀的单射性](Ternary/NemesiaCopyEmbedding.lean)证明[全表标签互异](Ternary/NemesiaCopyDistinct.lean)。
+
+## 二元参数空间的平移置换（[附录 CBR](paper/nemesiacube.tex)）
+
+用[单个首位块的平移](Ternary/NemesiaCubeMaps.lean)证明[全体二元参数的置换](Ternary/NemesiaCubeClosed.lean)。
+
+## 二元标签与平移（[附录 CBQ](paper/nemesiabinary.tex)）
+
+用[二元标签枚举](Ternary/NemesiaBinaryVertices.lean)证明[逐位平移](Ternary/NemesiaBinaryTranslation.lean)。
+
+## 带表示的实际覆盖（[附录 CBP](paper/nemesiarealize.tex)）
+
+用[所需参数个数](Ternary/NemesiaRealizeLabelled.lean)证明[两种实际覆盖长度](Ternary/NemesiaRealizeTransfer.lean)。
+
+## 允许盒子重复和重排（[附录 CBO](paper/nemesiamatch.tex)）
+
+用[重排盒表保持重数](Ternary/NemesiaMatchPermute.lean)证明[实际覆盖的参数模型](Ternary/NemesiaMatchModel.lean)。
+
+## 从实际双覆盖到参数表（[附录 CBN](paper/nemesiapoint.tex)）
+
+用[切片双覆盖](Ternary/NemesiaPointTrace.lean)证明[已用表的精确双重数](Ternary/NemesiaPointExact.lean)。
+
+## 筛选参数等于几何切片（[附录 CBM](paper/nemesiaword.tex)）
+
+用[对应表的合法性](Ternary/NemesiaWordGood.lean)证明[固定字母的筛选恒等式](Ternary/NemesiaWordTrit.lean)。
+
+## 子表与六种合法侧（[附录 CBL](paper/nemesiaencode.tex)）
+
+用[子表中的对应](Ternary/NemesiaEncodeShorten.lean)证明[六种侧的大小检查](Ternary/NemesiaEncodeSide.lean)。
+
+## 对应到实际的盒表（[附录 CBK](paper/nemesialabel.tex)）
+
+用[逐列对应关系](Ternary/NemesiaLabelLink.lean)证明[列数等于盒子维数](Ternary/NemesiaLabelWidth.lean)。
+
+## 最小参数模型的严格下界（[附录 CBJ](paper/nemesiaexit.tex)）
+
+用[两种精确长度](Ternary/NemesiaExitClassify.lean)证明[严格下界](Ternary/NemesiaExitStrict.lean)。
+
+## 参数模型的精确二分（[附录 CBI](paper/nemesiaremainder.tex)）
+
+用[减半的标签预算](Ternary/NemesiaRemainderDecrease.lean)证明[在失效列上进行的归纳](Ternary/NemesiaRemainderInduct.lean)。
+
+## 合并两种情形（[附录 CBH](paper/nemesiaforce.tex)）
+
+用[三个切片价格相加](Ternary/NemesiaForceSum.lean)证明[两个分支同时达到等式](Ternary/NemesiaForceAlternatives.lean)。
+
+## 两种常值读数都出现的列（[附录 CBG](paper/nemesiamatching.tex)）
+
+用[大表中双元素侧数上限](Ternary/NemesiaMatchingSymmetric.lean)证明[已用字母命中总数上限](Ternary/NemesiaMatchingTruncate.lean)。
+
+## 不存在全一读数的失效列（[附录 CBF](paper/nemesiascar.tex)）
+
+用[排除单元素侧](Ternary/NemesiaScarDeficit.lean)证明[全部使用双元素侧](Ternary/NemesiaScarPair.lean)。
+
+## 存在全零读数时的上界（[附录 CBE](paper/nemesiapayment.tex)）
+
+用[各类读数的单调性](Ternary/NemesiaPaymentMonotone.lean)证明[已用标签数的上界](Ternary/NemesiaPaymentCost.lean)。
+
+## 两种禁用读数的平移（[附录 CBD](paper/nemesiacolour.tex)）
+
+用[一个常值读数的代价](Ternary/NemesiaColourQuarter.lean)证明[全零与全一的对称](Ternary/NemesiaColourFlip.lean)。
+
+## 两种常值读数（[附录 CBC](paper/nemesiaface.tex)）
+
+用[两个常值读数](Ternary/NemesiaFaceEndpoints.lean)证明[二者出现的总次数](Ternary/NemesiaFaceCount.lean)。
+
+## 全为双元素侧的列（[附录 CBB](paper/nemesiauniform.tex)）
+
+用[单覆盖价格](Ternary/NemesiaUniformUnit.lean)证明[三个遗漏类相加](Ternary/NemesiaUniformThree.lean)。
+
+## 三类遗漏色（[附录 CBA](paper/nemesiasplit.tex)）
+
+用[双元素列中的两次计数](Ternary/NemesiaSplitDouble.lean)证明[每个遗漏类的精确重数](Ternary/NemesiaSplitOmit.lean)。
+
+## 投影所需的奇偶下界（[附录 CAZ](paper/nemesiaproject.tex)）
+
+用[四个投影的合计计数](Ternary/NemesiaProjectPrices.lean)证明[奇覆盖下界](Ternary/NemesiaProjectBound.lean)。
+
+## 奇覆盖的单元素侧投影（[附录 CAY](paper/nemesiaparity.tex)）
+
+用[单元素侧数量的奇偶性](Ternary/NemesiaParityOdd.lean)证明[投影后逐点为奇数](Ternary/NemesiaParityTail.lean)。
+
+## 用两个和读出双元素侧数（[附录 CAX](paper/nemesiapair.tex)）
+
+用[四类读数的恒等式](Ternary/NemesiaPairHistogram.lean)证明[合法子表的支付公式](Ternary/NemesiaPairWork.lean)。
+
+## 单列的读数计数（[附录 CAW](paper/nemesiaaverage.tex)）
+
+用[三次观测的总数](Ternary/NemesiaAverageSum.lean)证明[按侧大小分成四类](Ternary/NemesiaAverageRead.lean)。
+
+## 可用参数数目的下界（[附录 CAV](paper/nemesiaspan.tex)）
+
+用[参数个数下界](Ternary/NemesiaSpanFloor.lean)证明[参数个数取等时的性质](Ternary/NemesiaSpanExact.lean)。
+
+## 固定一个字母时模型封闭（[附录 CAU](paper/nemesiastage.tex)）
+
+用[模型条件](Ternary/NemesiaStageData.lean)证明[切片闭包与精确减半](Ternary/NemesiaStageSlice.lean)。
+
+## 常值读数占比至少四分之一（[附录 CAT](paper/nemesiahalves.tex)）
+
+用[两个相容仿射条件的共同纤维](Ternary/NemesiaHalvesQuarter.lean)证明[常值三元组的数量界](Ternary/NemesiaHalvesTriad.lean)。
+
+## 非空仿射纤维和相等性（[附录 CAS](paper/nemesiarestrict.tex)）
+
+用[非空纤维大小界](Ternary/NemesiaRestrictEither.lean)证明[相等性测试](Ternary/NemesiaRestrictPreserve.lean)。
+
+## 由一对变值推出平衡（[附录 CAR](paper/nemesiatest.tex)）
+
+用[互补读数计数](Ternary/NemesiaTestSplit.lean)证明[平移推出严格平衡](Ternary/NemesiaTestBalanced.lean)。
+
+## 平移限制到字母纤维（[附录 CAQ](paper/nemesiashift.tex)）
+
+用[筛选计数的传递](Ternary/NemesiaShiftTransport.lean)证明[纤维内的平移不变性](Ternary/NemesiaShiftInvariant.lean)。
+
+## 限制表中的仿射差（[附录 CAP](paper/nemesialayer.tex)）
+
+用[子表上的等式](Ternary/NemesiaLayerLayer.lean)证明[二元和封闭性](Ternary/NemesiaLayerXor.lean)。
+
+## 参数平移的假设（[附录 CAO](paper/nemesiachange.tex)）
+
+用[仿射平移律](Ternary/NemesiaChangeSpace.lean)证明[限制后的等式](Ternary/NemesiaChangeBits.lean)。
+
+## 任意列测试的变化（[附录 CAN](paper/nemesiaproper.tex)）
+
+用[大表中读数的变化](Ternary/NemesiaProperNonconstant.lean)证明[任意选列后仍有两种读数](Ternary/NemesiaProperRotate.lean)。
+
+## 每个字母的测试都非常值（[附录 CAM](paper/nemesiadelete.tex)）
+
+用[切片非空](Ternary/NemesiaDeleteNeeded.lean)证明[每个字母也必须被拒绝](Ternary/NemesiaDeleteMiss.lean)。
+
+## 未用标签必有整列失效（[附录 CAL](paper/nemesiaresidue.tex)）
+
+用[整列失效性质](Ternary/NemesiaResidueSilent.lean)证明[没有空列时用尽参数](Ternary/NemesiaResidueExhaust.lean)。
+
+## 同一重数相减（[附录 CAK](paper/nemesiascope.tex)）
+
+用[重排参数不改变计数](Ternary/NemesiaScopeLists.lean)证明[相同重数的相减](Ternary/NemesiaScopeAppend.lean)。
+
+## 任选处理列的次序（[附录 CAJ](paper/nemesiaexchange.tex)）
+
+用[筛选的交换性](Ternary/NemesiaExchangeFilters.lean)证明[换列不改变覆盖条件](Ternary/NemesiaExchangeOrders.lean)。
+
+## 合法性在子表中的继承（[附录 CAI](paper/nemesiasupport.tex)）
+
+用[子表继承性](Ternary/NemesiaSupportMonotone.lean)证明[限制后的表仍合法](Ternary/NemesiaSupportSection.lean)。
+
+## 固定一串字母后的精确计数（[附录 CAH](paper/nemesiatrace.tex)）
+
+用[逐列计数](Ternary/NemesiaTraceLevel.lean)证明[正重数要求参数表非空](Ternary/NemesiaTracePositive.lean)。
+
+## 每个盒子对应一个仿射标签（[附录 CAG](paper/nemesiacolumn.tex)）
+
+用[一列的三个读数](Ternary/NemesiaColumnProfile.lean)证明[必有一个字母获接受](Ternary/NemesiaColumnLive.lean)。
 
 ## 同一覆盖中多个高频偶数重数同时存在（[附录 CAF](paper/magnoliadepth.tex)）
 
@@ -9585,7 +9755,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23810 个声明的公理依赖。19606 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1054 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1786 个仅用 `propext`，21 个仅用 `Quot.sound`，867 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23907 个声明的公理依赖。19661 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1068 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1804 个仅用 `propext`，22 个仅用 `Quot.sound`，876 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9612,6 +9782,90 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CBV](paper/nemesialength.tex) uses [the three-halves inequality](Ternary/NemesiaLengthPrice.lean) to establish [the extra bit required by a short cover](Ternary/NemesiaLengthCounterexample.lean).
+
+[Appendix CBU](paper/nemesiadimension.tex) uses [the minimum number of bits](Ternary/NemesiaDimensionMinimum.lean) to establish [rigidity at the minimum](Ternary/NemesiaDimensionRigidity.lean).
+
+[Appendix CBT](paper/nemesiacopies.tex) uses [exhaustion of binary labels](Ternary/NemesiaCopiesAll.lean) to establish [distinct labels for repeated occurrences](Ternary/NemesiaCopiesInjective.lean).
+
+[Appendix CBS](paper/nemesiacopy.tex) uses [injectivity of prefixing](Ternary/NemesiaCopyEmbedding.lean) to establish [distinctness of the whole list](Ternary/NemesiaCopyDistinct.lean).
+
+[Appendix CBR](paper/nemesiacube.tex) uses [the action on a single block](Ternary/NemesiaCubeMaps.lean) to establish [the permutation of the full binary cube](Ternary/NemesiaCubeClosed.lean).
+
+[Appendix CBQ](paper/nemesiabinary.tex) uses [the binary enumeration](Ternary/NemesiaBinaryVertices.lean) to establish [the coordinatewise translation](Ternary/NemesiaBinaryTranslation.lean).
+
+[Appendix CBP](paper/nemesiarealize.tex) uses [the necessary parameter count](Ternary/NemesiaRealizeLabelled.lean) to establish [the two cover lengths](Ternary/NemesiaRealizeTransfer.lean).
+
+[Appendix CBO](paper/nemesiamatch.tex) uses [invariance under reordering boxes](Ternary/NemesiaMatchPermute.lean) to establish [the model for the original list](Ternary/NemesiaMatchModel.lean).
+
+[Appendix CBN](paper/nemesiapoint.tex) uses [the filtered double cover](Ternary/NemesiaPointTrace.lean) to establish [level two on the used table](Ternary/NemesiaPointExact.lean).
+
+[Appendix CBM](paper/nemesiaword.tex) uses [propriety of the matching table](Ternary/NemesiaWordGood.lean) to establish [the filtered trit identity](Ternary/NemesiaWordTrit.lean).
+
+[Appendix CBL](paper/nemesiaencode.tex) uses [matching on sublists](Ternary/NemesiaEncodeShorten.lean) to establish [the side-size check](Ternary/NemesiaEncodeSide.lean).
+
+[Appendix CBK](paper/nemesialabel.tex) uses [the matching relation](Ternary/NemesiaLabelLink.lean) to establish [equality of the two dimensions](Ternary/NemesiaLabelWidth.lean).
+
+[Appendix CBJ](paper/nemesiaexit.tex) uses [the exact two sizes](Ternary/NemesiaExitClassify.lean) to establish [the strict lower bound](Ternary/NemesiaExitStrict.lean).
+
+[Appendix CBI](paper/nemesiaremainder.tex) uses [the reduced label allowance](Ternary/NemesiaRemainderDecrease.lean) to establish [the induction on a failed column](Ternary/NemesiaRemainderInduct.lean).
+
+[Appendix CBH](paper/nemesiaforce.tex) uses [the summed trit prices](Ternary/NemesiaForceSum.lean) to establish [equality in both alternatives](Ternary/NemesiaForceAlternatives.lean).
+
+[Appendix CBG](paper/nemesiamatching.tex) uses [the ambient pair cap](Ternary/NemesiaMatchingSymmetric.lean) to establish [the bound on used incidences](Ternary/NemesiaMatchingTruncate.lean).
+
+[Appendix CBF](paper/nemesiascar.tex) uses [the absence of singleton readings](Ternary/NemesiaScarDeficit.lean) to establish [the pair-only conclusion](Ternary/NemesiaScarPair.lean).
+
+[Appendix CBE](paper/nemesiapayment.tex) uses [monotonicity of the profile counts](Ternary/NemesiaPaymentMonotone.lean) to establish [the upper bound on used labels](Ternary/NemesiaPaymentCost.lean).
+
+[Appendix CBD](paper/nemesiacolour.tex) uses [the cost of a constant reading](Ternary/NemesiaColourQuarter.lean) to establish [the symmetry between the forbidden profiles](Ternary/NemesiaColourFlip.lean).
+
+[Appendix CBC](paper/nemesiaface.tex) uses [the two constant readings](Ternary/NemesiaFaceEndpoints.lean) to establish [their combined count](Ternary/NemesiaFaceCount.lean).
+
+[Appendix CBB](paper/nemesiauniform.tex) uses [a unit-cover price](Ternary/NemesiaUniformUnit.lean) to establish [the sum over omissions](Ternary/NemesiaUniformThree.lean).
+
+[Appendix CBA](paper/nemesiasplit.tex) uses [double counting in the pair column](Ternary/NemesiaSplitDouble.lean) to establish [the exact class multiplicity](Ternary/NemesiaSplitOmit.lean).
+
+[Appendix CAZ](paper/nemesiaproject.tex) uses [the four-list count](Ternary/NemesiaProjectPrices.lean) to establish [the odd-cover lower bound](Ternary/NemesiaProjectBound.lean).
+
+[Appendix CAY](paper/nemesiaparity.tex) uses [the parity of the singleton count](Ternary/NemesiaParityOdd.lean) to establish [the odd projection](Ternary/NemesiaParityTail.lean).
+
+[Appendix CAX](paper/nemesiapair.tex) uses [the histogram identities](Ternary/NemesiaPairHistogram.lean) to establish [the proper-list payment](Ternary/NemesiaPairWork.lean).
+
+[Appendix CAW](paper/nemesiaaverage.tex) uses [the incidence sum](Ternary/NemesiaAverageSum.lean) to establish [the four bins of the size histogram](Ternary/NemesiaAverageRead.lean).
+
+[Appendix CAV](paper/nemesiaspan.tex) uses [the minimum parameter count](Ternary/NemesiaSpanFloor.lean) to establish [the equality case of that count](Ternary/NemesiaSpanExact.lean).
+
+[Appendix CAU](paper/nemesiastage.tex) uses [the model conditions](Ternary/NemesiaStageData.lean) to establish [halving and closure under sections](Ternary/NemesiaStageSlice.lean).
+
+[Appendix CAT](paper/nemesiahalves.tex) uses [a common fibre of two affine tests](Ternary/NemesiaHalvesQuarter.lean) to establish [the constant-profile bound](Ternary/NemesiaHalvesTriad.lean).
+
+[Appendix CAS](paper/nemesiarestrict.tex) uses [the half-size bound](Ternary/NemesiaRestrictEither.lean) to establish [the agreement test](Ternary/NemesiaRestrictPreserve.lean).
+
+[Appendix CAR](paper/nemesiatest.tex) uses [the complementary counts](Ternary/NemesiaTestSplit.lean) to establish [exact balance by translation](Ternary/NemesiaTestBalanced.lean).
+
+[Appendix CAQ](paper/nemesiashift.tex) uses [transport of filtered counts](Ternary/NemesiaShiftTransport.lean) to establish [translation within a fibre](Ternary/NemesiaShiftInvariant.lean).
+
+[Appendix CAP](paper/nemesialayer.tex) uses [the restricted equations](Ternary/NemesiaLayerLayer.lean) to establish [their closure under binary sums](Ternary/NemesiaLayerXor.lean).
+
+[Appendix CAO](paper/nemesiachange.tex) uses [the translation law](Ternary/NemesiaChangeSpace.lean) to establish [its inheritance as an equation](Ternary/NemesiaChangeBits.lean).
+
+[Appendix CAN](paper/nemesiaproper.tex) uses [variation in the ambient list](Ternary/NemesiaProperNonconstant.lean) to establish [variation after a rotation](Ternary/NemesiaProperRotate.lean).
+
+[Appendix CAM](paper/nemesiadelete.tex) uses [the necessarily nonempty slices](Ternary/NemesiaDeleteNeeded.lean) to establish [a rejection witness for every trit](Ternary/NemesiaDeleteMiss.lean).
+
+[Appendix CAL](paper/nemesiaresidue.tex) uses [the failure of a whole column](Ternary/NemesiaResidueSilent.lean) to establish [exhaustion of a live ambient table](Ternary/NemesiaResidueExhaust.lean).
+
+[Appendix CAK](paper/nemesiascope.tex) uses [invariance under parameter permutations](Ternary/NemesiaScopeLists.lean) to establish [subtraction at equal level](Ternary/NemesiaScopeAppend.lean).
+
+[Appendix CAJ](paper/nemesiaexchange.tex) uses [commutation of the filters](Ternary/NemesiaExchangeFilters.lean) to establish [invariance under column permutations](Ternary/NemesiaExchangeOrders.lean).
+
+[Appendix CAI](paper/nemesiasupport.tex) uses [heredity on sublists](Ternary/NemesiaSupportMonotone.lean) to establish [propriety of the restricted table](Ternary/NemesiaSupportSection.lean).
+
+[Appendix CAH](paper/nemesiatrace.tex) uses [the recursive word test](Ternary/NemesiaTraceLevel.lean) to establish [positivity of the parameter count](Ternary/NemesiaTracePositive.lean).
+
+[Appendix CAG](paper/nemesiacolumn.tex) uses [the three readings of one column](Ternary/NemesiaColumnProfile.lean) to establish [existence of an accepted trit](Ternary/NemesiaColumnLive.lean).
 
 [Appendix CAF](paper/magnoliadepth.tex) uses [a single disjoint interval](Ternary/MagnoliaDepthStage.lean) to establish [the simultaneous level estimate](Ternary/MagnoliaDepthSimultaneous.lean).
 

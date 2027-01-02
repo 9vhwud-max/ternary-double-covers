@@ -1436,6 +1436,380 @@ def _line_grid():
         return t
     return sheets,score
 
+def nemesialength():
+    from itertools import product, combinations
+    # Test all affine two-column systems on three bits. A valid word with
+    # two accepted labels leaves no freedom if the pair of tests is independent.
+    rows=[sum(((((a&x).bit_count()+b)%2)<<x) for x in range(8))
+          for a,b in product(range(1,8),range(2))]
+    tab=set()
+    for r in product(rows,repeat=3):
+        if len(set(r))==1:
+            continue
+        tab.add(tuple(sorted(r)))
+    sizes=set()
+    for a in tab:
+        for b in tab:
+            # Distinct nonzero linear parts on every transversal.
+            if any(x in (y,255^y) for x,y in product(a,b)):
+                continue
+            used=0
+            for x,y in product(a,b):
+                used|=x&y
+            if used&((a[0]&a[1]&a[2])|(b[0]&b[1]&b[2])):
+                continue
+            sizes.add(used.bit_count())
+    assert sizes=={6,8}
+    print("Appendix CBV: independent affine two-axis transversals")
+
+
+def nemesiadimension():
+    from itertools import product, combinations
+    # All affine trit tables on a two-bit parameter, all used subsets.
+    rows=[tuple(((a&x).bit_count()+b)%2 for x in range(4))
+          for a,b in product(range(4),range(2))]
+    sizes=set()
+    for r in product(rows,repeat=3):
+        for y in range(16):
+            u=[i for i in range(4) if y>>i&1]
+            if any(sum(v[i] for i in u)!=2 for v in r):
+                continue
+            if all(sum(v[i] for v in r) in (1,2) for i in u):
+                sizes.add(len(u))
+    assert sizes=={3,4}
+    print("Appendix CBU: all two-bit tables and every sublist")
+
+
+def nemesiacopies():
+    from itertools import product, combinations
+    for n in range(1,8):
+        a=list(product(range(2),repeat=n))
+        assert len({int(''.join(map(str,w)),2) for w in a})==2**n
+    print("Appendix CBT: all labels represented")
+
+
+def nemesiacopy():
+    from itertools import product, combinations
+    for n in range(9):
+        a=list(product(range(2),repeat=n))
+        assert len(set(a))==len(a)
+    print("Appendix CBS: distinct labels")
+
+
+def nemesiacube():
+    from itertools import product, combinations
+    for a,b in product(range(32),repeat=2):
+        assert sorted(x^a^b for x in range(32))==list(range(32))
+    print("Appendix CBR: all five-bit translations")
+
+
+def nemesiabinary():
+    from itertools import product, combinations
+    for n in range(9):
+        a=list(product(range(2),repeat=n))
+        assert len(a)==2**n
+    print("Appendix CBQ: binary enumeration")
+
+
+def nemesiarealize():
+    from itertools import product, combinations
+    for d in range(1,30):
+        for k in (3,4):
+            m=k*2**(d-1)
+            assert (m==2*2**d)^(2*m==3*2**d)
+    print("Appendix CBP: the two possible lengths")
+
+
+def nemesiamatch():
+    from itertools import product, combinations
+    a=[1,1,6,6]
+    for i in range(3):
+        assert sum(s>>i&1 for s in a)==sum(s>>i&1 for s in reversed(a))==2
+    print("Appendix CBO: repetition and order")
+
+
+def nemesiapoint():
+    from itertools import product, combinations
+    for d in range(1,5):
+        a=[(pair,)+tail for pair in (3,5,6) for tail in product((1,6),repeat=d-1)]
+        for w in product(range(3),repeat=d):
+            assert sum(all(s>>t&1 for s,t in zip(b,w)) for b in a)==2
+    print("Appendix CBN: pair cover times a partition")
+
+
+def nemesiaword():
+    from itertools import product, combinations
+    for s,t,i,j in product(range(1,7),range(1,7),range(3),range(3)):
+        assert (s>>i&1)*(t>>j&1)==((t>>j&1) if (s>>i&1) else 0)
+    print("Appendix CBM: pointwise trit section")
+
+
+def nemesiaencode():
+    from itertools import product, combinations
+    profiles=[tuple(int(j==i)^b for i in range(3)) for j,b in product(range(3),range(2))]
+    assert len(set(profiles))==6 and sorted(map(sum,profiles))==[1,1,1,2,2,2]
+    print("Appendix CBL: all six allowed sides")
+
+
+def nemesialabel():
+    from itertools import product, combinations
+    for d in range(6):
+        for b in product(range(1,7),repeat=d):
+            assert len([tuple(s>>t&1 for t in range(3)) for s in b])==d
+    print("Appendix CBK: side columns")
+
+
+def nemesiaexit():
+    from itertools import product, combinations
+    for d in range(1,100):
+        assert 2**d<3*2**(d-1)<2**(d+1)
+    print("Appendix CBJ: strict threshold")
+
+
+def nemesiaremainder():
+    from itertools import product, combinations
+    for d in range(1,12):
+        x=2**(d+1)
+        for v in product((3,4),repeat=3):
+            assert x*sum(v)>=9*x
+    print("Appendix CBI: three section alternatives")
+
+
+def nemesiaforce():
+    from itertools import product, combinations
+    for n in range(4,120,4):
+        for y in range(n+1):
+            if 4*y<=3*n and 9*n<=8*y+3*n:
+                assert y==3*n//4
+    print("Appendix CBH: inductive payment")
+
+
+def nemesiamatching():
+    from itertools import product, combinations
+    for e,s,p in product(range(24),repeat=3):
+        n=2*e+s+p
+        if n<=8*e and 2*(s+2*p+3*e)==3*n:
+            assert 8*p<=3*n
+    print("Appendix CBG: three-eighths bound")
+
+
+def nemesiascar():
+    from itertools import product, combinations
+    for e,s,p in product(range(20),repeat=3):
+        n=e+s+p
+        if n<=4*e and 2*(s+2*p)==3*n:
+            assert s==0 and 4*p==3*n
+    print("Appendix CBF: all-pair equality")
+
+
+def nemesiapayment():
+    from itertools import product, combinations
+    for e,f,u,v in product(range(10),repeat=4):
+        n=e+f+u+v
+        if n<=4*(e+f):
+            assert 4*(u+v)<=3*n
+    print("Appendix CBE: unused label cost")
+
+
+def nemesiacolour():
+    from itertools import product, combinations
+    for x in range(8):
+        assert (x^7).bit_count()+x.bit_count()==3
+        assert ((x^7)==7)==(x==0)
+    print("Appendix CBD: simultaneous complement")
+
+
+def nemesiaface():
+    from itertools import product, combinations
+    for x in product(range(2),repeat=3):
+        assert (len(set(x))==1)==(sum(x) in (0,3))
+    print("Appendix CBC: constant profile detection")
+
+
+def nemesiauniform():
+    from itertools import product, combinations
+    for d in range(10):
+        assert sum(2**d for _ in range(3))==3*2**d
+    print("Appendix CBB: three omission classes")
+
+
+def nemesiasplit():
+    from itertools import product, combinations
+    for rows in product((3,5,6),repeat=3):
+        if all(sum(r>>i&1 for r in rows)==2 for i in range(3)):
+            assert sorted(rows)==[3,5,6]
+    print("Appendix CBA: one of each omitted trit")
+
+
+def nemesiaproject():
+    from itertools import product, combinations
+    for m in range(1,8):
+        for s in range(m+1):
+            assert (s+2*(m-s))+s==2*m
+    print("Appendix CAZ: four-list charging")
+
+
+def nemesiaparity():
+    from itertools import product, combinations
+    s=[1,2,4,3,5,6]
+    for rows in product(s,repeat=4):
+        if all(sum(x>>i&1 for x in rows)%2 for i in range(3)):
+            assert sum(x.bit_count()==1 for x in rows)%2
+    print("Appendix CAY: odd projection")
+
+
+def nemesiapair():
+    from itertools import product, combinations
+    for n in product(range(6),repeat=4):
+        i=sum(k*x for k,x in enumerate(n))
+        assert i+n[0]==sum(n)+n[2]+2*n[3]
+    print("Appendix CAX: histogram moments")
+
+
+def nemesiaaverage():
+    from itertools import product, combinations
+    for rows in product(range(8),repeat=3):
+        assert sum(sum(x>>t&1 for x in rows) for t in range(3))==sum(x.bit_count() for x in rows)
+    print("Appendix CAW: row and trit sums")
+
+
+def nemesiaspan():
+    from itertools import product, combinations
+    for d,k in product(range(10),range(1,8)):
+        m=k<<d
+        for _ in range(d):
+            assert m%2==0
+            m//=2
+        assert m==k
+    print("Appendix CAV: halving down to the final word")
+
+
+def nemesiastage():
+    from itertools import product, combinations
+    for n in range(1,7):
+        for mask in range(1,1<<n):
+            hits=[x for x in range(1<<n) if (x&mask).bit_count()%2]
+            assert len(hits)*2==2**n
+    print("Appendix CAU: nonconstant bit slices")
+
+
+def nemesiahalves():
+    from itertools import product, combinations
+    for a,b,u,v in product(range(8),range(8),range(2),range(2)):
+        n=sum((x&a).bit_count()%2==u and (x&b).bit_count()%2==v for x in range(8))
+        assert n==0 or 4*n>=8
+    print("Appendix CAT: codimension-two cost")
+
+
+def nemesiarestrict():
+    from itertools import product, combinations
+    for a,b,c in product(range(2),repeat=3):
+        assert (1^(a^b^c))==((1^a)^(1^b)^(1^c))
+    print("Appendix CAS: complement and agreement")
+
+
+def nemesiatest():
+    from itertools import product, combinations
+    for a,b in product(range(16),range(2)):
+        w=sum(((a&x).bit_count()+b)%2 for x in range(16))
+        assert w in (0,8,16)
+    print("Appendix CAR: balance of affine tests")
+
+
+def nemesiashift():
+    from itertools import product, combinations
+    for k in range(8):
+        x=[z for z in range(8) if (z&k).bit_count()%2]
+        for a,b in product(x,repeat=2):
+            assert sorted(a^b^z for z in x)==x
+    print("Appendix CAQ: inherited affine fibres")
+
+
+def nemesialayer():
+    from itertools import product, combinations
+    for a,b,c,u,v,w in product(range(2),repeat=6):
+        assert ((a^b^c)^(u^v^w))==((a^u)^(b^v)^(c^w))
+    print("Appendix CAP: the six-bit identity")
+
+
+def nemesiachange():
+    from itertools import product, combinations
+    for a,b in product(range(8),repeat=2):
+        assert sorted(a^b^z for z in range(8))==list(range(8))
+    print("Appendix CAO: translation permutations")
+
+
+def nemesiaproper():
+    from itertools import product, combinations
+    for n in range(2,12):
+        x=[0,1]+[1]*(n-2)
+        for j in range(n):
+            assert set(x[j:]+x[:j])=={0,1}
+    print("Appendix CAN: witnesses under rotation")
+
+
+def nemesiadelete():
+    from itertools import product, combinations
+    s=[p for p in product(range(2),repeat=3) if 0<sum(p)<3]
+    for a in product(s,repeat=4):
+        x=list(map(sum,zip(*a)))
+        if len(set(x))==1:
+            assert min(x)>0 and max(x)<4
+    print("Appendix CAM: no constant trit at a positive proper level")
+
+
+def nemesiaresidue():
+    from itertools import product, combinations
+    for p,q in product(range(8),repeat=2):
+        hit=sum((p>>i&1)*(q>>j&1) for i,j in product(range(3),repeat=2))
+        assert (hit==0)==(p==0 or q==0)
+    print("Appendix CAL: zero-word profiles")
+
+
+def nemesiascope():
+    from itertools import product, combinations
+    for x,y in product(range(16),repeat=2):
+        v=lambda n:[(n>>i)&1 for i in range(4)]
+        assert sum(v(x)+v(y))-sum(v(x))==sum(v(y))
+    print("Appendix CAK: termwise subtraction")
+
+
+def nemesiaexchange():
+    from itertools import product, combinations
+    for a,b in product(range(8),repeat=2):
+        x=list(range(3))
+        h=lambda i:(a>>i)&1
+        g=lambda i:(b>>i)&1
+        assert list(filter(g,filter(h,x)))==list(filter(h,filter(g,x)))
+    print("Appendix CAJ: commuting trit filters")
+
+
+def nemesiasupport():
+    from itertools import product, combinations
+    s=[p for p in product(range(2),repeat=3) if sum(p) in (1,2)]
+    for p,q in product(s,repeat=2):
+        for t in range(3):
+            if p[t]:
+                assert sum(q) in (1,2)
+    print("Appendix CAI: restriction of side sizes")
+
+
+def nemesiatrace():
+    from itertools import product, combinations
+    for t in range(3):
+        w=[(a,b) for a,b in product(range(3),range(2)) if a!=t]
+        assert len(w)==4
+    print("Appendix CAH: one-column slices")
+
+
+def nemesiacolumn():
+    from itertools import product, combinations
+    for bits in product((0,1),repeat=3):
+        if sum(bits) in (1,2):
+            assert any(bits)
+    print("Appendix CAG: proper profiles")
+
+
 def magnoliadepth():
     from itertools import product, combinations
     for cuts in combinations(range(1,18),5):
@@ -53110,6 +53484,48 @@ if __name__ == "__main__":
     magnoliatail()
     magnoliaindex()
     magnoliadepth()
+    nemesiacolumn()
+    nemesiatrace()
+    nemesiasupport()
+    nemesiaexchange()
+    nemesiascope()
+    nemesiaresidue()
+    nemesiadelete()
+    nemesiaproper()
+    nemesiachange()
+    nemesialayer()
+    nemesiashift()
+    nemesiatest()
+    nemesiarestrict()
+    nemesiahalves()
+    nemesiastage()
+    nemesiaspan()
+    nemesiaaverage()
+    nemesiapair()
+    nemesiaparity()
+    nemesiaproject()
+    nemesiasplit()
+    nemesiauniform()
+    nemesiaface()
+    nemesiacolour()
+    nemesiapayment()
+    nemesiascar()
+    nemesiamatching()
+    nemesiaforce()
+    nemesiaremainder()
+    nemesiaexit()
+    nemesialabel()
+    nemesiaencode()
+    nemesiaword()
+    nemesiapoint()
+    nemesiamatch()
+    nemesiarealize()
+    nemesiabinary()
+    nemesiacube()
+    nemesiacopy()
+    nemesiacopies()
+    nemesiadimension()
+    nemesialength()
     linnet()
     kestrel()
     sora()

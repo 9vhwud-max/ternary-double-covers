@@ -1,0 +1,15 @@
+\section{No constant trit test on the used list}\label{app:nemesiadelete}
+
+\begin{lemma}\label{lem:nemesiadelete}
+For a positive level and proper readings on $Y$, every
+trit in the first column is accepted by some entries
+of $Y$ and rejected by others.
+\end{lemma}
+\begin{proof}
+An empty accepting list is impossible. If one trit is
+accepted throughout $Y$, deleting the column leaves
+level $k$ on $Y$. Each of the other trit filters gives
+a sublist with that same level. All remaining readings
+are positive, so both sublists must exhaust $Y$, contrary
+to propriety.
+\end{proof}

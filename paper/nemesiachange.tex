@@ -1,0 +1,21 @@
+\section{The translation hypothesis}\label{app:nemesiachange}
+
+\begin{lemma}\label{lem:nemesiachange}
+Assume $X$ carries maps $D_{a,b}$, for $a,b\in X$,
+which permute its entries and satisfy, for each test $f$,
+\[
+ f(D_{a,b}z)=f(a)\oplus f(b)\oplus f(z).
+\]
+These equations survive reordering the columns and
+restricting all three arguments to a sublist.
+\end{lemma}
+\begin{proof}
+Neither operation changes an evaluated test.
+For a sublist the permutation property must be checked
+separately; this is done below for the filters we use.
+\end{proof}
+
+Here $\oplus$ is binary addition. For binary words take
+$D_{a,b}z=a\oplus b\oplus z$. Then the test identity is
+equivalent to ordinary affineness: taking $z=0$ gives
+additivity after removal of the constant term.

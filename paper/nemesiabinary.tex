@@ -1,0 +1,13 @@
+\section{The binary label list}\label{app:nemesiabinary}
+
+\begin{lemma}\label{lem:nemesiabinary}
+The list of $n$-bit words has length $2^n$. For
+$a,b$ in this list set $D_{a,b}z=a\oplus b\oplus z$,
+taking the sum coordinatewise. This operation acts
+separately on the first bit and on the remaining word.
+\end{lemma}
+\begin{proof}
+Build the list recursively by prefixing the two
+possible bits to the previous list. This doubles its
+length. The displayed operation respects that recursion.
+\end{proof}

@@ -2130,10 +2130,94 @@ import Ternary.MagnoliaGeneralSelect
 import Ternary.MagnoliaTailDyadic
 import Ternary.MagnoliaIndexOrder
 import Ternary.MagnoliaDepthSimultaneous
+import Ternary.NemesiaColumnLive
+import Ternary.NemesiaTracePositive
+import Ternary.NemesiaSupportSection
+import Ternary.NemesiaExchangeOrders
+import Ternary.NemesiaScopeAppend
+import Ternary.NemesiaResidueExhaust
+import Ternary.NemesiaDeleteMiss
+import Ternary.NemesiaProperRotate
+import Ternary.NemesiaChangeBits
+import Ternary.NemesiaLayerXor
+import Ternary.NemesiaShiftInvariant
+import Ternary.NemesiaTestBalanced
+import Ternary.NemesiaRestrictPreserve
+import Ternary.NemesiaHalvesTriad
+import Ternary.NemesiaStageSlice
+import Ternary.NemesiaSpanExact
+import Ternary.NemesiaAverageRead
+import Ternary.NemesiaPairWork
+import Ternary.NemesiaParityTail
+import Ternary.NemesiaProjectBound
+import Ternary.NemesiaSplitOmit
+import Ternary.NemesiaUniformThree
+import Ternary.NemesiaFaceCount
+import Ternary.NemesiaColourFlip
+import Ternary.NemesiaPaymentCost
+import Ternary.NemesiaScarPair
+import Ternary.NemesiaMatchingTruncate
+import Ternary.NemesiaForceAlternatives
+import Ternary.NemesiaRemainderInduct
+import Ternary.NemesiaExitStrict
+import Ternary.NemesiaLabelWidth
+import Ternary.NemesiaEncodeSide
+import Ternary.NemesiaWordTrit
+import Ternary.NemesiaPointExact
+import Ternary.NemesiaMatchModel
+import Ternary.NemesiaRealizeTransfer
+import Ternary.NemesiaBinaryTranslation
+import Ternary.NemesiaCubeClosed
+import Ternary.NemesiaCopyDistinct
+import Ternary.NemesiaCopiesInjective
+import Ternary.NemesiaDimensionRigidity
+import Ternary.NemesiaLengthCounterexample
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.NemesiaLength.threshold`: independent affine two-axis transversals
+* `Ternary.NemesiaDimension.rigid`: all two-bit tables and every sublist
+* `Ternary.NemesiaCopies.labels`: all labels represented
+* `Ternary.NemesiaCopy.distinct`: distinct labels
+* `Ternary.NemesiaCube.space`: all five-bit translations
+* `Ternary.NemesiaBinary.head_step`: binary enumeration
+* `Ternary.NemesiaRealize.sizes`: the two possible lengths
+* `Ternary.NemesiaMatch.model`: repetition and order
+* `Ternary.NemesiaPoint.reflect`: pair cover times a partition
+* `Ternary.NemesiaWord.fixed`: pointwise trit section
+* `Ternary.NemesiaEncode.side_count`: all six allowed sides
+* `Ternary.NemesiaLabel.width`: side columns
+* `Ternary.NemesiaExit.strict`: strict threshold
+* `Ternary.NemesiaRemainder.classify`: three section alternatives
+* `Ternary.NemesiaForce.two_routes`: inductive payment
+* `Ternary.NemesiaMatching.truncate`: three-eighths bound
+* `Ternary.NemesiaScar.doubled`: all-pair equality
+* `Ternary.NemesiaPayment.usable`: unused label cost
+* `Ternary.NemesiaColour.exchange`: simultaneous complement
+* `Ternary.NemesiaFace.endpoint_count`: constant profile detection
+* `Ternary.NemesiaUniform.three`: three omission classes
+* `Ternary.NemesiaSplit.omission`: one of each omitted trit
+* `Ternary.NemesiaProject.odd_lower`: four-list charging
+* `Ternary.NemesiaParity.singleton_odd`: odd projection
+* `Ternary.NemesiaPair.counted`: histogram moments
+* `Ternary.NemesiaAverage.range_three`: row and trit sums
+* `Ternary.NemesiaSpan.tight`: halving down to the final word
+* `Ternary.NemesiaStage.cut_model`: nonconstant bit slices
+* `Ternary.NemesiaHalves.flat_mass`: codimension-two cost
+* `Ternary.NemesiaRestrict.agrees`: complement and agreement
+* `Ternary.NemesiaTest.balanced`: balance of affine tests
+* `Ternary.NemesiaShift.fibre`: inherited affine fibres
+* `Ternary.NemesiaLayer.mixed`: the six-bit identity
+* `Ternary.NemesiaChange.reduce_bit`: translation permutations
+* `Ternary.NemesiaProper.rotate`: witnesses under rotation
+* `Ternary.NemesiaDelete.no_at`: no constant trit at a positive proper level
+* `Ternary.NemesiaResidue.exhaust`: zero-word profiles
+* `Ternary.NemesiaScope.subtract`: termwise subtraction
+* `Ternary.NemesiaExchange.perm_columns`: commuting trit filters
+* `Ternary.NemesiaSupport.perm_good`: restriction of side sizes
+* `Ternary.NemesiaTrace.positive`: one-column slices
+* `Ternary.NemesiaColumn.find`: proper profiles
 * `Ternary.MagnoliaDepth.simultaneous`: disjoint bands and uniform frequency
 * `Ternary.MagnoliaIndex.starts`: growth without expanding towers
 * `Ternary.MagnoliaTail.dyadic_common`: dyadic simplification

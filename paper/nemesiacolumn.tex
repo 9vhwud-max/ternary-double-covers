@@ -1,0 +1,28 @@
+\section{An affine parameter for each occurrence}\label{app:nemesiacolumn}
+
+This argument does not use a mark cutoff or a length
+hypothesis. Give separate binary labels to the occurrences,
+including repeated boxes. A trit is accepted at a column
+if it belongs to the side of the corresponding box.
+Assume that each of these $3d$ tests on the labels extends to
+an affine Boolean function of the label bits. With $d+1$
+bits we will prove that the only possible lengths are
+$2^{d+1}$ and $3\cdot 2^{d-1}$ for $d\ge1$. The extension
+on an unused label need not describe a proper box.
+
+For the proof let $X$ be the ambient parameter list and
+$Y$ a sublist of used parameters. A column $q$ has three
+Boolean tests $q_t$ indexed by $t\in\A$. Write
+$w_q(z)=\sum_{t\in\A} q_t(z)$, identifying bits with
+zero and one. For every $z\in Y$ and every column in the
+list $Q$ we require $w_q(z)\in\{1,2\}$. We call this
+condition propriety.
+
+\begin{lemma}\label{lem:nemesiacolumn}
+A proper reading accepts at least one trit. In particular, at
+a used label each column admits a choice of letter.
+\end{lemma}
+\begin{proof}
+The three indicators sum to either one or two. At least
+one is therefore positive.
+\end{proof}
