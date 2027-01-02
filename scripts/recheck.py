@@ -1436,6 +1436,586 @@ def _line_grid():
         return t
     return sheets,score
 
+def primroseedge():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert all(tally(X,x)==int(x!=(2,2)) for x in D)
+    assert len(X)+len(Y)==2*4-1
+    print("Appendix CMI: rigidity at the last possible depth on the two-coordinate cycle")
+
+
+def primrosephysical():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    x=min((x for x in D if not tally(X,x)),key=lambda x:x.count(2))
+    assert (1<<x.count(2))*(8-len(X+Y))==4
+    assert all(tally(X,y)==tally(Y,y)==1 for y in D if set(pick(y))<set(pick(x)))
+    print("Appendix CMH: a shallow witness with an entire balanced lower face on the two-coordinate cycle")
+
+
+def primrosepositive():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for x in D:
+        if len(pick(x))<2:
+            assert bill(pick(x))==4 and tally(X,x)==tally(Y,x)==1
+    print("Appendix CMG: balance below a minimum-depth hole on the two-coordinate cycle")
+
+
+def primrosehole():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for k in range(4):
+        ok=all(tally(X,x)>0 for x in D if x.count(2)<k)
+        assert ok==all(len(s)>=k for s in subs() if bill(s)==8)
+        if ok: assert (8-len(X+Y))*(1<<k)<=4
+    print("Appendix CMF: a depth bound with no bill assumptions on the two-coordinate cycle")
+
+
+def primrosedepth():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert [x for x in D if not tally(X,x)]==[(2,2)]
+    assert [s for s in subs() if bill(s)==8]==[pick((2,2))]
+    print("Appendix CME: witnesses keep their depth on the two-coordinate cycle")
+
+
+def primroseequate():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for x in D:
+        assert bill(pick(x))==4*tally(Y,x)
+        assert (bill(pick(x))==8)==(tally(X,x)==0)
+    print("Appendix CMD: doubling is exactly a missed point on the two-coordinate cycle")
+
+
+def primrosepoint():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert all(bill(pick(x))+4*tally(X,x)==8 for x in D)
+    print("Appendix CMC: the pointwise complementary identity on the two-coordinate cycle")
+
+
+def primroseskip():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for t,x in product(range(3),repeat=2):
+        assert pick((t,x))==((0,) if t==2 else ())+((1,) if x==2 else ())
+    print("Appendix CMB: a single point coordinate on the two-coordinate cycle")
+
+
+def primrosetrace():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for t in range(3):
+        assert tally(X,(0,t))==tally(X,(1,t))
+    print("Appendix CMA: the two ordinary trits in the first class on the two-coordinate cycle")
+
+
+def primroseselect():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert set(map(pick,D))==set(subs())
+    assert set(map(pick,product([0,2],repeat=2)))==set(subs())
+    print("Appendix CLZ: every selection comes from a point on the two-coordinate cycle")
+
+
+def primroseindex():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert all(len(pick(x))==x.count(2)<=2 for x in D)
+    print("Appendix CLY: depth and the selected sublist on the two-coordinate cycle")
+
+
+def primroseread():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for x in D:
+        assert tally(Y,x)==len([v for v in Y if x[0] in v[0] and x[1] in v[1]])
+    print("Appendix CLX: testing actual point incidence on the two-coordinate cycle")
+
+
+def primroselevel():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert len(X+Y)+1==8
+    assert all(bill(s)==(8 if len(s)==2 else 4) for s in subs())
+    print("Appendix CLW: only the full selection may double on the two-coordinate cycle")
+
+
+def primroseactual():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert 8*len(X+Y)<60
+    assert sum(2 in u[1] for u in Y)==2
+    assert all((2 in u[0])==(2 in u[1]) for u in Y)
+    print("Appendix CLV: two thresholds for forced coordinates on the two-coordinate cycle")
+
+
+def primrosegap():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for k in range(5):
+        if (1<<k)*(8-len(X+Y))>4:
+            assert any(len(s)<k and bill(s)==8 for s in subs())
+    print("Appendix CLU: an inverse threshold for box lists on the two-coordinate cycle")
+
+
+def primrosecover():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert all(tally(X+Y,x)==2 for x in D)
+    assert all(any(2 not in v[i] for v in Y) for i in range(2))
+    assert 4*len(X+Y)==7*4
+    print("Appendix CLT: exponential compensation for synchronized boxes on the two-coordinate cycle")
+
+
+def primroseblock():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert min(len(s) for s in subs() if bill(s)==8)==2
+    assert all((2 in u[0])==(2 in u[1]) for u in Y)
+    print("Appendix CLS: a short parity witness for any saving on the two-coordinate cycle")
+
+
+def primrosetotal():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert len(X)+len(Y)==7 and 4*(8-len(X)-len(Y))==4
+    print("Appendix CLR: the three possible section sizes on the two-coordinate cycle")
+
+
+def primrosepartial():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert sum(map(bill,subs()))+4*len(X)==32
+    assert 4*len(X)+4==4*4
+    print("Appendix CLQ: the missing fraction of the first class on the two-coordinate cycle")
+
+
+def primrosecancel():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    for t in range(1,12):
+        for x in range(2*t+1):
+            y=2*t*t-t*x
+            assert y>t*t or t<=x
+            for r in range(1,20): assert r*y>(r+1)*t*t or r*t<=r*x+t
+    print("Appendix CLP: eliminating the section area on the two-coordinate cycle")
+
+
+def primroseguard():
+    from itertools import product, combinations
+    ordpair={0,1}
+    Y=[tuple({x[i]}|({2} if x[0]==x[1] else set()) for i in range(2))
+       for x in product(range(2), repeat=2)]
+    X=[(ordpair,ordpair),({2},ordpair),(ordpair,{2})]
+    D=list(product(range(3),repeat=2))
+    def tally(X,x):
+        return sum(all(t in s for t,s in zip(x,u)) for u in X)
+    def pick(x):
+        return tuple(i for i,t in enumerate(x) if t==2)
+    def bill(S):
+        return (1<<len(S))*sum(all(2 in v[i] for i in S) for v in Y)
+    def subs():
+        for i in range(3): yield from combinations(range(2),i)
+    assert len(Y)==4
+    assert [bill(s) for s in subs()]==[4,4,4,8]
+    print("Appendix CLO: the middle synchronized section on the two-coordinate cycle")
+
+
+def primrosetight():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for a,b in product(range(4),repeat=2):
+        assert mass(a,b)==4*((a+b)**3+a**3)
+    print("Appendix CLN: equality for a single parity on a parity sample")
+
+
+def primroseceiling():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for T in subs(P):
+        if 8 not in map(bill,subs(T)):
+            assert mass(3,1,T)<=4**len(T)*4
+    print("Appendix CLM: no excess without doubling on a parity sample")
+
+
+def primrosebound():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for T in subs(P):
+        for a,b in product(range(4),repeat=2):
+            c=a+b
+            if c: assert c**3*mass(a,b,T)<=(c**3+a**3)*c**len(T)*len(X)
+    print("Appendix CLL: the integral power bound on a parity sample")
+
+
+def primroseweight():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for a,b in [(2,3),(5,6)]:
+        c=a+b
+        assert c**3*mass(a,b)==(c**3+a**3)*c**3*len(X)
+    print("Appendix CLK: clearing the power estimate on a parity sample")
+
+
+def primrosecube():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for a,b in [(2,3),(1,0),(0,2),(4,1)]:
+        assert mass(a,b)==(a+b)**3*volume(F(a,a+b))
+    print("Appendix CLJ: exact conversion from the signed product on a parity sample")
+
+
+def primrosehalf():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    assert mass(1,1)==sum(map(bill,subs(P)))==36
+    print("Appendix CLI: the selection polynomial on a parity sample")
+
+
+def primrosepowers():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    X=list(product(range(2),repeat=2))
+    P=(0,1,2)
+    def tests(x):
+        return (x[0],x[1],int(x[0]==x[1]))
+    def subs(S):
+        for i in range(len(S)+1): yield from combinations(S,i)
+    def bill(S):
+        return (1<<len(S))*sum(all(tests(x)[i] for i in S) for x in X)
+    def mass(a,b,T=P):
+        return sum(a**len(S)*b**(len(T)-len(S))*bill(S) for S in subs(T))
+    def volume(z):
+        from math import prod
+        return sum(prod(1+z*(2*t-1) for t in tests(x)) for x in X)
+    for c in range(1,9):
+        for a in range(c+1):
+            z=F(a,c)
+            assert 0<=z<=1 and all(c**j*z**j==a**j for j in range(6))
+    print("Appendix CLH: denominators for two integer weights on a parity sample")
+
+
 def proteamain():
     from itertools import product, combinations
     X=list(product((0,1),repeat=4))
@@ -59981,6 +60561,34 @@ if __name__ == "__main__":
     proteafinal()
     proteaall()
     proteamain()
+    primrosepowers()
+    primrosehalf()
+    primrosecube()
+    primroseweight()
+    primrosebound()
+    primroseceiling()
+    primrosetight()
+    primroseguard()
+    primrosecancel()
+    primrosepartial()
+    primrosetotal()
+    primroseblock()
+    primrosecover()
+    primrosegap()
+    primroseactual()
+    primroselevel()
+    primroseread()
+    primroseindex()
+    primroseselect()
+    primrosetrace()
+    primroseskip()
+    primrosepoint()
+    primroseequate()
+    primrosedepth()
+    primrosehole()
+    primrosepositive()
+    primrosephysical()
+    primroseedge()
     linnet()
     kestrel()
     sora()

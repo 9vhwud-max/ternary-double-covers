@@ -1,0 +1,26 @@
+\section{Exponential compensation for synchronized boxes}\label{app:primrosecover}
+
+\begin{theorem}\label{thm:primrosecover}
+Let $U,V$ form an exact double cover of the
+ternary $d$-cube. Each side in $U$ is $\{2\}$
+or $\{0,1\}$; each side in $V$ contains exactly
+one of $0,1$. Put $T=2^d$ and $m=|U|+|V|$.
+When $|V|=T$, suppose every selection of
+third-letter tests with bill $2T$ has size
+at least $k$. Then
+\[
+ \boxed{\displaystyle 2^k(2T-m)\le T.}
+\]
+In particular $4m\ge7T$ if each coordinate
+has some occurrence of $V$ missing the letter $2$.
+\end{theorem}
+\begin{proof}
+Read the $d$ genuine columns as a synchronized
+section. All sides are proper. The combined
+bound retains the stated form without assuming
+$|V|=T$. A doubled singleton in the middle
+case requires the entire second class to
+pass that test; in its absence take $k=2$.
+\end{proof}
+
+This is a bound for synchronized covers, not a reduction of arbitrary covers to them.

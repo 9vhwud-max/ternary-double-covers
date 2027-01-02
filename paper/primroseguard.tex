@@ -1,0 +1,26 @@
+\section{The middle synchronized section}\label{app:primroseguard}
+
+The synchronization assumption concerns the
+actual occurrences and the same two classes
+throughout the section. We now return from
+arbitrary samples to this setting.
+
+\begin{lemma}\label{lem:primroseguard}
+Let $C$ be an exact double section in which
+each column treats the two ordinary letters
+identically on $U$ and oppositely on $V$.
+Write $T=2^{|C|}$ and let $P$ be the list
+of third-letter tests on $V$. If $|V|=T$
+and $B_V(S)=2T$ requires $|S|\ge k$, then
+\[
+ 2^k\sum_S B_V(S)\le(2^k+1)T^2.
+\]
+\end{lemma}
+\begin{proof}
+Every complementary cell contributes a
+nonnegative integer to a double. Consequently
+the normalized bills are $0,1,2$ and the
+middle sample satisfies all safety conditions.
+Apply the uniform integral power bound using
+$|P|=|C|$.
+\end{proof}

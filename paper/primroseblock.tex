@@ -1,0 +1,20 @@
+\section{A short parity witness for any saving}\label{app:primroseblock}
+
+\begin{theorem}\label{thm:primroseblock}
+If $m<2T$, then $|V|=T$. There is a selection
+$(p,R)$ with bill $2T$, with $R$ fair and
+$p$ the even-failure predicate of $R$ on $V$,
+such that
+\[
+ 2^{1+|R|}(2T-m)\le T.
+\]
+\end{theorem}
+\begin{proof}
+The unit ceiling precludes a saving without
+doubling. Choose a shortest doubling. Every
+proper subselection has a positive bill and
+cannot double, hence is fair. The pivot relation
+now follows from the parity lemma. The length
+of this selection is itself an admissible delay;
+apply the section bound at that length.
+\end{proof}

@@ -1,0 +1,20 @@
+\section{The selection polynomial}\label{app:primrosehalf}
+
+\begin{lemma}\label{lem:primrosehalf}
+Let $B_X(S)=2^{|S|}|X[S]|$ and set
+\[
+ M_{a,b}(X,P)=\sum_{S\subseteq P}
+          a^{|S|}b^{|P|-|S|}B_X(S)
+\]
+with positional selection. Its initial value is
+$|X|$. On prefixing $p$, the two terms are
+$b M_{a,b}(X,P)$ and $2a M_{a,b}(X[p],P)$.
+In particular $M_{1,1}$ is the cube total.
+\end{lemma}
+\begin{proof}
+Partition selections according to use of the
+first position. A used position supplies its
+weight and a factor of two in the bill.
+For $a=b=1$ the recurrence and the empty value
+are exactly those of the earlier total.
+\end{proof}

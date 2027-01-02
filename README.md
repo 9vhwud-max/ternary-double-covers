@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[同步覆盖的浅层指数补偿](Ternary/PrimroseHolePrice.lean)**：令 $T=2^d$，首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。若首类覆盖每个含少于 $k$ 个 2 的点，则 $m\ge (2-2^{-k})T$。[反过来](Ternary/PrimrosePhysicalDepth.lean)，每次 $m<2T$ 时都存在深度 $h$ 的最浅漏点，$2^h(2T-m)\le T$，其严格下方每个状态上两类各覆盖一次。[低于 $7T/4$ 时有全通过坐标，低于 $15T/8$ 且无全通过时有两个相同的公平测试](Ternary/PrimroseActualPair.lean)。这些结论只要求两类在该切片内同步，不要求盒子无重复。
+
 **[截顶整除样本的锐指数界](Ternary/ProteaMainPower.lean)**：若每个选位 $S$ 的 $2^{|S|}|X[S]|/|X|$ 都在 $\{0,1,2\}$ 中，且取到 2 时 $|S|\ge k$，则对任何有理 $0\le z\le1$，总有 $|X|^{-1}\sum_X\prod_i(1+z\chi_i)\le1+z^k$。[单枢轴取等](Ternary/ProteaMainSharp.lean)。[扇形](Ternary/ProteaStarBound.lean)至多一个负因子；[交叉对费用](Ternary/ProteaCompareActual.lean)各由两端的半份费用吸收，[三角形末项](Ternary/ProteaThreeExpansion.lean)非正。不假定所有三元双覆盖都能归约到此类样本。
 
 **[一次消去全部外部自由位](Ternary/PoppyPivotRealized.lean)**：令 $\chi_i$ 在测试通过时为 $1$，否则为 $-1$。对有倍增的截顶整除样本，$|X|^{-1}\sum_X\prod_i(1+z\chi_i)$ 对每个有理 $z$ 都等于 $L_D(\varnothing)+zL_D(R)$，其中 $L_\varnothing(S)=z^{|S|}$，[加入第 $i$ 个记录](Ternary/PoppyNextValue.lean)只需减去 $z^{v_i}L_D(S\mathbin{\triangle}A_i)$。[符号矩归纳](Ternary/PoppyAverageInduction.lean)直接在原样本成立，不假设各个剩余测试独立。
@@ -223,6 +225,118 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 最后一层的刚性（[附录 CMI](paper/primroseedge.tex)）
+
+用[完整选位](Ternary/PrimroseEdgeFull.lean)证明[最大延迟时的逐点刚性](Ternary/PrimroseEdgeEdge.lean)。
+
+## 具有完整平衡下方整面的浅层见证（[附录 CMH](paper/primrosephysical.tex)）
+
+用[平衡的下方整面](Ternary/PrimrosePhysicalFace.lean)证明[深度受控的实际见证](Ternary/PrimrosePhysicalDepth.lean)。
+
+## 最浅漏点之下的平衡（[附录 CMG](paper/primrosepositive.tex)）
+
+用[单位重数解释](Ternary/PrimrosePositiveOnes.lean)证明[见证的严格平衡](Ternary/PrimrosePositiveStrict.lean)。
+
+## 只用浅层覆盖给出的指数界（[附录 CMF](paper/primrosehole.tex)）
+
+用[浅层覆盖等价条件](Ternary/PrimroseHoleCriterion.lean)证明[几何指数估计](Ternary/PrimroseHolePrice.lean)。
+
+## 见证深度保持不变（[附录 CME](paper/primrosedepth.tex)）
+
+用[漏点的深度](Ternary/PrimroseDepthObstruction.lean)证明[给定加倍选位的实现](Ternary/PrimroseDepthWitness.lean)。
+
+## 加倍等价于首类漏点（[附录 CMD](paper/primroseequate.tex)）
+
+用[识别第二类重数](Ternary/PrimroseEquateIdentify.lean)证明[漏点判据](Ternary/PrimroseEquateZero.lean)。
+
+## 逐点互补恒等式（[附录 CMC](paper/primrosepoint.tex)）
+
+用[同一个词的两列读出](Ternary/PrimrosePointLink.lean)证明[逐点账单恒等式](Ternary/PrimrosePointFormula.lean)。
+
+## 逐个加入实际字母（[附录 CMB](paper/primroseskip.tex)）
+
+用[普通字母分支](Ternary/PrimroseSkipOrdinary.lean)证明[单个字母递推](Ternary/PrimroseSkipHead.lean)。
+
+## 首类中两个普通字母等价（[附录 CMA](paper/primrosetrace.tex)）
+
+用[空列恒等式](Ternary/PrimroseTraceEmpty.lean)证明[另一普通字母的筛选](Ternary/PrimroseTraceOther.lean)。
+
+## 每种选位都有点实现（[附录 CLZ](paper/primroseselect.tex)）
+
+用[读出子列关系](Ternary/PrimroseSelectSublist.lean)证明[每种选位的实现](Ternary/PrimroseSelectOnto.lean)。
+
+## 点深度与所选子列（[附录 CLY](paper/primroseindex.tex)）
+
+用[特殊字母数](Ternary/PrimroseIndexHeight.lean)证明[所选测试的长度](Ternary/PrimroseIndexIndex.lean)。
+
+## 实际点的入射测试（[附录 CLX](paper/primroseread.tex)）
+
+用[各轴门测试](Ternary/PrimroseReadGates.lean)证明[通过标签的实际重数](Ternary/PrimroseReadTally.lean)。
+
+## 仅全选允许加倍（[附录 CLW](paper/primroselevel.tex)）
+
+用[最多节省一个盒子](Ternary/PrimroseLevelLast.lean)证明[取等时的全部真子列分布](Ternary/PrimroseLevelShape.lean)。
+
+## 两个强制坐标门槛（[附录 CLV](paper/primroseactual.tex)）
+
+用[七比四门槛以下的全通过](Ternary/PrimroseActualSingle.lean)证明[十五比八门槛以下的公平重合测试](Ternary/PrimroseActualPair.lean)。
+
+## 实际盒列的逆向门槛（[附录 CLU](paper/primrosegap.tex)）
+
+用[实际坐标子列](Ternary/PrimroseGapInverse.lean)证明[严格的逆向门槛](Ternary/PrimroseGapShort.lean)。
+
+## 同步盒的指数补偿（[附录 CLT](paper/primrosecover.tex)）
+
+用[实际盒的指数界](Ternary/PrimroseCoverGeneral.lean)证明[无全通过坐标时的四分之七下界](Ternary/PrimroseCoverNoSingle.lean)。
+
+## 节省量强制短奇偶关系（[附录 CLS](paper/primroseblock.tex)）
+
+用[必有加倍](Ternary/PrimroseBlockCenter.lean)证明[受长度控制的奇偶见证](Ternary/PrimroseBlockWitness.lean)。
+
+## 合并三种切片大小（[附录 CLR](paper/primrosetotal.tex)）
+
+用[两种非中间计数](Ternary/PrimroseTotalOutside.lean)证明[统一切片界](Ternary/PrimroseTotalTotal.lean)。
+
+## 首类可少的比例（[附录 CLQ](paper/primrosepartial.tex)）
+
+用[首类延迟费用](Ternary/PrimrosePartialMiddle.lean)证明[无加倍时的全额费用](Ternary/PrimrosePartialPlain.lean)。
+
+## 消去切片面积（[附录 CLP](paper/primrosecancel.tex)）
+
+用[带费用的面积消元](Ternary/PrimroseCancelTax.lean)证明[零超额消元](Ternary/PrimroseCancelQuiet.lean)。
+
+## 同步切片的中间情形（[附录 CLO](paper/primroseguard.tex)）
+
+用[中层切片的整除与截顶](Ternary/PrimroseGuardSafe.lean)证明[特殊测试总量界](Ternary/PrimroseGuardTransfer.lean)。
+
+## 单奇偶关系取等（[附录 CLN](paper/primrosetight.tex)）
+
+用[单奇偶关系求值](Ternary/PrimroseTightInteger.lean)证明[无权超额](Ternary/PrimroseTightTotal.lean)。
+
+## 没有加倍时无超额（[附录 CLM](paper/primroseceiling.tex)）
+
+用[无加倍整系数上界](Ternary/PrimroseCeilingInteger.lean)证明[等权上界](Ternary/PrimroseCeilingTotal.lean)。
+
+## 整数形式的幂界（[附录 CLL](paper/primrosebound.tex)）
+
+用[整系数不等式](Ternary/PrimroseBoundInteger.lean)证明[总账单的指数界](Ternary/PrimroseBoundTotal.lean)。
+
+## 消去有理分母（[附录 CLK](paper/primroseweight.tex)）
+
+用[分离幂次](Ternary/PrimroseWeightFactor.lean)证明[两侧的同时换算](Ternary/PrimroseWeightBoth.lean)。
+
+## 乘积与整数计数（[附录 CLJ](paper/primrosecube.tex)）
+
+用[跳过系数](Ternary/PrimroseCubeStep.lean)证明[有符号乘积的精确缩放](Ternary/PrimroseCubeConvert.lean)。
+
+## 选位多项式（[附录 CLI](paper/primrosehalf.tex)）
+
+用[选位递推](Ternary/PrimroseHalfSum.lean)证明[等权立方体总量](Ternary/PrimroseHalfHalf.lean)。
+
+## 两个整数权重（[附录 CLH](paper/primrosepowers.tex)）
+
+用[权重归一化](Ternary/PrimrosePowersRatio.lean)证明[各阶分母恒等式](Ternary/PrimrosePowersRaised.lean)。
 
 ## 任意有理权的指数界（[附录 CLG](paper/proteamain.tex)）
 
@@ -10749,7 +10863,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24481 个声明的公理依赖。20084 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1874 个仅用 `propext`，30 个仅用 `Quot.sound`，928 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24537 个声明的公理依赖。20132 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1090 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1879 个仅用 `propext`，30 个仅用 `Quot.sound`，930 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10776,6 +10890,62 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CMI](paper/primroseedge.tex) uses [the complete readout](Ternary/PrimroseEdgeFull.lean) to establish [pointwise rigidity at maximum delay](Ternary/PrimroseEdgeEdge.lean).
+
+[Appendix CMH](paper/primrosephysical.tex) uses [the balanced lower face](Ternary/PrimrosePhysicalFace.lean) to establish [a depth-controlled physical witness](Ternary/PrimrosePhysicalDepth.lean).
+
+[Appendix CMG](paper/primrosepositive.tex) uses [the unit tally interpretation](Ternary/PrimrosePositiveOnes.lean) to establish [strict balance on the witness](Ternary/PrimrosePositiveStrict.lean).
+
+[Appendix CMF](paper/primrosehole.tex) uses [the equivalence with shallow coverage](Ternary/PrimroseHoleCriterion.lean) to establish [the geometric exponential estimate](Ternary/PrimroseHolePrice.lean).
+
+[Appendix CME](paper/primrosedepth.tex) uses [the depth of an uncovered point](Ternary/PrimroseDepthObstruction.lean) to establish [realizing a given doubled selection](Ternary/PrimroseDepthWitness.lean).
+
+[Appendix CMD](paper/primroseequate.tex) uses [the identification of the second tally](Ternary/PrimroseEquateIdentify.lean) to establish [the missed-point criterion](Ternary/PrimroseEquateZero.lean).
+
+[Appendix CMC](paper/primrosepoint.tex) uses [the joint readout of one word](Ternary/PrimrosePointLink.lean) to establish [the pointwise bill identity](Ternary/PrimrosePointFormula.lean).
+
+[Appendix CMB](paper/primroseskip.tex) uses [the ordinary branch](Ternary/PrimroseSkipOrdinary.lean) to establish [the full one-trit step](Ternary/PrimroseSkipHead.lean).
+
+[Appendix CMA](paper/primrosetrace.tex) uses [the empty identity](Ternary/PrimroseTraceEmpty.lean) to establish [the alternative ordinary filter](Ternary/PrimroseTraceOther.lean).
+
+[Appendix CLZ](paper/primroseselect.tex) uses [the readout inclusion](Ternary/PrimroseSelectSublist.lean) to establish [realization of every sublist](Ternary/PrimroseSelectOnto.lean).
+
+[Appendix CLY](paper/primroseindex.tex) uses [the count of distinguished trits](Ternary/PrimroseIndexHeight.lean) to establish [the length of the test selection](Ternary/PrimroseIndexIndex.lean).
+
+[Appendix CLX](paper/primroseread.tex) uses [the coordinate gates](Ternary/PrimroseReadGates.lean) to establish [the tally of the surviving labels](Ternary/PrimroseReadTally.lean).
+
+[Appendix CLW](paper/primroselevel.tex) uses [the one-box limit](Ternary/PrimroseLevelLast.lean) to establish [the full strict profile at equality](Ternary/PrimroseLevelShape.lean).
+
+[Appendix CLV](paper/primroseactual.tex) uses [universal acceptance below seven quarters](Ternary/PrimroseActualSingle.lean) to establish [forced coincident fair tests below fifteen eighths](Ternary/PrimroseActualPair.lean).
+
+[Appendix CLU](paper/primrosegap.tex) uses [an actual parity sublist](Ternary/PrimroseGapInverse.lean) to establish [the strict inverse threshold](Ternary/PrimroseGapShort.lean).
+
+[Appendix CLT](paper/primrosecover.tex) uses [the exponential box bound](Ternary/PrimroseCoverGeneral.lean) to establish [the seven-quarters bound without a universal test](Ternary/PrimroseCoverNoSingle.lean).
+
+[Appendix CLS](paper/primroseblock.tex) uses [a compulsory doubling](Ternary/PrimroseBlockCenter.lean) to establish [a quantitatively short parity witness](Ternary/PrimroseBlockWitness.lean).
+
+[Appendix CLR](paper/primrosetotal.tex) uses [the two exterior counts](Ternary/PrimroseTotalOutside.lean) to establish [the combined section bound](Ternary/PrimroseTotalTotal.lean).
+
+[Appendix CLQ](paper/primrosepartial.tex) uses [the delayed cost of the first class](Ternary/PrimrosePartialMiddle.lean) to establish [the full cost without doubling](Ternary/PrimrosePartialPlain.lean).
+
+[Appendix CLP](paper/primrosecancel.tex) uses [cancelling the area with a charge](Ternary/PrimroseCancelTax.lean) to establish [the no-excess cancellation](Ternary/PrimroseCancelQuiet.lean).
+
+[Appendix CLO](paper/primroseguard.tex) uses [the safety of a middle section](Ternary/PrimroseGuardSafe.lean) to establish [the bound on its special bills](Ternary/PrimroseGuardTransfer.lean).
+
+[Appendix CLN](paper/primrosetight.tex) uses [the one-parity evaluation](Ternary/PrimroseTightInteger.lean) to establish [the exact unweighted excess](Ternary/PrimroseTightTotal.lean).
+
+[Appendix CLM](paper/primroseceiling.tex) uses [the undoubled integer ceiling](Ternary/PrimroseCeilingInteger.lean) to establish [the uniform ceiling](Ternary/PrimroseCeilingTotal.lean).
+
+[Appendix CLL](paper/primrosebound.tex) uses [the integral product inequality](Ternary/PrimroseBoundInteger.lean) to establish [an exponential bound for the cube total](Ternary/PrimroseBoundTotal.lean).
+
+[Appendix CLK](paper/primroseweight.tex) uses [factoring the scaled power](Ternary/PrimroseWeightFactor.lean) to establish [the simultaneous conversion of both sides](Ternary/PrimroseWeightBoth.lean).
+
+[Appendix CLJ](paper/primrosecube.tex) uses [the skipped coefficient](Ternary/PrimroseCubeStep.lean) to establish [the exact scaling of the product](Ternary/PrimroseCubeConvert.lean).
+
+[Appendix CLI](paper/primrosehalf.tex) uses [the include or skip recurrence](Ternary/PrimroseHalfSum.lean) to establish [the equal-weight specialization](Ternary/PrimroseHalfHalf.lean).
+
+[Appendix CLH](paper/primrosepowers.tex) uses [normalizing the charges](Ternary/PrimrosePowersRatio.lean) to establish [the denominator identity](Ternary/PrimrosePowersRaised.lean).
 
 [Appendix CLG](paper/proteamain.tex) uses [the exponential bound](Ternary/ProteaMainPower.lean) to establish [the one-pivot identity](Ternary/ProteaMainSharp.lean).
 

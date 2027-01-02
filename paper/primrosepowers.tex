@@ -1,0 +1,16 @@
+\section{Denominators for two integer weights}\label{app:primrosepowers}
+
+We first give a purely integral version of
+Theorem~\ref{thm:proteamain}. This will let us
+count actual boxes without any rounding.
+
+\begin{lemma}\label{lem:primrosepowers}
+Take $a,b\in\mathbb N$, $c=a+b>0$. There is
+a rational $0\le z\le1$ with $cz=a$. For every $j$
+we have $c^jz^j=a^j$.
+\end{lemma}
+\begin{proof}
+Use $z=a/c$ and cancel the positive denominator
+in the bounds. Multiply by $cz=a$ at each step
+of induction on $j$.
+\end{proof}

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20084
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20132
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4418,8 +4418,16 @@ jobs:
           grep -Fxq "'Ternary.ProteaExpand.tail' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.ProteaExpand.disjoint' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.ProteaSum.suffix' does not depend on any axioms" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24481
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24481
+          grep -Fxq "'Ternary.PrimroseEdge.full_read' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimroseHalf.half' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimroseHalf.cons' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PrimroseIndex.size' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimroseRead.open_head' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PrimroseSelect.onto' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimroseSelect.sub' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimroseTrace.empty' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24537
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24537
 
   independent-checks:
     runs-on: ubuntu-latest

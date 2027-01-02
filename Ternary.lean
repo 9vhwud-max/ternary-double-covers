@@ -2417,10 +2417,66 @@ import Ternary.ProteaTripleReturn
 import Ternary.ProteaFinalBudget
 import Ternary.ProteaAllZero
 import Ternary.ProteaMainSharp
+import Ternary.PrimrosePowersRaised
+import Ternary.PrimroseHalfHalf
+import Ternary.PrimroseCubeConvert
+import Ternary.PrimroseWeightBoth
+import Ternary.PrimroseBoundTotal
+import Ternary.PrimroseCeilingTotal
+import Ternary.PrimroseTightTotal
+import Ternary.PrimroseGuardTransfer
+import Ternary.PrimroseCancelQuiet
+import Ternary.PrimrosePartialPlain
+import Ternary.PrimroseTotalTotal
+import Ternary.PrimroseBlockWitness
+import Ternary.PrimroseCoverNoSingle
+import Ternary.PrimroseGapShort
+import Ternary.PrimroseActualPair
+import Ternary.PrimroseLevelShape
+import Ternary.PrimroseReadTally
+import Ternary.PrimroseIndexIndex
+import Ternary.PrimroseSelectOnto
+import Ternary.PrimroseTraceOther
+import Ternary.PrimroseSkipHead
+import Ternary.PrimrosePointFormula
+import Ternary.PrimroseEquateZero
+import Ternary.PrimroseDepthWitness
+import Ternary.PrimroseHolePrice
+import Ternary.PrimrosePositiveStrict
+import Ternary.PrimrosePhysicalDepth
+import Ternary.PrimroseEdgeEdge
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PrimroseEdge.edge`: rigidity at the last possible depth on the two-coordinate cycle
+* `Ternary.PrimrosePhysical.depth_bound`: a shallow witness with an entire balanced lower face on the two-coordinate cycle
+* `Ternary.PrimrosePositive.strict`: balance below a minimum-depth hole on the two-coordinate cycle
+* `Ternary.PrimroseHole.price`: a depth bound with no bill assumptions on the two-coordinate cycle
+* `Ternary.PrimroseDepth.site`: witnesses keep their depth on the two-coordinate cycle
+* `Ternary.PrimroseEquate.missing`: doubling is exactly a missed point on the two-coordinate cycle
+* `Ternary.PrimrosePoint.formula`: the pointwise complementary identity on the two-coordinate cycle
+* `Ternary.PrimroseSkip.head`: a single point coordinate on the two-coordinate cycle
+* `Ternary.PrimroseTrace.other`: the two ordinary trits in the first class on the two-coordinate cycle
+* `Ternary.PrimroseSelect.onto`: every selection comes from a point on the two-coordinate cycle
+* `Ternary.PrimroseIndex.size`: depth and the selected sublist on the two-coordinate cycle
+* `Ternary.PrimroseRead.count`: testing actual point incidence on the two-coordinate cycle
+* `Ternary.PrimroseLevel.shape`: only the full selection may double on the two-coordinate cycle
+* `Ternary.PrimroseActual.pair`: two thresholds for forced coordinates on the two-coordinate cycle
+* `Ternary.PrimroseGap.short`: an inverse threshold for box lists on the two-coordinate cycle
+* `Ternary.PrimroseCover.no_single`: exponential compensation for synchronized boxes on the two-coordinate cycle
+* `Ternary.PrimroseBlock.witness`: a short parity witness for any saving on the two-coordinate cycle
+* `Ternary.PrimroseTotal.full`: the three possible section sizes on the two-coordinate cycle
+* `Ternary.PrimrosePartial.plain`: the missing fraction of the first class on the two-coordinate cycle
+* `Ternary.PrimroseCancel.base`: eliminating the section area on the two-coordinate cycle
+* `Ternary.PrimroseGuard.transfer`: the middle synchronized section on the two-coordinate cycle
+* `Ternary.PrimroseTight.tight`: equality for a single parity on a parity sample
+* `Ternary.PrimroseCeiling.quiet`: no excess without doubling on a parity sample
+* `Ternary.PrimroseBound.cube`: the integral power bound on a parity sample
+* `Ternary.PrimroseWeight.both`: clearing the power estimate on a parity sample
+* `Ternary.PrimroseCube.convert`: exact conversion from the signed product on a parity sample
+* `Ternary.PrimroseHalf.half`: the selection polynomial on a parity sample
+* `Ternary.PrimrosePowers.raised`: denominators for two integer weights on a parity sample
 * `Ternary.ProteaMain.equality`: an exponential bound for every rational tilt on the crossing expansion
 * `Ternary.ProteaAll.zero`: capping the product without a doubling on the crossing expansion
 * `Ternary.ProteaFinal.budget`: a recurrence with nonnegative weights on the crossing expansion

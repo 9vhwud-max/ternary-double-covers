@@ -1,0 +1,20 @@
+\section{Testing actual point incidence}\label{app:primroseread}
+
+The exponential estimate has a formulation
+with no test notation in its hypotheses. We
+derive it by tracking which sublist is selected
+by a given trit word.
+
+\begin{lemma}\label{lem:primroseread}
+For an occurrence label $z$, let $B(z)$ be its
+box. Given a point $x$, list the tests asking
+whether each side contains the corresponding
+trit of $x$. The number passing all tests is
+the tally at $x$ of the list of boxes.
+\end{lemma}
+\begin{proof}
+The first test filters the original list.
+The trit restriction identity reduces the tally
+to that same filtered tail list. With no
+coordinates both sides count all occurrences.
+\end{proof}
