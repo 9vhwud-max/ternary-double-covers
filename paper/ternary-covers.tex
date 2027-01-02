@@ -340,6 +340,14 @@ as the total cost, then $m>2^d+2^{d+1}/(d+4)$
 (Theorem~\ref{thm:quincestrict}). For $q\le3$ the net
 cost is a sum of pair correlations
 (Appendix~\ref{app:quinceorder}).
+On an arbitrary signed contraction retaining two axes, let $p$
+count positive terms and $n$ count negative terms with at least
+one retained singleton. We obtain the sharp inequality
+$4p+n\ge15$ (Theorem~\ref{thm:ranunculusnarrow}).
+A Boolean tiling by points and edges with no positive
+arrivals from outside gives $m>2^d$ for the original
+double cover, even allowing negative coefficients
+(Theorem~\ref{thm:ranunculusfinale}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4412,6 +4420,38 @@ Appendix~\ref{app:quinceorder} uses the full quadratic identity to establish the
 Appendix~\ref{app:quinceinterval} uses a one-sided incidence comparison to establish a tolerance for a positive squared imbalance.
 Appendix~\ref{app:quincefinal} uses the full necessary inequality to establish an integer gap for any potential counterexample.
 Appendix~\ref{app:quincestrict} uses the full thin-reference bound to establish the strict linear-denominator margin.
+Appendix~\ref{app:ranunculusslot} uses the singleton indicator to establish the exact physical cost.
+Appendix~\ref{app:ranunculusturn} uses complementary readings to establish the two sign counts.
+Appendix~\ref{app:ranunculusterms} uses exact multiplication of signs to establish the three-letter sum rule.
+Appendix~\ref{app:ranunculussigns} uses the complementary price to establish the sum over occurrences.
+Appendix~\ref{app:ranunculusline} uses strict positivity of a finite sum to establish the complementary line equations.
+Appendix~\ref{app:ranunculussmall} uses positive singleton counts to establish the physical incidence identity.
+Appendix~\ref{app:ranunculusspread} uses the three physical demands to establish a two-term lower bound.
+Appendix~\ref{app:ranunculuscapacity} uses the complementary incidence identity to establish a signed three-unit price.
+Appendix~\ref{app:ranunculusloss} uses the one-sided ceiling to establish the six-incidence demand.
+Appendix~\ref{app:ranunculusbill} uses physical restriction of a signed fee to establish the bill summed across rows.
+Appendix~\ref{app:ranunculussingle} uses the marked negative terms to establish one joint price for both directions.
+Appendix~\ref{app:ranunculusconvert} uses the common negative budget to establish the row-price formula.
+Appendix~\ref{app:ranunculusdata} uses the row representation to establish the transposed column representation.
+Appendix~\ref{app:ranunculusrows} uses the two-positive demand per row to establish the three complementary demands per row.
+Appendix~\ref{app:ranunculussum} uses a joint cap on positive singleton sides to establish the crossed demand.
+Appendix~\ref{app:ranunculusnarrow} uses the cost of three positives to establish the shared three-negative obstruction.
+Appendix~\ref{app:ranunculuspair} uses vanishing of the two singleton counts to establish the two-positive fibres.
+Appendix~\ref{app:ranunculusprice} uses the threshold of two marked negatives to establish the five-positive unit bound.
+Appendix~\ref{app:ranunculusforced} uses deletion with repetitions to establish the minimum weight in a two-positive line.
+Appendix~\ref{app:ranunculusbound} uses the minimum weight on the square to establish the joint obstruction.
+Appendix~\ref{app:ranunculuscorner} uses the zero-axis equation to establish reduction to an exact line.
+Appendix~\ref{app:ranunculusflow} uses the two retained axes to establish the obstruction on a short panel.
+Appendix~\ref{app:ranunculuscost} uses the strict unit-ceiling bound to establish the one-unit deficit limit.
+Appendix~\ref{app:ranunculustoll} uses the base contribution to establish the two required switches.
+Appendix~\ref{app:ranunculusaggregate} uses the local positive count to establish the exact tiling count.
+Appendix~\ref{app:ranunculusconstant} uses the local signed differences to establish the exact global balance.
+Appendix~\ref{app:ranunculusfree} uses the all-zero word to establish the two possible scalar values.
+Appendix~\ref{app:ranunculuslocate} uses a positive term of a sum to establish the panel through the origin.
+Appendix~\ref{app:ranunculusbase} uses the unit reserve to establish a positive contribution to the total.
+Appendix~\ref{app:ranunculuspath} uses the short-panel obstruction to establish the vanishing arrival charge.
+Appendix~\ref{app:ranunculusclassify} uses the base count on each safe panel to establish the mixed-cover criterion.
+Appendix~\ref{app:ranunculusfinale} uses the strict ordinary-cover conclusion to establish the matching criterion.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -6696,5 +6736,43 @@ Appendix~\ref{app:quincestrict} uses the full thin-reference bound to establish 
 \input{quinceinterval.tex}
 \input{quincefinal.tex}
 \input{quincestrict.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CQ\Alph{section}}
+\renewcommand{\theHsection}{extCQ.\arabic{section}}
+\input{ranunculusslot.tex}
+\input{ranunculusturn.tex}
+\input{ranunculusterms.tex}
+\input{ranunculussigns.tex}
+\input{ranunculusline.tex}
+\input{ranunculussmall.tex}
+\input{ranunculusspread.tex}
+\input{ranunculuscapacity.tex}
+\input{ranunculusloss.tex}
+\input{ranunculusbill.tex}
+\input{ranunculussingle.tex}
+\input{ranunculusconvert.tex}
+\input{ranunculusdata.tex}
+\input{ranunculusrows.tex}
+\input{ranunculussum.tex}
+\input{ranunculusnarrow.tex}
+\input{ranunculuspair.tex}
+\input{ranunculusprice.tex}
+\input{ranunculusforced.tex}
+\input{ranunculusbound.tex}
+\input{ranunculuscorner.tex}
+\input{ranunculusflow.tex}
+\input{ranunculuscost.tex}
+\input{ranunculustoll.tex}
+\input{ranunculusaggregate.tex}
+\input{ranunculusconstant.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CR\Alph{section}}
+\renewcommand{\theHsection}{extCR.\arabic{section}}
+\input{ranunculusfree.tex}
+\input{ranunculuslocate.tex}
+\input{ranunculusbase.tex}
+\input{ranunculuspath.tex}
+\input{ranunculusclassify.tex}
+\input{ranunculusfinale.tex}
 \input{verification.tex}
 \end{document}

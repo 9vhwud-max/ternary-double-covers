@@ -2540,10 +2540,74 @@ import Ternary.QuinceOrderCenter
 import Ternary.QuinceIntervalBounds
 import Ternary.QuinceFinalLimit
 import Ternary.QuinceStrictStrict
+import Ternary.RanunculusSlotLetters
+import Ternary.RanunculusTurnTable
+import Ternary.RanunculusTermsAdd
+import Ternary.RanunculusSignsSum
+import Ternary.RanunculusLineDual
+import Ternary.RanunculusSmallExact
+import Ternary.RanunculusSpreadTwo
+import Ternary.RanunculusCapacityThree
+import Ternary.RanunculusLossLight
+import Ternary.RanunculusBillBillSum
+import Ternary.RanunculusSingleJoint
+import Ternary.RanunculusConvertSum
+import Ternary.RanunculusDataBoth
+import Ternary.RanunculusRowsTurns
+import Ternary.RanunculusSumJoint
+import Ternary.RanunculusNarrowNegative
+import Ternary.RanunculusPairMiss
+import Ternary.RanunculusPriceFive
+import Ternary.RanunculusForcedCover
+import Ternary.RanunculusBoundLine
+import Ternary.RanunculusCornerLine
+import Ternary.RanunculusFlowTrigger
+import Ternary.RanunculusCostShort
+import Ternary.RanunculusTollSwitch
+import Ternary.RanunculusAggregateTiling
+import Ternary.RanunculusConstantBalance
+import Ternary.RanunculusFreeScalar
+import Ternary.RanunculusLocateZero
+import Ternary.RanunculusBasePure
+import Ternary.RanunculusPathNoEntry
+import Ternary.RanunculusClassifyAggregate
+import Ternary.RanunculusFinaleEdge
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.RanunculusFinale.edge`: quiet matchings force the strict conjecture on signed lists
+* `Ternary.RanunculusClassify.tilingTest`: a sufficient criterion for mixed covers on signed lists
+* `Ternary.RanunculusPath.noExtra`: two local tests for a short tiling on signed lists
+* `Ternary.RanunculusBase.positive`: the first unit of strict surplus on signed lists
+* `Ternary.RanunculusLocate.find`: finding a zero panel on signed lists
+* `Ternary.RanunculusFree.scalarLow`: fixed readings at the boolean origin on signed lists
+* `Ternary.RanunculusConstant.balance`: a balance with no hypothesis on signs on signed lists
+* `Ternary.RanunculusAggregate.sumBids`: the occurrence account on a tiling on signed lists
+* `Ternary.RanunculusToll.outside`: charging only positive arrivals on signed lists
+* `Ternary.RanunculusCost.short`: the range of the short-panel loss on signed lists
+* `Ternary.RanunculusFlow.trigger`: when a short sheet is underpriced on signed lists
+* `Ternary.RanunculusCorner.line`: exact signed sheets on signed lists
+* `Ternary.RanunculusBound.cheap`: the joint signed obstruction on signed lists
+* `Ternary.RanunculusForced.heavyLine`: a deletion argument independent of the signs on signed lists
+* `Ternary.RanunculusPrice.five`: two ways to pay for a fourth positive on signed lists
+* `Ternary.RanunculusPair.fullRow`: the positive rectangles at equality on signed lists
+* `Ternary.RanunculusNarrow.threeNeg`: a sharp negative charge for a cheap square on signed lists
+* `Ternary.RanunculusSum.markedBudget`: keeping both orientations on the same square on signed lists
+* `Ternary.RanunculusRows.nine`: the demands of the three parallel lines on signed lists
+* `Ternary.RanunculusData.reverse`: signed rectangular representations on signed lists
+* `Ternary.RanunculusConvert.allRows`: the simultaneous row and column budget on signed lists
+* `Ternary.RanunculusSingle.twoWays`: one account for both orientations on signed lists
+* `Ternary.RanunculusBill.taxRows`: summing the signed fee across rows on signed lists
+* `Ternary.RanunculusLoss.light`: a ceiling only on the positive side on signed lists
+* `Ternary.RanunculusCapacity.lineThree`: an alternative line price on signed lists
+* `Ternary.RanunculusSpread.lineTwo`: two positives are necessary on a line on signed lists
+* `Ternary.RanunculusSmall.rowCount`: the incidence cost of a positive singleton on signed lists
+* `Ternary.RanunculusLine.dualLine`: exact signed representations on one axis on signed lists
+* `Ternary.RanunculusSigns.exchange`: one additional success per nonzero singleton on signed lists
+* `Ternary.RanunculusTerms.triScale`: a product rule without magnitude bounds on signed lists
+* `Ternary.RanunculusTurn.signedTable`: complementary readings of a single side on signed lists
+* `Ternary.RanunculusSlot.letters`: keeping the signs on a short panel on signed lists
 * `Ternary.QuinceStrict.margin`: an exponential margin from a thin reference by integer counts
 * `Ternary.QuinceFinal.gap`: necessary correlation in a small cover by integer counts
 * `Ternary.QuinceInterval.interval`: allowing positive total correlation by integer counts

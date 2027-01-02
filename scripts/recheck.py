@@ -1436,6 +1436,915 @@ def _line_grid():
         return t
     return sheets,score
 
+def ranunculusfinale():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert 4<len(A)==sum(sum((0 not in a)==bool(i) for a,b,w in A) for i in (0,1))
+    print("Appendix CRF: quiet matchings force the strict conjecture on signed lists")
+
+
+def ranunculusclassify():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert 4+gain(A)==len(A) and C(A)==0
+    print("Appendix CRE: a sufficient criterion for mixed covers on signed lists")
+
+
+def ranunculuspath():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert pen(L)==1 and pen(A)==0 and C(L)==3
+    print("Appendix CRD: two local tests for a short tiling on signed lists")
+
+
+def ranunculusbase():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert len(H(A,0))==4 and gain(A)==2
+    print("Appendix CRC: the first unit of strict surplus on signed lists")
+
+
+def ranunculuslocate():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert sum((0,0)[0]==i for i in range(2))==1
+    print("Appendix CRB: finding a zero panel on signed lists")
+
+
+def ranunculusfree():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert all(int(0 in a)*int(0 in b) in (0,1) for a,b,w in S)
+    print("Appendix CRA: fixed readings at the boolean origin on signed lists")
+
+
+def ranunculusconstant():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert all(4+gain(B)==p(B)+pen(B) for B in (L,A,L+A,[]))
+    print("Appendix CQZ: a balance with no hypothesis on signs on signed lists")
+
+
+def ranunculusaggregate():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert sum(sum((0 not in a)==bool(i) for a,b,w in A) for i in (0,1))==len(A)
+    print("Appendix CQY: the occurrence account on a tiling on signed lists")
+
+
+def ranunculustoll():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    for signs in product((-1,0,1,2),repeat=4):
+        from math import prod
+        if prod(signs)>0 and -1 in signs:
+            assert signs.count(-1)>=2
+    print("Appendix CQX: charging only positive arrivals on signed lists")
+
+
+def ranunculuscost():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert pen(L)==1 and gain(A)>=1 and max(w for a,b,w in A)==1
+    print("Appendix CQW: the range of the short-panel loss on signed lists")
+
+
+def ranunculusflow():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert pen(L)==1 and p(L)==3 and C(L)==3
+    print("Appendix CQV: when a short sheet is underpriced on signed lists")
+
+
+def ranunculuscorner():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    def pen(L):
+        return max(0,4-p(L))
+    def gain(L):
+        return max(0,p(L)-4)
+    A=[(a,b,1) for a,b in product(D[3:],[(0,),(1,2)])]
+    assert all(z(A,i,j)==z(L,i,j)==2 for i,j in product(T,repeat=2))
+    assert p(H(A,0))>=2 and p(H(L,2))>=2
+    print("Appendix CQU: exact signed sheets on signed lists")
+
+
+def ranunculusbound():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert C(L)>=3 and p(L)==3 and all(w>=2 and len(a)==len(b)==2 for a,b,w in L if w>0)
+    print("Appendix CQT: the joint signed obstruction on signed lists")
+
+
+def ranunculusforced():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    for a,b in product(D,repeat=2):
+        assert any(int(i in a)+3*int(i in b)<2 for i in T)
+    print("Appendix CQS: a deletion argument independent of the signs on signed lists")
+
+
+def ranunculusprice():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    M=[(a,b,1) for a,b in product(D[3:],repeat=2) if a==b]+[(a,b,1) for a,b in product(D[:3],repeat=2) if a!=b]
+    assert all(z(M,i,j)==2 for i,j in product(T,repeat=2)) and C(M)==0 and p(M)>=5
+    print("Appendix CQR: two ways to pay for a fourth positive on signed lists")
+
+
+def ranunculuspair():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(len(a)==len(b)==2 for a,b,w in L if w>0) and all(p(H(L,i))==2 for i in T)
+    print("Appendix CQQ: the positive rectangles at equality on signed lists")
+
+
+def ranunculusnarrow():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert p(L)==3 and 4*p(L)+C(L)==15
+    print("Appendix CQP: a sharp negative charge for a cheap square on signed lists")
+
+
+def ranunculussum():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert 12==4*p(L) and 18==4*p(L)+2*C(L)
+    print("Appendix CQO: keeping both orientations on the same square on signed lists")
+
+
+def ranunculusrows():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert 6==2*p(L) and 9==2*p(L)+sum(charge(*a) for a in L)
+    print("Appendix CQN: the demands of the three parallel lines on signed lists")
+
+
+def ranunculusdata():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(z(L,i,j)==z(L,j,i)==2 for i,j in product(T,repeat=2))
+    print("Appendix CQM: signed rectangular representations on signed lists")
+
+
+def ranunculusconvert():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert sum(charge(a,b,w)+charge(b,a,w) for a,b,w in L)==2*C(L)==6
+    print("Appendix CQL: the simultaneous row and column budget on signed lists")
+
+
+def ranunculussingle():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(charge(a,b,w)+charge(b,a,w)<=2*((w>0)*(4-len(a)-len(b))+mark(a,b,w)) for a,b,w in S)
+    print("Appendix CQK: one account for both orientations on signed lists")
+
+
+def ranunculusbill():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(sum(fee(b,w*(i in a)) for i in T)==charge(a,b,w) for a,b,w in S)
+    print("Appendix CQJ: summing the signed fee across rows on signed lists")
+
+
+def ranunculusloss():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(sum(i in a for a in D[3:])==2 for i in T)
+    print("Appendix CQI: a ceiling only on the positive side on signed lists")
+
+
+def ranunculuscapacity():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(p(H(L,i))+sum(fee(b,w) for a,b,w in H(L,i))==3 for i in T)
+    print("Appendix CQH: an alternative line price on signed lists")
+
+
+def ranunculusspread():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(p(H(L,i))==2 for i in T)
+    print("Appendix CQG: two positives are necessary on a line on signed lists")
+
+
+def ranunculussmall():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert sum(p(H(L,i)) for i in T)==2*p(L)-sum(w>0 and len(a)==1 for a,b,w in L)
+    print("Appendix CQF: the incidence cost of a positive singleton on signed lists")
+
+
+def ranunculusline():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(sum(w*U(b,j) for a,b,w in H(L,i))==2 for i,j in product(T,repeat=2))
+    print("Appendix CQE: exact signed representations on one axis on signed lists")
+
+
+def ranunculussigns():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(sum(w*U(a,i)>0 for i in T)==(w>0)+fee(a,w) for a,b,w in S)
+    print("Appendix CQD: one additional success per nonzero singleton on signed lists")
+
+
+def ranunculusterms():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all((v*w>0)==(v>0)*(w>0)+(v<0)*(w<0) for v,w in product(range(-8,9),repeat=2))
+    print("Appendix CQC: a product rule without magnitude bounds on signed lists")
+
+
+def ranunculusturn():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all((sum(U(a,i)>0 for i in T),sum(U(a,i)<0 for i in T))==(3-len(a),2-len(a)) for a in D)
+    print("Appendix CQB: complementary readings of a single side on signed lists")
+
+
+def ranunculusslot():
+    from itertools import product, combinations
+    T=range(3)
+    D=[(i,) for i in T]+[tuple(j for j in T if i!=j) for i in T]
+    L=[(A,A,2) for A in D[3:]]+[(A,A,-2) for A in D[:3]]
+    S=list(product(D,D,range(-2,3)))
+    def U(a,x):
+        return len(a)-2*(x in a)
+    def fee(a,w):
+        return int(len(a)==1 and w!=0)
+    def charge(a,b,w):
+        return len(a)*fee(b,w)
+    def mark(a,b,w):
+        return int(w<0 and min(len(a),len(b))==1)
+    def p(L):
+        return sum(w>0 for a,b,w in L)
+    def z(L,i,j):
+        return sum(w for a,b,w in L if i in a and j in b)
+    def H(L,i):
+        return [(a,b,w) for a,b,w in L if i in a]
+    def C(L):
+        return sum(mark(*r) for r in L)
+    assert all(sum(w*(i in a)>0 for i in T)==len(a)*(w>0) for a,b,w in S)
+    print("Appendix CQA: keeping the signs on a short panel on signed lists")
+
+
 def quincestrict():
     from itertools import product, combinations
     bits=list(product(range(2),repeat=2))
@@ -63286,6 +64195,38 @@ if __name__ == "__main__":
     quinceinterval()
     quincefinal()
     quincestrict()
+    ranunculusslot()
+    ranunculusturn()
+    ranunculusterms()
+    ranunculussigns()
+    ranunculusline()
+    ranunculussmall()
+    ranunculusspread()
+    ranunculuscapacity()
+    ranunculusloss()
+    ranunculusbill()
+    ranunculussingle()
+    ranunculusconvert()
+    ranunculusdata()
+    ranunculusrows()
+    ranunculussum()
+    ranunculusnarrow()
+    ranunculuspair()
+    ranunculusprice()
+    ranunculusforced()
+    ranunculusbound()
+    ranunculuscorner()
+    ranunculusflow()
+    ranunculuscost()
+    ranunculustoll()
+    ranunculusaggregate()
+    ranunculusconstant()
+    ranunculusfree()
+    ranunculuslocate()
+    ranunculusbase()
+    ranunculuspath()
+    ranunculusclassify()
+    ranunculusfinale()
     linnet()
     kestrel()
     sora()

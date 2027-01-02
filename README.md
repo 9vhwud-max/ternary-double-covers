@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[允许负系数的二维切片锐下界](Ternary/RanunculusNarrowNegative.lean)**：保留两轴并对其余坐标做有符号收缩。若 $p$ 是正项数，$n$ 是保留了至少一个单元素侧的负项数，则 $p\ge3,\ 4p+n\ge15$。仅有三个正项时，[它们必须都是双元素侧矩形且系数至少为二](Ternary/RanunculusBoundLine.lean)，另有至少三个带单元素侧的负项。对任意普通双覆盖，若能[用点和边铺满布尔立方体](Ternary/RanunculusFinaleEdge.lean)，使正项都来自本块，就有 $m>2^d$，不限制负项。还没有证明每个覆盖都有这样的铺砌。
+
 **[用同一参考词两端的计数换算实际盒数](Ternary/QuinceBalanceIdentity.lean)**：记每个盒子与参考词匹配的单元素侧、双元素侧数为 $k,l$，$q=k+l$。若两类都有匹配，计入 $J$；若只有一类匹配，向 $X$ 加 $2^{q-1}-1$。则 $m+X=2^d+J+W/2$。全选查询还强制[额外的平方余量](Ternary/QuinceMixedLoss.lean)。只要有一个参考词使 $X\le J$，就有[严格下界](Ternary/QuinceStrictStrict.lean) $m>2^d+2^{d+1}/(d+4)$。当每个盒子 $q\le3$ 时，[判据等价于](Ternary/QuinceGramIdentity.lean) $\sum(k-l)^2\le\sum q$。没有证明所有覆盖都存在这样的参考词。
 
 **[任意参考词上的有向布尔双覆盖](Ternary/PulsatillaChooseChoose.lean)**：对任意精确双覆盖和参考词 $e$，只保留双元素侧都包含对应参考字母的盒子。设 $k_B$ 是匹配参考字母的单元素侧数。每个保留盒给出一个布尔面，向双元素侧方向扩张一层后，所有子集至少被盖两次，且[扩张前重数为偶数](Ternary/PulsatillaDirectionDirection.lean)。因此[有](Ternary/PulsatillaCreditMoment.lean) $(d+2)(d+6)\sum_B 2^{k_B}\ge4(d+4)2^d$，还可加上偏离中心双元素侧数的平方余量。[无冲突且这些 $k_B$ 有界](Ternary/PulsatillaReserveSurplus.lean)时，$m-2^d=\Omega(2^d/d)$。前两个结论不要求同步；最后一步仍有条件。
@@ -231,6 +233,134 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 安静匹配推出严格下界（[附录 CRF](paper/ranunculusfinale.tex)）
+
+用[普通覆盖的严格结论](Ternary/RanunculusFinaleFinale.lean)证明[匹配判据](Ternary/RanunculusFinaleEdge.lean)。
+
+## 混合覆盖的充分判据（[附录 CRE](paper/ranunculusclassify.tex)）
+
+用[安全面板的基点总数](Ternary/RanunculusClassifyClassify.lean)证明[混合覆盖判据](Ternary/RanunculusClassifyAggregate.lean)。
+
+## 短面板的两个局部判据（[附录 CRD](paper/ranunculuspath.tex)）
+
+用[短面板障碍](Ternary/RanunculusPathPath.lean)证明[外来费用消失](Ternary/RanunculusPathNoEntry.lean)。
+
+## 严格盈余的第一单位（[附录 CRC](paper/ranunculusbase.tex)）
+
+用[单位预留](Ternary/RanunculusBaseBase.lean)证明[总计中的一个正贡献](Ternary/RanunculusBasePure.lean)。
+
+## 找到一个不固定任何一位为一的面板（[附录 CRB](paper/ranunculuslocate.tex)）
+
+用[和中的正项](Ternary/RanunculusLocateLocate.lean)证明[经过原点的面板](Ternary/RanunculusLocateZero.lean)。
+
+## 布尔原点处的固定读数（[附录 CRA](paper/ranunculusfree.tex)）
+
+用[全零词](Ternary/RanunculusFreeFree.lean)证明[两种可能的标量值](Ternary/RanunculusFreeScalar.lean)。
+
+## 不限制符号的全局平衡（[附录 CQZ](paper/ranunculusconstant.tex)）
+
+用[局部正负差额](Ternary/RanunculusConstantConstant.lean)证明[全局精确平衡](Ternary/RanunculusConstantBalance.lean)。
+
+## 铺砌上的出现项预算（[附录 CQY](paper/ranunculusaggregate.tex)）
+
+用[局部正项数](Ternary/RanunculusAggregateAggregate.lean)证明[精确铺砌计数](Ternary/RanunculusAggregateTiling.lean)。
+
+## 只计入外来的正项（[附录 CQX](paper/ranunculustoll.tex)）
+
+用[基点费用](Ternary/RanunculusTollToll.lean)证明[至少两次切换](Ternary/RanunculusTollSwitch.lean)。
+
+## 短面板亏损的范围（[附录 CQW](paper/ranunculuscost.tex)）
+
+用[单位上界下的严格估计](Ternary/RanunculusCostCost.lean)证明[最多一单位的短缺](Ternary/RanunculusCostShort.lean)。
+
+## 短切片费用不足的必要条件（[附录 CQV](paper/ranunculusflow.tex)）
+
+用[两个保留轴](Ternary/RanunculusFlowFlow.lean)证明[短面板的联合障碍](Ternary/RanunculusFlowTrigger.lean)。
+
+## 精确的有符号切片（[附录 CQU](paper/ranunculuscorner.tex)）
+
+用[零轴方程](Ternary/RanunculusCornerCorner.lean)证明[归约到精确直线](Ternary/RanunculusCornerLine.lean)。
+
+## 有符号正方形的联合障碍（[附录 CQT](paper/ranunculusbound.tex)）
+
+用[正方形正系数下界](Ternary/RanunculusBoundBound.lean)证明[联合障碍](Ternary/RanunculusBoundLine.lean)。
+
+## 不依赖符号的删除论证（[附录 CQS](paper/ranunculusforced.tex)）
+
+用[保留重数的删除](Ternary/RanunculusForcedForced.lean)证明[两正项直线上的最小权重](Ternary/RanunculusForcedCover.lean)。
+
+## 支付第四个正项的两种条件（[附录 CQR](paper/ranunculusprice.tex)）
+
+用[至多两个带标记负项的门槛](Ternary/RanunculusPricePrice.lean)证明[单位上界下的五正项结论](Ternary/RanunculusPriceFive.lean)。
+
+## 等号情形的正矩形（[附录 CQQ](paper/ranunculuspair.tex)）
+
+用[两个单元素计数消失](Ternary/RanunculusPairPair.lean)证明[每条线恰有两个正项](Ternary/RanunculusPairMiss.lean)。
+
+## 低费正方形的锐负项费用（[附录 CQP](paper/ranunculusnarrow.tex)）
+
+用[三个正项的代价](Ternary/RanunculusNarrowNarrow.lean)证明[共同的三个负项障碍](Ternary/RanunculusNarrowNegative.lean)。
+
+## 同一正方形同时使用两个方向（[附录 CQO](paper/ranunculussum.tex)）
+
+用[正单元素侧总上界](Ternary/RanunculusSumSum.lean)证明[交叉需求](Ternary/RanunculusSumJoint.lean)。
+
+## 三条平行线的需求（[附录 CQN](paper/ranunculusrows.tex)）
+
+用[每行两个正项的需求](Ternary/RanunculusRowsRows.lean)证明[每行三个互补需求](Ternary/RanunculusRowsTurns.lean)。
+
+## 有符号矩形表示（[附录 CQM](paper/ranunculusdata.tex)）
+
+用[逐行表示](Ternary/RanunculusDataData.lean)证明[转置后的逐列表示](Ternary/RanunculusDataBoth.lean)。
+
+## 同时计算行与列的费用（[附录 CQL](paper/ranunculusconvert.tex)）
+
+用[共同负项预算](Ternary/RanunculusConvertConvert.lean)证明[逐行费用公式](Ternary/RanunculusConvertSum.lean)。
+
+## 两个方向共用一个负项预算（[附录 CQK](paper/ranunculussingle.tex)）
+
+用[带单元素侧的负项](Ternary/RanunculusSingleSingle.lean)证明[两个方向的共同费用](Ternary/RanunculusSingleJoint.lean)。
+
+## 逐行合计互补费用（[附录 CQJ](paper/ranunculusbill.tex)）
+
+用[有符号费用的实际限制](Ternary/RanunculusBillBill.lean)证明[逐行合计的费用](Ternary/RanunculusBillBillSum.lean)。
+
+## 只限制正系数（[附录 CQI](paper/ranunculusloss.tex)）
+
+用[正系数上界](Ternary/RanunculusLossLoss.lean)证明[六次关联的需求](Ternary/RanunculusLossLight.lean)。
+
+## 直线的另一种费用（[附录 CQH](paper/ranunculuscapacity.tex)）
+
+用[互补关联恒等式](Ternary/RanunculusCapacityCapacity.lean)证明[有符号的三单位费用](Ternary/RanunculusCapacityThree.lean)。
+
+## 直线至少需要两个正项（[附录 CQG](paper/ranunculusspread.tex)）
+
+用[三点实际需求](Ternary/RanunculusSpreadSpread.lean)证明[至少两个正项](Ternary/RanunculusSpreadTwo.lean)。
+
+## 正单元素项的关联费用（[附录 CQF](paper/ranunculussmall.tex)）
+
+用[正单元素项计数](Ternary/RanunculusSmallSmall.lean)证明[实际关联恒等式](Ternary/RanunculusSmallExact.lean)。
+
+## 单轴有符号精确表示（[附录 CQE](paper/ranunculusline.tex)）
+
+用[有限和为正](Ternary/RanunculusLineLine.lean)证明[互补直线方程](Ternary/RanunculusLineDual.lean)。
+
+## 每个非零单元素项额外成功一次（[附录 CQD](paper/ranunculussigns.tex)）
+
+用[互补费用](Ternary/RanunculusSignsSigns.lean)证明[对所有出现项的求和](Ternary/RanunculusSignsSum.lean)。
+
+## 任意量级下的符号乘积（[附录 CQC](paper/ranunculusterms.tex)）
+
+用[符号乘法](Ternary/RanunculusTermsTerms.lean)证明[三字母求和法则](Ternary/RanunculusTermsAdd.lean)。
+
+## 单侧的三个互补读数（[附录 CQB](paper/ranunculusturn.tex)）
+
+用[互补读数](Ternary/RanunculusTurnTurn.lean)证明[两种符号的个数](Ternary/RanunculusTurnTable.lean)。
+
+## 保留短面板上的符号（[附录 CQA](paper/ranunculusslot.tex)）
+
+用[单元素侧指示量](Ternary/RanunculusSlotSlot.lean)证明[实际读数的准确费用](Ternary/RanunculusSlotLetters.lean)。
 
 ## 薄参考词保证指数级加性盈余（[附录 CPZ](paper/quincestrict.tex)）
 
@@ -11249,7 +11379,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24737 个声明的公理依赖。20274 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1113 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1911 个仅用 `propext`，30 个仅用 `Quot.sound`，933 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24810 个声明的公理依赖。20332 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1117 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1920 个仅用 `propext`，31 个仅用 `Quot.sound`，934 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -11276,6 +11406,70 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CRF](paper/ranunculusfinale.tex) uses [the strict ordinary-cover conclusion](Ternary/RanunculusFinaleFinale.lean) to establish [the matching criterion](Ternary/RanunculusFinaleEdge.lean).
+
+[Appendix CRE](paper/ranunculusclassify.tex) uses [the base count on each safe panel](Ternary/RanunculusClassifyClassify.lean) to establish [the mixed-cover criterion](Ternary/RanunculusClassifyAggregate.lean).
+
+[Appendix CRD](paper/ranunculuspath.tex) uses [the short-panel obstruction](Ternary/RanunculusPathPath.lean) to establish [the vanishing arrival charge](Ternary/RanunculusPathNoEntry.lean).
+
+[Appendix CRC](paper/ranunculusbase.tex) uses [the unit reserve](Ternary/RanunculusBaseBase.lean) to establish [a positive contribution to the total](Ternary/RanunculusBasePure.lean).
+
+[Appendix CRB](paper/ranunculuslocate.tex) uses [a positive term of a sum](Ternary/RanunculusLocateLocate.lean) to establish [the panel through the origin](Ternary/RanunculusLocateZero.lean).
+
+[Appendix CRA](paper/ranunculusfree.tex) uses [the all-zero word](Ternary/RanunculusFreeFree.lean) to establish [the two possible scalar values](Ternary/RanunculusFreeScalar.lean).
+
+[Appendix CQZ](paper/ranunculusconstant.tex) uses [the local signed differences](Ternary/RanunculusConstantConstant.lean) to establish [the exact global balance](Ternary/RanunculusConstantBalance.lean).
+
+[Appendix CQY](paper/ranunculusaggregate.tex) uses [the local positive count](Ternary/RanunculusAggregateAggregate.lean) to establish [the exact tiling count](Ternary/RanunculusAggregateTiling.lean).
+
+[Appendix CQX](paper/ranunculustoll.tex) uses [the base contribution](Ternary/RanunculusTollToll.lean) to establish [the two required switches](Ternary/RanunculusTollSwitch.lean).
+
+[Appendix CQW](paper/ranunculuscost.tex) uses [the strict unit-ceiling bound](Ternary/RanunculusCostCost.lean) to establish [the one-unit deficit limit](Ternary/RanunculusCostShort.lean).
+
+[Appendix CQV](paper/ranunculusflow.tex) uses [the two retained axes](Ternary/RanunculusFlowFlow.lean) to establish [the obstruction on a short panel](Ternary/RanunculusFlowTrigger.lean).
+
+[Appendix CQU](paper/ranunculuscorner.tex) uses [the zero-axis equation](Ternary/RanunculusCornerCorner.lean) to establish [reduction to an exact line](Ternary/RanunculusCornerLine.lean).
+
+[Appendix CQT](paper/ranunculusbound.tex) uses [the minimum weight on the square](Ternary/RanunculusBoundBound.lean) to establish [the joint obstruction](Ternary/RanunculusBoundLine.lean).
+
+[Appendix CQS](paper/ranunculusforced.tex) uses [deletion with repetitions](Ternary/RanunculusForcedForced.lean) to establish [the minimum weight in a two-positive line](Ternary/RanunculusForcedCover.lean).
+
+[Appendix CQR](paper/ranunculusprice.tex) uses [the threshold of two marked negatives](Ternary/RanunculusPricePrice.lean) to establish [the five-positive unit bound](Ternary/RanunculusPriceFive.lean).
+
+[Appendix CQQ](paper/ranunculuspair.tex) uses [vanishing of the two singleton counts](Ternary/RanunculusPairPair.lean) to establish [the two-positive fibres](Ternary/RanunculusPairMiss.lean).
+
+[Appendix CQP](paper/ranunculusnarrow.tex) uses [the cost of three positives](Ternary/RanunculusNarrowNarrow.lean) to establish [the shared three-negative obstruction](Ternary/RanunculusNarrowNegative.lean).
+
+[Appendix CQO](paper/ranunculussum.tex) uses [a joint cap on positive singleton sides](Ternary/RanunculusSumSum.lean) to establish [the crossed demand](Ternary/RanunculusSumJoint.lean).
+
+[Appendix CQN](paper/ranunculusrows.tex) uses [the two-positive demand per row](Ternary/RanunculusRowsRows.lean) to establish [the three complementary demands per row](Ternary/RanunculusRowsTurns.lean).
+
+[Appendix CQM](paper/ranunculusdata.tex) uses [the row representation](Ternary/RanunculusDataData.lean) to establish [the transposed column representation](Ternary/RanunculusDataBoth.lean).
+
+[Appendix CQL](paper/ranunculusconvert.tex) uses [the common negative budget](Ternary/RanunculusConvertConvert.lean) to establish [the row-price formula](Ternary/RanunculusConvertSum.lean).
+
+[Appendix CQK](paper/ranunculussingle.tex) uses [the marked negative terms](Ternary/RanunculusSingleSingle.lean) to establish [one joint price for both directions](Ternary/RanunculusSingleJoint.lean).
+
+[Appendix CQJ](paper/ranunculusbill.tex) uses [physical restriction of a signed fee](Ternary/RanunculusBillBill.lean) to establish [the bill summed across rows](Ternary/RanunculusBillBillSum.lean).
+
+[Appendix CQI](paper/ranunculusloss.tex) uses [the one-sided ceiling](Ternary/RanunculusLossLoss.lean) to establish [the six-incidence demand](Ternary/RanunculusLossLight.lean).
+
+[Appendix CQH](paper/ranunculuscapacity.tex) uses [the complementary incidence identity](Ternary/RanunculusCapacityCapacity.lean) to establish [a signed three-unit price](Ternary/RanunculusCapacityThree.lean).
+
+[Appendix CQG](paper/ranunculusspread.tex) uses [the three physical demands](Ternary/RanunculusSpreadSpread.lean) to establish [a two-term lower bound](Ternary/RanunculusSpreadTwo.lean).
+
+[Appendix CQF](paper/ranunculussmall.tex) uses [positive singleton counts](Ternary/RanunculusSmallSmall.lean) to establish [the physical incidence identity](Ternary/RanunculusSmallExact.lean).
+
+[Appendix CQE](paper/ranunculusline.tex) uses [strict positivity of a finite sum](Ternary/RanunculusLineLine.lean) to establish [the complementary line equations](Ternary/RanunculusLineDual.lean).
+
+[Appendix CQD](paper/ranunculussigns.tex) uses [the complementary price](Ternary/RanunculusSignsSigns.lean) to establish [the sum over occurrences](Ternary/RanunculusSignsSum.lean).
+
+[Appendix CQC](paper/ranunculusterms.tex) uses [exact multiplication of signs](Ternary/RanunculusTermsTerms.lean) to establish [the three-letter sum rule](Ternary/RanunculusTermsAdd.lean).
+
+[Appendix CQB](paper/ranunculusturn.tex) uses [complementary readings](Ternary/RanunculusTurnTurn.lean) to establish [the two sign counts](Ternary/RanunculusTurnTable.lean).
+
+[Appendix CQA](paper/ranunculusslot.tex) uses [the singleton indicator](Ternary/RanunculusSlotSlot.lean) to establish [the exact physical cost](Ternary/RanunculusSlotLetters.lean).
 
 [Appendix CPZ](paper/quincestrict.tex) uses [the full thin-reference bound](Ternary/QuinceStrictExcess.lean) to establish [the strict linear-denominator margin](Ternary/QuinceStrictStrict.lean).
 

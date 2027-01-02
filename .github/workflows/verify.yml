@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20274
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20332
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4484,8 +4484,23 @@ jobs:
           grep -Fxq "'Ternary.QuincePair.kinds' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.QuinceVertex.point' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.QuinceVertex.weight' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24737
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24737
+          grep -Fxq "'Ternary.RanunculusCorner.point' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.RanunculusCorner.line' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.RanunculusData.reverse' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.RanunculusData.grid' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.RanunculusFlow.square' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.RanunculusFree.origin' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.RanunculusFree.scalarLow' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusLoss.restrictUnit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusSlot.physical' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusSlot.letters' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusSlot.priceSize' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusTerms.triScale' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusToll.anchoredCount' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusTurn.signedTable' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.RanunculusTurn.unfoldTurn' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24810
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24810
 
   independent-checks:
     runs-on: ubuntu-latest
