@@ -2445,10 +2445,66 @@ import Ternary.PrimroseHolePrice
 import Ternary.PrimrosePositiveStrict
 import Ternary.PrimrosePhysicalDepth
 import Ternary.PrimroseEdgeEdge
+import Ternary.PrimulaColourRead
+import Ternary.PrimulaSideLift
+import Ternary.PrimulaListsBits
+import Ternary.PrimulaCornersDepth
+import Ternary.PrimulaWordsClan
+import Ternary.PrimulaSolidStep
+import Ternary.PrimulaSingleSplit
+import Ternary.PrimulaPathsNumber
+import Ternary.PrimulaCircuitEven
+import Ternary.PrimulaRingTop
+import Ternary.PrimulaCutCount
+import Ternary.PrimulaRemoveSeparate
+import Ternary.PrimulaStockComplete
+import Ternary.PrimulaHoleCost
+import Ternary.PrimulaCoreCover
+import Ternary.PrimulaAddCost
+import Ternary.PrimulaGuardExact
+import Ternary.PrimulaTallerPreserve
+import Ternary.PrimulaPadHole
+import Ternary.PrimulaFormulaReadout
+import Ternary.PrimulaCostSecond
+import Ternary.PrimulaConstructEquality
+import Ternary.PrimulaOptimumOptimum
+import Ternary.PrimulaForcedAttain
+import Ternary.PrimulaBottomBottom
+import Ternary.PrimulaFreeFree
+import Ternary.PrimulaEqualityFirst
+import Ternary.PrimulaMainExact
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PrimulaMain.exact_minimum`: exact minimum in the synchronized problem by direct word enumeration
+* `Ternary.PrimulaEquality.first_level`: two exact constants by direct word enumeration
+* `Ternary.PrimulaFree.free`: removing universal tests in the examples by direct word enumeration
+* `Ternary.PrimulaBottom.bottom`: the vacuous condition by direct word enumeration
+* `Ternary.PrimulaForced.attain`: depths above the dimension by direct word enumeration
+* `Ternary.PrimulaOptimum.optimum`: sharpness in every positive accessible depth by direct word enumeration
+* `Ternary.PrimulaConstruct.equality`: equality at the power threshold by direct word enumeration
+* `Ternary.PrimulaCost.second_cost`: separate costs of the two classes by direct word enumeration
+* `Ternary.PrimulaFormula.readout`: an explicit example with prescribed first hole by direct word enumeration
+* `Ternary.PrimulaPad.hole`: keeping the first hole at the same depth by direct word enumeration
+* `Ternary.PrimulaTaller.preserve`: protecting all shallower layers by direct word enumeration
+* `Ternary.PrimulaGuard.exact_pad`: padding without losing synchronization by direct word enumeration
+* `Ternary.PrimulaAdd.pad_size`: padding a box list by direct word enumeration
+* `Ternary.PrimulaCore.synced`: canceling the two boundary corrections by direct word enumeration
+* `Ternary.PrimulaHole.punctured_size`: removing the all-special cell by direct word enumeration
+* `Ternary.PrimulaStock.stock_count`: the agreeing partition by direct word enumeration
+* `Ternary.PrimulaRemove.separate`: opposite cuts in the two classes by direct word enumeration
+* `Ternary.PrimulaCut.count_cut`: a complementary cut by direct word enumeration
+* `Ternary.PrimulaRing.at_top`: the two cyclic multiplicities by direct word enumeration
+* `Ternary.PrimulaCircuit.tally_wheel`: the sign of the boundary correction by direct word enumeration
+* `Ternary.PrimulaPaths.number`: the untwisted cyclic list by direct word enumeration
+* `Ternary.PrimulaSingle.split`: reusing terminal uniqueness by direct word enumeration
+* `Ternary.PrimulaSolid.walk_step`: counting and reading a path family by direct word enumeration
+* `Ternary.PrimulaWords.clan_paths`: the walk with prescribed turn parity by direct word enumeration
+* `Ternary.PrimulaCorners.top`: the single distinguished corner by direct word enumeration
+* `Ternary.PrimulaLists.walls`: the two side alphabets by direct word enumeration
+* `Ternary.PrimulaSide.lift`: closure rules for a uniform list by direct word enumeration
+* `Ternary.PrimulaColour.read`: reading the two ordinary answers by direct word enumeration
 * `Ternary.PrimroseEdge.edge`: rigidity at the last possible depth on the two-coordinate cycle
 * `Ternary.PrimrosePhysical.depth_bound`: a shallow witness with an entire balanced lower face on the two-coordinate cycle
 * `Ternary.PrimrosePositive.strict`: balance below a minimum-depth hole on the two-coordinate cycle

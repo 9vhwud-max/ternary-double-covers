@@ -1,0 +1,16 @@
+\section{The walk with prescribed turn parity}\label{app:primulawords}
+
+\begin{lemma}\label{lem:primulawords}
+Starting in state $b$, list walks with turn
+parity $w$. For the next letter concatenate
+a stay followed by the same requirement and a
+turn followed by the opposite state and parity.
+All generated boxes belong to the disagreeing
+class.
+\end{lemma}
+\begin{proof}
+At length zero use one empty box for even parity
+and none for odd parity. The two prefix sides
+disagree for either state. Apply both closure
+rules recursively.
+\end{proof}

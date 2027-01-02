@@ -1,0 +1,14 @@
+\section{Padding without losing synchronization}\label{app:primulaguard}
+
+\begin{lemma}\label{lem:primulaguard}
+Pad the first class by cuts at $2$ and the
+second by cuts at $0$. Their respective side
+relations persist and exact double coverage
+is preserved.
+\end{lemma}
+\begin{proof}
+Induct using the two closure rules. The cuts
+may differ: they both pull the full tally of
+their own list back from the same tail point.
+Thus their sum is still two.
+\end{proof}

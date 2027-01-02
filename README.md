@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[同步双覆盖的完整最小值](Ternary/PrimulaMainExact.lean)**：首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。首类必须覆盖含少于 $k$ 个 2 的所有点。令 $j=\max(1,k)$，若 $j\le d$，则最少恰为 $2^{d+1}-2^{d-j}$ 个盒子；若 $j>d$，恰为 $2^{d+1}$。[显式取等](Ternary/PrimulaOptimumOptimum.lean)：长度 $j$ 的闭合二状态路径在全特殊角点覆盖两次，其余点一次；用删除该角点的划分补齐，再对两类各自增加互补切分。[无全通过坐标时的 $7/4$ 也达到](Ternary/PrimulaEqualitySecond.lean)。该结论不假定任意覆盖均能同步。
+
 **[同步覆盖的浅层指数补偿](Ternary/PrimroseHolePrice.lean)**：令 $T=2^d$，首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。若首类覆盖每个含少于 $k$ 个 2 的点，则 $m\ge (2-2^{-k})T$。[反过来](Ternary/PrimrosePhysicalDepth.lean)，每次 $m<2T$ 时都存在深度 $h$ 的最浅漏点，$2^h(2T-m)\le T$，其严格下方每个状态上两类各覆盖一次。[低于 $7T/4$ 时有全通过坐标，低于 $15T/8$ 且无全通过时有两个相同的公平测试](Ternary/PrimroseActualPair.lean)。这些结论只要求两类在该切片内同步，不要求盒子无重复。
 
 **[截顶整除样本的锐指数界](Ternary/ProteaMainPower.lean)**：若每个选位 $S$ 的 $2^{|S|}|X[S]|/|X|$ 都在 $\{0,1,2\}$ 中，且取到 2 时 $|S|\ge k$，则对任何有理 $0\le z\le1$，总有 $|X|^{-1}\sum_X\prod_i(1+z\chi_i)\le1+z^k$。[单枢轴取等](Ternary/ProteaMainSharp.lean)。[扇形](Ternary/ProteaStarBound.lean)至多一个负因子；[交叉对费用](Ternary/ProteaCompareActual.lean)各由两端的半份费用吸收，[三角形末项](Ternary/ProteaThreeExpansion.lean)非正。不假定所有三元双覆盖都能归约到此类样本。
@@ -225,6 +227,118 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 同步问题的完整最小值公式（[附录 CNK](paper/primulamain.tex)）
+
+用[零节省区间](Ternary/PrimulaMainBeyond.lean)证明[每个深度的精确最小值](Ternary/PrimulaMainExact.lean)。
+
+## 两个锐常数（[附录 CNJ](paper/primulaequality.tex)）
+
+用[无全通过坐标时取等](Ternary/PrimulaEqualitySecond.lean)证明[一般同步情形取等](Ternary/PrimulaEqualityFirst.lean)。
+
+## 构造中排除全通过测试（[附录 CNI](paper/primulafree.tex)）
+
+用[全通过单点账单](Ternary/PrimulaFreeTest.lean)证明[排除全通过坐标](Ternary/PrimulaFreeFree.lean)。
+
+## 空浅层条件（[附录 CNH](paper/primulabottom.tex)）
+
+用[零维计数](Ternary/PrimulaBottomZero.lean)证明[无限制深度的同步最优值](Ternary/PrimulaBottomBottom.lean)。
+
+## 门槛高于维数（[附录 CNG](paper/primulaforced.tex)）
+
+用[不可能有漏点](Ternary/PrimulaForcedLimit.lean)证明[达到全额费用的构造](Ternary/PrimulaForcedAttain.lean)。
+
+## 每个有效正深度上的最优性（[附录 CNF](paper/primulaoptimum.tex)）
+
+用[指定深度的取等构造](Ternary/PrimulaOptimumExist.lean)证明[在所有同步竞争者中的最优性](Ternary/PrimulaOptimumOptimum.lean)。
+
+## 指数门槛取等（[附录 CNE](paper/primulaconstruct.tex)）
+
+用[两类总大小](Ternary/PrimulaConstructSize.lean)证明[指数门槛取等](Ternary/PrimulaConstructEquality.lean)。
+
+## 分别计算两类费用（[附录 CND](paper/primulacost.tex)）
+
+用[首类加维后的节省](Ternary/PrimulaCostFirst.lean)证明[次类恰为中间大小](Ternary/PrimulaCostSecond.lean)。
+
+## 指定首个漏点的显式构造（[附录 CNC](paper/primulaformula.tex)）
+
+用[两个加维类](Ternary/PrimulaFormulaBuild.lean)证明[首个漏点的精确深度](Ternary/PrimulaFormulaReadout.lean)。
+
+## 首个漏点深度不变（[附录 CNB](paper/primulapad.tex)）
+
+用[保持深度的提升](Ternary/PrimulaPadWitness.lean)证明[加维后恰在门槛的漏点](Ternary/PrimulaPadHole.lean)。
+
+## 保留所有浅层覆盖（[附录 CNA](paper/primulataller.tex)）
+
+用[核心的浅层覆盖](Ternary/PrimulaTallerLow.lean)证明[增加自由字母后的覆盖](Ternary/PrimulaTallerPreserve.lean)。
+
+## 自由轴保持同步（[附录 CMZ](paper/primulaguard.tex)）
+
+用[保持两种侧关系](Ternary/PrimulaGuardKeep.lean)证明[保持精确覆盖](Ternary/PrimulaGuardExact.lean)。
+
+## 给盒列增加自由轴（[附录 CMY](paper/primulaadd.tex)）
+
+用[加维后的盒列](Ternary/PrimulaAddPad.lean)证明[倍增费用](Ternary/PrimulaAddCost.lean)。
+
+## 两种边界修正相消（[附录 CMX](paper/primulacore.tex)）
+
+用[去角后的重数](Ternary/PrimulaCoreProfile.lean)证明[同步双覆盖核心](Ternary/PrimulaCoreCover.lean)。
+
+## 删除全特殊单元（[附录 CMW](paper/primulahole.tex)）
+
+用[去角的墙侧递推](Ternary/PrimulaHolePuncture.lean)证明[恰好少一个盒子](Ternary/PrimulaHoleCost.lean)。
+
+## 首类的完整划分（[附录 CMV](paper/primulastock.tex)）
+
+用[墙侧切分构造](Ternary/PrimulaStockFull.lean)证明[划分的大小和逐点重数](Ternary/PrimulaStockComplete.lean)。
+
+## 两类独立选择切分（[附录 CMU](paper/primularemove.tex)）
+
+用[墙侧切分](Ternary/PrimulaRemoveAgree.lean)证明[另一类的普通切分](Ternary/PrimulaRemoveSeparate.lean)。
+
+## 互补切分（[附录 CMT](paper/primulacut.tex)）
+
+用[互补前缀列](Ternary/PrimulaCutSplit.lean)证明[尾部重数保持](Ternary/PrimulaCutCount.lean)。
+
+## 循环列的两种重数（[附录 CMS](paper/primularing.tex)）
+
+用[非角点取值](Ternary/PrimulaRingOutside.lean)证明[顶点例外重数](Ternary/PrimulaRingTop.lean)。
+
+## 闭合边界项的符号（[附录 CMR](paper/primulacircuit.tex)）
+
+用[扭转的边界项](Ternary/PrimulaCircuitOdd.lean)证明[正常闭合的相反修正](Ternary/PrimulaCircuitEven.lean)。
+
+## 无扭转的循环列（[附录 CMQ](paper/primulapaths.tex)）
+
+用[两种起态闭合](Ternary/PrimulaPathsClose.lean)证明[循环列的大小](Ternary/PrimulaPathsNumber.lean)。
+
+## 复用固定终态的唯一性（[附录 CMP](paper/primulasingle.tex)）
+
+用[两种奇偶列的比较](Ternary/PrimulaSingleCount.lean)证明[固定终态时的唯一性](Ternary/PrimulaSingleSplit.lean)。
+
+## 路径计数与重数（[附录 CMO](paper/primulasolid.tex)）
+
+用[固定路径数](Ternary/PrimulaSolidLengths.lean)证明[两分支重数公式](Ternary/PrimulaSolidStep.lean)。
+
+## 指定转向奇偶的路径（[附录 CMN](paper/primulawords.tex)）
+
+用[奇偶路径递推](Ternary/PrimulaWordsPaths.lean)证明[全部路径属于次类](Ternary/PrimulaWordsClan.lean)。
+
+## 唯一指定角点（[附录 CMM](paper/primulacorners.tex)）
+
+用[角点重数](Ternary/PrimulaCornersCorner.lean)证明[顶层和浅层的取值](Ternary/PrimulaCornersDepth.lean)。
+
+## 两套侧字母（[附录 CML](paper/primulalists.tex)）
+
+用[同步规则](Ternary/PrimulaListsSync.lean)证明[构造中的两套侧字母](Ternary/PrimulaListsBits.lean)。
+
+## 同类盒列的封闭规则（[附录 CMK](paper/primulaside.tex)）
+
+用[连接封闭性](Ternary/PrimulaSideClan.lean)证明[加前缀的封闭性](Ternary/PrimulaSideLift.lean)。
+
+## 从盒子读出两种普通应答（[附录 CMJ](paper/primulacolour.tex)）
+
+用[逐侧关系](Ternary/PrimulaColourRow.lean)证明[实际坐标表的同一关系](Ternary/PrimulaColourRead.lean)。
 
 ## 最后一层的刚性（[附录 CMI](paper/primroseedge.tex)）
 
@@ -10863,7 +10977,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24537 个声明的公理依赖。20132 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1090 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1879 个仅用 `propext`，30 个仅用 `Quot.sound`，930 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24600 个声明的公理依赖。20168 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1101 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1894 个仅用 `propext`，30 个仅用 `Quot.sound`，931 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10890,6 +11004,62 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CNK](paper/primulamain.tex) uses [the zero-saving range](Ternary/PrimulaMainBeyond.lean) to establish [the exact minimum at every depth](Ternary/PrimulaMainExact.lean).
+
+[Appendix CNJ](paper/primulaequality.tex) uses [sharpness without a universal test](Ternary/PrimulaEqualitySecond.lean) to establish [sharpness in the unrestricted synchronized case](Ternary/PrimulaEqualityFirst.lean).
+
+[Appendix CNI](paper/primulafree.tex) uses [the universal singleton bill](Ternary/PrimulaFreeTest.lean) to establish [the absence of universal coordinates](Ternary/PrimulaFreeFree.lean).
+
+[Appendix CNH](paper/primulabottom.tex) uses [the zero-dimensional count](Ternary/PrimulaBottomZero.lean) to establish [the unrestricted synchronized optimum](Ternary/PrimulaBottomBottom.lean).
+
+[Appendix CNG](paper/primulaforced.tex) uses [the impossibility of a hole](Ternary/PrimulaForcedLimit.lean) to establish [a full-cost realization](Ternary/PrimulaForcedAttain.lean).
+
+[Appendix CNF](paper/primulaoptimum.tex) uses [attainment at prescribed depth](Ternary/PrimulaOptimumExist.lean) to establish [optimality among all synchronized competitors](Ternary/PrimulaOptimumOptimum.lean).
+
+[Appendix CNE](paper/primulaconstruct.tex) uses [the combined size](Ternary/PrimulaConstructSize.lean) to establish [equality in the power estimate](Ternary/PrimulaConstructEquality.lean).
+
+[Appendix CND](paper/primulacost.tex) uses [the padded first-class saving](Ternary/PrimulaCostFirst.lean) to establish [the exact middle size of the other class](Ternary/PrimulaCostSecond.lean).
+
+[Appendix CNC](paper/primulaformula.tex) uses [the two padded classes](Ternary/PrimulaFormulaBuild.lean) to establish [their exact first missed depth](Ternary/PrimulaFormulaReadout.lean).
+
+[Appendix CNB](paper/primulapad.tex) uses [a depth-preserving lift](Ternary/PrimulaPadWitness.lean) to establish [the padded hole at exact depth](Ternary/PrimulaPadHole.lean).
+
+[Appendix CNA](paper/primulataller.tex) uses [coverage below the core depth](Ternary/PrimulaTallerLow.lean) to establish [coverage after adding free letters](Ternary/PrimulaTallerPreserve.lean).
+
+[Appendix CMZ](paper/primulaguard.tex) uses [preservation of the two side relations](Ternary/PrimulaGuardKeep.lean) to establish [preservation of exact coverage](Ternary/PrimulaGuardExact.lean).
+
+[Appendix CMY](paper/primulaadd.tex) uses [the padded list](Ternary/PrimulaAddPad.lean) to establish [its multiplicative cost](Ternary/PrimulaAddCost.lean).
+
+[Appendix CMX](paper/primulacore.tex) uses [the punctured tally](Ternary/PrimulaCoreProfile.lean) to establish [the synchronized core double cover](Ternary/PrimulaCoreCover.lean).
+
+[Appendix CMW](paper/primulahole.tex) uses [the punctured wall recursion](Ternary/PrimulaHolePuncture.lean) to establish [its exact one-box saving](Ternary/PrimulaHoleCost.lean).
+
+[Appendix CMV](paper/primulastock.tex) uses [the construction by wall cuts](Ternary/PrimulaStockFull.lean) to establish [the size and point tally of the partition](Ternary/PrimulaStockComplete.lean).
+
+[Appendix CMU](paper/primularemove.tex) uses [the wall cut](Ternary/PrimulaRemoveAgree.lean) to establish [the ordinary cut on the other class](Ternary/PrimulaRemoveSeparate.lean).
+
+[Appendix CMT](paper/primulacut.tex) uses [the complementary prefix lists](Ternary/PrimulaCutSplit.lean) to establish [preservation of the tail tally](Ternary/PrimulaCutCount.lean).
+
+[Appendix CMS](paper/primularing.tex) uses [the off-corner evaluation](Ternary/PrimulaRingOutside.lean) to establish [the exceptional top tally](Ternary/PrimulaRingTop.lean).
+
+[Appendix CMR](paper/primulacircuit.tex) uses [the twisted boundary term](Ternary/PrimulaCircuitOdd.lean) to establish [the opposite correction for ordinary closure](Ternary/PrimulaCircuitEven.lean).
+
+[Appendix CMQ](paper/primulapaths.tex) uses [closing with both starts](Ternary/PrimulaPathsClose.lean) to establish [the cyclic list size](Ternary/PrimulaPathsNumber.lean).
+
+[Appendix CMP](paper/primulasingle.tex) uses [the comparison with the two parity lists](Ternary/PrimulaSingleCount.lean) to establish [uniqueness at a fixed terminal state](Ternary/PrimulaSingleSplit.lean).
+
+[Appendix CMO](paper/primulasolid.tex) uses [the number of prescribed walks](Ternary/PrimulaSolidLengths.lean) to establish [the two-branch tally formula](Ternary/PrimulaSolidStep.lean).
+
+[Appendix CMN](paper/primulawords.tex) uses [the parity walk recursion](Ternary/PrimulaWordsPaths.lean) to establish [membership of every walk in the second class](Ternary/PrimulaWordsClan.lean).
+
+[Appendix CMM](paper/primulacorners.tex) uses [the corner tally](Ternary/PrimulaCornersCorner.lean) to establish [the top and lower depth evaluations](Ternary/PrimulaCornersDepth.lean).
+
+[Appendix CML](paper/primulalists.tex) uses [the synchronization rule](Ternary/PrimulaListsSync.lean) to establish [the two alphabets of the construction](Ternary/PrimulaListsBits.lean).
+
+[Appendix CMK](paper/primulaside.tex) uses [closure under concatenation](Ternary/PrimulaSideClan.lean) to establish [closure under prefixing](Ternary/PrimulaSideLift.lean).
+
+[Appendix CMJ](paper/primulacolour.tex) uses [the side relation on a box](Ternary/PrimulaColourRow.lean) to establish [the same relation in the coordinate table](Ternary/PrimulaColourRead.lean).
 
 [Appendix CMI](paper/primroseedge.tex) uses [the complete readout](Ternary/PrimroseEdgeFull.lean) to establish [pointwise rigidity at maximum delay](Ternary/PrimroseEdgeEdge.lean).
 

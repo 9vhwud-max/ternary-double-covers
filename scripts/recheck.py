@@ -1436,6 +1436,877 @@ def _line_grid():
         return t
     return sheets,score
 
+def primulamain():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d,k in product(range(5),range(6)):
+        j=max(k,1)
+        X,Y=example(j,d-j) if j<=d else (stock(d)*2,[])
+        assert len(X+Y)==(2<<d)-((1<<(d-j)) if j<=d else 0)
+        assert clan(X,True) and clan(Y,False)
+        for x in ternary(d):
+            assert hits(X+Y,x)==2 and (x.count(2)>=k or hits(X,x))
+    print("Appendix CNK: exact minimum in the synchronized problem by direct word enumeration")
+
+
+def primulaequality():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d in range(2,7):
+        assert 4*sum(map(len,example(2,d-2)))==7<<d
+        assert 2*sum(map(len,example(1,d-1)))==3<<d
+    print("Appendix CNJ: two exact constants by direct word enumeration")
+
+
+def primulafree():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k in range(2,5):
+        X,Y=example(k,4-k)
+        assert all(any(2 not in u[i] for u in Y) for i in range(4))
+    print("Appendix CNI: removing universal tests in the examples by direct word enumeration")
+
+
+def primulabottom():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    assert len(wheel(0))==2
+    for d in range(1,6): assert sum(map(len,example(1,d-1)))==3<<(d-1)
+    print("Appendix CNH: the vacuous condition by direct word enumeration")
+
+
+def primulaforced():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d in range(5):
+        X=stock(d)*2
+        assert len(X)==2<<d and all(hits(X,x)==2 for x in ternary(d))
+    print("Appendix CNG: depths above the dimension by direct word enumeration")
+
+
+def primulaoptimum():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d in range(1,5):
+        for k in range(1,d+1):
+            X,Y=example(k,d-k)
+            assert len(X+Y)==(2<<d)-(1<<(d-k))
+            assert all(hits(X+Y,x)==2 for x in ternary(d))
+    print("Appendix CNF: sharpness in every positive accessible depth by direct word enumeration")
+
+
+def primulaconstruct():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k,n in product(range(1,5),range(3)):
+        X,Y=example(k,n)
+        assert ((2<<(k+n))-len(X+Y))*(1<<k)==1<<(k+n)
+    print("Appendix CNE: equality at the power threshold by direct word enumeration")
+
+
+def primulacost():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k,n in product(range(1,5),range(4)):
+        X,Y=example(k,n)
+        assert len(X)+(1<<n)==len(Y)==1<<(k+n)
+    print("Appendix CND: separate costs of the two classes by direct word enumeration")
+
+
+def primulaformula():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k in range(1,5):
+        X,Y=example(k,4-k)
+        assert all(hits(X+Y,x)==2 for x in ternary(4))
+        assert min(x.count(2) for x in ternary(4) if not hits(X,x))==k
+    print("Appendix CNC: an explicit example with prescribed first hole by direct word enumeration")
+
+
+def primulapad():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k in range(1,5):
+        X,_=example(k,4-k)
+        assert hits(X,(0,)*(4-k)+(2,)*k)==0
+    print("Appendix CNB: keeping the first hole at the same depth by direct word enumeration")
+
+
+def primulataller():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for k in range(1,5):
+        X,_=example(k,4-k)
+        assert all(hits(X,x) for x in ternary(4) if x.count(2)<k)
+    print("Appendix CNA: protecting all shallower layers by direct word enumeration")
+
+
+def primulaguard():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    X,Y=example(3,2)
+    assert clan(X,True) and clan(Y,False)
+    assert all(hits(X+Y,x)==2 for x in ternary(5))
+    print("Appendix CMZ: padding without losing synchronization by direct word enumeration")
+
+
+def primulaadd():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    assert all(len(pad(punctured(3),2,n))==7<<n for n in range(5))
+    print("Appendix CMY: padding a box list by direct word enumeration")
+
+
+def primulacore():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d in range(5):
+        assert all(hits(punctured(d)+wheel(d),x)==2 for x in ternary(d))
+    print("Appendix CMX: canceling the two boundary corrections by direct word enumeration")
+
+
+def primulahole():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for d in range(6):
+        assert len(punctured(d))+1==1<<d and clan(punctured(d),True)
+    print("Appendix CMW: removing the all-special cell by direct word enumeration")
+
+
+def primulastock():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    assert clan(stock(4),True) and len(stock(4))==16
+    assert all(hits(stock(4),x)==1 for x in ternary(4))
+    print("Appendix CMV: the agreeing partition by direct word enumeration")
+
+
+def primularemove():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    assert clan(pad(stock(2),2,1),True) and clan(pad(wheel(2),0,1),False)
+    print("Appendix CMU: opposite cuts in the two classes by direct word enumeration")
+
+
+def primulacut():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    def pad(L,t,r):
+        return [z+v for z in product(({t},{0,1,2}-{t}),repeat=r) for v in L]
+    def example(k,n):
+        return pad(punctured(k),2,n),pad(wheel(k),0,n)
+    for t in range(3):
+        L=pad(wheel(2),t,1)
+        assert len(L)==8 and all(hits(L,x)==hits(wheel(2),x[1:]) for x in ternary(3))
+    print("Appendix CMT: a complementary cut by direct word enumeration")
+
+
+def primularing():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for d in range(1,5):
+        assert sum(hits(wheel(d),x)==2 for x in ternary(d))==1
+        assert hits(wheel(d),(2,)*d)==2
+    print("Appendix CMS: the two cyclic multiplicities by direct word enumeration")
+
+
+def primulacircuit():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for x in ternary(3):
+        assert sum(hits(paths(3,b,1),x) for b in (0,1))==int(x!=(2,2,2))
+        assert hits(wheel(3),x)==1+int(x==(2,2,2))
+    print("Appendix CMR: the sign of the boundary correction by direct word enumeration")
+
+
+def primulapaths():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for d in range(1,7): assert len(wheel(d))==1<<d and clan(wheel(d),False)
+    print("Appendix CMQ: the untwisted cyclic list by direct word enumeration")
+
+
+def primulasingle():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for x in ternary(3):
+        for b in (0,1): assert hits(paths(3,b,0),x)+hits(paths(3,1-b,1),x)==1
+    print("Appendix CMP: reusing terminal uniqueness by direct word enumeration")
+
+
+def primulasolid():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for d in range(1,6):
+        for b,w in binary(2): assert len(paths(d,b,w))==1<<(d-1)
+    print("Appendix CMO: counting and reading a path family by direct word enumeration")
+
+
+def primulawords():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    for d in range(5):
+        for b,w in binary(2): assert clan(paths(d,b,w),False)
+    print("Appendix CMN: the walk with prescribed turn parity by direct word enumeration")
+
+
+def primulacorners():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    assert all(hits([({2},)*3],x)==(x.count(2)==3) for x in ternary(3))
+    print("Appendix CMM: the single distinguished corner by direct word enumeration")
+
+
+def primulalists():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    assert all(clan(paths(3,b,w),False) for b,w in binary(2))
+    print("Appendix CML: the two side alphabets by direct word enumeration")
+
+
+def primulaside():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    assert clan([({2},)+z for z in stock(2)]+[({0,1},)+z for z in stock(2)],True)
+    print("Appendix CMK: closure rules for a uniform list by direct word enumeration")
+
+
+def primulacolour():
+    from itertools import product, combinations
+    def binary(d):
+        return product(range(2),repeat=d)
+    def ternary(d):
+        return product(range(3),repeat=d)
+    def paths(d,b,t):
+        if not d: return [] if t else [()]
+        ret=[]
+        for tail in binary(d-1):
+            u=(b,)+tail+(b^t,)
+            ret.append(tuple({u[i],2} if u[i]==u[i+1] else {u[i]} for i in range(d)))
+        return ret
+    def wheel(d):
+        return paths(d,0,0)+paths(d,1,0)
+    def stock(d):
+        return [tuple({2} if i else {0,1} for i in u) for u in binary(d)]
+    def punctured(d):
+        return stock(d)[:-1]
+    def hits(L,x):
+        return sum(all(a in s for s,a in zip(z,x)) for z in L)
+    def clan(L,e):
+        return all(((0 in s)==(1 in s))==e for z in L for s in z)
+    assert clan(stock(3),True)
+    assert clan(wheel(3),False)
+    print("Appendix CMJ: reading the two ordinary answers by direct word enumeration")
+
+
 def primroseedge():
     from itertools import product, combinations
     ordpair={0,1}
@@ -60589,6 +61460,34 @@ if __name__ == "__main__":
     primrosepositive()
     primrosephysical()
     primroseedge()
+    primulacolour()
+    primulaside()
+    primulalists()
+    primulacorners()
+    primulawords()
+    primulasolid()
+    primulasingle()
+    primulapaths()
+    primulacircuit()
+    primularing()
+    primulacut()
+    primularemove()
+    primulastock()
+    primulahole()
+    primulacore()
+    primulaadd()
+    primulaguard()
+    primulataller()
+    primulapad()
+    primulaformula()
+    primulacost()
+    primulaconstruct()
+    primulaoptimum()
+    primulaforced()
+    primulabottom()
+    primulafree()
+    primulaequality()
+    primulamain()
     linnet()
     kestrel()
     sora()

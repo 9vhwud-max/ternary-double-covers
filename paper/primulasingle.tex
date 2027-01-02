@@ -1,0 +1,16 @@
+\section{Reusing terminal uniqueness}\label{app:primulasingle}
+
+\begin{lemma}\label{lem:primulasingle}
+The even and odd walk tallies coincide with
+the corresponding tallies of the cycle construction.
+At every point the even tally from $b$ plus
+the odd tally from $1-b$ equals one.
+\end{lemma}
+\begin{proof}
+Compare the two recurrences simultaneously
+from the empty word. The earlier terminal
+identity applies since the two choices end in
+the same state. Equivalently, read backward:
+a $2$ keeps the state, and an ordinary letter
+fixes the preceding state.
+\end{proof}

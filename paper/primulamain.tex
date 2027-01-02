@@ -1,0 +1,36 @@
+\section{Exact minimum in the synchronized problem}\label{app:primulamain}
+
+\begin{theorem}\label{thm:primulamain}
+Fix arbitrary integers $d,k\ge0$. Let
+$g(d,k)$ be the minimum size of an exact
+double cover split into two classes, with
+each first-class side $\{2\}$ or $\{0,1\}$
+and each second-class side containing exactly
+one of $0,1$. Require the first class to hit
+every word with fewer than $k$ entries equal
+to $2$. With $j=\max(1,k)$,
+\[
+ \boxed{\displaystyle
+ g(d,k)=2^{d+1}-
+ \begin{cases}
+ 2^{d-j}&j\le d,\\
+ 0&j>d .
+ \end{cases}}
+\]
+Both the existence of a minimizing list and
+comparison against all competing lists are
+included.
+\end{theorem}
+\begin{proof}
+Above the dimension use the no-hole case.
+For $1\le k\le d$ use
+Theorem~\ref{thm:primulaoptimum}. At $k=0$
+the condition is vacuous: the depth-one
+minimum already works in positive dimension.
+Dimension zero requires exactly two empty
+boxes. These cases exhaust the parameters.
+\end{proof}
+
+The function $g$ is a constrained minimum.
+The formula does not assert that arbitrary
+double covers admit such a split.

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20132
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20168
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4426,8 +4426,35 @@ jobs:
           grep -Fxq "'Ternary.PrimroseSelect.onto' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PrimroseSelect.sub' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PrimroseTrace.empty' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24537
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24537
+          grep -Fxq "'Ternary.PrimulaAdd.step' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PrimulaColour.read' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaColour.pair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaCore.synced' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaCore.patch' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaCorners.top' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaCut.count_cut' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaFree.doubled' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaGuard.exact_pad' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaGuard.keep_left' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaGuard.keep_right' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaHole.clan_punctured' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaLists.bits' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaLists.walls' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaLists.sync' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaPad.witness' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaPaths.wheel_clan' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaRemove.agree' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaRemove.separate' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaSide.join' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaSide.unit' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaSide.lift' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaSolid.walk_step' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaStock.stock_count' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PrimulaStock.clan_stock' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaWords.clan_paths' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PrimulaWords.paths_step' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24600
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24600
 
   independent-checks:
     runs-on: ubuntu-latest

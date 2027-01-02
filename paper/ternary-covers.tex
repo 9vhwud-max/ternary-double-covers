@@ -313,6 +313,11 @@ $m\ge(2-2^{-k})2^d$ (Theorem~\ref{thm:primrosehole}).
 Every saving below $2^{d+1}$ forces a shallow
 hole with its entire strict lower face split evenly
 between the two classes (Theorem~\ref{thm:primrosephysical}).
+The bound is attained for every $1\le k\le d$
+by an untwisted walk, a punctured partition and
+independent complementary cuts. The full minimum
+including the endpoint cases is given by
+Theorem~\ref{thm:primulamain}.
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4290,6 +4295,34 @@ Appendix~\ref{app:primrosehole} uses the equivalence with shallow coverage to es
 Appendix~\ref{app:primrosepositive} uses the unit tally interpretation to establish strict balance on the witness.
 Appendix~\ref{app:primrosephysical} uses the balanced lower face to establish a depth-controlled physical witness.
 Appendix~\ref{app:primroseedge} uses the complete readout to establish pointwise rigidity at maximum delay.
+Appendix~\ref{app:primulacolour} uses the side relation on a box to establish the same relation in the coordinate table.
+Appendix~\ref{app:primulaside} uses closure under concatenation to establish closure under prefixing.
+Appendix~\ref{app:primulalists} uses the synchronization rule to establish the two alphabets of the construction.
+Appendix~\ref{app:primulacorners} uses the corner tally to establish the top and lower depth evaluations.
+Appendix~\ref{app:primulawords} uses the parity walk recursion to establish membership of every walk in the second class.
+Appendix~\ref{app:primulasolid} uses the number of prescribed walks to establish the two-branch tally formula.
+Appendix~\ref{app:primulasingle} uses the comparison with the two parity lists to establish uniqueness at a fixed terminal state.
+Appendix~\ref{app:primulapaths} uses closing with both starts to establish the cyclic list size.
+Appendix~\ref{app:primulacircuit} uses the twisted boundary term to establish the opposite correction for ordinary closure.
+Appendix~\ref{app:primularing} uses the off-corner evaluation to establish the exceptional top tally.
+Appendix~\ref{app:primulacut} uses the complementary prefix lists to establish preservation of the tail tally.
+Appendix~\ref{app:primularemove} uses the wall cut to establish the ordinary cut on the other class.
+Appendix~\ref{app:primulastock} uses the construction by wall cuts to establish the size and point tally of the partition.
+Appendix~\ref{app:primulahole} uses the punctured wall recursion to establish its exact one-box saving.
+Appendix~\ref{app:primulacore} uses the punctured tally to establish the synchronized core double cover.
+Appendix~\ref{app:primulaadd} uses the padded list to establish its multiplicative cost.
+Appendix~\ref{app:primulaguard} uses preservation of the two side relations to establish preservation of exact coverage.
+Appendix~\ref{app:primulataller} uses coverage below the core depth to establish coverage after adding free letters.
+Appendix~\ref{app:primulapad} uses a depth-preserving lift to establish the padded hole at exact depth.
+Appendix~\ref{app:primulaformula} uses the two padded classes to establish their exact first missed depth.
+Appendix~\ref{app:primulacost} uses the padded first-class saving to establish the exact middle size of the other class.
+Appendix~\ref{app:primulaconstruct} uses the combined size to establish equality in the power estimate.
+Appendix~\ref{app:primulaoptimum} uses attainment at prescribed depth to establish optimality among all synchronized competitors.
+Appendix~\ref{app:primulaforced} uses the impossibility of a hole to establish a full-cost realization.
+Appendix~\ref{app:primulabottom} uses the zero-dimensional count to establish the unrestricted synchronized optimum.
+Appendix~\ref{app:primulafree} uses the universal singleton bill to establish the absence of universal coordinates.
+Appendix~\ref{app:primulaequality} uses sharpness without a universal test to establish sharpness in the unrestricted synchronized case.
+Appendix~\ref{app:primulamain} uses the zero-saving range to establish the exact minimum at every depth.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -6470,5 +6503,36 @@ Appendix~\ref{app:primroseedge} uses the complete readout to establish pointwise
 \input{primrosepositive.tex}
 \input{primrosephysical.tex}
 \input{primroseedge.tex}
+\input{primulacolour.tex}
+\input{primulaside.tex}
+\input{primulalists.tex}
+\input{primulacorners.tex}
+\input{primulawords.tex}
+\input{primulasolid.tex}
+\input{primulasingle.tex}
+\input{primulapaths.tex}
+\input{primulacircuit.tex}
+\input{primularing.tex}
+\input{primulacut.tex}
+\input{primularemove.tex}
+\input{primulastock.tex}
+\input{primulahole.tex}
+\input{primulacore.tex}
+\input{primulaadd.tex}
+\input{primulaguard.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CN\Alph{section}}
+\renewcommand{\theHsection}{extCN.\arabic{section}}
+\input{primulataller.tex}
+\input{primulapad.tex}
+\input{primulaformula.tex}
+\input{primulacost.tex}
+\input{primulaconstruct.tex}
+\input{primulaoptimum.tex}
+\input{primulaforced.tex}
+\input{primulabottom.tex}
+\input{primulafree.tex}
+\input{primulaequality.tex}
+\input{primulamain.tex}
 \input{verification.tex}
 \end{document}
