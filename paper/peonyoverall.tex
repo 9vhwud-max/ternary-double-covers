@@ -1,0 +1,34 @@
+\section{A joint description at a shortest doubling}\label{app:peonyoverall}
+
+\begin{theorem}\label{thm:peonyoverall}
+On a nonempty sample, let the test list be safe with
+delay $k$ and have at least one doubling. After
+permuting positions it has the following form.
+\begin{itemize}
+\item A shortest doubling has length $h=1+r\ge k$ and
+consists of a pivot $p$ and $r$ tests $R$, with $p=c_R$.
+Together $R,B$ form a fair basis.
+\item Every other test $d$ passes precisely at odd
+failure parity on $A_d\subseteq R$, $G_d\subseteq B$.
+The legs $G_d$ are pairwise disjoint. The arm incidence
+rows together with a zero row have diameter at most two.
+\item In addition to the linear budgets,
+\[
+           \sum_{d\in D} a_d(r-a_d)\le r(r-1).
+\]
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Take the simultaneous model, fix all signs by the
+all-positive word, then apply the one- and two-flip
+tests. For the last inequality sum the off-diagonal
+bound over the $r$ rows. Count the same ordered
+separations by cuts and cancel two. For $r=0$ all
+arms are empty.
+\end{proof}
+
+This describes the tests within one capped integral
+sample. In a synchronized section with $|Y|=2^r$
+(where $r$ now counts the synchronized axes), take
+the third-letter tests on $Y$. The description is
+not an assertion of synchronization for every cover.

@@ -1,0 +1,14 @@
+\section{Counting a rectangular table}\label{app:peonyrate}
+
+\begin{lemma}\label{lem:peonyrate}
+In a Boolean table indexed by two lists, the sum
+of positive row counts equals the sum of positive
+column counts. A uniform bound $u$ on a summand
+bounds the total by $u$ times the list length.
+\end{lemma}
+\begin{proof}
+A filter length is the sum of the Boolean indicators.
+When appending one row of indicators, both totals
+increase by its sum. Add the per-position bounds
+for the last assertion.
+\end{proof}

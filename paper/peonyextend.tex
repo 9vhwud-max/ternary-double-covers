@@ -1,0 +1,17 @@
+\section{Two masks for each remaining position}\label{app:peonyextend}
+
+\begin{lemma}\label{lem:peonyextend}
+For every residual test $d$ there are an arm
+$A_d\subseteq R$, a leg $G_d\subseteq B$ and a bit
+$\epsilon_d$ such that on $X$
+\[
+ d(x)=[\epsilon_d=c_{A_d,G_d}(x)],\qquad
+ c_{A_d,G_d}(x)=[c_{A_d}(x)=c_{G_d}(x)] .
+\]
+\end{lemma}
+\begin{proof}
+Decode the test by Lemma~\ref{lem:nerineforced}.
+Split the selected basis positions at the boundary
+of $R$. Concatenation adds the failure counts, proving
+the identity for the two parity bits.
+\end{proof}

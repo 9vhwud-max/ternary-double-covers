@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[最短倍增处的联合奇偶结构](Ternary/PeonyOverallModel.lean)**：对非空样本及任一选位归一化费用均为 $0,1,2$ 的测试族，若有倍增，则取一个最短倍增 $p,R$，补全 $R$ 为公平基 $R,B$。其余每个测试恰好在内臂和外腿合计失败数为奇数时通过。[外腿两两不交](Ternary/PeonyBillsPair.lean)，[内臂关联矩阵添加全零行后直径至多二](Ternary/PeonySaleDistance.lean)。记 $r=|R|$，内臂大小为 $a_j$，则 $\sum_j a_j\le2r$，且[同时有](Ternary/PeonyOverallPrice.lean) $\sum_j a_j(r-a_j)\le r(r-1)$。这些结构适用于同步切片中的中间样本，不预设所有覆盖均同步。
+
 **[任意两个外轴不受同步限制](Ternary/OrchidActualGeneral.lean)**：只要求其余 $d-2$ 个坐标上每个盒子要么全部使用指定标签、要么全部不用，即有 $12m\ge13\cdot2^d$。从第二类列表 $Y$ 中[一次选出共同样本](Ternary/OrchidLiftCommon.lean)，同时代表外部九个格子。关键是恰有三个样本矩形覆盖全平面时，[两普通点的共同测试费用](Ternary/OrchidMassLine.lean)由漏掉第三点的实际盒子支付，再将三行三列的费用按[两个端点同时计数](Ternary/OrchidBorderGlobal.lean)。此时[更有](Ternary/OrchidBillSheet.lean) $9m\ge36\cdot2^{d-2}+|Y|$。一般双覆盖还没有这个同步假设。
 
 **[同步标签类的锐下界](Ternary/OleariaMainSize.lean)**：若每个盒子在所有轴上要么全用各自指定的标签，要么全不用，则 $2m\ge3\cdot2^d$，常数可取到。若后一类在每个轴上都有盒子不接受指定字母，则[进一步有](Ternary/OleariaBonusNoUniversal.lean) $3m\ge5\cdot2^d$。在后一类有 $T=2^d$ 个盒子时，令 $b_S$ 为该类在 $S$ 上都接受指定字母的比例乘 $2^{|S|}$，$Z$ 为 $b_S=0$ 的子集数。若 $b_S=2$ 需要至少 $k$ 位，则[有](Ternary/OleariaBonusGeneral.lean) $(k+1)m\ge(2k+1)T+(k+2)Z$。证明[对所有子集同时计费](Ternary/OleariaFluxBound.lean)：每个倍增格至少强制 $k$ 个位置；逐个删除这些位置得到的单位格互不重复。
@@ -215,6 +217,138 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 最短倍增处的联合结构（[附录 CHT](paper/peonyoverall.tex)）
+
+用[二次分离预算](Ternary/PeonyOverallPrice.lean)证明[完整联合符号模型](Ternary/PeonyOverallModel.lean)。
+
+## 一个割的贡献（[附录 CHS](paper/peonydouble.tex)）
+
+用[两档求和](Ternary/PeonyDoubleValues.lean)证明[有序割大小](Ternary/PeonyDoubleCut.lean)。
+
+## 去掉对角项（[附录 CHR](paper/peonythree.tex)）
+
+用[去对角行界](Ternary/PeonyThreeNear.lean)证明[有限求和换序](Ternary/PeonyThreeSwaps.lean)。
+
+## 线性掩码预算（[附录 CHQ](paper/peonytwo.tex)）
+
+用[精确掩码筛选](Ternary/PeonyTwoSize.lean)证明[两项长度总界](Ternary/PeonyTwoLoad.lean)。
+
+## 矩形表的双计数（[附录 CHP](paper/peonyrate.tex)）
+
+用[列表可加性](Ternary/PeonyRateSum.lean)证明[关联求和交换](Ternary/PeonyRateExchange.lean)。
+
+## 按实际位置互斥（[附录 CHO](paper/peonybills.tex)）
+
+用[任意测试的次数界](Ternary/PeonyBillsAll.lean)证明[外腿两两不交](Ternary/PeonyBillsPair.lean)。
+
+## 直径至多二的关联矩阵（[附录 CHN](paper/peonysale.tex)）
+
+用[分离子列](Ternary/PeonySaleSeparate.lean)证明[至多二的直径](Ternary/PeonySaleDistance.lean)。
+
+## 双内翻不改枢轴（[附录 CHM](paper/peonylock.tex)）
+
+用[异或响应](Ternary/PeonyLockDouble.lean)证明[保持正答的枢轴](Ternary/PeonyLockSame.lean)。
+
+## 内外两种度数界（[附录 CHL](paper/peonycode.tex)）
+
+用[外部度数界](Ternary/PeonyCodeOne.lean)证明[内部度数界](Ternary/PeonyCodeTwo.lean)。
+
+## 用一次翻转读取内臂（[附录 CHK](paper/peonyheld.tex)）
+
+用[枢轴响应](Ternary/PeonyHeldPivot.lean)证明[内部关联子列](Ternary/PeonyHeldArm.lean)。
+
+## 用一次翻转读取外腿（[附录 CHJ](paper/peonyright.tex)）
+
+用[完整掩码响应](Ternary/PeonyRightMask.lean)证明[外部关联子列](Ternary/PeonyRightLeg.lean)。
+
+## 两段掩码没有歧义（[附录 CHI](paper/peonygatepost.tex)）
+
+用[互斥基段](Ternary/PeonyGatepostParts.lean)证明[拼接的归属位](Ternary/PeonyGatepostJoin.lean)。
+
+## 指定翻转的代价（[附录 CHH](paper/peonyturn.tex)）
+
+用[一次失败界](Ternary/PeonyTurnAvoid.lean)证明[两个名称的上界](Ternary/PeonyTurnTwo.lean)。
+
+## 掩码中的单双翻（[附录 CHG](paper/peonyflip.tex)）
+
+用[单次奇偶翻转](Ternary/PeonyFlipEven.lean)证明[允许相同位置的双翻](Ternary/PeonyFlipToggle.lean)。
+
+## 为自由位命名（[附录 CHF](paper/peonywings.tex)）
+
+用[自由基不重复](Ternary/PeonyWingsIndependent.lean)证明[归属与单翻测试](Ternary/PeonyWingsFlip.lean)。
+
+## 剩余符号全负（[附录 CHE](paper/peonycap.tex)）
+
+用[零失败赋值](Ternary/PeonyCapTruth.lean)证明[共同负号](Ternary/PeonyCapNegative.lean)。
+
+## 逐行预算（[附录 CHD](paper/peonytop.tex)）
+
+用[正答数上限](Ternary/PeonyTopCeiling.lean)证明[剩余预算](Ternary/PeonyTopBalance.lean)。
+
+## 容量计算（[附录 CHC](paper/peonyrecovery.tex)）
+
+用[共同纤维质量](Ternary/PeonyRecoveryMeasure.lean)证明[容量不等式](Ternary/PeonyRecoveryPay.lean)。
+
+## 保留所有正答（[附录 CHB](paper/peonydata.tex)）
+
+用[通过位置子列](Ternary/PeonyDataAnswers.lean)证明[交集中包含完整基纤维](Ternary/PeonyDataContains.lean)。
+
+## 由蕴含数行（[附录 CHA](paper/peonydecode.tex)）
+
+用[单次合取](Ternary/PeonyDecodeKeep.lean)证明[筛选长度单调性](Ternary/PeonyDecodeLength.lean)。
+
+## 全行由基决定（[附录 CGZ](paper/peonysplit.tex)）
+
+用[子列奇偶一致](Ternary/PeonySplitParity.lean)证明[所有输出一致](Ternary/PeonySplitSame.lean)。
+
+## 联合符号模型（[附录 CGY](paper/peonymaximal.tex)）
+
+用[逐位记录](Ternary/PeonyMaximalLift.lean)证明[同一样本的联合符号模型](Ternary/PeonyMaximalReady.lean)。
+
+## 每个剩余位置的两段掩码（[附录 CGX](paper/peonyextend.tex)）
+
+用[符号解码](Ternary/PeonyExtendList.lean)证明[拆分失败奇偶](Ternary/PeonyExtendCode.lean)。
+
+## 极大基与整除性（[附录 CGW](paper/peonyfeed.tex)）
+
+用[完成自由块](Ternary/PeonyFeedComplete.lean)证明[每个单步扩张的整除性](Ternary/PeonyFeedAdd.lean)。
+
+## 停止扩基（[附录 CGV](paper/peonyrest.tex)）
+
+用[合法的一步](Ternary/PeonyRestHalt.lean)证明[达到不可再扩的自由基](Ternary/PeonyRestExtend.lean)。
+
+## 加入外部测试（[附录 CGU](paper/peonychoose.tex)）
+
+用[抽取单个位置](Ternary/PeonyChoosePick.lean)证明[扩大自由块](Ternary/PeonyChooseTake.lean)。
+
+## 可移动的基边界（[附录 CGT](paper/peonyorigin.tex)）
+
+用[倍增前移](Ternary/PeonyOriginStart.lean)证明[含固定枢轴的公平基](Ternary/PeonyOriginBegin.lean)。
+
+## 在最短倍增处取枢轴（[附录 CGS](paper/peonyroot.tex)）
+
+用[倍增长度下降](Ternary/PeonyRootShortest.lean)证明[枢轴等式](Ternary/PeonyRootPivot.lean)。
+
+## 正端点排除提前归零（[附录 CGR](paper/peonygate.tex)）
+
+用[共同存活行](Ternary/PeonyGateWitness.lean)证明[终点以下全公平](Ternary/PeonyGateSmaller.lean)。
+
+## 仅三档费用（[附录 CGQ](paper/peonysafe.tex)）
+
+用[置换不变性](Ternary/PeonySafePermute.lean)证明[三档费用](Ternary/PeonySafeClasses.lean)。
+
+## 截顶与延迟（[附录 CGP](paper/peonyread.tex)）
+
+用[公平与整除的重排](Ternary/PeonyReadFairness.lean)证明[截顶条件的遗传性](Ternary/PeonyReadStructure.lean)。
+
+## 原序交集（[附录 CGO](paper/peonytransport.tex)）
+
+用[筛选交换](Ternary/PeonyTransportIntersection.lean)证明[长度与费用同时保留](Ternary/PeonyTransportPrice.lean)。
+
+## 置换下的选位（[附录 CGN](paper/peonyorder.tex)）
+
+用[相邻位置交换](Ternary/PeonyOrderSwap.lean)证明[任意选位的传递](Ternary/PeonyOrderPerm.lean)。
 
 ## 两个任意外轴上的严格下界（[附录 CGM](paper/orchidactual.tex)）
 
@@ -10245,7 +10379,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24172 个声明的公理依赖。19818 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1084 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1856 个仅用 `propext`，30 个仅用 `Quot.sound`，908 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24250 个声明的公理依赖。19870 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1087 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1872 个仅用 `propext`，30 个仅用 `Quot.sound`，915 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10272,6 +10406,72 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CHT](paper/peonyoverall.tex) uses [the quadratic separation budget](Ternary/PeonyOverallPrice.lean) to establish [the full signed model](Ternary/PeonyOverallModel.lean).
+
+[Appendix CHS](paper/peonydouble.tex) uses [the two-price sum](Ternary/PeonyDoubleValues.lean) to establish [the ordered cut size](Ternary/PeonyDoubleCut.lean).
+
+[Appendix CHR](paper/peonythree.tex) uses [the off-diagonal row bound](Ternary/PeonyThreeNear.lean) to establish [exchange of finite sums](Ternary/PeonyThreeSwaps.lean).
+
+[Appendix CHQ](paper/peonytwo.tex) uses [the exact mask filter](Ternary/PeonyTwoSize.lean) to establish [two total length bounds](Ternary/PeonyTwoLoad.lean).
+
+[Appendix CHP](paper/peonyrate.tex) uses [additive list accounting](Ternary/PeonyRateSum.lean) to establish [exchange of incidence sums](Ternary/PeonyRateExchange.lean).
+
+[Appendix CHO](paper/peonybills.tex) uses [an unrestricted bit bound](Ternary/PeonyBillsAll.lean) to establish [pairwise disjoint legs](Ternary/PeonyBillsPair.lean).
+
+[Appendix CHN](paper/peonysale.tex) uses [the separating sublist](Ternary/PeonySaleSeparate.lean) to establish [a diameter of at most two](Ternary/PeonySaleDistance.lean).
+
+[Appendix CHM](paper/peonylock.tex) uses [the exclusive-or response](Ternary/PeonyLockDouble.lean) to establish [an unchanged positive pivot](Ternary/PeonyLockSame.lean).
+
+[Appendix CHL](paper/peonycode.tex) uses [the exterior degree bound](Ternary/PeonyCodeOne.lean) to establish [the interior degree bound](Ternary/PeonyCodeTwo.lean).
+
+[Appendix CHK](paper/peonyheld.tex) uses [the pivot response](Ternary/PeonyHeldPivot.lean) to establish [the interior incidence list](Ternary/PeonyHeldArm.lean).
+
+[Appendix CHJ](paper/peonyright.tex) uses [the full mask response](Ternary/PeonyRightMask.lean) to establish [the exterior incidence list](Ternary/PeonyRightLeg.lean).
+
+[Appendix CHI](paper/peonygatepost.tex) uses [the two disjoint basis parts](Ternary/PeonyGatepostParts.lean) to establish [the concatenated membership bit](Ternary/PeonyGatepostJoin.lean).
+
+[Appendix CHH](paper/peonyturn.tex) uses [one failure bound](Ternary/PeonyTurnAvoid.lean) to establish [the two-name bound](Ternary/PeonyTurnTwo.lean).
+
+[Appendix CHG](paper/peonyflip.tex) uses [one parity toggle](Ternary/PeonyFlipEven.lean) to establish [two possibly equal toggles](Ternary/PeonyFlipToggle.lean).
+
+[Appendix CHF](paper/peonywings.tex) uses [distinctness on the free basis](Ternary/PeonyWingsIndependent.lean) to establish [membership and single-bit tests](Ternary/PeonyWingsFlip.lean).
+
+[Appendix CHE](paper/peonycap.tex) uses [the zero-failure word](Ternary/PeonyCapTruth.lean) to establish [the common negative sign](Ternary/PeonyCapNegative.lean).
+
+[Appendix CHD](paper/peonytop.tex) uses [the ceiling on a positive row](Ternary/PeonyTopCeiling.lean) to establish [the residual budget](Ternary/PeonyTopBalance.lean).
+
+[Appendix CHC](paper/peonyrecovery.tex) uses [the common fibre mass](Ternary/PeonyRecoveryMeasure.lean) to establish [the capacity inequality](Ternary/PeonyRecoveryPay.lean).
+
+[Appendix CHB](paper/peonydata.tex) uses [the positive sublist](Ternary/PeonyDataAnswers.lean) to establish [a full basis cell in its intersection](Ternary/PeonyDataContains.lean).
+
+[Appendix CHA](paper/peonydecode.tex) uses [one conjunction](Ternary/PeonyDecodeKeep.lean) to establish [monotonicity of filtered size](Ternary/PeonyDecodeLength.lean).
+
+[Appendix CGZ](paper/peonysplit.tex) uses [parity agreement](Ternary/PeonySplitParity.lean) to establish [agreement at every output](Ternary/PeonySplitSame.lean).
+
+[Appendix CGY](paper/peonymaximal.tex) uses [positional records](Ternary/PeonyMaximalLift.lean) to establish [one signed model of the original sample](Ternary/PeonyMaximalReady.lean).
+
+[Appendix CGX](paper/peonyextend.tex) uses [signed decoding](Ternary/PeonyExtendList.lean) to establish [splitting the failure parity](Ternary/PeonyExtendCode.lean).
+
+[Appendix CGW](paper/peonyfeed.tex) uses [completion of the free block](Ternary/PeonyFeedComplete.lean) to establish [integrality of every one-test extension](Ternary/PeonyFeedAdd.lean).
+
+[Appendix CGV](paper/peonyrest.tex) uses [one legal step](Ternary/PeonyRestHalt.lean) to establish [termination with no further free test](Ternary/PeonyRestExtend.lean).
+
+[Appendix CGU](paper/peonychoose.tex) uses [extracting one occurrence](Ternary/PeonyChoosePick.lean) to establish [an enlarged free block](Ternary/PeonyChooseTake.lean).
+
+[Appendix CGT](paper/peonyorigin.tex) uses [the initial move](Ternary/PeonyOriginStart.lean) to establish [a fair prefix with a fixed pivot](Ternary/PeonyOriginBegin.lean).
+
+[Appendix CGS](paper/peonyroot.tex) uses [descent in the length of a doubling](Ternary/PeonyRootShortest.lean) to establish [the pivot equation](Ternary/PeonyRootPivot.lean).
+
+[Appendix CGR](paper/peonygate.tex) uses [a surviving row](Ternary/PeonyGateWitness.lean) to establish [strict fairness below the endpoint](Ternary/PeonyGateSmaller.lean).
+
+[Appendix CGQ](paper/peonysafe.tex) uses [permutation invariance](Ternary/PeonySafePermute.lean) to establish [three possible normalized prices](Ternary/PeonySafeClasses.lean).
+
+[Appendix CGP](paper/peonyread.tex) uses [fair and integral rearrangements](Ternary/PeonyReadFairness.lean) to establish [the hereditary capped hypotheses](Ternary/PeonyReadStructure.lean).
+
+[Appendix CGO](paper/peonytransport.tex) uses [commuting filters](Ternary/PeonyTransportIntersection.lean) to establish [a price-preserving lift](Ternary/PeonyTransportPrice.lean).
+
+[Appendix CGN](paper/peonyorder.tex) uses [one adjacent swap](Ternary/PeonyOrderSwap.lean) to establish [transport of selected occurrences](Ternary/PeonyOrderPerm.lean).
 
 [Appendix CGM](paper/orchidactual.tex) uses [actual reordered box occurrences](Ternary/OrchidActualGeneral.lean) to establish [the first-two-axes form](Ternary/OrchidActualTail.lean).
 

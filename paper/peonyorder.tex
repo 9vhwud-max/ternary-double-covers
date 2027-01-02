@@ -1,0 +1,18 @@
+\section{Moving positional selections}\label{app:peonyorder}
+
+Return to the positive counts of Lemma~\ref{lem:nerinebudget}.
+We will describe all tests together, starting at a
+shortest doubling. Repetitions of a test may not be
+merged. Every argument below is on a nonempty sample
+$X$, and $P$ is the entire list of tests.
+
+\begin{lemma}\label{lem:peonyorder}
+If $P'$ is a permutation of $P$, every selection from
+$P$ has a permutation that is a selection from $P'$.
+\end{lemma}
+\begin{proof}
+For a transposition of neighbours, inspect which of
+the two positions were retained and interchange them if
+both were retained. For a common leading test, match its
+retention and recurse. Compose the matches.
+\end{proof}

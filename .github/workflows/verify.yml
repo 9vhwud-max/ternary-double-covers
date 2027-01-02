@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19818
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19870
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4375,8 +4375,34 @@ jobs:
           grep -Fxq "'Ternary.OrchidUnite.nil_occ' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.OrchidUnite.fixed' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.OrchidVolume.totalB_row' depends on axioms: [Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24172
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24172
+          grep -Fxq "'Ternary.PeonyCap.truth' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonyChoose.pick' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyChoose.move' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyChoose.take' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyData.passed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyData.below' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyData.contains' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PeonyDecode.keep_filter' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PeonyDecode.size_by' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyExtend.code_append' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonyFeed.single' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyGate.positive' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonyOrder.transfer' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonyOrder.swap' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonyOrigin.begin_base' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyRate.indicator' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyRate.same_total' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyRead.is_fair' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyRead.is_integral' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyRead.shorten' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonySafe.permute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonySplit.coincide' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PeonySplit.same' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PeonyTransport.kept' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyTransport.price' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PeonyTransport.transport' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24250
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24250
 
   independent-checks:
     runs-on: ubuntu-latest

@@ -1,0 +1,15 @@
+\section{A pivot at a shortest doubling}\label{app:peonyroot}
+
+\begin{lemma}\label{lem:peonyroot}
+If a safe list has a doubling, take one of minimum
+length $h$ and write it $(p,R)$. Then $h=1+|R|\ge k$,
+the entire list is safe with delay $h$, $R$ is fair,
+and $p(x)=c_R(x)$ on $X$. Here $c_R$ is true for
+an even number of failures in $R$.
+\end{lemma}
+\begin{proof}
+Descend in length while a smaller doubling exists.
+The empty selection has unit normalized bill. On
+stopping, the preceding lemma and the parity law
+(Lemma~\ref{lem:nerinerelation}) apply to $(p,R)$.
+\end{proof}

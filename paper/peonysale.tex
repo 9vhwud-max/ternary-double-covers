@@ -1,0 +1,15 @@
+\section{A diameter-two incidence matrix}\label{app:peonysale}
+
+\begin{theorem}\label{thm:peonysale}
+Form the Boolean matrix with rows $q\in R$ and
+columns $d\in D$, entry $[q\in A_d]$. The Hamming
+distance between any two rows is at most two,
+even after adjoining a zero row for the pivot.
+\end{theorem}
+\begin{proof}
+Realize the two flips. Leg memberships are zero
+at both named bits. The distance counts exactly
+the passing residual occurrences, and the pivot
+passes too. Use $F\le2$ in the row budget.
+Distance to the zero row is the inner degree.
+\end{proof}

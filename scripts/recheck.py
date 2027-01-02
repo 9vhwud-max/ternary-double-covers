@@ -1436,6 +1436,884 @@ def _line_grid():
         return t
     return sheets,score
 
+def peonyoverall():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert all(bill(S) in (0,16,32) for S in subs(P))
+    assert min(len(S) for S in subs(P) if bill(S)==32)==4
+    assert sum(len(S)*(len(R)-len(S)) for S in A)==len(R)*(len(R)-1)
+    print("Appendix CHT: a joint description at a shortest doubling on a signed triangle")
+
+
+def peonydouble():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S in A:
+        assert sum((i in S)!=(j in S) for i,j in product(R,repeat=2))==2*len(S)*(len(R)-len(S))
+    print("Appendix CHS: the contribution of one cut on a signed triangle")
+
+
+def peonythree():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i in R:
+        assert sum((i in S)!=(j in S) for j in R for S in A)==2*(len(R)-1)
+    print("Appendix CHR: omitting the diagonal on a signed triangle")
+
+
+def peonytwo():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert sum(map(len,G))<=len(B)
+    assert sum(map(len,A))<=2*len(R)
+    print("Appendix CHQ: linear mask budgets on a signed triangle")
+
+
+def peonyrate():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for I in subs(R+B):
+        assert sum(sum(i in S for S in A+G) for i in I)==sum(sum(i in S for i in I) for S in A+G)
+    print("Appendix CHP: counting a rectangular table on a signed triangle")
+
+
+def peonybills():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(len(G)),2):
+        assert not set(G[i])&set(G[j])
+    assert all(sum(i in S for S in G)<=1 for i in P)
+    print("Appendix CHO: disjointness for actual occurrences on a signed triangle")
+
+
+def peonysale():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(R+(4,),repeat=2):
+        assert sum((i in S)!=(j in S) for S in A)<=2
+    print("Appendix CHN: a diameter-two incidence matrix on a signed triangle")
+
+
+def peonylock():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(R,repeat=2):
+        x=tuple(1^(k==i)^(k==j) for k in R+B)
+        assert get(x,4)
+        for k,S in enumerate(A): assert get(x,5+k)==((i in S)!=(j in S))
+    print("Appendix CHM: two internal errors leave the pivot fixed on a signed triangle")
+
+
+def peonycode():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert max(sum(i in S for S in G) for i in B)==1
+    assert max(sum(i in S for S in A) for i in R)==2
+    print("Appendix CHL: two different degree bounds on a signed triangle")
+
+
+def peonyheld():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i in R:
+        x=tuple(int(j!=i) for j in R+B)
+        assert not get(x,4)
+        assert [j for j in range(3) if get(x,j+5)]==[j for j in range(3) if i in A[j]]
+    print("Appendix CHK: reading an arm by one error on a signed triangle")
+
+
+def peonyright():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i in B:
+        x=tuple(int(j!=i) for j in R+B)
+        assert [j for j in range(3) if get(x,j+5)]==[j for j in range(3) if i in G[j]]
+    print("Appendix CHJ: reading a leg by one error on a signed triangle")
+
+
+def peonygatepost():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S,T in zip(A,G):
+        assert not set(S)&set(T)
+        for i in R+B: assert (i in S+T)==((i in S) or (i in T))
+    print("Appendix CHI: no ambiguity between the two masks on a signed triangle")
+
+
+def peonyturn():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(R+B,repeat=2):
+        assert sum((k==i)^(k==j) for k in R+B)<=2
+    print("Appendix CHH: the cost of prescribing errors on a signed triangle")
+
+
+def peonyflip():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(R+B,repeat=2):
+        x=tuple(1^(k==i)^(k==j) for k in R+B)
+        for S in subs(R+B):
+            assert (sum(1-x[k] for k in S)%2==0)==((i in S)==(j in S))
+    print("Appendix CHG: one or two flips in a mask on a signed triangle")
+
+
+def peonywings():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert all(not fair((i,i)) for i in R+B)
+    assert len({tuple(get(x,i) for x in X) for i in R+B})==4
+    print("Appendix CHF: naming an individual free bit on a signed triangle")
+
+
+def peonycap():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    x=(1,1,1,1)
+    assert get(x,4) and not any(get(x,i) for i in (5,6,7))
+    print("Appendix CHE: every residual sign is negative on a signed triangle")
+
+
+def peonytop():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for x in X:
+        assert sum(get(x,i) for i in P)<=5
+        assert get(x,4)+sum(get(x,i) for i in (5,6,7))<=1+sum(1-get(x,i) for i in R+B)
+    print("Appendix CHD: a row budget at every word on a signed triangle")
+
+
+def peonyrecovery():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S in subs(P):
+        if keep(S): assert len(S)<=len(R+B)+1
+    print("Appendix CHC: a capacity calculation on a signed triangle")
+
+
+def peonydata():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for x in X:
+        H=tuple(i for i in P if get(x,i))
+        assert x in keep(H) and len(keep(H))>=len(X)//16
+    print("Appendix CHB: keeping only the positive answers on a signed triangle")
+
+
+def peonydecode():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S in subs(P):
+        L=X
+        for i in S: L=[x for x in L if get(x,i)]
+        assert L==keep(S) and len(L)>=len(keep(P))
+    print("Appendix CHA: counting a logical inclusion on a signed triangle")
+
+
+def peonysplit():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for x,y in product(X+X,repeat=2):
+        if all(get(x,i)==get(y,i) for i in R+B):
+            assert all(get(x,i)==get(y,i) for i in P)
+    print("Appendix CGZ: the entire row is read from the basis on a signed triangle")
+
+
+def peonymaximal():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for x in X:
+        Q=(5,6,7,5)
+        assert [get(x,i) for i in Q]==[sum(1-x[j] for j in A[i-5]+G[i-5])%2 for i in Q]
+    print("Appendix CGY: a simultaneous signed model on a signed triangle")
+
+
+def peonyextend():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    def even(x,S): return sum(1-x[i] for i in S)%2==0
+    for x in X:
+        for i in range(3):
+            assert get(x,i+5)==(even(x,A[i])!=even(x,G[i]))
+    print("Appendix CGX: two masks for each remaining position on a signed triangle")
+
+
+def peonyfeed():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i in (5,6,7):
+        assert all(bill(S)%16==0 for S in subs((i,)+R+B))
+        assert not fair((i,)+R+B)
+    print("Appendix CGW: maximality with the original divisibility on a signed triangle")
+
+
+def peonyrest():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert fair(R+B)
+    assert not any(fair(R+B+(i,)) for i in (5,6,7))
+    print("Appendix CGV: stopping the extension on a signed triangle")
+
+
+def peonychoose():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i in P[len(U):]:
+        if fair((i,)+R):
+            assert fair(R+(i,)) and len([j for j in P[len(U):] if j!=i])==3
+    print("Appendix CGU: adjoining an exterior test on a signed triangle")
+
+
+def peonyorigin():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    Q=P[len(U):]
+    assert P==U+Q and fair(R) and bill(U)==32
+    print("Appendix CGT: a movable basis boundary on a signed triangle")
+
+
+def peonyroot():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert min(len(S) for S in subs(P) if bill(S)==32)==len(U)
+    assert fair(R) and all(get(x,4)==(sum(1-x[i] for i in R)%2==0) for x in X)
+    print("Appendix CGS: a pivot at a shortest doubling on a signed triangle")
+
+
+def peonygate():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert keep(U)
+    assert all(keep(S) and bill(S)==16 for S in subs(U) if S!=U)
+    print("Appendix CGR: a positive endpoint rules out all earlier zeros on a signed triangle")
+
+
+def peonysafe():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert set(map(bill,subs(P[::-1])))=={0,16,32}
+    print("Appendix CGQ: the three bill values on a signed triangle")
+
+
+def peonyread():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for Q in subs(P):
+        if fair(Q): assert fair(Q[::-1])
+        assert bill(Q)%16==0 and bill(Q)<=32 and (bill(Q)<32 or len(Q)>=4)
+    print("Appendix CGP: the cap and the delay on a signed triangle")
+
+
+def peonytransport():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S in subs(P):
+        assert keep(S)==keep(S[::-1]) and bill(S)==bill(S[::-1])
+    print("Appendix CGO: the intersection follows the positions on a signed triangle")
+
+
+def peonyorder():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    Q=P[2:]+P[:2]
+    assert sorted(tuple(sorted(S)) for S in subs(P))==sorted(tuple(sorted(S)) for S in subs(Q))
+    print("Appendix CGN: moving positional selections on a signed triangle")
+
+
 def orchidactual():
     from itertools import product, combinations
     L=range(3)
@@ -56263,6 +57141,39 @@ if __name__ == "__main__":
     orchidcase()
     orchidbound()
     orchidactual()
+    peonyorder()
+    peonytransport()
+    peonyread()
+    peonysafe()
+    peonygate()
+    peonyroot()
+    peonyorigin()
+    peonychoose()
+    peonyrest()
+    peonyfeed()
+    peonyextend()
+    peonymaximal()
+    peonysplit()
+    peonydecode()
+    peonydata()
+    peonyrecovery()
+    peonytop()
+    peonycap()
+    peonywings()
+    peonyflip()
+    peonyturn()
+    peonygatepost()
+    peonyright()
+    peonyheld()
+    peonycode()
+    peonylock()
+    peonysale()
+    peonybills()
+    peonyrate()
+    peonytwo()
+    peonythree()
+    peonydouble()
+    peonyoverall()
     linnet()
     kestrel()
     sora()

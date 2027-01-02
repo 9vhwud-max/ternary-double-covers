@@ -2293,10 +2293,76 @@ import Ternary.OrchidRatioFull
 import Ternary.OrchidCaseBoard
 import Ternary.OrchidBoundReorder
 import Ternary.OrchidActualTail
+import Ternary.PeonyOrderPerm
+import Ternary.PeonyTransportPrice
+import Ternary.PeonyReadStructure
+import Ternary.PeonySafeClasses
+import Ternary.PeonyGateSmaller
+import Ternary.PeonyRootPivot
+import Ternary.PeonyOriginBegin
+import Ternary.PeonyChooseTake
+import Ternary.PeonyRestExtend
+import Ternary.PeonyFeedAdd
+import Ternary.PeonyExtendCode
+import Ternary.PeonyMaximalReady
+import Ternary.PeonySplitSame
+import Ternary.PeonyDecodeLength
+import Ternary.PeonyDataContains
+import Ternary.PeonyRecoveryPay
+import Ternary.PeonyTopBalance
+import Ternary.PeonyCapNegative
+import Ternary.PeonyWingsFlip
+import Ternary.PeonyFlipToggle
+import Ternary.PeonyTurnTwo
+import Ternary.PeonyGatepostJoin
+import Ternary.PeonyRightLeg
+import Ternary.PeonyHeldArm
+import Ternary.PeonyCodeTwo
+import Ternary.PeonyLockSame
+import Ternary.PeonySaleDistance
+import Ternary.PeonyBillsPair
+import Ternary.PeonyRateExchange
+import Ternary.PeonyTwoLoad
+import Ternary.PeonyThreeSwaps
+import Ternary.PeonyDoubleCut
+import Ternary.PeonyOverallModel
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PeonyOverall.network`: a joint description at a shortest doubling on a signed triangle
+* `Ternary.PeonyDouble.cut`: the contribution of one cut on a signed triangle
+* `Ternary.PeonyThree.swap_total`: omitting the diagonal on a signed triangle
+* `Ternary.PeonyTwo.load`: linear mask budgets on a signed triangle
+* `Ternary.PeonyRate.exchange`: counting a rectangular table on a signed triangle
+* `Ternary.PeonyBills.disjoint`: disjointness for actual occurrences on a signed triangle
+* `Ternary.PeonySale.distance`: a diameter-two incidence matrix on a signed triangle
+* `Ternary.PeonyLock.pivot_same`: two internal errors leave the pivot fixed on a signed triangle
+* `Ternary.PeonyCode.at_most_two`: two different degree bounds on a signed triangle
+* `Ternary.PeonyHeld.arm`: reading an arm by one error on a signed triangle
+* `Ternary.PeonyRight.leg`: reading a leg by one error on a signed triangle
+* `Ternary.PeonyGatepost.outside`: no ambiguity between the two masks on a signed triangle
+* `Ternary.PeonyTurn.two`: the cost of prescribing errors on a signed triangle
+* `Ternary.PeonyFlip.toggle`: one or two flips in a mask on a signed triangle
+* `Ternary.PeonyWings.present`: naming an individual free bit on a signed triangle
+* `Ternary.PeonyCap.negative`: every residual sign is negative on a signed triangle
+* `Ternary.PeonyTop.balance`: a row budget at every word on a signed triangle
+* `Ternary.PeonyRecovery.size_cap`: a capacity calculation on a signed triangle
+* `Ternary.PeonyData.contains`: keeping only the positive answers on a signed triangle
+* `Ternary.PeonyDecode.size_by`: counting a logical inclusion on a signed triangle
+* `Ternary.PeonySplit.same`: the entire row is read from the basis on a signed triangle
+* `Ternary.PeonyMaximal.ready`: a simultaneous signed model on a signed triangle
+* `Ternary.PeonyExtend.code_append`: two masks for each remaining position on a signed triangle
+* `Ternary.PeonyFeed.single`: maximality with the original divisibility on a signed triangle
+* `Ternary.PeonyRest.extend`: stopping the extension on a signed triangle
+* `Ternary.PeonyChoose.take`: adjoining an exterior test on a signed triangle
+* `Ternary.PeonyOrigin.begin_base`: a movable basis boundary on a signed triangle
+* `Ternary.PeonyRoot.pivot`: a pivot at a shortest doubling on a signed triangle
+* `Ternary.PeonyGate.strict`: a positive endpoint rules out all earlier zeros on a signed triangle
+* `Ternary.PeonySafe.values`: the three bill values on a signed triangle
+* `Ternary.PeonyRead.shorten`: the cap and the delay on a signed triangle
+* `Ternary.PeonyTransport.transport`: the intersection follows the positions on a signed triangle
+* `Ternary.PeonyOrder.transfer`: moving positional selections on a signed triangle
 * `Ternary.OrchidActual.tail`: the tag test for all proper sides
 * `Ternary.OrchidBound.reorder`: conversion to total dimension
 * `Ternary.OrchidCase.board_bound`: the two possible final comparisons
