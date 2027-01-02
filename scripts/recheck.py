@@ -1436,6 +1436,692 @@ def _line_grid():
         return t
     return sheets,score
 
+def gentiantailwind():
+    from itertools import product, combinations
+    P=2**36
+    for h in (1,3,1000):
+        D=2**81*h*h
+        assert D==2048*2**70*h*h and D*D==2**162*h**4
+        for n in (D*D,D*D+3,D**3):
+            k=(n+3)//4
+            u=((2*P-1)*k+4*P-1)//(4*P)
+            assert 4*P*(u-1)+k<2*P*k<=4*P*u+k
+            assert D*(n//D)<=n<D*(n//D+1)
+    print("Appendix BRX: the sharp integer cut and explicit dyadic range")
+
+
+def gentianloss():
+    from itertools import product, combinations
+    from math import isqrt
+    for h in (1,2,3,10**6):
+        D=2048*(2**70)*h*h
+        for n in (D*D,D*D+1,4*D*D-1,D**3):
+            R=isqrt(n-1)+1
+            t=n//D
+            assert D*R<=2*n and D*(2*t+R)<=4*n
+    print("Appendix BRW: maximum transition budget on both sides of a square")
+
+
+def gentianflex():
+    from itertools import product, combinations
+    from math import isqrt
+    for n in list(range(1,300))+[2**k+i for k in (32,80,162,300) for i in (-1,0,1)]:
+        R=isqrt(n-1)+1
+        assert 0<R and n<=R**2<=4*n
+    print("Appendix BRV: integer scale selection at large squares")
+
+
+def gentianthreshold():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    assert 1+F(3,32)+F(144,512)==F(11,8)
+    P,Q=2**36,2**67
+    for n in [1,2**72,2**161,2**190]:
+        k=(n+3)//4
+        u=((2*P-1)*k+4*P-1)//(4*P)
+        for r in (0,1,n//8):
+            v=(n+32*Q*r)//(32*P)
+            assert 32*(6*k+2*P*u+5*Q*r-n-P*k-3*P*v)>=9*n
+    print("Appendix BRU: near-rim rounding with maximal allowed pair loss")
+
+
+def gentiancouple():
+    from itertools import product, combinations
+    K=2**70
+    for h,t,R in product(range(1,9),range(7),range(1,7)):
+        a=140*K*h*h*(2*t+R)
+        j=4*h*h
+        for excess in (K*j+a-1,K*j+a,144*K*h*h*(2*t+R)):
+            if excess>=144*K*h*h*(2*t+R):
+                assert excess>=K*j+a
+    print("Appendix BRT: inclusion at all price endpoints")
+
+
+def gentiantilt():
+    from itertools import product, combinations
+    for h in range(100):
+        assert 3*h*(h+1)<=(2*h*h+1)**2<=2**(4*h*h)
+        for t,R in product(range(5),range(1,6)):
+            assert 4*h*h+140*h*h*(2*t+R)<=144*h*h*(2*t+R)
+    print("Appendix BRS: the quadratic exponent and the combined numerical cost")
+
+
+def gentianexcess():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    for h in range(80):
+        j=max(0,(3*h*(h+1)-1).bit_length())
+        assert h*(F(1,h+1)+F(3,2**j))<=1
+    print("Appendix BRR: rounding at the smallest sufficient exponent")
+
+
+def gentianrange():
+    from itertools import product, combinations
+    K=2**70
+    for H,a,t,R,j in product(range(4),repeat=5):
+        l=70*K
+        assert 43200000000<=3*21599999999
+        assert 2*(3*(H+2)*a+(a+35*K*H**2*(2*t+R))*2**j)==6*(H+2)*a+(2*a+l*H**2*(2*t+R))*2**j
+    print("Appendix BRQ: clearing both event denominators")
+
+
+def gentiantest():
+    from itertools import product, combinations
+    K,P,Q=2**70,2**36,2**67
+    for k,u,v,r,w in product(range(5),repeat=5):
+        n=k+r+w+3
+        G=6*k+2*P*u+5*Q*r
+        D=n+P*k+3*P*v
+        for a in (0,1,n,70*K):
+            if D+a<=G and D+70*K*w>G:
+                assert w>0 and 70*K*w>a
+    print("Appendix BRP: stress tests for the uncovered singleton term")
+
+
+def gentianclash():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for b,c in product(product(range(6),repeat=3),repeat=2):
+        assert span(b,c,True)==sum(i<3 and j<3 and i!=j for i,j in zip(b,c))
+        assert span(b,c,False)==sum(i<3<=j for i,j in zip(b,c))
+    print("Appendix BRO: both directional counts on every ordered three-axis pair")
+
+
+def gentiancover():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for A in [[(0,1),(1,0),(3,2),(0,1)],list(product(range(6),repeat=2))[::2]]:
+        for a,t,v in product(range(1,4),range(3),[False,True]):
+            E=0
+            for x in product(cuts,repeat=2):
+                E+=any(span(b,c,v)>=a and span(b,c,not v)<=t for b,c in product(units(A,x),repeat=2))
+            for H in range(7):
+                assert 2*(H+2)*a*E<=(2*a+H**2*(2*t+2))*len(A)*4
+    print("Appendix BRN: both directions for arbitrary multisets")
+
+
+def gentianvolume():
+    from itertools import product, combinations
+    for U,V in product(range(256),repeat=2):
+        assert (U|V).bit_count()<=(U.bit_count()+V.bit_count())
+    print("Appendix BRM: all pairs of events on eight cells")
+
+
+def gentiansignal():
+    from itertools import product, combinations
+    for N,H,a,l,Q in product(range(8),repeat=5):
+        if N>=2 and (N>H+1 or a<=l*Q):
+            assert (H+2)*a<=a*N+H*l*Q
+    print("Appendix BRL: all small thresholds and the boundary count")
+
+
+def gentianmarks():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(1,2),(0,0),(4,0),(5,3),(3,3)]
+    for v,x in product([True,False],product(cuts,repeat=2)):
+        U=units(A,x)
+        for b,c in product(U,repeat=2):
+            if span(b,c,v)>0:
+                assert len(U)>=2 and b!=c
+    print("Appendix BRK: signalled windows must contain two entries")
+
+
+def gentianscope():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=2))[::4]+[(0,1),(2,1)]
+    for v,t,H in product((False,True),range(3),range(6)):
+        M=4*len(A)
+        S=0
+        for x in product(cuts,repeat=2):
+            U=units(A,x)
+            for b in U:
+                V=[c for c in U if span(b,c,v) and span(b,c,not v)<=t]
+                if len(V)<=H:
+                    S+=sum(span(b,c,v) for c in V)
+        assert 2*S<=H*(2*t+2)*M
+    print("Appendix BRJ: the full anchored charge on an uneven list")
+
+
+def gentianselect():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=3))[::5]+[(1,0,3)]*4
+    assert sum(len(units(A,x)) for x in product(cuts,repeat=3))==8*len(A)
+    print("Appendix BRI: independent sum of all marked multiplicities")
+
+
+def gentiancost():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(1,0),(2,3),(2,3),(2,4),(5,1)]
+    for B,x,H in product(A,product(cuts,repeat=2),range(5)):
+        U=units(A,x)
+        if B in U and len(U)<=H+1:
+            V=[c for c in U if span(B,c,True)>0 and span(B,c,False)<=1]
+            assert len(V)<=H
+            assert max([span(B,c,True) for c in V]+[0])<=sum(span(B,c,True) for c in V)
+    print("Appendix BRH: visibility under the extra slot with repeated partners")
+
+
+def gentianfilter():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=2))
+    for B in A:
+        for v,t in product([True,False],range(3)):
+            f=lambda c:span(B,c,v)>0 and span(B,c,not v)<=t
+            for x in cells(B):
+                V=units(list(filter(f,A)),x)
+                assert V==list(filter(f,units(A,x))) and len(V)<len(units(A,x))
+    print("Appendix BRG: eligibility commutes with marking in both directions")
+
+
+def gentianbalance():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=2):
+        for v in [False,True]:
+            assert span(B,B,v)==0
+            A=list(product(range(6),repeat=2))+[B]
+            for x in cells(B):
+                U=units(A,x)
+                assert len([c for c in U if span(B,c,v)])+2<=len(U)
+    print("Appendix BRF: repeated anchors save more than one place")
+
+
+def gentianceiling():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=2):
+        for v,H,t in product([False,True],range(6),range(3)):
+            A=[c for c in product(range(6),repeat=2) if span(B,c,not v)<=t]
+            L=T=0
+            for x in cells(B):
+                U=units(A,x)
+                L+=sum(span(B,c,v) for c in U) if len(U)<=H else 0
+                T+=sum(span(B,c,not v) for c in U[:H])
+            assert 2*L<=2*T+H*2*4<=H*(2*t+2)*4
+    print("Appendix BRE: two-axis full lists filtered at all loss thresholds")
+
+
+def gentiandrift():
+    from itertools import product, combinations
+    from math import comb,isqrt
+    for s in range(100):
+        R=isqrt(s-1)+1 if s else 1
+        peak=sum(comb(s,i)*max(0,2*i-s) for i in range(s+1))
+        assert 2*peak<=R*2**s
+    print("Appendix BRD: extreme pointwise drift for the binomial layers")
+
+
+def gentiansquare():
+    from itertools import product, combinations
+    for p,q,H,R in product(range(12),repeat=4):
+        for F in (0,H//2,H):
+            assert 2*R*(2*F-H)*(p-q)<=H*((p-q)**2+R**2)
+    print("Appendix BRC: centered product including both endpoints")
+
+
+def gentianvariance():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=4):
+        E=sum((degree(B,x,False)-degree(B,x,True))**2 for x in cells(B))
+        assert E==16*sum(b<3 for b in B)
+    print("Appendix BRB: variance on every four-dimensional anchor")
+
+
+def gentianenergy():
+    from itertools import product, combinations
+    G=lambda p,q:max(0,p-q)**2+max(0,q-p)**2
+    for p,q,b in product(range(25),repeat=3):
+        assert G(p+b,q)+G(p,q+b)==2*(G(p,q)+b*b)
+    print("Appendix BRA: the two possible signs and arbitrary increments")
+
+
+def gentiancombine():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=3):
+        assert sum(degree(B,x,True)-degree(B,x,False) for x in cells(B))==0
+    print("Appendix BQZ: first moment on all marked cubes of dimension three")
+
+
+def gentianlift():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=2):
+        for v,t in product((True,False),range(3)):
+            A=[c for c in product(range(6),repeat=2) if span(B,c,not v)<=t]
+            for x in cells(B):
+                assert sum(span(B,c,not v) for c in units(A,x)[:4])<=4*t
+    print("Appendix BQY: truncated reverse bills at each threshold")
+
+
+def gentianorder():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=3))[::9]+[(1,2,3)]*3
+    for B in product(range(6),repeat=3):
+        for v,H in product([False,True],(0,1,4,10)):
+            O=I=0
+            for x in cells(B):
+                U=units(A,x)
+                O+=sum(span(B,c,v) for c in U)*(len(U)<=H)+degree(B,x,not v)*len(U[:H])
+                I+=sum(span(B,c,not v) for c in U[:H])+degree(B,x,v)*len(U[:H])
+            assert O<=I
+    print("Appendix BQX: switching with and without saturation on three-axes")
+
+
+def gentiantail():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(1,2,3),(2,2,2),(5,2,2),(2,2,2),(0,0,1)]
+    for B in product(range(6),repeat=3):
+        for y in marks[B[0]]:
+            V=[c[1:] for c in A if y in marks[c[0]]]
+            assert sum(len(units(A,(y,)+x)) for x in cells(B[1:]))==sum(len(units(V,x)) for x in cells(B[1:]))
+    print("Appendix BQW: all oriented faces of three-dimensional anchors")
+
+
+def gentiansplit():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=2))[::2]+[(1,4)]*2
+    for B in product(range(6),repeat=2):
+        for x in cells(B):
+            U=units(A,x)
+            V=units([c[1:] for c in A if x[0] in marks[c[0]]],x[1:])
+            for v in [True,False]:
+                for H in [0,2,7]:
+                    assert sum(span(B,c,v) for c in U[:H])==sum(span(B[:1],c[:1],v) for c in U[:H])+sum(span(B[1:],c,v) for c in V[:H])
+    print("Appendix BQV: prefix costs on every marked two-dimensional slice")
+
+
+def gentianhead():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for v in (True,False):
+        assert span([],[],v)==degree([],[],v)==0
+        for B,C in product(product(range(6),repeat=2),repeat=2):
+            assert span(B,C,v)==span(B[:1],C[:1],v)+span(B[1:],C[1:],v)
+    print("Appendix BQU: all two-side loss decompositions")
+
+
+def gentianproject():
+    from itertools import product, combinations
+    for U in product(range(4),repeat=5):
+        for H in range(7):
+            T=[u%2 for u in U]
+            assert [c%2 for c in U[:H]]==T[:H]
+            assert sum(c+c%2 for c in U[:H])==sum(U[:H])+sum(T[:H])
+    print("Appendix BQT: projection with noninjective labels and all cutoffs")
+
+
+def gentianshift():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=3))[::5]*2
+    for y,x,z in product(cuts,repeat=3):
+        T=[b[1:] for b in A if y in marks[b[0]]]
+        assert [b[1:] for b in units(A,(y,x,z))]==units(T,(x,z))
+    print("Appendix BQS: ordered projections on every three-letter word")
+
+
+def gentianbudget():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for A in product(range(6),repeat=4):
+        for b,H in product(range(3),range(5)):
+            for v in [True,False]:
+                U,V=([c for c in A if x in marks[c]] for x in (marks[b][not v],marks[b][v]))
+                L=sum(span([b],[c],v) for c in U) if len(U)<=H else 0
+                T=sum(span([b],[c],not v) for c in V[:H])
+                assert L+min(H,len(V))<=T+min(H,len(U))
+    print("Appendix BQR: both orientations and all ordered four-entry lists")
+
+
+def gentianedge():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for b,c,v in product(range(6),range(6),[True,False]):
+        if marks[b][v] in marks[c]:
+            assert not span([b],[c],v)
+    print("Appendix BQQ: vanishing at every opposite endpoint")
+
+
+def gentianmeeting():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6), repeat=2))+[(1,0),(1,0),(4,3)]
+    for b,x in product(range(3),cuts):
+        U,V=[units(A,(a,x)) for a in marks[b]]
+        assert sum(c[0]==b for c in U)==sum(c[0]<3 for c in V)
+    print("Appendix BQP: all two-axis tails with repeated partners")
+
+
+def gentianchannels():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for b,c,v in product(range(3),range(6),[True,False]):
+        y=marks[b][not v]
+        left=(y in marks[c])*(1-span([b],[c],v))
+        assert left==int(set(marks[b])<=set(marks[c]))
+    print("Appendix BQO: the directed loss table for all singleton anchors")
+
+
+def gentiantruncate():
+    from itertools import product, combinations
+    words=[u for i in range(6) for u in product((0,1),repeat=i)]
+    for U,V in product(words,repeat=2):
+        if U.count(0)==V.count(0):
+            for H in range(7):
+                assert len(V[:H])+(sum(U) if len(U)<=H else 0)<=len(U[:H])+sum(V[:H])
+    print("Appendix BQN: all binary survivor lists of length at most five")
+
+
+def gentianledger():
+    from itertools import product, combinations
+    for U in product(range(4),repeat=5):
+        for H in range(8):
+            assert len(U[:H])==min(H,len(U))
+            assert sum(U[:H])<=max(U)*H
+    print("Appendix BQM: quota sizes including zero and surplus places")
+
+
+def gentianweights():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=3):
+        assert len(set(cells(B)))==8
+        assert sum(hit(B,x) for x in product(cuts,repeat=3))==8
+    print("Appendix BQL: direct census over all three-dimensional anchors")
+
+
+def gentianzone():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for b in range(6):
+        side={b} if b<3 else {0,1,2}-{b-3}
+        assert set(marks[b])=={x for x in cuts if len(side & ({x} if x!=3 else {0,1,2}))==1}
+    print("Appendix BQK: all six choices of marked endpoints")
+
+
 def fuchsiacover():
     from itertools import product, combinations
     from fractions import Fraction as F
@@ -49024,6 +49710,46 @@ if __name__ == "__main__":
     fuchsiadensity()
     fuchsiaescape()
     fuchsiacover()
+    gentianzone()
+    gentianweights()
+    gentianledger()
+    gentiantruncate()
+    gentianchannels()
+    gentianmeeting()
+    gentianedge()
+    gentianbudget()
+    gentianshift()
+    gentianproject()
+    gentianhead()
+    gentiansplit()
+    gentiantail()
+    gentianorder()
+    gentianlift()
+    gentiancombine()
+    gentianenergy()
+    gentianvariance()
+    gentiansquare()
+    gentiandrift()
+    gentianceiling()
+    gentianbalance()
+    gentianfilter()
+    gentiancost()
+    gentianselect()
+    gentianscope()
+    gentianmarks()
+    gentiansignal()
+    gentianvolume()
+    gentiancover()
+    gentianclash()
+    gentiantest()
+    gentianrange()
+    gentianexcess()
+    gentiantilt()
+    gentiancouple()
+    gentianthreshold()
+    gentianflex()
+    gentianloss()
+    gentiantailwind()
     linnet()
     kestrel()
     sora()

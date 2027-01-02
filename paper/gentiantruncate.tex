@@ -1,0 +1,15 @@
+\section{Truncation with equal survivor counts}\label{app:gentiantruncate}
+
+\begin{lemma}\label{lem:gentiantruncate}
+Let $f,g$ take values in $\{0,1\}$ and suppose
+$\sum_{b\in U}(1-f(b))=\sum_{b\in V}(1-g(b))$. Then
+\[
+                 F(V)+L(U,f)\le F(U)+T(V,g).
+\]
+\end{lemma}
+\begin{proof}
+When $|U|>H$ this follows from $F(V)\le H$. Otherwise
+the number of survivors in the prefix of $V$ is at most
+their number in all of $V$, hence at most $|U|-L(U,f)$.
+Add back the losses in that prefix.
+\end{proof}

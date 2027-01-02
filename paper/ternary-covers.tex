@@ -185,6 +185,13 @@ of at most $3m2^{n-\lfloor n/2^{72}\rfloor}$ windows,
 where $m$ is the cover length. The scale is large, but
 the estimate uses no cap on the number of marks
 (Theorems~\ref{thm:fuchsialedger} and~\ref{thm:fuchsiacover}).
+The same near-half condition forces more than $t$ singleton
+axes of the lower-rank box to become pairs in the other,
+except on at most $m2^n/h$ windows if $2^{162}h^4\le n$ and
+$2^{81}h^2t\le n$ ($h\ge1$). This uses a directed comparison
+valid for arbitrary lists and imposes no condition on
+singleton colours (Theorems~\ref{thm:gentiancover}
+and~\ref{thm:gentiantailwind}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3591,6 +3598,46 @@ Appendix~\ref{app:fuchsiaconflict} uses the rank shift on its own to establish a
 Appendix~\ref{app:fuchsiadensity} uses the union before charging to establish a single exceptional set.
 Appendix~\ref{app:fuchsiaescape} uses both strict implications to establish the exact characterization of the good sites.
 Appendix~\ref{app:fuchsiacover} uses the uniform mark bound to establish the corresponding point estimate.
+Appendix~\ref{app:gentianzone} uses the two endpoints to establish the disjoint sum over marked faces.
+Appendix~\ref{app:gentianweights} uses linearity of the marked sum to establish the exact integration of constants.
+Appendix~\ref{app:gentianledger} uses the retained length to establish the prefix payment bound.
+Appendix~\ref{app:gentiantruncate} uses prefix survivor monotonicity to establish the local quota inequality.
+Appendix~\ref{app:gentianchannels} uses two oriented loss indicators to establish the common-survivor identity.
+Appendix~\ref{app:gentianmeeting} uses expansion before filtering to establish the exact common count.
+Appendix~\ref{app:gentianedge} uses the endpoint test to establish cancellation on the opposite list.
+Appendix~\ref{app:gentianbudget} uses the one-way debit and payment to establish the full edge estimate.
+Appendix~\ref{app:gentianshift} uses restriction at a symbol to establish ordered equality after marking.
+Appendix~\ref{app:gentianproject} uses the ordered prefix under mapping to establish additivity of both losses.
+Appendix~\ref{app:gentianhead} uses the coordinate sums to establish the empty-word base case.
+Appendix~\ref{app:gentiansplit} uses the outgoing decomposition to establish the corresponding incoming decomposition.
+Appendix~\ref{app:gentiantail} uses the outgoing face sum to establish its incoming counterpart.
+Appendix~\ref{app:gentianorder} uses the joint head inequality to establish directed switching for arbitrary partners.
+Appendix~\ref{app:gentianlift} uses the exact two-sided balance to establish the reverse-budget estimate.
+Appendix~\ref{app:gentiancombine} uses the paired degree increments to establish the mean cancellation.
+Appendix~\ref{app:gentianenergy} uses an unsigned square identity to establish cancellation on the paired slices.
+Appendix~\ref{app:gentianvariance} uses the singleton count to establish the exact signed-degree variance.
+Appendix~\ref{app:gentiansquare} uses the centered product inequality to establish the pointwise drift bound.
+Appendix~\ref{app:gentiandrift} uses the integrated quadratic bound to establish the square-root drift bound.
+Appendix~\ref{app:gentianceiling} uses drift absorption to establish the single-anchor quota inequality.
+Appendix~\ref{app:gentianbalance} uses the zero diagonal to establish the saved anchor place.
+Appendix~\ref{app:gentianfilter} uses the fixed eligibility predicate to establish the strict bound after filtering.
+Appendix~\ref{app:gentiancost} uses the budget for the filtered list to establish visibility up to one extra mark.
+Appendix~\ref{app:gentianselect} uses the marked list length to establish the total occurrence mass.
+Appendix~\ref{app:gentianscope} uses summation over an anchor list to establish the full occurrence budget.
+Appendix~\ref{app:gentianmarks} uses a positive-loss pair to establish the corresponding low-count payment.
+Appendix~\ref{app:gentiansignal} uses the two threshold cases to establish a multiplicity-independent pointwise charge.
+Appendix~\ref{app:gentianvolume} uses union subadditivity to establish aggregation of the single-site bill.
+Appendix~\ref{app:gentiancover} uses the list inequality to establish the dimension-only bound.
+Appendix~\ref{app:gentianclash} uses identification of both signals to establish a single price for their union.
+Appendix~\ref{app:gentiantest} uses a threshold on pair data alone to establish the tilt-or-switch alternative.
+Appendix~\ref{app:gentianrange} uses the exponential bill to establish the combined finite estimate.
+Appendix~\ref{app:gentianexcess} uses the quota at twice the scale to establish absorption of the exponential error.
+Appendix~\ref{app:gentiantilt} uses a quadratic exponent to establish the combined price ceiling.
+Appendix~\ref{app:gentiancouple} uses the pair-side deficit criterion to establish the uniform exceptional mass.
+Appendix~\ref{app:gentianthreshold} uses the directed rim condition to establish absorption of the transition loss.
+Appendix~\ref{app:gentianflex} uses the full rim estimate to establish an elementary integer scale.
+Appendix~\ref{app:gentianloss} uses the auxiliary-scale constraint to establish a parameter-free rim estimate.
+Appendix~\ref{app:gentiantailwind} uses the simultaneous separation property to establish the explicit fourth-root range.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5134,5 +5181,48 @@ Appendix~\ref{app:fuchsiacover} uses the uniform mark bound to establish the cor
 \input{fuchsiadensity.tex}
 \input{fuchsiaescape.tex}
 \input{fuchsiacover.tex}
+\input{gentianzone.tex}
+\input{gentianweights.tex}
+\input{gentianledger.tex}
+\input{gentiantruncate.tex}
+\input{gentianchannels.tex}
+\input{gentianmeeting.tex}
+\input{gentianedge.tex}
+\input{gentianbudget.tex}
+\input{gentianshift.tex}
+\input{gentianproject.tex}
+\input{gentianhead.tex}
+\input{gentiansplit.tex}
+\input{gentiantail.tex}
+\input{gentianorder.tex}
+\input{gentianlift.tex}
+\input{gentiancombine.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BR\Alph{section}}
+\renewcommand{\theHsection}{extBR.\arabic{section}}
+\input{gentianenergy.tex}
+\input{gentianvariance.tex}
+\input{gentiansquare.tex}
+\input{gentiandrift.tex}
+\input{gentianceiling.tex}
+\input{gentianbalance.tex}
+\input{gentianfilter.tex}
+\input{gentiancost.tex}
+\input{gentianselect.tex}
+\input{gentianscope.tex}
+\input{gentianmarks.tex}
+\input{gentiansignal.tex}
+\input{gentianvolume.tex}
+\input{gentiancover.tex}
+\input{gentianclash.tex}
+\input{gentiantest.tex}
+\input{gentianrange.tex}
+\input{gentianexcess.tex}
+\input{gentiantilt.tex}
+\input{gentiancouple.tex}
+\input{gentianthreshold.tex}
+\input{gentianflex.tex}
+\input{gentianloss.tex}
+\input{gentiantailwind.tex}
 \input{verification.tex}
 \end{document}

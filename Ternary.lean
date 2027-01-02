@@ -1874,10 +1874,90 @@ import Ternary.FuchsiaConflictCross
 import Ternary.FuchsiaDensityJoint
 import Ternary.FuchsiaEscapeActive
 import Ternary.FuchsiaCoverTernary
+import Ternary.GentianZoneSplit
+import Ternary.GentianWeightsMass
+import Ternary.GentianLedgerPayment
+import Ternary.GentianTruncateLocal
+import Ternary.GentianChannelsView
+import Ternary.GentianMeetingCommon
+import Ternary.GentianEdgeCancellation
+import Ternary.GentianBudgetLine
+import Ternary.GentianShiftOwners
+import Ternary.GentianProjectTransfer
+import Ternary.GentianHeadAccounts
+import Ternary.GentianSplitReturn
+import Ternary.GentianTailBackward
+import Ternary.GentianOrderGlobal
+import Ternary.GentianLiftBound
+import Ternary.GentianCombineCancel
+import Ternary.GentianEnergyPairing
+import Ternary.GentianVarianceExact
+import Ternary.GentianSquareLocal
+import Ternary.GentianDriftEstimate
+import Ternary.GentianCeilingUniform
+import Ternary.GentianBalanceStrict
+import Ternary.GentianFilterSwap
+import Ternary.GentianCostOwner
+import Ternary.GentianSelectTotal
+import Ternary.GentianScopeAll
+import Ternary.GentianMarksPayment
+import Ternary.GentianSignalUnit
+import Ternary.GentianVolumeCount
+import Ternary.GentianCoverUniform
+import Ternary.GentianClashParallel
+import Ternary.GentianTestAlternative
+import Ternary.GentianRangeSecond
+import Ternary.GentianExcessBudget
+import Ternary.GentianTiltPrice
+import Ternary.GentianCoupleGeneral
+import Ternary.GentianThresholdBridge
+import Ternary.GentianFlexRoot
+import Ternary.GentianLossFree
+import Ternary.GentianTailwindSurface
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.GentianTailwind.simultaneous`: the sharp integer cut and explicit dyadic range
+* `Ternary.GentianLoss.rare`: maximum transition budget on both sides of a square
+* `Ternary.GentianFlex.root`: integer scale selection at large squares
+* `Ternary.GentianThreshold.bridge`: near-rim rounding with maximal allowed pair loss
+* `Ternary.GentianCouple.uniform`: inclusion at all price endpoints
+* `Ternary.GentianTilt.price`: the quadratic exponent and the combined numerical cost
+* `Ternary.GentianExcess.scaled`: rounding at the smallest sufficient exponent
+* `Ternary.GentianRange.toll`: clearing both event denominators
+* `Ternary.GentianTest.split_site`: stress tests for the uncovered singleton term
+* `Ternary.GentianClash.union`: both directional counts on every ordered three-axis pair
+* `Ternary.GentianCover.dimension`: both directions for arbitrary multisets
+* `Ternary.GentianVolume.absorb`: all pairs of events on eight cells
+* `Ternary.GentianSignal.one_site`: all small thresholds and the boundary count
+* `Ternary.GentianMarks.low`: signalled windows must contain two entries
+* `Ternary.GentianScope.ceiling`: the full anchored charge on an uneven list
+* `Ternary.GentianSelect.mass`: independent sum of all marked multiplicities
+* `Ternary.GentianCost.visible`: visibility under the extra slot with repeated partners
+* `Ternary.GentianFilter.strict`: eligibility commutes with marking in both directions
+* `Ternary.GentianBalance.absent`: repeated anchors save more than one place
+* `Ternary.GentianCeiling.restricted`: two-axis full lists filtered at all loss thresholds
+* `Ternary.GentianDrift.center`: extreme pointwise drift for the binomial layers
+* `Ternary.GentianSquare.local_excess`: centered product including both endpoints
+* `Ternary.GentianVariance.variance`: variance on every four-dimensional anchor
+* `Ternary.GentianEnergy.pair`: the two possible signs and arbitrary increments
+* `Ternary.GentianCombine.mean`: first moment on all marked cubes of dimension three
+* `Ternary.GentianLift.capped`: truncated reverse bills at each threshold
+* `Ternary.GentianOrder.directed`: switching with and without saturation on three-axes
+* `Ternary.GentianTail.in_face`: all oriented faces of three-dimensional anchors
+* `Ternary.GentianSplit.in_step`: prefix costs on every marked two-dimensional slice
+* `Ternary.GentianHead.base`: all two-side loss decompositions
+* `Ternary.GentianProject.advance_split`: projection with noninjective labels and all cutoffs
+* `Ternary.GentianShift.owners`: ordered projections on every three-letter word
+* `Ternary.GentianBudget.edge`: both orientations and all ordered four-entry lists
+* `Ternary.GentianEdge.vanish_other`: vanishing at every opposite endpoint
+* `Ternary.GentianMeeting.same`: all two-axis tails with repeated partners
+* `Ternary.GentianChannels.eq_false`: the directed loss table for all singleton anchors
+* `Ternary.GentianTruncate.cut`: all binary survivor lists of length at most five
+* `Ternary.GentianLedger.advance_limit`: quota sizes including zero and surplus places
+* `Ternary.GentianWeights.population`: direct census over all three-dimensional anchors
+* `Ternary.GentianZone.step`: all six choices of marked endpoints
 * `Ternary.FuchsiaCover.points`: conversion to a common exponential rate
 * `Ternary.FuchsiaEscape.geometry`: strict complements on each boundary
 * `Ternary.FuchsiaDensity.joint`: symmetric detection of a union before counting

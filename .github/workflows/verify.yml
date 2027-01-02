@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19123
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19207
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4130,8 +4130,25 @@ jobs:
           grep -Fxq "'Ternary.FuchsiaRule.bit' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FuchsiaSpread.axisTotal' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.FuchsiaSymmetry.exchange' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23232
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23232
+          grep -Fxq "'Ternary.GentianBalance.reflexive' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianChannels.off' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianChannels.commonHead' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianChannels.eq_true' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianChannels.eq_false' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianClash.up' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianClash.down' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianCombine.degrees' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GentianCost.enters' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianEdge.indicators' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GentianEdge.opposite' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianFilter.available' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianHead.span_step' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.GentianLedger.kept_eq' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GentianProject.kept_map' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GentianWeights.mono' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.GentianZone.atMark' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23333
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23333
 
   independent-checks:
     runs-on: ubuntu-latest

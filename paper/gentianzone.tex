@@ -1,0 +1,27 @@
+\section{A directed cube for one anchor}\label{app:gentianzone}
+
+The preceding exponential bound allows the two boxes
+to disagree on many singleton colours. We remove that
+alternative near half the pair rank if the change of pair
+support is small. The main ingredient is a directed counting
+inequality for \emph{arbitrary lists}, independent of the
+cover property. Only the final application uses an exact
+double cover. Throughout this argument each list entry counts,
+even when several entries are equal.
+
+\begin{lemma}\label{lem:gentianzone}
+For every proper box $B$, write $\mathcal M_B$ for its
+marked windows and $[f]_B=\sum_{x\in\mathcal M_B} f(x)$.
+If $B=(s,B')$, then for either sign $\sigma$
+\[
+ [f]_B=[f(e_\sigma(s),\cdot)]_{B'}
+        +[f(e_{-\sigma}(s),\cdot)]_{B'} .
+\]
+\end{lemma}
+\begin{proof}
+The positive and negative endpoints of a singleton $a$
+are $\star,a$, respectively. For a pair omitting $a$, use
+$a+1,a+2$ modulo three. These are exactly the cuts on
+which the side has intersection size one. Split off the
+first cut in the census and use the product rule.
+\end{proof}

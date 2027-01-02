@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意重数下的支撑分离](Ternary/GentianTailwindSurface.lean)**：若 $2^{162}h^4\le n$、$2^{81}h^2t\le n$，则至多 $m2^n/h$ 个窗口例外。其余窗口的每对共同标记盒 $B,C$ 中，若 $n/4\le k(B)\le k(C)$，且至少 $(1/2-2^{-38})k(B)$ 轴同时是双元素侧但省略色不同，则从 $B$ 到 $C$ 有超过 $t$ 个单元素侧变成双元素侧。这里 $k$ 计双元素侧数，$m$ 是盒数。[有向切换](Ternary/GentianOrderGlobal.lean)与[截断名单的方差估计](Ternary/GentianDriftEstimate.lean)先给出[任意盒族的损失比较](Ternary/GentianCoverUnrestricted.lean)，再与指数估计结合。无须限制异色数。若 $t=o(n)$，例外数为 $o(m2^n)$，这是相对总标记量而非相对亮窗数的估计。
+
 **[实际盒对的共同标记与单元素异色](Ternary/FuchsiaCoverOverlap.lean)**：令 $P=2^{36}$、$J=\lfloor n/2^{72}\rfloor$。在任意 $n$ 维精确双覆盖中，除至多 $3m2^{n-J}$ 个窗口外，所有同时标记的盒对都满足[两条严格约束](Ternary/FuchsiaEscapeActive.lean)。特别地，取双元素侧较少的一方为参照，设它有 $k\ge n/4$ 个双元素侧。如果两盒在至少 $(1/2-1/(4P))k$ 轴上都是双元素侧但省略色不同，那么它们必须在超过 $k/(140\cdot 2^{70})$ 轴上都是单元素侧但颜色不同。证明以[任意参照盒的指数尾界](Ternary/FuchsiaLedgerTail.lean)同时处理重窗和[实际点的两位覆盖者](Ternary/FuchsiaCoverTernary.lean)。例外数是相对总标记数的估计，非例外窗仍可能很多；尚未排除一般反例。
 
 **[实际盒的二元阵列一致性定理](Ternary/FreesiaCubeCount.lean)**：先固定每个冲突词的一个实际见证，再用同色签名补回首行。[轴互异且洁净的两列一致就绪阵列可迫使同一个窗口有 $2^r$ 个互异标记](Ternary/FreesiaPaidCommon.lean)，无需假设整张大表同色。设 $H_r$ 为至少有 $2^r$ 个标记的窗口数，$M=2^dm$。[无条件权衡式](Ternary/FreesiaLimitUniform.lean)给出精确尾部代价。若 $dH_3=O(M)$（特别是每窗至多六个标记），[可取 $p=1752346656870$](Ternary/FreesiaGainSix.lean)，得到 $m=\Omega(2^d/d^{1-1/p})$。增益虽小，但常数与维数无关；尚未去掉稀疏尾条件。
@@ -193,6 +195,166 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 临界盒对的双元素侧支撑分离（[附录 BRX](paper/gentiantailwind.tex)）
+
+用[同时分离条件](Ternary/GentianTailwindSimultaneous.lean)证明[显式四次方根尺度](Ternary/GentianTailwindSurface.lean)。
+
+## 去除辅助平方根参数（[附录 BRW](paper/gentianloss.tex)）
+
+用[辅助尺度约束](Ternary/GentianLossWindow.lean)证明[去掉均方根参数的临界带估计](Ternary/GentianLossFree.lean)。
+
+## 临界带窗口总量（[附录 BRV](paper/gentianflex.tex)）
+
+用[整个临界带的估计](Ternary/GentianFlexScale.lean)证明[平方根整数尺度](Ternary/GentianFlexRoot.lean)。
+
+## 接近双元素侧秩一半的临界带（[附录 BRU](paper/gentianthreshold.tex)）
+
+用[有向临界带条件](Ternary/GentianThresholdRim.lean)证明[吸收支撑变化的费用](Ternary/GentianThresholdBridge.lean)。
+
+## 只用双元素侧的同时检测（[附录 BRT](paper/gentiancouple.tex)）
+
+用[仅含双元素侧的亏损判据](Ternary/GentianCoupleLicense.lean)证明[统一例外量](Ternary/GentianCoupleGeneral.lean)。
+
+## 显式整数定价（[附录 BRS](paper/gentiantilt.tex)）
+
+用[二次指数](Ternary/GentianTiltPower.lean)证明[统一费用上限](Ternary/GentianTiltPrice.lean)。
+
+## 配平两类例外费用（[附录 BRR](paper/gentianexcess.tex)）
+
+用[双倍截取尺度](Ternary/GentianExcessFunding.lean)证明[吸收指数例外项](Ternary/GentianExcessBudget.lean)。
+
+## 双元素侧检测的有限代价（[附录 BRQ](paper/gentianrange.tex)）
+
+用[指数例外项](Ternary/GentianRangeFirst.lean)证明[两种费用的联合估计](Ternary/GentianRangeSecond.lean)。
+
+## 合并指数倾斜与有向切换（[附录 BRP](paper/gentiantest.tex)）
+
+用[仅含双元素侧的条件](Ternary/GentianTestTest.lean)证明[指数计费或切换计费的二择一](Ternary/GentianTestAlternative.lean)。
+
+## 同一个价格控制两个方向（[附录 BRO](paper/gentianclash.tex)）
+
+用[两种损失的识别](Ternary/GentianClashConflict.lean)证明[双向信号的共同费用](Ternary/GentianClashParallel.lean)。
+
+## 无覆盖假设的双向损失估计（[附录 BRN](paper/gentiancover.tex)）
+
+用[任意名单的事件界](Ternary/GentianCoverUnrestricted.lean)证明[仅含维数的版本](Ternary/GentianCoverUniform.lean)。
+
+## 窗口事件的汇总（[附录 BRM](paper/gentianvolume.tex)）
+
+用[事件并集次可加性](Ternary/GentianVolumeWindow.lean)证明[逐窗费用的总和](Ternary/GentianVolumeCount.lean)。
+
+## 重窗只付一次（[附录 BRL](paper/gentiansignal.tex)）
+
+用[高低重数两种情形](Ternary/GentianSignalThreshold.lean)证明[不按见证数重复收费](Ternary/GentianSignalUnit.lean)。
+
+## 有向盒对信号（[附录 BRK](paper/gentianmarks.tex)）
+
+用[正损失见证](Ternary/GentianMarksWitness.lean)证明[低重数时的支付](Ternary/GentianMarksPayment.lean)。
+
+## 按参照盒求和（[附录 BRJ](paper/gentianscope.tex)）
+
+用[按参照盒名单求和](Ternary/GentianScopeTogether.lean)证明[全体标记的预算](Ternary/GentianScopeAll.lean)。
+
+## 标记总量的计数（[附录 BRI](paper/gentianselect.tex)）
+
+用[标记名单长度](Ternary/GentianSelectMarks.lean)证明[全部标记的总质量](Ternary/GentianSelectTotal.lean)。
+
+## 可见伙伴的收费（[附录 BRH](paper/gentiancost.tex)）
+
+用[筛选后的反向预算](Ternary/GentianCostBill.lean)证明[多一个标记时的可见性](Ternary/GentianCostOwner.lean)。
+
+## 每个参照盒的合格名单（[附录 BRG](paper/gentianfilter.tex)）
+
+用[预先筛选伙伴](Ternary/GentianFilterEligible.lean)证明[筛选后的严格长度界](Ternary/GentianFilterSwap.lean)。
+
+## 扣除参照盒自己（[附录 BRF](paper/gentianbalance.tex)）
+
+用[对角项为零](Ternary/GentianBalanceDiagonal.lean)证明[为伙伴多留一个名额](Ternary/GentianBalanceStrict.lean)。
+
+## 单个参照盒上的统一上界（[附录 BRE](paper/gentianceiling.tex)）
+
+用[吸收漂移](Ternary/GentianCeilingJoint.lean)证明[单个参照盒的限额不等式](Ternary/GentianCeilingUniform.lean)。
+
+## 消除截断漂移（[附录 BRD](paper/gentiandrift.tex)）
+
+用[积分后的二次界](Ternary/GentianDriftSum.lean)证明[平方根漂移界](Ternary/GentianDriftEstimate.lean)。
+
+## 截断长度的中心化（[附录 BRC](paper/gentiansquare.tex)）
+
+用[截断量的中心化](Ternary/GentianSquareProduct.lean)证明[逐点漂移界](Ternary/GentianSquareLocal.lean)。
+
+## 按单元素侧计方差（[附录 BRB](paper/gentianvariance.tex)）
+
+用[单元素侧个数](Ternary/GentianVarianceNumber.lean)证明[有向度差的精确二阶矩](Ternary/GentianVarianceExact.lean)。
+
+## 二次项相消（[附录 BRA](paper/gentianenergy.tex)）
+
+用[自然数平方差表示](Ternary/GentianEnergySquare.lean)证明[成对切片的二次项相消](Ternary/GentianEnergyPairing.lean)。
+
+## 两个方向的一阶矩（[附录 BQZ](paper/gentiancombine.tex)）
+
+用[方向度数增量](Ternary/GentianCombineIncrement.lean)证明[均值相消](Ternary/GentianCombineCancel.lean)。
+
+## 统一反向预算（[附录 BQY](paper/gentianlift.tex)）
+
+用[双向收支](Ternary/GentianLiftInside.lean)证明[反向损失受限的界](Ternary/GentianLiftBound.lean)。
+
+## 有向切换定理（[附录 BQX](paper/gentianorder.tex)）
+
+用[两个首端的联合不等式](Ternary/GentianOrderCrossing.lean)证明[任意伙伴名单的有向切换](Ternary/GentianOrderGlobal.lean)。
+
+## 两种得分在切片上的积分（[附录 BQW](paper/gentiantail.tex)）
+
+用[出向面求和](Ternary/GentianTailForward.lean)证明[入向面求和](Ternary/GentianTailBackward.lean)。
+
+## 拆分第一坐标的费用（[附录 BQV](paper/gentiansplit.tex)）
+
+用[离开分数的分解](Ternary/GentianSplitCharge.lean)证明[进入分数的同型分解](Ternary/GentianSplitReturn.lean)。
+
+## 整窗的进出分数（[附录 BQU](paper/gentianhead.tex)）
+
+用[有向坐标和](Ternary/GentianHeadSigns.lean)证明[零维起点](Ternary/GentianHeadAccounts.lean)。
+
+## 保序投影下的可加性（[附录 BQT](paper/gentianproject.tex)）
+
+用[映射与前缀的交换](Ternary/GentianProjectPrefix.lean)证明[两种费用的可加性](Ternary/GentianProjectTransfer.lean)。
+
+## 固定切口后的次序（[附录 BQS](paper/gentianshift.tex)）
+
+用[单个切口上的限制](Ternary/GentianShiftRestriction.lean)证明[原顺序下的标记投影](Ternary/GentianShiftOwners.lean)。
+
+## 两个端点上的有向计费（[附录 BQR](paper/gentianbudget.tex)）
+
+用[逐点进出费用](Ternary/GentianBudgetPoint.lean)证明[整条边的不等式](Ternary/GentianBudgetLine.lean)。
+
+## 损失的可能位置（[附录 BQQ](paper/gentianedge.tex)）
+
+用[反端点判别](Ternary/GentianEdgeInactive.lean)证明[整张反端名单损失为零](Ternary/GentianEdgeCancellation.lean)。
+
+## 公共尾部上的有向边（[附录 BQP](paper/gentianmeeting.tex)）
+
+用[筛选前的求和式](Ternary/GentianMeetingSum.lean)证明[两端相同的存活数](Ternary/GentianMeetingCommon.lean)。
+
+## 异色与新增双元素侧（[附录 BQO](paper/gentianchannels.tex)）
+
+用[两种有向损失](Ternary/GentianChannelsAxis.lean)证明[共同存活的逐轴恒等式](Ternary/GentianChannelsView.lean)。
+
+## 存活数相同的名单截断（[附录 BQN](paper/gentiantruncate.tex)）
+
+用[截取后存活数的单调性](Ternary/GentianTruncateResidual.lean)证明[有向限额不等式](Ternary/GentianTruncateLocal.lean)。
+
+## 进入端名单的限额（[附录 BQM](paper/gentianledger.tex)）
+
+用[截取长度](Ternary/GentianLedgerSizing.lean)证明[前缀支付上界](Ternary/GentianLedgerPayment.lean)。
+
+## 单盒标记的总质量（[附录 BQL](paper/gentianweights.tex)）
+
+用[单盒求和的线性性](Ternary/GentianWeightsLinear.lean)证明[常数权重的精确积分](Ternary/GentianWeightsMass.lean)。
+
+## 单个参照盒的定向立方体（[附录 BQK](paper/gentianzone.tex)）
+
+用[二元端点](Ternary/GentianZoneEndpoints.lean)证明[标记面的不交求和](Ternary/GentianZoneSplit.lean)。
 
 ## 两个观测空间统一得到指数小的例外（[附录 BQJ](paper/fuchsiacover.tex)）
 
@@ -8547,7 +8709,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23232 个声明的公理依赖。19123 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1042 个仅用 `propext` 和 `Quot.sound`，447 个仅用 `propext` 和 `Classical.choice`，1754 个仅用 `propext`，21 个仅用 `Quot.sound`，845 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23333 个声明的公理依赖。19207 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1042 个仅用 `propext` 和 `Quot.sound`，458 个仅用 `propext` 和 `Classical.choice`，1760 个仅用 `propext`，21 个仅用 `Quot.sound`，845 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8574,6 +8736,86 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BRX](paper/gentiantailwind.tex) uses [the simultaneous separation property](Ternary/GentianTailwindSimultaneous.lean) to establish [the explicit fourth-root range](Ternary/GentianTailwindSurface.lean).
+
+[Appendix BRW](paper/gentianloss.tex) uses [the auxiliary-scale constraint](Ternary/GentianLossWindow.lean) to establish [a parameter-free rim estimate](Ternary/GentianLossFree.lean).
+
+[Appendix BRV](paper/gentianflex.tex) uses [the full rim estimate](Ternary/GentianFlexScale.lean) to establish [an elementary integer scale](Ternary/GentianFlexRoot.lean).
+
+[Appendix BRU](paper/gentianthreshold.tex) uses [the directed rim condition](Ternary/GentianThresholdRim.lean) to establish [absorption of the transition loss](Ternary/GentianThresholdBridge.lean).
+
+[Appendix BRT](paper/gentiancouple.tex) uses [the pair-side deficit criterion](Ternary/GentianCoupleLicense.lean) to establish [the uniform exceptional mass](Ternary/GentianCoupleGeneral.lean).
+
+[Appendix BRS](paper/gentiantilt.tex) uses [a quadratic exponent](Ternary/GentianTiltPower.lean) to establish [the combined price ceiling](Ternary/GentianTiltPrice.lean).
+
+[Appendix BRR](paper/gentianexcess.tex) uses [the quota at twice the scale](Ternary/GentianExcessFunding.lean) to establish [absorption of the exponential error](Ternary/GentianExcessBudget.lean).
+
+[Appendix BRQ](paper/gentianrange.tex) uses [the exponential bill](Ternary/GentianRangeFirst.lean) to establish [the combined finite estimate](Ternary/GentianRangeSecond.lean).
+
+[Appendix BRP](paper/gentiantest.tex) uses [a threshold on pair data alone](Ternary/GentianTestTest.lean) to establish [the tilt-or-switch alternative](Ternary/GentianTestAlternative.lean).
+
+[Appendix BRO](paper/gentianclash.tex) uses [identification of both signals](Ternary/GentianClashConflict.lean) to establish [a single price for their union](Ternary/GentianClashParallel.lean).
+
+[Appendix BRN](paper/gentiancover.tex) uses [the list inequality](Ternary/GentianCoverUnrestricted.lean) to establish [the dimension-only bound](Ternary/GentianCoverUniform.lean).
+
+[Appendix BRM](paper/gentianvolume.tex) uses [union subadditivity](Ternary/GentianVolumeWindow.lean) to establish [aggregation of the single-site bill](Ternary/GentianVolumeCount.lean).
+
+[Appendix BRL](paper/gentiansignal.tex) uses [the two threshold cases](Ternary/GentianSignalThreshold.lean) to establish [a multiplicity-independent pointwise charge](Ternary/GentianSignalUnit.lean).
+
+[Appendix BRK](paper/gentianmarks.tex) uses [a positive-loss pair](Ternary/GentianMarksWitness.lean) to establish [the corresponding low-count payment](Ternary/GentianMarksPayment.lean).
+
+[Appendix BRJ](paper/gentianscope.tex) uses [summation over an anchor list](Ternary/GentianScopeTogether.lean) to establish [the full occurrence budget](Ternary/GentianScopeAll.lean).
+
+[Appendix BRI](paper/gentianselect.tex) uses [the marked list length](Ternary/GentianSelectMarks.lean) to establish [the total occurrence mass](Ternary/GentianSelectTotal.lean).
+
+[Appendix BRH](paper/gentiancost.tex) uses [the budget for the filtered list](Ternary/GentianCostBill.lean) to establish [visibility up to one extra mark](Ternary/GentianCostOwner.lean).
+
+[Appendix BRG](paper/gentianfilter.tex) uses [the fixed eligibility predicate](Ternary/GentianFilterEligible.lean) to establish [the strict bound after filtering](Ternary/GentianFilterSwap.lean).
+
+[Appendix BRF](paper/gentianbalance.tex) uses [the zero diagonal](Ternary/GentianBalanceDiagonal.lean) to establish [the saved anchor place](Ternary/GentianBalanceStrict.lean).
+
+[Appendix BRE](paper/gentianceiling.tex) uses [drift absorption](Ternary/GentianCeilingJoint.lean) to establish [the single-anchor quota inequality](Ternary/GentianCeilingUniform.lean).
+
+[Appendix BRD](paper/gentiandrift.tex) uses [the integrated quadratic bound](Ternary/GentianDriftSum.lean) to establish [the square-root drift bound](Ternary/GentianDriftEstimate.lean).
+
+[Appendix BRC](paper/gentiansquare.tex) uses [the centered product inequality](Ternary/GentianSquareProduct.lean) to establish [the pointwise drift bound](Ternary/GentianSquareLocal.lean).
+
+[Appendix BRB](paper/gentianvariance.tex) uses [the singleton count](Ternary/GentianVarianceNumber.lean) to establish [the exact signed-degree variance](Ternary/GentianVarianceExact.lean).
+
+[Appendix BRA](paper/gentianenergy.tex) uses [an unsigned square identity](Ternary/GentianEnergySquare.lean) to establish [cancellation on the paired slices](Ternary/GentianEnergyPairing.lean).
+
+[Appendix BQZ](paper/gentiancombine.tex) uses [the paired degree increments](Ternary/GentianCombineIncrement.lean) to establish [the mean cancellation](Ternary/GentianCombineCancel.lean).
+
+[Appendix BQY](paper/gentianlift.tex) uses [the exact two-sided balance](Ternary/GentianLiftInside.lean) to establish [the reverse-budget estimate](Ternary/GentianLiftBound.lean).
+
+[Appendix BQX](paper/gentianorder.tex) uses [the joint head inequality](Ternary/GentianOrderCrossing.lean) to establish [directed switching for arbitrary partners](Ternary/GentianOrderGlobal.lean).
+
+[Appendix BQW](paper/gentiantail.tex) uses [the outgoing face sum](Ternary/GentianTailForward.lean) to establish [its incoming counterpart](Ternary/GentianTailBackward.lean).
+
+[Appendix BQV](paper/gentiansplit.tex) uses [the outgoing decomposition](Ternary/GentianSplitCharge.lean) to establish [the corresponding incoming decomposition](Ternary/GentianSplitReturn.lean).
+
+[Appendix BQU](paper/gentianhead.tex) uses [the coordinate sums](Ternary/GentianHeadSigns.lean) to establish [the empty-word base case](Ternary/GentianHeadAccounts.lean).
+
+[Appendix BQT](paper/gentianproject.tex) uses [the ordered prefix under mapping](Ternary/GentianProjectPrefix.lean) to establish [additivity of both losses](Ternary/GentianProjectTransfer.lean).
+
+[Appendix BQS](paper/gentianshift.tex) uses [restriction at a symbol](Ternary/GentianShiftRestriction.lean) to establish [ordered equality after marking](Ternary/GentianShiftOwners.lean).
+
+[Appendix BQR](paper/gentianbudget.tex) uses [the one-way debit and payment](Ternary/GentianBudgetPoint.lean) to establish [the full edge estimate](Ternary/GentianBudgetLine.lean).
+
+[Appendix BQQ](paper/gentianedge.tex) uses [the endpoint test](Ternary/GentianEdgeInactive.lean) to establish [cancellation on the opposite list](Ternary/GentianEdgeCancellation.lean).
+
+[Appendix BQP](paper/gentianmeeting.tex) uses [expansion before filtering](Ternary/GentianMeetingSum.lean) to establish [the exact common count](Ternary/GentianMeetingCommon.lean).
+
+[Appendix BQO](paper/gentianchannels.tex) uses [two oriented loss indicators](Ternary/GentianChannelsAxis.lean) to establish [the common-survivor identity](Ternary/GentianChannelsView.lean).
+
+[Appendix BQN](paper/gentiantruncate.tex) uses [prefix survivor monotonicity](Ternary/GentianTruncateResidual.lean) to establish [the local quota inequality](Ternary/GentianTruncateLocal.lean).
+
+[Appendix BQM](paper/gentianledger.tex) uses [the retained length](Ternary/GentianLedgerSizing.lean) to establish [the prefix payment bound](Ternary/GentianLedgerPayment.lean).
+
+[Appendix BQL](paper/gentianweights.tex) uses [linearity of the marked sum](Ternary/GentianWeightsLinear.lean) to establish [the exact integration of constants](Ternary/GentianWeightsMass.lean).
+
+[Appendix BQK](paper/gentianzone.tex) uses [the two endpoints](Ternary/GentianZoneEndpoints.lean) to establish [the disjoint sum over marked faces](Ternary/GentianZoneSplit.lean).
 
 [Appendix BQJ](paper/fuchsiacover.tex) uses [the uniform mark bound](Ternary/FuchsiaCoverOverlap.lean) to establish [the corresponding point estimate](Ternary/FuchsiaCoverTernary.lean).
 

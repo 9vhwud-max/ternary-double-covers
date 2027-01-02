@@ -1,0 +1,15 @@
+\section{A quota for the incoming list}\label{app:gentianledger}
+
+\begin{lemma}\label{lem:gentianledger}
+Write $F(U)=\min(H,|U|)$, with $H\ge0$ an integer.
+For a list $U$ of partners and integer weights $f\ge0$, put
+\[
+ L(U,f)={\bf1}_{|U|\le H}\sum_{b\in U} f(b),\qquad
+ T(U,f)=\sum_{b\in\operatorname{take}_H U} f(b).
+\]
+If $f\le t$ on $U$, then $T(U,f)\le tH$.
+\end{lemma}
+\begin{proof}
+The ordered prefix contains $F(U)$ entries, each coming
+from $U$. Sum their individual bounds.
+\end{proof}

@@ -1,0 +1,31 @@
+\section{Support separation for every near-rim co-mark}\label{app:gentiantailwind}
+
+\begin{theorem}\label{thm:gentiantailwind}
+In any exact double cover with $m$ occurrences and any
+positive integers $n,h$ and integer $t\ge0$ satisfying
+\[
+              2^{162}h^4\le n,\qquad 2^{81}h^2t\le n ,
+\]
+all but at most $m2^n/h$ windows have the following property.
+For \emph{every} co-marked pair with $n/4\le k(B)\le k(C)$,
+\[
+ u\ge\left(\frac12-\frac{1}{4P}\right) k(B)
+                \quad\Longrightarrow\quad r>t .
+\]
+There is no assumption on singleton disagreements or on
+the number of boxes marking a window.
+\end{theorem}
+\begin{proof}
+A violation gives a window in $\mathcal R_t$ by the
+rank ordering. Apply the preceding bound with
+$D=2^{81}h^2$. This is a single exceptional set,
+not a bound to be multiplied by the number of pairs.
+\end{proof}
+
+For $t=O(\sqrt n)$ one may take $h$ of order $n^{1/4}$.
+For any $t=o(n)$ one may take $h\to\infty$, so the
+exceptional count is $o(m2^n)$. This is a comparison
+with total mark mass, not a conditional probability on
+marked sites. The numerical threshold is very large.
+Changes of pair support of order $n$ are not thereby
+excluded. The general conjecture remains open.
