@@ -253,6 +253,19 @@ $m=2^{d+1}$ or $2m=3\cdot2^d$
 The extension may take arbitrary profiles at unused
 labels. Thus a cover below the three-halves bound
 requires at least $d+2$ bits in any such representation.
+\par\noindent\textbf{Detecting affine outputs.}
+For any nonempty finite sample of Boolean vectors,
+suppose that for every subset $S$ of the coordinates,
+$2^{|S|}$ times the fraction with all those bits set is
+an integer. Then the distribution is uniform on an affine
+subspace. This divisibility is equivalent to uniformity
+on the occupied words of every coordinate projection
+(Theorems~\ref{thm:nerinefibre} and~\ref{thm:nerineconverse}).
+Consider a double cover in which each box uses tag
+$2$ on all axes or none. The number avoiding it is
+$0$, $2^d$ or $2^{d+1}$. In the middle case
+their third-letter acceptance bits satisfy precisely
+this divisibility test (Theorem~\ref{thm:nerinesignal}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3957,6 +3970,45 @@ Appendix~\ref{app:nemesiacopy} uses injectivity of prefixing to establish distin
 Appendix~\ref{app:nemesiacopies} uses exhaustion of binary labels to establish distinct labels for repeated occurrences.
 Appendix~\ref{app:nemesiadimension} uses the minimum number of bits to establish rigidity at the minimum.
 Appendix~\ref{app:nemesialength} uses the three-halves inequality to establish the extra bit required by a short cover.
+Appendix~\ref{app:nerineevent} uses successive restriction to establish membership in the positive cell.
+Appendix~\ref{app:nerineregion} uses commuting filters to establish the complementary intersection count.
+Appendix~\ref{app:nerinebudget} uses the power of two multiplier to establish the two-answer identity.
+Appendix~\ref{app:nerinesift} uses the divisibility requirement to establish inheritance under complementation.
+Appendix~\ref{app:nerinebalance} uses positive marginal equalities to establish balance after a first-bit reversal.
+Appendix~\ref{app:nerinechild} uses the first marginal to establish all the remaining marginals on that half.
+Appendix~\ref{app:nerinesplit} uses selection by equality to establish both conditioned balance statements.
+Appendix~\ref{app:nerinepaths} uses the answer indicators to establish membership in the joint cell.
+Appendix~\ref{app:nerineuniform} uses the common cell count to establish realization of arbitrary prescribed answers.
+Appendix~\ref{app:nerinesupport} uses the proper sublist condition to establish fairness of the entire trailing list.
+Appendix~\ref{app:nerinefault} uses an unequal marginal to establish a shortest failure.
+Appendix~\ref{app:nerinefirst} uses nonemptiness of a failure to establish involvement of the added test.
+Appendix~\ref{app:nerineextreme} uses the extreme values of a first failure to establish their exchange under reversal.
+Appendix~\ref{app:nerineparity} uses even parity of misses to establish the single-test case.
+Appendix~\ref{app:nerinebias} uses strict balance after reversal to establish the normalized extreme on either branch.
+Appendix~\ref{app:nerinerelation} uses the extreme on each branch to establish the deterministic parity relation.
+Appendix~\ref{app:nerinecouple} uses coordinatewise ternary addition to establish compatibility with the parity indicator.
+Appendix~\ref{app:nerineforced} uses a signed parity representation to establish recovery of the added fourth bit.
+Appendix~\ref{app:nerineextract} uses a detecting sublist to establish adjoining a fair test.
+Appendix~\ref{app:nerinebasis} uses the redundant-test step to establish existence of a fair frame.
+Appendix~\ref{app:nerinecells} uses the cell at an observed word to establish its single-filter expression.
+Appendix~\ref{app:nerinerealize} uses agreement on frame coordinates to establish exact equality of the two fibres.
+Appendix~\ref{app:nerinestable} uses realization of the fourth word to establish ternary closure of the support.
+Appendix~\ref{app:nerinefibre} uses the common fibre size to establish one exponent for all actual rows.
+Appendix~\ref{app:nerinecommon} uses equal sizes on all projections to establish inheritance by a positive section.
+Appendix~\ref{app:nerinedimension} uses the two occupied bit classes to establish the only possible nonzero fractions.
+Appendix~\ref{app:nerineconverse} uses the power-of-two quotient to establish the converse to the projection criterion.
+Appendix~\ref{app:nerinerail} uses separation of the rows to establish the same assumptions on sections.
+Appendix~\ref{app:nerinetwo} uses the identical first lists to establish complementary second lists.
+Appendix~\ref{app:nerinewide} uses additivity across the cut to establish the third-letter list in order.
+Appendix~\ref{app:nerinejoin} uses the skip step with a common cell to establish the step selecting a third letter.
+Appendix~\ref{app:nerineprice} uses a test list independent of the rows to establish the complementary integer values.
+Appendix~\ref{app:nerinetrace} uses the empty selection to establish integrality at the intermediate size.
+Appendix~\ref{app:nerineextent} uses the power-of-two restriction to establish the complementary first cell.
+Appendix~\ref{app:nerineconsequence} uses uniformity of all projected fibres to establish the single affine support and its weights.
+Appendix~\ref{app:nerinetransfer} uses the table of genuine side tests to establish recovery of incidence numbers.
+Appendix~\ref{app:nerineescort} uses matching all occurrences to establish transfer of the exact multiplicity.
+Appendix~\ref{app:nerineexact} uses the actual split of the occurrences to establish three possible class sizes.
+Appendix~\ref{app:nerinesignal} uses the affine distribution on actual boxes to establish all its coordinate projections.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5831,5 +5883,50 @@ Appendix~\ref{app:nemesialength} uses the three-halves inequality to establish t
 \input{nemesiacopies.tex}
 \input{nemesiadimension.tex}
 \input{nemesialength.tex}
+\input{nerineevent.tex}
+\input{nerineregion.tex}
+\input{nerinebudget.tex}
+\input{nerinesift.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CC\Alph{section}}
+\renewcommand{\theHsection}{extCC.\arabic{section}}
+\input{nerinebalance.tex}
+\input{nerinechild.tex}
+\input{nerinesplit.tex}
+\input{nerinepaths.tex}
+\input{nerineuniform.tex}
+\input{nerinesupport.tex}
+\input{nerinefault.tex}
+\input{nerinefirst.tex}
+\input{nerineextreme.tex}
+\input{nerineparity.tex}
+\input{nerinebias.tex}
+\input{nerinerelation.tex}
+\input{nerinecouple.tex}
+\input{nerineforced.tex}
+\input{nerineextract.tex}
+\input{nerinebasis.tex}
+\input{nerinecells.tex}
+\input{nerinerealize.tex}
+\input{nerinestable.tex}
+\input{nerinefibre.tex}
+\input{nerinecommon.tex}
+\input{nerinedimension.tex}
+\input{nerineconverse.tex}
+\input{nerinerail.tex}
+\input{nerinetwo.tex}
+\input{nerinewide.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CD\Alph{section}}
+\renewcommand{\theHsection}{extCD.\arabic{section}}
+\input{nerinejoin.tex}
+\input{nerineprice.tex}
+\input{nerinetrace.tex}
+\input{nerineextent.tex}
+\input{nerineconsequence.tex}
+\input{nerinetransfer.tex}
+\input{nerineescort.tex}
+\input{nerineexact.tex}
+\input{nerinesignal.tex}
 \input{verification.tex}
 \end{document}

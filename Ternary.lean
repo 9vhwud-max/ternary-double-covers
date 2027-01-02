@@ -2172,10 +2172,88 @@ import Ternary.NemesiaCopyDistinct
 import Ternary.NemesiaCopiesInjective
 import Ternary.NemesiaDimensionRigidity
 import Ternary.NemesiaLengthCounterexample
+import Ternary.NerineEventMembership
+import Ternary.NerineRegionDivide
+import Ternary.NerineBudgetHalves
+import Ternary.NerineSiftInherit
+import Ternary.NerineBalanceSign
+import Ternary.NerineChildRemain
+import Ternary.NerineSplitBoth
+import Ternary.NerinePathsMembers
+import Ternary.NerineUniformRealized
+import Ternary.NerineSupportTail
+import Ternary.NerineFaultMinimal
+import Ternary.NerineFirstHead
+import Ternary.NerineExtremeOpposite
+import Ternary.NerineParityOne
+import Ternary.NerineBiasPass
+import Ternary.NerineRelationLaw
+import Ternary.NerineCoupleParity
+import Ternary.NerineForcedExtend
+import Ternary.NerineExtractAdjoin
+import Ternary.NerineBasisExist
+import Ternary.NerineCellsFilter
+import Ternary.NerineRealizeExact
+import Ternary.NerineStableClosed
+import Ternary.NerineFibreCount
+import Ternary.NerineCommonRestrict
+import Ternary.NerineDimensionFactor
+import Ternary.NerineConverseIntegral
+import Ternary.NerineRailStep
+import Ternary.NerineTwoOpposite
+import Ternary.NerineWideSymbol
+import Ternary.NerineJoinTake
+import Ternary.NerinePriceValue
+import Ternary.NerineTraceCentred
+import Ternary.NerineExtentLarge
+import Ternary.NerineConsequenceAffine
+import Ternary.NerineTransferFaithful
+import Ternary.NerineEscortLevel
+import Ternary.NerineExactSizes
+import Ternary.NerineSignalAll
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.NerineSignal.all`: all projections of the actual third-letter readings
+* `Ternary.NerineExact.sizes`: realizing all three class sizes
+* `Ternary.NerineEscort.level_two`: the same trit counts after reversing all occurrences
+* `Ternary.NerineTransfer.faithful`: all eighteen trit incidences
+* `Ternary.NerineConsequence.affine`: the affine two-word distribution in an actual cover
+* `Ternary.NerineExtent.complement`: five increases of the exact multiplicity
+* `Ternary.NerineTrace.centred`: simultaneous integrality on the example
+* `Ternary.NerinePrice.value`: the normalized moments of a six-box system
+* `Ternary.NerineJoin.take`: all four third-letter subsets and their complementary cells
+* `Ternary.NerineWide.length`: splitting the third-letter count across both keys
+* `Ternary.NerineTwo.other`: the two classes at each coordinate
+* `Ternary.NerineRail.step_at`: a synchronized six-box cover and its sections
+* `Ternary.NerineConverse.integral_iff`: both directions on all nonempty three-bit supports
+* `Ternary.NerineDimension.factor`: three possible positive marginal values
+* `Ternary.NerineCommon.restrict_positive`: equal weights after restricting to one bit
+* `Ternary.NerineFibre.count`: the common occupied cell size on every projection
+* `Ternary.NerineStable.closed`: three-fold closure of every integral support
+* `Ternary.NerineRealize.exact_cell`: projected and full fibres with repetitions
+* `Ternary.NerineCells.as_filter`: the fibre including repeated occurrences
+* `Ternary.NerineBasis.frame`: greedy frame extraction on every three-bit support
+* `Ternary.NerineExtract.adjoin`: adjoining the third independent bit
+* `Ternary.NerineForced.extend`: recovering the first bit as an affine function
+* `Ternary.NerineCouple.parity`: ternary sums on three coordinates
+* `Ternary.NerineRelation.law`: all minimal exceptional parity relations
+* `Ternary.NerineBias.pass`: the two positive-moment tails of a parity class
+* `Ternary.NerineParity.single`: a deterministic first bit
+* `Ternary.NerineExtreme.opposite`: opposite endpoints at first failure
+* `Ternary.NerineFirst.involve`: checking participation of the added bit
+* `Ternary.NerineFault.minimal`: shortest failures on all three-bit supports
+* `Ternary.NerineSupport.trailing`: a three-bit parity example
+* `Ternary.NerineUniform.realize`: all signed cells of fair sublists
+* `Ternary.NerinePaths.belongs`: a two-cell image with repetitions
+* `Ternary.NerineSplit.both`: two balanced halves of a cube
+* `Ternary.NerineChild.remain`: conditioning one of two fair tests
+* `Ternary.NerineBalance.flip`: opposite first answers on two-bit projections
+* `Ternary.NerineSift.reverse_head`: all nonempty supports on three bits
+* `Ternary.NerineBudget.halves`: normalized positive counts with a repeated position
+* `Ternary.NerineRegion.divide`: eight complementary cuts
+* `Ternary.NerineEvent.mem`: a repeated row in a two-bit selection
 * `Ternary.NemesiaLength.threshold`: independent affine two-axis transversals
 * `Ternary.NemesiaDimension.rigid`: all two-bit tables and every sublist
 * `Ternary.NemesiaCopies.labels`: all labels represented

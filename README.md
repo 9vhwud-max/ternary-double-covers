@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[从正交集整除推出均匀仿射分布](Ternary/NerineFibreCount.lean)**：对任意非空二元向量样本，若对每个坐标集 $S$，相应各位全为一的比例乘 $2^{|S|}$ 都是整数，则支撑对[三元异或封闭](Ternary/NerineStableClosed.lean)，且每个观测词等重。这个条件[等价于每个投影的非空单元等重](Ternary/NerineConverseIntegral.lean)。在精确双覆盖的一组同步轴上，若每个盒子在这些轴上要么全用指定标签、要么全不用，固定其余坐标后，后一类的个数只能是 $0,2^r,2^{r+1}$（$r$ 为同步轴数）。[中间情形](Ternary/NerineSignalAffine.lean)下，这些盒子是否接受指定字母的联合读数必然满足上述判据。不假设原来的盒子有仿射编号。
+
 **[二元仿射标签的最小维数与长度分类](Ternary/NemesiaDimensionRigidity.lean)**：给每次盒子出现分配一个互异的 $n$ 位标签。若每个坐标是否接受每个字母都可表示为标签的仿射函数，则 $n\ge d+1$；取等时**只能有** $m=2^{d+1}$ 或 $2m=3\cdot2^d$。因此 [所有 $2m<3\cdot 2^d$ 的覆盖都至少需要 $d+2$ 位](Ternary/NemesiaLengthCounterexample.lean)。证明没有假定闲置标签也是合法盒子，而是[找出某个全零读数](Ternary/NemesiaResidueExhaust.lean)，再分[全双元素侧](Ternary/NemesiaUniformThree.lean)和[全零、全一同时出现](Ternary/NemesiaMatchingSymmetric.lean)两种情形。这是任意维数的条件分类，不是对任意盒子编号都成立的结论。
 
 **[短覆盖中同时出现许多精确偶数重数](Ternary/MagnoliaDepthSimultaneous.lean)**：设 $dm\le a2^d$，$M=2^d m$，$\Lambda_b=\max(2,a)^{2^{10b}}$。当 $b\ge1$、$d\ge\Lambda_b$ 时，[标记数超过 $b$ 的窗口至少有 $M/\Lambda_b$ 个](Ternary/MagnoliaCoverArbitrary.lean)。更强地，令 $s=2\lfloor b/2\rfloor+1$，则[存在同一个偶数 $b<t\le 2\Lambda_b-s-1$](Ternary/MagnoliaTailCommon.lean)，恰有 $t$ 个标记的窗口至少有 $M/(\Lambda_b(\Lambda_b-s))$ 个。令 $b_0=1,\ b_{i+1}=2\Lambda_{b_i}$，若 $d\ge b_n$，则同一覆盖中有至少 $n$ 个不同的偶数重数各出现至少 $4M/b_n^2$ 次。维数门槛很高，尚未排除这种短覆盖。
@@ -209,6 +211,162 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 无需假设仿射标签的结构定理（[附录 CDI](paper/nerinesignal.tex)）
+
+用[实际盒子上的仿射分布](Ternary/NerineSignalAffine.lean)证明[全部子投影等重](Ternary/NerineSignalAll.lean)。
+
+## 同步标签下只剩三种规模（[附录 CDH](paper/nerineexact.tex)）
+
+用[实际盒子分组](Ternary/NerineExactActual.lean)证明[第二类的三个候选大小](Ternary/NerineExactSizes.lean)。
+
+## 逐行编码保持精确重数（[附录 CDG](paper/nerineescort.tex)）
+
+用[逐行匹配](Ternary/NerineEscortMatch.lean)证明[传递实际双覆盖条件](Ternary/NerineEscortLevel.lean)。
+
+## 从布尔读数回到实际侧（[附录 CDF](paper/nerinetransfer.tex)）
+
+用[实际侧的布尔表](Ternary/NerineTransferRead.lean)证明[还原关联数](Ternary/NerineTransferFaithful.lean)。
+
+## 第二类的第三字母读数必为均匀仿射分布（[附录 CDE](paper/nerineconsequence.tex)）
+
+用[所有子投影等重](Ternary/NerineConsequenceThree.lean)证明[仿射支撑及每个重数](Ternary/NerineConsequenceAffine.lean)。
+
+## 任意重数下的离散限制（[附录 CDD](paper/nerineextent.tex)）
+
+用[非零交集的二幂限制](Ternary/NerineExtentProjection.lean)证明[第一类中互补的单元大小](Ternary/NerineExtentLarge.lean)。
+
+## 第二类恰有一个二元立方体大小（[附录 CDC](paper/nerinetrace.tex)）
+
+用[空选择给出的总数](Ternary/NerineTraceCounts.lean)证明[中间规模下所有正交集都整除](Ternary/NerineTraceCentred.lean)。
+
+## 一格补足整个交集费用（[附录 CDB](paper/nerineprice.tex)）
+
+用[固定的取值单元](Ternary/NerinePriceWitness.lean)证明[两项互补的整数值](Ternary/NerinePriceValue.lean)。
+
+## 同步递推携带一个实际单元（[附录 CDA](paper/nerinejoin.tex)）
+
+用[略过时相同单元两次计数](Ternary/NerineJoinSkip.lean)证明[选中第三字母时倍增](Ternary/NerineJoinTake.lean)。
+
+## 第三字母的接受向量（[附录 CCZ](paper/nerinewide.tex)）
+
+用[互补切片费用相加](Ternary/NerineWideSum.lean)证明[按顺序提取第三字母](Ternary/NerineWideSymbol.lean)。
+
+## 两个普通切片一同读出（[附录 CCY](paper/nerinetwo.tex)）
+
+用[第一类两支相同](Ternary/NerineTwoSame.lean)证明[第二类两支互补](Ternary/NerineTwoOpposite.lean)。
+
+## 同步分组与两个普通字母（[附录 CCX](paper/nerinerail.tex)）
+
+用[两类行的区分](Ternary/NerineRailSplit.lean)证明[切片继承相同条件](Ternary/NerineRailStep.lean)。
+
+## 仅用全正读数的整除刻画所有投影等重（[附录 CCW](paper/nerineconverse.tex)）
+
+用[非零商是二的幂](Ternary/NerineConversePower.lean)证明[投影等重的逆命题](Ternary/NerineConverseIntegral.lean)。
+
+## 非空的正读数占一半或全部（[附录 CCV](paper/nerinedimension.tex)）
+
+用[两类均出现时等重](Ternary/NerineDimensionTwo.lean)证明[可能的非零比例](Ternary/NerineDimensionFactor.lean)。
+
+## 所有子投影的非空单元等重（[附录 CCU](paper/nerinecommon.tex)）
+
+用[每个投影等重](Ternary/NerineCommonEqual.lean)证明[固定首位后的继承](Ternary/NerineCommonRestrict.lean)。
+
+## 联合读数均匀分布在仿射子空间上（[附录 CCT](paper/nerinefibre.tex)）
+
+用[原像的共同大小](Ternary/NerineFibreSize.lean)证明[所有行共用一个指数](Ternary/NerineFibreCount.lean)。
+
+## 正交集整除推出三元异或封闭（[附录 CCS](paper/nerinestable.tex)）
+
+用[第四个答案词存在](Ternary/NerineStableFourth.lean)证明[支撑对三元异或封闭](Ternary/NerineStableClosed.lean)。
+
+## 检测子表保持完整原像（[附录 CCR](paper/nerinerealize.tex)）
+
+用[检测位相等](Ternary/NerineRealizeSame.lean)证明[两个原像表完全相同](Ternary/NerineRealizeExact.lean)。
+
+## 观测词的原像（[附录 CCQ](paper/nerinecells.tex)）
+
+用[给定行的答案单元](Ternary/NerineCellsOccurrence.lean)证明[一次筛选表达式](Ternary/NerineCellsFilter.lean)。
+
+## 无需标签即可提取仿射坐标（[附录 CCP](paper/nerinebasis.tex)）
+
+用[冗余测试的处理](Ternary/NerineBasisRedundant.lean)证明[平衡检测子表存在](Ternary/NerineBasisExist.lean)。
+
+## 选择能检测三元关系的坐标（[附录 CCO](paper/nerineextract.tex)）
+
+用[检测子表](Ternary/NerineExtractBasis.lean)证明[加入仍保持平衡的测试](Ternary/NerineExtractAdjoin.lean)。
+
+## 未加入的测试是带符号的奇偶式（[附录 CCN](paper/nerineforced.tex)）
+
+用[带符号的奇偶式](Ternary/NerineForcedDecode.lean)证明[第四行的新位可恢复](Ternary/NerineForcedExtend.lean)。
+
+## 检验第四行（[附录 CCM](paper/nerinecouple.tex)）
+
+用[逐坐标三元异或](Ternary/NerineCoupleTest.lean)证明[奇偶读数保持异或](Ternary/NerineCoupleParity.lean)。
+
+## 最短异常子表给出确定的奇偶关系（[附录 CCL](paper/nerinerelation.tex)）
+
+用[每一分支的端点](Ternary/NerineRelationRead.lean)证明[逐行成立的奇偶关系](Ternary/NerineRelationLaw.lean)。
+
+## 端点递推至两个分支（[附录 CCK](paper/nerinebias.tex)）
+
+用[取反保留真子表平衡](Ternary/NerineBiasFlip.lean)证明[分支继承端点](Ternary/NerineBiasPass.lean)。
+
+## 把偏差编码成奇偶方程（[附录 CCJ](paper/nerineparity.tex)）
+
+用[失败次数为偶的指示函数](Ternary/NerineParityCode.lean)证明[单个测试的情形](Ternary/NerineParityOne.lean)。
+
+## 整除使首次偏差落在端点（[附录 CCI](paper/nerineextreme.tex)）
+
+用[首次失衡的两个端点](Ternary/NerineExtremeRange.lean)证明[取反互换端点](Ternary/NerineExtremeOpposite.lean)。
+
+## 新增坐标必须出现（[附录 CCH](paper/nerinefirst.tex)）
+
+用[异常交集非空](Ternary/NerineFirstNonempty.lean)证明[新增测试必在其中](Ternary/NerineFirstHead.lean)。
+
+## 挑出最短的异常交集（[附录 CCG](paper/nerinefault.tex)）
+
+用[不相等的边缘计数](Ternary/NerineFaultWitness.lean)证明[最短失败见证](Ternary/NerineFaultMinimal.lean)。
+
+## 首次失衡前的真子表（[附录 CCF](paper/nerinesupport.tex)）
+
+用[真子表平衡条件](Ternary/NerineSupportProper.lean)证明[整个后缀的平衡性](Ternary/NerineSupportTail.lean)。
+
+## 由正交集得到所有答案（[附录 CCE](paper/nerineuniform.tex)）
+
+用[联合单元大小](Ternary/NerineUniformMass.lean)证明[任意指定答案都有见证](Ternary/NerineUniformRealized.lean)。
+
+## 同时指定若干测试答案（[附录 CCD](paper/nerinepaths.tex)）
+
+用[等值指示函数](Ternary/NerinePathsFibre.lean)证明[联合答案单元](Ternary/NerinePathsMembers.lean)。
+
+## 先固定任意一位（[附录 CCC](paper/nerinesplit.tex)）
+
+用[布尔等值筛选](Ternary/NerineSplitChoose.lean)证明[两种条件下都平衡](Ternary/NerineSplitBoth.lean)。
+
+## 平衡族的条件分布（[附录 CCB](paper/nerinechild.tex)）
+
+用[第一项边缘计数](Ternary/NerineChildHalf.lean)证明[保留一半后的其余边缘计数](Ternary/NerineChildRemain.lean)。
+
+## 每个正交集都取平均值（[附录 CCA](paper/nerinebalance.tex)）
+
+用[正交集等式](Ternary/NerineBalanceLevel.lean)证明[首位取反后的平衡](Ternary/NerineBalanceSign.lean)。
+
+## 不预设上限的整除判据（[附录 CBZ](paper/nerinesift.tex)）
+
+用[整除条件](Ternary/NerineSiftIntegral.lean)证明[首位取反后的继承性](Ternary/NerineSiftInherit.lean)。
+
+## 归一化正交集计数（[附录 CBY](paper/nerinebudget.tex)）
+
+用[乘上二的幂](Ternary/NerineBudgetNormalize.lean)证明[两个相反答案的恒等式](Ternary/NerineBudgetHalves.lean)。
+
+## 在任意交集中二分（[附录 CBX](paper/nerineregion.tex)）
+
+用[交换筛选次序](Ternary/NerineRegionCommute.lean)证明[相反读数之和](Ternary/NerineRegionDivide.lean)。
+
+## 先从全为真的交集入手（[附录 CBW](paper/nerineevent.tex)）
+
+用[逐项筛选](Ternary/NerineEventRead.lean)证明[交集成员的充要条件](Ternary/NerineEventMembership.lean)。
 
 ## 短覆盖的额外标签位障碍（[附录 CBV](paper/nemesialength.tex)）
 
@@ -9755,7 +9913,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23907 个声明的公理依赖。19661 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1068 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1804 个仅用 `propext`，22 个仅用 `Quot.sound`，876 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23992 个声明的公理依赖。19704 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1074 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1822 个仅用 `propext`，24 个仅用 `Quot.sound`，892 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9782,6 +9940,84 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CDI](paper/nerinesignal.tex) uses [the affine distribution on actual boxes](Ternary/NerineSignalAffine.lean) to establish [all its coordinate projections](Ternary/NerineSignalAll.lean).
+
+[Appendix CDH](paper/nerineexact.tex) uses [the actual split of the occurrences](Ternary/NerineExactActual.lean) to establish [three possible class sizes](Ternary/NerineExactSizes.lean).
+
+[Appendix CDG](paper/nerineescort.tex) uses [matching all occurrences](Ternary/NerineEscortMatch.lean) to establish [transfer of the exact multiplicity](Ternary/NerineEscortLevel.lean).
+
+[Appendix CDF](paper/nerinetransfer.tex) uses [the table of genuine side tests](Ternary/NerineTransferRead.lean) to establish [recovery of incidence numbers](Ternary/NerineTransferFaithful.lean).
+
+[Appendix CDE](paper/nerineconsequence.tex) uses [uniformity of all projected fibres](Ternary/NerineConsequenceThree.lean) to establish [the single affine support and its weights](Ternary/NerineConsequenceAffine.lean).
+
+[Appendix CDD](paper/nerineextent.tex) uses [the power-of-two restriction](Ternary/NerineExtentProjection.lean) to establish [the complementary first cell](Ternary/NerineExtentLarge.lean).
+
+[Appendix CDC](paper/nerinetrace.tex) uses [the empty selection](Ternary/NerineTraceCounts.lean) to establish [integrality at the intermediate size](Ternary/NerineTraceCentred.lean).
+
+[Appendix CDB](paper/nerineprice.tex) uses [a test list independent of the rows](Ternary/NerinePriceWitness.lean) to establish [the complementary integer values](Ternary/NerinePriceValue.lean).
+
+[Appendix CDA](paper/nerinejoin.tex) uses [the skip step with a common cell](Ternary/NerineJoinSkip.lean) to establish [the step selecting a third letter](Ternary/NerineJoinTake.lean).
+
+[Appendix CCZ](paper/nerinewide.tex) uses [additivity across the cut](Ternary/NerineWideSum.lean) to establish [the third-letter list in order](Ternary/NerineWideSymbol.lean).
+
+[Appendix CCY](paper/nerinetwo.tex) uses [the identical first lists](Ternary/NerineTwoSame.lean) to establish [complementary second lists](Ternary/NerineTwoOpposite.lean).
+
+[Appendix CCX](paper/nerinerail.tex) uses [separation of the rows](Ternary/NerineRailSplit.lean) to establish [the same assumptions on sections](Ternary/NerineRailStep.lean).
+
+[Appendix CCW](paper/nerineconverse.tex) uses [the power-of-two quotient](Ternary/NerineConversePower.lean) to establish [the converse to the projection criterion](Ternary/NerineConverseIntegral.lean).
+
+[Appendix CCV](paper/nerinedimension.tex) uses [the two occupied bit classes](Ternary/NerineDimensionTwo.lean) to establish [the only possible nonzero fractions](Ternary/NerineDimensionFactor.lean).
+
+[Appendix CCU](paper/nerinecommon.tex) uses [equal sizes on all projections](Ternary/NerineCommonEqual.lean) to establish [inheritance by a positive section](Ternary/NerineCommonRestrict.lean).
+
+[Appendix CCT](paper/nerinefibre.tex) uses [the common fibre size](Ternary/NerineFibreSize.lean) to establish [one exponent for all actual rows](Ternary/NerineFibreCount.lean).
+
+[Appendix CCS](paper/nerinestable.tex) uses [realization of the fourth word](Ternary/NerineStableFourth.lean) to establish [ternary closure of the support](Ternary/NerineStableClosed.lean).
+
+[Appendix CCR](paper/nerinerealize.tex) uses [agreement on frame coordinates](Ternary/NerineRealizeSame.lean) to establish [exact equality of the two fibres](Ternary/NerineRealizeExact.lean).
+
+[Appendix CCQ](paper/nerinecells.tex) uses [the cell at an observed word](Ternary/NerineCellsOccurrence.lean) to establish [its single-filter expression](Ternary/NerineCellsFilter.lean).
+
+[Appendix CCP](paper/nerinebasis.tex) uses [the redundant-test step](Ternary/NerineBasisRedundant.lean) to establish [existence of a fair frame](Ternary/NerineBasisExist.lean).
+
+[Appendix CCO](paper/nerineextract.tex) uses [a detecting sublist](Ternary/NerineExtractBasis.lean) to establish [adjoining a fair test](Ternary/NerineExtractAdjoin.lean).
+
+[Appendix CCN](paper/nerineforced.tex) uses [a signed parity representation](Ternary/NerineForcedDecode.lean) to establish [recovery of the added fourth bit](Ternary/NerineForcedExtend.lean).
+
+[Appendix CCM](paper/nerinecouple.tex) uses [coordinatewise ternary addition](Ternary/NerineCoupleTest.lean) to establish [compatibility with the parity indicator](Ternary/NerineCoupleParity.lean).
+
+[Appendix CCL](paper/nerinerelation.tex) uses [the extreme on each branch](Ternary/NerineRelationRead.lean) to establish [the deterministic parity relation](Ternary/NerineRelationLaw.lean).
+
+[Appendix CCK](paper/nerinebias.tex) uses [strict balance after reversal](Ternary/NerineBiasFlip.lean) to establish [the normalized extreme on either branch](Ternary/NerineBiasPass.lean).
+
+[Appendix CCJ](paper/nerineparity.tex) uses [even parity of misses](Ternary/NerineParityCode.lean) to establish [the single-test case](Ternary/NerineParityOne.lean).
+
+[Appendix CCI](paper/nerineextreme.tex) uses [the extreme values of a first failure](Ternary/NerineExtremeRange.lean) to establish [their exchange under reversal](Ternary/NerineExtremeOpposite.lean).
+
+[Appendix CCH](paper/nerinefirst.tex) uses [nonemptiness of a failure](Ternary/NerineFirstNonempty.lean) to establish [involvement of the added test](Ternary/NerineFirstHead.lean).
+
+[Appendix CCG](paper/nerinefault.tex) uses [an unequal marginal](Ternary/NerineFaultWitness.lean) to establish [a shortest failure](Ternary/NerineFaultMinimal.lean).
+
+[Appendix CCF](paper/nerinesupport.tex) uses [the proper sublist condition](Ternary/NerineSupportProper.lean) to establish [fairness of the entire trailing list](Ternary/NerineSupportTail.lean).
+
+[Appendix CCE](paper/nerineuniform.tex) uses [the common cell count](Ternary/NerineUniformMass.lean) to establish [realization of arbitrary prescribed answers](Ternary/NerineUniformRealized.lean).
+
+[Appendix CCD](paper/nerinepaths.tex) uses [the answer indicators](Ternary/NerinePathsFibre.lean) to establish [membership in the joint cell](Ternary/NerinePathsMembers.lean).
+
+[Appendix CCC](paper/nerinesplit.tex) uses [selection by equality](Ternary/NerineSplitChoose.lean) to establish [both conditioned balance statements](Ternary/NerineSplitBoth.lean).
+
+[Appendix CCB](paper/nerinechild.tex) uses [the first marginal](Ternary/NerineChildHalf.lean) to establish [all the remaining marginals on that half](Ternary/NerineChildRemain.lean).
+
+[Appendix CCA](paper/nerinebalance.tex) uses [positive marginal equalities](Ternary/NerineBalanceLevel.lean) to establish [balance after a first-bit reversal](Ternary/NerineBalanceSign.lean).
+
+[Appendix CBZ](paper/nerinesift.tex) uses [the divisibility requirement](Ternary/NerineSiftIntegral.lean) to establish [inheritance under complementation](Ternary/NerineSiftInherit.lean).
+
+[Appendix CBY](paper/nerinebudget.tex) uses [the power of two multiplier](Ternary/NerineBudgetNormalize.lean) to establish [the two-answer identity](Ternary/NerineBudgetHalves.lean).
+
+[Appendix CBX](paper/nerineregion.tex) uses [commuting filters](Ternary/NerineRegionCommute.lean) to establish [the complementary intersection count](Ternary/NerineRegionDivide.lean).
+
+[Appendix CBW](paper/nerineevent.tex) uses [successive restriction](Ternary/NerineEventRead.lean) to establish [membership in the positive cell](Ternary/NerineEventMembership.lean).
 
 [Appendix CBV](paper/nemesialength.tex) uses [the three-halves inequality](Ternary/NemesiaLengthPrice.lean) to establish [the extra bit required by a short cover](Ternary/NemesiaLengthCounterexample.lean).
 

@@ -1436,6 +1436,806 @@ def _line_grid():
         return t
     return sheets,score
 
+def nerinesignal():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    w=[tuple(z[j]>>2&1 for j in range(2)) for z in b]
+    for m in range(4):
+        words=[tuple(x[j] for j in range(2) if m>>j&1) for x in w]
+        assert len({words.count(x) for x in words})==1
+    assert ok(a,b)
+    print("Appendix CDI: all projections of the actual third-letter readings")
+
+
+def nerineexact():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    u=list(product((3,4),repeat=2))*2
+    v=list(product((1,6),repeat=2))*2
+    assert ok(u,[]) and ok(a,b) and ok([],v)
+    assert [len(x) for x in ([],b,v)]==[0,4,8]
+    print("Appendix CDH: realizing all three class sizes")
+
+
+def nerineescort():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    assert ok(a,b)
+    assert ok(b[::-1],a[::-1])
+    print("Appendix CDG: the same trit counts after reversing all occurrences")
+
+
+def nerinetransfer():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    assert all((s>>t&1) in (0,1) for s in sides for t in range(3))
+    assert sum(s.bit_count() for s in sides)==9
+    print("Appendix CDF: all eighteen trit incidences")
+
+
+def nerineconsequence():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    w=[sum((z[j]>>2&1)<<j for j in range(2)) for z in b]
+    assert sorted(w)==[1,1,3,3]
+    assert all(i^j^k in w for i,j,k in product(w,repeat=3))
+    print("Appendix CDE: the affine two-word distribution in an actual cover")
+
+
+def nerineextent():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    for t in range(1,6):
+        aa=a+[(p,q) for p in (3,4) for q in (3,4)]*t
+        assert all(sum(hits(z,x) for z in aa+b)==2+t for x in product(range(3),repeat=2))
+        assert (2+t)-sum(hits(z,(2,2)) for z in aa)==2
+    print("Appendix CDD: five increases of the exact multiplicity")
+
+
+def nerinetrace():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    assert len(b)==4
+    for m in range(4):
+        f=sum(all(not(m>>j&1) or y[j]&4 for j in range(2)) for y in b)
+        assert (f<<m.bit_count())%len(b)==0
+    print("Appendix CDC: simultaneous integrality on the example")
+
+
+def nerineprice():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    marg=[]
+    for m in range(4):
+        f=sum(all(not(m>>j&1) or y[j]&4 for j in range(2)) for y in b)
+        marg.append((f<<m.bit_count())//4)
+    assert marg==[1,2,1,2]
+    print("Appendix CDB: the normalized moments of a six-box system")
+
+
+def nerinejoin():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    for m in range(4):
+        u=tuple(2 if m>>i&1 else 0 for i in range(2))
+        y=sum(all(not (m>>i&1) or z[i]&4 for i in range(2)) for z in b)
+        assert (y<<m.bit_count())+4*sum(hits(z,u) for z in a)==8
+    print("Appendix CDA: all four third-letter subsets and their complementary cells")
+
+
+def nerinewide():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    for j in range(2):
+        assert sum(z[j]&4!=0 for z in b)==sum(
+            (z[j]&4!=0) and (z[0]>>i&1) for i in range(2) for z in b)
+    print("Appendix CCZ: splitting the third-letter count across both keys")
+
+
+def nerinetwo():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    for j in range(2):
+        assert [z for z in a if z[j]&1]==[z for z in a if z[j]&2]
+        assert all(bool(z[j]&1)!=bool(z[j]&2) for z in b)
+    print("Appendix CCY: the two classes at each coordinate")
+
+
+def nerinerail():
+    from itertools import product, combinations
+    # Nonempty proper sides as masks.
+    sides=range(1,7)
+    def hits(b,t):
+        return int(all(s>>i&1 for s,i in zip(b,t)))
+    def eq(b):
+        return all(((s&1)==(s>>1&1)) for s in b)
+    def dif(b):
+        return all(((s&1)!=(s>>1&1)) for s in b)
+    def ok(a,b):
+        return all(sum(hits(z,t) for z in a+b)==2 for t in product(range(3),repeat=2))
+    a=[(3,3),(3,4)]
+    b=[(u,v) for u in (5,6) for v in (1,6)]
+    assert all(map(eq,a)) and all(map(dif,b))
+    assert ok(a,b)
+    for t in range(3):
+        assert all(sum(hits(z,(t,u)) for z in a+b)==2 for u in range(3))
+    print("Appendix CCX: a synchronized six-box cover and its sections")
+
+
+def nerineconverse():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        eq=all(len(set(cells(x,s).values())-{0})==1 for s in U)
+        assert eq==whole(x,7)
+        if eq:
+            assert all(cost(x,s) in [k*len(x) for k in (0,1,2,4,8)] for s in U)
+    print("Appendix CCW: both directions on all nonempty three-bit supports")
+
+
+def nerinedimension():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            assert cost(x,1) in (0,len(x),2*len(x))
+    print("Appendix CCV: three possible positive marginal values")
+
+
+def nerinecommon():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            y=[v for v in x if v&1]
+            for s in subs(6):
+                assert len(set(cells(y,s).values())-{0})<=1
+    print("Appendix CCU: equal weights after restricting to one bit")
+
+
+def nerinefibre():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            for s in U:
+                u={v&s for v in x}
+                assert len(u) in (1,2,4,8)
+                assert all(cells(x,s)[v]*len(u)==len(x) for v in u)
+    print("Appendix CCT: the common occupied cell size on every projection")
+
+
+def nerinestable():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            assert all(a^b^c in x for a,b,c in product(x,repeat=3))
+    print("Appendix CCS: three-fold closure of every integral support")
+
+
+def nerinerealize():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    x=[0,3,5,6]*2
+    for v in x:
+        assert [u for u in x if (u^v)&3==0]==[u for u in x if u==v]
+    print("Appendix CCR: projected and full fibres with repetitions")
+
+
+def nerinecells():
+    from itertools import product, combinations
+    x=[0,2,3,3,7]
+    assert [v for v in x if v&3==3]==[3,3,7]
+    print("Appendix CCQ: the fibre including repeated occurrences")
+
+
+def nerinebasis():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            r=0
+            for j in (4,2,1):
+                if fair(x,r+j):
+                    r+=j
+            assert all((a^b^c^d)==0 for a,b,c,d in product(x,repeat=4)
+                       if not ((a^b^c^d)&r))
+    print("Appendix CCP: greedy frame extraction on every three-bit support")
+
+
+def nerineextract():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    x=rows(255)
+    assert fair(x,6) and fair(x,7)
+    assert all(((a^b^c^d)&7)==0 for a,b,c,d in product(x,repeat=4)
+               if ((a^b^c^d)&6)==0 and ((a^b^c^d)&1)==0)
+    print("Appendix CCO: adjoining the third independent bit")
+
+
+def nerineforced():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7) and fair(x,6) and not fair(x,7):
+            assert any(all((v&1)==((v&s).bit_count()+b)%2 for v in x)
+                       for s in subs(6) for b in range(2))
+    print("Appendix CCN: recovering the first bit as an affine function")
+
+
+def nerinecouple():
+    from itertools import product, combinations
+    for a,b,c in product(range(8),repeat=3):
+        f=lambda x: (x.bit_count()+1)%2
+        assert f(a^b^c)==f(a)^f(b)^f(c)
+    print("Appendix CCM: ternary sums on three coordinates")
+
+
+def nerinerelation():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            for s in U:
+                if cost(x,s)!=len(x) and all(fair(x,q) for q in subs(s)[:-1]):
+                    assert len({(v&s).bit_count()%2 for v in x})==1
+    print("Appendix CCL: all minimal exceptional parity relations")
+
+
+def nerinebias():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    x=[1,2,4,7]
+    for b in range(2):
+        y=[a for a in x if (a&1)==b]
+        assert all(fair(y,s) for s in (2,4))
+        assert cost(y,6)==2*b*len(y)
+    print("Appendix CCK: the two positive-moment tails of a parity class")
+
+
+def nerineparity():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    assert all((x&1)==1 for x in [1,3,5,7])
+    assert cost([1,3,5,7],1)==8
+    print("Appendix CCJ: a deterministic first bit")
+
+
+def nerineextreme():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7) and all(fair(x,s) for s in range(7)) and not fair(x,7):
+            assert {cost(x,7),cost([a^1 for a in x],7)}=={0,2*len(x)}
+    print("Appendix CCI: opposite endpoints at first failure")
+
+
+def nerinefirst():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if fair(x,6):
+            assert all(s&1 for s in U if cost(x,s)!=len(x))
+    print("Appendix CCH: checking participation of the added bit")
+
+
+def nerinefault():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        bad=[s for s in U if cost(x,s)!=len(x)]
+        if bad:
+            p=min(bad,key=int.bit_count)
+            assert all(fair(x,s) for s in subs(p) if s!=p)
+    print("Appendix CCG: shortest failures on all three-bit supports")
+
+
+def nerinesupport():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    x=[0,3,5,6]
+    assert all(fair(x,s) for s in U if s!=7)
+    assert not fair(x,7)
+    print("Appendix CCF: a three-bit parity example")
+
+
+def nerineuniform():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        for s in U:
+            if fair(x,s):
+                assert all(v<<s.bit_count()==len(x) for v in cells(x,s).values())
+    print("Appendix CCE: all signed cells of fair sublists")
+
+
+def nerinepaths():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    x=[2,2,3,6,7]
+    assert cells(x,3)=={0:0,1:0,2:3,3:2}
+    print("Appendix CCD: a two-cell image with repetitions")
+
+
+def nerinesplit():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for b in range(2):
+        x=[a for a in U if (a&1)==b]
+        assert len(x)==4 and fair(x,6)
+    print("Appendix CCC: two balanced halves of a cube")
+
+
+def nerinechild():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(256):
+        x=rows(m)
+        if fair(x,5):
+            y=[a for a in x if a&1]
+            assert 2*len(y)==len(x) and fair(y,4)
+    print("Appendix CCB: conditioning one of two fair tests")
+
+
+def nerinebalance():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(256):
+        x=rows(m)
+        assert fair(x,0)
+        assert fair(x,3)==fair([a^1 for a in x],3)
+    print("Appendix CCA: opposite first answers on two-bit projections")
+
+
+def nerinesift():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    def fair(x,s):
+        return all(cost(x,q)==len(x) for q in subs(s))
+    def whole(x,s):
+        return all(cost(x,q)%len(x)==0 for q in subs(s))
+    def cells(x,s):
+        return {t:sum(a&s==t for a in x) for t in subs(s)}
+    for m in range(1,256):
+        x=rows(m)
+        if whole(x,7):
+            assert whole([a^1 for a in x],7)
+            assert all(whole(x,s) for s in U)
+    print("Appendix CBZ: all nonempty supports on three bits")
+
+
+def nerinebudget():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    x=rows(223)
+    for s in U:
+        y=[v for v in x if v&1]
+        assert 2*cost(y,s)==2**(s.bit_count()+1)*len([v for v in y if v&s==s])
+    print("Appendix CBY: normalized positive counts with a repeated position")
+
+
+def nerineregion():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    for s in U:
+        x=rows(173)
+        assert cost(x,s)==cost([i for i in x if i&4],s)+cost([i for i in x if not i&4],s)
+    print("Appendix CBX: eight complementary cuts")
+
+
+def nerineevent():
+    from itertools import product, combinations
+    U=range(8)
+    def rows(m):
+        return [x for x in U if m>>x&1]
+    def subs(s):
+        return [q for q in U if q&s==q]
+    def cost(x,s):
+        return sum(a&s==s for a in x) << s.bit_count()
+    x=[1,3,3,6,7]
+    assert [a for a in x if a&1 and a&2]==[3,3,7]
+    assert cost(x,3)==12
+    print("Appendix CBW: a repeated row in a two-bit selection")
+
+
 def nemesialength():
     from itertools import product, combinations
     # Test all affine two-column systems on three bits. A valid word with
@@ -53526,6 +54326,45 @@ if __name__ == "__main__":
     nemesiacopies()
     nemesiadimension()
     nemesialength()
+    nerineevent()
+    nerineregion()
+    nerinebudget()
+    nerinesift()
+    nerinebalance()
+    nerinechild()
+    nerinesplit()
+    nerinepaths()
+    nerineuniform()
+    nerinesupport()
+    nerinefault()
+    nerinefirst()
+    nerineextreme()
+    nerineparity()
+    nerinebias()
+    nerinerelation()
+    nerinecouple()
+    nerineforced()
+    nerineextract()
+    nerinebasis()
+    nerinecells()
+    nerinerealize()
+    nerinestable()
+    nerinefibre()
+    nerinecommon()
+    nerinedimension()
+    nerineconverse()
+    nerinerail()
+    nerinetwo()
+    nerinewide()
+    nerinejoin()
+    nerineprice()
+    nerinetrace()
+    nerineextent()
+    nerineconsequence()
+    nerinetransfer()
+    nerineescort()
+    nerineexact()
+    nerinesignal()
     linnet()
     kestrel()
     sora()

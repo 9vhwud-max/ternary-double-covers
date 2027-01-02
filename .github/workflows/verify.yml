@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19661
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19704
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4267,8 +4267,50 @@ jobs:
           grep -Fxq "'Ternary.NemesiaTrace.section_at' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.NemesiaWord.proper' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.NemesiaWord.fixed' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23907
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23907
+          grep -Fxq "'Ternary.NerineBalance.empty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineBalance.drop' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineBudget.halves' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineBudget.zero' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineBudget.next' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineCells.as_filter' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineCells.row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineCells.head' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineChild.half' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineCommon.restrict_positive' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineCouple.parity' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineCouple.weaken' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineEscort.match_all' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineEvent.mem' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineEvent.step' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineExtract.adjoin' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineExtract.blank' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineFirst.nonempty' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineParity.more' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineParity.one' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerinePaths.branch' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerinePaths.belongs' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineRail.thinner' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineRail.step_at' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineRealize.exact_cell' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineRealize.same' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineRegion.commute' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineRegion.divide' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineSift.reverse_head' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineSift.sub' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineSplit.select_false' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineSplit.choose' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineSplit.select_true' depends on axioms: [Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.NerineSupport.of_fair' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineSupport.trailing' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineTransfer.faithful' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineTransfer.table_size' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.NerineTwo.other' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineTwo.same_first' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineWide.sum' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineWide.cons' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.NerineWide.length' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23992
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23992
 
   independent-checks:
     runs-on: ubuntu-latest

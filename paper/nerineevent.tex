@@ -1,0 +1,19 @@
+\section{Positive intersections of a list of tests}\label{app:nerineevent}
+
+We first give a criterion for a uniform affine law on
+binary strings. We do not presume linearity of the
+tests or an affine structure on the sample. Below,
+third-letter tests of actual boxes furnish the integers
+required by the criterion.
+
+\begin{lemma}\label{lem:nerineevent}
+For a finite list $X$ of observations and a list $P$ of
+Boolean tests, let $X[P]$ retain the rows with a positive
+answer at each position of $P$. Then
+$X[p,P]=(X[p])[P]$, with the same multiplicities.
+\end{lemma}
+\begin{proof}
+Filter by the first test and use the tail.
+Membership requires membership in $X$ and the conjunction
+of the tests. No test need be distinct.
+\end{proof}
