@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20168
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 20229
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4453,8 +4453,25 @@ jobs:
           grep -Fxq "'Ternary.PrimulaStock.clan_stock' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.PrimulaWords.clan_paths' depends on axioms: [propext, Quot.sound]" axioms.log
           grep -Fxq "'Ternary.PrimulaWords.paths_step' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24600
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24600
+          grep -Fxq "'Ternary.PulsatillaBalance.scale' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaBase.boundary' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaBase.local_test' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PulsatillaCut.split' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaFuse.edges' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaGap.fixed_loss' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaLift.vector' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaProduct.single' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaQuery.weight_grow' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaRisk.pair' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PulsatillaScalar.cube' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaScalar.right' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaSignal.letter' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaSignal.mass' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaTotal.across' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaTotal.fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PulsatillaTotal.plain' depends on axioms: [propext]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24678
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24678
 
   independent-checks:
     runs-on: ubuntu-latest

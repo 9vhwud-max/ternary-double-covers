@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意参考词上的有向布尔双覆盖](Ternary/PulsatillaChooseChoose.lean)**：对任意精确双覆盖和参考词 $e$，只保留双元素侧都包含对应参考字母的盒子。设 $k_B$ 是匹配参考字母的单元素侧数。每个保留盒给出一个布尔面，向双元素侧方向扩张一层后，所有子集至少被盖两次，且[扩张前重数为偶数](Ternary/PulsatillaDirectionDirection.lean)。因此[有](Ternary/PulsatillaCreditMoment.lean) $(d+2)(d+6)\sum_B 2^{k_B}\ge4(d+4)2^d$，还可加上偏离中心双元素侧数的平方余量。[无冲突且这些 $k_B$ 有界](Ternary/PulsatillaReserveSurplus.lean)时，$m-2^d=\Omega(2^d/d)$。前两个结论不要求同步；最后一步仍有条件。
+
 **[同步双覆盖的完整最小值](Ternary/PrimulaMainExact.lean)**：首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。首类必须覆盖含少于 $k$ 个 2 的所有点。令 $j=\max(1,k)$，若 $j\le d$，则最少恰为 $2^{d+1}-2^{d-j}$ 个盒子；若 $j>d$，恰为 $2^{d+1}$。[显式取等](Ternary/PrimulaOptimumOptimum.lean)：长度 $j$ 的闭合二状态路径在全特殊角点覆盖两次，其余点一次；用删除该角点的划分补齐，再对两类各自增加互补切分。[无全通过坐标时的 $7/4$ 也达到](Ternary/PrimulaEqualitySecond.lean)。该结论不假定任意覆盖均能同步。
 
 **[同步覆盖的浅层指数补偿](Ternary/PrimroseHolePrice.lean)**：令 $T=2^d$，首类各侧为 $\{2\}$ 或 $\{0,1\}$，次类各侧恰含 $0,1$ 中的一个。若首类覆盖每个含少于 $k$ 个 2 的点，则 $m\ge (2-2^{-k})T$。[反过来](Ternary/PrimrosePhysicalDepth.lean)，每次 $m<2T$ 时都存在深度 $h$ 的最浅漏点，$2^h(2T-m)\le T$，其严格下方每个状态上两类各覆盖一次。[低于 $7T/4$ 时有全通过坐标，低于 $15T/8$ 且无全通过时有两个相同的公平测试](Ternary/PrimroseActualPair.lean)。这些结论只要求两类在该切片内同步，不要求盒子无重复。
@@ -227,6 +229,158 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 安全参考词下的指数级加性盈余（[附录 COW](paper/pulsatillareserve.tex)）
+
+用[小覆盖必须支付的冲突费用](Ternary/PulsatillaReserveObstruction.lean)证明[无冲突时的定量盈余](Ternary/PulsatillaReserveSurplus.lean)。
+
+## 有界宽度迫使大量上端盒子（[附录 COV](paper/pulsatillaprice.tex)）
+
+用[上端盒数的完整下界](Ternary/PulsatillaPriceRaw.lean)证明[带宽度参数的简化计数](Ternary/PulsatillaPriceCount.lean)。
+
+## 只对上端盒子的宽度设限（[附录 COU](paper/pulsatillalifted.tex)）
+
+用[仅对上端盒子设限](Ternary/PulsatillaLiftedCap.lean)证明[与无权预留数的比较](Ternary/PulsatillaLiftedCompare.lean)。
+
+## 所有参考词上的统一下界（[附录 COT](paper/pulsatillascore.tex)）
+
+用[二次分母的权重下界](Ternary/PulsatillaScoreGlobal.lean)证明[对每个参考词成立的线性分母下界](Ternary/PulsatillaScoreUniform.lean)。
+
+## 带稳定项的预留权重（[附录 COS](paper/pulsatillacredit.tex)）
+
+用[逐盒等式求和](Ternary/PulsatillaCreditAdd.lean)证明[预留权重与集中度的联合下界](Ternary/PulsatillaCreditMoment.lean)。
+
+## 价格取满的必要条件（[附录 COR](paper/pulsatillagap.tex)）
+
+用[余量取零的充要条件](Ternary/PulsatillaGapSplit.lean)证明[只用宽度的余量下界](Ternary/PulsatillaGapWidth.lean)。
+
+## 保留平方与宽度余量（[附录 COQ](paper/pulsatillaoffset.tex)）
+
+用[配出一个完全平方](Ternary/PulsatillaOffsetCoefficient.lean)证明[带余量的价格恒等式](Ternary/PulsatillaOffsetOffset.lean)。
+
+## 到中心双元素侧数的距离（[附录 COP](paper/pulsatillaupper.tex)）
+
+用[无符号平方恒等式](Ternary/PulsatillaUpperGap.lean)证明[距离取零条件](Ternary/PulsatillaUpperClose.lean)。
+
+## 加权有向关联下界（[附录 COO](paper/pulsatillatally.tex)）
+
+用[双倍费用求和](Ternary/PulsatillaTallyTable.lean)证明[线性加权的有向关联不等式](Ternary/PulsatillaTallyWeighted.lean)。
+
+## 所有子集的总需求（[附录 CON](paper/pulsatillaarea.tex)）
+
+用[交换两个有限和](Ternary/PulsatillaAreaSwap.lean)证明[总费用下界](Ternary/PulsatillaAreaFloor.lean)。
+
+## 有向扩张后的精确价格（[附录 COM](paper/pulsatillatilt.tex)）
+
+用[外层面的一阶矩](Ternary/PulsatillaTiltIdentity.lean)证明[偏移二时的双倍费用](Ternary/PulsatillaTiltExact.lean)。
+
+## 增加一个双元素侧的费用（[附录 COL](paper/pulsatillarisk.tex)）
+
+用[例外位置的局部增量](Ternary/PulsatillaRiskOne.lean)证明[双元素侧数量更新](Ternary/PulsatillaRiskPair.lean)。
+
+## 未扩张面的一阶矩（[附录 COK](paper/pulsatillahits.tex)）
+
+用[单侧增量](Ternary/PulsatillaHitsStep.lean)证明[内层面的一阶矩](Ternary/PulsatillaHitsToll.lean)。
+
+## 内层和外层面的两种费用（[附录 COJ](paper/pulsatillaseat.tex)）
+
+用[内层面的费用递归](Ternary/PulsatillaSeatInside.lean)证明[外层面增加的费用项](Ternary/PulsatillaSeatOuter.lean)。
+
+## 计数器加权前的数乘（[附录 COI](paper/pulsatillabalance.tex)）
+
+用[插入首位](Ternary/PulsatillaBalanceGrow.lean)证明[抽取加权和的常数因子](Ternary/PulsatillaBalanceScale.lean)。
+
+## 上端权重的乘积公式（[附录 COH](paper/pulsatillastrict.tex)）
+
+用[上端权重乘积公式](Ternary/PulsatillaStrictHigh.lean)证明[权重为零的充要条件](Ternary/PulsatillaStrictZero.lean)。
+
+## 从真实侧识别上端盒子（[附录 COG](paper/pulsatillabase.tex)）
+
+用[单侧障碍](Ternary/PulsatillaBaseLocal.lean)证明[与掩码上端条件等价](Ternary/PulsatillaBaseBoundary.lean)。
+
+## 面大小和平均位数（[附录 COF](paper/pulsatillamatch.tex)）
+
+用[匹配单元素位置](Ternary/PulsatillaMatchFuel.lean)证明[线性费用的维数恒等式](Ternary/PulsatillaMatchRoom.lean)。
+
+## 线性费用的递归（[附录 COE](paper/pulsatillacut.tex)）
+
+用[加权和的可加性](Ternary/PulsatillaCutSum.lean)证明[上半面增加一单位偏移](Ternary/PulsatillaCutSplit.lean)。
+
+## 按选中轴数线性定价（[附录 COD](paper/pulsatillaquery.tex)）
+
+用[增加一个查询位](Ternary/PulsatillaQueryWeight.lean)证明[全部子集的权重和](Ternary/PulsatillaQueryAverage.lean)。
+
+## 扩张前的偶数重数（[附录 COC](paper/pulsatilladirection.tex)）
+
+用[内层奇偶性之和](Ternary/PulsatillaDirectionRemainder.lean)证明[扩张前重数必为偶数](Ternary/PulsatillaDirectionDirection.lean)。
+
+## 在每个参考词上导出有向布尔双覆盖（[附录 COB](paper/pulsatillachoose.tex)）
+
+用[实际投票者的筛选](Ternary/PulsatillaChooseCast.lean)证明[每个子集至少有两个见证](Ternary/PulsatillaChooseChoose.lean)。
+
+## 布尔面的有向一层扩张（[附录 COA](paper/pulsatillatoken.tex)）
+
+用[内层面](Ternary/PulsatillaTokenClean.lean)证明[只允许增加一位的外层面](Ternary/PulsatillaTokenRadius.lean)。
+
+## 例外位置的个数（[附录 CNZ](paper/pulsatillafuse.tex)）
+
+用[选中双元素侧的个数](Ternary/PulsatillaFuseEdges.lean)证明[例外位置的精确刻画](Ternary/PulsatillaFuseForm.lean)。
+
+## 实际盒子的可用条件（[附录 CNY](paper/pulsatillalift.tex)）
+
+用[单个侧的判据](Ternary/PulsatillaLiftCell.lean)证明[整体可用条件的分解](Ternary/PulsatillaLiftVector.lean)。
+
+## 每个查询至少收到两票（[附录 CNX](paper/pulsatillamark.tex)）
+
+用[两个方向的代价和](Ternary/PulsatillaMarkSum.lean)证明[去掉方向后至少有两票](Ternary/PulsatillaMarkTwo.lean)。
+
+## 每票对应两单位距离（[附录 CNW](paper/pulsatillamap.tex)）
+
+用[两个方向的公共奇偶位](Ternary/PulsatillaMapParity.lean)证明[两项距离和恰为两倍投票数](Ternary/PulsatillaMapMap.lean)。
+
+## 两层计数器不超过一（[附录 CNV](paper/pulsatillaintro.tex)）
+
+用[内层计数器](Ternary/PulsatillaIntroState.lean)证明[外层计数器的单位容量](Ternary/PulsatillaIntroBound.lean)。
+
+## 一次例外因子的代价（[附录 CNU](paper/pulsatillatwin.tex)）
+
+用[两个方向的相同奇偶性](Ternary/PulsatillaTwinEven.lean)证明[两项代价的转移公式](Ternary/PulsatillaTwinPayment.lean)。
+
+## 只有三种单轴转移（[附录 CNT](paper/pulsatillasmall.tex)）
+
+用[两个互斥标志](Ternary/PulsatillaSmallRule.lean)证明[全部三种转移](Ternary/PulsatillaSmallEntries.lean)。
+
+## 每个方向的二单位需求（[附录 CNS](paper/pulsatillagauge.tex)）
+
+用[列表上的次可加性](Ternary/PulsatillaGaugeSum.lean)证明[各个方向单独的二单位需求](Ternary/PulsatillaGaugeDemand.lean)。
+
+## 模四循环距离（[附录 CNR](paper/pulsatillaodd.tex)）
+
+用[循环距离](Ternary/PulsatillaOddFare.lean)证明[奇数、二倍与四倍乘子的作用](Ternary/PulsatillaOddLaws.lean)。
+
+## 两个方向都余二（[附录 CNQ](paper/pulsatillaexact.tex)）
+
+用[常数表的读数](Ternary/PulsatillaExactConstant.lean)证明[精确双覆盖的模四余数](Ternary/PulsatillaExactTally.lean)。
+
+## 乘积读数和重复盒子（[附录 CNP](paper/pulsatillaproduct.tex)）
+
+用[真实侧读数的乘积](Ternary/PulsatillaProductBox.lean)证明[保留重数的盒表总读数](Ternary/PulsatillaProductList.lean)。
+
+## 查询提出公因子（[附录 CNO](paper/pulsatillascalar.tex)）
+
+用[三项求和的数乘律](Ternary/PulsatillaScalarSide.lean)证明[乘积查询的齐次性](Ternary/PulsatillaScalarCube.lean)。
+
+## 物理网格上的加法（[附录 CNN](paper/pulsatillafold.tex)）
+
+用[单条线的可加性](Ternary/PulsatillaFoldLine.lean)证明[全网格读数的可加性](Ternary/PulsatillaFoldGrid.lean)。
+
+## 双元素侧对方向的响应（[附录 CNM](paper/pulsatillatotal.tex)）
+
+用[未选位置的命中值](Ternary/PulsatillaTotalRead.lean)证明[选中双元素侧的两种读数](Ternary/PulsatillaTotalAcross.lean)。
+
+## 任意参考词上的有向查询（[附录 CNL](paper/pulsatillasignal.tex)）
+
+用[两种循环方向](Ternary/PulsatillaSignalLetter.lean)证明[字母权重和同余于一](Ternary/PulsatillaSignalMass.lean)。
 
 ## 同步问题的完整最小值公式（[附录 CNK](paper/primulamain.tex)）
 
@@ -10977,7 +11131,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24600 个声明的公理依赖。20168 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1101 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1894 个仅用 `propext`，30 个仅用 `Quot.sound`，931 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24678 个声明的公理依赖。20229 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1108 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1902 个仅用 `propext`，30 个仅用 `Quot.sound`，933 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -11004,6 +11158,82 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix COW](paper/pulsatillareserve.tex) uses [the necessary expense in a small cover](Ternary/PulsatillaReserveObstruction.lean) to establish [a quantitative surplus without clashes](Ternary/PulsatillaReserveSurplus.lean).
+
+[Appendix COV](paper/pulsatillaprice.tex) uses [the full lower bound on high occurrences](Ternary/PulsatillaPriceRaw.lean) to establish [a simpler count with a width parameter](Ternary/PulsatillaPriceCount.lean).
+
+[Appendix COU](paper/pulsatillalifted.tex) uses [a cap restricted to high occurrences](Ternary/PulsatillaLiftedCap.lean) to establish [the comparison with the ordinary reserve](Ternary/PulsatillaLiftedCompare.lean).
+
+[Appendix COT](paper/pulsatillascore.tex) uses [a quadratic denominator](Ternary/PulsatillaScoreGlobal.lean) to establish [a linear denominator valid for every reference](Ternary/PulsatillaScoreUniform.lean).
+
+[Appendix COS](paper/pulsatillacredit.tex) uses [the exact sum of the remainders](Ternary/PulsatillaCreditAdd.lean) to establish [a simultaneous reserve and concentration bound](Ternary/PulsatillaCreditMoment.lean).
+
+[Appendix COR](paper/pulsatillagap.tex) uses [the zero set of the penalty](Ternary/PulsatillaGapSplit.lean) to establish [a lower bound using only the width](Ternary/PulsatillaGapWidth.lean).
+
+[Appendix COQ](paper/pulsatillaoffset.tex) uses [completion of one square](Ternary/PulsatillaOffsetCoefficient.lean) to establish [the exact price including unused capacity](Ternary/PulsatillaOffsetOffset.lean).
+
+[Appendix COP](paper/pulsatillaupper.tex) uses [the unsigned square identity](Ternary/PulsatillaUpperGap.lean) to establish [the zero-distance case](Ternary/PulsatillaUpperClose.lean).
+
+[Appendix COO](paper/pulsatillatally.tex) uses [the sum of doubled tolls](Ternary/PulsatillaTallyTable.lean) to establish [the tilted directed incidence inequality](Ternary/PulsatillaTallyWeighted.lean).
+
+[Appendix CON](paper/pulsatillaarea.tex) uses [exchange of two finite sums](Ternary/PulsatillaAreaSwap.lean) to establish [a uniform lower bound for the toll](Ternary/PulsatillaAreaFloor.lean).
+
+[Appendix COM](paper/pulsatillatilt.tex) uses [the general expanded first moment](Ternary/PulsatillaTiltIdentity.lean) to establish [the doubled toll at offset two](Ternary/PulsatillaTiltExact.lean).
+
+[Appendix COL](paper/pulsatillarisk.tex) uses [the local exceptional increment](Ternary/PulsatillaRiskOne.lean) to establish [the updated count of pairs](Ternary/PulsatillaRiskPair.lean).
+
+[Appendix COK](paper/pulsatillahits.tex) uses [the scalar contribution of a side](Ternary/PulsatillaHitsStep.lean) to establish [the unexpanded first moment](Ternary/PulsatillaHitsToll.lean).
+
+[Appendix COJ](paper/pulsatillaseat.tex) uses [the direct toll recursion](Ternary/PulsatillaSeatInside.lean) to establish [the extra term for an expanded face](Ternary/PulsatillaSeatOuter.lean).
+
+[Appendix COI](paper/pulsatillabalance.tex) uses [insertion of the head bit](Ternary/PulsatillaBalanceGrow.lean) to establish [a common coefficient outside the sum](Ternary/PulsatillaBalanceScale.lean).
+
+[Appendix COH](paper/pulsatillastrict.tex) uses [the product formula for upper weight](Ternary/PulsatillaStrictHigh.lean) to establish [its precise vanishing criterion](Ternary/PulsatillaStrictZero.lean).
+
+[Appendix COG](paper/pulsatillabase.tex) uses [the individual obstruction](Ternary/PulsatillaBaseLocal.lean) to establish [equivalence with the upper-mask condition](Ternary/PulsatillaBaseBoundary.lean).
+
+[Appendix COF](paper/pulsatillamatch.tex) uses [the fixed singleton positions](Ternary/PulsatillaMatchFuel.lean) to establish [the dimension identity for the linear price](Ternary/PulsatillaMatchRoom.lean).
+
+[Appendix COE](paper/pulsatillacut.tex) uses [additivity of the toll](Ternary/PulsatillaCutSum.lean) to establish [the offset on its upper face](Ternary/PulsatillaCutSplit.lean).
+
+[Appendix COD](paper/pulsatillaquery.tex) uses [one new query bit](Ternary/PulsatillaQueryWeight.lean) to establish [the sum over every subset](Ternary/PulsatillaQueryAverage.lean).
+
+[Appendix COC](paper/pulsatilladirection.tex) uses [the direct parity sum](Ternary/PulsatillaDirectionRemainder.lean) to establish [evenness before expansion](Ternary/PulsatillaDirectionDirection.lean).
+
+[Appendix COB](paper/pulsatillachoose.tex) uses [the filter of eligible voters](Ternary/PulsatillaChooseCast.lean) to establish [two actual witnesses for every subset](Ternary/PulsatillaChooseChoose.lean).
+
+[Appendix COA](paper/pulsatillatoken.tex) uses [the inner face](Ternary/PulsatillaTokenClean.lean) to establish [the directed radius-one face expansion](Ternary/PulsatillaTokenRadius.lean).
+
+[Appendix CNZ](paper/pulsatillafuse.tex) uses [the selected pair count](Ternary/PulsatillaFuseEdges.lean) to establish [identification of all exceptional positions](Ternary/PulsatillaFuseForm.lean).
+
+[Appendix CNY](paper/pulsatillalift.tex) uses [the side-by-side criterion](Ternary/PulsatillaLiftCell.lean) to establish [the product eligibility test](Ternary/PulsatillaLiftVector.lean).
+
+[Appendix CNX](paper/pulsatillamark.tex) uses [the sum of both fares](Ternary/PulsatillaMarkSum.lean) to establish [two units of demand without signs](Ternary/PulsatillaMarkTwo.lean).
+
+[Appendix CNW](paper/pulsatillamap.tex) uses [both parities recorded in one bit](Ternary/PulsatillaMapParity.lean) to establish [the exact sum of the two distances](Ternary/PulsatillaMapMap.lean).
+
+[Appendix CNV](paper/pulsatillaintro.tex) uses [the direct counter](Ternary/PulsatillaIntroState.lean) to establish [unit capacity of the second counter](Ternary/PulsatillaIntroBound.lean).
+
+[Appendix CNU](paper/pulsatillatwin.tex) uses [agreement of the two parities](Ternary/PulsatillaTwinEven.lean) to establish [the paired distance transition](Ternary/PulsatillaTwinPayment.lean).
+
+[Appendix CNT](paper/pulsatillasmall.tex) uses [two disjoint flags](Ternary/PulsatillaSmallRule.lean) to establish [the three transition types](Ternary/PulsatillaSmallEntries.lean).
+
+[Appendix CNS](paper/pulsatillagauge.tex) uses [subadditivity on the list](Ternary/PulsatillaGaugeSum.lean) to establish [a separate lower bound in each orientation](Ternary/PulsatillaGaugeDemand.lean).
+
+[Appendix CNR](paper/pulsatillaodd.tex) uses [cyclic distance](Ternary/PulsatillaOddFare.lean) to establish [its odd, even and vanishing multipliers](Ternary/PulsatillaOddLaws.lean).
+
+[Appendix CNQ](paper/pulsatillaexact.tex) uses [a constant table](Ternary/PulsatillaExactConstant.lean) to establish [the residue of the exact tally](Ternary/PulsatillaExactTally.lean).
+
+[Appendix CNP](paper/pulsatillaproduct.tex) uses [the product of actual side readings](Ternary/PulsatillaProductBox.lean) to establish [the sum over a list with multiplicity](Ternary/PulsatillaProductList.lean).
+
+[Appendix CNO](paper/pulsatillascalar.tex) uses [one scalar rule](Ternary/PulsatillaScalarSide.lean) to establish [homogeneity of the product probe](Ternary/PulsatillaScalarCube.lean).
+
+[Appendix CNN](paper/pulsatillafold.tex) uses [linearity of a line](Ternary/PulsatillaFoldLine.lean) to establish [additivity on the entire grid](Ternary/PulsatillaFoldGrid.lean).
+
+[Appendix CNM](paper/pulsatillatotal.tex) uses [unselected membership](Ternary/PulsatillaTotalRead.lean) to establish [opposite readings of a selected pair](Ternary/PulsatillaTotalAcross.lean).
+
+[Appendix CNL](paper/pulsatillasignal.tex) uses [two cyclic orientations](Ternary/PulsatillaSignalLetter.lean) to establish [the common residue of the letter sums](Ternary/PulsatillaSignalMass.lean).
 
 [Appendix CNK](paper/primulamain.tex) uses [the zero-saving range](Ternary/PrimulaMainBeyond.lean) to establish [the exact minimum at every depth](Ternary/PrimulaMainExact.lean).
 

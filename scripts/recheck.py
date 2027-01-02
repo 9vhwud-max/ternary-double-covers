@@ -1436,6 +1436,1090 @@ def _line_grid():
         return t
     return sheets,score
 
+def pulsatillareserve():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    H=sum(not bad(b) for b in L)
+    assert 2*4+H<=2*len(L) and 32*2*len(L)>=32*2*4+2*6*4
+    print("Appendix COW: an exponential excess for a safe bounded-width reference on explicit sides and binary queries")
+
+
+def pulsatillaprice():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    H=sum(not bad(b) for b in L)
+    assert 32*2*H>=96 and 6*2*H>=16
+    print("Appendix COV: many distinct positions of the occurrence list on explicit sides and binary queries")
+
+
+def pulsatillalifted():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(f(b)<=2*int(not bad(b)) for b in L)
+    print("Appendix COU: capping only the high occurrences on explicit sides and binary queries")
+
+
+def pulsatillascore():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert 4*4*6<=4*8*sum(map(f,L)) and 4*4<6*sum(map(f,L))
+    print("Appendix COT: uniform lower bound at every reference on explicit sides and binary queries")
+
+
+def pulsatillacredit():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert 96+sum(f(b)*((4-2*pair(b))**2+2*pin(b)*(pair(b)+1)) for b in L)==32*sum(map(f,L))
+    print("Appendix COS: a weighted reserve with a stability term on explicit sides and binary queries")
+
+
+def pulsatillagap():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(((4-2*pair(b))**2+2*pin(b)*(pair(b)+1)==0)==(pair(b)==2 and pin(b)==0) for b in rows)
+    print("Appendix COR: rigidity of a saturated price on explicit sides and binary queries")
+
+
+def pulsatillaoffset():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    for b in rows:
+        p=pair(b)
+        assert 2*price(b)+f(b)*((4-2*p)**2+2*pin(b)*(p+1))==32*f(b)
+    print("Appendix COQ: an exact remainder at the cap on explicit sides and binary queries")
+
+
+def pulsatillaupper():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(abs(a-b)**2+2*a*b==a*a+b*b for a,b in product(range(15),repeat=2))
+    print("Appendix COP: distance from the central pair count on explicit sides and binary queries")
+
+
+def pulsatillatally():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert sum(map(price,L))==48
+    print("Appendix COO: a tilted directed incidence inequality on explicit sides and binary queries")
+
+
+def pulsatillaarea():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    for t in range(5): assert sum((t+sum(u))*votes(b,u) for u in bits for b in L)>=4*(2*t+2)
+    print("Appendix CON: the aggregate demand on explicit sides and binary queries")
+
+
+def pulsatillatilt():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(price(b)==2*sum((2+sum(u))*votes(b,u) for u in bits) for b in rows)
+    print("Appendix COM: exact price of the expanded face on explicit sides and binary queries")
+
+
+def pulsatillarisk():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    def J(p,x): return (p+1)*x+2*p
+    assert all(J(p+1,x)==J(p,x)+x+2 for p,x in product(range(6),repeat=2))
+    print("Appendix COL: price of a single new pair on explicit sides and binary queries")
+
+
+def pulsatillahits():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(2*sum((t+sum(u))*votes(b,u,0) for u in bits)==f(b)*(room(b)+2*t) for b,t in product(rows,range(4)))
+    print("Appendix COK: weight on the unexpanded face on explicit sides and binary queries")
+
+
+def pulsatillaseat():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    for b in rows:
+        assert sum((2+sum(u))*votes(b,u,0) for u in bits)<=sum((2+sum(u))*votes(b,u) for u in bits)
+    print("Appendix COJ: the two face tolls on explicit sides and binary queries")
+
+
+def pulsatillabalance():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(sum((2+sum(u))*3*votes(b,u) for u in bits)==3*sum((2+sum(u))*votes(b,u) for u in bits) for b in rows)
+    print("Appendix COI: a scalar rule for the two counters on explicit sides and binary queries")
+
+
+def pulsatillastrict():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all((f(b)==0)==bad(b) for b in rows)
+    print("Appendix COH: upper weight as a product on explicit sides and binary queries")
+
+
+def pulsatillabase():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(not bad(b) for b in rows if votes(b,(0,0)))
+    print("Appendix COG: the high condition read from actual sides on explicit sides and binary queries")
+
+
+def pulsatillamatch():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    def f(b):
+        return 0 if bad(b) else 2**pin(b)
+    def pair(b):
+        return sum(len(S)==2 for S in b)
+    def room(b):
+        return 4-2*pair(b)-pin(b)
+    def price(b):
+        p=pair(b)
+        return f(b)*((p+1)*(4+room(b))+2*p)
+    assert all(room(b)+pin(b)+2*pair(b)==4 and f(b)==sum(votes(b,u,0) for u in bits) for b in rows)
+    print("Appendix COF: two size parameters of one face on explicit sides and binary queries")
+
+
+def pulsatillacut():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert sum((2+sum(u))*(1+u[0]) for u in bits)==5+2*7
+    print("Appendix COE: splitting a toll at the head on explicit sides and binary queries")
+
+
+def pulsatillaquery():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for t in range(6): assert 2*sum(t+sum(u) for u in bits)==4*(2*t+2)
+    print("Appendix COD: a linear price on the selected axes on explicit sides and binary queries")
+
+
+def pulsatilladirection():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(sum(votes(b,u,0) for b in L)%2==0 for u in bits)
+    print("Appendix COC: even multiplicity before expansion on explicit sides and binary queries")
+
+
+def pulsatillachoose():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert min(len([b for b in L if votes(b,u)]) for u in bits)==2
+    print("Appendix COB: a directed boolean double covering at every reference on explicit sides and binary queries")
+
+
+def pulsatillatoken():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(seen(b,u,0)%2==votes(b,u,0) and max(seen(b,u,j)%4 for j in range(2))>0 for b,u in product(rows,bits) if votes(b,u))
+    print("Appendix COA: the directed neighborhood of a face on explicit sides and binary queries")
+
+
+def pulsatillafuse():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(sum(sorted(view(S,i,j)%4 for j in range(2))==[0,2] for S,i in zip(b,u))==sum(i for S,i in zip(b,u) if len(S)==2) for b,u in product(rows,bits) if not bad(b))
+    print("Appendix CNZ: counting exceptional positions on explicit sides and binary queries")
+
+
+def pulsatillalift():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for b,u in product(rows,bits):
+        both=all(any(view(S,i,j)%4 for j in range(2)) for S,i in zip(b,u))
+        assert both==bool(votes(b,u,2))
+    print("Appendix CNY: eligibility of an occurrence on explicit sides and binary queries")
+
+
+def pulsatillamark():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(sum(votes(b,u) for b in L)>=2 for u in bits)
+    print("Appendix CNX: two votes on every query on explicit sides and binary queries")
+
+
+def pulsatillamap():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for b,u in product(rows,bits):
+        assert sum(fare(seen(b,u,j)) for j in range(2))==2*votes(b,u)
+        assert all(seen(b,u,j)%2==votes(b,u,0) for j in range(2))
+    print("Appendix CNW: a box contributes twice its vote on explicit sides and binary queries")
+
+
+def pulsatillaintro():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(votes(b,u,0)<=votes(b,u)<=1 for b,u in product(rows,bits))
+    print("Appendix CNV: two counters with unit capacity on explicit sides and binary queries")
+
+
+def pulsatillatwin():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for a,b in product(range(8),repeat=2):
+        if a%2==b%2:
+            assert fare(4*a)+fare(2*b)==2*(a%2)
+    print("Appendix CNU: one exceptional factor on explicit sides and binary queries")
+
+
+def pulsatillasmall():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for S,u in product(sides,range(2)):
+        a,b=(view(S,u,j)%4 for j in range(2))
+        assert (a,b) in [(0,0),(2,0),(0,2)] or a%2==b%2==1
+    print("Appendix CNT: three possible transitions on explicit sides and binary queries")
+
+
+def pulsatillagauge():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(sum(fare(seen(b,u,j)) for b in L)>=2 for u,j in product(bits,range(2)))
+    print("Appendix CNS: a two-unit demand for each orientation on explicit sides and binary queries")
+
+
+def pulsatillaodd():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(fare(a+b)<=fare(a)+fare(b) and fare(3*a)==fare(a) and fare(2*a)==2*(a%2) for a,b in product(range(12),repeat=2))
+    print("Appendix CNR: a cyclic distance for a signed residue on explicit sides and binary queries")
+
+
+def pulsatillaexact():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    assert all(sum(seen(b,u,j) for b in L)%4==2 for u,j in product(bits,range(2)))
+    print("Appendix CNQ: two modulo four in both orientations on explicit sides and binary queries")
+
+
+def pulsatillaproduct():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    bits=list(product(range(2),repeat=2))
+    rows=list(product(sides,repeat=2))
+    L=list(product(sides[3:],[(0,),(1,2)]))
+    def seen(b,u,j):
+        return view(b[0],u[0],j)*view(b[1],u[1],j)
+    def bad(b):
+        return any(len(S)==2 and 0 not in S for S in b)
+    def pin(b):
+        return sum(S==(0,) for S in b)
+    def votes(b,u,r=1):
+        return int(not bad(b) and all(i or 0 in S for S,i in zip(b,u)) and sum(i for S,i in zip(b,u) if len(S)==2)<=r)
+    for b,u,j in product(rows,bits,range(2)):
+        assert seen(b,u,j)==sum(dot(x,u[0],j)*dot(y,u[1],j) for x,y in product(*b))
+    print("Appendix CNP: product evaluation and repeated boxes on explicit sides and binary queries")
+
+
+def pulsatillascalar():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    assert all(sum(7*dot(c,1,j) for c in trits)==35 for j in range(2))
+    print("Appendix CNO: taking out a scalar on explicit sides and binary queries")
+
+
+def pulsatillafold():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    assert all(view((0,2),u,j)==view((0,),u,j)+view((2,),u,j) for u,j in product(range(2),repeat=2))
+    print("Appendix CNN: a linear probe on the whole grid on explicit sides and binary queries")
+
+
+def pulsatillatotal():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    for S in sides[3:]:
+        assert sorted(view(S,1,j) for j in range(2))==([2,4] if 0 in S else [4,4])
+    print("Appendix CNM: the readings of a pair side on explicit sides and binary queries")
+
+
+def pulsatillasignal():
+    from itertools import product, combinations
+    trits=range(3)
+    def dot(c,x,j):
+        return int(c==0) if not x else 1+2*(c==1+j)
+    def view(S,u,j):
+        return sum(dot(i,u,j) for i in S)
+    def fare(x):
+        return min(x%4,(-x)%4)
+    sides=[(a,) for a in trits]+[tuple(i for i in trits if i!=a) for a in trits]
+    assert all(sum(dot(c,v,j) for c in trits)==1+4*v for v,j in product(range(2),repeat=2))
+    print("Appendix CNL: a signed probe at an arbitrary reference on explicit sides and binary queries")
+
+
 def primulamain():
     from itertools import product, combinations
     def binary(d):
@@ -61488,6 +62572,44 @@ if __name__ == "__main__":
     primulafree()
     primulaequality()
     primulamain()
+    pulsatillasignal()
+    pulsatillatotal()
+    pulsatillafold()
+    pulsatillascalar()
+    pulsatillaproduct()
+    pulsatillaexact()
+    pulsatillaodd()
+    pulsatillagauge()
+    pulsatillasmall()
+    pulsatillatwin()
+    pulsatillaintro()
+    pulsatillamap()
+    pulsatillamark()
+    pulsatillalift()
+    pulsatillafuse()
+    pulsatillatoken()
+    pulsatillachoose()
+    pulsatilladirection()
+    pulsatillaquery()
+    pulsatillacut()
+    pulsatillamatch()
+    pulsatillabase()
+    pulsatillastrict()
+    pulsatillabalance()
+    pulsatillaseat()
+    pulsatillahits()
+    pulsatillarisk()
+    pulsatillatilt()
+    pulsatillaarea()
+    pulsatillatally()
+    pulsatillaupper()
+    pulsatillaoffset()
+    pulsatillagap()
+    pulsatillacredit()
+    pulsatillascore()
+    pulsatillalifted()
+    pulsatillaprice()
+    pulsatillareserve()
     linnet()
     kestrel()
     sora()

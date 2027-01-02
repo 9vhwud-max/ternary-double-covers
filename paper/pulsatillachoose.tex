@@ -1,0 +1,14 @@
+\section{A directed Boolean double covering at every reference}\label{app:pulsatillachoose}
+
+\begin{theorem}\label{thm:pulsatillachoose}
+Fix any reference $e$. To each high occurrence $B$ assign the Boolean face
+\[
+  \{U:N_B\subseteq U,\ U\cap P_B=\varnothing\},
+\]
+where $N_B$ indexes singleton sides missing $e_i$. Expand each face by allowing one extra pair position. The expanded faces cover the entire Boolean cube at least twice.
+\end{theorem}
+\begin{proof}
+On a query $U$, filter the original list by the second counter. As it is zero or one, the filtered length is the sum of the votes. Apply the two-vote bound.
+\end{proof}
+
+The pair positions and the required positions refer to a \emph{single} occurrence. This is a covering, not in general an exact two-fold covering. Multiplicities are retained.

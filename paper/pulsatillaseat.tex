@@ -1,0 +1,12 @@
+\section{The two face tolls}\label{app:pulsatillaseat}
+
+\begin{lemma}\label{lem:pulsatillaseat}
+Let $I_t$ and $O_t$ denote the tolls of the direct and expanded indicators. Write $c_0,c_1$ for the two direct head flags and $t_1$ for the exceptional head flag on selection. With primes denoting tails,
+\[
+ I_t=c_0 I'_t+c_1 I'_{t+1},\qquad
+ O_t=c_0 O'_t+c_1 O'_{t+1}+t_1 I'_{t+1}.
+\]
+\end{lemma}
+\begin{proof}
+Split the query at its first bit. No unselected bit incurs an exception, and a selected exception requires a direct tail.
+\end{proof}

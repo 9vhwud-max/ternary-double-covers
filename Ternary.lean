@@ -2473,10 +2473,86 @@ import Ternary.PrimulaBottomBottom
 import Ternary.PrimulaFreeFree
 import Ternary.PrimulaEqualityFirst
 import Ternary.PrimulaMainExact
+import Ternary.PulsatillaSignalMass
+import Ternary.PulsatillaTotalAcross
+import Ternary.PulsatillaFoldGrid
+import Ternary.PulsatillaScalarCube
+import Ternary.PulsatillaProductList
+import Ternary.PulsatillaExactTally
+import Ternary.PulsatillaOddLaws
+import Ternary.PulsatillaGaugeDemand
+import Ternary.PulsatillaSmallEntries
+import Ternary.PulsatillaTwinPayment
+import Ternary.PulsatillaIntroBound
+import Ternary.PulsatillaMapMap
+import Ternary.PulsatillaMarkTwo
+import Ternary.PulsatillaLiftVector
+import Ternary.PulsatillaFuseForm
+import Ternary.PulsatillaTokenRadius
+import Ternary.PulsatillaChooseChoose
+import Ternary.PulsatillaDirectionDirection
+import Ternary.PulsatillaQueryAverage
+import Ternary.PulsatillaCutSplit
+import Ternary.PulsatillaMatchRoom
+import Ternary.PulsatillaBaseBoundary
+import Ternary.PulsatillaStrictZero
+import Ternary.PulsatillaBalanceScale
+import Ternary.PulsatillaSeatOuter
+import Ternary.PulsatillaHitsToll
+import Ternary.PulsatillaRiskPair
+import Ternary.PulsatillaTiltExact
+import Ternary.PulsatillaAreaFloor
+import Ternary.PulsatillaTallyWeighted
+import Ternary.PulsatillaUpperClose
+import Ternary.PulsatillaOffsetOffset
+import Ternary.PulsatillaGapWidth
+import Ternary.PulsatillaCreditMoment
+import Ternary.PulsatillaScoreUniform
+import Ternary.PulsatillaLiftedCompare
+import Ternary.PulsatillaPriceCount
+import Ternary.PulsatillaReserveSurplus
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PulsatillaReserve.surplus`: an exponential excess for a safe bounded-width reference on explicit sides and binary queries
+* `Ternary.PulsatillaPrice.count`: many distinct positions of the occurrence list on explicit sides and binary queries
+* `Ternary.PulsatillaLifted.compare`: capping only the high occurrences on explicit sides and binary queries
+* `Ternary.PulsatillaScore.uniform`: uniform lower bound at every reference on explicit sides and binary queries
+* `Ternary.PulsatillaCredit.moment`: a weighted reserve with a stability term on explicit sides and binary queries
+* `Ternary.PulsatillaGap.fixed_loss`: rigidity of a saturated price on explicit sides and binary queries
+* `Ternary.PulsatillaOffset.offset`: an exact remainder at the cap on explicit sides and binary queries
+* `Ternary.PulsatillaUpper.close`: distance from the central pair count on explicit sides and binary queries
+* `Ternary.PulsatillaTally.weighted`: a tilted directed incidence inequality on explicit sides and binary queries
+* `Ternary.PulsatillaArea.floor`: the aggregate demand on explicit sides and binary queries
+* `Ternary.PulsatillaTilt.exact_price`: exact price of the expanded face on explicit sides and binary queries
+* `Ternary.PulsatillaRisk.pair`: price of a single new pair on explicit sides and binary queries
+* `Ternary.PulsatillaHits.exact_inside`: weight on the unexpanded face on explicit sides and binary queries
+* `Ternary.PulsatillaSeat.near`: the two face tolls on explicit sides and binary queries
+* `Ternary.PulsatillaBalance.scale`: a scalar rule for the two counters on explicit sides and binary queries
+* `Ternary.PulsatillaStrict.zero`: upper weight as a product on explicit sides and binary queries
+* `Ternary.PulsatillaBase.boundary`: the high condition read from actual sides on explicit sides and binary queries
+* `Ternary.PulsatillaMatch.dimension`: two size parameters of one face on explicit sides and binary queries
+* `Ternary.PulsatillaCut.split`: splitting a toll at the head on explicit sides and binary queries
+* `Ternary.PulsatillaQuery.average`: a linear price on the selected axes on explicit sides and binary queries
+* `Ternary.PulsatillaDirection.direction`: even multiplicity before expansion on explicit sides and binary queries
+* `Ternary.PulsatillaChoose.choose`: a directed boolean double covering at every reference on explicit sides and binary queries
+* `Ternary.PulsatillaToken.radius`: the directed neighborhood of a face on explicit sides and binary queries
+* `Ternary.PulsatillaFuse.form`: counting exceptional positions on explicit sides and binary queries
+* `Ternary.PulsatillaLift.vector`: eligibility of an occurrence on explicit sides and binary queries
+* `Ternary.PulsatillaMark.two`: two votes on every query on explicit sides and binary queries
+* `Ternary.PulsatillaMap.paired`: a box contributes twice its vote on explicit sides and binary queries
+* `Ternary.PulsatillaIntro.bound`: two counters with unit capacity on explicit sides and binary queries
+* `Ternary.PulsatillaTwin.payment`: one exceptional factor on explicit sides and binary queries
+* `Ternary.PulsatillaSmall.entries`: three possible transitions on explicit sides and binary queries
+* `Ternary.PulsatillaGauge.demand`: a two-unit demand for each orientation on explicit sides and binary queries
+* `Ternary.PulsatillaOdd.laws`: a cyclic distance for a signed residue on explicit sides and binary queries
+* `Ternary.PulsatillaExact.tally_mod`: two modulo four in both orientations on explicit sides and binary queries
+* `Ternary.PulsatillaProduct.combine`: product evaluation and repeated boxes on explicit sides and binary queries
+* `Ternary.PulsatillaScalar.cube`: taking out a scalar on explicit sides and binary queries
+* `Ternary.PulsatillaFold.grid`: a linear probe on the whole grid on explicit sides and binary queries
+* `Ternary.PulsatillaTotal.fixed`: the readings of a pair side on explicit sides and binary queries
+* `Ternary.PulsatillaSignal.mass`: a signed probe at an arbitrary reference on explicit sides and binary queries
 * `Ternary.PrimulaMain.exact_minimum`: exact minimum in the synchronized problem by direct word enumeration
 * `Ternary.PrimulaEquality.first_level`: two exact constants by direct word enumeration
 * `Ternary.PrimulaFree.free`: removing universal tests in the examples by direct word enumeration
