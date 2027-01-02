@@ -1436,6 +1436,365 @@ def _line_grid():
         return t
     return sheets,score
 
+def kolkwitziafixed():
+    from itertools import product, combinations
+    T=4718629
+    for J,V,M in product(range(1,8),repeat=3):
+        d=(2*J*T+V-1)//V
+        H=(V*d*M-J*T*M+4096*J*d-1)//(4096*J*d)
+        assert V*M<=8192*J*H
+    print("Appendix BXJ: the isolation step in length units")
+
+
+def kolkwitziaindex():
+    from itertools import product, combinations
+    for v in product(range(0,9,2),repeat=4):
+        H=sum(x>=8 for x in v)
+        if max(v)<=6: assert H==0
+        assert 8*H<=sum(v)
+    print("Appendix BXI: the six-mark subcase and threshold")
+
+
+def kolkwitziatailwind():
+    from itertools import product, combinations
+    T=4718629
+    for d,m,u in product(range(1,9),range(1,6),range(4)):
+        M=m*2**d
+        for n in range(1,d+1):
+            H=min(4**d,u*M//n)
+            assert n*(T*M+4096*d*H)<=(T+4096*u)*d*M
+    print("Appendix BXH: the eight-mark budget at every small scale")
+
+
+def kolkwitziademand():
+    from itertools import product, combinations
+    assert 6**2+3*6*8**6+1==4718629
+    assert 4**6==4096 and 4*(2**3-2)==24
+    assert 3*1610==4830
+    print("Appendix BXG: the constants in the six-coordinate estimate")
+
+
+def kolkwitziasupply():
+    from itertools import product, combinations
+    for n,d,m,p in product(range(6),range(1,7),range(1,6),range(1,5)):
+        assert n*(5*4**d)**p==2**(d*p)*n*(5*2**d)**p
+        assert (24*d*2**d*m)**p==2**(d*p)*(24*d*m)**p
+    print("Appendix BXF: cancellation preserving the dimension")
+
+
+def kolkwitziaarray():
+    from itertools import product, combinations
+    for d,M,u in product(range(1,15),range(1,12),range(5)):
+        for n in range(1,d+1):
+            H=u*M//n
+            assert n*(389*M+16*d*H)<=(389+16*u)*d*M
+    print("Appendix BXE: interpolation of the tail scale")
+
+
+def kolkwitziaforce():
+    from itertools import product, combinations
+    for V,d,M,B,J in product(range(1,6),repeat=5):
+        if 2*J*B>V*d: continue
+        H=max(0,(V*d*M-J*B*M+16*J*d-1)//(16*J*d))
+        assert V*M<=2*J*16*H
+    print("Appendix BXD: absorbing the fixed term")
+
+
+def kolkwitziaready():
+    from itertools import product, combinations
+    for d,a in product(range(1,15),range(15)):
+        m=a*2**d//d
+        assert d*2**d*m<=a*4**d
+    print("Appendix BXC: normalization of the length condition")
+
+
+def kolkwitziatower():
+    from itertools import product, combinations
+    for a in product((0,2,4,6),repeat=5):
+        assert sum(i>=8 for i in a)==0
+    print("Appendix BXB: the strict eight-mark threshold")
+
+
+def kolkwitziarank():
+    from itertools import product, combinations
+    for d,m,u in product(range(1,6),range(1,6),range(5)):
+        M=m*2**d; H=u*M//d
+        assert 389*M+16*d*H<=(389+16*u)*M
+    print("Appendix BXA: removing a common mass factor")
+
+
+def kolkwitziacube():
+    from itertools import product, combinations
+    for W,M,p in product(range(1,12),range(1,12),range(1,5)):
+        if W<=M: assert M*(5*W)**p<=(5*M)**p*W
+    print("Appendix BWZ: the large-tail branch")
+
+
+def kolkwitziagrowth():
+    from itertools import product, combinations
+    for a in product(range(4),repeat=5):
+        M=sum(x>0 for x in a)+1
+        for q in (1,2,4):
+            assert M*sum(a)**q<=M**q*sum(x**q for x in a)
+    print("Appendix BWY: moments on a support charged to positive mass")
+
+
+def kolkwitziaamount():
+    from itertools import product, combinations
+    for d,r,m in product(range(1,6),range(1,5),range(1,6)):
+        s=2*r; M=m*2**d; H=min(4**d,M//2**r)
+        B=s*s+3*s*8**s+1
+        assert d*(d**s*(B*M+4**s*d*H)//d)<=d**s*(B*M+4**s*d*H)
+    print("Appendix BWX: integer cancellation in the array payment")
+
+
+def kolkwitziaexponent():
+    from itertools import product, combinations
+    old=3*34*(2**34+1)
+    new=3*2*5*(16*10+1)
+    assert new==4830 and old==1752346656870
+    assert 362804690*new<old<362804691*new
+    print("Appendix BWW: the change in moment order")
+
+
+def kolkwitziablend():
+    from itertools import product, combinations
+    for c in range(1,8):
+        for k in range(3):
+            q=c**(2*k)+1
+            assert q>=2 and q*(q-1)//2>0
+    print("Appendix BWV: positivity of the earlier width factors")
+
+
+def kolkwitziavolume():
+    from itertools import product, combinations
+    from math import comb
+    q,t=161,5
+    assert comb(q,2)*comb(t,2)==128800
+    assert 2*t*q*q+2*q*comb(t,2)==262430
+    assert 2**(q*q*10)*2**(q*20)==2**262430
+    print("Appendix BWU: exact factor and exponent in the binary coefficient")
+
+
+def kolkwitziaproportion():
+    from itertools import product, combinations
+    for c in range(1,6):
+        t=c*c+1; b=t*(t-1)//2; q=b*c**4+1
+        assert t>c*c and q>b*c**4 and q>=2
+        assert q*t*(t-1)==q*2*b
+    print("Appendix BWT: admissible widths and table exponents")
+
+
+def kolkwitziauniform():
+    from itertools import product, combinations
+    for a in product(range(4),repeat=6):
+        m=max(a.count(i) for i in range(4))
+        assert len(a)**4<=4**4*m**4
+    print("Appendix BWS: the cost of a largest table class")
+
+
+def kolkwitziacash():
+    from itertools import product, combinations
+    for D,q in product(range(1,5),range(1,5)):
+        for a in product(range(D+1),repeat=D):
+            V=sum(x**q for x in a)
+            assert D*sum(a)**q<=D**q*V
+    print("Appendix BWR: first-letter moments on small relations")
+
+
+def kolkwitziadual():
+    from itertools import product, combinations
+    for a in product(range(4),repeat=5):
+        for n in range(1,5):
+            assert len(a)*sum(a)**n<=len(a)**n*sum(x**n for x in a)
+    print("Appendix BWQ: power means on nonuniform fibres")
+
+
+def kolkwitziapaid():
+    from itertools import product, combinations
+    for D,q in product(range(1,4),range(5)):
+        X=range(D)
+        f=lambda i,j,z,w:(2*i+3*j+z*w)%7
+        a=sum(f(i,j,z,w) for x in product(X,repeat=q) for i,j in combinations(x,2) for z,w in product(X,repeat=2))
+        assert D**2*a==q*(q-1)//2*D**q*sum(f(*p) for p in product(X,repeat=4))
+    print("Appendix BWP: sampling two positions against a general payoff")
+
+
+def kolkwitziatail():
+    from itertools import product, combinations
+    for a in product(range(3),repeat=5):
+        for y in ((0,2,1),(1,1,2,0)):
+            f=lambda i,j,z,w:(i+2*j+z+w)%3
+            p=sum(f(i,j,z,w) for z,w in product(a,repeat=2) for i,j in combinations(y,2))
+            assert p==sum(f(i,j,z,w) for i,j in combinations(y,2) for z in a for w in a)
+    print("Appendix BWO: the last pair as a free binary row")
+
+
+def kolkwitziapair():
+    from itertools import product, combinations
+    for t in range(2,9):
+        for c in range(1,5):
+            b=t*(t-1)//2
+            q=b*c**4+1
+            loads=[0]*b
+            for i in range(q): loads[(i*i+7*i+5)%b]+=1
+            assert max(loads)>c**4
+    print("Appendix BWN: the last unit beyond the signature budget")
+
+
+def kolkwitziacharge():
+    from itertools import product, combinations
+    for p in product(range(4),repeat=5):
+        s=[[(a+j*i)%4 for i,a in enumerate(p)] for j in range(7)]
+        assert sum(sum(a==b for a,b in combinations(y,2)) for y in s)>=7
+    print("Appendix BWM: head-dependent choices of matching pairs")
+
+
+def kolkwitziabound():
+    from itertools import product, combinations
+    for t in range(2,9):
+        for q in (7,15,16,21,161):
+            a=[(i*j+5*i+8)%(q+1) for i,j in combinations(range(t),2)]
+            assert sum(a)<=len(a)*16+q*sum(x>16 for x in a)
+    print("Appendix BWL: adding the allowances over a middle row")
+
+
+def kolkwitziasum():
+    from itertools import product, combinations
+    for s in product(range(4),repeat=6):
+        for cap in range(1,5):
+            good=[i for i in s if i<cap]
+            paid=sum(a==b for a,b in combinations(good,2))
+            assert len(good)<=cap+len(s)*paid
+    print("Appendix BWK: allowance before a paid head pair")
+
+
+def kolkwitziaselect():
+    from itertools import product, combinations
+    for A in product(range(2),repeat=6):
+        u=[i for i in range(3) if A[i]==A[i+3]]
+        assert tuple(A[i] for i in u)==tuple(A[i+3] for i in u)
+    print("Appendix BWJ: componentwise agreement of selected labels")
+
+
+def kolkwitziasubset():
+    from itertools import product, combinations
+    for x in product(range(4),repeat=4):
+        s=lambda y:sum((a+2*b)%5 for a,b in combinations(y,2))
+        assert s([i for i in x if i%2])<=s(x)
+    print("Appendix BWI: forward sums after deleting positions")
+
+
+def kolkwitziabridge():
+    from itertools import product, combinations
+    for y in product(range(3),repeat=4):
+        p=list(combinations(y,2))
+        assert sum(3+2*(a+b) for a,b in p)==18+2*sum(a+b for a,b in p)
+        assert sum(sum((a+b+z)%2 for a,b in p) for z in range(2))==len(p)
+    print("Appendix BWH: pair sums on repeated positions")
+
+
+def kolkwitzialayer():
+    from itertools import product, combinations
+    for m,q in product(range(8),range(7)):
+        tables=[[(a+z*z)%4 for z in range(m)] for a in range(q)]
+        s=sum(1 for g in tables for z,w in product(range(m),repeat=2) if g[z]==g[w])
+        assert q*m*m<=4*s
+    print("Appendix BWG: separate head collisions")
+
+
+def kolkwitziarecord():
+    from itertools import product, combinations
+    for V in product(range(2),repeat=4):
+        f=lambda a,i,j:(a+i+2*j)%5
+        p=lambda g:sum(V[i]*V[j]*g(i,j) for i,j in product(range(4),repeat=2))
+        assert sum(p(lambda i,j:f(a,i,j)) for a in range(3))==p(lambda i,j:sum(f(a,i,j) for a in range(3)))
+        assert p(lambda i,j:i+j)<=48
+    print("Appendix BWF: linearity on eligible pairs")
+
+
+def kolkwitziaentry():
+    from itertools import product, combinations
+    for g in product(range(4),repeat=5):
+        assert any(g[i]==g[j] for i,j in combinations(range(5),2))
+    print("Appendix BWE: the middle threshold with four signatures")
+
+
+def kolkwitziawinner():
+    from itertools import product, combinations
+    for R in product(range(2),repeat=6):
+        for y in product(range(2),repeat=3):
+            V=[all(R[a*3+z] for a in y) for z in range(3)]
+            assert sum(V)==len(set.intersection(*[{z for z in range(3) if R[a*3+z]} for a in y]))
+    print("Appendix BWD: intersections of the last-letter fibres")
+
+
+def kolkwitziacommon():
+    from itertools import product, combinations
+    for z,w in product(range(4),repeat=2):
+        for a in [z,w]:
+            assert len({s for s in (z,w) if a!=s})<=1
+    print("Appendix BWC: coincident last-row values")
+
+
+def kolkwitziaequal():
+    from itertools import product, combinations
+    for V in product(range(2),repeat=4):
+        for g in product(range(4),repeat=4):
+            h=sum(V[i]*V[j]*(g[i]==g[j]) for i,j in product(range(4),repeat=2))
+            assert sum(V)**2<=4*h
+    print("Appendix BWB: collisions inside every subset")
+
+
+def kolkwitziasquare():
+    from itertools import product, combinations
+    for g in product(range(3),repeat=4):
+        for w in product(range(3),repeat=4):
+            b=sum(w[i]*w[j] for i,j in product(range(4),repeat=2) if g[i]==g[j])
+            assert sum(w)**2<=len(set(g))*b
+    print("Appendix BWA: collision counts with zero weights")
+
+
+def kolkwitziascore():
+    from itertools import product, combinations
+    for g in product(range(3),repeat=5):
+        w=[1,0,2,3,1]
+        B=[sum(a for a,v in zip(w,g) if v==i) for i in range(3)]
+        assert sum(B)==sum(w)
+        assert sum(a*a for a in B)==sum(a*B[v] for a,v in zip(w,g))
+    print("Appendix BVZ: weighted colour classes")
+
+
+def kolkwitziapalette():
+    from itertools import product, combinations
+    for p in product(range(3),repeat=5):
+        u=list(dict.fromkeys(p))
+        assert len(u)<=len(p) and set(u)==set(p)
+        for a in range(4):
+            assert sum((a==i)*(i+2) for i in u)==(a in u)*(a+2)
+    print("Appendix BVY: selection from palettes with repetitions")
+
+
+def kolkwitzialookup():
+    from itertools import product, combinations
+    for y in product(range(3),repeat=4):
+        for z,w in product(range(3),repeat=2):
+            def key(z):
+                return [(y[i]*z+y[j])%2 for i,j in product(range(4),repeat=2) if i!=j]
+            if key(z)==key(w):
+                assert all(a==b or (a*z+b)%2==(a*w+b)%2 for a,b in product(y,repeat=2))
+    print("Appendix BVX: table agreement at distinct values")
+
+
+def kolkwitziaarrows():
+    from itertools import product, combinations
+    for y in product(range(3),repeat=5):
+        a=[(y[i],y[j]) for i,j in product(range(5),repeat=2) if i!=j]
+        assert len(a)==20
+        assert all(i==j or (i,j) in a for i,j in product(y,repeat=2))
+    print("Appendix BVW: ordered pairs with repeated letters")
+
+
 def jasmineglobal():
     from itertools import product, combinations
     for i,q in product(range(10),range(2,22)):
@@ -51976,6 +52335,46 @@ if __name__ == "__main__":
     jasminemargin()
     jasminetransfer()
     jasmineglobal()
+    kolkwitziaarrows()
+    kolkwitzialookup()
+    kolkwitziapalette()
+    kolkwitziascore()
+    kolkwitziasquare()
+    kolkwitziaequal()
+    kolkwitziacommon()
+    kolkwitziawinner()
+    kolkwitziaentry()
+    kolkwitziarecord()
+    kolkwitzialayer()
+    kolkwitziabridge()
+    kolkwitziasubset()
+    kolkwitziaselect()
+    kolkwitziasum()
+    kolkwitziabound()
+    kolkwitziacharge()
+    kolkwitziapair()
+    kolkwitziatail()
+    kolkwitziapaid()
+    kolkwitziadual()
+    kolkwitziacash()
+    kolkwitziauniform()
+    kolkwitziaproportion()
+    kolkwitziavolume()
+    kolkwitziablend()
+    kolkwitziaexponent()
+    kolkwitziaamount()
+    kolkwitziagrowth()
+    kolkwitziacube()
+    kolkwitziarank()
+    kolkwitziatower()
+    kolkwitziaready()
+    kolkwitziaforce()
+    kolkwitziaarray()
+    kolkwitziasupply()
+    kolkwitziademand()
+    kolkwitziatailwind()
+    kolkwitziaindex()
+    kolkwitziafixed()
     linnet()
     kestrel()
     sora()

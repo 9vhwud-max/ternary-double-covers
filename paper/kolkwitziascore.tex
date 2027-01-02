@@ -1,0 +1,16 @@
+\section{Two evaluations of a colour sum}\label{app:kolkwitziascore}
+
+\begin{lemma}\label{lem:kolkwitziascore}
+Let $U$ be a repetition-free palette containing all values
+of $g$ on $X$, and put
+$B_u=\sum_{z\in X}[g(z)=u]w_z$. Then
+\[
+ \sum_{u\in U}h(u)B_u=\sum_{z\in X}w_z h(g(z)).
+\]
+In particular the buckets preserve total mass and
+$\sum_u B_u^2=\sum_z w_z B_{g(z)}$.
+\end{lemma}
+\begin{proof}
+Interchange the two sums and apply the point selection
+identity. Use $h=1$ and then $h(u)=B_u$.
+\end{proof}

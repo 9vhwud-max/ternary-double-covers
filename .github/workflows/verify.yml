@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19403
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19474
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4174,8 +4174,24 @@ jobs:
           grep -Fxq "'Ternary.JasmineBound.limit' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.JasmineProduct.monotone' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.JasmineTilt.cancel' depends on axioms: [propext, Classical.choice]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23556
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23556
+          grep -Fxq "'Ternary.KolkwitziaArray.divide_scale' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaArray.scale' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaArrows.member' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaCharge.project_table' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaCommon.last_ok' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaCommon.last_path' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaDemand.entries' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaDemand.terms' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaExponent.gain' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaLookup.apply_letter' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaRank.divide' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaSelect.bundle_ok' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaSelect.inherit_fixed' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaSupply.remove' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaVolume.expense_formula' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.KolkwitziaWinner.last_same' depends on axioms: [propext, Quot.sound]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23643
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23643
 
   independent-checks:
     runs-on: ubuntu-latest

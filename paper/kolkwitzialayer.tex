@@ -1,0 +1,22 @@
+\section{A comparison with separate head tables}\label{app:kolkwitzialayer}
+
+\begin{lemma}\label{lem:kolkwitzialayer}
+Let $J_g(z,w)$ count successful middle pairs $j<l$,
+that is, all pairs giving an aligned two-row array.
+Write $g_a(s,i)=f(a::s,i)$.
+For any word $x$ of length $q$ and $t>c^2$,
+\[
+ m_y^2\le\rho(c,t)\langle J_g\rangle_{V_y},\qquad
+ q m_y^2\le\rho(c,t)
+ \left\langle\sum_{a\in x} J_{g_a}\right\rangle_{V_y}.
+\]
+\end{lemma}
+\begin{proof}
+Each eligible table collision buys at least one aligned
+pair. Use monotonicity in the collision bound, then sum the
+result over the $q$ leading positions.
+\end{proof}
+
+The separate estimate multiplies even the signature
+allowance by $\rho$. Below we instead choose a common
+collision before counting the successful heads.

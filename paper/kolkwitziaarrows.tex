@@ -1,0 +1,32 @@
+\section{A shared table for three binary rows}\label{app:kolkwitziaarrows}
+
+We return to aligned binary arrays. Recall that $X$ is
+a finite list of length $D>0$, that $P$ is a relation on
+words, and that $f(s,i)$ takes values in a palette $C$ of
+size $c$. An array $A$ of two-entry rows is aligned if
+every transversal belongs to $P$ and, for each letter $i$
+of $A$, the label $f(s,i)$ is constant on transversals $s$
+omitting $i$. Write $m_k(P)$ for the number of accepted
+$k$-words and $G_k(P,f)$ for the number of aligned arrays
+of $k$ rows. All draws are with replacement.
+
+The earlier recursion expands the palette when it exposes
+a leading word. Instead we record all its labels at once
+but ask for a collision only on the last row. The middle
+pair may depend on the leading position. In the binary
+case this reduces the three-row exponent from
+$584115552290$ to $1610$ (Theorem~\ref{thm:kolkwitziaproportion}).
+For the application to exact double covers see
+Theorem~\ref{thm:kolkwitziatailwind}.
+
+\begin{lemma}\label{lem:kolkwitziaarrows}
+For a word $y$ of length $t$, list all ordered pairs of
+distinct positions, retaining their values. There are
+$2b(t)$ entries, where $b(t)=\binom t2$. Every pair of
+distinct values occurring in $y$ occurs in this list.
+\end{lemma}
+\begin{proof}
+Prepend both directions from the first position to
+each remaining position. The remaining list is the
+one for the suffix. Use $b(t+1)=t+b(t)$.
+\end{proof}

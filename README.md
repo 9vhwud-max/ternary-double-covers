@@ -202,6 +202,166 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
 
+## 反线性尺度的八标记窗下界（[附录 BXJ](paper/kolkwitziafixed.tex)）
+
+用[归一化六坐标界](Ternary/KolkwitziaFixedAmount.lean)证明[高窗数的强制下界](Ternary/KolkwitziaFixedDemand.lean)。
+
+## 六标记限制下的幂次改进（[附录 BXI](paper/kolkwitziaindex.tex)）
+
+用[八标记尾部的全尺度估计](Ternary/KolkwitziaIndexRelative.lean)证明[每窗至多六标记的推论](Ternary/KolkwitziaIndexSix.lean)。
+
+## 幂次为 4830 的尾部不等式（[附录 BXH](paper/kolkwitziatailwind.tex)）
+
+用[八标记尾部的无条件预算](Ternary/KolkwitziaTailwindAll.lean)证明[变尺度盒数估计](Ternary/KolkwitziaTailwindThin.lean)。
+
+## 六坐标短缺界（[附录 BXG](paper/kolkwitziademand.tex)）
+
+用[六坐标费用常数](Ternary/KolkwitziaDemandTerms.lean)证明[显式短缺不等式](Ternary/KolkwitziaDemandRaw.lean)。
+
+## 中间尺度的盒数估计（[附录 BXF](paper/kolkwitziasupply.tex)）
+
+用[任意前因子时的指数消除](Ternary/KolkwitziaSupplyRemove.lean)证明[实际盒数插值](Ternary/KolkwitziaSupplyIntermediate.lean)。
+
+## 保留中间尺度（[附录 BXE](paper/kolkwitziaarray.tex)）
+
+用[中间尺度费用](Ternary/KolkwitziaArrayScale.lean)证明[无需取整的消元](Ternary/KolkwitziaArrayDivide.lean)。
+
+## 高重数窗口数量的下界（[附录 BXD](paper/kolkwitziaforce.tex)）
+
+用[标记量估计](Ternary/KolkwitziaForceMass.lean)证明[按实际盒数计的高窗下界](Ternary/KolkwitziaForceLength.lean)。
+
+## 反线性长度的归一化（[附录 BXC](paper/kolkwitziaready.tex)）
+
+用[盒数归一化](Ternary/KolkwitziaReadyNormalize.lean)证明[反线性尺度下的阵列费用](Ternary/KolkwitziaReadyBase.lean)。
+
+## 重数上限的直接推论（[附录 BXB](paper/kolkwitziatower.tex)）
+
+用[高重数窗口为零](Ternary/KolkwitziaTowerEmpty.lean)证明[无尾部估计](Ternary/KolkwitziaTowerCap.lean)。
+
+## 相对尾界下的费用（[附录 BXA](paper/kolkwitziarank.tex)）
+
+用[约去标记总量](Ternary/KolkwitziaRankDivide.lean)证明[实际盒数不等式](Ternary/KolkwitziaRankExact.lean)。
+
+## 二色规则的无条件迁移（[附录 BWZ](paper/kolkwitziacube.tex)）
+
+用[正系数预留](Ternary/KolkwitziaCubeReserve.lean)证明[无条件迁移界](Ternary/KolkwitziaCubeUniform.lean)。
+
+## 从票据支撑到短缺幂次（[附录 BWY](paper/kolkwitziagrowth.tex)）
+
+用[有支撑的票据矩](Ternary/KolkwitziaGrowthSupport.lean)证明[短缺幂次不等式](Ternary/KolkwitziaGrowthGap.lean)。
+
+## 在切换目标窗上应用规则（[附录 BWX](paper/kolkwitziaamount.tex)）
+
+用[逐窗应用二色规则](Ternary/KolkwitziaAmountVolume.lean)证明[实际阵列费用](Ternary/KolkwitziaAmountPayment.lean)。
+
+## 三行二色规则（[附录 BWW](paper/kolkwitziaexponent.tex)）
+
+用[二色抽样宽度条件](Ternary/KolkwitziaExponentBinary.lean)证明[改进后的矩阶数](Ternary/KolkwitziaExponentGain.lean)。
+
+## 二色估计的通用接口（[附录 BWV](paper/kolkwitziablend.tex)）
+
+用[二色规则定义](Ternary/KolkwitziaBlendRule.lean)证明[原递归的规则实例](Ternary/KolkwitziaBlendClassic.lean)。
+
+## 二色常数的精确分解（[附录 BWU](paper/kolkwitziavolume.tex)）
+
+用[色数幂次公式](Ternary/KolkwitziaVolumeTable.lean)证明[二色精确系数](Ternary/KolkwitziaVolumeExact.lean)。
+
+## 三行超饱和不等式（[附录 BWT](paper/kolkwitziaproportion.tex)）
+
+用[三行超饱和估计](Ternary/KolkwitziaProportionThree.lean)证明[系数正性](Ternary/KolkwitziaProportionPositive.lean)。
+
+## 固定首行的费用（[附录 BWS](paper/kolkwitziauniform.tex)）
+
+用[两行估计](Ternary/KolkwitziaUniformTwo.lean)证明[冻结首行的代价](Ternary/KolkwitziaUniformPrefix.lean)。
+
+## 保留收益函数的添行引理（[附录 BWR](paper/kolkwitziacash.tex)）
+
+用[通用添行引理](Ternary/KolkwitziaCashLift.lean)证明[末对给出的输入](Ternary/KolkwitziaCashLast.lean)。
+
+## 逐词纤维估计的平均化（[附录 BWQ](paper/kolkwitziadual.tex)）
+
+用[纤维矩估计](Ternary/KolkwitziaDualAverage.lean)证明[消去抽样词总数](Ternary/KolkwitziaDualCancel.lean)。
+
+## 任意收益的配对抽样（[附录 BWP](paper/kolkwitziapaid.tex)）
+
+用[首行展开](Ternary/KolkwitziaPaidFirst.lean)证明[正向抽样精确因子](Ternary/KolkwitziaPaidCount.lean)。
+
+## 末行的逐词估计（[附录 BWO](paper/kolkwitziatail.tex)）
+
+用[末行平方界](Ternary/KolkwitziaTailPoint.lean)证明[无限制二元行表示](Ternary/KolkwitziaTailRow.lean)。
+
+## 共同记录不再放大抽样宽度（[附录 BWN](paper/kolkwitziapair.tex)）
+
+用[严格签名门槛](Ternary/KolkwitziaPairSurplus.lean)证明[共同碰撞的补偿](Ternary/KolkwitziaPairShared.lean)。
+
+## 所有首位共享一次碰撞（[附录 BWM](paper/kolkwitziacharge.tex)）
+
+用[共同表投影](Ternary/KolkwitziaChargeProject.lean)证明[每个首位均有中行对](Ternary/KolkwitziaChargeEach.lean)。
+
+## 四个位置的联合费用（[附录 BWL](paper/kolkwitziabound.tex)）
+
+用[四位置签名预算](Ternary/KolkwitziaBoundPairs.lean)证明[中行对总预算](Ternary/KolkwitziaBoundMiddle.lean)。
+
+## 成功首位的签名上界（[附录 BWK](paper/kolkwitziasum.tex)）
+
+用[筛后签名碰撞](Ternary/KolkwitziaSumShort.lean)证明[含配对项的上界](Ternary/KolkwitziaSumCap.lean)。
+
+## 把筛选后的标签重新组合（[附录 BWJ](paper/kolkwitziaselect.tex)）
+
+用[固定性继承](Ternary/KolkwitziaSelectFixed.lean)证明[筛后向量一致性](Ternary/KolkwitziaSelectBundle.lean)。
+
+## 筛选首行位置（[附录 BWI](paper/kolkwitziasubset.tex)）
+
+用[筛选长度和总和](Ternary/KolkwitziaSubsetFilter.lean)证明[筛后对费用单调性](Ternary/KolkwitziaSubsetForward.lean)。
+
+## 按位置对计费（[附录 BWH](paper/kolkwitziabridge.tex)）
+
+用[正向对求和换序](Ternary/KolkwitziaBridgeExchange.lean)证明[仿射成本界](Ternary/KolkwitziaBridgeCount.lean)。
+
+## 逐首位计数的对照界（[附录 BWG](paper/kolkwitzialayer.tex)）
+
+用[单首位碰撞估计](Ternary/KolkwitziaLayerSingle.lean)证明[全部首位的总费用](Ternary/KolkwitziaLayerHeads.lean)。
+
+## 受限求和的线性（[附录 BWF](paper/kolkwitziarecord.tex)）
+
+用[受限单调性与可加性](Ternary/KolkwitziaRecordRestrict.lean)证明[换序和放宽限制](Ternary/KolkwitziaRecordWhole.lean)。
+
+## 两个标签换取一对中行位置（[附录 BWE](paper/kolkwitziaentry.tex)）
+
+用[同记录重建](Ternary/KolkwitziaEntryMatch.lean)证明[可收费的中行位置对](Ternary/KolkwitziaEntryPay.lean)。
+
+## 共同可行的末行字母（[附录 BWD](paper/kolkwitziawinner.tex)）
+
+用[共同可行字母计数](Ternary/KolkwitziaWinnerSupport.lean)证明[沿末行的标签一致性](Ternary/KolkwitziaWinnerAgreement.lean)。
+
+## 末行的自动一致性（[附录 BWC](paper/kolkwitziacommon.tex)）
+
+用[末行路径刻画](Ternary/KolkwitziaCommonPaths.lean)证明[自动满足的避点一致性](Ternary/KolkwitziaCommonOmission.lean)。
+
+## 限制末行的两个字母（[附录 BWB](paper/kolkwitziaequal.tex)）
+
+用[受限末行对计数](Ternary/KolkwitziaEqualPairs.lean)证明[合格字母中的同表对下界](Ternary/KolkwitziaEqualShared.lean)。
+
+## 同色碰撞计数（[附录 BWA](paper/kolkwitziasquare.tex)）
+
+用[二阶矩不等式](Ternary/KolkwitziaSquareMean.lean)证明[带权同色对下界](Ternary/KolkwitziaSquareColour.lean)。
+
+## 色类的两种加权计数（[附录 BVZ](paper/kolkwitziascore.tex)）
+
+用[带权分桶](Ternary/KolkwitziaScoreBucket.lean)证明[总量与平方和公式](Ternary/KolkwitziaScoreProfile.lean)。
+
+## 色表去重（[附录 BVY](paper/kolkwitziapalette.tex)）
+
+用[无重复色表](Ternary/KolkwitziaPaletteDistill.lean)证明[单点筛选恒等式](Ternary/KolkwitziaPalettePoint.lean)。
+
+## 读取中行标签表（[附录 BVX](paper/kolkwitzialookup.tex)）
+
+用[中行记录](Ternary/KolkwitziaLookupTable.lean)证明[逐项一致性](Ternary/KolkwitziaLookupApply.lean)。
+
+## 三行共享表（[附录 BVW](paper/kolkwitziaarrows.tex)）
+
+用[有向位置表](Ternary/KolkwitziaArrowsList.lean)证明[不同取值的覆盖](Ternary/KolkwitziaArrowsValues.lean)。
+
 ## 所有共同标记盒对的加性平衡（[附录 BVV](paper/jasmineglobal.tex)）
 
 用[单一尾部条件下的频数界](Ternary/JasmineGlobalFrequency.lean)证明[有界重数时的指数例外界](Ternary/JasmineGlobalCapped.lean)。
@@ -9123,7 +9283,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23556 个声明的公理依赖。19403 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1046 个仅用 `propext` 和 `Quot.sound`，465 个仅用 `propext` 和 `Classical.choice`，1774 个仅用 `propext`，21 个仅用 `Quot.sound`，847 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23643 个声明的公理依赖。19474 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1053 个仅用 `propext` 和 `Quot.sound`，470 个仅用 `propext` 和 `Classical.choice`，1775 个仅用 `propext`，21 个仅用 `Quot.sound`，850 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9150,6 +9310,86 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BXJ](paper/kolkwitziafixed.tex) uses [the normalized six-coordinate inequality](Ternary/KolkwitziaFixedAmount.lean) to establish [a required number of high windows](Ternary/KolkwitziaFixedDemand.lean).
+
+[Appendix BXI](paper/kolkwitziaindex.tex) uses [the full-scale eight-mark estimate](Ternary/KolkwitziaIndexRelative.lean) to establish [the six-mark corollary](Ternary/KolkwitziaIndexSix.lean).
+
+[Appendix BXH](paper/kolkwitziatailwind.tex) uses [the unconditional eight-mark budget](Ternary/KolkwitziaTailwindAll.lean) to establish [the variable-scale length estimate](Ternary/KolkwitziaTailwindThin.lean).
+
+[Appendix BXG](paper/kolkwitziademand.tex) uses [the six-coordinate budget constants](Ternary/KolkwitziaDemandTerms.lean) to establish [the explicit residual inequality](Ternary/KolkwitziaDemandRaw.lean).
+
+[Appendix BXF](paper/kolkwitziasupply.tex) uses [exponential cancellation with a free prefactor](Ternary/KolkwitziaSupplyRemove.lean) to establish [interpolation for the actual length](Ternary/KolkwitziaSupplyIntermediate.lean).
+
+[Appendix BXE](paper/kolkwitziaarray.tex) uses [the budget at an intermediate scale](Ternary/KolkwitziaArrayScale.lean) to establish [division without rounding](Ternary/KolkwitziaArrayDivide.lean).
+
+[Appendix BXD](paper/kolkwitziaforce.tex) uses [the marked mass estimate](Ternary/KolkwitziaForceMass.lean) to establish [the high-window count in length units](Ternary/KolkwitziaForceLength.lean).
+
+[Appendix BXC](paper/kolkwitziaready.tex) uses [normalization of the length cap](Ternary/KolkwitziaReadyNormalize.lean) to establish [the inverse-scale array budget](Ternary/KolkwitziaReadyBase.lean).
+
+[Appendix BXB](paper/kolkwitziatower.tex) uses [vanishing of the high-window count](Ternary/KolkwitziaTowerEmpty.lean) to establish [the zero-tail bound](Ternary/KolkwitziaTowerCap.lean).
+
+[Appendix BXA](paper/kolkwitziarank.tex) uses [division by the marked mass](Ternary/KolkwitziaRankDivide.lean) to establish [an inequality for the actual length](Ternary/KolkwitziaRankExact.lean).
+
+[Appendix BWZ](paper/kolkwitziacube.tex) uses [the positive rule reserve](Ternary/KolkwitziaCubeReserve.lean) to establish [the uniform transfer](Ternary/KolkwitziaCubeUniform.lean).
+
+[Appendix BWY](paper/kolkwitziagrowth.tex) uses [the supported ticket moment](Ternary/KolkwitziaGrowthSupport.lean) to establish [the shortfall power inequality](Ternary/KolkwitziaGrowthGap.lean).
+
+[Appendix BWX](paper/kolkwitziaamount.tex) uses [the rule at each window](Ternary/KolkwitziaAmountVolume.lean) to establish [the actual array payment](Ternary/KolkwitziaAmountPayment.lean).
+
+[Appendix BWW](paper/kolkwitziaexponent.tex) uses [the binary width conditions](Ternary/KolkwitziaExponentBinary.lean) to establish [the improved moment order](Ternary/KolkwitziaExponentGain.lean).
+
+[Appendix BWV](paper/kolkwitziablend.tex) uses [the definition of a binary rule](Ternary/KolkwitziaBlendRule.lean) to establish [the earlier recursion as a rule](Ternary/KolkwitziaBlendClassic.lean).
+
+[Appendix BWU](paper/kolkwitziavolume.tex) uses [the palette power formula](Ternary/KolkwitziaVolumeTable.lean) to establish [the exact binary coefficient](Ternary/KolkwitziaVolumeExact.lean).
+
+[Appendix BWT](paper/kolkwitziaproportion.tex) uses [the three-row estimate](Ternary/KolkwitziaProportionThree.lean) to establish [the positive coefficient certificate](Ternary/KolkwitziaProportionPositive.lean).
+
+[Appendix BWS](paper/kolkwitziauniform.tex) uses [the two-row estimate](Ternary/KolkwitziaUniformTwo.lean) to establish [the leading table cost](Ternary/KolkwitziaUniformPrefix.lean).
+
+[Appendix BWR](paper/kolkwitziacash.tex) uses [the general row lift](Ternary/KolkwitziaCashLift.lean) to establish [its input at the last pair](Ternary/KolkwitziaCashLast.lean).
+
+[Appendix BWQ](paper/kolkwitziadual.tex) uses [the fibre moment](Ternary/KolkwitziaDualAverage.lean) to establish [cancellation of the sampled word](Ternary/KolkwitziaDualCancel.lean).
+
+[Appendix BWP](paper/kolkwitziapaid.tex) uses [the first-row expansion](Ternary/KolkwitziaPaidFirst.lean) to establish [the exact forward sampling factor](Ternary/KolkwitziaPaidCount.lean).
+
+[Appendix BWO](paper/kolkwitziatail.tex) uses [the last-row square estimate](Ternary/KolkwitziaTailPoint.lean) to establish [the unrestricted row representation](Ternary/KolkwitziaTailRow.lean).
+
+[Appendix BWN](paper/kolkwitziapair.tex) uses [the strict signature threshold](Ternary/KolkwitziaPairSurplus.lean) to establish [a charge for shared collisions](Ternary/KolkwitziaPairShared.lean).
+
+[Appendix BWM](paper/kolkwitziacharge.tex) uses [projection of a shared table](Ternary/KolkwitziaChargeProject.lean) to establish [one middle pair for every head](Ternary/KolkwitziaChargeEach.lean).
+
+[Appendix BWL](paper/kolkwitziabound.tex) uses [the four-entry bound](Ternary/KolkwitziaBoundPairs.lean) to establish [the sum over middle pairs](Ternary/KolkwitziaBoundMiddle.lean).
+
+[Appendix BWK](paper/kolkwitziasum.tex) uses [the filtered signature collision](Ternary/KolkwitziaSumShort.lean) to establish [the cap with a pair payment](Ternary/KolkwitziaSumCap.lean).
+
+[Appendix BWJ](paper/kolkwitziaselect.tex) uses [inheritance of fixed tables](Ternary/KolkwitziaSelectFixed.lean) to establish [alignment of the selected vector](Ternary/KolkwitziaSelectBundle.lean).
+
+[Appendix BWI](paper/kolkwitziasubset.tex) uses [filter lengths and sums](Ternary/KolkwitziaSubsetFilter.lean) to establish [monotonicity of pair charges](Ternary/KolkwitziaSubsetForward.lean).
+
+[Appendix BWH](paper/kolkwitziabridge.tex) uses [forward-pair exchange](Ternary/KolkwitziaBridgeExchange.lean) to establish [the affine pair estimate](Ternary/KolkwitziaBridgeCount.lean).
+
+[Appendix BWG](paper/kolkwitzialayer.tex) uses [the single-head collision estimate](Ternary/KolkwitziaLayerSingle.lean) to establish [its sum over leading positions](Ternary/KolkwitziaLayerHeads.lean).
+
+[Appendix BWF](paper/kolkwitziarecord.tex) uses [restricted monotonicity and addition](Ternary/KolkwitziaRecordRestrict.lean) to establish [exchange and removal of restrictions](Ternary/KolkwitziaRecordWhole.lean).
+
+[Appendix BWE](paper/kolkwitziaentry.tex) uses [reconstruction from a matching record](Ternary/KolkwitziaEntryMatch.lean) to establish [a paid middle pair](Ternary/KolkwitziaEntryPay.lean).
+
+[Appendix BWD](paper/kolkwitziawinner.tex) uses [the common fibre count](Ternary/KolkwitziaWinnerSupport.lean) to establish [agreement along the last row](Ternary/KolkwitziaWinnerAgreement.lean).
+
+[Appendix BWC](paper/kolkwitziacommon.tex) uses [the last-row path description](Ternary/KolkwitziaCommonPaths.lean) to establish [automatic off-path agreement](Ternary/KolkwitziaCommonOmission.lean).
+
+[Appendix BWB](paper/kolkwitziaequal.tex) uses [restricted pair sums](Ternary/KolkwitziaEqualPairs.lean) to establish [a collision bound on eligible letters](Ternary/KolkwitziaEqualShared.lean).
+
+[Appendix BWA](paper/kolkwitziasquare.tex) uses [the second moment inequality](Ternary/KolkwitziaSquareMean.lean) to establish [weighted colour collisions](Ternary/KolkwitziaSquareColour.lean).
+
+[Appendix BVZ](paper/kolkwitziascore.tex) uses [the weighted bucket identity](Ternary/KolkwitziaScoreBucket.lean) to establish [the mass and square formulas](Ternary/KolkwitziaScoreProfile.lean).
+
+[Appendix BVY](paper/kolkwitziapalette.tex) uses [a repetition-free palette](Ternary/KolkwitziaPaletteDistill.lean) to establish [the point selection identity](Ternary/KolkwitziaPalettePoint.lean).
+
+[Appendix BVX](paper/kolkwitzialookup.tex) uses [the trace word](Ternary/KolkwitziaLookupTable.lean) to establish [entrywise agreement](Ternary/KolkwitziaLookupApply.lean).
+
+[Appendix BVW](paper/kolkwitziaarrows.tex) uses [the ordered position list](Ternary/KolkwitziaArrowsList.lean) to establish [coverage of distinct values](Ternary/KolkwitziaArrowsValues.lean).
 
 [Appendix BVV](paper/jasmineglobal.tex) uses [the sparse-tail frequency estimate](Ternary/JasmineGlobalFrequency.lean) to establish [its bounded-multiplicity consequence](Ternary/JasmineGlobalCapped.lean).
 

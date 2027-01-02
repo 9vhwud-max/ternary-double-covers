@@ -1,0 +1,13 @@
+\section{Averaging over positions, not values}\label{app:kolkwitziabridge}
+
+\begin{lemma}\label{lem:kolkwitziabridge}
+Write $F_y(h)=\sum_{j<l}h(y_j,y_l)$.
+Sums over an auxiliary list commute with $F_y$.
+If $h\le A+Bk$ pointwise, then
+$F_y(h)\le b(t)A+BF_y(k)$.
+\end{lemma}
+\begin{proof}
+Expand the pairs involving the first position, commute
+the finite sums and apply induction to the remaining word.
+There are exactly $t-1$ pairs in the first group when $t>0$.
+\end{proof}

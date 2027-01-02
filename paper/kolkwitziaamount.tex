@@ -1,0 +1,19 @@
+\section{Applying a rule at switched windows}\label{app:kolkwitziaamount}
+
+\begin{lemma}\label{lem:kolkwitziaamount}
+Consider an exact double cover by $m$ boxes, in
+dimension $d>0$. Put $M=2^d m$, $H_r=\#\{v:N(v)\ge2^r\}$,
+$B_s=s^2+3s8^s+1$ and
+$Z_r=B_{2r}M+4^{2r}dH_r$.
+Let $t_v$ count ready $r$-words at window $v$. For any rule,
+\[
+ d^{2r}\sum_v t_v^Q\le(d^r)^Q F\sum_v G_r(v),
+ \qquad d\sum_v t_v^Q\le(d^r)^Q F Z_r .
+\]
+\end{lemma}
+\begin{proof}
+At $v$ use the direction list, the ready relation and
+the Boolean labels from the fixed actual witnesses.
+Sum the rule. The earlier array budget is
+$d\sum_v G_r(v)\le d^{2r} Z_r$; cancel $d^{2r}$.
+\end{proof}

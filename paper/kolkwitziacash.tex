@@ -1,0 +1,19 @@
+\section{Lifting a row without changing the payoff}\label{app:kolkwitziacash}
+
+\begin{lemma}\label{lem:kolkwitziacash}
+If in addition $q>0$, then
+\[
+ D^{2(k+1)}m_{k+1}(P)^{qn}
+ \le (D^{k+1})^{qn} b(q)F S_{k+1}(h).
+\]
+The last-row bound is a pointwise hypothesis of this
+form with $k=1$, sampled length $t$, $n=2$, payoff $L$
+and $F=\rho(c^q,t)$, where $q$ is now the leading length.
+\end{lemma}
+\begin{proof}
+Apply the power mean bound on suffixes to the number of
+possible first letters at each suffix. This gives
+$D^k m_{k+1}(P)^q\le (D^k)^q V$.
+Raise to $n$, insert the averaged estimate and cancel
+$(D^k)^n$. For the second claim both normalizers are $D^2$.
+\end{proof}

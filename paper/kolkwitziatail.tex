@@ -1,0 +1,18 @@
+\section{A bound at the last row}\label{app:kolkwitziatail}
+
+\begin{lemma}\label{lem:kolkwitziatail}
+Under these width conditions,
+\[
+ m_y^2\le \rho(c^q,t)\sum_{z,w\in X}U(z,w).
+\]
+For a payoff $h$ on arrays define
+$C_k(h,y)=\sum_A F_y((i,j)\mapsto h([i,j]::A))$,
+where $A$ ranges over all $k$ two-entry rows drawn from
+$X$. The unrestricted sum is $C_1(L,y)$.
+\end{lemma}
+\begin{proof}
+The vector palette has length $c^q$. Apply the weighted
+collision bound to its table. Charge each eligible
+collision as above and then drop eligibility. Sampling a
+single binary row is the same as sampling $z,w$ independently.
+\end{proof}

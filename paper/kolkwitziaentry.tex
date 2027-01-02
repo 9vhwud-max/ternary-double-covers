@@ -1,0 +1,19 @@
+\section{Buying a middle pair with two labels}\label{app:kolkwitziaentry}
+
+\begin{lemma}\label{lem:kolkwitziaentry}
+Suppose $c^2<t$, $V_y(z)$ and $V_y(w)$ hold, and the
+two $g$-tables agree. Some pair of positions $j<l$ in $y$
+gives an aligned array $[[y_j,y_l],[z,w]]$ for $(R,g)$.
+\end{lemma}
+\begin{proof}
+For a middle value $a$ record at each last letter $i$
+the colour $g(a::s,i)$ using a fixed last-row path $s$
+avoiding $i$ when one exists. Use the empty word as a
+default. These two colours have at most $c^2$ possibilities.
+Choose two positions with the same record. The common fibre
+gives acceptance. At a last letter, agreement follows from
+the records and the one-row observation. At a middle letter,
+a path avoiding it must use the other middle value. Apply
+the table comparison there. This argument also covers
+repeated values.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{Counting collisions rather than choosing a class}\label{app:kolkwitziasquare}
+
+\begin{lemma}\label{lem:kolkwitziasquare}
+If a list of $l$ colours contains every value of $g$, then
+\[
+ \left(\sum_z w_z\right)^2\le l
+ \sum_{z,w}[g(z)=g(w)]\,w_z w_w
+\]
+for nonnegative integer weights.
+\end{lemma}
+\begin{proof}
+Remove repeated colours. Apply the second moment inequality
+to the bucket totals over the remaining list, then use the
+two bucket formulas. Empty lists give zero on both sides.
+\end{proof}

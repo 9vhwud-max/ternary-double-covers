@@ -217,6 +217,15 @@ from singleton to pair for \emph{every ordered pair} of
 marks. This holds for arbitrary lists, with $M=m2^n$,
 and requires only one choice of $H$
 (Theorem~\ref{thm:jasmineglobal}).
+
+There is also a quantitative improvement at the eight-mark
+threshold for exact double covers. If $H_3$ counts windows
+with at least eight marks, $M=2^d m$ and $dH_3=O(M)$,
+a common label table for three rows yields
+$m=\Omega(2^d/d^{1-1/4830})$.
+Theorem~\ref{thm:kolkwitziatailwind} retains the tail
+cost without this assumption, and allows intermediate
+scales between constant and linear in the dimension.
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3765,6 +3774,46 @@ Appendix~\ref{app:jasminerounding} uses the integer division bounds to establish
 Appendix~\ref{app:jasminemargin} uses the rounding reserve to establish both price constraints.
 Appendix~\ref{app:jasminetransfer} uses simultaneous integral parameter choice to establish the normalized strict tolerance.
 Appendix~\ref{app:jasmineglobal} uses the sparse-tail frequency estimate to establish its bounded-multiplicity consequence.
+Appendix~\ref{app:kolkwitziaarrows} uses the ordered position list to establish coverage of distinct values.
+Appendix~\ref{app:kolkwitzialookup} uses the trace word to establish entrywise agreement.
+Appendix~\ref{app:kolkwitziapalette} uses a repetition-free palette to establish the point selection identity.
+Appendix~\ref{app:kolkwitziascore} uses the weighted bucket identity to establish the mass and square formulas.
+Appendix~\ref{app:kolkwitziasquare} uses the second moment inequality to establish weighted colour collisions.
+Appendix~\ref{app:kolkwitziaequal} uses restricted pair sums to establish a collision bound on eligible letters.
+Appendix~\ref{app:kolkwitziacommon} uses the last-row path description to establish automatic off-path agreement.
+Appendix~\ref{app:kolkwitziawinner} uses the common fibre count to establish agreement along the last row.
+Appendix~\ref{app:kolkwitziaentry} uses reconstruction from a matching record to establish a paid middle pair.
+Appendix~\ref{app:kolkwitziarecord} uses restricted monotonicity and addition to establish exchange and removal of restrictions.
+Appendix~\ref{app:kolkwitzialayer} uses the single-head collision estimate to establish its sum over leading positions.
+Appendix~\ref{app:kolkwitziabridge} uses forward-pair exchange to establish the affine pair estimate.
+Appendix~\ref{app:kolkwitziasubset} uses filter lengths and sums to establish monotonicity of pair charges.
+Appendix~\ref{app:kolkwitziaselect} uses inheritance of fixed tables to establish alignment of the selected vector.
+Appendix~\ref{app:kolkwitziasum} uses the filtered signature collision to establish the cap with a pair payment.
+Appendix~\ref{app:kolkwitziabound} uses the four-entry bound to establish the sum over middle pairs.
+Appendix~\ref{app:kolkwitziacharge} uses projection of a shared table to establish one middle pair for every head.
+Appendix~\ref{app:kolkwitziapair} uses the strict signature threshold to establish a charge for shared collisions.
+Appendix~\ref{app:kolkwitziatail} uses the last-row square estimate to establish the unrestricted row representation.
+Appendix~\ref{app:kolkwitziapaid} uses the first-row expansion to establish the exact forward sampling factor.
+Appendix~\ref{app:kolkwitziadual} uses the fibre moment to establish cancellation of the sampled word.
+Appendix~\ref{app:kolkwitziacash} uses the general row lift to establish its input at the last pair.
+Appendix~\ref{app:kolkwitziauniform} uses the two-row estimate to establish the leading table cost.
+Appendix~\ref{app:kolkwitziaproportion} uses the three-row estimate to establish the positive coefficient certificate.
+Appendix~\ref{app:kolkwitziavolume} uses the palette power formula to establish the exact binary coefficient.
+Appendix~\ref{app:kolkwitziablend} uses the definition of a binary rule to establish the earlier recursion as a rule.
+Appendix~\ref{app:kolkwitziaexponent} uses the binary width conditions to establish the improved moment order.
+Appendix~\ref{app:kolkwitziaamount} uses the rule at each window to establish the actual array payment.
+Appendix~\ref{app:kolkwitziagrowth} uses the supported ticket moment to establish the shortfall power inequality.
+Appendix~\ref{app:kolkwitziacube} uses the positive rule reserve to establish the uniform transfer.
+Appendix~\ref{app:kolkwitziarank} uses division by the marked mass to establish an inequality for the actual length.
+Appendix~\ref{app:kolkwitziatower} uses vanishing of the high-window count to establish the zero-tail bound.
+Appendix~\ref{app:kolkwitziaready} uses normalization of the length cap to establish the inverse-scale array budget.
+Appendix~\ref{app:kolkwitziaforce} uses the marked mass estimate to establish the high-window count in length units.
+Appendix~\ref{app:kolkwitziaarray} uses the budget at an intermediate scale to establish division without rounding.
+Appendix~\ref{app:kolkwitziasupply} uses exponential cancellation with a free prefactor to establish interpolation for the actual length.
+Appendix~\ref{app:kolkwitziademand} uses the six-coordinate budget constants to establish the explicit residual inequality.
+Appendix~\ref{app:kolkwitziatailwind} uses the unconditional eight-mark budget to establish the variable-scale length estimate.
+Appendix~\ref{app:kolkwitziaindex} uses the full-scale eight-mark estimate to establish the six-mark corollary.
+Appendix~\ref{app:kolkwitziafixed} uses the normalized six-coordinate inequality to establish a required number of high windows.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5465,5 +5514,51 @@ Appendix~\ref{app:jasmineglobal} uses the sparse-tail frequency estimate to esta
 \input{jasminemargin.tex}
 \input{jasminetransfer.tex}
 \input{jasmineglobal.tex}
+\input{kolkwitziaarrows.tex}
+\input{kolkwitzialookup.tex}
+\input{kolkwitziapalette.tex}
+\input{kolkwitziascore.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BW\Alph{section}}
+\renewcommand{\theHsection}{extBW.\arabic{section}}
+\input{kolkwitziasquare.tex}
+\input{kolkwitziaequal.tex}
+\input{kolkwitziacommon.tex}
+\input{kolkwitziawinner.tex}
+\input{kolkwitziaentry.tex}
+\input{kolkwitziarecord.tex}
+\input{kolkwitzialayer.tex}
+\input{kolkwitziabridge.tex}
+\input{kolkwitziasubset.tex}
+\input{kolkwitziaselect.tex}
+\input{kolkwitziasum.tex}
+\input{kolkwitziabound.tex}
+\input{kolkwitziacharge.tex}
+\input{kolkwitziapair.tex}
+\input{kolkwitziatail.tex}
+\input{kolkwitziapaid.tex}
+\input{kolkwitziadual.tex}
+\input{kolkwitziacash.tex}
+\input{kolkwitziauniform.tex}
+\input{kolkwitziaproportion.tex}
+\input{kolkwitziavolume.tex}
+\input{kolkwitziablend.tex}
+\input{kolkwitziaexponent.tex}
+\input{kolkwitziaamount.tex}
+\input{kolkwitziagrowth.tex}
+\input{kolkwitziacube.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BX\Alph{section}}
+\renewcommand{\theHsection}{extBX.\arabic{section}}
+\input{kolkwitziarank.tex}
+\input{kolkwitziatower.tex}
+\input{kolkwitziaready.tex}
+\input{kolkwitziaforce.tex}
+\input{kolkwitziaarray.tex}
+\input{kolkwitziasupply.tex}
+\input{kolkwitziademand.tex}
+\input{kolkwitziatailwind.tex}
+\input{kolkwitziaindex.tex}
+\input{kolkwitziafixed.tex}
 \input{verification.tex}
 \end{document}

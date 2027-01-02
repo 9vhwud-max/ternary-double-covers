@@ -2016,10 +2016,90 @@ import Ternary.JasmineRoundingWidth
 import Ternary.JasmineMarginMargin
 import Ternary.JasmineTransferTranslate
 import Ternary.JasmineGlobalCapped
+import Ternary.KolkwitziaArrowsValues
+import Ternary.KolkwitziaLookupApply
+import Ternary.KolkwitziaPalettePoint
+import Ternary.KolkwitziaScoreProfile
+import Ternary.KolkwitziaSquareColour
+import Ternary.KolkwitziaEqualShared
+import Ternary.KolkwitziaCommonOmission
+import Ternary.KolkwitziaWinnerAgreement
+import Ternary.KolkwitziaEntryPay
+import Ternary.KolkwitziaRecordWhole
+import Ternary.KolkwitziaLayerHeads
+import Ternary.KolkwitziaBridgeCount
+import Ternary.KolkwitziaSubsetForward
+import Ternary.KolkwitziaSelectBundle
+import Ternary.KolkwitziaSumCap
+import Ternary.KolkwitziaBoundMiddle
+import Ternary.KolkwitziaChargeEach
+import Ternary.KolkwitziaPairShared
+import Ternary.KolkwitziaTailRow
+import Ternary.KolkwitziaPaidCount
+import Ternary.KolkwitziaDualCancel
+import Ternary.KolkwitziaCashLast
+import Ternary.KolkwitziaUniformPrefix
+import Ternary.KolkwitziaProportionPositive
+import Ternary.KolkwitziaVolumeExact
+import Ternary.KolkwitziaBlendClassic
+import Ternary.KolkwitziaExponentGain
+import Ternary.KolkwitziaAmountPayment
+import Ternary.KolkwitziaGrowthGap
+import Ternary.KolkwitziaCubeUniform
+import Ternary.KolkwitziaRankExact
+import Ternary.KolkwitziaTowerCap
+import Ternary.KolkwitziaReadyBase
+import Ternary.KolkwitziaForceLength
+import Ternary.KolkwitziaArrayDivide
+import Ternary.KolkwitziaSupplyIntermediate
+import Ternary.KolkwitziaDemandRaw
+import Ternary.KolkwitziaTailwindThin
+import Ternary.KolkwitziaIndexSix
+import Ternary.KolkwitziaFixedDemand
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.KolkwitziaFixed.demanded`: the isolation step in length units
+* `Ternary.KolkwitziaIndex.six`: the six-mark subcase and threshold
+* `Ternary.KolkwitziaTailwind.thin`: the eight-mark budget at every small scale
+* `Ternary.KolkwitziaDemand.raw`: the constants in the six-coordinate estimate
+* `Ternary.KolkwitziaSupply.intermediate`: cancellation preserving the dimension
+* `Ternary.KolkwitziaArray.divide_scale`: interpolation of the tail scale
+* `Ternary.KolkwitziaForce.forced`: absorbing the fixed term
+* `Ternary.KolkwitziaReady.base`: normalization of the length condition
+* `Ternary.KolkwitziaTower.capped`: the strict eight-mark threshold
+* `Ternary.KolkwitziaRank.sparse`: removing a common mass factor
+* `Ternary.KolkwitziaCube.uniform`: the large-tail branch
+* `Ternary.KolkwitziaGrowth.residual`: moments on a support charged to positive mass
+* `Ternary.KolkwitziaAmount.payment`: integer cancellation in the array payment
+* `Ternary.KolkwitziaExponent.gain`: the change in moment order
+* `Ternary.KolkwitziaBlend.classic`: positivity of the earlier width factors
+* `Ternary.KolkwitziaVolume.binary_cost`: exact factor and exponent in the binary coefficient
+* `Ternary.KolkwitziaProportion.expense_pos`: admissible widths and table exponents
+* `Ternary.KolkwitziaUniform.head_bound`: the cost of a largest table class
+* `Ternary.KolkwitziaCash.last_bound`: first-letter moments on small relations
+* `Ternary.KolkwitziaDual.cancel`: power means on nonuniform fibres
+* `Ternary.KolkwitziaPaid.pair_count`: sampling two positions against a general payoff
+* `Ternary.KolkwitziaTail.collect_one`: the last pair as a free binary row
+* `Ternary.KolkwitziaPair.shared`: the last unit beyond the signature budget
+* `Ternary.KolkwitziaCharge.each_head`: head-dependent choices of matching pairs
+* `Ternary.KolkwitziaBound.pairs_bound`: adding the allowances over a middle row
+* `Ternary.KolkwitziaSum.cap`: allowance before a paid head pair
+* `Ternary.KolkwitziaSelect.bundle_ok`: componentwise agreement of selected labels
+* `Ternary.KolkwitziaSubset.filter_forward`: forward sums after deleting positions
+* `Ternary.KolkwitziaBridge.forward_upper`: pair sums on repeated positions
+* `Ternary.KolkwitziaLayer.all_heads`: separate head collisions
+* `Ternary.KolkwitziaRecord.over_drop`: linearity on eligible pairs
+* `Ternary.KolkwitziaEntry.middle`: the middle threshold with four signatures
+* `Ternary.KolkwitziaWinner.last_same`: intersections of the last-letter fibres
+* `Ternary.KolkwitziaCommon.last_ok`: coincident last-row values
+* `Ternary.KolkwitziaEqual.same_table`: collisions inside every subset
+* `Ternary.KolkwitziaSquare.colour_collision`: collision counts with zero weights
+* `Ternary.KolkwitziaScore.bucket_square`: weighted colour classes
+* `Ternary.KolkwitziaPalette.point_hit`: selection from palettes with repetitions
+* `Ternary.KolkwitziaLookup.apply_letter`: table agreement at distinct values
+* `Ternary.KolkwitziaArrows.member`: ordered pairs with repeated letters
 * `Ternary.JasmineGlobal.capped`: all parameter requirements at and beyond the stated dimension
 * `Ternary.JasmineTransfer.translate`: both orders of the strict tolerance
 * `Ternary.JasmineMargin.margin`: joint rounding at the worst small remainders

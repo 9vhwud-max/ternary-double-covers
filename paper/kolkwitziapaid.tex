@@ -1,0 +1,16 @@
+\section{Sampling a pair against an arbitrary payoff}\label{app:kolkwitziapaid}
+
+\begin{lemma}\label{lem:kolkwitziapaid}
+Write $S_k(h)$ for the sum of a nonnegative integer
+payoff over all arrays of $k$ binary rows from $X$.
+For $x$ ranging over words of length $q$,
+\[
+ D^2\sum_x C_k(h,x)=b(q)D^q S_{k+1}(h).
+\]
+\end{lemma}
+\begin{proof}
+Sample the tail array first. For its fixed payoff on
+the new row use the exact two-position identity on $x$.
+Summing the two free entries of the new row last gives
+$S_{k+1}(h)$. The formula includes $q=0,1$.
+\end{proof}

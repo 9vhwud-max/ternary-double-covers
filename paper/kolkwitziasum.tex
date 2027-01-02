@@ -1,0 +1,23 @@
+\section{A cap on individually successful heads}\label{app:kolkwitziasum}
+
+\begin{lemma}\label{lem:kolkwitziasum}
+Suppose $R$ is fixed and $A$ has $l$ entries counting
+repetitions. Let $S(A)$ count positions $a$ in $x$ with
+$A$ aligned for $(R,g_a)$. Let $L(A)$ count leading pairs
+in $x$ completing $A$ to an aligned array for $(P,f)$.
+Then
+\[
+ S(A)>c^l\ \Longrightarrow\ L(A)>0,\qquad
+ S(A)\le c^l+q L(A).
+\]
+\end{lemma}
+\begin{proof}
+Filter to the successful positions. On this sublist use
+the vector observation and the earlier signature argument:
+for each tail letter record the label at a fixed path
+omitting it, with a default if necessary. Equal records at
+two positions give agreement at every tail letter, while
+the fixed table handles the leading letters. There are
+at most $c^l$ records. Restore all positions by monotonicity.
+For the second claim use $S(A)\le q$ if $L(A)>0$.
+\end{proof}

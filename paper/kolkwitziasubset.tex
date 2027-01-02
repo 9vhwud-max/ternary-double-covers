@@ -1,0 +1,13 @@
+\section{Filtering the leading positions}\label{app:kolkwitziasubset}
+
+\begin{lemma}\label{lem:kolkwitziasubset}
+Filtering a word $x$ by a predicate $V$ produces a
+word $u$ of length $\sum_{a\in x}[V(a)]$.
+For nonnegative functions, ordinary sums and forward-pair
+sums on $u$ are at most the corresponding sums on $x$.
+\end{lemma}
+\begin{proof}
+Induct on $x$. When the first position survives, the sum
+involving it decreases by the ordinary sum bound applied
+to the suffix. If it is deleted this sum disappears.
+\end{proof}
