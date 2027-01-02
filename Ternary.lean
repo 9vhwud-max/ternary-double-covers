@@ -2056,10 +2056,94 @@ import Ternary.KolkwitziaDemandRaw
 import Ternary.KolkwitziaTailwindThin
 import Ternary.KolkwitziaIndexSix
 import Ternary.KolkwitziaFixedDemand
+import Ternary.LantanaPruneSize
+import Ternary.LantanaRepresentativesUnit
+import Ternary.LantanaBudgetHeads
+import Ternary.LantanaPackIndex
+import Ternary.LantanaRecordSuffix
+import Ternary.LantanaGridProduct
+import Ternary.LantanaFacesAllowance
+import Ternary.LantanaWalkTotal
+import Ternary.LantanaExchangePairs
+import Ternary.LantanaSplitInstance
+import Ternary.LantanaSeatForce
+import Ternary.LantanaFamilyPayment
+import Ternary.LantanaBoundPowers
+import Ternary.LantanaFinalLast
+import Ternary.LantanaPointLift
+import Ternary.LantanaTransitionIteration
+import Ternary.LantanaLiftSupersaturation
+import Ternary.LantanaLadderCover
+import Ternary.LantanaAlgebraSurplus
+import Ternary.LantanaDesignPrepend
+import Ternary.LantanaRatioSchedule
+import Ternary.LantanaCouponAdmit
+import Ternary.LantanaEaseShort
+import Ternary.LantanaChainBinary
+import Ternary.LantanaWholeBound
+import Ternary.LantanaSignalDegree
+import Ternary.LantanaValuesPair
+import Ternary.LantanaBalanceSquare
+import Ternary.LantanaTimingStep
+import Ternary.LantanaShapesStart
+import Ternary.LantanaSelectorBounded
+import Ternary.LantanaSquareShort
+import Ternary.LantanaCloseCost
+import Ternary.LantanaDigitsInitial
+import Ternary.LantanaTriggerCheck
+import Ternary.LantanaOrderFour
+import Ternary.LantanaRootsOrders
+import Ternary.LantanaAbsoluteFour
+import Ternary.LantanaAdjustScale
+import Ternary.LantanaFourTail
+import Ternary.LantanaEightTail
+import Ternary.LantanaTraceFourteen
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.LantanaTrace.fourteen`: both vanishing-tail conditions
+* `Ternary.LantanaEight.eight_tail`: both the three-row degree and its coefficient decrease
+* `Ternary.LantanaFour.four_tail`: the sixteen-mark tail interpolation
+* `Ternary.LantanaAdjust.apply_scale`: power composition modulo a small integer
+* `Ternary.LantanaAbsolute.rule4`: factoring the costs without expanding the large powers
+* `Ternary.LantanaRoots.weights`: orders and weights for the two short schedules
+* `Ternary.LantanaOrder.quartet_count`: the two positive terminal surpluses
+* `Ternary.LantanaTrigger.costs`: exact pair factors at the proposed widths
+* `Ternary.LantanaDigits.initial_exact`: expanding the full fee ledger
+* `Ternary.LantanaClose.split_fee`: the normalized exponent identity
+* `Ternary.LantanaSquare.shorter`: the all-depth bound through eight rows
+* `Ternary.LantanaSelector.bounded`: monotonicity of the degree envelope
+* `Ternary.LantanaShapes.initial_fee`: quadratic cost envelopes for two sampled widths
+* `Ternary.LantanaTiming.step_fee`: multiplication of the table coefficients
+* `Ternary.LantanaBalance.square_exp`: quadratic absorption of table exponents
+* `Ternary.LantanaValues.pair_le`: pair factors through width sixty-three
+* `Ternary.LantanaSignal.short_signal`: the binary degree envelope
+* `Ternary.LantanaWhole.potential_bound`: the potential inequality for four palettes
+* `Ternary.LantanaChain.short_rule`: the shorter power at successive depths
+* `Ternary.LantanaEase.short_length`: the initial width saving
+* `Ternary.LantanaCoupon.standard`: the degree as twice the threshold
+* `Ternary.LantanaRatio.plan_gate`: threshold products on regular schedules
+* `Ternary.LantanaDesign.prepend`: the first nontrivial threshold
+* `Ternary.LantanaAlgebra.surplus`: integer surplus at the smallest passing group size
+* `Ternary.LantanaLadder.transfer`: the coefficient at each binary threshold
+* `Ternary.LantanaLift.supersaturate`: the single-label seed on all one-row relations
+* `Ternary.LantanaTransition.every`: composition of the row exponents
+* `Ternary.LantanaPoint.intermediate`: raising the common-table loss
+* `Ternary.LantanaFinal.base_rule`: normalizers at depth one
+* `Ternary.LantanaBound.factor_pos`: positive schedule factors
+* `Ternary.LantanaFamily.end_budget`: the terminal square with replacement
+* `Ternary.LantanaSeat.last_paid`: strict integer surplus on the last row
+* `Ternary.LantanaSplit.instance_cut`: the affine allowance for several palettes
+* `Ternary.LantanaExchange.pairs`: pair charges under index transposition
+* `Ternary.LantanaWalk.slide_sum`: the forward sum with a fixed allowance
+* `Ternary.LantanaFaces.allowance`: all completions of a small tail
+* `Ternary.LantanaGrid.score_product`: binary score matrices with three indices
+* `Ternary.LantanaRecord.descend_colour`: the table cost and index count
+* `Ternary.LantanaPack.stack_fixed`: component projections of packed tables
+* `Ternary.LantanaBudget.heads`: all short binary signature lengths
+* `Ternary.LantanaRepresentatives.unit_cap`: signature excess under every restriction
+* `Ternary.LantanaPrune.excess`: unit charges for repeated colours
 * `Ternary.KolkwitziaFixed.demanded`: the isolation step in length units
 * `Ternary.KolkwitziaIndex.six`: the six-mark subcase and threshold
 * `Ternary.KolkwitziaTailwind.thin`: the eight-mark budget at every small scale

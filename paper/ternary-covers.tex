@@ -226,6 +226,14 @@ $m=\Omega(2^d/d^{1-1/4830})$.
 Theorem~\ref{thm:kolkwitziatailwind} retains the tail
 cost without this assumption, and allows intermediate
 scales between constant and linear in the dimension.
+Keeping one pair per excess signature gives a recursion
+for arbitrary depth $r$ that no longer enlarges the
+palette. The aligned-array order $E$ now satisfies
+$2^{2r+2}E\le 2^{5\cdot2^{r-1}}$ with a permissible
+coefficient $E^2 2^{E^2}$ (Theorem~\ref{thm:lantanasquare}).
+Specific width choices further reduce $4830$ to $4356$
+and give the analogous power $1055812800$ at sixteen marks
+(Theorems~\ref{thm:lantanaeight} and~\ref{thm:lantanafour}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -3814,6 +3822,48 @@ Appendix~\ref{app:kolkwitziademand} uses the six-coordinate budget constants to 
 Appendix~\ref{app:kolkwitziatailwind} uses the unconditional eight-mark budget to establish the variable-scale length estimate.
 Appendix~\ref{app:kolkwitziaindex} uses the full-scale eight-mark estimate to establish the six-mark corollary.
 Appendix~\ref{app:kolkwitziafixed} uses the normalized six-coordinate inequality to establish a required number of high windows.
+Appendix~\ref{app:lantanaprune} uses one representative per colour to establish a unit charge for each deletion.
+Appendix~\ref{app:lantanarepresentatives} uses the excess on a vector-aligned list to establish the sharper filtered bound.
+Appendix~\ref{app:lantanabudget} uses the length of the flattened tail to establish the unit head bound by row count.
+Appendix~\ref{app:lantanapack} uses the stacked colour vector to establish projection of a fixed table.
+Appendix~\ref{app:lantanarecord} uses simultaneous table selection to establish the original palette on all suffixes.
+Appendix~\ref{app:lantanagrid} uses the indexed score to establish its product expansion.
+Appendix~\ref{app:lantanafaces} uses closure under a binary row to establish the allowance at every completion.
+Appendix~\ref{app:lantanawalk} uses the induced payoff to establish the exact sampled total.
+Appendix~\ref{app:lantanaexchange} uses the individual signature budgets to establish the aggregate pair budget.
+Appendix~\ref{app:lantanasplit} uses the affine score update to establish a common relation for all tail arrays.
+Appendix~\ref{app:lantanaseat} uses automatic success at every last index to establish one unit from a strict surplus.
+Appendix~\ref{app:lantanafamily} uses the independent-pair identity to establish the one-row estimate.
+Appendix~\ref{app:lantanabound} uses the admissibility recursion to establish positivity of both costs.
+Appendix~\ref{app:lantanafinal} uses the family invariant to establish the empty schedule case.
+Appendix~\ref{app:lantanapoint} uses the shortened schedule test to establish the pointwise estimate with its table loss.
+Appendix~\ref{app:lantanatransition} uses one row restoration to establish the full family bound.
+Appendix~\ref{app:lantanalift} uses the one-label initial allowance to establish the schedule supersaturation theorem.
+Appendix~\ref{app:lantanaladder} uses binary rule extraction to establish the unconditional schedule budget.
+Appendix~\ref{app:lantanaalgebra} uses the odd pair factor to establish propagation of a strict surplus.
+Appendix~\ref{app:lantanadesign} uses the terminal threshold to establish the threshold after prepending a row.
+Appendix~\ref{app:lantanaratio} uses the positive threshold recursion to establish admissibility of the regular schedule.
+Appendix~\ref{app:lantanacoupon} uses the degree of the regular schedule to establish its binary rule.
+Appendix~\ref{app:lantanaease} uses the zero-allowance threshold to establish the shorter leading width.
+Appendix~\ref{app:lantanachain} uses the reduced exponent to establish a shorter rule at every higher depth.
+Appendix~\ref{app:lantanawhole} uses the squaring inequality to establish the iterated bound.
+Appendix~\ref{app:lantanasignal} uses the normalized binary degree to establish the bound after shortening.
+Appendix~\ref{app:lantanavalues} uses the minimum degree to establish the elementary pair-factor estimate.
+Appendix~\ref{app:lantanabalance} uses sum versus product of legal degrees to establish the quadratic exponent estimate.
+Appendix~\ref{app:lantanatiming} uses combination of the two palette powers to establish a one-step coefficient estimate.
+Appendix~\ref{app:lantanashapes} uses the family coefficient estimate to establish the single-label bound.
+Appendix~\ref{app:lantanaselector} uses monotonicity of a rule to establish a degree-only coefficient.
+Appendix~\ref{app:lantanasquare} uses the regular all-depth rule to establish its shortened variant.
+Appendix~\ref{app:lantanaclose} uses the split exponent to establish one exact coefficient update.
+Appendix~\ref{app:lantanadigits} uses the family ledger to establish the initial exact coefficient.
+Appendix~\ref{app:lantanatrigger} uses the zero-allowance first step to establish the terminal width check.
+Appendix~\ref{app:lantanaorder} uses the two-width surplus to establish the three-width surplus.
+Appendix~\ref{app:lantanaroots} uses the symbolic coefficient certificate to establish the switch powers and weights.
+Appendix~\ref{app:lantanaabsolute} uses the explicit three-row rule to establish the four-row coefficient certificate.
+Appendix~\ref{app:lantanaadjust} uses symbolic substitution in the uniform bound to establish substitution at an intermediate scale.
+Appendix~\ref{app:lantanafour} uses the unconditional sixteen-mark inequality to establish the intermediate-scale corollary.
+Appendix~\ref{app:lantanaeight} uses the improved eight-mark budget to establish the interpolating inequality of order 4356.
+Appendix~\ref{app:lantanatrace} uses the six-mark bound to establish the fourteen-mark counterpart.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -5560,5 +5610,50 @@ Appendix~\ref{app:kolkwitziafixed} uses the normalized six-coordinate inequality
 \input{kolkwitziatailwind.tex}
 \input{kolkwitziaindex.tex}
 \input{kolkwitziafixed.tex}
+\input{lantanaprune.tex}
+\input{lantanarepresentatives.tex}
+\input{lantanabudget.tex}
+\input{lantanapack.tex}
+\input{lantanarecord.tex}
+\input{lantanagrid.tex}
+\input{lantanafaces.tex}
+\input{lantanawalk.tex}
+\input{lantanaexchange.tex}
+\input{lantanasplit.tex}
+\input{lantanaseat.tex}
+\input{lantanafamily.tex}
+\input{lantanabound.tex}
+\input{lantanafinal.tex}
+\input{lantanapoint.tex}
+\input{lantanatransition.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{BY\Alph{section}}
+\renewcommand{\theHsection}{extBY.\arabic{section}}
+\input{lantanalift.tex}
+\input{lantanaladder.tex}
+\input{lantanaalgebra.tex}
+\input{lantanadesign.tex}
+\input{lantanaratio.tex}
+\input{lantanacoupon.tex}
+\input{lantanaease.tex}
+\input{lantanachain.tex}
+\input{lantanawhole.tex}
+\input{lantanasignal.tex}
+\input{lantanavalues.tex}
+\input{lantanabalance.tex}
+\input{lantanatiming.tex}
+\input{lantanashapes.tex}
+\input{lantanaselector.tex}
+\input{lantanasquare.tex}
+\input{lantanaclose.tex}
+\input{lantanadigits.tex}
+\input{lantanatrigger.tex}
+\input{lantanaorder.tex}
+\input{lantanaroots.tex}
+\input{lantanaabsolute.tex}
+\input{lantanaadjust.tex}
+\input{lantanafour.tex}
+\input{lantanaeight.tex}
+\input{lantanatrace.tex}
 \input{verification.tex}
 \end{document}

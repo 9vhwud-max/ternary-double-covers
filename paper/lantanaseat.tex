@@ -1,0 +1,12 @@
+\section{The final-row surplus}\label{app:lantanaseat}
+
+\begin{lemma}\label{lem:lantanaseat}
+On a one-row array $[[i,j]]$, acceptance of both
+$[i]$ and $[j]$ gives score $g$. If $s<g$, then
+$[P([i])][P([j])]\le W([[i,j]])$.
+\end{lemma}
+\begin{proof}
+Each index is aligned by the automatic one-row condition.
+Thus a successful pair forces $g\le s+W([[i,j]])$.
+A failing pair has zero left-hand side.
+\end{proof}

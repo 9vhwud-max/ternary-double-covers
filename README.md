@@ -6,6 +6,10 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[任意行数的共享定表递归](Ternary/LantanaLiftSupersaturation.lean)**：对超额的每个签名位置[单独收取一对](Ternary/LantanaRepresentativesUnit.lean)，把递归中的颜色数固定在 2。对任意 $r\ge1$，[可取阵列矩阶数](Ternary/LantanaSquareRule.lean) $2^{2r+2}E\le 2^{5\cdot 2^{r-1}}$，系数至多 $E^2 2^{E^2}$。若 $H_r$ 指至少有 $2^r$ 个标记的窗口数且 $dH_r=O(m2^d)$，则 $m=\Omega(2^d/d^{1-1/p})$。[三行](Ternary/LantanaEightTail.lean)把 $p$ 从 4830 改进到 4356，[四行](Ternary/LantanaFourTail.lean)可取 $p=1055812800$。两者都给出保留高重数窗口费用的无条件版本；尚不能把这些费用直接去掉。
+
+**[三行共享表与八标记尾部](Ternary/KolkwitziaTailwindAll.lean)**：三行阵列不再逐层扩大色表。先让每个首位独立选择中行对，再用[四位置签名预算](Ternary/KolkwitziaPairSurplus.lean)选出可以同时补全的两个首位。设 $H$ 计至少有八个标记的窗口，$M=m2^d$。对整数 $0\le n\le d$ 和 $u\ge0$，若 $nH\le uM$，则[有](Ternary/KolkwitziaTailwindThin.lean) $n(5\cdot2^d)^{4830}\le(24dm)^{4830}K_*(4718629+4096u)$，其中 $K_*=128800\cdot2^{262430}$。若 $dH=O(M)$，特别是[每窗至多六标记](Ternary/KolkwitziaIndexSix.lean)，则 $m=\Omega(2^d/d^{1-1/4830})$。这改进的是带尾部条件的幂次，尚未去掉该条件。
+
 **[共同标记盒对的加性平衡](Ternary/JasmineGlobalFrequency.lean)**：取整数 $q\ge2,\ i,b\ge0$，设 $H=2^{iq},\ M=m2^n$，$T_h$ 为标记数超过 $h+1$ 的窗口中的标记总数。任意盒表若 $n\ge144q^2(iq+q+3)$ 且 $H(T_H+T_{2H+1})\le bM$，则除至多 $(qb+1)M/2^i$ 个窗口外，每对共同标记盒的单元素侧异色数与单元素侧变为双元素侧的轴数之差的绝对值均小于 $n/q$，两种次序同时成立。只需检验一个 $H$。[精确保留截断量](paper/jasminedrift.tex)并在[所有整数门槛上迭代](Ternary/JasmineReleaseTail.lean)，[反方向只追加更高一档尾部费用](Ternary/JasmineReachSum.lean)。仍未证明任意精确双覆盖都满足所需尾界。
 
 **[所有位移尺度上的双向比较](Ternary/IberisPairSimultaneous.lean)**：对任意 $n$ 维 $m$ 个盒的列表，取 $R=\lceil\sqrt n\rceil\ge1$，$b\ge1$ 为整数。除至多 $m2^n/b$ 个窗口外，每对共同标记盒都满足 $1/(8b+5)\le(w+R)/(\Delta+R)\le4b+2$。其中 $w$ 是双方都取单元素侧但颜色不同的轴数，$\Delta$ 是两盒的双元素侧支撑对称差大小。[按实际反向费用排序](Ternary/IberisCarryThrough.lean)只需一次漂移预算，再用[同一窗口的星号数](Ternary/IberisDriftTwo.lean)消去秩差。不要求双覆盖，也没有把重数或反向费用分段求和造成的对数损失。
@@ -201,6 +205,174 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 两个重数上限下的幂次增益（[附录 BYZ](paper/lantanatrace.tex)）
+
+用[六标记上限估计](Ternary/LantanaTraceSix.lean)证明[十四标记上限估计](Ternary/LantanaTraceFourteen.lean)。
+
+## 八标记幂次再次改进（[附录 BYY](paper/lantanaeight.tex)）
+
+用[改进后的八标记预算](Ternary/LantanaEightAll.lean)证明[幂次 4356 的插值界](Ternary/LantanaEightTail.lean)。
+
+## 十六标记尾部的定量限制（[附录 BYX](paper/lantanafour.tex)）
+
+用[十六标记无条件费用界](Ternary/LantanaFourAll.lean)证明[中间尺度推论](Ternary/LantanaFourTail.lean)。
+
+## 按指定幂次代入（[附录 BYW](paper/lantanaadjust.tex)）
+
+用[全局界的符号代入](Ternary/LantanaAdjustUniform.lean)证明[中间尺度的代入](Ternary/LantanaAdjustScale.lean)。
+
+## 三行和四行的显式系数（[附录 BYV](paper/lantanaabsolute.tex)）
+
+用[显式三行规则](Ternary/LantanaAbsoluteThree.lean)证明[四行系数证书](Ternary/LantanaAbsoluteFour.lean)。
+
+## 分开处理大系数和切换幂次（[附录 BYU](paper/lantanaroots.tex)）
+
+用[符号化系数证书](Ternary/LantanaRootsCoefficient.lean)证明[切换幂次和权重](Ternary/LantanaRootsOrders.lean)。
+
+## 两组更好的宽度表（[附录 BYT](paper/lantanaorder.tex)）
+
+用[两次抽样后的严格盈余](Ternary/LantanaOrderThree.lean)证明[三次抽样后的严格盈余](Ternary/LantanaOrderFour.lean)。
+
+## 整数核验给定宽度表（[附录 BYS](paper/lantanatrigger.tex)）
+
+用[首步零预算](Ternary/LantanaTriggerFirst.lean)证明[末次抽样宽度核算](Ternary/LantanaTriggerCheck.lean)。
+
+## 宽度和决定精确系数（[附录 BYR](paper/lantanadigits.tex)）
+
+用[标签族账本](Ternary/LantanaDigitsLedger.lean)证明[初始精确费用](Ternary/LantanaDigitsInitial.lean)。
+
+## 按宽度之和计算定表位置（[附录 BYQ](paper/lantanaclose.tex)）
+
+用[分拆定表指数](Ternary/LantanaCloseWidth.lean)证明[精确系数更新](Ternary/LantanaCloseCost.lean)。
+
+## 可控系数的任意深度二色规则（[附录 BYP](paper/lantanasquare.tex)）
+
+用[任意深度常规规则](Ternary/LantanaSquareRule.lean)证明[缩短版本](Ternary/LantanaSquareShort.lean)。
+
+## 放宽规则中的系数（[附录 BYO](paper/lantanaselector.tex)）
+
+用[规则的单调性](Ternary/LantanaSelectorLarger.lean)证明[只含矩阶数的系数](Ternary/LantanaSelectorBounded.lean)。
+
+## 仅依赖矩阶数的系数（[附录 BYN](paper/lantanashapes.tex)）
+
+用[整族系数上界](Ternary/LantanaShapesAll.lean)证明[单标签的系数上界](Ternary/LantanaShapesStart.lean)。
+
+## 单步系数合并（[附录 BYM](paper/lantanatiming.tex)）
+
+用[两个色数幂合并](Ternary/LantanaTimingMerge.lean)证明[单步系数估计](Ternary/LantanaTimingStep.lean)。
+
+## 合并各层定表指数（[附录 BYL](paper/lantanabalance.tex)）
+
+用[和与积的比较](Ternary/LantanaBalanceProduct.lean)证明[平方阶指数界](Ternary/LantanaBalanceSquare.lean)。
+
+## 最小阶数与配对因子（[附录 BYK](paper/lantanavalues.tex)）
+
+用[最小阶数](Ternary/LantanaValuesMinimum.lean)证明[配对因子的初等上界](Ternary/LantanaValuesPair.lean)。
+
+## 按标记门槛控制矩阶数（[附录 BYJ](paper/lantanasignal.tex)）
+
+用[二色阶数的归一化](Ternary/LantanaSignalSignal.lean)证明[缩短后的同一上界](Ternary/LantanaSignalDegree.lean)。
+
+## 用平方迭代取代幂塔（[附录 BYI](paper/lantanawhole.tex)）
+
+用[势函数的平方界](Ternary/LantanaWholePotential.lean)证明[迭代上界](Ternary/LantanaWholeBound.lean)。
+
+## 缩短后的矩阶数（[附录 BYH](paper/lantanachain.tex)）
+
+用[缩短后的指数](Ternary/LantanaChainDegree.lean)证明[各层的短宽度规则](Ternary/LantanaChainBinary.lean)。
+
+## 缩短第一次抽样（[附录 BYG](paper/lantanaease.tex)）
+
+用[零初始免付额门槛](Ternary/LantanaEaseThreshold.lean)证明[缩短首行宽度](Ternary/LantanaEaseShort.lean)。
+
+## 常规宽度表的幂次（[附录 BYF](paper/lantanacoupon.tex)）
+
+用[常规宽度表的矩阶数](Ternary/LantanaCouponPower.lean)证明[相应二色规则](Ternary/LantanaCouponAdmit.lean)。
+
+## 色数不变的递归（[附录 BYE](paper/lantanaratio.tex)）
+
+用[门槛正性与递归](Ternary/LantanaRatioSize.lean)证明[常规宽度表的可用性](Ternary/LantanaRatioSchedule.lean)。
+
+## 剩余宽度表的充分门槛（[附录 BYD](paper/lantanadesign.tex)）
+
+用[终端门槛](Ternary/LantanaDesignGate.lean)证明[前接一行后的门槛](Ternary/LantanaDesignPrepend.lean)。
+
+## 奇数抽样宽度（[附录 BYC](paper/lantanaalgebra.tex)）
+
+用[奇数宽度的配对因子](Ternary/LantanaAlgebraOdd.lean)证明[严格盈余向下传递](Ternary/LantanaAlgebraSurplus.lean)。
+
+## 二色宽度表的无条件费用（[附录 BYB](paper/lantanaladder.tex)）
+
+用[二色规则提取](Ternary/LantanaLadderBinary.lean)证明[无条件宽度表费用](Ternary/LantanaLadderCover.lean)。
+
+## 任意可用宽度表的阵列计数（[附录 BYA](paper/lantanalift.tex)）
+
+用[单指标初始免付额](Ternary/LantanaLiftSeed.lean)证明[宽度表超饱和定理](Ternary/LantanaLiftSupersaturation.lean)。
+
+## 逐层还原所有抽样行（[附录 BXZ](paper/lantanatransition.tex)）
+
+用[单行还原](Ternary/LantanaTransitionRow.lean)证明[任意层标签族界](Ternary/LantanaTransitionIteration.lean)。
+
+## 扩大指标表后的逐词估计（[附录 BXY](paper/lantanapoint.tex)）
+
+用[缩短后的可用条件](Ternary/LantanaPointPrepare.lean)证明[带定表费用的逐词估计](Ternary/LantanaPointLift.lean)。
+
+## 带余量的标签族不变量（[附录 BXX](paper/lantanafinal.tex)）
+
+用[标签族归纳不变量](Ternary/LantanaFinalEstimate.lean)证明[空宽度表的证明](Ternary/LantanaFinalLast.lean)。
+
+## 宽度表的可用判据（[附录 BXW](paper/lantanabound.tex)）
+
+用[可用性递归](Ternary/LantanaBoundWidths.lean)证明[两项系数正性](Ternary/LantanaBoundPowers.lean)。
+
+## 递归末端的平方界（[附录 BXV](paper/lantanafamily.tex)）
+
+用[末行独立抽样](Ternary/LantanaFamilySquare.lean)证明[一行收益下界](Ternary/LantanaFamilyPayment.lean)。
+
+## 末行的严格盈余（[附录 BXU](paper/lantanaseat.tex)）
+
+用[末行所有指标成功](Ternary/LantanaSeatEnd.lean)证明[严格盈余额外支付一单位](Ternary/LantanaSeatForce.lean)。
+
+## 免付额的仿射递归（[附录 BXT](paper/lantanasplit.tex)）
+
+用[仿射预算更新](Ternary/LantanaSplitUpdate.lean)证明[所有尾部阵列共用关系](Ternary/LantanaSplitInstance.lean)。
+
+## 交换指标与首行位置对（[附录 BXS](paper/lantanaexchange.tex)）
+
+用[逐指标签名预算](Ternary/LantanaExchangePositions.lean)证明[指标合计后的配对费用](Ternary/LantanaExchangePairs.lean)。
+
+## 沿首行传递收益（[附录 BXR](paper/lantanawalk.tex)）
+
+用[下一层收益](Ternary/LantanaWalkReceipt.lean)证明[抽样总和恒等式](Ternary/LantanaWalkTotal.lean)。
+
+## 允许固定免付额的尾部收益（[附录 BXQ](paper/lantanafaces.tex)）
+
+用[添加二元行的封闭性](Ternary/LantanaFacesRow.lean)证明[逐补全预算](Ternary/LantanaFacesAllowance.lean)。
+
+## 成功指标计数（[附录 BXP](paper/lantanagrid.tex)）
+
+用[逐指标成功数](Ternary/LantanaGridScore.lean)证明[直积展开](Ternary/LantanaGridProduct.lean)。
+
+## 只扩大指标表而不扩大递归色表（[附录 BXO](paper/lantanarecord.tex)）
+
+用[共同定表](Ternary/LantanaRecordCut.lean)证明[所有后缀沿用原色表](Ternary/LantanaRecordSuffix.lean)。
+
+## 整族标签共用一张首行表（[附录 BXN](paper/lantanapack.tex)）
+
+用[标签向量](Ternary/LantanaPackVector.lean)证明[固定表的逐项投影](Ternary/LantanaPackIndex.lean)。
+
+## 逐行签名预算（[附录 BXM](paper/lantanabudget.tex)）
+
+用[尾部展开长度](Ternary/LantanaBudgetWide.lean)证明[按行数计的首位预算](Ternary/LantanaBudgetHeads.lean)。
+
+## 签名预算的系数由词长降至一（[附录 BXL](paper/lantanarepresentatives.tex)）
+
+用[向量一致时的超额配对](Ternary/LantanaRepresentativesWhole.lean)证明[筛后单位费用界](Ternary/LantanaRepresentativesUnit.lean)。
+
+## 超出额度的每个位置各付一对（[附录 BXK](paper/lantanaprune.tex)）
+
+用[每色保留一个代表](Ternary/LantanaPruneSelect.lean)证明[每次删除的独立费用](Ternary/LantanaPruneSize.lean)。
 
 ## 反线性尺度的八标记窗下界（[附录 BXJ](paper/kolkwitziafixed.tex)）
 
@@ -9283,7 +9455,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23643 个声明的公理依赖。19474 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1053 个仅用 `propext` 和 `Quot.sound`，470 个仅用 `propext` 和 `Classical.choice`，1775 个仅用 `propext`，21 个仅用 `Quot.sound`，850 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23738 个声明的公理依赖。19544 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1054 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1779 个仅用 `propext`，21 个仅用 `Quot.sound`，864 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -9310,6 +9482,90 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BYZ](paper/lantanatrace.tex) uses [the six-mark bound](Ternary/LantanaTraceSix.lean) to establish [the fourteen-mark counterpart](Ternary/LantanaTraceFourteen.lean).
+
+[Appendix BYY](paper/lantanaeight.tex) uses [the improved eight-mark budget](Ternary/LantanaEightAll.lean) to establish [the interpolating inequality of order 4356](Ternary/LantanaEightTail.lean).
+
+[Appendix BYX](paper/lantanafour.tex) uses [the unconditional sixteen-mark inequality](Ternary/LantanaFourAll.lean) to establish [the intermediate-scale corollary](Ternary/LantanaFourTail.lean).
+
+[Appendix BYW](paper/lantanaadjust.tex) uses [symbolic substitution in the uniform bound](Ternary/LantanaAdjustUniform.lean) to establish [substitution at an intermediate scale](Ternary/LantanaAdjustScale.lean).
+
+[Appendix BYV](paper/lantanaabsolute.tex) uses [the explicit three-row rule](Ternary/LantanaAbsoluteThree.lean) to establish [the four-row coefficient certificate](Ternary/LantanaAbsoluteFour.lean).
+
+[Appendix BYU](paper/lantanaroots.tex) uses [the symbolic coefficient certificate](Ternary/LantanaRootsCoefficient.lean) to establish [the switch powers and weights](Ternary/LantanaRootsOrders.lean).
+
+[Appendix BYT](paper/lantanaorder.tex) uses [the two-width surplus](Ternary/LantanaOrderThree.lean) to establish [the three-width surplus](Ternary/LantanaOrderFour.lean).
+
+[Appendix BYS](paper/lantanatrigger.tex) uses [the zero-allowance first step](Ternary/LantanaTriggerFirst.lean) to establish [the terminal width check](Ternary/LantanaTriggerCheck.lean).
+
+[Appendix BYR](paper/lantanadigits.tex) uses [the family ledger](Ternary/LantanaDigitsLedger.lean) to establish [the initial exact coefficient](Ternary/LantanaDigitsInitial.lean).
+
+[Appendix BYQ](paper/lantanaclose.tex) uses [the split exponent](Ternary/LantanaCloseWidth.lean) to establish [one exact coefficient update](Ternary/LantanaCloseCost.lean).
+
+[Appendix BYP](paper/lantanasquare.tex) uses [the regular all-depth rule](Ternary/LantanaSquareRule.lean) to establish [its shortened variant](Ternary/LantanaSquareShort.lean).
+
+[Appendix BYO](paper/lantanaselector.tex) uses [monotonicity of a rule](Ternary/LantanaSelectorLarger.lean) to establish [a degree-only coefficient](Ternary/LantanaSelectorBounded.lean).
+
+[Appendix BYN](paper/lantanashapes.tex) uses [the family coefficient estimate](Ternary/LantanaShapesAll.lean) to establish [the single-label bound](Ternary/LantanaShapesStart.lean).
+
+[Appendix BYM](paper/lantanatiming.tex) uses [combination of the two palette powers](Ternary/LantanaTimingMerge.lean) to establish [a one-step coefficient estimate](Ternary/LantanaTimingStep.lean).
+
+[Appendix BYL](paper/lantanabalance.tex) uses [sum versus product of legal degrees](Ternary/LantanaBalanceProduct.lean) to establish [the quadratic exponent estimate](Ternary/LantanaBalanceSquare.lean).
+
+[Appendix BYK](paper/lantanavalues.tex) uses [the minimum degree](Ternary/LantanaValuesMinimum.lean) to establish [the elementary pair-factor estimate](Ternary/LantanaValuesPair.lean).
+
+[Appendix BYJ](paper/lantanasignal.tex) uses [the normalized binary degree](Ternary/LantanaSignalSignal.lean) to establish [the bound after shortening](Ternary/LantanaSignalDegree.lean).
+
+[Appendix BYI](paper/lantanawhole.tex) uses [the squaring inequality](Ternary/LantanaWholePotential.lean) to establish [the iterated bound](Ternary/LantanaWholeBound.lean).
+
+[Appendix BYH](paper/lantanachain.tex) uses [the reduced exponent](Ternary/LantanaChainDegree.lean) to establish [a shorter rule at every higher depth](Ternary/LantanaChainBinary.lean).
+
+[Appendix BYG](paper/lantanaease.tex) uses [the zero-allowance threshold](Ternary/LantanaEaseThreshold.lean) to establish [the shorter leading width](Ternary/LantanaEaseShort.lean).
+
+[Appendix BYF](paper/lantanacoupon.tex) uses [the degree of the regular schedule](Ternary/LantanaCouponPower.lean) to establish [its binary rule](Ternary/LantanaCouponAdmit.lean).
+
+[Appendix BYE](paper/lantanaratio.tex) uses [the positive threshold recursion](Ternary/LantanaRatioSize.lean) to establish [admissibility of the regular schedule](Ternary/LantanaRatioSchedule.lean).
+
+[Appendix BYD](paper/lantanadesign.tex) uses [the terminal threshold](Ternary/LantanaDesignGate.lean) to establish [the threshold after prepending a row](Ternary/LantanaDesignPrepend.lean).
+
+[Appendix BYC](paper/lantanaalgebra.tex) uses [the odd pair factor](Ternary/LantanaAlgebraOdd.lean) to establish [propagation of a strict surplus](Ternary/LantanaAlgebraSurplus.lean).
+
+[Appendix BYB](paper/lantanaladder.tex) uses [binary rule extraction](Ternary/LantanaLadderBinary.lean) to establish [the unconditional schedule budget](Ternary/LantanaLadderCover.lean).
+
+[Appendix BYA](paper/lantanalift.tex) uses [the one-label initial allowance](Ternary/LantanaLiftSeed.lean) to establish [the schedule supersaturation theorem](Ternary/LantanaLiftSupersaturation.lean).
+
+[Appendix BXZ](paper/lantanatransition.tex) uses [one row restoration](Ternary/LantanaTransitionRow.lean) to establish [the full family bound](Ternary/LantanaTransitionIteration.lean).
+
+[Appendix BXY](paper/lantanapoint.tex) uses [the shortened schedule test](Ternary/LantanaPointPrepare.lean) to establish [the pointwise estimate with its table loss](Ternary/LantanaPointLift.lean).
+
+[Appendix BXX](paper/lantanafinal.tex) uses [the family invariant](Ternary/LantanaFinalEstimate.lean) to establish [the empty schedule case](Ternary/LantanaFinalLast.lean).
+
+[Appendix BXW](paper/lantanabound.tex) uses [the admissibility recursion](Ternary/LantanaBoundWidths.lean) to establish [positivity of both costs](Ternary/LantanaBoundPowers.lean).
+
+[Appendix BXV](paper/lantanafamily.tex) uses [the independent-pair identity](Ternary/LantanaFamilySquare.lean) to establish [the one-row estimate](Ternary/LantanaFamilyPayment.lean).
+
+[Appendix BXU](paper/lantanaseat.tex) uses [automatic success at every last index](Ternary/LantanaSeatEnd.lean) to establish [one unit from a strict surplus](Ternary/LantanaSeatForce.lean).
+
+[Appendix BXT](paper/lantanasplit.tex) uses [the affine score update](Ternary/LantanaSplitUpdate.lean) to establish [a common relation for all tail arrays](Ternary/LantanaSplitInstance.lean).
+
+[Appendix BXS](paper/lantanaexchange.tex) uses [the individual signature budgets](Ternary/LantanaExchangePositions.lean) to establish [the aggregate pair budget](Ternary/LantanaExchangePairs.lean).
+
+[Appendix BXR](paper/lantanawalk.tex) uses [the induced payoff](Ternary/LantanaWalkReceipt.lean) to establish [the exact sampled total](Ternary/LantanaWalkTotal.lean).
+
+[Appendix BXQ](paper/lantanafaces.tex) uses [closure under a binary row](Ternary/LantanaFacesRow.lean) to establish [the allowance at every completion](Ternary/LantanaFacesAllowance.lean).
+
+[Appendix BXP](paper/lantanagrid.tex) uses [the indexed score](Ternary/LantanaGridScore.lean) to establish [its product expansion](Ternary/LantanaGridProduct.lean).
+
+[Appendix BXO](paper/lantanarecord.tex) uses [simultaneous table selection](Ternary/LantanaRecordCut.lean) to establish [the original palette on all suffixes](Ternary/LantanaRecordSuffix.lean).
+
+[Appendix BXN](paper/lantanapack.tex) uses [the stacked colour vector](Ternary/LantanaPackVector.lean) to establish [projection of a fixed table](Ternary/LantanaPackIndex.lean).
+
+[Appendix BXM](paper/lantanabudget.tex) uses [the length of the flattened tail](Ternary/LantanaBudgetWide.lean) to establish [the unit head bound by row count](Ternary/LantanaBudgetHeads.lean).
+
+[Appendix BXL](paper/lantanarepresentatives.tex) uses [the excess on a vector-aligned list](Ternary/LantanaRepresentativesWhole.lean) to establish [the sharper filtered bound](Ternary/LantanaRepresentativesUnit.lean).
+
+[Appendix BXK](paper/lantanaprune.tex) uses [one representative per colour](Ternary/LantanaPruneSelect.lean) to establish [a unit charge for each deletion](Ternary/LantanaPruneSize.lean).
 
 [Appendix BXJ](paper/kolkwitziafixed.tex) uses [the normalized six-coordinate inequality](Ternary/KolkwitziaFixedAmount.lean) to establish [a required number of high windows](Ternary/KolkwitziaFixedDemand.lean).
 

@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19474
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19544
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4190,8 +4190,33 @@ jobs:
           grep -Fxq "'Ternary.KolkwitziaSupply.remove' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.KolkwitziaVolume.expense_formula' depends on axioms: [propext, Classical.choice]" axioms.log
           grep -Fxq "'Ternary.KolkwitziaWinner.last_same' depends on axioms: [propext, Quot.sound]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23643
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23643
+          grep -Fxq "'Ternary.LantanaBound.next' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaBudget.entries' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.LantanaChain.short_power' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaClose.split_fee' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaClose.split_exp' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaCoupon.plan_power' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaDesign.initial' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaDigits.initial_exact' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaDigits.exact_fee' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.LantanaEase.short_length' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaEase.threshold' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaFaces.extra_row' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.LantanaFinal.terminal' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaOrder.three_ok' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaPack.stack_fixed' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.LantanaPack.stack_colour' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.LantanaPoint.shorten' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.LantanaRatio.plan_length' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaRatio.ratio_pos' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaRecord.descend_colour' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaRoots.orders' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaRoots.weights' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaTrigger.last_width' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaTrigger.first_width' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.LantanaWalk.slide_sum' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23738
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23738
 
   independent-checks:
     runs-on: ubuntu-latest

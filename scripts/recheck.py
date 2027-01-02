@@ -1436,6 +1436,375 @@ def _line_grid():
         return t
     return sheets,score
 
+def lantanatrace():
+    from itertools import product, combinations
+    for r in (3,4):
+        for a in product(range(0,2**r,2),repeat=4):
+            assert max(a)<=2**r-2 and not any(x>=2**r for x in a)
+    print("Appendix BYZ: both vanishing-tail conditions")
+
+
+def lantanaeight():
+    from itertools import product, combinations
+    assert 108900*2**184404<128800*2**262430
+    assert 4356<4830 and 3*2*121*6==4356
+    print("Appendix BYY: both the three-row degree and its coefficient decrease")
+
+
+def lantanafour():
+    from itertools import product, combinations
+    for d,M,u in product(range(1,10),range(1,10),range(4)):
+        B=64+24*8**8+1
+        for n in range(1,d+1):
+            H=u*M//n
+            assert n*(B*M+4**8*d*H)<=(B+4**8*u)*d*M
+    print("Appendix BYX: the sixteen-mark tail interpolation")
+
+
+def lantanaadjust():
+    from itertools import product, combinations
+    for E,r in [(1452,3),(263953200,4)]:
+        for x in (2,5,11):
+            assert pow(x,r*E,1009)==pow(pow(x,r,1009),E,1009)
+    print("Appendix BYW: power composition modulo a small integer")
+
+
+def lantanaabsolute():
+    from itertools import product, combinations
+    from math import prod,comb
+    for u,b,t in [([121,6],108900,184404),([112225,168,7],1855070480289600,29668339680000)]:
+        assert prod(comb(x,2) for x in u)==b
+        assert 2*prod(u)*sum(u)==t
+    print("Appendix BYV: factoring the costs without expanding the large powers")
+
+
+def lantanaroots():
+    from itertools import product, combinations
+    for r,E,p,A in [(3,1452,4356,24),(4,263953200,1055812800,56)]:
+        assert r*E==p and max(5,4*(2**r-2))==A
+    print("Appendix BYU: orders and weights for the two short schedules")
+
+
+def lantanaorder():
+    from itertools import product, combinations
+    for u,E,h in [([121,6],1452,2),([112225,168,7],263953200,168)]:
+        g,s=1,0
+        for j,q in enumerate(u):
+            g,s=g*q,g*4**(len(u)-j)+q*(q-1)//2*s
+        assert 2*g==E and g-s==h
+    print("Appendix BYT: the two positive terminal surpluses")
+
+
+def lantanatrigger():
+    from itertools import product, combinations
+    from math import comb
+    assert [comb(n,2) for n in [168,121,112225]]==[14028,7260,6297169200]
+    print("Appendix BYS: exact pair factors at the proposed widths")
+
+
+def lantanadigits():
+    from itertools import product, combinations
+    from math import prod
+    for u in product(range(2,5),repeat=3):
+        E=2*prod(u); g=1; n=E; tabs=0
+        for q in u:
+            n//=q
+            tabs+=g*q*q*n
+            g*=q
+        assert tabs==E*sum(u)
+    print("Appendix BYR: expanding the full fee ledger")
+
+
+def lantanaclose():
+    from itertools import product, combinations
+    for g,q,E,t in product(range(1,7),repeat=4):
+        assert g*q*q*E+g*q*E*t==g*(q*E)*(q+t)
+    print("Appendix BYQ: the normalized exponent identity")
+
+
+def lantanasquare():
+    from itertools import product, combinations
+    R=1
+    for r in range(1,9):
+        assert 2**(2*r+2)*2*R<=2**(5*2**(r-1))
+        a=R*4**r
+        assert 2*(a+1)*R<=2*(2*a-1)*R
+        R*=(2*a-1)
+    print("Appendix BYP: the all-depth bound through eight rows")
+
+
+def lantanaselector():
+    from itertools import product, combinations
+    for a,b in combinations(range(1,8),2):
+        assert a*a*2**(a*a)<b*b*2**(b*b)
+    print("Appendix BYO: monotonicity of the degree envelope")
+
+
+def lantanashapes():
+    from itertools import product, combinations
+    for q,t in product(range(2,7),repeat=2):
+        E=2*q*t
+        K=q*(q-1)//2*(t*(t-1)//2)*2**(E*(q+t))
+        assert K<=E**2*2**(E*E)
+    print("Appendix BYN: quadratic cost envelopes for two sampled widths")
+
+
+def lantanatiming():
+    from itertools import product, combinations
+    for c,q,E,g in product(range(1,4),range(2,7),range(2,6),range(3)):
+        assert q*(q-1)//2*c**(g*q*q*E)*E**2*c**(g*q*E*E)<=(q*E)**2*c**(g*(q*E)**2)
+    print("Appendix BYM: multiplication of the table coefficients")
+
+
+def lantanabalance():
+    from itertools import product, combinations
+    for q,E,g in product(range(2,15),range(2,15),range(8)):
+        assert g*q*q*E+g*q*E*E<=g*(q*E)**2
+    print("Appendix BYL: quadratic absorption of table exponents")
+
+
+def lantanavalues():
+    from itertools import product, combinations
+    for q in range(64):
+        assert q*(q-1)//2<=q*q
+    print("Appendix BYK: pair factors through width sixty-three")
+
+
+def lantanasignal():
+    from itertools import product, combinations
+    R=1
+    for n in range(7):
+        assert 2**(2*n+4)*(2*R)<=2**(5*2**n)
+        R*=2*R*4**(n+1)-1
+    print("Appendix BYJ: the binary degree envelope")
+
+
+def lantanawhole():
+    from itertools import product, combinations
+    for c in range(2,6):
+        R=1; P=2*c**4
+        for n in range(6):
+            R*=2*R*c**(2*n+2)-1
+            U=2*c**(2*n+6)*R
+            assert U<=P*P
+            P=U
+    print("Appendix BYI: the potential inequality for four palettes")
+
+
+def lantanachain():
+    from itertools import product, combinations
+    for c in range(2,10):
+        R=1
+        for n in range(5):
+            a=R*c**(2*n+2)
+            assert (a+1)*2*R<=2*(2*a-1)*R
+            R*=2*a-1
+    print("Appendix BYH: the shorter power at successive depths")
+
+
+def lantanaease():
+    from itertools import product, combinations
+    for a in range(2,80):
+        assert a<a+1<=2*a-1
+    print("Appendix BYG: the initial width saving")
+
+
+def lantanacoupon():
+    from itertools import product, combinations
+    R=1; E=2
+    for n in range(9):
+        q=2*R*4**(n+1)-1
+        R*=q; E*=q
+        assert E==2*R
+    print("Appendix BYF: the degree as twice the threshold")
+
+
+def lantanaratio():
+    from itertools import product, combinations
+    for c in range(2,6):
+        R=1; widths=[]
+        for n in range(5):
+            a=R*c**(2*n+2); q=2*a-1
+            assert q>1
+            widths.insert(0,q); R*=q
+            from math import prod
+            assert R==prod(widths)
+    print("Appendix BYE: threshold products on regular schedules")
+
+
+def lantanadesign():
+    from itertools import product, combinations
+    for s in range(8):
+        for g in range(1,70):
+            if 7*s<g: assert 4*g+21*s<7*g
+    print("Appendix BYD: the first nontrivial threshold")
+
+
+def lantanaalgebra():
+    from itertools import product, combinations
+    for D,c,k,s in product(range(1,5),range(2,6),range(1,4),range(4)):
+        a=D*c**(2*k); q=2*a-1; g=q*D*s+1
+        assert D*(g*c**(2*k)+q*(q-1)//2*s)<g*q
+    print("Appendix BYC: integer surplus at the smallest passing group size")
+
+
+def lantanaladder():
+    from itertools import product, combinations
+    for r in range(1,10):
+        a=max(5,4*(2**r-2))
+        assert a>=5 and a<=4*2**r
+    print("Appendix BYB: the coefficient at each binary threshold")
+
+
+def lantanalift():
+    from itertools import product, combinations
+    for bits in product(range(2),repeat=4):
+        A=[i for i,v in enumerate(bits) if v]
+        assert sum(1 for i in A for j in A)==len(A)**2
+    print("Appendix BYA: the single-label seed on all one-row relations")
+
+
+def lantanatransition():
+    from itertools import product, combinations
+    for a,b,c in product(range(2,6),repeat=3):
+        e=2
+        for q in (c,b,a): e=q*e
+        assert e==2*a*b*c
+    print("Appendix BXZ: composition of the row exponents")
+
+
+def lantanapoint():
+    from itertools import product, combinations
+    for m,tau,u,E in product(range(6),range(1,5),range(8),range(1,6)):
+        if m<=tau*u: assert m**E<=tau**E*u**E
+    print("Appendix BXY: raising the common-table loss")
+
+
+def lantanafinal():
+    from itertools import product, combinations
+    for d in range(1,11):
+        for x in range(d+1):
+            for w in range(x*x,d*d+1):
+                assert d**2*x**2<=d**2*w
+    print("Appendix BXX: normalizers at depth one")
+
+
+def lantanabound():
+    from itertools import product, combinations
+    for u in product(range(2,6),repeat=3):
+        E=2; P=1
+        for q in u: E*=q; P*=q*(q-1)//2
+        assert E>0 and P>0
+    print("Appendix BXW: positive schedule factors")
+
+
+def lantanafamily():
+    from itertools import product, combinations
+    for bits in product(range(2),repeat=7):
+        assert sum(bits)**2==sum(i*j for i,j in product(bits,repeat=2))
+    print("Appendix BXV: the terminal square with replacement")
+
+
+def lantanaseat():
+    from itertools import product, combinations
+    for g in range(1,12):
+        for s in range(g):
+            for p in range(g+1):
+                if g<=s+p: assert p>=1
+    print("Appendix BXU: strict integer surplus on the last row")
+
+
+def lantanasplit():
+    from itertools import product, combinations
+    for c,k,q,g,s in product(range(1,4),range(3),range(2,6),range(1,5),range(5)):
+        M=[[(i+a+b)%2 for a,b in combinations(range(q),2)] for i in range(g)]
+        W=sum(max(0,sum(col)-s) for col in zip(*M))
+        assert g*c**(2*k)+sum(map(sum,M))<=g*c**(2*k)+q*(q-1)//2*s+W
+    print("Appendix BXT: the affine allowance for several palettes")
+
+
+def lantanaexchange():
+    from itertools import product, combinations
+    for t in product(range(2),repeat=9):
+        rows=[t[i:i+3] for i in (0,3,6)]
+        cols=list(zip(*rows))
+        assert sum(map(sum,rows))==sum(map(sum,cols))
+        assert sum(t)<=3+sum(max(0,sum(x)-1) for x in cols)
+    print("Appendix BXS: pair charges under index transposition")
+
+
+def lantanawalk():
+    from itertools import product, combinations
+    for x in product(range(3),repeat=4):
+        for s in range(4):
+            p=list(combinations(x,2))
+            assert sum(s+i*j for i,j in p)==6*s+sum(i*j for i,j in p)
+    print("Appendix BXR: the forward sum with a fixed allowance")
+
+
+def lantanafaces():
+    from itertools import product, combinations
+    for A in product(range(2),repeat=4):
+        tail=[A[:2],A[2:]]
+        for a,b in product(range(2),repeat=2):
+            assert [len(r) for r in [(a,b)]+tail]==[2,2,2]
+    print("Appendix BXQ: all completions of a small tail")
+
+
+def lantanagrid():
+    from itertools import product, combinations
+    for M in product(range(2),repeat=9):
+        a=[M[i:i+3] for i in range(0,9,3)]
+        assert sum(sum(u) for u in a)==sum(M)<=9
+    print("Appendix BXP: binary score matrices with three indices")
+
+
+def lantanarecord():
+    from itertools import product, combinations
+    for g,q in product(range(1,5),range(1,5)):
+        assert (3**g)**(q*q)==3**(g*q*q)
+        assert len(list(product(range(g),range(q))))==g*q
+    print("Appendix BXO: the table cost and index count")
+
+
+def lantanapack():
+    from itertools import product, combinations
+    for x in product(range(2),repeat=4):
+        for y in product(range(2),repeat=4):
+            z=[(a,b) for a,b in zip(x,y)]
+            assert [p[0] for p in z]==list(x)
+            assert [p[1] for p in z]==list(y)
+    print("Appendix BXN: component projections of packed tables")
+
+
+def lantanabudget():
+    from itertools import product, combinations
+    for k in range(1,5):
+        words=list(product(range(2),repeat=2*k))
+        assert len(words)==4**k
+        for a in words:
+            assert sum(len(a[j:j+2]) for j in range(0,2*k,2))==2*k
+    print("Appendix BXM: all short binary signature lengths")
+
+
+def lantanarepresentatives():
+    from itertools import product, combinations
+    for x in product(range(4),repeat=5):
+        for mask in range(32):
+            y=[a for i,a in enumerate(x) if mask>>i&1]
+            paid=sum(a==b for a,b in combinations(y,2))
+            assert len(y)<=4+paid
+    print("Appendix BXL: signature excess under every restriction")
+
+
+def lantanaprune():
+    from itertools import product, combinations
+    for x in product(range(3),repeat=7):
+        hits=sum(a==b for a,b in combinations(x,2))
+        assert len(x)<=len(set(x))+hits
+    print("Appendix BXK: unit charges for repeated colours")
+
+
 def kolkwitziafixed():
     from itertools import product, combinations
     T=4718629
@@ -52375,6 +52744,48 @@ if __name__ == "__main__":
     kolkwitziatailwind()
     kolkwitziaindex()
     kolkwitziafixed()
+    lantanaprune()
+    lantanarepresentatives()
+    lantanabudget()
+    lantanapack()
+    lantanarecord()
+    lantanagrid()
+    lantanafaces()
+    lantanawalk()
+    lantanaexchange()
+    lantanasplit()
+    lantanaseat()
+    lantanafamily()
+    lantanabound()
+    lantanafinal()
+    lantanapoint()
+    lantanatransition()
+    lantanalift()
+    lantanaladder()
+    lantanaalgebra()
+    lantanadesign()
+    lantanaratio()
+    lantanacoupon()
+    lantanaease()
+    lantanachain()
+    lantanawhole()
+    lantanasignal()
+    lantanavalues()
+    lantanabalance()
+    lantanatiming()
+    lantanashapes()
+    lantanaselector()
+    lantanasquare()
+    lantanaclose()
+    lantanadigits()
+    lantanatrigger()
+    lantanaorder()
+    lantanaroots()
+    lantanaabsolute()
+    lantanaadjust()
+    lantanafour()
+    lantanaeight()
+    lantanatrace()
     linnet()
     kestrel()
     sora()

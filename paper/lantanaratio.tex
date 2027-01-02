@@ -1,0 +1,15 @@
+\section{A recursion with no palette expansion}\label{app:lantanaratio}
+
+\begin{lemma}\label{lem:lantanaratio}
+Let $c\ge2$ and put
+\[
+ R_0=1,\qquad a_n=R_nc^{2n+2},\qquad
+ q_n=2a_n-1,\qquad R_{n+1}=q_nR_n .
+\]
+Let $u_0=[]$ and $u_{n+1}=q_n::u_n$. Then $|u_n|=n$,
+$R_n>0$, and $R_ns<g$ implies admissibility of $u_n$.
+\end{lemma}
+\begin{proof}
+All loads $a_n$ are at least two, by induction.
+Apply the preceding threshold rule at each step.
+\end{proof}

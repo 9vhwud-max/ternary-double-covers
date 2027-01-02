@@ -1,0 +1,24 @@
+\section{Width schedules and admissibility}\label{app:lantanabound}
+
+\begin{lemma}\label{lem:lantanabound}
+A schedule $u$ is a list of widths, with $|u|+1$
+rows. Call it admissible at $(g,s)$ if the following test
+passes. For an empty schedule require $g>s$.
+For $q::u$ require $q\ge2$ and admissibility of $u$ after
+the affine update with $k=|u|+1$.
+Define
+\[
+\begin{aligned}
+ E([])&=2,& K([],g)&=1,\\
+ E(q::u)&=q E(u),&
+ K(q::u,g)&=b(q)\tau(c,g,q)^{E(u)} K(u,gq).
+\end{aligned}
+\]
+Both quantities are positive on admissible schedules when
+$c>0$.
+\end{lemma}
+\begin{proof}
+Induct on the list. The two base values are positive.
+At each step the pair factor is positive because $q\ge2$,
+and so is the table factor by the palette assumption.
+\end{proof}

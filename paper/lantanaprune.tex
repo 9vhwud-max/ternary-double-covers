@@ -1,0 +1,24 @@
+\section{One pair for each excess position}\label{app:lantanaprune}
+
+The common table idea extends to any depth if we keep
+track of the number of successful indices, rather than
+asking each index for exactly one success. We retain the
+notation for finite lists, aligned arrays and rules.
+The general estimate appears in Theorem~\ref{thm:lantanalift}
+and the growth bound in Theorem~\ref{thm:lantanasquare}.
+The same accounting further reduces the switch power at
+eight marks from $4830$ to $4356$.
+
+\begin{lemma}\label{lem:lantanaprune}
+Let $x$ be a word labelled from a palette of size $l$.
+Let $w$ be nonnegative and integer-valued on pairs. Suppose
+$w(x_i,x_j)\ge1$ whenever the two labels agree and $i<j$.
+Then $|x|\le l+F_x(w)$, with $F_x$ the forward-pair sum.
+\end{lemma}
+\begin{proof}
+Read the word from right to left and retain one position
+per label. Every discarded position pays by pairing with a
+later retained position of the same label. These pairs have
+distinct first positions. The retained labels are distinct,
+so their number is at most $l$.
+\end{proof}
