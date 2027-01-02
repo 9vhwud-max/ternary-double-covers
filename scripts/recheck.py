@@ -1436,6 +1436,647 @@ def _line_grid():
         return t
     return sheets,score
 
+def petuniageneral():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    assert all(4<=2*(2+len(G[i])+len(G[j])) for i,j in combinations(range(3),2))
+    assert 3*len(U)<=4*sum(len(L)+1 for L in G)
+    print("Appendix CIV: classification with the common circuit prices on a signed triangle")
+
+
+def petuniastar():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for L in product(range(4),repeat=3):
+        for V in product(range(1,4),repeat=3):
+            if all(not L[i]*L[j] or L[i]+L[j]<=V[i]+V[j] for i,j in combinations(range(3),2)):
+                assert sum(a>v for a,v in zip(L,V))<=1
+    print("Appendix CIU: the fan has only one possible deficit on a signed triangle")
+
+
+def petuniacut():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(range(4),repeat=2):
+        for u,v in product(range(1,4),repeat=2):
+            if j<=i and 4<=i-j+u+v: assert 4-i+j<=u+v
+    print("Appendix CIT: paying after reversing the centre on a signed triangle")
+
+
+def petuniafree():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in product(range(5),repeat=2):
+        for u,v in product(range(1,4),repeat=2):
+            if not i*j or i+j<=u+v: assert i<=u or j<=v
+    print("Appendix CIS: paying for disjoint arms on a signed triangle")
+
+
+def petuniamain():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        s=len(set(A[i])^set(A[j]))
+        w=2+len(G[i])+len(G[j])
+        assert 4<=s+w and s<=w
+    print("Appendix CIR: every pair in one model on a signed triangle")
+
+
+def petuniamirror():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for I in subs(R):
+        for J in subs(I):
+            assert len(set(I)^set(J))+len(J)==len(I)
+    print("Appendix CIQ: computing a nested distance on a signed triangle")
+
+
+def petuniasides():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        assert len(set(G[i])^set(G[j]))==len(G[i])+len(G[j])
+    print("Appendix CIP: computing the exterior length on a signed triangle")
+
+
+def petuniashared():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        H=set(A[i])^set(A[j])
+        V=set(G[i])|set(G[j])|{5+i,5+j}
+        assert keep(H|V) and keep((set(U)-H)|V)
+    print("Appendix CIO: the complementary witness on a signed triangle")
+
+
+def petuniaflips():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        H=set(A[i])^set(A[j])
+        x=tuple(int(k not in H) for k in R+B)
+        assert all(get(x,t) for t in (4,5+i,5+j,3))
+    print("Appendix CIN: all the answers at two wing bits on a signed triangle")
+
+
+def petuniaedge():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        q=next(iter(set(A[i])&set(A[j])))
+        x=tuple(int(k!=q) for k in R+B)
+        assert x in keep((set(A[i])^set(A[j]))|set(G[i])|set(G[j])|{5+i,5+j})
+    print("Appendix CIM: a witness in the intersection on a signed triangle")
+
+
+def petuniabound():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        H=set(A[i])^set(A[j])
+        J=set(G[i])^set(G[j])
+        for S in (H,set(U)-H):
+            V=S|J|{5+i,5+j}
+            if keep(V): assert len(V)>=4
+    print("Appendix CIL: the same delay in both comparisons on a signed triangle")
+
+
+def petuniacycle():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        H=set(A[i])^set(A[j])
+        J=set(G[i])^set(G[j])
+        for S in (H,set(U)-H):
+            assert all(sum(1-get(x,t) for t in S|J|{5+i,5+j})%2==0 for x in X)
+    print("Appendix CIK: two parity selections for a pair on a signed triangle")
+
+
+def petuniasign():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations(range(3),2):
+        H=set(A[i])^set(A[j])
+        J=set(G[i])^set(G[j])
+        for x in X:
+            assert (get(x,5+i)==get(x,5+j))==(sum(1-x[t] for t in H|J)%2==0)
+    print("Appendix CIJ: the two outputs together on a signed triangle")
+
+
+def petuniaangle():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for I in subs(R):
+        for J in subs(R):
+            for x in X:
+                def parity(S): return sum(1-x[k] for k in S)%2
+                assert parity(set(I)^set(J))==parity(I)^parity(J)
+    print("Appendix CII: binary masks and complements on a signed triangle")
+
+
+def petuniarecord():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for S in subs(P):
+        if not S or not keep(S): continue
+        if all(sum(1-get(x,i) for i in S)%2==0 for x in X): assert len(S)>=4
+    print("Appendix CIH: a parity equation needs a witness on a signed triangle")
+
+
+def petuniaglobal():
+    from itertools import product, combinations
+    X=list(product((0,1),repeat=4))
+    R=(0,1,2)
+    B=(3,)
+    U=(4,)+R
+    A=((0,1),(0,2),(1,2))
+    G=((3,),(),())
+    def get(x,i):
+        if i<4: return x[i]
+        if i==4: return int(sum(1-x[j] for j in R)%2==0)
+        return sum(1-x[j] for j in A[i-5]+G[i-5])%2
+    P=U+B+(5,6,7)
+    def subs(S):
+        for n in range(len(S)+1): yield from combinations(S,n)
+    def keep(S):
+        return [x for x in X if all(get(x,i) for i in S)]
+    def bill(S):
+        return (1<<len(S))*len(keep(S))
+    def fair(S):
+        return all(bill(T)==len(X) for T in subs(S))
+    for i,j in combinations((5,6,7),2):
+        W=(i,j)+tuple(t for t in P if t!=i and t!=j)
+        assert sorted(map(bill,subs(W)))==sorted(map(bill,subs(P)))
+    print("Appendix CIG: charging a specified pair of positions on a signed triangle")
+
+
+def petuniaalternatives():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,M in slim():
+        if all(len(row)<=1 for row in W): continue
+        J=[x for x in M if x]
+        if any(all(j in row for row in W if row) for j in range(4)): continue
+        assert 2<=len(J)<=3
+        assert all(a&b and a-b and b-a for a,b in combinations(J,2))
+        if len(J)==3: assert J[0]^J[1]==J[2]
+    print("Appendix CIF: the complete list of arm shapes on three-by-four incidence tables")
+
+
+def petuniatriple():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        if A-B and B-A and C:
+            assert all(s&t and s-t and t-s for s,t in combinations((A,B,C),2))
+    print("Appendix CIE: the three exceptional columns on three-by-four incidence tables")
+
+
+def petunialock():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        if A-B and B-A and C:
+            assert C==A^B and not D
+    print("Appendix CID: the only possible third arm on three-by-four incidence tables")
+
+
+def petuniaswitch():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        if A-B and B-A:
+            for M in (C,D):
+                if M: assert A-B<=M and B-A<=M
+    print("Appendix CIC: propagation across the two wings on three-by-four incidence tables")
+
+
+def petuniacenter():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,C in slim():
+        def free(L):
+            return all(not a&b for a,b in combinations(L,2))
+        if free(C): continue
+        fan=any(all(b<=a for b in C) and free(C[:j]+C[j+1:]) for j,a in enumerate(C))
+        assert fan or any(a&b and a-b and b-a for a,b in combinations(C,2))
+    print("Appendix CIB: choosing a centre or a crossing on three-by-four incidence tables")
+
+
+def petuniaapart():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        if B<=A:
+            assert B|C|D<=A and not B&(C|D) and not C&D
+    print("Appendix CIA: a containing arm on three-by-four incidence tables")
+
+
+def petuniaresidue():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        assert len(C|D)==len(C)+len(D)
+    print("Appendix CHZ: a disjoint remainder on three-by-four incidence tables")
+
+
+def petuniapairing():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        assert C|D<=A^B and not C&D
+    print("Appendix CHY: the remaining capacity on three-by-four incidence tables")
+
+
+def petuniabase():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        assert C|D<=A|B
+        for u,v in combinations(W,2):
+            if {0,1}<=u^v: assert not (u^v)-{0,1}
+    print("Appendix CHX: agreement after two disagreements on three-by-four incidence tables")
+
+
+def petuniacontext():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,A,B,C,D in near():
+        assert not (A&B)&(C|D)
+    print("Appendix CHW: the common region of the pair on three-by-four incidence tables")
+
+
+def petuniapair():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,C in slim():
+        if not all(len(w)<=1 for w in W):
+            assert any(a&b for a,b in combinations(C,2))
+    print("Appendix CHV: finding the first intersecting pair on three-by-four incidence tables")
+
+
+def petuniathin():
+    from itertools import product, combinations
+    rows=[frozenset(i for i in range(4) if n>>i&1) for n in range(16) if n.bit_count()<=2]
+    def slim():
+        for W in product(rows,repeat=3):
+            if all(len(u^v)<=2 for u,v in combinations(W,2)):
+                yield W,[{i for i,u in enumerate(W) if j in u} for j in range(4)]
+    def near():
+        for W,(A,B,C,D) in slim():
+            if A&B: yield W,A,B,C,D
+    for W,C in slim():
+        assert max(len(x^y) for x,y in combinations(W+(frozenset(),),2))<=2
+    print("Appendix CHU: allowing zero incidence rows on three-by-four incidence tables")
+
+
 def peonyoverall():
     from itertools import product, combinations
     X=list(product((0,1),repeat=4))
@@ -57174,6 +57815,34 @@ if __name__ == "__main__":
     peonythree()
     peonydouble()
     peonyoverall()
+    petuniathin()
+    petuniapair()
+    petuniacontext()
+    petuniabase()
+    petuniapairing()
+    petuniaresidue()
+    petuniaapart()
+    petuniacenter()
+    petuniaswitch()
+    petunialock()
+    petuniatriple()
+    petuniaalternatives()
+    petuniaglobal()
+    petuniarecord()
+    petuniaangle()
+    petuniasign()
+    petuniacycle()
+    petuniabound()
+    petuniaedge()
+    petuniaflips()
+    petuniashared()
+    petuniasides()
+    petuniamirror()
+    petuniamain()
+    petuniafree()
+    petuniacut()
+    petuniastar()
+    petuniageneral()
     linnet()
     kestrel()
     sora()

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[内臂分类与成对费用](Ternary/PetuniaGeneralFull.lean)**：在最短倍增的 $h$ 个位置上，所有内臂至多反向一个就能两两不交，例外只有[两条交叉臂或三臂三角形](Ternary/PetuniaAlternativesActual.lean)，空臂可保留。令 $v_i$ 为外腿长加一，$s$ 为两臂对称差大小。对每个交叉对，用两个实际行分别支撑两条奇偶关系，得到[同时成立的界](Ternary/PetuniaMainJoint.lean) $h-s\le v_i+v_j$ 与 $s\le v_i+v_j$。扇形中[至多一臂](Ternary/PetuniaStarOriented.lean)的定向长度超过其 $v_i$。
+
 **[最短倍增处的联合奇偶结构](Ternary/PeonyOverallModel.lean)**：对非空样本及任一选位归一化费用均为 $0,1,2$ 的测试族，若有倍增，则取一个最短倍增 $p,R$，补全 $R$ 为公平基 $R,B$。其余每个测试恰好在内臂和外腿合计失败数为奇数时通过。[外腿两两不交](Ternary/PeonyBillsPair.lean)，[内臂关联矩阵添加全零行后直径至多二](Ternary/PeonySaleDistance.lean)。记 $r=|R|$，内臂大小为 $a_j$，则 $\sum_j a_j\le2r$，且[同时有](Ternary/PeonyOverallPrice.lean) $\sum_j a_j(r-a_j)\le r(r-1)$。这些结构适用于同步切片中的中间样本，不预设所有覆盖均同步。
 
 **[任意两个外轴不受同步限制](Ternary/OrchidActualGeneral.lean)**：只要求其余 $d-2$ 个坐标上每个盒子要么全部使用指定标签、要么全部不用，即有 $12m\ge13\cdot2^d$。从第二类列表 $Y$ 中[一次选出共同样本](Ternary/OrchidLiftCommon.lean)，同时代表外部九个格子。关键是恰有三个样本矩形覆盖全平面时，[两普通点的共同测试费用](Ternary/OrchidMassLine.lean)由漏掉第三点的实际盒子支付，再将三行三列的费用按[两个端点同时计数](Ternary/OrchidBorderGlobal.lean)。此时[更有](Ternary/OrchidBillSheet.lean) $9m\ge36\cdot2^{d-2}+|Y|$。一般双覆盖还没有这个同步假设。
@@ -217,6 +219,118 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 带共同费用的结构分类（[附录 CIV](paper/petuniageneral.tex)）
+
+用[交叉宽度界](Ternary/PetuniaGeneralCross.lean)证明[带共同定价的分类](Ternary/PetuniaGeneralFull.lean)。
+
+## 扇形至多一处亏损（[附录 CIU](paper/petuniastar.tex)）
+
+用[互斥族上界](Ternary/PetuniaStarLinear.lean)证明[定向扇形上界](Ternary/PetuniaStarOriented.lean)。
+
+## 中心反向后的费用（[附录 CIT](paper/petuniacut.tex)）
+
+用[嵌套费用](Ternary/PetuniaCutCost.lean)证明[中心取补后的检验](Ternary/PetuniaCutCenter.lean)。
+
+## 互斥臂的费用（[附录 CIS](paper/petuniafree.tex)）
+
+用[互斥合计费用](Ternary/PetuniaFreeDisjoint.lean)证明[一对中至多一个未付](Ternary/PetuniaFreeHeavy.lean)。
+
+## 同一模型的每一对（[附录 CIR](paper/petuniamain.tex)）
+
+用[两条关系的定价](Ternary/PetuniaMainTwo.lean)证明[所有位置对的兼容性](Ternary/PetuniaMainJoint.lean)。
+
+## 嵌套的距离（[附录 CIQ](paper/petuniamirror.tex)）
+
+用[逐点包含](Ternary/PetuniaMirrorBits.lean)证明[嵌套距离恒等式](Ternary/PetuniaMirrorNested.lean)。
+
+## 外部长度（[附录 CIP](paper/petuniasides.tex)）
+
+用[互补计数](Ternary/PetuniaSidesCounting.lean)证明[外腿大小精确相加](Ternary/PetuniaSidesDisjoint.lean)。
+
+## 取补关系的见证（[附录 CIO](paper/petuniashared.tex)）
+
+用[第二个正答见证](Ternary/PetuniaSharedWitness.lean)证明[同时成立的关系费用界](Ternary/PetuniaSharedRelations.lean)。
+
+## 两翼各翻一次的响应（[附录 CIN](paper/petuniaflips.tex)）
+
+用[保留同值位](Ternary/PetuniaFlipsTwo.lean)证明[两列同时通过](Ternary/PetuniaFlipsRead.lean)。
+
+## 交集中的见证（[附录 CIM](paper/petuniaedge.tex)）
+
+用[省去共同位](Ternary/PetuniaEdgeMembership.lean)证明[直接见证](Ternary/PetuniaEdgeWitness.lean)。
+
+## 同一个长度门槛（[附录 CIL](paper/petuniabound.tex)）
+
+用[两组选位](Ternary/PetuniaBoundSelections.lean)证明[共同下限](Ternary/PetuniaBoundSupport.lean)。
+
+## 每对的两条奇偶关系（[附录 CIK](paper/petuniacycle.tex)）
+
+用[直接奇偶等式](Ternary/PetuniaCycleDirect.lean)证明[枢轴取补后的等式](Ternary/PetuniaCycleReverse.lean)。
+
+## 两列合并（[附录 CIJ](paper/petuniasign.tex)）
+
+用[对称差奇偶](Ternary/PetuniaSignDifference.lean)证明[输出比较](Ternary/PetuniaSignDecode.lean)。
+
+## 掩码异或与取补（[附录 CII](paper/petuniaangle.tex)）
+
+用[掩码相加](Ternary/PetuniaAngleBinary.lean)证明[补集规则](Ternary/PetuniaAngleEqual.lean)。
+
+## 奇偶关系需要真实见证（[附录 CIH](paper/petuniarecord.tex)）
+
+用[短正支撑的公平性](Ternary/PetuniaRecordShort.lean)证明[有支撑关系的长度界](Ternary/PetuniaRecordLower.lean)。
+
+## 任取一对位置（[附录 CIG](paper/petuniaglobal.tex)）
+
+用[剩余记录置换](Ternary/PetuniaGlobalReorder.lean)证明[逐对结论](Ternary/PetuniaGlobalPairs.lean)。
+
+## 内臂结构分类（[附录 CIF](paper/petuniaalternatives.tex)）
+
+用[组合分类](Ternary/PetuniaAlternativesForms.lean)证明[最短倍增的实际模型](Ternary/PetuniaAlternativesActual.lean)。
+
+## 三个例外列（[附录 CIE](paper/petuniatriple.tex)）
+
+用[三对分别交叉](Ternary/PetuniaTripleArcs.lean)证明[两种例外](Ternary/PetuniaTripleShape.lean)。
+
+## 唯一可行的第三臂（[附录 CID](paper/petunialock.tex)）
+
+用[对称差](Ternary/PetuniaLockPattern.lean)证明[第三臂后全空](Ternary/PetuniaLockRemaining.lean)。
+
+## 跨翼传播（[附录 CIC](paper/petuniaswitch.tex)）
+
+用[两翼间一致](Ternary/PetuniaSwitchAcross.lean)证明[覆盖两翼](Ternary/PetuniaSwitchBoth.lean)。
+
+## 选择中心或交叉（[附录 CIB](paper/petuniacenter.tex)）
+
+用[双向包含检验](Ternary/PetuniaCenterChoice.lean)证明[扇形或交叉](Ternary/PetuniaCenterStar.lean)。
+
+## 包含所有其他臂的中心（[附录 CIA](paper/petuniaapart.tex)）
+
+用[嵌套对](Ternary/PetuniaApartNest.lean)证明[中心臂结构](Ternary/PetuniaApartPieces.lean)。
+
+## 其余位置两两不交（[附录 CHZ](paper/petuniaresidue.tex)）
+
+用[每行至多一](Ternary/PetuniaResidueSingle.lean)证明[余臂互斥](Ternary/PetuniaResidueFree.lean)。
+
+## 余臂的容量（[附录 CHY](paper/petuniapairing.tex)）
+
+用[单侧支撑](Ternary/PetuniaPairingEither.lean)证明[剩余容量](Ternary/PetuniaPairingPressure.lean)。
+
+## 两次不同之后必相同（[附录 CHX](paper/petuniabase.tex)）
+
+用[其余列相同](Ternary/PetuniaBaseBridge.lean)证明[并集外全零](Ternary/PetuniaBaseExternal.lean)。
+
+## 首对的共同区域（[附录 CHW](paper/petuniacontext.tex)）
+
+用[薄表的列重排](Ternary/PetuniaContextPermute.lean)证明[交集预算用尽](Ternary/PetuniaContextJoint.lean)。
+
+## 提取首个相交对（[附录 CHV](paper/petuniapair.tex)）
+
+用[相交判据](Ternary/PetuniaPairRelations.lean)证明[按位置提取首对](Ternary/PetuniaPairExtract.lean)。
+
+## 允许全零关联行（[附录 CHU](paper/petuniathin.tex)）
+
+用[扩展半径](Ternary/PetuniaThinRadius.lean)证明[扩展直径](Ternary/PetuniaThinDiameter.lean)。
 
 ## 最短倍增处的联合结构（[附录 CHT](paper/peonyoverall.tex)）
 
@@ -10379,7 +10493,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24250 个声明的公理依赖。19870 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1087 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1872 个仅用 `propext`，30 个仅用 `Quot.sound`，915 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 24329 个声明的公理依赖。19940 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1089 个仅用 `propext` 和 `Quot.sound`，476 个仅用 `propext` 和 `Classical.choice`，1873 个仅用 `propext`，30 个仅用 `Quot.sound`，921 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -10406,6 +10520,62 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix CIV](paper/petuniageneral.tex) uses [the crossing width limits](Ternary/PetuniaGeneralCross.lean) to establish [classification with simultaneous prices](Ternary/PetuniaGeneralFull.lean).
+
+[Appendix CIU](paper/petuniastar.tex) uses [the linear family bound](Ternary/PetuniaStarLinear.lean) to establish [the oriented fan bound](Ternary/PetuniaStarOriented.lean).
+
+[Appendix CIT](paper/petuniacut.tex) uses [the nested cost](Ternary/PetuniaCutCost.lean) to establish [the complemented centre test](Ternary/PetuniaCutCenter.lean).
+
+[Appendix CIS](paper/petuniafree.tex) uses [the combined disjoint cost](Ternary/PetuniaFreeDisjoint.lean) to establish [at most one unpaid position in a pair](Ternary/PetuniaFreeHeavy.lean).
+
+[Appendix CIR](paper/petuniamain.tex) uses [the two circuit prices](Ternary/PetuniaMainTwo.lean) to establish [compatibility on every pair](Ternary/PetuniaMainJoint.lean).
+
+[Appendix CIQ](paper/petuniamirror.tex) uses [the pointwise inclusion test](Ternary/PetuniaMirrorBits.lean) to establish [the nested distance identity](Ternary/PetuniaMirrorNested.lean).
+
+[Appendix CIP](paper/petuniasides.tex) uses [complementary counts](Ternary/PetuniaSidesCounting.lean) to establish [exact addition of leg sizes](Ternary/PetuniaSidesDisjoint.lean).
+
+[Appendix CIO](paper/petuniashared.tex) uses [the second positive witness](Ternary/PetuniaSharedWitness.lean) to establish [simultaneous circuit inequalities](Ternary/PetuniaSharedRelations.lean).
+
+[Appendix CIN](paper/petuniaflips.tex) uses [retention of equal bits](Ternary/PetuniaFlipsTwo.lean) to establish [the simultaneous positive outputs](Ternary/PetuniaFlipsRead.lean).
+
+[Appendix CIM](paper/petuniaedge.tex) uses [omitting a common bit](Ternary/PetuniaEdgeMembership.lean) to establish [the direct witness](Ternary/PetuniaEdgeWitness.lean).
+
+[Appendix CIL](paper/petuniabound.tex) uses [selecting both positional lists](Ternary/PetuniaBoundSelections.lean) to establish [the common lower threshold](Ternary/PetuniaBoundSupport.lean).
+
+[Appendix CIK](paper/petuniacycle.tex) uses [the direct parity equation](Ternary/PetuniaCycleDirect.lean) to establish [the pivot-complemented equation](Ternary/PetuniaCycleReverse.lean).
+
+[Appendix CIJ](paper/petuniasign.tex) uses [symmetric-difference parities](Ternary/PetuniaSignDifference.lean) to establish [the output comparison](Ternary/PetuniaSignDecode.lean).
+
+[Appendix CII](paper/petuniaangle.tex) uses [mask addition](Ternary/PetuniaAngleBinary.lean) to establish [the complement rule](Ternary/PetuniaAngleEqual.lean).
+
+[Appendix CIH](paper/petuniarecord.tex) uses [fairness on short positive selections](Ternary/PetuniaRecordShort.lean) to establish [the supported relation bound](Ternary/PetuniaRecordLower.lean).
+
+[Appendix CIG](paper/petuniaglobal.tex) uses [residual permutations](Ternary/PetuniaGlobalReorder.lean) to establish [a statement on every positional pair](Ternary/PetuniaGlobalPairs.lean).
+
+[Appendix CIF](paper/petuniaalternatives.tex) uses [the combinatorial classification](Ternary/PetuniaAlternativesForms.lean) to establish [the actual shortest-doubling model](Ternary/PetuniaAlternativesActual.lean).
+
+[Appendix CIE](paper/petuniatriple.tex) uses [crossing of all three pairs](Ternary/PetuniaTripleArcs.lean) to establish [the exceptional alternatives](Ternary/PetuniaTripleShape.lean).
+
+[Appendix CID](paper/petunialock.tex) uses [the symmetric difference](Ternary/PetuniaLockPattern.lean) to establish [vanishing after the third arm](Ternary/PetuniaLockRemaining.lean).
+
+[Appendix CIC](paper/petuniaswitch.tex) uses [agreement across opposite wings](Ternary/PetuniaSwitchAcross.lean) to establish [complete propagation](Ternary/PetuniaSwitchBoth.lean).
+
+[Appendix CIB](paper/petuniacenter.tex) uses [the two containment tests](Ternary/PetuniaCenterChoice.lean) to establish [a fan or a crossing](Ternary/PetuniaCenterStar.lean).
+
+[Appendix CIA](paper/petuniaapart.tex) uses [the nested pair](Ternary/PetuniaApartNest.lean) to establish [the central-arm description](Ternary/PetuniaApartPieces.lean).
+
+[Appendix CHZ](paper/petuniaresidue.tex) uses [the one-per-row test](Ternary/PetuniaResidueSingle.lean) to establish [disjointness of the remainder](Ternary/PetuniaResidueFree.lean).
+
+[Appendix CHY](paper/petuniapairing.tex) uses [support on one-sided rows](Ternary/PetuniaPairingEither.lean) to establish [the remaining capacity](Ternary/PetuniaPairingPressure.lean).
+
+[Appendix CHX](paper/petuniabase.tex) uses [equality on the remaining columns](Ternary/PetuniaBaseBridge.lean) to establish [vanishing off the union](Ternary/PetuniaBaseExternal.lean).
+
+[Appendix CHW](paper/petuniacontext.tex) uses [permuting a thin table](Ternary/PetuniaContextPermute.lean) to establish [exhaustion at the intersection](Ternary/PetuniaContextJoint.lean).
+
+[Appendix CHV](paper/petuniapair.tex) uses [the meeting criterion](Ternary/PetuniaPairRelations.lean) to establish [a positional pair at the front](Ternary/PetuniaPairExtract.lean).
+
+[Appendix CHU](paper/petuniathin.tex) uses [the extended radius](Ternary/PetuniaThinRadius.lean) to establish [the extended diameter](Ternary/PetuniaThinDiameter.lean).
 
 [Appendix CHT](paper/peonyoverall.tex) uses [the quadratic separation budget](Ternary/PeonyOverallPrice.lean) to establish [the full signed model](Ternary/PeonyOverallModel.lean).
 

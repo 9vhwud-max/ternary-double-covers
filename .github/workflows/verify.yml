@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19870
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19940
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4401,8 +4401,17 @@ jobs:
           grep -Fxq "'Ternary.PeonyTransport.kept' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PeonyTransport.price' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.PeonyTransport.transport' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 24250
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24250
+          grep -Fxq "'Ternary.PetuniaAngle.xor_code' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.PetuniaAngle.complement' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PetuniaBound.end_pair' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PetuniaFree.wings' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PetuniaGlobal.pairwise' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PetuniaGlobal.relist' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.PetuniaPair.gather' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PetuniaResidue.first' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.PetuniaResidue.rest' does not depend on any axioms" axioms.log
+          test "$(wc -l < axioms.log)" -eq 24329
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 24329
 
   independent-checks:
     runs-on: ubuntu-latest

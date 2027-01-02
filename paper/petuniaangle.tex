@@ -1,0 +1,15 @@
+\section{Binary masks and complements}\label{app:petuniaangle}
+
+\begin{lemma}\label{lem:petuniaangle}
+Write $P_i$ for the positions of $P$ selected
+by a Boolean mask $i$. Then
+\[
+ c_{P_{i\oplus j}}=[c_{P_i}=c_{P_j}],\qquad
+ c_{P_{\neg i}}=[c_P=c_{P_i}] .
+\]
+\end{lemma}
+\begin{proof}
+Read the two bits at each position. Double inclusion
+counts the same failure twice and cancels. The
+second formula takes one mask to be constant one.
+\end{proof}

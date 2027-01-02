@@ -2326,10 +2326,66 @@ import Ternary.PeonyTwoLoad
 import Ternary.PeonyThreeSwaps
 import Ternary.PeonyDoubleCut
 import Ternary.PeonyOverallModel
+import Ternary.PetuniaThinDiameter
+import Ternary.PetuniaPairExtract
+import Ternary.PetuniaContextJoint
+import Ternary.PetuniaBaseExternal
+import Ternary.PetuniaPairingPressure
+import Ternary.PetuniaResidueFree
+import Ternary.PetuniaApartPieces
+import Ternary.PetuniaCenterStar
+import Ternary.PetuniaSwitchBoth
+import Ternary.PetuniaLockRemaining
+import Ternary.PetuniaTripleShape
+import Ternary.PetuniaAlternativesActual
+import Ternary.PetuniaGlobalPairs
+import Ternary.PetuniaRecordLower
+import Ternary.PetuniaAngleEqual
+import Ternary.PetuniaSignDecode
+import Ternary.PetuniaCycleReverse
+import Ternary.PetuniaBoundSupport
+import Ternary.PetuniaEdgeWitness
+import Ternary.PetuniaFlipsRead
+import Ternary.PetuniaSharedRelations
+import Ternary.PetuniaSidesDisjoint
+import Ternary.PetuniaMirrorNested
+import Ternary.PetuniaMainJoint
+import Ternary.PetuniaFreeHeavy
+import Ternary.PetuniaCutCenter
+import Ternary.PetuniaStarOriented
+import Ternary.PetuniaGeneralFull
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.PetuniaGeneral.priced`: classification with the common circuit prices on a signed triangle
+* `Ternary.PetuniaStar.oriented`: the fan has only one possible deficit on a signed triangle
+* `Ternary.PetuniaCut.center_fee`: paying after reversing the centre on a signed triangle
+* `Ternary.PetuniaFree.heavy`: paying for disjoint arms on a signed triangle
+* `Ternary.PetuniaMain.cross_fee`: every pair in one model on a signed triangle
+* `Ternary.PetuniaMirror.nested`: computing a nested distance on a signed triangle
+* `Ternary.PetuniaSides.leg_count`: computing the exterior length on a signed triangle
+* `Ternary.PetuniaShared.constraints`: the complementary witness on a signed triangle
+* `Ternary.PetuniaFlips.legs_on`: all the answers at two wing bits on a signed triangle
+* `Ternary.PetuniaEdge.witness`: a witness in the intersection on a signed triangle
+* `Ternary.PetuniaBound.reverse_bound`: the same delay in both comparisons on a signed triangle
+* `Ternary.PetuniaCycle.reverse_code`: two parity selections for a pair on a signed triangle
+* `Ternary.PetuniaSign.read_pair`: the two outputs together on a signed triangle
+* `Ternary.PetuniaAngle.complement`: binary masks and complements on a signed triangle
+* `Ternary.PetuniaRecord.supported`: a parity equation needs a witness on a signed triangle
+* `Ternary.PetuniaGlobal.pairwise`: charging a specified pair of positions on a signed triangle
+* `Ternary.PetuniaAlternatives.actual`: the complete list of arm shapes on three-by-four incidence tables
+* `Ternary.PetuniaTriple.shape`: the three exceptional columns on three-by-four incidence tables
+* `Ternary.PetuniaLock.remaining`: the only possible third arm on three-by-four incidence tables
+* `Ternary.PetuniaSwitch.both`: propagation across the two wings on three-by-four incidence tables
+* `Ternary.PetuniaCenter.star`: choosing a centre or a crossing on three-by-four incidence tables
+* `Ternary.PetuniaApart.pieces`: a containing arm on three-by-four incidence tables
+* `Ternary.PetuniaResidue.rest`: a disjoint remainder on three-by-four incidence tables
+* `Ternary.PetuniaPairing.pressure`: the remaining capacity on three-by-four incidence tables
+* `Ternary.PetuniaBase.external`: agreement after two disagreements on three-by-four incidence tables
+* `Ternary.PetuniaContext.unused`: the common region of the pair on three-by-four incidence tables
+* `Ternary.PetuniaPair.extract`: finding the first intersecting pair on three-by-four incidence tables
+* `Ternary.PetuniaThin.slim`: allowing zero incidence rows on three-by-four incidence tables
 * `Ternary.PeonyOverall.network`: a joint description at a shortest doubling on a signed triangle
 * `Ternary.PeonyDouble.cut`: the contribution of one cut on a signed triangle
 * `Ternary.PeonyThree.swap_total`: omitting the diagonal on a signed triangle

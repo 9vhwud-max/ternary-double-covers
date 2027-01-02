@@ -289,6 +289,12 @@ doubling. All residual tests are negative parities,
 with pairwise disjoint exterior masks. The interior
 incidence matrix has row diameter at most two
 (Theorem~\ref{thm:peonyoverall}).
+The interior masks are disjoint after at most one
+complementation in the full pivot set, except for
+two or three crossing masks. Positive witnesses for
+two distinct parity relations give simultaneous cost
+constraints in both cases
+(Theorem~\ref{thm:petuniageneral}).
 \paragraph{Mixed covers and projection graphs.}
 For mixed covers with $b$ nonempty even groups on ordered labels,
 we prove surplus $b$ at local width four and at least $2b/5$
@@ -4147,6 +4153,34 @@ Appendix~\ref{app:peonytwo} uses the exact mask filter to establish two total le
 Appendix~\ref{app:peonythree} uses the off-diagonal row bound to establish exchange of finite sums.
 Appendix~\ref{app:peonydouble} uses the two-price sum to establish the ordered cut size.
 Appendix~\ref{app:peonyoverall} uses the quadratic separation budget to establish the full signed model.
+Appendix~\ref{app:petuniathin} uses the extended radius to establish the extended diameter.
+Appendix~\ref{app:petuniapair} uses the meeting criterion to establish a positional pair at the front.
+Appendix~\ref{app:petuniacontext} uses permuting a thin table to establish exhaustion at the intersection.
+Appendix~\ref{app:petuniabase} uses equality on the remaining columns to establish vanishing off the union.
+Appendix~\ref{app:petuniapairing} uses support on one-sided rows to establish the remaining capacity.
+Appendix~\ref{app:petuniaresidue} uses the one-per-row test to establish disjointness of the remainder.
+Appendix~\ref{app:petuniaapart} uses the nested pair to establish the central-arm description.
+Appendix~\ref{app:petuniacenter} uses the two containment tests to establish a fan or a crossing.
+Appendix~\ref{app:petuniaswitch} uses agreement across opposite wings to establish complete propagation.
+Appendix~\ref{app:petunialock} uses the symmetric difference to establish vanishing after the third arm.
+Appendix~\ref{app:petuniatriple} uses crossing of all three pairs to establish the exceptional alternatives.
+Appendix~\ref{app:petuniaalternatives} uses the combinatorial classification to establish the actual shortest-doubling model.
+Appendix~\ref{app:petuniaglobal} uses residual permutations to establish a statement on every positional pair.
+Appendix~\ref{app:petuniarecord} uses fairness on short positive selections to establish the supported relation bound.
+Appendix~\ref{app:petuniaangle} uses mask addition to establish the complement rule.
+Appendix~\ref{app:petuniasign} uses symmetric-difference parities to establish the output comparison.
+Appendix~\ref{app:petuniacycle} uses the direct parity equation to establish the pivot-complemented equation.
+Appendix~\ref{app:petuniabound} uses selecting both positional lists to establish the common lower threshold.
+Appendix~\ref{app:petuniaedge} uses omitting a common bit to establish the direct witness.
+Appendix~\ref{app:petuniaflips} uses retention of equal bits to establish the simultaneous positive outputs.
+Appendix~\ref{app:petuniashared} uses the second positive witness to establish simultaneous circuit inequalities.
+Appendix~\ref{app:petuniasides} uses complementary counts to establish exact addition of leg sizes.
+Appendix~\ref{app:petuniamirror} uses the pointwise inclusion test to establish the nested distance identity.
+Appendix~\ref{app:petuniamain} uses the two circuit prices to establish compatibility on every pair.
+Appendix~\ref{app:petuniafree} uses the combined disjoint cost to establish at most one unpaid position in a pair.
+Appendix~\ref{app:petuniacut} uses the nested cost to establish the complemented centre test.
+Appendix~\ref{app:petuniastar} uses the linear family bound to establish the oriented fan bound.
+Appendix~\ref{app:petuniageneral} uses the crossing width limits to establish classification with simultaneous prices.
 
 \input{sittella.tex}
 \input{treehunter.tex}
@@ -6193,5 +6227,36 @@ Appendix~\ref{app:peonyoverall} uses the quadratic separation budget to establis
 \input{peonythree.tex}
 \input{peonydouble.tex}
 \input{peonyoverall.tex}
+\input{petuniathin.tex}
+\input{petuniapair.tex}
+\input{petuniacontext.tex}
+\input{petuniabase.tex}
+\input{petuniapairing.tex}
+\input{petuniaresidue.tex}
+\setcounter{section}{0}
+\renewcommand{\thesection}{CI\Alph{section}}
+\renewcommand{\theHsection}{extCI.\arabic{section}}
+\input{petuniaapart.tex}
+\input{petuniacenter.tex}
+\input{petuniaswitch.tex}
+\input{petunialock.tex}
+\input{petuniatriple.tex}
+\input{petuniaalternatives.tex}
+\input{petuniaglobal.tex}
+\input{petuniarecord.tex}
+\input{petuniaangle.tex}
+\input{petuniasign.tex}
+\input{petuniacycle.tex}
+\input{petuniabound.tex}
+\input{petuniaedge.tex}
+\input{petuniaflips.tex}
+\input{petuniashared.tex}
+\input{petuniasides.tex}
+\input{petuniamirror.tex}
+\input{petuniamain.tex}
+\input{petuniafree.tex}
+\input{petuniacut.tex}
+\input{petuniastar.tex}
+\input{petuniageneral.tex}
 \input{verification.tex}
 \end{document}

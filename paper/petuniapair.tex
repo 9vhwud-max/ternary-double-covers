@@ -1,0 +1,14 @@
+\section{Finding the first intersecting pair}\label{app:petuniapair}
+
+\begin{lemma}\label{lem:petuniapair}
+Two arms $A,B$ meet if $A\cap B\ne\varnothing$.
+A wing of $A$ against $B$ means $A\setminus B\ne\varnothing$.
+They cross if they meet and have both wings.
+If the arms are not pairwise disjoint we may place
+a meeting pair first.
+\end{lemma}
+\begin{proof}
+Inspect the head against the tail. Move a meeting
+occurrence next to it, or extract a meeting pair
+from the tail and move both before the head.
+\end{proof}
