@@ -1,0 +1,22 @@
+\section{A symmetric graph bound for arbitrary lists}\label{app:hyacinthsieve}
+
+\begin{theorem}\label{thm:hyacinthsieve}
+Let $A$ be any list of $m$ proper boxes in $n$
+dimensions, $M=m2^n$, $R\ge1$, $R^2\ge n$.
+For any symmetric irreflexive graph such that every
+ordered edge has $a\le lD_\sigma(B,C)$ and
+$D_{-\sigma}(B,C)\le t$,
+\[
+ \boxed{2a(m+1)|E_G|\le m\,l(2t+R)M.}
+\]
+In particular $2a|E_G|\le l(2t+R)M$.
+\end{theorem}
+\begin{proof}
+Use $s(B)\le n$ and identical fees $l(2t+R)2^n$
+for all occurrences in Theorem~\ref{thm:hyacinthprice}.
+\end{proof}
+
+In contrast to a bound at one cutoff, the price no
+longer contains a free cutoff parameter. Symmetry of
+the selected event is important: a directed star need
+not pay a full unit in reciprocal out-degree.

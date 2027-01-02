@@ -1436,6 +1436,531 @@ def _line_grid():
         return t
     return sheets,score
 
+def hyacinthbalance():
+    from itertools import product, combinations
+    for h in (1,4,32,2**42):
+        d=2**80*h
+        assert 841*2**70*h<=d and d*d==2**160*h*h
+        for n in (d*d,5*d*d-1):
+            t=n//d
+            assert d<=t and d*t<=n<d*(t+1)
+    print("Appendix BSZ: the explicit squared threshold and the diagonal case")
+
+
+def hyacinthlimit():
+    from itertools import product, combinations
+    K=2**70
+    for h in (1,2,7,128):
+        d=841*K*h
+        for n in (d*d,d*d+d-1,2*d*d,d**3):
+            t=n//d
+            r=t+1
+            assert h*K*(560*t+280*r+12)<=n
+    print("Appendix BSY: the largest permitted integer displacement at each scale")
+
+
+def hyacinthratio():
+    from itertools import product, combinations
+    for d in range(1,70):
+        for n in range(d*d,d*d+3*d+1):
+            r=n//d+1
+            assert n<=r*r and n<d*r<=n+d
+    print("Appendix BSX: rounding across three complete residue intervals")
+
+
+def hyacinthgeometry():
+    from itertools import product, combinations
+    K=2**70
+    for j in range(75):
+        n=4*K*(j+1)-1
+        assert n//(4*K)==j and 3*n<=12*K*2**j
+    print("Appendix BSW: last dimensions before 75 consecutive jumps")
+
+
+def hyacinthseparation():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    K=2**70
+    for m,n,t in product((1,17,512),(3,1000,64*K),(0,5)):
+        r=1<<((n.bit_length()+1)//2)
+        z=2**(n//(4*K))
+        a=F(3,z)+F(280*K*(2*t+r)*m,n*(m+1))
+        assert a*n*(m+1)*z==3*n*(m+1)+280*K*(2*t+r)*m*z
+    print("Appendix BSV: exact tail coefficient after common denominators")
+
+
+def hyacinthlocal():
+    from itertools import product, combinations
+    K=2**70
+    for n in (1,10,4*K,560*K,560*K+7):
+        for k in ((n+3)//4,n):
+            for r in (0,1,k):
+                w=(k+K*r)//(140*K)+1
+                assert w>0 and 560*K*w>n
+    print("Appendix BSU: strict rounded disagreement thresholds")
+
+
+def hyacinthsuppress():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B,C in product(product(range(6),repeat=2),repeat=2):
+        if sum(b>=3 for b in B)>sum(c>=3 for c in C):
+            continue
+        for v in (True,False):
+            p=lambda b,c: span(b,c,v)>=1 and span(b,c,not v)<=1
+            assert (p(B,C) and p(C,B))==(p(B,C) if v else p(C,B))
+    print("Appendix BST: both orientations including equal ranks")
+
+
+def hyacinthunion():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B,C in product(product(range(6),repeat=2),repeat=2):
+        for v in (True,False):
+            assert not span(B,B,v)
+            test=lambda b,c: span(b,c,v)>0 and span(b,c,not v)<=1
+            if test(B,C) and test(C,B):
+                assert B!=C and max(span(B,C,not v),span(C,B,not v))<=1
+    print("Appendix BSS: bidirectional tests on every ordered pair in dimension two")
+
+
+def hyacinthsieve():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    for a,t in product((1,2),range(3)):
+        def link(B,C):
+            return span(B,C,True)>=a and max(span(B,C,False),span(C,B,False))<=t
+        for m in range(10):
+            E=sum(any(link(b,c) for b,c in combinations(units(A[:m],x),2)) for x in X)
+            assert 2*a*(m+1)*E<=m*(2*t+2)*m*4
+    print("Appendix BSR: the symmetric estimate on all ten prefixes")
+
+
+def hyacinthprice():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    from fractions import Fraction
+    z=0
+    for B in A:
+        z+=max(Fraction(sum(ledger(h,deg(units(A,x),B)) for x in cells(B)),h)
+               for h in range(1,len(A)+1))
+    E=sum(site(x,len(A))>0 for x in X)
+    assert (len(A)+1)*E<=len(A)*z
+    print("Appendix BSQ: sum of individually optimized degree envelopes")
+
+
+def hyacinthcharter():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    for B in A:
+        for v in (True,False):
+            V=[C for C in A if span(B,C,v)]
+            t=max([span(B,C,not v) for C in V]+[0])
+            R=max(1,sum(b<3 for b in B))
+            for h in range(len(A)+1):
+                d=sum(ledger(h,len(units(V,x))) for x in cells(B))
+                assert 2*d<=h*(2*t+R)*4
+    print("Appendix BSP: both signs and independently chosen reverse ceilings")
+
+
+def hyacinthselective():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    for B in A:
+        for x in cells(B):
+            row=[C for C in units(A,x) if graph(B,C)]
+            for h in range(len(A)+1):
+                assert ledger(h,len(row))<=sum(span(B,c,True) for c in row if len(row)<=h)
+    print("Appendix BSO: capped floor for every anchored row")
+
+
+def hyacinthsampling():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    for h in range(len(A)+1):
+        rhs=0
+        for B in A:
+            row=[C for C in A if graph(B,C)]
+            rhs+=sum(ledger(h,len(units(row,x))) for x in cells(B))
+        assert rhs==sum(site(x,h) for x in X)
+    print("Appendix BSN: the two sum orders at every cap")
+
+
+def hyacinthreceipt():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    from fractions import Fraction
+    m=len(A)
+    z=max(Fraction(sum(site(x,h) for x in X),h) for h in range(1,m+1))
+    E=sum(site(x,m)>0 for x in X)
+    assert (m+1)*E<=m*z
+    print("Appendix BSM: finite factor with the least cap envelope")
+
+
+def hyacinthincident():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    from fractions import Fraction
+    for x in X:
+        U=units(A,x)
+        E=any(graph(b,c) for b,c in combinations(U,2))
+        S=sum(Fraction(1,1+deg(U,b)) for b in U if deg(U,b))
+        assert (S>=1)==E
+    print("Appendix BSL: all sixteen window payments including repeats")
+
+
+def hyacinthvertex():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+
+    A=[(0,0),(0,0),(1,1),(2,2),(1,3),(2,4),(4,0),(0,5),(4,4)]
+    X=list(product(range(4),repeat=2))
+    def graph(B,C):
+        return span(B,C,True)>0
+    def deg(U,B):
+        return sum(graph(B,C) for C in U)
+    def ledger(h,j):
+        return j if j<=h else 0
+    def site(x,h):
+        U=units(A,x)
+        return sum(ledger(h,deg(U,b)) for b in U)
+    ds=[deg(units(A,x),b) for x in X for b in units(A,x)]
+    assert len(ds)==len(A)*4
+    for h in range(10):
+        assert sum(site(x,h) for x in X)==sum(d for d in ds if d<=h)
+    print("Appendix BSK: occurrence counts and degree tests on a two-dimensional list")
+
+
+def hyacinthpopulation():
+    from itertools import product, combinations
+    def graphs(m):
+        edges=list(combinations(range(m),2))
+        for mask in product(range(2),repeat=len(edges)):
+            N=[set() for _ in range(m)]
+            for (i,j),f in zip(edges,mask):
+                if f:
+                    N[i].add(j)
+                    N[j].add(i)
+            yield N
+    from fractions import Fraction as F
+    for N in graphs(6):
+        a=sum(F(1,1+len(row)) for row in N if row)
+        assert (a>=1)==any(N)
+    print("Appendix BSJ: reciprocal certificates on all 32768 six-vertex graphs")
+
+
+def hyacinthparticipants():
+    from itertools import product, combinations
+    def graphs(m):
+        edges=list(combinations(range(m),2))
+        for mask in product(range(2),repeat=len(edges)):
+            N=[set() for _ in range(m)]
+            for (i,j),f in zip(edges,mask):
+                if f:
+                    N[i].add(j)
+                    N[j].add(i)
+            yield N
+    for N in graphs(5):
+        a=sum(bool(row) for row in N)
+        for row in N:
+            if row:
+                assert a>=len(row)+1 and a*(60//(1+len(row)))>=60
+    print("Appendix BSI: the individual shares in all five-vertex graphs")
+
+
+def hyacinthneighbour():
+    from itertools import product, combinations
+    def graphs(m):
+        edges=list(combinations(range(m),2))
+        for mask in product(range(2),repeat=len(edges)):
+            N=[set() for _ in range(m)]
+            for (i,j),f in zip(edges,mask):
+                if f:
+                    N[i].add(j)
+                    N[j].add(i)
+            yield N
+    for N in graphs(5):
+        live={i for i,row in enumerate(N) if row}
+        assert all(row<=live for row in N)
+    print("Appendix BSH: deleting isolates in all five-vertex graphs")
+
+
+def hyacinthrow():
+    from itertools import product, combinations
+    for L in product(range(3),repeat=5):
+        for b in range(3):
+            d=sum(c!=b for c in L)
+            assert d<=5 and (d>0)==any(c!=b for c in L)
+    print("Appendix BSG: rows with repeated labels")
+
+
+def hyacinthledger():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    for m in range(31):
+        assert sum((F(1,k*(k+1)) for k in range(1,m+1)),F(0))==F(m,m+1)
+    print("Appendix BSF: sharpness through thirty positive degrees")
+
+
+def hyacinthaverage():
+    from itertools import product, combinations
+    for h in range(9):
+        masses=[(k,362880//k) for k in range(1,9)]
+        assert sum(k*w for k,w in masses if k<=h)==362880*h
+    print("Appendix BSE: one profile saturating nine caps")
+
+
+def hyacinthintegral():
+    from itertools import product, combinations
+    from fractions import Fraction as F
+    for ds in product(range(6),repeat=4):
+        z=max(F(sum(d for d in ds if d<=h),h) for h in range(1,6))
+        s=sum(F(1,d+1) for d in ds if d>0)
+        assert 6*s<=5*z
+    print("Appendix BSD: exact least linear cap budget on all quadruples")
+
+
+def hyacinthprofile():
+    from itertools import product, combinations
+    for x in product(range(5),repeat=3):
+        D=lambda k:sum(i for i in x if i<=k)
+        S=lambda k:sum(120//(1+i) for i in x if 0<i<=k)
+        for h in range(1,5):
+            assert h*(h+1)*(S(h)-S(h-1))==120*(D(h)-D(h-1))
+    print("Appendix BSC: exchange for all 125 degree triples")
+
+
+def hyacinthidentity():
+    from itertools import product, combinations
+    for h,y,z in product(range(1,7),range(1,5),range(1,5)):
+        q=60
+        for d in range(h*z//y+1):
+            s=(y*q*d+h*(h-1)*q*z)//(y*h*(h+1))
+            assert y*(h+1)*s<=h*q*z
+    print("Appendix BSB: largest admissible reciprocal sum at each cap")
+
+
+def hyacinthshell():
+    from itertools import product, combinations
+    q=3628800
+    for h,d in product(range(1,10),range(16)):
+        assert h*(h+1)*(q//(d+1))*int(d==h)==q*d*int(d==h)
+    print("Appendix BSA: boundary identity including degrees beyond the final cap")
+
+
+def hyacinthatom():
+    from itertools import product, combinations
+    def tests(h,d):
+        return (d if d<=h else 0, 720//(d+1) if 0<d<=h else 0)
+    for h,d in product(range(5),range(7)):
+        assert (tests(h+1,d)!=tests(h,d))==(d==h+1)
+        assert tests(0,d)==(0,0)
+    print("Appendix BRZ: both zero cutoffs and each one-step change")
+
+
+def hyacinthscale():
+    from itertools import product, combinations
+    from math import factorial
+    for m in range(31):
+        q=factorial(m+1)
+        assert all((d+1)*(q//(d+1))==q for d in range(m+1))
+    print("Appendix BRY: positive tickets through degree thirty")
+
+
 def gentiantailwind():
     from itertools import product, combinations
     P=2**36
@@ -49750,6 +50275,34 @@ if __name__ == "__main__":
     gentianflex()
     gentianloss()
     gentiantailwind()
+    hyacinthscale()
+    hyacinthatom()
+    hyacinthshell()
+    hyacinthidentity()
+    hyacinthprofile()
+    hyacinthintegral()
+    hyacinthaverage()
+    hyacinthledger()
+    hyacinthrow()
+    hyacinthneighbour()
+    hyacinthparticipants()
+    hyacinthpopulation()
+    hyacinthvertex()
+    hyacinthincident()
+    hyacinthreceipt()
+    hyacinthsampling()
+    hyacinthselective()
+    hyacinthcharter()
+    hyacinthprice()
+    hyacinthsieve()
+    hyacinthunion()
+    hyacinthsuppress()
+    hyacinthlocal()
+    hyacinthseparation()
+    hyacinthgeometry()
+    hyacinthratio()
+    hyacinthlimit()
+    hyacinthbalance()
     linnet()
     kestrel()
     sora()

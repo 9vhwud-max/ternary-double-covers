@@ -20,7 +20,7 @@ jobs:
         run: |
           set -o pipefail
           lake env lean Check.lean | tee axioms.log
-          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19207
+          test "$(grep -Fc 'depends on axioms: [propext, Classical.choice, Quot.sound]' axioms.log)" -eq 19263
           grep -Fxq "'Ternary.Chart.Cube.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Cube.Flag.vertices' does not depend on any axioms" axioms.log
           grep -Fxq "'Ternary.Chart.Step.witness_counts' does not depend on any axioms" axioms.log
@@ -4147,8 +4147,22 @@ jobs:
           grep -Fxq "'Ternary.GentianProject.kept_map' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.GentianWeights.mono' depends on axioms: [propext]" axioms.log
           grep -Fxq "'Ternary.GentianZone.atMark' depends on axioms: [propext]" axioms.log
-          test "$(wc -l < axioms.log)" -eq 23333
-          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23333
+          grep -Fxq "'Ternary.HyacinthNeighbour.unchanged' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HyacinthNeighbour.reverse' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthNeighbour.both_active' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthProfile.vanishes' does not depend on any axioms" axioms.log
+          grep -Fxq "'Ternary.HyacinthRow.incidence' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthRow.member' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthRow.bounded' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthSampling.row' depends on axioms: [propext, Quot.sound]" axioms.log
+          grep -Fxq "'Ternary.HyacinthScale.recover' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthShell.boundary' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthSieve.constant' depends on axioms: [propext]" axioms.log
+          grep -Fxq "'Ternary.HyacinthUnion.linked' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.HyacinthUnion.law' depends on axioms: [propext, Classical.choice]" axioms.log
+          grep -Fxq "'Ternary.HyacinthUnion.fenced' depends on axioms: [propext, Classical.choice]" axioms.log
+          test "$(wc -l < axioms.log)" -eq 23403
+          test "$(grep -c '^#print axioms ' Check.lean)" -eq 23403
 
   independent-checks:
     runs-on: ubuntu-latest

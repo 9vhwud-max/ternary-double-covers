@@ -1,0 +1,28 @@
+\section{Square-root separation for near-half pairs}\label{app:hyacinthbalance}
+
+\begin{theorem}\label{thm:hyacinthbalance}
+Let $A$ be an exact double cover by $m$ boxes in
+$n$ dimensions. For integers $h\ge1$ and $t\ge0$ with
+\[
+       2^{160}h^2\le n,\qquad 2^{80}ht\le n ,
+\]
+all but at most $m2^n/h$ windows satisfy, simultaneously
+for every co-marked pair with $n/4\le k(B)\le k(C)$,
+\[
+       u\ge(1/2-2^{-38})k(B)\quad\Longrightarrow\quad r>t .
+\]
+In particular the first condition alone allows $t=2^{80}h$.
+\end{theorem}
+\begin{proof}
+The failure set is precisely $F_t$. Use
+$841K\le2^{80}$ in the preceding estimate and square
+$2^{80}h$ for the final assertion.
+\end{proof}
+
+With $R=\lceil\sqrt n\rceil$, Theorem~\ref{thm:hyacinthgeometry}
+gives $|F_t|/M=O(t/n+1/\sqrt n)$. For $t=O(\sqrt n)$ this
+improves the previous fourth-root estimate to an inverse
+square root. No maximum window multiplicity or bound on $w$
+is assumed. The normalization is total mark mass, not
+the number of occupied windows; a positive fraction of
+that mass could still have linear displacement.

@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[共同标记的例外界由四次方根改进到平方根](Ternary/HyacinthBalanceDyadic.lean)**：在下述支撑分离结论中，只需 $2^{160}h^2\le n$、$2^{80}ht\le n$。更精确地，若 $F_t$ 为至少含一对违反分离条件的窗口，$M=m2^n$，则 [直接有](Ternary/HyacinthGeometrySurface.lean) $n|F_t|\le 2^{70}(560t+280\lceil\sqrt n\rceil+12)M$（$n\ge1$）。把触发关系看成标记盒之间的无向图，[合并所有度数截断](Ternary/HyacinthIntegralFinal.lean)，再用[非孤点的倒数和](Ternary/HyacinthPopulationFull.lean)支付整张图。由此还得到[任意盒表的对称图不等式](Ternary/HyacinthSieveArbitrary.lean)。仍允许线性规模的支撑位移。
+
 **[任意重数下的支撑分离](Ternary/GentianTailwindSurface.lean)**：若 $2^{162}h^4\le n$、$2^{81}h^2t\le n$，则至多 $m2^n/h$ 个窗口例外。其余窗口的每对共同标记盒 $B,C$ 中，若 $n/4\le k(B)\le k(C)$，且至少 $(1/2-2^{-38})k(B)$ 轴同时是双元素侧但省略色不同，则从 $B$ 到 $C$ 有超过 $t$ 个单元素侧变成双元素侧。这里 $k$ 计双元素侧数，$m$ 是盒数。[有向切换](Ternary/GentianOrderGlobal.lean)与[截断名单的方差估计](Ternary/GentianDriftEstimate.lean)先给出[任意盒族的损失比较](Ternary/GentianCoverUnrestricted.lean)，再与指数估计结合。无须限制异色数。若 $t=o(n)$，例外数为 $o(m2^n)$，这是相对总标记量而非相对亮窗数的估计。
 
 **[实际盒对的共同标记与单元素异色](Ternary/FuchsiaCoverOverlap.lean)**：令 $P=2^{36}$、$J=\lfloor n/2^{72}\rfloor$。在任意 $n$ 维精确双覆盖中，除至多 $3m2^{n-J}$ 个窗口外，所有同时标记的盒对都满足[两条严格约束](Ternary/FuchsiaEscapeActive.lean)。特别地，取双元素侧较少的一方为参照，设它有 $k\ge n/4$ 个双元素侧。如果两盒在至少 $(1/2-1/(4P))k$ 轴上都是双元素侧但省略色不同，那么它们必须在超过 $k/(140\cdot 2^{70})$ 轴上都是单元素侧但颜色不同。证明以[任意参照盒的指数尾界](Ternary/FuchsiaLedgerTail.lean)同时处理重窗和[实际点的两位覆盖者](Ternary/FuchsiaCoverTernary.lean)。例外数是相对总标记数的估计，非例外窗仍可能很多；尚未排除一般反例。
@@ -195,6 +197,118 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 临界盒对的平方根分离（[附录 BSZ](paper/hyacinthbalance.tex)）
+
+用[二进制门槛](Ternary/HyacinthBalanceDyadic.lean)证明[对角位移尺度](Ternary/HyacinthBalanceLimit.lean)。
+
+## 显式线性尺度（[附录 BSY](paper/hyacinthlimit.tex)）
+
+用[整数取整费用](Ternary/HyacinthLimitWidth.lean)证明[显式线性尺度](Ternary/HyacinthLimitSquare.lean)。
+
+## 按给定尺度取整（[附录 BSX](paper/hyacinthratio.tex)）
+
+用[精确价格判据](Ternary/HyacinthRatioExact.lean)证明[一个单位的取整余量](Ternary/HyacinthRatioCeiling.lean)。
+
+## 支撑位移的线性代价（[附录 BSW](paper/hyacinthgeometry.tex)）
+
+用[缩放的指数余项](Ternary/HyacinthGeometryNoise.lean)证明[线性位移费用](Ternary/HyacinthGeometrySurface.lean)。
+
+## 保留完整指数尾项（[附录 BSV](paper/hyacinthseparation.tex)）
+
+用[两个事件的并集](Ternary/HyacinthSeparationUnion.lean)证明[保留两个系数的有限界](Ternary/HyacinthSeparationFinite.lean)。
+
+## 近半相交迫使触发边（[附录 BSU](paper/hyacinthlocal.tex)）
+
+用[严格异色下限](Ternary/HyacinthLocalHigh.lean)证明[普通失败窗口中的含边图](Ternary/HyacinthLocalChoice.lean)。
+
+## 单侧检验决定双向触发（[附录 BST](paper/hyacinthsuppress.tex)）
+
+用[对称触发界](Ternary/HyacinthSuppressConflict.lean)证明[仅检验较严的一端](Ternary/HyacinthSuppressOrder.lean)。
+
+## 两个方向同时触发（[附录 BSS](paper/hyacinthunion.tex)）
+
+用[两端触发条件](Ternary/HyacinthUnionDouble.lean)证明[无环对称图及行约束](Ternary/HyacinthUnionLaw.lean)。
+
+## 任意盒表的对称图定理（[附录 BSR](paper/hyacinthsieve.tex)）
+
+用[统一行预算](Ternary/HyacinthSieveConstant.lean)证明[有限系数](Ternary/HyacinthSieveArbitrary.lean)。
+
+## 逐行费用的全局并集界（[附录 BSQ](paper/hyacinthprice.tex)）
+
+用[汇总预算](Ternary/HyacinthPriceCombine.lean)证明[逐行计费的并集界](Ternary/HyacinthPriceSpend.lean)。
+
+## 逐锚点选择方向和价格（[附录 BSP](paper/hyacinthcharter.tex)）
+
+用[单方向围栏](Ternary/HyacinthCharterFence.lean)证明[逐行预算](Ternary/HyacinthCharterBudget.lean)。
+
+## 每行的费用下限（[附录 BSO](paper/hyacinthselective.tex)）
+
+用[截断费用下限](Ternary/HyacinthSelectiveFloor.lean)证明[筛选行不等式](Ternary/HyacinthSelectiveSelected.lean)。
+
+## 将窗口求和改为锚点求和（[附录 BSN](paper/hyacinthsampling.tex)）
+
+用[可交换筛选](Ternary/HyacinthSamplingUnfold.lean)证明[锚点展开](Ternary/HyacinthSamplingSwap.lean)。
+
+## 从截断度数到含边窗口总数（[附录 BSM](paper/hyacinthreceipt.tex)）
+
+用[有限变换](Ternary/HyacinthReceiptTransform.lean)证明[与表长无关的推论](Ternary/HyacinthReceiptUnweighted.lean)。
+
+## 无需选定代表的见证事件（[附录 BSL](paper/hyacinthincident.tex)）
+
+用[含边窗口支付](Ternary/HyacinthIncidentEvent.lean)证明[总量不等式](Ternary/HyacinthIncidentWindows.lean)。
+
+## 标记图的度数统计（[附录 BSK](paper/hyacinthvertex.tex)）
+
+用[窗口度数分布](Ternary/HyacinthVertexObserved.lean)证明[总统计量的线性](Ternary/HyacinthVertexLinear.lean)。
+
+## 图含边的倒数证书（[附录 BSJ](paper/hyacinthpopulation.tex)）
+
+用[固定度数求和](Ternary/HyacinthPopulationPortion.lean)证明[含边图的整单位支付](Ternary/HyacinthPopulationFull.lean)。
+
+## 活跃行必然漏掉锚点（[附录 BSI](paper/hyacinthparticipants.tex)）
+
+用[缺失自身](Ternary/HyacinthParticipantsMissing.lean)证明[等份下界](Ternary/HyacinthParticipantsPay.lean)。
+
+## 删去孤点不改变邻接行（[附录 BSH](paper/hyacinthneighbour.tex)）
+
+用[反向边](Ternary/HyacinthNeighbourReverse.lean)证明[行表不变](Ternary/HyacinthNeighbourDelete.lean)。
+
+## 在出现次数上构图（[附录 BSG](paper/hyacinthrow.tex)）
+
+用[行筛选](Ternary/HyacinthRowGraph.lean)证明[正度判据](Ternary/HyacinthRowDegree.lean)。
+
+## 有限系数的最优性（[附录 BSF](paper/hyacinthledger.tex)）
+
+用[等号递推](Ternary/HyacinthLedgerSaturated.lean)证明[精确极值分布](Ternary/HyacinthLedgerOptimal.lean)。
+
+## 同时填满全部截断（[附录 BSE](paper/hyacinthaverage.tex)）
+
+用[显式整数分布](Ternary/HyacinthAveragePrice.lean)证明[逐层取等](Ternary/HyacinthAverageEquality.lean)。
+
+## 无对数损失的全截断积分（[附录 BSD](paper/hyacinthintegral.tex)）
+
+用[联合归纳](Ternary/HyacinthIntegralEvery.lean)证明[有限倒数界](Ternary/HyacinthIntegralFinal.lean)。
+
+## 任意线性统计量（[附录 BSC](paper/hyacinthprofile.tex)）
+
+用[零点线性](Ternary/HyacinthProfileSum.lean)证明[汇总交换式](Ternary/HyacinthProfileExchange.lean)。
+
+## 截断求和的二次势（[附录 BSB](paper/hyacinthidentity.tex)）
+
+用[二次势](Ternary/HyacinthIdentityBound.lean)证明[单步递推](Ternary/HyacinthIdentityStep.lean)。
+
+## 过界度数的精确交换（[附录 BSA](paper/hyacinthshell.tex)）
+
+用[边界票价](Ternary/HyacinthShellBoundary.lean)证明[逐项恒等式](Ternary/HyacinthShellEach.lean)。
+
+## 同一边界的两种截断（[附录 BRZ](paper/hyacinthatom.tex)）
+
+用[同时截断](Ternary/HyacinthAtomCutoff.lean)证明[唯一过界度数](Ternary/HyacinthAtomJump.lean)。
+
+## 度数的整数计价（[附录 BRY](paper/hyacinthscale.tex)）
+
+用[公分母](Ternary/HyacinthScaleCommon.lean)证明[正的整除票值](Ternary/HyacinthScaleRecover.lean)。
 
 ## 临界盒对的双元素侧支撑分离（[附录 BRX](paper/gentiantailwind.tex)）
 
@@ -8709,7 +8823,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23333 个声明的公理依赖。19207 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1042 个仅用 `propext` 和 `Quot.sound`，458 个仅用 `propext` 和 `Classical.choice`，1760 个仅用 `propext`，21 个仅用 `Quot.sound`，845 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23403 个声明的公理依赖。19263 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1044 个仅用 `propext` 和 `Quot.sound`，461 个仅用 `propext` 和 `Classical.choice`，1768 个仅用 `propext`，21 个仅用 `Quot.sound`，846 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8736,6 +8850,62 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BSZ](paper/hyacinthbalance.tex) uses [the dyadic bound](Ternary/HyacinthBalanceDyadic.lean) to establish [the diagonal displacement](Ternary/HyacinthBalanceLimit.lean).
+
+[Appendix BSY](paper/hyacinthlimit.tex) uses [the integer roundoff estimate](Ternary/HyacinthLimitWidth.lean) to establish [the explicit linear scale](Ternary/HyacinthLimitSquare.lean).
+
+[Appendix BSX](paper/hyacinthratio.tex) uses [the exact tariff criterion](Ternary/HyacinthRatioExact.lean) to establish [a one-unit roundoff allowance](Ternary/HyacinthRatioCeiling.lean).
+
+[Appendix BSW](paper/hyacinthgeometry.tex) uses [the scaled exponential residue](Ternary/HyacinthGeometryNoise.lean) to establish [the linear displacement price](Ternary/HyacinthGeometrySurface.lean).
+
+[Appendix BSV](paper/hyacinthseparation.tex) uses [one union of two events](Ternary/HyacinthSeparationUnion.lean) to establish [the finite bound with both factors](Ternary/HyacinthSeparationFinite.lean).
+
+[Appendix BSU](paper/hyacinthlocal.tex) uses [the strict price from the crossing](Ternary/HyacinthLocalHigh.lean) to establish [a graph edge at each regular failure](Ternary/HyacinthLocalChoice.lean).
+
+[Appendix BST](paper/hyacinthsuppress.tex) uses [the uniform symmetric estimate](Ternary/HyacinthSuppressConflict.lean) to establish [reduction to the stricter orientation](Ternary/HyacinthSuppressOrder.lean).
+
+[Appendix BSS](paper/hyacinthunion.tex) uses [the conjunction of two tests](Ternary/HyacinthUnionDouble.lean) to establish [a loopless graph with valid rows](Ternary/HyacinthUnionLaw.lean).
+
+[Appendix BSR](paper/hyacinthsieve.tex) uses [the uniform row budget](Ternary/HyacinthSieveConstant.lean) to establish [the finite multiplier](Ternary/HyacinthSieveArbitrary.lean).
+
+[Appendix BSQ](paper/hyacinthprice.tex) uses [the combined cap envelope](Ternary/HyacinthPriceCombine.lean) to establish [a union bound with individual fees](Ternary/HyacinthPriceSpend.lean).
+
+[Appendix BSP](paper/hyacinthcharter.tex) uses [one directional fence](Ternary/HyacinthCharterFence.lean) to establish [an individual row budget](Ternary/HyacinthCharterBudget.lean).
+
+[Appendix BSO](paper/hyacinthselective.tex) uses [the capped floor](Ternary/HyacinthSelectiveFloor.lean) to establish [the selected-row inequality](Ternary/HyacinthSelectiveSelected.lean).
+
+[Appendix BSN](paper/hyacinthsampling.tex) uses [the commuting filters](Ternary/HyacinthSamplingUnfold.lean) to establish [the anchor expansion](Ternary/HyacinthSamplingSwap.lean).
+
+[Appendix BSM](paper/hyacinthreceipt.tex) uses [the finite transform](Ternary/HyacinthReceiptTransform.lean) to establish [the size-free consequence](Ternary/HyacinthReceiptUnweighted.lean).
+
+[Appendix BSL](paper/hyacinthincident.tex) uses [local edge payment](Ternary/HyacinthIncidentEvent.lean) to establish [the census inequality](Ternary/HyacinthIncidentWindows.lean).
+
+[Appendix BSK](paper/hyacinthvertex.tex) uses [the window profile](Ternary/HyacinthVertexObserved.lean) to establish [linearity of the full census](Ternary/HyacinthVertexLinear.lean).
+
+[Appendix BSJ](paper/hyacinthpopulation.tex) uses [fixed-degree partial sums](Ternary/HyacinthPopulationPortion.lean) to establish [one full unit per graph with an edge](Ternary/HyacinthPopulationFull.lean).
+
+[Appendix BSI](paper/hyacinthparticipants.tex) uses [the missing anchor](Ternary/HyacinthParticipantsMissing.lean) to establish [the equal-share lower bound](Ternary/HyacinthParticipantsPay.lean).
+
+[Appendix BSH](paper/hyacinthneighbour.tex) uses [the reverse edge](Ternary/HyacinthNeighbourReverse.lean) to establish [row preservation](Ternary/HyacinthNeighbourDelete.lean).
+
+[Appendix BSG](paper/hyacinthrow.tex) uses [a filtered row](Ternary/HyacinthRowGraph.lean) to establish [the positive-degree test](Ternary/HyacinthRowDegree.lean).
+
+[Appendix BSF](paper/hyacinthledger.tex) uses [the equality recurrence](Ternary/HyacinthLedgerSaturated.lean) to establish [a sharp finite profile](Ternary/HyacinthLedgerOptimal.lean).
+
+[Appendix BSE](paper/hyacinthaverage.tex) uses [an explicit integer profile](Ternary/HyacinthAveragePrice.lean) to establish [simultaneous saturation](Ternary/HyacinthAverageEquality.lean).
+
+[Appendix BSD](paper/hyacinthintegral.tex) uses [simultaneous cap induction](Ternary/HyacinthIntegralEvery.lean) to establish [the finite reciprocal bound](Ternary/HyacinthIntegralFinal.lean).
+
+[Appendix BSC](paper/hyacinthprofile.tex) uses [linearity at zero](Ternary/HyacinthProfileSum.lean) to establish [exchange after aggregation](Ternary/HyacinthProfileExchange.lean).
+
+[Appendix BSB](paper/hyacinthidentity.tex) uses [the quadratic potential](Ternary/HyacinthIdentityBound.lean) to establish [one cap increment](Ternary/HyacinthIdentityStep.lean).
+
+[Appendix BSA](paper/hyacinthshell.tex) uses [the boundary payment](Ternary/HyacinthShellBoundary.lean) to establish [the occurrence identity](Ternary/HyacinthShellEach.lean).
+
+[Appendix BRZ](paper/hyacinthatom.tex) uses [simultaneous cutoff tests](Ternary/HyacinthAtomCutoff.lean) to establish [the sole moving degree](Ternary/HyacinthAtomJump.lean).
+
+[Appendix BRY](paper/hyacinthscale.tex) uses [an integer common denominator](Ternary/HyacinthScaleCommon.lean) to establish [an exact positive ticket](Ternary/HyacinthScaleRecover.lean).
 
 [Appendix BRX](paper/gentiantailwind.tex) uses [the simultaneous separation property](Ternary/GentianTailwindSimultaneous.lean) to establish [the explicit fourth-root range](Ternary/GentianTailwindSurface.lean).
 

@@ -1,0 +1,13 @@
+\section{A graph on occurrences}\label{app:hyacinthrow}
+
+\begin{lemma}\label{lem:hyacinthrow}
+Let $G$ be a symmetric irreflexive test on labels
+and $L$ a list. Set $d_L(b)=|\{c\in L:G(b,c)\}|$,
+counting occurrences. Then $d_L(b)\le |L|$ and a label
+in $L$ is active, meaning $d_L(b)>0$, precisely when it
+has a listed neighbour.
+\end{lemma}
+\begin{proof}
+Filter the list by the row of $b$ and use the
+nonemptiness criterion for a finite list.
+\end{proof}

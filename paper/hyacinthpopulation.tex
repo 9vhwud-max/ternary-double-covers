@@ -1,0 +1,14 @@
+\section{A reciprocal certificate for the existence of an edge}\label{app:hyacinthpopulation}
+
+\begin{lemma}\label{lem:hyacinthpopulation}
+If $|L|\le m$ and at least one edge is present, then
+\[
+              \sum_{b\in L}S_m(d_L(b))\ge q .
+\]
+\end{lemma}
+\begin{proof}
+Sum the individual bounds over the list, keeping
+the degrees computed in the full list. The left side
+before division is $Nq$. Isolates contribute zero on
+the right, and the edge guarantees $N>0$. Cancel $N$.
+\end{proof}

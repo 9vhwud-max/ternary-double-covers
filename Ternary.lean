@@ -1914,10 +1914,66 @@ import Ternary.GentianThresholdBridge
 import Ternary.GentianFlexRoot
 import Ternary.GentianLossFree
 import Ternary.GentianTailwindSurface
+import Ternary.HyacinthScaleRecover
+import Ternary.HyacinthAtomJump
+import Ternary.HyacinthShellEach
+import Ternary.HyacinthIdentityStep
+import Ternary.HyacinthProfileExchange
+import Ternary.HyacinthIntegralFinal
+import Ternary.HyacinthAverageEquality
+import Ternary.HyacinthLedgerOptimal
+import Ternary.HyacinthRowDegree
+import Ternary.HyacinthNeighbourDelete
+import Ternary.HyacinthParticipantsPay
+import Ternary.HyacinthPopulationFull
+import Ternary.HyacinthVertexLinear
+import Ternary.HyacinthIncidentWindows
+import Ternary.HyacinthReceiptUnweighted
+import Ternary.HyacinthSamplingSwap
+import Ternary.HyacinthSelectiveSelected
+import Ternary.HyacinthCharterBudget
+import Ternary.HyacinthPriceSpend
+import Ternary.HyacinthSieveArbitrary
+import Ternary.HyacinthUnionLaw
+import Ternary.HyacinthSuppressOrder
+import Ternary.HyacinthLocalChoice
+import Ternary.HyacinthSeparationFinite
+import Ternary.HyacinthGeometrySurface
+import Ternary.HyacinthRatioCeiling
+import Ternary.HyacinthLimitSquare
+import Ternary.HyacinthBalanceLimit
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.HyacinthBalance.diagonal`: the explicit squared threshold and the diagonal case
+* `Ternary.HyacinthLimit.square`: the largest permitted integer displacement at each scale
+* `Ternary.HyacinthRatio.ceiling`: rounding across three complete residue intervals
+* `Ternary.HyacinthGeometry.surface`: last dimensions before 75 consecutive jumps
+* `Ternary.HyacinthSeparation.finite`: exact tail coefficient after common denominators
+* `Ternary.HyacinthLocal.choice`: strict rounded disagreement thresholds
+* `Ternary.HyacinthSuppress.backward`: both orientations including equal ranks
+* `Ternary.HyacinthUnion.fenced`: bidirectional tests on every ordered pair in dimension two
+* `Ternary.HyacinthSieve.arbitrary`: the symmetric estimate on all ten prefixes
+* `Ternary.HyacinthPrice.spend`: sum of individually optimized degree envelopes
+* `Ternary.HyacinthCharter.rows`: both signs and independently chosen reverse ceilings
+* `Ternary.HyacinthSelective.selected`: capped floor for every anchored row
+* `Ternary.HyacinthSampling.swap`: the two sum orders at every cap
+* `Ternary.HyacinthReceipt.unweighted`: finite factor with the least cap envelope
+* `Ternary.HyacinthIncident.windows`: all sixteen window payments including repeats
+* `Ternary.HyacinthVertex.additive`: occurrence counts and degree tests on a two-dimensional list
+* `Ternary.HyacinthPopulation.full`: reciprocal certificates on all 32768 six-vertex graphs
+* `Ternary.HyacinthParticipants.share`: the individual shares in all five-vertex graphs
+* `Ternary.HyacinthNeighbour.unchanged`: deleting isolates in all five-vertex graphs
+* `Ternary.HyacinthRow.member`: rows with repeated labels
+* `Ternary.HyacinthLedger.optimal`: sharpness through thirty positive degrees
+* `Ternary.HyacinthAverage.sharp`: one profile saturating nine caps
+* `Ternary.HyacinthIntegral.convert`: exact least linear cap budget on all quadruples
+* `Ternary.HyacinthProfile.exchange`: exchange for all 125 degree triples
+* `Ternary.HyacinthIdentity.advance`: largest admissible reciprocal sum at each cap
+* `Ternary.HyacinthShell.each`: boundary identity including degrees beyond the final cap
+* `Ternary.HyacinthAtom.jump`: both zero cutoffs and each one-step change
+* `Ternary.HyacinthScale.positive`: positive tickets through degree thirty
 * `Ternary.GentianTailwind.simultaneous`: the sharp integer cut and explicit dyadic range
 * `Ternary.GentianLoss.rare`: maximum transition budget on both sides of a square
 * `Ternary.GentianFlex.root`: integer scale selection at large squares

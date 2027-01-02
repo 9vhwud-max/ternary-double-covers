@@ -1,0 +1,17 @@
+\section{Reversing the window census}\label{app:hyacinthsampling}
+
+\begin{lemma}\label{lem:hyacinthsampling}
+Fix $G$ independently of $x$ and let
+$A_B=\{C\in A:G(B,C)\}$ with repetitions. Then
+\[
+ T(f)=\sum_{B\in A}\ \sum_{x:\, B\in U_x}
+        f\bigl(|U_x\cap A_B|\bigr),
+\]
+where the intersection denotes the sublist passing both
+filters, not a product of multiplicities.
+\end{lemma}
+\begin{proof}
+Restore unmarked anchors with a zero indicator.
+The filters for marking and being a neighbour commute.
+Exchange the two finite sums.
+\end{proof}
