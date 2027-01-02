@@ -1,0 +1,34 @@
+\section{Additive balance of all co-marked pairs}\label{app:jasmineglobal}
+
+\begin{theorem}\label{thm:jasmineglobal}
+Let $A$ be any list of $m$ boxes in dimension $n$.
+Take integers $q\ge2$ and $i,b\ge0$, and set
+\[
+ H=2^{iq},\qquad j=iq+q+3,\qquad M=m2^n.
+\]
+If $n\ge144q^2j$ and
+$H(T_H+T_{2H+1})\le b M$, then except on at most
+$(qb+1)M/2^i$ windows, every ordered pair $(B,C)$ of
+marking occurrences satisfies
+\[
+ \boxed{\;q|w-r_{BC}|< n.\;}
+\]
+Here $w$ counts axes with two differently coloured singleton
+sides, $r_{BC}$ counts changes from a singleton to a pair,
+and $T_h$ is the total number of marks on windows with
+more than $h+1$ marks. If the maximum is $H+1$ or less,
+the exceptional count is at most $M/2^i$.
+\end{theorem}
+\begin{proof}
+Use the integral choices with this $j$. Failure of the
+normalized tolerance is contained in the exceptional set
+from the two signed tests. Apply the dyadic estimate to that
+set; take $b=0$ in the bounded case.
+\end{proof}
+
+In particular, for fixed $q$ the allowed multiplicity can
+grow exponentially with $n$, and the fraction relative to
+$M$ can still decrease exponentially. This is not a bound on the number of exceptions relative to
+the number of occupied windows. No tail estimate of the
+required size for arbitrary exact double covers is assumed
+or deduced.

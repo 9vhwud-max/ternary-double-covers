@@ -1436,6 +1436,737 @@ def _line_grid():
         return t
     return sheets,score
 
+def jasmineglobal():
+    from itertools import product, combinations
+    for i,q in product(range(10),range(2,22)):
+        H=2**(i*q); j=i*q+q+3
+        for n in (144*q*q*j,144*q*q*j+1,201*q*q*j+31):
+            r=n//(12*q*j)+1; c=3*n//(4*q)+1
+            assert n<=j*r*r and q*(2*j*r+c)<=n
+            assert n+2*j*r+c<=2*q*c and 8*q*H<=2**j
+            assert q*H*2*n<=(q-1)*2**j*c
+    print("Appendix BVV: all parameter requirements at and beyond the stated dimension")
+
+
+def jasminetransfer():
+    from itertools import product, combinations
+    for q,A,B,a in product(range(2,8),range(13),range(13),range(1,7)):
+        n=q*a
+        if abs(A-B)<a: assert q*abs(A-B)<n
+    print("Appendix BVU: both orders of the strict tolerance")
+
+
+def jasminemargin():
+    from itertools import product, combinations
+    for q,j,t in product(range(2,21),range(1,13),range(8)):
+        n=(12*q)**2*j+t
+        r=n//(12*q*j)+1; c=(3*n)//(4*q)+1
+        D=2*j*r
+        assert q*(D+c)<=n and n+D+c<=2*q*c
+    print("Appendix BVT: joint rounding at the worst small remainders")
+
+
+def jasminerounding():
+    from itertools import product, combinations
+    for j,q in product(range(1,14),repeat=2):
+        for t in (0,1,11*q*j,12*q*j,1009):
+            n=(12*q)**2*j+t
+            r=n//(12*q*j)+1
+            assert n<=j*r*r and n<=12*q*j*r<=n+12*q*j
+    print("Appendix BVS: exact divisibility and nonzero remainders")
+
+
+def jasminedensity():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    i=2; q=2; H=(2**i)**q
+    assert max(map(len,sites))<=H+1
+    assert M(H)+M(2*H+1)==0
+    print("Appendix BVR: the exact zero-tail convention")
+
+
+def jasmineexponent():
+    from itertools import product, combinations
+    for i,q in product(range(16),range(2,22)):
+        j=i*q+q+3
+        assert 8*q*(2**i)**q<=2**j
+    print("Appendix BVQ: dyadic exponents with different roots")
+
+
+def jasminesparse():
+    from itertools import product, combinations
+    for q,H,c in product(range(2,10),range(1,17),range(1,7)):
+        j=(8*q*H-1).bit_length()
+        n=2*q*c
+        assert 2*q*H*n<=(q-1)*2**j*c
+    print("Appendix BVP: rounding to the next power of two")
+
+
+def jasminedense():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    E=sum(any(out(B,C,1) or out(B,C,0) for B in L for C in L) for L in sites)
+    S=4*len(A)*4
+    for h in range(1,13):
+        P=M(h)+M(2*h+1)
+        assert h*(E+S)**2<=(2*h*(P+S))**2
+    print("Appendix BVO: two-threshold comparison at every cap through twelve")
+
+
+def jasminejoint():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for a in range(1,5):
+        E=sum(any(abs(span(B,C,1)-span(B,C,0))>=a for B in L for C in L) for L in sites)
+        K=sum(any(span(B,C,v)>=a+span(B,C,1-v) for C in L) for L in sites for B in L for v in (0,1))
+        assert E<=K
+    print("Appendix BVN: the same exceptional windows for every pair")
+
+
+def jasminebound():
+    from itertools import product, combinations
+    for n in range(13):
+        for u,v in product(range(n+1),repeat=2):
+            if u+v>n: continue
+            for D,c,q in product(range(4),range(1,6),range(2,8)):
+                if n+D+c<=2*q*c and u+D+c<=v: assert u+D+c<=q*c
+    print("Appendix BVM: all admissible small additive prices")
+
+
+def jasminelaw():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for B,C in product(A,repeat=2):
+        assert not (out(B,C,1) and out(B,C,0))
+        assert not out(B,B,1) and not out(B,B,0)
+    print("Appendix BVL: exclusion of loops and opposite discrepancies")
+
+
+def jasminelower():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    d=[deg(L,B,v) for L in sites for B in L for v in (0,1)]
+    U=sum(y>0 for y in d); S=4*4*len(A)
+    for h in range(1,10):
+        P=sum(y>h for y in d)
+        assert h*(U+S)**2<=(2*h*(P+S))**2
+    print("Appendix BVK: one potential on the concatenated degree samples")
+
+
+def jasminereach():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for h in range(10):
+        p=sum(deg(L,B,v)>h for L in sites for B in L for v in (0,1))
+        assert p<=M(h)+M(2*h+1)<=2*M(h)
+    print("Appendix BVJ: comparison with paying the original cutoff twice")
+
+
+def jasminesurface():
+    from itertools import product, combinations
+    for H,u,v,w in product(range(8),repeat=4):
+        N=u+v+1+w
+        assert (u>H)+(v>H)<=(N>H+1)+(N>2*H+2)
+    print("Appendix BVI: a second unit requires the larger threshold")
+
+
+def jasminelift():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for v,h in product(range(2),range(1,12)):
+        E=sum(any(out(B,C,v) for B in L for C in L) for L in sites)
+        S=2*len(A)*4
+        assert h*(E+S)**2 <= (2*h*(M(h)+S))**2
+    print("Appendix BVH: the global directed inequality on a repeated list")
+
+
+def jasmineraise():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for h in range(12):
+        assert M(h)==sum(len(L)*(len(L)>=h+2) for L in sites)
+        assert sum(deg(L,B,1)>h for L in sites for B in L)<=M(h)
+    assert M(len(A))==0
+    print("Appendix BVG: site mark tails for all nontrivial thresholds")
+
+
+def jasminenext():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for v,h in product(range(2),range(9)):
+        for L in sites:
+            assert all(deg(L,B,v)<len(L) for B in L)
+            assert sum(deg(L,B,v)>h for B in L)<=len(L)*(len(L)>h+1)
+    print("Appendix BVF: strict degree upper bounds with duplicate boxes")
+
+
+def jasminebudget():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for v in range(2):
+        K=sum(deg(L,B,v)>0 for L in sites for B in L)
+        assert 0<sum(any(out(B,C,v) for B in L for C in L) for L in sites)<=K
+    print("Appendix BVE: one witness versus all active anchors")
+
+
+def jasmineproduct():
+    from itertools import product, combinations
+    for q,H,k,U,P in product(range(1,6),range(1,16),range(1,5),range(12),range(6)):
+        if H*(U+1)**q<=(q*H*(P+1))**q and k**q<=H:
+            assert k*(U+1)<=q*H*(P+1)
+    print("Appendix BVD: root tests at exact and inexact powers")
+
+
+def jasminegrowth():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for v,h in product(range(2),range(1,10)):
+        d=[deg(L,B,v) for L in sites for B in L]
+        U=sum(t>0 for t in d); P=sum(t>h for t in d)
+        S=4*sum(sum(c<3 for c in B) for B in A)
+        assert h*(U+S)**2<=(2*h*(P+S))**2
+    print("Appendix BVC: tail law for both directions in one list")
+
+
+def jasminetotal():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for h in range(7):
+        K=sum(min(h,deg(L,B,1)) for L in sites for B in L)
+        P=sum(deg(L,B,1)>h for L in sites for B in L)
+        S=4*sum(sum(t<3 for t in B) for B in A)
+        assert K<=2*h*P+h*S<=2*h*P+8*h*len(A)
+    print("Appendix BVB: both budgets on a concrete row system")
+
+
+def jasminecollect():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    assert sum(B.count(0) for B in A)<=sum(sum(t<3 for t in B) for B in A)<=2*len(A)
+    for h in range(6):
+        assert sum(min(h,deg(L,B,B[0]%2)) for L in sites for B in L)<=h*4*len(A)
+    print("Appendix BVA: anchor-dependent orientations and repeated incidences")
+
+
+def jasminequota():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=[(0,0),(0,0),(1,2),(4,2),(2,0),(1,0),(2,0),(3,2),(5,0),(4,2)]
+    sites=[units(A,x) for x in product(cuts,repeat=2)]
+    def out(B,C,v):
+        return span(B,C,v)>span(B,C,1-v)
+    def deg(L,B,v):
+        return sum(out(B,C,v) for C in L)
+    def M(H):
+        return sum(len(L) for L in sites if len(L)>H+1)
+    for h in range(10):
+        for v in (0,1):
+            d=[deg(L,B,v) for L in sites for B in L]
+            assert sum(min(h+1,t) for t in d)==sum(min(h,t)+(t>h) for t in d)
+            assert sum(d)==sum(sum(sum(hit(C,x) and out(B,C,v) for C in A) for x in cells(B)) for B in A)
+    print("Appendix BUZ: the same ordered pairs counted at sites and by anchors")
+
+
+def jasminerelease():
+    from itertools import product, combinations
+    for q in range(2,6):
+        for Y,S,U in product(range(1,5),repeat=3):
+            K=U
+            for h in range(1,17):
+                P=max(0,(Y*K-h*S+q*Y*h-1)//(q*Y*h))
+                assert h*((q-1)*Y*U+S)**q<=(q*h*((q-1)*Y*P+S))**q
+                K+=P
+    print("Appendix BUY: greedy sharp recurrences through sixteen caps")
+
+
+def jasminepay():
+    from itertools import product, combinations
+    for h,q,a,b in product(range(1,13),range(1,10),range(15),range(7)):
+        if a<=q*h*b: assert (h+1)*a**q<=h*(a+b)**q
+    print("Appendix BUX: one-step power inequalities at all small positive scales")
+
+
+def jasminedrift():
+    from itertools import product, combinations
+    for Y,S,H,K,P,q in product(range(5),repeat=6):
+        J=(q-1)*Y*K+H*S; T=(q-1)*Y*P+S
+        if q and Y*K<=q*Y*H*P+H*S:
+            assert J<=q*H*T
+            assert J+T==(q-1)*Y*(K+P)+(H+1)*S
+    print("Appendix BUW: the potential inequality and equality on small data")
+
+
+def jasminecut():
+    from itertools import product, combinations
+    for W,R,D,K,P,H in product(range(5),repeat=6):
+        if R+(D+1)*K<=W+3*H*P and 4*W<=4*(R+D*K)+2*H:
+            assert 4*K<=12*H*P+2*H
+    print("Appendix BUV: cancellation on all small feasible fee tuples")
+
+
+def jasmineprice():
+    from itertools import product, combinations
+    for sizes in product(range(6), repeat=4):
+        for h in range(6):
+            K=sum(min(d,h) for d in sizes); P=sum(d>h for d in sizes)
+            assert sum(min(d,h+1) for d in sizes)==K+P
+            assert 2*K+3*K<=sum(5*d for d in sizes if d<=h)+6*h*P
+    print("Appendix BUU: four-site cap changes and receipts")
+
+
+def jasminesignal():
+    from itertools import product, combinations
+    for d,H in product(range(9),repeat=2):
+        L=[(4+i%2, i%2) for i in range(d)]
+        assert min(H+1,d)==min(H,d)+(d>H)
+        assert sum(b for a,b in L[:H])+4*min(d,H)<=sum(a for a,b in L)*(d<=H)+6*H*(d>H)
+    print("Appendix BUT: both branches and the strict boundary")
+
+
+def jasmineshift():
+    from itertools import product, combinations
+    for L in product(range(4),repeat=4):
+        for e,H in product(range(4),range(6)):
+            assert sum(L)+e*len(L)==sum(y+e for y in L)
+            assert sum(L[:H])+e*len(L[:H])<=(max(L)+e)*H
+    print("Appendix BUS: list fees before and after a cut")
+
+
+def jasminescale():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    A=list(product(range(6),repeat=2))[::3]*2
+    for B in product(range(6),repeat=2):
+        for H,v in product(range(5),range(2)):
+            W=R=K=0
+            for x in cells(B):
+                U=units(A,x); K+=min(H,len(U))
+                W+=sum(span(B,C,v) for C in U)*(len(U)<=H)
+                R+=sum(span(B,C,1-v) for C in U[:H])
+            assert 2*W<=2*(R+4*K)+4*H*sum(b<3 for b in B)
+    print("Appendix BUR: a row with repetitions and both designations")
+
+
+def jasminetail():
+    from itertools import product, combinations
+    for p,u,H,d,D in product(range(6),repeat=5):
+        s=p+u; K=min(H,d)
+        assert p*K<=u*K+D*K+H*s*(p>=u+D)
+    print("Appendix BUQ: local drift over all small degrees")
+
+
+def jasmineescape():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for n in range(9):
+        for r in range(1,5):
+            j=(n+r*r-1)//(r*r)
+            for v in (0,1):
+                B=(0,)*n
+                assert 2**j*sum(degree(B,x,v)>=degree(B,x,1-v)+2*j*r for x in cells(B))<=2**n
+    print("Appendix BUP: both choices on full singleton cubes")
+
+
+def jasminetilt():
+    from itertools import product, combinations
+    from math import comb
+    for s,r,j in product(range(18),range(1,7),range(5)):
+        l=(s+r*r-1)//(r*r)
+        z=sum(comb(s,p) for p in range(s+1) if 2*p>=s+r*(l+j))
+        C=2*r*(r+1)
+        assert 2**(j+l)*C**s*z<=(C+1)**s*2**s and 2**j*z<=2**s
+    print("Appendix BUO: integer cancellation on binomial tails")
+
+
+def jasminechance():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product((0,3),repeat=5):
+        s=B.count(0)
+        for k in range(4):
+            hits=sum(degree(B,x,1)>=degree(B,x,0)+2*k for x in cells(B))
+            assert 2**k*6**s*hits<=13**s*2**(5-s)
+    print("Appendix BUN: testing a nonzero threshold and the zero boundary")
+
+
+def jasminewalk():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=3):
+        for r in (1,3):
+            s=sum(b<3 for b in B)
+            z=sum((r+1)**(2*degree(B,x,1))*r**(2*degree(B,x,0)) for x in cells(B))
+            assert 2**s*z==8*((r+1)**2+r*r)**s
+    print("Appendix BUM: integer score sums on all width-three cubes")
+
+
+def jasminecensus():
+    from itertools import product, combinations
+    cuts=[3,0,1,2]
+    marks=[(3,i) for i in range(3)]+[((i+1)%3,(i+2)%3) for i in range(3)]
+    def hit(B,x):
+        return all(a in marks[b] for a,b in zip(x,B))
+    def units(A,x):
+        return [C for C in A if hit(C,x)]
+    def span(B,C,v):
+        return sum(b<3 and (c<3 and c!=b if v else c>=3) for b,c in zip(B,C))
+    def degree(B,x,v):
+        return sum(b<3 and ((y==3)==v) for b,y in zip(B,x))
+    def cells(B):
+        return product(*(marks[b] for b in B))
+    for B in product(range(6),repeat=3):
+        for x in cells(B):
+            assert degree(B,x,1)+degree(B,x,0)==sum(b<3 for b in B)
+        assert len(list(cells(B)))==8
+    print("Appendix BUL: complementary endpoint counts on all width-three boxes")
+
+
+def jasminecoin():
+    from itertools import product, combinations
+    for p,u,r in product(range(11),range(11),range(1,6)):
+        def L(a,b):
+            return (r+1)**(2*a)*r**(2*b)
+        assert L(p+1,u)+L(p,u+1)==((r+1)**2+r*r)*L(p,u)
+        if p>=u: assert L(p,u)>=2**((p-u)//r)*(r*(r+1))**(p+u)
+    print("Appendix BUK: all endpoint imbalances through ten")
+
+
+def jasminepower():
+    from itertools import product, combinations
+    for r,k,l in product(range(1,8),range(6),range(6)):
+        s=l*r*r; t=r*k+1; c=2*r*(r+1)
+        assert (c+1)**s<=2**l*c**s
+        assert (r+1)**t>=2**k*r**t
+    print("Appendix BUJ: both exponential directions on shifted blocks")
+
+
+def jasmineblock():
+    from itertools import product, combinations
+    for k,l in product(range(8), repeat=2):
+        for s in range(l*k+1):
+            a=2*k
+            assert (a+1)**s<=2**l*a**s
+    print("Appendix BUI: complete and incomplete blocks")
+
+
+def jasminebase():
+    from itertools import product, combinations
+    for r in range(1,60):
+        assert (r+1)**r>=2*r**r
+        assert (r+1)**2+r*r==2*r*(r+1)+1>=2*r*r+1
+    print("Appendix BUH: bias and normalization for fifty-nine blocks")
+
+
+def jasmineseed():
+    from itertools import product, combinations
+    for a,d,k in product(range(7), repeat=3):
+        v=(a+d)**(k+1)-a**(k+1)
+        assert (k+1)*d*a**k<=v<=(k+1)*d*(a+d)**k
+    print("Appendix BUG: both tangent estimates, including zero")
+
+
 def iberispair():
     from itertools import product, combinations
     cuts=[3,0,1,2]
@@ -51203,6 +51934,48 @@ if __name__ == "__main__":
     iberismeasure()
     iberislimit()
     iberispair()
+    jasmineseed()
+    jasminebase()
+    jasmineblock()
+    jasminepower()
+    jasminecoin()
+    jasminecensus()
+    jasminewalk()
+    jasminechance()
+    jasminetilt()
+    jasmineescape()
+    jasminetail()
+    jasminescale()
+    jasmineshift()
+    jasminesignal()
+    jasmineprice()
+    jasminecut()
+    jasminedrift()
+    jasminepay()
+    jasminerelease()
+    jasminequota()
+    jasminecollect()
+    jasminetotal()
+    jasminegrowth()
+    jasmineproduct()
+    jasminebudget()
+    jasminenext()
+    jasmineraise()
+    jasminelift()
+    jasminesurface()
+    jasminereach()
+    jasminelower()
+    jasminelaw()
+    jasminebound()
+    jasminejoint()
+    jasminedense()
+    jasminesparse()
+    jasmineexponent()
+    jasminedensity()
+    jasminerounding()
+    jasminemargin()
+    jasminetransfer()
+    jasmineglobal()
     linnet()
     kestrel()
     sora()

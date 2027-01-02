@@ -1,0 +1,17 @@
+\section{Directed edges with a guaranteed gap}\label{app:jasminesignal}
+
+\begin{lemma}\label{lem:jasminesignal}
+Choose $c>0$ and $q\ge1$. Keep only directed edges satisfying
+\[
+ b(C)+D+c\le a(C),\qquad b(C)+D+c\le q c.
+\]
+At a site of degree $d$, its truncated reverse cost plus
+$(D+c)\min(H,d)$ is at most the local contribution to
+$W_H$ plus $qcH\ind_{\{d>H\}}$.
+\end{lemma}
+\begin{proof}
+If $d\le H$, use the forward inequality on the entire
+list. Otherwise use the constant upper bound on the first
+$H$ entries. Notice that the tail event is exactly
+$\min(H+1,d)-\min(H,d)$.
+\end{proof}

@@ -1,0 +1,15 @@
+\section{An integer likelihood ratio}\label{app:jasminecoin}
+
+\begin{lemma}\label{lem:jasminecoin}
+Set $L_r(p,u)=(r+1)^{2p}r^{2u}$. Then
+\[
+ L_r(p+1,u)+L_r(p,u+1)=F L_r(p,u).
+\]
+When $r\ge1$ and $p-u\ge rk$, this score is at least
+$2^k(r(r+1))^{p+u}$.
+\end{lemma}
+\begin{proof}
+Factor out the common score for the identity.
+The ratio in the lower bound before the factor $2^k$
+is $((r+1)/r)^{p-u}$. Apply the previous gain.
+\end{proof}

@@ -1,0 +1,14 @@
+\section{Exact iteration across all integer caps}\label{app:jasminepay}
+
+\begin{lemma}\label{lem:jasminepay}
+If $a\le qh b$ with $q\ge1$, then
+$(h+1)a^q\le h(a+b)^q$. It follows for each $H\ge1$ that
+$H J_1^q\le J_H^q$.
+\end{lemma}
+\begin{proof}
+Use the lower tangent $q b a^{q-1}$ for the increment
+of the power. Multiplication by $h$ gives at least $a^q$.
+Now apply this result with $a=J_h$, $b=L_h$ and induct
+from $1$ to $H$, cancelling the positive factor $h$ at
+each step.
+\end{proof}

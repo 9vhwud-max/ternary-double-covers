@@ -1,0 +1,13 @@
+\section{The cost of a partial block}\label{app:jasmineblock}
+
+\begin{lemma}\label{lem:jasmineblock}
+If $2k\le a$ and $s\le l k$ then
+$(a+1)^s\le 2^l a^s$.
+\end{lemma}
+\begin{proof}
+For $0<t\le k$ the upper tangent gives
+$(a+1)^t\le a^t+t(a+1)^{t-1}\le a^t+(a+1)^t/2$.
+This yields a factor two for each block of at most $k$
+positions. Take off $\min(s,k)$ positions at a time.
+Zero length costs nothing.
+\end{proof}

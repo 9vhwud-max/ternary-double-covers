@@ -1,0 +1,17 @@
+\section{Rounding the two prices together}\label{app:jasminemargin}
+
+\begin{lemma}\label{lem:jasminemargin}
+With $q\ge2$ let
+$c=\lfloor 3n/(4q)\rfloor+1$, and $D=2jr$ with $r$
+as above. Then
+\[
+ q(D+c)\le n,\qquad n+(D+c)\le 2qc .
+\]
+\end{lemma}
+\begin{proof}
+We have $24qj+12q\le n$ by the dimension assumption.
+The upper rounding errors give
+$qD\le n/6+2qj$ and $qc\le 3n/4+q$,
+so their sum is at most $n$. Consequently
+$n+D+c\le3n/2\le2qc$.
+\end{proof}

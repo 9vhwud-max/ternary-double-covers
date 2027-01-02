@@ -6,6 +6,8 @@
 
 研究草稿，尚未同行评审。**[六维 $f(6)\ge79$](Ternary/GalahSeventyNine.lean)；[八维 $f(8)\ge277$、九维 $f(9)\ge519$、十维 $f(10)\ge974$](Ternary/DarterNine.lean)**。设 $m$ 是精确双覆盖的盒数。
 
+**[共同标记盒对的加性平衡](Ternary/JasmineGlobalFrequency.lean)**：取整数 $q\ge2,\ i,b\ge0$，设 $H=2^{iq},\ M=m2^n$，$T_h$ 为标记数超过 $h+1$ 的窗口中的标记总数。任意盒表若 $n\ge144q^2(iq+q+3)$ 且 $H(T_H+T_{2H+1})\le bM$，则除至多 $(qb+1)M/2^i$ 个窗口外，每对共同标记盒的单元素侧异色数与单元素侧变为双元素侧的轴数之差的绝对值均小于 $n/q$，两种次序同时成立。只需检验一个 $H$。[精确保留截断量](paper/jasminedrift.tex)并在[所有整数门槛上迭代](Ternary/JasmineReleaseTail.lean)，[反方向只追加更高一档尾部费用](Ternary/JasmineReachSum.lean)。仍未证明任意精确双覆盖都满足所需尾界。
+
 **[所有位移尺度上的双向比较](Ternary/IberisPairSimultaneous.lean)**：对任意 $n$ 维 $m$ 个盒的列表，取 $R=\lceil\sqrt n\rceil\ge1$，$b\ge1$ 为整数。除至多 $m2^n/b$ 个窗口外，每对共同标记盒都满足 $1/(8b+5)\le(w+R)/(\Delta+R)\le4b+2$。其中 $w$ 是双方都取单元素侧但颜色不同的轴数，$\Delta$ 是两盒的双元素侧支撑对称差大小。[按实际反向费用排序](Ternary/IberisCarryThrough.lean)只需一次漂移预算，再用[同一窗口的星号数](Ternary/IberisDriftTwo.lean)消去秩差。不要求双覆盖，也没有把重数或反向费用分段求和造成的对数损失。
 
 **[共同标记的例外界由四次方根改进到平方根](Ternary/HyacinthBalanceDyadic.lean)**：在下述支撑分离结论中，只需 $2^{160}h^2\le n$、$2^{80}ht\le n$。更精确地，若 $F_t$ 为至少含一对违反分离条件的窗口，$M=m2^n$，则 [直接有](Ternary/HyacinthGeometrySurface.lean) $n|F_t|\le 2^{70}(560t+280\lceil\sqrt n\rceil+12)M$（$n\ge1$）。把触发关系看成标记盒之间的无向图，[合并所有度数截断](Ternary/HyacinthIntegralFinal.lean)，再用[非孤点的倒数和](Ternary/HyacinthPopulationFull.lean)支付整张图。由此还得到[任意盒表的对称图不等式](Ternary/HyacinthSieveArbitrary.lean)。仍允许线性规模的支撑位移。
@@ -199,6 +201,174 @@ $(3d+44)f(d)\ge57\cdot2^d$、[$2(d+26)f(d)\ge39\cdot2^d$](Ternary/GrebeBound.lea
 更一般地，**只要窗口标记数有任意固定上界**，就存在只依赖这个上界的 $\epsilon>0$，使 [Lean 验证的下界](Ternary/DotterelTail.lean) 达到 $m=\Omega(2^d/d^{1-\epsilon})$。这里的标记数不是原覆盖在点上的重数。
 
 **任意维的原猜想尚未解决。** 已证明 $1\le d\le9$ 时 $f(d)>2^d$。下列结论均不需要 Python、外部证书或未经证明的分类假设。
+
+## 所有共同标记盒对的加性平衡（[附录 BVV](paper/jasmineglobal.tex)）
+
+用[单一尾部条件下的频数界](Ternary/JasmineGlobalFrequency.lean)证明[有界重数时的指数例外界](Ternary/JasmineGlobalCapped.lean)。
+
+## 把间隙换成维数比例（[附录 BVU](paper/jasminetransfer.tex)）
+
+用[参数同时取整](Ternary/JasmineTransferChoose.lean)证明[按维数归一的严格容差](Ternary/JasmineTransferTranslate.lean)。
+
+## 同时控制舍入误差和反向定价（[附录 BVT](paper/jasminemargin.tex)）
+
+用[整数舍入余量](Ternary/JasmineMarginReserve.lean)证明[两条联合费用约束](Ternary/JasmineMarginMargin.lean)。
+
+## 选择整数偏置以覆盖全部维数（[附录 BVS](paper/jasminerounding.tex)）
+
+用[整除区间](Ternary/JasmineRoundingCeiling.lean)证明[统一偏置尺度](Ternary/JasmineRoundingWidth.lean)。
+
+## 零尾部与非零尾部使用同一尺度（[附录 BVR](paper/jasminedensity.tex)）
+
+用[给定二进阈值](Ternary/JasmineDensityCap.lean)证明[尾部为空时的结论](Ternary/JasmineDensityLight.lean)。
+
+## 只要求一个给定阈值后的稀疏性（[附录 BVQ](paper/jasmineexponent.tex)）
+
+用[单阈值条件的推论](Ternary/JasmineExponentSparse.lean)证明[显式二进尺度](Ternary/JasmineExponentDyadic.lean)。
+
+## 一次性吸收双向预留项（[附录 BVP](paper/jasminesparse.tex)）
+
+用[支付两个方向的误差](Ternary/JasmineSparsePayment.lean)证明[消去正费用](Ternary/JasmineSparseCancel.lean)。
+
+## 大偏离迫使每个尺度都保留重窗质量（[附录 BVO](paper/jasminedense.tex)）
+
+用[双阈值尾部放大定理](Ternary/JasmineDenseJoint.lean)证明[整数根形式](Ternary/JasmineDenseRead.lean)。
+
+## 全部有序盒对的共同例外集（[附录 BVN](paper/jasminejoint.tex)）
+
+用[检测有序盒对的偏离](Ternary/JasmineJointFailure.lean)证明[窗口并集上界](Ternary/JasmineJointUnion.lean)。
+
+## 反向费用只能占据剩余轴（[附录 BVM](paper/jasminebound.tex)）
+
+用[不交的计费轴](Ternary/JasmineBoundLimit.lean)证明[对两个方向通用的反向价格](Ternary/JasmineBoundRows.lean)。
+
+## 异色与支撑变化的两个相反方向（[附录 BVL](paper/jasminelaw.tex)）
+
+用[正间隙方向检验](Ternary/JasmineLawExcess.lean)证明[两个违规方向互不相交](Ternary/JasmineLawPartition.lean)。
+
+## 先相加再取幂的双向估计（[附录 BVK](paper/jasminelower.tex)）
+
+用[叠加两个方向的递推](Ternary/JasmineLowerAdd.lean)证明[一次性尾部比较](Ternary/JasmineLowerMixed.lean)。
+
+## 用两个不同的重数门槛支付两张表（[附录 BVJ](paper/jasminereach.tex)）
+
+用[同一份标记名单的联合收据](Ternary/JasmineReachSplit.lean)证明[双阈值总和](Ternary/JasmineReachSum.lean)。
+
+## 联合计数两张互斥的有向表（[附录 BVI](paper/jasminesurface.tex)）
+
+用[不交的实际出现项](Ternary/JasmineSurfaceDisjoint.lean)证明[第二个更高阈值](Ternary/JasmineSurfaceTwo.lean)。
+
+## 从一个有向间隙推出各尺度重窗质量（[附录 BVH](paper/jasminelift.tex)）
+
+用[有向尾部放大定理](Ternary/JasmineLiftDirected.lean)证明[线性门槛形式](Ternary/JasmineLiftThreshold.lean)。
+
+## 只统计重窗中的实际标记量（[附录 BVG](paper/jasmineraise.tex)）
+
+用[零尾部检验](Ternary/JasmineRaiseWeight.lean)证明[重窗标记量对高度数计数的控制](Ternary/JasmineRaiseDominance.lean)。
+
+## 由无自环得到的严格重数门槛（[附录 BVF](paper/jasminenext.tex)）
+
+用[严格的度数界](Ternary/JasmineNextStrict.lean)证明[总标记数的截断](Ternary/JasmineNextCount.lean)。
+
+## 按窗口计费而不重复索取（[附录 BVE](paper/jasminebudget.tex)）
+
+用[有出邻居的标记](Ternary/JasmineBudgetIncident.lean)证明[含边窗口的总数](Ternary/JasmineBudgetWindows.lean)。
+
+## 可选择阈值的线性推论（[附录 BVD](paper/jasmineproduct.tex)）
+
+用[两个计数的单调性](Ternary/JasmineProductCompare.lean)证明[给定根尺度的线性判据](Ternary/JasmineProductRead.lean)。
+
+## 同一张表上的全部度数阈值（[附录 BVC](paper/jasminegrowth.tex)）
+
+用[逐行尾界](Ternary/JasmineGrowthCollection.lean)证明[仅用维数的尾界](Ternary/JasmineGrowthDimension.lean)。
+
+## 实际度数满足的统一递推（[附录 BVB](paper/jasminetotal.tex)）
+
+用[实际度数的递推](Ternary/JasmineTotalActual.lean)证明[统一预留预算](Ternary/JasmineTotalRegular.lean)。
+
+## 按实际单元素侧数量付费（[附录 BVA](paper/jasminecollect.tex)）
+
+用[单元素侧的实际预算](Ternary/JasmineCollectBudget.lean)证明[逐盒选择方向后的总和](Ternary/JasmineCollectCollect.lean)。
+
+## 有向关系与实际标记度数（[附录 BUZ](paper/jasminequota.tex)）
+
+用[实测度数增量](Ternary/JasmineQuotaRow.lean)证明[按参照盒分行重排](Ternary/JasmineQuotaCollection.lean)。
+
+## 尾部的有限幂律（[附录 BUY](paper/jasminerelease.tex)）
+
+用[截断量的累积增长](Ternary/JasmineReleaseFlow.lean)证明[首尾阈值比较](Ternary/JasmineReleaseTail.lean)。
+
+## 在所有整数阈值上逐级累积（[附录 BUX](paper/jasminepay.tex)）
+
+用[单步幂估计](Ternary/JasminePayPower.lean)证明[逐整数阈值的无损迭代](Ternary/JasminePayInduct.lean)。
+
+## 把固定误差纳入势函数（[附录 BUW](paper/jasminedrift.tex)）
+
+用[线性预留界](Ternary/JasmineDriftPotential.lean)证明[精确势增量](Ternary/JasmineDriftStep.lean)。
+
+## 带线性预留项的单行递推（[附录 BUV](paper/jasminecut.tex)）
+
+用[代数消元](Ternary/JasmineCutCombine.lean)证明[单参照盒的递推约束](Ternary/JasmineCutRatio.lean)。
+
+## 尾部计数就是截断量的一阶差（[附录 BUU](paper/jasmineprice.tex)）
+
+用[截断计数之差](Ternary/JasminePriceCap.lean)证明[联合收支界](Ternary/JasminePriceSum.lean)。
+
+## 有向间隙与超额事件（[附录 BUT](paper/jasminesignal.tex)）
+
+用[配额增量](Ternary/JasmineSignalEdge.lean)证明[双分支局部比较](Ternary/JasmineSignalLocal.lean)。
+
+## 按实际入选项收取附加费（[附录 BUS](paper/jasmineshift.tex)）
+
+用[逐项附加费](Ternary/JasmineShiftAdditive.lean)证明[截断后的费用界](Ternary/JasmineShiftCapped.lean)。
+
+## 截断切换与指数误差（[附录 BUR](paper/jasminescale.tex)）
+
+用[实际截断用量](Ternary/JasmineScaleSummed.lean)证明[局部化的切换不等式](Ternary/JasmineScaleLocalized.lean)。
+
+## 只对例外窗口预付全额费用（[附录 BUQ](paper/jasminetail.tex)）
+
+用[端点个数上界](Ternary/JasmineTailDegree.lean)证明[保留实际用量的漂移界](Ternary/JasmineTailDrift.lean)。
+
+## 任一端点方向上的指数界（[附录 BUP](paper/jasmineescape.tex)）
+
+用[任一方向尾界](Ternary/JasmineEscapeSingle.lean)证明[统一的维数尺度](Ternary/JasmineEscapeWindow.lean)。
+
+## 消去单元素侧权重（[附录 BUO](paper/jasminetilt.tex)）
+
+用[清除单轴权因子](Ternary/JasmineTiltClearing.lean)证明[消去归一化预算](Ternary/JasmineTiltCancel.lean)。
+
+## 大偏差窗口的定向计数（[附录 BUN](paper/jasminechance.tex)）
+
+用[逐点单侧检验](Ternary/JasmineChanceDeviation.lean)证明[整盒上的检验和](Ternary/JasmineChanceSum.lean)。
+
+## 任意盒标记域上的精确指数矩（[附录 BUM](paper/jasminewalk.tex)）
+
+用[端点分数和](Ternary/JasmineWalkMass.lean)证明[无分母指数矩](Ternary/JasmineWalkExact.lean)。
+
+## 一个标记立方体上的两类端点（[附录 BUL](paper/jasminecensus.tex)）
+
+用[互补端点计数](Ternary/JasmineCensusBranches.lean)证明[逐轴偏置分数和](Ternary/JasmineCensusFace.lean)。
+
+## 整数形式的偏置倍率（[附录 BUK](paper/jasminecoin.tex)）
+
+用[双端点付费](Ternary/JasmineCoinPayment.lean)证明[单侧偏离时的收益](Ternary/JasmineCoinExchange.lean)。
+
+## 比较偏置收益与归一化支出（[附录 BUJ](paper/jasminepower.tex)）
+
+用[总归一化界](Ternary/JasminePowerRaise.lean)证明[定向位移带来的指数增益](Ternary/JasminePowerForward.lean)。
+
+## 末尾不完整分段的偏置成本（[附录 BUI](paper/jasmineblock.tex)）
+
+用[单段控制](Ternary/JasmineBlockUnit.lean)证明[含末尾短段的乘积上界](Ternary/JasmineBlockSerial.lean)。
+
+## 端点偏置的倍率与代价（[附录 BUH](paper/jasminebase.tex)）
+
+用[偏置倍增](Ternary/JasmineBaseDouble.lean)证明[平方权重归一化](Ternary/JasmineBaseBudget.lean)。
+
+## 两条切线与重数尾部问题（[附录 BUG](paper/jasmineseed.tex)）
+
+用[幂差下界](Ternary/JasmineSeedGain.lean)证明[幂差的配套上界](Ternary/JasmineSeedCost.lean)。
 
 ## 任意盒表在平方根尺度上的双向可比性（[附录 BUF](paper/iberispair.tex)）
 
@@ -8953,7 +9123,7 @@ lake build
 lake env lean Check.lean
 ```
 
-以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23472 个声明的公理依赖。19322 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1046 个仅用 `propext` 和 `Quot.sound`，463 个仅用 `propext` 和 `Classical.choice`，1774 个仅用 `propext`，21 个仅用 `Quot.sound`，846 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
+以上两条命令即可完成主项目的证明核验。`Check.lean` 检查 23556 个声明的公理依赖。19403 个使用 `propext`、`Classical.choice` 和 `Quot.sound`，1046 个仅用 `propext` 和 `Quot.sound`，465 个仅用 `propext` 和 `Classical.choice`，1774 个仅用 `propext`，21 个仅用 `Quot.sound`，847 个不依赖任何公理。另有明确的类型检查，包括联合计数、单坐标阈值和统一下界。
 
 若内存不足以一次导入整个库，可以在项目根目录改用 `lake build +Ternary:deps` 和 `python scripts/check_shards.py`。这会构建所有导入模块，并让 Lean 分批执行 `Check.lean` 中的示例和所有公理检查；输出按原顺序汇总。它不测试总入口能否在单进程中载入，CI 仍走常规命令。
 
@@ -8980,6 +9150,90 @@ tectonic -o output/pdf paper/ternary-covers.tex
 [单文件反证](submission/lean/proofs/proposition/Solution.lean)使用 Lean4Human 的有限集命题，不属于主项目默认编译目标。已在单独的 Lean 4.35.0 环境通过本地核验，测试副本仅把总导入缩到所需的 Mathlib 模块。[环境与核验方法](submission/README.md)。尚未提交或取得上游 CI 回执。
 
 ### English summary
+
+[Appendix BVV](paper/jasmineglobal.tex) uses [the sparse-tail frequency estimate](Ternary/JasmineGlobalFrequency.lean) to establish [its bounded-multiplicity consequence](Ternary/JasmineGlobalCapped.lean).
+
+[Appendix BVU](paper/jasminetransfer.tex) uses [simultaneous integral parameter choice](Ternary/JasmineTransferChoose.lean) to establish [the normalized strict tolerance](Ternary/JasmineTransferTranslate.lean).
+
+[Appendix BVT](paper/jasminemargin.tex) uses [the rounding reserve](Ternary/JasmineMarginReserve.lean) to establish [both price constraints](Ternary/JasmineMarginMargin.lean).
+
+[Appendix BVS](paper/jasminerounding.tex) uses [the integer division bounds](Ternary/JasmineRoundingCeiling.lean) to establish [a common tilt scale](Ternary/JasmineRoundingWidth.lean).
+
+[Appendix BVR](paper/jasminedensity.tex) uses [the dyadic threshold test](Ternary/JasmineDensityCap.lean) to establish [the zero-tail corollary](Ternary/JasmineDensityLight.lean).
+
+[Appendix BVQ](paper/jasmineexponent.tex) uses [the one-threshold implication](Ternary/JasmineExponentSparse.lean) to establish [the explicit dyadic scale](Ternary/JasmineExponentDyadic.lean).
+
+[Appendix BVP](paper/jasminesparse.tex) uses [absorption of both drift costs](Ternary/JasmineSparsePayment.lean) to establish [cancellation of the positive fee](Ternary/JasmineSparseCancel.lean).
+
+[Appendix BVO](paper/jasminedense.tex) uses [the two-threshold tail theorem](Ternary/JasmineDenseJoint.lean) to establish [its integer root consequence](Ternary/JasmineDenseRead.lean).
+
+[Appendix BVN](paper/jasminejoint.tex) uses [detection of an ordered-pair defect](Ternary/JasmineJointFailure.lean) to establish [the union estimate on sites](Ternary/JasmineJointUnion.lean).
+
+[Appendix BVM](paper/jasminebound.tex) uses [the disjoint-axis bound](Ternary/JasmineBoundLimit.lean) to establish [a common reverse price](Ternary/JasmineBoundRows.lean).
+
+[Appendix BVL](paper/jasminelaw.tex) uses [the positive-gap test](Ternary/JasmineLawExcess.lean) to establish [the disjoint partition of violations](Ternary/JasmineLawPartition.lean).
+
+[Appendix BVK](paper/jasminelower.tex) uses [addition of the row estimates](Ternary/JasmineLowerAdd.lean) to establish [a single joint tail law](Ternary/JasmineLowerMixed.lean).
+
+[Appendix BVJ](paper/jasminereach.tex) uses [a joint estimate on one owner list](Ternary/JasmineReachSplit.lean) to establish [the two-threshold sum](Ternary/JasmineReachSum.lean).
+
+[Appendix BVI](paper/jasminesurface.tex) uses [disjoint occurrence counting](Ternary/JasmineSurfaceDisjoint.lean) to establish [a second, higher cutoff](Ternary/JasmineSurfaceTwo.lean).
+
+[Appendix BVH](paper/jasminelift.tex) uses [the directed amplification estimate](Ternary/JasmineLiftDirected.lean) to establish [the linear threshold version](Ternary/JasmineLiftThreshold.lean).
+
+[Appendix BVG](paper/jasmineraise.tex) uses [the zero-tail test](Ternary/JasmineRaiseWeight.lean) to establish [domination of the high-degree count](Ternary/JasmineRaiseDominance.lean).
+
+[Appendix BVF](paper/jasminenext.tex) uses [a strict degree bound](Ternary/JasmineNextStrict.lean) to establish [a cutoff on the total number of marks](Ternary/JasmineNextCount.lean).
+
+[Appendix BVE](paper/jasminebudget.tex) uses [one incident out-neighbour](Ternary/JasmineBudgetIncident.lean) to establish [the count of covered sites](Ternary/JasmineBudgetWindows.lean).
+
+[Appendix BVD](paper/jasmineproduct.tex) uses [monotonicity of the two counts](Ternary/JasmineProductCompare.lean) to establish [a linear root test](Ternary/JasmineProductRead.lean).
+
+[Appendix BVC](paper/jasminegrowth.tex) uses [the row-sensitive tail law](Ternary/JasmineGrowthCollection.lean) to establish [the dimension-only version](Ternary/JasmineGrowthDimension.lean).
+
+[Appendix BVB](paper/jasminetotal.tex) uses [the observed-degree recurrence](Ternary/JasmineTotalActual.lean) to establish [a uniform reserve](Ternary/JasmineTotalRegular.lean).
+
+[Appendix BVA](paper/jasminecollect.tex) uses [the actual budget bound](Ternary/JasmineCollectBudget.lean) to establish [the sum over oriented rows](Ternary/JasmineCollectCollect.lean).
+
+[Appendix BUZ](paper/jasminequota.tex) uses [the observed increment](Ternary/JasmineQuotaRow.lean) to establish [its anchored representation](Ternary/JasmineQuotaCollection.lean).
+
+[Appendix BUY](paper/jasminerelease.tex) uses [growth of the truncated amount](Ternary/JasmineReleaseFlow.lean) to establish [the endpoint tail comparison](Ternary/JasmineReleaseTail.lean).
+
+[Appendix BUX](paper/jasminepay.tex) uses [the one-step power estimate](Ternary/JasminePayPower.lean) to establish [lossless integer iteration](Ternary/JasminePayInduct.lean).
+
+[Appendix BUW](paper/jasminedrift.tex) uses [the reserve inequality](Ternary/JasmineDriftPotential.lean) to establish [the exact increment](Ternary/JasmineDriftStep.lean).
+
+[Appendix BUV](paper/jasminecut.tex) uses [algebraic fee cancellation](Ternary/JasmineCutCombine.lean) to establish [the single-anchor recurrence](Ternary/JasmineCutRatio.lean).
+
+[Appendix BUU](paper/jasmineprice.tex) uses [a difference of capped counts](Ternary/JasminePriceCap.lean) to establish [the accompanying payment bound](Ternary/JasminePriceSum.lean).
+
+[Appendix BUT](paper/jasminesignal.tex) uses [the cap increment](Ternary/JasmineSignalEdge.lean) to establish [the two-case comparison](Ternary/JasmineSignalLocal.lean).
+
+[Appendix BUS](paper/jasmineshift.tex) uses [the constant surcharge](Ternary/JasmineShiftAdditive.lean) to establish [its truncated version](Ternary/JasmineShiftCapped.lean).
+
+[Appendix BUR](paper/jasminescale.tex) uses [the unscaled drift comparison](Ternary/JasmineScaleSummed.lean) to establish [the localized switching estimate](Ternary/JasmineScaleLocalized.lean).
+
+[Appendix BUQ](paper/jasminetail.tex) uses [the endpoint ceiling](Ternary/JasmineTailDegree.lean) to establish [the localized drift inequality](Ternary/JasmineTailDrift.lean).
+
+[Appendix BUP](paper/jasmineescape.tex) uses [the orientation bound](Ternary/JasmineEscapeSingle.lean) to establish [a dimension-only choice](Ternary/JasmineEscapeWindow.lean).
+
+[Appendix BUO](paper/jasminetilt.tex) uses [clearing the singleton factor](Ternary/JasmineTiltClearing.lean) to establish [the normalization cancellation](Ternary/JasmineTiltCancel.lean).
+
+[Appendix BUN](paper/jasminechance.tex) uses [a one-site inequality](Ternary/JasmineChanceDeviation.lean) to establish [its sum on the marked cube](Ternary/JasmineChanceSum.lean).
+
+[Appendix BUM](paper/jasminewalk.tex) uses [the exact score sum](Ternary/JasmineWalkMass.lean) to establish [the cleared exponential moment](Ternary/JasmineWalkExact.lean).
+
+[Appendix BUL](paper/jasminecensus.tex) uses [the complementary degrees](Ternary/JasmineCensusBranches.lean) to establish [the sum of the endpoint scores](Ternary/JasmineCensusFace.lean).
+
+[Appendix BUK](paper/jasminecoin.tex) uses [a two-branch payment](Ternary/JasmineCoinPayment.lean) to establish [the gain on one-sided deviations](Ternary/JasmineCoinExchange.lean).
+
+[Appendix BUJ](paper/jasminepower.tex) uses [the normalization inequality](Ternary/JasminePowerRaise.lean) to establish [the gain on displaced blocks](Ternary/JasminePowerForward.lean).
+
+[Appendix BUI](paper/jasmineblock.tex) uses [one-block control](Ternary/JasmineBlockUnit.lean) to establish [a bound including incomplete blocks](Ternary/JasmineBlockSerial.lean).
+
+[Appendix BUH](paper/jasminebase.tex) uses [the doubling estimate](Ternary/JasmineBaseDouble.lean) to establish [the normalization costs](Ternary/JasmineBaseBudget.lean).
+
+[Appendix BUG](paper/jasmineseed.tex) uses [the lower power estimate](Ternary/JasmineSeedGain.lean) to establish [the matching upper estimate](Ternary/JasmineSeedCost.lean).
 
 [Appendix BUF](paper/iberispair.tex) uses [the simultaneous comparison](Ternary/IberisPairSimultaneous.lean) to establish [a common square-root resolution](Ternary/IberisPairRoot.lean).
 

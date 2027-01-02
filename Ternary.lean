@@ -1974,10 +1974,94 @@ import Ternary.IberisAxisUnordered
 import Ternary.IberisMeasureScale
 import Ternary.IberisLimitUniform
 import Ternary.IberisPairRoot
+import Ternary.JasmineSeedCost
+import Ternary.JasmineBaseBudget
+import Ternary.JasmineBlockSerial
+import Ternary.JasminePowerForward
+import Ternary.JasmineCoinExchange
+import Ternary.JasmineCensusFace
+import Ternary.JasmineWalkExact
+import Ternary.JasmineChanceSum
+import Ternary.JasmineTiltCancel
+import Ternary.JasmineEscapeWindow
+import Ternary.JasmineTailDrift
+import Ternary.JasmineScaleLocalized
+import Ternary.JasmineShiftCapped
+import Ternary.JasmineSignalLocal
+import Ternary.JasminePriceSum
+import Ternary.JasmineCutRatio
+import Ternary.JasmineDriftStep
+import Ternary.JasminePayInduct
+import Ternary.JasmineReleaseTail
+import Ternary.JasmineQuotaCollection
+import Ternary.JasmineCollectCollect
+import Ternary.JasmineTotalRegular
+import Ternary.JasmineGrowthDimension
+import Ternary.JasmineProductRead
+import Ternary.JasmineBudgetWindows
+import Ternary.JasmineNextCount
+import Ternary.JasmineRaiseDominance
+import Ternary.JasmineLiftThreshold
+import Ternary.JasmineSurfaceTwo
+import Ternary.JasmineReachSum
+import Ternary.JasmineLowerMixed
+import Ternary.JasmineLawPartition
+import Ternary.JasmineBoundRows
+import Ternary.JasmineJointUnion
+import Ternary.JasmineDenseRead
+import Ternary.JasmineSparseCancel
+import Ternary.JasmineExponentDyadic
+import Ternary.JasmineDensityLight
+import Ternary.JasmineRoundingWidth
+import Ternary.JasmineMarginMargin
+import Ternary.JasmineTransferTranslate
+import Ternary.JasmineGlobalCapped
 
 /-!
 # Exact double covers by proper ternary boxes
 
+* `Ternary.JasmineGlobal.capped`: all parameter requirements at and beyond the stated dimension
+* `Ternary.JasmineTransfer.translate`: both orders of the strict tolerance
+* `Ternary.JasmineMargin.margin`: joint rounding at the worst small remainders
+* `Ternary.JasmineRounding.fit`: exact divisibility and nonzero remainders
+* `Ternary.JasmineDensity.light`: the exact zero-tail convention
+* `Ternary.JasmineExponent.dyadic`: dyadic exponents with different roots
+* `Ternary.JasmineSparse.cancel`: rounding to the next power of two
+* `Ternary.JasmineDense.read`: two-threshold comparison at every cap through twelve
+* `Ternary.JasmineJoint.union`: the same exceptional windows for every pair
+* `Ternary.JasmineBound.rows`: all admissible small additive prices
+* `Ternary.JasmineLaw.partition`: exclusion of loops and opposite discrepancies
+* `Ternary.JasmineLower.mixed`: one potential on the concatenated degree samples
+* `Ternary.JasmineReach.paired`: comparison with paying the original cutoff twice
+* `Ternary.JasmineSurface.two`: a second unit requires the larger threshold
+* `Ternary.JasmineLift.threshold`: the global directed inequality on a repeated list
+* `Ternary.JasmineRaise.dominance`: site mark tails for all nontrivial thresholds
+* `Ternary.JasmineNext.count`: strict degree upper bounds with duplicate boxes
+* `Ternary.JasmineBudget.windows`: one witness versus all active anchors
+* `Ternary.JasmineProduct.read`: root tests at exact and inexact powers
+* `Ternary.JasmineGrowth.dimension`: tail law for both directions in one list
+* `Ternary.JasmineTotal.regular`: both budgets on a concrete row system
+* `Ternary.JasmineCollect.collect`: anchor-dependent orientations and repeated incidences
+* `Ternary.JasmineQuota.represented`: the same ordered pairs counted at sites and by anchors
+* `Ternary.JasmineRelease.tail`: greedy sharp recurrences through sixteen caps
+* `Ternary.JasminePay.progress`: one-step power inequalities at all small positive scales
+* `Ternary.JasmineDrift.step`: the potential inequality and equality on small data
+* `Ternary.JasmineCut.ratio`: cancellation on all small feasible fee tuples
+* `Ternary.JasminePrice.sum`: four-site cap changes and receipts
+* `Ternary.JasmineSignal.at_list`: both branches and the strict boundary
+* `Ternary.JasmineShift.cap_cost`: list fees before and after a cut
+* `Ternary.JasmineScale.localized`: a row with repetitions and both designations
+* `Ternary.JasmineTail.drift_bound`: local drift over all small degrees
+* `Ternary.JasmineEscape.window`: both choices on full singleton cubes
+* `Ternary.JasmineTilt.cancel`: integer cancellation on binomial tails
+* `Ternary.JasmineChance.sum_bound`: testing a nonzero threshold and the zero boundary
+* `Ternary.JasmineWalk.exact_moment`: integer score sums on all width-three cubes
+* `Ternary.JasmineCensus.face`: complementary endpoint counts on all width-three boxes
+* `Ternary.JasmineCoin.exchange`: all endpoint imbalances through ten
+* `Ternary.JasminePower.forward`: both exponential directions on shifted blocks
+* `Ternary.JasmineBlock.serial`: complete and incomplete blocks
+* `Ternary.JasmineBase.budget`: bias and normalization for fifty-nine blocks
+* `Ternary.JasmineSeed.cost`: both tangent estimates, including zero
 * `Ternary.IberisPair.root`: common resolutions and both constants on an actual list
 * `Ternary.IberisLimit.uniform`: adding the same resolution to both costs
 * `Ternary.IberisMeasure.scale`: exact quantile conversion

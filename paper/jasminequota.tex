@@ -1,0 +1,17 @@
+\section{A directed relation on the actual occurrences}\label{app:jasminequota}
+
+\begin{lemma}\label{lem:jasminequota}
+Write $N(X)$ for the number of occurrences marking $X$.
+Fix a directed relation on boxes. For each marked occurrence
+$B$ let $d(B,X)$ count its marked out-neighbours, retaining
+repetitions. Let $K_h$ sum $\min(h,d)$ and $P_h$ sum
+$\ind_{\{d>h\}}$ over all such incidences $(B,X)$.
+Then $K_{h+1}=K_h+P_h$ and these sums equal the sums of
+the respective row counts.
+\end{lemma}
+\begin{proof}
+For a single degree the cap increases by one exactly when
+$d>h$. Exchange the marked-window sum and the occurrence
+sum. The partners at a site are exactly those retained by
+both the graph filter and the marking test.
+\end{proof}

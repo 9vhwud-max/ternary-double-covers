@@ -1,0 +1,22 @@
+\section{Two tangents and a tail question}\label{app:jasmineseed}
+
+The preceding comparison was multiplicative. Can one
+replace it by a small \emph{additive} error? We show that
+large discrepancies require a specific amount of mass above
+\emph{every} intermediate multiplicity threshold. See
+Theorem~\ref{thm:jasmineglobal} for a dimension-only choice
+of parameters. The key is to retain the number of places
+actually used at each cap, rather than budgeting the cap
+everywhere. First we record an elementary deviation estimate.
+
+\begin{lemma}\label{lem:jasmineseed}
+For integers $y,d,k\ge0$,
+\[
+ (k+1)d y^k\le (y+d)^{k+1}-y^{k+1}\le (k+1)d(y+d)^k .
+\]
+\end{lemma}
+\begin{proof}
+Factor the difference of powers. Each of the $k+1$ products
+left after removing $d$ is between $y^k$ and $(y+d)^k$.
+Equivalently, induct after multiplying by $y$.
+\end{proof}

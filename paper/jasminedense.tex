@@ -1,0 +1,19 @@
+\section{Large imbalance forces a tail at every scale}\label{app:jasminedense}
+
+\begin{theorem}\label{thm:jasminedense}
+For any list of $m$ boxes and $H,r,q,c\ge1$ take
+$n\le l r^2$, $D\ge r(j+l)$ and $n+D+c\le 2qc$.
+Set $Z=(q-1)2^j c$, $M=m2^n$ and $P=T_H+T_{2H+1}$. Then
+\[
+ \boxed{H(Z E_{D+c}+2nM)^q\le
+       \bigl(qH(ZP+2nM)\bigr)^q.}
+\]
+For $k^q\le H$ the corresponding linear bound is
+$k(Z E_{D+c}+2nM)\le qH(ZP+2nM)$.
+\end{theorem}
+\begin{proof}
+Apply the joint potential with the two orientations.
+Their initial amount covers $E_{D+c}$. Disjointness of the
+two tests bounds their final cost by the sum of the two
+distinct tails. Use monotonicity and the linear root test.
+\end{proof}

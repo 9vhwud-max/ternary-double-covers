@@ -1,0 +1,24 @@
+\section{A localized switching inequality}\label{app:jasminescale}
+
+\begin{lemma}\label{lem:jasminescale}
+Fix an anchor $B$ and any list of partners. At a marked
+window of $B$ use the list of partners marking it.
+For $v$ the designated endpoint let $a(C)$ count singleton
+axes of $B$ where $C$ can keep only that endpoint, and $b(C)$
+the opposite count. Write $W_H$ for the sum of $a$ on lists
+of size at most $H$ and $R_H$ for the sum of $b$ on the
+first $H$ entries of each list. Let $K_H$ be the sum of the
+numbers of places used. Under the preceding deviation
+hypotheses,
+\[
+ 2^j W_H\le 2^j(R_H+DK_H)+Hs2^n.
+\]
+\end{lemma}
+\begin{proof}
+Directed switching on the cube gives
+$W_H+\sum uK\le R_H+\sum pK$. Apply the drift inequality
+before summing and use $2^j Z_D(B)\le2^n$. In the star
+orientation $a=w$ counts different singleton colours and
+$b$ counts changes from singleton to pair. In the opposite
+orientation they exchange roles.
+\end{proof}
